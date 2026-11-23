@@ -522,9 +522,77 @@ recall sum. For the two prices in increasing order, the observed gaps were
 
 Both cubic refinements select age 652 after forced rest at the lower
 price and age 646 at the higher price. The calculation supports a specific
-test of the repository's ties-passive convention. Certification requires
-error bounds on continuous successor-value differences, all admissible
-delays and the exterior of the numerical state space. The computed signs
+test of the repository's ties-passive convention. The next result excludes the infinite delay tail analytically. Certification still requires bounds on continuous successor-value differences and the admissible delays within the cutoffs. The computed signs
 alone give no theorem for that convention.
 
 [Reproduce the numerical comparison](fsrs_average_diagnostic.py).
+
+### Certified delay cutoffs for the two-price comparison
+
+At the specific state $D=10,s=200,e=645$, the maximization over later review ages can be restricted to $646\le k<K$ with the following bounds, for **every** vanishing-discount differential value.
+
+| Price $p$ | Lower bound on $g(p)$ | First excluded age $K$ |
+|---:|---:|---:|
+| 5,000 | $3/500$ | $3{,}000{,}000{,}000$ |
+| 100,000 | $3/10{,}000$ | $300{,}000{,}000{,}000$ |
+
+**Gain.** Start fresh at stability eight and review every $L=\lceil cp^2/8\rceil$ dates. At $(8,L-1)$ the deficit exceeds $.99$ for both prices. Here $b>1.74$, $9^q>2.03$, and $\exp(.99\ell)>4.8$, so the capped lapse preserves the floor eight. Monotonicity preserves this floor on every cycle. Integrating the decreasing recall gives at least $(16/c)(\sqrt{1+cL/8}-1)\ge2p-16/c$ reward per cycle before its price. Thus $g(p)\ge(p-16/c)/L\ge30/p$ for the two displayed prices.
+
+**Fresh continuation span.** All successors at ages $k\ge645$ lie in $[10,1200]$. Indeed $u(200,645)>.24$, $201^q>5.45$ and $e^{.24\ell}>1.45$, yielding a lapse successor above ten. The success successor is at most $200+5.2\cdot101\cdot1.85<1200$, using $200^{.87}<101$. By monotonicity it suffices to bound $h_p(1200,0)-h_p(10,0)$.
+
+Starting at ten, run a virtual training process from one, reviewing at age $\lceil20s\rceil$ while virtual stability is below 1200. After a lapse restart the virtual process at one. The real state can dominate it under the ordered coupling: at these ages $u>.58$ and $z_-(1,20)=1$, as $1.74(2^q-1)e^{.58\ell}>1$. Each review has conditional success probability at least $2/5$ because $\lceil20s\rceil/s\le21$. On success stability becomes at least $s+4s^{6/7}$. From one, six consecutive successes reach at least $5,17,61,193,557,1457$ successively. Each step is the previous integer $a$ plus $4\lfloor a^{6/7}\rfloor$, verifiable by seventh powers. Couple the success indicators to independent coins of probability $2/5$ from below. The expected number $N$ of reviews to dominate 1200 is at most the mean waiting time for six consecutive coin successes, $\sum_{j=1}^{6}(5/2)^j=25935/64<406$ (solve the first-step equations for the current run length). The elapsed time $\tau$ is at most $24001N$. Discounted training followed by the continuation at 1200 gives
+$$
+ V_\beta(1200,0)-V_\beta(10,0)\le\mathbb E[\tau+pN].
+$$
+This uses $0\le V_\beta\le1/(1-\beta)$, $1-\beta^\tau\le(1-\beta)\tau$, and nonnegative recall during training. Passing to the centered limit bounds the fresh continuation span by $406(24001+p)$.
+
+**Exclusion.** Against a review now, the advantage of waiting to $k$ and then reviewing is at most
+$$
+ 2\sqrt{200k/c}-(k-645)30/p+406(24001+p).
+$$
+The first term upper-bounds the extra recall by integrating $\sqrt{200/(cj)}$. The span bounds the difference of the two expectations of fresh bias. For each row the displayed expression is negative at $K$ and strictly decreasing thereafter. Both signs can be checked by rational squaring: $[(K-645)30/p-406(24001+p)]>2\sqrt{200K/c}$ and $K(30/p)^2>200/c$. This proves the finite cutoffs without a stability grid. The signs of the two action advantages still depend on the comparisons at admissible finite ages.
+
+### Stability interpolation for the undiscounted continuation
+
+For either diagnostic price and $D=10$, every fresh vanishing-discount bias is locally Lipschitz in $\log s$. The bound below is uniform in discount near one and in the choice of subsequence. This gives a modulus for the **true** bias between stability nodes. It does not determine the bias values at the nodes.
+
+Choose a positive invariant floor $d$ below the stabilities of interest, as in the reachability proof. Write $U_\beta(s)=V_\beta(s,0)-V_\beta(d,0)$ and $g_\beta=(1-\beta)V_\beta(d,0)$. Fix $0<g_0<30/p$ and take discounts sufficiently near one that $g_\beta\ge g_0$. All constants below may depend on the law, $d$ and $p$.
+
+First, $0\le U_\beta(s)\le C(1+s)$ on $s\ge d$. For the upper bound, choose $S$ so large that the expected review drift in stability at $s\ge S$ is at most $-su/2$. This follows from $z_+-s\le A(e^k-1)s^{1-\gamma}u$ and $z_-\le b(1+s)^q e^\ell$. Put $H=1/(cg_0)$. By the integral inequality preceding (4), a complete cycle at $s\ge S$ has expected reward in excess of $g_0$ times its length at most $Hsu$, since $p\ge1$. Adding the expected increment in $2Hs$ gives a nonpositive result. Stop on the first fresh drop below $S$ or at a fixed date $T$. The single unfinished rest interval has excess at most $1+Hs$ at its starting stability. Summing the cycle inequalities shows that the expected stopped excess is at most $1+2Hs_{\rm initial}$. Abel summation gives the same upper bound on the discounted prefix, also upon replacing $g_0$ by $g_\beta$. At exit the centered continuation is at most $U_\beta(S)$ by order. This last quantity is uniformly bounded by training from $d$ to dominate $S$ as in the hitting comparison. This proves the linear bound, including below $S$. In what follows enlarge $S$ when needed.
+
+For an optimal fresh first-review age $m$, including $m=\infty$ for perpetual rest, there is a constant $C_1$ such that
+$$
+                \sum_{j=0}^m\beta^j\le C_1s.                         \tag{6}
+$$
+Choose $J=\lceil C_2s\rceil$ so that $R(s,J)\le g_0/2$; $J\le(C_2+1/d)s$. The centered reward before $J$ is at most $J$. Any finite review has centered continuation at most $C'(1+s)$ by the linear bound and $z_+\le C_d s$ for $s\ge d$. Every date from $J$ on before or at review contributes at most $-g_0/2$ before discount. Since $U_\beta(s)\ge0$, this bounds the remaining discounted length and gives (6). On $d\le s\le S$ it also bounds the *integer* optimal ages by one finite $M$ for all sufficiently large discounts: choose $M>C_1 S+1$ and then $\beta$ so close to one that $\sum_{j=0}^M\beta^j>C_1 S$. In particular $R(s,m)\ge R(d,M)>0$ there.
+
+Here are the derivative estimates. Let $D_\pm=\partial_{\log s}\log z_\pm$ at fixed integer age and use the order bounds $0\le D_\pm\le1$ of 05 §6. At almost every $s$, for $m<\infty$ write $R=R(s,m)$, $u=1-R$. Then
+$$
+ 0\le\partial_{\log s}R(s,j)
+   =R(s,j)(1-R(s,j)^2)/2\le u\qquad(0\le j\le m).
+$$
+When differentiating the discounted renewal payoff at fixed $m$, (6) bounds the derivative of its recall sum by $C_1su$. The derivative of its mixing probability, times the span of its two successor values, is also at most $C_3su$, by the linear bound and $s\ge d$. All derivative terms other than transmission of $U_\beta'$ therefore total at most $C_4su$. For $m=\infty$ there is no transmission and the direct derivative is at most $C_1s$, using (6).
+
+There is a weight $w(s)=s+b_0$, with $b_0>0$ independent of $\beta$, such that for every *finite maximizing* $m$,
+$$
+        w(s)-\mathbb E[w(z)D_{\pm}]\ge su/2.                         \tag{7}
+$$
+In fact the left side is $s(1-\mathbb E[\partial_s z])+b_0(1-\mathbb E D_\pm)$, with branch probabilities taken at the original state. Since $\partial_s z_+\le z_+/s\le1+C s^{-\gamma}u$ and $\partial_s z_-\le z_-/s$, the first term is at least $su/2$ for sufficiently large $S$ and all $s\ge S$. On $[d,S]$ it is bounded below by $-C_5u$. On that compact interval the explicit success formula gives
+$$
+ 1-D_+\ \ge\ \frac{\gamma A s^{-\gamma}(e^{ku}-1)}
+                              {1+A s^{-\gamma}(e^{ku}-1)}
+           \ \ge\ c_1 u
+$$
+for some $c_1>0$. The other term in differentiating $u$ has favorable sign. Since $1-\mathbb E D_\pm\ge R(d,M)c_1 u$, a sufficiently large $b_0$ proves (7) there as well.
+
+For fixed $\beta$, 05 §6 gives a finite global Lipschitz constant for $V_\beta$ in log stability. Put $L_\beta=\operatorname{ess\,sup}_{s\ge d}|\partial_{\log s} U_\beta(s)|/w(s)$. Differentiate at an almost-everywhere point of differentiability for the value and every fixed-age action. This is legitimate since the finite-age successor maps are locally piecewise smooth with strictly positive derivatives on their smooth branches (05 §6), and there are only countably many integer ages. A maximizing branch touches the differentiable value from below, so their derivatives agree there. Such a branch exists, since at fixed $\beta,s$ first-review rewards converge to the perpetual-rest reward as $m\to\infty$. For finite $m$, the derivative is at most
+$$
+ C_4su+\beta^{m+1} L_\beta\,\mathbb E[w(z)D_\pm].
+$$
+Take $C_6\ge\max(2C_4,C_1)$. By (7) the last display is at most $[C_6+\beta(L_\beta-C_6)_+]w(s)$. The same bound holds at an infinite maximizing age by (6). Taking the essential supremum gives $L_\beta\le C_6$, independent of discount near one. Integration and passage to a centered limit now give, for $d\le a\le b$,
+$$
+        0\le h_p(b,0)-h_p(a,0)
+          \le C_6\bigl[(b-a)+b_0\log(b/a)\bigr].                 \tag{8}
+$$
+
+A certificate based on a stability mesh can use (8) to enclose continuation values between verified mesh bounds. To establish a strict reversal it must still bound the **centered Bellman values at the mesh nodes** sufficiently tightly to separate the competing actions. In particular, the stability regularity does not turn the diagnostic's floating-point node values into enclosures.
