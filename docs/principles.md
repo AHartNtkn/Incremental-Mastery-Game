@@ -74,9 +74,35 @@ The player has two meaningful inner-loop actions:
 Both must hook into the outer incremental loop so that they are **a strong
 determinant of the rate at which the number goes up.**
 
+## 8. Review timing belongs to the schedule, not the player
+
+Added 2026-11-23 (round 2). The time until a topic's next review is a real game
+mechanic and must be **tangible** to the player, but the player must **not**
+control when reviews become available. Availability comes from the
+spaced-repetition schedule only.
+
+## 9. No negative reinforcement; don't dramatize forgetting
+
+Added 2026-11-23 (round 2). A review timer can be framed positively or
+negatively; mechanically it's the same timer. Choose the positive framing.
+
+- Don't turn game state into a metaphor for the player forgetting things
+  (roads crumbling, machines breaking, plants wilting). The player doesn't need
+  to see their forgetting curve.
+- Nothing should suddenly break or reset progress.
+- What the player sees is something filling up that means "a new opportunity
+  is ready here." We, the designers, know it's a review. The player doesn't
+  have to think of it as one.
+
+## 10. Visual variety and discovery matter
+
+Added 2026-11-23 (round 2). A world that looks exactly like the DAG (uniform
+machines on belts) has no exploration and no "what will the next thing look
+like?". Prefer worlds with variety, where newly unlocked things are a surprise,
+and where the DAG is communicated subtly rather than literally.
+
 ## Working notes
 
-- Anthony has his own ideas for how to abstract this and is deliberately
-  holding them back until the open brainstorm has run, to avoid biasing it.
-  When he shares them, record them in `docs/brainstorm/`.
+- Anthony shared his own ideas in round 2:
+  [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-and-research.md).
 - Don't recreate a specific existing game; borrow structures, not identities.

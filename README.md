@@ -16,6 +16,7 @@ thing that sets how fast the outer number grows.**
 | [`docs/mastery-model.md`](docs/mastery-model.md) | The inner loop: the skill graph, frontier, and forgetting model we build on (Math Academy as the reference). |
 | [`docs/brainstorm/`](docs/brainstorm/) | Open-ended design exploration, one file per round. Nothing in here is decided. |
 | [`docs/brainstorm/01-what-the-player-sees.md`](docs/brainstorm/01-what-the-player-sees.md) | Round 1: six player-facing concepts and the questions they share. |
+| [`docs/brainstorm/02-town-builder-and-research.md`](docs/brainstorm/02-town-builder-and-research.md) | Round 2: Anthony's town builder and research-bar ideas, with follow-up. |
 | [`docs/decisions.md`](docs/decisions.md) | Things we have actually agreed on. Empty until we agree on something. |
 
 ## Status
