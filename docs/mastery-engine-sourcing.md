@@ -108,3 +108,9 @@ that minimizes invention.
 ## Provisional choices
 
 _None yet._
+
+## See also
+
+[`theory/01-formulation.md`](theory/01-formulation.md) (2026-11-23): a
+component-level model in which the published FIRe rules are derived, and the
+theorems needed to derive the unpublished functions.
