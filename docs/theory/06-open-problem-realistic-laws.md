@@ -6,6 +6,12 @@ and [`04`](04-open-problem-approximability.md) →
 [`05`](05-approximability-resolution.md). The model and notation are those of
 04 §1 and 05 §1, so they aren't repeated here.
 
+## Results
+
+The [research note](08-realistic-laws-resolution.md) proves that the stationary review LP has unbounded gap, and computing a constant-factor estimate of the optimal average reward is NP-hard. With an explicit finite stability grid, polynomial time per decision allows a positive policy guarantee through an arbitrarily long finite startup. A bounded lifetime stability range gives a polynomial-time policy that begins reviewing immediately. For lessons, a smooth monotone gate can still impose a deadline: even with fixed stability and equal skill values there is no constant-factor policy unless NP = RP. Strictly positive gates on positive parent recalls give a tractable class.
+
+For capped FSRS at difficulty one, the note certifies a failure of an age threshold at **25,000 days of stability** and a fixed state that is strictly active at arbitrarily high prices. Thus a finite Whittle index and an upper due-age rule cannot hold throughout the proposed region. The average Bellman equation also permits different passive sets after reference normalization. With vanishing-discount selection, nesting at age zero is proved. The weaker question of nesting *without* price exhaustion at all positive ages remains open; the numerical two-price reversal at stability 200 and age 645 requires a continuous-state error bound.
+
 ## Why this ask
 
 05 showed that, for memory laws allowed by assumption M alone, no efficient
