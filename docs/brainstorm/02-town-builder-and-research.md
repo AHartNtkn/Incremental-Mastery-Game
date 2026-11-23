@@ -151,7 +151,7 @@ the strongest alternative.
 
 ## Open questions for round three
 
-1. Purchase gate: does learning ever wait on resources, and for how long?
+1. ~~Purchase gate~~ Decided: see `decisions.md` (2026-11-23).
 2. Overdue reviews: scored honestly or gently?
 3. Does the town have any spatial gameplay (placement, adjacency), or is it
    purely laid out for you?
