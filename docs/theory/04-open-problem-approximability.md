@@ -1,8 +1,20 @@
-# Open problem: how well can any efficient scheduler do when practice overlaps?
+# How well can an efficient scheduler do when practice overlaps?
 
-Second research ask, written 2026-11-23 after
-[`03-index-coverage-resolution.md`](03-index-coverage-resolution.md) refuted
-the first one ([`02`](02-open-problem-index-coverage.md)). Self-contained.
+**Resolved for the stated models.** The best uniform polynomial-time constant for
+review gain is zero under the usual complexity assumptions. Even singleton tasks
+can encode Maximum Independent Set. For the named forgetting curves, fixing
+the discount gives a positive factor that depends on that discount. With
+fixed stability and equal costs the sharp uniform factor is 1 − 1/e. Lessons can make approximation hard even with
+deterministic acquisition. Exact finite-horizon planning is PSPACE-complete for
+explicit rational local tables. For capped FSRS-4.5, the single-skill threshold and
+index exist above an explicit stability bound for every discount. One day
+suffices through β = 1/2.
+
+The proofs, the gap in the per-date LP, the lesson benchmark and the ranges of
+the FSRS bounds are in the [research note](05-approximability-resolution.md).
+
+These questions were posed on 2026-11-23 following the
+[index-coverage resolution](03-index-coverage-resolution.md).
 
 ## Why a second ask, and why this one
 
@@ -45,7 +57,7 @@ tables. (Whichever makes the cleanest theorem; say which.)
 > **Q1.** What is the best ratio α such that a polynomial-time policy π
 > achieves Γ(π) ≥ α · OPT on every instance?
 
-What we know:
+The original starting points were as follows.
 
 - **α ≤ 1 − 1/e unless P = NP**, I believe, because a one-day instance
   with all components at equal recall should embed budgeted maximum
@@ -63,7 +75,8 @@ What we know:
   component, take a (truncated) occupation measure over its own states and
   actions. Couple components only through: for each date t, the expected
   exercise of u at t is at most Σ_{a∋u} y_{a,t}, and Σ_a c(a) y_{a,t} ≤ B.
-  This is polynomial-size, and it is an upper bound on OPT by the same
+  For explicit finite local state spaces this is polynomial-size. Subtracting
+  the rest baseline gives an upper bound on OPT by the same
   projection argument as 03 §3. It avoids the flaw in my first benchmark
   (03 §4), which let time be shifted between days.
 
