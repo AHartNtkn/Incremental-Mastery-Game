@@ -109,6 +109,15 @@ aren't yet automatic, and that causes the frustration mastery learning exists
 to prevent. Honest doesn't mean punitive: failure is framed positively (see 9),
 but it's never disguised as success.
 
+## 12. Don't roll our own mastery engine
+
+Added 2026-11-23 (round 3). The learning model must be as unoriginal as
+possible: follow how real systems (Math Academy above all) actually work, not a
+variant pieced together from papers with improvised glue. Every engine rule
+should trace to a source. Anthony is not the authority on algorithm details;
+if a design question about the engine has to be put to him, the process is
+broken. See [`mastery-engine-sourcing.md`](mastery-engine-sourcing.md).
+
 ## Working notes
 
 - Anthony shared his own ideas in round 2:
