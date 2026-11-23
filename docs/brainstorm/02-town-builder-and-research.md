@@ -152,7 +152,6 @@ the strongest alternative.
 ## Open questions for round three
 
 1. ~~Purchase gate~~ Decided: see `decisions.md` (2026-11-23).
-2. Overdue reviews: scored honestly or gently?
-3. Does the town have any spatial gameplay (placement, adjacency), or is it
-   purely laid out for you?
-4. Are wonders / projects in scope for the first prototype?
+2. ~~Overdue reviews~~ Decided: honestly. See `decisions.md`.
+3. ~~Spatial gameplay~~ Decided: fixed, authored layout. See `decisions.md`.
+4. ~~Projects in the prototype~~ Decided: exactly one. See `decisions.md`.

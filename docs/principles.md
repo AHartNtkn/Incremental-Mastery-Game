@@ -101,6 +101,14 @@ machines on belts) has no exploration and no "what will the next thing look
 like?". Prefer worlds with variety, where newly unlocked things are a surprise,
 and where the DAG is communicated subtly rather than literally.
 
+## 11. Honest, not harsh
+
+Added 2026-11-23 (round 3). The game's assessment of what the player knows must
+be honest. Being permissive lets players reach topics whose prerequisites
+aren't yet automatic, and that causes the frustration mastery learning exists
+to prevent. Honest doesn't mean punitive: failure is framed positively (see 9),
+but it's never disguised as success.
+
 ## Working notes
 
 - Anthony shared his own ideas in round 2:
