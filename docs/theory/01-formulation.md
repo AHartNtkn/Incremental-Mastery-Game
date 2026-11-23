@@ -433,3 +433,9 @@ Anthony's call, and the principle should be updated to say which.
    optimum on small instances) before trying to prove them.
 4. Write the component sets for the prototype's topics; derive w(A,B) from
    them and compare with how an expert would set encompassing weights.
+
+## 7. Sent out for external research
+
+[`02-open-problem-index-coverage.md`](02-open-problem-index-coverage.md)
+states T1 (as Conjecture A) and T2/T3 (as Conjecture B) as one
+self-contained open problem.
