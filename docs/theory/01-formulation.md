@@ -439,3 +439,7 @@ Anthony's call, and the principle should be updated to say which.
 [`02-open-problem-index-coverage.md`](02-open-problem-index-coverage.md)
 states T1 (as Conjecture A) and T2/T3 (as Conjecture B) as one
 self-contained open problem.
+
+For this discrete-time review model, the universal T1 and T2/T3 conjectures
+have counterexamples. The proofs and the attainable replication benchmark
+are in the [resolution](03-index-coverage-resolution.md).

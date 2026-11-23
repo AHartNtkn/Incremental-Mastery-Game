@@ -1,9 +1,18 @@
-# Open problem: optimal review scheduling when practice exercises overlapping skills
+# Optimal review scheduling when practice exercises overlapping skills
 
-A self-contained problem statement for an external researcher. Written
-2026-11-23. Background and literature are in
-[`01-formulation.md`](01-formulation.md), but this note is meant to be
-readable on its own.
+**Resolved.** Assumption M permits both a reversal with age and a reversal with
+exercise price, even with exponential forgetting. Fixed stability gives an
+increasing index at every discount. Even in that case, no scheduler can
+attain the proposed relaxation in general under replication, and the greedy
+rule has arbitrarily small value relative to optimum on a two-skill laminar
+tree. The research note gives proofs, checks both named memory models,
+solves a concrete first decision for the five-skill toy, and derives a
+budget-feasible policy with a tight replication benchmark.
+[Research note and certificates](03-index-coverage-resolution.md)
+
+The questions below record the model and conjectures posed on 2026-11-23.
+Their original motivation and the wider research program are in the
+[formulation](01-formulation.md).
 
 ## Why this problem
 
@@ -59,24 +68,26 @@ reviews of its parts).
 
 **Budget.** Each day the scheduler picks a set of tasks S_t with
 Σ_{a∈S_t} c(a) ≤ B. A component covered by several tasks on the same day is
-exercised once. (Same-day repeats give near-zero gain under Assumption M, so
-this is a simplification, not a change.)
+exercised once. This once-per-day rule is a model assumption. M permits a
+successful review at recall one to increase stability.
 
 **Observation (Assumption O).** The outcome of every exercised component is
 observed. (In math, a worked solution shows which step failed.) So the state
-is fully observed and the problem is an MDP.
+is fully observed. For the joint MDP, specify a joint outcome law with the
+stated conditional marginals (for example, independent retrievals given
+the current state and action).
 
 **Objective.** Maximize E Σ_{t≥0} β^t Σ_u v_u R_u(t), with β ∈ (0, 1).
-This is the discounted "area under the recall curve" objective of Tabibian
-et al. 2019 and Hunziker et al. 2019.
+Here R_u(t) is the recall at the start of day t. The sum is a discrete,
+discounted area under the recall curve.
 
-## 2. What is already established (with proof sketches)
+## 2. The frequency relaxation
 
-**Single-component problem.** For one component, with action "exercise" or
-"rest" each day and a charge π for each exercise, let V_u(ρ) be the best
-value achievable with discounted exercise frequency
-(1 − β) Σ β^t 1[exercised at t] ≤ ρ. V_u is concave and nondecreasing
-(mix policies).
+**Single-component problem.** Fix the initial state of each component. Let
+V_u(ρ) be the largest uncharged, unnormalized discounted reward subject to
+the expected discounted exercise frequency
+(1 − β) E Σ β^t 1[exercised at t] ≤ ρ. V_u is concave and nondecreasing
+(mix policies). For the separate priced problem, charge p per exercise.
 
 **Proposition (relaxation bound).** Let A be the |U| × |𝒯| incidence matrix
 (A_{ua} = 1 iff u ∈ K(a)). Then
@@ -85,9 +96,9 @@ value achievable with discounted exercise frequency
 
 *Sketch.* Under any policy, let y_a be the discounted frequency of task a
 and ρ_u that of component u. Then ρ_u ≤ (A y)_u and c·y ≤ B. Under
-Assumption O, u's trajectory depends on the rest of the system only through
-its exercise times, so the rest acts as external randomness, and u's
-contribution is at most V_u(ρ_u). ∎
+the stated local transition probabilities, the conditional law of exercise
+given u's own history yields a randomized single-skill policy with the same
+marginal trajectory. Its contribution is at most V_u(ρ_u). ∎
 
 **Proposition (decomposition).** By concave duality,
 
@@ -95,13 +106,12 @@ contribution is at most V_u(ρ_u). ∎
     subject to Σ_{u∈K(a)} π_u ≤ λ c(a) for every task a.
 
 So V* splits into N single-component problems, each with its own exercise
-price π_u (Whittle's subsidy problem for that component), linked only through
-a covering LP. Time is priced at λ; component u's exercise is priced at π_u;
-and no task can be "profitable" at those prices. ∎
+frequency price π_u, equivalent to an ordinary per-exercise charge
+p_u = (1 − β)π_u. The task constraints bound the summed frequency prices
+by each task’s cost at the time price λ. ∎
 
-(These two propositions are my derivations and should be checked, but they
-are standard Lagrangian-relaxation arguments for weakly coupled MDPs; see
-Adelman & Mersereau 2008, Hawkins 2003.)
+Both propositions are proved with these conventions in
+[section 3 of the research note](03-index-coverage-resolution.md#3-what-the-frequency-relaxation-proves).
 
 ## 3. The conjecture
 
@@ -117,10 +127,10 @@ ratio Σ_{u∈K(a) not yet covered today} w_u⁺ / c(a), while the budget allows
 
 Under Assumption M and mild regularity on f, G, H:
 
-1. For every price π, the optimal single-component policy is a threshold in
-   elapsed time: exercise iff e ≥ e*(s, π), i.e. iff R ≤ r*(s, π).
+1. At every per-exercise price p, there is an optimal threshold policy in
+   elapsed time: exercise iff e ≥ e*(s, p), i.e. iff R ≤ r*(s, p).
 2. The problem is indexable: the set of states where resting is optimal
-   grows monotonically in π.
+   grows monotonically in p.
 3. W(s, e) is nondecreasing in e for fixed s.
 
 Part of the task is finding natural sufficient conditions on (f, G, H) and
@@ -149,18 +159,16 @@ at least one of these senses (strongest first):
 its forms; a counterexample to B together with the policy class that fixes
 it; or (least, but still useful) a proof of A plus numerical evidence on B.
 
-### Why B is plausible but not obvious
+### The role of the daily budget
 
-Within one day, Σ_{u covered} w_u⁺ is a weighted coverage function, which
-is monotone submodular, so greedy is (1 − 1/e)-optimal *for that day's
-index weight* (Nemhauser, Wolsey & Fisher 1978). The hard part is across
-days. Whittle indices price a component's exercise as if it could be bought
-alone. With overlap it can't: exercising u forces exercising the other
-components of the chosen task, possibly before they are due. Under
-Assumption M those forced early exercises are low-value but not harmful for
-this objective, which is the intuition for B. But the dual prices π_u in the
-decomposition need not equal the dynamic indices W_u(x_u), and that gap is
-exactly what B asks about.
+Within one day, the sum of the nonnegative weights on covered components is a
+monotone submodular function. Equal costs give a cardinality constraint and
+the usual greedy coverage guarantee. With the general costs allowed here,
+a high-density task can exclude every valuable task for the rest of the day.
+Across days the issue also concerns the benchmark itself. Discounted average
+frequencies allow a scheduler to concentrate exercises on a day when they
+could never all fit, even after pooling many copies.
+[Counterexamples and replacement policies](03-index-coverage-resolution.md#4-b1-fails-for-every-policy-in-one-laminar-instance)
 
 ## 4. Extensions (not required; listed for whoever wants them)
 
@@ -185,9 +193,9 @@ exactly what B asks about.
 f(x) = (1 + (19/81) x)^(−1/2), so f(1) = 0.9;
 G(R, s) = 1 + e^(w8) (11 − D) s^(−w9) (e^(w10 (1 − R)) − 1);
 H(R, s) = w11 D^(−w12) ((s + 1)^(w13) − 1) e^(w14 (1 − R)) / s.
-Use the published default weights. (Check the exact form against the FSRS
-documentation, open-spaced-repetition/fsrs4anki wiki; the shape matters more
-than the version.) G here satisfies Assumption M.
+Use the published FSRS-4.5 defaults and the Good rating for a success. G
+satisfies the monotonicities in M. The displayed raw lapse multiplier H can
+exceed one. The research note checks this family directly.
 
 **Toy overlap instance.** U = {x, y, z, p, q}. Tasks: {x}, {y}, {z}, {p},
 {q}, {x, y} (cost 1.2), {y, z} (cost 1.2), {x, y, z} (cost 1.5),
