@@ -104,13 +104,15 @@ frontier or maintains what they know.
 > **Q3.** For a single component under the FSRS-4.5 memory law with the
 > lapse cap min(H, 1), and difficulty fixed, prove that the optimal policy
 > is a recall threshold and the problem is indexable on the region
-> s ≥ s_0 for an explicit s_0 (we see s_0 ≤ 1 day numerically), for
+> s ≥ s_0 for an explicit s_0 (numerically s_0 is about 1 day at β ≤ 0.95 and about 1.3 days at β = 0.99), for
 > β in a stated range.
 
 Our numerical value iteration (log-spaced grid, D ∈ {1, 5},
 β ∈ {0.49, 0.9, 0.95}) finds no threshold or indexability violation at
-s ≥ 1 day. It reproduces 03's certified violations at s ≈ 0.3 and
-s ≈ 0.011. This would justify using an index *within* each component,
+s ≥ 1 day. At β = 0.99 (D = 5) it finds both kinds of violation at
+1 ≤ s ≲ 1.3 days, at high prices only, so s_0 grows with β. These are
+uncertified grid computations. They do reproduce the signs of 03's
+certified violations at s ≈ 0.3 and s ≈ 0.011. This would justify using an index *within* each component,
 even though Q1 shows combining components is the hard part. Q3 is lower
 priority than Q1 and Q2.
 
