@@ -596,3 +596,33 @@ $$
 $$
 
 A certificate based on a stability mesh can use (8) to enclose continuation values between verified mesh bounds. To establish a strict reversal it must still bound the **centered Bellman values at the mesh nodes** sufficiently tightly to separate the competing actions. In particular, the stability regularity does not turn the diagnostic's floating-point node values into enclosures.
+
+### A comparison of disjoint sets of first-review ages
+
+One can prove a price reversal without determining the exact age at which it occurs. For fixed stability $s$, let $C_p(s,k)$ be the renewal **cost** above, including optimal fresh continuation. At a positive gain its minimum is attained at finite age, and the costs tend to infinity with $k$ at fixed $s,p$. Choose a positive integer $b$ and put
+$$
+        D_p(b)=\min_{0\le k<b}C_p(s,k)-\min_{k\ge b}C_p(s,k).
+$$
+If $D_{p_1}(b)>0>D_{p_2}(b)$ for $p_1<p_2$, the ties-passive sets fail to nest. Indeed at $p_2$ let $j$ be the **last** minimizing age. It is below $b$. At age $j$ every delayed review has strictly greater cost, after subtracting the common prefix. At $p_1$ a minimizer at or beyond $b$ strictly beats reviewing at $j$. Thus rest and review are respectively strictly optimal at the same $(s,j)$. This criterion compares the best complete review plans on either side of the proposed age, which can separate them more clearly than comparing neighboring dates.
+
+At $D=10$, $s=150{,}000$, $b=57{,}500$, the observed values of $D_p(b)$ were:
+
+| Interpolation | Nodes | $p=5{,}000$ | $p=100{,}000$ |
+|---|---:|---:|---:|
+| Cubic | 650 | +439.13 | −746.91 |
+| Cubic | 900 | +429.70 | −911.56 |
+| Linear | 1,100 | +355.87 | −3,719.75 |
+
+The diagnostic includes ages $b-1$ and $b$ explicitly. Run it with `--split-first-review`; for the second cubic row add `--nodes 900 --upper-log-stability 10 --upper-log-age 12 --age-step .009 --integer-ages 800`, and for the linear row add `--linear --nodes 1100 --upper-log-stability 10 --age-step .01 --integer-ages 800`. The magnitudes vary across grids. These are candidates for strict inequalities in the criterion.
+
+**Certified bounds for this test.** For the two prices the continuous model has $g(5000)\ge1/5$ and $g(100000)\ge1/250$. At the split-test stability, all successors are in $[1,500{,}000]$: at the upper end $z_+\le150000+5.2\,(150000)^{.87}\,(1.85)<500000$; the lapse is bounded below even at age zero. The fresh span on this interval is at most $30{,}000{,}000+16{,}000p$. Consequently no fresh first review at or beyond $10^9$ days at the lower price, or $10^{12}$ at the higher price, can beat review at zero. Substitute these span and gain bounds into $2\sqrt{sk/c}-gk+\mathrm{span}$; the expression is strictly negative and decreasing on each respective tail. This excludes the tail from consideration when deciding **which side contains a global minimizer**. At the earlier $s=200,e=645$ candidate the stronger gains likewise sharpen the respective delay cutoffs to $10^8$ and $1.5\cdot10^{10}$.
+
+**Proof of the certified bounds.** Build a finite virtual controller with grid $2^i(1+j/512)$, $0\le i\le23$, $0\le j<512$, and upper endpoint $2^{24}$. Its deterministic review ages are specified by the verifier. Round both successors down to grid levels, clip at the upper endpoint and round the virtual success probability down. All lapse successors in use are at least one. The ordered coupling realizes at least this controller's reward in the continuous arm. For each grid state $i$ with chosen age $m_i$, integrate the decreasing recall on $[0,m_i+1]$ to obtain a lower bound $a_i$ for total recall. With the certified virtual transition matrix $P$, test the inequality
+$$
+             a_i-p+(PH)_i-H_i\ \ge\ G(m_i+1)
+$$
+at **every** state. The floating-point solve only chooses the potential $H$; the verifier checks the inequality with directed rounding. It proves it for $G=1/5$ and $G=1/250$, respectively. Sum the inequalities over completed cycles up to any deterministic date; a cycle's duration is known before its outcome. The potential on the finite grid and the single unfinished cycle are bounded, so division by elapsed time gives the stated gain lower bound. State independence transfers it to all starts.
+
+For the span computation the verifier uses a second virtual controller from one with 128 subdivisions per octave. It reviews at $\max(20,\lceil s\rceil)$, rounds down after a success, and restarts at one after a failure. Each step certifies that the real lapse successor protects that floor. If reaching the current level takes expected duration $t$ and $n$ reviews, the next level takes $(t+m+1)/r$ days and $(n+1)/r$ reviews: reaching the next level requires a geometrically distributed number of independent attempts from one. Upward rounding gives at most $24{,}942{,}321$ expected days and $14{,}120$ expected reviews to dominate $500{,}000$. Apply the discounted hitting comparison and take a centered limit. [Executable gain and span certificate](certificates/fsrs_average_gain.jl)
+
+These bounds are one-sided certificates for the actual continuous model. The open step is to enclose the renewal cost comparisons on the two finite age ranges tightly enough to certify the two opposite signs.

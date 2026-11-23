@@ -18,18 +18,23 @@ def main():
     parser.add_argument("--age-step", type=float, default=0.008)
     parser.add_argument("--integer-ages", type=int, default=775)
     parser.add_argument("--linear", action="store_true")
+    parser.add_argument("--split-first-review", action="store_true",
+                        help="compare first reviews before and after age 57500 at stability 150000")
     args = parser.parse_args()
 
     stability, target_age, difficulty = 200.0, 645, 10
+    if args.split_first_review:
+        stability, target_age = 150000.0, 57500
     nodes = args.nodes
     log_step = (args.upper_log_stability + 3) / (nodes - 1)
     target = round((np.log10(stability) + 3) / log_step)
     log_grid = np.log10(stability) + log_step * (np.arange(nodes) - target)
     s = (10**log_grid)[:, None]
+    s[target, 0] = stability
     dense = args.integer_ages
     sparse_ages = np.round(10**np.arange(np.log10(dense),
                             args.upper_log_age + args.age_step, args.age_step))
-    base_ages = np.unique(np.r_[np.arange(dense + 1), sparse_ages, target_age])
+    base_ages = np.unique(np.r_[np.arange(dense + 1), sparse_ages, target_age - 1, target_age])
     ages = np.unique(np.r_[base_ages, base_ages + 1])
     duration = ages + 1
     age_index = int(np.searchsorted(ages, target_age))
@@ -100,6 +105,12 @@ def main():
         if not 0 < loss_rate < min(price, 1):
             raise RuntimeError("This diagnostic requires positive gain above daily review")
         row = score[target]
+        if args.split_first_review:
+            early = np.argmin(row[:age_index])
+            late = age_index + np.argmin(row[age_index:])
+            print(f"price={price:g} early_age={ages[early]:.0f} late_age={ages[late]:.0f} "
+                  f"early_cost_minus_late={row[early]-row[late]:+.6f}")
+            continue
         later = age_index+1+np.argmin(row[age_index+1:])
         # Positive means exercising now earns more than waiting.
         print(f"price={price:g} gain={1-loss_rate:.9f} "
