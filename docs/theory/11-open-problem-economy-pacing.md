@@ -5,6 +5,12 @@ inner loop: which reviews and lessons a learner should do. This one is about
 the outer loop: the currency that buys new topics. It is self-contained; no
 knowledge of 02–08 is needed.
 
+**Research resolution.** The companion note proves the calibrated static
+front for a player who saves, the sharp bound when all lump payments are
+zero, and an aligned posted design for observable recall. It also shows
+why the unrestricted static front depends on the player's discretionary
+spending rule. [Proofs and assumptions](12-economy-pacing-resolution.md)
+
 ## Summary
 
 Our game is an incremental ("idle") game in which a player's income comes
@@ -23,8 +29,9 @@ Players differ in pace by a factor κ (we expect about 3), and they come and
 go irregularly. Section 2 proves that if income depends only on what the
 player knows (the design we had in mind), then keeping the fastest player
 unblocked and the slowest player money-bound forces prices to grow by more
-than a factor κ − 1 per topic, and makes income from anything but the last
-few topics negligible. Numerically, that design then still blocks fast
+than a factor κ − 1 per topic under the pointwise, single-slot assumptions
+below, and makes earlier lesson intervals contribute little compared with
+recent ones. Numerically, that design then still blocks fast
 players whenever they get two lessons in one session. Section 3 asks for
 the exact trade-off, the best designs, and whether the escapes from that
 result (paying per lesson, capping savings, adapting to the player's pace)
@@ -154,15 +161,18 @@ reviews only add boosts and the slower player has done at least as many.
 Write Aₖ, Bₖ for money on arrival at, and on leaving, the k-th lesson
 session in e, Sₖ for the amount spent there, and A′ₖ, B′ₖ for e′.
 
-Suppose both players pick the same topics. If no slot is blocked in e, then
-no slot is blocked in e′, both buy the same topics at the same prices, and
-for every k
+Suppose both players pick the same topics and their corresponding histories
+give the same topic prices as long as the preceding purchases agree.
+Compare income rates at equal fractions of corresponding inter-lesson
+intervals, so that their receipts satisfy R′ₖ ≥ κRₖ. If no slot is blocked
+in e, then no slot is blocked in e′, both buy the same topics at the same
+prices, and for every k
 
 > A′ₖ ≥ κ Aₖ + (κ − 1) Σ_{i<k} Sᵢ,  B′ₖ ≥ κ Bₖ + (κ − 1) Σ_{i≤k} Sᵢ.
 
-*Proof.* Induction on k. Both start with no money. Prices are the same
-functions of the same learning history, so if e′ can afford what e buys, it
-buys the same topics at the same prices. Let Rₖ be the money e earns between
+*Proof.* Induction on k. Both start with no money. Up to their next purchase
+the players have bought the same topics, so the equal-price hypothesis
+applies. Let Rₖ be the money e earns between
 its (k−1)-th and k-th lesson sessions (including any sessions without
 lessons, where nothing is bought). Income in e′ is at least as high, for at
 least κ times as long, so R′ₖ ≥ κRₖ. Then A′ₖ = B′ₖ₋₁ + R′ₖ ≥ κ(Bₖ₋₁ +
@@ -182,37 +192,43 @@ at a single-slot lesson session. Then at every such session k,
 
 If prices are indexed by knowledge (P_{k,2} is the next topic's price) and
 every lesson session has one slot, the n-th topic price Pₙ satisfies
-P_{n+1} > (κ − 1) Σ_{i≤n} Pᵢ, so total spending grows faster than κⁿ.
+P_{n+1} > (κ − 1) Σ_{i≤n} Pᵢ. Total spending thus increases by a factor
+strictly greater than κ at each step. Its asymptotic exponential base can
+equal κ, as the companion note's single-slot construction shows.
 
 *Proof.* Non-abundance means A′ₖ < P_{k,1} + P_{k,2}. Since e isn't blocked,
 Aₖ ≥ P_{k,1}, and Proposition 1 gives A′ₖ ≥ κP_{k,1} + (κ − 1)Σ_{i<k}Sᵢ. ∎
 
-### Corollary 2 (and then income is dominated by the newest topic)
+### Corollary 2 (earlier lesson intervals produced less income)
 
 Under the assumptions of Corollary 1 with κ ≥ 2, knowledge-indexed prices,
-single-slot sessions, and equal intervals between lessons in e, the time
-income j lessons ago is less than **2/(κ − 1)ʲ** of current time income.
+single-slot sessions, and equal intervals between lessons in e, the mean
+time-income rate in the interval j lessons ago is less than **2/(κ − 1)ʲ**
+of the mean rate in the current interval.
 
 *Proof sketch.* Non-abundance of e′ at session k − 1 gives
 B′ₖ₋₁ < P_{k−1,2} = Pₖ, so Bₖ₋₁ < Pₖ/κ by Proposition 1. Since e isn't
 blocked at k, Rₖ ≥ Pₖ − Bₖ₋₁ > (1 − 1/κ)Pₖ. Non-abundance of e′ at k gives
 κRₖ ≤ A′ₖ < Pₖ + P_{k+1}. So R_{k−j}/Rₖ < (P_{k−j} + P_{k−j+1})/((κ−1)Pₖ)
 < 2/(κ − 1)ʲ, because Corollary 1 makes prices increasing (κ ≥ 2) with
-Pₖ > (κ − 1)^{j−1} P_{k−j+1}. With equal intervals, Rₖ is proportional to
-the time income. ∎
+Pₖ ≥ (κ − 1)^{j−1} P_{k−j+1}. With equal intervals, Rₖ is proportional to
+the interval's mean rate. This is also the post-lesson rate if production
+is constant between lessons. ∎
 
-With κ = 3, topics learned more than ten lessons ago would produce less than
-0.2% of income. In our current design a review boosts its own topic's output,
-so reviews of anything but the newest topics would be worth essentially
-nothing. That conflicts with the requirement that the game-optimal choice be
-the learning-optimal choice (Question 3).
+With κ = 3, the interval ten lessons ago produced less than 0.2% of the
+current interval's income. The same bound applies to the present contribution
+of topics already learned then if their combined mean output has not grown.
+A review that boosts an old topic can change that comparison. Question 3
+asks whether the money-optimal choice tracks the learning-optimal choice
+under the actual reward rule.
 
-**Bursts make it worse.** Corollary 1 makes the second topic of a session at
-least κ − 1 times as expensive as everything before it. A fast player who
-gets two slots in one session (after a two-day gap, say) then needs about κ
-times a normal session's money, so they are blocked. Prices posted at session
-start avoid this, but then the slow player can always buy one more topic at
-the same price, which is abundance. We haven't proved the burst version.
+**Bursts make it worse.** At a two-day gap the calibrated scheduler can
+offer either one or two slots from empty readiness. In a strictly time-funded
+economy, an arrival balance that covers two quoted prices is abundant when
+one slot is offered. A balance below that threshold blocks a purchase when
+two are offered. Both choices reset readiness to zero. The sharp worst-case
+trade-off and its matching construction are in the
+[burst theorem](12-economy-pacing-resolution.md#the-sharp-obstruction-when-every-lump-is-zero).
 
 ### Numerical illustration
 
@@ -243,6 +259,10 @@ fail one player type completely. Removing the failure costs about 40% of
 income moving to per-lesson payments, plus very steep growth. These are
 grid searches over a crude model, so treat them as a sign that the trade-off
 is real, not as its shape.
+
+The idle-share column uses changing next-topic price units. For the
+displayed growth-six design, common-currency accounting gives about 0.070
+on the fast two-day path alone. [Calculation in the companion note](12-economy-pacing-resolution.md#reading-the-numerical-illustration)
 
 ## 3. Questions, most valuable first
 
