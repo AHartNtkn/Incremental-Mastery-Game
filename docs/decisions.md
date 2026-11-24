@@ -297,6 +297,14 @@ From [`prototype-blockers.md`](prototype-blockers.md).
   non-instructional, so the guide doesn't explain them and the explanation
   stays on the salient steps. The player still does them (Claude: consistent
   with the no-automation rule; the guide only names the goal).
+- **Fast guides are evidence (Anthony):** a player who gets through the
+  guide faster than its directions could be read probably already has the
+  skill, and that should keep them from being stuck on teaching or reviews
+  they don't need. (Claude: each step shows its goal first and its direction
+  after a short delay, so a correct move before the direction appears counts
+  as unaided; only unaided moves count, they can speed a player along, and a
+  gate still certifies mastery. How to weigh the timing is
+  [`theory/23`](theory/23-open-problem-interface-composition.md) C6.)
 - **Details (Claude, in
   [`brainstorm/07`](brainstorm/07-composing-skill-interfaces.md) §8):**
   default marking comes from the graph (a stage's own and integrative units

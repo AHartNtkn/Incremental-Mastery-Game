@@ -258,6 +258,41 @@ Partial results: (a) alone; (b) for two valid solutions.
 **What it decides.** Where the correction after a failure starts, which
 solution it follows, and which steps it explains.
 
+### C6. Turning guide timing into evidence of mastery
+
+**Issue.** In the guide of C5 the player makes every move. Each step first
+names its goal, then after a delay δ reveals the direction (which move to
+make). A correct move made before the reveal is an unaided decision; one
+made after is directed. A player who already has the skill can finish the
+guide quickly, and that should let the scheduler shorten teaching or reviews
+of skills the player clearly has. But move time mixes retrieval with reading
+and motor time that differ between players, and a long δ makes the guide
+tedious for those who need it.
+
+> **C6.** Let a guide step have a decision unit u with recall R_u. The
+> player's move time is t = t_motor + (retrieval or reading time), where an
+> unaided correct move needs retrieval succeeding before δ and a directed
+> move happens after reading the revealed direction. Assume per-player
+> motor and reading times with stated priors, estimated from the player's
+> own directed moves and calibration moves. (a) Give the likelihood of a
+> guide's record (per step: unaided or directed, correct or not, times) as
+> a function of the recall vector, and the conditions under which it
+> identifies R_u (relative to the per-player nuisance terms) or only orders
+> players. (b) Give the reveal delay δ, possibly per step and adapted
+> within the guide, that maximizes information about the units minus a cost
+> of waiting for players who need the direction. (c) Give the rule for
+> acting on the evidence: when unaided performance in a guide justifies
+> shortening a lesson, moving a gate earlier, or skipping a scheduled
+> review, with the error rates of each decision, and show whether the
+> evidence can ever replace a gate row (the evidence condition of §1.3) or
+> only reorder it.
+
+Partial results: (c) for one unit with known nuisance times; (a) alone.
+
+**What it decides.** How a player who already knows a skill gets through
+teaching and reviews fast, without letting reading speed stand in for
+mastery.
+
 ### Not asked
 
 - Whether a given compact and expanded form are the same unit for real
@@ -276,6 +311,7 @@ solution it follows, and which steps it explains.
 | C3 | The wrong options every choice offers |
 | C4 | How logs with carried-forward errors and previews are scored |
 | C5 | Where a correction after a failure starts, which solution it follows, and which steps it explains |
+| C6 | How fast, unaided moves in the guide count as evidence of mastery, and the hint delay |
 
 The design these feed into is in
 [brainstorm 07](../brainstorm/07-composing-skill-interfaces.md).

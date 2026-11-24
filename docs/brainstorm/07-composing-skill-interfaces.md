@@ -364,6 +364,30 @@ the annotation templates for its own moves. A parent script's holes pull in
 the child's annotated script. So explanations are as consistent across
 skills as the interfaces are, and a unit's explanation is written once.
 
+**Going through the guide fast is evidence (Anthony).** Because the player
+makes every move, someone who already knows the skill can get through the
+guide quickly by just solving it. Moves made faster than the directions
+could have been read are evidence that the player already has the skill, so
+the scheduler can shorten or skip teaching and reviews they clearly don't
+need, and the player isn't stuck revising what they already know.
+
+One design detail makes that evidence clean. If the highlight ("drag this
+here") appears at once, a fast player may just be following the highlight,
+which tells us about dragging, not about choosing the move. So each guide
+step reveals in order: first the goal ("isolate x"), then, after a short
+delay, the annotation and highlight. A correct move made before the
+highlight appears was chosen by the player, unaided. A correct move made
+after it was directed. The log records which (with the step's onset, the
+reveal time and the move time). A player who knows the skill sees almost no
+highlights; a player who doesn't waits a moment and gets full directions.
+
+How to set the delay and how to turn these times into evidence of mastery
+is not settled: note 22 showed latency alone gives no absolute recall, and
+a reading-speed or motor-speed difference between players can mimic it.
+That is theory/23, C6. Working rule until then: count only unaided correct
+moves as evidence, use them to move a player along faster (shorter lesson,
+earlier gate), and let the gate, not the guide, certify mastery.
+
 **Two things this doesn't settle.**
 
 - **When the player used another valid method,** the correction should
