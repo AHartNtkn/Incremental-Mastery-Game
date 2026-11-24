@@ -79,7 +79,7 @@ function lower_harvest_gain(w)
     println("Limiting harvest gain >= ",lower)
 end
 
-function certify_training_comparison(w,s,m,target,cap,claimed)
+function certify_repair_times(w,target)
     # A nonnegative supersolution bounds the hitting time of the repair target.
     grid = [ldexp(1+j/64,i) for i in 0:8 for j in 0:63 if ldexp(1+j/64,i)<target]
     push!(grid,target)
@@ -103,6 +103,11 @@ function certify_training_comparison(w,s,m,target,cap,claimed)
         upper = point(1.)+r*point(time[to[j]])+(point(1.)-r)*point(time[to[j+1]])
         @assert upper.hi <= time[i]
     end
+    grid, time
+end
+
+function certify_training_comparison(w,s,m,target,cap,claimed)
+    _,time = certify_repair_times(w,target)
     @assert time[1]<cap
     r = point(1.)/increasing(sqrt,point(1.)+curve*point(m)/point(s))
     z,l = successors(w,s,r.hi)

@@ -867,3 +867,68 @@ $$
  -\tfrac12 d_k y(x+y)\,(0.000028).
 $$
 The same verifier checks positivity at all 77,999 ages. It lower-bounds the recall sum at $k$ by the integral on $[0,k+1]$, upper-bounds the sum at $m$ by one plus the integral on $[0,m]$, and uses the certified gain interval on the **difference** of the duration coefficients. Thus (14) would exclude each $m<78000$ from the lower-price fresh maximizers. The certified high-price cutoff then gives opposite strict decisions at one finite positive age by the disjoint-ages criterion. This implication identifies the remaining low-price estimate independently of the high-price bias.
+
+### A cutoff on a stability interval and a gain comparison at one price
+
+At difficulty ten, fix any real stability $s$ in $I=[115000,162000]$.
+For every sufficiently high finite price, all optimal fresh review ages obey
+$m<202\sqrt{s}$. The price from which this holds may depend on $s$.
+
+**Proof of the cutoff.** Use the limiting equation (12) and the comparison
+(13). Write $u=1-r$, $v=0.8633$, $k=1.0461$,
+$\xi=A s^{v-1}$, and $T(w)=e^{kw}-1$.
+The proposed long review reaches $Z=s(1+\xi T(u))$ on success.
+For the first alternative review choose the least integer age attaining a
+deficit at least $\alpha u$, where $\alpha$ is the binary64 number nearest
+$0.48$. The derivative of deficit with respect to age is at most
+$c/(2s)$. Thus its actual deficit $v_1$ lies between $\alpha u$ and
+$\alpha u+c/(2s)$. After success the new stability is $s_1=s(1+\xi T(v_1))$.
+The second review targets deficit
+$$
+ w=\frac1k\log\!\left(1+
+   \frac{T(u)-T(v_1)}{(1+\xi T(v_1))^v}\right).
+$$
+Rounding its age up gives $v_2\in[w,w+c/(2s_1)]$. Substitution in the
+success update gives a terminal stability at least $Z$. The checker
+encloses both deficits below one and verifies a positive surplus
+$u-v_1-v_2+v_1v_2$. Harvesting on this surplus leaves a stability at least
+the original lapse destination $L$.
+
+Both training lapse states dominate one, and $L\le420$. The hitting-time
+certificate bounds the expected number of reviews to reach 420 by 31 from
+one and by 24 from 64. For a lapse at $x$, the controller may instead try
+one more review aimed at $L$. Its required real deficit is
+$\log(1+(L-x)_+/(Ax^v))/k$. When the rounded deficit bound $d_x<1$,
+a success reaches $L$, and the next lapse still dominates one.
+This gives the repair bound $\min(31,1+31d_x)$, with immediate fallback
+whenever the second term exceeds 31. If $x\ge L$ the repair can stop.
+Substitution into (13) gives a strict improvement over every training age
+with $m\ge202\sqrt{s}$. The interval calculation covers all of $I$ in
+cells of width at most 256 and covers the competing deficits up to one.
+All 80,321 terminal rectangles have improvement greater than 0.00030.
+
+To exclude immediate harvesting, train once at the integer nearest
+0.3 times the stability cell midpoint. After a success harvest. After a
+lapse the state dominates 64, from which the controller can reach 420.
+This dominates the destination of immediate harvest throughout $I$.
+The improvement $rZ-s-101.5[r+24(1-r)]$ exceeds 4.61 on every cell.
+The finite-price conclusion now follows for each fixed $s$ by (12).
+[Interval and hitting-time certificate](certificates/fsrs_stability_band.jl)
+
+**Reduction to one price.** At price 5,000 restrict fresh review choices
+to $m<202\sqrt{s}$ whenever $s\in I$. Use the same initial fresh state
+for the restricted and unrestricted calendar gains. If the restricted
+supremum is strictly smaller, weak nesting fails at a positive age and a
+stability in $I$.
+
+Indeed, if the selected unrestricted bias had an allowed maximizing age at
+every stability, choosing the least such age would give a measurable
+renewal selector. The fresh scores are continuous and the age set is
+countable. This selector attains the unrestricted gain by the terminal
+bias estimate in the proof of (11). A strict gain gap therefore gives an
+$s\in I$ where every maximizing age at price 5,000 is at least
+$202\sqrt{s}$. At this fixed $s$, choose a sufficiently high finite price
+and let $j$ be its last maximizing age. Then $1\le j<202\sqrt{s}$.
+At age $j$, reviewing is strictly optimal at the higher price and
+waiting is strictly optimal at price 5,000 by the suffix comparison.
+The gain inequality itself remains to be certified.
