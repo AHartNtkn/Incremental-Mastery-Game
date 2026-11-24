@@ -175,3 +175,24 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
 - **Still open (from theory/10):** a long-horizon value for a newly learned
   topic, so that per-learner model fitting helps instead of hurting; and
   validation on real learners, since FSRS weights come from flashcards.
+
+## 2026-11-24: Prototype scope
+
+From [`prototype-blockers.md`](prototype-blockers.md).
+
+- **Content, first prototype:** 4th-grade math (the simulator's toy-graph
+  slice), with a developer fast-forward for the clock. Anthony playtests it.
+  It validates the outer loop and that the system hangs together, not the
+  learning. A follow-up prototype uses a subject Anthony doesn't know, to
+  test real learning.
+- **The learning content is decoupled from the game.** The DAG (topics,
+  prerequisites, components, problems) is its own package, and a separate
+  adapter maps it onto the game (topics to buildings and so on). The DAG is
+  expected to grow and change; the game less so.
+- **The player picks which ready topic to build.** The planner decides how
+  many lessons today and which frontier topics are ready; the player chooses
+  among them. Simulated cost: none (`sim/frontier_choice.py`).
+- **Platform:** a browser game for the prototype. Long-term, possibly a
+  desktop companion app; not a constraint on the prototype.
+- **Still open:** whether there is a daily goal, the wonder's mechanics, and
+  where problems come from (see prototype-blockers.md).
