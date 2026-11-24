@@ -691,3 +691,79 @@ The prime denotes the log-stability derivative. The infinite-age inequalities om
 **Proof.** Start with a primitive of $l$ in log stability. At every iteration the branch derivatives are $(1-b_m)w+b_m[B_m'+\beta^L A_mw]$. Positivity of $A_m$ and the two inequalities preserve the proposed bounds at every maximizing branch. For fixed discount the branches share a local Lipschitz bound: their destinations remain compact for $s$ in a compact interval, the probability derivative is bounded, and the discounted recall derivatives sum to at most $1/(1-\beta)$. The infinite-age branch is the limit as $m\to\infty$, so a maximizing branch exists. Almost everywhere the maximum and all finite branches are differentiable, and their derivatives agree at a maximizing branch. Composition with the successors preserves the required almost-everywhere statements by the strictly positive derivatives from 05 §6. This proves invariance. To justify passage from iteration to the discounted value even for an unbounded primitive, after $n$ steps every possible stability satisfies $(s')^\gamma\le s^\gamma+n\gamma A(e^k-1)$ by concavity. The terminal discrepancy is at most $\beta^n$ times a polynomial in $n$ at fixed initial stability; the discounted value itself is bounded. Pointwise convergence and integration of the uniform derivative bounds finish the proof.
 
 For the first-review comparison at average gain, the unnormalized $K_mH$ has the same signed integral kernel with multiplier one in place of $b_m\beta^L$. Once valid slope bounds are available, differences of competing continuation values can therefore be checked by a single signed integral, with no reference-state constant. The criterion above remains to be verified with bounds narrow enough for the two FSRS prices. The numerical slopes of a fitted potential alone do not meet its hypothesis.
+
+### Finite secant conditions at 50,000 days
+
+At $D=10,s=50{,}000$, put $b=29{,}300$ and let $P_p$ be the supplied upper-gain potential at price $p$ multiplied by $100/99$. Write $\Delta F(x,y)=F(y)-F(x)$ and let $h$ denote the true fresh bias. The following sufficient conditions use only differences between specified successors. For an earlier and a later review age, write $r_e,r_l$ for their recalls, $L_e,L_l$ for their lapse successors and $Z_e,Z_l$ for their success successors. In each row compare the fixed age against every integer in the given range.
+
+| Price | Fixed age | Competing ages |
+|---:|---:|---:|
+| 5,000 | 35,600 | $0$ through $29{,}299$ |
+| 100,000 | 27,100 | $29{,}300$ through $10^{12}-1$ |
+
+Suppose for both rows $|\Delta h-\Delta P_p|\le\epsilon\Delta P_p$ on $(L_e,L_l)$ with $\epsilon=1/10$, and on $(L_l,Z_e)$ and $(Z_e,Z_l)$ with $\epsilon=1/1000$. Then the ties-passive sets of these two biases fail to nest at some age below $29{,}300$ at this stability.
+
+**Proof.** The difference of the two expected continuations, later minus earlier, is exactly
+$$
+ (1-r_e)\Delta h(L_e,L_l)-(r_e-r_l)\Delta h(L_l,Z_e)+r_l\Delta h(Z_e,Z_l).
+$$
+The three differences have ordered endpoints by monotonicity in review age. For $i<j$, the sum of recalls on dates $i+1$ through $j$ lies between the integrals on $[i+1,j+1]$ and $[i,j]$. Use the lower integral and $g<0.233$ for the later fixed age at the lower price, and the upper integral and $g>0.004245$ for the earlier fixed age at the higher price. Directed interval arithmetic gives a net advantage above 5 in the first row and above 50 in the second, including the stated secant errors. The verifier covers the integer ranges in 477 and 1,190 subintervals respectively. For $m\ge10^{12}$ in the second row, the added centered recall plus the continuation change from delaying the fixed review is at most $2\sqrt{50000m/c}-.004245(m-27100)+30{,}000{,}000+16{,}000p$. This is negative at $10^{12}$ and strictly decreasing thereafter. The span bound applies since all successors are in $[1,500000]$. Thus the disjoint-ages criterion gives the claim. The sign check establishes the implication; the secant inequalities for the actual bias are open. [Executable comparison](certificates/fsrs_average_secants.jl)
+
+### Large-stability expansion and the limiting review date
+
+For capped FSRS at fixed difficulty and fixed price $p>1$, let $g=g(p)$ and $h(s)=h_p(s,0)$ be any reference-centered vanishing-discount fresh value. Write $v=1-\gamma=0.8633$, $A=e^{1.6474}(11-D)$ and $k=1.0461$. Define
+$$
+ y_* = \max\{1,(2-g)/(2g)\},\quad r_*=1/y_*,\quad
+ K=\frac{2y_*-g y_*(y_*+1)}{c},\quad
+ B=KA r_*\frac{e^{k(1-r_*)}-1}{1-r_*},
+$$
+using $k$ for the last quotient at $r_*=1$. Then
+$$
+                    h(s)=K s+B s^v+o(s^v).
+$$
+In particular the leading coefficient is determined by the gain and the forgetting curve. The first correction also depends on success growth. For any positive $a$, if the current integer age satisfies $e/s\to a$ as $s\to\infty$, every optimal first-review age $m\ge e$ satisfies
+$$
+                m/s\ \longrightarrow\ \max\{a,(y_*^2-1)/c\}.
+$$
+This locates the review to $o(s)$ days. It allows different integer decisions within that error.
+
+**Proof of the expansion.** Normalize $h(d)=0$ at an invariant floor. We have $0<g<1$ by the gain bounds above and $0\le h(s)\le C(1+s)$ by the stopped-cycle linear bound preceding (6). That proof applies at every fixed $p>1$ and difficulty: choose $0<g_0<g$ for the discounted centering and use the negative large-stability drift. The fresh renewal maximum is attained, and age zero cannot maximize since it pays $1-p<g$ and returns to the same state.
+
+For a finite positive review age $m$ write $r=R(s,m)$, $u=1-r$, $y=1/r$, $x=m/s$, and $a_g(r)=[2y-gy(y+1)]/c$. The integral of centered recall on $[0,m]$ is $su a_g(r)$. The sum on the integer dates $0,\ldots,m$, less $g(m+1)+p$, lies between this integral minus $g+p$ and this integral plus $1-g-p$. The strictly concave quadratic in $y\ge1$ has its unique maximum $K$ at $y_*$.
+
+Use comparison functions $H_b(s)=Ks+b s^v$. With $z$ the random fresh successor, the following estimates are uniform over all positive ages as $s\to\infty$:
+$$
+ \begin{aligned}
+ \mathbb E(z-s)&=-su+r A s^v(e^{ku}-1)+u\,O(s^q),\\
+ \mathbb E(z^v-s^v)&=-u s^v+u\,O(s^{v-\gamma}+s^{qv}).
+ \end{aligned}
+$$
+Indeed the lapse successor is $O(s^q)$ with $q=0.3246<v$, and concavity bounds the success increment of the power by $v s^{v-1}(z_+-s)$. Consequently the centered cycle reward plus the expected change of $H_b$ is at most
+$$
+ 1-g-p+u\left\{s[a_g(r)-K]+s^v
+  \left[KA r\frac{e^{ku}-1}{u}-b+o(1)\right]\right\}.                 \tag{9}
+$$
+The corresponding lower bound has constant $-g-p$ and the same uniform error order. For $b>B$, the second bracket is strictly negative in a neighborhood of $r_*$. Outside it $a_g(r)-K$ is bounded strictly below zero, including near $r=0$, where it tends to minus infinity. Thus $H_b$ satisfies every upper renewal inequality at all sufficiently large $s$.
+
+For $b<B$ and $r_*<1$, choose $m$ nearest to $s(y_*^2-1)/c$. Then $r-r_*=O(1/s)$, $u$ stays bounded below and $s[a_g(r)-K]=O(1/s)$ by the quadratic maximum. The positive $s^v$ term dominates the constant cost in the lower bound. For $r_*=1$ choose $m=\lceil\sqrt{s}\rceil$. Then $u$ is of order $s^{-1/2}$, $s[a_g(r)-K]=O(\sqrt{s})$, and $(g+p)/u=O(\sqrt{s})$. Since $v>1/2$, the same lower inequality holds. In each case one feasible review age makes the centered cycle reward plus the expected change of $H_b$ nonnegative.
+
+To compare these inequalities with $h$, stop at the first fresh stability below a fixed sufficiently large $S$, or after $n$ reviews. For the upper comparison choose an $h$-maximizing age at each step, and for the lower one use the displayed feasible age. In both cases the ages are positive. For large $s$ the conditional stability drift is at most $-su/2$, and the drift of $s^2$ is nonpositive: a success increases $s^2$ by $O(u s^{1+v})$ while a lapse loses $s^2-O(s^{2q})$. Since $s u(s,1)$ tends to $c/2>0$, the first bound gives finite mean exit time in review steps. The second gives a uniform second-moment bound on the stopped stability. The functions $h$ and $H_b$ grow at most linearly, so their expected contribution on survival through $n$ tends to zero by Cauchy–Schwarz. Iterating the renewal inequalities for $h-H_b$ and letting $n$ grow now gives $h\le H_b+C_S$ for $b>B$ and $h\ge H_b-C_S$ for $b<B$, using boundedness on $[d,S]$. Squeezing $b$ to $B$ proves the expansion.
+
+**Proof of the date limit.** Adding back the common centered recall prefix, the optimal first review from age $e$ maximizes the fresh renewal score over $m\ge e$. Dividing by $s$ gives, uniformly on compact intervals of $x=m/s$,
+$$
+ F(x)=2(\sqrt{1+cx}-1)/c-gx+K(1+cx)^{-1/2}
+$$
+up to $o(1)$, by the integral bounds, $z_+=s+O(s^v)$ and $z_-=O(s^q)$. The maximizing ratios stay bounded: the recall integral grows as $O(\sqrt{x})$, the continuation divided by $s$ is bounded uniformly over all ages, and the term $-gx$ tends to minus infinity. Now $F(x)-K=(1-r)(a_g(r)-K)$. When $y_*>1$ this is $-(1-r)g(1/r-y_*)^2/c$, strictly decreasing for $x>(y_*^2-1)/c$ and strictly negative for $0<x<(y_*^2-1)/c$. When $y_*=1$, $K-a_g(r)$ is strictly increasing in $x>0$, so $F$ is strictly decreasing there. In either case the maximizer on $x\ge a>0$ is unique. Uniform convergence, boundedness of maximizing ratios and approximation of that maximizer by admissible integer ages yield the asserted limit.
+
+**An all-ages consequence for two fixed prices.** Write $x_p=(y_*^2-1)/c$. When $g(p)<2/3$, there is a constant $C_p$ such that, for every sufficiently large stability $s$, all integer ages below $x_p s-C_p s^v$ are strictly passive and all above $x_p s+C_p s^v$ are strictly active. When $g(p)\ge2/3$, all ages above $\epsilon s$ are strictly active at sufficiently large $s$, for each fixed $\epsilon>0$. In particular, fix $1<p_1<p_2$ with $g(p_2)<2/3$. At every sufficiently large stability the entire ties-passive set at $p_1$ is contained in that at $p_2$. The stability bound here depends on the two prices; it supplies no uniform cutoff for all pairs of prices.
+
+To prove this, let $S_s(m)$ be the fresh renewal score (centered cycle reward plus expected fresh continuation). The regularity estimate (8) gives a uniform Lipschitz constant for $h$ in ordinary stability on $[d,\infty)$. The proof there uses only $p>1$, a positive lower bound on the gain, and the fixed-difficulty transition estimates, so it applies at the prices considered here. We claim, uniformly in the integer $m\ge0$,
+$$
+ S_s(m+1)-S_s(m)=r-g-\tfrac c2 K r^3+O(s^{-\gamma})
+                  =F'(m/s)+O(s^{-\gamma}).                            \tag{10}
+$$
+Indeed the recall change in one day is $-cr^3/(2s)+O(1/s^2)$ by the second derivative bound. The difference between the success and lapse fresh values is $Ks+O(s^v)$ uniformly, by the expansion and the successor bounds. The displacements of the two destinations over the same day are $O(s^{v-1})$ and $O(s^{q-1})$: differentiate their uncapped formulas in recall, use the one-day recall change, and use that taking the minimum with $s$ is nonexpansive. The Lipschitz bound controls the effect of both displacements. Adding the extra centered date proves (10).
+
+For $g<2/3$, $x_p>0$, and $F'(0)=1-g-cK/2<0$ since the interior maximum $K$ strictly exceeds $a_g(1)=2(1-g)/c$. Hence $S_s(m)$ is strictly decreasing throughout a fixed neighborhood of $m/s=0$ at large $s$. None of these ages can maximize the fresh score: $S_s(0)=h(s)+1-p-g<h(s)$. All fresh maximizers must therefore have $m/s\to x_p$, by the same compactness and uniform convergence used for the date limit. At $x_p$ the maximum is nondegenerate, as follows from the square formula for $F-K$ and $r_*<1$. By (10), in a fixed neighborhood of $x_p$ every forward increment is strictly positive below $x_p-C s^{-\gamma}$ and strictly negative above $x_p+C s^{-\gamma}$ in scaled age, with $C$ sufficiently large. Beyond that neighborhood $F'<0$ is bounded away from zero, since $F'$ tends to $-g$. Thus every fresh maximizer lies in the stated window (enlarge $C_p$ for integer rounding). From any age below it, some later age beats review now. Above it the score strictly decreases at every subsequent date. For $g\ge2/3$, $F'$ is strictly negative on $[\epsilon,\infty)$ by the quadratic formula for $a_g$ and is again bounded away from zero. Equation (10) proves the strict active conclusion there.
+
+Finally $g$ is convex as the pointwise limit of normalized discounted optima, each a supremum of affine functions of price. It is nonincreasing, positive at every finite price, and tends to zero by the $O(1/p)$ drift estimate preceding (4), whose upper-bound argument uses only fixed finite FSRS coefficients. It follows that $g(p_1)>g(p_2)$ and hence $x_{p_1}<x_{p_2}$ when $g(p_2)<2/3$. Choose a positive constant strictly between these two scaled dates. At large stability, ages below their separating date are strictly passive at $p_2$ and ages above it are strictly active at $p_1$. This proves containment even in the two windows where individual integer decisions have not been located. It covers the two diagnostic prices since both certified gains are below $2/3$.

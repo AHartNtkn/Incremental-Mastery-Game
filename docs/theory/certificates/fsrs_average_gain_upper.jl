@@ -175,7 +175,8 @@ function verify_tail(w)
     @assert k.lo >= ((point(2.)-g)*(point(2.)-g)/(point(4.)*curve*g)).hi
 end
 
-function verify(price)
+function load_witness(price)
+    @assert price in (5000,100000)
     top, gain, k = price == 5000 ? (28,prevfloat(.233),17.82) : (26,prevfloat(.0045),950.4)
     @assert gain < (price == 5000 ? 233//1000 : 45//10000)
     grid = [ldexp(1+j/32,i) for i in -6:top-1 for j in 0:31]
@@ -188,7 +189,13 @@ function verify(price)
     values = Float64.(integers)
     slopes = diff(values)./diff(grid)
     push!(slopes,k)
-    w = Witness(grid,values,slopes,Dict(),Dict(),price,gain)
+    Witness(grid,values,slopes,Dict(),Dict(),price,gain)
+end
+
+function verify(price)
+    w = load_witness(price)
+    grid, gain = w.grid, w.gain
+    top = exponent(last(grid))
     d = first(grid)
     recall_one = point(1.)/increasing(sqrt,point(1.)+curve/point(d))
     _, protected = successors(w,d,recall_one.hi)
@@ -201,5 +208,7 @@ function verify(price)
     println("price ", price, ", ", boxes, " boxes and the exterior verified, gain <= ", gain)
 end
 
-verify(5000)
-verify(100000)
+if abspath(PROGRAM_FILE) == @__FILE__
+    verify(5000)
+    verify(100000)
+end
