@@ -56,7 +56,7 @@ The planner needs a daily time budget, and the game has none.
   the extra time.
 - **(b)** Infer the budget from recent sessions.
 
-**Recommend (a).** It's sourced, it's right from the first day, and an
+**Recommend (a).** It has precedent, it's right from the first day, and an
 inferred budget lags after every change of habit, the same flaw that ruled
 out "momentum" income in brainstorm 03.
 
@@ -91,9 +91,13 @@ saves synced across devices, which needs a small server.
 
 ## Not Anthony's call
 
-- The engine rules that aren't published (lesson pass rule, mapping review
-  answers to the memory update) get filled from sources and listed as
-  provisional in [`mastery-engine-sourcing.md`](mastery-engine-sourcing.md).
+- Engine details the prototype still needs (the lesson pass rule, how a
+  review's answers map to the memory update) are filled by derivation or a
+  validated component, per principle 12 as revised 2026-11-24.
+- The two open scheduler items in decisions.md (a long-horizon value for a
+  newly learned topic, validation on real learners) don't block: the rollout
+  planner works as it stands, and the prototype is how real-learner data
+  gets collected.
 - One wording fix: decisions.md says g uses "the time until the topic's next
   review". The simulator used the **full interval assigned at the last
   review**, not the countdown. The prototype should do the same; a countdown
