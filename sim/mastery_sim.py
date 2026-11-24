@@ -147,30 +147,72 @@ def score(st):
     return st.topic_P().sum()
 
 
-def apply_day(st, actions, rng):
-    """actions: list of ('review', i) or ('lesson', i). Advances one day."""
+class Learner:
+    """True learner parameters; the scheduler always assumes DEFAULT."""
+    def __init__(self, gain=1.0, s0=1.0, lapse=1.0, rho=RHO, eta=1.0):
+        self.gain, self.s0, self.lapse, self.rho, self.eta = gain, s0, lapse, rho, eta
+
+
+DEFAULT = Learner()
+LEARNERS = {
+    'default': DEFAULT,
+    'slow': Learner(gain=0.5, s0=0.5, lapse=0.7, rho=0.75),
+    'fast': Learner(gain=1.5, s0=1.5, rho=0.95),
+    'weak_implicit': Learner(eta=0.3),
+}
+
+
+def apply_day(st, actions, rng, L=DEFAULT, obs=None):
+    """actions: list of ('review', i) or ('lesson', i). Advances one day.
+
+    Without obs, samples outcomes from learner L and returns them. With obs
+    (outcomes observed on the real learner), replays them under model L: this
+    is how the scheduler's belief state is updated.
+    """
     t = st.t
     r = st.R()
-    exercised = set()
-    lessons = []
+    explicit, implicit, lessons = set(), set(), []
     for kind, i in actions:
         if kind == 'review':
-            exercised |= set(int(u) for u in KARR[i] if st.learned[u])
+            if st.learned[i]:
+                explicit.add(i)
+            implicit |= set(int(u) for u in OLD[i] if st.learned[u])
         else:
-            exercised |= set(int(u) for u in OLD[i])
+            implicit |= set(int(u) for u in OLD[i])
             lessons.append(i)
+    implicit -= explicit
+    out = {'lesson': {}, 'comp': {}, 'did': {}}
     # lesson outcomes use recall before today's exercises
     for i in lessons:
-        p = RHO * float(np.prod(r[OLD[i]])) if len(OLD[i]) else RHO
-        if not st.learned[i] and rng.random() < p:
-            st.learned[i] = True; st.s[i] = S0; st.last[i] = t + 1
-    for u in exercised:
-        if u in lessons or not st.learned[u]:
+        if st.learned[i]:
             continue
-        ok = rng.random() < r[u]
-        st.s[u] = s_success(st.s[u], r[u]) if ok else s_lapse(st.s[u], r[u])
+        if obs is None:
+            p = L.rho * (float(np.prod(r[OLD[i]])) if len(OLD[i]) else 1.0)
+            ok = rng.random() < p
+        else:
+            ok = obs['lesson'][i]
+        out['lesson'][i] = ok
+        if ok:
+            st.learned[i] = True; st.s[i] = S0 * L.s0; st.last[i] = t + 1
+    for u in explicit | implicit:
+        if u in lessons or not st.learned[u] or st.last[u] == t + 1:
+            continue
+        if obs is None:
+            ok = rng.random() < r[u]
+            did = u in explicit or rng.random() < L.eta
+        else:
+            ok, did = obs['comp'][u], True
+        out['comp'][u] = ok
+        if not did:
+            continue
+        if ok:
+            s_new = s_success(st.s[u], r[u])
+            st.s[u] = min(S_MAX, st.s[u] + L.gain * (s_new - st.s[u]))
+        else:
+            st.s[u] = min(st.s[u], s_lapse(st.s[u], r[u]) * L.lapse)
         st.last[u] = t + 1
     st.t = t + 1
+    return out
 
 
 # ---------------------------------------------------------------- policies
@@ -315,7 +357,18 @@ def evaluate_plan(st, first, base, H, rollouts, seed):
     return tot / rollouts
 
 
-def policy_rollout(st, rng, H=10, rollouts=8):
+def policy_rollout(st, rng, H=10, rollouts=8, base=None):
+    if base == 'lp':
+        fr = st.frontier()
+        reserve = min((lesson_cost(i) for i in fr), default=0.0)
+        tasks, y = lp_review_rates(st, B - reserve)
+
+        def base_fn(sim, rg):
+            acts = [('review', i) for i in round_rates(tasks, y, rg)] if len(tasks) else []
+            add_lessons(sim, sim.R(), B - sum(review_cost(i) for _, i in acts), acts)
+            return acts
+    else:
+        base_fn = policy_ma
     cands = {}
     cands['ma'] = policy_ma(st, rng)
     cands['ma_lessons_first'] = policy_ma(st, rng, lessons_first=True)
@@ -339,34 +392,39 @@ def policy_rollout(st, rng, H=10, rollouts=8):
         if key in seen:
             continue
         seen.add(key)
-        v = evaluate_plan(st, plan, policy_ma, H, rollouts, seed)
+        v = evaluate_plan(st, plan, base_fn, H, rollouts, seed)
         if v > bv:
             best, bv = plan, v
     return best
 
 
 POLICIES = {'ma': policy_ma, 'ma95': lambda st, rng: policy_ma(st, rng, target=0.95),
-            'lp': policy_lp, 'rollout': policy_rollout}
+            'lp': policy_lp, 'rollout': policy_rollout,
+            'rollout_lp': lambda st, rng: policy_rollout(st, rng, base='lp')}
 
 
 def _init(graph, budget):
     global B
     B = budget
     if graph.startswith('synthetic'):
-        build(synthetic_topics(int(graph.split(':')[1])))
+        parts = graph.split(':')
+        build(synthetic_topics(int(parts[1]), seed=int(parts[2]) if len(parts) > 2 else 0))
 
 
-def run(policy, days, seed):
+def run(policy, days, seed, learner='default'):
     rng = np.random.default_rng(seed)
-    st = State()
+    truth, belief = State(), State()
+    L = LEARNERS[learner]
     scores = []
     t0 = time.time()
     for _ in range(days):
-        scores.append(score(st))
-        apply_day(st, POLICIES[policy](st, rng), rng)
-    return dict(avg=float(np.mean(scores)), learned=int(st.learned.sum()),
-                final=float(score(st)), sec=time.time() - t0,
-                ret=float(score(st) / max(1, st.learned.sum())))
+        scores.append(score(truth))
+        acts = POLICIES[policy](belief, rng)
+        obs = apply_day(truth, acts, rng, L)
+        apply_day(belief, acts, None, DEFAULT, obs)
+    return dict(avg=float(np.mean(scores)), learned=int(truth.learned.sum()),
+                final=float(score(truth)), sec=time.time() - t0,
+                ret=float(score(truth) / max(1, truth.learned.sum())))
 
 
 if __name__ == '__main__':
@@ -374,18 +432,18 @@ if __name__ == '__main__':
     ap.add_argument('--days', type=int, default=120)
     ap.add_argument('--seeds', type=int, default=10)
     ap.add_argument('--policies', default='ma,lp,rollout')
-    ap.add_argument('--graph', default='toy', help="'toy' or 'synthetic:<n>'")
+    ap.add_argument('--graph', default='toy', help="'toy' or 'synthetic:<n>[:<graph seed>]'")
     ap.add_argument('--budget', type=float, default=20.0)
     ap.add_argument('--jobs', type=int, default=4)
+    ap.add_argument('--learner', default='default', help=','.join(LEARNERS))
     a = ap.parse_args()
     B = a.budget
-    if a.graph.startswith('synthetic'):
-        build(synthetic_topics(int(a.graph.split(':')[1])))
-    print(f"graph={a.graph} topics={N} budget={B} min/day days={a.days} learners={a.seeds}")
+    _init(a.graph, B)
+    print(f"graph={a.graph} topics={N} budget={B} min/day days={a.days} learners={a.seeds} learner_type={a.learner}")
     from multiprocessing import Pool
     for p in a.policies.split(','):
         with Pool(a.jobs, initializer=_init, initargs=(a.graph, B)) as pool:
-            rs = pool.starmap(run, [(p, a.days, s) for s in range(a.seeds)])
+            rs = pool.starmap(run, [(p, a.days, s, a.learner) for s in range(a.seeds)])
         f = lambda k: (np.mean([r[k] for r in rs]), np.std([r[k] for r in rs]) / math.sqrt(len(rs)))
         print(f"{p:8s} avg_daily_score {f('avg')[0]:.2f}±{f('avg')[1]:.2f}  "
               f"learned {f('learned')[0]:.1f}±{f('learned')[1]:.1f}  "

@@ -98,3 +98,65 @@ invalid because the largest lessons cost more than the budget.)
    default model.
 3. Hybrid: lp-style rates for reviews with the planner deciding only the
    lesson/review split.
+
+## Round 2: model mismatch and a different planner look-ahead (2026-11-24)
+
+The simulated learner now has its own true parameters, and the scheduler
+plans with the default model updated from observed outcomes:
+
+- **slow**: half the stability gain and initial stability, 30% worse lapses,
+  lesson ceiling 0.75;
+- **fast**: 1.5× gain and initial stability, ceiling 0.95;
+- **weak_implicit**: an encompassed component inside a larger task is only
+  really practised 30% of the time (η = 0.3); the scheduler assumes always.
+
+**rollout_lp** is the planner with the LP policy (rates fixed at the root) as
+its look-ahead continuation instead of the MA rules. 15 min/day, 180 days,
+12 learners, three graphs (toy, and two different 200-topic synthetic
+graphs). Raw output: `sim/results/round2/`.
+
+Average daily score (± s.e.); final retention in brackets:
+
+| Graph | Learner | ma | lp | rollout | rollout_lp |
+|---|---|---|---|---|---|
+| toy | default | 18.4 (0.82) | **20.1** (1.00) | 19.9 (0.99) | 19.8 (1.00) |
+| toy | slow | 17.0 (0.85) | **19.4** (0.99) | 19.3 (0.99) | 19.1 (0.99) |
+| toy | fast | 18.9 (0.87) | **20.3** (1.00) | 20.1 (1.00) | 20.0 (1.00) |
+| toy | weak implicit | 16.4 (0.83) | **19.3** (0.99) | 19.0 (0.99) | 18.9 (0.97) |
+| 200 #0 | default | 54.1±1.9 (0.94) | **67.6**±0.7 (0.81) | 65.0±0.5 (0.96) | 63.4±0.5 (0.96) |
+| 200 #0 | slow | 37.9±2.1 (0.90) | 50.6±0.5 (0.72) | **53.5**±0.5 (0.94) | 51.8±0.6 (0.94) |
+| 200 #0 | fast | 61.1±1.7 (0.96) | **72.9**±0.5 (0.85) | 69.7±0.5 (0.97) | 68.0±0.5 (0.97) |
+| 200 #0 | weak implicit | 47.5±1.5 (0.88) | 54.7±0.5 (0.70) | **58.9**±0.5 (0.90) | 57.7±0.6 (0.91) |
+| 200 #1 | default | 56.3±1.8 (0.94) | **65.3**±0.5 (0.77) | 64.1±0.6 (0.96) | 63.2±0.3 (0.96) |
+| 200 #1 | slow | 39.0±1.7 (0.91) | 49.5±0.3 (0.70) | **54.1**±0.6 (0.93) | 51.9±0.7 (0.94) |
+| 200 #1 | fast | 61.1±1.4 (0.96) | **72.5**±0.5 (0.83) | 68.0±0.4 (0.97) | 66.8±0.4 (0.98) |
+| 200 #1 | weak implicit | 50.3±1.6 (0.88) | 54.1±0.7 (0.70) | **58.1**±0.7 (0.89) | 57.0±0.4 (0.91) |
+
+### Findings
+
+1. **When the model is right or optimistic about the learner, lp wins on
+   score; when the learner is worse than modelled, the planner wins**, by
+   6–9% on the 200-topic graphs. This holds on both synthetic graphs.
+2. **lp gets its score by racing ahead.** It learns 30–50 more topics than
+   the planner but keeps only 0.70–0.85 retention. On slow or weak-implicit
+   learners that is exactly the failure principle 11 (honest, not
+   permissive) warns about: advancing on prerequisites that aren't solid.
+   The planner holds 0.89–0.97 in every condition.
+3. **MA-style rules are last in every one of the 12 conditions**, with 3–4×
+   the between-learner spread of the others.
+4. **The look-ahead policy matters less than expected**, and the LP-based
+   look-ahead is slightly worse than the MA-rule look-ahead. The candidate
+   set and the terminal estimate probably matter more than the continuation.
+5. **Cost:** the planner takes about 0.4 s per daily decision on 200 topics
+   in pure Python, which is fine for a game.
+
+### Recommendation
+
+Use the **rollout planner** as the engine's scheduler. It is the only
+policy that is near the top in every condition, and it keeps retention high
+when the model is wrong, which it will be. Keep lp as a candidate plan inside
+it (it already is). Don't adopt the due-reviews-first rule as a hard
+constraint.
+
+Still untested: learner-parameter estimation online (the scheduler here
+never adapts its model to the learner), and real data.
