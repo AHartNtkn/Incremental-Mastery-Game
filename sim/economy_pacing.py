@@ -21,8 +21,12 @@ Measured, worst case over environments:
   abundant  fraction of lesson sessions where, after buying every lesson the
             scheduler offers, the player could still afford one more topic
   forfeit   fraction of time income lost to the cap
-  idle      share of income that is time-accrued (1 = pure idle economy);
-            reported as the minimum over environments
+  idle      share of income that is time-accrued (1 = pure idle economy),
+            summed in a common currency, reported as the minimum over
+            environments. (Before 2026-11-24 this summed each payment in the
+            next-topic price at the time it was paid, which mixes units and
+            overstated the idle share of steep designs; see
+            docs/theory/12, "Reading the numerical illustration".)
 Run: python3 sim/economy_pacing.py
 """
 import itertools, math
@@ -52,16 +56,20 @@ def run(c, q, h, C, mode, lam, gaps, days=3000, burn=200):
         if t >= burn:
             lsess += 1; slots += l
             abundant += w >= cost(l + 1) - 1e-12
+        # acc_* are kept in units of the current next-topic price, so every
+        # price rise rescales them: the shares are then common-currency shares.
         if mode == 'purchase':
             for _ in range(l):
                 if w >= 1 - 1e-12:
                     w = (w - 1) / h + q          # lesson done: lump paid in new units
+                    acc_time /= h; acc_lump /= h; forfeit /= h
                     acc_lump += q * (t >= burn)
                 else:
                     blocked += t >= burn
         else:
             j = min(l, int(w + 1e-12))
             w = (w - j) / h ** j + q * j
+            acc_time /= h ** j; acc_lump /= h ** j; forfeit /= h ** j
             acc_lump += q * j * (t >= burn); blocked += (l - j) * (t >= burn)
     return (blocked / slots, abundant / lsess, forfeit / max(acc_time, 1e-12),
             acc_time / max(acc_time + acc_lump, 1e-12))

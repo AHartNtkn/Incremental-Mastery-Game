@@ -16,6 +16,8 @@ and the study-funded harvest. It gives the sharp cap cost on a calibrated
 path and tests which interval rates equalize earnings across the simulated
 learners. [Expanded Q1, Q4 and Q5](13-performance-currencies-harvest.md)
 
+**What it means for the game:** [status after 11–13](14-economy-status.md).
+
 ## Summary
 
 Our game is an incremental ("idle") game in which a player's income comes
@@ -274,26 +276,20 @@ case over these 16 environments:
 |---|---|---|---|
 | Pure idle, any h, cap or pricing, tuned for the fastest player | 0 | **1.00** | 1 |
 | Pure idle, tuned so the slowest player is money-bound (h = 3, knowledge-indexed prices) | **0.50** | 0 | 1 |
-| Best mix found with no blocking and no abundance (h = 6, lump 0.7 of a topic price per lesson) | 0 | 0 | **0.61** |
+| Best mix found with no blocking and no abundance (h = 2, lump 0.8 of a topic price per lesson) | 0 | 0 | **0.11** |
 
-The cost of the mixed designs is steep growth. The highest idle share with
-no blocking and no abundance, by the growth allowed:
-
-| Growth per topic h at most | 1.3 | 1.6 | 2 | 3 | 4 | 6 | 10 |
-|---|---|---|---|---|---|---|---|
-| Best idle share | none | 0.09 | 0.27 | 0.38 | 0.47 | 0.61 | 0.67 |
-
-At h = 2 a 200-topic course multiplies income by 10⁶⁰; at h = 6, by 10¹⁵⁵.
-Caps didn't help: every capped design was dominated on blocking and
-abundance and also forfeited income. So in this toy, a pure idle economy must
-fail one player type completely. Removing the failure costs about 40% of
-income moving to per-lesson payments, plus very steep growth. These are
-grid searches over a crude model, so treat them as a sign that the trade-off
-is real, not as its shape.
-
-The idle-share column uses changing next-topic price units. For the
-displayed growth-six design, common-currency accounting gives about 0.070
-on the fast two-day path alone. [Calculation in the companion note](12-economy-pacing-resolution.md#reading-the-numerical-illustration)
+*Corrected 2026-11-24.* The first version of this table reported idle shares
+up to 0.61 (at h = 6) because the script summed payments made at different
+price levels as if they were the same currency. The researchers caught this
+([12](12-economy-pacing-resolution.md#reading-the-numerical-illustration));
+in a common currency that design's idle share is 0.0696, exactly their
+figure. Recomputed, the grid's best idle share with no blocking and no
+abundance is 0.05 at h ≤ 1.6 and 0.11 at any h from 2 up, with none at
+h ≤ 1.3. Steeper growth doesn't help, because lumps paid at higher prices
+dominate the total. Caps didn't help either. These are grid searches over a
+crude model; the exact answers are in [12](12-economy-pacing-resolution.md)
+and [13](13-performance-currencies-harvest.md), summarized in
+[14](14-economy-status.md).
 
 ## 3. Questions, most valuable first
 

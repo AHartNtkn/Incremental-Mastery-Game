@@ -87,6 +87,10 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   Q5 in [`theory/11`](theory/11-open-problem-economy-pacing.md). Also open:
   how failed lessons are credited. See
   [`brainstorm/03-fair-progress-across-playtimes.md`](brainstorm/03-fair-progress-across-playtimes.md).
+  Research answers (2026-11-24): no g is derivable from the objectives alone;
+  the numbers for each candidate and the burst problem that needs a small
+  same-session refund are summarized in
+  [`theory/14-economy-status.md`](theory/14-economy-status.md).
 - **Guardrail (Claude):** the cap must bound a harvest that *study* filled.
   If the harvest instead filled with real time up to a daily cap, a
   15-minute and a 1-hour daily player would both fill it, and the budget gap
