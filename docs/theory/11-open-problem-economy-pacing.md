@@ -9,7 +9,12 @@ knowledge of 02–08 is needed.
 front for a player who saves, the sharp bound when all lump payments are
 zero, and an aligned posted design for observable recall. It also shows
 why the unrestricted static front depends on the player's discretionary
-spending rule. [Proofs and assumptions](12-economy-pacing-resolution.md)
+spending rule. [Q1–Q3 proofs and assumptions](12-economy-pacing-resolution.md)
+
+The follow-up note resolves performance-indexed income, several currencies,
+and the study-funded harvest. It gives the sharp cap cost on a calibrated
+path and tests which interval rates equalize earnings across the simulated
+learners. [Expanded Q1, Q4 and Q5](13-performance-currencies-harvest.md)
 
 ## Summary
 
@@ -38,7 +43,8 @@ result (paying per lesson, capping savings, adapting to the player's pace)
 cost us anything else, in particular the alignment between earning money and
 learning well. Question 4, added after the first three were sent,
 asks whether several currencies, each produced by particular skills, avoid
-the steep growth.
+the steep growth. Question 5 asks how the new study-funded harvest should
+pay for longer review intervals.
 
 **What we're asking for.** Earlier rounds taught us that the useful answer is
 the strongest complete result on a well-defined problem, not the one most
