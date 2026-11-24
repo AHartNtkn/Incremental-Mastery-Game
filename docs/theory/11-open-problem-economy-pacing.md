@@ -20,8 +20,8 @@ things that pull against each other:
   that spending it involves no choice.
 
 Players differ in pace by a factor κ (we expect about 3), and they come and
-go irregularly. Section 2 proves that if income depends only on what the
-player knows (the design we had in mind), then keeping the fastest player
+go irregularly. Section 2 proves that if each topic's income doesn't
+reward the faster player more than the slower one, then keeping the fastest player
 unblocked and the slowest player money-bound forces prices to grow by more
 than a factor κ − 1 per topic, and makes income from anything but the last
 few topics negligible. Numerically, that design then still blocks fast
@@ -175,6 +175,29 @@ the second inequality. ∎
 So the slower player always holds at least κ − 1 times everything ever spent.
 Whether that is "too much" depends on how fast prices grow.
 
+**The hypothesis is the important part.** Proposition 1 assumes the slower
+player's income is at least the faster player's at the same point. That is
+not forced by knowledge-indexed income. If a topic's income rate grows with
+how well it is known (its memory stability, or equivalently the time until
+its next review), a faster learner, whose stabilities grow faster, earns at a
+higher rate. Our design intends exactly this: performing well should visibly
+pay. With rates tuned so that income scales with pace, the slow player
+earns no more per lesson than the fast one, and Proposition 1 and its
+corollaries don't apply. This lever is only as good as the link between
+memory state and pace, and pace has two sources:
+
+- **Ability** (how fast stability grows, how often lessons fail). This shows
+  up in the memory state, so performance-indexed income can track it.
+- **Time budget and attendance** (15 minutes a day against an hour). Two
+  players of equal ability but different budgets have similar memory states
+  per topic and differ only in how many topics they learn per day. Income
+  that depends on the memory state can't tell them apart, so Proposition 1
+  applies to them with κ equal to the budget ratio.
+
+In our simulations ability alone gave κ ≈ 1.25 and budget differences are
+the larger effect, so this lever helps most where the problem is smallest.
+Q1 asks how far it goes.
+
 ### Corollary 1 (money-binding needs prices to outgrow the pace ratio)
 
 In the setting of Proposition 1, suppose the slower player is never abundant
@@ -262,6 +285,16 @@ optimal designs are scale-free with growth h*(κ, L̄), lump share
 optimal", or a proof that the optimal designs have some other structure.
 
 Questions we would like the answer to settle on the way:
+
+- **Performance-indexed income.** Let a topic's time income be a function
+  g(s) of its memory state s (for example its stability, as in the note
+  after Proposition 1), and model learners as a parametric family (for FSRS:
+  a stability-growth multiplier and a lesson-success ceiling, as in our
+  simulations in [10](10-simulation-results.md)), with independent daily
+  time budgets. Is there a g that makes per-lesson earnings independent of
+  ability across the family? What is the remaining front when budgets vary
+  by a factor κ_B and ability by κ_A? And does any such g keep reviews of
+  old topics worth doing (Q3)?
 
 - **Is a cap ever Pareto-optimal**, or do caps only trade forfeiture for
   things the other levers do better?
