@@ -31,6 +31,11 @@ including two facts that shape everything else: test scores taken at one
 time cannot distinguish "A is executed inside B" from "A is learned before
 B", and a system that gates lessons on its graph never collects data that
 could refute a gate edge. Section 3 asks six questions, most valuable first.
+Question 7, added after the first six were written, asks the prior
+question of what the skills are in the first place, and at what grain. In
+value it comes right after Q1. An addendum to Q7 corrects two of its definitions and adds
+Q8 and Q9, on recovering the units from transfer data and on building them
+from solution traces before any data.
 
 **What we're asking for.** Earlier rounds taught us that the useful answer
 is the strongest complete result on a well-defined problem, not the one most
@@ -180,6 +185,14 @@ KL(Bern(P₁) ‖ Bern(P₀)) or its reverse; the gap is
 Singh 2002), if 𝔅′'s one-step laws are within ε of 𝔅's in total variation,
 its decision loss is O(ε / (1 − β)²). The converse fails: a breakdown can
 predict badly in ways that never change a decision.
+
+**Fact 8 (step size, toy model).** If a lesson teaching k atoms (see Q7)
+costs C₀ + c·k and succeeds with probability p^k, retried whole on failure,
+the expected cost per atom is f(k) = (C₀/k + c)/p^k. Its minimizer solves
+k(C₀ + c·k) = C₀ / ln(1/p), so the best step size falls quickly as p falls.
+The finest packaging, k = 1, is within a factor (1 + C₀/c)/p of the best for
+every learner; a step of ten atoms costs a learner with p = 0.7 about ten
+times the best (C₀ = 2c).
 
 ## 3. Questions, most valuable first
 
@@ -372,6 +385,186 @@ results for nonlinear ICA and contrastive learning (Hyvärinen & Morioka
 have in mind. We'd value either such a theorem or a reason the conjunctive,
 hierarchical structure here defeats that template.
 
+### Q7. What are the skills, and at what grain? (added later; ranks after Q1)
+
+Everything above takes the component set U as given. In practice the first
+and most error-prone step is deciding what the skills are. Proposers (LLMs,
+and experts working from textbooks) list a subject's *named* concepts.
+Math Academy, which builds such graphs at scale, reports that its courses
+are about ten times finer than textbooks (about 1,000 steps for calculus
+against a textbook's 100 sections), that most of its steps have no common
+name, and that it raises lesson pass rates by adding intermediate steps or
+splitting topics (Skycak 2026, pp. 217, 305). We want an objective account
+of what the units are.
+
+**Definitions.** Let the problem universe 𝒬 be large (all problems a
+generator can produce), with no component structure assumed. A learner is a
+controlled process whose actions are practising problems (or lessons) and
+whose observations are answers.
+
+- Problems q, q′ are **exchangeable** if for every learner history the
+  probability of a correct answer on each is the same, and practising one
+  has the same effect on the law of every future answer as practising the
+  other. A **problem type** is an exchangeability class.
+- Two problem types are in the same **atom** if no reachable learner state
+  has one mastered and not the other (they are never acquired separately).
+
+In the model of section 1, problem types are the classes of equal
+(K(q), s_q, g_q), and atoms are components after merging those that never
+come apart. The questions are about the converse, and about packaging.
+
+> **Q7.** (a) Give conditions on observable learner behaviour under which
+> a component model (section 1) with atoms as components exists, with the
+> minimal one unique; and show which observable behaviour rules every such
+> model out. (b) Give the sample cost of detecting that a set of problems
+> treated as one node contains two atoms. (c) Give the optimal packaging
+> of atoms into stages and topics for a population whose per-atom lesson
+> success p ranges over [p₋, p₊], and the price of using one packaging for
+> all of them. (d) Show that a proposer that can only answer with named
+> concepts cannot recover the atoms, and give the query cost for a proposer
+> asked about pairs of problems instead.
+
+(a) is a representation theorem. In the deterministic, static case it is
+classical: the families of solvable-problem sets explained by conjunctive
+skills are exactly those closed under intersection, and minimal skill maps
+are unique (Doignon 1994; Falmagne & Doignon 2011). We want the version with
+slips, forgetting and practice transfer: axioms on the response law and on
+how practice on one problem changes answers on others (for instance, a
+transfer relation that is a union of "shared element" relations, in the
+sense of Singley & Anderson 1989), under which the process is a component
+model, and the uniqueness of the minimal one.
+
+(b) is a mixture-detection problem: a node's problems are really two
+atoms, learned at different times and forgotten at different rates, and
+learners' answers on the node's problems are a mixture. How many learners
+and answers are needed to detect the split, as a function of how far apart
+the two atoms' learning and forgetting are? Is the learning-curve test used
+in practice (a node's error rate should fall smoothly with practice; Martin
+et al. 2011) optimal, or what replaces it?
+
+(c) Extend Fact 8 to a realistic lesson model: a topic made of stages, each
+retried on its own; a topic reviewed as one unit, so its stages share a
+schedule; and learners whose p differs. The full result gives the optimal
+packaging, shows whether one fixed fine packaging with per-learner practice
+amounts (Math Academy's approach) is within a constant factor of each
+learner's own optimum, and gives the factor. A proof that the asymmetry in
+Fact 8 (fine costs a bounded factor, coarse an exponential one) survives in
+the realistic model would settle the rule "when in doubt, split".
+
+(d) formalizes the failure mode. Model the proposer's vocabulary as a
+coarse partition of the atoms (named concepts are unions of atoms). A query
+"which concepts does this subject contain?" returns blocks of that
+partition, with noise. A query "do these two problems need different
+steps?" returns, with noise, whether they are in different problem types.
+We want a lower bound showing the first kind of query cannot recover the
+atoms however often it is repeated, and matching upper and lower bounds on
+the number of pairwise queries (plus learner data) needed to recover them.
+Results on learning partitions and orders from pairwise queries (e.g.
+Daskalakis et al. 2011 for posets) are the natural starting point.
+
+Acceptable partial results, in decreasing order of value: (c) alone; (d)
+without learner data; (a) without forgetting (static, noisy); (b) for two
+atoms with exponential forgetting.
+
+### Addendum to Q7 (later the same day): corrections and two more questions
+
+Note 15 §7 was revised after this ask went out. Two corrections affect Q7,
+and two new questions follow from the revision. If you are already working
+on Q7, the corrections change definitions, not the questions.
+
+**Correction 1: the definitions of problem type and atom.** As written above,
+problems are exchangeable only if their success probabilities are equal for
+every history. That makes two problems that use the same components but
+differ in slip or guess different types, so item difficulty leaks into the
+skill structure. And an atom was defined as "never mastered apart in a
+reachable state", which depends on the policy: under a curriculum that
+always teaches two things together they look like one atom (the same
+confound as Fact 3). Use these instead.
+
+- The **transfer kernel** T(r → q) is the change in the log-odds of a correct
+  answer on q at a fixed later time caused by one practice of r, averaged
+  over a reference distribution of learner states. It is defined by
+  intervention and measured relative to q's own intercept.
+- q and q′ are the same **type** if their rows and columns of T are equal.
+- The **behavioural atoms** are the factors in a minimal decomposition
+  T = M Γ Mᵀ with M Boolean (problems × atoms) and Γ ≥ 0 diagonal.
+
+In the model of section 1 with additive practice effects (as in the
+Additive Factors Model), T(r → q) = Σ_{u∈K(r)∩K(q)} γ_u, so T = K Γ Kᵀ and
+types are the classes of equal K(q), whatever s_q and g_q. Q7(a) and (b)
+should be read with these definitions.
+
+**Correction 2: what Fact 8's pass rate is.** At the optimum of Fact 8 the
+first-try success of a step is p^{k*}, between 0.49 and 0.81 for the learners
+in note 15's table, which looks far from the 94–95% lesson pass rate that
+Math Academy targets. The two are different quantities: a lesson is several
+stages, each retried on its own within a cap. With p = 0.9 and k = 3 atoms
+per stage, a stage passes first time with probability 0.73, within three
+attempts with 0.98, and a three-stage lesson with about 0.94. For Q7(c), the
+control variable should be a stage's completion probability within its
+retry cap, not a count of atoms (atoms differ in difficulty).
+
+**Background for Q8 and Q9: atoms before any data.** Note 15 §7.3 gives a
+construction that needs no learner data. A solver writes each problem's
+solution as a sequence of step types from a vocabulary Σ (operations, and
+decisions between rules that apply to the same goal). With B ⊆ Σ the steps
+the population already executes, two step types are *inseparable* if every
+problem in the support of D whose solution contains one contains the other.
+The *trace atoms* are the inseparability classes, giving a Boolean incidence
+M_τ. Problems ordered by inclusion of atom sets have *minimal pairs*; a gap
+of more than one atom is a leap, and A(q′) minus the union of the atom sets
+of all problems below q′ is q′'s *integrative set*, the exact form of the
+composition effect. Among solvers, prefer the shortest description of
+solver plus traces over D (minimum description length).
+
+Note 15 §7.3–7.4 turn this into a procedure with guarantees: under
+hypotheses of faithful traces, a correct base repertoire, identical-elements
+transfer and anchorability, the units it returns are unique and
+name-independent, no stage adds more than one unit, and mastering every
+stage implies success on every target problem up to slip and forgetting.
+Q8 and Q9 ask for the two results those guarantees most depend on.
+
+> **Q8 (identifiability of the transfer factorization under a
+> hierarchy).** Call q_a an *anchor* of atom a if its atom set is {a} ∪ P,
+> where every atom of P has an anchor earlier in a fixed order consistent
+> with the gate relation. Show that if every atom has an anchor, the
+> Boolean M in T = M Γ Mᵀ is identified up to relabeling and recoverable in
+> polynomial time, from exact T and with rates from estimated T. Give the
+> exact equivalence classes when some atoms lack anchors.
+
+This is the Boolean, hierarchical analogue of separability in nonnegative
+matrix factorization (Donoho & Stodden 2003; Arora, Ge, Kannan & Moitra
+2012). Gu & Xu's identity-submatrix condition fails under a hierarchy
+(Fact 1); the anchor condition is the weakest relaxation we can see that a
+mastery curriculum satisfies by construction, since the first stage of each
+topic adds one thing to known material. A counterexample (two Boolean
+factorizations of the same T, both with anchors) is as useful as a proof.
+
+> **Q9 (when do trace atoms equal behavioural atoms?).** Give conditions
+> on the solver and on learners under which the trace incidence M_τ of the
+> MDL-shortest solver equals the behavioural M of Q8, up to relabeling and
+> merging inseparable columns. Identify which of these three signatures of
+> a violation is the most sample-efficient test: (i) transfer between
+> problems with disjoint traces; (ii) a composition ratio
+> P(q′) / ∏ P(parts) well below 1 for a q′ with empty integrative set;
+> (iii) a non-monotone learning curve on a set of problems with one trace
+> atom set.
+
+The working hypothesis behind Q9 is Singley & Anderson's identical elements:
+transfer between problems runs through shared steps. Q9 asks when that is a
+theorem about the model and the solver, rather than an assumption. A result
+for production-system solvers with one production per step type would
+already settle most of what we need. On (ii): under the conjunctive law
+with small slip and guess, and with atoms positively associated across
+learners (which a prerequisite order makes typical), the ratio is at least
+1 when the integrative set is empty, so a small ratio is conservative
+evidence of a missed atom. We would like the test's power as a function of
+the number of learners.
+
+Acceptable partial results: Q8 for exact T with every atom anchored; Q8
+for a chain hierarchy; Q9 for the static case (T replaced by co-occurrence
+of correct answers), or for a deterministic production-system learner.
+
 ### Not asked (yet)
 
 - **Alternative methods.** Some skills can be done by either of two methods
@@ -404,9 +597,19 @@ hierarchical structure here defeats that template.
   content is added and learners fail, or need periodic global rebuilds.
 - **Q6** decides whether new content can be placed in the graph by an
   embedding model with a guarantee, rather than by judgment.
+- **Q7** decides how we produce the node list in the first place: from
+  variations of problems rather than from named concepts, how fine to make
+  it, and which symptoms in learner data tell us a node must be split.
+- **Q8** decides whether the units can be recovered from learner data
+  uniquely, and what a problem bank must contain (an anchor per unit) for
+  that to hold.
+- **Q9** decides whether the node list can be built before any learner
+  data, from solution traces, with a guarantee that data will confirm it.
 
 ## References
 
+- Arora, S., Ge, R., Kannan, R. & Moitra, A. (2012). Computing a
+  nonnegative matrix factorization, provably. *STOC*.
 - Barnett, N. & Crutchfield, J. P. (2015). Computational mechanics of
   input–output processes. *J. Statistical Physics* 161.
 - Belova, M., Xiao, J., Tuli, S. & Jha, N. K. (2025). GraphMERT: efficient
@@ -426,6 +629,8 @@ hierarchical structure here defeats that template.
 - Doignon, J.-P. (1994). Knowledge spaces and skill assignments. In
   *Contributions to Mathematical Psychology, Psychometrics, and
   Methodology*. Springer.
+- Donoho, D. & Stodden, V. (2003). When does non-negative matrix
+  factorization give a correct decomposition into parts? *NeurIPS*.
 - Falmagne, J.-C. & Doignon, J.-P. (2011). *Learning Spaces*. Springer.
 - Ferns, N., Panangaden, P. & Precup, D. (2004). Metrics for finite Markov
   decision processes. *UAI*.
@@ -457,9 +662,16 @@ hierarchical structure here defeats that template.
 - Liu, R. & Koedinger, K. R. (2017). Closing the loop: automated data-driven
   cognitive model discoveries lead to improved instruction and learning
   gains. *JEDM* 9(1).
+- Martin, B., Mitrovic, A., Koedinger, K. R. & Mathan, S. (2011).
+  Evaluating and improving adaptive educational systems with learning
+  curves. *User Modeling and User-Adapted Interaction* 21.
 - Shalizi, C. R. & Crutchfield, J. P. (2001). Computational mechanics:
   pattern and prediction, structure and simplicity. *J. Statistical
   Physics* 104.
+- Singley, M. K. & Anderson, J. R. (1989). *The Transfer of Cognitive
+  Skill*. Harvard University Press.
+- Skycak, J. (2026). *The Math Academy Way* (working draft).
+  https://www.justinmath.com/files/the-math-academy-way.pdf
 - Spoto, A., Stefanutti, L. & Vidotto, G. (2012). On the unidentifiability
   of a certain class of skill multi map based probabilistic knowledge
   structures. *J. Mathematical Psychology* 56.
