@@ -884,6 +884,9 @@ impossible by Theorems 1–6 or a violation of a named hypothesis:
 | Learners lack a step assumed known | a violation of (Bs); detected as failure at the first stage using it |
 | Transfer that doesn't follow shared steps | a violation of (H); detected by the cone test of §7.5 |
 
+The choices the procedure still leaves open, and what would settle each,
+are the research ask in [note 19](19-open-problem-construction-ambiguity.md).
+
 The last four rows are what remains, and they are the right residue: each is
 an empirical claim about learners or about a trace, testable with data, not
 a matter of judgment about descriptions. The fourth from last is the main

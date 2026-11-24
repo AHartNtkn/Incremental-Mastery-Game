@@ -9,7 +9,7 @@ extending the graph provably gets it right. It is self-contained. The
 reasoning behind it, and a longer literature map, are in
 [15-skill-structure-formulation.md](15-skill-structure-formulation.md).
 
-[Resolution of Q1–Q6 on identifying and building a breakdown](17-skill-structure-resolution.md) · [Resolution of Q7–Q9 on skill atoms, lesson size and solution traces](18-skill-atoms-and-granularity.md)
+[Resolution of Q1–Q6 on identifying and building a breakdown](17-skill-structure-resolution.md) · [Resolution of Q7–Q9 on skill atoms, lesson size and solution traces](18-skill-atoms-and-granularity.md) · [Follow-up questions on the construction procedure](19-open-problem-construction-ambiguity.md)
 
 ## Summary
 
