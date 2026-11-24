@@ -27,11 +27,17 @@ a choice had to be made. Section 2 is the questions, most valuable first.
 Section 3 lists what the procedure handled without trouble, and section 4 a
 design conflict the trial surfaced, since settled.
 
+**Pre-data resolution.** [Note 22 gives the proofs, counterexamples and
+computational trial for T1–T10](22-euclid-book-one-resolution.md). Its
+[minimum in-game experiments](22-euclid-book-one-resolution.md#minimum-in-game-experiments)
+specify the randomized comparisons and timed drags needed to measure the
+learner effects.
+
 ## Summary
 
 | | Question | Kind of answer |
 |---|---|---|
-| [T1](#t1-the-problem-formats-decide-the-atoms-and-the-order) | Which problem formats belong in 𝒬. Under worked-example fading, P returns the step types as atoms and **no prerequisite order at all**; under backward fading it returns the reverse of solution order. | Proved here (T1a); one empirical question (T1b) |
+| [T1](#t1-the-problem-formats-decide-the-atoms-and-the-order) | Which problem formats belong in 𝒬. Free arbitrary fading leaves singleton atoms and no strict requirement order. Backward fading orders the last uses within each trace. | Proofs (T1a, T1c) and a reading-versus-performance experiment (T1b) |
 | [T2](#t2-which-edges-to-ship-before-there-is-data) | Which edges to ship before data, given that traces carry no gate information | Decision theory, mathematical |
 | [T3](#t3-a-step-typing-rule-for-proofs) | A step-typing rule for proofs: anti-unification always succeeds, so it needs a stopping rule; specializations and decision grain | Mathematical, then one transfer experiment |
 | [T4](#t4-moves-that-can-be-derived-from-other-moves) | Moves derivable from other moves (cited results, tools) can never be forced by a correctness-graded item | Proved here (T4a); budget design mathematical; one experiment |
@@ -67,8 +73,8 @@ P starts from a domain (𝒬, D, ✓). Book I does not supply one.
   constraint: a proof of X may not cite X or anything whose proof needs X.
   That constraint depends on the foundation (Hilbert's axioms take most of
   I.4 as an axiom, and then "prove I.4" is not a problem at all). **(T7c)**
-- **The checker.** For constructions the dragging prototype's checker is
-  replay on fresh givens. That needs a distribution over givens and a rule
+- **The checker.** For constructions the dragging prototype grades the
+  current figure. Replay on fresh givens needs a distribution and a rule
   for which of two intersection points a recorded move refers to after the
   givens move. **(T9)** For proofs, what counts as correct depends on
   whether diagrammatic inferences (that two circles meet, that a point lies
@@ -170,11 +176,10 @@ way. Nothing in P prevents it. **(T2)**
 
 Euclid's propositions are almost all incomparable: few pairs have nested
 atom sets, so almost every proposition is a minimal problem with a large
-integrative set, and step 5 must build a one-atom chain to it. The only
-problems that can fill such a chain for a proof are partial proofs, which
-are faded worked examples. So **step 5 itself puts faded problems into 𝒬**,
-and once they are there T1 applies to the whole bank. Step 5 is not
-optional: it is how Theorem 3 holds.
+integrative set, and step 5 must build a one-atom chain to it. In this
+trial the proposed intermediate problems were partial proofs. A chain
+supplies the particular intermediate sets along it. T1a requires the
+stronger assumption that every subset can be presented.
 
 A rough count, a guess and not a result: about 20 operation and definition
 steps, 70 result-application schemas (theorems with several conclusions
@@ -186,12 +191,13 @@ matching it is not evidence that the cut is right.
 
 ### 1.5 Test design
 
-- Lesson mode in the dragging prototypes offers only legal moves and shows
-  previews; test mode offers illegal moves and hides previews. So whatever
-  the preview does for the learner is required in tests and never practised
-  in lessons. **(T5)**
-- The geometry prototype computes intersections, so diagram reading is
-  never tested in it. Whether that is right depends on D. **(T5, T7)**
+- The prototypes vary the choices and previews offered between lesson and
+  test modes. A player can use a lesson preview without independently
+  predicting its result. Whether this trains prediction is a transfer
+  question. **(T5)**
+- The geometry prototype computes intersections. It can require selecting
+  an apex while supplying its location. Whether the learner must establish
+  that the intersection exists depends on D. **(T5, T7)**
 - A proof card such as "SAS(ABD, FBC)" bundles recognition, execution and
   the choice of conclusion into one drag. **(T5c)**
 - Move logs give per-move outcomes and wasted moves, which the binary
@@ -231,11 +237,12 @@ identity, so P yields no prerequisite edge.
 q_X for X ⊆ A(q). (iii) and (iv) follow from X = {a}. ∎
 
 Under *backward fading* only (the given problem has its first k steps done,
-for each k), the realized sets are the suffixes of traces. The anchor of b
-then contains every type that occurs after b's last use, so P's order puts
-**later steps of a solution before earlier ones**: the reverse of solution
-order, which is backward chaining. Under whole problems only, it is the
-composition order. Two natural format families give opposite orders.
+for each k), the realized sets are the type sets of the suffixes. For one
+trace of distinct types, later steps precede earlier ones in the requirement
+order. With several traces, an implication must hold in every trace that uses
+the dependent type. Whole problems determine only whole-trace co-occurrence
+and implication. Note 22 T1 gives the exact order with repeated types and
+mixed formats.
 
 So P's prerequisite order is an artifact of the format family, not a fact
 about the domain or the learners. That is consistent with note 17 Q1
@@ -363,8 +370,10 @@ m can be replaced by a sequence of other allowed moves with the same
 effect. Then every problem solvable with m is solvable without it, so no
 item graded only on correctness requires m, and under a gate that accepts
 any correct method (note 20 R3) the atom "use m" has no anchor whose every
-accepted solution contains it. By Theorem 5, a gate pass then carries no
-evidence that the learner can use m. *Proof.* Expand each use of m. ∎
+accepted solution contains it. *Proof.* Expand each use of m. ∎
+
+A pass can still be statistical evidence for the move. Note 22 T4 gives
+an example in which knowing the macro doubles the probability of passing.
 
 This is note 20 R3's "an unrestricted committed bank with no method-forcing
 operation cannot identify an unused alternative", with the alternative
