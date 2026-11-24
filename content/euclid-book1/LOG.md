@@ -203,3 +203,60 @@ them. → G7.
 - **G7.** State the legality constraint (a proof of a result may not use it,
   or anything whose justification needs it) as a property of the grammar,
   and give the check.
+
+## Batch 3, the construction checker, and riders as figures
+
+Batch 3 adds inequalities and proof by contradiction: 24 problems, 51 step
+types, 147 candidate gates (53 cycle pairs), frontier width 35 of 51.
+`constructions.py` replays construction programs with the exact branch
+semantics of §7.9 item 9 on 6,905 fresh givens each (failure rate below
+0.001 at 99.9% confidence when none fail). `figures.py` realizes the
+congruence leaves of the rider grammar as figures and checks route forcing
+with the §7.10 item 6 breadth-first default.
+
+## 17. Contradiction steps multiply by sort
+
+Writing the indirect proof that equal base angles give equal sides, the
+contradiction is "a part equals the whole" in areas. Elsewhere it is in
+lengths or angles. Under the typed keys of §7.10 item 3 these are separate
+step types (their inputs differ), so "derive a contradiction" becomes one
+skill per predicate sort, and so do "assume the negation" and "discharge"
+if their goal types are kept. Whether the scope steps should key on the
+goal's sort is not specified. → G8.
+
+## 18. A construction item does not fix its trace
+
+The checker accepts any valid program. It certified a bisection that takes
+both intersection points from the same side (two pairs of equal-radius
+circles), which looks wrong and is correct, and rejected a bisection with
+unequal radii on all 6,905 replays. So a construction item's trace depends
+on the method the learner picks, and the procedure needs either a
+method-forcing budget (§7.9 item 4) or the disjunctive gate rules of note
+20 R3 for every construction item. Nothing says which by default. → G9.
+
+## 19. Ties between routes are common and sometimes unavoidable
+
+The four minimal congruence leaves force their intended rule. One extra
+mark (a third side marked in an SAS rider) creates a tie with SSS. Worse, a
+triangle read against itself in another vertex order always has its common
+side for free, so the self-congruence rider for isosceles base angles has
+SAS and SSS routes of equal length on every figure: no marking forces
+SAS. The item can test "some congruence applies", never "SAS applies".
+→ G8.
+
+## 20. Composite riders are not realized yet
+
+`figures.py` covers single congruences. A composite rider shares elements
+between its sub-figures, and shared elements can open shortcuts the tree
+didn't intend. The same route-forcing check applies, but on a joint figure,
+which needs a figure grammar alongside the derivation grammar.
+
+## More general procedure questions (not sent)
+
+- **G8.** When a generated item's shortest routes tie between two rules,
+  give the rule for what the item may gate: drop it, treat it as a
+  disjunctive gate, or add a budget that separates them. Also say whether
+  scope and contradiction steps key on the sort of the goal.
+- **G9.** For items whose checker accepts any valid answer (constructions,
+  proofs), give the default for which method's trace defines the item's
+  atoms before any learner data: the shortest, all of them, or a forced one.

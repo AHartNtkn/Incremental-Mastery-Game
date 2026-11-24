@@ -29,8 +29,10 @@ evidence for any edge.
 
 ## Status
 
-Batches 1–2 (under §7.10): 19 problems, 40 step types, registry keys,
+Batches 1–3 (under §7.10): 24 problems, 51 step types, registry keys,
 candidate gates and frontier width (`report.md`); a rider grammar with 16
-constructors and coverage sampling (`generator.py`, `generator_report.md`).
-Next: inequalities, constructions on fresh givens, and instantiating
-generated riders as figures (LOG.md, item 14).
+constructors and coverage sampling (`generator.py`); construction programs
+replayed on fresh givens (`constructions.py`); congruence riders realized as
+figures with a route-forcing check (`figures.py`). Each script writes a
+`*_report.md`. Next: composite riders as joint figures, and choosing the
+common DAG under §7.10 items 1–2 once G1–G2 have answers.

@@ -64,6 +64,19 @@ REGISTRY = {
   "ch.asa":    dict(role="choose", goal="seg_eq", feature="two angles and included side known", output="inf.asa_side", inputs=("ang_eq", "ang_eq", "seg_eq"), caption="equal sides of triangles: ASA"),
   "ch.par_through_vertex": dict(role="choose", goal="ang_sum_2R", feature="grounds unrecorded", output="plan.parallel_through_vertex", inputs=(), caption="draw a parallel through a vertex"),
   "ch.decompose": dict(role="choose", goal="area_eq", feature="figures share a part", output="plan.add_subtract_common", inputs=(), caption="decompose into a common part plus equal pieces"),
+  # batch 3: inequalities and indirect proof
+  "inf.ext_gt":     dict(role="infer", inputs=("ext_ang",), output="ang_gt", caption="exterior angle exceeds each interior opposite angle"),
+  "inf.side_ang_gt": dict(role="infer", inputs=("seg_gt",), output="ang_gt", caption="greater side subtends greater angle"),
+  "inf.ang_side_gt": dict(role="infer", inputs=("ang_gt",), output="seg_gt", caption="greater angle is subtended by greater side"),
+  "inf.whole_gt":   dict(role="infer", inputs=("part",), output="gt", caption="the whole is greater than the part"),
+  "inf.gt_trans":   dict(role="infer", inputs=("gt", "gt"), output="gt", caption="greater than a greater is greater"),
+  "inf.eq_gt":      dict(role="infer", inputs=("seg_eq", "gt"), output="gt", caption="substitute equals in an inequality"),
+  "rec.ext":   dict(role="recognize", inputs=("figure",), output="ang_pair", pattern="inf.ext_gt", caption="find an exterior angle and its interior opposites"),
+  "scope.assume_not": dict(role="scope", inputs=("goal",), output="hyp", caption="assume the negation"),
+  "scope.close_contra": dict(role="scope", inputs=("hyp", "contradiction"), output="goal", caption="discharge: the assumption is impossible"),
+  "inf.contra":     dict(role="infer", inputs=("area_eq", "gt"), output="contradiction", caption="a part cannot equal the whole"),
+  "ch.indirect":    dict(role="choose", goal="seg_eq", feature="converse of a known equality result", output="plan.indirect", inputs=(), caption="prove by contradiction"),
+  "ch.extend_isosceles": dict(role="choose", goal="seg_gt", feature="grounds unrecorded", output="plan.extend_to_isosceles", inputs=(), caption="extend a side to make an isosceles triangle"),
 }
 BASE = {"rec.mark"}
 
@@ -109,4 +122,14 @@ PROBLEMS = {
       "decompose": ["rec.mark", "ch.decompose", "rec.alt", "inf.par_alt", "ch.sas", "rec.sas", "inf.cong_area", "inf.sub_area"]},
       "forbid": ["inf.par_area"]},   # proving the result may not cite it (§7.9 item 7, legality)
   "use-parallelogram-area": {"kind": "use", "routes": {"direct": ["rec.mark", "inf.par_area"]}},
+  # batch 3
+  "exterior-angle-use": {"kind": "use", "routes": {"direct": ["rec.mark", "rec.ext", "inf.ext_gt"]}},
+  "greater-side-greater-angle": {"kind": "use", "routes": {"direct": ["rec.mark", "inf.side_ang_gt"]}},
+  "greater-angle-greater-side": {"kind": "use", "routes": {"direct": ["rec.mark", "inf.ang_side_gt"]}},
+  "equal-angles-equal-sides": {"kind": "rider", "forbid": [], "routes": {
+      "indirect": ["rec.mark", "ch.indirect", "scope.assume_not", "tool.cut", "op.join", "ch.sas", "rec.sas",
+                   "inf.cong_area", "inf.whole_gt", "inf.contra", "scope.close_contra"]}},
+  "triangle-inequality": {"kind": "rider", "routes": {
+      "extend": ["ch.extend_isosceles", "op.extend", "tool.cut", "op.join", "rec.self", "inf.sas_ang",
+                 "inf.whole_gt", "inf.ang_side_gt", "inf.eq_gt"]}},
 }
