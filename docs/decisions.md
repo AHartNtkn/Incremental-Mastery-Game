@@ -248,3 +248,16 @@ From [`prototype-blockers.md`](prototype-blockers.md).
   fixed topics is the one note 20 already gives for topics fixed before a
   player's speed is known (review overhead returns). Surfaced by the trial
   run in [`theory/21`](theory/21-trial-run-euclid-book-one.md) §4.
+
+## 2026-11-24: Research asks are about procedure only
+
+- **Rule (Anthony):** questions sent to the researchers are about the
+  general DAG-construction procedure only. They contain no subject content
+  (no worked examples from a particular subject), ask for no learner data or
+  experiments, and are phrased so the answer is a rule Claude can apply
+  alone. Building DAG content is entirely Claude's job and is never sent to
+  the researchers; most of the time there will be no researcher to ask.
+- **Why:** note 21's questions opened with Euclid examples and included
+  empirical parts, so the researchers asked for Book I learner records.
+  When their answer arrives, only its general procedural rules are carried
+  into the procedure; nothing Euclid-specific.
