@@ -661,7 +661,13 @@ what it guarantees.
   different solutions are the same step type when their premise–conclusion
   schemas generalize to a common one with the problem-specific values
   abstracted away; the least general such schema is unique (anti-unification,
-  Plotkin 1970), which makes "the same step" a computation, not a judgment.
+  Plotkin 1970). That makes the *candidate* step types a computation, but
+  not a certified one: [note 18](18-skill-atoms-and-granularity.md) (Q9) shows that no computation on domain texts,
+  checked solutions and traces, anti-unification included, can decide
+  whether learners share a step across two contexts or learn it separately
+  in each. Two correct solvers, one with a shared rule and one with a
+  context-specific copy, see identical domain data. Whether two candidate
+  instances are one step is settled only by transfer between them (§7.5).
   Their per-module checking supplies the "every trace solves its problem"
   requirement for proofs and other non-executable solutions.
 - *The base repertoire* B ⊆ Σ: the step types the target population already
@@ -670,7 +676,10 @@ what it guarantees.
 - Where several solvers are possible, take the one with the shortest
   description of solver plus traces over D (minimum description length;
   Grünwald 2007), the criterion library-learning systems use to find
-  reusable subroutines in a corpus of programs (Ellis et al. 2021).
+  reusable subroutines in a corpus of programs (Ellis et al. 2021). By the
+  same result in [note 18](18-skill-atoms-and-granularity.md), MDL is a tie-breaking convention for the candidate,
+  not a guarantee: it certifies the learner's units only if the solver
+  language already excludes the wrong alternatives.
 
 **Definitions.** Let Σ_D = (⋃_{q∈supp D} τ(q)) \ B, the new steps the
 domain needs. Two steps σ, σ′ ∈ Σ_D are *inseparable* if every problem in 𝒬
@@ -723,9 +732,10 @@ case, and the gap between them is a leap. The unnamed nodes are the gaps.
    so this terminates.)
 4. *Anchor.* Order the atoms so that each has an anchor in the bank; write
    anchors where missing. The order is the candidate prerequisite order.
-5. *Fill gaps.* For every minimal pair whose gap has more than one atom,
-   add problems with intermediate atom sets, until every gap is a single
-   atom (Proposition 9b).
+5. *Fill gaps.* For every admissible atom set that will be taught, find a
+   chain from the base to it that adds one atom at a time through atom sets
+   that real problems have, adding problems where needed (Proposition 9b).
+   This needs hypothesis (Acc) of §7.4: anchors alone do not guarantee it.
 6. *Package.* A stage is a set of bank problems with the same atom set; a
    topic is a chain of stages along minimal pairs, the first stage being an
    anchor. Group stages into topics by the lesson-grain criterion of §7.6.
@@ -746,10 +756,20 @@ Hypotheses, each a stated assumption that can be tested (§7.5):
 - **(Bs) Correct base.** Learners execute the steps in B reliably.
 - **(H) Identical elements.** Learners follow the component model of §2
   with components equal to atoms: K(q) = A(q), and practice transfers
-  between problems only through shared atoms.
+  between problems only through shared atoms, in the sense of §7.5 (a
+  Boolean Gram transfer kernel on the scale where the response law makes
+  it additive).
 - **(A) Anchorability.** For any two steps that some problem in 𝒬 separates,
   P's search in step 3 finds such a problem, and every atom has an anchor
-  in 𝒬.
+  in 𝒬. Concluding that *no* separating problem exists needs a stopping
+  certificate (an exhaustive bank or a complete search), not just a failed
+  attempt.
+- **(Acc) Accessibility.** Every atom set that a problem in 𝒬 has, other
+  than the empty one, contains an atom whose removal leaves an atom set
+  that some problem in 𝒬 has. This is the "learning smoothness" axiom of
+  learning spaces (§1.2) applied to atom sets. [note 18](18-skill-atoms-and-granularity.md) gives the counterexample
+  without it: with admissible sets ∅, {a}, {a,b}, {c}, {a,b,c}, every atom
+  has an anchor, yet the step from {c} to {a,b,c} cannot be split.
 
 **Theorem 1 (the units are unique and do not depend on names).** [Derived]
 Under (A), the atom partition P returns is the inseparability partition of
@@ -784,14 +804,17 @@ mixes two atom sets.
 steps with identical occurrence sets form one class. (b) By Theorem 1 applied
 to the faithful vocabulary. ∎
 
-**Theorem 3 (no leaps).** [Derived] After step 5, every stage's atom set
-exceeds the atom set of the stage before it by exactly one atom. Under (H)
-and the gate model of §2, a learner who has mastered every earlier stage
-faces exactly one unlearned atom at each new stage, so its lesson succeeds
-with probability ρ_a ∏_{v∈G(a)} R_v, with no product over several new atoms.
+**Theorem 3 (no leaps).** [Derived] Under (Acc), every admissible atom set
+is reached from the base by a chain of admissible sets each adding exactly
+one atom, so step 5 always succeeds and every stage's atom set exceeds the
+one before it by exactly one atom. Under (H) and the gate model of §2, a
+learner who has mastered every earlier stage then faces exactly one
+unlearned atom at each new stage, so its lesson succeeds with probability
+ρ_a ∏_{v∈G(a)} R_v, with no product over several new atoms. Without (Acc)
+the theorem fails (the counterexample under (Acc)).
 
-*Proof.* Step 5 makes every minimal-pair gap a singleton (Proposition 9b),
-and step 6 builds stages along minimal pairs. ∎
+*Proof.* Apply (Acc) repeatedly, removing one atom at a time, to get a
+descending chain to ∅; reverse it. Step 6 builds stages along it. ∎
 
 *What this excludes.* The textbook "logical leap", where a worked example
 shows one case and the exercise needs another, is a gap of two or more
@@ -825,14 +848,25 @@ with the information per item of Proposition 6.
 *Proof.* Each stage's problems contain its new atom; their other atoms are
 from earlier stages or earlier topics. ∎
 
-**Theorem 6 (the grain is right in both directions).** [Derived; the lesson
-grain in the toy model] The state grain cannot be coarser than the atoms
-without merging blocks some problem separates (Theorem 1), and finer
-tracking than the atoms changes no decision (atoms are inseparable, so no
-action can affect their parts differently). The lesson grain: stages of one
-atom are within a factor (1 + C₀/c)/p of the optimal step size for every
-learner, while stages of k atoms cost a factor that grows like p^{−k}
-(Proposition 8).
+**Theorem 6 (the grain).** [Derived for the state grain; the lesson grain
+from [note 18](18-skill-atoms-and-granularity.md), Q7(c)] The state grain cannot be coarser than the atoms without
+merging blocks some problem separates (Theorem 1), and finer tracking than
+the atoms changes no decision (atoms are inseparable, so no action can
+affect their parts differently). The lesson grain has an exact optimum,
+not just a rule of thumb. Given measured within-cap stage success, attempt
+and overhead costs, a pass target and review costs, the optimal stages and
+topics are a shortest path over cut points. One-atom stages are within a
+bounded factor of each learner's optimum when overheads are bounded relative
+to per-atom costs: at most max{1 + (a + max(I+E, D))/c₀, 1 + H/b₀} in that
+note's notation, and at most min(K, n) when per-atom success is at most
+p₊ < 1. Both bounds are sharp. Coarse stages cost a factor exponential in
+their size, as in Proposition 8. The asymmetry has a limit, though: with
+heterogeneous learners and per-topic review overhead, *no* single common
+catalog is within a constant factor of every learner's own optimum. The
+price can grow linearly in the number of atoms, because a pass target that
+forces slow learners into one-atom topics makes fast learners pay per-topic
+review overhead many times over. "When unsure, split" is therefore sound
+for stages and not, without bound, for topics.
 
 **Where the failure modes went.** Every failure in §7.1 is now either
 impossible by Theorems 1–6 or a violation of a named hypothesis:
@@ -840,22 +874,26 @@ impossible by Theorems 1–6 or a violation of a named hypothesis:
 | Failure | Status |
 |---|---|
 | Named concepts as nodes | impossible: Theorem 1 |
-| A node hiding two units (flat learning curve) | impossible under (T): Theorem 1, Theorem 2b |
-| A step too big for learners (leap) | impossible: Theorem 3 |
+| A node hiding two units | impossible under (T): Theorem 1, Theorem 2b |
+| A step too big for learners (leap) | impossible under (Acc): Theorem 3 |
 | Can do the parts, can't do the whole | impossible under (H): Theorem 4 |
 | Different breakdowns on different days | confined to differences in traces and base, both checkable: Theorem 1 |
-| Over-splitting | harmless (Theorem 2a) and bounded in cost (Theorem 6) |
+| Over-splitting | harmless for the units (Theorem 2a); for stages bounded in cost when overheads are bounded; for topics not bounded across heterogeneous learners (Theorem 6) |
+| Treating two contexts of one step as one unit, or one unit as two | not decidable from domain data alone (§7.3); settled by transfer between representatives (§7.5) |
 | A step missing from a trace (expert blind spot) | a violation of (T); detected by the signatures in §7.5 |
 | Learners lack a step assumed known | a violation of (Bs); detected as failure at the first stage using it |
-| Transfer that doesn't follow shared steps | a violation of (H); detected by §7.5, the subject of note 16 Q9 |
+| Transfer that doesn't follow shared steps | a violation of (H); detected by the cone test of §7.5 |
 
-The last three rows are what remains, and they are the right residue: each is
+The last four rows are what remains, and they are the right residue: each is
 an empirical claim about learners or about a trace, testable with data, not
-a matter of judgment about descriptions.
+a matter of judgment about descriptions. The fourth from last is the main
+limit on what can be done before data: the procedure produces the
+candidate units without data, and certifying that two contexts share a unit
+needs a transfer measurement.
 
 ### 7.5 Testing the hypotheses with learner data
 
-The theorems of §7.4 rest on (T), (Bs) and (H). This section defines the
+The theorems of §7.4 rest on (T), (Bs), (H), (A) and (Acc); the first three are about learners and need data. This section defines the
 behavioural quantities that test them.
 
 An earlier version of this note defined problem types by equal response
@@ -870,12 +908,19 @@ definitions were wrong in ways that matter here.
   atoms were not the population fact §7.2 needs.
 
 **Definition (transfer kernel).** For problems r and q, let T(r → q) be the
-change in the log-odds of a correct answer on q at a fixed later time caused
-by one practice of r, averaged over a reference distribution of learner
-states. T is defined by intervention (practise r, or don't), so it does not
-depend on what a curriculum happens to teach together, and it is measured on
-the log-odds scale relative to q's own intercept, so item difficulty
-cancels.
+change in a response score on q at a fixed later time caused by one
+practice of r, compared with a time-matched control, averaged over a
+reference distribution of learner states. T is defined by intervention
+(practise r, or don't), so it does not depend on what a curriculum happens
+to teach together. The score must be the one on which the learner model
+makes practice effects add. In an additive-logit model (below) it is the
+log-odds. In the conjunctive model of §2 it is the *log calibrated
+success* log w_q with w_q = (p_q − g_q)/(1 − s_q − g_q): there the log-odds
+kernel is asymmetric even for two problems using the same single atom, and
+has no Boolean factorization at all ([note 18](18-skill-atoms-and-granularity.md), Q7(a) and Q9), while the log
+calibrated success kernel is Σ_{u∈K(r)∩K(q)} log(r_u¹/r_u⁰), the shared
+atoms' mean log gains in recall. Item slip and guess are calibrated out
+either way, so item difficulty does not leak into the structure.
 
 **Definition (behavioural types and atoms).** q and q′ are the same *type*
 if T(r → q) = T(r → q′) and T(q → r) = T(q′ → r) for all r. Behavioural
@@ -887,7 +932,9 @@ practice effects (the Additive Factors Model; Cen, Koedinger & Junker 2006),
 where one practice adds γ_u to the log-odds of every later problem using u,
 T(r → q) = Σ_{u ∈ K(r) ∩ K(q)} γ_u, so T = K Γ Kᵀ, with K the problem ×
 component incidence. Types are classes of equal K(q), whatever s_q and g_q.
-∎
+The same form holds in the conjunctive model on the log calibrated success
+scale, with γ_u the mean log recall gain, when the update depends only on
+the exercised atom's state ([note 18](18-skill-atoms-and-granularity.md), Q9). ∎
 
 So in the component model, transfer between two problems is the weighted
 count of shared components: Singley & Anderson's (1989) identical elements,
@@ -897,27 +944,47 @@ datasets than models that separate them (as summarized in Koedinger &
 McLaughlin 2016), which is evidence for this form.
 
 **Bridge hypothesis (H).** The trace atoms of §7.3 are the behavioural atoms:
-T = M_τ Γ M_τᵀ, with M_τ the trace incidence, for some Γ ≥ 0. H is
-falsifiable in three specific ways, each a measurable signature:
+T = M_τ Γ M_τᵀ, with M_τ the trace incidence, for some Γ ≥ 0. [note 18](18-skill-atoms-and-granularity.md) (Q9)
+proves this follows when learners are production systems in which each
+practice changes only the exercised productions' scores and scores add in
+the response; cross-production effects can break it.
+
+**The test of H is the whole matrix.** Reject the proposed incidence M_τ
+when the estimated kernel is farther than a calibrated threshold from the
+cone {M_τ diag(x) M_τᵀ : x ≥ 0}; the distance is a linear program, and the
+test has explicit size and power ([note 18](18-skill-atoms-and-granularity.md), Q9). It checks symmetry, gain sizes
+and overlaps at once. The three single signatures below are weaker, and each
+has a precise limit:
 
 1. *No transfer without shared atoms:* T(r → q) ≈ 0 when A(r) ∩ A(q) = ∅.
+   Estimating it needs a homogeneous cohort or known preparation strata;
+   one response per learner from unobserved strata identifies only
+   marginal effects.
 2. *Transfer through shared atoms, whatever the surface:* practice on r
    helps q in proportion to their shared atoms even when r and q look
    nothing alike. The substitution-practice result of §7.1 is this
    signature.
-3. *Composition residual:* if q′'s atoms are the union of its parts' atoms
-   (I(q′) = ∅), then under the conjunctive response law with small slip
-   and guess, P(q′) = P(all parts' atoms held). When learners' atoms are
-   positively associated, which a prerequisite order makes typical, this is
-   at least ∏ P(part). A ratio P(q′)/∏ P(part) well below 1, like 0.25 in
-   §7.1, is therefore evidence of an integrative atom, and the evidence is
-   conservative: positive association biases the ratio upward.
+3. *Composition residual:* if the composite's atoms are the union of its
+   parts' atoms, then under the conjunctive law the calibrated success of
+   the composite is at least the product of the parts' calibrated
+   successes, *provided learners' recalls are associated* (all increasing
+   functions positively correlated; Esary, Proschan & Walkup 1967).
+   Pairwise correlation is not enough, and a prerequisite graph imposes no
+   association between its incomparable branches. Raw rates must be
+   calibrated for guessing: with guessing and rare parts the raw ratio can
+   go to zero with no missing atom. A calibrated ratio below 1, like 0.25
+   in §7.1 if calibration holds, rejects the joint prediction; it does not
+   by itself say which atom is missing.
 
-A flat or non-monotone learning curve on a node is the fourth signature: if
-a node's problems carry two atom sets and the share of each changes along
-the opportunity axis, its error curve is a mixture whose shape tracks that
-share, not practice. Splitting by atom set makes each curve monotone. That
-is exactly what the geometry case showed.
+A flat or non-monotone learning curve is the weakest signature. A pooled
+curve can have *zero* power: [note 18](18-skill-atoms-and-granularity.md) constructs a node with two atoms and a node
+with one whose pooled score sequences are identical in law. Curves can also
+drop from a shift in item difficulty, and stay flat with a tiny real gain.
+The geometry case's flat curve was a hint, not a proof; the reliable test of
+a suspected split is the labelled practice-then-probe experiment, which needs
+order k Δ⁻² log(1/δ) experiments for a k-item node at detectable gap Δ, and
+no fewer. No single signature is most powerful in general, and all three
+together can miss a trace error that the whole-matrix test catches.
 
 **Uniqueness from data: anchors again.** The trace construction is unique
 given the traces (Theorem 1). Recovering the incidence matrix from transfer
@@ -936,12 +1003,23 @@ Xu's identity-submatrix condition (§1.3) relaxed to survive a
 hierarchy. Proposition 1 says a problem using B *alone* may not exist when B
 executes A; an anchor only needs B *on top of things already known*, which
 is exactly what a mastery curriculum's first stage of each topic provides.
-**[Conjecture]** If every atom has an anchor and the anchor order is
-consistent with the gate relation, the incidence M is identified from
-transfer data up to relabeling, and recoverable in polynomial time by
-peeling anchors in order. A node for which no anchor can be written is not
-an atom: either it is a union of atoms (split it) or a part of one (merge
-it).
+**Theorem ([note 18](18-skill-atoms-and-granularity.md), Q8).** If the atoms have some order in which each has a
+problem containing it and only earlier atoms, then the Boolean
+factorization of T is unique among *all* positive representations (not only
+anchored ones), has rank T atoms, and is recovered in O(k m²) operations by
+repeatedly extracting a row whose entries are all 0 or equal to its
+diagonal. The order and the anchor problems need not be known. With
+estimated T the same peeling returns the exact supports when the error is
+below 2^{-(k+1)} times the smallest gain, and the sample cost per entry is
+explicit. Without anchors uniqueness can fail (two different minimum
+factorizations on six problems exist), though it does not always fail. A
+node for which no anchor can be written is not an atom: either it is a union
+of atoms (split it) or a part of one (merge it).
+
+The transfer kernel identifies the incidence and the gains. It does not
+identify the gate relation (an introduction order fits several gate DAGs),
+and it does not certify the learner's dynamics; [note 18](18-skill-atoms-and-granularity.md) gives the full
+moment-inequality test for that.
 
 ### 7.6 Granularity: two grains, two criteria
 
@@ -980,9 +1058,10 @@ With C₀ = 2c:
    falls.
 2. **Too fine costs a bounded factor; too coarse costs an exponential one.**
    k = 1 is within (1 + C₀/c)/p of the best for every learner; a ten-atom
-   step costs a slow learner ten times the optimum. One fine-grained graph
-   serves every learner nearly optimally, and a coarse one fails the slow
-   ones badly.
+   step costs a slow learner ten times the optimum. In this toy model one
+   fine-grained graph serves every learner nearly optimally, and a coarse
+   one fails the slow ones badly. With per-topic review overhead that
+   stops being true for topics (Theorem 6).
 3. **Which pass rate the 95% benchmark is.** At the optimum the *first-try*
    success of a step, p^{k*}, is 0.81, 0.73, 0.64 and 0.49 in the four rows,
    far below 95%. An earlier draft of this revision read that as a
@@ -996,11 +1075,13 @@ With C₀ = 2c:
    unchanged for p ≥ 0.8.
 4. **Measure stages, not atom counts.** Atoms differ in difficulty, so
    "k atoms" is not the right control variable. The measurable one is a
-   stage's first-try success and its completion within the cap. The lesson
-   grain criterion is: the largest stages whose completion probability,
-   compounded over the lesson, meets the target τ* that minimizes expected
-   minutes per atom under the measured C₀, c and retry cap. Math Academy's
-   94–95% is one point on that curve.
+   stage's first-try success and its completion within the cap, and it must
+   be measured jointly: two atoms with the same marginal success can favour
+   opposite cuts depending on whether their successes are correlated. [note 18](18-skill-atoms-and-granularity.md)
+   (Q7(c)) gives the exact optimum as a shortest path over cut points with a
+   pass-target constraint. Choosing the target itself needs a price for a
+   failed sitting or an external requirement; Math Academy's 94–95% is one
+   such requirement.
 5. **Stages pay the overhead once.** With stages retried on their own, the
    limit on atoms per topic comes from scheduling, not failure compounding:
    a topic is reviewed as a unit, so its atoms should be forgotten at
@@ -1013,7 +1094,9 @@ which makes coarse steps worse than shown.
 **The lower limit.** No stage can be finer than one atom (a stage teaching
 "half an atom" has no problem that isolates it, §7.3), and each stage
 carries overhead, so splitting stops at atoms. Between atoms and τ*, the
-asymmetry in point 2 says: when unsure, split.
+asymmetry in point 2 says: when unsure, split stages. Topics are
+different: their size trades pass rates against shared review, and the
+exact optimum of Theorem 6 decides it.
 
 ### 7.7 The documented cases, run through the procedure
 
@@ -1025,16 +1108,18 @@ breakdown of those subjects.
   Without the columns, the trace has one more step type: a decision to
   create the two area subgoals, cued by a part–whole figure. The two problems
   form a minimal pair whose gap is that decision, an atom by §7.3 and a
-  named concept nowhere. The original node mixed both atom sets, and the
-  flat curve is the mixture signature of §7.5. The criteria recover the
-  split that LFA found.
+  named concept nowhere. The procedure recovers the split that LFA found.
+  The flat curve was consistent with it, but by §7.5 a flat curve alone
+  could not have proved it.
 - **Story expressions.** The traces of 62+b and 62−f each use one
   expression-production step. The trace of 62+62−f also contains a step
   that substitutes one expression as an operand of another (the recursive
   production "expression → expression operator quantity"). That step is in
-  neither part, so I(q′) ≠ ∅ (Prop. 9c), and the composition ratio 0.25 is
-  its predicted signature. Substitution problems share that step, so H
-  predicts their transfer, which is what was observed. Forms such as 5·h−7
+  neither part, so I(q′) ≠ ∅ (Prop. 9c). The composition ratio 0.25 is
+  consistent with that, though by §7.5 a raw ratio needs calibration and
+  association to count as evidence. The stronger evidence is transfer:
+  substitution problems share the nesting step, so H predicts their
+  transfer to story problems, which is what was observed. Forms such as 5·h−7
   that showed no composition effect are the ones a solver can produce with
   a single well-practised template, so their traces lack the nesting step.
 - **Stages of a topic.** "Vanilla, then negatives, then fractions, then
@@ -1060,11 +1145,11 @@ fallbacks.
   atoms into stages and topics across learners of different bite size; and
   a proof that a proposer which can only name concepts cannot recover the
   atoms, while one asked about pairs of problems can.
-- **S8. Trace atoms are behavioural atoms** (added with the §7 revision).
-  Identifiability of the Boolean factorization T = M Γ Mᵀ of the transfer
-  kernel under the anchor condition of §7.3 and §7.5, with a hierarchy; and
-  conditions under which the MDL-shortest solver's atoms (§7.3) equal the
-  behavioural atoms (hypothesis H, §7.5).
+- **S8. Trace atoms are behavioural atoms** (added with the §7 revision;
+  answered in [note 18](18-skill-atoms-and-granularity.md)). Anchored Boolean factorizations of transfer are unique
+  and recoverable in polynomial time; production-system learners with local
+  updates satisfy the bridge; and no domain-only criterion (MDL included)
+  can certify that a solver's step types are the learner's units.
 - **S2. Canonical structure.** Existence, uniqueness and characterization
   of the minimal decision-sufficient breakdown (definition 1 or 2 of §6),
   with a stability bound (a small change in the learner population moves it
@@ -1161,6 +1246,8 @@ Most of this needs data we don't have yet. Five things don't:
   J. Math. Stat. Psychology* 48.
 - Ellis, K. et al. (2021). DreamCoder: bootstrapping inductive program
   synthesis with wake-sleep library learning. *PLDI*.
+- Esary, J. D., Proschan, F. & Walkup, D. W. (1967). Association of random
+  variables, with applications. *Annals of Mathematical Statistics* 38.
 - Falmagne, J.-C. & Doignon, J.-P. (2011). *Learning Spaces*. Springer.
 - Ferns, N., Panangaden, P. & Precup, D. (2004). Metrics for finite Markov
   decision processes. *UAI*.
