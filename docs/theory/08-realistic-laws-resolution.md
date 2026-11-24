@@ -2,7 +2,7 @@
 
 Research note for the [realistic-laws questions](06-open-problem-realistic-laws.md). Rewards are collected before the day's action. A review today produces age zero tomorrow. A skill which has never been learned contributes zero. A feasible review task resets the age of each learned skill it covers, even after an unsuccessful retrieval.
 
-**Results.** On the explicit positive stability grids of 04, reviews alone admit a constant-factor policy with polynomial time per decision and unrestricted startup. Approximating its numerical benchmark offline is NP-hard, and the local stationary occupation LP has unbounded gap even under a fixed law with $s/2\le z_-\le s=z_+$. A bounded lifetime stability range gives a separate policy that starts reviewing immediately. For lessons, allowing a smooth prerequisite gate to vanish at positive recalls destroys every constant-factor guarantee unless NP = RP. Strictly positive gates give a tractable boundary. For capped FSRS at difficulty one, **25,000 days of stability still admit a strictly optimal review at a younger age and a strictly optimal rest at an older age at the same price**. At least one fixed state remains strictly active at arbitrarily high prices. This rules out a finite Whittle index with a due-age threshold throughout any region starting at a few days. Nesting without eventual passivity is a weaker question; the proposed two-price reversal at 200 days has numerical evidence.
+**Results.** On the explicit positive stability grids of 04, reviews alone admit a constant-factor policy with polynomial time per decision and unrestricted startup. Approximating its numerical benchmark offline is NP-hard, and the local stationary occupation LP has unbounded gap even under a fixed law with $s/2\le z_-\le s=z_+$. A bounded lifetime stability range gives a separate policy that starts reviewing immediately. For lessons, allowing a smooth prerequisite gate to vanish at positive recalls destroys every constant-factor guarantee unless NP = RP. Strictly positive gates give a tractable boundary. For capped FSRS at difficulty one, **25,000 days of stability still admit a strictly optimal review at a younger age and a strictly optimal rest at an older age at the same price**. At least one fixed state remains strictly active at arbitrarily high prices. This rules out a finite Whittle index with a due-age threshold throughout any region starting at a few days. At difficulty ten a strict price reversal occurs at some positive age and some stability in $[115000,162000]$. This also disproves weak nesting of passive sets for vanishing-discount action selection. [Proof and gain certificates](#strict-price-reversal-at-large-stability)
 
 ## Lessons can impose a deadline even with fixed stability
 
@@ -625,7 +625,7 @@ at **every** state. The floating-point solve only chooses the potential $H$; the
 
 For the span computation the verifier uses a second virtual controller from one with 128 subdivisions per octave. It reviews at $\max(20,\lceil s\rceil)$, rounds down after a success, and restarts at one after a failure. Each step certifies that the real lapse successor protects that floor. If reaching the current level takes expected duration $t$ and $n$ reviews, the next level takes $(t+m+1)/r$ days and $(n+1)/r$ reviews: reaching the next level requires a geometrically distributed number of independent attempts from one. Upward rounding gives at most $24{,}942{,}321$ expected days and $14{,}120$ expected reviews to dominate $500{,}000$. Apply the discounted hitting comparison and take a centered limit. [Executable gain and span certificate](certificates/fsrs_average_gain.jl)
 
-These bounds are one-sided certificates for the actual continuous model. The open step is to enclose the renewal cost comparisons on the two finite age ranges tightly enough to certify the two opposite signs.
+These bounds are one-sided certificates for the actual continuous model. Certifying the particular pair of prices and split in this diagnostic would require enclosures of the two renewal cost differences. The gain comparison below establishes a reversal independently.
 
 ### Two-sided gain certificates at the diagnostic prices
 
@@ -662,7 +662,7 @@ For the first branch of the minimum use convexity of the exponential. For the se
 
 ### Bounding continuation differences without choosing a reference value
 
-The remaining sign test admits a sufficient condition involving only derivatives of fresh values. In particular it need not compare the absolute bias of two separately approximated policies. Here is the condition for the continuous FSRS arm.
+The diagnostic sign test admits a sufficient condition involving only derivatives of fresh values. In particular it need not compare the absolute bias of two separately approximated policies. Here is the condition for the continuous FSRS arm.
 
 Fix a positive invariant floor $d$ and work on $s\ge d$. Write $J_m=\sum_{j=0}^m\beta^j$, $b_m=1/J_m$, $L=m+1$, and $B_m=\sum_{j=0}^m\beta^jR(s,j)-\beta^m p$. Include $m=\infty$ with $b_\infty=1-\beta$, zero review charge and zero successor coefficient. If $K_mH$ is the expected fresh continuation on review at $m$, define
 $$
@@ -847,7 +847,7 @@ Indeed (12) bounds the cost of each additional review by $\Lambda\le G$. Monoton
 
 The verifier covers $[0,R(s,b_0)]$ with $b_0$ the claimed age cutoff. It chooses trial integer ages separately on each interval and verifies every destination, probability and strict payoff comparison with directed rounding. The 164 final intervals at $50000$ all give a margin above $0.0011$, and the 352 intervals at $150000$ all give a margin above $0.0338$. The zero recall endpoint covers arbitrarily long finite delays. Thus no training age $m\ge b_0$ maximizes (12), and harvesting is strictly suboptimal. If the claimed finite-price conclusion failed along prices tending to infinity, an unbounded subsequence of maximizing ages would yield an optimal harvest and a bounded subsequence would yield an optimal finite training age $m\ge b_0$, by the high-price limit proof. This excludes both alternatives. [Executable cutoff certificate](certificates/fsrs_stopped_comparison.jl)
 
-### One local shape estimate would settle the remaining comparison
+### A sufficient local shape estimate at 150,000 days
 
 At $s=150000,p=5000$, set $k=80000$. Denote the fresh success and lapse destinations at age $m$ by $Z_m,L_m$. Write $\sigma(x,y)=[h(y)-h(x)]/(y-x)$ for a secant slope of the actual fresh bias. It suffices that for each integer $1\le m<78000$ the following two local inequalities hold:
 $$
@@ -870,7 +870,7 @@ The same verifier checks positivity at all 77,999 ages. It lower-bounds the reca
 
 ### A cutoff on a stability interval and a gain comparison at one price
 
-At difficulty ten, fix any real stability $s$ in $I=[115000,162000]$.
+At difficulty ten, fix any real stability $s$ in $I=[115000,175000]$.
 For every sufficiently high finite price, all optimal fresh review ages obey
 $m<202\sqrt{s}$. The price from which this holds may depend on $s$.
 
@@ -894,24 +894,27 @@ encloses both deficits below one and verifies a positive surplus
 $u-v_1-v_2+v_1v_2$. Harvesting on this surplus leaves a stability at least
 the original lapse destination $L$.
 
-Both training lapse states dominate one, and $L\le420$. The hitting-time
-certificate bounds the expected number of reviews to reach 420 by 31 from
-one and by 24 from 64. For a lapse at $x$, the controller may instead try
+Both training lapse states dominate one, and $L\le435$. The hitting-time
+certificate bounds the expected number of reviews to reach 435 by 25 from
+one, by 16 from 64 and by 14 from 84. For a lapse at $x$, the controller may instead try
 one more review aimed at $L$. Its required real deficit is
 $\log(1+(L-x)_+/(Ax^v))/k$. When the rounded deficit bound $d_x<1$,
 a success reaches $L$, and the next lapse still dominates one.
-This gives the repair bound $\min(31,1+31d_x)$, with immediate fallback
-whenever the second term exceeds 31. If $x\ge L$ the repair can stop.
+This gives the repair bound $\min(25,1+25d_x)$, with immediate fallback
+whenever the second term exceeds 25. If $x\ge L$ the repair can stop.
 Substitution into (13) gives a strict improvement over every training age
 with $m\ge202\sqrt{s}$. The interval calculation covers all of $I$ in
-cells of width at most 256 and covers the competing deficits up to one.
-All 80,321 terminal rectangles have improvement greater than 0.00030.
+cells of width at most 96 and covers the competing deficits up to one.
+All 272,289 terminal rectangles have improvement greater than 0.000022.
 
 To exclude immediate harvesting, train once at the integer nearest
-0.3 times the stability cell midpoint. After a success harvest. After a
-lapse the state dominates 64, from which the controller can reach 420.
+0.30 times the stability cell midpoint below a left endpoint of 162,000,
+and 0.32 times the midpoint above or at that endpoint. After a success
+harvest. After a lapse the state dominates 64 or 84, respectively, from
+which the controller can reach 435.
 This dominates the destination of immediate harvest throughout $I$.
-The improvement $rZ-s-101.5[r+24(1-r)]$ exceeds 4.61 on every cell.
+The improvement $rZ-s-101.5[r+t(1-r)]$ exceeds 0.18 on every cell
+with $t=16$ or $14$, respectively.
 The finite-price conclusion now follows for each fixed $s$ by (12).
 [Interval and hitting-time certificate](certificates/fsrs_stability_band.jl)
 
@@ -931,4 +934,99 @@ $202\sqrt{s}$. At this fixed $s$, choose a sufficiently high finite price
 and let $j$ be its last maximizing age. Then $1\le j<202\sqrt{s}$.
 At age $j$, reviewing is strictly optimal at the higher price and
 waiting is strictly optimal at price 5,000 by the suffix comparison.
-The gain inequality itself remains to be certified.
+The same argument applies with the cutoff imposed on any subinterval of $I$. We use $J=[115000,162000]$ in the gain certificate below.
+
+### A continuous-state lower bound at price 5,000
+
+At difficulty ten, $g(5000)>0.22406991$. The witness describes a controller
+on virtual fresh stabilities $1\le s\le S=2^{34}$. It uses positive integer
+review ages and caps a success destination at $S$. The checker verifies that
+each selected lapse remains at least one. Starting at one, the ordered coupling
+implements the virtual decisions on the full arm with at least the same recall.
+
+**Summing recall at integer ages.** Put $r=(1+cm/s)^{-1/2}$ and let
+$B=2m/(1+1/r)+(1+r)/2$. The recall sum from age zero through $m$ obeys
+$$
+ B+\max(0,E_2-E_4)\ \le\ \sum_{j=0}^{m}R(s,j)\ \le\ B+E_2,\qquad
+ E_2=\frac{c(1-r^3)}{24s},\quad E_4=\frac{c^3(1-r^7)}{384s^3}.
+$$
+Indeed $R(s,t)$ is a probability mixture of $e^{-at}$, by the gamma integral
+with shape $1/2$ and scale $c/s$. For one exponential the difference between
+its exact sum and its integral plus the half-endpoints is
+$(1-e^{-am})K(a)$ with $K(a)=\tfrac12\coth(a/2)-1/a$.
+Convexity gives $K(a)\ge0$. Also $a/12-a^3/720\le K(a)\le a/12$.
+For the upper inequality multiply the difference by $12a(e^a-1)$.
+Its degree-$n$ coefficient times $n!$ equals $(n-3)(n-4)$ for $n\ge3$,
+and the earlier coefficients vanish. For the lower inequality multiply
+the difference by $720a(e^a-1)$. The coefficients through degree four
+vanish, and the higher coefficients times $n!$ are
+$(n-3)(n-5)(n-6)(n+8)$. Integration against the mixing law gives the two
+corrections through the first and third derivatives of recall at the endpoints.
+
+**Certifying the controller.** Use the supplied nondecreasing potential $H$,
+linear on 1,024 equal subdivisions of each dyadic octave and constant above
+$S$. On each resulting source interval the verifier seeks one integer age
+with nonnegative lower bound for
+$$
+ \sum_{j=0}^{m}R(s,j)-5000-G(m+1)
+     +rH(z_+)+(1-r)H(z_-)-H(s).
+$$
+It tries ages from the witness and subdivides the source interval as needed.
+At fixed $m$ it bounds the expression with $B$ in place of the sum using
+its midpoint value and an enclosure of its derivative over the full interval.
+In particular $r'=r(1-r^2)/(2s)$ and the derivative of the integral term
+$2m/(1+1/r)$ is $(1-r)^2/(cr)$. The update derivatives use the chain rule,
+all potential slopes crossed by each successor, and both branches of the
+capped lapse at a crossing. The verifier then adds the uniform lower
+correction $\max(0,E_2-E_4)$. The resulting inequalities hold on the
+entire virtual state space.
+
+Every chosen age is bounded, since the certificate uses a finite collection
+of intervals. Summing the inequalities through the last completed review at
+a deterministic horizon leaves a bounded potential difference and a bounded
+unfinished cycle. After division by the horizon the lower bound is $G$.
+The exact binary value used for $G$ exceeds the stated rational bound.
+[Verifier](certificates/fsrs_gain_comparison.jl) and
+[controller and potential ordinates](certificates/fsrs_gain_lower_control.txt.gz).
+
+### Strict price reversal at large stability
+
+**Theorem.** At difficulty ten, for every choice of a vanishing-discount
+bias at price $p_1=5000$, there is a stability $s\in[115000,162000]$
+such that for each sufficiently high finite price $p_2$ and each of its
+vanishing-discount biases, a positive integer age $j<202\sqrt{s}$ has
+strictly optimal waiting at $p_1$ and strictly optimal reviewing at $p_2$.
+The age may depend on the higher price and bias. In particular the passive
+sets under the ties-passive convention fail to nest as the price rises.
+
+**Proof.** Start both arms fresh at stability one. Let $g_J$ be the
+supremal gain at price 5,000 when a fresh first-review age must satisfy
+$m<202\sqrt{s}$ on $J=[115000,162000]$. The two executable bounds give
+$$
+                 g_J < 0.224069905 < 0.22406991 < g(5000).
+$$
+The right inequality is the explicit controller bound above. For the left
+inequality the upper potential uses the same dyadic knots, has nonnegative
+slopes, and extends with slope 18 past $2^{34}$. For every allowed cycle
+the sum of its centered reward and expected potential increment is
+nonpositive. On the compact region the checker uses the smaller of the
+integral upper bound and the quadrature upper bound $B+E_2$. On a
+rectangle $[s_l,s_h]\times[r_l,r_h]$ it can omit all its ages when
+$[s_l,s_h]\subseteq J$ and
+$s_l(r_h^{-2}-1)/c\ge202\sqrt{s_h}$. All other rectangles must pass
+the renewal inequality, contain no positive integer age, or subdivide.
+Age zero has excess $1-5000-G<0$. The checker handles the unbounded
+stability exterior and the unfinished interval by the linear-potential
+estimate in the two-sided gain proof. This bounds all restricted
+policies, including indefinite waiting.
+
+The upper certificate verifies 5,570,894 rectangles counting subdivisions,
+and the lower certificate verifies 153,172 source intervals on the virtual
+arm. Both compare their exact binary gain parameters with the rational
+endpoints displayed above. The single-price reduction on $J$ now yields
+the asserted $s$ and $j$. The lower-price decision is strict for the chosen
+bias and the higher-price cutoff holds for every choice of bias. This
+proves the reversal for any selection rule covered by the theorem. ∎
+[Executable comparison](certificates/fsrs_gain_comparison.jl),
+[upper potential](certificates/fsrs_gain_cap_upper.txt.gz), and
+[lower potential and review ages](certificates/fsrs_gain_lower_control.txt.gz).

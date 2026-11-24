@@ -60,10 +60,7 @@ function recall_factors(w, r)
     end
 end
 function segment(w, s)
-    s < first(w.grid) && return 0
-    s >= last(w.grid) && return length(w.grid)
-    # Endpoints consist of each octave divided into 32 equal dyadic intervals.
-    1 + (exponent(s)+6)*32 + floor(Int, (significand(s)-1)*32)
+    searchsortedlast(w.grid,s)
 end
 function potential(w, s)
     i = segment(w, s)
@@ -89,10 +86,14 @@ function area(w, r)
     (invr-point(1.))*(point(2.)-point(w.gain)-point(w.gain)*invr)/curve
 end
 
-function cover(w, sl, sh, rl, rh, depth=0)
+function cover(w, sl, sh, rl, rh, depth=0; trapezoid=false, cap=nothing)
     s, r = Interval(sl,sh), Interval(rl,rh)
     gain = point(w.gain)
     u = point(1.)-r
+    if !isnothing(cap) && cap.lo<=sl && sh<=cap.hi
+        least = point(sl)/curve*(point(1.)/(point(rh)*point(rh))-point(1.))
+        least.lo >= (point(cap.factor)*increasing(sqrt,point(sh))).hi && return 1
+    end
     if rl > 0
         ages = s/curve*(point(1.)/(r*r)-point(1.))
         ceil(max(1.,ages.lo)) > floor(ages.hi) && return 1
@@ -103,6 +104,13 @@ function cover(w, sl, sh, rl, rh, depth=0)
     high_success = potential(w,zhi.hi).hi
     high_lapse = potential(w,lhi.hi).hi
     fixed = point(1.)-point(w.price)-gain
+    if trapezoid
+        # Relative to the left-endpoint integral upper bound, the trapezoid
+        # correction for this power curve is at most (f'(m)-f'(0))/12.
+        correction = (point(rh)-point(1.))*point(.5) +
+                     curve*(point(1.)-point(rl)*point(rl)*point(rl))/(point(24.)*point(sl))
+        fixed += point(min(0.,correction.hi))
+    end
     direct = fixed + s*point(area_hi) + point(rh)*point(high_success) +
              (point(1.)-point(rh))*point(high_lapse)-potential(w,sl)
     direct.hi <= 0 && return 1
@@ -146,9 +154,9 @@ function cover(w, sl, sh, rl, rh, depth=0)
     end
     depth < 70 || error("unverified rectangle: ($sl,$sh) x ($rl,$rh)")
     if width_s > width_r
-        return 1+cover(w,sl,sm,rl,rh,depth+1)+cover(w,sm,sh,rl,rh,depth+1)
+        return 1+cover(w,sl,sm,rl,rh,depth+1;trapezoid,cap)+cover(w,sm,sh,rl,rh,depth+1;trapezoid,cap)
     end
-    1+cover(w,sl,sh,rl,rm,depth+1)+cover(w,sl,sh,rm,rh,depth+1)
+    1+cover(w,sl,sh,rl,rm,depth+1;trapezoid,cap)+cover(w,sl,sh,rm,rh,depth+1;trapezoid,cap)
 end
 
 function verify_tail(w)
