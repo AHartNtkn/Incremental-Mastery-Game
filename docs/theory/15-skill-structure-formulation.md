@@ -522,8 +522,9 @@ what is given. §7.3 is the procedure. §7.4 states what it guarantees, and
 under which hypotheses; every failure ends up either impossible or a
 violation of a named, testable hypothesis. §7.5 is how the hypotheses are
 tested with learner data. §7.6 gives the two grains, §7.7 runs the
-documented cases through the procedure, and §7.8 records how the follow-up
-results (notes 18 and 20) turn its remaining choices into rules.
+documented cases through the procedure, §7.8 records how the follow-up
+results (notes 18 and 20) turn its remaining choices into rules, and §7.9
+adds the rules from the first trial run (notes 21 and 22).
 
 ### 7.1 What the theory must exclude
 
@@ -732,7 +733,9 @@ case, and the gap between them is a leap. The unnamed nodes are the gaps.
    splits. (Each split strictly refines a partition of the finite set Σ_D,
    so this terminates.)
 4. *Anchor.* Order the atoms so that each has an anchor in the bank; write
-   anchors where missing. The order is the candidate prerequisite order.
+   anchors where missing. The order is a *requirement* order relative to
+   the declared problem formats, not a learning-gate order; the edges
+   shipped are chosen by §7.9 item 2.
 5. *Fill gaps.* For every admissible atom set that will be taught, find a
    chain from the base to it that adds one atom at a time through atom sets
    that real problems have, adding problems where needed (Proposition 9b).
@@ -1206,13 +1209,129 @@ After these results the procedure has one step-by-step form with a cost for
 each step: candidates from traces (no data); intact-versus-split tests per
 atom (linear in contexts); repair by edit search if the whole-matrix test
 rejects; base chosen by expected cost; accessibility repaired by Steiner
-tree; shared one-atom stages with per-player topics. The remaining
+tree; shared one-atom stages, with topics fixed in advance for every
+player (decision 2026-11-24) at note 20's fixed-topic price. The remaining
 assumptions are the learner-model ones: local updates, independent atom
 attempts within a stage, and a known calibration.
 
-A first trial of the procedure on a real subject found further choices it
-leaves open, chiefly that the admitted problem formats decide both the atoms
-and the order; they are posed in [note 21](21-trial-run-euclid-book-one.md).
+### 7.9 Rules from the first trial run
+
+A trial of P on a real subject ([note 21](21-trial-run-euclid-book-one.md),
+answered in [note 22](22-euclid-book-one-resolution.md)) found choices P left
+open. The answers turn each into a rule that needs no researcher. Only the
+general rules are recorded here.
+
+1. **Declare the formats before computing anything.** For each problem,
+   list the format operators allowed on it (supply any set of step
+   instances, supply a prefix, supply a decision, probe one decision alone)
+   and take the reachable masks of active step instances. Atoms are the
+   types with equal occurrence supports over those masks; a requires b when
+   every mask containing b contains a. Consequences: with free supply of
+   any instances every type is its own atom and there is *no* requirement
+   order; with prefix supply only, later steps are required by earlier
+   ones (backward-chaining order); whole problems alone give the
+   composition order. Adding formats can only split atoms and remove
+   implications. Publish the requirement order *and* the minimal contexts
+   in which each atom can be introduced, since the order alone does not say
+   which introductions are feasible. If supplied work must be read or used,
+   give each supplied type a reading type (the same unit, a separate unit,
+   or base) and compute rows with it. None of this identifies a learning
+   gate.
+2. **Choose the one common DAG by expected cost.** A design is the common
+   DAG plus one anchor per atom (every other atom of the anchor must precede
+   it). For a finite menu of designs and a prior over worlds (true gates,
+   transfer, learner process), compute expected study minutes L(d, w) per
+   design and take the Bayes minimizer (or the minimax-regret one). Stage
+   minutes at success s with cap l per sitting are I + d₀/s + D₀(1−u)/u,
+   u = 1 − (1−s)^l. A per-edge rule, include e iff (1−p_e)·d_e ≤ p_e·f_e
+   (d_e the cost of a spurious edge, f_e of a missing gate), is exact only
+   when losses add; with path delays evaluate whole graphs, because the
+   decision can reverse at the same marginals. Choose anchors in the same
+   enumeration. An experiment is worth running iff it lowers the Bayes risk
+   of the design choice by more than its cost; revisions over cohorts
+   follow the corresponding dynamic program. Never fill the order from the
+   source's presentation order.
+3. **Type steps by a declared key, not by unrestricted generalization.** A
+   step instance's key is (role: execute, infer, recognize, choose or
+   manage proof scope; typed conclusion predicate; multiset of typed premise
+   predicates; for a decision, its goal and feature schema when known), with
+   names erased and canonicalized under the declared symmetries. Equal keys
+   are one type. This is invariant under relabelling, independent of
+   processing order, and stable under bank growth (old instances never
+   change class). Anti-unification may describe a class but never unites
+   different keys. A specialized instance belongs to the general type when
+   it consumes the general premises; if checking that the special case
+   meets them is work, that check is its own step. When a lattice of
+   generalities is admissible, pick the partition minimizing certification
+   cost plus expected teaching cost (for a tree, the minimum below v is
+   min{J(v), Σ children}).
+4. **Derived moves need a budget to be tested.** A move m with a valid
+   expansion is never forced by a correctness-only item. With a move or
+   time budget b it is forced exactly when d_m ≤ b < d₀ (cheapest solution
+   with m, cheapest without). The response law with a budget is
+   p = g + (1−s−g) Σ_X Pr(X) H_b(X), H_b the chance the search and execution
+   succeed by the deadline from recalled set X. The alternative design, a
+   restricted tool palette, certifies use only in that tool context. Check
+   every route, including other results that bypass m.
+5. **Lesson and test interfaces must satisfy coverage and evidence.**
+   Subtract interface-computed step *instances* (a whole type only when all
+   its instances are supplied) and use one vocabulary across lessons, gates
+   and targets. Coverage: every row used as a target or gate requires only
+   units practised by then. Evidence: each unit introduced at a stage has a
+   scored gate row containing it with all its other requirements earlier,
+   and the gate's pass must actually depend on that row. Ending a stage in
+   test mode suffices only if its final practice meets both conditions and
+   introduces one new unit. A gesture that bundles separately learned units
+   is a leap invisible at gesture grain; certifying it needs probes that
+   separate the parts.
+6. **Traces depend on the repertoire.** Index rows by (problem, available
+   tools S, solution strategy π). Atoms are equal columns over all feasible
+   rows. Plan no-leap teaching on the state graph of (S, mastered units),
+   with each tool's unlock rule; accessibility of rows pooled across states
+   is not enough, because an unlocked shortcut can remove the only one-unit
+   route. Recognizing which move applies costs one decision unit per
+   independently trained applicability detector (m anchors for m moves)
+   under a per-move model, and up to one per confusable pair under a
+   pairwise model; per-move scores fit pairwise choices only if log-odds
+   sum to zero around every cycle.
+7. **Coverage of new problems needs a search model.** For problems solved
+   by search, p = g + (1−s−g) Σ_X K_b(q, X) Pr(X), K_b the chance the search
+   policy finds and executes a proof within budget from recalled set X; with
+   recall ≥ r on a taught route and its heuristics W_q, and conditional
+   success ≥ α_q, p's calibrated part is at least α_q r^{|W_q|}. A sound,
+   complete search gives no fixed-budget guarantee. A finite plateau of
+   decision types on a generator is evidence only with a proof that the
+   generator's signature space is finite. The logical dependency graph of a
+   deductive subject enters only as the legality of citations within a
+   problem; proving a result and using it can have disjoint rows. How much
+   D weighs using, reproducing and new problems is a design input.
+8. **Long items have a pass ceiling.** With n_u uses of atom u, each
+   executing correctly with probability d_u,
+   p = g + (1−s−g) ∏ R_u ∏ d_u^{n_u}. Check every whole-item pass target
+   p*: it needs ∏R ≥ (p*−g)/[(1−s−g)∏ d_u^{n_u}], and a value above 1
+   means the target is infeasible (40 uses at 0.99 cap a pass at 0.67).
+   Whole-item outcomes cannot separate per-use error from item slip. A
+   move log's likelihood is a forward recursion over latent states; it adds
+   information beyond pass/fail exactly when the log's law given the
+   outcome differs between hypotheses. Logs need opportunity onset, drag
+   start and release times, alternatives offered and censoring, and
+   latency alone gives no absolute recall.
+9. **Answers that are procedures are checked by replay with exact branch
+   semantics.** Record each branch choice by an orientation sign relative to
+   ordered named operands, so replay is continuous away from degenerate
+   cases. Correctness on a distribution of instances is decidable when the
+   distribution is a stated mixture of semialgebraic strata (a failure set
+   of lower dimension); in general it is not. m ≥ log(1/δ)/(−log(1−ε))
+   replays on fresh held-out instances bound the failure rate by ε; no
+   finite replay certifies zero. Configuration cases are separable exactly
+   when the two occurrence flags can differ on a legal instance, an
+   existential real-feasibility question.
+10. **Practice and probe incidence may differ.** If transfer is asymmetric,
+    model T = M diag(γ) Nᵀ, M what practice exercises and N what probes
+    require; the smallest model is found by enumerating supports with a
+    linear program. A chain of requirement sets is not a teaching chain:
+    a stage teaches u only if its practice exercises exactly one new unit,
+    u, and its gate requires it.
 
 ## 8. The theorems and conjectures that would settle the process
 
