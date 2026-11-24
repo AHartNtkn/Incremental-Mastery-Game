@@ -197,7 +197,7 @@ whether the components are right.
   questions by LLM-judged similarity and reports component models that
   predict performance better than expert ones; Moore et al. 2024 generate
   and tag components from questions with an LLM. Both score the LLM's output
-  against learner data, which is the move this note recommends. [Lit,
+  against learner data, which is the approach this note recommends. [Lit,
   abstract-level]
 - **Prerequisites from data.** Ordering theory and item tree analysis
   (Airasian & Bart 1973; Schrepp 2003); causal discovery of prerequisites
@@ -491,8 +491,9 @@ spaces (§1.2), adding problems never contradicts the old structure restricted
 to the old problems. It can *refine* it: a new problem that separates two
 components that always co-occurred splits a component in two. The
 mastery-learning skill's "expand lazily" and LFA's split-and-merge search are
-both sequences of such local moves. The question that would settle whether
-lazy, local building is safe is whether these moves are **confluent**: does
+both sequences of such local refinements. The question that would settle
+whether lazy, local building is safe is whether these refinements are
+**confluent**: does
 every order of local refinements end at the same structure? [Conjecture:
 yes with exact data; with noisy data, yes with probability tending to one
 under suitable thresholds.] (note 16, Q5)
@@ -662,43 +663,42 @@ packaging sets the grain of the *actions*: what a lesson teaches at once
 (Proposition 8 applies here). A breakdown can be right on one and wrong on
 the other.
 
-### 7.5 Using a move, recognizing it, and combining moves are different atoms
+### 7.5 Applying a procedure, recognizing when it applies, and combining procedures are different atoms
 
-Added after Anthony's second follow-up. The units of §7.3 are not only
-"moves" (a proposition, a rule, an operation). For each move there are at
-least three kinds of atom, and a breakdown that has one node per move
-silently merges them.
+Added after Anthony's second follow-up. Here a *procedure* is anything a
+solution applies as one unit: a rule, a method, a theorem used as a step.
+For each procedure there are at least three kinds of atom, and a breakdown
+with one node per procedure silently merges them.
 
-- **Execution** e_m: carrying out move m when you've been told to use it
-  ("by Proposition I.4, the triangles are congruent; finish the step").
-- **Recognition** d_m: seeing that m applies when nothing says so, and
-  choosing it over the moves it could be confused with. Recognition is
+- **Execution** e_r: carrying out procedure r when told to use it.
+- **Recognition** d_r: seeing that r applies when nothing says so, and
+  choosing it over the procedures it could be confused with. Recognition is
   relative to a set of alternatives, so there can be one such atom per
-  context of confusable moves, not just one per move.
-- **Combination** i_{m→m′}: chaining moves, carrying the output of one into
-  the input of the next, in an order the problem doesn't state. This is the
-  "integrative" component of §1.4, revealed by the composition effect.
+  context of confusable procedures, not just one per procedure.
+- **Combination** i_{r→r′}: chaining procedures, carrying the output of one
+  into the input of the next, in an order the problem doesn't state. This is
+  the "integrative" component of §1.4, revealed by the composition effect.
 
 **In the component model.** [Derived] These are just different components,
 and which ones a problem uses is a property of how the problem is posed:
 
 | Problem | K(q) |
 |---|---|
-| Cued: "use m" | {e_m} |
-| Uncued, m is the only plausible move | {e_m} plus a weak d_m |
-| Uncued, among confusable moves C | {e_m, d_{m∣C}} |
-| Multi-step, steps not given | {e_m, e_m′, d's for each step, i_{m→m′}} |
-| Multi-step, broken into given parts | {e_m, e_m′} |
+| Cued: "use r" | {e_r} |
+| Uncued, r is the only plausible procedure | {e_r} plus a weak d_r |
+| Uncued, among confusable procedures C | {e_r, d_{r∣C}} |
+| Multi-step, steps not given | {e_r, e_r′, d's for each step, i_{r→r′}} |
+| Multi-step, broken into given parts | {e_r, e_r′} |
 
 Two consequences follow directly.
 
 1. **A gate built from cued problems cannot test recognition.** By
-   Proposition 6, a problem whose K(q) lacks d_m carries no information
-   about d_m. Lessons naturally produce cued problems (the lesson is about
-   m, so m is the expected move), so a node that passes its gate on its own
-   lesson's problems has shown e_m, not d_m. The mastery-learning skill's
-   rule that a stem must not name the method addresses this, but only one
-   item at a time; the node structure itself has no place for d_m.
+   Proposition 6, a problem whose K(q) lacks d_r carries no information
+   about d_r. Lessons naturally produce cued problems (the lesson is about
+   r, so r is the expected procedure), so a node that passes its gate on its
+   own lesson's problems has shown e_r, not d_r. The mastery-learning
+   skill's rule that a stem must not name the method addresses this, but
+   only one item at a time; the node structure itself has no place for d_r.
 2. **Each kind is identified by a contrast.** Recognition shows up as the
    gap between cued and uncued versions of the same problem, for learners
    who solve the cued version: if P(uncued) < P(cued) beyond what slips
@@ -715,28 +715,22 @@ mathematics, and the benefit is attributed to learning to discriminate which
 method applies (Rohrer & Taylor 2007; Rohrer, Dedrick & Stershic 2015). If
 recognition were part of execution, blocked practice would teach it too.
 
-**How many nodes, then?** [Derived, counting only] For a body of material
-with M moves, a breakdown with all three kinds has
+**How many nodes, then?** [Derived, counting only] For material with P
+procedures, a breakdown with all three kinds has
 
-  N = M (executions) + R (recognition contexts) + I (combinations),
+  N = P (executions) + R (recognition contexts) + I (combinations),
 
-where R is the number of (move, set of confusable alternatives) pairs that
-occur uncued in the target problems, and I is the number of move sequences
-whose composite shows a residual. R and I are not free choices: R is read
-off the target problem set, and I is bounded above by the number of
-distinct adjacent move pairs in the target problems' solutions, and settled
-below that by the composition test. So the node count is a measurable
-function of the target problems and the learners, not of how anyone chose to
-name things.
-
-For Euclid's *Elements*, this means the count of propositions is only M,
-the execution count, and probably not even that: a proposition whose proof
-is the target is itself a combination of earlier moves, and its own use in
-later proofs is a separate execution and recognition. I can't give a number
-for N without the target problem set; the point is that the proposition
-count is a lower bound on one of three terms, not an estimate of N. Each
-term also still splits by the step-size rule of §7.4 if its lesson is too
-big a step.
+where R is the number of (procedure, set of confusable alternatives) pairs
+that occur uncued in the target problems, and I is the number of procedure
+sequences whose composite shows a residual. R and I are not free choices: R
+is read off the target problem set, and I is bounded above by the number of
+distinct adjacent procedure pairs in the target problems' solutions, and
+settled below that by the composition test. So the node count is a
+measurable function of the target problems and the learners, not of how
+anyone chose to name things. A count of the named items in a source (a
+textbook's sections, a list of theorems) is at best an estimate of P, one
+of the three terms. Each term also still splits by the step-size rule of
+§7.4 if its lesson is too big a step.
 
 **What this asks of the theory.** The representation question of §7.3
 (note 16, Q7(a)) has to allow components of all three kinds, and the
@@ -783,8 +777,8 @@ fallbacks.
   atoms, while one asked about pairs of problems can.
 - **S2. Canonical structure.** Existence, uniqueness and characterization
   of the minimal decision-sufficient breakdown (definition 1 or 2 of §6),
-  with a stability bound (a small change in the learner population moves it
-  a little). Settles what "objectively best" means.
+  with a stability bound (a small change in the learner population changes it
+  only a little). Settles what "objectively best" means.
 - **S3. Test value and bank design.** The optimal gate under the component
   model with forgetting, and the smallest bank that both identifies the
   structure and supports the gates. Includes whether path-composition
@@ -807,7 +801,7 @@ Most of this needs data we don't have yet. Five things don't:
 1. **Make problems, not topics, the unit**, and generate them by composition
    where the domain allows (4th-grade arithmetic does: a problem is a chain
    of operations). Then K(q) comes from the generator, not from tagging.
-   This is the Princeton move, applied to procedures.
+   This is the Princeton idea, applied to procedures.
 2. **Measure the breakdown procedure's consistency extensionally** (§5):
    several runs of the mastery-learning skill's procedure on the prototype's
    target, compared by overlap matrix. That gives a baseline number before
