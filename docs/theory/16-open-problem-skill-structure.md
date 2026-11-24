@@ -340,9 +340,9 @@ complexity of sorting a poset); or the gate-only version (G unknown, K known).
 
 ### Q5. Is local, incremental building safe?
 
-> **Q5.** Define the local refinements (add a problem, split a component, merge
+> **Q5.** Define the local moves (add a problem, split a component, merge
 > two components, add or remove an edge), each triggered by a statistical
-> test. Show that with exact tests the refinements terminate, and that every
+> test. Show that with exact tests the moves terminate, and that every
 > order of applying them reaches the same breakdown (confluence), equal to
 > the canonical one of Q2; and that with noisy tests this holds with
 > probability tending to one under suitable thresholds.
@@ -418,10 +418,7 @@ come apart. The questions are about the converse, and about packaging.
 > success p ranges over [p₋, p₊], and the price of using one packaging for
 > all of them. (d) Show that a proposer that can only answer with named
 > concepts cannot recover the atoms, and give the query cost for a proposer
-> asked about pairs of problems instead. (e) Show that execution,
-> recognition and combination atoms (below) are identified from cued,
-> uncued and composite versions of the same problems, and give the
-> smallest such design.
+> asked about pairs of problems instead.
 
 (a) is a representation theorem. In the deterministic, static case it is
 classical: the families of solvable-problem sets explained by conjunctive
@@ -461,20 +458,6 @@ the number of pairwise queries (plus learner data) needed to recover them.
 Results on learning partitions and orders from pairwise queries (e.g.
 Daskalakis et al. 2011 for posets) are the natural starting point.
 
-(e) For each procedure r a solution can apply (a rule, a method, a
-theorem used as a step) there are at least three kinds of atom: executing r
-when told to; recognizing that r applies, among a set C of confusable
-procedures, when nothing says so (d_{r∣C}); and chaining r with another
-procedure r′ in an unstated order (i_{r→r′}). Which ones a problem uses
-depends on how it is posed: a cued problem uses only e_r; an uncued one also
-d_{r∣C}; a composite one also the i's. Interleaving studies (Rohrer,
-Dedrick & Stershic 2015) suggest recognition is learned separately from
-execution. We want: identifiability of all three kinds under the section 1
-model from a bank containing cued, uncued and composite versions; the
-smallest such bank; and the node count N = P + R + I (procedures,
-recognition contexts, combinations that show a composition residual) as an
-estimable quantity, with confidence bounds from learner data.
-
 Acceptable partial results, in decreasing order of value: (c) alone; (d)
 without learner data; (a) without forgetting (static, noisy); (b) for two
 atoms with exponential forgetting.
@@ -513,8 +496,7 @@ atoms with exponential forgetting.
   embedding model with a guarantee, rather than by judgment.
 - **Q7** decides how we produce the node list in the first place: from
   variations of problems rather than from named concepts, how fine to make
-  it, whether recognizing and combining procedures get nodes of their own, and
-  which symptoms in learner data tell us a node must be split.
+  it, and which symptoms in learner data tell us a node must be split.
 
 ## References
 
@@ -571,8 +553,6 @@ atoms with exponential forgetting.
 - Martin, B., Mitrovic, A., Koedinger, K. R. & Mathan, S. (2011).
   Evaluating and improving adaptive educational systems with learning
   curves. *User Modeling and User-Adapted Interaction* 21.
-- Rohrer, D., Dedrick, R. F. & Stershic, S. (2015). Interleaved practice
-  improves mathematics learning. *J. Educational Psychology* 107(3).
 - Shalizi, C. R. & Crutchfield, J. P. (2001). Computational mechanics:
   pattern and prediction, structure and simplicity. *J. Statistical
   Physics* 104.
