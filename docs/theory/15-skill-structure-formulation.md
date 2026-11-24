@@ -60,11 +60,15 @@ and the closed form derives several of the mastery-learning skill's rules
 for writing diagnostics.
 
 Before any of this, someone must decide what the skills *are*. Section 7
-treats that separately: the right units are defined by learner behaviour
-(problems that are interchangeable for every learner), most of them have no
-textbook name, and the step size has a closed-form trade-off in which steps
-that are too fine cost a bounded factor and steps that are too coarse cost
-an exponential one.
+treats that separately. The domain is given as a distribution of problems,
+never as a list of named concepts. Before any data, the units (atoms) are the
+classes of solution steps that never occur apart in the domain, and the
+unnamed nodes are the gaps between minimal pairs of problems: what one
+problem's solution does that its nearest simpler problem's does not. After
+data, atoms are the factors of the transfer kernel, and the hypothesis that
+the two coincide is testable. The step size has a closed-form trade-off in
+which steps that are too fine cost a bounded factor and steps that are too
+coarse cost an exponential one.
 
 What does not exist yet, and is the research ask: identifiability theory for
 the dynamic model; a proof that the "best" breakdown is unique and how to
@@ -445,7 +449,12 @@ the likelihood.
 
 **The embedding layer.** A trained embedding φ(q) of each problem is the
 practical way to extend a breakdown to new problems: predict K(q), s_q and
-g_q from φ(q). It is judged by the same criteria, on **held-out problems**:
+g_q from φ(q). What gets embedded matters. An embedding of problem *text*
+clusters problems by topic vocabulary, which reproduces the named-concept
+partition that §7.1 shows is too coarse. The input should be the problem's
+solution trace, step by step: embed steps, cluster them into step types,
+and choose the clustering resolution by its stability across resamples and
+across repeated proposer runs; then merge inseparable steps (§7.3). It is judged by the same criteria, on **held-out problems**:
 given learners' histories on the old problems, how well does the predicted
 K(q) for a new problem forecast their answers on it? That is an objective
 test of "semantic" skill assignment that never reads a description. A good
@@ -499,10 +508,17 @@ under suitable thresholds.] (note 16, Q5)
 
 ## 7. Identifying the skills, and their grain
 
-Added after Anthony's follow-up: before anything can be organized into a
-graph, someone has to decide *what the skills are*. This is a separate
-question from how they depend on each other, and it is where AI breakdowns
-fail most often.
+Revised 2026-11-24 after Anthony's follow-up. Before anything can be
+organized into a graph, someone has to decide *what the skills are*. This is
+a separate question from how they depend on each other, and it is where AI
+breakdowns fail most often. The first version of this section defined the
+units only by learner behaviour, which left the step that goes wrong (the
+first breakdown, before any data) to prose advice. This version gives an
+object that exists before data (§7.3), a uniqueness condition (§7.4), a
+corrected behavioural definition that the pre-data object can be tested
+against (§7.5), one criterion for each of the two grains (§7.6), and checks
+that replace the "ten times the named concepts" rule of thumb (§7.7).
+Section 7.8 runs three documented cases through it.
 
 ### 7.1 The failure mode
 
@@ -515,103 +531,296 @@ Skycak: "a typical calculus textbook might consist of 100 steps (10 chapters
 10x more finely scaffolded than what you'd find elsewhere" (*The Math
 Academy Way*, p. 217). Most of those steps have no common name. They are the
 special cases, the choices between methods, and the combinations that a
-textbook leaves to "a logical leap that wasn't explicitly covered" (p. 402). When Math Academy raises a lesson's pass rate, it does so by
-"adding an intermediate knowledge point to a lesson, or occasionally even
-splitting an entire topic into two or more different topics" (p. 305), and
-it reports first-try pass rates of 95% that way.
+textbook leaves to "a logical leap that wasn't explicitly covered" (p. 402).
+When a lesson's pass rate falls short of their 94–95% benchmark ("75% or
+something like that"), they find the knowledge point where learners fail
+and add an intermediate one or split the topic; one curriculum author
+estimates using the split tool about 500 times (Math Academy Podcast #4,
+part 2).
 
-The mastery-learning skill guards against this only indirectly: it warns
-that experts omit a third to three-quarters of decision steps (Clark et al.
-2008) and asks for a step-by-step novice solution with every decision listed.
-It has no rule that says "a named concept is probably several nodes".
+Three documented cases show what the missing units look like.
+
+- **Geometry area (DataShop; Stamper & Koedinger 2011).** A cognitive
+  tutor's model had a component "compose-by-addition" for problems such as
+  "the area of a square minus the area of a circle inside it". Its learning
+  curve was flat: error rates did not fall with practice. In most of its
+  problems the tutor's worksheet already had columns for the two
+  intermediate areas; in four, the student had to set those subgoals
+  themselves. Giving those four a new component, "decompose", lowered AIC
+  and BIC, and a tutor redesigned around it reached mastery in 25% less time
+  (Koedinger, Stamper, McLaughlin & Nixon 2013).
+- **Writing expressions for story problems (Koedinger & McLaughlin
+  2016).** On the "class" item, students wrote the two one-operator
+  expressions 62+b and 62−f correctly 75% and 70% of the time, so both about
+  53% of the time; they wrote the two-operator expression 62+62−f 13% of the
+  time. The ratio 0.13/0.53 ≈ 0.25 is the probability of composing given
+  both parts. The missing skill is placing one expression inside another,
+  which no syllabus names. Practice on bare substitution problems, which
+  look nothing like story problems but exercise that nesting, transferred
+  to the story items.
+- **Math Academy's stages.** A topic is a "vanilla" case and then one twist
+  per knowledge point ("negative numbers or odd exponents", then "fractions
+  or radicals"), the last often combining them. Even a narrow-sounding
+  topic such as adding fractions with unlike denominators sits on two
+  separate prerequisites, a version "using models" and "adding fractions and
+  whole numbers" (*The Math Academy Way*, p. 70).
+
+**The failure mode, stated exactly.** Named concepts partition problems by
+*what is computed*: an area, an expression for a story, a sum of fractions.
+The units learners acquire separately are distinguished by *what the solver
+must produce or decide*: whether a subgoal is given or must be created, how
+deeply one expression nests in another, which special case applies, which
+representation is used. Those features cut across the named concepts, so
+the partition by names is coarser than the partition learners need, and the
+error is systematic, not random. It shows in data as flat or bumpy learning
+curves, as a composite much harder than the product of its parts, and as a
+pass rate that drops at one stage.
 
 **Why names are the wrong units.** [Derived, informal] Names exist to
-communicate content between people who already know it. They are a code
-chosen for describing the subject compactly. Nodes have to be chosen for
-something else: each one must be a single step a learner can take. Nothing
-forces the two to coincide, and the expert blind spot (Nathan & Petrosino
-2003) predicts they don't: experts no longer experience the intermediate
-steps as separate. A proposer that can only output names will therefore
-under-split systematically. Since every run makes the same omission,
-repeating it and aggregating does not help (§5).
+communicate content between people who already know it; they are a code
+chosen for describing the subject compactly, and they name results, not the
+moves that produce them. Nodes have to be chosen for something else: each
+must be a single step a learner can take. The expert blind spot (Nathan &
+Petrosino 2003) and the finding that experts omit a third to three-quarters
+of decision steps (Clark et al. 2008) predict that the two codes differ
+exactly at the decisions and compositions. A proposer that outputs names
+will therefore under-split, every run the same way, so repeating it and
+aggregating does not help (§5).
 
-### 7.2 Two different choices
+### 7.2 What is given: the domain as a problem distribution
 
-Choosing "the skills" bundles two choices that should be separated.
+**Definition (domain).** A domain is a triple (𝒬, D, ✓): a problem space 𝒬,
+a target distribution D over 𝒬 (the problems someone with the skill must be
+able to solve, with their frequencies), and a correctness checker ✓.
+Mastering the domain means solving draws from D reliably over time (§2).
+
+Source material is used only to estimate D: its exercises, worked examples
+and exam problems are samples, and a generator can extend them. Its headings
+and named concepts are never input to the construction below. That is a
+deliberate choice, and it is the whole fix for §7.1 at the level of inputs:
+the named partition cannot be reproduced if it is never read.
+
+Choosing the skills bundles two further choices that should be kept apart.
 
 1. **The atoms:** which distinctions between problems are real for
-   learners. This is a fact about the learner population, the same for
-   everyone who builds the graph.
+   learners. A fact about the domain and the learner population.
 2. **The packaging:** how many atoms go into one lesson stage, and how many
-   stages into one topic. This depends on how big a step learners can take
-   (Math Academy's "bite size"), and is an optimization, not a fact.
+   stages into one topic. An optimization that depends on how big a step
+   learners can take (§7.6).
 
-Textbook sections fail on both: they hide atoms (two problem types the
-learner must learn separately share one node, so the scheduler can't track
-them separately), and they are too big a step (§7.4).
+### 7.3 Before any data: atoms from solution traces
 
-### 7.3 The atoms, defined by behaviour
+**The idea in plain terms.** The only reliable way to find out what a skill
+consists of is to look at the skill being exercised: a worked solution to a
+concrete problem. Split the solution into its separate steps, even if you
+don't yet understand them. For each step, find or write a problem that
+exercises it on top of things already known. Recurse on any step that is
+itself unfamiliar until every step is one the learner can already do. Then
+line up worked solutions of slightly different problems: whatever the harder
+one's solution does that the easier one's doesn't is a unit, and most such
+differences have no name. (This is the procedure Anthony's group arrived at
+for self-study with a notebook; the rest of this section makes each part of
+it exact.)
 
-**Definition (exchangeable problems).** Two problems q and q′ are
-*exchangeable* for a learner population if, for every learner history,
-(i) the probability of answering each correctly is the same, and (ii)
-practising one has the same effect on every future answer as practising the
-other. A **problem type** is an equivalence class of exchangeable problems.
+**Traces.** A *trace* is a worked solution to one problem, written as a
+list of separate steps. A step is either an *operation* (something done to
+the current state: simplify, substitute, compute an area) or a *decision*
+(choosing between methods or rules that could apply, together with the
+feature of the problem that settles the choice). Formally, a *solver* for
+the domain is a set Σ of step types and a procedure that, for each q,
+outputs such a list, each step an instance of a type in Σ. Write
+τ(q) ⊆ Σ for the set of step types in q's solution. The solver can be a
+program, a production system (Anderson et al. 1995), or worked solutions
+written step by step in a fixed format; every trace must actually solve q,
+which can be checked by executing it where steps are executable and by ✓ on
+the result.
 
-This is the problem-level analogue of bisimulation (§1.5), and its quotient
-is unique. It is what "one skill" means at the finest grain: a set of
-problems that are substitutes for each other as far as any learner can tell.
-Problems that differ only in their numbers are usually exchangeable;
-"subtract with borrowing" and "subtract with borrowing across a zero" are
-usually not, though no textbook gives them separate sections. That is the
-point: the classes are defined by what learners do, and most of them have no
-names.
+**The steps are the ones a person performs.** A fully formal derivation
+(every inference explicit, as a proof assistant needs) is the wrong trace:
+it spells out steps nobody performs separately, and it can follow a
+different route from the one people take. What is wanted is the
+semi-formal solution a careful teacher would write: every step a learner
+actually takes, each one explicit, and nothing a learner doesn't do.
+Over-detail within that is harmless, for the two reasons below.
 
-**Definition (atoms).** Two problem types are in the same *atom* if no
-learner, at any point of learning, can do one and not the other (the skill
-guide's "learn-as-a-unit"; DLM's "if the nodes are unique, we should see
-cases where the mastery status on the two nodes differs").
+**Base repertoire.** B ⊆ Σ is the set of step types the target population
+already executes reliably. It is the one parameter of the construction that
+is not a property of the domain; it is a property of who is learning. Every
+atom below lives in Σ \ B.
 
-**Proposition 7.** [Derived] In the component model of §2, problems are
-exchangeable iff they have the same K(q), s_q and g_q, and the atoms are
-the components after merging those that never come apart (the second
-equivalence in note 16, Q1).
+**Definition (atoms).** Two step types σ, σ′ ∈ Σ \ B are *inseparable* if
+every problem in the support of D whose trace contains one contains the
+other. An *atom* is an inseparability class. Each problem then has an atom
+set A(q), and the problem × atom incidence matrix M has distinct columns.
 
-The proposition is easy because it assumes the component model. The real
-question runs the other way: given only learner behaviour, *does* a
-component model with these atoms exist, and is the minimal one unique? In
-the deterministic, static case the answer is classical: the solvable-problem
-sets are explained by conjunctive skills iff they are closed under
-intersection, and minimal skill maps are unique (§1.2). With slips,
-forgetting and practice transfer, no such representation theorem is known
-(note 16, Q7).
+This is the trace-level version of "learn-as-a-unit": two steps that never
+occur apart in the domain cannot be practised or tested apart, so tracking
+them separately can never change a decision (§6). Atoms are the columns of
+the problem × step matrix after merging identical columns, which is unique
+given the traces. In formal concept analysis terms (Ganter & Wille 1999)
+they are the attribute classes of the context (supp D, Σ \ B, τ), and the
+concept lattice of that context is the canonical structure the knowledge
+space of §1.2 is built on.
 
-**How to find candidate atoms without going through names.** [Lit for the
-methods; their use here is our proposal]
+**The grain of the steps is chosen fine, and that is safe.** The solver's
+step vocabulary could be too coarse (one step "write the expression") and
+hide atoms. The rule is to write steps as finely as a learner performs them,
+because two things collapse over-detail automatically: steps the population
+already does reliably fall into B and drop out, and steps that never occur
+apart in the domain merge into one atom. A vocabulary that is finer than
+necessary therefore costs nothing after these two reductions, while one that
+is too coarse loses atoms for good.
+Where several solvers are possible, prefer the one with the shortest total
+description of solver plus traces over D (minimum description length;
+Grünwald 2007). This is the criterion library-learning systems use to find
+reusable subroutines in a corpus of programs (Ellis et al. 2021), and the
+subroutines it finds are typically the shared sub-procedures and case
+splits that have no name. MDL makes the solver choice objective; whether it
+matches what people learn is the bridge hypothesis of §7.5, which data
+tests.
 
-- **Vary the problems, not the vocabulary.** For a target problem, list the
-  features one could change: the numbers, the representation, which
-  quantity is unknown, special cases, which method applies. A feature is a
-  candidate atom boundary if changing it changes the *solution trace*: a
-  different operation or a different decision. This is cognitive task
-  analysis (Clark et al. 2008) done on problems instead of on an expert's
-  account, and it is the method behind Koedinger & Nathan's (2004)
-  difficulty factors assessment, which found that story problems were
-  easier than the equivalent equations, contrary to teachers' predictions.
-- **Use a solver where one exists.** If problems are solved by an explicit
-  rule system (a production system, as in cognitive tutors: Anderson et al.
-  1995), the rules a problem fires are a candidate K(q) with no tagging
-  judgment, and the transfer between problems is predicted by shared rules
-  (Singley & Anderson 1989). This is the procedural analogue of the
-  Princeton path generator (§1.1).
-- **Then test with learners.** A real atom has a smooth learning curve:
-  error rate falls steadily with practice opportunities. A node that hides
-  two atoms shows a flat or bumpy curve, or stable partial success (some
-  learners do one problem type and not the other). Learning-curve analysis
-  is the standard diagnostic for this in DataShop (Stamper & Koedinger
-  2011; Martin et al. 2011).
+**Minimal pairs: where unnamed nodes are.** Order problems by q ≤ q′ iff
+A(q) ⊆ A(q′). A *minimal pair* is q < q′ with no problem strictly between
+them in the bank; its *gap* is A(q′) \ A(q).
 
-### 7.4 The packaging, and why erring fine is cheap
+**Proposition 9 (gaps).** [Derived]
+(a) The atoms of a bank are recovered as the union of all gaps of minimal
+pairs together with the atom sets of minimal problems.
+(b) A gap with more than one atom is a *leap*: going from q to q′ requires
+learning several atoms with no problem in between that isolates one. A
+leap of g atoms can be split by adding g − 1 problems with intermediate atom
+sets, and no fewer.
+(c) For any problem q′, its *integrative set*
+I(q′) = A(q′) \ ⋃_{q<q′} A(q) is the set of atoms it needs beyond
+everything below it. I(q′) ≠ ∅ means q′ carries content of its own, which
+must be taught in some stage and tested by some gate item.
+
+*Proof.* (a) Every atom a occurs in some problem; take a ≤-minimal problem
+containing it; either it is minimal in the bank or it has a predecessor not
+containing a, giving a minimal pair whose gap contains a. (b) A chain from q
+to q′ through the bank increases the atom set strictly at each step, so it
+has at most |gap| steps, and splitting into singletons needs |gap| − 1
+intermediate problems. (c) Definition. ∎
+
+Part (c) is the exact form of the skill guide's "ask what B needs beyond its
+parts" and of the composition effect: an integrative atom is a step in the
+composite's trace that is in none of its parts' traces. A named concept is,
+in these terms, typically a *problem family whose internal minimal pairs
+have not been written*: the textbook presents the vanilla case and the full
+case, and the gap between them is a leap. The unnamed nodes are the gaps.
+
+**Proposer queries.** This construction never asks anyone to list skills.
+A proposer (an LLM, an expert) is asked only local, checkable questions:
+"solve q step by step, at the grain of B"; "what does q′'s solution do that
+q's does not?"; "write a problem between q and q′". Each answer is checked
+against an executable or ✓-checkable trace. This is Q7(d) of note 16 promoted
+from a question to the procedure.
+
+### 7.4 Uniqueness without data: anchors
+
+The trace construction is unique given the traces. The behavioural one
+(§7.5) has to recover an incidence matrix from data, and Boolean
+factorizations are not unique in general. The condition that restores
+uniqueness in the analogous nonnegative factorization problem is
+*separability* (Donoho & Stodden 2003), which also makes the factorization
+computable in polynomial time (Arora, Ge, Kannan & Moitra 2012). For
+topic models it says each topic has an "anchor word" that occurs only in
+that topic.
+
+**Definition (anchor).** An anchor for atom a is a problem q_a with
+A(q_a) = {a} ∪ P where every atom of P has its own anchor earlier in some
+fixed order: q_a isolates a relative to atoms already established.
+
+In the plain-terms procedure of §7.3, an anchor is the exercise found for a
+step: one that exercises it on top of things already known. This is Gu &
+Xu's identity-submatrix condition (§1.3) relaxed to survive a
+hierarchy. Proposition 1 says a problem using B *alone* may not exist when B
+executes A; an anchor only needs B *on top of things already known*, which
+is exactly what a mastery curriculum's first stage of each topic provides.
+**[Conjecture]** If every atom has an anchor and the anchor order is
+consistent with the gate relation, the incidence M is identified from
+transfer data (§7.5) up to relabeling, and recoverable in polynomial time by
+peeling anchors in order. A node for which no anchor can be written is not
+an atom: either it is a union of atoms (split it) or a part of one (merge
+it).
+
+### 7.5 After data: atoms by behaviour, corrected
+
+The first version defined problem types by equal response probabilities and
+atoms by "never mastered apart in a reachable state". Both definitions were
+wrong in ways that matter here.
+
+- Equal response probabilities require equal slip and guess, so two problems
+  that use the same skill but differ in difficulty were different types.
+  Item difficulty leaked into the skill structure.
+- "Reachable" depends on the teaching policy. Anything always taught
+  together looked like one atom, which is the confound of Proposition 3, so
+  atoms were not the population fact §7.2 needs.
+
+**Definition (transfer kernel).** For problems r and q, let T(r → q) be the
+change in the log-odds of a correct answer on q at a fixed later time caused
+by one practice of r, averaged over a reference distribution of learner
+states. T is defined by intervention (practise r, or don't), so it does not
+depend on what a curriculum happens to teach together, and it is measured on
+the log-odds scale relative to q's own intercept, so item difficulty
+cancels.
+
+**Definition (behavioural types and atoms).** q and q′ are the same *type*
+if T(r → q) = T(r → q′) and T(q → r) = T(q′ → r) for all r. Behavioural
+atoms are the factors of T: the minimal Boolean matrix M and nonnegative
+diagonal Γ with T = M Γ Mᵀ.
+
+**Proposition 10.** [Derived] In the component model with additive
+practice effects (the Additive Factors Model; Cen, Koedinger & Junker 2006),
+where one practice adds γ_u to the log-odds of every later problem using u,
+T(r → q) = Σ_{u ∈ K(r) ∩ K(q)} γ_u, so T = K Γ Kᵀ, with K the problem ×
+component incidence. Types are classes of equal K(q), whatever s_q and g_q.
+∎
+
+So in the component model, transfer between two problems is the weighted
+count of shared components: Singley & Anderson's (1989) identical elements,
+as a matrix identity. Koedinger and colleagues report that models using one
+component matrix for both difficulty and transfer fit better across eight
+datasets than models that separate them (as summarized in Koedinger &
+McLaughlin 2016), which is evidence for this form.
+
+**Bridge hypothesis (H).** The trace atoms of §7.3 are the behavioural atoms:
+T = M_τ Γ M_τᵀ, with M_τ the trace incidence, for some Γ ≥ 0. H is
+falsifiable in three specific ways, each a measurable signature:
+
+1. *No transfer without shared atoms:* T(r → q) ≈ 0 when A(r) ∩ A(q) = ∅.
+2. *Transfer through shared atoms, whatever the surface:* practice on r
+   helps q in proportion to their shared atoms even when r and q look
+   nothing alike. The substitution-practice result of §7.1 is this
+   signature.
+3. *Composition residual:* if q′'s atoms are the union of its parts' atoms
+   (I(q′) = ∅), then under the conjunctive response law with small slip
+   and guess, P(q′) = P(all parts' atoms held). When learners' atoms are
+   positively associated, which a prerequisite order makes typical, this is
+   at least ∏ P(part). A ratio P(q′)/∏ P(part) well below 1, like 0.25 in
+   §7.1, is therefore evidence of an integrative atom, and the evidence is
+   conservative: positive association biases the ratio upward.
+
+A flat or non-monotone learning curve on a node is the fourth signature: if
+a node's problems carry two atom sets and the share of each changes along
+the opportunity axis, its error curve is a mixture whose shape tracks that
+share, not practice. Splitting by atom set makes each curve monotone. That
+is exactly what the geometry case showed.
+
+### 7.6 Granularity: two grains, two criteria
+
+**The state grain** is how finely the scheduler tracks memory. Take the
+objective in §2 and note 16 §1.3 but define value on the domain, not on the
+components: V = E Σ_t β^t P_t(correct on q ∼ D). (Valuing Σ_u v_u R_u, as
+before, made the criterion depend on the components it was choosing.) The
+state grain is the coarsest partition of atoms that is ε-decision-sufficient
+for V (§6, definition 2). Merging inseparable steps (§7.3) is exact,
+ε = 0. Further merges, of atoms that are separable but always learned and
+forgotten at nearly the same rates, are approximate, and their cost is the
+bisimulation-metric bound of §1.5.
+
+**The lesson grain** is how much a stage teaches at once. Proposition 8
+gives it in a toy model; one correction is needed.
 
 **Proposition 8 (step size).** [Derived; toy model] Suppose a lesson that
 teaches k atoms at once costs C₀ + c·k minutes (C₀ is fixed overhead:
@@ -630,53 +839,102 @@ With C₀ = 2c:
 | 0.8 | 2 | 3.12c | 3.75c | 11.2c |
 | 0.7 (slow) | 2 | 4.08c | 4.29c | 42.5c |
 
-Three things follow.
-
-1. **There is a best step size, and it is the learner's bite size.** The
-   optimum balances overhead (favouring big steps) against compounding
-   failure (favouring small ones). Setting f′ = 0 gives
-   k*(C₀ + c·k*) = C₀ / ln(1/p), so k* shrinks quickly as p falls. That is Math Academy's
-   "bite size" made quantitative: it depends on ln(1/p), not on the
-   content.
+1. **There is a best step size, and it is the learner's bite size.** Setting
+   f′ = 0 gives k*(C₀ + c·k*) = C₀ / ln(1/p), so k* shrinks quickly as p
+   falls.
 2. **Too fine costs a bounded factor; too coarse costs an exponential one.**
-   The finest packaging (k = 1) is within (1 + C₀/c)/p of the best for every
-   learner, and in the table within a factor of 2. A ten-atom step costs a
-   slow learner ten times the optimum. So a single fine-grained graph serves
-   every learner nearly optimally, and a coarse one fails the slow ones
-   badly. That is the formal reason behind Math Academy's choice to keep
-   topic size fixed and fine, and vary only the amount of practice.
-3. **Stages are how you get both.** Teaching a topic as 3–4 stages, each
-   retried on its own (Math Academy's knowledge points), pays the overhead
-   once per topic while failure costs only one stage. The model then puts no
-   limit on atoms per topic from failure compounding. The limit comes
-   instead from scheduling: a topic is reviewed as a unit, so its atoms
-   should be forgotten at similar rates (01, Proposition 2).
+   k = 1 is within (1 + C₀/c)/p of the best for every learner; a ten-atom
+   step costs a slow learner ten times the optimum. One fine-grained graph
+   serves every learner nearly optimally, and a coarse one fails the slow
+   ones badly.
+3. **Which pass rate the 95% benchmark is.** At the optimum the *first-try*
+   success of a step, p^{k*}, is 0.81, 0.73, 0.64 and 0.49 in the four rows,
+   far below 95%. An earlier draft of this revision read that as a
+   contradiction with Math Academy's practice. It is not: their benchmark is
+   the *lesson* pass rate, and a lesson is several stages each retried on
+   its own within a cap. With p = 0.9 and k = 3 per stage, a stage passes
+   first time with 0.73, within three attempts with 1 − 0.27³ ≈ 0.98, and a
+   three-stage lesson with 0.98³ ≈ 0.94. The toy optimum and the benchmark
+   agree once the same quantity is compared. Adding a separate cost F for a
+   failed attempt does not change this much: at F = 10c the optimal k is
+   unchanged for p ≥ 0.8.
+4. **Measure stages, not atom counts.** Atoms differ in difficulty, so
+   "k atoms" is not the right control variable. The measurable one is a
+   stage's first-try success and its completion within the cap. The lesson
+   grain criterion is: the largest stages whose completion probability,
+   compounded over the lesson, meets the target τ* that minimizes expected
+   minutes per atom under the measured C₀, c and retry cap. Math Academy's
+   94–95% is one point on that curve.
+5. **Stages pay the overhead once.** With stages retried on their own, the
+   limit on atoms per topic comes from scheduling, not failure compounding:
+   a topic is reviewed as a unit, so its atoms should be forgotten at
+   similar rates (01, Proposition 2).
 
 The numbers are only as good as the toy model: real failed lessons don't
 always succeed on retry (a step that is too big can stall indefinitely),
 which makes coarse steps worse than shown.
 
-**Two grains, two criteria.** The atoms set the grain of the *state*: what
-the scheduler must track (§6's decision sufficiency applies here). The
-packaging sets the grain of the *actions*: what a lesson teaches at once
-(Proposition 8 applies here). A breakdown can be right on one and wrong on
-the other.
+**The lower limit.** No stage can be finer than one atom (a stage teaching
+"half an atom" has no problem that isolates it, §7.4), and each stage
+carries overhead, so splitting stops at atoms. Between atoms and τ*, the
+asymmetry in point 2 says: when unsure, split.
 
-### 7.5 Symptoms that can be measured
+### 7.7 Checks that replace the rule of thumb
 
-| Symptom | Means |
+The first version offered one cold-start number: if a breakdown has about as
+many nodes as the source has sections, it is probably ten times too coarse.
+That is an anecdote, and a breakdown can satisfy it by splitting at random.
+The checks below are objective and can be run before any learner data, on
+the traces:
+
+| Check | Test | Fix |
+|---|---|---|
+| Homogeneous nodes | all problems of a stage have the same atom set | split the stage by atom set |
+| No leaps | every minimal pair along a topic's stages has a gap of one atom (or a gap whose predicted pass rate meets τ*) | insert problems and stages (Prop. 9b) |
+| Integrative atoms placed | every problem with I(q) ≠ ∅ has its integrative atoms taught in some stage and tested in the gate | add a stage or a node |
+| Anchors | every atom has an anchor problem (§7.4) | if none can be written, the node is not an atom: split or merge |
+| No duplicate atoms | no two nodes have the same column in M | merge |
+| Traces verified | every trace solves its problem (executed, or ✓ on the result) | re-solve |
+
+After data, the same quantities are tested against behaviour: the four
+signatures of §7.5, first-try and completion rates per stage (§7.6), and
+the extensional consistency of §5 computed on M rather than on node names.
+
+| Symptom in data | Means |
 |---|---|
-| First-try lesson pass rate well below target (Math Academy: 95%) | the step is too big: split it or add a stage |
-| Flat or bumpy learning curve on a node | the node hides several atoms |
-| Stable partial success on a node's problems | the node hides several atoms |
+| Lesson pass rate below τ*, concentrated at one stage | a leap at that stage's gap: split it |
+| Flat or bumpy learning curve on a node | the node mixes atom sets |
+| Composite much harder than the product of its parts | an integrative atom the traces missed |
+| Practice transfers between problems with disjoint traces | a shared atom the traces missed (H violated: refine the solver) |
 | Two nodes always passed and failed together | one atom split in two: merge |
-| Near-perfect from the first problem, for most learners | step below everyone's bite size; harmless, but adds overhead |
 
-All of these need learner data. Before data, the only objective checks are
-the variation method of §7.3 and the extensional comparison of §5. A useful
-cold-start number is the ratio of nodes to named concepts: if a breakdown of
-a textbook chapter has about as many nodes as the chapter has sections,
-Math Academy's experience says it is roughly ten times too coarse.
+### 7.8 The three cases, run through the criteria
+
+These are checks that the definitions do what they must, not a breakdown
+of those subjects.
+
+- **Geometry area.** In "area of square minus circle, intermediate columns
+  given" the trace is: compute square area, compute circle area, subtract.
+  Without the columns, the trace has one more step type: a decision to
+  create the two area subgoals, cued by a part–whole figure. The two problems
+  form a minimal pair whose gap is that decision, an atom by §7.3 and a
+  named concept nowhere. The original node mixed both atom sets, and the
+  flat curve is the mixture signature of §7.5. The criteria recover the
+  split that LFA found.
+- **Story expressions.** The traces of 62+b and 62−f each use one
+  expression-production step. The trace of 62+62−f also contains a step
+  that substitutes one expression as an operand of another (the recursive
+  production "expression → expression operator quantity"). That step is in
+  neither part, so I(q′) ≠ ∅ (Prop. 9c), and the composition ratio 0.25 is
+  its predicted signature. Substitution problems share that step, so H
+  predicts their transfer, which is what was observed. Forms such as 5·h−7
+  that showed no composition effect are the ones a solver can produce with
+  a single well-practised template, so their traces lack the nesting step.
+- **Stages of a topic.** "Vanilla, then negatives, then fractions, then
+  combined" is a chain of minimal pairs whose gaps are one atom each, with
+  the last stage carrying the integrative atom of combining them. A pass
+  rate that drops at stage 3 is a gap of more than one atom at stage 3,
+  which is why adding an intermediate knowledge point fixes it.
 
 ## 8. The theorems and conjectures that would settle the process
 
@@ -695,6 +953,11 @@ fallbacks.
   atoms into stages and topics across learners of different bite size; and
   a proof that a proposer which can only name concepts cannot recover the
   atoms, while one asked about pairs of problems can.
+- **S8. Trace atoms are behavioural atoms** (added with the §7 revision).
+  Identifiability of the Boolean factorization T = M Γ Mᵀ of the transfer
+  kernel under the anchor condition of §7.4, with a hierarchy; and
+  conditions under which the MDL-shortest solver's atoms (§7.3) equal the
+  behavioural atoms (hypothesis H, §7.5).
 - **S2. Canonical structure.** Existence, uniqueness and characterization
   of the minimal decision-sufficient breakdown (definition 1 or 2 of §6),
   with a stability bound (a small change in the learner population moves it
@@ -733,10 +996,10 @@ Most of this needs data we don't have yet. Five things don't:
 4. **Record every edge as a hypothesis with a reason and a confidence**, as
    the skill already requires, and add a confidence threshold
    (Prop. 4), so the data can later overturn it.
-5. **Build the 4th-grade node list from problem variations, not from named
-   topics** (§7.3), and compare the node count with the number of named
-   concepts in a standard 4th-grade syllabus. Expect several times more
-   nodes; about as many is the textbook failure mode.
+5. **Build node lists from traces and minimal pairs, not from named
+   topics** (§7.3), and run the checks of §7.7 on them before any learner
+   sees them. The node count compared with a syllabus's named concepts is a
+   description, not a test.
 
 ## References
 
@@ -746,6 +1009,8 @@ Most of this needs data we don't have yet. Five things don't:
   measurement model. *Educational Technology* 13(5).
 - Anderson, J. R., Corbett, A. T., Koedinger, K. R. & Pelletier, R. (1995).
   Cognitive tutors: lessons learned. *J. Learning Sciences* 4(2).
+- Arora, S., Ge, R., Kannan, R. & Moitra, A. (2012). Computing a
+  nonnegative matrix factorization, provably. *STOC*.
 - Arora, S. & Goyal, A. (2023). A theory for emergence of complex skills and
   language models. arXiv:2307.15936.
 - Barnett, N. & Crutchfield, J. P. (2015). Computational mechanics of
@@ -781,13 +1046,21 @@ Most of this needs data we don't have yet. Five things don't:
   Methodology*. Springer.
 - Doignon, J.-P. & Falmagne, J.-C. (1985). Spaces for the assessment of
   knowledge. *Int. J. Man-Machine Studies* 23.
+- Donoho, D. & Stodden, V. (2003). When does non-negative matrix
+  factorization give a correct decomposition into parts? *NeurIPS*.
 - Düntsch, I. & Gediga, G. (1995). Skills and knowledge structures. *British
   J. Math. Stat. Psychology* 48.
+- Ellis, K. et al. (2021). DreamCoder: bootstrapping inductive program
+  synthesis with wake-sleep library learning. *PLDI*.
 - Falmagne, J.-C. & Doignon, J.-P. (2011). *Learning Spaces*. Springer.
 - Ferns, N., Panangaden, P. & Precup, D. (2004). Metrics for finite Markov
   decision processes. *UAI*.
+- Ganter, B. & Wille, R. (1999). *Formal Concept Analysis: Mathematical
+  Foundations*. Springer.
 - Givan, R., Dean, T. & Greig, M. (2003). Equivalence notions and model
   minimization in Markov decision processes. *Artificial Intelligence* 147.
+- Grünwald, P. (2007). *The Minimum Description Length Principle*. MIT
+  Press.
 - Gu, Y. & Xu, G. (2019). The sufficient and necessary condition for the
   identifiability and estimability of the DINA model. *Psychometrika* 84.
 - Gu, Y. & Xu, G. (2021). Sufficient and necessary conditions for the
@@ -817,6 +1090,8 @@ Most of this needs data we don't have yet. Five things don't:
   Learning Sciences* 13(2).
 - Koedinger, K. R., McLaughlin, E. A. & Stamper, J. C. (2012). Automated
   student model improvement. *EDM 2012*.
+- Koedinger, K. R. & McLaughlin, E. A. (2016). Closing the loop with
+  quantitative cognitive task analysis. *EDM 2016*.
 - Koedinger, K. R., Stamper, J. C., McLaughlin, E. A. & Nixon, T. (2013).
   Using data-driven discovery of better student models to improve student
   learning. *AIED 2013*.
@@ -834,6 +1109,9 @@ Most of this needs data we don't have yet. Five things don't:
 - Martin, B., Mitrovic, A., Koedinger, K. R. & Mathan, S. (2011).
   Evaluating and improving adaptive educational systems with learning
   curves. *User Modeling and User-Adapted Interaction* 21.
+- Math Academy Podcast #4, part 2 (2024). Knowledge graph engineering:
+  mental models and war stories.
+  https://justinmath.com/math-academy-podcast-4-part-2/
 - Moore, S. et al. (2024). Automated generation and tagging of knowledge
   components from multiple-choice questions. *L@S 2024*. arXiv:2405.20526.
 - Naghshvar, M. & Javidi, T. (2013). Active sequential hypothesis testing.
