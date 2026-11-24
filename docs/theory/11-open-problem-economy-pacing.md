@@ -1,0 +1,419 @@
+# Open problem: pacing an incremental economy around a learning schedule it can't move
+
+Fourth research ask, 2026-11-24. The earlier asks (02, 04, 06) were about the
+inner loop: which reviews and lessons a learner should do. This one is about
+the outer loop: the currency that buys new topics. It is self-contained; no
+knowledge of 02–08 is needed.
+
+## Summary
+
+Our game is an incremental ("idle") game in which a player's income comes
+from what they have learned, and new topics must be bought with that income.
+The timing of learning is not ours to choose: a fixed mastery-learning
+scheduler decides when a learner is ready for a new lesson, and that is
+usually a day or more apart. The economy has to fit around it. We want two
+things that pull against each other:
+
+- **No artificial waiting.** When the scheduler is ready to teach a topic,
+  money should almost never be the reason it can't happen.
+- **Money that matters.** The player should almost never have so much money
+  that spending it involves no choice.
+
+Players differ in pace by a factor κ (we expect about 3), and they come and
+go irregularly. Section 2 proves that if income depends only on what the
+player knows (the design we had in mind), then keeping the fastest player
+unblocked and the slowest player money-bound forces prices to grow by more
+than a factor κ − 1 per topic, and makes income from anything but the last
+few topics negligible. Numerically, that design then still blocks fast
+players whenever they get two lessons in one session. Section 3 asks for
+the exact trade-off, the best designs, and whether the escapes from that
+result (paying per lesson, capping savings, adapting to the player's pace)
+cost us anything else, in particular the alignment between earning money and
+learning well.
+
+**What we're asking for.** Earlier rounds taught us that the useful answer is
+the strongest complete result on a well-defined problem, not the one most
+likely to be easy. Each question below states the full result we want first.
+Partial results are listed after it as fallbacks, not as the target. Negative
+results (impossibility, lower bounds) are as useful as constructions,
+provided they are tight or come with the matching construction.
+
+## 1. Model
+
+### 1.1 What the inner loop looks like from the economy
+
+Time t ≥ 0 is measured in days. An **environment** e describes one player
+and fixes:
+
+- **Sessions.** The player is present at times 0 < t₁ < t₂ < …, with gaps
+  Δₖ = tₖ − tₖ₋₁ (t₀ = 0). Purchases happen only at sessions.
+- **Readiness.** A counter z(t) of lessons the scheduler is ready to give
+  grows at rate λ(t) while z < L̄ (L̄ is the most a session will ever hold),
+  where λ(t) ∈ [λ₋, λ₊] is measurable. At session k the scheduler offers
+  ℓₖ = ⌊z(tₖ)⌋ **lesson slots**, and z drops by ℓₖ.
+- **Purchase gate.** Each lesson needs a purchased topic. A slot that can't be
+  filled because the player can't afford a topic is **blocked**: the lesson
+  is lost (the scheduler spends the time on reviews instead). This is
+  assumption **A0 (open loop)**: (Δₖ, ℓₖ) don't depend on the economy. A
+  closed-loop treatment, where blocking also changes later readiness, is
+  welcome but not required.
+- **Reviews** need no money. They happen on the scheduler's clock and may
+  raise income (in our current design, a review permanently boosts its
+  topic's output).
+
+The **environment class** 𝓔 = 𝓔(λ₋, λ₊, L̄, δ₋, δ₊) is every environment of
+this form with Δₖ ∈ [δ₋, δ₊]. Its pace ratio is **κ = λ₊/λ₋**.
+
+**Our calibration:** δ₋ = 1 day (the scheduler releases reviews and lessons
+daily), δ₊ = 7 days (a week away), L̄ = 2, and λ ∈ [0.3, 1] lessons per day,
+so κ ≈ 3. (In our scheduler simulations at a fixed 15 minutes a day, ability
+alone gives κ ≈ 1.25: 107 against 134 topics in 180 days. Daily time budgets
+vary between players by several times, and the economy can't assume one, so
+κ = 3 is conservative only in the sense of being modest.) A full course is
+about N = 200 topics.
+
+### 1.2 Economy designs
+
+The player's money is M(t) ≥ 0. A **design** D specifies:
+
+1. **Time income.** Between sessions, dM/dt = r(t) while M < C(t), and 0
+   once M reaches the **cap** C(t) ∈ (0, ∞]. The income lost to the cap is
+   **forfeited**.
+2. **Lump payments.** When a lesson (or review) is completed, M increases by
+   π ≥ 0. Lumps are action-indexed income, the "XP" that our design
+   principles try to avoid, so we measure how much of the income they carry.
+3. **Topic prices.** P_{k,j} is the price of the j-th topic bought in session
+   k. (Prices may vary within a session; "price indexed by knowledge" makes
+   P_{k,2} the price of the next topic after the one just bought, while
+   "price posted at session start" makes all topics in a session cost the
+   same.)
+4. **Sinks** (optional): purchases that don't unlock lessons. *Neutral* sinks
+   change nothing but M (cosmetics, our single "wonder"). *Upgrades* raise r.
+
+Two information classes:
+
+- **𝒟_K, knowledge-indexed (static).** r, C, π and P are fixed functions of
+  the player's learning history (which lessons and reviews were done, with
+  which outcomes) and of what was bought. They don't depend on clock time,
+  attendance or the player's identity. This is the design we currently
+  intend: income comes from what you know, and prices can be authored.
+- **𝒟_H, history-indexed (adaptive).** r, C, π and P may also depend on clock
+  time and session times (so, for instance, on an estimate of the player's
+  pace), subject to two rules. **Posted:** P_{k,·} is fixed by the end of
+  session k − 1. **Wealth-neutral:** nothing depends on M or on purchases
+  other than which topics were bought, so saving or spending never moves
+  prices.
+
+### 1.3 The player (Questions 1 and 2)
+
+**Topic-first:** at each session the player buys topics for as many slots as
+they can afford, in order, and spends nothing else until every slot is
+filled. Which frontier topic they pick doesn't affect anything measured here,
+since prices are per purchase, not per topic. Question 3 replaces this player
+with a strategic one.
+
+### 1.4 What we measure
+
+For a design D, an environment e and the topic-first player, with long-run
+quantities taken as lim sup (or lim inf for ι) over sessions:
+
+- **Blocking** β(D, e): the fraction of lesson slots blocked for lack of
+  money. This is the "artificial waiting".
+- **Abundance** α(D, e): the fraction of sessions with ℓₖ ≥ 1 at which the
+  player's money on arrival covers the ℓₖ topics *and one more*. At such a
+  session money constrains nothing the player can do with topics. This is
+  "so much money that spending is meaningless". If neutral sinks exist,
+  money spent on them counts towards abundance too: define αₛ as the
+  long-run share of income spent on neutral sinks, and report both.
+- **Forfeiture** φ(D, e): the share of time income lost to the cap. Our
+  principles forbid punishing absence (nothing breaks, nothing is lost), so
+  φ > 0 has a real cost.
+- **Idle share** ι(D, e): the share of all income that is time income rather
+  than lumps. ι = 1 is a pure idle economy; ι = 0 is pay-per-action.
+- **Growth** γ(D, e): lim sup over n of the ratio of time income after the
+  (n+1)-th lesson to time income after the n-th. Steep growth makes old
+  knowledge worthless as income (see Corollary 2) and the numbers enormous
+  (γ^N over a course).
+
+The robust performance of D is m(D) = (sup_e β, sup_e α, sup_e φ,
+inf_e ι, sup_e γ), with sup and inf over e ∈ 𝓔. The **achievable region**
+ℛ(𝓔, 𝒟) is the set of vectors weakly dominated by some m(D), D ∈ 𝒟, and its
+Pareto front is the answer to "what is the ideal balance".
+
+## 2. What we already know
+
+### Proposition 1 (slower players are richer per lesson)
+
+Let D ∈ 𝒟_K have no cap, no lumps and no sinks. Let e and e′ be environments
+with the same sequence of lesson sessions and slot counts, where each
+interval between consecutive lesson sessions in e′ is at least κ times the
+corresponding interval in e. Assume that time income in e′ at any point is at
+least the time income in e at the corresponding point (same lessons done).
+This holds, for example, if income depends only on lessons done, or if
+reviews only add boosts and the slower player has done at least as many.
+Write Aₖ, Bₖ for money on arrival at, and on leaving, the k-th lesson
+session in e, Sₖ for the amount spent there, and A′ₖ, B′ₖ for e′.
+
+Suppose both players pick the same topics. If no slot is blocked in e, then
+no slot is blocked in e′, both buy the same topics at the same prices, and
+for every k
+
+> A′ₖ ≥ κ Aₖ + (κ − 1) Σ_{i<k} Sᵢ,  B′ₖ ≥ κ Bₖ + (κ − 1) Σ_{i≤k} Sᵢ.
+
+*Proof.* Induction on k. Both start with no money. Prices are the same
+functions of the same learning history, so if e′ can afford what e buys, it
+buys the same topics at the same prices. Let Rₖ be the money e earns between
+its (k−1)-th and k-th lesson sessions (including any sessions without
+lessons, where nothing is bought). Income in e′ is at least as high, for at
+least κ times as long, so R′ₖ ≥ κRₖ. Then A′ₖ = B′ₖ₋₁ + R′ₖ ≥ κ(Bₖ₋₁ +
+Rₖ) + (κ − 1)Σ_{i<k}Sᵢ = κAₖ + (κ − 1)Σ_{i<k}Sᵢ ≥ Aₖ ≥ Sₖ, so e′ is not
+blocked, and B′ₖ = A′ₖ − Sₖ ≥ κ(Bₖ + Sₖ) − Sₖ + (κ − 1)Σ_{i<k}Sᵢ, which is
+the second inequality. ∎
+
+So the slower player always holds at least κ − 1 times everything ever spent.
+Whether that is "too much" depends on how fast prices grow.
+
+### Corollary 1 (money-binding needs prices to outgrow the pace ratio)
+
+In the setting of Proposition 1, suppose the slower player is never abundant
+at a single-slot lesson session. Then at every such session k,
+
+> P_{k,2} > (κ − 1)(P_{k,1} + Σ_{i<k} Sᵢ).
+
+If prices are indexed by knowledge (P_{k,2} is the next topic's price) and
+every lesson session has one slot, the n-th topic price Pₙ satisfies
+P_{n+1} > (κ − 1) Σ_{i≤n} Pᵢ, so total spending grows faster than κⁿ.
+
+*Proof.* Non-abundance means A′ₖ < P_{k,1} + P_{k,2}. Since e isn't blocked,
+Aₖ ≥ P_{k,1}, and Proposition 1 gives A′ₖ ≥ κP_{k,1} + (κ − 1)Σ_{i<k}Sᵢ. ∎
+
+### Corollary 2 (and then income is dominated by the newest topic)
+
+Under the assumptions of Corollary 1 with κ ≥ 2, knowledge-indexed prices,
+single-slot sessions, and equal intervals between lessons in e, the time
+income j lessons ago is less than **2/(κ − 1)ʲ** of current time income.
+
+*Proof sketch.* Non-abundance of e′ at session k − 1 gives
+B′ₖ₋₁ < P_{k−1,2} = Pₖ, so Bₖ₋₁ < Pₖ/κ by Proposition 1. Since e isn't
+blocked at k, Rₖ ≥ Pₖ − Bₖ₋₁ > (1 − 1/κ)Pₖ. Non-abundance of e′ at k gives
+κRₖ ≤ A′ₖ < Pₖ + P_{k+1}. So R_{k−j}/Rₖ < (P_{k−j} + P_{k−j+1})/((κ−1)Pₖ)
+< 2/(κ − 1)ʲ, because Corollary 1 makes prices increasing (κ ≥ 2) with
+Pₖ > (κ − 1)^{j−1} P_{k−j+1}. With equal intervals, Rₖ is proportional to
+the time income. ∎
+
+With κ = 3, topics learned more than ten lessons ago would produce less than
+0.2% of income. In our current design a review boosts its own topic's output,
+so reviews of anything but the newest topics would be worth essentially
+nothing. That conflicts with the requirement that the game-optimal choice be
+the learning-optimal choice (Question 3).
+
+**Bursts make it worse.** Corollary 1 makes the second topic of a session at
+least κ − 1 times as expensive as everything before it. A fast player who
+gets two slots in one session (after a two-day gap, say) then needs about κ
+times a normal session's money, so they are blocked. Prices posted at session
+start avoid this, but then the slow player can always buy one more topic at
+the same price, which is abundance. We haven't proved the burst version.
+
+### Numerical illustration
+
+`sim/economy_pacing.py` (output in `sim/results/economy_pacing.txt`) runs a
+scale-free version: time income and prices both grow by a factor h per
+topic, so money measured in next-topic prices is a Markov chain. It uses our
+calibration (four paces from 0.3 to 1 lessons per day, four attendance
+patterns including a week away every two weeks, L̄ = 2) and reports the worst
+case over these 16 environments:
+
+| Design | Blocking | Abundance | Idle share |
+|---|---|---|---|
+| Pure idle, any h, cap or pricing, tuned for the fastest player | 0 | **1.00** | 1 |
+| Pure idle, tuned so the slowest player is money-bound (h = 3, knowledge-indexed prices) | **0.50** | 0 | 1 |
+| Best mix found with no blocking and no abundance (h = 6, lump 0.7 of a topic price per lesson) | 0 | 0 | **0.61** |
+
+The cost of the mixed designs is steep growth. The highest idle share with
+no blocking and no abundance, by the growth allowed:
+
+| Growth per topic h at most | 1.3 | 1.6 | 2 | 3 | 4 | 6 | 10 |
+|---|---|---|---|---|---|---|---|
+| Best idle share | none | 0.09 | 0.27 | 0.38 | 0.47 | 0.61 | 0.67 |
+
+At h = 2 a 200-topic course multiplies income by 10⁶⁰; at h = 6, by 10¹⁵⁵.
+Caps didn't help: every capped design was dominated on blocking and
+abundance and also forfeited income. So in this toy, a pure idle economy must
+fail one player type completely. Removing the failure costs about 40% of
+income moving to per-lesson payments, plus very steep growth. These are
+grid searches over a crude model, so treat them as a sign that the trade-off
+is real, not as its shape.
+
+## 3. Questions, most valuable first
+
+### Q1. The exact trade-off for knowledge-indexed economies
+
+> **Q1.** Determine the achievable region ℛ(𝓔, 𝒟_K) exactly, as a function
+> of κ, L̄ and δ₋, δ₊, and give designs that attain every point of its
+> Pareto front.
+
+The ideal answer is a closed form (or an explicit finite-dimensional
+optimization) for the front in (β, α, φ, ι, γ), with a proof that nothing in
+𝒟_K does better, and an explicit optimal design family. For example: "the
+optimal designs are scale-free with growth h*(κ, L̄), lump share
+1 − ι*(κ, L̄), prices posted at session start except …; no cap is ever
+optimal", or a proof that the optimal designs have some other structure.
+
+Questions we would like the answer to settle on the way:
+
+- **Is a cap ever Pareto-optimal**, or do caps only trade forfeiture for
+  things the other levers do better?
+- **How does the front depend on L̄** (bursts) and on δ₊ (absences)? Is
+  there a threshold such as κ > 2 or κ > L̄ + 1 beyond which some corner
+  becomes unreachable?
+- **Is maximal idle share at β = α = 0 strictly less than 1 for every
+  κ > 1**, and what is it? Our toy gives about 0.61 at κ = 3.3, L̄ = 2,
+  δ₊ = 7, with γ = 6.
+- **The growth cost:** the least γ compatible with β = α = 0 at each idle
+  share. Corollary 1 says γ > κ − 1 for ι = 1 and single slots.
+
+Acceptable partial results, in decreasing order of value:
+
+1. The front for the two-type case: one fast and one slow environment,
+   deterministic and periodic (fixed gaps, fixed pace), with bursts.
+2. The front for ι = 1 alone (pure idle economies): a tight lower bound on
+   max(β, α), or on β for α = 0, as a function of κ and L̄.
+3. The front within the scale-free family (Markov in normalized money),
+   with a proof that scale-free designs are optimal or a counterexample.
+4. A stochastic version with Poisson readiness and random gaps, with
+   blocking and abundance probabilities in place of worst cases, and the
+   exact asymptotics as they go to zero.
+
+### Q2. What does adapting to the player buy?
+
+> **Q2.** Determine ℛ(𝓔, 𝒟_H) for adaptive, posted, wealth-neutral designs.
+> In particular, is the ideal corner (β = α = φ = 0, ι = 1, γ bounded
+> independently of κ) achievable, exactly or in the limit of a long course?
+> If pace can drift, give the optimal trade-off as a function of how fast it
+> drifts, with matching lower bounds.
+
+An adaptive design can, for instance, make time income proportional to an
+estimate of the player's recent pace ("momentum"), so per-lesson earnings
+stop depending on pace. The difficulty is that pace is unknown at the
+start, changes over the course (hard topics take longer), and only reveals
+itself through lessons and sessions, which the estimate then has to lag.
+The most useful form of the answer:
+
+- For pace λ(t) of total variation at most V over a course of N lessons,
+  the optimal number of blocked or abundant sessions as a function of
+  (N, V, κ, L̄, δ₊), up to constants, with an algorithm attaining it. A
+  regret-style bound against the design that knows λ(t) is the form we
+  expect.
+- Whether the attaining design is **incentive-compatible**: a player who
+  maximizes money gains nothing by skipping or delaying lessons, skipping
+  sessions, or bunching sessions, beyond what Question 3 allows. If not,
+  the price of adding that constraint.
+
+Partial results: the stationary case (λ constant but unknown, the
+identification cost); the two-type case; achievability of the corner with
+bounded γ, even without rates.
+
+### Q3. Can earning money and learning well be the same thing?
+
+The topic-first player is a stand-in. A real player optimizes the game. We
+need the economy not to reward bad learning. 01 §2.5 conjectures that paying
+each action its marginal learning value makes game-optimal and
+learning-optimal choices coincide, in the spirit of potential-based reward
+shaping (Ng, Harada & Russell 1999).
+
+**Setting.** The scheduler is the policy of 01 §2.6, with the learning
+objective of 01 §2.5 (expected discounted, or long-run average, area under
+recall, weighted by topic value). It is fixed and offers tasks. The player
+controls:
+
+1. which offered tasks to do in each session (they may skip reviews or
+   lessons);
+2. which frontier topic to buy, when the scheduler has no preference or the
+   player overrides it;
+3. how to spend money among topics and sinks;
+4. optionally, when to hold sessions within [δ₋, δ₊].
+
+The player maximizes the long-run growth rate of money,
+lim inf (1/t) log M(t) (the natural objective in an exponential economy), or
+another monetary objective if you think a different one is more realistic.
+Call a design **aligned** (to within ε) if every money-optimal player policy
+loses at most an ε fraction of the learning objective compared with
+following the scheduler.
+
+> **Q3.** Characterize the aligned designs in 𝒟_K and in 𝒟_H. Then give
+> the Pareto front of Q1 and Q2 restricted to aligned designs, that is, the
+> price of alignment. Or prove that alignment together with β ≤ ε and
+> α ≤ ε is impossible for κ above an explicit threshold.
+
+Specific things we'd like to know:
+
+- Does Corollary 2 force misalignment in 𝒟_K? (Our guess: not
+  necessarily, since review rewards could be global multipliers rather than
+  boosts to the reviewed topic. Under log-growth objectives, a multiplier's
+  value doesn't depend on which topic earned it. But we haven't checked the
+  lesson-versus-review trade-off that then results.)
+- Is the **log-potential design** aligned: time income proportional to
+  exp(c·Φ(t)), where Φ is the learning objective's integrand (expected
+  value-weighted knowledge held), with prices posted as multiples of it? If
+  so, where does it sit relative to the front of Q1?
+- Pace-indexed income (Q2) pays for lessons in aggregate, which may tempt a
+  player to rush lessons and skip reviews. Is there an adaptive design that
+  is both aligned and near the corner?
+
+Partial results: the single-topic-chain case (the DAG is a path, so the
+only player choices are skipping and spending); the case where the player
+controls only spending (items 3 and 4); a counterexample showing a
+natural design is misaligned, with the size of the loss.
+
+### Not asked (yet)
+
+- **Per-topic prices on the prerequisite graph.** Prices here are per
+  purchase. Varying them by topic is a tool for making the choice *between*
+  frontier topics interesting, and would turn this into a combinatorial
+  problem on the DAG. We'd rather know first whether per-purchase pricing
+  can pace the game at all. If you find that per-topic pricing changes the
+  answers to Q1–Q3, that is a result we want.
+- **What makes a choice "meaningful"** beyond money binding (no dominant
+  option, stakes that matter, decisions that a simple rule can't make).
+  α is a necessary condition, not a definition. A better formalization that
+  keeps Q1–Q3 well posed would be welcome.
+
+## 4. What the answers would decide for us
+
+- **If Q1's front is good enough at ι = 1** (pure idle) for our κ, we keep
+  the current design: knowledge-indexed income and authored prices, tuned to
+  the front.
+- **If it forces ι well below 1**, the game must pay a share of income per
+  lesson, and Q1 tells us exactly how much and at what growth rate. That is
+  a design principle we'd have to revise (income "from what you know"),
+  and we'd want the minimum.
+- **If Q2's corner is achievable**, we'll use adaptive ("momentum") income
+  with posted prices instead, provided Q3 says it doesn't reward rushing.
+- **Q3** tells us whether "the game-optimal choice is the learning-optimal
+  choice" (one of our founding requirements) is compatible with good
+  pacing at all, and if not, which one to give up and by how much.
+
+## References
+
+- Ng, A. Y., Harada, D. & Russell, S. (1999). Policy invariance under reward
+  transformations: theory and application to reward shaping. *ICML*.
+- Zhang, H. & Parkes, D. C. (2008). Value-based policy teaching with active
+  indirect elicitation. *AAAI*. (Changing an agent's rewards to induce a
+  target policy.)
+- Aubin, J.-P. (1991). *Viability Theory*. Birkhäuser. (Keeping a controlled
+  system inside a target set under all disturbances, which is Q1's
+  worst-case form.)
+- Asmussen, S. & Albrecher, H. (2010). *Ruin Probabilities*, 2nd ed. World
+  Scientific. (Money as a storage process with random inflows and lumpy
+  demands, relevant to Q1's stochastic form.)
+- Lattimore, T. & Szepesvári, C. (2020). *Bandit Algorithms*. Cambridge
+  University Press. (Regret formulations for Q2.)
+- Adams, E. & Dormans, J. (2012). *Game Mechanics: Advanced Game Design*.
+  New Riders. (Game economies as resource flows.)
+- Alharthi, S. A., Alsaedi, O., Toups, Z. O., Tanenbaum, T. J. & Hammer, J.
+  (2018). Playing to wait: a taxonomy of idle games. *CHI*.
+- Hunicke, R. (2005). The case for dynamic difficulty adjustment in games.
+  *ACE*. (The game-design precedent for Q2.)
+- Our earlier notes: [01](01-formulation.md) (the learning objective and
+  scheduler) and [10](10-simulation-results.md) (the simulated learners
+  behind the calibration).
