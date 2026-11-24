@@ -1210,6 +1210,10 @@ tree; shared one-atom stages with per-player topics. The remaining
 assumptions are the learner-model ones: local updates, independent atom
 attempts within a stage, and a known calibration.
 
+A first trial of the procedure on a real subject found further choices it
+leaves open, chiefly that the admitted problem formats decide both the atoms
+and the order; they are posed in [note 21](21-trial-run-euclid-book-one.md).
+
 ## 8. The theorems and conjectures that would settle the process
 
 In order of how much they would decide. Note 16 states each precisely, with
