@@ -13,8 +13,11 @@ thing that sets how fast the outer number grows.**
 | Path | What it holds |
 | --- | --- |
 | [`docs/principles.md`](docs/principles.md) | Anthony's founding motivations and design principles. The "why". |
-| [`docs/mastery-model.md`](docs/mastery-model.md) | The inner loop: the skill graph, frontier, and forgetting model we build on (Math Academy as the reference). |
-| [`docs/mastery-engine-sourcing.md`](docs/mastery-engine-sourcing.md) | What Math Academy publishes about its engine, what it doesn't, and how we fill gaps without inventing. |
+| [`docs/decisions.md`](docs/decisions.md) | Everything agreed so far, with reasons. Start here for the current design. |
+| [`docs/theory/`](docs/theory/) | Derivation of the mastery scheduler and the economy pacing (formal model, research rounds, simulation results). `09` and `14` are the status summaries. |
+| [`sim/`](sim/) | Simulators behind the theory notes, with raw results. |
+| [`docs/mastery-model.md`](docs/mastery-model.md) | Round-1 summary of the inner loop's data concepts (graph, frontier, reviews). Its Math Academy rules are superseded. |
+| [`docs/mastery-engine-sourcing.md`](docs/mastery-engine-sourcing.md) | Historical: what Math Academy publishes about its engine. |
 | [`docs/brainstorm/`](docs/brainstorm/) | Open-ended design exploration, one file per round. Nothing in here is decided. |
 | [`docs/brainstorm/01-what-the-player-sees.md`](docs/brainstorm/01-what-the-player-sees.md) | Round 1: six player-facing concepts and the questions they share. |
 | [`docs/brainstorm/02-town-builder-and-research.md`](docs/brainstorm/02-town-builder-and-research.md) | Round 2: Anthony's town builder and research-bar ideas, with follow-up. |
@@ -23,4 +26,5 @@ thing that sets how fast the outer number grows.**
 
 ## Status
 
-Brainstorming what the game looks and feels like to a player. No code yet.
+Design and theory phase. The scheduler and the economy's core rules are
+settled (see `docs/decisions.md`); simulators exist, but no game code yet.

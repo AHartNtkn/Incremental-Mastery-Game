@@ -1,8 +1,14 @@
 # The inner loop: mastery model
 
-Reference: Math Academy's published approach (see "The Math Academy Way").
-This file is a working summary of the pieces the game has to hook into, not a
-spec. We'll firm it up when we start building.
+> **Superseded in part (2026-11-24).** This was the round-1 summary of Math
+> Academy's approach. The engine is now derived rather than copied: see
+> [`theory/01-formulation.md`](theory/01-formulation.md) for the model,
+> [`theory/09`](theory/09-status-after-three-rounds.md) and
+> [`theory/10`](theory/10-simulation-results.md) for what was settled, and
+> [`decisions.md`](decisions.md) for the chosen scheduler. The *data*
+> concepts below (graph, encompassing, frontier, lessons, reviews) still
+> describe what the game hooks into. The Math Academy *rules*, especially
+> "due reviews are always done first", are not what we use.
 
 ## Data
 

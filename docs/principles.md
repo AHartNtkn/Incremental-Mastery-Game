@@ -54,8 +54,9 @@ mechanic that partly determines that rate.**
 
 See [`mastery-model.md`](mastery-model.md). A universal skill DAG, a
 per-player competency frontier on it, and a spaced-repetition model of
-forgetting for every learned skill. Math Academy is the standard reference for
-how to set this up properly.
+forgetting for every learned skill. Math Academy was the starting reference;
+the scheduler itself is now derived from a model of forgetting and skill overlap
+(see principle 12 and [`theory/`](theory/)).
 
 ## 6. Learning at the frontier is always a little uncomfortable
 
@@ -109,14 +110,20 @@ aren't yet automatic, and that causes the frustration mastery learning exists
 to prevent. Honest doesn't mean punitive: failure is framed positively (see 9),
 but it's never disguised as success.
 
-## 12. Don't roll our own mastery engine
+## 12. Derive the mastery engine; never duct-tape it
 
-Added 2026-11-23 (round 3). The learning model must be as unoriginal as
-possible: follow how real systems (Math Academy above all) actually work, not a
-variant pieced together from papers with improvised glue. Every engine rule
-should trace to a source. Anthony is not the authority on algorithm details;
-if a design question about the engine has to be put to him, the process is
-broken. See [`mastery-engine-sourcing.md`](mastery-engine-sourcing.md).
+Added 2026-11-23, revised 2026-11-24. No improvised glue: every engine rule must
+trace to a **derivation** (the formal model and results in [`theory/`](theory/))
+or a **validated published component** (e.g. FSRS for per-component memory).
+Anthony is not the authority on algorithm details; if a design question about
+the engine has to be put to him, the process is broken.
+
+The original version said to follow Math Academy as closely as possible. The
+research replaced that: Math Academy publishes only an outline, and once the
+problem was posed formally its published rules (notably "due reviews always
+come first") turned out to be a heuristic that finished last in every
+simulated condition ([`theory/10`](theory/10-simulation-results.md)). Math
+Academy is now a comparison baseline, not the reference.
 
 ## Working notes
 

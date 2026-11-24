@@ -156,3 +156,22 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   is unchanged on the grid (3.70 to 3.69). Budget fairness is mainly set by
   the rate's steepness, not by this.
 - Not a punishment: nothing is taken away, and the retake is free.
+
+## 2026-11-24: The scheduler is derived, not copied from Math Academy
+
+- The engine's scheduler is a **receding-horizon (rollout) planner over the
+  component memory model** (capped component-FSRS with encompassing as shared
+  components), as recommended in
+  [`theory/10-simulation-results.md`](theory/10-simulation-results.md).
+  LP rounding (08) stays in as one of its candidate plans.
+- **No hard "due reviews first" rule.** It's Math Academy's published rule,
+  and our reconstruction of their rules finished last in every one of the
+  simulated conditions, with the largest between-learner spread.
+- Math Academy is a comparison baseline from now on, not the reference.
+  Principle 12 is revised to match.
+- **Why (Anthony):** the research settled it. Taken seriously as a research
+  question, the correct scheduler doesn't match Math Academy, which looks like
+  a heuristic.
+- **Still open (from theory/10):** a long-horizon value for a newly learned
+  topic, so that per-learner model fitting helps instead of hurting; and
+  validation on real learners, since FSRS weights come from flashcards.

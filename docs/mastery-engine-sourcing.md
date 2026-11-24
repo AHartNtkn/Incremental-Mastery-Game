@@ -1,5 +1,11 @@
 # Mastery engine: what is published, and how we avoid rolling our own
 
+> **Historical (2026-11-24).** The process proposed here (copy Math Academy,
+> fill gaps from published components) was overtaken by deriving the engine
+> from a formal model: [`theory/`](theory/). The derived scheduler beat a
+> reconstruction of Math Academy's published rules in every simulated
+> condition. Kept for the record of what Math Academy publishes.
+
 Research note, 2026-11-23. Context: Anthony's past attempts at a mastery engine
 "half worked" because the implementation was stitched together from papers
 plus improvised glue, and because design questions about the algorithm were
