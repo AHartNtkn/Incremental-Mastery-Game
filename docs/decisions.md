@@ -236,3 +236,15 @@ From [`prototype-blockers.md`](prototype-blockers.md).
   are offered, and whether results are previewed. Together they say whether
   the problem tests recognising when a move applies and carrying the move out
   (brainstorm 06 §2.2).
+
+## 2026-11-24: One fixed DAG for everyone; players differ only in their frontier
+
+- **Decision (Anthony):** the skill DAG is built in advance and is the same
+  for every player. What varies from player to player is their competency
+  frontier on it, not the DAG or its grouping into topics.
+- **Consequence:** topics (buildings) are fixed for everyone, consistent
+  with the authored town layout (2026-11-23). This rejects the per-player
+  topic grouping that note 20 R2 found has the bounded price; the cost of
+  fixed topics is the one note 20 already gives for topics fixed before a
+  player's speed is known (review overhead returns). Surfaced by the trial
+  run in [`theory/21`](theory/21-trial-run-euclid-book-one.md) §4.

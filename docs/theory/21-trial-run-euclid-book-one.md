@@ -25,7 +25,7 @@ Ground rules for the trial, from Anthony:
 Section 1 is the log of the trial: what was done at each step of P and where
 a choice had to be made. Section 2 is the questions, most valuable first.
 Section 3 lists what the procedure handled without trouble, and section 4 a
-design conflict the trial surfaced that is not a research question.
+design conflict the trial surfaced, since settled.
 
 ## Summary
 
@@ -279,6 +279,10 @@ context (the step inside a real proof) needs that context's atoms first,
 while a bare anchor needs none but may train a context-specific copy that
 does not transfer (note 20 R1).
 
+The shipped DAG is one DAG, common to all players
+([decision 2026-11-24](../decisions.md)); players differ only in their
+frontier on it.
+
 > **T2.** In the gate model of §2 with the checkpoint costs of note 18
 > Q7(c), let each candidate gate e have prior probability p_e from a
 > proposer, with possibly correlated errors. (a) Give the shipped DAG that
@@ -290,8 +294,8 @@ does not transfer (note 20 R1).
 > each atom has a menu of anchors with different requirement sets and a
 > prior over whether its contexts share one unit. Give the optimal anchors
 > and the value of the transfer experiments of note 20 R1 for this
-> decision. (c) Combine with note 17 Q4: the shipped DAG is revised as data
-> arrives; give the exploration rule and its price against knowing the
+> decision. (c) Combine with note 17 Q4: the common DAG is revised for everyone
+> as data arrives; give the exploration rule and its price against knowing the
 > gates.
 
 Partial results: (a) with independent priors and a tree of candidate
@@ -610,17 +614,21 @@ need a graded model.
 - **Combining moves** is covered by integrative sets (Proposition 9c): the
   plan of a composite proof is the integrative part of its trace.
 
-## 4. A design conflict the trial surfaced
+## 4. A design conflict the trial surfaced, now settled
 
 [Decisions, 2026-11-23](../decisions.md) fix an authored town layout with a
 building per topic. Note 20 R2 (§7.8 item 2) says the bounded-price design
 is shared one-atom stages with topics grouped *per player*. A fixed layout
-fixes topics for everyone. Note 20 already prices this: with topics fixed
-before a player's speed is known, review overhead returns, with price
-max{F_n(c₀, a+I+E), F_n(b₀, H)}. So it is a choice between the fixed town
-and that price, not an open question. One way to keep both: buildings are
-stages (shared, fixed), and per-player grouping only changes which
-buildings are reviewed together.
+fixes topics for everyone.
+
+**Settled (Anthony, 2026-11-24):** the DAG is built in advance and is the
+same for every player; what varies between players is only their
+competency frontier on it. Topics are therefore fixed for everyone, and the
+price is the one note 20 already gives for topics fixed before a player's
+speed is known: review overhead returns, with sharp price
+max{F_n(c₀, a+I+E), F_n(b₀, H)}. Per-player topic grouping is off the
+table. None of T1 to T10 assumed per-player topics; where they speak of
+the shipped DAG (T2), it is this one common DAG.
 
 ## References
 
