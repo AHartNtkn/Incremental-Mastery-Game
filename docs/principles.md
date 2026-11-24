@@ -122,4 +122,6 @@ broken. See [`mastery-engine-sourcing.md`](mastery-engine-sourcing.md).
 
 - Anthony shared his own ideas in round 2:
   [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-and-research.md).
+- Fair progress for players with different daily playtimes (round four):
+  [`brainstorm/03-fair-progress-across-playtimes.md`](brainstorm/03-fair-progress-across-playtimes.md).
 - Don't recreate a specific existing game; borrow structures, not identities.

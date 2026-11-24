@@ -55,3 +55,39 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   learned skills. It sits beside the graph rather than in it.
 - **Why:** it demonstrates the concept. Mechanically it's just one special
   building, so adding more later won't change much.
+
+## 2026-11-24: Income is a capped harvest funded by study
+
+- Money comes from a **harvest**: studying (lessons and reviews, credited at
+  each task's standard duration, not the time actually taken) sets how much
+  the town has to produce, and what the player knows sets how fast it earns.
+  The harvest then ripens over real time and the player returns to collect
+  it. Its size and the rate it ripens at are visible during play.
+- The harvest is **capped**: waiting longer never makes it bigger than what
+  the player's study funded. So there's no runaway from staying away, and a
+  week's absence doesn't leave a pile of money on return.
+- **Why (Anthony):** it keeps money per topic fair between 15-minute and
+  1-hour players (calendar-time income differed by about 7× in simulation,
+  study time by about 1.5×), and the cap encourages returning rather than
+  idling, the opposite of a normal idle game, which suits a learning game.
+- **This revises** brainstorm 01's "income accrues continuously while you're
+  away". Income still comes from what you know, but only while you study,
+  delivered over the next day.
+- **Ripening (Anthony, 2026-11-24):** one town-wide window of about a day,
+  separate from the research bars, which stay the review timers.
+- **Rate is tied to the review interval (Anthony, 2026-11-24):** each
+  building's contribution to the harvest rate is an increasing function of
+  the time until its next review. A review that lengthens the interval raises
+  it; a failed review shortens the interval and so lowers it. This replaces
+  brainstorm 02's "a review gives a permanent boost": the rate now tracks the
+  memory state, honestly in both directions. Anthony's reason: the link
+  between harvest and review time is what makes the system coherent.
+- **Still open:** *how much* the rate should grow with the interval. Anthony
+  wants this derived from what we are optimizing, not tuned by feel. Posed as
+  Q5 in [`theory/11`](theory/11-open-problem-economy-pacing.md). Also open:
+  how failed lessons are credited. See
+  [`brainstorm/03-fair-progress-across-playtimes.md`](brainstorm/03-fair-progress-across-playtimes.md).
+- **Guardrail (Claude):** the cap must bound a harvest that *study* filled.
+  If the harvest instead filled with real time up to a daily cap, a
+  15-minute and a 1-hour daily player would both fill it, and the budget gap
+  would come straight back.
