@@ -68,6 +68,9 @@ out "momentum" income in brainstorm 03.
 
 It's committed for the first prototype but has no mechanics yet.
 
+**Update 2026-11-24:** what the capstone problems look like is worked out in
+[`brainstorm/05-wonder-capstone-problems.md`](brainstorm/05-wonder-capstone-problems.md).
+
 **Recommend:** it unlocks when every building in the slice is built, its
 capstone is a multi-part problem set drawing on many topics, finishing it ends
 the prototype, and it **pays no income**. Anything it paid would need its own
