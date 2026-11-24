@@ -647,6 +647,23 @@ what it guarantees.
   semi-formal solution a careful teacher would write: every step a learner
   actually takes, each one explicit. Over-detail within that is harmless
   (Theorem 2).
+- *A concrete format: pseudo-formal solutions.* Barkallah, Bailey, Wen,
+  Abouzaid & Ma (2026) write a proof as modules (P, c, π): premises, a
+  conclusion and a short natural-language argument, linked by a DAG of which
+  modules invoke which, and check each module on its own. Their "good"
+  proofs bound each module's length, so each check needs little context.
+  That is the trace format wanted here, with one change of criterion: they
+  refine a module until a *verifier* can check it in one step; a trace
+  refines a module until a *learner* can do it in one step, which is the
+  definition of B. Two additions turn module instances into step types.
+  First, a decision (which method, because of which feature) is written as
+  its own module, not left implicit in an argument. Second, two modules from
+  different solutions are the same step type when their premise–conclusion
+  schemas generalize to a common one with the problem-specific values
+  abstracted away; the least general such schema is unique (anti-unification,
+  Plotkin 1970), which makes "the same step" a computation, not a judgment.
+  Their per-module checking supplies the "every trace solves its problem"
+  requirement for proofs and other non-executable solutions.
 - *The base repertoire* B ⊆ Σ: the step types the target population already
   executes reliably. This is the one input that describes the learners, not
   the domain.
@@ -1103,6 +1120,8 @@ Most of this needs data we don't have yet. Five things don't:
   nonnegative matrix factorization, provably. *STOC*.
 - Arora, S. & Goyal, A. (2023). A theory for emergence of complex skills and
   language models. arXiv:2307.15936.
+- Barkallah, S., Bailey, L., Wen, K., Abouzaid, M. & Ma, T. (2026).
+  Pseudo-formalization for automatic proof verification. arXiv:2605.20531.
 - Barnett, N. & Crutchfield, J. P. (2015). Computational mechanics of
   input–output processes. *J. Statistical Physics* 161.
 - Belova, M., Xiao, J., Tuli, S. & Jha, N. K. (2025). GraphMERT: efficient
@@ -1212,6 +1231,8 @@ Most of this needs data we don't have yet. Five things don't:
   abilities emerge multiplicatively. *NeurIPS*.
 - Phillips, D. C. & Kane, M. (1974). Hierarchies as tested by learning
   outcomes. (Cited in the mastery-learning skill's graph standards.)
+- Plotkin, G. D. (1970). A note on inductive generalization. *Machine
+  Intelligence* 5.
 - Scheines, R., Silver, E. & Goldin, I. (2014). Discovering prerequisite
   relationships among knowledge components. *EDM 2014*.
 - Schrepp, M. (2003). A method for the analysis of hierarchical dependencies
