@@ -285,20 +285,26 @@ From [`prototype-blockers.md`](prototype-blockers.md).
 - **Supplied work only in lessons (Anthony):** a worked step shown as given
   appears in lessons' worked examples, never in gate or target problems.
 - **Annotated solutions (Anthony):** each problem carries its intended
-  solution as a step-by-step script in its own interface, played back as a
-  guide the player walks through at their own pace ("move this over here").
+  solution as a step-by-step script in its own interface, used as a guide
+  the player walks through at their own pace. The guide never plays a step:
+  each annotation directs the player to make a specific move ("move this
+  over here"), and it advances only when they make it (Anthony, corrected
+  the same day).
   It serves as the first explanation, as the correction after a failed
   problem, and as a check that the problem is solvable.
 - **Non-instructional steps (Anthony):** steps of skills the player has
   already mastered (fraction reduction inside linear equations) can be marked
-  non-instructional, so the guide doesn't walk through them and the
-  explanation stays on the salient steps.
+  non-instructional, so the guide doesn't explain them and the explanation
+  stays on the salient steps. The player still does them (Claude: consistent
+  with the no-automation rule; the guide only names the goal).
 - **Details (Claude, in
   [`brainstorm/07`](brainstorm/07-composing-skill-interfaces.md) §8):**
   default marking comes from the graph (a stage's own and integrative units
   are instructional); a step becomes instructional for a correction when the
   player's error was inside it; annotations live with each skill's interface
-  and compose through holes. Guided playback doesn't update the schedule
-  until the reading-type question is settled. Where to start a correction,
+  and compose through holes. Guide moves are logged with their units and
+  whether they were directed or unaided: unaided steps practise their units
+  in full, directed steps practise execution but not the choice. How much
+  that moves the schedule is an engine question, open until settled. Where to start a correction,
   and which solution to follow, is
   [`theory/23`](theory/23-open-problem-interface-composition.md) C5.

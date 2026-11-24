@@ -299,7 +299,9 @@ and re-checking every existing interface against the floor rule (§1).
 
 Added after Anthony's answer (2026-11-24): supplied work is fine in lessons'
 worked examples, and every problem should carry an annotated intended
-solution that the interface plays back as a step-by-step guide.
+solution that guides the player through it step by step. Corrected the same
+day: the guide never plays a step itself. Each annotation directs the player
+to make a specific move, and the explanation advances only when they make it.
 
 **What it is.** A problem's intended solution is written as a **script** in
 the problem's own interface: the sequence of committed moves (and, for each
@@ -307,21 +309,24 @@ hole, the child's script), each with a short annotation. Because the moves
 are model-level ("drag −5 onto 20", "circle centre A through B"), the script
 is the call tree of §4 with words attached.
 
-**Playback.** The guide walks the player through the script at their own
-pace. At each step it highlights what to drag and where ("move this over
-here"), shows the annotation, and waits for the player to make that move (or
-to step forward, if they only want to watch). Holes open in place as they
-would in the problem. Stepping backward is free.
+**The guide.** The guide walks the player through the script at their own
+pace, and the player does every move. At each step it shows the annotation
+and highlights what to drag and where ("move this over here"). It advances
+only when the player makes that move. A different move is not taken: the
+guide says so and repeats the direction. There is no "next" button that
+makes the move for them, because the explanation is meant to need active
+participation (Anthony). Holes open in place as they would in the problem.
+Stepping backward is free.
 
 **Three uses of one script.**
 
-1. **First explanation.** A lesson's worked example is the script played
-   back. This is where supplied work belongs: the player follows steps the
-   guide supplies. It never appears in gate or target rows (Anthony,
+1. **First explanation.** A lesson's worked example is the script, done
+   by the player under the guide's directions. This is where supplied work
+   belongs: the guide supplies which move to make, and the player makes it. It never appears in gate or target rows (Anthony,
    2026-11-24).
 2. **Correction after a failure.** After a failed lesson attempt, or a
-   failed test once it is scored, the guide plays the script from the start
-   or from the point where the player's attempt went wrong.
+   failed test once it is scored, the guide takes the player through the
+   script from the start or from the point where their attempt went wrong.
 3. **Solvability check.** Running the script through the interface and the
    grader must pass, before the problem ships. For generated problems the
    script is generated with the inputs, so every generated instance is
@@ -330,9 +335,13 @@ would in the problem. Stepping backward is free.
    interface, not that it is the only route.
 
 **Instructional and non-instructional steps.** Each step in a script is
-marked instructional or not. A non-instructional step is played without
-explanation, as one quick animation, or its hole is shown in compact form
-with the value filled in. In Anthony's example, by the time a player reaches
+marked instructional or not. The player makes every step either way; the
+difference is how much the guide says. An instructional step is directed
+move by move, with its annotation. A non-instructional step gets no
+explanation and no move-by-move direction: the guide only names what to do
+("reduce this") and the player does it themselves, usually in compact form
+(typing the reduced fraction). If they get it wrong there, that step turns
+instructional (below). In Anthony's example, by the time a player reaches
 linear equations, fraction reduction is mastered, so its steps inside a
 linear-equation script are non-instructional and the correction stays on the
 steps that matter for this problem.
@@ -345,8 +354,9 @@ steps that matter for this problem.
 - **Override, by the attempt.** If the player's own call tree shows the
   error was inside a non-instructional step (a wrong reduction inside a
   linear equation), that step becomes instructional for this correction. The
-  guide then expands that hole and walks through it, since the failure was
-  about it.
+  guide then expands that hole and directs the player through it move by
+  move, since the failure was about it. The same happens when a player gets
+  a non-instructional step wrong during the guide itself.
 - **Authors can still mark by hand,** for steps the graph rule gets wrong.
 
 **Annotations compose like interfaces.** Each unit's home interface carries
@@ -360,12 +370,24 @@ skills as the interfaces are, and a unit's explanation is written once.
   probably follow the player's route up to their mistake, not jump to the
   intended one. Choosing the reference solution and the point to start from
   is a research question (theory/23, C5).
-- **Whether following the guide counts as practice** for the memory model.
-  Following a supplied step is a different act from choosing it. Note 15
-  §7.9 item 1 already requires every supplied step to have a declared
-  reading type (the same unit, a separate unit, or nothing), and the guide's
-  steps are supplied steps. Until that is decided per unit, guided playback
-  doesn't update the schedule.
+- **How the guide counts as practice** for the memory model. Since the
+  player makes every move, the guide is practice, but not of everything:
+  - *Non-instructional steps* are done unaided: the guide names the goal and
+    the player chooses and makes the moves. They are ordinary practice of
+    their units, and of their decisions too.
+  - *Directed steps* supply the decision (the guide says which move) and
+    leave the execution to the player. They practise executing the step
+    but not choosing it. Note 15 §7.9 item 1 already requires every
+    supplied part of a step to have a declared reading type (the same unit,
+    a separate unit, or nothing); a directed step is a step whose decision
+    is supplied, so its decision part needs that declaration and its
+    execution part counts as the unit.
+  - Both happen right after a failure or in a lesson, with feedback, which
+    is not a clean retrieval. How much such practice moves a unit's memory
+    state is the engine's question (principle 12), the same one lessons
+    already raise. Until it is settled, the engine logs guide moves with
+    their units and the directed/unaided flag, and doesn't treat them as
+    review.
 
 ## Settled with Anthony
 

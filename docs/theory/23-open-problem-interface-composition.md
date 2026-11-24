@@ -223,8 +223,9 @@ which the framework needs before any log is used as evidence.
 ### C5. Which solution to show after a failure, and from where
 
 **Issue.** Each problem carries an annotated intended solution (a script of
-committed moves, in the call-tree form of §1.2), played back as a guide
-after a failure. A failed attempt is a partial call tree that may follow a
+committed moves, in the call-tree form of §1.2). After a failure the
+player redoes it under a guide that directs each move and advances only when
+the player makes it. A failed attempt is a partial call tree that may follow a
 different valid method from the script, and may contain moves that are
 independent of each other and were made in another order. The guide should
 start where the attempt first went wrong and should explain only the steps
@@ -244,8 +245,9 @@ error lies inside the tree.
 > (a), or the one minimizing an edit distance between call trees, and the
 > conditions under which the two agree. (c) Given each unit's recall
 > estimate and the location of the error in the attempt's tree, give the
-> rule for which steps of the reference solution are explained in full and
-> which are played without explanation, minimizing expected guide length
+> rule for which steps of the reference solution are directed move by move
+> with explanation and which the player does unaided with only the goal
+> named, minimizing expected guide length
 > subject to every step containing the error's unit being explained. Show
 > whether the rule "explain the stage's own units, and any hole whose
 > subtree contains the error" is optimal under a stated model, or give the
