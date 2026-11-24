@@ -122,6 +122,21 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
 - **Depends on:** a building can't be bought without starting its lesson
   (decided 2026-11-23). If sites could be bought ahead and left idle, the
   player could buy two outright and the problem would return.
-- **Open:** whether the resources are freed on completing the lesson or on
-  attempting it. Tied to the open question of how failed lessons are
-  credited.
+- **Freed when the lesson is attempted, pass or fail** (settled 2026-11-24
+  on Anthony's ask for the objectively correct choice). The two options differ
+  in exactly one case: the first lesson fails, and the scheduler then offers
+  a lesson on a *different* new topic the same day. (A retake of the failed
+  site needs no money, since retakes are free.) Freed-on-completion leaves
+  the player short there, so money blocks a lesson the scheduler offered,
+  which is the artificial waiting this mechanism exists to remove. It
+  would also make a failed lesson cost something, against "a failed lesson
+  never loses the purchase" (2026-11-23) and principle 9. Freed-on-attempt
+  creates no incentive to fail, since passing frees the same amount and also
+  raises income through the review interval. Performance is rewarded by the
+  harvest rate, not by this.
+  - Diegetically the crew moves on once the work for the day is done. A site
+    whose lesson failed is "laid out, waiting for another go" and needs no
+    crew in the meantime.
+  - This is separate from whether failed lessons earn harvest study credit.
+    There, giving failed attempts no credit narrows the ability gap in
+    earnings (13), and that question stays open.
