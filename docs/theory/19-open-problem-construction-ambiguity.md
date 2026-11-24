@@ -11,6 +11,8 @@ places where two careful people following it could still build different
 graphs, or where a hypothesis has no test that is cheap enough to use. It is
 self-contained; section 1 restates what is needed.
 
+**Resolution.** [Note 20 gives the proofs and counterexamples for R1–R7](20-construction-ambiguity-resolution.md).
+
 **What we're asking for.** As before: the strongest complete result on a
 well-defined problem, stated first, with partial results listed as
 fallbacks. Negative results (impossibility, lower bounds, counterexamples)
