@@ -1,7 +1,7 @@
 # Two-sided certificate for the limiting harvest reward per review at D = 10.
 include("fsrs_average_gain_upper.jl")
 using SparseArrays, LinearAlgebra
-const ceiling_gain = 105.
+const ceiling_gain = 101.5
 const top_octave = 21
 
 function limit_bound(w, sl, sh, rl, rh, harvest=false, depth=0)
@@ -79,17 +79,17 @@ function lower_harvest_gain(w)
     println("Limiting harvest gain >= ",lower)
 end
 
-function certify_training_comparison(w)
-    # A nonnegative supersolution bounds the hitting time of stability 280.
-    grid = [ldexp(1+j/64,i) for i in 0:8 for j in 0:63 if ldexp(1+j/64,i)<280]
-    push!(grid,280.)
+function certify_training_comparison(w,s,m,target,cap,claimed)
+    # A nonnegative supersolution bounds the hitting time of the repair target.
+    grid = [ldexp(1+j/64,i) for i in 0:8 for j in 0:63 if ldexp(1+j/64,i)<target]
+    push!(grid,target)
     n = length(grid)
     from, to, prob = Int[],Int[],Float64[]
     for i in 1:n-1
-        s = grid[i]
-        m = max(20,ceil(Int,6*s))
-        r = point(1.)/increasing(sqrt,point(1.)+curve*point(m)/point(s))
-        z,l = successors(w,s,r.hi)
+        x = grid[i]
+        age = max(20,ceil(Int,6*x))
+        r = point(1.)/increasing(sqrt,point(1.)+curve*point(age)/point(x))
+        z,l = successors(w,x,r.hi)
         zi,li = searchsortedlast(grid,z.lo),searchsortedlast(grid,l.lo)
         @assert 1 <= li <= zi <= n
         append!(from,(i,i)); append!(to,(zi,li)); append!(prob,(r.lo,1-r.lo))
@@ -103,16 +103,15 @@ function certify_training_comparison(w)
         upper = point(1.)+r*point(time[to[j]])+(point(1.)-r)*point(time[to[j+1]])
         @assert upper.hi <= time[i]
     end
-    @assert time[1]<25
-    s, m = 50000., 28000
+    @assert time[1]<cap
     r = point(1.)/increasing(sqrt,point(1.)+curve*point(m)/point(s))
     z,l = successors(w,s,r.hi)
-    _, target = successors(w,s,0.)
-    @assert l.lo >= 1 && target.hi <= 280
+    _, destination = successors(w,s,0.)
+    @assert l.lo >= 1 && destination.hi <= target
     margin = r*(point(z.lo)-point(ceiling_gain))-point(s)-
              (point(1.)-r)*point(ceiling_gain)*point(time[1])
-    @assert margin.lo > 3496357//10000
-    println("At stability 50000, training improves on immediate harvest by >= ",margin.lo)
+    @assert margin.lo > claimed
+    println("At stability ",s,", training improves on immediate harvest by >= ",margin.lo)
 end
 
 function verify_limit()
@@ -125,7 +124,8 @@ function verify_limit()
     push!(slopes,1.01)
     w = Witness(grid,values,slopes,Dict(),Dict(),0,ceiling_gain)
     lower_harvest_gain(w)
-    certify_training_comparison(w)
+    certify_training_comparison(w,50000.,28000,280.,25.,3580296//10000)
+    certify_training_comparison(w,150000.,45000,420.,31.,30)
     T, k = point(16*last(grid)),point(last(slopes))
     B = maximum((point(y)-k*point(x)).hi for (x,y) in zip(grid,values))
     shift = point(max(0.,(point(B)-potential(w,T.lo)+k*T).hi))/T
@@ -143,4 +143,6 @@ function verify_limit()
     println("Limiting harvest gain <= ",ceiling_gain,", verified on ",boxes," boxes and the exterior")
 end
 
-verify_limit()
+if abspath(PROGRAM_FILE) == @__FILE__
+    verify_limit()
+end
