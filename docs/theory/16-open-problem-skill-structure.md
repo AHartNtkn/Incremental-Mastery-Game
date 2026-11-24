@@ -515,6 +515,13 @@ of all problems below q′ is q′'s *integrative set*, the exact form of the
 composition effect. Among solvers, prefer the shortest description of
 solver plus traces over D (minimum description length).
 
+Note 15 §7.3–7.4 turn this into a procedure with guarantees: under
+hypotheses of faithful traces, a correct base repertoire, identical-elements
+transfer and anchorability, the units it returns are unique and
+name-independent, no stage adds more than one unit, and mastering every
+stage implies success on every target problem up to slip and forgetting.
+Q8 and Q9 ask for the two results those guarantees most depend on.
+
 > **Q8 (identifiability of the transfer factorization under a
 > hierarchy).** Call q_a an *anchor* of atom a if its atom set is {a} ∪ P,
 > where every atom of P has an anchor earlier in a fixed order consistent
