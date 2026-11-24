@@ -524,7 +524,8 @@ violation of a named, testable hypothesis. §7.5 is how the hypotheses are
 tested with learner data. §7.6 gives the two grains, §7.7 runs the
 documented cases through the procedure, §7.8 records how the follow-up
 results (notes 18 and 20) turn its remaining choices into rules, and §7.9
-adds the rules from the first trial run (notes 21 and 22).
+adds the rules from the first trial run (notes 21 and 22), and §7.10 the
+rules for setting its inputs (notes 24 and 26).
 
 ### 7.1 What the theory must exclude
 
@@ -1332,6 +1333,66 @@ general rules are recorded here.
     linear program. A chain of requirement sets is not a teaching chain:
     a stage teaches u only if its practice exercises exactly one new unit,
     u, and its gate requires it.
+
+### 7.10 Rules for the inputs the procedure takes on trust
+
+[Note 24](24-open-problem-procedure-inputs.md) asked how to set the inputs
+§7.9 assumes; [note 26](26-procedure-inputs-resolution.md) answers. The
+rules, each applied by the builder alone:
+
+1. **Gates are not in the traces.** No trace-only rule can identify a
+   learning gate. As a probability forecast, use 1/2. As a decision, with d
+   the cost of a false edge and f of a missing gate, include an isolated
+   edge iff d ≤ f (worst loss min{d, f}). For coupled decisions, tabulate
+   loss for each design against each trace-compatible world and take the
+   row with the smallest maximum (or solve the design-lottery LP, whose
+   dual is the least-favourable prior).
+2. **Flat first, then structure.** Check that every atom has a feasible
+   anchor in the base alone. With w_e = p_e f_e − (1−p_e) d_e and C(G) the
+   remaining whole-graph cost, the gain over flat is
+   B(G) = Σ_{e∈G} w_e − [C(G) − C(∅)]; flat is optimal iff no feasible
+   nonempty G has B(G) > 0. Single-edge tests can miss a profitable group.
+   To cap how many atoms are open at once at k, the worst-case frontier is
+   the width (largest antichain) of the remaining order, so require width
+   ≤ k and minimize cost under it; with only an equal cost per arc, the
+   minimum is k chains using n − k arcs.
+3. **Keys come from a published signature.** Give sorts, predicates, goals,
+   features, answer kinds and productions stable identifiers, each
+   production a typed local template with ports, guard and symmetries. A
+   choose step's key is (goal kind, consumed premise types, feature pattern,
+   selected production id, menu class when relevant), with "grounds
+   unrecorded" when no cue is annotated. A recognize step's key is (sought
+   pattern, observation types, answer kind). The rule field is the
+   canonical serialization of the template (least encoding over declared
+   symmetries), never a caption. Two writers with the same signature and
+   traces then get the same keys, and keys are stable as the bank grows.
+4. **Unlock a tool at the best suffix.** With λ_t displaced inline uses at
+   opportunity t, s_t minutes saved and v_t downstream practice lost per
+   use, c_t menu cost and U_τ the unlock cost,
+   F(τ) = Σ_{t≥τ} [λ_t(s_t − v_t) − c_t] − U_τ; unlock at the largest F,
+   "never" included. If practice changes later success, use the two-value
+   recursion over (locked, open) states instead. A common rule has no
+   bounded price against each player's informed optimum; who controls the
+   route is an input.
+5. **New problems come from a typed constructor grammar.** One nonterminal
+   per admitted (configuration, goal) pair; each constructor builds an
+   instance and composes child solutions, emitting a fixed finite list of
+   keyed local events (values enter keys only through declared finite
+   classes). The productive, reachable constructors give the exact decision
+   vocabulary, at most the total length of the local event lists. Give it a
+   law (root weights; height slack L with probability 2^{−L−1}; uniform
+   among completable productions). Certify coverage with
+   N = ⌈log(J/δ)/(−log(1−ε))⌉ draws, or replay one witness per decision
+   type for certainty.
+6. **Default search model.** Breadth-first over simple paths in a declared
+   order of moves; cost = paths inspected + moves executed;
+   K_b = 1{T(X) ≤ b}. The minimum budget for a pass target is read off the
+   sorted completion times. Any other within-depth order needs at most
+   (B+1) times the budget at branching B, and conversely.
+7. **Distraction levels.** Keep the distraction level as an observable field
+   on every practice and probe. With no promised transfer between levels,
+   covering m target levels needs lessons at all m. With a lesson costing c
+   and a repair h, plan all m levels when c < h and one when c > h.
 
 ## 8. The theorems and conjectures that would settle the process
 

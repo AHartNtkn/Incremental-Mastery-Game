@@ -12,7 +12,7 @@ evidence for any edge.
 | Formats admitted | Whole problems, partly worked problems (any instances supplied), single-decision probes | Partly worked problems are needed anyway to fill gaps (note 22, T1) |
 | Reading supplied work | Its own small step type per supplied type, until measured | §7.9 item 1; the cautious choice |
 | Base B | Operating the drag interface; reading marked equalities on a figure | Everything else, including "equal to the same are equal", is a candidate atom until placement data say otherwise |
-| Typing key | (role, typed conclusion, premise multiset, rule/schema), point names erased | §7.9 item 3 |
+| Typing key | Canonical template from the published registry in `traces.py` | §7.10 item 3 |
 | Budgets | Move budget = shortest route + slack, set per item when items are written | §7.9 item 4 |
 | DAG choice | Expected study minutes under a prior that Claude writes down explicitly | §7.9 item 2 |
 
@@ -28,6 +28,7 @@ evidence for any edge.
 
 ## Status
 
-Batch 1: 13 problems (4 constructions, 6 uses of results, 3 riders), 16
-routes, 27 step types. Next batches: angle-sum and parallel results,
+Batch 1 (v2, under §7.10): 13 problems (4 constructions, 6 uses of
+results, 3 riders), 16 routes, 27 step types, a production registry, and
+candidate gates with frontier width. Next batches: angle-sum and parallel results,
 inequalities, area results, and a rider generator (see LOG.md, item 5).

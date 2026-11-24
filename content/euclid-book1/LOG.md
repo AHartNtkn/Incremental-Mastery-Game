@@ -1,4 +1,4 @@
-# Build log: judgment calls in batch 1
+# Build log: judgment calls
 
 Each entry records what came up while writing `traces.py` and running
 `build.py`, then the general procedure question it raises. The questions are
@@ -76,3 +76,79 @@ one per clutter level? → note 24, Q7.
 `build.py` counts each type once per route (sets), but item 8 needs the
 number of uses for the pass ceiling. The extension route uses SAS three
 times. Fixed in the next batch: rows will carry counts.
+
+## Status of items 1–8 after note 26 (§7.10)
+
+- Items 2 and 3 (keys): resolved. `traces.py` v2 publishes a registry of
+  productions with stable ids and typed templates; keys are computed from
+  templates, never captions, and `build.py` asserts no two productions share
+  a key.
+- Item 1 (gate prior): §7.10 items 1–2 apply; see items 9–10 below for what
+  applying them exposed.
+- Item 4 (unlocks): §7.10 item 4 gives the rule; its inputs are circular
+  (item 12).
+- Item 5 (rider distribution): §7.10 item 5 gives the constructor-grammar
+  method; declaring configuration types is the next batch.
+- Item 6 (search): §7.10 item 6's breadth-first default; to be applied when
+  rider items get budgets.
+- Item 7 (distraction): §7.10 item 7; `sas-in-clutter` now carries a
+  `distraction` field.
+- Item 8 (repeated uses): fixed; `report.md` lists repeats per route.
+
+## 9. The candidate gate set is not given, and its natural version has cycles
+
+§7.10 item 1 decides each candidate gate by comparing two costs, but says
+nothing about which pairs are candidates. The trace-derived candidate, "a
+produces a type that b consumes", gives 57 candidates on 27 step types, and
+21 pairs lie on cycles: equality reasoning both produces and consumes
+segment and angle equalities. Dropping every cycle edge leaves 28 edges and
+a frontier width of 19 of 27. Which edge of a cycle to drop is a new choice
+with no rule. → procedure question G1 below.
+
+## 10. With a wide frontier, a spurious edge costs almost nothing
+
+The isolated-edge rule includes an edge iff d ≤ f. In this game d is the
+delay a false edge causes. With 19 or more of 27 skills open at once, a
+spurious edge rarely delays anything the player wants, so d ≈ 0 and the
+rule includes every candidate, leaving the DAG decided entirely by the
+candidate set and the cycle-breaking choice. But d itself depends on the
+design (it is small only because the design is wide). → G2.
+
+## 11. A choice can select a rule or one of its conclusions
+
+`ch.sas` selects "SAS", whose registry entries are two productions (third
+side, remaining angles). §7.10 item 3 says a choice's output is one selected
+production. Selecting the theorem and selecting the conclusion are two
+decisions or one; the signature doesn't say. I recorded the family
+(`inf.sas_*`) as a stopgap. → G3.
+
+## 12. Plans are not productions
+
+The four "grounds unrecorded" choices (proof ideas) select plans: a fixed
+sequence of other productions. The registry has no way to type a plan as
+an output, so their keys use placeholder ids (`plan.*`). → G3.
+
+## 13. Unlock timing and the curriculum depend on each other
+
+§7.10 item 4 needs, for each opportunity t, the inline uses displaced and
+the practice lost. Those depend on the schedule, which depends on the DAG,
+which depends on which tools are unlocked when (tools change traces, so
+candidate gates and widths). → G4.
+
+## General procedure questions from items 9–13
+
+Stated without subject content; not sent.
+
+- **G1.** Give a rule for the candidate gate set from traces (for example
+  data flow between productions), and for breaking its cycles, with the
+  loss of the rule against the best acyclic choice.
+- **G2.** When the false-edge cost d depends on the design's own frontier
+  width, give the fixed point or joint optimization that replaces the
+  isolated-edge rule, and say whether "include every acyclic candidate" is
+  ever optimal.
+- **G3.** Extend the signature to (a) choices that select a rule and then
+  one of its conclusions, and (b) plans, sequences of productions selected
+  as one decision, so their keys are canonical.
+- **G4.** Give a joint procedure for unlock dates and the DAG when each
+  depends on the other, and whether alternating the two optimizations
+  converges.

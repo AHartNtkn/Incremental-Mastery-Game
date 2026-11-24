@@ -1,92 +1,86 @@
-"""Typed traces for a first batch of Book I problems (draft, 2026-11-24).
+"""Typed traces for Book I problems, batch 1 (v2, 2026-11-24).
 
-Each problem has one or more routes (methods). Each route is the ordered list
-of step instances a careful teacher would write, at the grain of a person's
-steps. Each instance is (role, conclusion, premises, schema):
+Follows note 15 §7.10 item 3: a published signature (REGISTRY) gives every
+production a stable id and a typed local template; traces list production
+ids only, so keys never depend on captions. Captions are for people.
 
-  role        execute | infer | recognize | choose | scope   (note 15 §7.9 item 3)
-  conclusion  typed predicate produced (e.g. seg_eq, ang_eq, circle)
-  premises    typed predicates consumed (multiset; order irrelevant)
-  schema      for choose/recognize/scope: the rule or goal/feature schema;
-              for infer: the justifying rule; "" for plain executions
+Template fields:
+  role     execute | infer | recognize | choose | scope
+  inputs   typed premise slots (multiset)
+  output   typed output (for choose: the id of the selected production;
+           for recognize: the answer kind)
+  goal, feature   for choose only (feature = the declared cue, or
+           "grounds unrecorded")
+  pattern  for recognize only (the production whose premises are sought)
 
-Point names are already erased: a key never mentions A, B, C.
-Nothing here encodes Euclid's order or citations; a cited result appears only
-as a step that uses it (role infer/execute with its rule in `schema`).
+Nothing here encodes Euclid's order or citations.
 """
 
-def E(concl, prem=(), schema=""):   return ("execute", concl, tuple(sorted(prem)), schema)
-def I(concl, prem=(), schema=""):   return ("infer", concl, tuple(sorted(prem)), schema)
-def R(concl, prem=(), schema=""):   return ("recognize", concl, tuple(sorted(prem)), schema)
-def C(concl, prem=(), schema=""):   return ("choose", concl, tuple(sorted(prem)), schema)
-def S(concl, prem=(), schema=""):   return ("scope", concl, tuple(sorted(prem)), schema)
-
-# Reusable step instances -------------------------------------------------
-circle       = E("circle", ("pt", "pt"), "postulate: circle with centre through point")
-segment      = E("seg", ("pt", "pt"), "postulate: join two points")
-extend       = E("line", ("seg",), "postulate: extend a segment")
-radii        = I("seg_eq", ("circle", "on_circle", "on_circle"), "radii of one circle are equal")
-trans_seg    = I("seg_eq", ("seg_eq", "seg_eq"), "equal to the same are equal")
-trans_ang    = I("ang_eq", ("ang_eq", "ang_eq"), "equal to the same are equal")
-sub_seg      = I("seg_eq", ("seg_eq", "seg_eq", "between", "between"), "equals from equals")
-sub_ang      = I("ang_eq", ("ang_eq", "ang_eq", "inside", "inside"), "equals from equals")
-sas_side     = I("seg_eq", ("seg_eq", "seg_eq", "ang_eq"), "SAS: third sides equal")
-sas_ang      = I("ang_eq", ("seg_eq", "seg_eq", "ang_eq"), "SAS: remaining angles equal")
-sss_ang      = I("ang_eq", ("seg_eq", "seg_eq", "seg_eq"), "SSS: corresponding angles equal")
-rec_sas      = R("tri_pair", ("figure",), "find two triangles matching SAS data")
-rec_sss      = R("tri_pair", ("figure",), "find two triangles matching SSS data")
-choose_sas   = C("ang_eq|seg_eq", ("two sides and included angle known",), "goal: equal part of triangles -> SAS")
-choose_sss   = C("ang_eq", ("three sides known",), "goal: equal angles -> SSS")
-choose_circle_locus = C("pt", ("need point at given distance from given point",), "use a circle as locus")
-straight_sum = I("ang_sum_2R", ("straight",), "angles on a straight line make two right angles")
-supp_equal_right = I("right", ("ang_eq", "ang_sum_2R"), "equal adjacent angles on a line are right")
-read_mark    = R("given", ("marked figure",), "read marked equalities")          # candidate base
-self_match   = R("tri_pair", ("figure",), "match a triangle with itself in another vertex order")
-
-# Construction tools that later problems may cite as one move (rule 4 macros)
-tool_equilateral = E("tri_equilateral", ("seg",), "tool: equilateral triangle on a segment")
-tool_copy        = E("seg", ("pt", "seg"), "tool: segment equal to a given one at a point")
-tool_cut         = E("pt", ("seg", "seg"), "tool: cut off from the greater a part equal to the less")
+REGISTRY = {
+  # postulate operations
+  "op.circle":   dict(role="execute", inputs=("pt", "pt"), output="circle", caption="circle with centre through point"),
+  "op.join":     dict(role="execute", inputs=("pt", "pt"), output="seg", caption="join two points"),
+  "op.extend":   dict(role="execute", inputs=("seg",), output="line", caption="extend a segment"),
+  # tools (derived moves; unlock rule per §7.10 item 4, not yet set)
+  "tool.equilateral": dict(role="execute", inputs=("seg",), output="tri", caption="equilateral triangle on a segment"),
+  "tool.cut":         dict(role="execute", inputs=("seg", "seg"), output="pt", caption="cut off from the greater a part equal to the less"),
+  "tool.bisect_angle": dict(role="execute", inputs=("ang",), output="line", caption="bisect an angle"),
+  # inferences
+  "inf.radii":     dict(role="infer", inputs=("circle", "on_circle", "on_circle"), output="seg_eq", caption="radii of one circle are equal"),
+  "inf.trans_seg": dict(role="infer", inputs=("seg_eq", "seg_eq"), output="seg_eq", caption="equal to the same are equal (segments)"),
+  "inf.sub_seg":   dict(role="infer", inputs=("seg_eq", "seg_eq", "between", "between"), output="seg_eq", caption="equals from equals (segments)"),
+  "inf.sub_ang":   dict(role="infer", inputs=("ang_eq", "ang_eq", "inside", "inside"), output="ang_eq", caption="equals from equals (angles)"),
+  "inf.sub_sum":   dict(role="infer", inputs=("ang_sum_2R", "ang_sum_2R"), output="ang_eq", caption="equals from equals (angle sums)"),
+  "inf.sas_side":  dict(role="infer", inputs=("seg_eq", "seg_eq", "ang_eq"), output="seg_eq", caption="SAS: third sides equal"),
+  "inf.sas_ang":   dict(role="infer", inputs=("seg_eq", "seg_eq", "ang_eq"), output="ang_eq", caption="SAS: remaining angles equal"),
+  "inf.sss_ang":   dict(role="infer", inputs=("seg_eq", "seg_eq", "seg_eq"), output="ang_eq", caption="SSS: corresponding angles equal"),
+  "inf.straight":  dict(role="infer", inputs=("straight",), output="ang_sum_2R", caption="angles on a straight line make two right angles"),
+  "inf.right_eq":  dict(role="infer", inputs=("right", "right"), output="ang_eq", caption="right angles are equal"),
+  "inf.equal_supp_right": dict(role="infer", inputs=("ang_eq", "ang_sum_2R"), output="right", caption="equal adjacent angles on a line are right"),
+  # recognitions
+  "rec.mark":  dict(role="recognize", inputs=("figure",), output="given", pattern="marks", caption="read marked equalities"),
+  "rec.sas":   dict(role="recognize", inputs=("figure",), output="tri_pair", pattern="inf.sas_side|inf.sas_ang", caption="find two triangles matching SAS data"),
+  "rec.sss":   dict(role="recognize", inputs=("figure",), output="tri_pair", pattern="inf.sss_ang", caption="find two triangles matching SSS data"),
+  "rec.self":  dict(role="recognize", inputs=("figure",), output="tri_self_pair", pattern="inf.sas_ang", caption="match a triangle with itself in another vertex order"),
+  # choices: output is the selected production
+  "ch.circle_locus": dict(role="choose", goal="pt", feature="distance from given point", output="op.circle", inputs=(), caption="use a circle as locus"),
+  "ch.sas":   dict(role="choose", goal="ang_eq|seg_eq", feature="two sides and included angle known", output="inf.sas_*", inputs=("seg_eq", "seg_eq", "ang_eq"), caption="equal parts of triangles: SAS"),
+  "ch.sss":   dict(role="choose", goal="ang_eq", feature="three sides known", output="inf.sss_ang", inputs=("seg_eq", "seg_eq", "seg_eq"), caption="equal angles: SSS"),
+  "ch.transfer_len": dict(role="choose", goal="seg", feature="grounds unrecorded", output="plan.transfer_length", inputs=(), caption="transfer a length via triangle and circles"),
+  "ch.bisect_angle": dict(role="choose", goal="line", feature="grounds unrecorded", output="plan.cutoffs_then_apex", inputs=(), caption="equal cut-offs then apex"),
+  "ch.bisect_seg":   dict(role="choose", goal="pt", feature="grounds unrecorded", output="plan.triangle_then_bisect", inputs=(), caption="triangle on segment then bisect apex"),
+  "ch.extend_pairs": dict(role="choose", goal="ang_eq", feature="grounds unrecorded", output="plan.extend_and_pair", inputs=(), caption="extend equal sides, build congruent pairs"),
+}
+BASE = {"rec.mark"}
 
 PROBLEMS = {
-  # --- constructions ---------------------------------------------------
   "equilateral-on-segment": {"kind": "construct", "routes": {
-      "circles": [choose_circle_locus, circle, circle, segment, segment,
-                  radii, radii, trans_seg]}},
+      "circles": ["ch.circle_locus", "op.circle", "op.circle", "op.join", "op.join",
+                  "inf.radii", "inf.radii", "inf.trans_seg"]}},
   "copy-segment-to-point": {"kind": "construct", "routes": {
-      "with-tool": [C("seg", ("need segment equal to given at point",), "transfer length via equilateral triangle and circles"),
-                    segment, tool_equilateral, extend, extend, circle, circle,
-                    radii, radii, sub_seg, trans_seg],
-      "inline":    [C("seg", ("need segment equal to given at point",), "transfer length via equilateral triangle and circles"),
-                    segment, choose_circle_locus, circle, circle, segment, segment, radii, radii, trans_seg,
-                    extend, extend, circle, circle, radii, radii, sub_seg, trans_seg]}},
+      "with-tool": ["ch.transfer_len", "op.join", "tool.equilateral", "op.extend", "op.extend",
+                    "op.circle", "op.circle", "inf.radii", "inf.radii", "inf.sub_seg", "inf.trans_seg"],
+      "inline": ["ch.transfer_len", "op.join", "ch.circle_locus", "op.circle", "op.circle", "op.join", "op.join",
+                 "inf.radii", "inf.radii", "inf.trans_seg", "op.extend", "op.extend", "op.circle", "op.circle",
+                 "inf.radii", "inf.radii", "inf.sub_seg", "inf.trans_seg"]}},
   "bisect-angle": {"kind": "construct", "routes": {
-      "with-tools": [C("line", ("need ray making equal angles",), "equal cut-offs then apex of equilateral triangle"),
-                     tool_cut, segment, tool_equilateral, segment,
-                     rec_sss, sss_ang]}},
+      "with-tools": ["ch.bisect_angle", "tool.cut", "op.join", "tool.equilateral", "op.join", "rec.sss", "inf.sss_ang"]}},
   "bisect-segment": {"kind": "construct", "routes": {
-      "with-tools": [C("pt", ("need midpoint",), "equilateral triangle then bisect its apex angle"),
-                     tool_equilateral, E("line", ("ang",), "tool: bisect an angle"),
-                     rec_sas, sas_side]}},
-  # --- uses of results on marked figures --------------------------------
-  "sas-third-side": {"kind": "use", "routes": {"direct": [read_mark, sas_side]}},
-  "sas-angle":      {"kind": "use", "routes": {"direct": [read_mark, sas_ang]}},
-  "sss-angle":      {"kind": "use", "routes": {"direct": [read_mark, sss_ang]}},
-  "sas-in-clutter": {"kind": "use", "routes": {"direct": [read_mark, choose_sas, rec_sas, sas_ang]}},
+      "with-tools": ["ch.bisect_seg", "tool.equilateral", "tool.bisect_angle", "rec.sas", "inf.sas_side"]}},
+  "sas-third-side": {"kind": "use", "routes": {"direct": ["rec.mark", "inf.sas_side"]}},
+  "sas-angle":      {"kind": "use", "routes": {"direct": ["rec.mark", "inf.sas_ang"]}},
+  "sss-angle":      {"kind": "use", "routes": {"direct": ["rec.mark", "inf.sss_ang"]}},
+  "sas-in-clutter": {"kind": "use", "distraction": "high", "routes": {"direct": ["rec.mark", "ch.sas", "rec.sas", "inf.sas_ang"]}},
   "which-congruence": {"kind": "use", "routes": {
-      "sas": [read_mark, choose_sas, sas_ang],
-      "sss": [read_mark, choose_sss, sss_ang]}},
-  "vertical-angles": {"kind": "use", "routes": {
-      "direct": [straight_sum, straight_sum,
-                 I("ang_eq", ("ang_sum_2R", "ang_sum_2R"), "equals from equals (sums)")]}},
-  # --- riders ------------------------------------------------------------
+      "sas": ["rec.mark", "ch.sas", "inf.sas_ang"],
+      "sss": ["rec.mark", "ch.sss", "inf.sss_ang"]}},
+  "vertical-angles": {"kind": "use", "routes": {"direct": ["inf.straight", "inf.straight", "inf.sub_sum"]}},
   "isosceles-base-angles": {"kind": "rider", "routes": {
-      "self-congruence": [read_mark, choose_sas, self_match, sas_ang],
-      "extension": [C("ang_eq", ("isosceles, no congruent pair visible",), "extend equal sides, build congruent pairs"),
-                    extend, extend, tool_cut, segment, segment,
-                    rec_sas, sas_side, sas_ang, sub_seg, rec_sas, sas_ang, sub_ang]}},
+      "self-congruence": ["rec.mark", "ch.sas", "rec.self", "inf.sas_ang"],
+      "extension": ["ch.extend_pairs", "op.extend", "op.extend", "tool.cut", "op.join", "op.join",
+                    "rec.sas", "inf.sas_side", "inf.sas_ang", "inf.sub_seg", "rec.sas", "inf.sas_ang", "inf.sub_ang"]}},
   "perp-bisector-equidistant": {"kind": "rider", "routes": {
-      "sas": [read_mark, choose_sas, rec_sas, I("ang_eq", ("right", "right"), "right angles are equal"), sas_side]}},
+      "sas": ["rec.mark", "ch.sas", "rec.sas", "inf.right_eq", "inf.sas_side"]}},
   "isosceles-median-perpendicular": {"kind": "rider", "routes": {
-      "sss": [read_mark, choose_sss, rec_sss, sss_ang, straight_sum, supp_equal_right]}},
+      "sss": ["rec.mark", "ch.sss", "rec.sss", "inf.sss_ang", "inf.straight", "inf.equal_supp_right"]}},
 }
