@@ -231,7 +231,8 @@ From [`prototype-blockers.md`](prototype-blockers.md).
   time spent are recorded alongside the pass/fail result. How the engine
   turns them into evidence about memory is still an engine question
   (principle 12), like speed in brainstorm 04 §5.
-- **Each problem template records its two switches:** whether illegal moves
+- **Each problem template records its two switches (Claude, following from
+  the above):** whether illegal moves
   are offered, and whether results are previewed. Together they say whether
   the problem tests recognising when a move applies and carrying the move out
   (brainstorm 06 §2.2).
