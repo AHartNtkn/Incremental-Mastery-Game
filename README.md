@@ -18,6 +18,7 @@ thing that sets how fast the outer number grows.**
 | [`docs/brainstorm/`](docs/brainstorm/) | Open-ended design exploration, one file per round. Nothing in here is decided. |
 | [`docs/brainstorm/01-what-the-player-sees.md`](docs/brainstorm/01-what-the-player-sees.md) | Round 1: six player-facing concepts and the questions they share. |
 | [`docs/brainstorm/02-town-builder-and-research.md`](docs/brainstorm/02-town-builder-and-research.md) | Round 2: Anthony's town builder and research-bar ideas, with follow-up. |
+| [`docs/prototype-blockers.md`](docs/prototype-blockers.md) | The decisions still blocking a playable prototype, with recommendations. |
 | [`docs/decisions.md`](docs/decisions.md) | Things we have actually agreed on. Empty until we agree on something. |
 
 ## Status

@@ -1,0 +1,13 @@
+# python3 sim/frontier_choice.py {planner,random,worst} ma <graph> 15 [learner]
+# 12 learners, 180 days, 15 min/day. avg = average daily score (± s.e.).
+planner ma synthetic:200 avg 54.11±1.86 learned 94.7 ret 0.940
+random ma synthetic:200 avg 60.74±1.30 learned 111.4 ret 0.941
+worst ma synthetic:200 avg 59.82±1.27 learned 114.8 ret 0.943
+# learner = slow
+planner ma synthetic:200 avg 37.90±2.12 learned 62.6 ret 0.897
+random ma synthetic:200 avg 42.14±1.10 learned 73.6 ret 0.903
+worst ma synthetic:200 avg 38.93±2.44 learned 68.1 ret 0.891
+# toy graph
+planner ma toy avg 18.36±0.10 learned 22.0 ret 0.815
+random ma toy avg 18.58±0.12 learned 21.8 ret 0.887
+worst ma toy avg 18.37±0.11 learned 22.0 ret 0.850

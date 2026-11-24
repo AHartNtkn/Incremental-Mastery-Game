@@ -1,0 +1,101 @@
+# What still blocks a playable prototype
+
+Written 2026-11-24, after reading everything in `docs/`. The economy and the
+scheduler are settled enough to build (see [`decisions.md`](decisions.md)).
+What's missing is mostly *what the player actually does each day* and
+*what they study*. Five decisions block building; everything else can be
+tuned in the prototype.
+
+## Blocking decisions
+
+### 1. What subject the prototype teaches, and who plays it
+
+Nothing is playable without a skill graph, encompassing weights, lesson
+explanations and problems.
+
+- **(a)** Elementary arithmetic (the simulator's 22-topic 4th-grade graph).
+  Cheapest to write, but adult testers already know it.
+- **(b)** A 20–30 topic slice the testers *haven't* learned, with
+  computational, auto-graded problems.
+
+**Recommend (b).** The things the prototype has to test (research-bar
+intervals, failed lessons, harvest fairness under log(1 + I)) only happen
+when the learning is real. On known material every lesson passes and every
+interval grows at the maximum rate, so the playtest would measure nothing the
+economy depends on. Either way, problems should come from **parameterized
+generators** (fresh instances every review, exact answers), not fixed banks.
+The subject depends on who the testers are; for math-comfortable adults,
+something like counting/combinatorics or elementary number theory fits.
+
+### 2. Who picks the next topic
+
+The scheduler is a planner that decides the day's tasks, but buying topics
+assumes the player chooses.
+
+- **(a)** The planner assigns the topic; buying is a formality.
+- **(b)** The planner decides how many lessons today and which frontier
+  topics are ready; the player picks among those.
+- **(c)** The player can start any frontier topic any time.
+
+**Recommend (b).** (a) empties the purchase decision of the reason it exists
+(affirming a topic's value by choosing it). (c) overrides the scheduler.
+(b) costs no learning: in the simulator, replacing the scheduler's pick with
+a random or even the *least*-ready ready topic gave the same or better scores
+on every graph and learner tested (200 topics: 54.1 scheduler's pick, 60.7
+random, 59.8 least-ready; slow learners 37.9 / 42.1 / 38.9; toy graph within
+noise). See `sim/frontier_choice.py`. Tested with the MA-style lesson rule,
+not inside the planner; the planner simply replans the next day around
+whatever was picked.
+
+### 3. How much daily study the planner plans for
+
+The planner needs a daily time budget, and the game has none.
+
+- **(a)** The player sets a daily goal (Math Academy does this with a daily
+  XP goal); tasks keep coming after it's met, and the planner replans with
+  the extra time.
+- **(b)** Infer the budget from recent sessions.
+
+**Recommend (a).** It's sourced, it's right from the first day, and an
+inferred budget lags after every change of habit, the same flaw that ruled
+out "momentum" income in brainstorm 03.
+
+### 4. What the wonder is
+
+It's committed for the first prototype but has no mechanics yet.
+
+**Recommend:** it unlocks when every building in the slice is built, its
+capstone is a multi-part problem set drawing on many topics, finishing it ends
+the prototype, and it **pays no income**. Anything it paid would need its own
+fairness analysis; as a goal it needs none. Build it last.
+
+### 5. Platform (a build decision)
+
+**Recommend:** a browser app that runs the simulator's Python engine
+in-browser (Pyodide), saving locally with an export file. One engine for
+simulation and game means what we validated is what ships; the browser works
+on phone and desktop with no install. This changes only if testers need
+saves synced across devices, which needs a small server.
+
+## Not blocking: tune in the prototype
+
+- Prices: start with the next building costing a fixed multiple of one
+  standard lesson-day's harvest at the current rate, posted at session start.
+- The freed amount (5–10%), the storehouse size (just under two buildings),
+  the ripening window (about a day), and the standard task durations.
+- Art: placeholder buildings on the fixed layout; districts and visual
+  variety come later.
+- What money buys besides topics (extras, decorations): nothing in the first
+  prototype.
+- A developer fast-forward for the clock, off for testers.
+
+## Not Anthony's call
+
+- The engine rules that aren't published (lesson pass rule, mapping review
+  answers to the memory update) get filled from sources and listed as
+  provisional in [`mastery-engine-sourcing.md`](mastery-engine-sourcing.md).
+- One wording fix: decisions.md says g uses "the time until the topic's next
+  review". The simulator used the **full interval assigned at the last
+  review**, not the countdown. The prototype should do the same; a countdown
+  would shrink income as each bar fills, which is the decay framing principle
+  9 rules out.
