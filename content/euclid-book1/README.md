@@ -23,12 +23,13 @@ evidence for any edge.
   format families, and minimal introduction contexts. Run
   `python3 content/euclid-book1/build.py` from the repo root.
 - `report.md`: the generated output.
+- `generator.py`, `generator_report.md`: the rider grammar of §7.10 item 5 and its coverage check.
 - `LOG.md`: judgment calls met while building, with the general procedure
   questions they raise.
 
 ## Status
 
-Batch 1 (v2, under §7.10): 13 problems (4 constructions, 6 uses of
+Batch 1–2 (under §7.10): 19 problems, 40 step types, registry keys, candidate gates and frontier width (`report.md`); a rider grammar with 16 constructors and coverage sampling (`generator.py`, `generator_report.md`).
 results, 3 riders), 16 routes, 27 step types, a production registry, and
 candidate gates with frontier width. Next batches: angle-sum and parallel results,
 inequalities, area results, and a rider generator (see LOG.md, item 5).

@@ -50,6 +50,20 @@ REGISTRY = {
   "ch.bisect_angle": dict(role="choose", goal="line", feature="grounds unrecorded", output="plan.cutoffs_then_apex", inputs=(), caption="equal cut-offs then apex"),
   "ch.bisect_seg":   dict(role="choose", goal="pt", feature="grounds unrecorded", output="plan.triangle_then_bisect", inputs=(), caption="triangle on segment then bisect apex"),
   "ch.extend_pairs": dict(role="choose", goal="ang_eq", feature="grounds unrecorded", output="plan.extend_and_pair", inputs=(), caption="extend equal sides, build congruent pairs"),
+  # batch 2: parallels, angle sums, areas
+  "tool.parallel":  dict(role="execute", inputs=("pt", "line"), output="line", caption="draw a parallel through a point"),
+  "inf.par_alt":    dict(role="infer", inputs=("parallel", "transversal"), output="ang_eq", caption="parallels make alternate angles equal"),
+  "inf.alt_par":    dict(role="infer", inputs=("ang_eq", "transversal"), output="parallel", caption="equal alternate angles make lines parallel"),
+  "inf.asa_side":   dict(role="infer", inputs=("ang_eq", "ang_eq", "seg_eq"), output="seg_eq", caption="ASA: remaining sides equal"),
+  "inf.sum_ang":    dict(role="infer", inputs=("ang_eq", "ang_eq", "ang_sum_2R"), output="ang_sum_2R", caption="substitute equal angles into a sum"),
+  "inf.par_area":   dict(role="infer", inputs=("parallel", "seg_eq"), output="area_eq", caption="parallelograms on equal bases between the same parallels are equal"),
+  "inf.sub_area":   dict(role="infer", inputs=("area_eq", "area_eq", "part"), output="area_eq", caption="equals from equals (areas)"),
+  "inf.cong_area":  dict(role="infer", inputs=("seg_eq", "seg_eq", "ang_eq"), output="area_eq", caption="SAS: triangles equal in area"),
+  "rec.asa":   dict(role="recognize", inputs=("figure",), output="tri_pair", pattern="inf.asa_side", caption="find two triangles matching ASA data"),
+  "rec.alt":   dict(role="recognize", inputs=("figure",), output="ang_pair", pattern="inf.par_alt|inf.alt_par", caption="find alternate angles on a transversal"),
+  "ch.asa":    dict(role="choose", goal="seg_eq", feature="two angles and included side known", output="inf.asa_side", inputs=("ang_eq", "ang_eq", "seg_eq"), caption="equal sides of triangles: ASA"),
+  "ch.par_through_vertex": dict(role="choose", goal="ang_sum_2R", feature="grounds unrecorded", output="plan.parallel_through_vertex", inputs=(), caption="draw a parallel through a vertex"),
+  "ch.decompose": dict(role="choose", goal="area_eq", feature="figures share a part", output="plan.add_subtract_common", inputs=(), caption="decompose into a common part plus equal pieces"),
 }
 BASE = {"rec.mark"}
 
@@ -83,4 +97,16 @@ PROBLEMS = {
       "sas": ["rec.mark", "ch.sas", "rec.sas", "inf.right_eq", "inf.sas_side"]}},
   "isosceles-median-perpendicular": {"kind": "rider", "routes": {
       "sss": ["rec.mark", "ch.sss", "rec.sss", "inf.sss_ang", "inf.straight", "inf.equal_supp_right"]}},
+  # batch 2
+  "alternate-angles-from-parallel": {"kind": "use", "routes": {"direct": ["rec.mark", "rec.alt", "inf.par_alt"]}},
+  "parallel-from-alternate": {"kind": "use", "routes": {"direct": ["rec.mark", "rec.alt", "inf.alt_par"]}},
+  "triangle-angle-sum": {"kind": "rider", "routes": {
+      "parallel": ["ch.par_through_vertex", "tool.parallel", "rec.alt", "inf.par_alt", "rec.alt", "inf.par_alt",
+                   "inf.straight", "inf.sum_ang"]}},
+  "parallelogram-opposite-sides": {"kind": "rider", "routes": {
+      "asa": ["rec.mark", "op.join", "rec.alt", "inf.par_alt", "rec.alt", "inf.par_alt", "ch.asa", "rec.asa", "inf.asa_side"]}},
+  "parallelograms-same-base": {"kind": "rider", "routes": {
+      "decompose": ["rec.mark", "ch.decompose", "rec.alt", "inf.par_alt", "ch.sas", "rec.sas", "inf.cong_area", "inf.sub_area"]},
+      "forbid": ["inf.par_area"]},   # proving the result may not cite it (§7.9 item 7, legality)
+  "use-parallelogram-area": {"kind": "use", "routes": {"direct": ["rec.mark", "inf.par_area"]}},
 }

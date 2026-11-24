@@ -152,3 +152,54 @@ Stated without subject content; not sent.
 - **G4.** Give a joint procedure for unlock dates and the DAG when each
   depends on the other, and whether alternating the two optimizations
   converges.
+
+## Batch 2 and the rider generator
+
+Batch 2 adds parallels, angle sums and areas: 19 problems, 40 step types in
+all. The data-flow candidate gates grow to 128, with 51 pairs on cycles;
+the acyclic remainder has frontier width 28 of 40. `generator.py` is the
+§7.10 item 5 rider grammar: 16 constructors over 9 (configuration, goal)
+sorts, 5 of them recursive, emitting 22 step types. The coverage bound at
+ε = 0.02, δ = 0.01 is 381 draws, and the seeded sample of 381 sees every
+type.
+
+## 14. A derivation tree is not yet a figure
+
+The generator's riders are typed derivation trees (the abstract target the
+rule allows). A real rider is a figure, and the figure for a composed tree
+can admit a shorter route the tree didn't intend (for example a pair whose
+third side turns out to be visibly marked, so SSS applies at once). Then
+the trace is wrong for that item. Instantiating a tree as a figure needs a
+check that the intended route is the one the item forces, under the
+§7.10 item 6 search default and a budget. → G5.
+
+## 15. The constructor list is now the target, and I wrote it by hand
+
+Rule 5 makes the generator's constructors the definition of "new riders".
+I chose 16 by judgment: which configurations, which goals, which
+compositions. That is now the single most consequential choice in the
+build, and nothing checks it. A systematic alternative: derive the
+composition constructors from the registry's data flow (a child sort
+whose goal is an input type of the parent's finishing production), so the
+grammar follows from the productions instead of from me. → G6.
+
+## 16. Legality has to live in the grammar too
+
+Proving "parallelograms on the same base are equal" must not cite that
+result. `traces.py` now has a per-problem `forbid` list. The generator has
+no such check, so a generated area rider could in principle use the result
+it proves; with the current constructors it doesn't, by luck of how I wrote
+them. → G7.
+
+## More general procedure questions (not sent)
+
+- **G5.** For an abstract derivation target, give a procedure that
+  instantiates each tree as a concrete item whose forced route (under the
+  default search and a budget) is exactly the tree's trace, or reports that
+  none exists.
+- **G6.** Give a rule that derives a generator's constructors from the
+  production registry (for example from data flow between productions), and
+  compare its decision vocabulary and coverage with a hand-written grammar.
+- **G7.** State the legality constraint (a proof of a result may not use it,
+  or anything whose justification needs it) as a property of the grammar,
+  and give the check.
