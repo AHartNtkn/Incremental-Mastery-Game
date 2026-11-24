@@ -418,7 +418,10 @@ come apart. The questions are about the converse, and about packaging.
 > success p ranges over [p₋, p₊], and the price of using one packaging for
 > all of them. (d) Show that a proposer that can only answer with named
 > concepts cannot recover the atoms, and give the query cost for a proposer
-> asked about pairs of problems instead.
+> asked about pairs of problems instead. (e) Show that execution,
+> recognition and combination atoms (below) are identified from cued,
+> uncued and composite versions of the same problems, and give the
+> smallest such design.
 
 (a) is a representation theorem. In the deterministic, static case it is
 classical: the families of solvable-problem sets explained by conjunctive
@@ -458,6 +461,19 @@ the number of pairwise queries (plus learner data) needed to recover them.
 Results on learning partitions and orders from pairwise queries (e.g.
 Daskalakis et al. 2011 for posets) are the natural starting point.
 
+(e) For each move m there are at least three kinds of atom: executing m
+when told to; recognizing that m applies, among a set C of confusable
+moves, when nothing says so (d_{m∣C}); and chaining m with another move m′
+in an unstated order (i_{m→m′}). Which ones a problem uses depends on how
+it is posed: a cued problem uses only e_m; an uncued one also d_{m∣C}; a
+composite one also the i's. Interleaving studies (Rohrer, Dedrick &
+Stershic 2015) suggest recognition is learned separately from execution.
+We want: identifiability of all three kinds under the section 1 model from
+a bank containing cued, uncued and composite versions; the smallest such
+bank; and the node count N = M + R + I (moves, recognition contexts,
+combinations that show a composition residual) as an estimable quantity,
+with confidence bounds from learner data.
+
 Acceptable partial results, in decreasing order of value: (c) alone; (d)
 without learner data; (a) without forgetting (static, noisy); (b) for two
 atoms with exponential forgetting.
@@ -496,7 +512,8 @@ atoms with exponential forgetting.
   embedding model with a guarantee, rather than by judgment.
 - **Q7** decides how we produce the node list in the first place: from
   variations of problems rather than from named concepts, how fine to make
-  it, and which symptoms in learner data tell us a node must be split.
+  it, whether recognizing and combining moves get nodes of their own, and
+  which symptoms in learner data tell us a node must be split.
 
 ## References
 
@@ -553,6 +570,8 @@ atoms with exponential forgetting.
 - Martin, B., Mitrovic, A., Koedinger, K. R. & Mathan, S. (2011).
   Evaluating and improving adaptive educational systems with learning
   curves. *User Modeling and User-Adapted Interaction* 21.
+- Rohrer, D., Dedrick, R. F. & Stershic, S. (2015). Interleaved practice
+  improves mathematics learning. *J. Educational Psychology* 107(3).
 - Shalizi, C. R. & Crutchfield, J. P. (2001). Computational mechanics:
   pattern and prediction, structure and simplicity. *J. Statistical
   Physics* 104.
