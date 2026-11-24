@@ -59,10 +59,17 @@ about the learner. Under our component model this has a closed form (§4),
 and the closed form derives several of the mastery-learning skill's rules
 for writing diagnostics.
 
+Before any of this, someone must decide what the skills *are*. Section 7
+treats that separately: the right units are defined by learner behaviour
+(problems that are interchangeable for every learner), most of them have no
+textbook name, and the step size has a closed-form trade-off in which steps
+that are too fine cost a bounded factor and steps that are too coarse cost
+an exponential one.
+
 What does not exist yet, and is the research ask: identifiability theory for
 the dynamic model; a proof that the "best" breakdown is unique and how to
 find it; and complexity results for building it from noisy proposers (an
-LLM) plus learner data. Section 7 lists them; note 16 states them for
+LLM) plus learner data. Section 8 lists them; note 16 states them for
 external researchers.
 
 ## 1. Literature map
@@ -217,7 +224,7 @@ whether the components are right.
   learning recover latent factors up to known symmetries under stated
   conditions (Hyvärinen & Morioka 2016; Khemakhem et al. 2020; Zimmermann
   et al. 2021). This is the template for proving that an embedding layer
-  recovers components (§7 Q6). [Lit]
+  recovers components (note 16, Q6). [Lit]
 - **Skill theories for language models.** Arora & Goyal 2023 model text as
   random combinations of skills on a bipartite graph; Okawa et al. 2023
   find compositional abilities emerging multiplicatively. Same
@@ -490,7 +497,188 @@ every order of local refinements end at the same structure? [Conjecture:
 yes with exact data; with noisy data, yes with probability tending to one
 under suitable thresholds.] (note 16, Q5)
 
-## 7. The theorems and conjectures that would settle the process
+## 7. Identifying the skills, and their grain
+
+Added after Anthony's follow-up: before anything can be organized into a
+graph, someone has to decide *what the skills are*. This is a separate
+question from how they depend on each other, and it is where AI breakdowns
+fail most often.
+
+### 7.1 The failure mode
+
+Asked for the skills in a subject, an LLM (or a textbook-trained expert)
+lists the subject's *named* concepts: the section headings of a textbook.
+Math Academy's experience says the right nodes are about ten times finer.
+Skycak: "a typical calculus textbook might consist of 100 steps (10 chapters
+× 10 sections in each chapter). But in our calculus course, we have about
+1000 steps (~300 topics × 3-4 knowledge points …)"; their content is "about
+10x more finely scaffolded than what you'd find elsewhere" (*The Math
+Academy Way*, p. 217). Most of those steps have no common name. They are the
+special cases, the choices between methods, and the combinations that a
+textbook leaves to "a logical leap that wasn't explicitly covered" (p. 402). When Math Academy raises a lesson's pass rate, it does so by
+"adding an intermediate knowledge point to a lesson, or occasionally even
+splitting an entire topic into two or more different topics" (p. 305), and
+it reports first-try pass rates of 95% that way.
+
+The mastery-learning skill guards against this only indirectly: it warns
+that experts omit a third to three-quarters of decision steps (Clark et al.
+2008) and asks for a step-by-step novice solution with every decision listed.
+It has no rule that says "a named concept is probably several nodes".
+
+**Why names are the wrong units.** [Derived, informal] Names exist to
+communicate content between people who already know it. They are a code
+chosen for describing the subject compactly. Nodes have to be chosen for
+something else: each one must be a single step a learner can take. Nothing
+forces the two to coincide, and the expert blind spot (Nathan & Petrosino
+2003) predicts they don't: experts no longer experience the intermediate
+steps as separate. A proposer that can only output names will therefore
+under-split systematically. Since every run makes the same omission,
+repeating it and aggregating does not help (§5).
+
+### 7.2 Two different choices
+
+Choosing "the skills" bundles two choices that should be separated.
+
+1. **The atoms:** which distinctions between problems are real for
+   learners. This is a fact about the learner population, the same for
+   everyone who builds the graph.
+2. **The packaging:** how many atoms go into one lesson stage, and how many
+   stages into one topic. This depends on how big a step learners can take
+   (Math Academy's "bite size"), and is an optimization, not a fact.
+
+Textbook sections fail on both: they hide atoms (two problem types the
+learner must learn separately share one node, so the scheduler can't track
+them separately), and they are too big a step (§7.4).
+
+### 7.3 The atoms, defined by behaviour
+
+**Definition (exchangeable problems).** Two problems q and q′ are
+*exchangeable* for a learner population if, for every learner history,
+(i) the probability of answering each correctly is the same, and (ii)
+practising one has the same effect on every future answer as practising the
+other. A **problem type** is an equivalence class of exchangeable problems.
+
+This is the problem-level analogue of bisimulation (§1.5), and its quotient
+is unique. It is what "one skill" means at the finest grain: a set of
+problems that are substitutes for each other as far as any learner can tell.
+Problems that differ only in their numbers are usually exchangeable;
+"subtract with borrowing" and "subtract with borrowing across a zero" are
+usually not, though no textbook gives them separate sections. That is the
+point: the classes are defined by what learners do, and most of them have no
+names.
+
+**Definition (atoms).** Two problem types are in the same *atom* if no
+learner, at any point of learning, can do one and not the other (the skill
+guide's "learn-as-a-unit"; DLM's "if the nodes are unique, we should see
+cases where the mastery status on the two nodes differs").
+
+**Proposition 7.** [Derived] In the component model of §2, problems are
+exchangeable iff they have the same K(q), s_q and g_q, and the atoms are
+the components after merging those that never come apart (the second
+equivalence in note 16, Q1).
+
+The proposition is easy because it assumes the component model. The real
+question runs the other way: given only learner behaviour, *does* a
+component model with these atoms exist, and is the minimal one unique? In
+the deterministic, static case the answer is classical: the solvable-problem
+sets are explained by conjunctive skills iff they are closed under
+intersection, and minimal skill maps are unique (§1.2). With slips,
+forgetting and practice transfer, no such representation theorem is known
+(note 16, Q7).
+
+**How to find candidate atoms without going through names.** [Lit for the
+methods; their use here is our proposal]
+
+- **Vary the problems, not the vocabulary.** For a target problem, list the
+  features one could change: the numbers, the representation, which
+  quantity is unknown, special cases, which method applies. A feature is a
+  candidate atom boundary if changing it changes the *solution trace*: a
+  different operation or a different decision. This is cognitive task
+  analysis (Clark et al. 2008) done on problems instead of on an expert's
+  account, and it is the method behind Koedinger & Nathan's (2004)
+  difficulty factors assessment, which found that story problems were
+  easier than the equivalent equations, contrary to teachers' predictions.
+- **Use a solver where one exists.** If problems are solved by an explicit
+  rule system (a production system, as in cognitive tutors: Anderson et al.
+  1995), the rules a problem fires are a candidate K(q) with no tagging
+  judgment, and the transfer between problems is predicted by shared rules
+  (Singley & Anderson 1989). This is the procedural analogue of the
+  Princeton path generator (§1.1).
+- **Then test with learners.** A real atom has a smooth learning curve:
+  error rate falls steadily with practice opportunities. A node that hides
+  two atoms shows a flat or bumpy curve, or stable partial success (some
+  learners do one problem type and not the other). Learning-curve analysis
+  is the standard diagnostic for this in DataShop (Stamper & Koedinger
+  2011; Martin et al. 2011).
+
+### 7.4 The packaging, and why erring fine is cheap
+
+**Proposition 8 (step size).** [Derived; toy model] Suppose a lesson that
+teaches k atoms at once costs C₀ + c·k minutes (C₀ is fixed overhead:
+introduction, switching, a node to schedule and review) and succeeds with
+probability p^k, retried whole on failure, where p is the learner's
+per-atom success. Expected minutes per atom learned are
+
+  f(k) = (C₀/k + c) / p^k.
+
+With C₀ = 2c:
+
+| Learner (p) | Best k | f(best) | f(1), finest | f(10), a "textbook section" |
+|---|---|---|---|---|
+| 0.97 (fast) | 7 | 1.59c | 3.09c | 1.63c |
+| 0.9 | 3 | 2.29c | 3.33c | 3.44c |
+| 0.8 | 2 | 3.12c | 3.75c | 11.2c |
+| 0.7 (slow) | 2 | 4.08c | 4.29c | 42.5c |
+
+Three things follow.
+
+1. **There is a best step size, and it is the learner's bite size.** The
+   optimum balances overhead (favouring big steps) against compounding
+   failure (favouring small ones). Setting f′ = 0 gives
+   k*(C₀ + c·k*) = C₀ / ln(1/p), so k* shrinks quickly as p falls. That is Math Academy's
+   "bite size" made quantitative: it depends on ln(1/p), not on the
+   content.
+2. **Too fine costs a bounded factor; too coarse costs an exponential one.**
+   The finest packaging (k = 1) is within (1 + C₀/c)/p of the best for every
+   learner, and in the table within a factor of 2. A ten-atom step costs a
+   slow learner ten times the optimum. So a single fine-grained graph serves
+   every learner nearly optimally, and a coarse one fails the slow ones
+   badly. That is the formal reason behind Math Academy's choice to keep
+   topic size fixed and fine, and vary only the amount of practice.
+3. **Stages are how you get both.** Teaching a topic as 3–4 stages, each
+   retried on its own (Math Academy's knowledge points), pays the overhead
+   once per topic while failure costs only one stage. The model then puts no
+   limit on atoms per topic from failure compounding. The limit comes
+   instead from scheduling: a topic is reviewed as a unit, so its atoms
+   should be forgotten at similar rates (01, Proposition 2).
+
+The numbers are only as good as the toy model: real failed lessons don't
+always succeed on retry (a step that is too big can stall indefinitely),
+which makes coarse steps worse than shown.
+
+**Two grains, two criteria.** The atoms set the grain of the *state*: what
+the scheduler must track (§6's decision sufficiency applies here). The
+packaging sets the grain of the *actions*: what a lesson teaches at once
+(Proposition 8 applies here). A breakdown can be right on one and wrong on
+the other.
+
+### 7.5 Symptoms that can be measured
+
+| Symptom | Means |
+|---|---|
+| First-try lesson pass rate well below target (Math Academy: 95%) | the step is too big: split it or add a stage |
+| Flat or bumpy learning curve on a node | the node hides several atoms |
+| Stable partial success on a node's problems | the node hides several atoms |
+| Two nodes always passed and failed together | one atom split in two: merge |
+| Near-perfect from the first problem, for most learners | step below everyone's bite size; harmless, but adds overhead |
+
+All of these need learner data. Before data, the only objective checks are
+the variation method of §7.3 and the extensional comparison of §5. A useful
+cold-start number is the ratio of nodes to named concepts: if a breakdown of
+a textbook chapter has about as many nodes as the chapter has sections,
+Math Academy's experience says it is roughly ten times too coarse.
+
+## 8. The theorems and conjectures that would settle the process
 
 In order of how much they would decide. Note 16 states each precisely, with
 fallbacks.
@@ -500,6 +688,13 @@ fallbacks.
   identified by longitudinal answers, and the exact equivalence classes
   otherwise. Settles which questions about a breakdown data can answer, and
   therefore which disagreements are worth having.
+- **S7. What the skills are, and their grain** (added after the others,
+  listed here by value). A representation theorem saying when learner
+  behaviour is explained by atoms, with the minimal set unique; the sample
+  cost of detecting a hidden atom inside a node; the optimal packaging of
+  atoms into stages and topics across learners of different bite size; and
+  a proof that a proposer which can only name concepts cannot recover the
+  atoms, while one asked about pairs of problems can.
 - **S2. Canonical structure.** Existence, uniqueness and characterization
   of the minimal decision-sufficient breakdown (definition 1 or 2 of §6),
   with a stability bound (a small change in the learner population moves it
@@ -519,9 +714,9 @@ fallbacks.
   and learner data whose optimum recovers K up to the S1 equivalences, with
   generalization to unseen problems.
 
-## 8. What this means for us now
+## 9. What this means for us now
 
-Most of this needs data we don't have yet. Four things don't:
+Most of this needs data we don't have yet. Five things don't:
 
 1. **Make problems, not topics, the unit**, and generate them by composition
    where the domain allows (4th-grade arithmetic does: a problem is a chain
@@ -538,6 +733,10 @@ Most of this needs data we don't have yet. Four things don't:
 4. **Record every edge as a hypothesis with a reason and a confidence**, as
    the skill already requires, and add a confidence threshold
    (Prop. 4), so the data can later overturn it.
+5. **Build the 4th-grade node list from problem variations, not from named
+   topics** (§7.3), and compare the node count with the number of named
+   concepts in a standard 4th-grade syllabus. Expect several times more
+   nodes; about as many is the textbook failure mode.
 
 ## References
 
@@ -545,6 +744,8 @@ Most of this needs data we don't have yet. Four things don't:
   behavior via approximate state abstraction. *ICML*.
 - Airasian, P. W. & Bart, W. M. (1973). Ordering theory: a new and useful
   measurement model. *Educational Technology* 13(5).
+- Anderson, J. R., Corbett, A. T., Koedinger, K. R. & Pelletier, R. (1995).
+  Cognitive tutors: lessons learned. *J. Learning Sciences* 4(2).
 - Arora, S. & Goyal, A. (2023). A theory for emergence of complex skills and
   language models. arXiv:2307.15936.
 - Barnett, N. & Crutchfield, J. P. (2015). Computational mechanics of
@@ -556,6 +757,9 @@ Most of this needs data we don't have yet. Four things don't:
   difficulty estimation from text. *ACM Computing Surveys* 55(9).
 - Cen, H., Koedinger, K. & Junker, B. (2006). Learning Factors Analysis.
   *ITS 2006*.
+- Clark, R. E., Feldon, D., van Merriënboer, J., Yates, K. & Early, S.
+  (2008). Cognitive task analysis. In *Handbook of Research on Educational
+  Communications and Technology*, 3rd ed.
 - Chen, Y., Liu, J., Xu, G. & Ying, Z. (2015). Statistical analysis of
   Q-matrix based diagnostic classification models. *JASA* 110.
 - Chen, Y., González-Brenes, J. P. & Tian, J. (2016). Joint discovery of
@@ -608,6 +812,9 @@ Most of this needs data we don't have yet. Four things don't:
   polynomial time. *Machine Learning* 49.
 - Khemakhem, I., Kingma, D., Monti, R. & Hyvärinen, A. (2020). Variational
   autoencoders and nonlinear ICA: a unifying framework. *AISTATS*.
+- Koedinger, K. R. & Nathan, M. J. (2004). The real story behind story
+  problems: effects of representations on quantitative reasoning. *J.
+  Learning Sciences* 13(2).
 - Koedinger, K. R., McLaughlin, E. A. & Stamper, J. C. (2012). Automated
   student model improvement. *EDM 2012*.
 - Koedinger, K. R., Stamper, J. C., McLaughlin, E. A. & Nixon, T. (2013).
@@ -624,10 +831,15 @@ Most of this needs data we don't have yet. Four things don't:
 - Liu, R. & Koedinger, K. R. (2017). Closing the loop: automated data-driven
   cognitive model discoveries lead to improved instruction and learning
   gains. *JEDM* 9(1).
+- Martin, B., Mitrovic, A., Koedinger, K. R. & Mathan, S. (2011).
+  Evaluating and improving adaptive educational systems with learning
+  curves. *User Modeling and User-Adapted Interaction* 21.
 - Moore, S. et al. (2024). Automated generation and tagging of knowledge
   components from multiple-choice questions. *L@S 2024*. arXiv:2405.20526.
 - Naghshvar, M. & Javidi, T. (2013). Active sequential hypothesis testing.
   *Annals of Statistics* 41.
+- Nathan, M. J. & Petrosino, A. (2003). Expert blind spot among preservice
+  teachers. *American Educational Research Journal* 40(4).
 - Okawa, M., Lubana, E. S., Dick, R. P. & Tanaka, H. (2023). Compositional
   abilities emerge multiplicatively. *NeurIPS*.
 - Phillips, D. C. & Kane, M. (1974). Hierarchies as tested by learning
@@ -639,6 +851,10 @@ Most of this needs data we don't have yet. Four things don't:
 - Shalizi, C. R. & Crutchfield, J. P. (2001). Computational mechanics:
   pattern and prediction, structure and simplicity. *J. Statistical
   Physics* 104.
+- Singley, M. K. & Anderson, J. R. (1989). *The Transfer of Cognitive
+  Skill*. Harvard University Press.
+- Skycak, J. (2026). *The Math Academy Way* (working draft).
+  https://www.justinmath.com/files/the-math-academy-way.pdf
 - Spoto, A., Stefanutti, L. & Vidotto, G. (2012). On the unidentifiability
   of a certain class of skill multi map based probabilistic knowledge
   structures. *J. Mathematical Psychology* 56.

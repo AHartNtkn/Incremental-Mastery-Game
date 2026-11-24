@@ -17,7 +17,7 @@ thing that sets how fast the outer number grows.**
 | [`docs/brainstorm/05-wonder-capstone-problems.md`](docs/brainstorm/05-wonder-capstone-problems.md) | Round 6: what the wonder's capstone problems look like (staged design brief, worked 4th-grade clock tower), and what that means for regular problems. |
 | [`docs/decisions.md`](docs/decisions.md) | Everything agreed so far, with reasons. Start here for the current design. |
 | [`docs/theory/`](docs/theory/) | Derivation of the mastery scheduler and the economy pacing (formal model, research rounds, simulation results). `09` and `14` are the status summaries. |
-| [`docs/theory/15-skill-structure-formulation.md`](docs/theory/15-skill-structure-formulation.md) | What makes a skill breakdown or a test problem objectively good; [`16`](docs/theory/16-open-problem-skill-structure.md) is the matching research ask. |
+| [`docs/theory/15-skill-structure-formulation.md`](docs/theory/15-skill-structure-formulation.md) | What the skills are and at what grain, what makes a breakdown or a test problem objectively good; [`16`](docs/theory/16-open-problem-skill-structure.md) is the matching research ask. |
 | [`sim/`](sim/) | Simulators behind the theory notes, with raw results. |
 | [`docs/mastery-model.md`](docs/mastery-model.md) | Round-1 summary of the inner loop's data concepts (graph, frontier, reviews). Its Math Academy rules are superseded. |
 | [`docs/mastery-engine-sourcing.md`](docs/mastery-engine-sourcing.md) | Historical: what Math Academy publishes about its engine. |

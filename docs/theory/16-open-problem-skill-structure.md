@@ -29,6 +29,9 @@ including two facts that shape everything else: test scores taken at one
 time cannot distinguish "A is executed inside B" from "A is learned before
 B", and a system that gates lessons on its graph never collects data that
 could refute a gate edge. Section 3 asks six questions, most valuable first.
+Question 7, added after the first six were written, asks the prior
+question of what the skills are in the first place, and at what grain. In
+value it comes right after Q1.
 
 **What we're asking for.** Earlier rounds taught us that the useful answer
 is the strongest complete result on a well-defined problem, not the one most
@@ -178,6 +181,14 @@ KL(Bern(P₁) ‖ Bern(P₀)) or its reverse; the gap is
 Singh 2002), if 𝔅′'s one-step laws are within ε of 𝔅's in total variation,
 its decision loss is O(ε / (1 − β)²). The converse fails: a breakdown can
 predict badly in ways that never change a decision.
+
+**Fact 8 (step size, toy model).** If a lesson teaching k atoms (see Q7)
+costs C₀ + c·k and succeeds with probability p^k, retried whole on failure,
+the expected cost per atom is f(k) = (C₀/k + c)/p^k. Its minimizer solves
+k(C₀ + c·k) = C₀ / ln(1/p), so the best step size falls quickly as p falls.
+The finest packaging, k = 1, is within a factor (1 + C₀/c)/p of the best for
+every learner; a step of ten atoms costs a learner with p = 0.7 about ten
+times the best (C₀ = 2c).
 
 ## 3. Questions, most valuable first
 
@@ -370,6 +381,87 @@ results for nonlinear ICA and contrastive learning (Hyvärinen & Morioka
 have in mind. We'd value either such a theorem or a reason the conjunctive,
 hierarchical structure here defeats that template.
 
+### Q7. What are the skills, and at what grain? (added later; ranks after Q1)
+
+Everything above takes the component set U as given. In practice the first
+and most error-prone step is deciding what the skills are. Proposers (LLMs,
+and experts working from textbooks) list a subject's *named* concepts.
+Math Academy, which builds such graphs at scale, reports that its courses
+are about ten times finer than textbooks (about 1,000 steps for calculus
+against a textbook's 100 sections), that most of its steps have no common
+name, and that it raises lesson pass rates by adding intermediate steps or
+splitting topics (Skycak 2026, pp. 217, 305). We want an objective account
+of what the units are.
+
+**Definitions.** Let the problem universe 𝒬 be large (all problems a
+generator can produce), with no component structure assumed. A learner is a
+controlled process whose actions are practising problems (or lessons) and
+whose observations are answers.
+
+- Problems q, q′ are **exchangeable** if for every learner history the
+  probability of a correct answer on each is the same, and practising one
+  has the same effect on the law of every future answer as practising the
+  other. A **problem type** is an exchangeability class.
+- Two problem types are in the same **atom** if no reachable learner state
+  has one mastered and not the other (they are never acquired separately).
+
+In the model of section 1, problem types are the classes of equal
+(K(q), s_q, g_q), and atoms are components after merging those that never
+come apart. The questions are about the converse, and about packaging.
+
+> **Q7.** (a) Give conditions on observable learner behaviour under which
+> a component model (section 1) with atoms as components exists, with the
+> minimal one unique; and show which observable behaviour rules every such
+> model out. (b) Give the sample cost of detecting that a set of problems
+> treated as one node contains two atoms. (c) Give the optimal packaging
+> of atoms into stages and topics for a population whose per-atom lesson
+> success p ranges over [p₋, p₊], and the price of using one packaging for
+> all of them. (d) Show that a proposer that can only answer with named
+> concepts cannot recover the atoms, and give the query cost for a proposer
+> asked about pairs of problems instead.
+
+(a) is a representation theorem. In the deterministic, static case it is
+classical: the families of solvable-problem sets explained by conjunctive
+skills are exactly those closed under intersection, and minimal skill maps
+are unique (Doignon 1994; Falmagne & Doignon 2011). We want the version with
+slips, forgetting and practice transfer: axioms on the response law and on
+how practice on one problem changes answers on others (for instance, a
+transfer relation that is a union of "shared element" relations, in the
+sense of Singley & Anderson 1989), under which the process is a component
+model, and the uniqueness of the minimal one.
+
+(b) is a mixture-detection problem: a node's problems are really two
+atoms, learned at different times and forgotten at different rates, and
+learners' answers on the node's problems are a mixture. How many learners
+and answers are needed to detect the split, as a function of how far apart
+the two atoms' learning and forgetting are? Is the learning-curve test used
+in practice (a node's error rate should fall smoothly with practice; Martin
+et al. 2011) optimal, or what replaces it?
+
+(c) Extend Fact 8 to a realistic lesson model: a topic made of stages, each
+retried on its own; a topic reviewed as one unit, so its stages share a
+schedule; and learners whose p differs. The full result gives the optimal
+packaging, shows whether one fixed fine packaging with per-learner practice
+amounts (Math Academy's approach) is within a constant factor of each
+learner's own optimum, and gives the factor. A proof that the asymmetry in
+Fact 8 (fine costs a bounded factor, coarse an exponential one) survives in
+the realistic model would settle the rule "when in doubt, split".
+
+(d) formalizes the failure mode. Model the proposer's vocabulary as a
+coarse partition of the atoms (named concepts are unions of atoms). A query
+"which concepts does this subject contain?" returns blocks of that
+partition, with noise. A query "do these two problems need different
+steps?" returns, with noise, whether they are in different problem types.
+We want a lower bound showing the first kind of query cannot recover the
+atoms however often it is repeated, and matching upper and lower bounds on
+the number of pairwise queries (plus learner data) needed to recover them.
+Results on learning partitions and orders from pairwise queries (e.g.
+Daskalakis et al. 2011 for posets) are the natural starting point.
+
+Acceptable partial results, in decreasing order of value: (c) alone; (d)
+without learner data; (a) without forgetting (static, noisy); (b) for two
+atoms with exponential forgetting.
+
 ### Not asked (yet)
 
 - **Alternative methods.** Some skills can be done by either of two methods
@@ -402,6 +494,9 @@ hierarchical structure here defeats that template.
   content is added and learners fail, or need periodic global rebuilds.
 - **Q6** decides whether new content can be placed in the graph by an
   embedding model with a guarantee, rather than by judgment.
+- **Q7** decides how we produce the node list in the first place: from
+  variations of problems rather than from named concepts, how fine to make
+  it, and which symptoms in learner data tell us a node must be split.
 
 ## References
 
@@ -455,9 +550,16 @@ hierarchical structure here defeats that template.
 - Liu, R. & Koedinger, K. R. (2017). Closing the loop: automated data-driven
   cognitive model discoveries lead to improved instruction and learning
   gains. *JEDM* 9(1).
+- Martin, B., Mitrovic, A., Koedinger, K. R. & Mathan, S. (2011).
+  Evaluating and improving adaptive educational systems with learning
+  curves. *User Modeling and User-Adapted Interaction* 21.
 - Shalizi, C. R. & Crutchfield, J. P. (2001). Computational mechanics:
   pattern and prediction, structure and simplicity. *J. Statistical
   Physics* 104.
+- Singley, M. K. & Anderson, J. R. (1989). *The Transfer of Cognitive
+  Skill*. Harvard University Press.
+- Skycak, J. (2026). *The Math Academy Way* (working draft).
+  https://www.justinmath.com/files/the-math-academy-way.pdf
 - Spoto, A., Stefanutti, L. & Vidotto, G. (2012). On the unidentifiability
   of a certain class of skill multi map based probabilistic knowledge
   structures. *J. Mathematical Psychology* 56.
