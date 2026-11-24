@@ -3,7 +3,7 @@
 Each entry records what came up while writing `traces.py` and running
 `build.py`, then the general procedure question it raises. The questions are
 stated without Euclid and need no learner data; they are collected,
-subject-free, in [theory note 23](../../docs/theory/23-open-problem-procedure-inputs.md).
+subject-free, in [theory note 24](../../docs/theory/24-open-problem-procedure-inputs.md).
 
 ## 1. The format choice decides whether there is a DAG at all
 
@@ -20,7 +20,7 @@ prior. Item 2 says how to choose given a prior, not where the prior comes
 from. Writing one, I found myself reaching for "you need to know what SAS
 says before you choose between SAS and SSS", which is a gate claim about
 learning, not a requirement. Nothing in the procedure checks it.
-→ note 23, Q1 (pre-data gate prior), Q2 (the flat-DAG optimum).
+→ note 24, Q1 (pre-data gate prior), Q2 (the flat-DAG optimum).
 
 ## 2. A decision step has no natural "conclusion"
 
@@ -28,7 +28,7 @@ The typing key needs a typed conclusion. Infer and execute steps have one
 (seg_eq, circle). A choose step outputs a selection among rules, and a
 recognize step outputs a located configuration. I wrote `ang_eq|seg_eq` and
 `tri_pair`, which are ad hoc: a different writer would get different keys.
-→ note 23, Q3.
+→ note 24, Q3.
 
 ## 3. The schema field is free text
 
@@ -36,7 +36,7 @@ Keys differ on the rule/schema field ("SAS: remaining angles equal" against
 "SSS: corresponding angles equal"). That is right, but equality of keys now
 depends on how the schema is worded, which brings naming back in. Two
 wordings of one rule would give two types; one wording for two rules would
-merge them. → note 23, Q3.
+merge them. → note 24, Q3.
 
 ## 4. Which route a stage teaches, and when tools unlock
 
@@ -44,7 +44,7 @@ merge them. → note 23, Q3.
 and one that does the construction inline. §7.9 item 6 says to plan on the
 state graph with each tool's unlock rule, but who sets the unlock rule? An
 early unlock makes later traces short and removes inline practice; a late
-one makes them long. Nothing prices this choice. → note 23, Q4.
+one makes them long. Nothing prices this choice. → note 24, Q4.
 
 ## 5. "New riders" has no distribution yet
 
@@ -53,7 +53,7 @@ riders, which is not a sample from anything. §7.9 item 7 says a finite
 skill set covers new problems only with a generator whose signature space
 is provably finite. No rider generator for this subject exists. Writing one
 means choosing which configurations and goals are in scope, and that choice
-is D. → note 23, Q5.
+is D. → note 24, Q5.
 
 ## 6. Search steps need a search model before any data
 
@@ -62,14 +62,14 @@ The second route for `isosceles-base-angles` starts with a proof idea
 congruent pair is visible. That is a search heuristic. §7.9 item 7 gives the
 response law with a search-success term K_b, but K_b depends on a learner
 search policy that is not specified, so the pass ceiling and budget for
-rider items can't be computed. → note 23, Q6.
+rider items can't be computed. → note 24, Q6.
 
 ## 7. Recognition in a crowded figure
 
 `sas-in-clutter` and `perp-bisector-equidistant` use the same recognize type
 as an uncluttered figure would. Item 10 says asymmetric transfer needs a
 practice/probe split, but before data the question is simpler: one type, or
-one per clutter level? → note 23, Q7.
+one per clutter level? → note 24, Q7.
 
 ## 8. Repeated uses are invisible to the script
 
