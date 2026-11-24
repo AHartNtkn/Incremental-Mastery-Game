@@ -374,3 +374,10 @@ build rules; details in
   certification still needs a scored gate row.
 - **Per-skill blame** uses exclusive time per node, a rank check for which
   units are separable, and joint (not independent) per-unit updates.
+
+## 2026-11-24: Research questions go straight into the docs
+
+- **Rule (Anthony):** when a question is appropriate for the researchers,
+  write it up as a self-contained note in `docs/theory/` (next free number),
+  commit it, and tell Anthony it is there. Do not ask whether to send it.
+  The procedure-only rule above still applies.

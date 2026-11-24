@@ -135,9 +135,9 @@ the practice lost. Those depend on the schedule, which depends on the DAG,
 which depends on which tools are unlocked when (tools change traces, so
 candidate gates and widths). → G4.
 
-## General procedure questions from items 9–13
+## General procedure questions from items 9–13 (posed in theory note 27)
 
-Stated without subject content; not sent.
+Stated without subject content.
 
 - **G1.** Give a rule for the candidate gate set from traces (for example
   data flow between productions), and for breaking its cycles, with the
@@ -191,7 +191,7 @@ no such check, so a generated area rider could in principle use the result
 it proves; with the current constructors it doesn't, by luck of how I wrote
 them. → G7.
 
-## More general procedure questions (not sent)
+## More general procedure questions (posed in theory note 27)
 
 - **G5.** For an abstract derivation target, give a procedure that
   instantiates each tree as a concrete item whose forced route (under the
@@ -251,7 +251,7 @@ between its sub-figures, and shared elements can open shortcuts the tree
 didn't intend. The same route-forcing check applies, but on a joint figure,
 which needs a figure grammar alongside the derivation grammar.
 
-## More general procedure questions (not sent)
+## More general procedure questions (posed in theory note 27)
 
 - **G8.** When a generated item's shortest routes tie between two rules,
   give the rule for what the item may gate: drop it, treat it as a
