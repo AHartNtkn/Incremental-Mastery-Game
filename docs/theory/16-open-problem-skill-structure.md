@@ -9,6 +9,8 @@ extending the graph provably gets it right. It is self-contained. The
 reasoning behind it, and a longer literature map, are in
 [15-skill-structure-formulation.md](15-skill-structure-formulation.md).
 
+[Resolution of all six questions](17-skill-structure-resolution.md)
+
 ## Summary
 
 An adaptive mastery-learning system needs a prerequisite graph (a DAG) of
