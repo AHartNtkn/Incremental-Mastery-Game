@@ -231,7 +231,7 @@ the schedule, not the player, decides review timing.
 
 ---
 
-## Leaning
+## Leaning (adopted 2026-11-24 as a capped harvest; see decisions.md)
 
 **A3 (harvest, on the study clock), with B2 sinks for the leftover and B5
 session prices.** Optionally a small A5 trickle for feel.
