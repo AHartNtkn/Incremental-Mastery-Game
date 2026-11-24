@@ -137,6 +137,22 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   - Diegetically the crew moves on once the work for the day is done. A site
     whose lesson failed is "laid out, waiting for another go" and needs no
     crew in the meantime.
-  - This is separate from whether failed lessons earn harvest study credit.
-    There, giving failed attempts no credit narrows the ability gap in
-    earnings (13), and that question stays open.
+  - This is separate from harvest study credit, where failed lessons earn
+    nothing (next entry).
+
+## 2026-11-24: Failed lessons earn no harvest credit
+
+- A lesson attempt that fails adds nothing to the harvest. Passed lessons and
+  all reviews are credited at their standard duration as before. (The
+  construction's resources are still freed on the attempt, previous entry.)
+- **Why (Anthony, backed by 13):** crediting failures pays slower learners
+  more per topic for needing more attempts. On the simulator traces with the
+  chosen rate log(1 + I), removing failure credit narrows the worst
+  same-budget ability spread in earnings per topic from 2.04 to 1.90 (named
+  learners, 40 topics), 1.63 to 1.46 (25 topics), and 1.66 to 1.50 (12-type
+  grid, 40 topics).
+- **Cost:** the gap between 15- and 60-minute daily budgets widens a little
+  for the named learners (3.98 to 4.45 at 40 topics; 3.09 to 3.42 at 25) and
+  is unchanged on the grid (3.70 to 3.69). Budget fairness is mainly set by
+  the rate's steepness, not by this.
+- Not a punishment: nothing is taken away, and the retake is free.
