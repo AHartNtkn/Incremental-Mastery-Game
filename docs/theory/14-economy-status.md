@@ -83,8 +83,10 @@ results are the obstructions and the specific constructions below.
 ## Still open
 
 - ~~Which g~~: Anthony chose log(1 + I) (decisions.md, 2026-11-24).
-- How failed lessons are credited, and whether to add the same-session
-  purchase refund (recommended above).
+- ~~Whether to add the refund~~: adopted, framed as resources freed when a
+  construction finishes (decisions.md, 2026-11-24).
+- How failed lessons are credited, including whether resources are freed on
+  attempting or on completing a construction's lesson.
 - A version of the pacing problem whose metrics can't be gamed: bounded
   waits per session instead of frequencies, and a choice-based definition of
   "money that matters" in place of the arrival-wallet test. Worth posing
