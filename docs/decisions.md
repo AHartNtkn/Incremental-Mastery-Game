@@ -316,3 +316,17 @@ From [`prototype-blockers.md`](prototype-blockers.md).
   that moves the schedule is an engine question, open until settled. Where to start a correction,
   and which solution to follow, is
   [`theory/23`](theory/23-open-problem-interface-composition.md) C5.
+
+## 2026-11-24: Blame is attributed per skill through the call tree
+
+- **Observation (Anthony):** every move happens inside a known skill's
+  interface, so slowness and errors can be attributed to the skill in use,
+  not to the whole problem. That identifies under-practised skills with much
+  higher fidelity than whole-problem pass/fail, and reviews go to the skill
+  that is actually weak.
+- **Consequence (Claude):** the game observes close to the per-component
+  outcomes the scheduler results assumed, which narrows the gap flagged in
+  [`brainstorm/04`](brainstorm/04-problems-and-topics.md) §3. Details in
+  [`brainstorm/07`](brainstorm/07-composing-skill-interfaces.md) §4; how to
+  turn per-interface times and errors into per-skill evidence is
+  [`theory/23`](theory/23-open-problem-interface-composition.md) C7.

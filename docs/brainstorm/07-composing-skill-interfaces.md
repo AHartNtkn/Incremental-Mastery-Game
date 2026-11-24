@@ -191,6 +191,39 @@ interface and reading the labels, which is what note 15 §9.1 wanted
   form) has a different tree from one without it (note 15 §7.9 item 6). The
   tree records which one happened.
 
+### Blame per skill, not per problem (Anthony)
+
+Because every move happens inside a known interface, the call tree says which
+skill was in use at every moment. So when a player is slow or wrong, the
+slowness and the error can be attributed to the skill whose interface they
+were in, not spread over the whole problem. A failed equation in which every
+transposition was right and fast but a reduction hole came back wrong points
+at reduction. A pass in which reduction holes took three times as long as the
+player's usual points at a reduction that is slipping, even though nothing
+failed.
+
+That is a much sharper signal than whole-problem pass/fail, which is all
+Math Academy's published approach has to go on when it decides which topics
+to review after a failed problem. Uses:
+
+- **Reviews go to the weak skill.** A skill that is slow or wrong inside
+  other skills' problems is under-practised, and gets reviewed, even when
+  those problems pass.
+- **Implicit practice is credited per skill.** A hole filled fast and right
+  is good evidence for its skill, not just a share of a problem's pass.
+- **It closes a known gap.** The scheduler results were derived assuming the
+  game sees each component's outcome separately, while a plain game sees one
+  right/wrong per problem (brainstorm 04 §3 flagged this as the most
+  important thing to re-check). The call tree puts the game much closer to
+  the per-component observation the theory assumed.
+
+Two cautions. Time is attributed to the interface in focus, but a pause
+before a parent move may be the player planning a child step, or the reverse,
+so time attribution is a model, not a reading. And an error inside a child
+changes the parent's later state, so what follows it is carried-forward
+evidence (theory/23, C4). How to turn per-interface times and errors into
+per-skill evidence for the scheduler is theory/23, C7.
+
 ### Keeping units out by choosing the problem
 
 Note 15's evidence condition wants each new unit tested in an item whose

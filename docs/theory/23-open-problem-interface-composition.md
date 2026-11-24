@@ -293,6 +293,41 @@ Partial results: (c) for one unit with known nuisance times; (a) alone.
 teaching and reviews fast, without letting reading speed stand in for
 mastery.
 
+### C7. From per-interface times and errors to per-unit evidence
+
+**Issue.** Every committed move belongs to a node of the call tree, so each
+observation (a move's correctness, its onset-to-commit time) is labelled by
+the unit whose interface it was made in. That allows attribution per unit
+instead of per item, and so reviews scheduled for the unit that is actually
+weak. The scheduler theory was derived assuming each component's outcome is
+observed separately, while a whole-item game observes one bit per item; the
+call tree lies between the two. But time spent in one node may serve
+another (planning a child step during a parent pause), errors in a child
+change the parent's later state (C4), and slowness and failure need a joint
+model, since a unit can be slow and right.
+
+> **C7.** (a) Give a joint model of correctness and time per call-tree
+> node, as a function of the node's unit's memory state and per-player
+> nuisance terms, in which time spent in a node can be partly caused by
+> other units in the tree (a stated leakage model), and the likelihood of a
+> whole call tree under it. Give the conditions under which per-unit memory
+> states are identified from call trees, and what leakage does to that.
+> (b) Give the rule that turns a call tree into per-unit updates for the
+> scheduler (a retrieval outcome, a strength of evidence, or a censored
+> observation per unit instance), consistent with C4's treatment of
+> carried-forward errors, and say when "slow but right" should count as a
+> weak success rather than a success. (c) Bound the planner's loss when
+> it observes call trees, compared with observing every component's outcome
+> separately (the model the scheduler was derived under) and with observing
+> one bit per item, as a function of tree depth and the share of units
+> observed only in compact form.
+
+Partial results: (b) without leakage; (c) for one level of holes.
+
+**What it decides.** How per-skill slowness and errors feed the review
+schedule, and whether the scheduler's existing results carry over to the
+game's actual observations.
+
 ### Not asked
 
 - Whether a given compact and expanded form are the same unit for real
@@ -312,6 +347,7 @@ mastery.
 | C4 | How logs with carried-forward errors and previews are scored |
 | C5 | Where a correction after a failure starts, which solution it follows, and which steps it explains |
 | C6 | How fast, unaided moves in the guide count as evidence of mastery, and the hint delay |
+| C7 | How per-skill times and errors from the call tree feed the review schedule, and how much better that is than per-problem pass/fail |
 
 The design these feed into is in
 [brainstorm 07](../brainstorm/07-composing-skill-interfaces.md).
