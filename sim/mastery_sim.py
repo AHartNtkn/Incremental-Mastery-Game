@@ -264,15 +264,15 @@ def ma_reviews(st, r, budget, target=0.9):
     return acts, budget
 
 
-def policy_ma(st, rng, target=0.9, lessons_first=False):
+def policy_ma(st, rng, target=0.9, lessons_first=False, min_ready=0.45):
     r = st.R()
     if lessons_first:
         acts = []
-        budget = add_lessons(st, r, B, acts)
+        budget = add_lessons(st, r, B, acts, min_ready)
         more, budget = ma_reviews(st, r, budget, target)
         return acts + more
     acts, budget = ma_reviews(st, r, B, target)
-    add_lessons(st, r, budget, acts)
+    add_lessons(st, r, budget, acts, min_ready)
     return acts
 
 
@@ -342,7 +342,7 @@ def policy_lp(st, rng):
     return acts
 
 
-def evaluate_plan(st, first, base, H, rollouts, seed):
+def evaluate_plan(st, first, base, H, rollouts, seed, terminal='decay'):
     tot = 0.0
     for k in range(rollouts):
         rng = np.random.default_rng(seed * 1000 + k)  # common random numbers
@@ -353,12 +353,20 @@ def evaluate_plan(st, first, base, H, rollouts, seed):
             v += score(sim)
             apply_day(sim, base(sim, rng), rng, PLAN_L)
         # terminal value: knowledge held over the next 30 days if nothing more is done
-        v += 3 * sum(sim.topic_P(sim.t + d).sum() * 0.97 ** d for d in range(0, 30, 3))
+        if terminal == 'maintained':
+            # assume learned topics will be kept up: blend current recall with
+            # a maintained-retention value, so slow forgetting models don't
+            # undervalue new topics
+            P = sim.topic_P()
+            v += 3 * sum((0.5 * P.sum() + 0.5 * 0.9 * sim.learned.sum()) * 0.97 ** d
+                         for d in range(0, 30, 3))
+        else:
+            v += 3 * sum(sim.topic_P(sim.t + d).sum() * 0.97 ** d for d in range(0, 30, 3))
         tot += v
     return tot / rollouts
 
 
-def policy_rollout(st, rng, H=10, rollouts=8, base=None):
+def policy_rollout(st, rng, H=10, rollouts=8, base=None, gate_free=False, terminal='decay'):
     if base == 'lp':
         fr = st.frontier()
         reserve = min((lesson_cost(i) for i in fr), default=0.0)
@@ -377,6 +385,11 @@ def policy_rollout(st, rng, H=10, rollouts=8, base=None):
     cands['ma_t95'] = policy_ma(st, rng, target=0.95)
     acts, _ = ma_reviews(st, st.R(), B)
     cands['reviews_only'] = acts
+    if gate_free:
+        # no absolute readiness gate: let the rollouts decide lesson vs. prep
+        cands['ungated'] = policy_ma(st, rng, min_ready=0.0)
+        cands['ungated_first'] = policy_ma(st, rng, lessons_first=True, min_ready=0.0)
+        cands['gate_0.25'] = policy_ma(st, rng, min_ready=0.25)
     cands['lp'] = policy_lp(st, rng)
     # prep bundle: review all prerequisites of the best frontier topic, then lesson
     fr = st.frontier()
@@ -393,7 +406,7 @@ def policy_rollout(st, rng, H=10, rollouts=8, base=None):
         if key in seen:
             continue
         seen.add(key)
-        v = evaluate_plan(st, plan, base_fn, H, rollouts, seed)
+        v = evaluate_plan(st, plan, base_fn, H, rollouts, seed, terminal)
         if v > bv:
             best, bv = plan, v
     return best
@@ -402,7 +415,9 @@ def policy_rollout(st, rng, H=10, rollouts=8, base=None):
 POLICIES = {'ma': policy_ma, 'ma95': lambda st, rng: policy_ma(st, rng, target=0.95),
             'lp': policy_lp, 'rollout': policy_rollout,
             'rollout_lp': lambda st, rng: policy_rollout(st, rng, base='lp'),
-            'rollout_h20': lambda st, rng: policy_rollout(st, rng, H=20)}
+            'rollout_h20': lambda st, rng: policy_rollout(st, rng, H=20),
+            'rollout_gf': lambda st, rng: policy_rollout(st, rng, gate_free=True),
+            'rollout_tm': lambda st, rng: policy_rollout(st, rng, terminal='maintained')}
 
 
 def _init(graph, budget):

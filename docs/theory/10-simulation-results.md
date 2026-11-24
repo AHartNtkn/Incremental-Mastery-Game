@@ -182,16 +182,45 @@ replaying all observed answers, and rebuild the belief state. 200-topic graph
 runs, fast ones as (1.4, 0.95) in 10–11 of 12.
 
 **But a correct model made the planner worse** on slow and weak-implicit
-learners (−3.2 and −1.7), and a 20-day look-ahead didn't help. The cause is
-in the planner's candidate plans, not its model: they come from the
-MA-style rules, whose lesson gate ("remediate if predicted success < 0.45")
-is an absolute threshold. Once the model correctly predicts lower lesson
-success for a slow learner, that gate fires far more often and the planner is
-only offered remediation-heavy plans. The un-adapted planner was "helped" by
-being over-optimistic.
+learners (−3.2 and −1.7), and a 20-day look-ahead didn't help.
 
-**Lesson for the engine:** every hand-set threshold that sits inside the
-scheduler (due target, lesson-readiness gate) becomes the bottleneck once the
-model is calibrated. They should be either removed (let the planner compare
-"lesson now" against "prepare first" directly) or chosen by the planner per
-learner. That's the next change to make; the simulator is ready for it.
+My first guess was the MA-style lesson-readiness gate (an absolute 0.45
+threshold) firing more often under a pessimistic model. **That was wrong:**
+adding gate-free candidate plans (`rollout_gf`) changed nothing, and a direct
+check showed the gated and ungated plans were identical on every day
+inspected, because MA-style reviews keep prerequisites fresh enough that the
+gate rarely fires. The remaining suspect is the planner's terminal value,
+which assumes nothing more is done after the look-ahead. Under a
+fast-forgetting model that undervalues a newly learned topic (tested below).
+
+**Terminal-value test (`rollout_tm`).** Replacing the "nothing more is
+done" terminal estimate with one that half-assumes learned topics will be
+maintained at 0.9:
+
+| Learner | rollout | rollout+adapt | rollout_tm | rollout_tm+adapt |
+|---|---|---|---|---|
+| default | 65.0 | 64.8 | **65.7** | 65.2 |
+| slow | **53.5** | 50.3 | 53.2 | 51.3 |
+| weak implicit | 58.9 | 57.2 | **59.5** | 58.7 |
+
+This helps a little everywhere and shrinks the cost of adaptation (slow:
+−3.2 → −1.9; weak implicit: −1.7 → −0.8) but doesn't remove it. So the
+terminal value is part of the story, not all of it. The remaining effect is
+consistent with the planner being myopic about lessons in general: a model
+that's *optimistic* about the learner pushes it toward learning, which
+happens to compensate. A properly long-horizon value for a newly learned
+topic (its value under continued maintenance, net of the review time that
+maintenance costs) is the principled fix; the 0.9 blend is a stand-in.
+
+## Overall conclusions from rounds 1–3
+
+1. Use a **rollout planner** over the component model as the scheduler.
+   It's the only policy near the top in every condition and keeps
+   retention ≥ 0.88 even when the model is wrong.
+2. **Don't hard-code "due reviews first".** The MA-style rules finished last
+   in every condition.
+3. **LP rounding (08)** is a strong, cheap candidate plan, but on its own it
+   advances on shaky prerequisites when the learner is weaker than modelled.
+4. **Per-learner model fitting works** (parameters recovered reliably) but
+   only pays off once the planner values new topics over a long horizon.
+   That terminal value is the next thing to get right.
