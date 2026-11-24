@@ -1,5 +1,7 @@
 # Open problem: composing skill-test interfaces
 
+Resolved in [What a composed skill test measures](25-interface-composition-resolution.md).
+
 Seventh research ask, 2026-11-24. Self-contained; section 1 restates what is
 needed. Per the project's rule for research asks, it contains no subject
 content and asks for no learner data: each question asks for a rule that can
