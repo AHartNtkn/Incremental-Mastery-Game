@@ -82,7 +82,7 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   brainstorm 02's "a review gives a permanent boost": the rate now tracks the
   memory state, honestly in both directions. Anthony's reason: the link
   between harvest and review time is what makes the system coherent.
-- **Still open:** *how much* the rate should grow with the interval. Anthony
+- **Was open (now settled below):** *how much* the rate should grow with the interval. Anthony
   wants this derived from what we are optimizing, not tuned by feel. Posed as
   Q5 in [`theory/11`](theory/11-open-problem-economy-pacing.md). Also open:
   how failed lessons are credited. See
@@ -91,6 +91,12 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
   the numbers for each candidate and the burst problem that needs a small
   same-session refund are summarized in
   [`theory/14-economy-status.md`](theory/14-economy-status.md).
+- **Rate chosen (Anthony, 2026-11-24): g(I) = log(1 + I)**, I the time until
+  the topic's next review in days. Of the increasing rules it has the
+  smallest fairness cost (about 2.0× ability and 4.0× budget earnings
+  spread at 40 topics in simulation, against 1.9× and 2.2× for a flat rate)
+  and rewarded the right reviews best in the exact test (0.07% learning
+  loss). See [`theory/14-economy-status.md`](theory/14-economy-status.md).
 - **Guardrail (Claude):** the cap must bound a harvest that *study* filled.
   If the harvest instead filled with real time up to a daily cap, a
   15-minute and a 1-hour daily player would both fill it, and the budget gap
