@@ -16,22 +16,38 @@ component.
 
 ## 1. A bank of about 10, picked at random
 
-The count is fine; fixed problems are the issue. A lesson uses several
-problems and each review 3–5, so a bank of 10 repeats within the first week.
-A repeated problem can be answered from memory of *that answer*, which reads
-as recall of the skill. The model then overestimates stability, intervals
-grow too fast, and the player reaches topics before they're ready: exactly
-what "honest, not harsh" rules out.
+**Corrected 2026-11-24.** The first version of this section said a fixed bank
+of 10 would repeat within a week. That was wrong. The simulator
+(`sim/practice_counts.py`, `sim/results/practice_counts.txt`, rollout
+planner, 15 min/day) counts the explicit tasks on a topic after it's learned:
 
-**Proposal:** keep "about 10 per skill", but make each one a **template**
-(fixed form, randomized numbers). Ten templates per topic give variety of
-*form*, which is what the bank was for, and unlimited instances. For
-4th-grade arithmetic every problem is trivially templatable. Subjects where
-templating is hard (proofs, essays) need much bigger banks, a problem for the
-follow-up prototype, not this one.
+| | Week | Month | 90 days |
+|---|---|---|---|
+| Reviews, 200-topic graph (median) | 1 | 2 | 3 |
+| Reviews, 22-topic toy graph (median) | 1 | 2 | 2 |
 
-Selection: random among eligible templates, avoiding the most recently seen.
-Later the planner can choose templates deliberately (below).
+Lesson attempts average 1.1 per topic. At 3–5 problems per review, the median
+topic uses about 4 review problems in its first week and about 10 in its
+first three months. Implicit practice through later topics doesn't count,
+because those problems come from the later topics' own pools.
+
+So **a fixed bank of about 10 per skill is workable**, with two conditions:
+
+- **Keep the lesson's problems separate from the review pool.** A lesson's
+  worked example and practice would otherwise use up most of the bank before
+  the first review.
+- **Watch the heavily reviewed tail.** On the toy graph, once every topic is
+  learned, a few topics get 25–100 reviews over a year, because there is
+  nothing left to learn and the budget goes into reviews. That's a
+  small-graph artifact (the 200-topic graph tops out at 7 reviews in 90 days),
+  but it's where a fixed bank would repeat.
+
+A repeat months later is also weak evidence of memorizing the answer. Random
+selection that avoids the most recently seen problem is enough.
+
+Templates (fixed form, randomized numbers) remain an option where they're
+cheap, as in 4th-grade arithmetic, but they aren't required for honesty.
+Later the planner could choose problems deliberately (below).
 
 ## 2. Problems with their own extra prerequisites
 

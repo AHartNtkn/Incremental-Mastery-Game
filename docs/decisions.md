@@ -194,5 +194,23 @@ From [`prototype-blockers.md`](prototype-blockers.md).
   among them. Simulated cost: none (`sim/frontier_choice.py`).
 - **Platform:** a browser game for the prototype. Long-term, possibly a
   desktop companion app; not a constraint on the prototype.
-- **Still open:** whether there is a daily goal, the wonder's mechanics, and
-  where problems come from (see prototype-blockers.md).
+- **Still open:** where problems come from (see
+  [`brainstorm/04`](brainstorm/04-problems-and-topics.md)). The daily goal and
+  the wonder are settled in the next entry.
+
+## 2026-11-24: No daily goal; the wonder is the prototype's end goal
+
+- **No daily goal.** The planner assumes about the study time of the
+  player's recent days (15 minutes for a new player) and orders each day's
+  tasks so stopping at any point leaves the best day possible: at-risk
+  reviews first, then a lesson. If the player keeps going, it replans with
+  the extra time. Anthony didn't want a goal as a feature, and the planner
+  doesn't need one.
+- **The wonder** unlocks once every building in the slice is built. Its
+  capstone is a multi-step set of problems that build on each other. It costs
+  nothing and pays no income (paying would need its own fairness analysis).
+  Finishing it ends the prototype.
+- **Still open:** what the wonder's problems look like. Anthony wants
+  something more ambitious than textbook word problems (and avoids
+  textbook-style problems for ordinary skills too where possible). Being
+  workshopped separately.

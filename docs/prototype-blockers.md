@@ -2,8 +2,9 @@
 
 Written 2026-11-24, after reading everything in `docs/`. **Update:** 1, 2
 and 5 are settled (decisions.md, "Prototype scope"): 4th-grade math first,
-the player picks among ready topics, browser prototype. 3 and 4 are still
-open, and problem sourcing was added as a question. The economy and the
+the player picks among ready topics, browser prototype. 3 and 4 are settled
+too (no daily goal; the wonder is the end goal and pays nothing). Problem
+sourcing was added as a question. The economy and the
 scheduler are settled enough to build (see [`decisions.md`](decisions.md)).
 What's missing is mostly *what the player actually does each day* and
 *what they study*. Five decisions block building; everything else can be
