@@ -472,6 +472,48 @@ negative answer to (a) that pins down what forces growth or stranding;
 (c) on a path or a tree; the two-type deterministic case of Q1 with two
 currencies.
 
+### Q5. How should a topic's income grow with its review interval?
+
+Added 2026-11-24 after the decision recorded in
+[`decisions.md`](../decisions.md) ("capped harvest funded by study"). The
+economy now works like this:
+
+- Money is earned only through study: each task (lesson or review) adds its
+  **standard duration** τ to a harvest, at the current income rate r. The
+  harvest is paid out over about a day. Calendar time spent away earns
+  nothing. (In simulation this cut the money-per-topic gap between 15- and
+  60-minute daily budgets from about 7× to about 1.5×;
+  [`sim/budget_clock.py`](../../sim/budget_clock.py).)
+- The rate is r = Σ over learned topics T of g(I_T), where I_T is the time
+  until T's next scheduled review (equivalently, at the scheduler's target
+  retention, a fixed multiple of T's stability). g is increasing, so a
+  successful review raises r and a failed one lowers it.
+
+> **Q5.** Derive g from the objectives rather than by tuning. Specifically:
+>
+> (a) **Alignment.** For which g is the money-optimal player policy the
+> learning-optimal one (Q3's sense, with the learning objective of 01 §2.5,
+> under a daily time budget)? A natural candidate is g proportional to the
+> shadow value of the topic's memory state in the scheduler's budgeted
+> problem, for example the upkeep time it saves (review cost ÷ interval falls
+> as I grows) or its marginal contribution to value-weighted recall. Note
+> that at a fixed target retention, average recall barely depends on
+> stability, so the value of a long interval is mostly the time it frees.
+>
+> (b) **Fairness across ability.** Stability grows faster for stronger
+> learners, so a steep g pays them much more per topic. Which g makes money
+> per topic learned (with the study clock above) nearly independent of
+> ability across the learner family of [10](10-simulation-results.md)? Is it
+> compatible with (a)? If not, what is the trade-off between the two?
+>
+> (c) **Budget residual.** Topics of a low-budget player are older in
+> calendar time and so have longer intervals, which a steep g rewards. How
+> does the 1.5× budget residual depend on g?
+
+Partial results: (a) on a single topic or a path; a simulation comparing
+g(I) = 1, log(1 + I), √I and I on the existing simulator, reporting
+alignment loss, the ability ratio and the budget ratio.
+
 ### Not asked (yet)
 
 - **Per-topic prices on the prerequisite graph.** Prices here are per
