@@ -74,12 +74,12 @@ function certify_gain(price, claimed)
             (BigFloat(r.area)-price + next_value-BigFloat(potential[i]))/(ages[i]+1)
         end
     end
-    @assert lower >= claimed
+    @assert lower > claimed
     println("price ", price, ", certified gain >= ", Float64(lower, RoundDown))
 end
 
-certify_gain(5000, 1//5)
-certify_gain(100000, 1//250)
+certify_gain(5000, 2049//10000)
+certify_gain(100000, 4245//1000000)
 
 # Reach an upper successor of the split-age candidate from the common floor.
 function training_bounds()

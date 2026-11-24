@@ -626,3 +626,68 @@ at **every** state. The floating-point solve only chooses the potential $H$; the
 For the span computation the verifier uses a second virtual controller from one with 128 subdivisions per octave. It reviews at $\max(20,\lceil s\rceil)$, rounds down after a success, and restarts at one after a failure. Each step certifies that the real lapse successor protects that floor. If reaching the current level takes expected duration $t$ and $n$ reviews, the next level takes $(t+m+1)/r$ days and $(n+1)/r$ reviews: reaching the next level requires a geometrically distributed number of independent attempts from one. Upward rounding gives at most $24{,}942{,}321$ expected days and $14{,}120$ expected reviews to dominate $500{,}000$. Apply the discounted hitting comparison and take a centered limit. [Executable gain and span certificate](certificates/fsrs_average_gain.jl)
 
 These bounds are one-sided certificates for the actual continuous model. The open step is to enclose the renewal cost comparisons on the two finite age ranges tightly enough to certify the two opposite signs.
+
+### Two-sided gain certificates at the diagnostic prices
+
+For difficulty ten the optimal **continuous-state average gain** satisfies
+$$
+   0.2049 < g(5000) < 0.233,\qquad
+   0.004245 < g(100000) < 0.0045 .
+$$
+The lower endpoints follow from the directed minima in the finite-controller certificate above. The two upper bounds hold for all policies, including ones that wait indefinitely. They narrow the gain term in $C_p(s,k)$ at both prices; they do not fix the differences of fresh continuation values.
+
+**Renewal inequality.** Write $v=1-\gamma$, $u=1-r$, and $x=(r^{-2}-1)/c$ so the review age is $m=sx$. Seek an increasing piecewise-linear function $H$ and a proposed gain ceiling $G$. During the cycle ending with this review the sum of pre-action recalls is at most $1+(2s/c)(1/r-1)$ by integration. Thus a sufficient condition is
+$$
+ \Phi(s,r)=1-p-G+s a(r)+rH(z_+)+(1-r)H(z_-)-H(s)\le0,\qquad
+ a(r)=\frac{(1/r-1)(2-G-G/r)}{c}.
+$$
+It bounds the expected excess of the actual cycle reward over $G(m+1)$ plus its potential increment. A zero-age review satisfies it directly. The certificate uses $H$ linear between the 32 dyadic subdivisions of every octave starting at $d=2^{-6}$; the upper endpoint is $S=2^{28}$ at the lower price and $2^{26}$ at the higher. Beyond $S$ the slope is a positive constant $K$. The supplied integer ordinates are witnesses; the proof only uses the checked inequalities. They were found by numerical policy iteration on fresh states using linear interpolation, then scaling the relative values by $0.99$ and rounding. The verifier checks the invariant floor $z_-(d,1)=d$, so a start at $d$ suffices by gain state independence.
+
+**Compact region.** Partition $[d,16S]\times[0,1]$ into rectangles, initially aligned with the knots of $H$. Discard rectangles whose age range contains no positive integer. Both successors increase with $s$ at fixed $r$ and decrease with $r$ at fixed $s$. On a rectangle this bounds $H(z_+)$ and $H(z_-)$ at the highest stability and lowest recall; the larger possible success probability then bounds their mixture. The maximum of $a(r)$ is at $r=G$ clipped to the rectangle. If this direct upper bound for $\Phi$ is positive, check its midpoint plus a bound on its variation. At smooth points the derivatives are
+$$
+ \begin{aligned}
+ \Phi_s &= a+rH'_+\partial_s z_+ +(1-r)H'_-\partial_s z_- -H'(s),\\
+ \Phi_r &= s\frac{2(G-r)}{cr^3}+H(z_+)-H(z_-)
+             +rH'_+\partial_r z_++(1-r)H'_-\partial_r z_- .
+ \end{aligned}
+$$
+Here $H'_\pm$ ranges over all slopes on the successor interval. Use both derivatives at a change of lapse branch and all crossed linear pieces; continuity gives the same variation bound along each coordinate segment. The verifier applies this test only away from $r=0$. It bisects unresolved rectangles and requires every final upper bound to be nonpositive. MPFR encloses the elementary functions, and basic binary64 interval operations round outward. The runs cover 72,516 rectangles at price 5,000 and 65,912 at price 100,000, counting internal rectangles as well.
+
+**Exterior and finite horizons.** Let $T=16S$, $B=\max_{t\ge d}(H(t)-Kt)$, and $J=\max(0,B-H(T)+KT)$. The maximum defining $B$ is reached at a grid knot since the extension has slope $K$. For $s\ge T$, $z_+\ge s$, and $z_-\le b e^\ell s^q$ by concavity of the power. Consequently $(\Phi-1+p+G)/(s u)$ at $u>0$ is at most
+$$
+ \frac{(2-G)/r-G/r^2}{c}-K+
+ K\left[A T^{-\gamma}\min\{r(e^k-1),e^{k-1}\}+b e^\ell T^{q-1}\right]+J/T .
+$$
+For the first branch of the minimum use convexity of the exponential. For the second, $r(e^{ku}-1)/u\le kr e^{k(1-r)}\le e^{k-1}$ since $k=1.0461>1$. The verifier checks the displayed bound on 8,192 recall intervals by maximizing its rational term at $2G/(2-G)$ clipped to the interval. Its right-hand side is nonpositive. Finally $K\ge (2-G)^2/(4cG)$, so the integral bound used before (4) shows that any unfinished rest interval has excess reward at most $H(s)+C$ for a fixed constant $C$. Summing the complete-cycle inequalities through a deterministic horizon leaves this potential available to pay for the unfinished cycle. Division by the horizon and passage to the limit give $g(p)\le G$. [Executable upper-bound certificate](certificates/fsrs_average_gain_upper.jl) and [the 5,000](certificates/fsrs_gain_upper_5000.txt) and [100,000 potential witnesses](certificates/fsrs_gain_upper_100000.txt).
+
+### Bounding continuation differences without choosing a reference value
+
+The remaining sign test admits a sufficient condition involving only derivatives of fresh values. In particular it need not compare the absolute bias of two separately approximated policies. Here is the condition for the continuous FSRS arm.
+
+Fix a positive invariant floor $d$ and work on $s\ge d$. Write $J_m=\sum_{j=0}^m\beta^j$, $b_m=1/J_m$, $L=m+1$, and $B_m=\sum_{j=0}^m\beta^jR(s,j)-\beta^m p$. Include $m=\infty$ with $b_\infty=1-\beta$, zero review charge and zero successor coefficient. If $K_mH$ is the expected fresh continuation on review at $m$, define
+$$
+ T_\beta H(s)=\max_m\{(1-b_m)H(s)+b_m[B_m+\beta^L K_mH]\}.
+$$
+The continuation coefficients sum to $\beta$ for every age. At the discounted fresh value every original renewal inequality holds, with at least one equality. Multiplying each by $b_m>0$ gives exactly the fixed point of $T_\beta$. Conversely the same argument reverses. This normalization lets the iterations compare the *shape* of the fresh value: adding a constant to $H$ adds $\beta$ times that constant to every branch.
+
+Write $w(s)=\partial_{\log s}H(s)$, and use integration measure $dt/t$. After subtracting the common $\beta H(s)$, the score of $m$ is $b_m B_m+\int\omega_m(t)w(t)\,dt/t$, where
+$$
+ \omega_m(t)= b_m\beta^L\left(r\,\mathbf1_{s<t\le z_+}-(1-r)\,\mathbf1_{z_-<t\le s}\right).
+$$
+Thus, given proposed pointwise slope bounds $l\le w\le v$, an age can be excluded as a maximizer when it loses to some competitor even after integrating $v$ on the positive part of their kernel difference and $l$ on the negative part. At age zero the kernel vanishes. For positive finite ages define the positive linear operator
+$$
+ A_m w=rD_+ w(z_+)+(1-r)D_- w(z_-)
+             +\frac{r(1-r^2)}{2}\int_{z_-}^{z_+} w(t)\,dt/t ,
+$$
+where $D_\pm=\partial_{\log s}\log z_\pm$ at **fixed review age**. This is the log-stability derivative of $K_mH$, by differentiation of the branch probabilities as well as their destinations. For $m=0$ take $A_0w=w(s)$ directly.
+
+**Invariant bounds criterion.** Suppose $0\le l\le v$ are locally bounded measurable functions, $v$ is polynomially bounded at infinity, and for almost every $s$ each age still eligible to maximize satisfies
+$$
+ l(s)\le B_m'(s)+\beta^L A_m l(s),\qquad
+ B_m'(s)+\beta^L A_m v(s)\le v(s).
+$$
+The prime denotes the log-stability derivative. The infinite-age inequalities omit the successor term. Then the *true discounted fresh value* satisfies $l\le\partial_{\log s}V_\beta(s,0)\le v$ almost everywhere. If the same bounds satisfy the conditions for a sequence of discounts tending to one, they bound all fresh differences of the corresponding pointwise centered limits by integration.
+
+**Proof.** Start with a primitive of $l$ in log stability. At every iteration the branch derivatives are $(1-b_m)w+b_m[B_m'+\beta^L A_mw]$. Positivity of $A_m$ and the two inequalities preserve the proposed bounds at every maximizing branch. For fixed discount the branches share a local Lipschitz bound: their destinations remain compact for $s$ in a compact interval, the probability derivative is bounded, and the discounted recall derivatives sum to at most $1/(1-\beta)$. The infinite-age branch is the limit as $m\to\infty$, so a maximizing branch exists. Almost everywhere the maximum and all finite branches are differentiable, and their derivatives agree at a maximizing branch. Composition with the successors preserves the required almost-everywhere statements by the strictly positive derivatives from 05 §6. This proves invariance. To justify passage from iteration to the discounted value even for an unbounded primitive, after $n$ steps every possible stability satisfies $(s')^\gamma\le s^\gamma+n\gamma A(e^k-1)$ by concavity. The terminal discrepancy is at most $\beta^n$ times a polynomial in $n$ at fixed initial stability; the discounted value itself is bounded. Pointwise convergence and integration of the uniform derivative bounds finish the proof.
+
+For the first-review comparison at average gain, the unnormalized $K_mH$ has the same signed integral kernel with multiplier one in place of $b_m\beta^L$. Once valid slope bounds are available, differences of competing continuation values can therefore be checked by a single signed integral, with no reference-state constant. The criterion above remains to be verified with bounds narrow enough for the two FSRS prices. The numerical slopes of a fitted potential alone do not meet its hypothesis.
