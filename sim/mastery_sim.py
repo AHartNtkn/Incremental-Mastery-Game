@@ -154,6 +154,7 @@ class Learner:
 
 
 DEFAULT = Learner()
+PLAN_L = DEFAULT   # the scheduler's model of the learner (adaptive runs refit it)
 LEARNERS = {
     'default': DEFAULT,
     'slow': Learner(gain=0.5, s0=0.5, lapse=0.7, rho=0.75),
@@ -217,7 +218,7 @@ def apply_day(st, actions, rng, L=DEFAULT, obs=None):
 
 # ---------------------------------------------------------------- policies
 def readiness(st, i, r):
-    return RHO * (float(np.prod(r[OLD[i]])) if len(OLD[i]) else 1.0)
+    return PLAN_L.rho * (float(np.prod(r[OLD[i]])) if len(OLD[i]) else 1.0)
 
 
 def add_lessons(st, r, budget, acts, min_ready=0.45):
@@ -347,10 +348,10 @@ def evaluate_plan(st, first, base, H, rollouts, seed):
         rng = np.random.default_rng(seed * 1000 + k)  # common random numbers
         sim = st.copy()
         v = 0.0
-        apply_day(sim, first, rng)
+        apply_day(sim, first, rng, PLAN_L)
         for h in range(1, H):
             v += score(sim)
-            apply_day(sim, base(sim, rng), rng)
+            apply_day(sim, base(sim, rng), rng, PLAN_L)
         # terminal value: knowledge held over the next 30 days if nothing more is done
         v += 3 * sum(sim.topic_P(sim.t + d).sum() * 0.97 ** d for d in range(0, 30, 3))
         tot += v
@@ -400,7 +401,8 @@ def policy_rollout(st, rng, H=10, rollouts=8, base=None):
 
 POLICIES = {'ma': policy_ma, 'ma95': lambda st, rng: policy_ma(st, rng, target=0.95),
             'lp': policy_lp, 'rollout': policy_rollout,
-            'rollout_lp': lambda st, rng: policy_rollout(st, rng, base='lp')}
+            'rollout_lp': lambda st, rng: policy_rollout(st, rng, base='lp'),
+            'rollout_h20': lambda st, rng: policy_rollout(st, rng, H=20)}
 
 
 def _init(graph, budget):
@@ -411,20 +413,48 @@ def _init(graph, budget):
         build(synthetic_topics(int(parts[1]), seed=int(parts[2]) if len(parts) > 2 else 0))
 
 
+GRID = [Learner(gain=g, s0=g, rho=r) for g in (0.5, 0.7, 1.0, 1.4) for r in (0.75, 0.9, 0.95)]
+
+
+def loglik(history, L):
+    """Log-likelihood of observed outcomes under learner model L (replay)."""
+    st, ll = State(), 0.0
+    for acts, obs in history:
+        r = st.R()
+        for i, ok in obs['lesson'].items():
+            p = L.rho * (float(np.prod(r[OLD[i]])) if len(OLD[i]) else 1.0)
+            p = min(max(p, 1e-6), 1 - 1e-6); ll += math.log(p if ok else 1 - p)
+        for u, ok in obs['comp'].items():
+            p = min(max(r[u], 1e-6), 1 - 1e-6); ll += math.log(p if ok else 1 - p)
+        apply_day(st, acts, None, L, obs)
+    return ll
+
+
 def run(policy, days, seed, learner='default'):
+    global PLAN_L
+    adapt = policy.endswith('+adapt')
+    pol = POLICIES[policy.replace('+adapt', '')]
+    PLAN_L = DEFAULT
     rng = np.random.default_rng(seed)
     truth, belief = State(), State()
     L = LEARNERS[learner]
-    scores = []
+    scores, history = [], []
     t0 = time.time()
-    for _ in range(days):
+    for day in range(days):
         scores.append(score(truth))
-        acts = POLICIES[policy](belief, rng)
+        acts = pol(belief, rng)
         obs = apply_day(truth, acts, rng, L)
-        apply_day(belief, acts, None, DEFAULT, obs)
+        apply_day(belief, acts, None, PLAN_L, obs)
+        history.append((acts, obs))
+        if adapt and day % 14 == 13:
+            PLAN_L = max(GRID, key=lambda M: loglik(history, M))
+            belief = State()
+            for a_, o_ in history:
+                apply_day(belief, a_, None, PLAN_L, o_)
     return dict(avg=float(np.mean(scores)), learned=int(truth.learned.sum()),
                 final=float(score(truth)), sec=time.time() - t0,
-                ret=float(score(truth) / max(1, truth.learned.sum())))
+                ret=float(score(truth) / max(1, truth.learned.sum())),
+                fit=(PLAN_L.gain, PLAN_L.rho))
 
 
 if __name__ == '__main__':
@@ -449,3 +479,5 @@ if __name__ == '__main__':
               f"learned {f('learned')[0]:.1f}±{f('learned')[1]:.1f}  "
               f"final_score {f('final')[0]:.2f}±{f('final')[1]:.2f}  "
               f"final_retention {f('ret')[0]:.3f}  sec/run {f('sec')[0]:.1f}", flush=True)
+        if p.endswith('+adapt'):
+            print('   fitted (gain, rho):', [r['fit'] for r in rs], flush=True)

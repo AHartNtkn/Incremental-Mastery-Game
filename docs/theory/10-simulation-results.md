@@ -160,3 +160,38 @@ constraint.
 
 Still untested: learner-parameter estimation online (the scheduler here
 never adapts its model to the learner), and real data.
+
+## Round 3: refitting the learner model online (2026-11-24)
+
+`+adapt` policies refit the scheduler's learner model every 14 days by
+maximum likelihood over a small grid (stability gain = initial-stability
+multiplier ∈ {0.5, 0.7, 1, 1.4}; lesson ceiling ∈ {0.75, 0.9, 0.95}),
+replaying all observed answers, and rebuild the belief state. 200-topic graph
+#0, 15 min/day, 180 days, 12 learners. Raw: `sim/results/round3/`.
+
+| Learner | lp | lp+adapt | rollout | rollout+adapt | rollout H=20 | H=20 +adapt |
+|---|---|---|---|---|---|---|
+| default | 67.6 | 66.2 | 65.0 | 64.8 | 64.2 | 63.6 |
+| slow | 50.6 | 51.3 | **53.5** | 50.3 | 52.8 | 50.0 |
+| fast | 72.9 | **73.1** | 69.7 | 70.8 | | |
+| weak implicit | 54.7 | 56.0 | **58.9** | 57.2 | | |
+
+(Standard errors 0.3–1.0.)
+
+**The fit works:** slow learners are identified as (0.5, 0.75) in 11 of 12
+runs, fast ones as (1.4, 0.95) in 10–11 of 12.
+
+**But a correct model made the planner worse** on slow and weak-implicit
+learners (−3.2 and −1.7), and a 20-day look-ahead didn't help. The cause is
+in the planner's candidate plans, not its model: they come from the
+MA-style rules, whose lesson gate ("remediate if predicted success < 0.45")
+is an absolute threshold. Once the model correctly predicts lower lesson
+success for a slow learner, that gate fires far more often and the planner is
+only offered remediation-heavy plans. The un-adapted planner was "helped" by
+being over-optimistic.
+
+**Lesson for the engine:** every hand-set threshold that sits inside the
+scheduler (due target, lesson-readiness gate) becomes the bottleneck once the
+model is calibrated. They should be either removed (let the planner compare
+"lesson now" against "prepare first" directly) or chosen by the planner per
+learner. That's the next change to make; the simulator is ready for it.
