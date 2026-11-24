@@ -521,8 +521,9 @@ the failures the theorems must exclude, from documented cases. §7.2 fixes
 what is given. §7.3 is the procedure. §7.4 states what it guarantees, and
 under which hypotheses; every failure ends up either impossible or a
 violation of a named, testable hypothesis. §7.5 is how the hypotheses are
-tested with learner data. §7.6 gives the two grains, and §7.7 runs the
-documented cases through the procedure.
+tested with learner data. §7.6 gives the two grains, §7.7 runs the
+documented cases through the procedure, and §7.8 records how the follow-up
+results (notes 18 and 20) turn its remaining choices into rules.
 
 ### 7.1 What the theory must exclude
 
@@ -866,7 +867,8 @@ catalog is within a constant factor of every learner's own optimum. The
 price can grow linearly in the number of atoms, because a pass target that
 forces slow learners into one-atom topics makes fast learners pay per-topic
 review overhead many times over. "When unsure, split" is therefore sound
-for stages and not, without bound, for topics.
+for stages and not, without bound, for topics. Note 20 resolves this: shared one-atom
+stages with per-player topics have a bounded price (§7.8, item 2).
 
 **Where the failure modes went.** Every failure in §7.1 is now either
 impossible by Theorems 1–6 or a violation of a named hypothesis:
@@ -878,8 +880,8 @@ impossible by Theorems 1–6 or a violation of a named hypothesis:
 | A step too big for learners (leap) | impossible under (Acc): Theorem 3 |
 | Can do the parts, can't do the whole | impossible under (H): Theorem 4 |
 | Different breakdowns on different days | confined to differences in traces and base, both checkable: Theorem 1 |
-| Over-splitting | harmless for the units (Theorem 2a); for stages bounded in cost when overheads are bounded; for topics not bounded across heterogeneous learners (Theorem 6) |
-| Treating two contexts of one step as one unit, or one unit as two | not decidable from domain data alone (§7.3); settled by transfer between representatives (§7.5) |
+| Over-splitting | harmless for the units (Theorem 2a); bounded in cost with shared one-atom stages and per-player topics (§7.8, item 2) |
+| Treating two contexts of one step as one unit, or one unit as two | not decidable from domain data alone (§7.3); settled by transfer, at a cost linear in the number of contexts (§7.8, item 1) |
 | A step missing from a trace (expert blind spot) | a violation of (T); detected by the signatures in §7.5 |
 | Learners lack a step assumed known | a violation of (Bs); detected as failure at the first stage using it |
 | Transfer that doesn't follow shared steps | a violation of (H); detected by the cone test of §7.5 |
@@ -1130,6 +1132,83 @@ breakdown of those subjects.
   the last stage carrying the integrative atom of combining them. A pass
   rate that drops at stage 3 is a gap of more than one atom at stage 3,
   which is why adding an intermediate knowledge point fixes it.
+
+### 7.8 What the follow-up results settle
+
+The choices the procedure left open went out as [note 19](19-open-problem-construction-ambiguity.md)
+and are answered in [note 20](20-construction-ambiguity-resolution.md). Each answer turns an open choice into a rule.
+
+1. **Certify units with a linear number of experiments.** Testing that one
+   candidate atom used in n contexts is really one unit, against every way
+   of splitting it, costs Θ(n g_*⁻² log(1/δ)) practice–probe experiments,
+   by a knockout tournament on a reference context; over all atoms the
+   cost scales with Σ_a (n_a − 1). Recovering *how* a split atom divides
+   costs Θ(n² g_*⁻² log(n/δ)), so the procedure should test intact-versus-
+   split first and recover a partition only for atoms that fail. Pairwise
+   "same unit?" probabilities from a proposer are not enough to price this;
+   a joint prior over partitions is. Composite probes can be much cheaper
+   than anchors for some tests, and on some composite banks distinct
+   incidences have identical transfer, so the bank's probes must be chosen
+   for the test.
+2. **Share one-atom stages; give each player their own topics.** With
+   independent atom attempts, one-atom stages shared by all players, with
+   topics grouped per player, cost at most a factor 1 + (a + I)/c₀ over each
+   player's own optimum (per-attempt and stage-introduction overhead over
+   per-atom time), independent of the number of atoms, and the bound is
+   sharp. Review overhead drops out entirely. This replaces the
+   no-common-catalog result of Theorem 6 as the design rule. Two caveats:
+   if topics must be fixed before a player's speed is known, review
+   overhead returns, with sharp price max{F_n(c₀, a+I+E), F_n(b₀, H)},
+   F_k(c,d) = k(c+d)/(kc+d); and if atom successes within a stage are
+   correlated rather than independent, the price can again reach n, so
+   joint stage success must be measured.
+3. **Several methods: work on problem–method pairs.** The trace units are
+   unique on rows (q, μ), one per verified method. Pooled transfer cannot
+   identify which methods learners use, even with pure anchors; that needs
+   diagnostics that select a method (marker problems). A gate that accepts
+   any method can be tested directly on the item; certifying a specific
+   method among m costs a factor m more.
+4. **Choose the base by expected cost, and expect wide effects.** Moving one
+   step out of the base changes only problems that use it, but it can
+   change quadratically many minimal pairs, linearly many accessibility
+   violations and every boundary of an optimized stage plan. Placing d
+   candidate steps costs Θ(d Δ⁻² log(d/δ)) single-step probes. For a
+   mixed population, include step i in the common base exactly when the
+   expected cost of omitting it for those who don't know it is less than
+   the expected cost of teaching it to those who do.
+5. **Repairing accessibility is a directed Steiner tree.** A repair exists
+   exactly when every needed atom set is reachable from the empty set by
+   one-atom additions through sets real problems could have. The smallest
+   repair is NP-hard (even for union-closed families) but has an exact
+   dynamic program, exponential only in the number of needed sets, and
+   simple approximations; the same graph with leap costs gives the minimum
+   total leap. If every interval must be smooth, not just reachable, the
+   condition is that every inclusion cover differs by one atom.
+6. **Inseparability can be certified for grammar-generated problems.** For
+   problems generated by a context-free grammar, whether two productions
+   can be separated is decided in linear time, with a certificate either
+   way. With value-dependent decisions the cost ranges from polynomial
+   (finite summaries) to undecidable (unbounded counters). For a sampling
+   generator, N ≥ log(J/δ)/(−log(1 − ε)) clean samples certify, for J
+   step pairs at once, that any separator has probability below ε; no
+   sample from the target distribution certifies anything about practice
+   problems outside it.
+7. **A rejected graph can be repaired, at a price.** Searching edits in
+   order of size, with a linear program at each, finds every smallest
+   repair consistent with the data. The smallest repair is not always
+   unique: two different single edits can fit one rejected matrix exactly.
+   When every old atom keeps an anchor, one missing atom's support is read
+   off the residual diagonals. Locating the error can cost much more than
+   detecting it: order n log(n/δ) against a constant, in a bank of n
+   problems.
+
+After these results the procedure has one step-by-step form with a cost for
+each step: candidates from traces (no data); intact-versus-split tests per
+atom (linear in contexts); repair by edit search if the whole-matrix test
+rejects; base chosen by expected cost; accessibility repaired by Steiner
+tree; shared one-atom stages with per-player topics. The remaining
+assumptions are the learner-model ones: local updates, independent atom
+attempts within a stage, and a known calibration.
 
 ## 8. The theorems and conjectures that would settle the process
 
