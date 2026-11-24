@@ -15,6 +15,8 @@ thing that sets how fast the outer number grows.**
 | [`docs/principles.md`](docs/principles.md) | Anthony's founding motivations and design principles. The "why". |
 | [`docs/brainstorm/04-problems-and-topics.md`](docs/brainstorm/04-problems-and-topics.md) | Round 5: where problems come from, problems with extra prerequisites, topic breakdown and testing. |
 | [`docs/brainstorm/05-wonder-capstone-problems.md`](docs/brainstorm/05-wonder-capstone-problems.md) | Round 6: what the wonder's capstone problems look like (staged design brief, worked 4th-grade clock tower), and what that means for regular problems. |
+| [`docs/brainstorm/06-declarative-dragging-for-skill-tests.md`](docs/brainstorm/06-declarative-dragging-for-skill-tests.md) | Round 7: declarative dragging (Dragology) as one way to build skill-test interfaces, in geometry and beyond. |
+| [`prototypes/dragging/`](prototypes/dragging/) | Five working drag-based skill-test prototypes for brainstorm 06. |
 | [`docs/decisions.md`](docs/decisions.md) | Everything agreed so far, with reasons. Start here for the current design. |
 | [`docs/theory/`](docs/theory/) | Derivation of the mastery scheduler and the economy pacing (formal model, research rounds, simulation results). `09` and `14` are the status summaries. |
 | [`docs/theory/15-skill-structure-formulation.md`](docs/theory/15-skill-structure-formulation.md) | What the skills are and at what grain, what makes a breakdown or a test problem objectively good; [`16`](docs/theory/16-open-problem-skill-structure.md) is the matching research ask. |
