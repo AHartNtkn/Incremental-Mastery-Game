@@ -220,6 +220,42 @@ condition alone.
 **What it decides.** How a move log with errors and previews is scored,
 which the framework needs before any log is used as evidence.
 
+### C5. Which solution to show after a failure, and from where
+
+**Issue.** Each problem carries an annotated intended solution (a script of
+committed moves, in the call-tree form of §1.2), played back as a guide
+after a failure. A failed attempt is a partial call tree that may follow a
+different valid method from the script, and may contain moves that are
+independent of each other and were made in another order. The guide should
+start where the attempt first went wrong and should explain only the steps
+that matter, but "first went wrong" is not obvious when moves commute or when
+several solutions are valid, and the steps to explain depend on where the
+error lies inside the tree.
+
+> **C5.** Let a problem have a finite set of valid solutions, each a
+> labelled call tree, with an independence relation on moves (two moves
+> commute if applying them in either order gives the same state). A failed
+> attempt is a labelled call tree with at least one unsound move or wrong
+> hole value. (a) Define the earliest point of divergence between an
+> attempt and the set of valid solutions so that it is invariant under
+> reordering commuting moves (traces up to commutation), and give an
+> algorithm for it. (b) Give the rule for choosing the reference solution
+> to show: the valid solution that agrees with the attempt the longest under
+> (a), or the one minimizing an edit distance between call trees, and the
+> conditions under which the two agree. (c) Given each unit's recall
+> estimate and the location of the error in the attempt's tree, give the
+> rule for which steps of the reference solution are explained in full and
+> which are played without explanation, minimizing expected guide length
+> subject to every step containing the error's unit being explained. Show
+> whether the rule "explain the stage's own units, and any hole whose
+> subtree contains the error" is optimal under a stated model, or give the
+> correction.
+
+Partial results: (a) alone; (b) for two valid solutions.
+
+**What it decides.** Where the correction after a failure starts, which
+solution it follows, and which steps it explains.
+
 ### Not asked
 
 - Whether a given compact and expanded form are the same unit for real
@@ -237,6 +273,7 @@ which the framework needs before any log is used as evidence.
 | C2 | When a sub-skill opens in full inside a parent problem, and how finely bundled gestures are split |
 | C3 | The wrong options every choice offers |
 | C4 | How logs with carried-forward errors and previews are scored |
+| C5 | Where a correction after a failure starts, which solution it follows, and which steps it explains |
 
 The design these feed into is in
 [brainstorm 07](../brainstorm/07-composing-skill-interfaces.md).

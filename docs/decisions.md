@@ -279,3 +279,26 @@ From [`prototype-blockers.md`](prototype-blockers.md).
   are kept out of a problem only by choosing the problem, never by computing
   them. Open questions are in
   [`theory/23`](theory/23-open-problem-interface-composition.md).
+
+## 2026-11-24: Every problem carries an annotated solution
+
+- **Supplied work only in lessons (Anthony):** a worked step shown as given
+  appears in lessons' worked examples, never in gate or target problems.
+- **Annotated solutions (Anthony):** each problem carries its intended
+  solution as a step-by-step script in its own interface, played back as a
+  guide the player walks through at their own pace ("move this over here").
+  It serves as the first explanation, as the correction after a failed
+  problem, and as a check that the problem is solvable.
+- **Non-instructional steps (Anthony):** steps of skills the player has
+  already mastered (fraction reduction inside linear equations) can be marked
+  non-instructional, so the guide doesn't walk through them and the
+  explanation stays on the salient steps.
+- **Details (Claude, in
+  [`brainstorm/07`](brainstorm/07-composing-skill-interfaces.md) §8):**
+  default marking comes from the graph (a stage's own and integrative units
+  are instructional); a step becomes instructional for a correction when the
+  player's error was inside it; annotations live with each skill's interface
+  and compose through holes. Guided playback doesn't update the schedule
+  until the reading-type question is settled. Where to start a correction,
+  and which solution to follow, is
+  [`theory/23`](theory/23-open-problem-interface-composition.md) C5.

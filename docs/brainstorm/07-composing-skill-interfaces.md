@@ -295,10 +295,80 @@ And the package gains one table: each unit's home interface, with its input
 and output types and checker. Adding a unit means adding its home interface,
 and re-checking every existing interface against the floor rule (§1).
 
-## For Anthony
+## 8. Annotated solutions: one script for explaining, correcting and checking
 
-1. Supplied work in a problem (a worked step shown as given, note 15 §7.9
-   item 1's fading formats) is not the interface computing during the
-   player's solution, but it does mean the player doesn't perform that step.
-   I'd allow it only in lessons' worked examples and never in gate or target
-   rows. Is that right, or should fading formats be out entirely?
+Added after Anthony's answer (2026-11-24): supplied work is fine in lessons'
+worked examples, and every problem should carry an annotated intended
+solution that the interface plays back as a step-by-step guide.
+
+**What it is.** A problem's intended solution is written as a **script** in
+the problem's own interface: the sequence of committed moves (and, for each
+hole, the child's script), each with a short annotation. Because the moves
+are model-level ("drag −5 onto 20", "circle centre A through B"), the script
+is the call tree of §4 with words attached.
+
+**Playback.** The guide walks the player through the script at their own
+pace. At each step it highlights what to drag and where ("move this over
+here"), shows the annotation, and waits for the player to make that move (or
+to step forward, if they only want to watch). Holes open in place as they
+would in the problem. Stepping backward is free.
+
+**Three uses of one script.**
+
+1. **First explanation.** A lesson's worked example is the script played
+   back. This is where supplied work belongs: the player follows steps the
+   guide supplies. It never appears in gate or target rows (Anthony,
+   2026-11-24).
+2. **Correction after a failure.** After a failed lesson attempt, or a
+   failed test once it is scored, the guide plays the script from the start
+   or from the point where the player's attempt went wrong.
+3. **Solvability check.** Running the script through the interface and the
+   grader must pass, before the problem ships. For generated problems the
+   script is generated with the inputs, so every generated instance is
+   checked; for constructions it is also replayed on fresh givens (note 15
+   §7.9 item 9). The check proves only that the intended route works in this
+   interface, not that it is the only route.
+
+**Instructional and non-instructional steps.** Each step in a script is
+marked instructional or not. A non-instructional step is played without
+explanation, as one quick animation, or its hole is shown in compact form
+with the value filled in. In Anthony's example, by the time a player reaches
+linear equations, fraction reduction is mastered, so its steps inside a
+linear-equation script are non-instructional and the correction stays on the
+steps that matter for this problem.
+
+- **Default marking, by the graph.** A step is instructional when its unit
+  is one this problem's stage teaches or one of the stage's integrative units
+  (note 15 Proposition 9c). Steps of units from earlier in the graph are not.
+  This needs no hand-marking, because each step's unit is known from the call
+  tree.
+- **Override, by the attempt.** If the player's own call tree shows the
+  error was inside a non-instructional step (a wrong reduction inside a
+  linear equation), that step becomes instructional for this correction. The
+  guide then expands that hole and walks through it, since the failure was
+  about it.
+- **Authors can still mark by hand,** for steps the graph rule gets wrong.
+
+**Annotations compose like interfaces.** Each unit's home interface carries
+the annotation templates for its own moves. A parent script's holes pull in
+the child's annotated script. So explanations are as consistent across
+skills as the interfaces are, and a unit's explanation is written once.
+
+**Two things this doesn't settle.**
+
+- **When the player used another valid method,** the correction should
+  probably follow the player's route up to their mistake, not jump to the
+  intended one. Choosing the reference solution and the point to start from
+  is a research question (theory/23, C5).
+- **Whether following the guide counts as practice** for the memory model.
+  Following a supplied step is a different act from choosing it. Note 15
+  §7.9 item 1 already requires every supplied step to have a declared
+  reading type (the same unit, a separate unit, or nothing), and the guide's
+  steps are supplied steps. Until that is decided per unit, guided playback
+  doesn't update the schedule.
+
+## Settled with Anthony
+
+1. Supplied work (a worked step shown as given) appears only in lessons'
+   worked examples, never in gate or target rows. Yes (2026-11-24), and it
+   is delivered through the annotated-solution guide of §8.
