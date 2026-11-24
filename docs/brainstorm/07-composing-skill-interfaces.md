@@ -1,0 +1,304 @@
+# Brainstorm 07: one interface per skill, composed by holes
+
+2026-11-24. Anthony's ask, after the Euclid trial
+([`theory/21`](../theory/21-trial-run-euclid-book-one.md), answered in
+[`theory/22`](../theory/22-euclid-book-one-resolution.md)) found problems with
+the dragging interfaces of [brainstorm 06](06-declarative-dragging-for-skill-tests.md):
+
+> If there's a skill somewhere corresponding to a particular step, then that
+> skill should actually be used rather than being automated. […] The fraction
+> reduction applet, whatever that looks like, would be embedded inside the
+> linear equation solving applet. It may be useful to create a broad
+> framework to implement that consistently and coherently.
+
+This note is that framework, at the level of design. The prototypes stay as
+they are: they were sketches of what a dragging interface looks like, and
+they break several of the rules below on purpose or by accident (listed in
+§6). The research questions the framework leaves open are in
+[`theory/23`](../theory/23-open-problem-interface-composition.md). The examples
+here (fractions, linear equations, Euclid) only illustrate the rules. They
+are not proposed DAG content.
+
+## 0. Short answer
+
+1. **The rule.** An interface may do only what the DAG treats as below its
+   floor: steps of no node anywhere in the DAG. Every step instance whose type
+   is a unit of the DAG is performed by the player, in every mode.
+2. **One interface per unit.** Each unit has one home interface. Wherever the
+   unit is used, it is used through that interface. It is never re-designed
+   inside another skill's interface.
+3. **Holes.** When a parent move needs a value that another unit produces,
+   the parent doesn't compute it. It leaves a **hole**, typed by that unit and
+   its inputs. The player fills the hole through the unit's home interface,
+   opened in place. The value they produce goes back into the parent, right
+   or wrong. Holes nest.
+4. **What a problem tests is its call tree.** The units an attempt exercised
+   are the parent's moves plus every hole filled, recursively. So a
+   problem's components are fixed by its construction and read off the log,
+   with no tagging.
+5. **Lessons and tests use the same interface.** They differ in feedback
+   (a lesson refuses a broken move after it is made and explains why), in
+   worked examples, and in which problems are chosen. They never differ in
+   which moves are offered or what the interface computes. That removes the
+   lesson/test mismatch note 22 found, because both modes now leave the
+   learner the same steps.
+6. **Scaffold by choosing problems, never by computing.** To keep a unit out
+   of a problem, pick numbers or figures in which its step never arises.
+   That is allowed: the step is absent, not automated.
+
+The open questions (theory/23) are about how to choose the grain of what is
+observed, which wrong options a choice must offer, how to score moves made
+after an earlier error, and how a hole's two forms relate.
+
+## 1. The floor
+
+Every interface does some work for the player: it draws, moves symbols, keeps
+values attached to the things they belong to. The question is where that must
+stop. Anthony's rule draws the line at the DAG itself:
+
+- The **units** U are all step types that are nodes, or parts of nodes, in
+  the DAG.
+- The **floor** is every other step type: steps the DAG takes for granted
+  and never teaches (reading a numeral, copying a term to the next line,
+  moving a symbol without changing it, drawing the circle that a compass
+  physically draws).
+- An interface I computes a set of step instances C_I. The rule is that no
+  instance in C_I has a type in U.
+
+In note 22's notation, the interface trace is τ_I(q) = τ(q) \ C_I. The rule
+makes C_I contain only floor instances, so τ_I(q) ∩ U = τ(q) ∩ U: the
+interface removes nothing that the DAG counts.
+
+Two consequences:
+
+- **The floor depends on the DAG.** If the DAG later grows downward and a
+  step that was floor becomes a unit (say the DAG gains a node for writing a
+  negative denominator in standard form), every interface that computes that
+  step becomes invalid and must turn it into a player move or a hole. So the
+  check "C_I ∩ U = ∅" is re-run whenever a unit is added.
+- **The floor is not the base repertoire.** Note 15's B is what learners
+  already do reliably, a fact about learners. The floor is what the DAG
+  doesn't teach, a fact about the DAG. A step can be reliable for every
+  player and still be a unit (it was taught earlier in the DAG). Then it is
+  still performed, which is Anthony's point: the skill is used.
+
+### Tool physics
+
+A real compass draws the whole circle as you move it. Paper keeps what you
+wrote. An interface may reproduce what the tools and the medium do by
+themselves, because on paper those aren't steps either. What it may not do is
+what the person does with the tool: decide where to put it, read off a
+result, rewrite an expression. The test: if the action appears in a careful
+teacher's written solution as a step (note 15 §7.3), and its type is a
+unit, the interface doesn't do it.
+
+## 2. One home interface per unit
+
+Each unit u gets one **home interface** H_u:
+
+- an input type (what the unit is given: a fraction, two lines, a goal and a
+  set of premises),
+- a state type, a render function and a move set (the dragging interface),
+- an output type (what the unit produces: a fraction, a point, a derived
+  statement), read off its final state,
+- a checker that says whether an output is correct for an input.
+
+Consistency comes from never building a second interface for the same unit.
+Reducing a fraction looks and works the same whether it is the whole problem,
+a step in solving an equation, or a step inside adding fractions inside
+solving an equation. This is note 22's "one vocabulary across lesson, gate
+and target rows", applied across skills as well as across modes.
+
+## 3. Holes
+
+A parent interface's move often needs a value that belongs to another unit.
+Moving −5 onto 20 in `3x = 20 − 5` needs 20 + (−5). Dividing `3x = 15` by 3
+gives 15/3, and the answer needs it in lowest terms. Under the rule the parent
+can't produce either value. It leaves a hole.
+
+**A hole** is a placeholder in the parent's state, labelled with a unit and
+that unit's input: `add(20, −5)`, `reduce(15/3)`. The parent renders it as a
+blank in the place the value will go. To fill it the player opens the unit's
+home interface on that input, in place (it expands where the blank was), and
+works it there. When they finish, the output replaces the blank and the
+parent continues.
+
+Rules for holes:
+
+- **The player's value is used, right or wrong.** The parent continues from
+  whatever the player produced. A wrong value is a wrong step of the child
+  unit, logged as such, and the parent's later moves are judged on the state
+  they acted on (error carried forward). Refusing a wrong value would be
+  feedback; that is allowed in lessons and not in tests (§5).
+- **A hole is an opportunity of its own.** It has its own onset (when the
+  hole appeared), its own moves and its own outcome in the log. The log is a
+  tree: the parent's moves, with each hole's sub-log under the move that
+  created it.
+- **Holes nest.** The child's home interface may leave holes of its own
+  (reducing 15/3 by dividing top and bottom by 3 needs two division facts).
+- **Deciding to fill is part of the skill.** Where the answer format requires
+  a value in a certain form (lowest terms), the parent doesn't open the hole
+  by itself. The player decides that a reduction is needed and starts it,
+  because noticing that is a step too.
+- **Who decides whether a value must be resolved.** The grader. If the
+  target answer accepts `x = 15/3`, no reduction hole needs to arise. If it
+  requires lowest terms, reduction is in the problem. Either way the choice
+  is visible in the problem's definition, not hidden in the interface.
+
+### Expanded and compact forms
+
+A hole can be filled in two ways:
+
+- **Expanded:** the child's full home interface, with its own moves and its
+  own holes. Every sub-step is observed.
+- **Compact:** the player gives the output directly (types `5`, picks the
+  point), with no sub-steps shown.
+
+Both are the player doing the step. Neither is automation. They differ in
+what is observed and what it costs: expanded is slower and longer (note 15
+§7.9 item 8: long items have a pass ceiling) but locates errors; compact is
+fast but gives one bit for the whole child.
+
+Citations and tools are the same thing. Citing a construction already proved
+(using a construction as one tool) is the compact form of that construction's
+hole. Writing the construction out is the expanded form. So note 22's "cite
+or inline" question and note 15 §7.9 item 4 (a derived move needs a budget
+before an item can force it) are about the compact form.
+
+Which form to use when is the first open question (theory/23, C2). The
+working rule until it is answered: expanded for the unit a stage introduces
+and for any unit whose last compact answer was wrong; compact for units
+already mastered.
+
+## 4. What a problem tests
+
+Given the rule and holes, the units an attempt exercised are exactly the
+labels on its call tree:
+
+    units(attempt) = parent moves' types ∪ units of every hole filled, recursively.
+
+So K(q) for a problem comes from running its intended solution through the
+interface and reading the labels, which is what note 15 §9.1 wanted
+("K(q) comes from the generator, not from tagging"). Two complications:
+
+- **The tree depends on the path.** A wrong value can make a later hole
+  arise that the intended solution never needs (a wrong sum produces a
+  fraction that now needs reducing). That hole may be for a unit not yet
+  taught, which would break note 15's coverage condition in the middle of an
+  item. How to score such a branch is open (theory/23, C4). Working rule:
+  log it, and don't count it as evidence about the uncovered unit.
+- **The tree depends on the repertoire.** A player with a tool (a compact
+  form) has a different tree from one without it (note 15 §7.9 item 6). The
+  tree records which one happened.
+
+### Keeping units out by choosing the problem
+
+Note 15's evidence condition wants each new unit tested in an item whose
+other units are all earlier. With holes, every hole in an item adds its unit
+to the item, and each multiplies the success probability by that unit's
+recall (note 15 Proposition 6). The allowed way to keep a hole out is to
+choose the problem so it never arises: coefficients that divide evenly, a
+figure where the needed point is already given. That is selection, not
+automation, because the step is absent from the trace. The integrative items
+that do contain the hole are still needed later, because the composite has
+units of its own (note 15 Proposition 9c).
+
+## 5. Lessons and tests
+
+The prototypes made lessons easier by offering only legal moves and showing
+results. Both are automation under the rule: filtering legal moves performs
+the recognition step, and showing a computed result performs the execution
+step. They are also what made note 22's coverage counterexamples possible
+(lessons left out steps that tests required).
+
+Under the framework:
+
+| | Lesson | Test |
+|---|---|---|
+| Moves offered | same | same |
+| What the interface computes | floor only | floor only |
+| Holes | same | same |
+| After a move breaks a rule | refused, with the reason | accepted, consequences follow |
+| After a wrong hole value | refused, with the reason | accepted |
+| Submission | names the unmet requirement; retry | pass or fail; one submission |
+| Worked examples | yes (read, then do) | no |
+
+Feedback after a committed move doesn't do the step for the player: the
+player already made the choice. So lessons and tests require the same units,
+and note 22's coverage condition reduces to sequencing: practise each unit
+before a gate row uses it.
+
+### Choices must offer wrong options
+
+When recognising which move applies is a unit (note 15 §7.9 item 6), the
+interface has to let the player make the wrong move. A drag in a dragging
+interface has a finite list of targets, so the list is a menu, and the menu
+decides the guess rate and which confusions can show up. Offering every move
+the interface's grammar can form (any term to any place, any card on any
+card) is the natural default. Whether that is the right menu, and what to do
+where it is too large or too small, is open (theory/23, C3).
+
+### Previews
+
+A dragging interface shows the state a drop would produce. Under the rule,
+that state contains only floor work and blanks for holes, so a preview never
+shows a unit's result. What a preview still does is let the player try a
+move and take it back for free, as sketching and erasing does on paper. That
+turns predicting a move's result into trying it. It is not automation, but
+it changes what a correctness-only item can force, in the same way a derived
+move does (note 15 §7.9 item 4): an item forces prediction only if trying
+would take longer than the time allowed. So previews are allowed, and the log
+records how long a drag hovered and over which targets. Whether that hover
+record is usable evidence is part of theory/23, C4.
+
+### One commit per unit
+
+A single drag that performs several units (note 21's proof card that
+recognises the triangles, applies side-angle-side and picks the conclusion
+in one drop) is a leap that the log can't see (note 22 T5c). Each unit
+instance gets its own committed gesture: choose the rule, then match the
+parts, then choose the conclusion. That lengthens items, which is the same
+observation-grain trade-off as expanded holes (theory/23, C2).
+
+## 6. The trial's interface issues, mapped
+
+Issues raised by notes 21 and 22, and where each lands. The prototypes are
+not being changed; the right column says what a real interface built under
+this framework does.
+
+| Issue | Framework |
+|---|---|
+| Intersections are computed by the interface (21 §1.5, 22 T5) | Marking an intersection is a player move: choose the two curves and which crossing. Whether the existence of the crossing must also be justified is a question about the target domain D, not the interface; if D requires it, it is its own committed step. |
+| Lessons filter legal moves; tests don't (22 T5) | Same moves in both modes; lessons refuse after the move (§5). |
+| Lesson previews show computed results; the number line and area show readouts | Readouts of unit results are automation and are removed. Previews show only floor work (§5). |
+| The equation prototype reduces fractions and adds numbers for the player | Holes for addition and reduction, filled through those units' home interfaces (§3). |
+| Choosing the sign after a transposition was only asked in tests | The sign is part of the transposition step in every mode. |
+| A proof card bundles recognition, execution and conclusion (21 §1.5, 22 T5c) | One commit per unit (§5). |
+| Cite or inline a construction (21 §1.2) | Compact or expanded form of the same hole (§3). |
+| Lesson/test mode is an optional switch, with no required order (22 T5) | Modes are not a switch the player flips. The stage sequence decides which problems come in which mode (note 15 §7.9 item 5). |
+| The checker grades one drawn instance (21 T9, 22) | Replay on fresh givens with orientation-recorded branch choices (note 15 §7.9 item 9). Holes make replay straightforward, because each recorded step names its inputs. |
+| Logs have no timestamps (22 T8) | Every opportunity (each move and each hole) records its onset, drag start and release, the targets offered, hover, undo and whether it ended without a move (note 22's list). The call tree gives per-unit time directly. |
+
+## 7. What changes in the content package
+
+Brainstorm 04's package held topics, edges, components and templates. With
+this framework a template is:
+
+- the problem's parent interface (a home interface of some unit),
+- a generator of inputs, with the constraints that keep unwanted holes out
+  where the stage needs that,
+- the grader, including which forms of the answer it accepts,
+- the intended solution, run through the interface, which gives K(q) as its
+  call tree.
+
+And the package gains one table: each unit's home interface, with its input
+and output types and checker. Adding a unit means adding its home interface,
+and re-checking every existing interface against the floor rule (§1).
+
+## For Anthony
+
+1. Supplied work in a problem (a worked step shown as given, note 15 §7.9
+   item 1's fading formats) is not the interface computing during the
+   player's solution, but it does mean the player doesn't perform that step.
+   I'd allow it only in lessons' worked examples and never in gate or target
+   rows. Is that right, or should fading formats be out entirely?

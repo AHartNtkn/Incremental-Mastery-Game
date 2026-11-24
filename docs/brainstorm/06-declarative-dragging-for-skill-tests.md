@@ -12,6 +12,12 @@ DAG for Euclid or anything else. The move names in the prototypes ("postulate
 proposed nodes. Which of them are separate skills is the open question of
 [`theory/16`](../theory/16-open-problem-skill-structure.md) Q7.
 
+> **Follow-up (2026-11-24):** the lesson/test switches of §2.2 automate
+> skill steps and are superseded by
+> [brainstorm 07](07-composing-skill-interfaces.md): lessons and tests offer
+> the same moves, the interface performs no step of any skill in the DAG,
+> and sub-skills are embedded as holes. The prototypes are kept as sketches.
+
 Prototypes: [`prototypes/dragging/`](../../prototypes/dragging/) (five working
 interfaces, with model tests), also playable at
 <https://claude.ai/artifact/RpgfAurASMCPTp3RVTEg6b> (private to Anthony).

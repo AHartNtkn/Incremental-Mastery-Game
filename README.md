@@ -16,6 +16,7 @@ thing that sets how fast the outer number grows.**
 | [`docs/brainstorm/04-problems-and-topics.md`](docs/brainstorm/04-problems-and-topics.md) | Round 5: where problems come from, problems with extra prerequisites, topic breakdown and testing. |
 | [`docs/brainstorm/05-wonder-capstone-problems.md`](docs/brainstorm/05-wonder-capstone-problems.md) | Round 6: what the wonder's capstone problems look like (staged design brief, worked 4th-grade clock tower), and what that means for regular problems. |
 | [`docs/brainstorm/06-declarative-dragging-for-skill-tests.md`](docs/brainstorm/06-declarative-dragging-for-skill-tests.md) | Round 7: declarative dragging (Dragology) as one way to build skill-test interfaces, in geometry and beyond. |
+| [`docs/brainstorm/07-composing-skill-interfaces.md`](docs/brainstorm/07-composing-skill-interfaces.md) | Round 8: interfaces perform no skill steps; one interface per skill, sub-skills embedded as holes. [`theory/23`](docs/theory/23-open-problem-interface-composition.md) is the matching research ask. |
 | [`prototypes/dragging/`](prototypes/dragging/) | Five working drag-based skill-test prototypes for brainstorm 06. |
 | [`docs/decisions.md`](docs/decisions.md) | Everything agreed so far, with reasons. Start here for the current design. |
 | [`docs/theory/`](docs/theory/) | Derivation of the mastery scheduler and the economy pacing (formal model, research rounds, simulation results). `09` and `14` are the status summaries. |

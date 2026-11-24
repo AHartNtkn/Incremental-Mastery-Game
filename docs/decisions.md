@@ -231,11 +231,10 @@ From [`prototype-blockers.md`](prototype-blockers.md).
   time spent are recorded alongside the pass/fail result. How the engine
   turns them into evidence about memory is still an engine question
   (principle 12), like speed in brainstorm 04 §5.
-- **Each problem template records its two switches (Claude, following from
-  the above):** whether illegal moves
-  are offered, and whether results are previewed. Together they say whether
-  the problem tests recognising when a move applies and carrying the move out
-  (brainstorm 06 §2.2).
+- ~~**Each problem template records its two switches (Claude, following from
+  the above):** whether illegal moves are offered, and whether results are
+  previewed.~~ Superseded by the next entry: no interface filters moves or
+  computes skill steps, in any mode.
 
 ## 2026-11-24: One fixed DAG for everyone; players differ only in their frontier
 
@@ -261,3 +260,22 @@ From [`prototype-blockers.md`](prototype-blockers.md).
   empirical parts, so the researchers asked for Book I learner records.
   When their answer arrives, only its general procedural rules are carried
   into the procedure; nothing Euclid-specific.
+
+## 2026-11-24: Interfaces never perform a step that is a skill
+
+- **Rule (Anthony):** if a step corresponds to a skill anywhere in the DAG,
+  the player performs it; the interface never automates it. An interface may
+  do only what the DAG doesn't teach (and what paper and the drawing tools do
+  by themselves).
+- **Composition (Anthony's ask; design by Claude in
+  [`brainstorm/07`](brainstorm/07-composing-skill-interfaces.md)):** each
+  skill has one interface, used wherever the skill is used. When a parent
+  skill's move needs a sub-skill's result, it leaves a hole that the player
+  fills through the sub-skill's own interface, opened in place. A problem's
+  components are its call tree.
+- **Consequences (Claude):** lessons and tests offer the same moves and
+  compute the same things, differing only in feedback after a move; choices
+  include wrong options where recognising the right move is a skill; units
+  are kept out of a problem only by choosing the problem, never by computing
+  them. Open questions are in
+  [`theory/23`](theory/23-open-problem-interface-composition.md).
