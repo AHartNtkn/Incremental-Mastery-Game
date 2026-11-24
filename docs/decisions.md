@@ -212,5 +212,6 @@ From [`prototype-blockers.md`](prototype-blockers.md).
   Finishing it ends the prototype.
 - **Still open:** what the wonder's problems look like. Anthony wants
   something more ambitious than textbook word problems (and avoids
-  textbook-style problems for ordinary skills too where possible). Being
-  workshopped separately.
+  textbook-style problems for ordinary skills too where possible). A
+  recommendation is in
+  [`brainstorm/05`](brainstorm/05-wonder-capstone-problems.md).
