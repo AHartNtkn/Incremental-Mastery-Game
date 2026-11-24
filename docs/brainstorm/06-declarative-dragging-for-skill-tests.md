@@ -13,7 +13,8 @@ proposed nodes. Which of them are separate skills is the open question of
 [`theory/16`](../theory/16-open-problem-skill-structure.md) Q7.
 
 Prototypes: [`prototypes/dragging/`](../../prototypes/dragging/) (five working
-interfaces, with model tests).
+interfaces, with model tests), also playable at
+<https://claude.ai/artifact/RpgfAurASMCPTp3RVTEg6b> (private to Anthony).
 
 ## 0. Short answer
 
