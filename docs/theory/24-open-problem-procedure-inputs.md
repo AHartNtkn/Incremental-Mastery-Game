@@ -1,6 +1,8 @@
 # Open questions: the inputs the construction procedure takes on trust
 
-Draft, 2026-11-24. Not yet sent. Following the rule in
+Resolved in [Choosing the inputs to the skill-graph procedure](26-procedure-inputs-resolution.md).
+
+Questions posed 2026-11-24. Following the rule in
 [decisions](../decisions.md) (2026-11-24, research asks are about procedure
 only): these questions are about the general procedure of
 [note 15 §7.9](15-skill-structure-formulation.md#79-rules-from-the-first-trial-run),
