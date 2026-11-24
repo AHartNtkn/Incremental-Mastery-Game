@@ -29,7 +29,9 @@ players whenever they get two lessons in one session. Section 3 asks for
 the exact trade-off, the best designs, and whether the escapes from that
 result (paying per lesson, capping savings, adapting to the player's pace)
 cost us anything else, in particular the alignment between earning money and
-learning well.
+learning well. Question 4, added after the first three were sent,
+asks whether several currencies, each produced by particular skills, avoid
+the steep growth.
 
 **What we're asking for.** Earlier rounds taught us that the useful answer is
 the strongest complete result on a well-defined problem, not the one most
@@ -365,6 +367,78 @@ only player choices are skipping and spending); the case where the player
 controls only spending (items 3 and 4); a counterexample showing a
 natural design is misaligned, with the size of the loss.
 
+### Q4. Several currencies, each made by particular skills
+
+Added 2026-11-24 after the first three were sent, prompted by Anthony.
+Idle games usually have several resources (money, wood, iron). In ours each
+skill could produce its own mix of currencies, and a topic could be priced in
+the currencies its prerequisites produce. That would echo the prerequisite
+graph in the economy and, we suspect, weaken Corollaries 1 and 2.
+
+**Model.** As in §1, with these changes:
+
+- There are m currencies, money is a vector M ∈ ℝᵐ≥0, and time income is a
+  vector r(t) ∈ ℝᵐ≥0. A learned topic T contributes income at rates
+  ρ_T ∈ ℝᵐ≥0, which reviews of T may scale up (permanently).
+- Each topic has a price vector P_T ∈ ℝᵐ≥0, and a purchase needs
+  M ≥ P_T in every coordinate. Prices are now per topic, so which frontier
+  topic the player buys matters. The topic-first player buys, for each
+  slot, any affordable frontier topic, and the measures below take the
+  worst case over those choices.
+- There is no exchange between currencies. (A fixed exchange rate turns
+  this back into one currency. Exchange at a loss is a design lever you may
+  add, and we'd like to know whether it helps.)
+- **Prerequisite pricing** means P_T is supported on the currencies produced
+  by T's prerequisites. **Component pricing** is the special case where the
+  currencies are the components of [01 §2.1](01-formulation.md): topic T
+  produces its new components, and P_T is supported on the components it
+  shares with what it encompasses. Grouping components into one currency
+  per cluster of topics (a "district") is the version we would build, since
+  hundreds of currencies are too many for a player.
+
+Blocking, abundance (the player could afford the offered slots plus one
+more frontier topic), forfeiture and idle share are as in §1.4. Growth γ is
+now measured per currency. One new measure:
+
+- **Stranded share** σ: for each currency, the long-run fraction of its
+  income that is never spent. Report the maximum over currencies. Several
+  currencies can avoid abundance only by leaving money in currencies that
+  nothing still needs (wood when everything costs iron). That is the same
+  "money that doesn't matter" in another form, and σ counts it.
+
+**What carries over.** Proposition 1's proof works one currency at a time.
+So a player κ times slower still holds, in every currency, at least κ times
+the faster player's stock plus κ − 1 times everything spent in that
+currency. What may change is Corollary 1. Its steep growth came from money
+accumulating in a single currency over the whole course. Under prerequisite
+pricing, the stock a topic draws on is only as old as its prerequisites, and
+a slow player's surplus may sit in currencies the remaining frontier doesn't
+use.
+
+> **Q4.** Determine the achievable region for knowledge-indexed
+> multi-currency designs, in (β, α, σ, φ, ι, γ), as a function of the
+> prerequisite graph and the assignment of currencies, and give designs
+> attaining its Pareto front. In particular:
+>
+> (a) Is there a design with β = α = 0, ι = 1, per-currency growth γ
+> bounded independently of N, and σ < 1? If so, what is the least σ, and
+> what is the least number of currencies that achieves it, as a function
+> of the graph's depth and width? If not, what is the obstruction?
+>
+> (b) Do prerequisite or component pricing attain the front, or come within
+> a constant of it?
+>
+> (c) Q3 for component pricing. Here a review of a foundational topic raises
+> the income of a currency that every topic built on it needs. Is the money
+> value of a review then proportional to its learning value (to within a
+> constant), and is the design aligned in Q3's sense?
+
+Partial results, in decreasing order of value: (a) for layered graphs
+(depth d, width w, each topic's prerequisites in the layer below); a
+negative answer to (a) that pins down what forces growth or stranding;
+(c) on a path or a tree; the two-type deterministic case of Q1 with two
+currencies.
+
 ### Not asked (yet)
 
 - **Per-topic prices on the prerequisite graph.** Prices here are per
@@ -392,6 +466,10 @@ natural design is misaligned, with the size of the loss.
 - **Q3** tells us whether "the game-optimal choice is the learning-optimal
   choice" (one of our founding requirements) is compatible with good
   pacing at all, and if not, which one to give up and by how much.
+- **If Q4(a) is positive**, the economy uses several currencies, one per
+  district, with topics priced in what their prerequisites produce. That
+  would avoid both the steep growth and per-lesson pay, and Q4(c) would tell
+  us whether it also makes reviewing old topics pay.
 
 ## References
 
