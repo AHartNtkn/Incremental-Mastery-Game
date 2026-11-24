@@ -330,3 +330,47 @@ From [`prototype-blockers.md`](prototype-blockers.md).
   [`brainstorm/07`](brainstorm/07-composing-skill-interfaces.md) §4; how to
   turn per-interface times and errors into per-skill evidence is
   [`theory/23`](theory/23-open-problem-interface-composition.md) C7.
+
+## 2026-11-24: Rules for composed skill tests (theory/25)
+
+The researchers' answers to
+[`theory/23`](theory/23-open-problem-interface-composition.md) are in
+[`theory/25`](theory/25-interface-composition-resolution.md). Adopted as
+build rules; details in
+[`brainstorm/07`](brainstorm/07-composing-skill-interfaces.md) §9.
+
+- **Log ownership, never infer it.** Every committing move has a unique id,
+  one owning unit and one step label; calls are typed by callee and input;
+  the log records the hole-creating move, slot, frame and compact/expanded
+  form; returns go only to their own slot. With that format the call tree is
+  read off the log exactly.
+- **K(q) is fixed only if routes agree.** Check by reachability over (state,
+  units used so far): intersection at accepting ends = forced units, union =
+  possible coverage. If they differ the problem has no single requirement
+  set.
+- **Product law by the corner test.** A composite obeys pass = g + (1−s−g)∏R
+  exactly when its pass table at all-available/any-missing corners takes two
+  values. Design contract: conjunctive children, every correct value leads to
+  the same rest-of-item rule, noise only at the root. Guessable children,
+  fresh repeated retrievals and value-dependent bypasses break it.
+- **The floor check covers guards, menus, previews, checkers and glue**, and
+  every unit effect comes from exactly one player commit. It composes, so it
+  is checked per interface, against declared effects.
+- **Form (compact/expanded) is chosen per item, not per hole**, after fixing
+  which units the decision is about, by minimizing final decision error plus
+  time over the joint posterior.
+- **Menus:** keep one option per required detector (or both ends of each
+  required confusable pair), then pick among feasible menus by information
+  minus search price. Compare items only through menu-conditioned
+  likelihoods or calibrated (pass − g)/(1 − s − g).
+- **Wrong values:** score by forward recursion on the state the player
+  reached; censor an uncovered branch at its trigger, keeping the probability
+  of reaching it; never drop those attempts.
+- **Corrections** resume from the maximal prefixes compatible with a valid
+  method (up to reordering independent moves), choose the reference by repair
+  cost, and explain every step whose scope contains the diagnosed unit.
+- **Fast guides** are evidence through the commit-before-reveal race with a
+  stated time model; each action they trigger has its own cost threshold;
+  certification still needs a scored gate row.
+- **Per-skill blame** uses exclusive time per node, a rank check for which
+  units are separable, and joint (not independent) per-unit updates.

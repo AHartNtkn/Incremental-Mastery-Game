@@ -46,9 +46,12 @@ are not proposed DAG content.
    of a problem, pick numbers or figures in which its step never arises.
    That is allowed: the step is absent, not automated.
 
-The open questions (theory/23) are about how to choose the grain of what is
+The open questions (theory/23) were about how to choose the grain of what is
 observed, which wrong options a choice must offer, how to score moves made
-after an earlier error, and how a hole's two forms relate.
+after an earlier error, and how a hole's two forms relate. The researchers'
+answers are in [`theory/25`](../theory/25-interface-composition-resolution.md);
+§9 below turns them into rules, and the interim working rules in §3, §4
+and §8 now point there.
 
 ## 1. The floor
 
@@ -165,10 +168,12 @@ hole. Writing the construction out is the expanded form. So note 22's "cite
 or inline" question and note 15 §7.9 item 4 (a derived move needs a budget
 before an item can force it) are about the compact form.
 
-Which form to use when is the first open question (theory/23, C2). The
-working rule until it is answered: expanded for the unit a stage introduces
-and for any unit whose last compact answer was wrong; compact for units
-already mastered.
+Which form to use when was theory/23, C2. Theory/25 answers it with a
+recursion over the whole item, not a per-hole rule (§9, "Choosing the form").
+The old working rule (expanded for the unit a stage introduces and after a
+wrong compact answer, compact for mastered units) is a reasonable default
+for a lesson, but it is a hole-only rule and theory/25 shows such rules can
+lose to the item-level choice.
 
 ## 4. What a problem tests
 
@@ -185,8 +190,9 @@ interface and reading the labels, which is what note 15 §9.1 wanted
   arise that the intended solution never needs (a wrong sum produces a
   fraction that now needs reducing). That hole may be for a unit not yet
   taught, which would break note 15's coverage condition in the middle of an
-  item. How to score such a branch is open (theory/23, C4). Working rule:
-  log it, and don't count it as evidence about the uncovered unit.
+  item. How to score such a branch was theory/23, C4; §9 ("After a wrong
+  value") gives the rule. Dropping the branch's attempts from the data is
+  not it: that biases the earlier units.
 - **The tree depends on the repertoire.** A player with a tool (a compact
   form) has a different tree from one without it (note 15 §7.9 item 6). The
   tree records which one happened.
@@ -417,16 +423,16 @@ highlights; a player who doesn't waits a moment and gets full directions.
 How to set the delay and how to turn these times into evidence of mastery
 is not settled: note 22 showed latency alone gives no absolute recall, and
 a reading-speed or motor-speed difference between players can mimic it.
-That is theory/23, C6. Working rule until then: count only unaided correct
-moves as evidence, use them to move a player along faster (shorter lesson,
-earlier gate), and let the gate, not the guide, certify mastery.
+That was theory/23, C6. Theory/25 keeps the shape of the working rule
+(unaided correct moves are evidence, they can move a player along faster,
+the gate certifies) and makes it exact; see §9, "Fast guides".
 
 **Two things this doesn't settle.**
 
 - **When the player used another valid method,** the correction should
   probably follow the player's route up to their mistake, not jump to the
   intended one. Choosing the reference solution and the point to start from
-  is a research question (theory/23, C5).
+  was theory/23, C5; §9, "Corrections", gives the rule.
 - **How the guide counts as practice** for the memory model. Since the
   player makes every move, the guide is practice, but not of everything:
   - *Non-instructional steps* are done unaided: the guide names the goal and
@@ -445,6 +451,243 @@ earlier gate), and let the gate, not the guide, certify mastery.
     already raise. Until it is settled, the engine logs guide moves with
     their units and the directed/unaided flag, and doesn't treat them as
     review.
+
+## 9. What theory/25 settles
+
+The researchers answered theory/23 in
+[`theory/25`](../theory/25-interface-composition-resolution.md). The rules
+below are the parts the builder applies; the proofs and the worked
+counterexamples are in the note. Everything here is about procedure. None
+of it needs learner data, but several rules need the designer to *state* a
+model (how a slip shows up, what a player does when their preferred answer
+isn't on the menu) before they can be applied.
+
+### What the log must record (C1a)
+
+The call tree can be read off the log exactly if and only if no two
+attempts with different trees produce the same log. One format that
+guarantees it, checkable on the interface declarations and on each run:
+
+1. Every unit has one home interface. Every committing move has an id unique
+   in its state, exactly one owning unit and one step label (a joint gesture
+   is an explicitly declared, ordered bundle). A foreign unit is reached
+   only through its hole, and the call is typed by callee and input, so two
+   units returning the same kind of value stay distinguishable.
+2. The log records the root, the move that created each hole, which slot
+   among siblings, which frame instance, and whether the hole was filled
+   compact or expanded. A return goes only to its own open slot, once, with
+   a value of the declared type (a wrong value still has the right type).
+   Every required slot closes before its parent returns.
+3. The log has enough to replay every change that affects the labels. If
+   only a checker bit is scored, that's fine, but private values or hidden
+   random steps must leave the later record distinguishable wherever the
+   trees differ.
+
+Without ownership, two symmetric unlogged callees can give the same record
+for different trees, and no rule can pick the right one. So ownership is
+logged, never inferred.
+
+A compact fill contributes its own unit's label, not its expansion's.
+Treating a compact answer as having exercised the expansion's units needs a
+stated model (C2c below).
+
+### When a problem's requirements are fixed (C1, constancy)
+
+A problem has one requirement set only if its admissible routes agree. The
+check: walk every route through the interface's state graph carrying the set
+of units used so far (pairs of state and accumulated set; this terminates
+even with cycles). At the accepting ends, the **intersection** of the sets is
+the units the problem forces and the **union** is the units it can cover.
+If they differ, the problem has no single K(q), and reading the intended
+script gives only that script's set. To claim constancy for wrong attempts
+too, compare all ends, not just accepting ones.
+
+### When the success probability is a product of recalls (C1b)
+
+Note 15's component law (pass = g + (1−s−g)·∏R_u over K) holds for a
+composite for every recall vector **exactly when** the pass probability,
+computed with each unit either fully available or fully missing, equals one
+value whenever all of K is available and another single value whenever any
+unit of K is missing. That is a finite check: fill in the pass table at the
+corners and compare. A sufficient design contract that passes it at every
+depth:
+
+- each child's noiseless verdict is the conjunction of the units it needs,
+  and the parent's is the conjunction of its children's verdicts and its own
+  units;
+- every correct value a child can return leads to the same acceptance rule
+  for the rest of the item (or at least the same pass probability);
+- noise sits in one place, the root's false-pass and false-fail rates.
+  Independent slips that can only spoil a correct pass on a fixed route can
+  be folded into the success rate.
+
+Three ways to break it, all of which a builder can create by accident:
+
+- **Children with their own guess rates.** Two children each correct with
+  probability (1+R)/2 (a guessable child) do not compose into the product
+  law, even if fully independent.
+- **Fresh retrieval of the same unit twice.** If the same unit is used twice
+  and each use can fail independently, the law has R², not R. Whether the
+  model shares one availability per attempt or draws fresh ones must be
+  declared; it isn't determined by the per-use laws.
+- **A correct value that skips a later unit.** If one correct child value
+  makes a later hole unnecessary and another doesn't, the item's law is a
+  mixture, not a product. Score such an item by summing over the routes the
+  actual values lead to; don't condition on the units the player happened to
+  use, because which ones they used depends on how they did.
+
+### Checking the floor (C1c)
+
+The floor rule (§1) is checked over an audited list of primitive effects.
+Every automatic effect must be a floor effect, and every unit effect must
+come from exactly one player commit. The check covers **guards, menu
+construction, previews, checkers and call/return glue**, not only move
+bodies: a menu that only offers the right answer, or a preview that shows
+the result of a still-open decision, performs the decision. Scoring a
+committed answer may look at its correctness; deciding or supplying an open
+move may not. For a decision unit, the choice must have a real wrong
+alternative and must not already disclose the answer. Lessons and tests get
+the same pre-commit checks.
+
+If each interface passes, any composition of them passes (induction over
+transitions, including glue), so the check is local. It needs faithful
+effect declarations: no general checker can verify arbitrary code, because
+that would decide halting. Recheck callers when the unit list or floor
+changes.
+
+### Choosing the form while the item runs (C2)
+
+Fix which units the decision is about **before** choosing forms; otherwise a
+policy can make its own gate easier by picking a form that exercises fewer
+units. Then choose compact or expanded (or split or joint) at each hole by
+the item-level recursion in theory/25 C2a: minimize expected decision error
+at the end (gate: probability of misjudging "all target units above
+threshold"; diagnosis: probability of naming the wrong weakest unit) plus a
+price per minute, over the posterior on all the item's units. The designer
+must supply each observation's law, including what a slip produces and what
+a compact answer reveals.
+
+A rule that looks only at the hole (its own prior, laws, time and slip)
+cannot be optimal in general: theory/25 builds a two-unit example where the
+best hole-only rule loses a fixed amount, because whether to expand depends
+on what an earlier move revealed about another unit. So the form choice
+belongs to the item, not the hole.
+
+When it's unclear whether a compact answer exercises the expansion's units
+or a compiled unit of its own, carry both models in the posterior and update
+them together. A choice is safe for every prior weight on the two models
+when its first action lies on the lower envelope of complete plans across
+the whole weight range (theory/25 C2c gives the test).
+
+### Which wrong options a menu offers (C3)
+
+§5's rule ("choices must offer wrong options") stands, and C3 says how many
+and which:
+
+- The designer states how players respond to each menu (what someone who
+  wants an answer that isn't shown does), for the competent player and for
+  each error type. An unrestricted answer distribution doesn't determine it.
+- **Coverage first.** If the unit is a per-move applicability decision, the
+  menu keeps at least one live option per detector the decision needs. If it
+  is a discrimination between confusable moves, the menu keeps both ends of
+  every pair the decision must separate (only the pairs with the correct
+  move, if only those compete). A sole legal option, or a cue that solves
+  the choice, removes the decision.
+- **Then information.** Among menus that contain the correct move and the
+  required coverage, and fit the size and search budget, choose by expected
+  information about the target (mastery, error type, or both) minus a price
+  for search, by enumeration. Bigger is not always better: a smaller menu can
+  separate error types that a bigger one lets collapse onto one common
+  answer. Offering the whole grammar is optimal only when no smaller feasible
+  menu beats it.
+- **Comparing items with different menus.** Update the same latent state
+  with each item's own menu-conditioned likelihood. With calibrated guess
+  and slip rates for a menu, (pass − g)/(1 − s − g) is an unbiased recall
+  score. Without calibration, items are comparable only if the whole response
+  channel (options, protocol, search conditions) is held fixed. An m-option
+  menu has a 1/m guess floor before anything else.
+
+### After a wrong value; uncovered branches; previews (C4)
+
+- **Carry forward and score the state the player reached.** The likelihood of
+  an attempt is the forward product of each move's probability given the
+  state that player actually reached, not a sum of local right/wrong bits.
+- **An uncovered branch** (a wrong value led into a hole for a unit not yet
+  taught) is handled by ending scoring at the move that triggered it,
+  keeping the probability of reaching it, i.e. summing over every record the
+  branch could have produced. Dropping those attempts from the data biases
+  the earlier units. Censoring doesn't fix coverage: if the item must stay
+  covered, the gate design has to end the branch before the uncovered demand
+  or use another row.
+- **Previews.** A preview lets the player explore without committing, so it
+  changes which routes are affordable. A unit is forced, with previews, when
+  the cheapest successful route avoiding it costs more than the preview
+  budget while the cheapest route overall fits (shortest paths on the
+  explore-and-commit graph). Previews can make a unit avoidable; they can't
+  make an optional unit compulsory. If hovering is logged, it is evidence
+  only through a stated search model.
+
+### Corrections (C5)
+
+- **Where to start.** Moves that don't interact can be reordered, so "where
+  the player left the reference solution" can be a set of points, not one.
+  Resume from the largest prefixes that are compatible with some valid
+  method after such reordering. Two moves count as independent only if
+  swapping them leaves labels, verdicts, outputs and attachments unchanged.
+- **Which reference.** The solution with the longest match to the player's
+  work and the one cheapest to repair from their state can differ. Choose by
+  repair cost (theory/25 C5b gives it), not by longest match.
+- **Which steps to explain.** Mark as instructional every step whose scope
+  contains the diagnosed unit, at all its occurrences, plus the earlier
+  steps the explanation needs. For each optional step, direct it only when
+  directing it costs less than leaving it unaided, given the probability
+  the player gets it right and the cost of failing (theory/25 C5c).
+
+### Fast guides (C6)
+
+- "Unaided" means the commit wins the race against the reveal. A move under
+  way at the reveal is cancelled or counted by a declared tie convention.
+  Failures to commit before the reveal are data too, not missing.
+- Calibrating reading and motor speed is needed but not enough: latency can
+  mimic recall, so unaided evidence enters as a likelihood with a stated
+  time model. There is no universal best delay: choose it per step by
+  enumerating the allowed delays and maximizing expected information about
+  the target minus a price on waiting time (theory/25 C6b), and state which
+  waiting is charged (only players who end up directed, or everyone), since
+  that changes the answer.
+- Each action the evidence could trigger (shorten the lesson, advance the
+  gate, skip a review) has its own threshold, of the form "act if the cost
+  of acting wrongly times its probability is below the cost of not acting
+  times its probability". Skipping a review additionally needs a retention
+  model.
+- Certification still needs a scored gate row. A guide step can serve as a
+  gate row only under the gate protocol: the player's unaided first decision
+  is scored before any direction appears. A move made after a highlight is
+  prompted imitation, not a decision.
+
+### Per-skill blame (C7)
+
+- **Time is exclusive per node.** The parent's clock stops while a child is
+  open. Time that can still leak across nodes (planning a child during the
+  parent's pause) is modelled as a leakage row, with a stated time model.
+- **Identifiability is a rank check.** Per-unit effects can be separated
+  exactly when the stacked design (which units each observed interval and
+  outcome loads on, plus the player's general speed) has no feasible nonzero
+  difference in its null space. If two units always appear together in the
+  same way, no amount of data separates them; change the item set.
+- **Joint beliefs.** A compact failure is correlated evidence about every
+  unit it might hide; carry the joint posterior, not independent per-unit
+  updates. A censored opportunity the player reached is data; a step never
+  executed is not. Shared intervals are counted once.
+- **Slow but right** is weighed by a Bayes factor: correctness ratio times
+  time ratio under the time model.
+- **How much the tree is worth.** Full per-unit information ≥ the call tree
+  ≥ whole-problem pass/fail for the scheduler only when the coarser record
+  can be simulated from the finer one. Depth or the share of compact fills
+  alone guarantee nothing about the gap; the bounds in theory/25 C7c depend
+  on the missing decision-relevant information. A scheduler result proved
+  with full information carries over to the tree only if the tree determines
+  the optimal action; otherwise plan on the posterior and accept a loss term.
 
 ## Settled with Anthony
 
