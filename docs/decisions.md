@@ -215,3 +215,23 @@ From [`prototype-blockers.md`](prototype-blockers.md).
   textbook-style problems for ordinary skills too where possible). A
   recommendation is in
   [`brainstorm/05`](brainstorm/05-wonder-capstone-problems.md).
+
+## 2026-11-24: Skill tests use declarative dragging by default
+
+- **Default interface (Anthony):** skill tests are built as
+  declarative-dragging interfaces (Dragology): a model state, the moves each
+  drag can reach, and a grader that reads the final state. Typed input stays
+  where the answer is a number or a word (bare computation, audit
+  corrections). Reasoning and prototypes:
+  [`brainstorm/06`](brainstorm/06-declarative-dragging-for-skill-tests.md),
+  [`prototypes/dragging/`](../prototypes/dragging/).
+- **Moves and time are tracked against mastery (Anthony).** Every drop is
+  logged as a named move with its time, so wasted or unproductive moves
+  (illegal moves, moves undone, moves that don't advance toward the goal) and
+  time spent are recorded alongside the pass/fail result. How the engine
+  turns them into evidence about memory is still an engine question
+  (principle 12), like speed in brainstorm 04 §5.
+- **Each problem template records its two switches:** whether illegal moves
+  are offered, and whether results are previewed. Together they say whether
+  the problem tests recognising when a move applies and carrying the move out
+  (brainstorm 06 §2.2).
