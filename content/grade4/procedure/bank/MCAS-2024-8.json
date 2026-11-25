@@ -13,7 +13,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s35",
+   "answer": "step:s25",
    "steps": [
     {
      "id": "s1",
@@ -109,7 +109,7 @@
       3,
       6
      ],
-     "reason": "write the total so far, 63,000, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 63,000, in the place-value chart, one digit per place"
     },
     {
      "id": "s10",
@@ -123,71 +123,10 @@
       7,
       2
      ],
-     "reason": "write the next of the partial products, 2,700, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 2,700, in the place-value chart, one digit per place"
     },
     {
      "id": "s11",
-     "rule": "copy",
-     "inputs": [
-      "step:s9#0"
-     ],
-     "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
-    },
-    {
-     "id": "s12",
-     "rule": "copy",
-     "inputs": [
-      "step:s9#1"
-     ],
-     "result": 0,
-     "reason": "0 in the other number's tens: bring the 0 down"
-    },
-    {
-     "id": "s13",
-     "rule": "copy",
-     "inputs": [
-      "step:s10#2"
-     ],
-     "result": 7,
-     "reason": "0 in the other number's hundreds: bring the 7 down"
-    },
-    {
-     "id": "s14",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s9#3",
-      "step:s10#3"
-     ],
-     "result": 5,
-     "reason": "add the thousands digits: 3 + 2"
-    },
-    {
-     "id": "s15",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s14"
-     ],
-     "result": "no carry",
-     "reason": "5 is less than 10: it stays in the thousands",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s16",
-     "rule": "copy",
-     "inputs": [
-      "step:s9#4"
-     ],
-     "result": 6,
-     "reason": "nothing in the other number's ten-thousands: bring the 6 down"
-    },
-    {
-     "id": "s17",
      "rule": "pv.split",
      "inputs": [
       "step:s7"
@@ -197,105 +136,10 @@
       4,
       5
      ],
-     "reason": "write the next of the partial products, 540, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 540, in the place-value chart, one digit per place"
     },
     {
-     "id": "s18",
-     "rule": "copy",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
-    },
-    {
-     "id": "s19",
-     "rule": "copy",
-     "inputs": [
-      "step:s17#1"
-     ],
-     "result": 4,
-     "reason": "0 in the other number's tens: bring the 4 down"
-    },
-    {
-     "id": "s20",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s13",
-      "step:s17#2"
-     ],
-     "result": 12,
-     "reason": "add the hundreds digits: 7 + 5"
-    },
-    {
-     "id": "s21",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s20"
-     ],
-     "result": "carry",
-     "reason": "12 is 10 or more: carry a ten to the thousands",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s22",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s20"
-     ],
-     "result": 2,
-     "reason": "keep the 2 in the hundreds"
-    },
-    {
-     "id": "s23",
-     "rule": "pv.tens",
-     "inputs": [
-      "step:s20"
-     ],
-     "result": 1,
-     "reason": "the ten of 12 goes to the thousands as 1"
-    },
-    {
-     "id": "s24",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s14",
-      "step:s23"
-     ],
-     "result": 6,
-     "reason": "and the 1 carried into the thousands: 5 + 1"
-    },
-    {
-     "id": "s25",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s24"
-     ],
-     "result": "no carry",
-     "reason": "6 is less than 10: it stays in the thousands",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s26",
-     "rule": "copy",
-     "inputs": [
-      "step:s16"
-     ],
-     "result": 6,
-     "reason": "nothing in the other number's ten-thousands: bring the 6 down"
-    },
-    {
-     "id": "s27",
+     "id": "s12",
      "rule": "pv.split",
      "inputs": [
       "step:s8"
@@ -304,32 +148,32 @@
       7,
       2
      ],
-     "reason": "write the next of the partial products, 27, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 27, in the place-value chart, one digit per place"
     },
     {
-     "id": "s28",
+     "id": "s13",
      "rule": "copy",
      "inputs": [
-      "step:s27#0"
+      "step:s12#0"
      ],
      "result": 7,
-     "reason": "0 in the other number's ones: bring the 7 down"
+     "reason": "the only digit other than 0 in the ones is 7: bring it down"
     },
     {
-     "id": "s29",
+     "id": "s14",
      "rule": "add.fact",
      "inputs": [
-      "step:s19",
-      "step:s27#1"
+      "step:s11#1",
+      "step:s12#1"
      ],
      "result": 6,
      "reason": "add the tens digits: 4 + 2"
     },
     {
-     "id": "s30",
+     "id": "s15",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s29"
+      "step:s14"
      ],
      "result": "no carry",
      "reason": "6 is less than 10: it stays in the tens",
@@ -341,50 +185,110 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s31",
-     "rule": "copy",
+     "id": "s16",
+     "rule": "add.fact",
      "inputs": [
-      "step:s22"
+      "step:s10#2",
+      "step:s11#2"
+     ],
+     "result": 12,
+     "reason": "add the hundreds digits: 7 + 5"
+    },
+    {
+     "id": "s17",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": "carry",
+     "reason": "12 is 10 or more: carry to the thousands",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s16"
      ],
      "result": 2,
-     "reason": "nothing in the other number's hundreds: bring the 2 down"
+     "reason": "keep the 2 in the hundreds"
     },
     {
-     "id": "s32",
-     "rule": "copy",
+     "id": "s19",
+     "rule": "pv.tens",
      "inputs": [
-      "step:s24"
+      "step:s16"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 12 goes to the thousands as 1"
+    },
+    {
+     "id": "s20",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9#3",
+      "step:s10#3"
+     ],
+     "result": 5,
+     "reason": "add the thousands digits: 3 + 2"
+    },
+    {
+     "id": "s21",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s20",
+      "step:s19"
      ],
      "result": 6,
-     "reason": "nothing in the other number's thousands: bring the 6 down"
+     "reason": "and the 1 carried into the thousands: 5 + 1"
     },
     {
-     "id": "s33",
+     "id": "s22",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "no carry",
+     "reason": "6 is less than 10: it stays in the thousands",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s23",
      "rule": "copy",
      "inputs": [
-      "step:s26"
+      "step:s9#4"
      ],
      "result": 6,
-     "reason": "nothing in the other number's ten-thousands: bring the 6 down"
+     "reason": "the only digit other than 0 in the ten-thousands is 6: bring it down"
     },
     {
-     "id": "s34",
+     "id": "s24",
      "rule": "pv.compose",
      "inputs": [
-      "step:s33",
-      "step:s32",
-      "step:s31",
-      "step:s29",
-      "step:s28"
+      "step:s23",
+      "step:s21",
+      "step:s18",
+      "step:s14",
+      "step:s13"
      ],
      "result": 66267,
      "reason": "read the sum off the chart: 66267"
     },
     {
-     "id": "s35",
+     "id": "s25",
      "rule": "test.equal",
      "inputs": [
-      "step:s34",
+      "step:s24",
       "given:c"
      ],
      "result": true,

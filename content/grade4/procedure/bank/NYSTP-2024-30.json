@@ -10,7 +10,7 @@
     "text": "A square is 120 units around. How many units long is each side?",
     "asks": [
      {
-      "situation": "share_equally",
+      "situation": "square_side",
       "q": [
        120,
        4
@@ -37,7 +37,7 @@
     },
     {
      "id": "s2",
-     "rule": "rel.factor",
+     "rule": "rel.square_side",
      "inputs": [
       "given:story#0",
       "step:s1"
@@ -46,7 +46,7 @@
       120,
       4
      ],
-     "reason": "120 shared equally among 4: one share times 4 makes 120, so the share is the missing factor"
+     "reason": "a square's 4 equal sides make 120 around: 4 times the side makes 120, so the side is the missing factor"
     },
     {
      "id": "s3",

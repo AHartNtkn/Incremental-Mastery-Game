@@ -53,7 +53,7 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "rel.product",
+     "rule": "rel.equal_groups_total",
      "inputs": [
       "given:story#0"
      ],
@@ -114,7 +114,7 @@
       0,
       8
      ],
-     "reason": "write the total so far, 80, in the place-value chart, one digit per place"
+     "reason": "write the first of the partial products, 80, in the place-value chart, one digit per place"
     },
     {
      "id": "s7",
@@ -126,7 +126,7 @@
       6,
       3
      ],
-     "reason": "write the next of the partial products, 36, in the place-value chart, one digit per place"
+     "reason": "write the second of the partial products, 36, in the place-value chart, one digit per place"
     },
     {
      "id": "s8",
@@ -154,7 +154,7 @@
       "step:s9"
      ],
      "result": "carry",
-     "reason": "11 is 10 or more: carry a ten to the hundreds",
+     "reason": "11 is 10 or more: carry to the hundreds",
      "kind": "decision",
      "options": [
       "carry",
@@ -178,7 +178,7 @@
       "step:s9"
      ],
      "result": 1,
-     "reason": "the ten of 11 goes to the hundreds as 1"
+     "reason": "the 1 ten of 11 goes to the hundreds as 1"
     },
     {
      "id": "s13",
@@ -202,7 +202,7 @@
     },
     {
      "id": "s15",
-     "rule": "rel.product",
+     "rule": "rel.equal_groups_total",
      "inputs": [
       "given:story#1"
      ],
@@ -263,7 +263,7 @@
       0,
       4
      ],
-     "reason": "write the total so far, 40, in the place-value chart, one digit per place"
+     "reason": "write the first of the partial products, 40, in the place-value chart, one digit per place"
     },
     {
      "id": "s21",
@@ -275,7 +275,7 @@
       8,
       1
      ],
-     "reason": "write the next of the partial products, 18, in the place-value chart, one digit per place"
+     "reason": "write the second of the partial products, 18, in the place-value chart, one digit per place"
     },
     {
      "id": "s22",
@@ -323,7 +323,7 @@
     },
     {
      "id": "s26",
-     "rule": "rel.sum",
+     "rule": "rel.join",
      "inputs": [
       "given:story#2",
       "step:s14",
@@ -377,7 +377,7 @@
       "step:s29"
      ],
      "result": "carry",
-     "reason": "14 is 10 or more: carry a ten to the tens",
+     "reason": "14 is 10 or more: carry to the tens",
      "kind": "decision",
      "options": [
       "carry",
@@ -401,7 +401,7 @@
       "step:s29"
      ],
      "result": 1,
-     "reason": "the ten of 14 goes to the tens as 1"
+     "reason": "the 1 ten of 14 goes to the tens as 1"
     },
     {
      "id": "s33",

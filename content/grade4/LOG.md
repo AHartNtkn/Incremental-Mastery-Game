@@ -191,9 +191,9 @@ The findings and their dispositions are in
     comes down (`copy`) and there is no carry or regroup decision, because
     no state of such a column can give the other option (§7.15 item 13).
     Every addition and subtraction writes its answer in a new row, so every
-    digit brought down is a `copy`. A running total (several numbers added
+    digit brought down is a `copy`. ~~A running total (several numbers added
     or taken away in turn) stays in the chart and is read off once, at the
-    end. A subtraction fact is an addition fact read backwards (`sub.fact`
+    end.~~ *Several numbers added: item 47.* A subtraction fact is an addition fact read backwards (`sub.fact`
     now has the bounds of `add.fact`, replacing item 16's), and a number
     minus itself is 0 (`sub.self`).
 32. **Multiplication** (amends item 16). Both factors one digit: a fact.
@@ -255,10 +255,10 @@ Review 3 ([reviews/trace-review-3.md](reviews/trace-review-3.md)) found
 that the bank does not pass. These rules answer it.
 
 38. **Stories** (replaces item 27). Reading a clause is one recognition,
-    keyed by the pattern sought (§7.15 item 10): a product of known
+    ~~keyed by the pattern sought (§7.15 item 10): a product of known
     factors (`rel.product`), a sum of known parts (`rel.sum`), a missing
     factor of a known product (`rel.factor`), or a missing part of a known
-    whole (`rel.part`). The step places the known quantities in the
+    whole (`rel.part`).~~ *keyed by situation: item 45.* The step places the known quantities in the
     relation (note 43 Q1): factors or parts in any order, and for a
     missing factor or part the total first. Where two methods find the
     unknown (item 28: dividing or recalling the times fact; subtracting or
@@ -311,3 +311,51 @@ that the bank does not pass. These rules answer it.
     where everything it names is on the anchor; otherwise they are
     written from the anchor's inputs. Method names on traces name the
     quantities, so no two traces of a problem share one.
+
+## Trace rework after review 4 (P step 2)
+
+Review 4 ([reviews/trace-review-4.md](reviews/trace-review-4.md)) found
+that the bank does not pass. These rules answer it.
+
+45. **Story recognitions keyed by situation** (amends item 38). Each
+    situation is its own recognition, `rel.<situation>`: equal groups
+    (total sought), area, join, perimeter, take away, missing part, equal
+    sharing, groups of a given size, a rectangle's side from its area, and
+    a square's side from its perimeter. A rectangle's area as length ×
+    width and its perimeter as the sum of its sides are different
+    knowledge from equal groups and joining, and a one-step problem
+    separates each (§7.15 items 9 and 10, §7.17 item 2); keying by the
+    unknown's slot alone merged them. The situation's pattern (product,
+    sum, factor, part) still fixes how the known quantities are placed and
+    which methods apply. A clause's step takes the earlier clauses that
+    set its scene as inputs, so the quantities it places are on its inputs.
+46. **Perimeter: two taught methods** (4.MD.3; §7.16 rule 11): add the
+    four sides, or add a length and a width and double the sum
+    (`meth.add_sides`, `meth.double_sum`). Both are traced. **Comparing
+    fractions with the same numerator** (4.NF.2) by the sizes of the parts
+    (`frac.meth_numerators`, `frac.via_numerators`) is a third traced
+    method where it applies. `mixed_missing` has both mixed-number methods
+    (item 40).
+47. **Adding several numbers** (amends item 31). Numbers filling different
+    places are combined (item 42). One-digit numbers are added in turn in
+    the head. Otherwise the numbers are stacked once and each column is
+    added in one pass: its digits in turn, then what was carried in; a
+    digit added to a column sum past 19 is `add.digit_on` (adding a digit
+    within 100, a grade 2 skill), and the carry can be more than 1.
+48. **Number cards** (amends item 35). For the greatest (least) number,
+    the card tried next is the largest (smallest) not yet tried in that
+    place, a step where more than one is left (`card.largest_left`,
+    `card.smallest_left`). After a card is placed, whether each bound
+    still limits the places below is a decision (`card.decide_*_binds`,
+    `card.decide_*_free`): a bound binds only while the digits so far
+    equal its digits.
+49. **Small rules from review 4.** Dividing by 10 with something over
+    counts the tens (`pv.tens_count`) and leaves the ones digit; an exact
+    multiple of 10 divided by 10 is `pv.div10`. A count on a number line
+    whose tick is worth one unit is counted, not divided. A number is
+    prime when the factors written are only 1 and itself
+    (`fac.is_prime`), not by counting failed tests. A chosen number (a
+    side, a number in a range) is checked and kept or replaced by a
+    decision (`fac.decide_pair`/`go_on`, `cnt.decide_keep`/`try_again`),
+    and one route per family first chooses one that fails. Anchor reasons
+    are written per step type from what the anchor shows.

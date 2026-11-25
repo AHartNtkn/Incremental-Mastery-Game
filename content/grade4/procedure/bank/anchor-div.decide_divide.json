@@ -1,0 +1,34 @@
+{
+ "id": "anchor-div.decide_divide",
+ "family": "step:div.decide_divide",
+ "numbers": "written (the inputs of MCAS-2024-3 step s2)",
+ "params": {},
+ "givens": {
+  "in0": 7,
+  "in1": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "divide",
+     "reason": "7 is at least 2: make groups of 2",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    }
+   ]
+  }
+ ]
+}

@@ -172,12 +172,12 @@ def _add_fact(a, b):
 # with the quantities in it, and the relations it states ("asks"), each with its situation and its
 # operands `q` (values, in the order the inverse operation takes them: whole first, then the part
 # or the divisor). The learner reads the text; the asks are what the checker knows.
-# Each situation is recognised by the pattern sought (§7.15 item 10; LOG item 38): which quantity of
-# which relation is unknown. A product of known factors, a sum of known parts, a factor of a known
-# product, or a part of a known whole.
+# Each situation is its own recognition (§7.15 items 9 and 10; LOG item 45): what the clause describes
+# and which of its quantities is sought. Its pattern says which relation the known quantities fill:
+# a product of known factors, a sum of known parts, a factor of a known product, or a part of a known whole.
 PATTERN = {"equal_groups_total": "product", "area": "product", "join": "sum", "perimeter": "sum",
            "take_away": "part", "missing_part": "part", "share_equally": "factor", "how_many_groups": "factor",
-           "missing_factor": "factor"}
+           "area_side": "factor", "square_side": "factor"}
 INVERSE = {"product": "×", "sum": "+", "part": "−", "factor": "÷"}
 
 def _missing_mul(k, total):
@@ -201,20 +201,21 @@ def _methods(ask):
 def _part(x):
     return isinstance(x, dict) and isinstance(x.get("asks"), list) and isinstance(x.get("text"), str)
 
-def _matches(ask, pat, r):
+def _matches(ask, sit, r):
     """The known quantities of the relation, as the recognition writes them: a product's factors and a
     sum's parts in any order; a factor's product then the known factor; a part's whole then the known parts."""
-    if PATTERN[ask["situation"]] != pat or not isinstance(r, list):
+    if ask["situation"] != sit or not isinstance(r, list):
         return False
+    pat = PATTERN[sit]
     q = ask["q"]
     return sorted(r) == sorted(q) if pat in ("product", "sum") else r == list(q)
 
-def _relation(pat):
+def _relation(sit):
     """Reading a clause as a relation with one quantity unknown, and putting its known quantities in their
-    places (note 43 Q1: which quantities go where is part of the step). Inputs: the clause and any earlier
-    result it refers to (each must be one of the quantities placed, or all of them)."""
+    places (note 43 Q1: which quantities go where is part of the step). Inputs: the clause, the earlier
+    clauses it reads with, and any earlier result it refers to (one of the quantities placed, or all)."""
     return dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and _part(v[0]),
-                check=lambda v, r: any(_matches(a, pat, r) for a in v[0]["asks"]) and all(x in r or x == r for x in v[1:]))
+                check=lambda v, r: any(_matches(a, sit, r) for a in v[0]["asks"]) and all(_part(x) or x in r or x == r for x in v[1:]))
 
 def _method(sym):
     """Which method finds a missing factor or part where two are taught: the inverse operation, or
@@ -231,7 +232,7 @@ def _rect_sides(v, r):
     """A rectangle's four sides from its length and width: two of each (opposite sides are equal)."""
     if not (isinstance(r, list) and len(r) == 4 and r[0] == r[2] and r[1] == r[3]):
         return False
-    return any(PATTERN[a["situation"]] == "sum" and sorted(a["q"]) == sorted(r) for a in v[0]["asks"]) and all(x in r for x in v[1:])
+    return any(PATTERN[a["situation"]] == "sum" and sorted(a["q"]) == sorted(r) for a in v[0]["asks"]) and all(_part(x) or x in r for x in v[1:])
 
 def _leftover_kind(part):
     return next((a["leftover"] for a in part["asks"] if "leftover" in a), None) if _part(part) else None
@@ -259,6 +260,8 @@ PRODUCTIONS = {
     "pv.digit_up": dict(role="execute", arity=1, run=lambda v: v[0] + 1, in_bounds=lambda v: _digit(v[0])),
     "pv.times10": dict(role="execute", arity=1, run=lambda v: v[0] * 10, in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 99_999),
     "pv.div10": dict(role="execute", arity=1, run=lambda v: v[0] // 10, in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 990 and v[0] % 10 == 0),
+    # how many tens a number has (all its digits above the ones): 46 has 4 tens
+    "pv.tens_count": dict(role="execute", arity=1, run=lambda v: v[0] // 10, in_bounds=lambda v: _int(v[0]) and 10 <= v[0] <= 99_999),
     "pv.times_pow10": dict(role="execute", arity=2, run=lambda v: v[0] * v[1],
                            in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 9_999 and _pow10(v[1])),
     # the place a product of two places lands in: tens × tens make hundreds (inputs: the two place values, e.g. 20 and 30)
@@ -278,8 +281,8 @@ PRODUCTIONS = {
     # the value of a digit in place k (inputs: the digit, its place found by pv.place_of)
     "pv.digit_value": dict(role="execute", arity=2, run=lambda v: v[0] * 10 ** v[1], in_bounds=lambda v: _digit(v[0]) and _int(v[1]) and 0 <= v[1] <= 6),
     "pv.count_places": dict(role="recognize", arity=1, run=lambda v: len(v[0]), in_bounds=lambda v: isinstance(v[0], list) and 1 <= len(v[0]) <= 7),
-    "pv.ones": dict(role="execute", arity=1, run=lambda v: v[0] % 10, in_bounds=lambda v: _int(v[0]) and 10 <= v[0] <= 19),
-    "pv.tens": dict(role="execute", arity=1, run=lambda v: v[0] // 10, in_bounds=lambda v: _int(v[0]) and 10 <= v[0] <= 19),
+    "pv.ones": dict(role="execute", arity=1, run=lambda v: v[0] % 10, in_bounds=lambda v: _int(v[0]) and 10 <= v[0] <= 99),
+    "pv.tens": dict(role="execute", arity=1, run=lambda v: v[0] // 10, in_bounds=lambda v: _int(v[0]) and 10 <= v[0] <= 99),
     "pv.add_ten": dict(role="execute", arity=1, run=lambda v: v[0] + 10, in_bounds=lambda v: _digit(v[0])),
 
     # ---- comparing
@@ -319,6 +322,8 @@ PRODUCTIONS = {
     "logic.and_not": dict(role="infer", arity=2, run=lambda v: bool(v[0] and not v[1]), in_bounds=lambda v: all(isinstance(x, bool) for x in v)),
 
     # ---- facts (recalled in one step)
+    # a digit added on to a sum past the facts, inside a column or a short list (25 + 7; grade 2, 2.NBT.5)
+    "add.digit_on": dict(role="execute", arity=2, run=lambda v: v[0] + v[1], in_bounds=lambda v: _int(*v) and 10 <= v[0] <= 99 and 1 <= v[1] <= 9 and v[0] + v[1] <= 99),
     "add.fact": dict(role="execute", arity=2, run=lambda v: v[0] + v[1], in_bounds=lambda v: _int(*v) and min(v) >= 0 and min(v) <= 9 and max(v) <= 18 and sum(v) <= 19),
     # a subtraction fact is an addition fact read backwards: a − b where b + (a − b) is an addition fact
     "sub.fact": dict(role="execute", arity=2, run=lambda v: v[0] - v[1], in_bounds=lambda v: _int(*v) and v[1] <= v[0] and _add_fact(v[1], v[0] - v[1])),
@@ -347,8 +352,8 @@ PRODUCTIONS = {
     "cnt.prev": dict(role="execute", arity=1, run=lambda v: v[0] - 1, in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 9_999_999),
 
     # ---- column algorithms: carrying, regrouping, place by place
-    "add.decide_carry": _decision(lambda v: "carry" if v[0] >= 10 else "no carry", "carry", 1, lambda v: _int(v[0]) and 0 <= v[0] <= 19),
-    "add.decide_no_carry": _decision(lambda v: "carry" if v[0] >= 10 else "no carry", "no carry", 1, lambda v: _int(v[0]) and 0 <= v[0] <= 19),
+    "add.decide_carry": _decision(lambda v: "carry" if v[0] >= 10 else "no carry", "carry", 1, lambda v: _int(v[0]) and 0 <= v[0] <= 99),
+    "add.decide_no_carry": _decision(lambda v: "carry" if v[0] >= 10 else "no carry", "no carry", 1, lambda v: _int(v[0]) and 0 <= v[0] <= 99),
     "sub.decide_regroup": _decision(lambda v: "regroup" if v[0] < v[1] else "no regroup", "regroup", 2, lambda v: _digit(*v)),
     "sub.decide_no_regroup": _decision(lambda v: "regroup" if v[0] < v[1] else "no regroup", "no regroup", 2, lambda v: _digit(*v)),
     "sub.decide_look_further": _decision(lambda v: "look further left" if v[0] == 0 else "take one here", "look further left", 1, lambda v: _digit(v[0])),
@@ -401,12 +406,29 @@ PRODUCTIONS = {
     "cnt.choose": dict(role="recognize", arity=None, in_bounds=lambda v: _int(*v), check=lambda v, r: _int(r) and r >= 1),
     # where any number in a range is an answer (review 3 M3): one past the bound, by counting, or a number
     # chosen and checked against the bounds. Either always works.
+    # keep a chosen number or try another (inputs: its comparison with the lower bound, if any, then with the upper)
+    "cnt.decide_keep": _decision(lambda v: "keep it" if v[-1] == "<" and (len(v) == 1 or v[0] == ">") else "try another", "keep it", None,
+                                 lambda v: 1 <= len(v) <= 2 and all(x in ("<", ">", "=") for x in v)),
+    "cnt.decide_try_again": _decision(lambda v: "keep it" if v[-1] == "<" and (len(v) == 1 or v[0] == ">") else "try another", "try another", None,
+                                      lambda v: 1 <= len(v) <= 2 and all(x in ("<", ">", "=") for x in v)),
     "cnt.meth_next": dict(role="choose", arity=None, picks="count one past the bound", in_bounds=lambda v: _int(*v),
                           check=lambda v, r: r == "count one past the bound"),
     "cnt.meth_choose": dict(role="choose", arity=None, picks="choose a number and check it", in_bounds=lambda v: _int(*v),
                             check=lambda v, r: r == "choose a number and check it"),
     "frac.meth_half": dict(role="choose", arity=4, picks="compare each with one half", in_bounds=lambda v: _int(*v),
                            check=lambda v, r: r == "compare each with one half" and _half_settles(*v)),
+    # number cards: the card tried next, for the greatest (least) number, among those not yet tried in the place
+    "card.largest_left": dict(role="recognize", arity=None, run=lambda v: max(v), in_bounds=lambda v: len(v) >= 2 and _digit(*v)),
+    "card.smallest_left": dict(role="recognize", arity=None, run=lambda v: min(v), in_bounds=lambda v: len(v) >= 2 and _digit(*v)),
+    # whether a bound of the range still limits the places below (input: the card against the bound's digit)
+    "card.decide_low_binds": _decision(lambda v: "still binds" if v[0] == "=" else "no longer binds", "still binds", 1, lambda v: v[0] in ("=", ">")),
+    "card.decide_low_free": _decision(lambda v: "still binds" if v[0] == "=" else "no longer binds", "no longer binds", 1, lambda v: v[0] in ("=", ">")),
+    "card.decide_high_binds": _decision(lambda v: "still binds" if v[0] == "=" else "no longer binds", "still binds", 1, lambda v: v[0] in ("=", "<")),
+    "card.decide_high_free": _decision(lambda v: "still binds" if v[0] == "=" else "no longer binds", "no longer binds", 1, lambda v: v[0] in ("=", "<")),
+    "frac.meth_numerators": dict(role="choose", arity=4, picks="compare the sizes of the parts", in_bounds=lambda v: _int(*v),
+                                 check=lambda v, r: r == "compare the sizes of the parts" and v[0] == v[2] and v[1] != v[3]),
+    # the same number of parts (inputs: the two denominators): the fewer the parts in a whole, the larger each
+    "frac.via_numerators": dict(role="infer", arity=2, run=lambda v: _rel(v[1], v[0]), in_bounds=lambda v: _int(*v) and min(v) >= 1 and v[0] != v[1]),
     "frac.meth_common": dict(role="choose", arity=4, picks="use a common denominator", in_bounds=lambda v: _int(*v),
                              check=lambda v, r: r == "use a common denominator"),
 
@@ -457,6 +479,9 @@ PRODUCTIONS = {
     # ---- factors
     "fac.one": dict(role="execute", arity=1, run=lambda v: [1, v[0]], in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 100),
     # a pair of factors recalled as a times fact (both at most 10)
+    # prime when the factors written are only 1 and the number (input: the factors written, smallest first)
+    "fac.is_prime": dict(role="infer", arity=None, run=lambda v: len(v) == 2 and v[0] == 1,
+                         in_bounds=lambda v: len(v) >= 2 and _int(*v) and v[0] == 1),
     "fac.recall_pair": dict(role="recognize", arity=1, in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 100,
                             check=lambda v, r: isinstance(r, list) and len(r) == 2 and _int(*r) and 1 <= r[0] <= r[1] <= 10 and r[0] * r[1] == v[0]),
     # a side chosen to try (input: the area): any whole number from 2 to 9
@@ -476,10 +501,17 @@ PRODUCTIONS = {
     "eq.write_missing": dict(role="execute", arity=4, run=lambda v: f"{v[0]} {v[1]} {v[2]} = {v[3]}", in_bounds=lambda v: v[1] in ("+", "×") and isinstance(v[2], str)),
 }
 
-for _pat in INVERSE:
-    PRODUCTIONS[f"rel.{_pat}"] = _relation(_pat)
+for _sit in PATTERN:
+    PRODUCTIONS[f"rel.{_sit}"] = _relation(_sit)
 for _sym, _name in (("÷", "divide"), ("×", "recall_factor"), ("−", "subtract"), ("+", "recall_part")):
     PRODUCTIONS[f"meth.{_name}"] = _method(_sym)
+# a rectangle's perimeter (input: its four sides): add the four, or add a length and a width and double
+# the sum (4.MD.3, 2 × (l + w)); either always works (LOG item 46)
+_PERIM = lambda v: isinstance(v[0], list) and len(v[0]) == 4 and v[0][0] == v[0][2] and v[0][1] == v[0][3]
+PRODUCTIONS["meth.add_sides"] = dict(role="choose", arity=1, picks="add the four sides", in_bounds=_PERIM,
+                                     check=lambda v, r: r == "add the four sides")
+PRODUCTIONS["meth.double_sum"] = dict(role="choose", arity=1, picks="double a length plus a width", in_bounds=_PERIM,
+                                      check=lambda v, r: r == "double a length plus a width")
 PRODUCTIONS["geo.rect_sides"] = dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and _part(v[0]), check=_rect_sides)
 
 BASE = {"copy", "ans.state"}

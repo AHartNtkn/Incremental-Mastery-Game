@@ -31,7 +31,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s38",
+   "answer": "step:s31",
    "steps": [
     {
      "id": "s1",
@@ -233,7 +233,7 @@
     },
     {
      "id": "s19",
-     "rule": "rel.sum",
+     "rule": "rel.join",
      "inputs": [
       "given:story#0",
       "step:s6",
@@ -258,7 +258,7 @@
       0,
       9
      ],
-     "reason": "write the total so far, 900, in the place-value chart, one digit per place"
+     "reason": "write one of the rounded numbers, 900, in the place-value chart, one digit per place"
     },
     {
      "id": "s21",
@@ -271,80 +271,10 @@
       0,
       5
      ],
-     "reason": "write the next of the rounded numbers, 500, in the place-value chart, one digit per place"
+     "reason": "write one of the rounded numbers, 500, in the place-value chart, one digit per place"
     },
     {
      "id": "s22",
-     "rule": "copy",
-     "inputs": [
-      "step:s20#0"
-     ],
-     "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
-    },
-    {
-     "id": "s23",
-     "rule": "copy",
-     "inputs": [
-      "step:s20#1"
-     ],
-     "result": 0,
-     "reason": "0 in the other number's tens: bring the 0 down"
-    },
-    {
-     "id": "s24",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s20#2",
-      "step:s21#2"
-     ],
-     "result": 14,
-     "reason": "add the hundreds digits: 9 + 5"
-    },
-    {
-     "id": "s25",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s24"
-     ],
-     "result": "carry",
-     "reason": "14 is 10 or more: carry a ten to the thousands",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s26",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s24"
-     ],
-     "result": 4,
-     "reason": "keep the 4 in the hundreds"
-    },
-    {
-     "id": "s27",
-     "rule": "pv.tens",
-     "inputs": [
-      "step:s24"
-     ],
-     "result": 1,
-     "reason": "the ten of 14 goes to the thousands as 1"
-    },
-    {
-     "id": "s28",
-     "rule": "copy",
-     "inputs": [
-      "step:s27"
-     ],
-     "result": 1,
-     "reason": "write the carried 1 in the thousands"
-    },
-    {
-     "id": "s29",
      "rule": "pv.split",
      "inputs": [
       "step:s19#2"
@@ -354,44 +284,54 @@
       0,
       9
      ],
-     "reason": "write the next of the rounded numbers, 900, in the place-value chart, one digit per place"
+     "reason": "write one of the rounded numbers, 900, in the place-value chart, one digit per place"
     },
     {
-     "id": "s30",
+     "id": "s23",
      "rule": "copy",
      "inputs": [
-      "step:s22"
+      "step:s20#0"
      ],
      "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
+     "reason": "the only digit other than 0 in the ones is 0: bring it down"
     },
     {
-     "id": "s31",
+     "id": "s24",
      "rule": "copy",
      "inputs": [
-      "step:s23"
+      "step:s20#1"
      ],
      "result": 0,
-     "reason": "0 in the other number's tens: bring the 0 down"
+     "reason": "the only digit other than 0 in the tens is 0: bring it down"
     },
     {
-     "id": "s32",
+     "id": "s25",
      "rule": "add.fact",
      "inputs": [
-      "step:s26",
-      "step:s29#2"
+      "step:s20#2",
+      "step:s21#2"
      ],
-     "result": 13,
-     "reason": "add the hundreds digits: 4 + 9"
+     "result": 14,
+     "reason": "add the hundreds digits: 9 + 5"
     },
     {
-     "id": "s33",
+     "id": "s26",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s25",
+      "step:s22#2"
+     ],
+     "result": 23,
+     "reason": "and the next hundreds digit: 14 + 9"
+    },
+    {
+     "id": "s27",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s32"
+      "step:s26"
      ],
      "result": "carry",
-     "reason": "13 is 10 or more: carry a ten to the thousands",
+     "reason": "23 is 10 or more: carry to the thousands",
      "kind": "decision",
      "options": [
       "carry",
@@ -400,56 +340,40 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s34",
+     "id": "s28",
      "rule": "pv.ones",
      "inputs": [
-      "step:s32"
+      "step:s26"
      ],
      "result": 3,
      "reason": "keep the 3 in the hundreds"
     },
     {
-     "id": "s35",
+     "id": "s29",
      "rule": "pv.tens",
      "inputs": [
-      "step:s32"
-     ],
-     "result": 1,
-     "reason": "the ten of 13 goes to the thousands as 1"
-    },
-    {
-     "id": "s36",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s28",
-      "step:s35"
+      "step:s26"
      ],
      "result": 2,
-     "reason": "and the 1 carried into the thousands: 1 + 1"
+     "reason": "the 2 tens of 23 go to the thousands as 2"
     },
     {
-     "id": "s37",
-     "rule": "add.decide_no_carry",
+     "id": "s30",
+     "rule": "copy",
      "inputs": [
-      "step:s36"
+      "step:s29"
      ],
-     "result": "no carry",
-     "reason": "2 is less than 10: it stays in the thousands",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
+     "result": 2,
+     "reason": "write the carried 2 in the thousands"
     },
     {
-     "id": "s38",
+     "id": "s31",
      "rule": "pv.compose",
      "inputs": [
-      "step:s36",
-      "step:s34",
-      "step:s31",
-      "step:s30"
+      "step:s30",
+      "step:s28",
+      "step:s24",
+      "step:s23"
      ],
      "result": 2300,
      "reason": "read the sum off the chart: 2300"

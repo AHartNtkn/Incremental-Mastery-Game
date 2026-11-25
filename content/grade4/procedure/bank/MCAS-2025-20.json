@@ -11,7 +11,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s20",
+   "answer": "step:s16",
    "steps": [
     {
      "id": "s1",
@@ -86,7 +86,7 @@
       0,
       1
      ],
-     "reason": "write the total so far, 1,000, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 1,000, in the place-value chart, one digit per place"
     },
     {
      "id": "s8",
@@ -99,46 +99,10 @@
       5,
       2
      ],
-     "reason": "write the next of the partial products, 250, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 250, in the place-value chart, one digit per place"
     },
     {
      "id": "s9",
-     "rule": "copy",
-     "inputs": [
-      "step:s7#0"
-     ],
-     "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
-    },
-    {
-     "id": "s10",
-     "rule": "copy",
-     "inputs": [
-      "step:s8#1"
-     ],
-     "result": 5,
-     "reason": "0 in the other number's tens: bring the 5 down"
-    },
-    {
-     "id": "s11",
-     "rule": "copy",
-     "inputs": [
-      "step:s8#2"
-     ],
-     "result": 2,
-     "reason": "0 in the other number's hundreds: bring the 2 down"
-    },
-    {
-     "id": "s12",
-     "rule": "copy",
-     "inputs": [
-      "step:s7#3"
-     ],
-     "result": 1,
-     "reason": "nothing in the other number's thousands: bring the 1 down"
-    },
-    {
-     "id": "s13",
      "rule": "pv.split",
      "inputs": [
       "step:s6"
@@ -147,32 +111,32 @@
       5,
       3
      ],
-     "reason": "write the next of the partial products, 35, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 35, in the place-value chart, one digit per place"
     },
     {
-     "id": "s14",
+     "id": "s10",
      "rule": "copy",
      "inputs": [
-      "step:s13#0"
+      "step:s9#0"
      ],
      "result": 5,
-     "reason": "0 in the other number's ones: bring the 5 down"
+     "reason": "the only digit other than 0 in the ones is 5: bring it down"
     },
     {
-     "id": "s15",
+     "id": "s11",
      "rule": "add.fact",
      "inputs": [
-      "step:s10",
-      "step:s13#1"
+      "step:s8#1",
+      "step:s9#1"
      ],
      "result": 8,
      "reason": "add the tens digits: 5 + 3"
     },
     {
-     "id": "s16",
+     "id": "s12",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s15"
+      "step:s11"
      ],
      "result": "no carry",
      "reason": "8 is less than 10: it stays in the tens",
@@ -184,40 +148,40 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s17",
+     "id": "s13",
      "rule": "copy",
      "inputs": [
-      "step:s11"
+      "step:s8#2"
      ],
      "result": 2,
-     "reason": "nothing in the other number's hundreds: bring the 2 down"
+     "reason": "the only digit other than 0 in the hundreds is 2: bring it down"
     },
     {
-     "id": "s18",
+     "id": "s14",
      "rule": "copy",
      "inputs": [
-      "step:s12"
+      "step:s7#3"
      ],
      "result": 1,
-     "reason": "nothing in the other number's thousands: bring the 1 down"
+     "reason": "the only digit other than 0 in the thousands is 1: bring it down"
     },
     {
-     "id": "s19",
+     "id": "s15",
      "rule": "pv.compose",
      "inputs": [
-      "step:s18",
-      "step:s17",
-      "step:s15",
-      "step:s14"
+      "step:s14",
+      "step:s13",
+      "step:s11",
+      "step:s10"
      ],
      "result": 1285,
      "reason": "read the sum off the chart: 1285"
     },
     {
-     "id": "s20",
+     "id": "s16",
      "rule": "test.equal",
      "inputs": [
-      "step:s19",
+      "step:s15",
       "given:c"
      ],
      "result": false,

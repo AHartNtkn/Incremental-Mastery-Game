@@ -29,11 +29,11 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s7",
+   "answer": "step:s8",
    "steps": [
     {
      "id": "s1",
-     "rule": "rel.part",
+     "rule": "rel.missing_part",
      "inputs": [
       "given:story#0"
      ],
@@ -43,17 +43,36 @@
       3,
       2
      ],
-     "reason": "4 in all, and 1 and 3 and 2 of it known: the rest is the missing part (4 1/4 − 3 2/4)"
+     "reason": "4 1/4 miles in all, and 3 2/4 of it walked: what is left is the missing part"
     },
     {
      "id": "s2",
+     "rule": "mix.meth_wholes",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1",
+      "step:s1#2",
+      "step:s1#3",
+      "given:d"
+     ],
+     "result": "wholes and parts separately",
+     "reason": "wholes and parts separately",
+     "kind": "decision",
+     "options": [
+      "wholes and parts separately",
+      "turn each into parts"
+     ],
+     "feature": "either works: add or subtract the wholes and the parts, or turn each mixed number into parts first"
+    },
+    {
+     "id": "s3",
      "rule": "mix.decide_trade",
      "inputs": [
       "step:s1#1",
       "step:s1#3"
      ],
      "result": "trade a whole",
-     "reason": "1 part are fewer than 2: trade one whole for parts",
+     "reason": "1 part is fewer than 2: trade one whole for parts",
      "kind": "decision",
      "options": [
       "trade a whole",
@@ -62,7 +81,7 @@
      "feature": "the first fraction's parts are fewer than the second's"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "cnt.prev",
      "inputs": [
       "step:s1#0"
@@ -71,7 +90,7 @@
      "reason": "one whole fewer: 4 − 1"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "add.fact",
      "inputs": [
       "step:s1#1",
@@ -81,30 +100,148 @@
      "reason": "1 + 4"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "sub.self",
      "inputs": [
-      "step:s3",
+      "step:s4",
       "step:s1#2"
      ],
      "result": 0,
      "reason": "3 − 3: nothing is left"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "sub.fact",
      "inputs": [
-      "step:s4",
+      "step:s5",
       "step:s1#3"
      ],
      "result": 3,
      "reason": "5 − 2"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "ans.state",
      "inputs": [
-      "step:s6",
+      "step:s7",
+      "given:d"
+     ],
+     "result": [
+      3,
+      4
+     ],
+     "reason": "no wholes: 3/4"
+    }
+   ]
+  },
+  {
+   "method": "taught: mixed numbers by turn each into parts",
+   "answer": "step:s9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.missing_part",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      4,
+      1,
+      3,
+      2
+     ],
+     "reason": "4 1/4 miles in all, and 3 2/4 of it walked: what is left is the missing part"
+    },
+    {
+     "id": "s2",
+     "rule": "mix.meth_convert",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1",
+      "step:s1#2",
+      "step:s1#3",
+      "given:d"
+     ],
+     "result": "turn each into parts",
+     "reason": "turn each into parts",
+     "kind": "decision",
+     "options": [
+      "wholes and parts separately",
+      "turn each into parts"
+     ],
+     "feature": "either works: add or subtract the wholes and the parts, or turn each mixed number into parts first"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#0",
+      "given:d"
+     ],
+     "result": 16,
+     "reason": "4 × 4"
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3",
+      "step:s1#1"
+     ],
+     "result": 17,
+     "reason": "16 + 1"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#2",
+      "given:d"
+     ],
+     "result": 12,
+     "reason": "3 × 4"
+    },
+    {
+     "id": "s6",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5",
+      "step:s1#3"
+     ],
+     "result": 14,
+     "reason": "12 + 2"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4",
+      "step:s6"
+     ],
+     "result": 3,
+     "reason": "17 − 14"
+    },
+    {
+     "id": "s8",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s7",
+      "given:d"
+     ],
+     "result": "keep the fraction",
+     "reason": "3 parts are less than a whole: keep them as a fraction",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole"
+    },
+    {
+     "id": "s9",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s7",
       "given:d"
      ],
      "result": [

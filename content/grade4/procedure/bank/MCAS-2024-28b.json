@@ -102,7 +102,7 @@
   },
   {
    "method": "taught: any number in the range by choose a number and check it",
-   "answer": "step:s8",
+   "answer": "step:s9",
    "steps": [
     {
      "id": "s1",
@@ -179,7 +179,7 @@
       "step:s1#0"
      ],
      "result": ">",
-     "reason": "33 is more than 17"
+     "reason": "33 against 17"
     },
     {
      "id": "s7",
@@ -189,13 +189,194 @@
       "step:s2#0"
      ],
      "result": "<",
-     "reason": "33 is less than 49"
+     "reason": "33 against 49"
     },
     {
      "id": "s8",
+     "rule": "cnt.decide_keep",
+     "inputs": [
+      "step:s6",
+      "step:s7"
+     ],
+     "result": "keep it",
+     "reason": "33 is inside the range: keep it",
+     "kind": "decision",
+     "options": [
+      "keep it",
+      "try another"
+     ],
+     "feature": "the number is above the lower bound and below the upper one"
+    },
+    {
+     "id": "s9",
      "rule": "dec.write",
      "inputs": [
       "step:s5",
+      "step:s1#1"
+     ],
+     "result": "0.33",
+     "reason": "33 hundredths as a decimal"
+    }
+   ]
+  },
+  {
+   "method": "taught: any number in the range by choose a number and check it, the first try by a number above the range",
+   "answer": "step:s13",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      17,
+      100
+     ],
+     "reason": "0.17: 17 hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.read",
+     "inputs": [
+      "given:y"
+     ],
+     "result": [
+      49,
+      100
+     ],
+     "reason": "0.49: 49 hundredths"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in hundredths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.meth_choose",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": "choose a number and check it",
+     "reason": "choose a number and check it",
+     "kind": "decision",
+     "options": [
+      "count one past the bound",
+      "choose a number and check it"
+     ],
+     "feature": "either works: one past the bound is inside the range, and so is any number that checks against both bounds"
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.choose",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": 65,
+     "reason": "try 65"
+    },
+    {
+     "id": "s6",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s5",
+      "step:s1#0"
+     ],
+     "result": ">",
+     "reason": "65 against 17"
+    },
+    {
+     "id": "s7",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s5",
+      "step:s2#0"
+     ],
+     "result": ">",
+     "reason": "65 against 49"
+    },
+    {
+     "id": "s8",
+     "rule": "cnt.decide_try_again",
+     "inputs": [
+      "step:s6",
+      "step:s7"
+     ],
+     "result": "try another",
+     "reason": "65 is not below the upper bound: try another",
+     "kind": "decision",
+     "options": [
+      "keep it",
+      "try another"
+     ],
+     "feature": "the number is above the lower bound and below the upper one"
+    },
+    {
+     "id": "s9",
+     "rule": "cnt.choose",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": 33,
+     "reason": "try 33"
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s9",
+      "step:s1#0"
+     ],
+     "result": ">",
+     "reason": "33 against 17"
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s9",
+      "step:s2#0"
+     ],
+     "result": "<",
+     "reason": "33 against 49"
+    },
+    {
+     "id": "s12",
+     "rule": "cnt.decide_keep",
+     "inputs": [
+      "step:s10",
+      "step:s11"
+     ],
+     "result": "keep it",
+     "reason": "33 is inside the range: keep it",
+     "kind": "decision",
+     "options": [
+      "keep it",
+      "try another"
+     ],
+     "feature": "the number is above the lower bound and below the upper one"
+    },
+    {
+     "id": "s13",
+     "rule": "dec.write",
+     "inputs": [
+      "step:s9",
       "step:s1#1"
      ],
      "result": "0.33",

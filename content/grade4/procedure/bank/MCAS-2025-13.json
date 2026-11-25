@@ -61,7 +61,7 @@
   },
   {
    "method": "taught: any number in the range by choose a number and check it",
-   "answer": "step:s5",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
@@ -107,13 +107,139 @@
       "step:s1#0"
      ],
      "result": "<",
-     "reason": "4 is less than 9"
+     "reason": "4 against 9"
     },
     {
      "id": "s5",
+     "rule": "cnt.decide_keep",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": "keep it",
+     "reason": "4 is inside the range: keep it",
+     "kind": "decision",
+     "options": [
+      "keep it",
+      "try another"
+     ],
+     "feature": "the number is above the lower bound and below the upper one"
+    },
+    {
+     "id": "s6",
      "rule": "dec.write",
      "inputs": [
       "step:s3",
+      "step:s1#1"
+     ],
+     "result": "0.04",
+     "reason": "4 hundredths as a decimal"
+    }
+   ]
+  },
+  {
+   "method": "taught: any number in the range by choose a number and check it, the first try by a number above the range",
+   "answer": "step:s9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      9,
+      100
+     ],
+     "reason": "0.09: 9 hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.meth_choose",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": "choose a number and check it",
+     "reason": "choose a number and check it",
+     "kind": "decision",
+     "options": [
+      "count one past the bound",
+      "choose a number and check it"
+     ],
+     "feature": "either works: one past the bound is inside the range, and so is any number that checks against both bounds"
+    },
+    {
+     "id": "s3",
+     "rule": "cnt.choose",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 13,
+     "reason": "try 13"
+    },
+    {
+     "id": "s4",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s3",
+      "step:s1#0"
+     ],
+     "result": ">",
+     "reason": "13 against 9"
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.decide_try_again",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": "try another",
+     "reason": "13 is not below the upper bound: try another",
+     "kind": "decision",
+     "options": [
+      "keep it",
+      "try another"
+     ],
+     "feature": "the number is above the lower bound and below the upper one"
+    },
+    {
+     "id": "s6",
+     "rule": "cnt.choose",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 4,
+     "reason": "try 4"
+    },
+    {
+     "id": "s7",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s6",
+      "step:s1#0"
+     ],
+     "result": "<",
+     "reason": "4 against 9"
+    },
+    {
+     "id": "s8",
+     "rule": "cnt.decide_keep",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "keep it",
+     "reason": "4 is inside the range: keep it",
+     "kind": "decision",
+     "options": [
+      "keep it",
+      "try another"
+     ],
+     "feature": "the number is above the lower bound and below the upper one"
+    },
+    {
+     "id": "s9",
+     "rule": "dec.write",
+     "inputs": [
+      "step:s6",
       "step:s1#1"
      ],
      "result": "0.04",

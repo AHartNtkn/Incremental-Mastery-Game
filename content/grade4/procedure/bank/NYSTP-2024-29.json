@@ -10,7 +10,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s21",
+   "answer": "step:s17",
    "steps": [
     {
      "id": "s1",
@@ -95,7 +95,7 @@
       0,
       6
      ],
-     "reason": "write the total so far, 6,000, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 6,000, in the place-value chart, one digit per place"
     },
     {
      "id": "s9",
@@ -109,62 +109,10 @@
       2,
       1
      ],
-     "reason": "write the next of the partial products, 1,200, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 1,200, in the place-value chart, one digit per place"
     },
     {
      "id": "s10",
-     "rule": "copy",
-     "inputs": [
-      "step:s8#0"
-     ],
-     "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
-    },
-    {
-     "id": "s11",
-     "rule": "copy",
-     "inputs": [
-      "step:s8#1"
-     ],
-     "result": 0,
-     "reason": "0 in the other number's tens: bring the 0 down"
-    },
-    {
-     "id": "s12",
-     "rule": "copy",
-     "inputs": [
-      "step:s9#2"
-     ],
-     "result": 2,
-     "reason": "0 in the other number's hundreds: bring the 2 down"
-    },
-    {
-     "id": "s13",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s8#3",
-      "step:s9#3"
-     ],
-     "result": 7,
-     "reason": "add the thousands digits: 6 + 1"
-    },
-    {
-     "id": "s14",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s13"
-     ],
-     "result": "no carry",
-     "reason": "7 is less than 10: it stays in the thousands",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s15",
      "rule": "pv.split",
      "inputs": [
       "step:s7"
@@ -174,41 +122,41 @@
       1,
       2
      ],
-     "reason": "write the next of the partial products, 210, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 210, in the place-value chart, one digit per place"
     },
     {
-     "id": "s16",
+     "id": "s11",
      "rule": "copy",
      "inputs": [
-      "step:s10"
+      "step:s8#0"
      ],
      "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
+     "reason": "the only digit other than 0 in the ones is 0: bring it down"
     },
     {
-     "id": "s17",
+     "id": "s12",
      "rule": "copy",
      "inputs": [
-      "step:s15#1"
+      "step:s10#1"
      ],
      "result": 1,
-     "reason": "0 in the other number's tens: bring the 1 down"
+     "reason": "the only digit other than 0 in the tens is 1: bring it down"
     },
     {
-     "id": "s18",
+     "id": "s13",
      "rule": "add.fact",
      "inputs": [
-      "step:s12",
-      "step:s15#2"
+      "step:s9#2",
+      "step:s10#2"
      ],
      "result": 4,
      "reason": "add the hundreds digits: 2 + 2"
     },
     {
-     "id": "s19",
+     "id": "s14",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s18"
+      "step:s13"
      ],
      "result": "no carry",
      "reason": "4 is less than 10: it stays in the hundreds",
@@ -220,22 +168,38 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s20",
-     "rule": "copy",
+     "id": "s15",
+     "rule": "add.fact",
      "inputs": [
-      "step:s13"
+      "step:s8#3",
+      "step:s9#3"
      ],
      "result": 7,
-     "reason": "nothing in the other number's thousands: bring the 7 down"
+     "reason": "add the thousands digits: 6 + 1"
     },
     {
-     "id": "s21",
+     "id": "s16",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the thousands",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s17",
      "rule": "pv.compose",
      "inputs": [
-      "step:s20",
-      "step:s18",
-      "step:s17",
-      "step:s16"
+      "step:s15",
+      "step:s13",
+      "step:s12",
+      "step:s11"
      ],
      "result": 7410,
      "reason": "read the sum off the chart: 7410"

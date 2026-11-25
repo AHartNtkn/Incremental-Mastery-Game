@@ -31,11 +31,11 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s20",
+   "answer": "step:s17",
    "steps": [
     {
      "id": "s1",
-     "rule": "rel.sum",
+     "rule": "rel.join",
      "inputs": [
       "given:story#0"
      ],
@@ -56,7 +56,7 @@
       7,
       9
      ],
-     "reason": "write the total so far, 97, in the place-value chart, one digit per place"
+     "reason": "write one of the parts, 97, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -68,10 +68,22 @@
       2,
       3
      ],
-     "reason": "write the next of the parts, 32, in the place-value chart, one digit per place"
+     "reason": "write one of the parts, 32, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": [
+      3,
+      1
+     ],
+     "reason": "write one of the parts, 13, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
      "rule": "add.fact",
      "inputs": [
       "step:s2#0",
@@ -81,29 +93,14 @@
      "reason": "add the ones digits: 7 + 2"
     },
     {
-     "id": "s5",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s4"
-     ],
-     "result": "no carry",
-     "reason": "9 is less than 10: it stays in the ones",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
      "id": "s6",
      "rule": "add.fact",
      "inputs": [
-      "step:s2#1",
-      "step:s3#1"
+      "step:s5",
+      "step:s4#0"
      ],
      "result": 12,
-     "reason": "add the tens digits: 9 + 3"
+     "reason": "and the next ones digit: 9 + 3"
     },
     {
      "id": "s7",
@@ -112,7 +109,7 @@
       "step:s6"
      ],
      "result": "carry",
-     "reason": "12 is 10 or more: carry a ten to the hundreds",
+     "reason": "12 is 10 or more: carry to the tens",
      "kind": "decision",
      "options": [
       "carry",
@@ -127,7 +124,7 @@
       "step:s6"
      ],
      "result": 2,
-     "reason": "keep the 2 in the tens"
+     "reason": "keep the 2 in the ones"
     },
     {
      "id": "s9",
@@ -136,38 +133,37 @@
       "step:s6"
      ],
      "result": 1,
-     "reason": "the ten of 12 goes to the hundreds as 1"
+     "reason": "the 1 ten of 12 goes to the tens as 1"
     },
     {
      "id": "s10",
-     "rule": "copy",
+     "rule": "add.fact",
      "inputs": [
-      "step:s9"
+      "step:s2#1",
+      "step:s3#1"
      ],
-     "result": 1,
-     "reason": "write the carried 1 in the hundreds"
+     "result": 12,
+     "reason": "add the tens digits: 9 + 3"
     },
     {
      "id": "s11",
-     "rule": "pv.split",
+     "rule": "add.fact",
      "inputs": [
-      "step:s1#2"
+      "step:s10",
+      "step:s4#1"
      ],
-     "result": [
-      3,
-      1
-     ],
-     "reason": "write the next of the parts, 13, in the place-value chart, one digit per place"
+     "result": 13,
+     "reason": "and the next tens digit: 12 + 1"
     },
     {
      "id": "s12",
      "rule": "add.fact",
      "inputs": [
-      "step:s4",
-      "step:s11#0"
+      "step:s11",
+      "step:s9"
      ],
-     "result": 12,
-     "reason": "add the ones digits: 9 + 3"
+     "result": 14,
+     "reason": "and the 1 carried into the tens: 13 + 1"
     },
     {
      "id": "s13",
@@ -176,7 +172,7 @@
       "step:s12"
      ],
      "result": "carry",
-     "reason": "12 is 10 or more: carry a ten to the tens",
+     "reason": "14 is 10 or more: carry to the hundreds",
      "kind": "decision",
      "options": [
       "carry",
@@ -190,8 +186,8 @@
      "inputs": [
       "step:s12"
      ],
-     "result": 2,
-     "reason": "keep the 2 in the ones"
+     "result": 4,
+     "reason": "keep the 4 in the tens"
     },
     {
      "id": "s15",
@@ -200,59 +196,24 @@
       "step:s12"
      ],
      "result": 1,
-     "reason": "the ten of 12 goes to the tens as 1"
+     "reason": "the 1 ten of 14 goes to the hundreds as 1"
     },
     {
      "id": "s16",
-     "rule": "add.fact",
+     "rule": "copy",
      "inputs": [
-      "step:s8",
-      "step:s11#1"
+      "step:s15"
      ],
-     "result": 3,
-     "reason": "add the tens digits: 2 + 1"
+     "result": 1,
+     "reason": "write the carried 1 in the hundreds"
     },
     {
      "id": "s17",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s16",
-      "step:s15"
-     ],
-     "result": 4,
-     "reason": "and the 1 carried into the tens: 3 + 1"
-    },
-    {
-     "id": "s18",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s17"
-     ],
-     "result": "no carry",
-     "reason": "4 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s19",
-     "rule": "copy",
-     "inputs": [
-      "step:s10"
-     ],
-     "result": 1,
-     "reason": "nothing in the other number's hundreds: bring the 1 down"
-    },
-    {
-     "id": "s20",
      "rule": "pv.compose",
      "inputs": [
-      "step:s19",
-      "step:s17",
-      "step:s14"
+      "step:s16",
+      "step:s14",
+      "step:s8"
      ],
      "result": 142,
      "reason": "read the sum off the chart: 142"

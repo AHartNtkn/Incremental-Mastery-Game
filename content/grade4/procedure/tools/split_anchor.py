@@ -93,6 +93,79 @@ def main():
     print(f"{len(sigma)} atoms, {len(order) - len(written)} anchored by sampled problems, {len(written)} anchors written")
 
 
+# Anchor reasons in the learner's terms, from what the anchor shows (review 3 L1, review 4): v the inputs,
+# r the result. A rule not listed keeps its source reason when that names only what is shown.
+def _j(x):
+    return json.dumps(x, ensure_ascii=False)
+
+SAY = {
+    "add.decide_carry": lambda v, r: f"the column adds to {v[0]}, which is 10 or more: carry",
+    "add.decide_no_carry": lambda v, r: f"the column adds to {v[0]}, less than 10: no carry",
+    "ang.decide_inner": lambda v, r: f"the base ray points {v[0]}: read the scale that is 0 on that side, the inner one",
+    "ang.decide_outer": lambda v, r: f"the base ray points {v[0]}: read the scale that is 0 on that side, the outer one",
+    "card.decide_fits_high": lambda v, r: f"the card is {'equal to' if v[0] == '=' else 'less than'} the greatest number's digit in this place: it fits",
+    "card.decide_fits_low": lambda v, r: f"the card is {'equal to' if v[0] == '=' else 'more than'} the least number's digit in this place: it fits",
+    "card.decide_too_big": lambda v, r: "the card is more than the greatest number's digit in this place: too big",
+    "card.decide_too_small": lambda v, r: "the card is less than the least number's digit in this place: too small",
+    "card.decide_high_binds": lambda v, r: "the card equals the greatest number's digit here: that bound still limits the next place",
+    "card.decide_high_free": lambda v, r: "the card is below the greatest number's digit here: that bound no longer limits the next place",
+    "card.decide_low_binds": lambda v, r: "the card equals the least number's digit here: that bound still limits the next place",
+    "card.decide_low_free": lambda v, r: "the card is above the least number's digit here: that bound no longer limits the next place",
+    "cmp.decide_same_places": lambda v, r: "the numbers have the same number of places: line the places up",
+    "cmp.decide_more_places": lambda v, r: "one number has more places: it is the larger",
+    "cmp.digits": lambda v, r: f"compare the digits {v[0]} and {v[1]}: {v[0]} {r} {v[1]}",
+    "cnt.choose": lambda v, r: f"a number to try between {v[0]} and {v[1]}: {r}" if len(v) == 2 else f"a number to try below {v[0]}: {r}",
+    "cnt.intervals": lambda v, r: f"count the equal intervals on the line: {r}",
+    "cnt.meth_choose": lambda v, r: "find a number in the range by choosing one and checking it against both bounds",
+    "cnt.meth_next": lambda v, r: "find a number in the range by counting one past the bound",
+    "cnt.parts": lambda v, r: f"count the equal parts the shape is cut into: {r}",
+    "dist.decide_from_number": lambda v, r: "the candidate is below the number: take the candidate from the number",
+    "dist.decide_from_candidate": lambda v, r: "the candidate is above the number: take the number from the candidate",
+    "div.decide_divide": lambda v, r: f"{v[0]} is at least {v[1]}: make groups of {v[1]}",
+    "div.decide_zero": lambda v, r: f"{v[0]} is less than {v[1]}: no group of {v[1]}, write 0",
+    "fac.decide_try": lambda v, r: f"{v[0]} is below the last partner, {v[1]}, and at most 9: try it",
+    "fac.decide_stop": lambda v, r: f"{v[0]} has reached the last partner, {v[1]}, or the tables are done: stop",
+    "fac.pick_side": lambda v, r: f"try {r} as a side of a rectangle with area {v[0]}",
+    "frac.decide_scale_both": lambda v, r: f"neither {v[0]} nor {v[1]} is a multiple of the other: use {v[0]} × {v[1]}",
+    "frac.meth_numerators": lambda v, r: f"{v[0]}/{v[1]} and {v[2]}/{v[3]} have the same number of parts: compare the sizes of the parts",
+    "frac.meth_half": lambda v, r: f"compare {v[0]}/{v[1]} and {v[2]}/{v[3]} each with one half",
+    "frac.meth_common": lambda v, r: f"put {v[0]}/{v[1]} and {v[2]}/{v[3]} over a common denominator",
+    "ins.decide_here": lambda v, r: "it is greater than the one before it and not greater than the next: place it here",
+    "meth.add_sides": lambda v, r: f"the sides are {', '.join(map(str, v[0]))}: add the four sides",
+    "meth.double_sum": lambda v, r: f"the sides are {', '.join(map(str, v[0]))}: add a length and a width, then double",
+    "meth.recall_factor": lambda v, r: f"recall the fact: {v[0][1]} × ? = {v[0][0]}",
+    "meth.divide": lambda v, r: f"divide: {v[0][0]} ÷ {v[0][1]}",
+    "mix.decide_make_whole": lambda v, r: f"{v[0]} parts are at least the {v[1]} in a whole: make wholes",
+    "mix.decide_keep": lambda v, r: f"{v[0]} parts are fewer than the {v[1]} in a whole: keep the fraction",
+    "mix.decide_wholes_differ": lambda v, r: "the wholes are not equal: they settle which is larger",
+    "mix.decide_wholes_equal": lambda v, r: "the wholes are equal: compare the fractions",
+    "mix.meth_wholes": lambda v, r: "add or subtract the wholes and the parts separately",
+    "mix.meth_convert": lambda v, r: "turn each mixed number into parts first",
+    "mul.double": lambda v, r: f"double {v[0]}: {v[0]} × 2 = {r}",
+    "ord.by_digit": lambda v, r: f"rank the digits {', '.join(map(str, v))} from smallest (0): {', '.join(map(str, r))}",
+    "ord.by_places": lambda v, r: f"rank the numbers by how many places they have ({', '.join(map(str, v))}): {', '.join(map(str, r))}",
+    "ord.decide_next_place": lambda v, r: "some numbers are tied so far: compare the next place",
+    "ord.decide_settled": lambda v, r: "no numbers are tied: the order is settled",
+    "pv.count_places": lambda v, r: f"count the places in the chart: {r}",
+    "pv.decide_term": lambda v, r: f"the digit is {v[0]}, not 0: write its value",
+    "pv.decide_no_term": lambda v, r: "the digit is 0: no term",
+    "pv.ones": lambda v, r: f"the ones digit of {v[0]} stays: {r}",
+    "pv.tens": lambda v, r: f"the tens of {v[0]} are carried: {r}",
+    "pv.place_of": lambda v, r: f"find the {v[1]} in the chart: it is in place {r} (0 is the ones)",
+    "pv.split": lambda v, r: f"write {v[0]:,} in the place-value chart, one digit per place",
+    "rnd.decide_down": lambda v, r: f"the digit to the right is {v[0]}, less than 5: round down",
+    "rnd.decide_up": lambda v, r: f"the digit to the right is {v[0]}, 5 or more: round up",
+    "sub.decide_lend_here": lambda v, r: f"the next place holds {v[0]}, not 0: take one here",
+    "sub.decide_look_further": lambda v, r: "the next place holds 0: look further left",
+    "sub.decide_regroup": lambda v, r: f"{v[0]} is less than {v[1]}: regroup",
+    "sub.decide_no_regroup": lambda v, r: f"{v[0]} is at least {v[1]}: no regroup",
+    "sub.lend": lambda v, r: f"take one from {v[0]}: {r}",
+    "test.is_less": lambda v, r: f"the relation is {v[0]}: {'less' if r else 'not less'}",
+    "test.is_greater": lambda v, r: f"the relation is {v[0]}: {'greater' if r else 'not greater'}",
+    "test.is_equal": lambda v, r: f"the relation is {v[0]}: {'equal' if r else 'not equal'}",
+}
+
+
 def single_step(key, st, bank):
     qid, method = key
     q = next(b for b in bank if b["id"] == qid)
@@ -115,7 +188,12 @@ def single_step(key, st, bank):
     # the result, and it names no quantity of the story); otherwise a reason from the anchor's own inputs
     nums = set(re.findall(r"\d[\d,]*(?:\.\d+)?", json.dumps([givens, st["result"]], ensure_ascii=False).replace(",", "")))
     said = set(x.replace(",", "") for x in re.findall(r"\d[\d,]*(?:\.\d+)?", st["reason"]))
-    if said <= nums and not re.search(r"\b(the (total|candidate|number|area|parts|sides|wholes|terms|minutes|hours|best|first|second|third|lower|middle|upper|next|base)|that|these)\b", st["reason"]):
+    vals = [givens[f"in{i}"] for i in range(len(st["inputs"]))]
+    if st["rule"] in SAY:
+        step["reason"] = SAY[st["rule"]](vals, st["result"])
+    elif st["rule"].startswith("rel.") and st["rule"][4:] in teacher.REL_WHY:
+        step["reason"] = "the clause reads: " + teacher.REL_WHY[st["rule"][4:]](st["result"])
+    elif said <= nums and not re.search(r"\b(the (total|candidate|number|area|parts|sides|wholes|terms|minutes|hours|best|first|second|third|lower|middle|upper|next|base)|that|these)\b", st["reason"]):
         step["reason"] = st["reason"]
     elif st.get("kind") == "decision":
         step["reason"] = f"{st['result']}: it turns on whether {st['feature']} (here {shown})"

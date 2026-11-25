@@ -1,0 +1,56 @@
+{
+ "id": "anchor-geo.rect_sides",
+ "family": "step:geo.rect_sides",
+ "numbers": "written (the inputs of MCAS-2024-12a step s3)",
+ "params": {},
+ "givens": {
+  "in0": {
+   "text": "How many square units cover it, and how many units is it around it?",
+   "asks": [
+    {
+     "situation": "area",
+     "q": [
+      8,
+      6
+     ]
+    },
+    {
+     "situation": "perimeter",
+     "q": [
+      8,
+      6,
+      8,
+      6
+     ]
+    }
+   ]
+  },
+  "in1": {
+   "text": "A rectangle is 8 units long and 6 units wide.",
+   "asks": []
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": [
+      8,
+      6,
+      8,
+      6
+     ],
+     "reason": "a rectangle has two sides of 8 and two of 6"
+    }
+   ]
+  }
+ ]
+}

@@ -9,7 +9,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s60",
+   "answer": "step:s59",
    "steps": [
     {
      "id": "s1",
@@ -716,28 +716,13 @@
     },
     {
      "id": "s59",
-     "rule": "cnt.true",
+     "rule": "fac.is_prime",
      "inputs": [
-      "step:s5",
-      "step:s22",
-      "step:s35",
-      "step:s39",
-      "step:s43",
-      "step:s47",
-      "step:s51",
-      "step:s55"
-     ],
-     "result": 0,
-     "reason": "count the numbers after 1 that divided it"
-    },
-    {
-     "id": "s60",
-     "rule": "test.zero",
-     "inputs": [
-      "step:s59"
+      "step:s1#0",
+      "step:s1#1"
      ],
      "result": true,
-     "reason": "0 of them: no factors but 1 and itself, so prime"
+     "reason": "the only factors written are 1 and 53, so 53 is prime"
     }
    ]
   }

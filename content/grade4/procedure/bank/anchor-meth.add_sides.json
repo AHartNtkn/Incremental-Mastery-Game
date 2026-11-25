@@ -1,0 +1,37 @@
+{
+ "id": "anchor-meth.add_sides",
+ "family": "step:meth.add_sides",
+ "numbers": "written (the inputs of MCAS-2024-12a step s5)",
+ "params": {},
+ "givens": {
+  "in0": [
+   8,
+   6,
+   8,
+   6
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.add_sides",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "add the four sides",
+     "reason": "the sides are 8, 6, 8, 6: add the four sides",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width"
+     ],
+     "feature": "either works: the four sides are two lengths and two widths"
+    }
+   ]
+  }
+ ]
+}

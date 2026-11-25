@@ -108,7 +108,7 @@
   },
   {
    "method": "taught: mixed numbers by turn each into parts",
-   "answer": "step:s17",
+   "answer": "step:s18",
    "steps": [
     {
      "id": "s1",
@@ -306,9 +306,18 @@
     },
     {
      "id": "s17",
+     "rule": "pv.tens_count",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": 4,
+     "reason": "46 has 4 tens: 4 groups of ten, and the ones digit, 6, is left"
+    },
+    {
+     "id": "s18",
      "rule": "ans.state",
      "inputs": [
-      "step:s14",
+      "step:s17",
       "step:s12",
       "given:d"
      ],

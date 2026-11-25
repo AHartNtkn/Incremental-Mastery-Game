@@ -10,7 +10,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s34",
+   "answer": "step:s26",
    "steps": [
     {
      "id": "s1",
@@ -144,7 +144,7 @@
       2,
       1
      ],
-     "reason": "write the total so far, 1,200, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 1,200, in the place-value chart, one digit per place"
     },
     {
      "id": "s14",
@@ -156,46 +156,10 @@
       0,
       9
      ],
-     "reason": "write the next of the partial products, 90, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 90, in the place-value chart, one digit per place"
     },
     {
      "id": "s15",
-     "rule": "copy",
-     "inputs": [
-      "step:s13#0"
-     ],
-     "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
-    },
-    {
-     "id": "s16",
-     "rule": "copy",
-     "inputs": [
-      "step:s14#1"
-     ],
-     "result": 9,
-     "reason": "0 in the other number's tens: bring the 9 down"
-    },
-    {
-     "id": "s17",
-     "rule": "copy",
-     "inputs": [
-      "step:s13#2"
-     ],
-     "result": 2,
-     "reason": "nothing in the other number's hundreds: bring the 2 down"
-    },
-    {
-     "id": "s18",
-     "rule": "copy",
-     "inputs": [
-      "step:s13#3"
-     ],
-     "result": 1,
-     "reason": "nothing in the other number's thousands: bring the 1 down"
-    },
-    {
-     "id": "s19",
      "rule": "pv.split",
      "inputs": [
       "step:s11"
@@ -205,62 +169,10 @@
       0,
       2
      ],
-     "reason": "write the next of the partial products, 200, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 200, in the place-value chart, one digit per place"
     },
     {
-     "id": "s20",
-     "rule": "copy",
-     "inputs": [
-      "step:s15"
-     ],
-     "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
-    },
-    {
-     "id": "s21",
-     "rule": "copy",
-     "inputs": [
-      "step:s16"
-     ],
-     "result": 9,
-     "reason": "0 in the other number's tens: bring the 9 down"
-    },
-    {
-     "id": "s22",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s17",
-      "step:s19#2"
-     ],
-     "result": 4,
-     "reason": "add the hundreds digits: 2 + 2"
-    },
-    {
-     "id": "s23",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s22"
-     ],
-     "result": "no carry",
-     "reason": "4 is less than 10: it stays in the hundreds",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s24",
-     "rule": "copy",
-     "inputs": [
-      "step:s18"
-     ],
-     "result": 1,
-     "reason": "nothing in the other number's thousands: bring the 1 down"
-    },
-    {
-     "id": "s25",
+     "id": "s16",
      "rule": "pv.split",
      "inputs": [
       "step:s12"
@@ -269,35 +181,35 @@
       5,
       1
      ],
-     "reason": "write the next of the partial products, 15, in the place-value chart, one digit per place"
+     "reason": "write one of the partial products, 15, in the place-value chart, one digit per place"
     },
     {
-     "id": "s26",
+     "id": "s17",
      "rule": "copy",
      "inputs": [
-      "step:s25#0"
+      "step:s16#0"
      ],
      "result": 5,
-     "reason": "0 in the other number's ones: bring the 5 down"
+     "reason": "the only digit other than 0 in the ones is 5: bring it down"
     },
     {
-     "id": "s27",
+     "id": "s18",
      "rule": "add.fact",
      "inputs": [
-      "step:s21",
-      "step:s25#1"
+      "step:s14#1",
+      "step:s16#1"
      ],
      "result": 10,
      "reason": "add the tens digits: 9 + 1"
     },
     {
-     "id": "s28",
+     "id": "s19",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s27"
+      "step:s18"
      ],
      "result": "carry",
-     "reason": "10 is 10 or more: carry a ten to the hundreds",
+     "reason": "10 is 10 or more: carry to the hundreds",
      "kind": "decision",
      "options": [
       "carry",
@@ -306,38 +218,48 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s29",
+     "id": "s20",
      "rule": "pv.ones",
      "inputs": [
-      "step:s27"
+      "step:s18"
      ],
      "result": 0,
      "reason": "keep the 0 in the tens"
     },
     {
-     "id": "s30",
+     "id": "s21",
      "rule": "pv.tens",
      "inputs": [
-      "step:s27"
+      "step:s18"
      ],
      "result": 1,
-     "reason": "the ten of 10 goes to the hundreds as 1"
+     "reason": "the 1 ten of 10 goes to the hundreds as 1"
     },
     {
-     "id": "s31",
+     "id": "s22",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s13#2",
+      "step:s15#2"
+     ],
+     "result": 4,
+     "reason": "add the hundreds digits: 2 + 2"
+    },
+    {
+     "id": "s23",
      "rule": "add.fact",
      "inputs": [
       "step:s22",
-      "step:s30"
+      "step:s21"
      ],
      "result": 5,
      "reason": "and the 1 carried into the hundreds: 4 + 1"
     },
     {
-     "id": "s32",
+     "id": "s24",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s31"
+      "step:s23"
      ],
      "result": "no carry",
      "reason": "5 is less than 10: it stays in the hundreds",
@@ -349,22 +271,22 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s33",
+     "id": "s25",
      "rule": "copy",
      "inputs": [
-      "step:s24"
+      "step:s13#3"
      ],
      "result": 1,
-     "reason": "nothing in the other number's thousands: bring the 1 down"
+     "reason": "the only digit other than 0 in the thousands is 1: bring it down"
     },
     {
-     "id": "s34",
+     "id": "s26",
      "rule": "pv.compose",
      "inputs": [
-      "step:s33",
-      "step:s31",
-      "step:s29",
-      "step:s26"
+      "step:s25",
+      "step:s23",
+      "step:s20",
+      "step:s17"
      ],
      "result": 1505,
      "reason": "read the sum off the chart: 1505"

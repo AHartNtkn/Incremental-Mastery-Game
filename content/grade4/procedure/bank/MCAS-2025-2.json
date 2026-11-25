@@ -9,7 +9,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s25",
+   "answer": "step:s24",
    "steps": [
     {
      "id": "s1",
@@ -300,25 +300,13 @@
     },
     {
      "id": "s24",
-     "rule": "cnt.true",
+     "rule": "fac.is_prime",
      "inputs": [
-      "step:s4",
-      "step:s8",
-      "step:s12",
-      "step:s16",
-      "step:s20"
-     ],
-     "result": 0,
-     "reason": "count the numbers after 1 that divided it"
-    },
-    {
-     "id": "s25",
-     "rule": "test.zero",
-     "inputs": [
-      "step:s24"
+      "step:s1#0",
+      "step:s1#1"
      ],
      "result": true,
-     "reason": "0 of them: no factors but 1 and itself, so prime"
+     "reason": "the only factors written are 1 and 7, so 7 is prime"
     }
    ]
   }

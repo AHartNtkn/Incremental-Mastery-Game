@@ -22,7 +22,7 @@ step of the trace. Revised after the first trace review
 (content/grade4/reviews/trace-review-1.md).
 """
 import itertools
-from teacher import (Trace, ans, against_half, range_method, RANGE_METHODS, mix_method, MIX_METHODS, setup, unknown, make_wholes, chart, compose, as_number, term, expanded, column_add, column_sub,
+from teacher import (Ref, Trace, choose_checked, ans, against_half, range_method, RANGE_METHODS, mix_method, MIX_METHODS, setup, unknown, make_wholes, chart, compose, as_number, term, expanded, column_add, column_sub,
                      add_any, sub_any, sub_many, add_many, multiply, divide, quotient, divides, partner, pair_decision, factor_pairs, compare_big, count_places,
                      round_to, common_scale, frac_compare, to_improper, compare_mixed, mixed_add, mixed_sub,
                      mixed_answer, read_dec, PLACE, P)
@@ -457,7 +457,7 @@ class RegroupUnits:
         c, f, to = t.g("count"), t.g("from_unit"), t.g("to_unit")
         if f.value > to.value:
             k = t.step("pv.units_in", [f, to], f"one {f.value:,} is {f.value // to.value} {to.value:,}s")
-            res = t.step("pv.times_pow10", [c, k], f"{c.value} of them is {c.value} × {k.value} = {c.value * k.value} {to.value:,}s")
+            res = multiply(t, c, k, "the count", "the units in one")
         else:
             k = t.step("pv.units_in", [to, f], f"{to.value // f.value} {f.value:,}s make one {to.value:,}")
             res = quotient(t, c, k)
@@ -528,8 +528,9 @@ class PrimeTest:
 
     def solve(t):
         fs, tests = factor_pairs(t, t.g("n"), first_only=True)
-        c = t.step("cnt.true", tests, "count the numbers after 1 that divided it")
-        return ans(t, [t.step("test.zero", [c], f"{c.value} of them: {'no factors but 1 and itself, so prime' if c.value == 0 else 'it has another factor, so not prime'}")])
+        n = t.givens["n"]
+        return ans(t, [t.step("fac.is_prime", fs, f"the only factors written are 1 and {n}, so {n} is prime" if len(fs) == 2
+                              else f"{n} has a factor other than 1 and itself ({fs[1].value}), so it is not prime")])
 
 
 # ============================================================ fractions
@@ -574,7 +575,7 @@ class EquivTest:
 
     def solve(t):
         rel = frac_rel(t)
-        return ans(t, [t.step("test.is_equal", [rel], "the relation is =, so the fractions are equivalent")])
+        return ans(t, [t.step("test.is_equal", [rel], "the fractions are equivalent only if the relation is =" + (": it is" if rel.value == "=" else f": it is {rel.value}, so they are not"))])
 
 
 @family("frac_compare", ["a_n", "a_d", "c_n", "c_d"], "the relation between a_n/a_d and c_n/c_d", {"a_d": {"range": [2, 9]}, "c_d": {"range": [2, 9]}}, "frac_relation")
@@ -741,9 +742,15 @@ class MixedMissing:
 
     def solve(t):
         g = t.givens
-        o, xs = setup(t, t.g("story")[0], show=f"{g['w2']} {g['n2']}/{g['d']} − {g['w1']} {g['n1']}/{g['d']}")
-        w, n = mixed_sub(t, xs[0], xs[1], xs[2], xs[3], t.g("d"))
-        return mixed_answer(t, w, n, t.g("d"))
+        o, xs = setup(t, t.g("story")[0], why=f"{g['w2']} {g['n2']}/{g['d']} miles in all, and {g['w1']} {g['n1']}/{g['d']} of it walked: "
+                                                 "what is left is the missing part")
+        d = t.g("d")
+        if mix_method(t, [*xs, d]) == MIX_METHODS[0]:
+            w, n = mixed_sub(t, xs[0], xs[1], xs[2], xs[3], d)
+        else:
+            a, b = to_improper(t, xs[0], xs[1], d), to_improper(t, xs[2], xs[3], d)
+            w, n = make_wholes(t, sub_any(t, a, b, "the parts in all", "the parts walked"), d)
+        return mixed_answer(t, w, n, d)
 
 
 @family("mixed_from_model", ["shapes"], "the mixed number shown by equal shapes, each cut into the same number of equal parts",
@@ -1031,8 +1038,10 @@ class DecPlot:
         k = t.step("cnt.intervals", [t.g("line")], "count the equal intervals between the two labels")
         tick = quotient(t, span, k, f"the {unit} from start to end")
         off = xn if zero else sub_any(t, xn, s, f"the {unit} of the number", "those of the start")
-        n = quotient(t, off, tick, f"the {unit} from the start")
-        return ans(t, [t.step("line.count_on", [n], f"count {n.value} ticks on from {t.givens['start']}")])
+        # a tick worth one unit: the count in that unit is the count of ticks, with nothing to divide (review 4 L-b)
+        n = off if tick.value == 1 else quotient(t, off, tick, f"the {unit} from the start")
+        return ans(t, [t.step("line.count_on", [n], f"each tick is one of the {unit}: count {n.value} ticks on from {t.givens['start']}"
+                              if tick.value == 1 else f"count {n.value} ticks on from {t.givens['start']}")])
 
 
 @family("frac_plot", ["n", "d", "line"], "the tick (counting from 0, with the line's ticks per whole) where n/d lies",
@@ -1067,9 +1076,11 @@ class DecBetween:
         if range_method(t, [n1, n2]) == RANGE_METHODS[0]:
             n = t.step("cnt.next", [n1], f"one more: {n1.value + 1}")
         else:
-            n = t.step("cnt.choose", [n1, n2], f"try {(n1.value + n2.value) // 2}", result=(n1.value + n2.value) // 2)
-            t.step("cmp.whole", [n, n1], f"{n.value} is more than {n1.value}")
-        t.step("cmp.whole", [n, n2], f"{n.value} is less than {n2.value}")
+            out = n2.value + (n2.value - n1.value) // 2
+            n = choose_checked(t, [n1, n2], (n1.value + n2.value) // 2, out if out <= 99 else None,
+                               lambda n: [t.step("cmp.whole", [n, n1], f"{n.value} against {n1.value}"), t.step("cmp.whole", [n, n2], f"{n.value} against {n2.value}")])
+        if t.steps[-1]["rule"] == "cnt.next":
+            t.step("cmp.whole", [n, n2], f"{n.value} is less than {n2.value}")
         return ans(t, [t.step("dec.write", [n, D], f"{n.value} {'hundredths' if D.value == 100 else 'tenths'} as a decimal")])
 
 
@@ -1083,8 +1094,8 @@ class DecLess:
         if range_method(t, [xn]) == RANGE_METHODS[0]:
             n = t.step("cnt.prev", [xn], f"one less: {xn.value - 1}")
         else:
-            n = t.step("cnt.choose", [xn], f"try {max(1, xn.value // 2)}", result=max(1, xn.value // 2))
-            t.step("cmp.whole", [n, xn], f"{n.value} is less than {xn.value}")
+            n = choose_checked(t, [xn], max(1, xn.value // 2), xn.value + max(1, xn.value // 2) if xn.value + max(1, xn.value // 2) <= 99 else None,
+                               lambda n: [t.step("cmp.whole", [n, xn], f"{n.value} against {xn.value}")])
         return ans(t, [t.step("dec.write", [n, xd], f"{n.value} {'hundredths' if xd.value == 100 else 'tenths'} as a decimal")])
 
 
@@ -1174,9 +1185,10 @@ class BetweenUnits:
             n = t.step("cnt.next", [t.g("low")], f"one gram more than {t.givens['low']:,}")
         else:
             m = (t.givens["low"] + hi.value) // 2
-            n = t.step("cnt.choose", [t.g("low"), hi], f"try {m:,} g", result=m)
-            compare_big(t, n, t.g("low"), "that mass", "the lower limit")
-        compare_big(t, n, hi, "that mass", "the upper limit")
+            n = choose_checked(t, [t.g("low"), hi], m, hi.value + 100,
+                               lambda n: [compare_big(t, n, t.g("low"), "that mass", "the lower limit"), compare_big(t, n, hi, "that mass", "the upper limit")], " g")
+        if t.steps[-1]["rule"] == "cnt.next":
+            compare_big(t, n, hi, "that mass", "the upper limit")
         return ans(t, [n], f"{n.value:,} g is more than {t.givens['low']:,} g and less than {hi.value:,} g")
 
 
@@ -1202,9 +1214,22 @@ def rect_area(t, part, i=0):
     return multiply(t, xs[0], xs[1], "the length", "the width")
 
 
+PERIM = ["add the four sides", "double a length plus a width"]
+
+
 def rect_perim(t, part, i=0, extra=()):
+    """Two taught methods (LOG item 46): add the four sides, or 2 × (l + w)."""
     o, xs = setup(t, part, i, extra=extra)
-    return add_many(t, xs, "the sides")
+    sides = Ref(xs[0].ref.rsplit("#", 1)[0], [x.value for x in xs])
+    m = t.pick(f"perimeter/{part.ref}/{i}", PERIM, "the perimeter")
+    t.step("meth.add_sides" if m == PERIM[0] else "meth.double_sum", [sides], m,
+           (PERIM, "either works: the four sides are two lengths and two widths"), result=m)
+    if m == PERIM[0]:
+        return add_many(t, xs, "the sides")
+    half = add_any(t, xs[0], xs[1], "the length", "the width")
+    if half.value <= 12:
+        return t.step("mul.double", [half], f"double it: {half.value} × 2")
+    return add_any(t, half, half, "a length and a width", "the same again")
 
 
 @family("rect_area", ["l", "w", "story"], "the area of an l by w rectangle, in square units", {"l": {"range": [2, 12]}, "w": {"range": [2, 9]}}, "area")
@@ -1256,7 +1281,7 @@ class SideFromArea:
 
     def tell(g):
         return {**g, "story": [Pt(f"A rectangle covers {g['A']} square units and is {g['l']} units long. How many units wide is it?",
-                                  A("missing_factor", [g["A"], g["l"]]))]}
+                                  A("area_side", [g["A"], g["l"]]))]}
 
     def solve(t):
         o, xs = setup(t, t.g("story")[0])
@@ -1269,7 +1294,7 @@ class SquareSide:
         return {"P": 4 * r.randint(3, 60)}
 
     def tell(g):
-        return {**g, "story": [Pt(f"A square is {g['P']} units around. How many units long is each side?", A("share_equally", [g["P"], 4]))]}
+        return {**g, "story": [Pt(f"A square is {g['P']} units around. How many units long is each side?", A("square_side", [g["P"], 4]))]}
 
     def solve(t):
         four = t.step("geo.side_count", [t.g("shape")], "a square has 4 equal sides")
@@ -1289,7 +1314,7 @@ class LargerPerimeter:
         o1, o2 = A1 // s1, A2 // s2
         return {**g, "story": [
             Pt(f"Rectangle A covers {A1} square units and is {s1} units long, and rectangle B covers {A2} square units and is {s2} units long.",
-               A("missing_factor", [A1, s1]), A("missing_factor", [A2, s2])),
+               A("area_side", [A1, s1]), A("area_side", [A2, s2])),
             Pt("What is the perimeter of each rectangle, and which perimeter is greater?",
                A("perimeter", [s1, o1, s1, o1]), A("perimeter", [s2, o2, s2, o2]))]}
 
@@ -1324,8 +1349,15 @@ class OtherRectangle:
             pair = t.step("fac.recall_pair", [A], f"{k} × {A.value // k} = {A.value} is a times fact", result=[k, A.value // k])
             K, mate = pair[0], pair[1]
         else:
-            K = t.step("fac.pick_side", [A], f"try {k} as a side", result=k)
-            mate = quotient(t, A, K, "the area")
+            # a side chosen and the area divided by it; a side that leaves something over is no side, so
+            # choose again (k: the sides tried in turn, the last one dividing; review 4 L-e)
+            for kk in (k if isinstance(k, list) else [k]):
+                K = t.step("fac.pick_side", [A], f"try {kk} as a side", result=kk)
+                q, left = divide(t, A, K, "the area")
+                z = t.step("test.zero", [left], f"{left.value} left over")
+                if pair_decision(t, z, K):
+                    mate = q
+                    break
         t.step("test.equal", [K, l], f"{K.value} is not {l.value}")
         t.step("test.equal", [K, w], f"{K.value} is not {w.value}, so the {K.value} by {mate.value} rectangle is a different one")
         return ans(t, [K, mate], f"{K.value} by {mate.value}")
@@ -1334,11 +1366,17 @@ class OtherRectangle:
         A, l = g["A"], g["l"]
         sides = (l, A // l)
         out = [("taught: 1 by the area", _run(OtherRectangle.solve, g, "one"))]
+        divs = []
         for k in range(2, 11):
             if A % k == 0 and k <= A // k and k not in sides:
                 route = "recall" if A // k <= 10 else "divide"
+                if route == "divide":
+                    divs.append(k)
                 out.append((f"taught: {k} by {A // k}, " + ("a times fact" if route == "recall" else "dividing by a chosen side"),
                             _run(OtherRectangle.solve, g, route, k)))
+        miss = [k for k in range(2, 10) if A % k and k not in sides]
+        if divs and miss:
+            out.append((f"taught: {miss[0]} leaves some over, then {divs[0]} by {A // divs[0]}", _run(OtherRectangle.solve, g, "divide", [miss[0], divs[0]])))
         return out
 
 
@@ -1711,8 +1749,15 @@ class RoundCards:
                 left.remove(p_.value)
             pk = 3 - k
             where = f"the {PLACE[pk]}"
+            tried = []
             for c in order(left, k):
                 cref = t.g("cards")[cards.index(c)]
+                untried = [x for x in left if x not in tried]
+                if want in ("greatest", "least") and len(untried) > 1:
+                    pick = "card.largest_left" if want == "greatest" else "card.smallest_left"
+                    t.step(pick, [t.g("cards")[cards.index(x)] for x in untried],
+                           f"the {'largest' if want == 'greatest' else 'smallest'} card not yet tried here: {c}", result=c)
+                tried.append(c)
                 rl = rh = "<"
                 if tight_lo:
                     rl = t.step("cmp.digits", [cref, L[pk]], f"{c} against {L[pk].value}, the {PLACE[pk]} of {lo_v:,}")
@@ -1726,10 +1771,21 @@ class RoundCards:
                         t.step("card.decide_too_big", [rh], f"{c} is more than {H[pk].value}: the number would be above {hi.value:,}", hopts)
                         continue
                     t.step("card.decide_fits_high", [rh], f"{c} is not more than {H[pk].value}", hopts)
-                d = t.step("copy", [cref], f"put the {c} in {where}" + ("" if tight_lo or tight_hi else ": the number is already inside the range, so any card fits"))
+                d = t.step("copy", [cref], f"put the {c} in {where}" + ("" if tight_lo or tight_hi else ": the number is already inside the range, so the card fits"))
                 if k == 3:
                     return [d]
-                rest = place(k + 1, picked + [d], tight_lo and rl.value == "=", tight_hi and rh.value == "=")
+                # does each bound still bind the places below? only while the digits so far equal its digits (LOG item 48)
+                bopts = (["still binds", "no longer binds"], "the card equals the bound's digit in this place")
+                nlo, nhi = tight_lo and rl.value == "=", tight_hi and rh.value == "="
+                if tight_lo:
+                    t.step("card.decide_low_binds" if nlo else "card.decide_low_free", [rl],
+                           f"{c} equals {L[pk].value}: the least number still limits the next place" if nlo else
+                           f"{c} is more than {L[pk].value}: the number is above {lo_v:,} whatever comes next", bopts)
+                if tight_hi:
+                    t.step("card.decide_high_binds" if nhi else "card.decide_high_free", [rh],
+                           f"{c} equals {H[pk].value}: the greatest number still limits the next place" if nhi else
+                           f"{c} is less than {H[pk].value}: the number is below {hi.value:,} whatever comes next", bopts)
+                rest = place(k + 1, picked + [d], nlo, nhi)
                 if rest is not None:
                     return [d] + rest
             return None

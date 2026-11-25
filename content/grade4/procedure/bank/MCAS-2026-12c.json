@@ -17,7 +17,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s31",
+   "answer": "step:s39",
    "steps": [
     {
      "id": "s1",
@@ -175,6 +175,18 @@
     },
     {
      "id": "s15",
+     "rule": "card.smallest_left",
+     "inputs": [
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#2",
+      "given:cards#3"
+     ],
+     "result": 3,
+     "reason": "the smallest card not yet tried here: 3"
+    },
+    {
+     "id": "s16",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#2",
@@ -184,10 +196,10 @@
      "reason": "3 against 3, the thousands of 3,450"
     },
     {
-     "id": "s16",
+     "id": "s17",
      "rule": "card.decide_fits_low",
      "inputs": [
-      "step:s15"
+      "step:s16"
      ],
      "result": "it fits",
      "reason": "3 is not less than 3",
@@ -199,7 +211,7 @@
      "feature": "the card is at least the digit of the least number in this place"
     },
     {
-     "id": "s17",
+     "id": "s18",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#2",
@@ -209,10 +221,10 @@
      "reason": "3 against 3, the thousands of 3,549"
     },
     {
-     "id": "s18",
+     "id": "s19",
      "rule": "card.decide_fits_high",
      "inputs": [
-      "step:s17"
+      "step:s18"
      ],
      "result": "it fits",
      "reason": "3 is not more than 3",
@@ -224,7 +236,7 @@
      "feature": "the card is at most the digit of the greatest number in this place"
     },
     {
-     "id": "s19",
+     "id": "s20",
      "rule": "copy",
      "inputs": [
       "given:cards#2"
@@ -233,7 +245,48 @@
      "reason": "put the 3 in the thousands"
     },
     {
-     "id": "s20",
+     "id": "s21",
+     "rule": "card.decide_low_binds",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": "still binds",
+     "reason": "3 equals 3: the least number still limits the next place",
+     "kind": "decision",
+     "options": [
+      "still binds",
+      "no longer binds"
+     ],
+     "feature": "the card equals the bound's digit in this place"
+    },
+    {
+     "id": "s22",
+     "rule": "card.decide_high_binds",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": "still binds",
+     "reason": "3 equals 3: the greatest number still limits the next place",
+     "kind": "decision",
+     "options": [
+      "still binds",
+      "no longer binds"
+     ],
+     "feature": "the card equals the bound's digit in this place"
+    },
+    {
+     "id": "s23",
+     "rule": "card.smallest_left",
+     "inputs": [
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#3"
+     ],
+     "result": 4,
+     "reason": "the smallest card not yet tried here: 4"
+    },
+    {
+     "id": "s24",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#3",
@@ -243,10 +296,10 @@
      "reason": "4 against 4, the hundreds of 3,450"
     },
     {
-     "id": "s21",
+     "id": "s25",
      "rule": "card.decide_fits_low",
      "inputs": [
-      "step:s20"
+      "step:s24"
      ],
      "result": "it fits",
      "reason": "4 is not less than 4",
@@ -258,7 +311,7 @@
      "feature": "the card is at least the digit of the least number in this place"
     },
     {
-     "id": "s22",
+     "id": "s26",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#3",
@@ -268,10 +321,10 @@
      "reason": "4 against 5, the hundreds of 3,549"
     },
     {
-     "id": "s23",
+     "id": "s27",
      "rule": "card.decide_fits_high",
      "inputs": [
-      "step:s22"
+      "step:s26"
      ],
      "result": "it fits",
      "reason": "4 is not more than 5",
@@ -283,7 +336,7 @@
      "feature": "the card is at most the digit of the greatest number in this place"
     },
     {
-     "id": "s24",
+     "id": "s28",
      "rule": "copy",
      "inputs": [
       "given:cards#3"
@@ -292,7 +345,47 @@
      "reason": "put the 4 in the hundreds"
     },
     {
-     "id": "s25",
+     "id": "s29",
+     "rule": "card.decide_low_binds",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": "still binds",
+     "reason": "4 equals 4: the least number still limits the next place",
+     "kind": "decision",
+     "options": [
+      "still binds",
+      "no longer binds"
+     ],
+     "feature": "the card equals the bound's digit in this place"
+    },
+    {
+     "id": "s30",
+     "rule": "card.decide_high_free",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": "no longer binds",
+     "reason": "4 is less than 5: the number is below 3,549 whatever comes next",
+     "kind": "decision",
+     "options": [
+      "still binds",
+      "no longer binds"
+     ],
+     "feature": "the card equals the bound's digit in this place"
+    },
+    {
+     "id": "s31",
+     "rule": "card.smallest_left",
+     "inputs": [
+      "given:cards#0",
+      "given:cards#1"
+     ],
+     "result": 5,
+     "reason": "the smallest card not yet tried here: 5"
+    },
+    {
+     "id": "s32",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#0",
@@ -302,10 +395,10 @@
      "reason": "5 against 5, the tens of 3,450"
     },
     {
-     "id": "s26",
+     "id": "s33",
      "rule": "card.decide_fits_low",
      "inputs": [
-      "step:s25"
+      "step:s32"
      ],
      "result": "it fits",
      "reason": "5 is not less than 5",
@@ -317,7 +410,7 @@
      "feature": "the card is at least the digit of the least number in this place"
     },
     {
-     "id": "s27",
+     "id": "s34",
      "rule": "copy",
      "inputs": [
       "given:cards#0"
@@ -326,7 +419,22 @@
      "reason": "put the 5 in the tens"
     },
     {
-     "id": "s28",
+     "id": "s35",
+     "rule": "card.decide_low_binds",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": "still binds",
+     "reason": "5 equals 5: the least number still limits the next place",
+     "kind": "decision",
+     "options": [
+      "still binds",
+      "no longer binds"
+     ],
+     "feature": "the card equals the bound's digit in this place"
+    },
+    {
+     "id": "s36",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#1",
@@ -336,10 +444,10 @@
      "reason": "9 against 0, the ones of 3,450"
     },
     {
-     "id": "s29",
+     "id": "s37",
      "rule": "card.decide_fits_low",
      "inputs": [
-      "step:s28"
+      "step:s36"
      ],
      "result": "it fits",
      "reason": "9 is not less than 0",
@@ -351,7 +459,7 @@
      "feature": "the card is at least the digit of the least number in this place"
     },
     {
-     "id": "s30",
+     "id": "s38",
      "rule": "copy",
      "inputs": [
       "given:cards#1"
@@ -360,13 +468,13 @@
      "reason": "put the 9 in the ones"
     },
     {
-     "id": "s31",
+     "id": "s39",
      "rule": "pv.compose",
      "inputs": [
-      "step:s19",
-      "step:s24",
-      "step:s27",
-      "step:s30"
+      "step:s20",
+      "step:s28",
+      "step:s34",
+      "step:s38"
      ],
      "result": 3459,
      "reason": "read the number off the chart: 3459"

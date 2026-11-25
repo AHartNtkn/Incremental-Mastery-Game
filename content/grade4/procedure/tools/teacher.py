@@ -64,7 +64,8 @@ _SING = re.compile(r"(?<![\d.,])1 (hundred-thousands|ten-thousands|thousands|hun
 
 def _grammar(text):
     """One of a unit is singular: 1 ten, 1 hundredth, 1 is left (review 3 L3)."""
-    return _SING.sub(lambda m: "1 " + ("is" if m.group(1) == "are" else m.group(1)[:-1]), text)
+    text = _SING.sub(lambda m: "1 " + ("is" if m.group(1) == "are" else m.group(1)[:-1]), text)
+    return re.sub(r"(?<![\d.,])1 (part|whole|group|ten|one|hundred|thousand|tenth|hundredth) are\b", r"1 \1 is", text)
 
 
 class Trace:
@@ -142,7 +143,8 @@ REL_WHY = {
     "missing_part": lambda v: f"{_n(v[0])} in all, and {' and '.join(_n(x) for x in v[1:])} of it known: the rest is the missing part",
     "share_equally": lambda v: f"{_n(v[0])} shared equally among {_n(v[1])}: one share times {_n(v[1])} makes {_n(v[0])}, so the share is the missing factor",
     "how_many_groups": lambda v: f"{_n(v[0])} in groups of {_n(v[1])}: {_n(v[1])} times the number of groups makes {_n(v[0])}, so that number is the missing factor",
-    "missing_factor": lambda v: f"the product {_n(v[0])} and the factor {_n(v[1])} are known: the other factor is missing",
+    "area_side": lambda v: f"a rectangle covers {_n(v[0])} square units and one side is {_n(v[1])}: that side times the other makes the area, so the other side is the missing factor",
+    "square_side": lambda v: f"a square's {_n(v[1])} equal sides make {_n(v[0])} around: {_n(v[1])} times the side makes {_n(v[0])}, so the side is the missing factor",
 }
 METHOD = {"÷": "meth.divide", "×": "meth.recall_factor", "−": "meth.subtract", "+": "meth.recall_part"}
 METHOD_WHY = {"÷": lambda v: f"divide: {_n(v[0])} ÷ {_n(v[1])}", "×": lambda v: f"recall the fact: {_n(v[1])} × ? = {_n(v[0])}",
@@ -169,10 +171,14 @@ def setup(t, part, i=0, extra=(), why=None, show=None):
     sit, q = ask["situation"], list(ask["q"])
     pat = P.PATTERN[sit]
     extra = list(extra)
+    ctx = []
+    if part.ref.startswith("given:story#") and part.ref.count("#") == 1:
+        n = int(part.ref.rsplit("#", 1)[1])
+        ctx = [t.g("story")[j] for j in range(n) if not t.givens["story"][j]["asks"]]   # earlier clauses that only set the scene
     if sit == "perimeter" and len(q) == 4:
-        sides = t.step("geo.rect_sides", [part, *extra], f"a rectangle has two sides of {q[0]} and two of {q[1]}", result=q)
+        sides = t.step("geo.rect_sides", [part, *ctx, *extra], f"a rectangle has two sides of {q[0]} and two of {q[1]}", result=q)
         extra = [sides]
-    r = t.step(f"rel.{pat}", [part, *extra], why or REL_WHY[sit](q) + (f" ({show})" if show else ""), result=q)
+    r = t.step(f"rel.{sit}", [part, *ctx, *extra], why or REL_WHY[sit](q) + (f" ({show})" if show else ""), result=q)
     xs = [r[k] for k in range(len(q))]
     methods = P._methods(ask)
     sym = t.pick(f"{part.ref}/{i}", methods, f"the unknown from {_n(q[0])} and {_n(q[1])}")
@@ -254,51 +260,67 @@ def count_places(t, n, what):
 
 
 # ------------------------------------------------------------------ addition and subtraction (4.NBT.4)
-def _bring_down(t, cell, place, zero=False):
+def _bring_down(t, cell, place, zero=False, many=False):
     """A digit written into the answer row unchanged: there is nothing (or 0) to add to it or take
     from it. Every addition and subtraction writes its answer in a new row, so the digit is always
     written (LOG item 31)."""
+    if many:
+        return t.step("copy", [cell], f"the only digit other than 0 in the {place} is {cell.value}: bring it down")
     return t.step("copy", [cell], f"{'0' if zero else 'nothing'} in the other number's {place}: bring the {cell.value} down")
 
 
 def column_add(t, a, b, wa="the first number", wb="the second number"):
-    """Column addition. a, b: numbers (Refs) or charts. Returns the sum's chart (lowest place first).
-    A column with nothing to add to its digit (no digit or a 0 below, nothing carried in) brings the
-    digit down, and has no carry to decide: it cannot reach 10 (§7.15 item 13, a choice with no rival)."""
-    A, B = chart(t, a, wa), chart(t, b, wb)
-    n = max(len(A), len(B))
+    return column_add_many(t, [a, b], [wa, wb])
+
+
+def _plus(t, x, y, reason):
+    """x + y inside a column: a fact, or a digit added on to a column sum past 19 (LOG item 47)."""
+    if _add_fact(x.value, y.value):
+        return t.step("add.fact", [x, y], reason)
+    return t.step("add.digit_on", [x, y], reason)
+
+
+def column_add_many(t, nums, names):
+    """Column addition of two or more numbers stacked once (LOG item 47). nums: numbers (Refs) or charts.
+    Returns the sum's chart (lowest place first). Each column's digits are added in turn, then what was
+    carried in; a column with one digit and nothing carried brings it down, with no carry to decide (a
+    choice with no rival, §7.15 item 13)."""
+    C = [chart(t, x, w) for x, w in zip(nums, names)]
+    n = max(len(c) for c in C)
     out, carry = [], None
     opts = (["carry", "no carry"], "the sum in this column is 10 or more")
     for k in range(n):
         place = PLACE[k]
-        ds = [d for d in (A[k] if k < len(A) else None, B[k] if k < len(B) else None) if d is not None]
+        ds = [c[k] for c in C if k < len(c)]
         live = [d for d in ds if d.value != 0]
-        if len(live) == 2:
-            s_ = t.step("add.fact", live, f"add the {place} digits: {live[0].value} + {live[1].value}")
-            added = True
-        else:
-            s_, added = (live[0] if live else None), False
+        s_, added = None, False
+        for d in live:
+            if s_ is None:
+                s_ = d
+            else:
+                s_ = _plus(t, s_, d, f"add the {place} digits: {s_.value} + {d.value}" if not added else f"and the next {place} digit: {s_.value} + {d.value}")
+                added = True
         if carry is not None:
-            if s_ is None:      # only 0s here: the carried 1 is the digit, and 1 cannot carry
-                out.append(t.step("copy", [carry], f"only 0 in the {place}: write the carried 1"))
+            if s_ is None:      # only 0s here: what was carried is the digit
+                out.append(t.step("copy", [carry], f"only 0 in the {place}: write the carried {carry.value}"))
                 carry = None
                 continue
-            s_ = t.step("add.fact", [s_, carry], f"and the 1 carried into the {place}: {s_.value} + 1")
+            s_ = _plus(t, s_, carry, f"and the {carry.value} carried into the {place}: {s_.value} + {carry.value}")
             added = True
         if not added:
-            out.append(_bring_down(t, s_ or ds[0], place, len(ds) == 2))
+            out.append(_bring_down(t, s_ or ds[0], place, len(ds) >= 2, len(C) > 2))
             carry = None
             continue
         if s_.value >= 10:
-            t.step("add.decide_carry", [s_], f"{s_.value} is 10 or more: carry a ten to the {PLACE[k + 1]}", opts)
+            t.step("add.decide_carry", [s_], f"{s_.value} is 10 or more: carry to the {PLACE[k + 1]}", opts)
             out.append(t.step("pv.ones", [s_], f"keep the {s_.value % 10} in the {place}"))
-            carry = t.step("pv.tens", [s_], f"the ten of {s_.value} goes to the {PLACE[k + 1]} as 1")
+            carry = t.step("pv.tens", [s_], f"the {s_.value // 10} ten{'s' if s_.value >= 20 else ''} of {s_.value} go{'' if s_.value >= 20 else 'es'} to the {PLACE[k + 1]} as {s_.value // 10}")
         else:
             t.step("add.decide_no_carry", [s_], f"{s_.value} is less than 10: it stays in the {place}", opts)
             out.append(s_)
             carry = None
     if carry is not None:
-        out.append(t.step("copy", [carry], f"write the carried 1 in the {PLACE[n]}"))
+        out.append(t.step("copy", [carry], f"write the carried {carry.value} in the {PLACE[n]}"))
     return out
 
 
@@ -392,17 +414,20 @@ def sub_many(t, w, parts, what="the parts taken away"):
 
 
 def add_many(t, refs, what="the parts"):
-    """Several numbers added in turn; a running total that is in the chart stays there for the next
-    addition and is read off the chart once, at the end."""
-    if len(refs) > 1 and disjoint([r.value for r in refs]) and not (len(refs) == 2 and _add_fact(refs[0].value, refs[1].value)):
+    """Several numbers added. Numbers filling different places: each digit in its place. One-digit
+    numbers: added in turn in the head. Otherwise stacked and added in one column pass (LOG item 47)."""
+    if len(refs) == 1:
+        return refs[0]
+    if disjoint([r.value for r in refs]) and not (len(refs) == 2 and _add_fact(refs[0].value, refs[1].value)):
         return combine(t, refs)
-    s_ = refs[0]
-    for x in refs[1:]:
-        if not isinstance(s_, list) and _add_fact(s_.value, x.value):
-            s_ = t.step("add.fact", [s_, x], f"{s_.value} + {x.value}")
-        else:
-            s_ = column_add(t, s_, x, "the total so far", f"the next of {what}")
-    return as_number(t, s_, "the sum") if isinstance(s_, list) else s_
+    if len(refs) == 2:
+        return add_any(t, refs[0], refs[1], "the first of " + what, "the second of " + what)
+    if all(r.value <= 9 for r in refs):
+        s_ = refs[0]
+        for x in refs[1:]:
+            s_ = _plus(t, s_, x, f"{s_.value} + {x.value}")
+        return s_
+    return as_number(t, column_add_many(t, refs, [f"one of {what}"] * len(refs)), "the sum")
 
 
 # ------------------------------------------------------------------ multiplication: partial products (4.NBT.5)
@@ -476,7 +501,8 @@ def divide(t, a, b, what="the number being divided", need_q=True):
     if b.value == 10 and a.value >= 10:
         # dividing by ten: the tens are the groups and the ones digit is what is left (place value)
         D = chart(t, a, what)
-        return compose(t, list(reversed(D[1:])), f"the groups of ten: the digits above the ones"), D[0]
+        q = t.step("pv.tens_count", [a], f"{a.value:,} has {a.value // 10:,} tens: {a.value // 10:,} groups of ten, and the ones digit, {D[0].value}, is left")
+        return q, D[0]
     if a.value < 10 * b.value:
         q = t.step("div.qdigit", [a, b], f"how many {b.value}s fit in {a.value}? {a.value // b.value}")
         used = fact_or_one(t, q, b, f"{q.value} groups of {b.value} use up {q.value * b.value}", ": that is what is used")
@@ -516,6 +542,8 @@ def quotient(t, a, b, what="the number being divided"):
         return t.step("div.one", [a, b], f"{a.value} ÷ 1 is {a.value}")
     if a.value == b.value:
         return t.step("div.self", [a, b], f"{a.value} ÷ {a.value} is 1")
+    if b.value == 10 and a.value % 10 == 0 and a.value <= 990:
+        return t.step("pv.div10", [a], f"{a.value:,} ÷ 10: each digit moves one place down, {a.value // 10:,}")
     if b.value <= 10 and a.value <= 10 * b.value and a.value % b.value == 0:
         return t.step("div.fact", [a, b], f"{a.value} ÷ {b.value}: {b.value} × {a.value // b.value} = {a.value}")
     q, r = divide(t, a, b, what)
@@ -679,9 +707,17 @@ def frac_compare(t, a_n, a_d, c_n, c_d):
     """Two taught methods (§7.16 rule 11; LOG item 40): over a common denominator always; against one
     half when that settles it (the fractions fall on different sides of one half, or both are one half)."""
     vals = [a_n.value, a_d.value, c_n.value, c_d.value]
-    opts = (["compare each with one half", "use a common denominator"], "comparing with one half settles it only when the fractions fall on different sides of one half or both are one half")
-    if P._half_settles(*vals):
-        m = t.pick("frac_compare", ["use a common denominator", "compare each with one half"], "comparing")
+    ms = ["use a common denominator"] + (["compare each with one half"] if P._half_settles(*vals) else []) \
+        + (["compare the sizes of the parts"] if a_n.value == c_n.value and a_d.value != c_d.value else [])
+    opts = (ms, "a common denominator always works; one half settles it when the fractions fall on different sides of "
+                "one half or both are one half; with the same numerators, the sizes of the parts settle it")
+    if len(ms) > 1:
+        m = t.pick("frac_compare", ms, "comparing")
+        if m == "compare the sizes of the parts":
+            t.step("frac.meth_numerators", [a_n, a_d, c_n, c_d], "the same number of parts: compare the sizes of the parts", opts, result=m)
+            return t.step("frac.via_numerators", [a_d, c_d], f"the same number of parts: {parts_name(a_d.value)} are "
+                          f"{'larger' if a_d.value < c_d.value else 'smaller'} than {parts_name(c_d.value)}, so that fraction is "
+                          f"{'greater' if a_d.value < c_d.value else 'less'}")
         if m == "compare each with one half":
             t.step("frac.meth_half", [a_n, a_d, c_n, c_d], "compare each with one half", opts, result=m)
             r1 = against_half(t, a_n, a_d, "the first fraction")
@@ -752,6 +788,23 @@ def range_method(t, inputs):
     m = t.pick("range", RANGE_METHODS, "any number in the range")
     t.step("cnt.meth_next" if m == RANGE_METHODS[0] else "cnt.meth_choose", inputs, m, RANGE_OPTS, result=m)
     return m
+
+
+def choose_checked(t, inputs, inside, outside, compare, unit=""):
+    """A number chosen and checked against the bounds (LOG item 41): compare(n) writes the comparisons
+    (with the lower bound first, if there is one, then the upper) and returns them; keep the number if it
+    is inside, otherwise choose again. One route chooses a number above the range first (review 4 L-e)."""
+    vals = [inside]
+    if outside is not None and t.pick("range_first", ["a number inside", "a number above the range"], "the first try") != "a number inside":
+        vals = [outside, inside]
+    opts = (["keep it", "try another"], "the number is above the lower bound and below the upper one")
+    for v in vals:
+        n = t.step("cnt.choose", inputs, f"try {v:,}{unit}", result=v)
+        rels = compare(n)
+        if v == inside:
+            t.step("cnt.decide_keep", rels, f"{v:,} is inside the range: keep it", opts)
+            return n
+        t.step("cnt.decide_try_again", rels, f"{v:,} is not below the upper bound: try another", opts)
 
 
 MIX_METHODS = ["wholes and parts separately", "turn each into parts"]
