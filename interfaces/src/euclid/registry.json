@@ -1,0 +1,570 @@
+{
+ "registry": {
+  "op.circle": {
+   "role": "execute",
+   "caption": "circle with centre through point"
+  },
+  "op.join": {
+   "role": "execute",
+   "caption": "join two points"
+  },
+  "op.extend": {
+   "role": "execute",
+   "caption": "extend a segment"
+  },
+  "tool.equilateral": {
+   "role": "execute",
+   "caption": "equilateral triangle on a segment"
+  },
+  "tool.cut": {
+   "role": "execute",
+   "caption": "cut off from the greater a part equal to the less"
+  },
+  "tool.bisect_angle": {
+   "role": "execute",
+   "caption": "bisect an angle"
+  },
+  "inf.radii": {
+   "role": "infer",
+   "caption": "radii of one circle are equal"
+  },
+  "inf.trans_seg": {
+   "role": "infer",
+   "caption": "equal to the same are equal (segments)"
+  },
+  "inf.sub_seg": {
+   "role": "infer",
+   "caption": "equals from equals (segments)"
+  },
+  "inf.sub_ang": {
+   "role": "infer",
+   "caption": "equals from equals (angles)"
+  },
+  "inf.sub_sum": {
+   "role": "infer",
+   "caption": "equals from equals (angle sums)"
+  },
+  "inf.sas_side": {
+   "role": "infer",
+   "caption": "SAS: third sides equal"
+  },
+  "inf.sas_ang": {
+   "role": "infer",
+   "caption": "SAS: remaining angles equal"
+  },
+  "inf.sss_ang": {
+   "role": "infer",
+   "caption": "SSS: corresponding angles equal"
+  },
+  "inf.straight": {
+   "role": "infer",
+   "caption": "angles on a straight line make two right angles"
+  },
+  "inf.right_eq": {
+   "role": "infer",
+   "caption": "right angles are equal"
+  },
+  "inf.equal_supp_right": {
+   "role": "infer",
+   "caption": "equal adjacent angles on a line are right"
+  },
+  "rec.mark": {
+   "role": "recognize",
+   "caption": "read marked equalities"
+  },
+  "rec.sas": {
+   "role": "recognize",
+   "caption": "find two triangles matching SAS data"
+  },
+  "rec.sss": {
+   "role": "recognize",
+   "caption": "find two triangles matching SSS data"
+  },
+  "rec.self": {
+   "role": "recognize",
+   "caption": "match a triangle with itself in another vertex order"
+  },
+  "ch.circle_locus": {
+   "role": "choose",
+   "caption": "use a circle as locus"
+  },
+  "ch.sas": {
+   "role": "choose",
+   "caption": "equal parts of triangles: SAS"
+  },
+  "ch.sss": {
+   "role": "choose",
+   "caption": "equal angles: SSS"
+  },
+  "ch.transfer_len": {
+   "role": "choose",
+   "caption": "transfer a length via triangle and circles"
+  },
+  "ch.bisect_angle": {
+   "role": "choose",
+   "caption": "equal cut-offs then apex"
+  },
+  "ch.bisect_seg": {
+   "role": "choose",
+   "caption": "triangle on segment then bisect apex"
+  },
+  "ch.extend_pairs": {
+   "role": "choose",
+   "caption": "extend equal sides, build congruent pairs"
+  },
+  "tool.parallel": {
+   "role": "execute",
+   "caption": "draw a parallel through a point"
+  },
+  "inf.par_alt": {
+   "role": "infer",
+   "caption": "parallels make alternate angles equal"
+  },
+  "inf.alt_par": {
+   "role": "infer",
+   "caption": "equal alternate angles make lines parallel"
+  },
+  "inf.asa_side": {
+   "role": "infer",
+   "caption": "ASA: remaining sides equal"
+  },
+  "inf.sum_ang": {
+   "role": "infer",
+   "caption": "substitute equal angles into a sum"
+  },
+  "inf.par_area": {
+   "role": "infer",
+   "caption": "parallelograms on equal bases between the same parallels are equal"
+  },
+  "inf.sub_area": {
+   "role": "infer",
+   "caption": "equals from equals (areas)"
+  },
+  "inf.cong_area": {
+   "role": "infer",
+   "caption": "SAS: triangles equal in area"
+  },
+  "rec.asa": {
+   "role": "recognize",
+   "caption": "find two triangles matching ASA data"
+  },
+  "rec.alt": {
+   "role": "recognize",
+   "caption": "find alternate angles on a transversal"
+  },
+  "ch.asa": {
+   "role": "choose",
+   "caption": "equal sides of triangles: ASA"
+  },
+  "ch.par_through_vertex": {
+   "role": "choose",
+   "caption": "draw a parallel through a vertex"
+  },
+  "ch.decompose": {
+   "role": "choose",
+   "caption": "decompose into a common part plus equal pieces"
+  },
+  "inf.ext_gt": {
+   "role": "infer",
+   "caption": "exterior angle exceeds each interior opposite angle"
+  },
+  "inf.side_ang_gt": {
+   "role": "infer",
+   "caption": "greater side subtends greater angle"
+  },
+  "inf.ang_side_gt": {
+   "role": "infer",
+   "caption": "greater angle is subtended by greater side"
+  },
+  "inf.whole_gt": {
+   "role": "infer",
+   "caption": "the whole is greater than the part"
+  },
+  "inf.gt_trans": {
+   "role": "infer",
+   "caption": "greater than a greater is greater"
+  },
+  "inf.eq_gt": {
+   "role": "infer",
+   "caption": "substitute equals in an inequality"
+  },
+  "rec.ext": {
+   "role": "recognize",
+   "caption": "find an exterior angle and its interior opposites"
+  },
+  "scope.assume_not": {
+   "role": "scope",
+   "caption": "assume the negation"
+  },
+  "scope.close_contra": {
+   "role": "scope",
+   "caption": "discharge: the assumption is impossible"
+  },
+  "inf.contra": {
+   "role": "infer",
+   "caption": "a part cannot equal the whole"
+  },
+  "ch.indirect": {
+   "role": "choose",
+   "caption": "prove by contradiction"
+  },
+  "tool.copy": {
+   "role": "execute",
+   "caption": "place at a point a segment equal to a given one"
+  },
+  "tool.copy_angle": {
+   "role": "execute",
+   "caption": "construct at a point an angle equal to a given one"
+  },
+  "ch.cut_off": {
+   "role": "choose",
+   "caption": "copy the less to an endpoint, then a circle"
+  },
+  "ch.copy_angle": {
+   "role": "choose",
+   "caption": "copy an angle via a triangle with equal sides"
+  },
+  "ch.parallel_by_alt": {
+   "role": "choose",
+   "caption": "parallel by copying an alternate angle"
+  },
+  "jdg.sas": {
+   "role": "recognize",
+   "caption": "judge whether SAS data are present"
+  },
+  "jdg.sss": {
+   "role": "recognize",
+   "caption": "judge whether SSS data are present"
+  },
+  "jdg.asa": {
+   "role": "recognize",
+   "caption": "judge whether ASA data are present"
+  },
+  "ch.extend_isosceles": {
+   "role": "choose",
+   "caption": "extend a side to make an isosceles triangle"
+  }
+ },
+ "base": [
+  "op.circle",
+  "op.extend",
+  "op.join",
+  "rec.mark"
+ ],
+ "problems": {
+  "equilateral-on-segment": {
+   "circles": [
+    "ch.circle_locus",
+    "op.circle",
+    "op.circle",
+    "op.join",
+    "op.join",
+    "inf.radii",
+    "inf.radii",
+    "inf.trans_seg"
+   ]
+  },
+  "copy-segment-to-point": {
+   "with-tool": [
+    "ch.transfer_len",
+    "op.join",
+    "tool.equilateral",
+    "op.extend",
+    "op.extend",
+    "op.circle",
+    "op.circle",
+    "inf.radii",
+    "inf.radii",
+    "inf.sub_seg",
+    "inf.trans_seg"
+   ],
+   "inline": [
+    "ch.transfer_len",
+    "op.join",
+    "ch.circle_locus",
+    "op.circle",
+    "op.circle",
+    "op.join",
+    "op.join",
+    "inf.radii",
+    "inf.radii",
+    "inf.trans_seg",
+    "op.extend",
+    "op.extend",
+    "op.circle",
+    "op.circle",
+    "inf.radii",
+    "inf.radii",
+    "inf.sub_seg",
+    "inf.trans_seg"
+   ]
+  },
+  "bisect-angle": {
+   "with-tools": [
+    "ch.bisect_angle",
+    "tool.cut",
+    "op.join",
+    "tool.equilateral",
+    "op.join",
+    "rec.sss",
+    "inf.sss_ang"
+   ]
+  },
+  "bisect-segment": {
+   "with-tools": [
+    "ch.bisect_seg",
+    "tool.equilateral",
+    "tool.bisect_angle",
+    "rec.sas",
+    "inf.sas_side"
+   ]
+  },
+  "sas-third-side": {
+   "direct": [
+    "rec.mark",
+    "inf.sas_side"
+   ]
+  },
+  "sas-angle": {
+   "direct": [
+    "rec.mark",
+    "inf.sas_ang"
+   ]
+  },
+  "sss-angle": {
+   "direct": [
+    "rec.mark",
+    "inf.sss_ang"
+   ]
+  },
+  "sas-in-clutter": {
+   "direct": [
+    "rec.mark",
+    "ch.sas",
+    "rec.sas",
+    "inf.sas_ang"
+   ]
+  },
+  "choose-sas-test": {
+   "direct": [
+    "rec.mark",
+    "rec.sas",
+    "ch.sas"
+   ]
+  },
+  "choose-sss-test": {
+   "direct": [
+    "rec.mark",
+    "rec.sss",
+    "ch.sss"
+   ]
+  },
+  "choose-asa-test": {
+   "direct": [
+    "rec.mark",
+    "rec.asa",
+    "ch.asa"
+   ]
+  },
+  "vertical-angles": {
+   "direct": [
+    "inf.straight",
+    "inf.straight",
+    "inf.sub_sum"
+   ]
+  },
+  "isosceles-base-angles": {
+   "self-congruence": [
+    "rec.mark",
+    "ch.sas",
+    "rec.self",
+    "inf.sas_ang"
+   ],
+   "extension": [
+    "ch.extend_pairs",
+    "op.extend",
+    "op.extend",
+    "tool.cut",
+    "op.join",
+    "op.join",
+    "rec.sas",
+    "inf.sas_side",
+    "inf.sas_ang",
+    "inf.sub_seg",
+    "rec.sas",
+    "inf.sas_ang",
+    "inf.sub_ang"
+   ]
+  },
+  "perp-bisector-equidistant": {
+   "sas": [
+    "rec.mark",
+    "ch.sas",
+    "rec.sas",
+    "inf.right_eq",
+    "inf.sas_side"
+   ]
+  },
+  "isosceles-median-perpendicular": {
+   "sss": [
+    "rec.mark",
+    "ch.sss",
+    "rec.sss",
+    "inf.sss_ang",
+    "inf.straight",
+    "inf.equal_supp_right"
+   ]
+  },
+  "alternate-angles-from-parallel": {
+   "direct": [
+    "rec.mark",
+    "rec.alt",
+    "inf.par_alt"
+   ]
+  },
+  "parallel-from-alternate": {
+   "direct": [
+    "rec.mark",
+    "rec.alt",
+    "inf.alt_par"
+   ]
+  },
+  "triangle-angle-sum": {
+   "parallel": [
+    "ch.par_through_vertex",
+    "tool.parallel",
+    "rec.alt",
+    "inf.par_alt",
+    "rec.alt",
+    "inf.par_alt",
+    "inf.straight",
+    "inf.sum_ang"
+   ]
+  },
+  "parallelogram-opposite-sides": {
+   "asa": [
+    "rec.mark",
+    "op.join",
+    "rec.alt",
+    "inf.par_alt",
+    "rec.alt",
+    "inf.par_alt",
+    "ch.asa",
+    "rec.asa",
+    "inf.asa_side"
+   ]
+  },
+  "parallelograms-same-base": {
+   "decompose": [
+    "rec.mark",
+    "ch.decompose",
+    "rec.alt",
+    "inf.par_alt",
+    "ch.sas",
+    "rec.sas",
+    "inf.cong_area",
+    "inf.sub_area"
+   ]
+  },
+  "use-parallelogram-area": {
+   "direct": [
+    "rec.mark",
+    "inf.par_area"
+   ]
+  },
+  "cut-off-from-greater": {
+   "copy-then-circle": [
+    "ch.cut_off",
+    "tool.copy",
+    "op.circle",
+    "inf.radii",
+    "inf.trans_seg"
+   ]
+  },
+  "copy-angle": {
+   "triangle": [
+    "ch.copy_angle",
+    "op.join",
+    "tool.copy",
+    "tool.copy",
+    "op.circle",
+    "op.circle",
+    "op.join",
+    "op.join",
+    "inf.radii",
+    "inf.radii",
+    "inf.trans_seg",
+    "inf.trans_seg",
+    "rec.sss",
+    "inf.sss_ang"
+   ]
+  },
+  "parallel-through-point": {
+   "alternate": [
+    "ch.parallel_by_alt",
+    "op.join",
+    "tool.copy_angle",
+    "op.extend",
+    "rec.alt",
+    "inf.alt_par"
+   ]
+  },
+  "indirect-proof": {
+   "direct": [
+    "rec.mark",
+    "ch.indirect",
+    "scope.assume_not",
+    "inf.whole_gt",
+    "inf.contra",
+    "scope.close_contra"
+   ]
+  },
+  "exterior-angle-use": {
+   "direct": [
+    "rec.mark",
+    "rec.ext",
+    "inf.ext_gt"
+   ]
+  },
+  "greater-side-greater-angle": {
+   "direct": [
+    "rec.mark",
+    "inf.side_ang_gt"
+   ]
+  },
+  "greater-angle-greater-side": {
+   "direct": [
+    "rec.mark",
+    "inf.ang_side_gt"
+   ]
+  },
+  "equal-angles-equal-sides": {
+   "indirect": [
+    "rec.mark",
+    "ch.indirect",
+    "scope.assume_not",
+    "tool.cut",
+    "op.join",
+    "ch.sas",
+    "rec.sas",
+    "inf.cong_area",
+    "inf.whole_gt",
+    "inf.contra",
+    "scope.close_contra"
+   ]
+  },
+  "triangle-inequality": {
+   "extend": [
+    "ch.extend_isosceles",
+    "op.extend",
+    "tool.cut",
+    "op.join",
+    "rec.self",
+    "inf.sas_ang",
+    "inf.whole_gt",
+    "inf.ang_side_gt",
+    "inf.eq_gt"
+   ]
+  }
+ }
+}

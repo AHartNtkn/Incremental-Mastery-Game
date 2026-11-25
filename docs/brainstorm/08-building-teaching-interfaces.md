@@ -27,9 +27,9 @@ sketches; nothing here extends them.
    - an **engine** that knows nothing about geometry: the skill-interface
      contract, holes and call trees, the move log, lesson/test/guide modes,
      the guide runner, the route enumerator and the gate runner;
-   - a **domain kit** per subject (Euclid first): the shared figure and
-     proof workspace, the base gestures (join, circle, extend, mark a
-     crossing), the rule shelf, the visual vocabulary;
+   - a **domain kit** per subject: the shared workspace, the subject's base
+     gestures (declared base, performed by the player, never automatic),
+     the rule shelf, the visual vocabulary;
    - **skill modules**, one per registry production, each holding exactly
      that unit's moves, its gesture, its annotation templates, its menus
      with declared foils, its checker, and the unit's own gate items with
@@ -55,17 +55,16 @@ found: what the trace says and what the interface lets the player do drift
 apart, and nobody notices. Three concrete ways they drift:
 
 - **The interface reveals steps the trace omits.** A real inference
-  interface makes the player locate the premises on the figure, pick the
-  rule from a shelf that has other rules on it, and state the conclusion.
+  interface makes the player locate the premises, pick the rule from a
+  shelf that has other rules on it, and state the conclusion.
   Whether those are one unit or three is a registry question, but it can
   only be asked once the gesture exists.
 - **The interface admits routes the author did not think of.** A shortcut
   through a tool, or a tie between two methods, only shows up if someone
   searches the interface's state graph.
-- **Co-occurrence merges are artefacts of the bank.** `inf.trans_seg` is
-  merged into `inf.radii` today only because they always appear together in
-  the hand traces. A realized gate for the radii inference shows whether
-  they separate.
+- **Co-occurrence merges are artefacts of the bank.** Two steps that always
+  appear together in the hand traces are merged into one atom. A realized
+  gate for one of them shows whether they separate.
 
 So the trace is read off the interface, and the hand trace is a test.
 
@@ -86,31 +85,22 @@ Each unit gets one module, named by its registry id. It declares:
 | gate items | whole unsupplied tasks: givens generator, goal, move budget, palette mask if any, and the annotated solution script | G4–G7 |
 | lesson items | worked examples (guide scripts), practice items; may supply work | review |
 
-The domain kit supplies everything that is floor or base: drawing what a
-compass draws while it is dragged (tool physics), keeping marks attached to
-the parts they label, the ledger's layout, labels for new points. Nothing
-in the kit may produce a statement, a point the player didn't mark, or an
-equality mark the player didn't place.
+The domain kit supplies everything that is floor: what a drawing tool
+draws by itself while it is dragged (tool physics), keeping marks attached
+to the parts they label, the layout, labels for new objects. Nothing in the
+kit may produce a statement, a result or an object the player didn't make.
 
-### What this means for Euclid
+### Subject specifics
 
-- **Constructions:** the player drags a compass from a centre to a point,
-  joins and extends with a straightedge, and marks a crossing by tapping it
-  (base gestures, performed by the player, never automatic: the prototype's
-  auto-intersections go).
-- **Inferences** are statement-and-reason, the way a careful written proof
-  is: the player drags a rule card from the shelf to the ledger, fills its
-  premise slots by tapping figure parts, then places the conclusion marks
-  (ticks on the two segments, arcs on the two angles) on the figure. The
-  interface never writes a conclusion. A wrong conclusion, a wrong premise,
-  or the wrong rule can all be committed and are graded.
-- **The shelf is a menu.** It offers the rules whose conclusion sort matches
-  the goal sort, from the palette the item declares (note 15 §7.12 item 3).
-  Choice and recognition events are emitted by the engine from the menu at
-  each commit site, not written by authors.
-- **Recognition** (find the two triangles matching SAS data) is a drag of a
-  triangle outline onto another with a vertex correspondence; foils are the
-  confusable pairs that menu coverage requires.
+How the contract applies to a particular subject (its workspace, gestures
+and first skills) is written next to that subject's content, not here,
+because the person who will learn the subject reads these notes (decision
+2026-11-25, below). For Book I it is
+`content/euclid-book1/interfaces.md`. One general rule that every kit
+follows: a step that states a result (a conclusion, a computed value) is
+always a player commit, including its reason; the interface never writes a
+result, and a wrong result, wrong premise or wrong rule can all be
+committed and are graded.
 
 ## 3. How problems, annotations and the registry link
 
@@ -194,36 +184,39 @@ the DAG review did.
    ordering of options).
 7. No chrome the step does not need.
 
-Anthony playtests each batch; his verdict overrides the rubric.
+**No playtest by the learner.** Anthony is the learner for the test
+subject, so he does not review or play its problems, lessons or
+annotations (decision 2026-11-25). Quality of subject content rests on the
+automated gates and the fresh reviewers. Human testing of the engine's
+feel (gestures, guide pacing, layout) uses content from a subject he
+already knows, such as the 4th-grade slice, built on the same engine and
+domain-independent parts.
 
 ## 6. First vertical slice
 
-The bottom of the construction chain, which exercises every layer:
-
-- `gate:inf.radii`: the radii inference on its own (inference ledger, rule
-  shelf, conclusion marks). Its item also shows whether `inf.trans_seg`
-  separates from it.
-- `gate:inf.trans_seg` if it separates.
-- `equilateral-on-segment`: construction canvas, base gestures, the circle
-  choice among base tools, inference holes inside a construction.
-- `copy-segment-to-point`: the equilateral construction used as a tool, as
-  a hole filled compact (cite) or expanded (draw it again), which is the
-  composition test.
+A few skills at the bottom of one chain of the test subject's DAG, chosen
+so the slice exercises every layer: a single inference on its own, a
+second inference that the hand traces currently merge with it, a
+construction that uses both inside it, and a construction that calls that
+construction as a tool, filled compact (cite) or expanded (redo it), which
+is the composition test. The list is in the subject's own interface note.
 
 The slice is done when all nine gates pass on it, the derived routes are
 handed to the DAG thread, and the fresh review is back.
 
 ## 7. Questions the slice will raise for the DAG thread
 
-These are registry and procedure questions, so they go to the DAG thread
-(and procedure-only ones to `docs/theory`), not decided here:
+Registry and procedure questions go to the DAG thread (and procedure-only
+ones to `docs/theory`), not decided here. The ones already visible:
 
 - Is locating an inference's premises part of the inference unit or its
-  own recognition unit? (The interface makes it a separate tap; the
-  registry decides the key.)
+  own recognition unit? The interface makes it a separate tap; the
+  registry decides the key.
 - Does picking the rule from a shelf with other rules on it add a choice
-  and negative judgments at every inference site of every rider (§7.15
-  item 5)? If so, the shelf's palette per item becomes a design input with
-  real DAG consequences.
-- What palette does a single-step gate declare: base plus its own unit, or
-  everything before it in the order?
+  and negative judgments at every inference site (§7.15 item 5)? If so,
+  each item's palette becomes a design input with DAG consequences.
+- What palette does a single-step gate declare: base plus its own unit,
+  or everything before it in the order?
+- Plan choices whose grounds are unrecorded are not posed as separate
+  commits by any interface; they show only through the moves made. Are
+  they graded steps (§7.13 item 5)?

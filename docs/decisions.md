@@ -427,3 +427,18 @@ build rules; details in
 - **Independent review of the Euclid DAG (Claude decided each
   recommendation):** see `content/euclid-book1/LOG.md` item 35. The
   general rules are note 15 §7.15.
+
+## 2026-11-25: The learner never reviews the test subject's content
+
+- **Rule (Anthony):** the test subject (Euclid Book I) was chosen because
+  Anthony doesn't know it, and he will be its learner. He does not review
+  or playtest its problems, lessons, annotations or solutions, and reports
+  to him about it stay at the level of architecture and process, with no
+  subject content (no specific results, constructions or solutions).
+- **Consequence:** quality of subject content rests on the automated gates
+  and independent fresh reviewers
+  ([brainstorm 08](brainstorm/08-building-teaching-interfaces.md) §§4–5).
+  Human testing of an interface's feel uses a subject Anthony already
+  knows (for example the 4th-grade slice) on the same engine. Subject
+  specifics of the interfaces live beside the content
+  (`content/euclid-book1/`), not in `docs/`.
