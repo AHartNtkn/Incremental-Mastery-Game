@@ -20,7 +20,7 @@ export type Cand = { id: string; s: string[]; kind?: FactKind; ask?: string };
 /** The player's answer to a recognition question. */
 export type Answer = { cand: string; unit: string; ans: string; sound: boolean };
 export type Rejection = { cand: string; unit: string; sound: boolean };
-export type EState = { pts: Pt[]; objs: Obj[]; facts: Fact[]; nObj: number; nFact: number; cited?: { unit: string; pts: string[] }[]; cands?: Cand[]; rejected?: Rejection[]; answers?: Answer[] };
+export type EState = { pts: Pt[]; objs: Obj[]; facts: Fact[]; nObj: number; nFact: number; cited?: { unit: string; pts: string[] }[]; cands?: Cand[]; rejected?: Rejection[]; answers?: Answer[]; tris?: string[] };
 
 /** What a commit actually changed, read off the two states (G3 audits this against the commit). */
 export function audit(before: EState, after: EState): { kind: string; unit?: string }[] {

@@ -23,7 +23,7 @@ function linesFor(s: EState, f: string, E: string, F: string): [string, string] 
 }
 
 export const parAltDef: InferenceDef = {
-  unit: "inf.par_alt", kind: "infer.par_alt", slots: ["par", "pt", "pt"], caption: "parallels make alternate angles equal", concl: "ang_eq", ordered: true, maxDeps: 10,
+  unit: "inf.par_alt", kind: "infer.par_alt", slots: ["par", "pt", "pt"], caption: "parallels make alternate angles equal", concl: "ang_eq", maxDeps: 10,
   premiseError: (s, [f, E, F]) => {
     if (!linesFor(s, f, E, F)) return `${E} and ${F} are not where the transversal crosses the two parallels.`;
     if (!lineThrough(s, E, F)) return `No drawn line crosses both parallels at ${E} and ${F}.`;
@@ -35,13 +35,16 @@ export const parAltDef: InferenceDef = {
   },
   conclusionSegs: (s, [f, E, F]) => {
     const ends = fact(s, f)!.s.flatMap((x) => segPts(x));
-    return [E, F].flatMap((v) => ends.flatMap((P) => [ang(P, v, v === E ? F : E)]));
+    // toward the other crossing and toward the transversal's far end: alternate, same-side, corresponding, vertical
+    const tr = lineThrough(s, E, F);
+    const away = (v: string, w: string) => (tr ? [tr.a, tr.b].filter((p) => p !== w && Math.hypot(pt(s, p).x - pt(s, v).x, pt(s, p).y - pt(s, v).y) < Math.hypot(pt(s, p).x - pt(s, w).x, pt(s, p).y - pt(s, w).y)) : []);
+    return [E, F].flatMap((v) => { const w = v === E ? F : E; return ends.flatMap((P) => [w, ...away(v, w)].map((R) => ang(P, v, R))); });
   },
   deps: (s, [f, E, F]) => [`fact:${f}`, ...lineDeps(s, [E, F])],
 };
 
 export const altParDef: InferenceDef = {
-  unit: "inf.alt_par", kind: "infer.alt_par", slots: ["afact", "pt", "pt"], caption: "equal alternate angles make lines parallel", concl: "par", ordered: true, maxDeps: 10,
+  unit: "inf.alt_par", kind: "infer.alt_par", slots: ["afact", "pt", "pt"], caption: "equal alternate angles make lines parallel", concl: "par", maxDeps: 10,
   premiseError: (s, [f, E, F]) => {
     const [a1, a2] = fact(s, f)!.s.map(angPts);
     const at = (a: string[], v: string, w: string) => a[1] === v && (a[0] === w || a[2] === w);
@@ -96,7 +99,7 @@ function crossingOf(s: EState, q: string) {
 
 /** Find the angle alternate to a given one (the transversal crosses two lines at E and F). */
 export const recAltDef: RecognitionDef = {
-  unit: "rec.alt", kind: "pick.alt", caption: "alternate angle",
+  unit: "rec.alt", kind: "pick.alt", caption: "alternate angle", question: ([q]) => `The angle alternate to ∠${q}:`,
   // Every angle at either crossing between the line there and the transversal, one name per angle:
   // the alternate one and the confusable ones (vertical, corresponding, same-side interior).
   options: (s, [q]) => {

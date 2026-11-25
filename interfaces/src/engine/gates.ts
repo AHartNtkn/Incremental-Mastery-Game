@@ -215,7 +215,10 @@ export function g7Routes<S>(cat: Catalog<S>, it: Item<S>, e: Enumeration, realiz
     // the node of a unit the item calls (an edge another item's routes make).
     const viaCall = e.exhausted && (e.forced.includes(u) || e.forced.some((c) => { const nc = cat.modules.get(c)?.node; return !!nc && nc !== it.node && (predsOf?.(nc).has(n!) ?? false); }));
     // A choice gate's claim names its menu: the options are the claim, not prior help.
-    const menuOfClaim = /^choose\[[^|\]]+\|([^\]]*)\]$/.exec(it.claim)?.[1].split(",") ?? [];
+    // Only options present purely as foils: not the picked one and on no admitted route (note 15
+    // §7.15 item 10); the forcing test already shows no foil can be used to succeed.
+    const cm = /^choose\[([^|\]]+)\|([^\]]*)\]$/.exec(it.claim);
+    const menuOfClaim = cm && e.exhausted ? cm[2].split(",").filter((o) => o !== cm[1] && !e.possible.includes(o)) : [];
     if (u !== it.claim && n && !preds.has(n) && !viaCall && !menuOfClaim.includes(u)) f.push(`palette unit ${u} (node ${n}) is not a strict predecessor of ${it.node}`);
   }
   const baseUnits = new Set(cat.base.map((b) => b.unit));

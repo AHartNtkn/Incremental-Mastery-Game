@@ -731,7 +731,7 @@
   "cap": 1,
   "exhausted": true,
   "depthCompleted": 1,
-  "states": 92,
+  "states": 90,
   "routes": {
    "r1": [
     "inf.par_alt"
@@ -739,7 +739,7 @@
   },
   "witnesses": [
    [
-    "∠DFE = ∠AEF by parallels make alternate angles equal from f1, F, E"
+    "∠BEF = ∠CFE by parallels make alternate angles equal from f1, E, F"
    ]
   ],
   "forced": [
@@ -766,7 +766,7 @@
   "cap": 1,
   "exhausted": true,
   "depthCompleted": 1,
-  "states": 106,
+  "states": 97,
   "routes": {
    "r1": [
     "inf.alt_par"
@@ -774,7 +774,7 @@
   },
   "witnesses": [
    [
-    "DF ∥ BE by equal alternate angles make lines parallel from f1, F, E"
+    "BE ∥ DF by equal alternate angles make lines parallel from f1, E, F"
    ]
   ],
   "forced": [
@@ -826,6 +826,328 @@
   ],
   "twoDistance": {
    "dPlus": 2,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:rec.sas": {
+  "item": "rec-sas-gate",
+  "claim": "rec.sas",
+  "palette": [
+   "rec.sas",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 2,
+  "routes": {
+   "r1": [
+    "rec.sas"
+   ]
+  },
+  "witnesses": [
+   [
+    "q1: ABC|DEF"
+   ]
+  ],
+  "forced": [
+   "rec.sas"
+  ],
+  "possible": [
+   "rec.sas"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:rec.sss": {
+  "item": "rec-sss-gate",
+  "claim": "rec.sss",
+  "palette": [
+   "rec.sss",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 2,
+  "routes": {
+   "r1": [
+    "rec.sss"
+   ]
+  },
+  "witnesses": [
+   [
+    "q1: ABC|DEF"
+   ]
+  ],
+  "forced": [
+   "rec.sss"
+  ],
+  "possible": [
+   "rec.sss"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:rec.asa": {
+  "item": "rec-asa-gate",
+  "claim": "rec.asa",
+  "palette": [
+   "rec.asa",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 2,
+  "routes": {
+   "r1": [
+    "rec.asa"
+   ]
+  },
+  "witnesses": [
+   [
+    "q1: ABC|DEF"
+   ]
+  ],
+  "forced": [
+   "rec.asa"
+  ],
+  "possible": [
+   "rec.asa"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:jdg.sas": {
+  "item": "jdg-sas-gate",
+  "claim": "jdg.sas",
+  "palette": [
+   "jdg.sas",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 3,
+  "exhausted": true,
+  "depthCompleted": 3,
+  "states": 8,
+  "routes": {
+   "r1": [
+    "jdg.sas",
+    "jdg.sas",
+    "jdg.sas"
+   ]
+  },
+  "witnesses": [
+   [
+    "q1: no",
+    "q2: yes",
+    "q3: no"
+   ]
+  ],
+  "forced": [
+   "jdg.sas"
+  ],
+  "possible": [
+   "jdg.sas"
+  ],
+  "twoDistance": {
+   "dPlus": 3,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:jdg.sss": {
+  "item": "jdg-sss-gate",
+  "claim": "jdg.sss",
+  "palette": [
+   "jdg.sss",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 3,
+  "exhausted": true,
+  "depthCompleted": 3,
+  "states": 8,
+  "routes": {
+   "r1": [
+    "jdg.sss",
+    "jdg.sss",
+    "jdg.sss"
+   ]
+  },
+  "witnesses": [
+   [
+    "q1: no",
+    "q2: yes",
+    "q3: no"
+   ]
+  ],
+  "forced": [
+   "jdg.sss"
+  ],
+  "possible": [
+   "jdg.sss"
+  ],
+  "twoDistance": {
+   "dPlus": 3,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:jdg.asa": {
+  "item": "jdg-asa-gate",
+  "claim": "jdg.asa",
+  "palette": [
+   "jdg.asa",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 3,
+  "exhausted": true,
+  "depthCompleted": 3,
+  "states": 8,
+  "routes": {
+   "r1": [
+    "jdg.asa",
+    "jdg.asa",
+    "jdg.asa"
+   ]
+  },
+  "witnesses": [
+   [
+    "q1: no",
+    "q2: yes",
+    "q3: no"
+   ]
+  ],
+  "forced": [
+   "jdg.asa"
+  ],
+  "possible": [
+   "jdg.asa"
+  ],
+  "twoDistance": {
+   "dPlus": 3,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:rec.self": {
+  "item": "rec-self-gate",
+  "claim": "rec.self",
+  "palette": [
+   "rec.self",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 2,
+  "exhausted": true,
+  "depthCompleted": 2,
+  "states": 4,
+  "routes": {
+   "r1": [
+    "rec.self",
+    "rec.self"
+   ]
+  },
+  "witnesses": [
+   [
+    "q1: ABC→ACB",
+    "q2: DEF→DFE"
+   ]
+  ],
+  "forced": [
+   "rec.self"
+  ],
+  "possible": [
+   "rec.self"
+  ],
+  "twoDistance": {
+   "dPlus": 2,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:inf.asa_side": {
+  "item": "asa-side-gate",
+  "claim": "inf.asa_side",
+  "palette": [
+   "inf.asa_side"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 54,
+  "routes": {
+   "r1": [
+    "inf.asa_side"
+   ]
+  },
+  "witnesses": [
+   [
+    "BC = EF by ASA: the remaining sides from f1, f2, f3"
+   ]
+  ],
+  "forced": [
+   "inf.asa_side"
+  ],
+  "possible": [
+   "inf.asa_side"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
    "dMinus": null,
    "forced": true
   },

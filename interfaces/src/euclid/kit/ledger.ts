@@ -184,6 +184,8 @@ export const rejectOracle = (spec: MoveSpec<EState>) => (s: EState): Move[] => s
  */
 export type RecognitionDef = {
   unit: string; kind: string; caption: string;
+  /** The question as the view shows it. */
+  question(about: string[]): string;
   /** Type-correct answers to the question (right and wrong). */
   options(s: EState, about: string[]): string[];
   /** Whether the answer is right (scoring only). */
@@ -193,8 +195,10 @@ export type RecognitionDef = {
 };
 /** Captions of recognition questions, for views. */
 export const RECOG: Record<string, string> = {};
+export const RECOG_Q: Record<string, (about: string[]) => string> = {};
 export function answerSpec(def: RecognitionDef): MoveSpec<EState> {
   RECOG[def.unit] = def.caption;
+  RECOG_Q[def.unit] = def.question;
   const qs = (s: EState) => (s.cands ?? []).filter((c) => c.ask === def.unit);
   const open = (s: EState) => qs(s).filter((c) => !(s.answers ?? []).some((a) => a.cand === c.id));
   const q = (s: EState, m: Move) => qs(s).find((c) => c.id === String(m.args[0]))!;

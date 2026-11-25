@@ -13,7 +13,7 @@ import { Session, type Mode } from "../../engine/session";
 import { scriptOf } from "../../engine/annotate";
 import type { Item, Move } from "../../engine/types";
 import { catalog } from "../catalog";
-import { arities, isFactSlot, RECOG, SLOT_KIND, SLOTS, type Slot } from "../kit/ledger";
+import { arities, isFactSlot, RECOG_Q, SLOT_KIND, SLOTS, type Slot } from "../kit/ledger";
 import { ang, segParts, EXT_LEN, kindOf as factKind, openCrossings, pt, shape, stmtText, type EState, type FactKind } from "../kit/state";
 
 type Tool = "compass" | "straightedge" | "extend";
@@ -21,6 +21,8 @@ type DState = { ws: EState; draft?: { kind: Tool; from: string; to: string }; pe
 type Builder = { kind: string; slots: Slot[]; filled: string[]; concl: string[] } | { kind: "cite.equilateral"; seg?: [string, string] };
 
 const W = 640, H = 460;
+/** A per-seed order for answer buttons, so a button's position never gives the answer away. */
+const mix = (seed: number, x: string) => { let h = 2166136261 ^ seed; for (const ch of x) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
 /** Points per conclusion part: two name a segment, three an angle (vertex in the middle). */
 const partSize = (k: FactKind) => (segParts(k) ? 2 : 3);
 const conclParts = (k: FactKind, pts: string[]) => {
@@ -278,10 +280,10 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
                 const spec = catalog.visible(item.palette).find((sp) => sp.unit === c.ask);
                 return (
                   <li key={c.id} style={highlight.has(c.id) ? { outline: "2px solid var(--accent)" } : undefined}>
-                    The {RECOG[c.ask] ?? c.ask} to ∠{c.s[0]}:{" "}
+                    {RECOG_Q[c.ask]?.(c.s) ?? c.ask}{" "}
                     {answered ? <span className="why">(picked ∠{answered.ans})</span>
-                      : spec?.offers(ws).filter((m) => m.args[0] === c.id).map((m) => (
-                        <button key={String(m.args[1])} disabled={!!session.submitted} onClick={() => commit(m)}>∠{String(m.args[1])}</button>))}
+                      : spec?.offers(ws).filter((m) => m.args[0] === c.id).sort((x, y) => mix(seed, String(x.args[1])) - mix(seed, String(y.args[1]))).map((m) => (
+                        <button key={String(m.args[1])} disabled={!!session.submitted} onClick={() => commit(m)}>{String(m.args[1]).length === 3 ? `∠${m.args[1]}` : String(m.args[1])}</button>))}
                   </li>
                 );
               }

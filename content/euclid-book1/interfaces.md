@@ -22,9 +22,19 @@ this file (decision 2026-11-25). The organization and gates are in
   marked unsound, and everything derived from it is unsound).
 - **The shelf is a menu:** the cards of the item's palette on the declared
   `rules` menu that have a type-correct binding in the current state. With
-  two or more on it, picking one is a graded choice (`choose[...]`, with
-  `judge-not[...]` for the others). Whether a choice is posed can depend
-  on the order of the moves (see the gate report).
+  two or more on it, picking one is a graded choice keyed by the picked
+  card and the menu class (`choose[X|options]`); not picking the others is
+  not graded (note 15 §7.15 item 5, revised). A negative judgment is graded
+  only where the interface asks for it as its own commit. Whether a choice
+  is posed, and with which menu, can depend on the order of the moves.
+  Open (DAG thread): whether a choice gate on one menu covers the same
+  choice on a larger menu.
+- **Recognition** questions (find the alternate angle, the matching pair of
+  triangles, a yes/no judgment of congruence data) are answered by picking
+  one of every type-correct option; the buttons are ordered per seed, and
+  the right answers are drawn per seed (labels, which pairs carry which
+  pattern), so no letter or position pattern carries over from the worked
+  example.
 - **Tools** (a proved construction used again) are holes. Implemented
   today: compact only. Citing the tool on its input with a side adds the
   apex and its two segments and writes no statement; stating the

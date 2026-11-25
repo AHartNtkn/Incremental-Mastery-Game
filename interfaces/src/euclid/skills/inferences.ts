@@ -81,7 +81,7 @@ const inferenceModule = (def: InferenceDef, node: string, ann: { goal: string; d
  *  binding in the current state; each foil names the confusion picking it would show. */
 export const RULES_MENU = {
   site: "rules",
-  options: ["inf.radii", "inf.trans_seg", "inf.sub_seg", "tool.equilateral", "inf.straight", "inf.sub_sum", "inf.sum_ang", "inf.right_eq", "inf.equal_supp_right", "inf.par_alt", "inf.alt_par"],
+  options: ["inf.radii", "inf.trans_seg", "inf.sub_seg", "tool.equilateral", "inf.straight", "inf.sub_sum", "inf.sum_ang", "inf.right_eq", "inf.equal_supp_right", "inf.par_alt", "inf.alt_par", "inf.asa_side"],
   foils: {
     "inf.radii": "treating any two segments from one point as radii, without a circle through both ends",
     "inf.trans_seg": "chaining two equalities that share no segment",
@@ -94,6 +94,7 @@ export const RULES_MENU = {
     "inf.equal_supp_right": "calling an angle right when the equal angles are not the two parts of one straight angle",
     "inf.par_alt": "taking angles on the same side of the transversal, or corresponding angles, as the alternate pair",
     "inf.alt_par": "concluding parallels from equal angles that are not alternate",
+    "inf.asa_side": "using two angles and a side that does not join them, or matching the triangles in the wrong order",
   },
   responseModel: "A player who wants a rule that is not on the shelf commits the closest card or no statement; both are scored as errors of the chosen card.",
 };

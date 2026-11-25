@@ -8,12 +8,15 @@ import { g, givens, jitter, mv, need, step, strict } from "./items-kit";
 
 type F = ([string, string] | { kind: "ang_eq" | "par"; s: string[] })[];
 /** Two lines AB and CD crossed by GH at E and F (order G, E, F, H along the transversal). */
-function crossed(seed: number, facts: F): EState {
+function crossed(seed: number, facts: F, relabel = false): EState {
   const j = jitter(seed), A = { x: j(70, 10), y: j(120, 15) }, B = { x: j(560, 10), y: j(135, 15) }, C = { x: j(70, 10), y: j(330, 15) }, D = { x: j(560, 10), y: j(350, 15) };
   const t1 = j(0.42, 0.06), t2 = j(0.6, 0.06);
   const E = { x: A.x + t1 * (B.x - A.x), y: A.y + t1 * (B.y - A.y) }, Fp = { x: C.x + t2 * (D.x - C.x), y: C.y + t2 * (D.y - C.y) };
   const G = { x: E.x + 0.45 * (E.x - Fp.x), y: E.y + 0.45 * (E.y - Fp.y) }, H = { x: Fp.x + 0.45 * (Fp.x - E.x), y: Fp.y + 0.45 * (Fp.y - E.y) };
-  return givens([{ id: "A", at: A }, { id: "B", at: B }, { id: "C", at: C }, { id: "D", at: D }, { id: "G", at: G }, { id: "H", at: H },
+  // Per seed, which end of each line carries which letter is drawn, so a letter pattern learned from the
+  // worked example (seed 0) does not give the answer (review of batch 3).
+  const r = rng(seed * 2081 + 5), flip = () => relabel && seed > 0 && r() < 0.5, [a, b] = flip() ? ["B", "A"] : ["A", "B"], [c, d] = flip() ? ["D", "C"] : ["C", "D"], [gg, hh] = flip() ? ["H", "G"] : ["G", "H"];
+  return givens([{ id: a, at: A }, { id: b, at: B }, { id: c, at: C }, { id: d, at: D }, { id: gg, at: G }, { id: hh, at: H },
     { id: "E", at: E, on: ["o1", "o3"] }, { id: "F", at: Fp, on: ["o2", "o3"] }],
     [{ kind: "seg", a: "A", b: "B" }, { kind: "seg", a: "C", b: "D" }, { kind: "seg", a: "G", b: "H" }], facts);
 }
@@ -46,7 +49,7 @@ function altQuestions(seed: number): string[] {
   for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; }
   return a.slice(0, 2);
 }
-const recGivens = (seed: number): EState => ({ ...crossed(seed, []), cands: altQuestions(seed).map((q, i) => ({ id: `q${i + 1}`, s: [q], ask: "rec.alt" })) });
+const recGivens = (seed: number): EState => ({ ...crossed(seed, [], true), cands: altQuestions(seed).map((q, i) => ({ id: `q${i + 1}`, s: [q], ask: "rec.alt" })) });
 const recScript = (seed: number): ScriptStep[] => {
   const s = recGivens(seed);
   return (s.cands ?? []).map((c) => {
