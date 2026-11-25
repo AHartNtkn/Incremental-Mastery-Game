@@ -21,3 +21,21 @@ Productions with no attached choice or recognition (the derived grammar emits no
 
 - root parallelogram/area_eq proves `res.par_area`; forbidden: `res.par_area`; no violations
 - root triangle/ang_sum_2R proves `res.tri_angle_sum`; forbidden: `res.tri_angle_sum`; no violations
+
+## Decisions read from the menu (§7.12 item 3)
+
+Of 32 productions, 24 share their output sort with another production, so a blank-proof
+picker can offer a choice there; 8 are the only producer of their sort and never emit a choice.
+Of the 24 productions with no attached decision, 18 can emit a menu choice;
+6 emit none in any context: `inf.ang_side_gt`, `inf.contra`, `inf.equal_supp_right`, `op.join`, `tool.cut`, `tool.equilateral`.
+Productions with an attached choice but a singleton menu (the annotation names a choice the picker cannot offer): `op.circle`.
+
+Menus with two or more productions:
+
+- `ang_eq`: `inf.par_alt`, `inf.right_eq`, `inf.sas_ang`, `inf.sss_ang`, `inf.sub_ang`, `inf.sub_sum`
+- `ang_gt`: `inf.ext_gt`, `inf.side_ang_gt`
+- `ang_sum_2R`: `inf.straight`, `inf.sum_ang`
+- `area_eq`: `inf.cong_area`, `inf.par_area`, `inf.sub_area`
+- `gt`: `inf.eq_gt`, `inf.gt_trans`, `inf.whole_gt`
+- `line`: `op.extend`, `tool.bisect_angle`, `tool.parallel`
+- `seg_eq`: `inf.asa_side`, `inf.radii`, `inf.sas_side`, `inf.sub_seg`, `inf.trans_seg`

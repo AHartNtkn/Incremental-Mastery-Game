@@ -91,5 +91,22 @@ out += ["", "## Legality of the hand grammar (§7.11 item 7)", ""]
 for root, r, bad, hits in legal:
     out.append(f"- root {root[0]}/{root[1]} proves `{r}`; forbidden: {', '.join(f'`{b}`' for b in bad)}; "
                + ("**violations:** " + ", ".join(f"{t[0]}/{t[1]} cites `{e}`" for t, e in hits) if hits else "no violations"))
+# §7.12 item 3: decisions from the learner's menu, not from attached annotations.
+# Type-level menu for a goal of sort s = in-palette productions whose output is s. Binding
+# checks can only shrink it, so a singleton type menu certainly emits no choice, and a menu of
+# two or more is an upper bound on the choice sites a blank-proof picker can create.
+menu = collections.defaultdict(set)
+for q in steps: menu[REG[q]["output"]].add(q)
+ctx_choice = {q for q in steps if len(menu[REG[q]["output"]]) >= 2}
+no_attached = {q for q in steps if not attached[q]}
+out += ["", "## Decisions read from the menu (§7.12 item 3)", "",
+        f"Of {len(steps)} productions, {len(ctx_choice)} share their output sort with another production, so a blank-proof",
+        f"picker can offer a choice there; {len(steps) - len(ctx_choice)} are the only producer of their sort and never emit a choice.",
+        f"Of the {len(no_attached)} productions with no attached decision, {len(no_attached & ctx_choice)} can emit a menu choice;",
+        f"{len(no_attached - ctx_choice)} emit none in any context: " + ", ".join(f"`{q}`" for q in sorted(no_attached - ctx_choice)) + ".",
+        f"Productions with an attached choice but a singleton menu (the annotation names a choice the picker cannot offer): "
+        + (", ".join(f"`{q}`" for q in sorted(steps) if any(REG[c]["role"] == "choose" for c in attached[q]) and q not in ctx_choice) or "none") + ".", "",
+        "Menus with two or more productions:", ""]
+out += [f"- `{t}`: " + ", ".join(f"`{q}`" for q in sorted(ms)) for t, ms in sorted(menu.items()) if len(ms) >= 2]
 (HERE / "derived_grammar_report.md").write_text("\n".join(out) + "\n")
 print("\n".join(out))

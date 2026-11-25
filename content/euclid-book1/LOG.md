@@ -344,3 +344,57 @@ equalities; it says nothing about unmarked relations the display shows
 The engine also pairs a triangle with itself under a non-identity
 matching: the isosceles base-angle leaf finishes in 1 step with SAS and
 SSS tied, as `figures.py` found symbolically.
+
+## 28. The two-distance test: no reading declaration and no palette mask forces the composite
+
+`figure_engine.py` now runs the §7.12 item 6 test: one charged move per
+rule application, with a monitor for "the parent SSS consumed the child
+SAS's BE = DE". Results per cell:
+
+- E between A and C, with points on a drawn line readable (the drag
+  interface's base): d₊ = d₋ = 2. The cheapest bypass is SAS on ABC/ADC
+  then SAS on BCE/DCE. Masking the supplements rule and ASA does not help,
+  because the bypass uses only SAS, which the child step needs too.
+- The same figure with A-E and E-C read as separate segments: d₊ = 2,
+  d₋ = ∞, so it is forced. But §7.12 item 8 makes readings global, so
+  this is not available for one item; it would need a different format
+  for the whole DAG.
+- C anywhere else on the line: d₊ = ∞, d₋ = 1.
+
+The earlier round-based table counted saturation rounds, which §7.12 item
+6 forbids as a move count. Under the base declaration the combination atom
+"use a congruence result as an input to another congruence" has no forcing
+item here. The remaining remedies (§7.12 item 7) are merging it, keeping
+the tied item with a disjunctive certificate, or dropping it, and pricing
+them needs a repair price for the same downstream target.
+
+## 29. Expanding tool bodies removes the plan mismatch
+
+With `tool.equilateral` registered as transparent (its body spliced in at
+each call), the copy-segment-to-point tool route and inline route have the
+same expanded plan body, and the build reports no mismatches. The inline
+route still has an extra decision (where to put the circles' centres); that
+is part of the decision record, not the plan's identity, as §7.12 item 5
+says.
+
+## 30. Under the default prior, the DAG is a chain in arbitrary order
+
+`choose_dag.py` applies §7.12 item 2. Anchors are single-decision probes;
+a probe at a later position supplies the earlier steps, so it needs one
+reading atom per supplied type. 21 of 51 step types have a base-only
+anchor; the cheapest anchors force 101 ordered pairs among 87 atoms. With
+equal six-minute blocks and λ = 1, the closed-form thresholds are: flat
+only if f ≤ 0.07 minutes, total order once f ≥ 3. The prefix design
+matches the total order to within one pair for f ≥ 0.5. Every linear
+extension of the 101 forced pairs ties, so the published order is just the
+tie rule. The subject only enters through the anchors. → theory note 33,
+K1–K2.
+
+## 31. Decisions read from the menu
+
+At the type level, 24 of 32 productions share their output sort with
+another, so a blank-proof picker can offer a choice there (binding checks
+can only shrink that). 18 of the 24 productions that had no attached
+decision now get one. Six never emit a choice. One annotation is wrong in
+kind: the circle step's attached choice is a choice of centre and radius
+(a binding), which §7.12 item 3 counts as recognition, not a menu choice.
