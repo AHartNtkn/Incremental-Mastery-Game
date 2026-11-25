@@ -28,7 +28,12 @@ A trace step (§7.16 rules 1, 8–12):
 
 - `inputs` are `given:<name>`, `step:<earlier id>`, `read:<reader>:<given>`
   (a declared free reading, rule 9) or, inside a call's expansion,
-  `arg:<k>` (the call's k-th input).
+  `arg:<k>` (the call's k-th input). Any of these may end in `#<k>`: the
+  k-th component of a structured value that is on display (a digit in its
+  column of a place-value chart, the numerator of a fraction). Reading a
+  displayed cell is a free reading (rule 9), so it has no step of its own;
+  the step that produced the structure (writing the number into the chart)
+  is on the trace.
 - `rule` is one registered production (rule 12); the check runs it on the
   recorded inputs and fails on a wrong result or out-of-bounds inputs.
 - `kind: "decision"` adds `options` (at least two) and `feature` (what

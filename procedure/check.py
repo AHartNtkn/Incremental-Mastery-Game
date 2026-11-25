@@ -126,7 +126,9 @@ class Checker:
                 self.fail(f"Trace: {at} has no reason in the learner's terms (§7.16 rule 1)")
             vals = []
             for ref in st["inputs"]:
-                kind, _, name = str(ref).partition(":")
+                ref, _, comp = str(ref).partition("#")
+                kind, _, name = ref.partition(":")
+                n0 = len(vals)
                 if kind == "given" and name in env["given"]:
                     vals.append(env["given"][name])
                 elif kind == "step" and name in res:
@@ -146,6 +148,15 @@ class Checker:
                 else:
                     self.fail(f"Trace: {at} input '{ref}' is not a given, an earlier step or a declared reading (§7.16 rules 1, 9)")
                     vals.append(None)
+                if comp and len(vals) > n0 and vals[-1] is not None:
+                    # '#k': one displayed cell of a structured value (a digit in its column,
+                    # a numerator). Reading a cell that is on display is a free reading (§7.16 rule 9).
+                    v = vals[-1]
+                    if comp.isdigit() and isinstance(v, list) and int(comp) < len(v):
+                        vals[-1] = v[int(comp)]
+                    else:
+                        self.fail(f"Trace: {at} input '{ref}#{comp}' names no component of that value")
+                        vals[-1] = None
             kind = st.get("kind", "op")
             if kind == "call":
                 exp = st.get("expansion")
