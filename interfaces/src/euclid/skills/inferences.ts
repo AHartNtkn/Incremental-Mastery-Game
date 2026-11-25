@@ -2,7 +2,7 @@
 // the learner does not read this (decision 2026-11-25).
 
 import type { SkillModule } from "../../engine/types";
-import { inferenceOracle, inferenceSpec, type InferenceDef } from "../kit/ledger";
+import { inferenceOracle, inferenceSpec, rejectOracle, rejectSpec, type InferenceDef } from "../kit/ledger";
 import { between, fact, obj, onObj, seg, segPts, type EState } from "../kit/state";
 
 const segsAmong = (ids: string[]) => {
@@ -109,3 +109,15 @@ export const SUB = inferenceModule(subDef, "gate:inf.sub_seg", {
   direction: "Drag the card '{caption}' to the ledger, tap the statement about the wholes and the one about the parts, then name {2} and {3}.",
   why: "If equal parts are cut from equal wholes starting at the same end, the remainders are equal.",
 }, "The wholes and the parts must start at the same point, and each part must lie along its whole.");
+
+/** Rejecting the radii rule for a statement it does not give (judge-not[inf.radii]). */
+const rejectRadii = rejectSpec(radiiDef);
+export const JUDGE_NOT_RADII: SkillModule<EState> = {
+  unit: rejectRadii.unit, role: "recognize", node: "gate:judge-not[inf.radii]", moves: [rejectRadii], oracle: rejectOracle(rejectRadii),
+  annotations: { "reject rule": {
+    goal: "Decide whether this statement is two radii of one circle.",
+    direction: "Tap 'not radii' beside {0}.",
+    why: "Two segments are radii of one circle only when they start at that circle's centre and both other ends are marked on it.",
+  } },
+  explain: (_s, _m, v) => `${v.error ?? ""} Radii start at the centre and end at points marked on that circle.`.trim(),
+};

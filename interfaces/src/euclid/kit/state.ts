@@ -8,7 +8,10 @@ export type Pt = { id: string; x: number; y: number; on: string[] };
 export type Obj = { id: string; kind: "seg" | "circle" | "ext"; a: string; b: string };
 /** A statement "seg = seg". Segments are named by sorted point ids, e.g. "AB". */
 export type Fact = { id: string; s: [string, string]; rule: string; prem: string[]; sound: boolean; given?: boolean };
-export type EState = { pts: Pt[]; objs: Obj[]; facts: Fact[]; nObj: number; nFact: number; cited?: { unit: string; pts: string[] }[] };
+/** A statement the item asks the player to check, and the player's rejections of rules for it. */
+export type Cand = { id: string; s: [string, string] };
+export type Rejection = { cand: string; unit: string; sound: boolean };
+export type EState = { pts: Pt[]; objs: Obj[]; facts: Fact[]; nObj: number; nFact: number; cited?: { unit: string; pts: string[] }[]; cands?: Cand[]; rejected?: Rejection[] };
 
 /** What a commit actually changed, read off the two states (G3 audits this against the commit). */
 export function audit(before: EState, after: EState): { kind: string; unit?: string }[] {
@@ -21,6 +24,7 @@ export function audit(before: EState, after: EState): { kind: string; unit?: str
   }
   for (const o of after.objs) if (!before.objs.some((x) => x.id === o.id)) out.push({ kind: "object" });
   for (const c of after.cited ?? []) if (!(before.cited ?? []).includes(c)) out.push({ kind: "citation", unit: c.unit });
+  for (const r of after.rejected ?? []) if (!(before.rejected ?? []).includes(r)) out.push({ kind: "judgment", unit: r.unit });
   return out;
 }
 

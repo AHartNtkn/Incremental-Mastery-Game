@@ -110,3 +110,42 @@ export function inferenceOracle(def: InferenceDef) {
 }
 
 export { allSegs, choose2 };
+
+/** True if some sound binding of the rule concludes s1 = s2 in this state (scoring only). */
+export function ruleGives(def: InferenceDef, s: EState, s1: string, s2: string): boolean {
+  return premiseTuples(s, def.slots).some((p) => !def.premiseError(s, p) && p.every((v, i) => def.slots[i] !== "fact" || fact(s, v)!.sound)
+    && def.follows(s, p).some(([a, b]) => pairKey(a, b) === pairKey(s1, s2)));
+}
+
+/**
+ * Rejecting a rule for a statement to check (a Boolean recognition, judge-not[rule]). The player
+ * commits "this rule does not give it"; the verdict scores that against the figure. The interface
+ * never decides it and never marks which statements are which.
+ */
+export function rejectSpec(def: InferenceDef, unit = `judge-not[${def.unit}]`): MoveSpec<EState> {
+  const kind = `reject.${def.kind.replace(/^infer\./, "")}`;
+  const cand = (s: EState, m: Move) => (s.cands ?? []).find((c) => c.id === String(m.args[0]));
+  const open = (s: EState) => (s.cands ?? []).filter((c) => !hasFact(s, c.s[0], c.s[1], false) && !(s.rejected ?? []).some((r) => r.cand === c.id && r.unit === unit));
+  const verdict = (s: EState, m: Move) => {
+    const c = cand(s, m)!;
+    return ruleGives(def, s, c.s[0], c.s[1]) ? { ok: false, error: `${c.s[0]} = ${c.s[1]} does follow by ${def.caption}.` } : { ok: true };
+  };
+  return {
+    kind, unit, step: "reject rule", effects: ["judgment"], maxDeps: 0,
+    offers: (s) => open(s).map((c) => ({ kind, args: [c.id] })),
+    accepts: (s, m) => m.args.length === 1 && open(s).some((c) => c.id === String(m.args[0])),
+    apply: (s, m) => {
+      const c = cand(s, m)!;
+      const sound = verdict(s, m).ok;
+      return { state: { ...s, rejected: [...(s.rejected ?? []), { cand: c.id, unit, sound }] }, effects: [{ kind: "judgment", unit, detail: `${c.s[0]} = ${c.s[1]}: not by ${def.caption}` }] };
+    },
+    verdict,
+    deps: () => [],
+    products: () => [],
+    key: (s, m) => { const c = cand(s, m)!; return `${unit}(${[segKey(s, c.s[0]), segKey(s, c.s[1])].sort().join("=")})`; },
+    describe: (s, m) => { const c = cand(s, m)!; return `${c.s[0]} = ${c.s[1]} is not given by ${def.caption}`; },
+  };
+}
+
+/** Oracle for a rejection: the sound rejections still open. */
+export const rejectOracle = (spec: MoveSpec<EState>) => (s: EState): Move[] => spec.offers(s).filter((m) => spec.verdict(s, m).ok);

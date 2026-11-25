@@ -409,5 +409,139 @@
    ],
    "witnessOrders": 499
   }
+ },
+ "gate:inf.sub_seg": {
+  "item": "sub-gate",
+  "claim": "inf.sub_seg",
+  "palette": [
+   "inf.sub_seg"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 34,
+  "routes": {
+   "r1": [
+    "inf.sub_seg"
+   ]
+  },
+  "witnesses": [
+   [
+    "BG = AL by equals from equals from f1, f2"
+   ]
+  ],
+  "forced": [
+   "inf.sub_seg"
+  ],
+  "possible": [
+   "inf.sub_seg"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:judge-not[inf.radii]": {
+  "item": "judge-not-radii-gate",
+  "claim": "judge-not[inf.radii]",
+  "palette": [
+   "inf.radii",
+   "judge-not[inf.radii]"
+  ],
+  "cap": 3,
+  "exhausted": true,
+  "depthCompleted": 3,
+  "states": 1889,
+  "routes": {
+   "r1": [
+    "inf.radii",
+    "judge-not[inf.radii]",
+    "judge-not[inf.radii]"
+   ],
+   "r2": [
+    "judge-not[inf.radii]",
+    "inf.radii",
+    "judge-not[inf.radii]"
+   ],
+   "r3": [
+    "judge-not[inf.radii]",
+    "judge-not[inf.radii]",
+    "inf.radii"
+   ]
+  },
+  "witnesses": [
+   [
+    "AB = AE by radii of one circle from o1, B, E",
+    "AB = AF is not given by radii of one circle",
+    "AE = BE is not given by radii of one circle"
+   ],
+   [
+    "AB = AE by radii of one circle from o1, B, E",
+    "AB = AF is not given by radii of one circle",
+    "AE = BE is not given by radii of one circle"
+   ],
+   [
+    "AB = AE by radii of one circle from o1, B, E",
+    "AB = AF is not given by radii of one circle",
+    "AE = BE is not given by radii of one circle"
+   ]
+  ],
+  "forced": [
+   "inf.radii",
+   "judge-not[inf.radii]"
+  ],
+  "possible": [
+   "inf.radii",
+   "judge-not[inf.radii]"
+  ],
+  "twoDistance": {
+   "dPlus": 3,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:choose[inf.trans_seg|inf.radii,inf.trans_seg]": {
+  "item": "choose-trans-gate",
+  "claim": "choose[inf.trans_seg]",
+  "palette": [
+   "inf.radii",
+   "inf.trans_seg"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 112,
+  "routes": {
+   "r1": [
+    "choose[inf.trans_seg]",
+    "judge-not[inf.radii]",
+    "inf.trans_seg"
+   ]
+  },
+  "witnesses": [
+   [
+    "AB = EF by equal to the same are equal from f1, f2"
+   ]
+  ],
+  "forced": [
+   "choose[inf.trans_seg]",
+   "inf.trans_seg",
+   "judge-not[inf.radii]"
+  ],
+  "possible": [
+   "choose[inf.trans_seg]",
+   "inf.trans_seg",
+   "judge-not[inf.radii]"
+  ],
+  "certificate": {
+   "status": "certified"
+  }
  }
 }

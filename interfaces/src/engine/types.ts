@@ -104,6 +104,9 @@ export interface Item<S> {
   grade(s: S): Verdict;
   /** Number of leaf commits a success needs (goal facts + required drawings), for pruning. */
   goalLeaves: number;
+  /** Set only where naming the goal is the item (a choice gate: the goal is known, the rule is the
+   *  question). Its text is the reason; G8 then allows the prompt to name the statement. */
+  goalNamed?: string;
   script: ScriptStep[];
 }
 

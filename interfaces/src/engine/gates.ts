@@ -21,7 +21,16 @@ function rand(seed: number) {
 export function g1Contract<S>(cat: Catalog<S>, items: Item<S>[], reg: Registry, pendingBase: string[]): GateResult {
   const f: string[] = [];
   const known = new Set([...Object.keys(reg.registry), ...reg.base]);
+  // Decision tokens of a registered production (the DAG build registers them from the traces).
+  const event = (u: string) => /^(choose|judge-not)\[([^\]|]+)\]$/.exec(u);
   for (const [unit, mod] of cat.modules) {
+    const ev = event(unit);
+    if (ev) {
+      if (!reg.registry[ev[2]]) f.push(`${unit}: decision token of an unregistered production`);
+      if (mod.role !== (ev[1] === "choose" ? "choose" : "recognize")) f.push(`${unit}: role ${mod.role}, a ${ev[1]} token is ${ev[1] === "choose" ? "choose" : "recognize"}`);
+      for (const sp of mod.moves) if (!sp.step) f.push(`${sp.kind}: no step label`);
+      continue;
+    }
     if (!known.has(unit)) f.push(pendingBase.includes(unit) ? `${unit}: declared base here, not yet in the registry's BASE (pending DAG thread)` : `${unit}: not a registry production or base`);
     if (mod.role !== "base" && reg.registry[unit] && reg.registry[unit].role !== mod.role) f.push(`${unit}: role ${mod.role} but registry says ${reg.registry[unit].role}`);
     for (const sp of mod.moves) if (!sp.step) f.push(`${sp.kind}: no step label`);
@@ -235,7 +244,7 @@ export function g8WrongOptions<S>(cat: Catalog<S>, it: Item<S>): GateResult {
     const a = st.move.args, n = a.length;
     if (cat.spec(st.move.kind).effects.includes("statement") && n >= 2) {
       const [x, y] = [String(a[n - 2]), String(a[n - 1])];
-      if (it.kind === "gate" && (it.prompt.includes(`${x} = ${y}`) || it.prompt.includes(`${y} = ${x}`))) f.push(`prompt names the statement ${x} = ${y}`);
+      if (it.kind === "gate" && !it.goalNamed && (it.prompt.includes(`${x} = ${y}`) || it.prompt.includes(`${y} = ${x}`))) f.push(`prompt names the statement ${x} = ${y}`);
     }
   }
   // Every menu the palette uses is declared, and every option names the confusion it detects.

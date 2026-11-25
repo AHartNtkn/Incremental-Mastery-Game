@@ -185,6 +185,7 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
     );
   };
 
+  const rejects = catalog.visible(item.palette).filter((sp) => sp.kind.startsWith("reject."));
   const b = builder && builder.kind !== "cite.equilateral" ? (builder as Extract<Builder, { slots: Slot[] }>) : null;
   const bundleReady = b && b.filled.length === b.slots.length && b.concl.length === 4;
 
@@ -247,6 +248,24 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
           </div>
         )}
         {cite && <p className="slots">{cite.seg ? "Choose the side." : "Tap a drawn segment."}</p>}
+        {!!ws.cands?.length && <>
+          <h4>To check</h4>
+          <ul className="ledger">
+            {ws.cands.map((c) => {
+              const rejected = (ws.rejected ?? []).filter((r) => r.cand === c.id);
+              return (
+                <li key={c.id} style={highlight.has(c.id) ? { outline: "2px solid var(--accent)" } : undefined}>
+                  {c.s[0]} = {c.s[1]}{" "}
+                  {rejected.length ? <span className="why">(marked: not by {rejected.map((r) => captionOf(r.unit.replace(/^judge-not\[|\]$/g, ""))).join(", ")})</span>
+                    : rejects.filter((sp) => sp.accepts(ws, { kind: sp.kind, args: [c.id] })).map((sp) => (
+                      <button key={sp.kind} disabled={!!session.submitted} onClick={() => commit({ kind: sp.kind, args: [c.id] })}>
+                        not {captionOf(sp.unit.replace(/^judge-not\[|\]$/g, ""))}
+                      </button>))}
+                </li>
+              );
+            })}
+          </ul>
+        </>}
         <h4>Ledger</h4>
         <ul className="ledger">
           {ws.facts.map((f) => (
