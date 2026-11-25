@@ -5,8 +5,8 @@ deleted to start over). It applies
 [note 39](../../docs/theory/39-sampling-the-domain-resolution.md) (rules
 S1–S5) to the prototype's content decision of 2026-11-24 ("4th-grade math,
 the simulator's toy-graph slice"). The bank itself (procedure P step 1) is
-not built yet: the restart waits on open problem
-[note 38](../../docs/theory/38-open-problem-hands-on-tasks.md).
+pending. Translation of its sampled families follows the
+[resolution of problem 38](../../docs/theory/38-hands-on-task-resolution.md).
 
 ## Sources (S1, S2)
 

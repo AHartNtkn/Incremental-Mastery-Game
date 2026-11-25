@@ -639,9 +639,11 @@ instruments built to sample the target, pool independent forms, filter a
 scope by the publisher's tags, store the domain, and keep the source's
 answer format out of the problem).
 
-How a sampled problem, usually a short statement, becomes the hands-on
-item the game poses, and what that change must preserve, is not yet
-specified; it is open problem [note 38](38-open-problem-hands-on-tasks.md).
+After the source methods are checked and their units anchored, bind the
+givens to visible objects and choose a shared gesture for each step type.
+Certify the layout, all admitted routes and the family parameter range
+before selecting gates. The construction and its feasibility conditions
+are in the [resolution of problem 38](38-hands-on-task-resolution.md).
 
 ### 7.3 The procedure
 

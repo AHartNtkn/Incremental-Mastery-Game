@@ -57,5 +57,5 @@ A trace step (§7.16 rules 1, 8–12):
 They show that the units come from stored, step-checked worked solutions
 and that the interfaces pose exactly those solutions. They do not show that
 a trace is the one a careful teacher would write (the reviewer question of
-§7.16 rule 2 stays a human review). They do not decide which problems the
-game poses either (open problem 38).
+§7.16 rule 2 stays a human review). The additional checks for translating
+a sampled family into a hands-on item are specified in the [resolution of problem 38](../docs/theory/38-hands-on-task-resolution.md).

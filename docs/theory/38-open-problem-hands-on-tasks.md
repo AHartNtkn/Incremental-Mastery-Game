@@ -1,5 +1,7 @@
 # Open problem 38: turning a sampled problem into a hands-on task
 
+**Resolved.** The construction, proofs and limits for T1–T7 are in the [research note on hands-on tasks](38-hands-on-task-resolution.md).
+
 2026-11-25. Procedure only (decision 2026-11-24): no subject content, no
 learner data. Every question asks for a rule that whoever builds the skill
 graph and its problems can apply alone. Self-contained; §1 restates what is
