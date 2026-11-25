@@ -76,3 +76,8 @@ this file (decision 2026-11-25). The organization and gates are in
   may have all verdicts the same.
 - **Choice gates:** a pick realized on a larger menu counts for every smaller menu that holds
   the pick (note 15 §7.15 item 13).
+- **Forced premises:** sub-area-gate and eq-gt-gate give only the premises the rule needs, so
+  their wrong options are in the conclusion (order, which parts), not in the choice of
+  premises. cong-area-gate carries a non-included angle as a premise foil.
+- **Realized claims** in the gate run come only from items that pass their own gates (G4, G5,
+  G8, then G7 to a fixed point).

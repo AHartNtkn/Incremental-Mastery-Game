@@ -45,7 +45,7 @@ export const g = (goal: string, direction?: string, why?: string): Partial<Scrip
 export function relabeled(item: Item<EState>): Item<EState> {
   const perm = (seed: number, s: EState) => {
     // letters drawn from the whole alphabet, not a shuffle of the authored ones, so a copied move rarely names the same points
-    const ids = s.pts.map((p) => p.id), r = rng(seed * 8191 + 77), pool = [..."ABCDEFGHJKLMNPQRSTUVWXYZ"];
+    const ids = s.pts.map((p) => p.id), r = rng(seed * 8191 + 77 + [...item.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 100003, 0)), pool = [..."ABCDEFGHJKLMNPQRSTUVWXYZ"];
     for (let i = pool.length - 1; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [pool[i], pool[k]] = [pool[k], pool[i]]; }
     const to = pool.slice(0, ids.length);
     const order = s.facts.map((_, i) => i);
@@ -69,7 +69,10 @@ export function relabeled(item: Item<EState>): Item<EState> {
     const facts = order.map((oldI, newI) => ({ ...r.facts[oldI], id: `f${newI + 1}` }));
     return { m, fid, state: { ...r, facts, labels: Object.fromEntries([...m].map(([a, b]) => [b, a])) } };
   };
-  const words = (m: Map<string, string>, text: string) => text.replace(/\b[A-Z]+\b/g, (w) => ([...w].every((c) => m.has(c)) ? [...w].map((c) => m.get(c)).join("") : w));
+  // "A" followed by an ordinary lowercase word is the article, not the point (review of batch 5)
+  const ARTICLE = /^ (?!(?:and|is|lies|to|or|has|from|as|on)\b)[a-z]/;
+  const words = (m: Map<string, string>, text: string) => text.replace(/\b[A-Z]+\b/g, (w, at: number) =>
+    (w === "A" && ARTICLE.test(text.slice(at + 1)) ? w : [...w].every((c) => m.has(c)) ? [...w].map((c) => m.get(c)).join("") : w));
   const scriptAt = (seed: number) => {
     if (!seed) return item.script;
     const { m, fid } = mapState(item.givens(seed), seed);
@@ -92,7 +95,8 @@ export function relabeled(item: Item<EState>): Item<EState> {
     givens: (seed) => (seed ? mapState(item.givens(seed), seed).state : item.givens(0)),
     scriptFor: scriptAt,
     promptFor: (seed) => (seed ? words(mapState(item.givens(seed), seed).m, item.prompt) : item.prompt),
-    answersOf: (seed) => JSON.stringify(scriptAt(seed).map((st) => st.move)),
+    // in the authored letters: shown letters differ on every seed, which would make G4's check vacuous
+    answersOf: item.answersOf ?? ((seed) => JSON.stringify((item.scriptFor ? item.scriptFor(seed) : item.script).map((st) => st.move))),
     // grade the authored figure: map the shown letters back, then the error's letters forward
     grade: (s) => {
       if (!s.labels) return item.grade(s);

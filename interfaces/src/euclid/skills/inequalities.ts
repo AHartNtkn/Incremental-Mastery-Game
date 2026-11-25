@@ -22,7 +22,8 @@ export const extGtDef: InferenceDef = {
     return null;
   },
   follows: (_s, [a, b, c, d]) => [[ang(a, c, d), ang(b, a, c)], [ang(a, c, d), ang(a, b, c)]],
-  conclusionSegs: (_s, [a, b, c, d]) => anglesAt([a, b, c], [a, b, c, d]),
+  // one name per angle: at b, D lies on the ray BC, so ∠ABD is ∠ABC and ∠CBD is no angle; ∠BCD is straight
+  conclusionSegs: (_s, [a, b, c, d]) => anglesAt([a, b, c], [a, b, c, d]).filter((x) => !(angPts(x)[1] === b && x.includes(d)) && x !== ang(b, c, d)),
   deps: (s, p) => lineDeps(s, p),
 };
 
@@ -54,7 +55,7 @@ export const contraDef: InferenceDef = {
   unit: "inf.contra", kind: "infer.contra", slots: ["eqany", "gt"], caption: "a part cannot equal the whole", concl: "contra",
   premiseError: (s, [e, g]) => {
     const E = [...fact(s, e)!.s].sort().join(), G = [...fact(s, g)!.s].sort().join();
-    const same = (kindOf(fact(s, e)!) === "seg_eq") === (kindOf(fact(s, g)!) === "gt");
+    const pair = `${kindOf(fact(s, e)!)}/${kindOf(fact(s, g)!)}`, same = pair === "seg_eq/gt" || pair === "ang_eq/agt";
     return E === G && same ? null : "The equality and the inequality are not about the same two parts.";
   },
   follows: () => [[]],
@@ -121,7 +122,9 @@ export const recExtDef: RecognitionDef = {
   // the three interior angles, and the angles at the far corner that reach the produced side (foils)
   options: (s, [q]) => {
     const { A, B, C, D } = extParts(s, q);
-    return [ang(B, A, C), ang(A, B, C), ang(A, C, B), ang(C, A, D), ang(B, A, D)];
+    // the exterior angle at B, where AB is produced, if drawn: a foil at the corner the question does not name
+    const X = s.pts.find((p) => !(s.tris ?? []).some((t) => t.includes(p.id)) && p.id !== D && between(s, A, B, p.id))?.id;
+    return [ang(B, A, C), ang(A, B, C), ang(A, C, B), ang(C, A, D), ang(B, A, D), ...(X ? [ang(C, B, X)] : [])];
   },
   correct: (s, [q], ans) => { const { A, B, C } = extParts(s, q); return ans === ang(B, A, C) || ans === ang(A, B, C); },
   keyOf: (s, ans) => angKey(s, ans),

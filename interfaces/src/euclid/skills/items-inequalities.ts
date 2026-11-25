@@ -27,15 +27,16 @@ export const extGtGate: Item<EState> = {
 /** Two triangles, each with one side produced; which corner the produced side leaves from is drawn per seed. */
 function extGivens(seed: number): EState {
   const r = rng(seed * 389 + 2), pts: { id: string; at: XY; on?: string[] }[] = [], objs: { kind: "seg"; a: string; b: string }[] = [], tris: string[] = [], qs: string[] = [];
-  [["A", "B", "C", "D"], ["E", "F", "G", "H"]].forEach((L, k) => {
+  [["A", "B", "C", "D", "I"], ["E", "F", "G", "H", "J"]].forEach((L, k) => {
     const o = { x: 60 + 300 * k, y: 0 }, P = [{ x: o.x + 120 + 30 * r(), y: 110 + 30 * r() }, { x: o.x + 20, y: 340 }, { x: o.x + 200, y: 340 + 20 * (r() - 0.5) }];
     // roles: corner a (apex of the exterior angle's arm), b, c (where the side is produced through), produced point d
     const roles = seed ? [[0, 1, 2], [1, 2, 0], [2, 0, 1], [0, 2, 1]][Math.floor(r() * 4)] : [0, 1, 2];
     // the labels move, not the corners: which letter is the produced corner is drawn per seed
     const [a, b, c] = P, d = lerp(b, c, 1.45);
-    const [A, B, C] = roles.map((i) => L[i]), D = L[3];
-    pts.push({ id: A, at: a }, { id: B, at: b }, { id: C, at: c, on: [`o${3 * k + 3}`] }, { id: D, at: d });
-    objs.push({ kind: "seg", a: A, b: B }, { kind: "seg", a: A, b: C }, { kind: "seg", a: B, b: D });
+    // AB is produced past B as well, so a second exterior angle (at B) sits among the options (review of batch 5)
+    const [A, B, C] = roles.map((i) => L[i]), D = L[3], X = L[4], x = lerp(a, b, 1.35);
+    pts.push({ id: A, at: a }, { id: B, at: b, on: [`o${3 * k + 1}`] }, { id: C, at: c, on: [`o${3 * k + 3}`] }, { id: D, at: d }, { id: X, at: x });
+    objs.push({ kind: "seg", a: A, b: X }, { kind: "seg", a: A, b: C }, { kind: "seg", a: B, b: D });
     tris.push([A, B, C].sort().join("")); qs.push(ang(A, C, D));
   });
   return { ...givens(pts, objs), tris, cands: qs.map((q, i) => ({ id: `q${i + 1}`, s: [q], ask: "rec.ext" })) };
@@ -73,23 +74,30 @@ export const wholeGtGate: Item<EState> = {
   script: [step(mv("infer.whole_gt", "A", "B", "C", "AC", "AB"), true, g("Compare the whole with a part.", undefined, "AB is part of AC."))],
 };
 
+/** On about half the seeds the shared segment is the lesser side (review of batch 5), so neither the
+ *  order of the answer nor which segment is new gives it away. */
+const eqFlip = (seed: number) => seed !== 0 && rng(seed * 211 + 5)() < 0.5;
+const eqScript = (seed: number): ScriptStep[] => eqFlip(seed)
+  ? [step(mv("infer.eq_gt", "f1", "f2", "EF", "CD"), true, g("Put CD in place of AB.", undefined, "CD equals AB, and EF is greater than AB, so EF is greater than CD."))]
+  : [step(mv("infer.eq_gt", "f1", "f2", "CD", "EF"), true, g("Put CD in place of AB.", undefined, "CD equals AB, and AB is greater than EF, so CD is greater than EF."))];
 export const eqGtGate: Item<EState> = {
   id: "eq-gt-gate", node: "gate:inf.eq_gt", claim: "inf.eq_gt", kind: "gate",
   prompt: "Two statements about the segments are given. State the inequality that follows from them, with its reason.",
   palette: ["inf.eq_gt"], budget: 1, goalLeaves: 1,
   givens: (seed) => {
-    const j = jitter(seed), P = (x: number, y: number) => ({ x: j(x, 10), y: j(y, 10) });
-    return givens([{ id: "A", at: P(80, 100) }, { id: "B", at: P(300, 100) }, { id: "C", at: P(330, 230) }, { id: "D", at: P(550, 230) }, { id: "E", at: P(100, 360) }, { id: "F", at: P(240, 360) }],
+    const j = jitter(seed), P = (x: number, y: number) => ({ x: j(x, 10), y: j(y, 10) }), flip = eqFlip(seed);
+    const [ab, ef] = flip ? [150, 330] : [220, 140];
+    return givens([{ id: "A", at: P(80, 100) }, { id: "B", at: P(80 + ab, 100) }, { id: "C", at: P(330, 230) }, { id: "D", at: P(330 + ab, 230) }, { id: "E", at: P(100, 360) }, { id: "F", at: P(100 + ef, 360) }],
       [{ kind: "seg", a: "A", b: "B" }, { kind: "seg", a: "C", b: "D" }, { kind: "seg", a: "E", b: "F" }],
-      [["AB", "CD"], { kind: "gt", s: ["AB", "EF"] }]);
+      [["AB", "CD"], { kind: "gt", s: flip ? ["EF", "AB"] : ["AB", "EF"] }]);
   },
   grade: strict((s) => need(newStmt("gt")(s), made)),
-  script: [step(mv("infer.eq_gt", "f1", "f2", "CD", "EF"), true, g("Put CD in place of AB.", undefined, "CD equals AB, and AB is greater than EF, so CD is greater than EF."))],
+  script: eqScript(0), scriptFor: eqScript,
 };
 
 export const contraGate: Item<EState> = {
   id: "contra-gate", node: "gate:inf.contra", claim: "inf.contra", kind: "gate",
-  prompt: "D is marked on AB. One statement is assumed and one is given. Show what follows, with its reason.",
+  prompt: "D is marked on AB. One statement is assumed and two are given. Show what follows, with its reason.",
   palette: ["inf.contra"], budget: 1, goalLeaves: 1,
   givens: (seed) => {
     const j = jitter(seed), A = { x: j(100, 20), y: j(240, 30) }, B = { x: j(520, 20), y: j(250, 30) };
@@ -112,12 +120,13 @@ function twoTriangles(seed: number, names: [string, string], foot?: number) {
 
 export const congAreaGate: Item<EState> = {
   id: "cong-area-gate", node: "gate:inf.cong_area", claim: "inf.cong_area", kind: "gate",
-  prompt: "Three statements about triangles ABC and DEF are given. State what follows about their areas, with its reason.",
+  prompt: "Statements about the two triangles are given. State what follows about their areas, with its reason.",
   palette: ["inf.cong_area"], budget: 1, goalLeaves: 1,
   givens: (seed) => {
     const { pts } = twoTriangles(seed, ["ABC", "DEF"]);
     return givens(pts, [["A", "B"], ["B", "C"], ["A", "C"], ["D", "E"], ["E", "F"], ["D", "F"]].map(([a, b]) => ({ kind: "seg" as const, a, b })),
-      [["AB", "DE"], ["AC", "DF"], { kind: "ang_eq", s: ["BAC", "EDF"] }]);
+      // a non-included angle as well, so the choice of premises is the skill (SAS needs the angle between)
+      [["AB", "DE"], ["AC", "DF"], { kind: "ang_eq", s: ["BAC", "EDF"] }, { kind: "ang_eq", s: ["ABC", "DEF"] }]);
   },
   grade: strict((s) => need(newStmt("area")(s), made)),
   script: [step(mv("infer.cong_area", "f1", "f2", "f3", "ABC", "DEF"), true, g("Compare the two triangles' areas.", undefined, "AB = DE, AC = DF and the angles between them are equal."))],

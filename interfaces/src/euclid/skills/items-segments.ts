@@ -71,7 +71,7 @@ export const judgeNotRadiiGate: Item<EState> = {
 };
 
 export const chooseTransGate: Item<EState> = {
-  id: "choose-trans-gate", node: "gate:choose[inf.trans_seg|inf.radii,inf.trans_seg]", claim: "choose[inf.trans_seg|inf.radii,inf.sub_seg,inf.trans_seg,tool.equilateral]", kind: "gate",
+  id: "choose-trans-gate", node: "gate:choose[inf.trans_seg]", claim: "choose[inf.trans_seg|inf.radii,inf.sub_seg,inf.trans_seg,tool.equilateral]", kind: "gate",
   prompt: "Show that AB = EF, with its reason.",
   goalNamed: "a choice gate: the goal is known and the question is which rule gives it (note 15 §7.15 item 5)",
   // The menu is the union of the menus at which any caller makes this pick (note 15 §7.15 item 13):
