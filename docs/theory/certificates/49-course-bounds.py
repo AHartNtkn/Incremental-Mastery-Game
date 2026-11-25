@@ -105,6 +105,77 @@ def verify_review_order():
     print("C2 order: increasing at review ages 0..300; negative lapse derivative at S=3600, age=32400")
 
 
+def verify_reserved_root():
+    # Potential differences use log ratios, preserving accuracy near the cap.
+    slope, extra_slope, breakpoint = I("0.65"), I("1.95"), I(20)
+    anchor, contraction, shift = I("5.1618"), I("0.969"), I("1.795")
+    difficulty_cost, cap_bonus = I("0.2"), I("0.01")
+    minimum = Decimal("Infinity")
+    left = Decimal("0.05")
+    while left < cap.lo:
+        right = min(cap.lo, left * Decimal("1.015"))
+        a, b = I(left), I(right)
+        miss = one / (one + I(9)*b)
+        good_factor = growth * b.power(I("-0.1367")) * ((I("1.0461")*miss).exp()-one)
+        lapse_factor = I("2.1072")*((one+a).power(I("0.3246"))-one)*(I("1.587")*miss).exp()/b
+        below_break = I(max(0, (breakpoint/b).ln().lo))
+        above_break = I(max(0, (a/breakpoint).ln().lo))
+        low_d = anchor.lo
+        while low_d < 10:
+            high_d = min(Decimal(10), low_d + Decimal("0.25"))
+            log_good = (one + (I(11)-I(high_d))*good_factor).ln()
+            log_again = one.minimum(lapse_factor*I(high_d).power(I("-0.0793"))).ln()
+            good_drop = slope*log_good + extra_slope*log_good.minimum(below_break)
+            again_drop = slope*log_again + extra_slope*I(0).minimum(log_again+above_break)
+            d_drop = (one-contraction)*(I(low_d)-anchor)*(one+I(9)*a) - contraction*shift
+            scaled_drop = I(9)*a*good_drop + again_drop + difficulty_cost*d_drop
+            minimum = min(minimum, scaled_drop.lo)
+            low_d = high_d
+        left = right
+    assert minimum > 2
+    miss = one / (one + I(9)*cap)
+    overshoot = I(10)*growth*cap.power(I("-0.1367"))*((I("1.0461")*miss).exp()-one)
+    assert (slope*(one+overshoot).ln()).hi < cap_bonus.lo
+    strength = I("2.1072")*((one+cap).power(I("0.3246"))-one)*(I("1.587")*miss).exp()
+    assert (strength*I(10).power(I("-0.0793"))).lo > 23
+    log_cost = slope*(cap/I(23)).ln()+cap_bonus
+    fresh = I(9)*cap*(one + one/(I(9)*cap)).ln()
+    aged = I(9)*cap*(one + miss).ln()
+    missed_day = fresh-aged
+    loan_cost = missed_day + miss*(log_cost+difficulty_cost*(I(10)-anchor))
+    alternating = missed_day + miss*(log_cost+difficulty_cost*contraction*shift)
+    assert loan_cost.hi < Decimal("0.000161")
+    assert alternating.hi < Decimal("0.000142")
+    assert missed_day.lo > Decimal("0.0000304")
+    assert (alternating-missed_day).hi < Decimal("0.000112")
+    print("C2 released slot: expected loss <=", loan_cost.hi)
+    print("C2 alternating pair: daily deficit <=", alternating.hi)
+
+
+def verify_lapse_reversal_cost():
+    ell, exponent = I("1.587"), I("0.3246")
+    # G minus the one-day miss is the age-one cap reward.
+    aged = I(9)*cap*(one + one/(one+I(9)*cap)).ln()
+    left = Decimal(100)
+    minimum = Decimal("Infinity")
+    while left < cap.lo:
+        right = min(cap.lo, left*Decimal("1.005"))
+        a, b = I(left), I(right)
+        elasticity = exponent*b/(one+b)/(one-(one+b).power(I(0)-exponent))
+        lower = I(elasticity.lo)
+        if lower.lo < (ell/I(4)).hi and (ell-I(4)*lower).hi > 0:
+            # Enclose the smaller root of ell*x/(1+x)^2 = lower.
+            discriminant = ell*(ell-I(4)*lower)
+            assert discriminant.lo > 0
+            ratio = I(2)*lower/(ell-I(2)*lower+discriminant.power(I("0.5")))
+            assert (aged-one/(one+ratio)).lo > 0
+            excess_deficit = I(9)*a*(aged*ratio-(one+ratio).ln())
+            minimum = min(minimum, excess_deficit.lo)
+        left = right
+    assert minimum.is_finite() and minimum > 400
+    print("C2 minimum deficit preceding a potentially order-reversing review >", minimum)
+
+
 def verify_reachable_lapse_reversal():
     anchor = I("5.1618")
     kappa = I("0.969")
@@ -233,6 +304,8 @@ def verify_hold(game):
 
 if __name__ == "__main__":
     verify_review_order()
+    verify_reserved_root()
+    verify_lapse_reversal_cost()
     verify_reachable_lapse_reversal()
     verify_quit_witness()
     verify_game_exponent()

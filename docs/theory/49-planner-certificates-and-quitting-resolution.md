@@ -8,7 +8,7 @@ Over the unrestricted class of finite regime-H courses and all allowed initial s
 |---|---|
 | Q1(a–c) | [Hold-budget bounds, benchmark ratios and summed planner slack](#hold-bounds) |
 | Q2(a) | [Feasible maintenance rule and certified gain gaps](#maintenance) |
-| Q2(b) | [Finite-bias existence](#finite-bias), [review-age bounds](#review-ages), [sensitivity during daily practice](#rotating-continuity), [unrestricted growth bound](#unrestricted-rate), [stationary support](#support-preparation), [finite-controller attainment](#finite-controller) and [the remaining attainment question](#bias-attainment) |
+| Q2(b) | [Finite-bias existence](#finite-bias), [review-age bounds](#review-ages), [sensitivity during daily practice](#rotating-continuity), [unrestricted growth bound](#unrestricted-rate), [five-root gain comparison](#five-root-gain), [stationary support](#support-preparation), [finite-controller attainment](#finite-controller) and [the remaining attainment question](#bias-attainment) |
 | Q3 | [Explicit one-root witness](#quit-witness), [full-class minimax proof](#quit-minimax) and [continuing-player benchmark costs](#perpetual) |
 
 <a id="hold-bounds"></a>
@@ -441,6 +441,71 @@ $$
 For the inequality, keep a fifth fresh cap daily and run a stationary four-root maximizer. Conversely in a maximizing component with a daily root that root is at the cap. Its removal leaves a feasible stationary occupation on four roots with at most three review slots and reward $g_{5,4}-G$. Equality gives a maximizing five-root occupation with the adjoined root daily, and the property persists in its ergodic components. The same projection and embedding test applies to any specified number of held roots. If the displayed inequality is strict, no maximizing component has a daily root. The restricted stopped-excess proof then applies on the full maintenance model with $I$ empty, and the acquisition bound gives a finite unrestricted bias supremum from empty. Thus an infinite supremum on L1 would require the exact equality, as well as the positive-prefix behavior identified above. The comparison itself is undecided by the current bounds.
 
 For any fixed course the unrestricted rate also bounds the error of estimating gain by the optimal $T$-day minimax reward divided by $T$: uniformly over empty-reachable starts, the lower error is at most $K_-/T$ from the finite-bias continuation and the upper error is at most $C_*[1+\log(T+2)]^p/T$ with the course exponent $p$ above. Abel summation bounds the optimal daily discounted correction at $\beta$ by $O([1+\log(2+1/(1-\beta))]^p)$. Indeed a geometrically distributed horizon divided by its mean has uniformly bounded moments of each fixed order. These are rate statements with course-dependent constants, not finite infinite-horizon bias certificates.
+
+<a id="five-root-gain"></a>
+
+**The cost of releasing one reserved slot on L1.** If the four-root scheduler uses a fifth root's reserved slot today, the expected loss on the fifth root through its entire recovery is at most $\lambda=0.000161$ node-days. Start it fresh at the cap $C=3650$. Rest once and review at age one. After a lapse, repeat these two-day blocks until the root returns to a fresh cap. This policy uses C2 and works at every difficulty reachable from empty. Write $D_0=5.1618$, $\kappa=0.969$, $c=1.795$ and $q_s=1/(9s+1)$.
+
+Here is a certificate for the alternating schedule. For a fresh root of strength $s$ and difficulty $D$, put
+$$
+ U(s,D)=0.65\log(C/s)+1.95[\log(20/s)]_+
+       +0.01\,\mathbf1_{s<C}+0.2(D-D_0).
+$$
+On every two-day block starting below the cap, the expected drop in $U$ covers the block's deficit from $2G$. In fact the deficit from two whole node-days is at most $2q_s$ by convexity of recall on ages $[0,2]$ and its midpoint value $R(s,1)$. To bound the potential drop, write $u\ge1$ for the ratio of the uncapped Good strength to $s$ and $v\le1$ for the ratio of the actual lapse strength to $s$. Before clipping, the two logarithmic terms drop by
+$$
+ P_+=0.65\log u+1.95\min(\log u,[\log(20/s)]_+),\qquad
+ P_-=0.65\log v+1.95\min(0,\log v+[\log(s/20)]_+)
+$$
+on the respective branches. The expected drop in difficulty divided by $q_s$ is at least $(1-\kappa)(D-D_0)/q_s-\kappa c$, since upper clipping can only reduce the Again difficulty. Together these terms give the following bound throughout $1/20\le s\le C$ and $D_0\le D\le10$.
+$$
+ 9sP_++P_-+0.2\big[(1-\kappa)(D-D_0)(1+9s)-\kappa c\big]>2.
+$$
+For reproducibility, on a cell $[a,b]\times[d,D_h]$ use $a$ for the coefficient of $P_+$, $b$ for $s$ in $[\log(20/s)]_+$, and $a$ in $[\log(s/20)]_+$. Lower bounds for the ratios are
+$$
+ 1+e^{1.6474}(11-D_h)b^{-0.1367}(\exp(1.0461 q_b)-1),\qquad
+ \min\{1,2.1072\,D_h^{-0.0793}[(1+a)^{0.3246}-1]\exp(1.587 q_b)/b\},
+$$
+respectively. Use $a,d$ in the difficulty term. The outward certificate checks adjacent cells with $b/a\le1.015$ and $D_h-d\le0.25$. Clipping a Good at $C$ discards at most $0.01$ in scaled log growth, covered by the indicator drop. Indeed the uncapped age-one Good is increasing in $s$ by the review-order calculation, and substitution of $C$ and $D=1$ gives $0.65\log u(C,1)<0.01$. Multiplying the displayed inequality by $q_s$ proves the claim. [Interval certificate](certificates/49-course-bounds.py)
+
+Let $d_1=G-\int_0^1R(C,1+t)\,dt$. A block starting at the cap loses exactly $d_1$ in reward. With probability $1-q_C$ it ends at the cap. On the other branch its new strength exceeds 23 by the lapse formula, so the logarithmic terms plus the indicator are at most $J=0.65\log(C/23)+0.01$. The entire expected release cost, including that first block, is therefore at most
+$$
+ d_1+q_C[J+0.2(10-D_0)]<0.000161 .
+$$
+Indeed after the first lapse, summing the below-cap inequality over completed blocks and using $U\ge0$ bounds the expected remaining deficit by the post-lapse $U$. The increasing limit gives the full excursion. The return also has uniformly finite mean time. From the protected floor a finite run of age-one Goods suffices, since their uncapped relative increase has a positive lower bound on this compact domain. Each such Good has conditional probability at least $R(1/20,1)>0$.
+
+**A gain bound for any number of independent roots with one slot short.** Keep $n-2$ roots fresh at the cap and review the last two on alternate days, $n\ge2$. At a block starting at the cap the sum of reward deficit and *expected increase* in $U$ is at most
+$$
+ \eta=d_1+q_C(J+0.2\kappa c)<0.000142.
+$$
+Here the initial difficulty term is subtracted, so the expected difficulty increase is at most $q_C\kappa c$. At a subcap block the same sum is at most zero. Across the two alternating roots one block starts per day. Summing block inequalities and telescoping the bounded $U$ gives mean daily deficit at most $\eta$, with only a bounded endpoint correction. The policy can start after finite-mean preparation with the held roots capped and either alternating phase initialized by an exercise. Conversely every feasible day leaves some root unreviewed, which costs at least $d_1$ in next-day reward even with all strengths capped. Hence
+$$
+ nG-\eta\le g_{n,n-1}\le nG-d_1,\qquad
+ 0\le g_{5,4}-(G+g_{4,3})\le\eta-d_1<0.000112 .
+$$
+The first bound gives an explicit five-root policy sustaining at least $5G-0.000142$ nodes. The second locates the entire gain difference whose strict positivity would establish finiteness of the unrestricted bias supremum on L1.
+
+For an adaptive joint policy, let $L_T$ count releases begun before $T$. Permit a new release only when the designated root is again fresh at the cap. Its reserved slot is also available to the other roots on any rest day prescribed during recovery. If $r_t^{(4)}$ is the actual four-root reward under this schedule, then
+$$
+ g_{5,4}\ \ge\ G+\liminf_{T\to\infty}
+ \frac{E\sum_{t<T}r_t^{(4)}-\lambda E L_T}{T}.
+$$
+Start at any fully learned physical configuration with the designated root fresh at the cap. Conditional on the history at each release, the bound covers the whole subsequent excursion. Truncating it at $T$ can only reduce its nonnegative deficit. Summing over the release dates before $T$ proves the display, using the stationary upper bound on attainable gain. In particular, if one feasible joint policy's four-root reward net of these charges exceeds $g_{4,3}$ in long-run average, the strict comparison above follows and the unrestricted bias supremum on L1 is finite. The four-root comparison requires its actual schedule, including the days spent recovering the designated root.
+
+**How often can the C2 lapse order matter on L1?** Mark a review at strength $s$ and age $a$ when the unclipped lapse has negative strength derivative at some $w\in[s,C]$ at that age. This test is deliberately inclusive. Outside the marked reviews, every better real copy in the comparison above preserves its order on either common grade. Each marked review preceded by a refresh consumes more than **400 node-days** of deficit on that root alone, even after allowing $d_1$ per elapsed day.
+
+Indeed $E(w)$ from the review-order proof decreases, and negativity requires $w>100$ and $\ell x/(1+x)^2>E(w)$, where $\ell=1.587$ and $x=a/(9w)$. During the preceding $a$ days the virtual root aged from zero at fixed $s\le w$. Its deficit from $G$ less $ad_1$ is at least
+$$
+ 9w\,[x(G-d_1)-\log(1+x)].
+$$
+On each cell $[l,b]$ covering $[100,C]$, use $E(b)$ as a lower bound for $E(w)$. If it is at least $\ell/4$, the derivative cannot be negative. Otherwise $x$ is at least the smaller root $x_b=2E(b)/(\ell-2E(b)+\sqrt{\ell(\ell-4E(b))})$. The bracket is positive and increasing for $x\ge x_b$. Outward evaluation at $l,x_b$, with $b/l\le1.005$, gives a lower bound above 400 on every eligible cell. [Interval verification](certificates/49-course-bounds.py)
+
+Let $M_T$ count marked unit reviews through a $T$-day maintenance prefix. For the counting argument charge each root only its daily loss in excess of $d_1\mathbf1_{a\ge1}$, a nonnegative amount. Its completed intervals are disjoint. On every day after the first at least one root has positive age, so the total available charge is at most the course's cumulative deficit from $5G$ less $(T-1)d_1$. At most five first reviews can lack a preceding refresh. Consequently every gain-optimal policy satisfies
+$$
+ \limsup_{T\to\infty} E M_T/T\le (\eta-d_1)/400<2.8\times10^{-7}.
+$$
+From empty, admission changes this frequency bound by zero: full acquisition occurs almost surely at optimal gain, so its expected fraction of a horizon tends to zero by bounded convergence. Centering at $5G$ during admission only increases the available deficit.
+
+There is also a necessary condition for unbounded positive excess. Stop a fully learned prefix immediately before its first marked review. The all-age comparison for order-preserving tests gives a finite uniform upper bound $A$ on this stopped excess, since the unmarked test condition passes to suffixes. Count the marked day separately at excess at most $\eta$, then start the comparison again next morning. Conditioning at each restart bounds expected excess through any bounded stopping date $\sigma$ by $A+(A+\eta)E M_\sigma$. Thus policies with a common finite bound on the expected total count have a common finite upper bias, irrespective of the actual ages at their reviews. Positive-infinite bias on L1 would require infinitely many such tests in expectation while obeying the frequency bound above. That bound allows an infinite count at vanishing frequency.
 
 <a id="support-preparation"></a>
 
