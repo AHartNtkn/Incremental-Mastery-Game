@@ -53,6 +53,10 @@ design is in [`docs/brainstorm/09-the-screen.md`](../docs/brainstorm/09-the-scre
 
 ## Content contract
 
+> The 4th-grade DAG and its interfaces were deleted on 2026-11-25 to be
+> rebuilt from scratch under the project's procedure. Until a new
+> `content/grade4/dag.json` exists, the game runs its built-in stub.
+
 `content/grade4/dag.json` in schema `mastery-dag/1` (documented in
 [`content/grade4/README.md`](../content/grade4/README.md)), and item modules
 on the engine in `interfaces/src/grade4/index.ts`, exporting `CATALOG` and
