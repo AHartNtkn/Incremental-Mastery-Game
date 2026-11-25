@@ -5,6 +5,8 @@ data; each answer should be a rule the builder can apply alone. Follows
 [note 15 §7.11](15-skill-structure-formulation.md#711-rules-for-gates-generators-and-ties)
 items 5 and 8, and [note 29](29-open-problem-scale-delays-decisions.md).
 
+[Resolution of J1 and J2, with proofs](32-rigid-realization-resolution.md)
+
 ## J1. When every realization admits a shorter route
 
 §7.11 item 5 forces a route with path-shaped gadgets that carry private
