@@ -83,6 +83,72 @@ def certify(game):
     assert max(upper.values()) < Decimal("0.01")
 
 
+def verify_review_order():
+    # Uniform derivatives in the 301-day comparison. All endpoints round
+    # outwards. No memory state or age is sampled in these checks.
+    b, w, q, ell = I("1.0461"), I("0.1367"), I("0.3246"), I("1.587")
+    curvature = (one-w)*b/I(2) - (b-one)
+    assert curvature.lo > Decimal("0.4")
+    assert (I("0.35")*curvature - w).lo > 0
+    assert (b*w*w/(I(4)*curvature)).hi < Decimal("0.013")
+    assert I("0.17").power(I(0)-w).hi < Decimal("1.29")
+    assert (I(10)*growth).hi < 52
+    assert (one - I("0.013")*I(52)*I("1.29")).lo > 0
+
+    assert (q*I(100)/I(101)*I(5)/I(4) - ell/I(4)).lo > 0
+    assert (q - I(3)*ell/I(16)).lo > 0
+    assert (q - I(10)*ell/I(49)).lo > 0
+    assert (q - ell/(I(3)*I(3).power(I("0.5")))).lo > 0
+    assert (I(3601).power(q)).lo > 10
+    assert (q/(one-I("0.1")) - ell/I(4)).hi < 0
+    assert (I(2)*(one-I("0.031"))*I("0.8975")).lo > 1
+    print("C2 order: increasing at review ages 0..300; negative lapse derivative at S=3600, age=32400")
+
+
+def verify_reachable_lapse_reversal():
+    anchor = I("5.1618")
+    kappa = I("0.969")
+    again_shift = I(2)*I("0.8975")
+
+    def practice(state, age, good):
+        stability, difficulty = state
+        miss = one - recall(stability, I(age), False)
+        if good:
+            update = growth * (I(11)-difficulty) * stability.power(I("-0.1367"))
+            stability = cap.minimum(stability*(one + update*((I("1.0461")*miss).exp()-one)))
+        else:
+            update = I("2.1072") * difficulty.power(I("-0.0793"))
+            update *= ((one+stability).power(I("0.3246"))-one) * (I("1.587")*miss).exp()
+            stability = stability.minimum(update)
+            difficulty += again_shift
+        difficulty = I(10).minimum(anchor + kappa*(difficulty-anchor))
+        return stability, difficulty
+
+    def prepare(extra_lapse):
+        state = (I("3.7145"), anchor)
+        if extra_lapse:
+            state = practice(state, 1, False)
+        for _ in range(3):
+            state = practice(state, 10000, True)
+        assert state[0].lo == cap.lo
+        state = practice(state, 1, False)
+        stability, difficulty = practice(state, 10000, True)
+        # At zero age each Good leaves stability unchanged. Iterate the affine
+        # difficulty update in closed form to retain its strict separation.
+        return stability, anchor + kappa.power(I(1000))*(difficulty-anchor)
+
+    better = prepare(False)
+    worse = prepare(True)
+    assert better[1].hi < worse[1].lo
+    assert Decimal("628.63") < better[0].lo <= better[0].hi < Decimal("628.64")
+    assert Decimal("395.56") < worse[0].lo <= worse[0].hi < Decimal("395.58")
+    after_better = practice(better, 4600, False)[0]
+    after_worse = practice(worse, 4600, False)[0]
+    assert Decimal("26.76") < after_better.lo <= after_better.hi < Decimal("26.78")
+    assert Decimal("27.02") < after_worse.lo <= after_worse.hi < Decimal("27.05")
+    print("Reachable L1 histories: common lapse at age 4600 reverses the stability order")
+
+
 def verify_quit_witness():
     s = Fraction(1, 2**4096)
     p = 9 * s / (1 + 9*s)
@@ -166,6 +232,8 @@ def verify_hold(game):
 
 
 if __name__ == "__main__":
+    verify_review_order()
+    verify_reachable_lapse_reversal()
     verify_quit_witness()
     verify_game_exponent()
     for game_curve in (False, True):
