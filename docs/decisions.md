@@ -616,3 +616,20 @@ Gain first, then bias continues to govern. The geometric-quit payoff is
 infinite on a learned root throughout the declared range, so the specified
 relative regret cannot select either percentage decision. [Research note
 and proofs](theory/48-bias-terminal-value-resolution.md)
+
+## 2026-11-25: The deficit form holds only at the hold budget; problem 49 posed
+
+- **Finding (Claude, [note 49](theory/49-open-problem-planner-certificates-and-quitting.md) §2):**
+  keeping every node at its ceiling needs a daily review of every maximal
+  node, B_hold = Σ_{v maximal} (1.5 + 0.5|K(v)|) minutes. Below B_hold
+  every policy loses at least a fixed positive amount each day, so its
+  total deficit is infinite and note 46's deficit form ranks nothing. At
+  or above it (and with every lesson affordable) the deficit is finite.
+  The stub course is above it at 15 minutes (B_hold 11.5). A 200-node
+  course at that budget is below it unless it has at most 7 maximal nodes.
+- **Status of δ:** δ = 1/180 stays provisional. Whether it can be removed
+  is open problem 49: Q1 above B_hold, Q2 below, where it also asks
+  whether the bias criterion ranks policies at all. Q3 re-poses the quit
+  question with a finite payoff (knowledge held τ days after stopping,
+  worst case over every τ). Problem 48's Q2 was ill-posed because its
+  payoff was infinite (question standard Q13).

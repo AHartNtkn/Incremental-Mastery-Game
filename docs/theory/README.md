@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **49**.
+Next free number: **50**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -87,6 +87,7 @@ Next free number: **49**.
 | [47](47-lesson-menu-size.md) | Claude's research | Applied | The lesson offer is min(ℓ + 1, frontier): `game/src/core/game.ts`; decision 2026-11-25. |
 | [48](48-open-problem-bias-terminal-value.md) | Question | Answered | Bias terminal value, planner loss and quit regret. |
 | [48 resolution](48-bias-terminal-value-resolution.md) | Answer | Applied | No all-state discount threshold. The planner uses the certified singleton continuation and logs its C1 bounds. The quit payoff diverges. |
+| [49](49-open-problem-planner-certificates-and-quitting.md) | Question | Open | Course-planner certificates above and below the hold budget B_hold, and a finite form of the quit question. Whether δ = 1/180 can be removed. §2 settles that below B_hold the deficit form of 46 ranks nothing. |
 | [44 resolution](44-standard-durations-resolution.md) | Answer | Applied | `procedure/durations.py` (τ = U, budget charge H); decision of 2026-11-25 on notes 41–44. |
 
 ## Economy (governs `game/src/core/economy.ts`)

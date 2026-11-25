@@ -111,7 +111,8 @@ These fill gaps no decision covers yet. None is settled design.
    only a computational device. The two-root counterexample rules out a safe
    all-state threshold. On a single root with one unit the planner uses a
    gain-optimal continuation directly. The saved day event gives the model
-   gain and bias guarantees at its budget. [Proofs](../docs/theory/48-bias-terminal-value-resolution.md)
+   gain and bias guarantees at its budget. [Proofs](../docs/theory/48-bias-terminal-value-resolution.md).
+   Whether δ can be removed is open problem 49 ([ask](../docs/theory/49-open-problem-planner-certificates-and-quitting.md)).
 6. **The research bar** fills over the unit's interval (full at the 90%
    recall target) and shows full whenever the planner has scheduled that
    building's research, which can be earlier.

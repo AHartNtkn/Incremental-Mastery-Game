@@ -141,9 +141,14 @@ held at the cap. A policy's deficit is the expected total, over days and
 nodes, of G minus the node's day integral (an unlearned node counts G).
 Finite total deficit implies the greatest gain, so maximizing bias among
 gain-optimal policies is minimizing total deficit, and a policy with
-infinite deficit has bias −∞. This form is defined on every state, where
+infinite deficit has bias −∞. ~~This form is defined on every state, where
 a Blackwell policy need not exist and the relative value need not be
-finite.
+finite.~~ *(2026-11-25, [note 49](49-open-problem-planner-certificates-and-quitting.md)
+§2.)* The ceiling Σ G is attainable only when the budget reaches
+B_hold, the review time of every maximal node. This form is the
+objective at those budgets. Below B_hold every policy has infinite deficit, so the form
+ranks nothing there, and the bias must be taken relative to the optimal
+gain. Whether that bias is finite is note 49 Q2(b).
 
 ## 6. Limits of this derivation
 
@@ -166,7 +171,9 @@ finite.
   discounted planner is acceptable only as an approximation of the bias
   criterion, with a stated bound on its loss against it. δ = 1/180 stays
   provisional for the multi-node planner. The resolution of 48 Q1(d)
-  rules out a positive all-state safe rate.
+  rules out a positive all-state safe rate. Whether δ can be removed
+  is [open problem 49](49-open-problem-planner-certificates-and-quitting.md)
+  Q1 (budgets at or above B_hold) and Q2 (below).
 - **Simulation reports** state the knowledge held at the end of the run
   (a proxy for gain) together with the total node-days of knowledge over
   the run (a proxy for bias), and not only a 180-day mean.
