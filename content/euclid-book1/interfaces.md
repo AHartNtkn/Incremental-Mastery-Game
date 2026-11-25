@@ -67,3 +67,12 @@ this file (decision 2026-11-25). The organization and gates are in
 - **Hovering an angle statement** does not mark the angle on the figure.
 - **Seeds in the view:** the guide plays seed 0 (the worked example); lesson and test each draw
   a fresh seed.
+  Single-step gate items are relabelled per seed: other seeds draw new point letters from the
+  whole alphabet and shuffle the order of the given statements, and grading maps the letters
+  back to the authored figure. G4 fails an item whose worked-example moves pass more than a
+  quarter of fresh seeds (a copied move must not pass a test).
+- **Triangle recognition foils:** every figure holds a foil drawn congruent and carrying three
+  marks, so neither the look of a pair nor the count of its marks gives the answer. Judge items
+  may have all verdicts the same.
+- **Choice gates:** a pick realized on a larger menu counts for every smaller menu that holds
+  the pick (note 15 §7.15 item 13).

@@ -9,9 +9,12 @@ export type Obj = { id: string; kind: "seg" | "circle" | "ext"; a: string; b: st
 /** Statement kinds. seg_eq: "seg = seg" (segments named by sorted point ids, e.g. "AB"); ang_eq:
  *  "angle = angle"; sum2R: "angles together make two right angles"; right: "angle is right".
  *  Angles are named by three points with the vertex in the middle, ends sorted, e.g. "ABD". */
-export type FactKind = "seg_eq" | "ang_eq" | "sum2R" | "right" | "par";
-/** Kinds whose parts are segments (the rest name angles). */
-export const segParts = (k: FactKind) => k === "seg_eq" || k === "par";
+export type FactKind = "seg_eq" | "ang_eq" | "sum2R" | "right" | "par" | "gt" | "agt" | "area" | "contra";
+/** Kinds whose parts are segments (gt: segment inequality). agt: angle inequality; area: triangles
+ *  equal in area (parts name triangles by their points, sorted); contra: a contradiction, no parts. */
+export const segParts = (k: FactKind) => k === "seg_eq" || k === "par" || k === "gt";
+/** Kinds whose parts keep their order (greater first). */
+export const ordered = (k: FactKind) => k === "right" || k === "gt" || k === "agt";
 export type Fact = { id: string; s: string[]; kind?: FactKind; rule: string; prem: string[]; sound: boolean; given?: boolean };
 export const kindOf = (f: { kind?: FactKind }): FactKind => f.kind ?? "seg_eq";
 /** A statement the item asks the player to check, and the player's rejections of rules for it. */
@@ -20,7 +23,9 @@ export type Cand = { id: string; s: string[]; kind?: FactKind; ask?: string };
 /** The player's answer to a recognition question. */
 export type Answer = { cand: string; unit: string; ans: string; sound: boolean };
 export type Rejection = { cand: string; unit: string; sound: boolean };
-export type EState = { pts: Pt[]; objs: Obj[]; facts: Fact[]; nObj: number; nFact: number; cited?: { unit: string; pts: string[] }[]; cands?: Cand[]; rejected?: Rejection[]; answers?: Answer[]; tris?: string[] };
+export type EState = { pts: Pt[]; objs: Obj[]; facts: Fact[]; nObj: number; nFact: number; cited?: { unit: string; pts: string[] }[]; cands?: Cand[]; rejected?: Rejection[]; answers?: Answer[]; tris?: string[];
+  /** A relabelled gate item's map from shown letters back to the authored ones (grading reads the authored figure). */
+  labels?: Record<string, string> };
 
 /** What a commit actually changed, read off the two states (G3 audits this against the commit). */
 export function audit(before: EState, after: EState): { kind: string; unit?: string }[] {
@@ -98,12 +103,12 @@ export const hasFact = (s: EState, s1: string, s2: string, soundOnly = true) => 
 export const ang = (a: string, v: string, b: string) => { const [x, y] = [a, b].sort(); return x + v + y; };
 export const angPts = (n: string): [string, string, string] => [n[0], n[1], n[2]];
 /** Label-based canonical form of a statement (order of parts does not matter, except a right angle has one). */
-export const stmtForm = (kind: FactKind, parts: string[]) => `${kind}:${[...parts].sort().join(kind === "sum2R" ? "+" : "=")}`;
+export const stmtForm = (kind: FactKind, parts: string[]) => `${kind}:${(ordered(kind) ? [...parts] : [...parts].sort()).join(kind === "sum2R" ? "+" : "=")}`;
 export const hasStmt = (s: EState, kind: FactKind, parts: string[], soundOnly = true) =>
   s.facts.some((f) => kindOf(f) === kind && stmtForm(kind, f.s) === stmtForm(kind, parts) && (!soundOnly || f.sound));
 export function addStmt(s: EState, kind: FactKind, parts: string[], rule: string, prem: string[], sound: boolean): { state: EState; id: string } {
   const id = `f${s.nFact + 1}`;
-  const sp = kind === "right" ? [...parts] : [...parts].sort();
+  const sp = ordered(kind) ? [...parts] : [...parts].sort();
   return { id, state: { ...s, nFact: s.nFact + 1, facts: [...s.facts, { id, s: sp, kind: kind === "seg_eq" ? undefined : kind, rule, prem, sound }] } };
 }
 /** Angle size in degrees (0..180), read off the realization (scoring only). */
@@ -176,10 +181,11 @@ export const allSegs = (s: EState) => {
 export const angKey = (s: EState, n: string) => { const [a, v, b] = angPts(n); return `∠${ptKey(s, v)};${[ptKey(s, a), ptKey(s, b)].sort().join("|")}`; };
 /** Label-free key of a statement's parts. */
 export const partsKey = (s: EState, kind: FactKind, parts: string[]) =>
-  `${kind}:${parts.map((x) => (segParts(kind) ? segKey(s, x) : angKey(s, x))).sort().join(kind === "sum2R" ? "+" : "=")}`;
+  `${kind}:${((ps: string[]) => (ordered(kind) ? ps : ps.sort()))(parts.map((x) => (segParts(kind) ? segKey(s, x) : kind === "area" ? `△${[...x].map((p) => ptKey(s, p)).sort().join(";")}` : angKey(s, x)))).join(kind === "sum2R" ? "+" : "=")}`;
 /** Human form of a statement. */
 export const stmtText = (kind: FactKind | undefined, parts: string[]) =>
-  kind === "par" ? `${parts[0]} ∥ ${parts[1]}` : kind === "right" ? `∠${parts[0]} is right` : kind === "sum2R" ? `${parts.map((x) => `∠${x}`).join(" + ")} = two right angles`
+  kind === "contra" ? "contradiction" : kind === "gt" ? `${parts[0]} > ${parts[1]}` : kind === "agt" ? `∠${parts[0]} > ∠${parts[1]}` : kind === "area" ? `△${parts[0]} = △${parts[1]} (area)`
+    : kind === "par" ? `${parts[0]} ∥ ${parts[1]}` : kind === "right" ? `∠${parts[0]} is right` : kind === "sum2R" ? `${parts.map((x) => `∠${x}`).join(" + ")} = two right angles`
     : kind === "ang_eq" ? `∠${parts[0]} = ∠${parts[1]}` : `${parts[0]} = ${parts[1]}`;
 
 /** P and Q lie on opposite sides of the line EF (read off the realization, as the figure shows it). */

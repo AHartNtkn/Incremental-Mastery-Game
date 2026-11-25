@@ -1,12 +1,13 @@
 // Shared helpers for gate items: givens, jitter for fresh seeds, script steps, strict grading.
 // Subject content: the learner does not read this.
 
-import type { Move, ScriptStep, Verdict } from "../../engine/types";
+import type { Item, Move, ScriptStep, Verdict } from "../../engine/types";
+import { SLOTS } from "../kit/ledger";
 import { rng, type XY } from "../kit/geom";
-import { type EState, type Fact, type FactKind, type Obj, type Pt } from "../kit/state";
+import { ang, ordered, type EState, type Fact, type FactKind, type Obj, type Pt } from "../kit/state";
 
 export type GivenPt = { id: string; at: XY; on?: string[] };
-export function givens(pts: GivenPt[], objs: Omit<Obj, "id">[], facts: ([string, string] | { kind: FactKind; s: string[] })[] = []): EState {
+export function givens(pts: GivenPt[], objs: Omit<Obj, "id">[], facts: ([string, string] | { kind: FactKind; s: string[]; assumed?: boolean })[] = []): EState {
   const o: Obj[] = objs.map((x, i) => ({ ...x, id: `o${i + 1}` }));
   const p: Pt[] = pts.map((g) => ({ id: g.id, x: g.at.x, y: g.at.y, on: [...(g.on ?? [])] }));
   for (const ob of o) for (const d of ob.kind === "seg" ? [ob.a, ob.b] : [ob.b]) {
@@ -14,8 +15,8 @@ export function givens(pts: GivenPt[], objs: Omit<Obj, "id">[], facts: ([string,
     if (!q.on.includes(ob.id)) q.on.push(ob.id);
   }
   const f: Fact[] = facts.map((x, i) => {
-    const t = Array.isArray(x) ? { kind: "seg_eq" as FactKind, s: x } : x;
-    return { id: `f${i + 1}`, s: t.kind === "right" ? [...t.s] : [...t.s].sort(), kind: t.kind === "seg_eq" ? undefined : t.kind, rule: "given", prem: [], sound: true, given: true };
+    const t: { kind: FactKind; s: string[]; assumed?: boolean } = Array.isArray(x) ? { kind: "seg_eq", s: x } : x;
+    return { id: `f${i + 1}`, s: ordered(t.kind) ? [...t.s] : [...t.s].sort(), kind: t.kind === "seg_eq" ? undefined : t.kind, rule: t.assumed ? "assumed" : "given", prem: [], sound: true, given: true };
   });
   return { pts: p, objs: o, facts: f, nObj: o.length, nFact: f.length };
 }
@@ -34,3 +35,73 @@ export const strict = (grade: (s: EState) => Verdict) => (s: EState): Verdict =>
   s.facts.some((f) => !f.sound) ? { ok: false, error: "A stated line does not follow." } : grade(s);
 export const g = (goal: string, direction?: string, why?: string): Partial<ScriptStep> => ({ goal, direction, why });
 
+
+/**
+ * Per-seed relabelling of a single-step item (review of batch 4): seed 0 keeps the worked example's
+ * letters; every other seed permutes the point letters and the order of the given statements, so a
+ * move copied from the worked example does not pass a test. The prompt and the script follow the
+ * same map. Statement parts are put back in canonical form for their kind.
+ */
+export function relabeled(item: Item<EState>): Item<EState> {
+  const perm = (seed: number, s: EState) => {
+    // letters drawn from the whole alphabet, not a shuffle of the authored ones, so a copied move rarely names the same points
+    const ids = s.pts.map((p) => p.id), r = rng(seed * 8191 + 77), pool = [..."ABCDEFGHJKLMNPQRSTUVWXYZ"];
+    for (let i = pool.length - 1; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [pool[i], pool[k]] = [pool[k], pool[i]]; }
+    const to = pool.slice(0, ids.length);
+    const order = s.facts.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [order[i], order[k]] = [order[k], order[i]]; }
+    return { m: new Map(ids.map((x, i) => [x, to[i]])), order };
+  };
+  const mapPart = (m: Map<string, string>, k: FactKind | undefined, x: string) => {
+    const y = [...x].map((c) => m.get(c) ?? c);
+    if (x.length === 2) return [...y].sort().join("");
+    return k === "area" ? [...y].sort().join("") : ang(y[0], y[1], y[2]);
+  };
+  const relabel = (s: EState, m: Map<string, string>): EState => ({
+    ...s, pts: s.pts.map((p) => ({ ...p, id: m.get(p.id) ?? p.id })), objs: s.objs.map((o) => ({ ...o, a: m.get(o.a) ?? o.a, b: m.get(o.b) ?? o.b })),
+    facts: s.facts.map((f) => { const parts = f.s.map((x) => mapPart(m, f.kind, x)); return { ...f, s: ordered(f.kind ?? "seg_eq") ? parts : parts.sort() }; }),
+    cited: s.cited?.map((c) => ({ ...c, pts: c.pts.map((x) => m.get(x) ?? x) })), tris: s.tris?.map((t) => mapPart(m, "area", t)),
+    cands: s.cands?.map((c) => ({ ...c, s: c.s.map((x) => mapPart(m, c.kind, x)) })),
+  });
+  const mapState = (s: EState, seed: number) => {
+    const { m, order } = perm(seed, s), fid = new Map(order.map((oldI, newI) => [s.facts[oldI].id, `f${newI + 1}`]));
+    const r = relabel(s, m);
+    const facts = order.map((oldI, newI) => ({ ...r.facts[oldI], id: `f${newI + 1}` }));
+    return { m, fid, state: { ...r, facts, labels: Object.fromEntries([...m].map(([a, b]) => [b, a])) } };
+  };
+  const words = (m: Map<string, string>, text: string) => text.replace(/\b[A-Z]+\b/g, (w) => ([...w].every((c) => m.has(c)) ? [...w].map((c) => m.get(c)).join("") : w));
+  const scriptAt = (seed: number) => {
+    if (!seed) return item.script;
+    const { m, fid } = mapState(item.givens(seed), seed);
+    return (item.scriptFor ? item.scriptFor(seed) : item.script).map((st) => {
+      const concl = SLOTS[st.move.kind];
+      const n = concl?.slots.length ?? 0;
+      const args = st.move.args.map((a, i) => {
+        const x = String(a);
+        if (/^f\d+$/.test(x)) return fid.get(x) ?? x;
+        if (/^o\d+$/.test(x) || typeof a === "number") return a;
+        if (concl && i >= n) return mapPart(m, concl.concl, x);
+        if (st.move.kind.startsWith("pick.") && x.length === 3 && [...x].every((c) => m.has(c))) return mapPart(m, undefined, x);
+        return [...x].every((c) => m.has(c)) ? [...x].map((c) => m.get(c)).join("") : x;
+      });
+      return { ...st, move: { ...st.move, args }, goal: st.goal && words(m, st.goal), why: st.why && words(m, st.why), direction: st.direction && words(m, st.direction) };
+    });
+  };
+  return {
+    ...item,
+    givens: (seed) => (seed ? mapState(item.givens(seed), seed).state : item.givens(0)),
+    scriptFor: scriptAt,
+    promptFor: (seed) => (seed ? words(mapState(item.givens(seed), seed).m, item.prompt) : item.prompt),
+    answersOf: (seed) => JSON.stringify(scriptAt(seed).map((st) => st.move)),
+    // grade the authored figure: map the shown letters back, then the error's letters forward
+    grade: (s) => {
+      if (!s.labels) return item.grade(s);
+      const back = new Map(Object.entries(s.labels)), fwd = new Map([...back].map(([a, b]) => [b, a]));
+      // points the learner added keep distinct letters that clash with no authored one
+      const free = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].filter((c) => !back.has(c) && !fwd.has(c));
+      for (const p of s.pts) if (!back.has(p.id)) { const c = fwd.has(p.id) ? free.shift()! : p.id; back.set(p.id, c); fwd.set(c, p.id); }
+      const v = item.grade(relabel(s, back));
+      return v.ok ? v : { ...v, error: v.error && words(fwd, v.error) };
+    },
+  };
+}

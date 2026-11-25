@@ -71,21 +71,30 @@ export const judgeNotRadiiGate: Item<EState> = {
 };
 
 export const chooseTransGate: Item<EState> = {
-  id: "choose-trans-gate", node: "gate:choose[inf.trans_seg|inf.radii,inf.trans_seg]", claim: "choose[inf.trans_seg|inf.radii,inf.trans_seg]", kind: "gate",
+  id: "choose-trans-gate", node: "gate:choose[inf.trans_seg|inf.radii,inf.trans_seg]", claim: "choose[inf.trans_seg|inf.radii,inf.sub_seg,inf.trans_seg,tool.equilateral]", kind: "gate",
   prompt: "Show that AB = EF, with its reason.",
   goalNamed: "a choice gate: the goal is known and the question is which rule gives it (note 15 §7.15 item 5)",
-  palette: ["inf.radii", "inf.trans_seg"], budget: 1, goalLeaves: 1,
-  // Both cards have a binding: two given statements sharing a segment, and a circle with a point marked on it.
+  // The menu is the union of the menus at which any caller makes this pick (note 15 §7.15 item 13):
+  // every card on it has a binding. Under the declared monotonicity, a right pick here certifies the
+  // same pick on any smaller menu.
+  palette: ["inf.radii", "inf.trans_seg", "inf.sub_seg", "tool.equilateral"], budget: 1, goalLeaves: 1,
+  // All four cards have a binding: two given statements sharing a segment, and a circle with a point marked on it.
   givens: (seed) => {
     const j = jitter(seed), P = (x: number, y: number) => ({ x: j(x, 12), y: j(y, 12) }), E = P(150, 320), F = P(300, 335);
     // The circle is centred at an end of EF and passes through F, so EF is a radius: the radii card is
     // tempting, and it still cannot give AB = EF.
-    return givens(
+    const g0 = givens(
       [{ id: "A", at: P(80, 90) }, { id: "B", at: P(240, 80) }, { id: "C", at: P(330, 190) }, { id: "D", at: P(490, 170) },
-       { id: "E", at: E }, { id: "F", at: F }, { id: "R", at: polar(E, Math.hypot(F.x - E.x, F.y - E.y), j(240, 15)), on: ["o4"] }],
-      [{ kind: "seg", a: "A", b: "B" }, { kind: "seg", a: "C", b: "D" }, { kind: "seg", a: "E", b: "F" }, { kind: "circle", a: "E", b: "F" }],
+       { id: "E", at: E }, { id: "F", at: F }, { id: "R", at: polar(E, Math.hypot(F.x - E.x, F.y - E.y), j(240, 15)), on: ["o4"] },
+       { id: "P", at: P(430, 300) }, { id: "Q", at: P(560, 300) }, { id: "S", at: { x: 0, y: 0 } }],
+      [{ kind: "seg", a: "A", b: "B" }, { kind: "seg", a: "C", b: "D" }, { kind: "seg", a: "E", b: "F" }, { kind: "circle", a: "E", b: "F" },
+       { kind: "seg", a: "P", b: "Q" }, { kind: "seg", a: "P", b: "S" }, { kind: "seg", a: "Q", b: "S" }],
       [["AB", "CD"], ["EF", "CD"]],
     );
+    // PQS is an equilateral triangle built with the construction (cited), so its card has a binding too
+    const p = g0.pts.find((x) => x.id === "P")!, q = g0.pts.find((x) => x.id === "Q")!, sp = g0.pts.find((x) => x.id === "S")!;
+    sp.x = (p.x + q.x) / 2 + (Math.sqrt(3) / 2) * (p.y - q.y); sp.y = (p.y + q.y) / 2 - (Math.sqrt(3) / 2) * (q.x - p.x);
+    return { ...g0, cited: [{ unit: "tool.equilateral", pts: ["P", "Q", "S"] }] };
   },
   grade: strict((s) => need(hasFact(s, "AB", "EF"), "AB = EF has not been shown.")),
   script: [step(mv("infer.trans", "f1", "f2", "AB", "EF"), true, g("Pick the rule that gives AB = EF.", undefined,

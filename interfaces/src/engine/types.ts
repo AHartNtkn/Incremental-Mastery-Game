@@ -113,6 +113,8 @@ export interface Item<S> {
   scriptFor?(seed: number): ScriptStep[];
   /** For a recognition item: its right decisions for a seed, as text (statement or question → answer). */
   answersOf?(seed: number): string;
+  /** The prompt for a seed, where the letters are drawn per seed. */
+  promptFor?(seed: number): string;
 }
 
 /** One log entry per committed or refused move (theory/25 C1a, brainstorm 07 §6). */

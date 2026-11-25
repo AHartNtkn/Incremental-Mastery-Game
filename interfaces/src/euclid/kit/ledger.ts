@@ -6,12 +6,12 @@
 // derived from it.
 
 import type { Move, MoveSpec } from "../../engine/types";
-import { angKey, segParts, addStmt, allSegs, angPts, fact, factKey, hasPt, hasStmt, kindOf, obj, objKey, partsKey, ptKey, stmtForm, stmtText, type EState, type FactKind } from "./state";
+import { angKey, ordered, segParts, addStmt, allSegs, angPts, fact, factKey, hasPt, hasStmt, kindOf, obj, objKey, partsKey, ptKey, stmtForm, stmtText, type EState, type FactKind } from "./state";
 
 /** Premise slot kinds. Statement slots are typed by the statement's kind (a type-correct binding). */
-export type Slot = "circle" | "pt" | "fact" | "afact" | "sum" | "right" | "par";
+export type Slot = "circle" | "pt" | "fact" | "afact" | "sum" | "right" | "par" | "gt" | "agt" | "area" | "eqany";
 export type Premises = string[];
-const FACT_SLOT: Partial<Record<Slot, FactKind>> = { fact: "seg_eq", afact: "ang_eq", sum: "sum2R", right: "right", par: "par" };
+const FACT_SLOT: Partial<Record<Slot, FactKind[]>> = { fact: ["seg_eq"], afact: ["ang_eq"], sum: ["sum2R"], right: ["right"], par: ["par"], gt: ["gt", "agt"], agt: ["agt"], area: ["area"], eqany: ["seg_eq", "ang_eq", "area"] };
 export const isFactSlot = (k: Slot) => !!FACT_SLOT[k];
 export const SLOT_KIND = FACT_SLOT;
 
@@ -24,6 +24,8 @@ export type InferenceDef = {
   concl?: FactKind;
   /** Premise slots play different roles (e.g. a vertex): offer every order, not one per set. */
   ordered?: boolean;
+  /** For an ordered rule: the canonical order of premises that mean the same (for the key). */
+  canon?(p: Premises): Premises;
   /** Why the premises can't be used, or null. Reads the figure; decides nothing. */
   premiseError(s: EState, p: Premises): string | null;
   /** The statements that follow from these premises by this rule (scoring only), as part lists. */
@@ -37,7 +39,7 @@ export type InferenceDef = {
 
 export const conclKind = (def: InferenceDef): FactKind => def.concl ?? "seg_eq";
 /** How many parts a conclusion of this kind names. */
-export const arities = (k: FactKind): number[] => (k === "right" ? [1] : k === "sum2R" ? [2, 3] : [2]);
+export const arities = (k: FactKind): number[] => (k === "contra" ? [0] : k === "right" ? [1] : k === "sum2R" ? [2, 3] : [2]);
 
 const choose2 = <T,>(xs: T[]) => xs.flatMap((a, i) => xs.slice(i + 1).map((b) => [a, b] as [T, T]));
 const chooseK = <T,>(xs: T[], k: number): T[][] => (k === 0 ? [[]] : xs.flatMap((a, i) => chooseK(xs.slice(i + 1), k - 1).map((r) => [a, ...r])));
@@ -45,7 +47,7 @@ const chooseK = <T,>(xs: T[], k: number): T[][] => (k === 0 ? [[]] : xs.flatMap(
 function slotValues(s: EState, k: Slot): string[] {
   if (k === "circle") return s.objs.filter((o) => o.kind === "circle").map((o) => o.id);
   if (k === "pt") return s.pts.map((p) => p.id);
-  return s.facts.filter((f) => kindOf(f) === FACT_SLOT[k]).map((f) => f.id);
+  return s.facts.filter((f) => FACT_SLOT[k]!.includes(kindOf(f))).map((f) => f.id);
 }
 
 /** All type-correct premise tuples (distinct values; unordered within a run of one kind unless the rule is ordered). */
@@ -60,11 +62,12 @@ function premiseTuples(s: EState, slots: Slot[], ordered = false): Premises[] {
 
 function typeOk(s: EState, slots: Slot[], p: Premises): boolean {
   return p.length === slots.length && p.every((v, i) =>
-    slots[i] === "circle" ? obj(s, v)?.kind === "circle" : slots[i] === "pt" ? hasPt(s, v) : !!fact(s, v) && kindOf(fact(s, v)!) === FACT_SLOT[slots[i]]);
+    slots[i] === "circle" ? obj(s, v)?.kind === "circle" : slots[i] === "pt" ? hasPt(s, v) : !!fact(s, v) && FACT_SLOT[slots[i]]!.includes(kindOf(fact(s, v)!)));
 }
 
 const validPart = (s: EState, k: FactKind, x: string) =>
   segParts(k) ? x.length === 2 && x[0] !== x[1] && hasPt(s, x[0]) && hasPt(s, x[1])
+    : k === "area" ? x.length === 3 && new Set(x).size === 3 && [...x].every((p) => hasPt(s, p)) && [...x].sort().join("") === x
     : x.length === 3 && new Set(x).size === 3 && angPts(x).every((p) => hasPt(s, p)) && x[0] < x[2];
 
 /** Slot kinds and conclusion kind per inference move kind, for views that build the bundle. */
@@ -90,7 +93,9 @@ export function inferenceSpec(def: InferenceDef): MoveSpec<EState> {
     effects: ["statement"], maxDeps: def.maxDeps ?? def.slots.length, menu: "rules",
     offers: (s) => premiseTuples(s, def.slots, def.ordered).flatMap((p) => {
       const parts = [...new Set(def.conclusionSegs(s, p))].filter((x) => validPart(s, ck, x)).sort();
-      return arities(ck).flatMap((k) => chooseK(parts, k)).map((c) => ({ kind: def.kind, args: [...p, ...c] }));
+      // a statement whose parts keep their order (greater first) is offered both ways round
+      const sets = arities(ck).flatMap((k) => chooseK(parts, k));
+      return (ordered(ck) && ck !== "right" ? sets.flatMap((c) => (c.length === 2 ? [c, [c[1], c[0]]] : [c])) : sets).map((c) => ({ kind: def.kind, args: [...p, ...c] }));
     }),
     accepts: (s, m) => {
       const { p, c } = split(m);
@@ -115,7 +120,7 @@ export function inferenceSpec(def: InferenceDef): MoveSpec<EState> {
       // keys must not split equivalent commits, or a restricted search misses its own routes).
       // An ordered rule's premises have roles, so its key keeps their order (review of batch 2: sorting
       // let a commit with the roles swapped share the right commit's key).
-      const pk0 = p.map((v, i) => `${def.slots[i]}:${def.slots[i] === "circle" ? objKey(s, v) : def.slots[i] === "pt" ? ptKey(s, v) : factKey(s, v)}`);
+      const pk0 = (def.canon ? def.canon(p) : p).map((v, i) => `${def.slots[i]}:${def.slots[i] === "circle" ? objKey(s, v) : def.slots[i] === "pt" ? ptKey(s, v) : factKey(s, v)}`);
       const pk = def.ordered ? pk0 : pk0.sort();
       return `${def.unit}(${pk.join(";")}⇒${partsKey(s, ck, c)})`;
     },

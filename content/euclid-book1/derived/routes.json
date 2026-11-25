@@ -515,18 +515,20 @@
  },
  "gate:choose[inf.trans_seg|inf.radii,inf.trans_seg]": {
   "item": "choose-trans-gate",
-  "claim": "choose[inf.trans_seg|inf.radii,inf.trans_seg]",
+  "claim": "choose[inf.trans_seg|inf.radii,inf.sub_seg,inf.trans_seg,tool.equilateral]",
   "palette": [
    "inf.radii",
-   "inf.trans_seg"
+   "inf.trans_seg",
+   "inf.sub_seg",
+   "tool.equilateral"
   ],
   "cap": 1,
   "exhausted": true,
   "depthCompleted": 1,
-  "states": 67,
+  "states": 154,
   "routes": {
    "r1": [
-    "choose[inf.trans_seg|inf.radii,inf.trans_seg]",
+    "choose[inf.trans_seg|inf.radii,inf.sub_seg,inf.trans_seg,tool.equilateral]",
     "inf.trans_seg"
    ]
   },
@@ -536,11 +538,11 @@
    ]
   ],
   "forced": [
-   "choose[inf.trans_seg|inf.radii,inf.trans_seg]",
+   "choose[inf.trans_seg|inf.radii,inf.sub_seg,inf.trans_seg,tool.equilateral]",
    "inf.trans_seg"
   ],
   "possible": [
-   "choose[inf.trans_seg|inf.radii,inf.trans_seg]",
+   "choose[inf.trans_seg|inf.radii,inf.sub_seg,inf.trans_seg,tool.equilateral]",
    "inf.trans_seg"
   ],
   "certificate": {
@@ -1145,6 +1147,257 @@
   ],
   "possible": [
    "inf.asa_side"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:inf.ext_gt": {
+  "item": "ext-gt-gate",
+  "claim": "inf.ext_gt",
+  "palette": [
+   "inf.ext_gt"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 24,
+  "routes": {
+   "r1": [
+    "inf.ext_gt"
+   ]
+  },
+  "witnesses": [
+   [
+    "∠ACD > ∠ABC by the exterior angle is greater from A, B, C, D"
+   ]
+  ],
+  "forced": [
+   "inf.ext_gt"
+  ],
+  "possible": [
+   "inf.ext_gt"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:rec.ext": {
+  "item": "rec-ext-gate",
+  "claim": "rec.ext",
+  "palette": [
+   "rec.ext",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 2,
+  "exhausted": true,
+  "depthCompleted": 2,
+  "states": 9,
+  "routes": {
+   "r1": [
+    "rec.ext",
+    "rec.ext"
+   ]
+  },
+  "witnesses": [
+   [
+    "q1: ABC",
+    "q2: EFG"
+   ]
+  ],
+  "forced": [
+   "rec.ext"
+  ],
+  "possible": [
+   "rec.ext"
+  ],
+  "twoDistance": {
+   "dPlus": 2,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:inf.whole_gt": {
+  "item": "whole-gt-gate",
+  "claim": "inf.whole_gt",
+  "palette": [
+   "inf.whole_gt"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 13,
+  "routes": {
+   "r1": [
+    "inf.whole_gt"
+   ]
+  },
+  "witnesses": [
+   [
+    "AC > BC by the whole is greater than the part from A, B, C"
+   ]
+  ],
+  "forced": [
+   "inf.whole_gt"
+  ],
+  "possible": [
+   "inf.whole_gt"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:inf.eq_gt": {
+  "item": "eq-gt-gate",
+  "claim": "inf.eq_gt",
+  "palette": [
+   "inf.eq_gt"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 50,
+  "routes": {
+   "r1": [
+    "inf.eq_gt"
+   ]
+  },
+  "witnesses": [
+   [
+    "CD > EF by equals put into an inequality from f1, f2"
+   ]
+  ],
+  "forced": [
+   "inf.eq_gt"
+  ],
+  "possible": [
+   "inf.eq_gt"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:inf.contra": {
+  "item": "contra-gate",
+  "claim": "inf.contra",
+  "palette": [
+   "inf.contra"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 12,
+  "routes": {
+   "r1": [
+    "inf.contra"
+   ]
+  },
+  "witnesses": [
+   [
+    "contradiction by a part cannot equal the whole from f1, f3"
+   ]
+  ],
+  "forced": [
+   "inf.contra"
+  ],
+  "possible": [
+   "inf.contra"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:inf.cong_area": {
+  "item": "cong-area-gate",
+  "claim": "inf.cong_area",
+  "palette": [
+   "inf.cong_area"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 53,
+  "routes": {
+   "r1": [
+    "inf.cong_area"
+   ]
+  },
+  "witnesses": [
+   [
+    "△ABC = △DEF (area) by SAS: equal in area from f1, f2, f3"
+   ]
+  ],
+  "forced": [
+   "inf.cong_area"
+  ],
+  "possible": [
+   "inf.cong_area"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:inf.sub_area": {
+  "item": "sub-area-gate",
+  "claim": "inf.sub_area",
+  "palette": [
+   "inf.sub_area"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 94,
+  "routes": {
+   "r1": [
+    "inf.sub_area"
+   ]
+  },
+  "witnesses": [
+   [
+    "△ACD = △EGH (area) by equals from equal areas from f1, f2"
+   ]
+  ],
+  "forced": [
+   "inf.sub_area"
+  ],
+  "possible": [
+   "inf.sub_area"
   ],
   "twoDistance": {
    "dPlus": 1,

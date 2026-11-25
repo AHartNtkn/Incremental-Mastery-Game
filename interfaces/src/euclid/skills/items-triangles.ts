@@ -8,7 +8,8 @@ import { ang, seg, type EState } from "../kit/state";
 import { type Criterion, pairHas, recSelfDef } from "./triangles";
 import { g, givens, mv, need, step, strict } from "./items-kit";
 
-type Pattern = "sas" | "sss" | "asa" | "aas" | "ssa" | "ss" | "aa";
+// "_c" patterns are drawn congruent but marked short of every rule, so the drawing never gives the answer away
+type Pattern = "sas" | "sss" | "asa" | "aas" | "ssa" | "ss" | "aa" | "ssa_c" | "ss_c" | "aa_c";
 type Tri = [XY, XY, XY];
 const rot = (p: XY, t: number): XY => ({ x: p.x * Math.cos(t) - p.y * Math.sin(t), y: p.x * Math.sin(t) + p.y * Math.cos(t) });
 const centred = (t: Tri): Tri => { const c = { x: (t[0].x + t[1].x + t[2].x) / 3, y: (t[0].y + t[1].y + t[2].y) / 3 }; return t.map((p) => ({ x: p.x - c.x, y: p.y - c.y })) as Tri; };
@@ -26,6 +27,9 @@ function pairFor(p: Pattern, r: () => number): { T: Tri; U: Tri; sides: [number,
     case "asa": return { ...same, sides: [[0, 1]], angles: [0, 1] };
     case "aas": return { ...same, sides: [[0, 1]], angles: [0, 2] };
     case "ss": return { T: base, U: [base[0], base[1], polarT(b, beta + 30)], sides: [[0, 1], [0, 2]], angles: [] };
+    case "ssa_c": return { ...same, sides: [[0, 1], [1, 2]], angles: [0] };
+    case "ss_c": return { ...same, sides: [[0, 1], [0, 2]], angles: [] };
+    case "aa_c": return { ...same, sides: [], angles: [0, 1] };
     case "aa": return { T: base, U: base.map((q) => ({ x: q.x * 0.72, y: q.y * 0.72 })) as Tri, sides: [], angles: [0, 1] };
     case "ssa": {
       // the ambiguous case: angle at 0, side 01 and side 12 equal, two different triangles
@@ -72,11 +76,18 @@ function figure(patterns: Pattern[], seed: number): Fig {
   return { state, pairs: pairs.map(([a, b]) => [name[a], name[b]]) };
 }
 
-const FOILS: Record<Criterion, Pattern[]> = { sas: ["ssa", "ss", "aa"], sss: ["ss", "sas", "aa"], asa: ["aas", "aa", "ss"] };
+/** Foils per rule (review of batch 4): one always present, drawn congruent with three marks, so neither
+ *  the look of the pair nor the count of its marks gives the answer; and one more drawn per seed. */
+const FOILS: Record<Criterion, { always: Pattern; extra: Pattern[] }> = {
+  sas: { always: "ssa_c", extra: ["ssa", "ss", "aa", "ss_c"] },
+  sss: { always: "sas", extra: ["ss", "ss_c", "aa"] },
+  asa: { always: "aas", extra: ["aa", "aa_c", "ssa_c"] },
+};
 const drawRec = (c: Criterion, seed: number): Pattern[] => {
-  if (seed === 0) return [c, ...FOILS[c].slice(0, 2)];
-  const r = rng(seed * 31 + c.length), f = [...FOILS[c]].sort(() => r() - 0.5).slice(0, 2);
-  return [c, ...f].sort(() => r() - 0.5);
+  const F = FOILS[c];
+  if (seed === 0) return [c, F.always, F.extra[0]];
+  const r = rng(seed * 31 + c.length);
+  return [c, F.always, F.extra[Math.floor(r() * F.extra.length)]].sort(() => r() - 0.5);
 };
 const NOMASK = ["-op.circle", "-op.join", "-op.extend", "-op.mark"];
 const allAnswered = (what: string) => strict((s: EState) => {
@@ -98,9 +109,10 @@ function recItem(c: Criterion): Item<EState> {
 
 function judgeItem(c: Criterion): Item<EState> {
   const draw = (seed: number): Pattern[] => {
-    if (seed === 0) return [FOILS[c][0], c, FOILS[c][1]];
-    const r = rng(seed * 97 + c.length * 5), pool: Pattern[] = [c, c, ...FOILS[c]];
-    for (;;) { const ps = [0, 1, 2].map(() => pool[Math.floor(r() * pool.length)]); if (ps.includes(c) && ps.some((p) => p !== c)) return ps; }
+    if (seed === 0) return [FOILS[c].always, c, FOILS[c].extra[0]];
+    // any mix of verdicts, all yes or all no included, so the count of yeses is no clue
+    const r = rng(seed * 97 + c.length * 5), pool: Pattern[] = [c, c, FOILS[c].always, FOILS[c].always, ...FOILS[c].extra];
+    return [0, 1, 2].map(() => pool[Math.floor(r() * pool.length)]);
   };
   const fig = (seed: number) => figure(draw(seed), seed);
   const giv = (seed: number) => { const f = fig(seed); return { ...f.state, cands: f.pairs.map((p, i) => ({ id: `q${i + 1}`, s: p, ask: `jdg.${c}` })) }; };

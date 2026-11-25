@@ -154,6 +154,16 @@ export function g4Solvable<S>(cat: Catalog<S>, it: Item<S>, fresh = 90): GateRes
     if (f.length > 5) break;
   }
   if (it.script.length > it.budget) f.push(`script has ${it.script.length} moves, over the cap ${it.budget}`);
+  // A worked example copied into a test must not pass (review of batch 4): replay the seed-0 script on
+  // other seeds. Construction scripts are exempt (copying the construction is doing it).
+  if (!it.script.some((st) => cat.base.some((b) => b.unit === cat.spec(st.move.kind).unit))) {
+    let copied = 0;
+    for (let seed = 1; seed <= fresh; seed++) {
+      const s = new Session(cat, it, "test", () => 0, seed);
+      try { for (const st of it.script) s.commit(st.move); if (s.submit().ok) copied++; } catch { /* not committable on this seed */ }
+    }
+    if (copied > fresh / 4) f.push(`the worked example's moves pass ${copied} of ${fresh} other seeds`);
+  }
   // A recognition item must not have one answer pattern on every seed (review of batch 1): a pattern
   // learned from one worked example would pass every test.
   if (it.palette.some((u) => cat.modules.get(u)?.role === "recognize")) {
@@ -227,7 +237,7 @@ export function g7Routes<S>(cat: Catalog<S>, it: Item<S>, e: Enumeration, realiz
     const c = partialCertificate(cat, it, e);
     f.push(`search not exhausted: every route of at most ${e.depthCompleted} moves was checked, the cap is ${e.budget} (${e.states} states); ${c.disposition}`);
     if (c.certifiedTies.length) f.push(`certified tie from witnesses: ${c.certifiedTies.join(", ")}`);
-    for (const u of c.forcedAtMost) if (!baseUnits.has(u) && u !== it.claim && !realizedUnits.has(u)) f.push(`may call ${u} (on every witness), whose gate is not realized`);
+    for (const u of c.forcedAtMost) if (!baseUnits.has(u) && u !== it.claim && !isRealized(u, realizedUnits)) f.push(`may call ${u} (on every witness), whose gate is not realized`);
     return ok("G7 routes", f, it.id);
   }
   if (!e.routes.length && e.exhausted) f.push("no successful route within the cap");
@@ -238,7 +248,7 @@ export function g7Routes<S>(cat: Catalog<S>, it: Item<S>, e: Enumeration, realiz
     const d = twoDistance(e, (r) => r.units.includes(it.claim));
     if (!d.forced && e.exhausted) f.push(`claim ${it.claim} not forced: d+ = ${d.dPlus}, d- = ${d.dMinus}, cap ${e.budget}`);
   }
-  for (const u of e.forced) if (!baseUnits.has(u) && u !== it.claim && !realizedUnits.has(u)) f.push(`calls ${u}, whose gate is not realized`);
+  for (const u of e.forced) if (!baseUnits.has(u) && u !== it.claim && !isRealized(u, realizedUnits)) f.push(`calls ${u}, whose gate is not realized`);
   return ok("G7 routes", f, it.id);
 }
 
@@ -295,4 +305,16 @@ export function g9Log<S>(cat: Catalog<S>, items: Item<S>[]): GateResult {
       if (JSON.stringify(replay.state) !== JSON.stringify(test.state)) f.push(`${it.id}: log replay differs from the final state (walk ${w})`);
     }
   return ok("G9 log complete", f);
+}
+
+/** A choice of X on menu M is realized by a realized pick of X on a menu containing M (note 15 §7.15 item 13). */
+export function isRealized(u: string, realized: Set<string>): boolean {
+  if (realized.has(u)) return true;
+  const m = /^choose\[([^\]|]+)\|([^\]]*)\]$/.exec(u);
+  if (!m) return false;
+  const menu = m[2].split(",");
+  return [...realized].some((r) => {
+    const n = /^choose\[([^\]|]+)\|([^\]]*)\]$/.exec(r);
+    return !!n && n[1] === m[1] && menu.every((x) => n[2].split(",").includes(x));
+  });
 }

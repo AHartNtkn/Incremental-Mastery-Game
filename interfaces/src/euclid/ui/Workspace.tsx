@@ -27,7 +27,8 @@ const mix = (seed: number, x: string) => { let h = 2166136261 ^ seed; for (const
 const partSize = (k: FactKind) => (segParts(k) ? 2 : 3);
 const conclParts = (k: FactKind, pts: string[]) => {
   const n = partSize(k), out: string[] = [];
-  for (let i = 0; i + n <= pts.length; i += n) out.push(n === 2 ? [pts[i], pts[i + 1]].sort().join("") : ang(pts[i], pts[i + 1], pts[i + 2]));
+  if (k === "contra") return out;
+  for (let i = 0; i + n <= pts.length; i += n) out.push(n === 2 ? [pts[i], pts[i + 1]].sort().join("") : k === "area" ? pts.slice(i, i + 3).sort().join("") : ang(pts[i], pts[i + 1], pts[i + 2]));
   return out;
 };
 const captionOf = (unit: string) => {
@@ -135,7 +136,7 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
     const k = b.slots[b.filled.length];
     if (!isFactSlot(k)) return;
     const f = ws.facts.find((x) => x.id === id);
-    if (!f || factKind(f) !== SLOT_KIND[k]) { setMsg({ text: `This slot takes a statement of another kind (${SLOT_KIND[k]?.replace("_", " ")}).`, tone: "bad" }); return; }
+    if (!f || !SLOT_KIND[k]!.includes(factKind(f))) { setMsg({ text: `This slot takes a statement of another kind (${SLOT_KIND[k]!.join(" or ").replace(/_/g, " ")}).`, tone: "bad" }); return; }
     setBuilder({ ...b, filled: [...b.filled, id] });
   };
 
@@ -215,7 +216,7 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
   return (
     <div className="ws">
       <div>
-        <p className="prompt">{item.prompt}</p>
+        <p className="prompt">{item.promptFor ? item.promptFor(seed) : item.prompt}</p>
         <div className="row">
           <div className="seg" role="group" aria-label="Tool">
             {toolsOn.map((t) => (
@@ -281,9 +282,9 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
                 return (
                   <li key={c.id} style={highlight.has(c.id) ? { outline: "2px solid var(--accent)" } : undefined}>
                     {RECOG_Q[c.ask]?.(c.s) ?? c.ask}{" "}
-                    {answered ? <span className="why">(picked ∠{answered.ans})</span>
+                    {answered ? <span className="why">(picked {/^[A-Z]{3}$/.test(answered.ans) ? `∠${answered.ans}` : answered.ans.replace("|", " and ")})</span>
                       : spec?.offers(ws).filter((m) => m.args[0] === c.id).sort((x, y) => mix(seed, String(x.args[1])) - mix(seed, String(y.args[1]))).map((m) => (
-                        <button key={String(m.args[1])} disabled={!!session.submitted} onClick={() => commit(m)}>{String(m.args[1]).length === 3 ? `∠${m.args[1]}` : String(m.args[1])}</button>))}
+                        <button key={String(m.args[1])} disabled={!!session.submitted} onClick={() => commit(m)}>{/^[A-Z]{3}$/.test(String(m.args[1])) ? `∠${m.args[1]}` : String(m.args[1]).replace("|", " and ")}</button>))}
                   </li>
                 );
               }
@@ -306,7 +307,7 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
           {ws.facts.map((f) => (
             <li key={f.id} className={b?.filled.includes(f.id) || highlight.has(f.id) ? "picked" : ""} onClick={() => tapFact(f.id)}
               onMouseEnter={() => setHoverFact(f.id)} onMouseLeave={() => setHoverFact(null)}>
-              {f.id}: {stmtText(f.kind, f.s)} <span className="why">{f.given ? "given" : `(${captionOf(f.rule)})`}</span>
+              {f.id}: {stmtText(f.kind, f.s)} <span className="why">{f.given ? f.rule : `(${captionOf(f.rule)})`}</span>
             </li>
           ))}
         </ul>

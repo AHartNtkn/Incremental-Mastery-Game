@@ -2,11 +2,12 @@
 // Subject content: the learner does not read this (decision 2026-11-25).
 
 import type { Item, Verdict } from "../../engine/types";
-import { g, givens, jitter, mv, need, polar, step, strict } from "./items-kit";
+import { g, givens, jitter, mv, need, polar, relabeled, step, strict } from "./items-kit";
 import { SEGMENT_GATES } from "./items-segments";
 import { ANGLE_GATES } from "./items-angles";
 import { PARALLEL_GATES } from "./items-parallels";
 import { TRIANGLE_GATES } from "./items-triangles";
+import { INEQUALITY_GATES } from "./items-inequalities";
 import { hasFact, seg, type EState } from "../kit/state";
 
 // Caps (one rule, review P3): the cap is the shortest route's length. Undo is free, so the cap
@@ -108,4 +109,9 @@ export const copySegmentGate: Item<EState> = {
   ],
 };
 
-export const SLICE_ITEMS = [radiiGate, transGate, equilateralGate, copySegmentGate, ...SEGMENT_GATES, ...ANGLE_GATES, ...PARALLEL_GATES, ...TRIANGLE_GATES];
+// Single-step inference gates draw their letters per seed (relabeled): the skill is the rule, not the
+// letters, so a move copied from the worked example must not pass a test.
+const RELABEL = new Set(["radii-gate", "trans-gate", "sub-gate", "choose-trans-gate", "straight-gate", "sub-sum-gate", "sum-ang-gate", "right-eq-gate",
+  "equal-supp-right-gate", "par-alt-gate", "alt-par-gate", "asa-side-gate", "ext-gt-gate", "whole-gt-gate", "eq-gt-gate", "contra-gate", "cong-area-gate", "sub-area-gate", "rec-ext-gate"]);
+export const SLICE_ITEMS = [radiiGate, transGate, equilateralGate, copySegmentGate, ...SEGMENT_GATES, ...ANGLE_GATES, ...PARALLEL_GATES, ...TRIANGLE_GATES, ...INEQUALITY_GATES]
+  .map((it) => (RELABEL.has(it.id) ? relabeled(it) : it));
