@@ -24,7 +24,8 @@ T = runpy.run_path(str(HERE / "traces.py"))
 REG, BASE, P, menu_checks = T["REGISTRY"], T["BASE"], T["PROBLEMS"], T["with_menu_checks"]
 PROVIDES = {"tool.equilateral": "equilateral-on-segment", "tool.cut": "cut-off-from-greater",
             "tool.bisect_angle": "bisect-angle", "tool.copy": "copy-segment-to-point",
-            "tool.copy_angle": "copy-angle", "tool.parallel": "parallel-through-point"}
+            "tool.copy_angle": "copy-angle", "tool.parallel": "parallel-through-point",
+            "infer.equilateral": "equilateral-on-segment"}   # the tool's statement move belongs to its contract
 
 def admitted(q):
     mask = set(P[q].get("gate_mask", []))

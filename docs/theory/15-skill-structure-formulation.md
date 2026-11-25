@@ -1738,6 +1738,26 @@ rules that close them:
     player commits to one. A gate's palette is masked to the base, the
     node's strict predecessors and its own unit; the forcing test runs
     under that mask.
+11. **Decision events may depend on move order; the shelf rule stays.**
+    The menu at a commit is computed from the state the player is in, so a
+    choice or negative judgment can appear on some orders of the same
+    moves and not others. Each order is its own route. An event that is
+    not on every admitted route of a gate is not certified by it and is not
+    one of its units; that alone does not fail the gate, which fails only
+    if its scored claim needs the event. To grade such a decision, realize
+    a gate in which every admitted order reaches that menu.
+12. **Certifying a gate's route set ([note 37](37-certifying-route-sets-resolution.md)).**
+    An admitted route is a successful history with no successful history
+    on a proper subset of its commits. Exhaustive search can need one
+    inspection per reachable construction set; the savings come from
+    proving which constructions a success needs and from contracting a
+    provider to one move, which is sound only when every expansion of the
+    caller's skeleton matches the caller's admitted routes in both
+    directions. A search stopped at depth k proves only the admitted
+    routes through k (plus separately proved longer witnesses); until the
+    set is certified, the gate's edges are provisional. Among items that
+    certify the same claims, pick the cheapest to certify under costs
+    declared before searching.
 
 ## 8. The theorems and conjectures that would settle the process
 

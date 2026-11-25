@@ -14,6 +14,8 @@ Run from the repo root: python3 content/euclid-book1/choose_dag.py
 import pathlib, runpy, itertools, math
 HERE = pathlib.Path(__file__).parent
 T = runpy.run_path(str(HERE / "traces.py"))
+for _q in T["PROBLEMS"].values():                 # an explicit inline call counts as a use of its tool here
+    for _r, _seq in _q["routes"].items(): _q["routes"][_r] = [T["CALL_TOOL"].get(x, x) for x in _seq]
 REG, BASE, P = T["REGISTRY"], T["BASE"], T["PROBLEMS"]
 
 routes = [[p for p in seq if p not in BASE] for s in P.values() for seq in s["routes"].values()]

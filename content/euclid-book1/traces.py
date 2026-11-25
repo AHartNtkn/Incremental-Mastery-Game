@@ -21,6 +21,7 @@ REGISTRY = {
   "op.circle":   dict(role="execute", inputs=("pt", "pt"), output="circle", caption="circle with centre through point"),
   "op.join":     dict(role="execute", inputs=("pt", "pt"), output="seg", caption="join two points"),
   "op.extend":   dict(role="execute", inputs=("seg",), output="line", caption="extend a segment"),
+  "infer.equilateral": dict(role="infer", inputs=("tri",), output="seg_eq", caption="state the sides of a constructed equilateral triangle (owned by the equilateral tool)"),
   "op.mark":     dict(role="execute", inputs=("curve", "curve"), output="pt", caption="mark where two curves cross"),
   # tools (derived moves; unlock rule per §7.10 item 4, not yet set)
   "tool.equilateral": dict(role="execute", inputs=("seg",), output="tri", caption="equilateral triangle on a segment"),
@@ -114,8 +115,9 @@ PROBLEMS = {
   "copy-segment-to-point": {"kind": "construct", "routes": {
       "with-tool": ["ch.transfer_len", "op.join", "tool.equilateral", "op.extend", "op.extend",
                     "op.circle", "op.circle", "inf.radii", "inf.radii", "inf.sub_seg", "inf.trans_seg"],
-      "inline": ["ch.transfer_len", "op.join", "op.circle", "op.circle", "op.mark", "op.join", "op.join",
-                 "inf.radii", "inf.radii", "inf.trans_seg", "op.extend", "op.extend", "op.circle", "op.circle",
+      # The stretch that builds the equilateral triangle inline is written as an explicit inline call: the
+      # author knows its wiring, and hand traces carry no wiring for the contract matcher (§7.15 item 4).
+      "inline": ["ch.transfer_len", "op.join", "call:equilateral-on-segment", "op.extend", "op.extend", "op.circle", "op.circle",
                  "inf.radii", "inf.radii", "inf.sub_seg", "inf.trans_seg"]}},
   "bisect-angle": {"kind": "construct", "routes": {
       "with-tools": ["ch.bisect_angle", "tool.cut", "op.join", "tool.equilateral", "op.join", "rec.sss", "inf.sss_ang"]}},
@@ -205,10 +207,14 @@ TOOL_BODIES = {
   "tool.equilateral": ["op.circle", "op.circle", "op.join", "op.join", "inf.radii", "inf.radii", "inf.trans_seg"],
 }
 
+# Explicit inline calls in hand traces, and the tool whose body they carry out
+CALL_TOOL = {"call:equilateral-on-segment": "tool.equilateral"}
+
 def expand(refs):
     """Fully expanded production body: transparent tools spliced, learner choices dropped (they are decisions, not body)."""
     out = []
     for r in refs:
+        if r in CALL_TOOL: r = CALL_TOOL[r]
         if r in TOOL_BODIES: out += expand(TOOL_BODIES[r])
         elif not r.startswith("ch.") and r not in BASE: out.append(r)
     return out

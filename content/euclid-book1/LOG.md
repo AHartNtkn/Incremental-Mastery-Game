@@ -517,3 +517,19 @@ Menu events can depend on the order a player makes independent moves.
 Each order is a separate route, so an event that appears on only some
 orders is not an edge (containment intersects over routes), and the
 one-new-unit check uses a witness route.
+
+## 38. Interfaces round 3: tool statement move, order-dependent menus, the lost edge
+
+- The tool's statement move now belongs to the tool's node, so it counts
+  as a call of that node, not as new work.
+- A menu choice that appears on only some orders of the same moves is not
+  certified, and does not fail the gate (note 15 §7.15 item 11). The shelf
+  rule stays as it is.
+- One edge into the length-copying gate had dropped out. Its by-hand
+  route performed another node's whole contract, but contract matching on
+  the hand trace stopped working once the realized routes carried decision
+  events. The hand trace now writes that stretch as an explicit inline
+  call, since hand traces carry no wiring; the edge is back. Once the
+  interface certifies that gate's routes, they replace the hand trace.
+- DAG: 58 nodes, 73 covering edges, longest chain 6, width 34; 3 gates
+  realized, 26 provisional (45 covering edges).
