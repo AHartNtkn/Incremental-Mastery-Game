@@ -315,3 +315,32 @@ that are stable across the palettes a player can reach. The two rules
 conflict for any plan that uses a derived move. Typed ports and wiring are
 also not yet declared for the plans; each key is its ordered reference
 list. → theory note 29, H5.
+
+## 26. The composite rider cannot be forced on any figure
+
+`figure_engine.py` runs breadth-first forward chaining (SAS, SSS, ASA,
+equal supplements, transitivity; one rule per step) on concrete figures.
+The composite rider: SAS on ABE, ADE gives BE = DE; SSS on BEC, DEC then
+gives angle BEC = DEC. The marks AB = AD and angle BAE = DAE make B and D
+mirror images in line AE, and BC = DC then puts C on that line. So every
+valid figure has A, E, C collinear, and only C's place on the line varies:
+
+- E between A and C: an equal-supplements route ties SSS at 2 steps;
+- C between A and E, or beyond A: the goal angle is the child's own angle,
+  so SAS alone finishes in 1 step.
+
+No figure makes SAS-then-SSS the unique shortest route. The gadget
+construction of §7.11 item 5 needs givens that can be set independently;
+in geometry they cannot. → theory note 30, J1.
+
+## 27. Whether a visible straight line counts as a given decides the tie
+
+Drawn identically, the E-between case forces the intended route when AE
+and EC are treated as two segments, and ties it when the straight angle at
+E is a readable fact. The base declaration says the player reads marked
+equalities; it says nothing about unmarked relations the display shows
+(straightness, betweenness). → theory note 30, J2.
+
+The engine also pairs a triangle with itself under a non-identity
+matching: the isosceles base-angle leaf finishes in 1 step with SAS and
+SSS tied, as `figures.py` found symbolically.

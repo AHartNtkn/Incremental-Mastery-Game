@@ -34,7 +34,8 @@ candidate gates and frontier width (`report.md`); a hand rider grammar with
 coverage sampling (`generator.py`) and a registry-derived grammar with a
 legality check (`derived_grammar.py`); construction programs replayed on
 fresh givens (`constructions.py`); congruence riders realized as figures,
-with route forcing and what each tied item certifies (`figures.py`). Each
-script writes a `*_report.md`. Next: register plans as composite
-productions (§7.11 item 3) and joint figures for composite riders. Choosing
-the common DAG waits on theory note 29 (H1–H2).
+with route forcing and what each tied item certifies (`figures.py`); plans
+registered as composites; a deduction engine on concrete figures that tests
+composite riders for shortcuts (`figure_engine.py`). Each script writes a
+`*_report.md`. Choosing the common DAG waits on theory note 29 (H1–H2);
+gating combination atoms in rigid domains waits on note 30 (J1–J2).
