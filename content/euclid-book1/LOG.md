@@ -577,3 +577,11 @@ enumerated items. 29 of 30 authored gates still run on hand-written routes,
 so the edges into them are not yet certified by the interface. DAG
 unchanged in shape: 54 nodes, 66 covering edges, longest chain 7, width 29.
 Every node passes lesson availability and one-new-unit.
+
+43. Rebuilt on authored batch A (interfaces thread, 2ca28ad). Six authored
+problems are now realized by exhaustive enumeration, and one new choice gate
+was realized, at the full menu its only caller presents. No id or menu
+handling changes were needed. DAG: 55 nodes (30 authored + 25 generated),
+67 covering edges, longest chain 7, width 29. Authored gates on hand routes:
+23 of 30, with 61 of 67 covering edges ending at one. Every node passes
+lesson availability and one-new-unit; no choice gate is short-menu.
