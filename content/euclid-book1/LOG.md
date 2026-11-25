@@ -640,3 +640,17 @@ exemption. routes.json was not regenerated with this commit, so the DAG is
 unchanged until the batch D gate run. Then one realized choice gate drops
 out as a node, and the next rebuild needs `inf.common` registered in
 traces.py.
+
+## 48. Authored batch D realized
+
+Rebuilt on batch D (d726501, 31b994c). Compact tool citations count as calls
+to the tool's provider, which the builder already did through PROVIDES. The
+new common-side inference has a realized generated gate. One realized
+choice gate lost its only rival and dropped out as a node. One realized
+inference gate is now called by no gate, because its only caller is a
+single-unit authored problem that is that unit's gate. I added the
+common-side step to one hand route that is not yet exhausted, a trace
+deficiency the realized partial run exposed. DAG: 56 nodes (31 authored +
+25 generated), 68 covering edges, longest chain 7, width 29. Provisional:
+1 generated choice gate, 2 covering edges. Authored gates on hand routes:
+11 of 31. Every node passes lesson availability and one-new-unit.

@@ -118,7 +118,7 @@ PROBLEMS = {
       "inline": ["ch.transfer_len", "op.join", "call:equilateral-on-segment", "op.extend", "op.extend", "op.circle", "op.circle",
                  "inf.radii", "inf.radii", "inf.sub_seg", "inf.trans_seg"]}},
   "bisect-angle": {"kind": "construct", "routes": {
-      "with-tools": ["ch.bisect_angle", "tool.cut", "op.join", "tool.equilateral", "op.join", "rec.sss", "inf.sss_ang"]}},
+      "with-tools": ["ch.bisect_angle", "tool.cut", "op.join", "tool.equilateral", "op.join", "inf.common", "rec.sss", "inf.sss_ang"]}},
   "bisect-segment": {"kind": "construct", "routes": {
       "with-tools": ["ch.bisect_seg", "tool.equilateral", "tool.bisect_angle", "rec.sas", "inf.sas_side"]}},
   "sas-third-side": {"kind": "use", "routes": {"direct": ["rec.mark", "inf.sas_side"]}},
