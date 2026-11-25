@@ -1719,6 +1719,25 @@ rules that close them:
    and passes the dedicated-gate test (and the two-distance test where a
    shortcut is possible). Until then it and its edges are reported as
    provisional.
+8. **A choice is a step only where the interface poses it.** A choice
+   goes on the trace only when the interface asks the player to commit to
+   it from a menu. A plan that shows only through the moves made is the
+   node's own combination unit, not a separate step.
+9. **Executions, inferences and recognitions are never merged by
+   co-occurrence.** Two such steps that always appear together in the bank
+   still get separate gates; co-occurrence in a finite bank is an artefact
+   of the bank. Only choice and scope steps that the interface always
+   poses together count as one unit.
+10. **Locating premises, menus at inference sites, and gate palettes.** A
+    step's gate presents exactly its premises, with no foils, so the only
+    new unit is the step. Locating premises among foils is a separate
+    recognition unit (keyed by the sought pattern) with its own gate. At
+    an inference site, the menu is the in-palette rules whose output type
+    matches the goal (§7.12 item 3); a choice and the negative judgments
+    are emitted only when that menu has two or more options and the
+    player commits to one. A gate's palette is masked to the base, the
+    node's strict predecessors and its own unit; the forcing test runs
+    under that mask.
 
 ## 8. The theorems and conjectures that would settle the process
 
