@@ -501,3 +501,19 @@ covering edges, longest chain 6, width 32; 3 gates realized, 24 generated
 gates still provisional (43 covering edges). One authored gate could not
 be enumerated within 400k states; its routes stay hand-written and its
 edges provisional.
+
+## 37. Engine menu events, and no plan choices
+
+The engine now emits a choice and negative judgments from the actual menu
+at each commit. The build keys each choice by the selected rule and the
+menu class, and each negative judgment as a Boolean recognition, each with
+a generated gate (provisional until realized). The interface poses no plan
+choice anywhere, so plan choices are dropped from all traces (§7.15 item
+8); 20 authored nodes now teach only the combination of their calls.
+Result: 58 nodes, 75 covering edges, longest chain 5, width 34; 3 gates
+realized, 26 generated gates provisional (45 covering edges).
+
+Menu events can depend on the order a player makes independent moves.
+Each order is a separate route, so an event that appears on only some
+orders is not an edge (containment intersects over routes), and the
+one-new-unit check uses a witness route.

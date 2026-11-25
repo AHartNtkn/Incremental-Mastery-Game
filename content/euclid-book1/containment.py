@@ -33,6 +33,26 @@ ROUTES = {q: admitted(q) for q in P}
 # Realized gates from the interfaces thread (derived/routes.json): exhaustive enumeration of the real
 # interface replaces the hand routes of that gate. Unfinished enumerations leave the hand routes.
 DERIVED = json.loads((HERE / "derived" / "routes.json").read_text()) if (HERE / "derived" / "routes.json").exists() else {}
+def engine_events(seq):
+    """Menu decision events from the engine: choose[X] followed by judge-not[Y]... becomes one choice keyed
+    by the selected rule and the menu class (§7.10 item 3); each judge-not[Y] stays a Boolean recognition."""
+    out, i = [], 0
+    while i < len(seq):
+        x = seq[i]
+        if x.startswith("choose["):
+            sel, j, menu = x[7:-1], i + 1, [x[7:-1]]
+            while j < len(seq) and seq[j].startswith("judge-not["): menu.append(seq[j][10:-1]); j += 1
+            tok = f"choose[{sel}|{','.join(sorted(menu))}]"
+            REG.setdefault(tok, dict(role="choose", inputs=(), output=sel, goal=REG.get(sel, {}).get("output", "?")))
+            out.append(tok)
+            for y in seq[i + 1:j]:
+                REG.setdefault(y, dict(role="recognize", inputs=("figure",), output="bool", pattern=y[10:-1]))
+                out.append(y)
+            i = j
+        else: out.append(x); i += 1
+    return out
+for _g, _v in DERIVED.items():
+    _v["routes"] = {r: engine_events(seq) for r, seq in _v.get("routes", {}).items()}
 REALIZED = {g for g, v in DERIVED.items() if v.get("exhausted") and v.get("routes")}
 for g in REALIZED:
     if g in P: ROUTES[g] = {r: menu_checks(seq) for r, seq in DERIVED[g]["routes"].items()}
@@ -79,7 +99,7 @@ for q, rs in CR.items():
 # 2. remaining execute/infer/recognize atoms: generated single-step gates (provisional)
 generated = set()
 for x in sorted(support):
-    if x not in node and REG[x]["role"] in ("execute", "infer", "recognize"):
+    if x not in node and (REG[x]["role"] in ("execute", "infer", "recognize") or x.startswith("choose[")):
         node[x] = "gate:" + atom_of[x]; generated.add(node[x])
 # 3. choice and scope atoms: an authored problem whose only unit without a node is that atom, on every route
 changed = True

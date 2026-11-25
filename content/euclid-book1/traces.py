@@ -215,3 +215,14 @@ def expand(refs):
 
 for _plan, _refs in PLANS.items():
     for _r in _refs: assert _r in REGISTRY, (_plan, _r)
+
+# Choices the interface poses as a commit (interfaces thread, 2026-11-25; note 15 §7.15 item 8).
+# No plan choice is posed: a plan shows only through the moves made and is the node's combination unit.
+# Rule choices at a menu are emitted by the engine as choose[...] / judge-not[...] in derived routes;
+# the hand-written congruence-test choices stand in for those until their gates are realized.
+POSED_CHOICES = {"ch.sas", "ch.sss", "ch.asa"}
+for _q in PROBLEMS.values():
+    for _r, _seq in list(_q["routes"].items()):
+        _q["routes"][_r] = [x for x in _seq if not (x.startswith("ch.") and x not in POSED_CHOICES)]
+for _t, _body in TOOL_BODIES.items():
+    TOOL_BODIES[_t] = [x for x in _body if not (x.startswith("ch.") and x not in POSED_CHOICES)]
