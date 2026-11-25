@@ -15,7 +15,7 @@ import type { Enumeration, RouteStep } from "./enumerate";
 import { isDecisionEvent } from "./enumerate";
 import type { BankProblem, Item, TraceStep } from "./types";
 
-type Flat = { id: string; rule: string; result: string; deps: Set<string>; decision: boolean };
+export type Flat = { id: string; rule: string; result: string; deps: Set<string>; decision: boolean; /** Givens the step reads (given:x, read:r:x), for carrier binding (note 15 §7.18 rule 7a). */ givens: string[] };
 
 /** Every flattening of a trace: each call compact (one step) or expanded (its steps), recursively. */
 export function flattenings(steps: TraceStep[], prefix = "", args: string[] = []): Flat[][] {
@@ -27,13 +27,16 @@ export function flattenings(steps: TraceStep[], prefix = "", args: string[] = []
   };
   let out: Flat[][] = [[]];
   for (const st of steps) {
-    const deps = st.inputs.map(resolve).filter((x): x is string => x !== null);
-    const compact: Flat = { id: prefix + st.id, rule: st.rule, result: String(st.result), deps: new Set(deps), decision: st.kind === "decision" };
+    const resolved = st.inputs.map((r) => resolve(r) ?? r);
+    const isGiven = (x: string) => x.startsWith("given:") || x.startsWith("read:");
+    const deps = resolved.filter((x) => !isGiven(x));
+    const givens = resolved.filter(isGiven).map((x) => (x.startsWith("read:") ? `given:${x.split(":").slice(2).join(":")}` : x));
+    const compact: Flat = { id: prefix + st.id, rule: st.rule, result: String(st.result), deps: new Set(deps), decision: st.kind === "decision", givens };
     if (st.kind === "call" && st.expansion?.length) {
       const inner = flattenings(st.expansion, `${prefix}${st.id}/`, st.inputs.map((r) => resolve(r) ?? r));
       const lastId = `${prefix}${st.id}/${st.expansion[st.expansion.length - 1].id}`;
       // later steps that consume the call's result consume the expansion's last step in expanded form
-      const alts: Flat[][] = [[compact], ...inner.map((fl) => [...fl, { id: compact.id, rule: "@alias", result: lastId, deps: new Set<string>(), decision: false }])];
+      const alts: Flat[][] = [[compact], ...inner.map((fl) => [...fl, { id: compact.id, rule: "@alias", result: lastId, deps: new Set<string>(), decision: false, givens: [] }])];
       out = out.flatMap((o) => alts.map((a) => [...o, ...a]));
     } else out = out.map((o) => [...o, compact]);
   }
@@ -42,6 +45,11 @@ export function flattenings(steps: TraceStep[], prefix = "", args: string[] = []
 
 /** Does this route realize this flattening? Backtracking bijection over commits. */
 function matches(route: RouteStep[], flat: Flat[]): boolean {
+  return matchRoute(route, flat) !== null;
+}
+
+/** The bijection itself: for each commit index, the trace step it realizes (null if none exists). */
+export function matchRoute(route: RouteStep[], flat: Flat[]): Map<number, Flat> | null {
   // expanded calls leave an alias for the call step's id that points at the expansion's last step
   const alias = new Map(flat.filter((f) => f.rule === "@alias").map((f) => [f.id, f.result]));
   const real = flat.filter((f) => f.rule !== "@alias");
@@ -49,8 +57,8 @@ function matches(route: RouteStep[], flat: Flat[]): boolean {
   const steps = real.filter((f) => !f.decision).map((f) => ({ ...f, deps: new Set([...f.deps].map(canon)) }));
   const decisions = real.filter((f) => f.decision).map((f) => f.rule).sort();
   const events = route.flatMap((c) => c.events.filter(isDecisionEvent)).sort();
-  if (decisions.join("|") !== events.join("|")) return false;
-  if (steps.length !== route.length) return false;
+  if (decisions.join("|") !== events.join("|")) return null;
+  if (steps.length !== route.length) return null;
   const assign = new Map<number, string>();
   const used = new Set<string>();
   const go = (i: number): boolean => {
@@ -68,7 +76,8 @@ function matches(route: RouteStep[], flat: Flat[]): boolean {
     }
     return false;
   };
-  return go(0);
+  if (!go(0)) return null;
+  return new Map([...assign].map(([i, id]) => [i, steps.find((x) => x.id === id)!]));
 }
 
 export function g10Conformance<S>(item: Item<S>, e: Enumeration, bank: Record<string, BankProblem>): { gate: string; item: string; pass: boolean; findings: string[] } {

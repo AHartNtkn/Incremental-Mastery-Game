@@ -7,7 +7,7 @@ import { sameMove } from "./guide";
 import { Session, type Catalog } from "./session";
 import type { Item, Move, Translation } from "./types";
 
-export type GateResult = { gate: string; item?: string; pass: boolean; findings: string[] };
+export type GateResult = { gate: string; item?: string; pass: boolean; findings: string[]; data?: Record<string, unknown> };
 export type Registry = { registry: Record<string, { role: string }>; base: string[]; problems: Record<string, Record<string, string[]>> };
 
 const ok = (gate: string, findings: string[], item?: string): GateResult => ({ gate, item, pass: findings.length === 0, findings });

@@ -7,7 +7,7 @@ The engine, subject kits and skill modules described in
 |---|---|
 | `src/engine/` | Subject-free: the skill-module contract, sessions (moves never depend on the mode), the guide, route enumeration, the gates |
 | `src/euclid/` | Book I kit and skill modules. **Subject content**: the learner does not read it (decision 2026-11-25) |
-| `scripts/gates.ts` | Runs every gate, starting with gate P (`procedure/check.py`) and including G10 trace conformance (`src/engine/conformance.ts`) and G11 presentation against the subject's `procedure/translation.json` (note 15 §7.18); writes `content/euclid-book1/derived/` |
+| `scripts/gates.ts` | Runs every gate, starting with gate P (`procedure/check.py`) and including G10 trace conformance (`src/engine/conformance.ts`) G11 presentation and G12–G16 (`src/engine/presentation.ts`) against the subject's `procedure/translation.json` (note 15 §7.18); writes `content/euclid-book1/derived/` |
 | `scripts/export_registry.py` | Copies the registry from `content/euclid-book1/traces.py` (owned by the DAG work) |
 
 ```

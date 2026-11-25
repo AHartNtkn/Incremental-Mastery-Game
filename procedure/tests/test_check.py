@@ -133,5 +133,60 @@ class PlantedViolations(unittest.TestCase):
         self.assertFails("has no translation record", "translate")
 
 
+    # ---- joint selection (§7.18 rule 11)
+    def test_selection_not_recorded(self):
+        self.edit("translation.json", lambda d: d.pop("candidates"))
+        self.assertFails("no recorded candidates", "translate")
+
+    def test_selection_not_optimal_mode(self):
+        # a field where a feasible drag exists: more drags rank first
+        self.edit("translation.json", lambda d: d["types"]["u.carry"].update(mode="entry", template="digit-field"))
+        self.assertFails("the joint selection gives drag/tile-to-slot", "translate")
+
+    def test_selection_not_optimal_layout(self):
+        self.edit("translation.json", lambda d: d["families"]["add2"].update(layout_id="stack"))
+        self.assertFails("the joint selection gives 'row'", "translate")
+
+    def test_selection_respects_shared_template(self):
+        # a layout that needs u.carry as a field makes the drag infeasible jointly
+        def f(d):
+            for l in d["candidates"]["layouts"]["add2"]:
+                l["requires"] = {"u.carry": "digit-field"}
+        self.edit("translation.json", f)
+        self.assertFails("the joint selection gives entry/digit-field", "translate")
+
+    # ---- parameter certificates (§7.18 rule 12)
+    def test_enumeration_misses_parameters(self):
+        self.edit("translation.json", lambda d: d["families"]["add1"]["support"].update(thetas=d["families"]["add1"]["support"]["thetas"][:50]))
+        self.assertFails("certificate misses 50 of 100", "translate")
+
+    def test_lost_parameters_need_a_declared_scope(self):
+        def f(d):
+            sup = d["families"]["add1"]["support"]
+            sup["lost_thetas"] = sup["thetas"][50:]
+            sup["thetas"] = sup["thetas"][:50]
+        self.edit("translation.json", f)
+        self.assertFails("without declaring a restricted scope", "translate")
+
+    def test_free_text_parameters(self):
+        self.edit("domain/families.json", lambda d: d[0].update(params={"digits": "0-9"}))
+        self.assertFails("not declared as", "translate")
+
+    def test_cells_do_not_cover(self):
+        self.edit("translation.json", lambda d: d["families"]["add2"]["support"]["cells"][0]["box"].update(a1=[0, 4]))
+        self.assertFails("cells cover", "translate")
+
+    def test_cell_without_proof(self):
+        self.edit("translation.json", lambda d: d["families"]["add2"]["support"]["cells"][0].update(proof=""))
+        self.assertFails("no proof file", "translate")
+
+    def test_overlapping_cells(self):
+        def f(d):
+            c = d["families"]["add2"]["support"]["cells"]
+            c.append(dict(c[0], id="dup"))
+        self.edit("translation.json", f)
+        self.assertFails("overlapping cells", "translate")
+
+
 if __name__ == "__main__":
     unittest.main()

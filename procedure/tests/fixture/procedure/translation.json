@@ -1,25 +1,592 @@
 {
  "conventions": {
-  "carriers": ["digit-tile", "column-slot"],
+  "carriers": [
+   "digit-tile",
+   "column-slot"
+  ],
   "readers": [],
-  "drag_templates": {"tile-to-slot": {"pick": "digit-tile", "drops": "column-slot", "snap": "nearest-slot", "effects": "tile sits in slot"}},
-  "field_templates": {"digit-field": {"language": "digits 0-9", "editor": "keypad", "parse": "integer"}},
-  "canvas": {"width": 800, "height": 600},
+  "drag_templates": {
+   "tile-to-slot": {
+    "pick": "digit-tile",
+    "drops": "column-slot",
+    "snap": "nearest-slot",
+    "effects": "tile sits in slot"
+   }
+  },
+  "field_templates": {
+   "digit-field": {
+    "language": "digits 0-9",
+    "editor": "keypad",
+    "parse": "integer"
+   }
+  },
+  "canvas": {
+   "width": 800,
+   "height": 600
+  },
   "error_model": "any digit in any reachable slot",
   "able_law": "always a legal correct response",
   "blind_law": "uniform on distinct semantic responses, one target per response",
-  "bounds": {"epsilon": 0.2, "N": 20}
+  "bounds": {
+   "epsilon": 0.2,
+   "N": 20
+  }
  },
  "media": [],
  "types": {
-  "base.add_digits": {"mode": "entry", "template": "digit-field", "min_evidence": 0.9},
-  "base.add3": {"mode": "entry", "template": "digit-field", "min_evidence": 0.9},
-  "u.write_ones": {"mode": "drag", "template": "tile-to-slot", "min_evidence": 0.9},
-  "u.carry": {"mode": "drag", "template": "tile-to-slot", "min_evidence": 0.5},
-  "u.compose": {"mode": "drag", "template": "tile-to-slot", "min_evidence": 0.9}
+  "base.add_digits": {
+   "mode": "entry",
+   "template": "digit-field",
+   "min_evidence": 0.9
+  },
+  "base.add3": {
+   "mode": "entry",
+   "template": "digit-field",
+   "min_evidence": 0.9
+  },
+  "u.write_ones": {
+   "mode": "drag",
+   "template": "tile-to-slot",
+   "min_evidence": 0.9
+  },
+  "u.carry": {
+   "mode": "drag",
+   "template": "tile-to-slot",
+   "min_evidence": 0.5
+  },
+  "u.compose": {
+   "mode": "drag",
+   "template": "tile-to-slot",
+   "min_evidence": 0.9
+  }
  },
  "families": {
-  "add2": {"layout": "addends as digit tiles in one row; empty column slots for products", "support": {"status": "certified", "method": "enumerated"}},
-  "add1": {"layout": "addends as digit tiles in one row; empty column slots for products", "support": {"status": "certified", "method": "enumerated"}}
+  "add2": {
+   "layout": "addends as digit tiles in one row; empty column slots for products",
+   "support": {
+    "status": "certified",
+    "method": "cells",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "a10": [
+        0,
+        9
+       ],
+       "a1": [
+        0,
+        9
+       ],
+       "b10": [
+        0,
+        9
+       ],
+       "b1": [
+        0,
+        9
+       ]
+      },
+      "representative": {
+       "a10": 2,
+       "a1": 7,
+       "b10": 1,
+       "b1": 5
+      },
+      "proof": "procedure/proofs/add2-all.md"
+     }
+    ]
+   },
+   "layout_id": "row"
+  },
+  "add1": {
+   "layout": "addends as digit tiles in one row; empty column slots for products",
+   "support": {
+    "status": "certified",
+    "method": "enumerated",
+    "thetas": [
+     {
+      "a1": 0,
+      "b1": 0
+     },
+     {
+      "a1": 0,
+      "b1": 1
+     },
+     {
+      "a1": 0,
+      "b1": 2
+     },
+     {
+      "a1": 0,
+      "b1": 3
+     },
+     {
+      "a1": 0,
+      "b1": 4
+     },
+     {
+      "a1": 0,
+      "b1": 5
+     },
+     {
+      "a1": 0,
+      "b1": 6
+     },
+     {
+      "a1": 0,
+      "b1": 7
+     },
+     {
+      "a1": 0,
+      "b1": 8
+     },
+     {
+      "a1": 0,
+      "b1": 9
+     },
+     {
+      "a1": 1,
+      "b1": 0
+     },
+     {
+      "a1": 1,
+      "b1": 1
+     },
+     {
+      "a1": 1,
+      "b1": 2
+     },
+     {
+      "a1": 1,
+      "b1": 3
+     },
+     {
+      "a1": 1,
+      "b1": 4
+     },
+     {
+      "a1": 1,
+      "b1": 5
+     },
+     {
+      "a1": 1,
+      "b1": 6
+     },
+     {
+      "a1": 1,
+      "b1": 7
+     },
+     {
+      "a1": 1,
+      "b1": 8
+     },
+     {
+      "a1": 1,
+      "b1": 9
+     },
+     {
+      "a1": 2,
+      "b1": 0
+     },
+     {
+      "a1": 2,
+      "b1": 1
+     },
+     {
+      "a1": 2,
+      "b1": 2
+     },
+     {
+      "a1": 2,
+      "b1": 3
+     },
+     {
+      "a1": 2,
+      "b1": 4
+     },
+     {
+      "a1": 2,
+      "b1": 5
+     },
+     {
+      "a1": 2,
+      "b1": 6
+     },
+     {
+      "a1": 2,
+      "b1": 7
+     },
+     {
+      "a1": 2,
+      "b1": 8
+     },
+     {
+      "a1": 2,
+      "b1": 9
+     },
+     {
+      "a1": 3,
+      "b1": 0
+     },
+     {
+      "a1": 3,
+      "b1": 1
+     },
+     {
+      "a1": 3,
+      "b1": 2
+     },
+     {
+      "a1": 3,
+      "b1": 3
+     },
+     {
+      "a1": 3,
+      "b1": 4
+     },
+     {
+      "a1": 3,
+      "b1": 5
+     },
+     {
+      "a1": 3,
+      "b1": 6
+     },
+     {
+      "a1": 3,
+      "b1": 7
+     },
+     {
+      "a1": 3,
+      "b1": 8
+     },
+     {
+      "a1": 3,
+      "b1": 9
+     },
+     {
+      "a1": 4,
+      "b1": 0
+     },
+     {
+      "a1": 4,
+      "b1": 1
+     },
+     {
+      "a1": 4,
+      "b1": 2
+     },
+     {
+      "a1": 4,
+      "b1": 3
+     },
+     {
+      "a1": 4,
+      "b1": 4
+     },
+     {
+      "a1": 4,
+      "b1": 5
+     },
+     {
+      "a1": 4,
+      "b1": 6
+     },
+     {
+      "a1": 4,
+      "b1": 7
+     },
+     {
+      "a1": 4,
+      "b1": 8
+     },
+     {
+      "a1": 4,
+      "b1": 9
+     },
+     {
+      "a1": 5,
+      "b1": 0
+     },
+     {
+      "a1": 5,
+      "b1": 1
+     },
+     {
+      "a1": 5,
+      "b1": 2
+     },
+     {
+      "a1": 5,
+      "b1": 3
+     },
+     {
+      "a1": 5,
+      "b1": 4
+     },
+     {
+      "a1": 5,
+      "b1": 5
+     },
+     {
+      "a1": 5,
+      "b1": 6
+     },
+     {
+      "a1": 5,
+      "b1": 7
+     },
+     {
+      "a1": 5,
+      "b1": 8
+     },
+     {
+      "a1": 5,
+      "b1": 9
+     },
+     {
+      "a1": 6,
+      "b1": 0
+     },
+     {
+      "a1": 6,
+      "b1": 1
+     },
+     {
+      "a1": 6,
+      "b1": 2
+     },
+     {
+      "a1": 6,
+      "b1": 3
+     },
+     {
+      "a1": 6,
+      "b1": 4
+     },
+     {
+      "a1": 6,
+      "b1": 5
+     },
+     {
+      "a1": 6,
+      "b1": 6
+     },
+     {
+      "a1": 6,
+      "b1": 7
+     },
+     {
+      "a1": 6,
+      "b1": 8
+     },
+     {
+      "a1": 6,
+      "b1": 9
+     },
+     {
+      "a1": 7,
+      "b1": 0
+     },
+     {
+      "a1": 7,
+      "b1": 1
+     },
+     {
+      "a1": 7,
+      "b1": 2
+     },
+     {
+      "a1": 7,
+      "b1": 3
+     },
+     {
+      "a1": 7,
+      "b1": 4
+     },
+     {
+      "a1": 7,
+      "b1": 5
+     },
+     {
+      "a1": 7,
+      "b1": 6
+     },
+     {
+      "a1": 7,
+      "b1": 7
+     },
+     {
+      "a1": 7,
+      "b1": 8
+     },
+     {
+      "a1": 7,
+      "b1": 9
+     },
+     {
+      "a1": 8,
+      "b1": 0
+     },
+     {
+      "a1": 8,
+      "b1": 1
+     },
+     {
+      "a1": 8,
+      "b1": 2
+     },
+     {
+      "a1": 8,
+      "b1": 3
+     },
+     {
+      "a1": 8,
+      "b1": 4
+     },
+     {
+      "a1": 8,
+      "b1": 5
+     },
+     {
+      "a1": 8,
+      "b1": 6
+     },
+     {
+      "a1": 8,
+      "b1": 7
+     },
+     {
+      "a1": 8,
+      "b1": 8
+     },
+     {
+      "a1": 8,
+      "b1": 9
+     },
+     {
+      "a1": 9,
+      "b1": 0
+     },
+     {
+      "a1": 9,
+      "b1": 1
+     },
+     {
+      "a1": 9,
+      "b1": 2
+     },
+     {
+      "a1": 9,
+      "b1": 3
+     },
+     {
+      "a1": 9,
+      "b1": 4
+     },
+     {
+      "a1": 9,
+      "b1": 5
+     },
+     {
+      "a1": 9,
+      "b1": 6
+     },
+     {
+      "a1": 9,
+      "b1": 7
+     },
+     {
+      "a1": 9,
+      "b1": 8
+     },
+     {
+      "a1": 9,
+      "b1": 9
+     }
+    ]
+   },
+   "layout_id": "row"
+  }
+ },
+ "candidates": {
+  "types": {
+   "base.add_digits": [
+    {
+     "mode": "entry",
+     "template": "digit-field",
+     "e": 0.9
+    }
+   ],
+   "base.add3": [
+    {
+     "mode": "entry",
+     "template": "digit-field",
+     "e": 0.9
+    }
+   ],
+   "u.write_ones": [
+    {
+     "mode": "drag",
+     "template": "tile-to-slot",
+     "e": 0.9
+    },
+    {
+     "mode": "entry",
+     "template": "digit-field",
+     "e": 0.9
+    }
+   ],
+   "u.carry": [
+    {
+     "mode": "drag",
+     "template": "tile-to-slot",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "digit-field",
+     "e": 0.9
+    }
+   ],
+   "u.compose": [
+    {
+     "mode": "drag",
+     "template": "tile-to-slot",
+     "e": 0.9
+    }
+   ]
+  },
+  "layouts": {
+   "add1": [
+    {
+     "id": "row",
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 100
+    },
+    {
+     "id": "stack",
+     "medium_commits": 1,
+     "sentences": 1,
+     "cert_cost": 100
+    }
+   ],
+   "add2": [
+    {
+     "id": "row",
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 40
+    },
+    {
+     "id": "stack",
+     "medium_commits": 0,
+     "sentences": 2,
+     "cert_cost": 40
+    }
+   ]
+  }
  }
 }

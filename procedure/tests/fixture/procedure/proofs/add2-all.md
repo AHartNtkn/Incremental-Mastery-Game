@@ -1,0 +1,1 @@
+Toy fixture: the replay graph of the add2 item is the same at every parameter (one cell). A real proof gives the bidirectional correspondence of note 15 §7.18 rule 12 / resolution of problem 38 §6 items 1-4.

@@ -2144,13 +2144,25 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
     authorizes a different target distribution, an unproved family, or an
     edge inferred from two labels on one trace.
 
-What is enforced in code: `procedure/check.py --stage translate` checks the
-record of rule 14 (one mode and template per step type, positive
-evidence, certified support for every in-scope family, published
-conventions), and gate G11 in `interfaces/` checks the parts of rule 13 the
-engine can observe (mode per commit against the record, the sentence
-budget). The remaining checks (carrier binding, display provenance, the
-rule 4 columns) are listed as open in
+**Enforced in code** (each with planted-violation tests).
+`procedure/check.py --stage translate` checks the record of rule 14
+(published conventions, declared media, one mode and template per step
+type, positive evidence), the joint selection of rule 11 (it enumerates
+the recorded candidates jointly and requires the built tuple to be the
+least), and the parameter certificates of rule 12 (enumeration of the
+whole declared set, or a partition into cells with representatives and
+proof files). In `interfaces/src/engine/`: G11 (mode and template per
+move, prompt length), G12 carrier binding (rule 7a, rule 13 parts 1–2:
+givens on published carriers, operands are exactly the step's inputs by
+origin, the product visible with the player's value), G13 display timing
+(rule 7c: every visible or previewed object comes from a given, a
+committed product, floor or text, nothing shows a pending result, display
+and preview code never consult a checker), G14 counts (rules 8, 9, 11: m,
+a and e at every commit, the declared ε and N, the record never
+overstating e, and the item's guess rate under uniform complete play),
+G15 gate columns (rule 4, against the record and the published DAG) and
+G16 parameter support (rule 12: replay at every recorded parameter or
+cell representative). What stays procedure text is in
 [`docs/audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
 ## 8. The theorems and conjectures that would settle the process

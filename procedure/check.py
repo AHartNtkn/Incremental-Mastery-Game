@@ -31,6 +31,13 @@ procedure P run on stored, step-checked worked solutions:
               traces; positive evidence at every type; and, for every
               in-scope family, a layout and a certified parameter support.
               The entry set 𝒯 is printed; it is an output of the build.
+              Joint selection (§7.18 rule 11): the recorded candidates are
+              enumerated jointly and the selected build must be the least
+              under the rule's lexicographic order and tie rule.
+              Parameter certificates (§7.18 rule 12): 'enumerated' must list
+              every θ of the declared finite parameter set (or record the
+              lost ones); 'cells' must partition the declared ranges into
+              boxes, each with a representative inside and a proof file.
 
 The subject supplies its productions as Python in procedure/productions.py:
 
@@ -47,7 +54,7 @@ Usage:  python3 procedure/check.py content/<subject> [--stage translate]
         and their gates require --stage translate.
 Exit 0 when compliant, 1 otherwise, with every failure listed.
 """
-import csv, importlib.util, json, pathlib, sys
+import csv, importlib.util, itertools, json, pathlib, sys
 
 ROLES_NEVER_MERGED = {"execute", "infer", "recognize"}
 ROLES_NEVER_MEDIUM = {"choose", "recognize", "infer", "scope"}
@@ -331,6 +338,145 @@ class Checker:
             if sup.get("restricted") and not str(sup.get("lost", "")).strip():
                 self.fail(f"Translate: family {fid} restricts its parameters without recording the lost cases and mass (§7.18 rule 12)")
         self.entry_types = sorted(r for r, t in types.items() if t.get("mode") == "entry")
+        self.selection(tr, sorted(self.used_rules()), in_scope & set(fams))
+        for fid in sorted(in_scope & set(fams)):
+            if fid in frec:
+                self.support_certificate(fid, fams[fid], frec[fid].get("support") or {})
+
+    # §7.18 rule 11: the selected build is the optimum over the recorded joint candidates
+    def selection(self, tr, rules, families):
+        cand = tr.get("candidates")
+        if not cand:
+            self.fail("Translate: no recorded candidates, so the selection cannot be checked (§7.18 rules 11, 14)")
+            return
+        ct, cl = cand.get("types", {}), cand.get("layouts", {})
+        for r in rules:
+            if not ct.get(r):
+                self.fail(f"Translate: step type {r} has no candidate templates recorded")
+        for f in families:
+            if not cl.get(f):
+                self.fail(f"Translate: family {f} has no candidate layouts recorded")
+        if any(not ct.get(r) for r in rules) or any(not cl.get(f) for f in families):
+            return
+        fams = sorted(families)
+        n = 1
+        for r in rules:
+            n *= len(ct[r])
+        for f in fams:
+            n *= len(cl[f])
+        if n > 1_000_000:
+            self.fail(f"Translate: {n} joint candidates; give a finite representation proved equivalent for the comparison (§7.18 rule 11)")
+            return
+
+        def score(tys, lays):
+            if any(c.get("e", 0) <= 0 for c in tys.values()):
+                return None
+            for l in lays.values():
+                if any(tys[r]["template"] != t for r, t in (l.get("requires") or {}).items() if r in tys):
+                    return None
+                if l.get("feasible") is False:
+                    return None
+            drags = sum(1 for c in tys.values() if c["mode"] == "drag")
+            fields = sum(1 for c in tys.values() if c["mode"] == "entry")
+            return (sum(l.get("auxiliary_families", 0) for l in lays.values()), -drags, fields,
+                    -min(c["e"] for c in tys.values()),
+                    max((l.get("medium_commits", 0) for l in lays.values()), default=0),
+                    max((l.get("sentences", 0) for l in lays.values()), default=0),
+                    sum(l.get("cert_cost", 0) for l in lays.values()))
+
+        def code(tys, lays):
+            return json.dumps([{r: [c["mode"], c["template"]] for r, c in sorted(tys.items())},
+                               {f: l["id"] for f, l in sorted(lays.items())}], sort_keys=True)
+
+        best = None
+        for tchoice in itertools.product(*[ct[r] for r in rules]):
+            tys = dict(zip(rules, tchoice))
+            for lchoice in itertools.product(*[cl[f] for f in fams]):
+                lays = dict(zip(fams, lchoice))
+                sc = score(tys, lays)
+                if sc is None:
+                    continue
+                key = (sc, code(tys, lays))
+                if best is None or key < best[0]:
+                    best = (key, tys, lays)
+        if best is None:
+            self.fail("Translate: no recorded joint candidate is feasible; report the failed constraints (§7.18 rule 8)")
+            return
+        sel_t = {r: tr.get("types", {}).get(r, {}) for r in rules}
+        sel_l = {f: (tr.get("families", {}).get(f) or {}).get("layout_id") for f in fams}
+        _, bt, bl = best
+        for r in rules:
+            if (sel_t[r].get("mode"), sel_t[r].get("template")) != (bt[r]["mode"], bt[r]["template"]):
+                self.fail(f"Translate: step type {r} is built as {sel_t[r].get('mode')}/{sel_t[r].get('template')}; the joint selection gives {bt[r]['mode']}/{bt[r]['template']} (§7.18 rule 11)")
+        for f in fams:
+            if sel_l[f] != bl[f]["id"]:
+                self.fail(f"Translate: family {f} uses layout {sel_l[f]!r}; the joint selection gives {bl[f]['id']!r} (§7.18 rule 11)")
+
+    # §7.18 rule 12: the parameter certificate covers the declared parameter set
+    def support_certificate(self, fid, fam, sup):
+        if sup.get("status") != "certified":
+            return  # already reported
+        params = fam.get("params", {})
+        dom = {}
+        for k, v in params.items():
+            if isinstance(v, dict) and "values" in v:
+                dom[k] = list(v["values"])
+            elif isinstance(v, dict) and "range" in v and len(v["range"]) == 2:
+                lo, hi = v["range"]
+                dom[k] = None if lo is None or hi is None else list(range(int(lo), int(hi) + 1))
+            else:
+                self.fail(f"Translate: family {fid} parameter {k} is not declared as {{'values': [...]}} or {{'range': [lo, hi]}}, so no certificate can cover it (§7.18 rule 12)")
+                return
+        names = sorted(dom)
+        if sup.get("method") == "enumerated":
+            if any(dom[k] is None for k in names):
+                self.fail(f"Translate: family {fid} has an unbounded parameter; enumeration cannot certify it, use cells (§7.18 rule 12)")
+                return
+            full = {tuple(t) for t in itertools.product(*[dom[k] for k in names])}
+            listed = {tuple(th.get(k) for k in names) for th in sup.get("thetas", [])}
+            lost = {tuple(th.get(k) for k in names) for th in sup.get("lost_thetas", [])}
+            if listed - full:
+                self.fail(f"Translate: family {fid} certifies parameters outside its declared set")
+            missing = full - listed - lost
+            if missing:
+                self.fail(f"Translate: family {fid} certificate misses {len(missing)} of {len(full)} parameters, e.g. {dict(zip(names, sorted(missing)[0]))} (§7.18 rule 12)")
+            if lost and (not sup.get("restricted") or not str(sup.get("lost", "")).strip() or "lost_mass" not in sup):
+                self.fail(f"Translate: family {fid} drops {len(lost)} parameters without declaring a restricted scope, the lost cases and their mass (§7.18 rule 12)")
+        elif sup.get("method") == "cells":
+            cells = sup.get("cells") or []
+            if not cells:
+                self.fail(f"Translate: family {fid} has no cells")
+                return
+            boxes = []
+            for c in cells:
+                box = {k: [float("-inf") if v[0] is None else v[0], float("inf") if v[1] is None else v[1]]
+                       for k, v in (c.get("box") or {}).items()}
+                if set(box) != set(names):
+                    self.fail(f"Translate: family {fid} cell {c.get('id')} must bound every parameter {names}")
+                    return
+                rep = c.get("representative") or {}
+                if any(not (box[k][0] <= rep.get(k, float('nan')) <= box[k][1]) for k in names):
+                    self.fail(f"Translate: family {fid} cell {c.get('id')} representative is outside its cell")
+                proof = str(c.get("proof", "")).strip()
+                if not proof or not ((self.root / proof).exists() or (self.root.parent.parent / proof).exists()):
+                    self.fail(f"Translate: family {fid} cell {c.get('id')} has no proof file of its replay correspondence (§7.18 rule 12)")
+                boxes.append(box)
+            for a, b in itertools.combinations(boxes, 2):
+                if all(a[k][0] <= b[k][1] and b[k][0] <= a[k][1] for k in names):
+                    self.fail(f"Translate: family {fid} has overlapping cells; give a partition or prove agreement on overlaps")
+                    break
+            if all(dom[k] is not None for k in names):
+                total = 1
+                for k in names:
+                    total *= len(dom[k])
+                covered = 0
+                for b in boxes:
+                    v = 1
+                    for k in names:
+                        v *= len([x for x in dom[k] if b[k][0] <= x <= b[k][1]])
+                    covered += v
+                if covered < total and not sup.get("restricted"):
+                    self.fail(f"Translate: family {fid} cells cover {covered} of {total} parameters (§7.18 rule 12)")
 
     def dag_units(self, atom_of):
         atoms = set(atom_of.values())

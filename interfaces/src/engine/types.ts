@@ -64,13 +64,31 @@ export interface MoveSpec<S> {
   /** How the player commits (note 15 §7.18 rules 7–8): a drag on the input carriers, or an entry in
    *  a field. Must equal the mode the subject's translation record assigns this step type (G11). */
   mode?: "drag" | "entry";
+  /** The visible carriers this commit picks up and drops onto (drag), or the objects its field is
+   *  bound to (entry): ids from Item.display (G12). */
+  operands?(s: S, m: Move): string[];
+  /** What is shown while the move is being dragged, before it is committed (G13). */
+  preview?(s: S, m: Move): Carrier[];
+  /** The visible carrier holding this commit's product after it is committed (G12). */
+  productCarrier?(before: S, after: S, m: Move): string;
   /** The published template (procedure/translation.json conventions) this move instantiates. */
   template?: string;
 }
 
 /** The translation record of note 15 §7.18 rule 14 (content/<subject>/procedure/translation.json),
  *  as far as the interface gates read it. */
-export type Translation = { types: Record<string, { mode: "drag" | "entry"; template: string }> };
+export type Translation = {
+  conventions?: { carriers?: string[]; bounds?: { epsilon?: number; N?: number; item_g?: number } };
+  types: Record<string, { mode: "drag" | "entry"; template: string; min_evidence?: number }>;
+  /** Recorded gate columns E_v (§7.18 rule 4): node -> other whole nodes executed on every admitted route. */
+  columns?: Record<string, string[]>;
+  families?: Record<string, { support?: { method?: string; thetas?: Record<string, string | number>[]; cells?: { id: string; representative: Record<string, string | number> }[] } }>;
+};
+
+/** A visible object (note 15 §7.18 rules 7, 13): what the player sees, never what the model knows.
+ *  `origin` says where its content comes from: `given:<name>`, `product:<product id>` (a commit's
+ *  product), `floor:<kind>` (a declared floor effect), `goal`, or `prompt` (incidental text). */
+export type Carrier = { id: string; template: string; value?: string | number; origin: string };
 
 /** A declared menu at a choice or recognition site (G8). */
 export type MenuDecl = {
@@ -137,6 +155,11 @@ export interface Item<S> {
   answersOf?(seed: number): string;
   /** The prompt for a seed, where the letters are drawn per seed. */
   promptFor?(seed: number): string;
+  /** Everything visible in state s (G12, G13). Computed from the state only: never from a checker. */
+  display?(s: S): Carrier[];
+  /** The sampled family this item realizes, and its instance at a parameter θ (G16). */
+  family?: string;
+  givensAt?(theta: Record<string, string | number>): S;
   /** The bank problem whose stored worked solutions this item poses (content/<subject>/procedure/bank,
    *  note 15 §7.16). G10 fails an item without one. */
   problem?: string;

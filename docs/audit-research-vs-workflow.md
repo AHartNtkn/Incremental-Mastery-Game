@@ -46,14 +46,19 @@ translate` checks the build record `translation.json` (published
 conventions, one mode and template per step type, positive evidence,
 certified support per in-scope family, media that are not choices, tests
 or inferences); gate G11 checks each move's mode and template against it
-and the two-sentence prompt. **Not yet enforced** (procedure text only):
-§7.18 rule 7's carrier-binding and display-provenance checks (the engine
-has no model of carriers or display cues to inspect), rule 4's
-separation, anchor and gate-column comparison, rule 9's counts and the
-gate guess rate, rule 10's layout cue check, rule 11's joint selection
-order, and rule 12's cell certificates (the record states them; nothing
-recomputes them). Gap 8 is closed at the procedure level and partly in
-code.
+and the two-sentence prompt. Later the same day the rest became code with
+planted-violation tests: joint selection (rule 11) and parameter
+certificates (rule 12) in `check.py`; carrier binding (G12), display
+timing (G13), per-commit and whole-item counts (G14), gate columns
+against the record and the DAG (G15) and replay over the parameter
+support (G16) in `interfaces/src/engine/presentation.ts`. **Still
+procedure text only:** whether the declared media and conventions are
+right (rules 2, 6), the content of a cell's proof file (rule 12: the check
+requires one per cell and replays its representative), completeness of
+the candidate menu (rule 11 checks optimality over what is recorded), the
+layout cue check across generator choices (rule 10, beyond G13's leak
+test), and rule 4's separation and anchor comparison when an existing
+graph is translated. Gap 8 is closed.
 
 Still open: gap 7 and the tables below, except where a row names
 one of the changes above.
@@ -236,7 +241,7 @@ application.
 | Re-simulate the scheduler with whole-problem outcomes (brainstorm 04 §3: "the most important thing to re-simulate before the engine is built") | None | Never done; `sim/mastery_sim.py` still observes each component. Per-skill blame narrows the gap but the joint update (C7) is not built. |
 | Regular problem formats: no story paragraphs, mix construct/reverse/audit/place, avoid multiple choice, a widget's first use in a lesson (brainstorm 05) | None | Its "For Anthony" questions were never answered or decided. |
 | "Against textbook-style problems where they can be avoided" (Anthony, 2026-11-24) | Decision, only as context in the wonder entry | Removed from the 2026-11-25 binding decision (gap 3). |
-| Sampled problem to hands-on task (note 38, resolved) | Procedure (note 15 §7.18); Gate for the build record (`check.py --stage translate`) and per-move mode and prompt length (G11) | Carrier binding, display provenance, rule 4 columns, guess-rate counts, layout cues, joint selection and cell certificates are not recomputed in code. |
+| Sampled problem to hands-on task (note 38, resolved) | Gate: `check.py --stage translate` (record, joint selection, parameter certificates); G11–G16 (mode, carriers, display timing, counts, columns, support) | Declared media and conventions, cell proof contents, candidate-menu completeness, generator-level layout cues and rule 4's separation/anchor comparison stay procedure text. |
 | Wonder capstone shape (brainstorm 05) | None | Still open in `decisions.md`. |
 
 ## Scheduler and memory (notes 01–10)

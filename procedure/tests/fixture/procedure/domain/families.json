@@ -1,2 +1,62 @@
-[{"id": "add2", "givens": ["a10", "a1", "b10", "b1"], "requested": "the sum", "params": {"digits": "0-9"}, "checker": "sum"},
- {"id": "add1", "givens": ["a1", "b1"], "requested": "the sum", "params": {"digits": "0-9"}, "checker": "sum"}]
+[
+ {
+  "id": "add2",
+  "givens": [
+   "a10",
+   "a1",
+   "b10",
+   "b1"
+  ],
+  "requested": "the sum",
+  "params": {
+   "a10": {
+    "range": [
+     0,
+     9
+    ]
+   },
+   "a1": {
+    "range": [
+     0,
+     9
+    ]
+   },
+   "b10": {
+    "range": [
+     0,
+     9
+    ]
+   },
+   "b1": {
+    "range": [
+     0,
+     9
+    ]
+   }
+  },
+  "checker": "sum"
+ },
+ {
+  "id": "add1",
+  "givens": [
+   "a1",
+   "b1"
+  ],
+  "requested": "the sum",
+  "params": {
+   "a1": {
+    "range": [
+     0,
+     9
+    ]
+   },
+   "b1": {
+    "range": [
+     0,
+     9
+    ]
+   }
+  },
+  "checker": "sum"
+ }
+]
