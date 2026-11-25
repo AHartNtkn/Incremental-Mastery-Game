@@ -129,50 +129,64 @@ the givens of an item arrive already arranged in a working layout, the
 step that arranges them is absent and so is any edge it would have
 carried; if the player must arrange them, the step is present.
 
-### 1.5 The constraints a game item must satisfy
+### 1.5 What is settled and what is open
 
-These are fixed by the project. Treat them as hard constraints. The source
-of each is in brackets (decisions are in `docs/decisions.md`, note 15 is
-the procedure).
+**Settled.** These are fixed by the project. Treat them as hard
+constraints. The source of each is in brackets (decisions are in
+`docs/decisions.md`, note 15 is the procedure).
 
-- **H1. Direct manipulation by default.** Every commit is a drag, except
-  commits whose step type lies in a declared set 𝒯 ⊆ Σ of *typed* steps,
-  which may be entries. The extent of 𝒯 is a project parameter; answers
-  should hold for any 𝒯 and say how they depend on it. [Decision
-  2026-11-24: skill tests use declarative dragging; typed input stays
-  where the answer is a number or a word.]
+- **H1. Direct manipulation is the default interface.** Items are built as
+  declarative-dragging interfaces (§1.2). Entries exist, but which steps
+  may be entries is **not** settled; it is question T3. Write 𝒯 ⊆ Σ for
+  the set of step types that T3's rule assigns to entry. [Decision
+  2026-11-24: skill tests use declarative dragging by default.]
 - **H2. Text budget.** At most two sentences are visible at once.
   [Anthony, 2026-11-25, in `docs/vision/gameplay-in-anthonys-words.md`:
   all text short and sweet, two sentences at once at most.]
-- **H3. No textbook-style statement.** No step of τ_G(q) has, as its only
-  role, extracting a given value from text; a given value is a visible
-  object or a declared reading of one (H8). [Decision 2026-11-24: avoid
-  textbook-style problems for ordinary skills where possible. The
-  operational form here, that a story or statement adds a reading step
-  the skill does not teach and so blurs per-skill blame, is from the
-  project's exploration notes, not a decision; T7 asks for the exact
-  condition.]
-- **H4. Floor rule** (§1.2), including previews: a preview that shows the
+- **H3. Floor rule** (§1.2), including previews: a preview that shows the
   result of a unit step before the commit counts as the interface
   performing it. [Decision 2026-11-24: interfaces never perform a step
   that is a skill.]
-- **H5. The trace comes first.** The interface is derived from the trace.
+- **H4. The trace comes first.** The interface is derived from the trace.
   Every trace step, base steps and decisions included, is one player
   commit, and the commit acts on the step's inputs *as the interface lays
   them out*: the thing worked on is the thing the step reasons about.
-  [Note 15 §7.16 rules 1–5.]
-- **H6. Gate items are whole and unsupplied** (§1.4). [Decisions
+  How the inputs are laid out is not settled (T4). [Note 15 §7.16 rules
+  1–5.]
+- **H5. Gate items are whole and unsupplied** (§1.4). [Decisions
   2026-11-24 and 2026-11-25; note 15 §7.13.]
-- **H7. One interface per unit; holes; same moves in lessons and tests**
+- **H6. One interface per unit; holes; same moves in lessons and tests**
   (§1.2). [Decision 2026-11-24.]
-- **H8. Readings are declared.** Reading a value off a visible object
+- **H7. Readings are declared.** Reading a value off a visible object
   (a length off a scale, a count off a group) is free only if it is a
   declared reader in the base, sound on every legal configuration that
   shows the same thing. Any other reading is a step the player performs
   and the trace records. [Note 15 §7.12 item 8, §7.15 item 6.]
-- **Guess rate.** The guess rate g of every gate item is computed and
-  reported. No bound on it is fixed by the project; where a question
-  below uses a bound ε, ε is a declared parameter.
+- **H8. Nothing is fitted to learner data.** Every choice in building
+  items and the graph is fixed from content before release. A quantity
+  that would need learner data (a response model, a slip rate) may enter
+  only as a fixed declared convention. [Decision 2026-11-25: the DAG is
+  fixed up front from content analysis.]
+
+**Open, and asked below.** The project has no objective answer to these,
+and nobody's preference settles them; each should come from an assessment
+of what best conveys and tests the skill in question.
+
+- Which steps are performed by a drag and which by typing (T3). The
+  project's wording ("typed input stays where the answer is a number or a
+  word") cannot be the rule: read literally it admits the items of §2,
+  which were rejected.
+- What exactly makes an item a "textbook-style" exercise, which the
+  project wants to avoid for ordinary skills where possible (T7). One
+  argument from the project's exploration notes is that a statement adds
+  a reading step the skill does not teach and so blurs per-skill blame;
+  it is an argument, not a settled criterion.
+- What a translation must preserve (T1), how givens are laid out (T4),
+  and how to choose among valid items (T5).
+
+The guess rate g of every gate item is computed and reported. No bound on
+it is fixed; where a question below uses a bound ε, ε is a declared
+parameter.
 
 ## 2. What happened
 
@@ -183,15 +197,14 @@ adding one entry field per graded result. Every check the procedure has
 passed: the traces solved their problems, the interfaces performed no unit
 step, and the enumerated routes matched the traces. The items were
 rejected because they are textbook exercises in a card: the givens are
-text, the steps act on nothing visible, and every commit is an entry (H1,
-H3, H5). An earlier exploration had posed the same kind of competence as a
+text, the steps act on nothing visible, and every commit is an entry. An earlier exploration had posed the same kind of competence as a
 single drag of an object whose resulting shape carried the answer, with a
 computable guess rate.
 
-The failure is in the procedure, not in the items. H5 says a commit acts
+The failure is in the procedure, not in the items. H4 says a commit acts
 on the step's inputs as the interface lays them out, but nothing says how
 the inputs are laid out. If they are laid out as the statement presents
-them (as tokens in sentences), H5 is satisfied by an entry field next to
+them (as tokens in sentences), H4 is satisfied by an entry field next to
 the sentence. Conversely, if the statement is redrawn as objects, nothing
 says which objects, which gestures, or what may change in the process, and
 since the graph is read off the resulting routes (§1.4), each such choice
@@ -246,32 +259,67 @@ source needed a forward computation.
 > the inverse only, under the objective of T5, and prove the choice does
 > not change edges between units that both forms contain.
 
-### T3. When a step has a hands-on commit
+### T3. Drag or entry, decided by the skill
+
+Each trace step must be performed by some commit: a drag of some kind, or
+an entry. The choice decides what the player actually does when they
+practise and are tested, so it should follow from the step, not from
+convenience or taste. We want it derived.
 
 For a trace step t with inputs of declared types and a result of a
 declared type, a **hands-on commit** for t is a drag whose operands are
 the objects carrying in(t), whose product is an object whose model state
 encodes out(t), whose reachable set is declared, and under which the
 interface performs no unit step (no preview of out(t) when t is a unit).
+An **entry** for t is a typed field whose value is out(t).
 
-> **T3.** (a) Give necessary and sufficient conditions on a step's input
-> and result types, and on the declared readers, for a hands-on commit to
-> exist with per-commit guess rate at most ε and a reachable set of at
-> most N states (or a continuous family of dimension at most d). Treat at
-> least: results from a finite set; results in a bounded range of
-> integers or rationals with a declared resolution; results that are
-> objects (positions, shapes, arrangements); decisions among options.
-> (b) Show which step types have no hands-on commit under these bounds.
-> Those are a lower bound on 𝒯; give the bound as a function of ε and N.
-> (c) A drag whose product's value is read off by a declared reader (for
-> example a mark on a scale) moves a computation into a placement. Say
-> when such a placement is the same step type as the computation it
-> replaces under the typing rule of §1.1, and when it is a different type.
+A rule that assigns each step type to entry or to a kind of drag is
+acceptable only if it meets these criteria:
+
+- **C1. Content only.** It is computable from traces, checkers, the
+  declared base and readers, and declared conventions (H8). No learner
+  data, no playtest, no builder's judgment that two builders could make
+  differently.
+- **C2. Fidelity.** The commit performs exactly the trace step: the
+  interface, a preview or a reader does no part of it (H3, H7), and the
+  commit adds no competence step that is not on the source trace (T1).
+- **C3. Same step as the target.** The step performed in the item has the
+  same type, under the typing rule of §1.1, as the step in the source
+  trace, so that practising the item is practising the competence the
+  bank samples, by construction rather than by a transfer measurement.
+- **C4. Evidence.** Under a declared response model, the commit's outcome
+  separates a learner who can perform the step from one who cannot: give
+  the measure (for example, guess rate and the slip floor of the gesture,
+  or an information measure as in the menu rule of note 25) and the
+  rule's value under it.
+- **C5. Composition.** The assignment is per step type and is the same
+  wherever the type occurs, as H6 requires of interfaces.
+
+> **T3.** (a) Give a rule meeting C1–C5 that assigns each step type to
+> entry or to a kind of hands-on commit, and prove it optimal for an
+> objective you state over C2–C4; or show the criteria conflict and give
+> the set of undominated assignments with a tie rule. (b) Give necessary
+> and sufficient conditions on a step's input and result types, and on
+> the declared readers, for a hands-on commit to exist with per-commit
+> guess rate at most ε and a reachable set of at most N states (or a
+> continuous family of dimension at most d). Treat at least: results from
+> a finite set; results in a bounded range of integers or rationals with
+> a declared resolution; results that are objects (positions, shapes,
+> arrangements); decisions among options. (c) A drag whose product's
+> value is read off by a declared reader (for example a mark on a scale)
+> turns a computation into a placement. Say when the placement is the
+> same step type as the computation it replaces (C3), and when it is a
+> different type. (d) Say when producing a written value is itself the
+> step the competence requires, so that entry is the faithful commit and
+> a drag would change the step.
+
+Partial results, in decreasing order of value: (a) with (d); (b) and (c)
+alone.
 
 ### T4. Layout
 
 A **layout** for item q assigns each value on τ_G(q) (each given and each
-step result) to a visible object or field, with positions. H5 says commits
+step result) to a visible object or field, with positions. H4 says commits
 act on inputs as laid out, so the layout fixes which steps exist: if two
 givens must be brought into a working arrangement before a step can act on
 them, and the initial layout already has them so arranged, that
@@ -298,13 +346,13 @@ content, so the choice needs a rule, not taste.
 
 > **T5.** (a) Define a content-only objective for choosing among the
 > admissible items of a family, using only quantities computable before
-> any learner data: for example, lexicographically, the number of entries
-> (commits in 𝒯), then the number of medium steps, then the guess-rate
-> bound g, then the number of sentences, then the cost of certifying the
-> item's route set. Give the objective you can best defend and say what
+> any learner data and meeting C1–C5 of T3: for example, one combining
+> faithfulness (T1), per-commit evidence (C4), the number of medium steps,
+> the number of sentences, and the cost of certifying the item's route
+> set. Give the objective you can best defend and say what
 > each term protects. (b) Prove that the choice can be made per family,
 > independently of the other families, without changing the graph; or
-> give the coupling (for example through shared units' interfaces, H7)
+> give the coupling (for example through shared units' interfaces, H6)
 > and an order of choices that makes the result unique. (c) Say whether a
 > canonical item exists under your objective, or show that ties are
 > unavoidable and give a tie rule that is invariant under renaming.
@@ -329,9 +377,9 @@ instances.
 The procedure's existing gates (trace conformance, the floor rule, route
 certification) all passed on items that are statements with entry fields.
 
-> **T7.** Give a condition on an item, checkable by replaying its
-> interface specification, that holds of every item satisfying H1–H8 and
-> fails for an item whose givens are text and whose commits are entries
+> **T7.** Define a textbook-style exercise exactly, and give a condition on an item, checkable by replaying its
+> interface specification, that holds of every item satisfying H1–H8
+> and the rule of T3, and fails for an item whose givens are text and whose commits are entries
 > outside 𝒯. A candidate: every commit's operands include the visible
 > objects carrying in(t) of its trace step; no commit's inputs are tokens
 > of the statement; every result is the state of a visible object; the
@@ -346,11 +394,13 @@ certification) all passed on items that are statements with entry fields.
 Rules a builder can apply alone, stated for any domain whose problems are
 sampled as short statements and posed as direct-manipulation items. Each
 rule should say what to compute, when it is exact, and what to report when
-it is not. Where a rule depends on the typed set 𝒯, the error bound ε, or
-the state bound N, give the dependence explicitly. Nothing in an answer
+it is not. Where a rule depends on the error bound ε or the state bound
+N, give the dependence explicitly. 𝒯 is an output of T3, not an input;
+answers to the other questions should say how they depend on it. Nothing in an answer
 may depend on learner data, on subject content, or on a judgment that two
 builders could make differently.
 
-The most useful single result is T1(b) with T4, because together they say
-what a translation must preserve and what the initial layout may do, and
-everything else is a choice among translations that meet them.
+The most useful results are T1(b), T3(a) and T4: together they say what a
+translation must preserve, how each step is performed, and what the
+initial layout may do. Everything else is a choice among translations
+that meet them.
