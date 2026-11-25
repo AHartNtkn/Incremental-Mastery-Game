@@ -558,7 +558,7 @@ def quotient(t, a, b, what="the number being divided"):
     if a.value == b.value:
         return t.step("div.self", [a, b], f"{a.value} ÷ {a.value} is 1")
     if b.value == 10 and a.value % 10 == 0 and a.value <= 990:
-        return t.step("pv.div10", [a], f"{a.value:,} ÷ 10: each digit moves one place down, {a.value // 10:,}")
+        return t.step("pv.div10", [a, b], f"{a.value:,} ÷ 10: each digit moves one place down, {a.value // 10:,}")
     if b.value <= 10 and a.value <= 10 * b.value and a.value % b.value == 0:
         return t.step("div.fact", [a, b], f"{a.value} ÷ {b.value}: {b.value} × {a.value // b.value} = {a.value}")
     q, r = divide(t, a, b, what)
@@ -712,6 +712,20 @@ def common_scale(t, a_n, a_d, c_n, c_d):
     return n1, n2, D
 
 
+def unit_counts(t, ns, d):
+    """Fractions over d read as counts of parts of size 1/d (4.NF.3a, 4.NF.4a; review 11 S-1); where there are
+    several, that their parts are the same size is decided first (review 11 M-1)."""
+    if len(ns) > 1:
+        t.step("frac.decide_same", [d, d], f"all are in {parts_name(d.value)}: the parts are the same size, so the counts can be worked",
+               (["already the same", "scale one fraction", "use the product of the denominators"], "the denominators are equal, or one is a multiple of the other"))
+    return [t.step("frac.unit_count", [n, d], f"{n.value}/{d.value} is {n.value} parts of size 1/{d.value}") for n in ns]
+
+
+def of_parts(t, n, d, why=""):
+    """A count of parts of size 1/d named as a fraction: the parts keep their size."""
+    return t.step("frac.of_parts", [n, d], why or f"{n.value} parts of size 1/{d.value} is {n.value}/{d.value}")
+
+
 def against_half(t, n, d, what):
     dbl = t.step("mul.double", [n], f"{what} against one half: double its {n.value} parts, {n.value} × 2")
     side = {">": "more than", "<": "less than", "=": "exactly"}[P._rel(dbl.value, d.value)]
@@ -730,8 +744,12 @@ def frac_compare(t, a_n, a_d, c_n, c_d):
         m = t.pick("frac_compare", ms, "comparing")
         if m == "compare the sizes of the parts":
             t.step("frac.meth_numerators", [a_n, a_d, c_n, c_d], "the same number of parts, or made the same: compare the sizes of the parts", opts, result=m)
-            if a_n.value != c_n.value:
-                # creating common numerators (4.NF.2): scale the fraction with the smaller numerator
+            nopts = (["already the same", "scale one fraction"], "the numerators are equal")
+            if a_n.value == c_n.value:
+                t.step("frac.decide_num_same", [a_n, c_n], f"both have {a_n.value} parts: the numerators are already the same", nopts)
+            else:
+                # creating common numerators (4.NF.2): scale the fraction with the smaller numerator (review 11 S-2)
+                t.step("frac.decide_num_scale", [a_n, c_n], f"{max(a_n.value, c_n.value)} is a multiple of {min(a_n.value, c_n.value)}: scale the fraction with fewer parts", nopts)
                 big, small = (a_n, c_n) if a_n.value > c_n.value else (c_n, a_n)
                 k = quotient(t, big, small, "the larger numerator")
                 if small is a_n:

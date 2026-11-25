@@ -16,24 +16,71 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s2",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
-     "rule": "add.fact",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:d",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "all are in fourths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.unit_count",
      "inputs": [
       "given:nums#0",
-      "given:nums#1"
+      "given:d"
+     ],
+     "result": 4,
+     "reason": "4/4 is 4 parts of size 1/4"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#1",
+      "given:d"
+     ],
+     "result": 2,
+     "reason": "2/4 is 2 parts of size 1/4"
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2",
+      "step:s3"
      ],
      "result": 6,
      "reason": "4 + 2"
     },
     {
-     "id": "s2",
+     "id": "s5",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:t_n",
+      "given:d"
+     ],
+     "result": 6,
+     "reason": "6/4 is 6 parts of size 1/4"
+    },
+    {
+     "id": "s6",
      "rule": "test.equal",
      "inputs": [
-      "step:s1",
-      "given:t_n"
+      "step:s4",
+      "step:s5"
      ],
      "result": true,
      "reason": "6 parts and 6 parts"

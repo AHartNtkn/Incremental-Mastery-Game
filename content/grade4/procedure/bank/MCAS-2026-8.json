@@ -16,23 +16,46 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s4",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:a_n",
+      "given:a_d"
+     ],
+     "result": 7,
+     "reason": "7/8 is 7 parts of size 1/8"
+    },
+    {
+     "id": "s2",
      "rule": "mul.fact",
      "inputs": [
       "given:k",
-      "given:a_n"
+      "step:s1"
      ],
      "result": 42,
      "reason": "6 × 7"
     },
     {
-     "id": "s2",
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "given:a_d"
+     ],
+     "result": [
+      42,
+      8
+     ],
+     "reason": "42 parts of size 1/8 is 42/8"
+    },
+    {
+     "id": "s4",
      "rule": "frac.decide_same",
      "inputs": [
-      "given:a_d",
+      "step:s3#1",
       "given:c_d"
      ],
      "result": "already the same",
@@ -46,22 +69,22 @@
      "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s3",
+     "id": "s5",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s1",
-      "given:a_d",
+      "step:s3#0",
+      "step:s3#1",
       "given:c_n",
-      "given:a_d"
+      "step:s3#1"
      ],
      "result": "=",
      "reason": "both in eighths: compare how many, 42 and 42"
     },
     {
-     "id": "s4",
+     "id": "s6",
      "rule": "test.is_equal",
      "inputs": [
-      "step:s3"
+      "step:s5"
      ],
      "result": true,
      "reason": "the two sides are equal only if the fractions are"

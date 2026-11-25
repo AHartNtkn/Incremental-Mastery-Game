@@ -100,10 +100,10 @@ Find whether the shaded model shows a_n/a_d. Givens: a_n, a_d, model. Checker: `
 Find whether c_n/c_d equals a_n/a_d. Givens: a_n, a_d, c_n, c_d. Checker: `equiv_test`. Items: MCAS-2025-38, NYSTP-2025-24.
 
 ## frac_compare_model
-Find the relation between the fractions shown by two models of the same size and shape. Givens: models. Checker: `frac_relation_model`. Items: MCAS-2024-25.
+Find the relation between the fractions shown by two models of the same size and shape. Givens: models. Checker: `frac_relation_model`. Items: MCAS-2024-25, MCAS-2026-24b.
 
-## frac_compare_model_write
-Find the fractions shown by two models of the same size and shape, and their relation. Givens: models. Checker: `frac_relation_model_write`. Items: MCAS-2026-24.
+## fracs_from_models
+Find the fractions shown by two models of the same size and shape. Givens: models. Checker: `fracs_from_models`. Items: MCAS-2026-24a.
 
 ## frac_compare_test
 Find whether a_n/a_d op c_n/c_d is true. Givens: a_n, a_d, op, c_n, c_d. Checker: `frac_relation_test`. Items: MCAS-2024-31, MCAS-2025-1, NYSTP-2024-33, NYSTP-2026-5, NYSTP-2026-16.
@@ -181,13 +181,13 @@ Find days × (the sum of nums/d), as a mixed number, told as a story. Givens: nu
 Find whether wholes + the sum of nums/d equals t_w t_n/d. Givens: wholes, nums, d, t_w, t_n. Checker: `mixed_sum_test`. Items: MCAS-2026-4, NYSTP-2024-35.
 
 ## th_expr
-Find the expression in hundredths equal to a/10 + b/100. Givens: a, b. Checker: `th_expr`. Items: MCAS-2025-28.
+Find the expression in hundredths equal to a/10 + b/100. Givens: a, b, tenths, hundredths (fixed by the family: tenths = 10, hundredths = 100). Checker: `th_expr`. Items: MCAS-2025-28.
 
 ## th_expr_model
 Find the expression in hundredths for a tenths model and a hundredths model. Givens: models. Checker: `th_expr_model`. Items: MCAS-2026-3.
 
 ## th_missing
-Find the tenths that make ?/10 + b/100 = t/100. Givens: b, t, story. Checker: `th_missing_tenths`. Items: MCAS-2024-5, MCAS-2026-19.
+Find the tenths that make ?/10 + b/100 = t/100. Givens: b, t, story, tenths, hundredths (fixed by the family: tenths = 10, hundredths = 100). Checker: `th_missing_tenths`. Items: MCAS-2024-5, MCAS-2026-19.
 
 ## decimal_write
 Find n/d written as a decimal. Givens: n, d. Checker: `decimal`. Items: MCAS-2024-1.

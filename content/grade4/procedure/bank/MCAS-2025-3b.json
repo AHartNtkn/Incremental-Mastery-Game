@@ -13,7 +13,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s5",
+   "answer": "step:s8",
    "steps": [
     {
      "id": "s1",
@@ -26,11 +26,48 @@
     },
     {
      "id": "s2",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:d",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "all are in eighths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#0",
+      "given:d"
+     ],
+     "result": 5,
+     "reason": "5/8 is 5 parts of size 1/8"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#1",
+      "given:d"
+     ],
+     "result": 1,
+     "reason": "1/8 is 1 part of size 1/8"
+    },
+    {
+     "id": "s5",
      "rule": "meth.subtract_each",
      "inputs": [
       "step:s1",
-      "given:nums#0",
-      "given:nums#1"
+      "step:s3",
+      "step:s4"
      ],
      "result": "take each away in turn",
      "reason": "take each away in turn",
@@ -42,43 +79,43 @@
      "feature": "either works: taking the parts away one by one or together leaves the same"
     },
     {
-     "id": "s3",
+     "id": "s6",
      "rule": "sub.fact",
      "inputs": [
       "step:s1",
-      "given:nums#0"
+      "step:s3"
      ],
      "result": 3,
      "reason": "8 − 5"
     },
     {
-     "id": "s4",
+     "id": "s7",
      "rule": "sub.fact",
      "inputs": [
-      "step:s3",
-      "given:nums#1"
+      "step:s6",
+      "step:s4"
      ],
      "result": 2,
      "reason": "3 − 1"
     },
     {
-     "id": "s5",
-     "rule": "ans.state",
+     "id": "s8",
+     "rule": "frac.of_parts",
      "inputs": [
-      "step:s4",
+      "step:s7",
       "given:d"
      ],
      "result": [
       2,
       8
      ],
-     "reason": "2/8 is left"
+     "reason": "2 parts of size 1/8 are left: 2/8"
     }
    ]
   },
   {
    "method": "taught: the known parts by add the known parts first",
-   "answer": "step:s5",
+   "answer": "step:s8",
    "steps": [
     {
      "id": "s1",
@@ -91,11 +128,48 @@
     },
     {
      "id": "s2",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:d",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "all are in eighths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#0",
+      "given:d"
+     ],
+     "result": 5,
+     "reason": "5/8 is 5 parts of size 1/8"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#1",
+      "given:d"
+     ],
+     "result": 1,
+     "reason": "1/8 is 1 part of size 1/8"
+    },
+    {
+     "id": "s5",
      "rule": "meth.add_known_first",
      "inputs": [
       "step:s1",
-      "given:nums#0",
-      "given:nums#1"
+      "step:s3",
+      "step:s4"
      ],
      "result": "add the known parts first",
      "reason": "add the known parts first",
@@ -107,37 +181,37 @@
      "feature": "either works: taking the parts away one by one or together leaves the same"
     },
     {
-     "id": "s3",
+     "id": "s6",
      "rule": "add.fact",
      "inputs": [
-      "given:nums#0",
-      "given:nums#1"
+      "step:s3",
+      "step:s4"
      ],
      "result": 6,
      "reason": "5 + 1"
     },
     {
-     "id": "s4",
+     "id": "s7",
      "rule": "sub.fact",
      "inputs": [
       "step:s1",
-      "step:s3"
+      "step:s6"
      ],
      "result": 2,
      "reason": "8 − 6"
     },
     {
-     "id": "s5",
-     "rule": "ans.state",
+     "id": "s8",
+     "rule": "frac.of_parts",
      "inputs": [
-      "step:s4",
+      "step:s7",
       "given:d"
      ],
      "result": [
       2,
       8
      ],
-     "reason": "2/8 is left"
+     "reason": "2 parts of size 1/8 are left: 2/8"
     }
    ]
   }

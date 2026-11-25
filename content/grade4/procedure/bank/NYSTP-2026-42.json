@@ -25,35 +25,46 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s11",
+   "answer": "step:s12",
    "steps": [
     {
      "id": "s1",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:a_n",
+      "given:a_d"
+     ],
+     "result": 5,
+     "reason": "5/6 is 5 parts of size 1/6"
+    },
+    {
+     "id": "s2",
      "rule": "rel.equal_groups_total",
      "inputs": [
-      "given:story#0"
+      "given:story#0",
+      "step:s1"
      ],
      "result": [
       7,
       5
      ],
-     "reason": "equal groups, 7 and 5, and the total is wanted: it is the product of the two (7 × 5/6: 7 × 5 parts of size 1/6)"
+     "reason": "equal groups, 7 and 5, and the total is wanted: it is the product of the two (7 × 5/6)"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "mul.fact",
      "inputs": [
-      "step:s1#0",
-      "step:s1#1"
+      "step:s2#0",
+      "step:s2#1"
      ],
      "result": 35,
      "reason": "7 × 5"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "mix.decide_make_whole",
      "inputs": [
-      "step:s2",
+      "step:s3",
       "given:a_d"
      ],
      "result": "make a whole",
@@ -66,30 +77,30 @@
      "feature": "the parts make at least one whole"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s2",
+      "step:s3",
       "given:a_d"
      ],
      "result": 5,
      "reason": "how many 6s fit in 35? 5"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "mul.fact",
      "inputs": [
-      "step:s4",
+      "step:s5",
       "given:a_d"
      ],
      "result": 30,
      "reason": "5 groups of 6 use up 30"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "pv.split",
      "inputs": [
-      "step:s2"
+      "step:s3"
      ],
      "result": [
       5,
@@ -98,10 +109,10 @@
      "reason": "write what there is, 35, in the place-value chart, one digit per place"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "pv.split",
      "inputs": [
-      "step:s5"
+      "step:s6"
      ],
      "result": [
       0,
@@ -110,21 +121,21 @@
      "reason": "write what is used, 30, in the place-value chart, one digit per place"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "pv.bring_down",
      "inputs": [
-      "step:s6#0",
-      "step:s7#0"
+      "step:s7#0",
+      "step:s8#0"
      ],
      "result": 5,
      "reason": "5 and a 0 in the ones: bring the 5 down"
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s6#1",
-      "step:s7#1"
+      "step:s7#1",
+      "step:s8#1"
      ],
      "result": "no regroup",
      "reason": "3 is at least 3, so subtract the tens as they are",
@@ -136,21 +147,21 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "sub.self",
      "inputs": [
-      "step:s6#1",
-      "step:s7#1"
+      "step:s7#1",
+      "step:s8#1"
      ],
      "result": 0,
      "reason": "subtract the tens digits: 3 − 3: nothing is left"
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "ans.state",
      "inputs": [
-      "step:s4",
-      "step:s8",
+      "step:s5",
+      "step:s9",
       "given:a_d"
      ],
      "result": [

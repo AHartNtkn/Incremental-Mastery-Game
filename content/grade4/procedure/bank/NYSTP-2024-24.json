@@ -14,24 +14,47 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s16",
+   "answer": "step:s18",
    "steps": [
     {
      "id": "s1",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:a_n",
+      "given:a_d"
+     ],
+     "result": 3,
+     "reason": "3/4 is 3 parts of size 1/4"
+    },
+    {
+     "id": "s2",
      "rule": "mul.fact",
      "inputs": [
       "given:k",
-      "given:a_n"
+      "step:s1"
      ],
      "result": 15,
      "reason": "5 × 3"
     },
     {
-     "id": "s2",
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "given:a_d"
+     ],
+     "result": [
+      15,
+      4
+     ],
+     "reason": "15 parts of size 1/4 is 15/4"
+    },
+    {
+     "id": "s4",
      "rule": "frac.meth_common",
      "inputs": [
-      "step:s1",
-      "given:a_d",
+      "step:s3#0",
+      "step:s3#1",
       "given:c_n",
       "given:c_d"
      ],
@@ -45,10 +68,10 @@
      "feature": "a common denominator always works; one half settles it when the fractions fall on different sides of one half, or one or both are exactly one half; with the same numerators, or numerators made the same, the sizes of the parts settle it"
     },
     {
-     "id": "s3",
+     "id": "s5",
      "rule": "frac.decide_scale_one",
      "inputs": [
-      "given:a_d",
+      "step:s3#1",
       "given:c_d"
      ],
      "result": "scale one fraction",
@@ -62,20 +85,20 @@
      "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s4",
+     "id": "s6",
      "rule": "div.fact",
      "inputs": [
       "given:c_d",
-      "given:a_d"
+      "step:s3#1"
      ],
      "result": 5,
      "reason": "20 ÷ 4: 4 × 5 = 20"
     },
     {
-     "id": "s5",
+     "id": "s7",
      "rule": "pv.split",
      "inputs": [
-      "step:s1"
+      "step:s3#0"
      ],
      "result": [
       5,
@@ -84,39 +107,39 @@
      "reason": "write the numerator, 15, in the place-value chart, one digit per place"
     },
     {
-     "id": "s6",
+     "id": "s8",
      "rule": "mul.one",
      "inputs": [
-      "step:s4",
-      "step:s5#1"
+      "step:s6",
+      "step:s7#1"
      ],
      "result": 5,
      "reason": "1 × 5 is 5"
     },
     {
-     "id": "s7",
+     "id": "s9",
      "rule": "pv.term_tens",
      "inputs": [
-      "step:s6"
+      "step:s8"
      ],
      "result": 50,
      "reason": "1 ten × 5 = 5 tens, which is 50"
     },
     {
-     "id": "s8",
+     "id": "s10",
      "rule": "mul.fact",
      "inputs": [
-      "step:s5#0",
-      "step:s4"
+      "step:s7#0",
+      "step:s6"
      ],
      "result": 25,
      "reason": "5 × 5 = 25"
     },
     {
-     "id": "s9",
+     "id": "s11",
      "rule": "pv.split",
      "inputs": [
-      "step:s7"
+      "step:s9"
      ],
      "result": [
       0,
@@ -125,10 +148,10 @@
      "reason": "write the first of the partial products, 50, in the place-value chart, one digit per place"
     },
     {
-     "id": "s10",
+     "id": "s12",
      "rule": "pv.split",
      "inputs": [
-      "step:s8"
+      "step:s10"
      ],
      "result": [
       5,
@@ -137,30 +160,30 @@
      "reason": "write the second of the partial products, 25, in the place-value chart, one digit per place"
     },
     {
-     "id": "s11",
+     "id": "s13",
      "rule": "pv.bring_down",
      "inputs": [
-      "step:s10#0",
-      "step:s9#0"
+      "step:s12#0",
+      "step:s11#0"
      ],
      "result": 5,
      "reason": "5 and a 0 in the ones: bring the 5 down"
     },
     {
-     "id": "s12",
+     "id": "s14",
      "rule": "add.fact",
      "inputs": [
-      "step:s9#1",
-      "step:s10#1"
+      "step:s11#1",
+      "step:s12#1"
      ],
      "result": 7,
      "reason": "add the tens digits: 5 + 2"
     },
     {
-     "id": "s13",
+     "id": "s15",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s12"
+      "step:s14"
      ],
      "result": "no carry",
      "reason": "7 is less than 10: it stays in the tens",
@@ -172,20 +195,20 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s14",
+     "id": "s16",
      "rule": "pv.compose",
      "inputs": [
-      "step:s12",
-      "step:s11"
+      "step:s14",
+      "step:s13"
      ],
      "result": 75,
      "reason": "read the sum off the chart: 75"
     },
     {
-     "id": "s15",
+     "id": "s17",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s14",
+      "step:s16",
       "given:c_d",
       "given:c_n",
       "given:c_d"
@@ -194,10 +217,10 @@
      "reason": "both in twentieths: compare how many, 75 and 15"
     },
     {
-     "id": "s16",
+     "id": "s18",
      "rule": "test.is_equal",
      "inputs": [
-      "step:s15"
+      "step:s17"
      ],
      "result": false,
      "reason": "the two sides are equal only if the fractions are"
@@ -206,24 +229,47 @@
   },
   {
    "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s4",
+   "answer": "step:s7",
    "steps": [
     {
      "id": "s1",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:a_n",
+      "given:a_d"
+     ],
+     "result": 3,
+     "reason": "3/4 is 3 parts of size 1/4"
+    },
+    {
+     "id": "s2",
      "rule": "mul.fact",
      "inputs": [
       "given:k",
-      "given:a_n"
+      "step:s1"
      ],
      "result": 15,
      "reason": "5 × 3"
     },
     {
-     "id": "s2",
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "given:a_d"
+     ],
+     "result": [
+      15,
+      4
+     ],
+     "reason": "15 parts of size 1/4 is 15/4"
+    },
+    {
+     "id": "s4",
      "rule": "frac.meth_numerators",
      "inputs": [
-      "step:s1",
-      "given:a_d",
+      "step:s3#0",
+      "step:s3#1",
       "given:c_n",
       "given:c_d"
      ],
@@ -237,11 +283,27 @@
      "feature": "a common denominator always works; one half settles it when the fractions fall on different sides of one half, or one or both are exactly one half; with the same numerators, or numerators made the same, the sizes of the parts settle it"
     },
     {
-     "id": "s3",
+     "id": "s5",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "step:s3#0",
+      "given:c_n"
+     ],
+     "result": "already the same",
+     "reason": "both have 15 parts: the numerators are already the same",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction"
+     ],
+     "feature": "the numerators are equal"
+    },
+    {
+     "id": "s6",
      "rule": "frac.via_numerators",
      "inputs": [
-      "step:s1",
-      "given:a_d",
+      "step:s3#0",
+      "step:s3#1",
       "given:c_n",
       "given:c_d"
      ],
@@ -249,10 +311,10 @@
      "reason": "the same number of parts: fourths are larger than twentieths, so 15/4 is greater than 15/20"
     },
     {
-     "id": "s4",
+     "id": "s7",
      "rule": "test.is_equal",
      "inputs": [
-      "step:s3"
+      "step:s6"
      ],
      "result": false,
      "reason": "the two sides are equal only if the fractions are"

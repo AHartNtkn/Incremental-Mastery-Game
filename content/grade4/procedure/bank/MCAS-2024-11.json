@@ -11,30 +11,40 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s2",
+   "answer": "step:s3",
    "steps": [
     {
      "id": "s1",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:a_n",
+      "given:a_d"
+     ],
+     "result": 7,
+     "reason": "7/10 is 7 parts of size 1/10"
+    },
+    {
+     "id": "s2",
      "rule": "mul.fact",
      "inputs": [
       "given:k",
-      "given:a_n"
+      "step:s1"
      ],
      "result": 21,
      "reason": "3 × 7"
     },
     {
-     "id": "s2",
-     "rule": "ans.state",
+     "id": "s3",
+     "rule": "frac.of_parts",
      "inputs": [
-      "step:s1",
+      "step:s2",
       "given:a_d"
      ],
      "result": [
       21,
       10
      ],
-     "reason": "3 groups of 7/10: 21/10; the parts keep their size"
+     "reason": "3 groups of 7/10: 21 parts of size 1/10, 21/10"
     }
    ]
   }

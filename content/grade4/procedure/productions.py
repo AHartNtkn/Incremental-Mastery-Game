@@ -271,7 +271,8 @@ PRODUCTIONS = {
     "pv.zero_out": dict(role="execute", arity=1, run=lambda v: 0, in_bounds=lambda v: _digit(v[0])),
     "pv.digit_up": dict(role="execute", arity=1, run=lambda v: v[0] + 1, in_bounds=lambda v: _digit(v[0])),
     "pv.times10": dict(role="execute", arity=1, run=lambda v: v[0] * 10, in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 99_999),
-    "pv.div10": dict(role="execute", arity=1, run=lambda v: v[0] // 10, in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 990 and v[0] % 10 == 0),
+    # dividing by ten (inputs: the number, and the 10 it is divided by where that is a value shown; review 11 L-1)
+    "pv.div10": dict(role="execute", arity=None, run=lambda v: v[0] // 10, in_bounds=lambda v: len(v) in (1, 2) and _int(v[0]) and 0 <= v[0] <= 990 and v[0] % 10 == 0 and (len(v) == 1 or v[1] == 10)),
     # how many tens a number has (all its digits above the ones): 46 has 4 tens
     "pv.tens_count": dict(role="execute", arity=1, run=lambda v: v[0] // 10, in_bounds=lambda v: _int(v[0]) and 10 <= v[0] <= 99_999),
     "pv.times_pow10": dict(role="execute", arity=2, run=lambda v: v[0] * v[1],
@@ -545,6 +546,14 @@ PRODUCTIONS = {
     "eq.decide_factor": dict(role="choose", arity=1, picks="factor × ? = total", in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2,
                              check=lambda v, r: r == "factor × ? = total"),
     # d/d of a whole is 1 whole (inputs: the parts, the parts in a whole)
+    # a fraction read as a count of unit parts: n/d is n parts of size 1/d (4.NF.3a, 4.NF.4a; review 11 S-1)
+    "frac.unit_count": dict(role="recognize", arity=2, run=lambda v: v[0], in_bounds=lambda v: _int(*v) and v[0] >= 0 and v[1] >= 2),
+    # a count of parts of size 1/d named as a fraction: the parts keep their size (inputs: the count, d)
+    "frac.of_parts": dict(role="infer", arity=2, run=lambda v: [v[0], v[1]], in_bounds=lambda v: _int(*v) and v[0] >= 0 and v[1] >= 2),
+    # whether two fractions' numerators are the same, or one fraction must be scaled to make them so
+    # (inputs: the two numerators; review 11 S-2)
+    "frac.decide_num_same": _decision(lambda v: "already the same" if v[0] == v[1] else "scale one fraction", "already the same", 2, lambda v: _int(*v)),
+    "frac.decide_num_scale": _decision(lambda v: "already the same" if v[0] == v[1] else "scale one fraction", "scale one fraction", 2, lambda v: _int(*v)),
     "frac.as_whole": dict(role="infer", arity=2, run=lambda v: 1, in_bounds=lambda v: _int(*v) and v[0] == v[1] >= 1),
     "eq.decide_difference": dict(role="choose", arity=1, picks="whole − part", in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2,
                                  check=lambda v, r: r == "whole − part"),
@@ -746,6 +755,7 @@ CHECKERS = {
     "equations_mul_div": lambda g, p, r: isinstance(r, list) and len(r) == 2 and r[0] in (f"{g['a']} × {g['b']} = {g['a'] * g['b']}", f"{g['b']} × {g['a']} = {g['a'] * g['b']}")
         and r[1] in (f"{g['a'] * g['b']} ÷ {g['c']} = {g['letter']}", f"{g['c']} × {g['letter']} = {g['a'] * g['b']}"),
     "frac_relation_model": lambda g, p, r: r == _rel(_F(g["models"][0][1], g["models"][0][0]), _F(g["models"][1][1], g["models"][1][0])),
+    "fracs_from_models": lambda g, p, r: r == [[g["models"][0][1], g["models"][0][0]], [g["models"][1][1], g["models"][1][0]]],
     "frac_relation_model_write": lambda g, p, r: r == [g["models"][0][1], g["models"][0][0], g["models"][1][1], g["models"][1][0],
                                                        _rel(_F(g["models"][0][1], g["models"][0][0]), _F(g["models"][1][1], g["models"][1][0]))],
     "dec_less_model": lambda g, p, r: 0 < _dec_h(r) < g["model"][1] * (100 // g["model"][0]),

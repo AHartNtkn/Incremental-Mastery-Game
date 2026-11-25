@@ -96,7 +96,7 @@
   },
   {
    "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s6",
+   "answer": "step:s7",
    "steps": [
     {
      "id": "s1",
@@ -118,6 +118,22 @@
     },
     {
      "id": "s2",
+     "rule": "frac.decide_num_scale",
+     "inputs": [
+      "given:a_n",
+      "given:c_n"
+     ],
+     "result": "scale one fraction",
+     "reason": "24 is a multiple of 8: scale the fraction with fewer parts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction"
+     ],
+     "feature": "the numerators are equal"
+    },
+    {
+     "id": "s3",
      "rule": "div.fact",
      "inputs": [
       "given:c_n",
@@ -127,31 +143,31 @@
      "reason": "24 ÷ 8: 8 × 3 = 24"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "mul.fact",
      "inputs": [
       "given:a_n",
-      "step:s2"
+      "step:s3"
      ],
      "result": 24,
      "reason": "8 × 3"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "mul.fact",
      "inputs": [
       "given:a_d",
-      "step:s2"
+      "step:s3"
      ],
      "result": 18,
      "reason": "6 × 3"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "frac.via_numerators",
      "inputs": [
-      "step:s3",
       "step:s4",
+      "step:s5",
       "given:c_n",
       "given:c_d"
      ],
@@ -159,10 +175,10 @@
      "reason": "the same number of parts, and both in eighteenths: the parts are the same size, so the fractions are equal"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "test.is_equal",
      "inputs": [
-      "step:s5"
+      "step:s6"
      ],
      "result": true,
      "reason": "the fractions are equivalent only if the relation is =: it is"

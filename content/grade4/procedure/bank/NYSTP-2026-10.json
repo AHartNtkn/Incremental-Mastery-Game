@@ -114,7 +114,7 @@
   },
   {
    "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s8",
+   "answer": "step:s9",
    "steps": [
     {
      "id": "s1",
@@ -154,6 +154,22 @@
     },
     {
      "id": "s4",
+     "rule": "frac.decide_num_scale",
+     "inputs": [
+      "given:a_n",
+      "step:s2"
+     ],
+     "result": "scale one fraction",
+     "reason": "8 is a multiple of 2: scale the fraction with fewer parts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction"
+     ],
+     "feature": "the numerators are equal"
+    },
+    {
+     "id": "s5",
      "rule": "div.fact",
      "inputs": [
       "step:s2",
@@ -163,31 +179,31 @@
      "reason": "8 ÷ 2: 2 × 4 = 8"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "mul.fact",
      "inputs": [
       "given:a_n",
-      "step:s4"
+      "step:s5"
      ],
      "result": 8,
      "reason": "2 × 4"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "mul.fact",
      "inputs": [
       "given:a_d",
-      "step:s4"
+      "step:s5"
      ],
      "result": 12,
      "reason": "3 × 4"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "frac.via_numerators",
      "inputs": [
-      "step:s5",
       "step:s6",
+      "step:s7",
       "step:s2",
       "step:s1"
      ],
@@ -195,10 +211,10 @@
      "reason": "the same number of parts, and both in twelfths: the parts are the same size, so the fractions are equal"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "test.is_equal",
      "inputs": [
-      "step:s7"
+      "step:s8"
      ],
      "result": true,
      "reason": "the model shows the fraction only if the relation is =: it is"

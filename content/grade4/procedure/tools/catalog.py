@@ -25,7 +25,7 @@ import itertools
 from teacher import (Ref, times_one, Trace, missing_part_of, choose_checked, ans, against_half, range_method, RANGE_METHODS, mix_method, MIX_METHODS, setup, unknown, make_wholes, chart, compose, as_number, term, expanded, column_add, column_sub,
                      add_any, sub_any, sub_many, add_many, multiply, divide, quotient, divides, partner, pair_decision, factor_pairs, compare_big, count_places,
                      round_to, common_scale, frac_compare, to_improper, compare_mixed, mixed_add, mixed_sub,
-                     mixed_answer, read_dec, PLACE, P, REL_WHY)
+                     mixed_answer, read_dec, PLACE, P, REL_WHY, unit_counts, of_parts)
 
 FAMILIES = {}
 
@@ -648,14 +648,13 @@ class FracCompareModel:
         return ans(t, [frac_compare(t, a_n, a_d, c_n, c_d)])
 
 
-@family("frac_compare_model_write", ["models"], "the fractions shown by two models of the same size and shape, and their relation",
-        {"parts": {"range": [2, 12]}}, "frac_relation_model_write")
-class FracCompareModelWrite(FracCompareModel):
+@family("fracs_from_models", ["models"], "the fractions shown by two models of the same size and shape",
+        {"parts": {"range": [2, 12]}}, "fracs_from_models")
+class FracsFromModels(FracCompareModel):
     def solve(t):
         m = items(t, "models")
         (a_n, a_d), (c_n, c_d) = read_model(t, m[0], "first"), read_model(t, m[1], "second")
-        rel = frac_compare(t, a_n, a_d, c_n, c_d)
-        return ans(t, [a_n, a_d, c_n, c_d, rel], "the two fractions and the symbol between them")
+        return ans(t, [of_parts(t, a_n, a_d), of_parts(t, c_n, c_d)], "the two fractions")
 
 
 @family("frac_compare_test", ["a_n", "a_d", "op", "c_n", "c_d"], "whether a_n/a_d op c_n/c_d is true",
@@ -717,8 +716,8 @@ class FracAddLike:
         return {"nums": [r.randint(1, d) for _ in range(terms)], "d": d}
 
     def solve(t):
-        s = add_many(t, items(t, "nums"), "the parts")
-        return ans(t, [s, t.g("d")], f"same-size parts: {s.value}/{t.givens['d']}")
+        s = add_many(t, unit_counts(t, items(t, "nums"), t.g("d")), "the parts")
+        return ans(t, [of_parts(t, s, t.g("d"))])
 
 
 @family("frac_sub_like", ["models"], "the difference of two fractions with the same denominator, each shown by a shaded model (the larger first)",
@@ -735,7 +734,7 @@ class FracSubLike:
         a = t.step("cnt.shaded", [sh[0]], "count the shaded parts of the first model")
         c = t.step("cnt.shaded", [sh[1]], "count the shaded parts of the second model")
         s_ = sub_any(t, a, c, "the parts", "the parts taken away")
-        return ans(t, [s_, parts], f"same-size parts: {s_.value}/{parts.value}")
+        return ans(t, [of_parts(t, s_, parts)])
 
 
 @family("frac_add_equation", ["nums", "d", "story"], "the equation, with its sum, for a story adding two fractions with the same denominator, the sum more than 1",
@@ -753,7 +752,8 @@ class FracAddStory:
 
     def solve(t):
         d = t.givens["d"]
-        o, xs = setup(t, t.g("story")[0], show=" + ".join(f"{n}/{d}" for n in t.givens["nums"]))
+        us = unit_counts(t, items(t, "nums"), t.g("d"))
+        o, xs = setup(t, t.g("story")[0], extra=us, show=" + ".join(f"{n}/{d}" for n in t.givens["nums"]))
         s_ = add_many(t, xs, "the parts")
         return ans(t, [t.step("eq.write_frac_sum", [xs[0], xs[1], s_, t.g("d")], f"same-size parts: {xs[0].value}/{d} + {xs[1].value}/{d} = {s_.value}/{d}")])
 
@@ -773,9 +773,10 @@ class FracFromWholeStory:
     def solve(t):
         d = t.givens["d"]
         whole = t.step("frac.whole_as", [t.g("d")], f"1 pound is {d}/{d}")
-        o, xs = setup(t, t.g("story")[0], extra=[whole], show=f"1 = {d}/{d}")
+        us = unit_counts(t, items(t, "nums"), t.g("d"))
+        o, xs = setup(t, t.g("story")[0], extra=[whole, *us], show=f"1 = {d}/{d}")
         left = missing_part_of(t, xs[0], xs[1:], "the parts used")
-        return ans(t, [left, t.g("d")], f"{left.value}/{d} is left")
+        return ans(t, [of_parts(t, left, t.g("d"), f"{left.value} parts of size 1/{d} are left: {left.value}/{d}")])
 
 
 @family("frac_from_whole", ["nums", "d"], "what is left of one whole after taking away nums/d", {"terms": {"range": [1, 2]}, "d": {"range": [4, 12]}}, "from_whole")
@@ -786,9 +787,9 @@ class FracFromWhole:
 
     def solve(t):
         left = t.step("frac.whole_as", [t.g("d")], f"one whole is {t.givens['d']}/{t.givens['d']}")
-        ks = items(t, "nums")
+        ks = unit_counts(t, items(t, "nums"), t.g("d"))
         left = missing_part_of(t, left, ks, "the parts taken away") if len(ks) > 1 else sub_any(t, left, ks[0], "the parts left", "the parts taken away")
-        return ans(t, [left, t.g("d")], f"{left.value}/{t.givens['d']} is left")
+        return ans(t, [of_parts(t, left, t.g("d"), f"{left.value} parts of size 1/{t.givens['d']} are left: {left.value}/{t.givens['d']}")])
 
 
 @family("frac_sum_test", ["nums", "d", "t_n"], "whether the sum of nums/d equals t_n/d", {"terms": {"range": [2, 6]}, "d": {"range": [3, 10]}}, "sum_test")
@@ -799,8 +800,9 @@ class FracSumTest:
         return {"nums": nums, "d": d, "t_n": sum(nums) + r.choice([0, 0, 1])}
 
     def solve(t):
-        s = add_many(t, items(t, "nums"), "the parts")
-        return ans(t, [t.step("test.equal", [s, t.g("t_n")], f"{s.value} parts and {t.givens['t_n']} parts")])
+        s = add_many(t, unit_counts(t, items(t, "nums"), t.g("d")), "the parts")
+        tgt = t.step("frac.unit_count", [t.g("t_n"), t.g("d")], f"{t.givens['t_n']}/{t.givens['d']} is {t.givens['t_n']} parts of size 1/{t.givens['d']}")
+        return ans(t, [t.step("test.equal", [s, tgt], f"{s.value} parts and {t.givens['t_n']} parts")])
 
 
 @family("mixed_add_sub", ["w1", "n1", "w2", "n2", "w3", "n3", "d"], "w1 n1/d + w2 n2/d − w3 n3/d as a mixed number",
@@ -892,9 +894,10 @@ class ToWhole:
     def solve(t):
         d = t.g("d")
         w = t.step("frac.whole_as", [d], f"1 whole is {d.value}/{d.value}")
-        o, xs = setup(t, t.g("story")[0], extra=[w], show=f"1 = {d.value}/{d.value}")
+        u = t.step("frac.unit_count", [t.g("n"), d], f"{t.givens['n']}/{d.value} is {t.givens['n']} parts of size 1/{d.value}")
+        o, xs = setup(t, t.g("story")[0], extra=[w, u], show=f"1 = {d.value}/{d.value}")
         n = unknown(t, o.value, xs, lambda a, b: sub_any(t, a, b, "the parts in a whole", "the parts given"))
-        return ans(t, [n, d], f"{n.value}/{d.value}")
+        return ans(t, [of_parts(t, n, d)])
 
 
 @family("mixed_from_model", ["shapes"], "the mixed number shown by equal shapes, each cut into the same number of equal parts",
@@ -926,8 +929,9 @@ class WholeTimes:
         return {"k": r.randint(2, 9), "a_n": r.randint(1, min(9, d - 1)), "a_d": d}
 
     def solve(t):
-        n = times_count(t, t.g("k"), t.g("a_n"))
-        return ans(t, [n, t.g("a_d")], f"{t.givens['k']} groups of {t.givens['a_n']}/{t.givens['a_d']}: {n.value}/{t.givens['a_d']}; the parts keep their size")
+        u = unit_counts(t, [t.g("a_n")], t.g("a_d"))[0]
+        n = times_count(t, t.g("k"), u)
+        return ans(t, [of_parts(t, n, t.g("a_d"), f"{t.givens['k']} groups of {t.givens['a_n']}/{t.givens['a_d']}: {n.value} parts of size 1/{t.givens['a_d']}, {n.value}/{t.givens['a_d']}")])
 
 
 def _pieces(g, mixed):
@@ -939,10 +943,11 @@ def _pieces(g, mixed):
 
 def _times_story(t, mixed):
     g = t.givens
-    o, xs = setup(t, t.g("story")[0], show=f"{g['k']} × {g['a_n']}/{g['a_d']}: {g['k']} × {g['a_n']} parts of size 1/{g['a_d']}")
+    u = unit_counts(t, [t.g("a_n")], t.g("a_d"))[0]
+    o, xs = setup(t, t.g("story")[0], extra=[u], show=f"{g['k']} × {g['a_n']}/{g['a_d']}")
     n = multiply(t, xs[0], xs[1], "the number of pieces", "the parts in each")
     if not mixed:
-        return ans(t, [n, t.g("a_d")], f"{n.value} parts of size 1/{g['a_d']}: {n.value}/{g['a_d']}")
+        return ans(t, [of_parts(t, n, t.g("a_d"))])
     w, rem = make_wholes(t, n, t.g("a_d"))
     return mixed_answer(t, w, rem, t.g("a_d"))
 
@@ -988,9 +993,13 @@ class WholeTimesTest:
         return {"k": k, "a_n": a, "a_d": d, "m": 1, "c_n": k * a + off, "c_d": d}
 
     def solve(t):
-        left = times_count(t, t.g("k"), t.g("a_n"))
-        right = t.g("c_n") if t.givens["m"] == 1 else times_count(t, t.g("m"), t.g("c_n"))   # a plain fraction: nothing to multiply
-        rel = frac_compare(t, left, t.g("a_d"), right, t.g("c_d"))
+        left = of_parts(t, times_count(t, t.g("k"), unit_counts(t, [t.g("a_n")], t.g("a_d"))[0]), t.g("a_d"))
+        if t.givens["m"] == 1:      # a plain fraction: nothing to multiply
+            right = [t.g("c_n"), t.g("c_d")]
+        else:
+            r_ = of_parts(t, times_count(t, t.g("m"), unit_counts(t, [t.g("c_n")], t.g("c_d"))[0]), t.g("c_d"))
+            right = [r_[0], r_[1]]
+        rel = frac_compare(t, left[0], left[1], right[0], right[1])
         return ans(t, [t.step("test.is_equal", [rel], "the two sides are equal only if the fractions are")])
 
 
@@ -1001,7 +1010,7 @@ class MoreThanOne:
         return {"k": r.randint(2, 9), "a_n": r.randint(1, min(9, d - 1)), "a_d": d}
 
     def solve(t):
-        n = times_count(t, t.g("k"), t.g("a_n"))
+        n = times_count(t, t.g("k"), unit_counts(t, [t.g("a_n")], t.g("a_d"))[0])
         one = t.step("frac.whole_as", [t.g("a_d")], f"one whole is {t.givens['a_d']}/{t.givens['a_d']}")
         rel = t.step("cmp.whole", [n, one], f"{n.value} parts against the {one.value} parts in one whole")
         return ans(t, [t.step("test.is_greater", [rel], "more parts than one whole holds means more than 1")])
@@ -1069,7 +1078,7 @@ class FracFromModel:
         parts = same_parts(t, sh)
         shaded = [t.step("cnt.shaded", [s], f"count the shaded parts of shape {i}") for i, s in enumerate(sh, 1)]
         s = add_many(t, shaded, "the shaded parts")
-        return ans(t, [s, parts], f"{s.value} parts of size 1/{parts.value}: {s.value}/{parts.value}")
+        return ans(t, [of_parts(t, s, parts)])
 
 
 @family("sum_times", ["nums", "d", "days", "story"], "days × (the sum of nums/d), as a mixed number, told as a story",
@@ -1090,7 +1099,8 @@ class SumTimes:
 
     def solve(t):
         d = t.givens["d"]
-        o, xs = setup(t, t.g("story")[0], show=" + ".join(f"{n}/{d}" for n in t.givens["nums"]) + f": parts of size 1/{d}")
+        us = unit_counts(t, items(t, "nums"), t.g("d"))
+        o, xs = setup(t, t.g("story")[0], extra=us, show=" + ".join(f"{n}/{d}" for n in t.givens["nums"]))
         ms = ["add them, then multiply", "multiply each, then add"]
         m = t.pick("sum_times", ms, "the total")
         t.step("meth.sum_first" if m == ms[0] else "meth.times_each", [t.g("story")[1], *xs], m,
@@ -1152,12 +1162,18 @@ class MixedSumTest:
 
 
 # ============================================================ tenths and hundredths, decimals
-@family("th_expr", ["a", "b"], "the expression in hundredths equal to a/10 + b/100", {"a": {"range": [1, 9]}, "b": {"range": [1, 9]}}, "th_expr")
+TH_OPTS = (["already the same", "scale one fraction", "use the product of the denominators"], "the denominators are equal, or one is a multiple of the other")
+
+
+@family("th_expr", ["a", "b"], "the expression in hundredths equal to a/10 + b/100", {"a": {"range": [1, 9]}, "b": {"range": [1, 9]}}, "th_expr",
+        fixed={"tenths": 10, "hundredths": 100})
 class THExpr:
     def draw(r):
         return {"a": r.randint(1, 9), "b": r.randint(1, 9)}
 
     def solve(t):
+        # whether the parts match is decided before converting (review 11 M-1)
+        t.step("frac.decide_scale_one", [t.g("tenths"), t.g("hundredths")], "100 is a multiple of 10: write the tenths as hundredths", TH_OPTS)
         h = t.step("pv.times10", [t.g("a")], f"each tenth is ten hundredths: {t.givens['a']} tenths = {t.givens['a'] * 10} hundredths")
         return ans(t, [h, t.g("b")], f"{h.value}/100 + {t.givens['b']}/100")
 
@@ -1171,11 +1187,13 @@ class THExprModel:
         m = items(t, "models")
         a = t.step("dec.read_model", [m[0]], "the first model is cut into 10 equal parts: count the shaded ones")
         b = t.step("dec.read_model", [m[1]], "the second model is cut into 100 equal parts: count the shaded ones")
+        t.step("frac.decide_scale_one", [a[1], b[1]], "100 is a multiple of 10: write the tenths as hundredths", TH_OPTS)
         h = t.step("pv.times10", [a[0]], f"each tenth is ten hundredths: {a.value[0]} tenths = {a.value[0] * 10} hundredths")
         return ans(t, [h, b[0]], f"{h.value}/100 + {b.value[0]}/100")
 
 
-@family("th_missing", ["b", "t", "story"], "the tenths that make ?/10 + b/100 = t/100", {"b": {"range": [1, 9]}, "t": {"range": [11, 99]}}, "th_missing_tenths")
+@family("th_missing", ["b", "t", "story"], "the tenths that make ?/10 + b/100 = t/100", {"b": {"range": [1, 9]}, "t": {"range": [11, 99]}}, "th_missing_tenths",
+        fixed={"tenths": 10, "hundredths": 100})
 class THMissing:
     def draw(r, tenths=None):
         a, b = tenths or r.randint(1, 9), r.randint(1, 9)
@@ -1188,7 +1206,8 @@ class THMissing:
     def solve(t):
         o, xs = setup(t, t.g("story")[0], show=None)
         h = unknown(t, o.value, xs, lambda w, k: sub_any(t, w, k, "the total hundredths", "the hundredths given"))
-        return ans(t, [t.step("pv.div10", [h], f"{h.value} hundredths is {h.value // 10} tenths")])
+        t.step("frac.decide_scale_one", [t.g("tenths"), t.g("hundredths")], "the box is in tenths and the rest in hundredths: write the hundredths found as tenths", TH_OPTS)
+        return ans(t, [t.step("pv.div10", [h, t.g("tenths")], f"{h.value} hundredths is {h.value // 10} tenths")])
 
 
 @family("decimal_write", ["n", "d"], "n/d written as a decimal", {"d": {"values": [10, 100]}, "n": {"range": [1, 99]}}, "decimal")

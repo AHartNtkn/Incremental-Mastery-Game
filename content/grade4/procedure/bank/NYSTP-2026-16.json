@@ -97,7 +97,7 @@
   },
   {
    "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s6",
+   "answer": "step:s7",
    "steps": [
     {
      "id": "s1",
@@ -120,6 +120,22 @@
     },
     {
      "id": "s2",
+     "rule": "frac.decide_num_scale",
+     "inputs": [
+      "given:a_n",
+      "given:c_n"
+     ],
+     "result": "scale one fraction",
+     "reason": "4 is a multiple of 1: scale the fraction with fewer parts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction"
+     ],
+     "feature": "the numerators are equal"
+    },
+    {
+     "id": "s3",
      "rule": "div.one",
      "inputs": [
       "given:a_n",
@@ -129,42 +145,42 @@
      "reason": "4 ÷ 1 is 4"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "mul.one",
      "inputs": [
-      "step:s2",
+      "step:s3",
       "given:c_n"
      ],
      "result": 4,
      "reason": "1 × 4 is 4"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "mul.fact",
      "inputs": [
       "given:c_d",
-      "step:s2"
+      "step:s3"
      ],
      "result": 12,
      "reason": "3 × 4"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "frac.via_numerators",
      "inputs": [
       "given:a_n",
       "given:a_d",
-      "step:s3",
-      "step:s4"
+      "step:s4",
+      "step:s5"
      ],
      "result": ">",
      "reason": "the same number of parts: sixths are larger than twelfths, so 4/6 is greater than 4/12"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "test.relation",
      "inputs": [
-      "step:s5",
+      "step:s6",
       "given:op"
      ],
      "result": true,

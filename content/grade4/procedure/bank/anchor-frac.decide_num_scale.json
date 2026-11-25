@@ -1,0 +1,34 @@
+{
+ "id": "anchor-frac.decide_num_scale",
+ "family": "step:frac.decide_num_scale",
+ "numbers": "written (the inputs of MCAS-2025-38 step s2)",
+ "params": {},
+ "givens": {
+  "in0": 8,
+  "in1": 24
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_num_scale",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "scale one fraction",
+     "reason": "24 is a multiple of 8: scale the fraction with fewer parts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction"
+     ],
+     "feature": "the numerators are equal"
+    }
+   ]
+  }
+ ]
+}

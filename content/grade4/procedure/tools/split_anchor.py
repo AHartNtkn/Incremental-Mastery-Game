@@ -127,7 +127,9 @@ SAY = {
     "fac.decide_stop": lambda v, r: f"{v[0]} has reached the last partner, {v[1]}, or the tables are done: stop",
     "fac.pick_side": lambda v, r: f"try {r} as a side of a rectangle with area {v[0]}",
     "frac.decide_scale_both": lambda v, r: f"neither {v[0]} nor {v[1]} is a multiple of the other: use {v[0]} × {v[1]}",
-    "frac.meth_numerators": lambda v, r: f"{v[0]}/{v[1]} and {v[2]}/{v[3]} have the same number of parts: compare the sizes of the parts",
+    "frac.meth_numerators": lambda v, r: (f"{v[0]}/{v[1]} and {v[2]}/{v[3]} have the same number of parts: compare the sizes of the parts" if v[0] == v[2] else
+                                          f"{max(v[0], v[2])} parts is a multiple of {min(v[0], v[2])}: the numbers of parts can be made the same, so compare the sizes of the parts"),
+    "ord.place": lambda v, r: f"place {v[0]} where the comparisons put it ({', '.join(str(x) for x in v[1:])})" if len(v) > 1 else f"place {v[0]}",
     "frac.meth_half": lambda v, r: f"compare {v[0]}/{v[1]} and {v[2]}/{v[3]} each with one half",
     "frac.meth_common": lambda v, r: f"put {v[0]}/{v[1]} and {v[2]}/{v[3]} over a common denominator",
     "ins.decide_here": lambda v, r: "the new one is greater than the one it was compared with: place it just after it",

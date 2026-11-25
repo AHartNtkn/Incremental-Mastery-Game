@@ -577,3 +577,36 @@ three severe and three medium findings.
     free (item 35), so a card tried is not a step; the different
     perimeter of another rectangle with the same area is not traced
     (item 61).
+
+## Trace rework after review 10's rework: review 11 (P step 2)
+
+Review 11 ([reviews/trace-review-11.md](reviews/trace-review-11.md)) found
+two severe and four medium findings.
+
+64. **A fraction is read as parts of a unit fraction, and a count of parts
+    is named as a fraction** (4.NF.3a, 4.NF.4a–b). Wherever fractions are
+    worked as counts (adding, taking away, multiplying by a whole number,
+    testing a sum), each is first read as n parts of size 1/d
+    (`frac.unit_count`), and a count found is named as a fraction with
+    the same unit (`frac.of_parts`: the parts keep their size). Where
+    several fractions over one denominator are worked together, that their
+    parts are the same size is decided first (`frac.decide_same`), as in
+    comparing. Tenths and hundredths decide to convert before converting
+    (`frac.decide_scale_one`; `th_expr`, `th_expr_model`, `th_missing`).
+    Creating common numerators has its own decision
+    (`frac.decide_num_same`, `frac.decide_num_scale`).
+65. **Smaller rules from review 11.** MCAS-2026-24 asks two things and is
+    two parts (item 3): the fractions the models show (`fracs_from_models`)
+    and their comparison (`frac_compare_model`), each weight 0.5; the
+    "reason about the size" it asks for is the comparison's traced method.
+    Dividing by ten takes the 10 where it is a value shown (`pv.div10`).
+    **Kept:** comparing two fractions by how far each is from 1 is made
+    only of traced units (a missing part to a whole, then the part-size
+    comparison), so it adds no unit and the interfaces admit it;
+    division is traced place by place, which is partial quotients with
+    place-value chunks (item 16), and other chunk sizes are refused for
+    one-digit divisors at this grade (4.NBT.6 names place value first);
+    the ones term in expanded form is the digit written as it is, where a
+    value-of-a-digit item asks for the value as its question
+    (`pv.digit_value`); the different perimeter of another rectangle stays
+    untraced (items 61, 63).

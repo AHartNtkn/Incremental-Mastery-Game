@@ -21,12 +21,14 @@
      }
     ]
    }
-  ]
+  ],
+  "tenths": 10,
+  "hundredths": 100
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s8",
+   "answer": "step:s9",
    "steps": [
     {
      "id": "s1",
@@ -110,9 +112,27 @@
     },
     {
      "id": "s8",
+     "rule": "frac.decide_scale_one",
+     "inputs": [
+      "given:tenths",
+      "given:hundredths"
+     ],
+     "result": "scale one fraction",
+     "reason": "the box is in tenths and the rest in hundredths: write the hundredths found as tenths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s9",
      "rule": "pv.div10",
      "inputs": [
-      "step:s7"
+      "step:s7",
+      "given:tenths"
      ],
      "result": 2,
      "reason": "20 hundredths is 2 tenths"

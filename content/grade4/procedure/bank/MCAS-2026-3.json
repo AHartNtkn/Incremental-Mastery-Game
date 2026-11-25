@@ -18,7 +18,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s4",
+   "answer": "step:s5",
    "steps": [
     {
      "id": "s1",
@@ -46,6 +46,23 @@
     },
     {
      "id": "s3",
+     "rule": "frac.decide_scale_one",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "100 is a multiple of 10: write the tenths as hundredths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s4",
      "rule": "pv.times10",
      "inputs": [
       "step:s1#0"
@@ -54,10 +71,10 @@
      "reason": "each tenth is ten hundredths: 4 tenths = 40 hundredths"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "ans.state",
      "inputs": [
-      "step:s3",
+      "step:s4",
       "step:s2#0"
      ],
      "result": [

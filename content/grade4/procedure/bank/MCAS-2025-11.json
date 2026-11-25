@@ -25,35 +25,46 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s7",
+   "answer": "step:s8",
    "steps": [
     {
      "id": "s1",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:a_n",
+      "given:a_d"
+     ],
+     "result": 3,
+     "reason": "3/4 is 3 parts of size 1/4"
+    },
+    {
+     "id": "s2",
      "rule": "rel.equal_groups_total",
      "inputs": [
-      "given:story#0"
+      "given:story#0",
+      "step:s1"
      ],
      "result": [
       5,
       3
      ],
-     "reason": "equal groups, 5 and 3, and the total is wanted: it is the product of the two (5 × 3/4: 5 × 3 parts of size 1/4)"
+     "reason": "equal groups, 5 and 3, and the total is wanted: it is the product of the two (5 × 3/4)"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "mul.fact",
      "inputs": [
-      "step:s1#0",
-      "step:s1#1"
+      "step:s2#0",
+      "step:s2#1"
      ],
      "result": 15,
      "reason": "5 × 3"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "mix.decide_make_whole",
      "inputs": [
-      "step:s2",
+      "step:s3",
       "given:a_d"
      ],
      "result": "make a whole",
@@ -66,41 +77,41 @@
      "feature": "the parts make at least one whole"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s2",
+      "step:s3",
       "given:a_d"
      ],
      "result": 3,
      "reason": "how many 4s fit in 15? 3"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "mul.fact",
      "inputs": [
-      "step:s4",
+      "step:s5",
       "given:a_d"
      ],
      "result": 12,
      "reason": "3 groups of 4 use up 12"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "sub.fact",
      "inputs": [
-      "step:s2",
-      "step:s5"
+      "step:s3",
+      "step:s6"
      ],
      "result": 3,
      "reason": "15 − 12"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "ans.state",
      "inputs": [
-      "step:s4",
-      "step:s6",
+      "step:s5",
+      "step:s7",
       "given:a_d"
      ],
      "result": [
