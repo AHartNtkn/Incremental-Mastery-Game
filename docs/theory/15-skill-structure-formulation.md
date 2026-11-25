@@ -531,7 +531,8 @@ pricing the DAG, reading decisions, forcing when givens are coupled, and
 free readings (notes 29–32), §7.13 fixes the edges by containment in
 execution, §7.14 says how gates are chosen and what they certify
 (notes 33–35), §7.15 adds the rules from the first independent review,
-and §7.16 puts the worked solution first (reviewed in note 40).
+§7.16 puts the worked solution first (reviewed in note 40), and §7.17
+resolves three conflicts between earlier and later rules.
 
 **Scope (decision 2026-11-25).** The DAG is fixed up front from content
 analysis and never formed or revised from learner data. Wherever this
@@ -759,11 +760,17 @@ case, and the gap between them is a leap. The unnamed nodes are the gaps.
    problem in 𝒬 whose trace contains one and not the other; if one exists,
    add it to the bank and split the candidate. Repeat until no candidate
    splits. (Each split strictly refines a partition of the finite set Σ_D,
-   so this terminates.)
+   so this terminates.) Co-occurrence only proposes candidates: a merge
+   stands only with a stopping certificate that no problem in 𝒬 separates
+   the pair (hypothesis (A), §7.4; §7.8 item 6). Executions, inferences and
+   recognitions always have a separating problem, their own single-step
+   gate (§7.15 items 9–10), so they are never merged (§7.17 item 2).
 4. *Anchor.* Order the atoms so that each has an anchor in the bank; write
    anchors where missing. The order is a *requirement* order relative to
    the declared problem formats, not a learning-gate order; the edges
-   shipped are chosen by §7.9 item 2.
+   shipped are the containment edges of §7.13, and the pricing of §7.9
+   item 2 applies only to the choices containment leaves open (§7.17
+   item 1).
 5. *Fill gaps.* For every admissible atom set that will be taught, find a
    chain from the base to it that adds one atom at a time through atom sets
    that real problems have, adding problems where needed (Proposition 9b).
@@ -1916,6 +1923,52 @@ then split and anchor (units labelled on trace steps), then interfaces
 (rule 4), then gates including conformance (rule 5), then the DAG. A run
 that builds an interface before its traces pass rule 2 is not following P.
 
+### 7.17 Three conflicts in this section, resolved (2026-11-25)
+
+The audit of 2026-11-25 (`docs/audit-research-vs-workflow.md`) found
+places where earlier text in §7 contradicts later rules, so two readers
+following "exactly" could do different things. Each is settled here from
+the results themselves, not by recency; the earlier text has been edited
+to match.
+
+1. **Edges: containment, not pricing (§7.3 step 4 against §7.13).**
+   §7.9 item 2 prices *learning gates*: whether learning b is easier once a
+   is known. Note 26 Q1 proves that no rule reading traces can identify a
+   learning gate (every mixture probability of the gate gives the builder
+   the same input), and the decision of 2026-11-25 forbids estimating it
+   from data, so a priced learning-gate edge has no admissible evidence at
+   all. A *requirement* is different: b's whole gate cannot be passed
+   without executing a whenever a is called on every admitted route. That
+   is decidable from the routes (note 37 certifies the route set), and note
+   34 K1 proves that a lesson whose promised routes need a must have a
+   before it in any order in which the lesson is available. So the edges
+   are the containment order of §7.13, which is the only order both
+   evidenced by content and required for availability; pricing keeps
+   exactly the choices containment leaves open (§7.13 item 3).
+2. **Merging: only with a certificate (§7.3 step 3 against §7.15 item
+   9).** Theorem 1 defines atoms by inseparability over the whole problem
+   space 𝒬, not over the bank, and holds only under (A), whose statement
+   requires a stopping certificate before concluding that no separating
+   problem exists. Co-occurrence in a finite bank is therefore a
+   candidate, never a conclusion. For executions, inferences and
+   recognitions a separating problem always exists: the single-step gate
+   that presents exactly the step's premises (§7.15 item 10), which
+   contains that step and no other unit. So they are never merged. A
+   choice or scope step that the interface always poses together with
+   another can stay merged only while no item can pose one without the
+   other; if such an item is realized, the pair splits. Both texts were
+   the same rule; step 3 now says so.
+3. **Data and edges (§9 item 4 against the decision of 2026-11-25).** §9
+   predates the decision. A containment edge is not a hypothesis with a
+   confidence: given the certified route set, it holds or it doesn't, so a
+   confidence threshold has nothing to act on. What learner data can still
+   test are the hypotheses about learners ((T), (Bs), (H), §7.4) and the
+   lesson grain, and only as evaluation after release (the scope note at
+   the top of §7). §9 item 4 is struck to match.
+
+The fourth conflict the audit listed (brainstorm 08 making the interface
+the source of the trace) is settled by §7.16 rule 13.
+
 ## 8. The theorems and conjectures that would settle the process
 
 In order of how much they would decide. Note 16 states each precisely, with
@@ -1973,9 +2026,10 @@ Most of this needs data we don't have yet. Five things don't:
    (already the plan in [07](07-learned-models.md)), and the order in which
    the player chose ready topics. Prop. 2 needs the timing, and Prop. 3
    needs the order.
-4. **Record every edge as a hypothesis with a reason and a confidence**, as
-   the skill already requires, and add a confidence threshold
-   (Prop. 4), so the data can later overturn it.
+4. ~~**Record every edge as a hypothesis with a reason and a confidence**,
+   so the data can later overturn it.~~ Superseded (§7.17 item 3): an edge
+   is a containment fact certified from the gate's routes, recorded with
+   its certificate, and learner data never change it.
 5. **Build node lists from traces and minimal pairs, not from named
    topics**: follow the procedure of §7.3, so that the guarantees of §7.4
    hold before any learner sees the content. The node count compared with a syllabus's named concepts is a
