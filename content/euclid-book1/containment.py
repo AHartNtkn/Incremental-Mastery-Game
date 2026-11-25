@@ -210,7 +210,9 @@ out = ["# The DAG from containment in execution (note 15 §7.13-7.15)", "", "Gen
        f"Realized but called by no gate (not DAG nodes): {', '.join(sorted(REALIZED - set(nodes))) or 'none'}.",
        "Choice gates realized at a smaller menu than a caller presents (provisional until rebuilt at the union): "
        + ("; ".join(f"`{g}` lacks {', '.join(m)}" for g, m in SHORT_MENU.items()) or "none") + ".",
-       f"Provisional (review P7): {len(generated - REALIZED)} of {len(generated)} generated gates unrealized; {prov} of {len(red)} covering edges start at one.", "",
+       f"Provisional (review P7): {len(generated - REALIZED)} of {len(generated)} generated gates unrealized; {prov} of {len(red)} covering edges start at one.",
+       f"Authored gates still on hand-written routes (edges into them uncertified): {len(set(P) - REALIZED)} of {len(P)}; "
+       f"{sum(1 for a, b in red if b in P and b not in REALIZED)} of {len(red)} covering edges end at one.", "",
        "Lesson availability: " + (", ".join(f"`{q}` fails" for q in unavailable) or "every node passes") + ".",
        "One new unit per node: " + ("; ".join(f"`{q}` introduces {len(u)} ({', '.join(u)})" for q, u in bundling) or "every node passes") + ".",
        "Composition-only nodes (no new unit; the lesson teaches only the combination): "

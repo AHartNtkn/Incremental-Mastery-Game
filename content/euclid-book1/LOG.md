@@ -568,3 +568,12 @@ for the test choices predate the revised item 5. Nothing calls them, so
 they are not nodes. DAG: 54 nodes, 66 covering edges, longest chain 7,
 width 29; 18 gates realized, 7 of 24 generated gates still provisional
 (9 covering edges).
+
+## 42. Every generated gate realized
+
+Batch 5 from the interfaces thread realizes the last seven generated
+gates. All 24 generated single-step gates now have realized, exhaustively
+enumerated items. 29 of 30 authored gates still run on hand-written routes,
+so the edges into them are not yet certified by the interface. DAG
+unchanged in shape: 54 nodes, 66 covering edges, longest chain 7, width 29.
+Every node passes lesson availability and one-new-unit.
