@@ -99,8 +99,14 @@ These fill gaps no decision covers yet. None is settled design.
 4. **A full storehouse pauses ripening** rather than discarding the harvest.
 5. **The planner** is the simulator's rollout planner (H = 10 days, 8
    rollouts, the same candidate plans) **without the LP candidate**, which
-   needs an LP solver in the browser. Ready sites are the frontier nodes
-   with modeled readiness ≥ 0.45, as in the simulator's lesson rule.
+   needs an LP solver in the browser. *Derived since 2026-11-25:* rollouts
+   score discounted daily integrals and end with the terminal value
+   V = (L + U) / 2 of theory/41 §3 (`src/core/value.ts`), and the lessons
+   offered are the best lesson scores of theory/41 §5, one per lesson left,
+   replacing the readiness cutoff of 0.45 (which survives only inside the
+   Math Academy-style continuation policy the rollouts follow). The
+   discount δ = 1/180 per day is a declared convention: its mean horizon is
+   the 180-day evaluation length of theory/10.
 6. **The research bar** fills over the unit's interval (full at the 90%
    recall target) and shows full whenever the planner has scheduled that
    building's research, which can be earlier.
@@ -113,8 +119,15 @@ These fill gaps no decision covers yet. None is settled design.
 8. **Composition nodes** (newUnit null) are tracked as their own memory
    unit under the node id.
 9. **Lessons** use the node's lesson items, or its gate item when none are
-   written (the gate's annotated script is the worked example).
-10. **Standard minutes** default to the simulator's 8 + 0.5|K| (lesson) and
-    1.5 + 0.5|K| (review) when the DAG gives none.
+   written (the gate's annotated script is the worked example). *Derived
+   since 2026-11-25 (theory/42 Q2):* worked example, one practice item with
+   feedback, then two scored items and a third only if they disagree; the
+   majority of the new unit's votes decides (`src/core/lesson.ts`). One
+   memory update per unit per lesson.
+10. **Standard minutes**: a DAG built by procedure P supplies each node's
+    lesson and review minutes as τ = U from `procedure/durations.py`
+    (theory/44), which also equals the day-budget charge H under the
+    theory/42 lesson profile. The simulator's 8 + 0.5|K| and 1.5 + 0.5|K|
+    remain only as the stopgap when the DAG gives none (the stub).
 11. **Guide delay** 4 seconds; fast guides are logged by the engine but
     don't yet move the schedule (theory/23 C6 is open).

@@ -54,6 +54,25 @@ is a pointer to it.
     procedure and numbers only: no Book I theorems, constructions, proof
     strategies or problem content. He does not review or playtest Book I
     content. Subject specifics live beside the content, not in `docs/`.
+11. **Open problems meet the question standard** (2026-11-25). Before an
+    ask is committed it must: name the decision it sets and what each
+    outcome (positive, negative, partial) changes; list every hard
+    constraint with its source, including every decision in
+    `decisions.md` that touches the question (player choice, honesty, no
+    punishment for absence…); rest on no unfounded premise (ask the
+    premise instead of asking conditionally on it); define every term;
+    state one objective that we choose, never the researcher; give every
+    parameter the answer may depend on a value and source in the ask, or
+    ask for its derivation (a "declared convention" with no value is not
+    allowed); guard proxy metrics against useless attainment; state the
+    answer's form and inputs; contain no latitude clauses ("an objective
+    you state", "whichever is cleanest"); stay consistent with the
+    current objective and notation; end with a recorded **latitude
+    check** (two compliant answers that would lead to different decisions
+    mean the ask is not ready); and stay frozen once sent. When applying
+    an answer, a value taken from an example in it is not a derivation:
+    an unowned parameter is an open question. Full text and the evidence:
+    [`docs/reviews/research-question-quality.md`](docs/reviews/research-question-quality.md).
 
 ## Find what governs your task
 
@@ -69,11 +88,11 @@ and "Superseded" banners mark what no longer applies; follow the pointer.
 | Choose gates, generators, pricing of open choices | Note 15 §§7.11–7.15 (notes 28, 31, 32, 34, 35, 37) | — |
 | Build a teaching interface or skill module | Note 15 §7.16 rules 4–6, 13; [brainstorm 08](docs/brainstorm/08-building-teaching-interfaces.md) §§2–5 as amended by its banner; [brainstorm 07](docs/brainstorm/07-composing-skill-interfaces.md); note 25 (adopted in decisions 2026-11-24); [`interfaces/README.md`](interfaces/README.md) | — |
 | Turn sampled problems into game tasks | Decision "problems are hands-on tasks"; note 15 §7.18 (rules from the [resolution of problem 38](docs/theory/38-hands-on-task-resolution.md), which holds the exact tests); `procedure/README.md` step 5 | — |
-| Scheduler, memory model, lesson offers | Notes 01, 09, 10 and the resolutions of 41 (value), 42 (pass rules) and 44 (durations); decision "The scheduler is derived"; [`game/src/core/`](game/src/core/) | — |
+| Scheduler, memory model, lesson offers | Notes 01, 09, 10 and the resolutions of 41 (value), 42 (pass rules) and 44 (durations); decision "The scheduler is derived"; [`game/src/core/`](game/src/core/) | Minimum lesson-menu size (offering one lesson per slot cancels player choice) and the learning objective (discounted or average); both are unowned today ([question review](docs/reviews/research-question-quality.md#inconsistent-application-found)) |
 | Economy and pacing | Notes 11–14; decisions on income, completion, failed lessons | Note 14's ungameable-pacing question (unposed until a playtest) |
 | What the player sees, any player-facing text | [`docs/vision/gameplay-in-anthonys-words.md`](docs/vision/gameplay-in-anthonys-words.md), [`docs/vision/writing-style-references.md`](docs/vision/writing-style-references.md), [brainstorm 09](docs/brainstorm/09-the-screen.md), [`docs/principles.md`](docs/principles.md) | — |
 | Game prototype code | [`game/README.md`](game/README.md) (its "choices made here" are labelled stopgaps, not derivations) plus the rows above | — |
-| Write a research ask | Decisions "Research asks are about procedure only" and "Research questions go straight into the docs" | — |
+| Write a research ask | Decisions "Research asks are about procedure only", "Research questions go straight into the docs" and "Open problems meet the question standard"; [the question standard](docs/reviews/research-question-quality.md#the-standard-for-future-open-problems) (Q1–Q12) | — |
 | Review someone else's work | The rows above for that work; brainstorm 08 §5 (reviewer brief) | — |
 
 The full map of theory notes, with each one's status and what it governs,

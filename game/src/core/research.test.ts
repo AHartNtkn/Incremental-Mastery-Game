@@ -1,0 +1,71 @@
+import { describe, expect, it } from "vitest";
+import { Model, SimState, frontier } from "./planner";
+import { lowerValue, upperValue, restValue, lessonScores, offerLessons, discInt, DELTA } from "./value";
+import { lessonVerdict, mergeOutcomes } from "./lesson";
+import { S0 } from "./memory";
+import { normalize } from "../content/schema";
+import { STUB } from "../content/stub";
+
+const nodes = normalize(STUB);
+const model = new Model(nodes);
+
+function someState(): SimState {
+  const st = SimState.from(model, {}, 100);
+  // learn the roots, at different ages
+  frontier(model, st).forEach((i, k) => {
+    const u = model.own[i];
+    st.learned[u] = 1;
+    st.s[u] = S0 * (1 + k);
+    st.last[u] = 100 - 2 * k;
+  });
+  return st;
+}
+
+describe("note 41 terminal values", () => {
+  it("quadrature: ∫_0^∞ e^{-δt} dt = 1/δ", () => {
+    expect(discInt(() => 1, 0, Infinity)).toBeCloseTo(1 / DELTA, 6);
+  });
+  it("rest ≤ L ≤ U", () => {
+    const st = someState();
+    const L = lowerValue(model, st, 15, []);
+    expect(L).toBeGreaterThanOrEqual(restValue(model, st) - 1e-9);
+    expect(L).toBeLessThanOrEqual(upperValue(model, st, 15));
+  });
+  it("every offered lesson has lo ≤ hi, and offers are the best midpoints", () => {
+    const st = someState();
+    const all = lessonScores(model, st, 15, []);
+    expect(all.length).toBeGreaterThan(0);
+    for (const x of all) expect(x.lo).toBeLessThanOrEqual(x.hi);
+    const [best] = offerLessons(model, st, 15, [], 1);
+    for (const x of all) expect(best.lo + best.hi).toBeGreaterThanOrEqual(x.lo + x.hi);
+  });
+});
+
+describe("note 42 lesson rule", () => {
+  it("two agreeing votes decide; a split takes a third; majority wins", () => {
+    expect(lessonVerdict([true])).toBe("more");
+    expect(lessonVerdict([true, true])).toBe("pass");
+    expect(lessonVerdict([false, false])).toBe("fail");
+    expect(lessonVerdict([true, false])).toBe("more");
+    expect(lessonVerdict([true, false, true])).toBe("pass");
+    expect(lessonVerdict([false, true, false])).toBe("fail");
+  });
+  it("one update per unit: a failure on any item is a failure", () => {
+    const o = mergeOutcomes(true, [{ pass: true, units: { a: true, b: true } }, { pass: false, units: { a: false } }]);
+    expect(o.units).toEqual({ a: false, b: true });
+  });
+  it("the rule's error is 3e^2 - 2e^3 (0.028 at e = 0.10) and takes at most 3 scored items", () => {
+    const e = 0.1;
+    let wrong = 0, maxLen = 0;
+    const go = (votes: boolean[], p: number): void => {
+      const v = lessonVerdict(votes);
+      if (v === "more") { go([...votes, true], p * (1 - e)); go([...votes, false], p * e); return; }
+      maxLen = Math.max(maxLen, votes.length);
+      if (v === "fail") wrong += p; // truth: holds; a sound vote has probability 1 - e
+    };
+    go([], 1);
+    expect(wrong).toBeCloseTo(3 * e * e - 2 * e ** 3, 12);
+    expect(wrong).toBeLessThan(0.0281);
+    expect(maxLen).toBe(3);
+  });
+});

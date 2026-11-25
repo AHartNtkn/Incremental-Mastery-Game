@@ -3,7 +3,7 @@
 
 import { S0, observe, unitRecall, type Memory } from "./memory";
 import { capacity, priceAt, rateOf, ripen, TUNING, type Purse } from "./economy";
-import { Model, SimState, planDay, readyNodes } from "./planner";
+import { Model, SimState, frontier, offerNodes, planDay } from "./planner";
 import type { Node } from "../content/schema";
 
 export const DAY_MS = 86_400_000;
@@ -107,7 +107,7 @@ export function studyMore(g: GameState, nodes: Node[], model: Model): GameState 
   const reviews = planned.filter((r) => !g.day!.reviews.includes(r));
   let slots = plan.actions.filter((a) => a.kind === "lesson").length;
   // A player asking for more with nothing planned gets a lesson if one is ready.
-  if (!reviews.length && !slots && readyNodes(model, st).length) slots = 1;
+  if (!reviews.length && !slots && frontier(model, st).some((i) => model.lessonMin[i] <= TUNING.standardDayMin)) slots = 1;
   const lessons = [...(g.day.lessons ?? []), ...plan.actions.filter((a) => a.kind === "lesson").map((a) => nodes[a.node].id)];
   return { ...g, day: { ...g.day, reviews: [...g.day.reviews, ...reviews], lessonSlots: g.day.lessonSlots + slots, lessons, rounds: g.day.rounds + 1 } };
 }
@@ -115,17 +115,18 @@ export function studyMore(g: GameState, nodes: Node[], model: Model): GameState 
 export const pendingReviews = (g: GameState) => (g.day?.reviews ?? []).filter((r) => !g.doneReviews.includes(r));
 export const lessonsLeft = (g: GameState) => Math.max(0, (g.day?.lessonSlots ?? 0) - g.lessonsDone);
 
-/** Plots offered for a lesson now: one per lesson left today. Sites laid out after a
- *  failed lesson come first, then the planner's picks, then the rest of the ready frontier. */
+/** Plots offered for a lesson now: one per lesson left today, the best lesson
+ *  scores given today's reviews (note 41 §5: offering a best k-subset loses nothing
+ *  against the scheduler choosing, whichever the player picks). */
 export function lessonChoices(g: GameState, nodes: Node[], model: Model): string[] {
   const left = lessonsLeft(g);
-  if (!left) return [];
+  if (!left || !g.day) return [];
   const st = SimState.from(model, g.mem, nowDays(g));
-  const ready = readyNodes(model, st).map((i) => nodes[i].id).filter((id) => g.sites[id] !== "built");
-  const ok = new Set(ready);
-  const laid = Object.keys(g.sites).filter((id) => g.sites[id] === "laid" && ok.has(id));
-  const planned = (g.day?.lessons ?? []).filter((id) => ok.has(id));
-  return [...new Set([...laid, ...planned, ...ready])].slice(0, left);
+  const idx = new Map(nodes.map((n, i) => [n.id, i]));
+  const reviews = g.day.reviews.map((r) => idx.get(r)!).filter((i) => i !== undefined);
+  // the minutes planned so far today: the first plan's budget plus one standard day per round of study-more
+  const budget = g.day.budget + (g.day.rounds - 1) * TUNING.standardDayMin;
+  return offerNodes(model, st, budget, reviews, left).map((i) => nodes[i].id).filter((id) => g.sites[id] !== "built");
 }
 
 export const canAfford = (g: GameState, n: Node) => g.sites[n.id] === "laid" || g.purse.store + 1e-6 >= (g.day?.price ?? Infinity);

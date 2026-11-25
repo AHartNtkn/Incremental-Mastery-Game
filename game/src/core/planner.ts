@@ -1,13 +1,16 @@
 // The day planner: receding-horizon rollouts over the component memory model
 // (decisions.md 2026-11-24), ported from sim/mastery_sim.py `policy_rollout`.
 // The base policy inside rollouts is the Math Academy-style rule (`policy_ma`),
-// as in the simulator. One difference, noted in game/README.md: the LP
+// as in the simulator; its 0.45 readiness cutoff is part of that declared
+// continuation policy only. Rollouts end with the terminal value of note 41
+// (value.ts), and the lessons offered to the player are chosen by note 41 §5. One difference, noted in game/README.md: the LP
 // candidate plan (theory/08) is left out, because it needs an LP solver in the
 // browser; every other candidate is the simulator's.
 
 import { RHO, S0, recall, sLapse, sSuccess } from "./memory";
 import type { Memory } from "./memory";
 import type { Node } from "../content/schema";
+import { BETA, lowerValue, offerLessons, rDay, upperValue } from "./value";
 
 export type Action = { kind: "review" | "lesson"; node: number };
 
@@ -208,18 +211,24 @@ export function mulberry32(seed: number): () => number {
   };
 }
 
+/** Score a candidate first day: discounted daily integrals over H days, then the
+ *  terminal value V = (L + U) / 2 of note 41 §3 (replacing the passive 30-day tail
+ *  that assumed nothing more is done; note 10 round 3). */
 function evaluate(m: Model, st: SimState, first: Action[], budget: number, H: number, rollouts: number, seed: number): number {
   let tot = 0;
   for (let k = 0; k < rollouts; k++) {
     const rng = mulberry32(seed * 1000 + k); // common random numbers across candidates
     const sim = st.copy();
-    let v = 0;
+    let v = rDay(m, sim);
     applyDay(m, sim, first, rng);
+    let disc = BETA;
     for (let h = 1; h < H; h++) {
-      v += score(m, sim);
+      v += disc * rDay(m, sim);
       applyDay(m, sim, policyMa(m, sim, budget), rng);
+      disc *= BETA;
     }
-    for (let d = 0; d < 30; d += 3) v += 3 * topicP(m, sim, sim.t + d).reduce((a, b) => a + b, 0) * Math.pow(0.97, d);
+    const basket = maReviews(m, sim, budget)[0].map((a) => a.node);
+    v += disc * (lowerValue(m, sim, budget, basket) + upperValue(m, sim, budget)) / 2;
     tot += v;
   }
   return tot / rollouts;
@@ -261,8 +270,8 @@ export function planDay(m: Model, st: SimState, budget: number, seed: number, H 
   return { actions: cands[best], candidate: best, candidates: values };
 }
 
-/** Frontier nodes a lesson may go to today (the player picks among them). */
-export function readyNodes(m: Model, st: SimState, minReady = 0.45): number[] {
-  const r = st.R();
-  return frontier(m, st).filter((i) => readiness(m, i, r) >= minReady);
+/** The k frontier lessons to offer today, given the day's reviews: the k best
+ *  lesson scores q_v of note 41 §5 (replacing the underived readiness cutoff of 0.45). */
+export function offerNodes(m: Model, st: SimState, budget: number, reviews: number[], k: number): number[] {
+  return offerLessons(m, st, budget, reviews, k).map((x) => x.node);
 }

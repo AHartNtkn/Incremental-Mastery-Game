@@ -21,6 +21,10 @@ procedure P run on stored, step-checked worked solutions:
               recognitions are never merged (§7.15 item 9).
   4. Anchor   anchors.json gives an order of the atoms and, for each atom,
               a bank problem whose atom set is that atom plus earlier ones.
+  Base       B is exactly the productions the player performs directly with
+              an interface gesture (note 15 §7.15 item 6; note 43 Q1): every
+              base production names its gesture, and every production that
+              names a gesture is base.
   Units       every unit a published dag.json names is an atom of split.json.
   5. Translate (only with --stage translate; note 15 §7.18, from the
               resolution of problem 38) translation.json records the build:
@@ -44,8 +48,10 @@ The subject supplies its productions as Python in procedure/productions.py:
   PRODUCTIONS = {id: dict(role=..., arity=n or None,
                           run=callable(inputs) -> result        # executable
                           or check=callable(inputs, result) -> bool,
-                          in_bounds=callable(inputs) -> bool)}  # optional
-  BASE = set of production ids that are base (performed, not taught)
+                          in_bounds=callable(inputs) -> bool,   # optional
+                          gesture="<interface gesture id>")}    # direct primitives only
+  BASE = set of production ids that are base (performed, not taught);
+         must equal the set of productions that name a gesture
   READERS = set of declared free readers (note 15 §7.12 item 8)
   CHECKERS = {checker name: callable(givens, params, result) -> bool}
 
@@ -487,6 +493,16 @@ class Checker:
                     if u is not None and u not in atoms and not str(u).startswith("node:"):
                         self.fail(f"Units: {dag} node {n.get('id')} uses unit {u}, which is not an atom produced by P")
 
+    # ---- the base: exactly the direct gesture primitives (note 43 Q1)
+    def base(self, P):
+        G = {k for k, v in P.PRODUCTIONS.items() if v.get("gesture")}
+        for k in sorted(set(P.BASE) - set(P.PRODUCTIONS)):
+            self.fail(f"Base: {k} is in BASE but is not a registered production")
+        for k in sorted((set(P.BASE) & set(P.PRODUCTIONS)) - G):
+            self.fail(f"Base: {k} is declared base but names no interface gesture that performs it; only direct primitive operations are base (note 15 §7.15 item 6, note 43 Q1)")
+        for k in sorted(G - set(P.BASE)):
+            self.fail(f"Base: {k} is performed directly by gesture {P.PRODUCTIONS[k]['gesture']!r} but is not in BASE (B = G, note 43 Q1)")
+
     def run(self):
         if not self.proc.exists():
             self.fail(f"{self.proc} does not exist: these units were not produced by procedure P (decision 2026-11-25)")
@@ -496,6 +512,7 @@ class Checker:
             self.fail("procedure/productions.py is missing: no registered productions, so no step can be checked")
             return self.errors
         P = load_productions(prod_py)
+        self.base(P)
         fams = self.domain()
         rows = self.bank(fams, P)
         atom_of = self.split(rows, P)
