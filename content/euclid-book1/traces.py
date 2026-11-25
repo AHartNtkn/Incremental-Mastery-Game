@@ -76,9 +76,35 @@ REGISTRY = {
   "scope.close_contra": dict(role="scope", inputs=("hyp", "contradiction"), output="goal", caption="discharge: the assumption is impossible"),
   "inf.contra":     dict(role="infer", inputs=("area_eq", "gt"), output="contradiction", caption="a part cannot equal the whole"),
   "ch.indirect":    dict(role="choose", goal="seg_eq", feature="converse of a known equality result", output="plan.indirect", inputs=(), caption="prove by contradiction"),
+  # review 2026-11-25: cut-off, copying, parallels as their own construction skills (P5, P6)
+  "tool.copy":       dict(role="execute", inputs=("pt", "seg"), output="seg", caption="place at a point a segment equal to a given one"),
+  "tool.copy_angle": dict(role="execute", inputs=("pt", "line", "ang"), output="ang", caption="construct at a point an angle equal to a given one"),
+  "ch.cut_off":      dict(role="choose", goal="pt", feature="grounds unrecorded", output="plan.copy_then_circle", inputs=(), caption="copy the less to an endpoint, then a circle"),
+  "ch.copy_angle":   dict(role="choose", goal="ang", feature="grounds unrecorded", output="plan.triangle_from_sides", inputs=(), caption="copy an angle via a triangle with equal sides"),
+  "ch.parallel_by_alt": dict(role="choose", goal="line", feature="grounds unrecorded", output="plan.parallel_by_alternate", inputs=(), caption="parallel by copying an alternate angle"),
+  # negative applicability judgments (P8): Boolean answer kind, so a separate key from "find the matching parts"
+  "jdg.sas": dict(role="recognize", inputs=("figure",), output="bool", pattern="inf.sas_side|inf.sas_ang", caption="judge whether SAS data are present"),
+  "jdg.sss": dict(role="recognize", inputs=("figure",), output="bool", pattern="inf.sss_ang", caption="judge whether SSS data are present"),
+  "jdg.asa": dict(role="recognize", inputs=("figure",), output="bool", pattern="inf.asa_side", caption="judge whether ASA data are present"),
   "ch.extend_isosceles": dict(role="choose", goal="seg_gt", feature="grounds unrecorded", output="plan.extend_to_isosceles", inputs=(), caption="extend a side to make an isosceles triangle"),
 }
-BASE = {"rec.mark"}
+# Base (review 2026-11-25, P9-P10): reading marks, and the postulate operations and marking an
+# intersection, which the player performs directly with the drag interface's gestures (performed by
+# the player, never automated; not taught by the DAG). Where to apply them is a separate choice step.
+BASE = {"rec.mark", "op.join", "op.circle", "op.extend"}
+
+# Declared menus (§7.12 item 3, P8): at a site that offers one of these choices, every other option is
+# on the menu with foils, so a correct choice grades the negative judgment of each other option.
+MENUS = {"congruence": ["ch.sas", "ch.sss", "ch.asa"]}
+JUDGE = {"ch.sas": "jdg.sas", "ch.sss": "jdg.sss", "ch.asa": "jdg.asa"}
+
+def with_menu_checks(route):
+    out = []
+    for x in route:
+        for menu in MENUS.values():
+            if x in menu: out += [JUDGE[y] for y in menu if y != x]
+        out.append(x)
+    return out
 
 PROBLEMS = {
   "equilateral-on-segment": {"kind": "construct", "routes": {
@@ -98,12 +124,11 @@ PROBLEMS = {
   "sas-angle":      {"kind": "use", "routes": {"direct": ["rec.mark", "inf.sas_ang"]}},
   "sss-angle":      {"kind": "use", "routes": {"direct": ["rec.mark", "inf.sss_ang"]}},
   "sas-in-clutter": {"kind": "use", "distraction": "high", "routes": {"direct": ["rec.mark", "ch.sas", "rec.sas", "inf.sas_ang"]}},
-  "which-congruence": {"kind": "use", "routes": {
-      # Scored claim: the choice of test (decision 2026-11-25: only containment edges; an apparent
-      # familiarity edge means a missing graded step). Choosing correctly between SAS and SSS grades
-      # the applicability check of both options, positive for the chosen one and negative for the other.
-      "sas": ["rec.mark", "rec.sas", "rec.sss", "ch.sas"],
-      "sss": ["rec.mark", "rec.sss", "rec.sas", "ch.sss"]}},
+  # Choosing the congruence test: one whole gate per option (review P2-P3). The menu offers all three
+  # tests; negative judgments of the others are added from MENUS.
+  "choose-sas-test": {"kind": "use", "routes": {"direct": ["rec.mark", "rec.sas", "ch.sas"]}},
+  "choose-sss-test": {"kind": "use", "routes": {"direct": ["rec.mark", "rec.sss", "ch.sss"]}},
+  "choose-asa-test": {"kind": "use", "routes": {"direct": ["rec.mark", "rec.asa", "ch.asa"]}},
   "vertical-angles": {"kind": "use", "routes": {"direct": ["inf.straight", "inf.straight", "inf.sub_sum"]}},
   # Gate realization (note 15 §7.14 item 4): with both routes admitted the gate opens before either is
   # doable. An item-local palette mask (§7.12 item 7) removes the cut-off tool, leaving the
@@ -129,6 +154,17 @@ PROBLEMS = {
       "decompose": ["rec.mark", "ch.decompose", "rec.alt", "inf.par_alt", "ch.sas", "rec.sas", "inf.cong_area", "inf.sub_area"]},
       "forbid": ["inf.par_area"]},   # proving the result may not cite it (§7.9 item 7, legality)
   "use-parallelogram-area": {"kind": "use", "routes": {"direct": ["rec.mark", "inf.par_area"]}},
+  # review 2026-11-25: cut-off, angle copy and parallel construction as whole skills (P5, P6),
+  # and an indirect-proof gate whose only new unit is the indirect scope (P1)
+  "cut-off-from-greater": {"kind": "construct", "routes": {
+      "copy-then-circle": ["ch.cut_off", "tool.copy", "op.circle", "inf.radii", "inf.trans_seg"]}},
+  "copy-angle": {"kind": "construct", "routes": {
+      "triangle": ["ch.copy_angle", "op.join", "tool.copy", "tool.copy", "op.circle", "op.circle", "op.join", "op.join",
+                   "inf.radii", "inf.radii", "inf.trans_seg", "inf.trans_seg", "rec.sss", "inf.sss_ang"]}},
+  "parallel-through-point": {"kind": "construct", "routes": {
+      "alternate": ["ch.parallel_by_alt", "op.join", "tool.copy_angle", "op.extend", "rec.alt", "inf.alt_par"]}},
+  "indirect-proof": {"kind": "rider", "routes": {
+      "direct": ["rec.mark", "ch.indirect", "scope.assume_not", "inf.whole_gt", "inf.contra", "scope.close_contra"]}},
   # batch 3
   "exterior-angle-use": {"kind": "use", "routes": {"direct": ["rec.mark", "rec.ext", "inf.ext_gt"]}},
   "greater-side-greater-angle": {"kind": "use", "routes": {"direct": ["rec.mark", "inf.side_ang_gt"]}},
@@ -153,14 +189,18 @@ PLANS = {
                                   "inf.sas_ang", "inf.sub_seg", "rec.sas", "inf.sas_ang", "inf.sub_ang"],
   "plan.parallel_through_vertex": ["tool.parallel", "rec.alt", "inf.par_alt", "rec.alt", "inf.par_alt", "inf.straight", "inf.sum_ang"],
   "plan.add_subtract_common":    ["rec.alt", "inf.par_alt", "ch.sas", "rec.sas", "inf.cong_area", "inf.sub_area"],
-  "plan.indirect":               ["scope.assume_not", "tool.cut", "op.join", "ch.sas", "rec.sas", "inf.cong_area",
-                                  "inf.whole_gt", "inf.contra", "scope.close_contra"],
+  "plan.indirect":               ["scope.assume_not"],   # the scope skeleton; the inner derivation is a hole filled per item
+  "plan.copy_then_circle":       ["tool.copy", "op.circle", "inf.radii", "inf.trans_seg"],
+  "plan.triangle_from_sides":    ["op.join", "tool.copy", "tool.copy", "op.circle", "op.circle", "op.join", "op.join",
+                                  "inf.radii", "inf.radii", "inf.trans_seg", "inf.trans_seg", "rec.sss", "inf.sss_ang"],
+  "plan.parallel_by_alternate":  ["op.join", "tool.copy_angle", "op.extend", "rec.alt", "inf.alt_par"],
   "plan.extend_to_isosceles":    ["op.extend", "tool.cut", "op.join", "rec.self", "inf.sas_ang", "inf.whole_gt",
                                   "inf.ang_side_gt", "inf.eq_gt"],
 }
 # Transparent tools (note 15 §7.12 item 5): registered bodies spliced in at each call site
 # to key a plan by its expanded body. Tools not listed here are opaque named operations.
 TOOL_BODIES = {
+  "tool.cut": ["ch.cut_off", "tool.copy", "op.circle", "inf.radii", "inf.trans_seg"],
   "tool.equilateral": ["op.circle", "op.circle", "op.join", "op.join", "inf.radii", "inf.radii", "inf.trans_seg"],
 }
 

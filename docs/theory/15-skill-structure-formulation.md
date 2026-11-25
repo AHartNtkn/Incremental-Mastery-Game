@@ -529,8 +529,8 @@ rules for setting its inputs (notes 24 and 26), §7.11 the rules for
 gates, generators and ties (notes 27 and 28), and §7.12 the rules for
 pricing the DAG, reading decisions, forcing when givens are coupled, and
 free readings (notes 29–32), §7.13 fixes the edges by containment in
-execution, and §7.14 says how gates are chosen and what they certify
-(notes 33–35).
+execution, §7.14 says how gates are chosen and what they certify
+(notes 33–35), and §7.15 adds the rules from the first independent review.
 
 **Scope (decision 2026-11-25).** The DAG is fixed up front from content
 analysis and never formed or revised from learner data. Wherever this
@@ -1657,7 +1657,7 @@ open; [note 34](34-content-blind-pricing-resolution.md) and
    success, every success executes x in its declared role, and every
    success's work lies within x and its frozen context. If none exists,
    give x a teaching home in the smallest gate that executes it on every
-   route, but count an occurrence elsewhere as a call of that home only if
+   route (only if x is that gate's one new unit, §7.15 item 1), but count an occurrence elsewhere as a call of that home only if
    it fulfils the home's whole contract; otherwise it is local work of the
    gate where it occurs. A merge is sound iff per-route called sets,
    intersected per gate, are unchanged by it.
@@ -1676,6 +1676,49 @@ open; [note 34](34-content-blind-pricing-resolution.md) and
    dominated over the whole declared range of prices and that win
    somewhere; among them ship the fewest strict pairs, then the first in
    registry order. Omitted speculative learning gates are charged nothing.
+
+### 7.15 Rules from the first independent review
+
+An independent review of the trial DAG found gaps in §§7.13–7.14. The
+rules that close them:
+
+1. **One new unit per lesson, no co-introduction.** Every node's lesson
+   introduces at most one unit not already mastered at its predecessors
+   (steps that always occur together count as one unit). A step without a
+   dedicated gate may be taught in a host only when it is the host's only
+   new unit; otherwise realize a gate for it or split the host. This
+   replaces the "teaching home" of §7.14 item 3. Build check: count new
+   units per node on its witness route and fail above one. A node with no
+   new unit teaches only the combination of its calls; it is allowed when
+   its gate's scored claim is that combination.
+2. **A gate is a set of items, each with routes.** It certifies the union
+   over items of the calls common to all of that item's routes. Item 1
+   still applies: a multi-item gate whose items introduce different units
+   must be split into one gate per unit.
+3. **The dedicated-gate test is role-neutral.** Choice and scope steps get
+   dedicated gates by the same test as executions, inferences and
+   recognitions, never by a blanket declaration.
+4. **Calls are matched by contract.** A stretch of a route that matches an
+   admitted route of a provider node counts as a call of that node whether
+   or not the tool token appears. Expanding or contracting a transparent
+   tool must leave every route's call set unchanged.
+5. **Menus are declared, and negative judgments have their own key.**
+   Declare the menu at each action site. A correct choice from a menu with
+   foils grades the judgment that each other option does not apply; that
+   judgment has a Boolean answer kind, so it is a separate key from
+   locating the matching parts, and it is emitted at every site offering
+   that menu.
+6. **Base must be declared, including direct interface operations.** The
+   subject's primitive operations that the player performs directly with
+   the interface's gestures are base: performed by the player, never
+   automated, not taught. Choosing where to apply them is a separate step.
+   Anything not declared base is a step the player performs and the DAG
+   accounts for.
+7. **Generated gates are provisional until realized.** A gate generated
+   from the registry needs one concrete item that replays, has a success,
+   and passes the dedicated-gate test (and the two-distance test where a
+   shortcut is possible). Until then it and its edges are reported as
+   provisional.
 
 ## 8. The theorems and conjectures that would settle the process
 

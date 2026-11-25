@@ -419,3 +419,11 @@ build rules; details in
   brainstorm 07 and Anthony's early rule):** menus offer wrong options, so
   recognising whether a move applies is graded. Recognition steps get
   dedicated gates and edges like any other step.
+
+## 2026-11-25: One new unit per lesson; review recommendations decided
+
+- **Rule (Anthony):** a lesson never bundles several skills; each lesson
+  introduces one new unit and gates on it. Note 15 §7.15 item 1.
+- **Independent review of the Euclid DAG (Claude decided each
+  recommendation):** see `content/euclid-book1/LOG.md` item 35. The
+  general rules are note 15 §7.15.

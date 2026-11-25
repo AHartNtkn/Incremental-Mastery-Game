@@ -1,48 +1,99 @@
-"""The DAG from containment in execution (note 15 §7.13-7.14).
+"""The DAG from containment in execution (note 15 §7.13-7.15).
 
-Gates are whole problems with no supplied work. The gate bank is the
-authored problems plus one dedicated gate for each execute/infer production
-(§7.14 item 1: generate gates from the registry; a dedicated gate poses the
-production's inputs as marked or drawn givens and asks for its output).
-Declared: recognition steps (other than reading marks, which is base) have
-a standalone whole task: find, among foils, the parts that match a rule's
-data, or judge whether it applies (decision 2026-11-24: choices include
-wrong options where recognising is a skill). Choice and scope steps have
-none, so they stay local work of the gates that execute them. inf.contra is only meaningful inside an indirect-proof scope: local.
+Gates are whole problems with no supplied work. A gate is a set of items;
+each item has admitted routes. A gate certifies the union over its items of
+the calls common to all of that item's routes (§7.15 item 2).
 
-An occurrence on a route is a call of node H only if it fulfils H's whole
-contract (§7.14 item 3): a step with a dedicated gate, or a tool whose
-providing problem is H. Edges: a -> q iff a is called on every admitted
-route of q. Run from the repo root: python3 content/euclid-book1/containment.py
+Nodes and dedicated gates (§7.14 item 3, role-neutral per §7.15 item 3):
+- a tool is the node of the problem that provides it;
+- an authored problem whose only new unit is one atom is that atom's
+  dedicated gate (choice and scope steps included);
+- an execute/infer/recognize step with no such problem gets a generated
+  single-step gate, marked provisional until realized (review P7).
+Steps that always occur together (equal occurrence support) are one atom.
+
+Calls (§7.15 item 4): a contiguous stretch of a route that matches an
+admitted route of a provider problem is a call of that problem, whether or
+not the tool token is used. Declared menus add negative judgments (§7.15
+item 5). Every node must introduce at most one new unit (§7.15 item 1).
+Run from the repo root: python3 content/euclid-book1/containment.py
 """
 import pathlib, runpy, collections
 HERE = pathlib.Path(__file__).parent
 T = runpy.run_path(str(HERE / "traces.py"))
-REG, BASE, P, expand = T["REGISTRY"], T["BASE"], T["PROBLEMS"], T["expand"]
-PROVIDES = {"tool.equilateral": "equilateral-on-segment", "tool.cut": "copy-segment-to-point",
-            "tool.bisect_angle": "bisect-angle"}
-LOCAL_ONLY = {"inf.contra"}
-dedicated = {p for p, t in REG.items() if t["role"] in ("execute", "infer", "recognize") and p not in BASE
-             and p not in PROVIDES and p not in LOCAL_ONLY}
-single = {}                                            # authored problem that already is a dedicated gate
-for q, s in P.items():
-    rs = [set(r) - BASE for r in s["routes"].values() if not set(r) & set(s.get("gate_mask", []))]
-    if len(rs) == 1 and len(rs[0]) == 1 and next(iter(rs[0])) in dedicated: single[next(iter(rs[0]))] = q
-def node(x):
-    if x in PROVIDES: return PROVIDES[x]
-    if x in dedicated: return single.get(x, "gate:" + x)
-    return None                                        # local work
-nodes = sorted(set(P) | {node(x) for x in dedicated})
+REG, BASE, P, menu_checks = T["REGISTRY"], T["BASE"], T["PROBLEMS"], T["with_menu_checks"]
+PROVIDES = {"tool.equilateral": "equilateral-on-segment", "tool.cut": "cut-off-from-greater",
+            "tool.bisect_angle": "bisect-angle", "tool.copy": "copy-segment-to-point",
+            "tool.copy_angle": "copy-angle", "tool.parallel": "parallel-through-point"}
 
-def calls(route, q):
-    return {node(x) for x in route if node(x) and node(x) != q}
-routes = {q: [list(r) for r in s["routes"].values() if not set(r) & set(s.get("gate_mask", []))] for q, s in P.items()}
-masked = {q: s["gate_mask"] for q, s in P.items() if s.get("gate_mask")}
-for x in dedicated:
-    if node(x) not in P: routes[node(x)] = [[x]]
-need = {q: [calls(r, q) for r in rs] for q, rs in routes.items()}
-common = {q: set.intersection(*ns) for q, ns in need.items()}
-edges = {(a, q) for q in nodes for a in common[q]}
+def admitted(q):
+    mask = set(P[q].get("gate_mask", []))
+    return {r: menu_checks(seq) for r, seq in P[q]["routes"].items() if not set(seq) & mask}
+ROUTES = {q: admitted(q) for q in P}
+ITEM = {q: {r: P[q].get("item_of", {}).get(r, "item") for r in P[q]["routes"]} for q in P}
+
+def contract_calls(seq, q):
+    """Replace stretches matching a provider's admitted route by a call token (longest first)."""
+    pats = sorted(((tuple(rt), h) for h in PROVIDES.values() if h != q for rt in ROUTES[h].values() if len(rt) > 1),
+                  key=lambda t: -len(t[0]))
+    out, i = [], 0
+    while i < len(seq):
+        for pat, h in pats:
+            if tuple(seq[i:i + len(pat)]) == pat: out.append("call:" + h); i += len(pat); break
+        else: out.append(seq[i]); i += 1
+    return out
+CR = {q: {r: contract_calls(seq, q) for r, seq in rs.items()} for q, rs in ROUTES.items()}
+
+# atoms: non-base, non-call steps grouped by identical occurrence support
+support = collections.defaultdict(set)
+for q, rs in CR.items():
+    for r, seq in rs.items():
+        for x in seq:
+            if x not in BASE and not x.startswith("call:"): support[x].add((q, r))
+atom_of = {}
+for x, sup in support.items():
+    atom_of[x] = min(y for y, s2 in support.items() if s2 == sup and (REG[y]["role"] in ("choose", "scope")) == (REG[x]["role"] in ("choose", "scope")))
+
+node = {x: PROVIDES[x] for x in support if x in PROVIDES}
+def units(seq):
+    return {atom_of[x] for x in seq if x not in BASE and not x.startswith("call:") and x not in PROVIDES}
+def assign(a, q):
+    for x in support:
+        if atom_of[x] == a and x not in node: node[x] = q
+def has_node(a): return any(x in node for x in support if atom_of[x] == a)
+# 1. authored problems whose routes hold exactly one unit: that unit's dedicated gate
+for q, rs in CR.items():
+    us = [units(seq) for seq in rs.values()]
+    if all(len(u) == 1 for u in us) and len(set.union(*us)) == 1: assign(next(iter(us[0])), q)
+# 2. remaining execute/infer/recognize atoms: generated single-step gates (provisional)
+generated = set()
+for x in sorted(support):
+    if x not in node and REG[x]["role"] in ("execute", "infer", "recognize"):
+        node[x] = "gate:" + atom_of[x]; generated.add(node[x])
+# 3. choice and scope atoms: an authored problem whose only unit without a node is that atom, on every route
+changed = True
+while changed:
+    changed = False
+    for q, rs in sorted(CR.items(), key=lambda t: (sum(map(len, t[1].values())), t[0])):
+        open_units = [{a for a in units(seq) if not has_node(a)} for seq in rs.values()]
+        if all(len(u) == 1 for u in open_units) and len(set.union(*open_units)) == 1:
+            assign(next(iter(open_units[0])), q); changed = True
+local = sorted({atom_of[x] for x in support if x not in node})
+
+nodes = sorted(set(P) | generated)
+def calls(seq, q):
+    out = {s[5:] for s in seq if s.startswith("call:")}
+    out |= {node[x] for x in seq if x in node}
+    return out - {q}
+need = {q: [calls(seq, q) for seq in rs.values()] for q, rs in CR.items()}
+for g in generated: need[g] = [set()]
+certified = {}
+for q in nodes:
+    if q in generated: certified[q] = set(); continue
+    by_item = collections.defaultdict(list)
+    for r, seq in CR[q].items(): by_item[ITEM[q][r]].append(calls(seq, q))
+    certified[q] = set().union(*[set.intersection(*v) for v in by_item.values()])
+edges = {(a, q) for q in nodes for a in certified[q]}
 
 succ = collections.defaultdict(set)
 for a, b in edges: succ[a].add(b)
@@ -71,32 +122,58 @@ width = len(nodes) - sum(aug(u, set()) for u in nodes)
 levels = collections.defaultdict(list)
 for n in nodes: levels[d(n)].append(n)
 
-# §7.14 item 4 (lesson availability): some admitted route must be doable at the ideal of v's predecessors
-unavailable = {q: ns for q, ns in need.items() if not any(n <= pred[q] for n in ns)}
-# what the old host merge manufactured: edges it had that the call test does not certify
-old = runpy.run_path(str(HERE / "containment_hostmerge.py"), run_name="lib")["edges"] if (HERE / "containment_hostmerge.py").exists() else set()
-problem_edges = {(a, b) for a, b in edges if a in P and b in P}
-local = collections.Counter(x for q in P for r in P[q]["routes"].values() for x in set(r) - BASE if node(x) is None)
+# lesson availability and one new unit per node, on a witness route
+report_units, unavailable, bundling, composition = {}, [], [], []
+for q in nodes:
+    if q in generated: report_units[q] = 1; continue
+    ok = [seq for seq in CR[q].values() if calls(seq, q) <= pred[q]]
+    if not ok: unavailable.append(q); continue
+    best = min(({a for a in units(seq) if all(node.get(x) in (None, q) for x in support if atom_of[x] == a)} for seq in ok), key=len)
+    report_units[q] = len(best)
+    if len(best) > 1: bundling.append((q, sorted(best)))
+    if not best: composition.append(q)
 
-out = ["# The DAG from containment in execution (note 15 §7.13-7.14)", "", "Generated by `containment.py`.", "",
-       f"Nodes: {len(nodes)} = {len(P)} authored problems + {len(nodes) - len(P)} dedicated gates generated from the registry"
-       f" ({len(single)} authored problems already were dedicated gates).",
-       f"Edges: {len(edges)} call edges, {len(red)} after transitive reduction; {sum(len(R[a]) for a in nodes)} ordered pairs"
-       f" in the closure of {len(nodes)*(len(nodes)-1)}. Cycles: {cyc or 'none'}.",
-       f"Shape: longest chain {max(levels)} nodes, width {width}, {len(levels[1])} sources.", "",
-       f"Edges between authored problems: {len(problem_edges)}. Edges the earlier host merge had but the call test"
-       f" does not certify: {len(old - edges) if old else 'n/a'}.",
-       "Lesson availability (some route doable at the node's predecessors): "
-       + (", ".join(f"`{q}` fails" for q in unavailable) or "every node passes") + ".", "",
-       "Gate palette masks: " + (", ".join(f"`{q}` masks {', '.join(m)}" for q, m in masked.items()) or "none") + ".", "",
-       "Local work (choice and scope steps, never edges), occurrences across authored problems: "
-       + ", ".join(f"`{x}` {c}" for x, c in local.most_common()) + ".", "", "## Levels", ""]
+# move cap for gates with a palette mask (§7.12 item 6): d+ on admitted routes, d- on masked routes fully expanded
+def cost(seq, depth=0):
+    c = 0
+    for x in seq:
+        if x in BASE: continue
+        if x in PROVIDES and depth < 5:
+            c += min(cost(r, depth + 1) for r in P[PROVIDES[x]]["routes"].values())
+        else: c += 1
+    return c
+caps = []
+for q in P:
+    m = set(P[q].get("gate_mask", []))
+    if m:
+        dp = min(cost(seq) for seq in ROUTES[q].values())
+        dm = min(cost([y for y in menu_checks(seq)]) for seq in P[q]["routes"].values() if set(seq) & m)
+        caps.append((q, sorted(m), dp, dm))
+prov = sum(1 for a, b in red if a in generated)
+
+out = ["# The DAG from containment in execution (note 15 §7.13-7.15)", "", "Generated by `containment.py`.", "",
+       f"Nodes: {len(nodes)} = {len(P)} authored problems + {len(generated)} generated single-step gates.",
+       f"Edges: {len(edges)} certified call edges, {len(red)} after transitive reduction; {sum(len(R[a]) for a in nodes)}"
+       f" ordered pairs in the closure of {len(nodes)*(len(nodes)-1)}. Cycles: {cyc or 'none'}.",
+       f"Shape: longest chain {max(levels)} nodes, width {width}, {len(levels[1])} sources.",
+       f"Provisional (review P7): {prov} of {len(red)} covering edges start at a generated gate that has no realized item yet.", "",
+       "Lesson availability: " + (", ".join(f"`{q}` fails" for q in unavailable) or "every node passes") + ".",
+       "One new unit per node: " + ("; ".join(f"`{q}` introduces {len(u)} ({', '.join(u)})" for q, u in bundling) or "every node passes") + ".",
+       "Composition-only nodes (no new unit; the lesson teaches only the combination): "
+       + (", ".join(f"`{q}`" for q in composition) or "none") + ".",
+       "Steps with no gate anywhere (none should remain): " + (", ".join(f"`{a}`" for a in local) or "none") + ".", ""]
+for q, m, dp, dm in caps:
+    out.append(f"Move cap for `{q}` (masks {', '.join(m)}): d+ = {dp}, d- = {dm}; cap b = {dp} gives d+ <= b < d-: {dp <= dp < dm}.")
+out += ["", "## Dedicated gates of choice and scope atoms", ""]
+for x in sorted(support):
+    if REG[x]["role"] in ("choose", "scope") and x in node: out.append(f"- `{x}` → `{node[x]}`")
+out += ["", "## Levels", ""]
 for k in sorted(levels):
     out.append(f"{k}. " + ", ".join(f"`{n}`" for n in sorted(levels[k])))
 out += ["", "## Covering edges", ""] + [f"- `{a}` → `{b}`" for a, b in red]
 out += ["", "## Called on only some routes (not edges)", ""]
 for q in P:
-    extra = set().union(*[calls(list(r), q) for r in P[q]["routes"].values()]) - common[q]
+    extra = set().union(*need[q]) - certified[q]
     if extra: out.append(f"- `{q}`: " + ", ".join(f"`{x}`" for x in sorted(extra)))
 (HERE / "containment_report.md").write_text("\n".join(out) + "\n")
-print("\n".join(out[:12]))
+print("\n".join(out[:16]))

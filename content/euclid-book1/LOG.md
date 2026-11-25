@@ -463,3 +463,28 @@ edge means a graded step is missing from the trace.
 Result: 52 nodes, 63 covering edges, longest chain 4, width 34, and every
 lesson passes availability. 22 edges from the old host merge are not
 certified.
+
+## 35. Independent review: decisions
+
+A fresh reviewer checked the DAG at 578fd18 against the standards
+(`/mnt/project-files/reviews/euclid-dag-independent-review.md`). Decisions:
+
+| # | Recommendation | Decision |
+|---|---|---|
+| P1 | Lessons bundle new units; standards allow it | Adopted. §7.15 item 1 replaces the "teaching home"; the build counts new units per node. New `indirect-proof` gate (scope steps and contradiction, with a mastered inference inside); `equal-angles-equal-sides` now introduces nothing new beyond the combination. |
+| P2 | Choice steps can have gates | Adopted, role-neutral (§7.15 item 3). `which-congruence` became `choose-sas-test`, `choose-sss-test` and `choose-asa-test`, each the dedicated gate of its choice, so the congruence choice now has edges into every rider that makes it. |
+| P3 | Items vs routes | Adopted in the standard and the build (union over items of the per-item intersection). Not used for the test choice: one gate with SAS and SSS items would introduce two units, so it is split instead. |
+| P4 | Inline equilateral not counted as a call | Adopted: calls matched by contract (§7.15 item 4). |
+| P5 | Cut-off mapped to the wrong node | Adopted: `cut-off-from-greater` (calls copy-segment-to-point), with `tool.copy` and the cut-off body registered. |
+| P6 | Parallel tool undefined | Adopted: `copy-angle` and `parallel-through-point` as constructions. |
+| P7 | Generated gates unrealized | Adopted as reporting: generated gates and their edges are marked provisional (42 of 68 covering edges). Realizing them is the next work item. |
+| P8 | Recognition inconsistent, menus undeclared | Adapted: declared menu for the congruence choice, negative judgments as separate Boolean keys (`jdg.*`) emitted at every site offering it. Premise-location recognition for every inference waits on P7, because which recognition a gate grades depends on its realized figure. |
+| P9 | Intersection marking missing | Adopted as a base declaration: marking a crossing is a player gesture of the drag interface, performed by the player and not taught. |
+| P10 | Postulate operations as nodes | Adopted: joining, circles and extending are base (performed, not taught). |
+| P11 | Width 30+ with no cap or grouping | Deferred until the generated gates are realized, since realization will change the width. |
+| P12 | Smaller items | Adopted: move cap for the masked isosceles gate recorded and checked (d₊ = 5 ≤ b = 5 < d₋ = 20); `inf.contra` now decided by the gate test (generated, provisional); README count fixed. |
+
+Result: 53 nodes (30 authored, 23 generated), 68 covering edges, longest
+chain 6, width 30. Every node passes lesson availability and the one-new-
+unit check. Nine authored riders teach only a combination of earlier
+skills; their gates' claims are that combination.
