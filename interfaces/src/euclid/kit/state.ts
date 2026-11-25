@@ -8,7 +8,21 @@ export type Pt = { id: string; x: number; y: number; on: string[] };
 export type Obj = { id: string; kind: "seg" | "circle" | "ext"; a: string; b: string };
 /** A statement "seg = seg". Segments are named by sorted point ids, e.g. "AB". */
 export type Fact = { id: string; s: [string, string]; rule: string; prem: string[]; sound: boolean; given?: boolean };
-export type EState = { pts: Pt[]; objs: Obj[]; facts: Fact[]; nObj: number; nFact: number };
+export type EState = { pts: Pt[]; objs: Obj[]; facts: Fact[]; nObj: number; nFact: number; cited?: { unit: string; pts: string[] }[] };
+
+/** What a commit actually changed, read off the two states (G3 audits this against the commit). */
+export function audit(before: EState, after: EState): { kind: string; unit?: string }[] {
+  const out: { kind: string; unit?: string }[] = [];
+  for (const f of after.facts) if (!before.facts.some((g) => g.id === f.id)) out.push({ kind: "statement", unit: f.rule });
+  for (const p of after.pts) {
+    const q = before.pts.find((x) => x.id === p.id);
+    if (!q) out.push({ kind: "point" });
+    else if (q.on.length !== p.on.length) out.push({ kind: "incidence" });
+  }
+  for (const o of after.objs) if (!before.objs.some((x) => x.id === o.id)) out.push({ kind: "object" });
+  for (const c of after.cited ?? []) if (!(before.cited ?? []).includes(c)) out.push({ kind: "citation", unit: c.unit });
+  return out;
+}
 
 export const EXT_LEN = 40; // an extension runs this many times its segment's length (past any canvas)
 

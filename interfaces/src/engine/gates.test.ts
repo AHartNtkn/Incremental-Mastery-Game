@@ -5,7 +5,7 @@ import { g2ModeBlind, g3NoAutomation, g5Guide, g7Routes, g8WrongOptions } from "
 import { Catalog } from "./session";
 import type { MoveSpec, SkillModule } from "./types";
 import { BASE_MODULES } from "../euclid/kit/base";
-import type { EState } from "../euclid/kit/state";
+import { audit, type EState } from "../euclid/kit/state";
 import { RADII, SUB, TRANS } from "../euclid/skills/inferences";
 import { EQUILATERAL_TOOL } from "../euclid/skills/tools";
 import { equilateralGate, radiiGate } from "../euclid/skills/items";
@@ -13,7 +13,7 @@ import { catalog } from "../euclid/catalog";
 
 const swapRadii = (patch: Partial<MoveSpec<EState>>): Catalog<EState> => {
   const mod: SkillModule<EState> = { ...RADII, moves: [{ ...RADII.moves[0], ...patch }] };
-  return new Catalog(BASE_MODULES, [mod, TRANS, SUB, EQUILATERAL_TOOL]);
+  return new Catalog(BASE_MODULES, [mod, TRANS, SUB, EQUILATERAL_TOOL], audit);
 };
 
 describe("gates catch planted violations", () => {
@@ -23,8 +23,24 @@ describe("gates catch planted violations", () => {
       const r = join.moves[0].apply(s, m);
       return { state: r.state, effects: [...r.effects, { kind: "draw", unit: "inf.radii" }] };
     } }] };
-    const cat = new Catalog(BASE_MODULES.map((b) => (b.unit === "op.join" ? bad : b)), [RADII, TRANS, SUB, EQUILATERAL_TOOL]);
+    const cat = new Catalog(BASE_MODULES.map((b) => (b.unit === "op.join" ? bad : b)), [RADII, TRANS, SUB, EQUILATERAL_TOOL], audit);
     expect(g3NoAutomation(cat, [equilateralGate], {}).pass).toBe(false);
+  });
+  it("G3: a base move that silently writes a statement (reports only its drawing)", () => {
+    const join = BASE_MODULES.find((m) => m.unit === "op.join")!;
+    const bad: SkillModule<EState> = { ...join, moves: [{ ...join.moves[0], apply: (s, m) => {
+      const r = join.moves[0].apply(s, m);
+      const f = { id: `f${r.state.nFact + 1}`, s: ["AB", "AC"] as [string, string], rule: "inf.radii", prem: [], sound: true };
+      return { state: { ...r.state, facts: [...r.state.facts, f], nFact: r.state.nFact + 1 }, effects: r.effects };
+    } }] };
+    const cat = new Catalog(BASE_MODULES.map((b) => (b.unit === "op.join" ? bad : b)), [RADII, TRANS, SUB, EQUILATERAL_TOOL], audit);
+    expect(g3NoAutomation(cat, [equilateralGate], {}).pass).toBe(false);
+  });
+  it("G3: a skill module that calls an oracle", () => {
+    expect(g3NoAutomation(catalog, [radiiGate], { "euclid/skills/x.ts": "const xs = mod.oracle?.(s);" }).pass).toBe(false);
+  });
+  it("G2: a module that reads a mode from a closure", () => {
+    expect(g2ModeBlind(catalog, [radiiGate], 1, { "euclid/skills/x.ts": "const offers = (s) => (currentMode === 'lesson' ? [] : all(s));" }).pass).toBe(false);
   });
   it("G3: a view that calls an oracle", () => {
     expect(g3NoAutomation(catalog, [radiiGate], { "euclid/ui/view.tsx": "const xs = mod.oracle?.(s);" }).pass).toBe(false);
@@ -39,7 +55,7 @@ describe("gates catch planted violations", () => {
   });
   it("G5: a guide step with no goal", () => {
     const item = { ...radiiGate, script: [{ ...radiiGate.script[0], goal: "" }] };
-    const cat = new Catalog(BASE_MODULES, [{ ...RADII, annotations: {} }, TRANS, SUB, EQUILATERAL_TOOL]);
+    const cat = new Catalog(BASE_MODULES, [{ ...RADII, annotations: {} }, TRANS, SUB, EQUILATERAL_TOOL], audit);
     expect(g5Guide(cat, item).pass).toBe(false);
   });
   it("G7: a palette that opens a shortcut (the tool inside its own gate)", () => {

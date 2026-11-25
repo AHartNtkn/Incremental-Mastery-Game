@@ -21,8 +21,8 @@ type Builder = { kind: string; slots: Slot[]; filled: string[]; concl: string[] 
 
 const W = 640, H = 460;
 const captionOf = (unit: string) => {
-  const spec = catalog.modules.get(unit)?.moves[0];
-  return (spec && SLOTS[spec.kind]?.caption) ?? (unit === "tool.equilateral" ? "equilateral triangle on a segment" : unit);
+  const spec = catalog.modules.get(unit)?.moves.find((m) => SLOTS[m.kind]);
+  return (spec && SLOTS[spec.kind]?.caption) ?? unit;
 };
 const kindOf: Record<Tool, string> = { compass: "circle", straightedge: "join", extend: "extend" };
 
@@ -66,7 +66,14 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
   const ink = "var(--ink)", accent = "var(--accent)";
 
   const commit = (m: Move) => {
-    const r = session.commit(m);
+    let r;
+    try {
+      r = session.commit(m);
+    } catch {
+      setMsg({ text: "That can't be committed: check the slots (two different points name a segment).", tone: "bad" });
+      setBuilder(null);
+      return;
+    }
     if (!r.accepted) setMsg({ text: r.explanation ?? "Not accepted.", tone: "bad" });
     else setMsg(null); // tests give no feedback on a committed move
     setBuilder(null);
@@ -74,11 +81,17 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
   };
 
   const guideView = session.guide?.view(now);
-  const highlight = new Set(
-    guideView?.direction ? (item.script[guideView.step]?.move.args ?? []).map(String) : [],
-  );
+  // After the reveal, highlight every operand of the directed move: points, objects, crossings, ledger lines, cards.
+  const directed = guideView?.direction ? item.script[guideView.step]?.move : undefined;
+  const highlight = new Set((directed?.args ?? []).map(String));
+  const hiCrossing = directed?.kind === "mark" ? `x-${directed.args[0]}-${directed.args[1]}-${directed.args[2]}` : undefined;
+  const hiCard = directed && directed.kind !== "mark" && catalog.spec(directed.kind).menu ? directed.kind : undefined;
+  const [hoverFact, setHoverFact] = useState<string | null>(null);
 
-  const shelf = item.palette.flatMap((u) => catalog.modules.get(u)!.moves).filter((s) => SLOTS[s.kind] || s.kind === "cite.equilateral");
+  // The shelf shows exactly the graded menus: cards with a type-correct binding now (review P11).
+  const onMenu = new Set([...catalog.menuAt(item.palette, "rules", ws), ...catalog.menuAt(item.palette, "tools", ws)]);
+  const shelf = item.palette.flatMap((u) => catalog.modules.get(u)!.moves)
+    .filter((s) => (SLOTS[s.kind] || s.kind === "cite.equilateral") && onMenu.has(s.unit) && s.offers(ws).length > 0);
 
   // --- taps ---------------------------------------------------------------
   const tapPoint = (id: string) => {
@@ -86,7 +99,10 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
     const b = builder as Extract<Builder, { slots: Slot[] }>;
     if (b.filled.length < b.slots.length) {
       if (b.slots[b.filled.length] === "pt") setBuilder({ ...b, filled: [...b.filled, id] });
-    } else if (b.concl.length < 4) setBuilder({ ...b, concl: [...b.concl, id] });
+    } else if (b.concl.length < 4) {
+      if (b.concl.length % 2 === 1 && b.concl[b.concl.length - 1] === id) return; // a segment needs two different points
+      setBuilder({ ...b, concl: [...b.concl, id] });
+    }
   };
   const tapCircle = (id: string) => {
     if (!builder || builder.kind === "cite.equilateral") return;
@@ -122,11 +138,18 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
         <rect width={W} height={H} fill="var(--canvas)" />
         {w.objs.map((o) =>
           o.kind === "circle"
-            ? drawObj(w, o.id, ink, false, builder && !cite ? () => tapCircle(o.id) : undefined)
-            : drawObj(w, o.id, ink, false, cite && o.kind === "seg" ? () => tapSeg(o.a, o.b) : undefined))}
+            ? drawObj(w, o.id, highlight.has(o.id) ? accent : ink, false, builder && !cite ? () => tapCircle(o.id) : undefined)
+            : drawObj(w, o.id, highlight.has(o.id) ? accent : ink, false, cite && o.kind === "seg" ? () => tapSeg(o.a, o.b) : undefined))}
+        {hoverFact && (() => {
+          const f = w.facts.find((x) => x.id === hoverFact);
+          return f?.s.map((sg, k) => {
+            const a = pt(w, sg[0]), c = pt(w, sg[1]);
+            return <line id={`fact-mark-${k}`} x1={a.x} y1={a.y} x2={c.x} y2={c.y} stroke={accent} strokeWidth={5} strokeOpacity={0.35} />;
+          });
+        })()}
         {draftShape}
         {openCrossings(w).map((c) => (
-          <circle id={`x-${c.o1}-${c.o2}-${c.idx}`} dragologyZIndex={1} transform={translate(c.xy.x, c.xy.y)} r={7} fill="transparent" stroke="var(--faint)" strokeWidth={1}
+          <circle id={`x-${c.o1}-${c.o2}-${c.idx}`} dragologyZIndex={1} transform={translate(c.xy.x, c.xy.y)} r={7} fill="transparent" stroke={hiCrossing === `x-${c.o1}-${c.o2}-${c.idx}` ? accent : "var(--faint)"} strokeWidth={hiCrossing === `x-${c.o1}-${c.o2}-${c.idx}` ? 2.5 : 1}
             style={{ cursor: "pointer" }} onClick={() => commit({ kind: "mark", args: [c.o1, c.o2, c.idx] })} />
         ))}
         {w.pts.map((p) => (
@@ -177,7 +200,7 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
               </button>
             ))}
           </div>
-          <button onClick={() => { session.undo(); setBuilder(null); refresh(); }}>Undo</button>
+          <button disabled={!!session.submitted} onClick={() => { session.undo(); setBuilder(null); refresh(); }}>Undo</button>
           <span className="muted">moves kept: {session.kept}{Number.isFinite(item.budget) ? ` / ${item.budget}` : ""}</span>
         </div>
         <div className="canvas">
@@ -186,7 +209,7 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
         </div>
         {msg && <p className={`msg ${msg.tone ?? ""}`}>{msg.text}</p>}
         <div className="row">
-          <button className="primary" onClick={() => {
+          <button className="primary" disabled={!!session.submitted} onClick={() => {
             const v = session.submit();
             setMsg(v.ok ? { text: "Pass.", tone: "good" } : { text: mode === "test" ? "Not passed." : `Not yet: ${v.error}`, tone: "bad" });
           }}>Submit</button>
@@ -196,6 +219,7 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
         {session.guide && (
           <div className="guide">
             {session.guide.done ? <p>Guide finished. Submit when ready.</p> : <>
+              {guideView?.why && <p className="why-text">Why that worked: {guideView.why}</p>}
               <p>{guideView?.goal}</p>
               {guideView?.direction && <p className="dir">{guideView.direction}</p>}
             </>}
@@ -204,7 +228,7 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
         <h4>Rules and tools</h4>
         <div className="shelf">
           {shelf.map((s) => (
-            <button key={s.kind} className={`card ${builder?.kind === s.kind ? "on" : ""}`}
+            <button key={s.kind} className={`card ${builder?.kind === s.kind ? "on" : ""}`} style={hiCard === s.kind ? { outline: "2px solid var(--accent)" } : undefined}
               onClick={() => setBuilder(s.kind === "cite.equilateral" ? { kind: s.kind } : { kind: s.kind, slots: SLOTS[s.kind].slots, filled: [], concl: [] })}>
               {SLOTS[s.kind]?.caption ?? "equilateral triangle on a segment"}
             </button>
@@ -226,7 +250,8 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
         <h4>Ledger</h4>
         <ul className="ledger">
           {ws.facts.map((f) => (
-            <li key={f.id} className={b?.filled.includes(f.id) ? "picked" : ""} onClick={() => tapFact(f.id)}>
+            <li key={f.id} className={b?.filled.includes(f.id) || highlight.has(f.id) ? "picked" : ""} onClick={() => tapFact(f.id)}
+              onMouseEnter={() => setHoverFact(f.id)} onMouseLeave={() => setHoverFact(null)}>
               {f.id}: {f.s[0]} = {f.s[1]} <span className="why">{f.given ? "given" : `(${captionOf(f.rule)})`}</span>
             </li>
           ))}

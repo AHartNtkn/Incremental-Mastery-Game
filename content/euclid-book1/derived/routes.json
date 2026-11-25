@@ -5,10 +5,10 @@
   "palette": [
    "inf.radii"
   ],
-  "cap": 2,
+  "cap": 1,
   "exhausted": true,
-  "depthCompleted": 2,
-  "states": 49,
+  "depthCompleted": 1,
+  "states": 9,
   "routes": {
    "r1": [
     "inf.radii"
@@ -29,6 +29,9 @@
    "dPlus": 1,
    "dMinus": null,
    "forced": true
+  },
+  "certificate": {
+   "status": "certified"
   }
  },
  "gate:inf.trans_seg": {
@@ -37,10 +40,10 @@
   "palette": [
    "inf.trans_seg"
   ],
-  "cap": 2,
+  "cap": 1,
   "exhausted": true,
-  "depthCompleted": 2,
-  "states": 1266,
+  "depthCompleted": 1,
+  "states": 50,
   "routes": {
    "r1": [
     "inf.trans_seg"
@@ -61,6 +64,9 @@
    "dPlus": 1,
    "dMinus": null,
    "forced": true
+  },
+  "certificate": {
+   "status": "certified"
   }
  },
  "equilateral-on-segment": {
@@ -86,9 +92,207 @@
     "choose[inf.trans_seg]",
     "judge-not[inf.radii]",
     "inf.trans_seg"
+   ],
+   "r2": [
+    "op.circle",
+    "op.circle",
+    "op.mark",
+    "op.join",
+    "inf.radii",
+    "op.join",
+    "inf.radii",
+    "choose[inf.trans_seg]",
+    "judge-not[inf.radii]",
+    "inf.trans_seg"
+   ],
+   "r3": [
+    "op.circle",
+    "op.circle",
+    "op.mark",
+    "op.join",
+    "inf.radii",
+    "inf.radii",
+    "op.join",
+    "choose[inf.trans_seg]",
+    "judge-not[inf.radii]",
+    "inf.trans_seg"
+   ],
+   "r4": [
+    "op.circle",
+    "op.circle",
+    "op.mark",
+    "op.join",
+    "inf.radii",
+    "inf.radii",
+    "choose[inf.trans_seg]",
+    "judge-not[inf.radii]",
+    "inf.trans_seg",
+    "op.join"
+   ],
+   "r5": [
+    "op.circle",
+    "op.circle",
+    "op.mark",
+    "inf.radii",
+    "op.join",
+    "op.join",
+    "inf.radii",
+    "choose[inf.trans_seg]",
+    "judge-not[inf.radii]",
+    "inf.trans_seg"
+   ],
+   "r6": [
+    "op.circle",
+    "op.circle",
+    "op.mark",
+    "inf.radii",
+    "op.join",
+    "inf.radii",
+    "op.join",
+    "choose[inf.trans_seg]",
+    "judge-not[inf.radii]",
+    "inf.trans_seg"
+   ],
+   "r7": [
+    "op.circle",
+    "op.circle",
+    "op.mark",
+    "inf.radii",
+    "op.join",
+    "inf.radii",
+    "choose[inf.trans_seg]",
+    "judge-not[inf.radii]",
+    "inf.trans_seg",
+    "op.join"
+   ],
+   "r8": [
+    "op.circle",
+    "op.circle",
+    "op.mark",
+    "inf.radii",
+    "inf.radii",
+    "op.join",
+    "op.join",
+    "choose[inf.trans_seg]",
+    "judge-not[inf.radii]",
+    "inf.trans_seg"
+   ],
+   "r9": [
+    "op.circle",
+    "op.circle",
+    "op.mark",
+    "inf.radii",
+    "inf.radii",
+    "op.join",
+    "choose[inf.trans_seg]",
+    "judge-not[inf.radii]",
+    "inf.trans_seg",
+    "op.join"
+   ],
+   "r10": [
+    "op.circle",
+    "op.circle",
+    "op.mark",
+    "inf.radii",
+    "inf.radii",
+    "choose[inf.trans_seg]",
+    "judge-not[inf.radii]",
+    "inf.trans_seg",
+    "op.join",
+    "op.join"
    ]
   },
   "witnesses": [
+   [
+    "circle centre A through B",
+    "circle centre B through A",
+    "mark where the circle centre A through B meets the circle centre B through A",
+    "join AC",
+    "join BC",
+    "AB = AC by radii of one circle from o2, B, C",
+    "AB = BC by radii of one circle from o3, A, C",
+    "AC = BC by equal to the same are equal from f1, f2"
+   ],
+   [
+    "circle centre A through B",
+    "circle centre B through A",
+    "mark where the circle centre A through B meets the circle centre B through A",
+    "join AC",
+    "join BC",
+    "AB = AC by radii of one circle from o2, B, C",
+    "AB = BC by radii of one circle from o3, A, C",
+    "AC = BC by equal to the same are equal from f1, f2"
+   ],
+   [
+    "circle centre A through B",
+    "circle centre B through A",
+    "mark where the circle centre A through B meets the circle centre B through A",
+    "join AC",
+    "join BC",
+    "AB = AC by radii of one circle from o2, B, C",
+    "AB = BC by radii of one circle from o3, A, C",
+    "AC = BC by equal to the same are equal from f1, f2"
+   ],
+   [
+    "circle centre A through B",
+    "circle centre B through A",
+    "mark where the circle centre A through B meets the circle centre B through A",
+    "join AC",
+    "join BC",
+    "AB = AC by radii of one circle from o2, B, C",
+    "AB = BC by radii of one circle from o3, A, C",
+    "AC = BC by equal to the same are equal from f1, f2"
+   ],
+   [
+    "circle centre A through B",
+    "circle centre B through A",
+    "mark where the circle centre A through B meets the circle centre B through A",
+    "join AC",
+    "join BC",
+    "AB = AC by radii of one circle from o2, B, C",
+    "AB = BC by radii of one circle from o3, A, C",
+    "AC = BC by equal to the same are equal from f1, f2"
+   ],
+   [
+    "circle centre A through B",
+    "circle centre B through A",
+    "mark where the circle centre A through B meets the circle centre B through A",
+    "join AC",
+    "join BC",
+    "AB = AC by radii of one circle from o2, B, C",
+    "AB = BC by radii of one circle from o3, A, C",
+    "AC = BC by equal to the same are equal from f1, f2"
+   ],
+   [
+    "circle centre A through B",
+    "circle centre B through A",
+    "mark where the circle centre A through B meets the circle centre B through A",
+    "join AC",
+    "join BC",
+    "AB = AC by radii of one circle from o2, B, C",
+    "AB = BC by radii of one circle from o3, A, C",
+    "AC = BC by equal to the same are equal from f1, f2"
+   ],
+   [
+    "circle centre A through B",
+    "circle centre B through A",
+    "mark where the circle centre A through B meets the circle centre B through A",
+    "join AC",
+    "join BC",
+    "AB = AC by radii of one circle from o2, B, C",
+    "AB = BC by radii of one circle from o3, A, C",
+    "AC = BC by equal to the same are equal from f1, f2"
+   ],
+   [
+    "circle centre A through B",
+    "circle centre B through A",
+    "mark where the circle centre A through B meets the circle centre B through A",
+    "join AC",
+    "join BC",
+    "AB = AC by radii of one circle from o2, B, C",
+    "AB = BC by radii of one circle from o3, A, C",
+    "AC = BC by equal to the same are equal from f1, f2"
+   ],
    [
     "circle centre A through B",
     "circle centre B through A",
@@ -117,7 +321,10 @@
    "op.circle",
    "op.join",
    "op.mark"
-  ]
+  ],
+  "certificate": {
+   "status": "certified"
+  }
  },
  "copy-segment-to-point": {
   "item": "copy-segment-gate",
@@ -128,13 +335,78 @@
    "inf.sub_seg",
    "tool.equilateral"
   ],
-  "cap": 12,
+  "cap": 13,
   "exhausted": false,
   "depthCompleted": 5,
-  "states": 400001,
+  "states": 1500001,
   "routes": {},
   "witnesses": [],
-  "forced": [],
-  "possible": []
+  "certificate": {
+   "status": "reject",
+   "completedDepth": 5,
+   "cap": 13,
+   "shortest": {
+    "lower": 6,
+    "upper": 13,
+    "exact": false
+   },
+   "forcedAtMost": [
+    "choose[inf.radii]",
+    "choose[inf.sub_seg]",
+    "choose[inf.trans_seg]",
+    "inf.radii",
+    "inf.sub_seg",
+    "inf.trans_seg",
+    "judge-not[inf.radii]",
+    "judge-not[inf.sub_seg]",
+    "judge-not[inf.trans_seg]",
+    "judge-not[tool.equilateral]",
+    "op.circle",
+    "op.extend",
+    "op.join",
+    "op.mark",
+    "tool.equilateral"
+   ],
+   "possibleAtLeast": [
+    "choose[inf.radii]",
+    "choose[inf.sub_seg]",
+    "choose[inf.trans_seg]",
+    "choose[tool.equilateral]",
+    "inf.radii",
+    "inf.sub_seg",
+    "inf.trans_seg",
+    "judge-not[inf.radii]",
+    "judge-not[inf.sub_seg]",
+    "judge-not[inf.trans_seg]",
+    "judge-not[tool.equilateral]",
+    "op.circle",
+    "op.extend",
+    "op.join",
+    "op.mark",
+    "tool.equilateral"
+   ],
+   "certifiedTies": [
+    "choose[tool.equilateral]"
+   ],
+   "disposition": "reject: a certified tie within the cap",
+   "witnesses": [
+    [
+     "circle centre B through C",
+     "join AB",
+     "equilateral triangle on AB (side 0)",
+     "extend DA beyond A",
+     "extend DB beyond B",
+     "mark where the circle centre B through C meets DB extended beyond B",
+     "circle centre D through E",
+     "mark where DA extended beyond A meets the circle centre D through E",
+     "BC = BE by radii of one circle from o2, C, E",
+     "DE = DF by radii of one circle from o8, E, F",
+     "AD = BD by sides of a constructed equilateral triangle from A, B, D",
+     "BE = AF by equals from equals from f2, f3",
+     "BC = AF by equal to the same are equal from f1, f4"
+    ]
+   ],
+   "witnessOrders": 499
+  }
  }
 }

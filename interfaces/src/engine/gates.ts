@@ -2,7 +2,7 @@
 // Each gate returns pass/fail with findings; nothing here is waived silently.
 
 import { annotated } from "./annotate";
-import { enumerateRoutes, twoDistance, type Enumeration } from "./enumerate";
+import { enumerateRoutes, partialCertificate, twoDistance, type Enumeration } from "./enumerate";
 import { sameMove } from "./guide";
 import { Session, type Catalog } from "./session";
 import type { Item, Move } from "./types";
@@ -53,8 +53,11 @@ function walk<S>(cat: Catalog<S>, item: Item<S>, seed: number, steps: number, wr
 const canon = (ms: Move[]) => ms.map((m) => `${m.kind}(${m.args.join(",")})`).sort().join(";");
 
 /** G2: lessons and tests offer the same moves and reach the same states. */
-export function g2ModeBlind<S>(cat: Catalog<S>, items: Item<S>[], walks = 20): GateResult {
+export function g2ModeBlind<S>(cat: Catalog<S>, items: Item<S>[], walks = 20, moduleSources: Record<string, string> = {}): GateResult {
   const f: string[] = [];
+  // Modules must not be able to see a mode at all: no reference to one anywhere in their source (review P9).
+  for (const [path, src] of Object.entries(moduleSources))
+    if (/\bmode\b|["'](lesson|test|guide)["']/.test(src.replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, ""))) f.push(`${path}: refers to a mode`);
   for (const sp of cat.specs.values()) {
     if (sp.offers.length > 1 || sp.apply.length > 2 || sp.verdict.length > 2 || sp.accepts.length > 2) f.push(`${sp.kind}: a move function takes an extra argument (mode?)`);
   }
@@ -75,30 +78,45 @@ export function g2ModeBlind<S>(cat: Catalog<S>, items: Item<S>[], walks = 20): G
   return ok("G2 mode blindness", f);
 }
 
-/** G3: every unit effect comes from one commit of that unit; every other effect is floor or base. */
+/** G3: every change a commit makes is read off the states (not the move's own report) and must be
+ *  floor or base, or a step of the committing unit itself; statements only from statement moves. */
 export function g3NoAutomation<S>(cat: Catalog<S>, items: Item<S>[], sources: Record<string, string>): GateResult {
   const f: string[] = [];
   const baseUnits = new Set(cat.base.map((b) => b.unit));
-  const check = (s: Session<S>, label: string) => {
-    for (const e of s.log) {
-      if (!e.accepted || e.unit === "glue") continue;
-      const sp = cat.spec(e.move.kind);
-      for (const x of e.effects) {
-        if (!sp.effects.includes(x.kind)) f.push(`${label}: ${sp.kind} produced undeclared effect ${x.kind}`);
-        if (x.unit && x.unit !== e.unit) f.push(`${label}: ${sp.kind} (unit ${e.unit}) performed a step of ${x.unit}`);
-        if (!x.unit && !baseUnits.has(e.unit)) f.push(`${label}: ${sp.kind} produced an unowned effect ${x.kind} outside base`);
+  if (!cat.audit) f.push("the catalog declares no state audit, so effects cannot be checked");
+  const run = (it: Item<S>, pick: (s: Session<S>) => Move | undefined, label: string) => {
+    const s = new Session(cat, it, "test", () => 0);
+    for (let i = 0; i < 20; i++) {
+      const m = pick(s);
+      if (!m) break;
+      const before = s.state;
+      const r = s.commit(m);
+      if (!r.accepted || !cat.audit) continue;
+      const sp = cat.spec(m.kind);
+      for (const x of cat.audit(before, s.state)) {
+        if (x.unit && x.unit !== sp.unit) f.push(`${label}: ${sp.kind} (unit ${sp.unit}) made a change owned by ${x.unit}`);
+        if (x.kind === "statement" && (baseUnits.has(sp.unit) || !sp.effects.includes("statement"))) f.push(`${label}: ${sp.kind} wrote a statement`);
+      }
+      for (const e of s.log[s.log.length - 1].effects) {
+        if (!sp.effects.includes(e.kind)) f.push(`${label}: ${sp.kind} reported undeclared effect ${e.kind}`);
+        if (e.unit && e.unit !== sp.unit) f.push(`${label}: ${sp.kind} reported a step of ${e.unit}`);
       }
     }
   };
   for (const it of items) {
-    const s = new Session(cat, it, "test", () => 0);
-    for (const st of it.script) s.commit(st.move);
-    check(s, `${it.id} script`);
-    for (let w = 0; w < 10; w++) walk(cat, it, w + 100, 8, 3).forEach((x) => check(x, `${it.id} walk ${w}`));
+    let k = 0;
+    run(it, () => it.script[k++]?.move, `${it.id} script`);
+    for (let w = 0; w < 10; w++) {
+      const r = rand(w + 100);
+      run(it, (s) => {
+        const offers = s.offers();
+        return offers.length ? offers[Math.floor(r() * offers.length)] : undefined;
+      }, `${it.id} walk ${w}`);
+    }
   }
-  // Only search and gates may call an oracle; sessions, the guide and views never do.
+  // Only search and the gates may call an oracle; everything else, kit and skills included, may not.
   for (const [path, src] of Object.entries(sources))
-    if (/\.oracle\b|oracle\?\.\(/.test(src) && !/engine\/(enumerate|gates)\.ts$/.test(path) && !/\/kit\/|\/skills\//.test(path)) f.push(`${path}: calls an oracle`);
+    if (/\.oracle\s*\(|\.oracle\?\.\(|oracle\?\.\(|\boracle\(/.test(src) && !/engine\/(enumerate|gates)\.ts$/.test(path)) f.push(`${path}: calls an oracle`);
   const guideSrc = Object.entries(sources).find(([p]) => p.endsWith("engine/guide.ts"))?.[1] ?? "";
   if (/\.apply\(|from "\.\/session"/.test(guideSrc)) f.push("engine/guide.ts can reach apply or the session");
   return ok("G3 no automation", f);
@@ -135,15 +153,18 @@ export function g5Guide<S>(cat: Catalog<S>, it: Item<S>): GateResult {
   if (JSON.stringify(s.state) !== before) f.push("state changed with no player move");
   t = 0;
   const g = s.guide!;
-  for (const [i, st] of it.script.entries()) {
+  const steps = annotated(cat, it);
+  for (const [i, st] of steps.entries()) {
     const early = g.view(t + 10), late = g.view(t + 2000);
     if (!early.goal) f.push(`step ${i}: no goal at onset`);
     if (early.direction) f.push(`step ${i}: direction shown before the delay`);
     if (st.instructional && !late.direction) f.push(`step ${i}: no direction after the delay`);
-    const wrong = s.offers().find((m) => !sameMove(m, st.move));
+    const wrong = s.offers().find((m) => !sameMove(m, st.move) && cat.spec(m.kind).key(s.state, m) !== cat.spec(st.move.kind).key(s.state, st.move));
     if (wrong) {
       const r = s.commit(wrong);
       if (r.accepted) f.push(`step ${i}: guide accepted a move it did not direct`);
+      const dir = annotated(cat, it)[i].direction;
+      if (dir && r.explanation?.includes(dir)) f.push(`step ${i}: a refusal before the reveal showed the direction`);
     }
     t += i % 2 ? 300 : 2500; // alternate unaided and directed commits
     const r = s.commit(st.move);
@@ -152,15 +173,33 @@ export function g5Guide<S>(cat: Catalog<S>, it: Item<S>): GateResult {
     if (rec.directed !== (i % 2 === 0 && st.instructional)) f.push(`step ${i}: directed flag wrong`);
   }
   if (!g.done) f.push("guide did not finish");
+  // Undo steps the guide back, and redoing the step is accepted again.
+  if (it.script.length) {
+    s.undo();
+    if (g.step !== it.script.length - 1) f.push("undo did not step the guide back");
+    if (!s.commit(it.script[it.script.length - 1].move).accepted) f.push("redo after undo refused");
+  }
   if (!s.submit().ok) f.push("guided run does not pass");
   return ok("G5 guide never plays", f, it.id);
 }
 
 /** G7: exhaustive routes, no tie, claim forced, every other unit has a gate somewhere. */
-export function g7Routes<S>(cat: Catalog<S>, it: Item<S>, e: Enumeration, realizedUnits: Set<string>): GateResult {
+export function g7Routes<S>(cat: Catalog<S>, it: Item<S>, e: Enumeration, realizedUnits: Set<string>, preds?: Set<string>): GateResult {
   const f: string[] = [];
+  // Palette rule (note 15 §7.15 item 10): base + strict predecessors + own unit.
+  if (preds) for (const u of it.palette) {
+    const n = cat.modules.get(u)?.node;
+    if (u !== it.claim && n && !preds.has(n)) f.push(`palette unit ${u} (node ${n}) is not a strict predecessor of ${it.node}`);
+  }
   const baseUnits = new Set(cat.base.map((b) => b.unit));
-  if (!e.exhausted) f.push(`search not exhausted: every route of at most ${e.depthCompleted} moves was checked, the cap is ${e.budget} (${e.states} states)`);
+  if (!e.exhausted) {
+    // theory/37 Q4: state only what the completed prefix and proved witnesses support
+    const c = partialCertificate(cat, it, e);
+    f.push(`search not exhausted: every route of at most ${e.depthCompleted} moves was checked, the cap is ${e.budget} (${e.states} states); ${c.disposition}`);
+    if (c.certifiedTies.length) f.push(`certified tie from witnesses: ${c.certifiedTies.join(", ")}`);
+    for (const u of c.forcedAtMost) if (!baseUnits.has(u) && u !== it.claim && !realizedUnits.has(u)) f.push(`may call ${u} (on every witness), whose gate is not realized`);
+    return ok("G7 routes", f, it.id);
+  }
   if (!e.routes.length && e.exhausted) f.push("no successful route within the cap");
   const tied = e.possible.filter((u) => !e.forced.includes(u));
   if (tied.length) f.push(`tie: units on some routes but not all: ${tied.join(", ")}`);
@@ -190,11 +229,24 @@ export function g8WrongOptions<S>(cat: Catalog<S>, it: Item<S>): GateResult {
     }
     s.commit(st.move);
   }
-  for (const mod of cat.modules.values())
-    for (const menu of mod.menus ?? []) {
-      if (menu.options.length < 2) f.push(`${mod.unit} menu ${menu.site}: fewer than two options`);
-      for (const o of menu.options) if (o !== menu.options[0] && !menu.foils[o]) f.push(`${mod.unit} menu ${menu.site}: foil ${o} names no confusion`);
+  // The prompt must not name a statement the item asks the player to make (review P2).
+  for (const st of it.script) {
+    const a = st.move.args, n = a.length;
+    if (cat.spec(st.move.kind).effects.includes("statement") && n >= 2) {
+      const [x, y] = [String(a[n - 2]), String(a[n - 1])];
+      if (it.kind === "gate" && (it.prompt.includes(`${x} = ${y}`) || it.prompt.includes(`${y} = ${x}`))) f.push(`prompt names the statement ${x} = ${y}`);
     }
+  }
+  // Every menu the palette uses is declared, and every option names the confusion it detects.
+  const decls = [...cat.modules.values()].flatMap((m) => m.menus ?? []);
+  const groups = new Set(cat.visible(it.palette).map((x) => x.menu).filter((x): x is string => !!x));
+  for (const gname of groups) {
+    const d = decls.find((x) => x.site === gname);
+    if (!d) { f.push(`menu ${gname} is not declared`); continue; }
+    for (const u of cat.visible(it.palette).filter((x) => x.menu === gname).map((x) => x.unit))
+      if (!d.options.includes(u)) f.push(`menu ${gname}: option ${u} not declared`);
+    for (const o of d.options) if (!d.foils[o]) f.push(`menu ${gname}: option ${o} names no confusion it detects as a foil`);
+  }
   return ok("G8 wrong options", f, it.id);
 }
 

@@ -58,12 +58,18 @@ function subFollows(s: EState, wholes: string, parts: string): [string, string][
 }
 
 export const subDef: InferenceDef = {
-  unit: "inf.sub_seg", kind: "infer.sub", slots: ["fact", "fact"], caption: "equals from equals",
+  unit: "inf.sub_seg", kind: "infer.sub", slots: ["fact", "fact"], caption: "equals from equals", maxDeps: 12,
   premiseError: () => null,
   follows: (s, [f1, f2]) => [...subFollows(s, f1, f2), ...subFollows(s, f2, f1)],
   conclusionSegs: (s, [f1, f2]) => segsAmong([...fact(s, f1)!.s, ...fact(s, f2)!.s].join("").split("")),
-  deps: (_s, [f1, f2]) => [`fact:${f1}`, `fact:${f2}`],
+  // the betweenness it reads is enabled by the objects and marks of the four points (review S1)
+  deps: (s, [f1, f2]) => [`fact:${f1}`, `fact:${f2}`, ...betweenDeps(s, f1, f2)],
 };
+
+function betweenDeps(s: EState, f1: string, f2: string): string[] {
+  const pts = new Set([...fact(s, f1)!.s, ...fact(s, f2)!.s].join("").split(""));
+  return s.objs.filter((o) => o.kind !== "circle").flatMap((o) => [...pts].filter((p) => onObj(s, p, o.id)).map((p) => `on:${p}:${o.id}`));
+}
 
 const inferenceModule = (def: InferenceDef, node: string, ann: { goal: string; direction: string; why: string }, explainExtra = ""): SkillModule<EState> => ({
   unit: def.unit, role: "infer", node, moves: [inferenceSpec(def)], oracle: inferenceOracle(def),
@@ -71,11 +77,26 @@ const inferenceModule = (def: InferenceDef, node: string, ann: { goal: string; d
   explain: (_s, _m, v) => `${v.error ?? ""} ${explainExtra}`.trim(),
 });
 
-export const RADII = inferenceModule(radiiDef, "gate:inf.radii", {
+/** The rule shelf, declared once (theory/25 C3). A card is on the menu when it has a type-correct
+ *  binding in the current state; each foil names the confusion picking it would show. */
+export const RULES_MENU = {
+  site: "rules",
+  options: ["inf.radii", "inf.trans_seg", "inf.sub_seg", "tool.equilateral"],
+  foils: {
+    "inf.radii": "treating any two segments from one point as radii, without a circle through both ends",
+    "inf.trans_seg": "chaining two equalities that share no segment",
+    "inf.sub_seg": "taking away parts that do not start at the shared end or do not lie along the wholes",
+    "tool.equilateral": "reading equal sides off a triangle that was not built with the construction",
+  },
+  responseModel: "A player who wants a rule that is not on the shelf commits the closest card or no statement; both are scored as errors of the chosen card.",
+};
+
+export const RADII_BASE = inferenceModule(radiiDef, "gate:inf.radii", {
   goal: "Show two segments are equal.",
   direction: "Drag the card '{caption}' to the ledger, tap the circle and the two points on it, then name {3} and {4}.",
   why: "Every point marked on a circle is the same distance from its centre as the point it was drawn through.",
 }, "A radius runs from the circle's centre to a point marked on that circle.");
+export const RADII: SkillModule<EState> = { ...RADII_BASE, menus: [RULES_MENU] };
 
 export const TRANS = inferenceModule(transDef, "gate:inf.trans_seg", {
   goal: "Combine two statements that share a segment.",

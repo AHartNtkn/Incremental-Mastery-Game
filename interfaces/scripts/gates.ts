@@ -3,8 +3,9 @@
 // Output: content/euclid-book1/derived/{routes.json,gates_report.md}. Exit 1 if any gate fails.
 
 import { readFileSync, readdirSync, statSync, writeFileSync, mkdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { join, relative } from "node:path";
-import { enumerateRoutes, twoDistance } from "../src/engine/enumerate";
+import { enumerateRoutes, partialCertificate, twoDistance } from "../src/engine/enumerate";
 import { g1Contract, g2ModeBlind, g3NoAutomation, g4Solvable, g5Guide, g7Routes, g8WrongOptions, g9Log, type GateResult, type Registry } from "../src/engine/gates";
 import { catalog } from "../src/euclid/catalog";
 import { SLICE_ITEMS } from "../src/euclid/skills/items";
@@ -15,7 +16,7 @@ const limitArg = process.argv.indexOf("--state-limit");
 const stateLimit = limitArg > 0 ? Number(process.argv[limitArg + 1]) : 1_500_000;
 
 const reg: Registry = JSON.parse(readFileSync(join(ROOT, "src/euclid/registry.json"), "utf8"));
-const PENDING_BASE = ["op.mark"]; // marking a crossing: base per README, not yet in traces.py BASE
+const PENDING_BASE: string[] = []; // units declared base here before the registry has them (none now)
 
 const sources: Record<string, string> = {};
 (function scan(d: string) {
@@ -28,11 +29,20 @@ const sources: Record<string, string> = {};
 
 const results: GateResult[] = [];
 results.push(g1Contract(catalog, SLICE_ITEMS, reg, PENDING_BASE));
-results.push(g2ModeBlind(catalog, SLICE_ITEMS));
+results.push(g2ModeBlind(catalog, SLICE_ITEMS, 20, Object.fromEntries(Object.entries(sources).filter(([p]) => /euclid\/(kit|skills)\//.test(p)))));
 results.push(g3NoAutomation(catalog, SLICE_ITEMS, sources));
 results.push(g9Log(catalog, SLICE_ITEMS));
 
 const realized = new Set(SLICE_ITEMS.map((i) => i.claim));
+// Strict predecessors from the DAG thread's current build (palette rule, note 15 §7.15 item 10).
+const DAG = join(ROOT, "../content/euclid-book1/containment_report.md");
+const edges = [...readFileSync(DAG, "utf8").split("## Covering edges")[1]?.split("\n## ")[0].matchAll(/- `([^`]+)` → `([^`]+)`/g) ?? []].map((m) => [m[1], m[2]]);
+const preds = (n: string) => {
+  const out = new Set<string>(); let frontier = [n];
+  while (frontier.length) { const next: string[] = []; for (const x of frontier) for (const [a, b] of edges) if (b === x && !out.has(a)) { out.add(a); next.push(a); } frontier = next; }
+  return out;
+};
+
 const derived: Record<string, unknown> = {};
 const diffs: string[] = [];
 for (const it of SLICE_ITEMS) {
@@ -42,28 +52,35 @@ for (const it of SLICE_ITEMS) {
   const t = Date.now();
   const e = enumerateRoutes(catalog, it, { stateLimit });
   console.error(`${it.id}: ${e.states} states, ${Date.now() - t} ms, exhausted ${e.exhausted}`);
-  results.push(g7Routes(catalog, it, e, realized));
+  results.push(g7Routes(catalog, it, e, realized, preds(it.node)));
   const claimDist = it.palette.includes(it.claim) ? twoDistance(e, (r) => r.units.includes(it.claim)) : undefined;
   const uniq = [...new Map(e.routes.map((r) => [r.units.join(" "), r])).values()];
   derived[it.node] = {
     item: it.id, claim: it.claim, palette: it.palette, cap: it.budget, exhausted: e.exhausted, depthCompleted: e.depthCompleted,
     states: e.states, routes: Object.fromEntries(uniq.map((r, i) => [`r${i + 1}`, r.units])), witnesses: uniq.map((r) => r.moves),
-    forced: e.forced, possible: e.possible, twoDistance: claimDist,
+    forced: e.exhausted ? e.forced : undefined, possible: e.exhausted ? e.possible : undefined, twoDistance: e.exhausted ? claimDist : undefined,
+    // theory/37 Q4: a non-exhausted search publishes bounds and a disposition, never a route set
+    certificate: e.exhausted ? { status: "certified" } : (({ witnesses, ...c }) => ({ ...c, witnesses: [...new Map(witnesses.map((w) => [[...w.moves].sort().join("|"), w.moves])).values()], witnessOrders: witnesses.length }))(partialCertificate(catalog, it, e)),
   };
-  // G6: compare with the hand traces (non-base units, as multisets)
-  const hand = reg.problems[it.node];
-  const strip = (us: string[]) => us.filter((u) => !reg.base.includes(u) && !PENDING_BASE.includes(u)).sort().join(" ");
-  if (!hand) diffs.push(`${it.node}: no hand trace (generated gate); derived routes are new`);
-  else {
-    const h = new Set(Object.values(hand).map(strip)), d = new Set(uniq.map((r) => strip(r.units)));
-    const onlyH = [...h].filter((x) => !d.has(x)), onlyD = [...d].filter((x) => !h.has(x));
-    if (onlyH.length || onlyD.length) diffs.push(`${it.node}: hand-only routes [${onlyH.join(" | ")}]; derived-only routes [${onlyD.join(" | ")}]`);
-  }
 }
-results.push({ gate: "G6 edges from real traces", pass: diffs.length === 0, findings: diffs });
-
 mkdirSync(OUT, { recursive: true });
 writeFileSync(join(OUT, "routes.json"), JSON.stringify(derived, null, 1) + "\n");
+// G6: rebuild the DAG with the DAG thread's own build on these routes and compare with the committed DAG.
+// The report file belongs to the DAG work: it is restored afterwards, and any difference is a trace change to hand off.
+const committed = readFileSync(DAG, "utf8");
+try {
+  execFileSync("python3", [join(ROOT, "../content/euclid-book1/containment.py")], { cwd: join(ROOT, ".."), stdio: "pipe" });
+  const rebuilt = readFileSync(DAG, "utf8");
+  if (rebuilt !== committed) diffs.push("the DAG rebuilt on these routes differs from the committed DAG: hand the routes to the DAG thread");
+  if (!/One new unit per node: every node passes/.test(rebuilt)) diffs.push("rebuilt DAG: a node introduces more than one new unit");
+  if (!/Lesson availability: every node passes/.test(rebuilt)) diffs.push("rebuilt DAG: a lesson is unavailable when it opens");
+  for (const it of SLICE_ITEMS) if (!new RegExp(`Realized by enumerating[^\\n]*${it.node.replace(/[.:]/g, "\\$&")}`).test(rebuilt)) diffs.push(`${it.node}: not counted as realized by the DAG build`);
+} catch (e) {
+  diffs.push(`containment.py failed: ${(e as Error).message.split("\n")[0]}`);
+} finally {
+  writeFileSync(DAG, committed);
+}
+results.push({ gate: "G6 edges from real traces", pass: diffs.length === 0, findings: diffs });
 const lines = ["# Gate report: Book I interface slice", "", "Generated by `interfaces/scripts/gates.ts`. Subject content.", "",
   "| Gate | Item | Result | Findings |", "|---|---|---|---|",
   ...results.map((r) => `| ${r.gate} | ${r.item ?? "all"} | ${r.pass ? "pass" : "**fail**"} | ${r.findings.slice(0, 6).join("; ").replace(/\|/g, "\\|")}${r.findings.length > 6 ? ` (+${r.findings.length - 6} more)` : ""} |`)];

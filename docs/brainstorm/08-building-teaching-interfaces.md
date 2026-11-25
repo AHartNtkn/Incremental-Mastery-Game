@@ -153,9 +153,47 @@ registry or base changes. A module ships only when all pass.
 | G4 | **Solvability** | Each item's annotated script, run through the guide in test mode, passes the checker; geometry scripts replay on fresh givens (90 draws bounds the failure rate at 5% with 99% confidence, §7.9 item 9). |
 | G5 | **Guide never plays** | The guide runner has no way to apply a move; a property test that it advances only on player move events, and that the goal is shown before the direction. |
 | G6 | **Edges from real traces** | Enumerated routes written to `derived/routes.json`; `containment.py` rebuilt on them; the resulting DAG must equal the committed one, or the diff goes to the DAG thread as a trace change. |
-| G7 | **One new unit, no shortcut, no tie** | From the derived routes: each gate item's routes share the claimed unit (∩ contains it); the item's new units on the DAG are exactly one; where a shortcut exists, d₊ ≤ budget < d₋; routes whose unit sets differ are reported as ties. |
+| G7 | **One new unit, no shortcut, no tie** | From the derived routes: each gate item's routes share the claimed unit (∩ contains it); the item's new units on the DAG are exactly one; where a shortcut exists, d₊ ≤ budget < d₋; routes whose unit sets differ are reported as ties. A search that is not exhausted fails G7 and publishes a partial certificate (§4.1). |
 | G8 | **Wrong options** | Every choice or recognition site has at least two committable options; each foil is committable, is graded wrong by the checker, and names the confusion it detects; required confusable pairs are both present; nothing in the rendering marks the right option (no disabled foils, no snapping to the answer only). Guess floor 1/m recorded. |
 | G9 | **Log is complete** | Replaying the log reproduces the final state and the call tree; every required field is present; returns close only their own slot. |
+
+### 4.1 Certifying a route set (theory 37)
+
+G6 and G7 rest on the route set, so the route search is itself gated.
+The rules taken from [theory 37](../theory/37-certifying-route-sets-resolution.md):
+
+- **Admitted** means a success with no smaller successful subset. The
+  search checks this over sets of commits, so a commit's key must not
+  depend on labels or on the order premises were picked. Keys are tested
+  by searching the script's own moves alone (below): a key that splits
+  one commit into two shows up as the script failing to find itself.
+- **Order matters for decision events.** A set key shares all orders of
+  the same commits, so every success is replayed in every order and each
+  distinct event sequence is its own route.
+- **Exhaustion is reported, never assumed.** A search that stops at the
+  state limit publishes a partial certificate instead of a route set:
+  the completed depth k; the shortest admitted length (exact if found by
+  k, otherwise between k+1 and the shortest proved witness); forced ⊆
+  ∩ and possible ⊇ ∪ over the witnesses; units witnessed on some routes
+  and absent from others (a certified tie); and the claim's two
+  distances as bounds.
+- **Witnesses.** The routes found by depth k, plus an exhaustive search
+  restricted to the moves of the item's own script. Every subset of the
+  script's moves is in that search, so each minimal success it finds is
+  admitted for the whole item.
+- **Disposition.** A certified tie or bypass within the cap rejects the
+  item as written. Otherwise it stays provisional and earns no credit; if
+  routes exist by k, lowering the cap to k is offered as a format change
+  priced as in theory 37 Q3; with none by k, a cap of k is unsolvable.
+- **Long items.** Before building one, price the search: exact methods
+  whose cost does not grow with the construction sets (a bounded symbolic
+  encoding, goal regression, symmetry or order reductions) are exact only
+  under the conditions theory 37 states, and each must keep the
+  smaller-competitor test. Calling a tool as one macro move is exact only
+  when the provider passes the Q2 checks (entry and return fixed by the
+  contract, no caller uses an intermediate object, matching and minimality
+  preserved). Otherwise choose among givens, palette mask, tighter cap or
+  split by declared cost (Q3).
 
 ## 5. Independent review and playtest
 

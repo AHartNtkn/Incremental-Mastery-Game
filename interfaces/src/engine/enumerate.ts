@@ -28,7 +28,7 @@ export type Enumeration = {
 type Commit = { key: string; unit: string; events: string[]; desc: string; deps: number[] };
 type Node<S> = { state: S; keys: string[]; commits: Commit[]; owner: Map<string, number>; used: Set<number> };
 
-export function enumerateRoutes<S>(catalog: Catalog<S>, item: Item<S>, opts: { seed?: number; stateLimit?: number; budget?: number } = {}): Enumeration {
+export function enumerateRoutes<S>(catalog: Catalog<S>, item: Item<S>, opts: { seed?: number; stateLimit?: number; budget?: number; onlyKeys?: Set<string> } = {}): Enumeration {
   const budget = Math.min(opts.budget ?? item.budget, item.budget);
   const limit = opts.stateLimit ?? 2_000_000;
   const specs = catalog.visible(item.palette);
@@ -41,7 +41,10 @@ export function enumerateRoutes<S>(catalog: Catalog<S>, item: Item<S>, opts: { s
       const ms = mod.role === "base" ? sp.offers(s) : (mod.oracle?.(s) ?? []).filter((m) => m.kind === sp.kind);
       for (const m of ms) {
         const k = `${m.kind}|${m.args.join(",")}`;
-        if (!seen.has(k)) { seen.add(k); out.push([sp, m]); }
+        if (seen.has(k)) continue;
+        seen.add(k);
+        if (opts.onlyKeys && !opts.onlyKeys.has(sp.key(s, m))) continue;
+        out.push([sp, m]);
       }
     }
     return out;
@@ -65,6 +68,8 @@ export function enumerateRoutes<S>(catalog: Catalog<S>, item: Item<S>, opts: { s
         visited.add(id);
         if (++states > limit) { exhausted = false; break; }
         const deps = [...new Set(sp.deps(node.state, m).map((p) => node.owner.get(p)).filter((x): x is number => x !== undefined))];
+        // the pruning bound rests on these declarations, so they are checked, not trusted (review S1)
+        if (deps.length > sp.maxDeps) throw new Error(`${sp.kind} depends on ${deps.length} commits, declared at most ${sp.maxDeps}`);
         const { state } = sp.apply(node.state, m);
         const idx = node.commits.length;
         const owner = new Map(node.owner);
@@ -76,6 +81,8 @@ export function enumerateRoutes<S>(catalog: Catalog<S>, item: Item<S>, opts: { s
         const keySet = new Set(keys);
         if (successes.some((x) => [...x.keys].every((k) => keySet.has(k)))) continue; // superset of a success
         if (item.grade(state).ok) {
+          const leaves = commits.length - used.size;
+          if (leaves > item.goalLeaves) throw new Error(`${item.id}: a success has ${leaves} unconsumed commits, goalLeaves is ${item.goalLeaves}`);
           successes.push({ keys: keySet, route: { units: commits.flatMap((c) => c.events), moves: commits.map((c) => c.desc), size: commits.length } });
           continue;
         }
@@ -90,7 +97,27 @@ export function enumerateRoutes<S>(catalog: Catalog<S>, item: Item<S>, opts: { s
     layer = next;
   }
   if (exhausted) depthCompleted = budget;
-  const routes = successes.map((x) => x.route);
+  // Each order of the same moves is its own route (decision events depend on what is on the menu
+  // when a move is made). Replay every order of each success by canonical key and keep each
+  // distinct unit sequence (review S2).
+  const root0 = item.givens(opts.seed ?? 0);
+  const orders = (keys: Set<string>): string[][] => {
+    const out = new Set<string>();
+    let count = 0;
+    const go = (s: S, left: Set<string>, acc: string[]) => {
+      if (count > 5000) throw new Error(`${item.id}: more than 5000 orders of one route`);
+      if (!left.size) { out.add(acc.join(" ")); count++; return; }
+      for (const [sp, m] of candidates(s)) {
+        const k = sp.key(s, m);
+        if (!left.has(k)) continue;
+        const next = new Set(left); next.delete(k);
+        go(sp.apply(s, m).state, next, [...acc, ...catalog.decisions(item.palette, sp, s), sp.unit]);
+      }
+    };
+    go(root0, keys, []);
+    return [...out].map((x) => x.split(" "));
+  };
+  const routes = successes.flatMap((x) => orders(x.keys).map((units) => ({ ...x.route, units })));
   const sets = routes.map((r) => new Set(r.units));
   const possible = [...new Set(routes.flatMap((r) => r.units))].sort();
   const forced = possible.filter((u) => sets.every((s) => s.has(u)));
@@ -103,4 +130,74 @@ export function twoDistance(e: Enumeration, claim: (r: Route) => boolean) {
   const dm = Math.min(...e.routes.filter((r) => !claim(r)).map((r) => r.size));
   // a missing side means no such route within the cap; that is only a fact if the search was exhaustive
   return { dPlus: dp, dMinus: dm, forced: e.exhausted && dp <= e.budget && dp < dm };
+}
+
+/** Canonical keys of the item's script, replayed on its givens (seed 0). */
+export function scriptKeys<S>(catalog: Catalog<S>, item: Item<S>, seed = 0): { keys: Set<string>; success: boolean } {
+  let s = item.givens(seed);
+  const keys = new Set<string>();
+  for (const st of item.script) {
+    const sp = catalog.spec(st.move.kind);
+    keys.add(sp.key(s, st.move));
+    s = sp.apply(s, st.move).state;
+  }
+  return { keys, success: item.grade(s).ok };
+}
+
+/**
+ * Partial certificate for a search that did not exhaust its cap (theory/37 Q4).
+ * W = the admitted routes found through the completed depth k, plus the admitted
+ * routes inside the script's own move set (an exhaustive search of that small
+ * lattice: every proper successful subset is excluded, so each is admitted for
+ * the full item). Only what follows from inclusion of W in the full family is stated.
+ */
+export type Certificate = {
+  status: "certified" | "provisional" | "reject";
+  completedDepth: number;
+  cap: number;
+  /** Shortest admitted length: exact when found by k, else [k+1, shortest witness] (or open). */
+  shortest: { lower: number; upper: number | null; exact: boolean };
+  /** Witness bounds: true forced ⊆ forcedAtMost, true possible ⊇ possibleAtLeast. */
+  forcedAtMost: string[];
+  possibleAtLeast: string[];
+  /** Units witnessed on some admitted route and absent from another: a certified tie. */
+  certifiedTies: string[];
+  /** Two distances of the claim predicate, as bounds. */
+  claim?: { dPlus: [number, number | null]; dMinus: [number, number | null]; bypassWithinCap: boolean };
+  witnesses: Route[];
+  disposition: string;
+};
+
+export function partialCertificate<S>(catalog: Catalog<S>, item: Item<S>, e: Enumeration): Certificate {
+  const k = e.depthCompleted, cap = e.budget;
+  const sk = scriptKeys(catalog, item);
+  const scriptW = sk.success ? enumerateRoutes(catalog, item, { onlyKeys: sk.keys, stateLimit: 1 << 16 }).routes : [];
+  const W = [...e.routes, ...scriptW.filter((r) => r.size > k)];
+  const sets = W.map((r) => new Set(r.units));
+  const possibleAtLeast = [...new Set(W.flatMap((r) => r.units))].sort();
+  const forcedAtMost = W.length ? possibleAtLeast.filter((u) => sets.every((s) => s.has(u))) : [];
+  const certifiedTies = possibleAtLeast.filter((u) => !forcedAtMost.includes(u));
+  const minLen = (rs: Route[]) => (rs.length ? Math.min(...rs.map((r) => r.size)) : null);
+  const bound = (rs: Route[]): [number, number | null] => {
+    const inPrefix = minLen(rs.filter((r) => r.size <= k));
+    return inPrefix !== null ? [inPrefix, inPrefix] : [k + 1, minLen(rs)];
+  };
+  const all = bound(W);
+  let claim: Certificate["claim"];
+  if (item.palette.includes(item.claim)) {
+    const has = (r: Route) => r.units.includes(item.claim);
+    const dPlus = bound(W.filter(has)), dMinus = bound(W.filter((r) => !has(r)));
+    claim = { dPlus, dMinus, bypassWithinCap: dMinus[1] !== null && dMinus[1] <= cap };
+  }
+  let status: Certificate["status"] = "provisional";
+  let disposition: string;
+  if (certifiedTies.length || claim?.bypassWithinCap) {
+    status = "reject";
+    disposition = `reject: a certified ${certifiedTies.length ? "tie" : "bypass"} within the cap`;
+  } else if (e.routes.length) {
+    disposition = `provisional at cap ${cap}; lowering the cap to ${k} keeps ${e.routes.length} route(s) and can be certified at that cap (a format change, priced as in Q3)`;
+  } else {
+    disposition = `provisional, no credit: no success through ${k}, so a cap of ${k} is unsolvable; the shortest admitted length is in [${all[0]}, ${all[1] ?? "open"}]`;
+  }
+  return { status, completedDepth: k, cap, shortest: { lower: all[0], upper: all[1], exact: all[0] === all[1] }, forcedAtMost, possibleAtLeast, certifiedTies, claim, witnesses: W, disposition };
 }

@@ -11,18 +11,27 @@ this file (decision 2026-11-25). The organization and gates are in
   joins and extends with a straightedge, and marks a crossing by tapping it.
   These are base (README), performed by the player and never automatic:
   the prototype's automatic intersections are gone.
-- **Inferences** are statement and reason: drag a rule card from the shelf
-  to the ledger, fill its premise slots by tapping figure parts and earlier
-  ledger lines, name the conclusion's two segments by dragging point to
-  point, then commit. One commit per inference (a declared ordered bundle).
-  The interface never writes a conclusion; a wrong conclusion, premise or
-  rule can be committed and is graded (lesson: refused with the reason;
-  test: kept, marked unsound, and everything derived from it is unsound).
-- **The shelf is a menu:** rules from the item's declared palette whose
-  conclusion sort matches the goal (note 15 §7.12 item 3).
-- **Tools** (a proved construction used again) are holes: compact = cite
-  the tool on its input and choose the side; expanded = do the construction
-  in place inside a frame and return its output.
+- **Inferences** are statement and reason: tap a rule card on the shelf,
+  fill its premise slots by tapping figure parts and earlier ledger lines,
+  name the conclusion's two segments by tapping their end points (a
+  repeated point is blocked), then commit. One commit per inference (a
+  declared ordered bundle). Premises of one type are read as a set: the
+  same premises tapped in another order are the same move. The interface
+  never writes a conclusion; a wrong conclusion, premise or rule can be
+  committed and is graded (lesson: refused with the reason; test: kept,
+  marked unsound, and everything derived from it is unsound).
+- **The shelf is a menu:** the cards of the item's palette on the declared
+  `rules` menu that have a type-correct binding in the current state. With
+  two or more on it, picking one is a graded choice (`choose[...]`, with
+  `judge-not[...]` for the others). Whether a choice is posed can depend
+  on the order of the moves (see the gate report).
+- **Tools** (a proved construction used again) are holes. Implemented
+  today: compact only. Citing the tool on its input with a side adds the
+  apex and its two segments and writes no statement; stating the
+  triangle's sides is a separate statement move of the tool's unit.
+  Expanded (redo the construction in place inside a frame and return its
+  output) is designed but **not built**: `openFrame`/`closeFrame` exist in
+  the session and nothing calls them yet.
 - **Recognition** (find the matching triangles) is a drag of one triangle
   outline onto another with a vertex correspondence; foils are the
   confusable pairs menu coverage requires.

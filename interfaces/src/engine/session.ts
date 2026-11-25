@@ -12,7 +12,8 @@ export type Mode = "lesson" | "test" | "guide";
 export class Catalog<S> {
   readonly modules = new Map<UnitId, SkillModule<S>>();
   readonly specs = new Map<string, MoveSpec<S>>();
-  constructor(readonly base: SkillModule<S>[], readonly skills: SkillModule<S>[]) {
+  /** `audit` reads what a commit actually changed (kit-declared, used by G3); it never decides anything. */
+  constructor(readonly base: SkillModule<S>[], readonly skills: SkillModule<S>[], readonly audit?: (before: S, after: S) => { kind: string; unit?: UnitId }[]) {
     for (const m of [...base, ...skills]) {
       if (this.modules.has(m.unit)) throw new Error(`two modules own ${m.unit}`);
       this.modules.set(m.unit, m);
@@ -54,7 +55,9 @@ export class Session<S> {
   private history: S[] = [];
   private frameStack: number[] = [0];
   private lastOnset: number;
-  readonly guide?: Guide<S>;
+  readonly guide?: Guide;
+  /** Set once a test is submitted: a test has exactly one submission (brainstorm 07 §5). */
+  submitted?: Verdict;
 
   constructor(
     readonly catalog: Catalog<S>,
@@ -82,9 +85,19 @@ export class Session<S> {
     return this.catalog.visible(this.item.palette).flatMap((s) => s.offers(this.state));
   }
 
+  private keyOf = (m: Move) => {
+    try {
+      return this.catalog.spec(m.kind).key(this.state, m);
+    } catch {
+      return `invalid:${m.kind}(${m.args.join(",")})`;
+    }
+  };
+
   commit(m: Move, timing: { dragStart?: number } = {}): CommitResult {
+    if (this.submitted) return { accepted: false, verdict: { ok: false, error: "submitted" }, explanation: "This test has been submitted." };
     const spec = this.catalog.spec(m.kind);
     const now = this.clock();
+    const offered = this.offers().length;
     const visible = this.catalog.visible(this.item.palette).includes(spec);
     if (!visible || !spec.accepts(this.state, m)) throw new Error(`move not offered: ${m.kind}(${m.args.join(",")})`);
     const verdict = spec.verdict(this.state, m);
@@ -93,7 +106,7 @@ export class Session<S> {
     let explanation: string | undefined;
     let guideRec: LogEntry["guide"];
     if (this.guide) {
-      const g = this.guide.judge(m, now);
+      const g = this.guide.judge(m, now, this.keyOf);
       guideRec = g.record;
       if (!g.matches) {
         accepted = false;
@@ -113,16 +126,18 @@ export class Session<S> {
     }
     this.log.push({
       seq: this.log.length, move: m, unit: spec.unit, step: spec.step, frame: this.frame, accepted, verdict, effects,
-      onset: this.lastOnset, dragStart: timing.dragStart, release: now, offered: this.offers().length, menu, guide: guideRec,
+      onset: this.lastOnset, dragStart: timing.dragStart, release: now, offered, menu, guide: guideRec,
     });
     if (accepted) this.lastOnset = now;
     return { accepted, verdict, explanation };
   }
 
   undo(): boolean {
+    if (this.submitted) return false;
     const prev = this.history.pop();
     if (!prev) return false;
     this.state = prev;
+    if (this.guide) this.guide.back(this.clock());
     this.log.push({
       seq: this.log.length, move: { kind: "undo", args: [] }, unit: "glue", step: "undo", frame: this.frame, accepted: true,
       verdict: { ok: true }, effects: [], onset: this.lastOnset, release: this.clock(), offered: 0,
@@ -149,7 +164,13 @@ export class Session<S> {
   }
 
   submit(): Verdict {
-    if (this.kept > this.item.budget) return { ok: false, error: `uses ${this.kept} moves; the cap is ${this.item.budget}` };
-    return this.item.grade(this.state);
+    if (this.submitted) return this.submitted;
+    const v: Verdict = this.kept > this.item.budget ? { ok: false, error: `uses ${this.kept} moves; the cap is ${this.item.budget}` } : this.item.grade(this.state);
+    if (this.mode === "test") this.submitted = v;
+    this.log.push({
+      seq: this.log.length, move: { kind: "submit", args: [] }, unit: "glue", step: "submit", frame: this.frame, accepted: true,
+      verdict: v, effects: [], onset: this.lastOnset, release: this.clock(), offered: 0,
+    });
+    return v;
   }
 }

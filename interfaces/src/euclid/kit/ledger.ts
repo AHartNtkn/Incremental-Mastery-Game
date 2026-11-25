@@ -22,6 +22,8 @@ export type InferenceDef = {
   /** Segments offered for the conclusion blanks (right and wrong). */
   conclusionSegs(s: EState, p: Premises): string[];
   deps(s: EState, p: Premises): string[];
+  /** Most distinct earlier commits one instance can depend on (checked during search). */
+  maxDeps?: number;
 };
 
 const choose2 = <T,>(xs: T[]) => xs.flatMap((a, i) => xs.slice(i + 1).map((b) => [a, b] as [T, T]));
@@ -66,7 +68,7 @@ export function inferenceSpec(def: InferenceDef): MoveSpec<EState> {
   };
   return {
     kind: def.kind, unit: def.unit, step: "state with reason", bundle: ["choose rule card", "fill premises", "name conclusion"],
-    effects: ["statement"], maxDeps: def.slots.length, menu: "rules",
+    effects: ["statement"], maxDeps: def.maxDeps ?? def.slots.length, menu: "rules",
     offers: (s) => premiseTuples(s, def.slots).flatMap((p) =>
       choose2(def.conclusionSegs(s, p).sort()).map(([a, b]) => ({ kind: def.kind, args: [...p, a, b] }))),
     accepts: (s, m) => {
@@ -86,7 +88,11 @@ export function inferenceSpec(def: InferenceDef): MoveSpec<EState> {
     products: (_b, after) => [`fact:${after.facts[after.facts.length - 1].id}`],
     key: (s, m) => {
       const { p, c } = split(m);
-      const pk = p.map((v, i) => def.slots[i] === "circle" ? objKey(s, v) : def.slots[i] === "pt" ? ptKey(s, v) : factKey(s, v));
+      // Every rule here reads its premises of one slot type as a set (what follows does not change when
+      // they are tapped in another order), so the key sorts them within each type: the same commit
+      // reached by tapping premises in another order is the same move (theory/37: set keys must not split
+      // equivalent commits, or a restricted search over a script's moves misses its own routes).
+      const pk = p.map((v, i) => `${def.slots[i]}:${def.slots[i] === "circle" ? objKey(s, v) : def.slots[i] === "pt" ? ptKey(s, v) : factKey(s, v)}`).sort();
       return `${def.unit}(${pk.join(";")}⇒${[segKey(s, c[0]), segKey(s, c[1])].sort().join("=")})`;
     },
     describe: (_s, m) => {

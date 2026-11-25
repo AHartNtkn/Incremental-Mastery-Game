@@ -8,6 +8,9 @@ export function annotated<S>(catalog: Catalog<S>, item: Item<S>): ScriptStep[] {
     const spec = catalog.spec(st.move.kind);
     const t = catalog.modules.get(spec.unit)!.annotations[spec.step];
     const fill = (x?: string) => x?.replace(/\{(\d+)\}/g, (_, i) => String(st.move.args[Number(i)]));
-    return { ...st, goal: st.goal ?? fill(t?.goal), direction: st.direction ?? fill(t?.direction), why: st.why ?? fill(t?.why) };
+    // Default marking by the graph (brainstorm 07 §8): steps of earlier units (palette units other
+    // than the claim) are non-instructional; base steps and the claim's own steps are instructional.
+    const own = catalog.base.some((b) => b.unit === spec.unit) || spec.unit === item.claim;
+    return { ...st, instructional: st.instructional && own, goal: st.goal ?? fill(t?.goal), direction: st.direction ?? fill(t?.direction), why: st.why ?? fill(t?.why) };
   });
 }
