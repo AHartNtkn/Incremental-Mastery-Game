@@ -1,5 +1,10 @@
 # Open problem 41: the long-run value of a learned unit, and which lessons to offer
 
+**Resolved.** The maintenance value, terminal bounds, player-choice rule and
+daily lesson-count test use the declared model and the current practice record.
+The loss guarantee distinguishes full look-ahead from the simulator's restricted
+search. [Research note and proofs](41-learned-unit-value-resolution.md)
+
 2026-11-25. Procedure only (decision 2026-11-24): no subject content, no
 learner data or experiments. Raised by
 [note 10](10-simulation-results.md) round 3 ("a properly long-horizon value

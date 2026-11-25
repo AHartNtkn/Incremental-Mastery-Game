@@ -101,10 +101,9 @@ saves synced across devices, which needs a small server.
 - Engine details the prototype still needs (the lesson pass rule, how a
   review's answers map to the memory update) are filled by derivation or a
   validated component, per principle 12 as revised 2026-11-24.
-- The two open scheduler items in decisions.md (a long-horizon value for a
-  newly learned topic, validation on real learners) don't block: the rollout
-  planner works as it stands, and the prototype is how real-learner data
-  gets collected.
+- The long-horizon value has a derivation. The prototype can still run its
+  existing rollout planner and collect the data for real-learner validation.
+  [Research note](theory/41-learned-unit-value-resolution.md)
 - One wording fix: decisions.md says g uses "the time until the topic's next
   review". The simulator used the **full interval assigned at the last
   review**, not the countdown. The prototype should do the same; a countdown

@@ -172,9 +172,11 @@ See [`brainstorm/02-town-builder-and-research.md`](brainstorm/02-town-builder-an
 - **Why (Anthony):** the research settled it. Taken seriously as a research
   question, the correct scheduler doesn't match Math Academy, which looks like
   a heuristic.
-- **Still open (from theory/10):** a long-horizon value for a newly learned
-  topic, so that per-learner model fitting helps instead of hurting; and
-  validation on real learners, since FSRS weights come from flashcards.
+- The long-horizon value includes continued maintenance and the lessons a
+  unit opens. The true-model guarantee depends on the search and its terminal
+  error. Validation on real learners remains open, since FSRS weights come
+  from flashcards.
+  [Derivation and rollout bounds](theory/41-learned-unit-value-resolution.md)
 
 ## 2026-11-24: Prototype scope
 

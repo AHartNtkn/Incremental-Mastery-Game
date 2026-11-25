@@ -224,7 +224,7 @@ Mostly built in. The game ports the simulator's model and planner.
 | Rollout planner over capped component FSRS; no hard due-first rule (decision 2026-11-24) | Code (`game/src/core/planner.ts`, `memory.ts`) | The rollouts' base policy is the Math Academy rule ranked by coverage per minute, which note 09 says not to use alone; the rollout evaluation is what guards against it. |
 | LP rounding stays in as a candidate plan (decision 2026-11-24) | None | Left out of the game (needs an LP solver; `game/README.md` choice 5). |
 | Strictly positive prerequisite gates in the lesson model; cap stability (note 09) | Code (`readiness` = ρ∏R; `S_MAX` = 3650) | Lesson availability uses a hard readiness cutoff of 0.45 taken from the simulator, with no derivation. |
-| Long-horizon value for a new topic (note 10, open) | None | Still open; per-learner fitting stays off until it is settled. |
+| Long-horizon value for a new topic (note 10) | None | Note 41 derives a maintenance and frontier value. The game still scores a passive terminal tail. [Research note](theory/41-learned-unit-value-resolution.md) |
 | Validation on real learners (note 10) | None | Open. |
 | Learned models as a later layer (note 07) | None | Recommendation only. |
 | "Every engine rule traces to a derivation" (principle 12) | None | `game/README.md` lists eleven "choices made here" that fill gaps no decision covers. They are labelled as stopgaps, but nothing tracks them to a derivation. |
@@ -292,7 +292,7 @@ schema survives in `game/src/content/schema.ts`).
 | Note 22, minimum in-game experiments | No plan. |
 | Note 25 C2–C7 | Adopted in `decisions.md`, not built (gap 7). |
 | Note 26 items 2 and 4; note 28 G4 | Width cap and tool unlock dates never set. |
-| Note 10, round 3 | Long-horizon value for new topics: the stated next step, not done. |
+| Note 10, round 3 | The rollout implementation still uses its passive tail. The long-horizon alternative is derived in [note 41](theory/41-learned-unit-value-resolution.md). |
 | Brainstorm 04 §3 (own analysis, not a researcher answer) | The re-simulation under whole-problem outcomes. |
 
 Applied in full, for the record: notes 03, 05 and 08 (scheduler design
