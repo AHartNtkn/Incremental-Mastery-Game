@@ -151,8 +151,9 @@ and what a rebuild should revisit. Numbered so later items can refer back.
     until then the DAG stands but its guides do not meet the procedure.
 
 16. **The units were not derived by procedure P.** Under the decision of
-    2026-11-25 "Research and decisions are binding; no shortcuts", skills
-    come only from running note 15 §7.3 (procedure P) on worked solutions.
+    2026-11-25 "Research, procedures and decisions are binding", the
+    governing procedure must produce the work; here that is note 15 §7.3
+    (procedure P), which gets units from worked solutions.
     The 35 units in `traces.py` were declared per slice topic, from topic
     names and standards, and the hand traces were written to match them.
     So the v3 rebuild does not keep this unit list: it writes the worked
