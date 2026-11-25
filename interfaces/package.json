@@ -8,7 +8,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "gates": "node --max-old-space-size=8000 --import tsx scripts/gates.ts",
-    "registry": "python3 scripts/export_registry.py > src/euclid/registry.json"
+    "registry": "python3 scripts/export_registry.py > src/euclid/registry.json",
+    "gates:grade4": "node --max-old-space-size=8000 --import tsx scripts/gates-grade4.ts && python3 ../content/grade4/build.py",
+    "registry:grade4": "python3 scripts/export_grade4_registry.py > src/grade4/registry.ts"
   },
   "dependencies": { "dragology": "0.2.0", "react": "^19.2.0", "react-dom": "^19.2.0" },
   "devDependencies": { "@types/node": "^22.0.0", "@types/react": "^19.2.4", "@types/react-dom": "^19.2.3", "@vitejs/plugin-react": "^5.0.0", "tsx": "^4.19.0", "typescript": "^5.9.3", "vite": "^7.1.0", "vitest": "^3.2.0" }

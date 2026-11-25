@@ -1,7 +1,7 @@
 {
  "schema": "mastery-dag/1",
  "subject": "grade4",
- "built": "d3323c0f7fb8",
+ "built": "637581970177",
  "base": {
   "op.gesture": "operate the interface: drag, drop, tap, type a digit",
   "op.read": "read a numeral, a fraction or a mixed number as written",
@@ -1035,19 +1035,32 @@
    "kind": "gate",
    "format": "chart",
    "params": {
+    "numbers": 3,
     "digits": [
-     4,
-     6
+     [
+      4,
+      6
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4,
+      5
+     ]
     ],
-    "interior_zero": true
+    "interior_zero": "at least one"
    },
    "example": {
-    "prompt": "Put 40,702 in the chart.",
-    "answer": "4|0|7|0|2 in ten-thousands..ones"
+    "prompt": "Put 40,702, 815 and 3,096 in the chart.",
+    "answer": "first digits in ten-thousands, hundreds, thousands"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
+     "pv.place",
+     "pv.place",
      "pv.place"
     ]
    }
@@ -1070,7 +1083,7 @@
     "prompt": "7 x 8",
     "answer": "56"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "mul.fact"
@@ -1095,7 +1108,7 @@
     "prompt": "56 / 7",
     "answer": "8"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "div.fact"
@@ -1315,7 +1328,7 @@
     "prompt": "Compare 52,318 and 52,381.",
     "answer": "<"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "pv.place",
@@ -1344,7 +1357,7 @@
     "prompt": "Round 47,362 to the nearest hundred.",
     "answer": "47,400"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "pv.place",
@@ -1367,11 +1380,14 @@
     "prompt": "3,421 + 2,356",
     "answer": "5,777"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "pv.place",
      "pv.place",
+     "add.col",
+     "add.col",
+     "add.col",
      "add.col"
     ]
    }
@@ -1391,11 +1407,14 @@
     "prompt": "7,869 - 3,425",
     "answer": "4,444"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "pv.place",
      "pv.place",
+     "sub.col",
+     "sub.col",
+     "sub.col",
      "sub.col"
     ]
    }
@@ -1415,7 +1434,7 @@
     "prompt": "6 x 300",
     "answer": "1,800"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "mul.fact",
@@ -1442,11 +1461,17 @@
     "prompt": "2,312 x 3",
     "answer": "6,936"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "pv.place",
      "pv.place",
+     "mul.fact",
+     "mul.col",
+     "mul.fact",
+     "mul.col",
+     "mul.fact",
+     "mul.col",
      "mul.fact",
      "mul.col"
     ]
@@ -1471,7 +1496,7 @@
     "prompt": "How many 6s fit in 47?",
     "answer": "7"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "mul.fact",
@@ -1708,13 +1733,18 @@
     "prompt": "4,386 + 2,795",
     "answer": "7,181"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "pv.place",
      "pv.place",
      "add.col",
-     "add.carry"
+     "add.carry",
+     "add.col",
+     "add.carry",
+     "add.col",
+     "add.carry",
+     "add.col"
     ]
    }
   },
@@ -1737,13 +1767,19 @@
     "prompt": "6,042 - 2,718",
     "answer": "3,324"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "pv.place",
      "pv.place",
+     "sub.borrow",
      "sub.col",
-     "sub.borrow"
+     "sub.borrow",
+     "sub.col",
+     "sub.borrow",
+     "sub.col",
+     "sub.borrow",
+     "sub.col"
     ]
    }
   },
@@ -1766,16 +1802,22 @@
     "prompt": "21 x 13",
     "answer": "273"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "pv.place",
      "pv.place",
      "mul.fact",
      "mul.col",
+     "mul.fact",
+     "mul.col",
      "mul.2d",
      "mul.fact",
      "mul.col",
+     "mul.fact",
+     "mul.col",
+     "add.col",
+     "add.col",
      "add.col"
     ]
    }
@@ -1799,7 +1841,7 @@
     "prompt": "47 / 6 = _ r _",
     "answer": "7 r 5"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "mul.fact",
@@ -1954,14 +1996,22 @@
     "prompt": "4,327 x 6",
     "answer": "25,962"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "pv.place",
      "pv.place",
      "mul.fact",
      "mul.col",
-     "add.carry"
+     "mul.fact",
+     "add.carry",
+     "mul.col",
+     "mul.fact",
+     "add.carry",
+     "mul.col",
+     "mul.fact",
+     "add.carry",
+     "mul.col"
     ]
    }
   },
@@ -1985,7 +2035,7 @@
     "prompt": "1,344 / 9",
     "answer": "149 r 3"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "pv.place",
@@ -1993,7 +2043,21 @@
      "div.quot",
      "mul.fact",
      "div.rem",
-     "div.long"
+     "div.long",
+     "mul.fact",
+     "div.quot",
+     "mul.fact",
+     "div.rem",
+     "div.long",
+     "mul.fact",
+     "div.quot",
+     "mul.fact",
+     "div.rem",
+     "div.long",
+     "mul.fact",
+     "div.quot",
+     "mul.fact",
+     "div.rem"
     ]
    }
   },
@@ -2046,20 +2110,26 @@
     "prompt": "47 x 36",
     "answer": "1,692"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "pv.place",
      "pv.place",
      "mul.fact",
      "mul.col",
+     "mul.fact",
      "add.carry",
+     "mul.col",
      "mul.2d",
      "mul.fact",
      "mul.col",
+     "mul.fact",
      "add.carry",
+     "mul.col",
      "add.col",
-     "add.carry"
+     "add.col",
+     "add.col",
+     "add.col"
     ]
    }
   },
@@ -2114,26 +2184,39 @@
     "prompt": "(34 x 26) / 7",
     "answer": "126 r 2"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "pv.place",
      "pv.place",
      "mul.fact",
      "mul.col",
+     "mul.fact",
      "add.carry",
+     "mul.col",
      "mul.2d",
      "mul.fact",
      "mul.col",
-     "add.carry",
+     "mul.fact",
+     "mul.col",
      "add.col",
-     "add.carry",
+     "add.col",
+     "add.col",
      "pv.place",
      "mul.fact",
      "div.quot",
      "mul.fact",
      "div.rem",
-     "div.long"
+     "div.long",
+     "mul.fact",
+     "div.quot",
+     "mul.fact",
+     "div.rem",
+     "div.long",
+     "mul.fact",
+     "div.quot",
+     "mul.fact",
+     "div.rem"
     ]
    }
   }

@@ -31,16 +31,32 @@ if (HERE / "derived" / "routes.json").exists():
 
 def item_id(q, i): return f"{q}/{i}"
 
+def flat_(seq):
+    out = []
+    for x in seq:
+        if isinstance(x, (tuple, list)) and x and x[0] == "call": out += flat_(x[2])
+        else: out.append(x)
+    return out
+
 # realized items: an exhausted enumeration replaces the hand routes
 route_source = {}
 for q, n in NODES.items():
     for i, it in n["items"].items():
         d = DERIVED.get(item_id(q, i))
         if d and d.get("exhausted") and d.get("routes"):
+            # The enumeration certifies which units every route executes; which stretches are calls of a
+            # composition node is the hand trace's call structure, kept when the unit sets agree.
             hand = it["routes"]
             it["hand_routes"] = hand
-            it["routes"] = {r: seq for r, seq in d["routes"].items()}
-            route_source[item_id(q, i)] = "enumerated"
+            routes = {}
+            for r, seq in d["routes"].items():
+                match = [h for h in hand.values() if set(flat_(h)) == set(seq)]
+                if not match:
+                    errors.append(f"{q}/{i}: enumerated route {r} executes {sorted(set(seq))}, which no hand route does (trace change)")
+                    continue
+                routes[r] = list(seq) + [x for x in match[0] if isinstance(x, (tuple, list))]
+            it["routes"] = routes or hand
+            route_source[item_id(q, i)] = "enumerated" if routes else "hand"
         else:
             route_source[item_id(q, i)] = "hand"
 
@@ -82,7 +98,8 @@ for q, n in NODES.items():
                         callee, sub = x[1], flat(x[2])
                         if callee not in NODES: errors.append(f"{q}/{i}/{r}: call of unknown node {callee}"); continue
                         setup = NODES[callee]["setup"]
-                        ok = any(sub == flat(rr) or sub == flat(rr)[len(setup):] and flat(rr)[:len(setup)] == setup
+                        # set-based: enumerated routes list commits in search order, not layout order
+                        ok = any(set(sub) == set(flat(rr)) or set(sub) | set(setup) == set(flat(rr))
                                  for it2 in NODES[callee]["items"].values() for rr in it2["routes"].values())
                         if not ok: errors.append(f"{q}/{i}/{r}: call of {callee} does not match its admitted routes")
                         check(x[2])
@@ -166,7 +183,8 @@ for q in order:
     for i, it in NODES[q]["items"].items():
         items[item_id(q, i)] = dict(node=q, kind="gate", format=NODES[q]["format"], params=it["params"],
                                     example=it["example"], status="certified" if route_source[item_id(q, i)] == "enumerated" else "provisional",
-                                    routes={r: flat(s) for r, s in it["routes"].items()})
+                                    routes={r: flat(s) for r, s in it["routes"].items()} if route_source[item_id(q, i)] == "hand"
+                                    else {r: [x for x in s if not isinstance(x, (tuple, list))] for r, s in it["routes"].items()})
 dag = {
     "schema": "mastery-dag/1",
     "subject": "grade4",

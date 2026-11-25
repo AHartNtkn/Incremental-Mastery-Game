@@ -112,8 +112,8 @@ P2 = ["pv.place", "pv.place"]                         # set up two operands in t
 NODES = {
     # place value
     "pv.place": G("place_value", "Place value chart", "pv.place", "chart", {
-        "main": I({"digits": [4, 6], "interior_zero": True},
-                  {"prompt": "Put 40,702 in the chart.", "answer": "4|0|7|0|2 in ten-thousands..ones"},
+        "main": I({"numbers": 3, "digits": [[4, 6], [2, 3], [4, 5]], "interior_zero": "at least one"},
+                  {"prompt": "Put 40,702, 815 and 3,096 in the chart.", "answer": "first digits in ten-thousands, hundreds, thousands"},
                   {"r1": ["pv.place"]})}),
     "pv.compare": G("place_value", "Compare big numbers", "pv.compare", "chart", {
         "main": I({"digits": [4, 6], "first_difference": "not the leading column, or unequal lengths"},

@@ -1,0 +1,93 @@
+// Run the gates on the 4th-grade items and write their enumerated routes for the DAG build.
+//   node --import tsx scripts/gates-grade4.ts [--seeds N]
+// Output: content/grade4/derived/{routes.json,gates_report.md}. Exit 1 if any gate fails.
+// Then rebuild the DAG: python3 content/grade4/build.py
+
+import { readFileSync, readdirSync, statSync, writeFileSync, mkdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { join, relative } from "node:path";
+import { enumerateRoutes } from "../src/engine/enumerate";
+import { g2ModeBlind, g3NoAutomation, g4Solvable, g5Guide, g8WrongOptions, g9Log, type GateResult } from "../src/engine/gates";
+import { CATALOG, ITEM_LIST } from "../src/grade4";
+
+const ROOT = new URL("..", import.meta.url).pathname;
+const OUT = join(ROOT, "../content/grade4/derived");
+const seedsArg = process.argv.indexOf("--seeds");
+const SEEDS = seedsArg > 0 ? Number(process.argv[seedsArg + 1]) : 24;
+
+const sources: Record<string, string> = {};
+(function scan(d: string) {
+  for (const n of readdirSync(d)) {
+    const p = join(d, n);
+    if (statSync(p).isDirectory()) scan(p);
+    else if (/\.tsx?$/.test(n) && !n.endsWith(".test.ts")) sources[relative(ROOT, p)] = readFileSync(p, "utf8");
+  }
+})(join(ROOT, "src"));
+const g4src = Object.fromEntries(Object.entries(sources).filter(([p]) => p.startsWith("src/grade4/") || p.startsWith("src/engine/")));
+
+// hand routes from the DAG build's input, for the trace diff (G6)
+const hand: Record<string, string[][]> = JSON.parse(execFileSync("python3", ["-c", `
+import json, runpy
+T = runpy.run_path("content/grade4/traces.py")
+def flat(seq):
+    out = []
+    for x in seq:
+        if isinstance(x, (tuple, list)) and x and x[0] == "call": out += flat(x[2])
+        else: out.append(x)
+    return out
+print(json.dumps({f"{q}/{i}": [flat(r) for r in it["routes"].values()] for q, n in T["NODES"].items() for i, it in n["items"].items()}))
+`], { cwd: join(ROOT, ".."), encoding: "utf8" }));
+
+const results: GateResult[] = [];
+results.push(g2ModeBlind(CATALOG, ITEM_LIST, 10, Object.fromEntries(Object.entries(sources).filter(([p]) => p.startsWith("src/grade4/")))));
+results.push(g3NoAutomation(CATALOG, ITEM_LIST, g4src));
+results.push(g9Log(CATALOG, ITEM_LIST));
+
+const derived: Record<string, unknown> = {};
+const setKey = (xs: string[]) => [...new Set(xs)].sort().join(" ");
+for (const it of ITEM_LIST) {
+  results.push(g4Solvable(CATALOG, it, 60));
+  results.push(g5Guide(CATALOG, it));
+  results.push(g8WrongOptions(CATALOG, it));
+  // G7: exhaustive enumeration on seed 0 and on fresh seeds; every seed must give the same unit set
+  const f: string[] = [];
+  let first: ReturnType<typeof enumerateRoutes> | undefined;
+  let states = 0;
+  for (let seed = 0; seed <= SEEDS; seed++) {
+    const one = { ...it, goalLeaves: it.leavesFor(seed), budget: it.slotsFor(seed) };
+    const e = enumerateRoutes(CATALOG, one, { seed, stateLimit: 400_000 });
+    states += e.states;
+    if (!e.exhausted) { f.push(`seed ${seed}: search not exhausted (${e.states} states)`); continue; }
+    if (!e.routes.length) { f.push(`seed ${seed}: no successful route`); continue; }
+    const tied = e.possible.filter((u) => !e.forced.includes(u));
+    if (tied.length) f.push(`seed ${seed}: tie, on some routes only: ${tied.join(", ")}`);
+    if (it.palette.includes(it.claim) && !e.forced.includes(it.claim)) f.push(`seed ${seed}: claim ${it.claim} not on every route`);
+    if (!first) first = e;
+    else if (setKey(e.forced) !== setKey(first.forced)) f.push(`seed ${seed}: units ${setKey(e.forced)} differ from seed 0's ${setKey(first.forced)} (the generator draws instances outside the item)`);
+  }
+  results.push({ gate: "G7 routes", item: it.id, pass: f.length === 0, findings: f });
+  // G6: the enumerated units must equal the hand trace's (else the trace changes, and the DAG with it)
+  const h = hand[it.id];
+  const g6: string[] = [];
+  if (!h) g6.push("no hand trace in content/grade4/traces.py");
+  else if (first && !h.some((r) => setKey(r) === setKey(first!.forced))) g6.push(`enumerated units {${setKey(first.forced)}} differ from the hand trace {${h.map(setKey).join("} or {")}}`);
+  results.push({ gate: "G6 trace matches", item: it.id, pass: g6.length === 0, findings: g6 });
+  if (first) {
+    const uniqRoutes = [...new Map(first.routes.map((r) => [r.units.join(" "), r])).values()];
+    derived[it.id] = {
+      exhausted: f.length === 0, seedsChecked: SEEDS + 1, states, budget: it.budget,
+      routes: Object.fromEntries(uniqRoutes.map((r, i) => [`r${i + 1}`, r.units])), witness: uniqRoutes[0]?.moves,
+      forced: first.forced, possible: first.possible,
+    };
+  }
+  console.error(`${it.id}: ${states} states over ${SEEDS + 1} seeds`);
+}
+mkdirSync(OUT, { recursive: true });
+writeFileSync(join(OUT, "routes.json"), JSON.stringify(derived, null, 1) + "\n");
+const lines = ["# Gate report: 4th-grade interfaces", "", "Generated by `interfaces/scripts/gates-grade4.ts`.", "",
+  "| Gate | Item | Result | Findings |", "|---|---|---|---|",
+  ...results.map((r) => `| ${r.gate} | ${r.item ?? "all"} | ${r.pass ? "pass" : "**fail**"} | ${r.findings.slice(0, 6).join("; ").replace(/\|/g, "\\|")}${r.findings.length > 6 ? ` (+${r.findings.length - 6} more)` : ""} |`)];
+writeFileSync(join(OUT, "gates_report.md"), lines.join("\n") + "\n");
+for (const r of results) if (!r.pass) console.log(`FAIL  ${r.gate}${r.item ? ` [${r.item}]` : ""}\n      ${r.findings.slice(0, 6).join("\n      ")}`);
+console.log(`${results.filter((r) => r.pass).length} of ${results.length} gate checks pass`);
+process.exit(results.every((r) => r.pass) ? 0 : 1);

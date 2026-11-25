@@ -110,6 +110,7 @@ export class Session<S> {
     const verdict = spec.verdict(this.state, m);
     const menu = spec.menu ? this.catalog.menuAt(this.item.palette, spec.menu, this.state) : undefined;
     const rec = spec.recognition?.(this.state), bindings = rec?.bindings, recognition = rec?.unit;
+    const holes = spec.holes?.(this.state, m);
     let accepted = true;
     let explanation: string | undefined;
     let guideRec: LogEntry["guide"];
@@ -134,7 +135,7 @@ export class Session<S> {
     }
     this.log.push({
       seq: this.log.length, move: m, unit: spec.unit, step: spec.step, frame: this.frame, accepted, verdict, effects,
-      onset: this.lastOnset, dragStart: timing.dragStart, release: now, offered, menu, bindings, recognition, guide: guideRec,
+      onset: this.lastOnset, dragStart: timing.dragStart, release: now, offered, menu, bindings, recognition, holes, guide: guideRec,
     });
     if (accepted) this.lastOnset = now;
     return { accepted, verdict, explanation };

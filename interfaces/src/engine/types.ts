@@ -38,6 +38,10 @@ export interface MoveSpec<S> {
    *  recognition unit when the state offers more than one type-correct binding of the premises, so
    *  the player had to locate them among foils; with the number of bindings as a distraction field. */
   recognition?(s: S): { unit: UnitId; bindings: number } | undefined;
+  /** Compact hole fills (brainstorm 07): units whose result this commit's value needs, filled in place
+   *  without opening the callee's interface (a column digit needs a times-table fact and, when a carry
+   *  comes in, the carry). Each is an event on the route just before the commit's own unit. */
+  holes?(s: S, m: Move): UnitId[];
   /** Upper bound on how many earlier commits one instance depends on (search pruning). */
   maxDeps: number;
   /** All committable instances in s, right and wrong. */
@@ -143,6 +147,8 @@ export type LogEntry = {
   bindings?: number;
   /** The recognition that commit graded, if any. */
   recognition?: UnitId;
+  /** Units filled compactly inside this commit (MoveSpec.holes). */
+  holes?: UnitId[];
   guide?: { step: number; revealAt: number; directed: boolean };
 };
 

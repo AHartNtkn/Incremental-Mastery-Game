@@ -79,7 +79,7 @@ export function enumerateRoutes<S>(catalog: Catalog<S>, item: Item<S>, opts: { s
         for (const p of sp.products(node.state, state, m)) if (!owner.has(p)) owner.set(p, idx);
         const used = new Set(node.used);
         deps.forEach((d) => used.add(d));
-        const events = [...catalog.decisions(item.palette, sp, node.state), sp.unit];
+        const events = [...catalog.decisions(item.palette, sp, node.state), ...(sp.holes?.(node.state, m) ?? []), sp.unit];
         const commits = [...node.commits, { key, unit: sp.unit, events, desc: sp.describe(node.state, m), deps }];
         const keySet = new Set(keys);
         if (successes.some((x) => [...x.keys].every((k) => keySet.has(k)))) continue; // superset of a success
@@ -114,13 +114,15 @@ export function enumerateRoutes<S>(catalog: Catalog<S>, item: Item<S>, opts: { s
         const k = sp.key(s, m);
         if (!left.has(k)) continue;
         const next = new Set(left); next.delete(k);
-        go(sp.apply(s, m).state, next, [...acc, ...catalog.decisions(item.palette, sp, s), sp.unit]);
+        go(sp.apply(s, m).state, next, [...acc, ...catalog.decisions(item.palette, sp, s), ...(sp.holes?.(s, m) ?? []), sp.unit]);
       }
     };
     go(root0, keys, []);
     return [...out].map((x) => x.split(" "));
   };
-  const routes = successes.flatMap((x) => orders(x.keys).map((units) => ({ ...x.route, units })));
+  // With no menu or recognition in the palette, no event depends on move order: one order per success.
+  const orderFree = !specs.some((sp) => sp.menu || sp.recognition);
+  const routes = orderFree ? successes.map((x) => x.route) : successes.flatMap((x) => orders(x.keys).map((units) => ({ ...x.route, units })));
   const sets = routes.map((r) => new Set(r.units));
   const possible = [...new Set(routes.flatMap((r) => r.units))].sort();
   const forced = possible.filter((u) => sets.every((s) => s.has(u)));
