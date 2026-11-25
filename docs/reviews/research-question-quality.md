@@ -227,6 +227,12 @@ still lack is pattern 1: the declared parameters have no owner.
    unfounded premise of 24 Q2 (the audit withdrew the corresponding gap on
    that ground). Bannered in the same commit as this review.
 
+**Follow-up (2026-11-25, later):** item 1 is settled by
+[note 47](../theory/47-lesson-menu-size.md) (offer ℓ + 1) and built; item 3
+and pattern 7 by [note 46](../theory/46-the-learning-objective.md) (gain
+first, then bias), with [open problem 48](../theory/48-open-problem-bias-terminal-value.md)
+for what remains; the value of δ is [open problem 45](../theory/45-open-problem-discount-rate.md).
+
 The four conflicts the audit found in note 15 are settled in §7.17 and
 §7.16 rule 13; they are not repeated here.
 

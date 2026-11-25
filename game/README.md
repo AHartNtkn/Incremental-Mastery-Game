@@ -102,7 +102,7 @@ These fill gaps no decision covers yet. None is settled design.
    needs an LP solver in the browser. *Derived since 2026-11-25:* rollouts
    score discounted daily integrals and end with the terminal value
    V = (L + U) / 2 of theory/41 §3 (`src/core/value.ts`), and the lessons
-   offered are the best lesson scores of theory/41 §5, one per lesson left,
+   offered are the best lesson scores of theory/41 §5, one more than the lessons left (theory/47),
    replacing the readiness cutoff of 0.45 (which survives only inside the
    Math Academy-style continuation policy the rollouts follow). The
    discount δ = 1/180 per day is a declared convention: its mean horizon is

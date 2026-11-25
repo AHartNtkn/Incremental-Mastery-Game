@@ -81,3 +81,15 @@ describe("a few days of play", () => {
     expect(rateOf(g.mem)).toBeGreaterThan(COINS);
   }, 30000);
 });
+
+describe("lesson offer (theory/47)", () => {
+  it("offers one more lesson than lessons left when the frontier allows it", () => {
+    let g: GameState = newGame("stub", meanLessonMin(nodes));
+    g = advance(g, nodes, model);
+    const left = lessonsLeft(g);
+    expect(left).toBeGreaterThan(0);
+    const choices = lessonChoices(g, nodes, model);
+    expect(choices.length).toBeGreaterThanOrEqual(Math.min(left + 1, 2));
+    expect(choices.length).toBeLessThanOrEqual(left + 1);
+  });
+});

@@ -143,9 +143,9 @@ export function studyMore(g: GameState, nodes: Node[], model: Model): GameState 
 export const pendingReviews = (g: GameState) => (g.day?.reviews ?? []).filter((r) => !g.doneReviews.includes(r));
 export const lessonsLeft = (g: GameState) => Math.max(0, (g.day?.lessonSlots ?? 0) - g.lessonsDone);
 
-/** Plots offered for a lesson now: one per lesson left today, the best lesson
- *  scores given today's reviews (note 41 §5: offering a best k-subset loses nothing
- *  against the scheduler choosing, whichever the player picks). */
+/** Plots offered for a lesson now: one more than the lessons left today (theory/47),
+ *  the best lesson scores given today's reviews. By note 41 §5 the top k are the best
+ *  k-menu for the adversarial and the uniform player; exact for one lesson left. */
 export function lessonChoices(g: GameState, nodes: Node[], model: Model): string[] {
   const left = lessonsLeft(g);
   if (!left || !g.day) return [];
@@ -154,7 +154,8 @@ export function lessonChoices(g: GameState, nodes: Node[], model: Model): string
   const reviews = g.day.reviews.map((r) => idx.get(r)!).filter((i) => i !== undefined);
   // the minutes planned so far today: the first plan's budget plus one standard day per round of study-more
   const budget = g.day.budget + (g.day.rounds - 1) * TUNING.standardDayMin;
-  return offerNodes(model, st, budget, reviews, left).map((i) => nodes[i].id).filter((id) => g.sites[id] !== "built");
+  // theory/47: offer one more than the lessons left, so the player always has a choice and money can matter
+  return offerNodes(model, st, budget, reviews, left + 1).map((i) => nodes[i].id).filter((id) => g.sites[id] !== "built");
 }
 
 export const canAfford = (g: GameState, n: Node) => g.sites[n.id] === "laid" || g.purse.store + 1e-6 >= (g.day?.price ?? Infinity);

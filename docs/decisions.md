@@ -508,9 +508,11 @@ Applied by Claude from the researchers' resolutions, as the binding-rules
 decision requires (no new choice of Anthony's is involved).
 
 - **Lesson offers (note 41 §5).** The lessons offered each day are the k
-  best lesson scores q_v given the day's reviews, one per lesson left; a
+  best lesson scores q_v given the day's reviews, ~~one per lesson left; a
   best k-subset loses nothing against the scheduler choosing, whichever
-  the player picks. This replaces the readiness cutoff of 0.45, which no
+  the player picks~~ (superseded: the offer is one more than the lessons
+  left, see "The lesson offer is one more than the lessons planned"
+  below). This replaces the readiness cutoff of 0.45, which no
   result supports (a common probability cutoff cannot select the optimum,
   §5). Rollouts end with the terminal value V = (L + U) / 2 of §3 instead
   of a tail that assumes nothing more is done. Code:
@@ -560,3 +562,43 @@ decision requires (no new choice of Anthony's is involved).
   and conditional, and the conditions were filled later by conventions
   nobody derived.
 - **Applies with:** the procedure-only rule of 2026-11-24.
+
+## 2026-11-25: The scheduler's objective is gain first, then bias
+
+- **Rule (Claude, from research note 46):** the scheduler maximizes the
+  long-run average of value-weighted recall over nodes (gain), and among
+  policies with the greatest gain, the bias: the total undiscounted
+  node-days of knowledge relative to that level (Blackwell optimality).
+  Unit value 1 per node.
+- **Why:** a discount rate is an exchange rate with no admissible source
+  (no time preference belongs in a learning objective, and a quit hazard
+  is a learner quantity and does not act as discounting), while the long-run
+  average alone ties every policy that eventually learns and keeps the
+  course, so it cannot choose today's lesson. The gain-then-bias criterion
+  has no free parameter and is the limit of discounting as δ → 0.
+  [Note 46](theory/46-the-learning-objective.md).
+- **Consequences:** δ is only a computational device, allowed with a
+  bound on its loss against this criterion; δ = 1/180 stays provisional
+  until [open problem 48](theory/48-open-problem-bias-terminal-value.md)
+  (terminal values for the bias criterion; whether quitting matters) is
+  answered. Note 45 is read under this rule. Simulations report knowledge
+  held at the end and total node-days of knowledge, not only a 180-day
+  mean.
+
+## 2026-11-25: The lesson offer is one more than the lessons planned
+
+- **Rule (Claude, from research note 47):** with ℓ lessons left today
+  and F the feasible frontier, offer min(ℓ + 1, |F|) lessons: the top
+  scores of note 41 §5 for ℓ = 1, and for ℓ ≥ 2 the (ℓ + 1)-set with the
+  best worst-case ℓ-subset (top scores when values add). Each offer's loss
+  certificate (41 §5) is recorded.
+- **Why:** note 41 §5's objective had no term for choice, so it returned
+  a menu of one on one-lesson days, which cancels the decision that the
+  player chooses what to build (2026-11-24) and makes the economy's
+  non-abundance test ("the offered lessons and one more") impossible to
+  fail. ℓ + 1 is the least offer that meets both, and by 41 §5 the best
+  one under that constraint. [Note 47](theory/47-lesson-menu-size.md).
+- **Code:** `game/src/core/game.ts` (`lessonChoices`), test in
+  `core.test.ts`. The exact joint selection for ℓ ≥ 2 is not built; the
+  game uses top single scores.
+
