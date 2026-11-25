@@ -468,7 +468,11 @@ build rules; details in
   procedures and decisions are binding. Find what governs a piece of work
   and follow it exactly, never substituting a shortcut, a familiar
   convention or an invention.
-- **When nothing governs a choice, or the governing text is unclear, ask.**
+- **When nothing settles a question, or the governing text is unclear,
+  treat it as a research question** and work toward an objective answer by
+  default, rather than asking Anthony to rule on it (Anthony, 2026-11-25:
+  "treating it as a research question, trying to find an objective answer
+  is what should be done by default").
 - **Done means the governing procedure produced the work** and the work has
   been checked against the governing documents, not only that its own
   checks pass.
