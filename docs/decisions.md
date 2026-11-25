@@ -428,17 +428,19 @@ build rules; details in
   recommendation):** see `content/euclid-book1/LOG.md` item 35. The
   general rules are note 15 §7.15.
 
-## 2026-11-25: The learner never reviews the test subject's content
+## 2026-11-25: Anthony is the future Euclid learner; reports carry no Euclid content
 
-- **Rule (Anthony):** the test subject (Euclid Book I) was chosen because
-  Anthony doesn't know it, and he will be its learner. He does not review
-  or playtest its problems, lessons, annotations or solutions, and reports
-  to him about it stay at the level of architecture and process, with no
-  subject content (no specific results, constructions or solutions).
-- **Consequence:** quality of subject content rests on the automated gates
+- **Rule (Anthony, via coordinator):** Book I was chosen because Anthony
+  does not know it, and he will learn it with the game. Reports to him
+  carry process, procedure and numbers only: no specific theorems,
+  constructions, proof strategies or problem content. The content files
+  in `content/euclid-book1/` remain in the repo; he chooses whether to
+  open them.
+- **He does not review or playtest Book I** problems, lessons, annotations
+  or solutions. Quality of subject content rests on the automated gates
   and independent fresh reviewers
   ([brainstorm 08](brainstorm/08-building-teaching-interfaces.md) §§4–5).
-  Human testing of an interface's feel uses a subject Anthony already
-  knows (for example the 4th-grade slice) on the same engine. Subject
-  specifics of the interfaces live beside the content
-  (`content/euclid-book1/`), not in `docs/`.
+  Human testing of an interface's feel uses a subject he already knows
+  (for example the 4th-grade slice) on the same engine. Subject specifics
+  of the interfaces live beside the content (`content/euclid-book1/`),
+  not in `docs/`.
