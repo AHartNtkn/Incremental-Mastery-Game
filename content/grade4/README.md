@@ -39,6 +39,11 @@ build, and read the diff of `report.md`.
 
 ## Current state
 
+**Not procedure-compliant (LOG items 15 and 16).** The units were declared
+from topic names, not derived by procedure P from worked solutions, so the
+checks below certify a hand-written list. A rebuild is held until the
+procedure is settled; the game can keep using this `dag.json` meanwhile.
+
 See `report.md`. In short: 41 nodes (35 one-unit lessons, 6 composition
 lessons), 41 covering edges, longest chain 6, width 23. Every node passes
 the one-new-unit and lesson-availability checks.

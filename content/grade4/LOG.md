@@ -149,3 +149,14 @@ and what a rebuild should revisit. Numbered so later items can refer back.
     conformance gate (brainstorm 08, G10). Everything in this directory and
     in `interfaces/src/grade4/` is to be rebuilt from worked solutions;
     until then the DAG stands but its guides do not meet the procedure.
+
+16. **The units were not derived by procedure P.** Under the decision of
+    2026-11-25 "Research and decisions are binding; no shortcuts", skills
+    come only from running note 15 §7.3 (procedure P) on worked solutions.
+    The 35 units in `traces.py` were declared per slice topic, from topic
+    names and standards, and the hand traces were written to match them.
+    So the v3 rebuild does not keep this unit list: it writes the worked
+    solutions first, runs P on them to get the units, and only then
+    derives interfaces, gates and edges. The passing gate and enumeration
+    checks of v2 certify the hand list, not a run of the procedure. On
+    hold until Anthony settles the procedure (§7.16 under review).
