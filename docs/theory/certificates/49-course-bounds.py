@@ -83,6 +83,19 @@ def certify(game):
     assert max(upper.values()) < Decimal("0.01")
 
 
+def verify_quit_witness():
+    s = Fraction(1, 2**4096)
+    p = 9 * s / (1 + 9*s)
+    # Bound 7 p B_s using s^(1-alpha) < 2^-559 and the post-growth bound.
+    upper = 63 * (Fraction(6, 2**559) + s * 2**194)
+    assert upper < Fraction(1, 2) - 9*s*4097
+    for h in [Fraction(1, 1334), Fraction(1, 667), Fraction(2, 667)]:
+        beta = 1 - h
+        loss = h * beta * (1-p) / (1 - beta**2 * (1-p))
+        assert loss > Fraction(497, 1000)
+        print("S1", "hazard", h, "loss exceeds", loss.numerator * 100000 // loss.denominator / 1000, "%")
+
+
 def verify_game_exponent():
     # For one unit, the squared reciprocal of the block probability is a
     # rational product. All 22 stage sizes and exponents are exact here.
@@ -153,6 +166,7 @@ def verify_hold(game):
 
 
 if __name__ == "__main__":
+    verify_quit_witness()
     verify_game_exponent()
     for game_curve in (False, True):
         verify_hold(game_curve)

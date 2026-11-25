@@ -148,7 +148,7 @@ finite.~~ *(2026-11-25, [note 49](49-open-problem-planner-certificates-and-quitt
 B_hold, the review time of every maximal node. This form is the
 objective at those budgets. Below B_hold every policy has infinite deficit, so the form
 ranks nothing there, and the bias must be taken relative to the optimal
-gain. A gain-optimal policy exists from empty in regime L. Whether it attains a finite maximum bias is still open. [Proofs for problem 49](49-planner-certificates-and-quitting-resolution.md)
+gain. A gain-optimal policy with finite bias exists from empty in regime L. Whether any policy attains the greatest bias at this gain remains open. [Proofs for problem 49](49-planner-certificates-and-quitting-resolution.md)
 
 ## 6. Limits of this derivation
 
