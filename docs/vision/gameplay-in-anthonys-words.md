@@ -213,6 +213,10 @@ adds per second, as an example):
 
 > The player *should* be told beforehand which rewards they will get prior to reviews, buildings, harvesting, etc. This information should not be opaque.
 
+2026-11-25 15:08, project chat, in full:
+
+> The problem interface itself can appear in a window/card on top of the town interface. And it closes when the problem is over.
+
 **Corrections from this message.** Claude had summarized two points wrongly.
 
 - Claude wrote that "the forgetting model stays hidden". That is not the
