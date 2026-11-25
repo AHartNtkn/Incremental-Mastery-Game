@@ -33,7 +33,7 @@ Next free number: **45**.
 | [17](17-skill-structure-resolution.md) | Answer | Answered; mostly unused | Data identification (§7.5), which under the fixed-DAG decision can only evaluate after release. Note 42 derives lesson and review rules from Q3 (optimal tests and banks). |
 | [18](18-skill-atoms-and-granularity.md) | Answer | Answered | §7.6, §7.8. Q7(d) is the proof that named concepts cannot recover atoms (behind rule 4 of `CLAUDE.md`). |
 | [19](19-open-problem-construction-ambiguity.md) | Question | Answered by 20 | — |
-| [20](20-construction-ambiguity-resolution.md) | Answer | Answered; R4–R6 not applied | §7.8. R4 (base by expected cost) needs learner data: see 43. |
+| [20](20-construction-ambiguity-resolution.md) | Answer | Answered; R5–R6 not applied | §7.8. R4 (base by expected cost) is superseded by 43. |
 | [21](21-trial-run-euclid-book-one.md) | Trial run as a question | Answered by 22 | — |
 | [22](22-euclid-book-one-resolution.md) | Answer | Answered | §7.9. Its in-game experiments have no plan. |
 | [24](24-open-problem-procedure-inputs.md) | Question | Answered by 26 | — |
@@ -54,7 +54,7 @@ Next free number: **45**.
 | [39](39-sampling-the-domain-resolution.md) | Claude's research | Applied | Sampling the domain (S1–S5); `procedure/` step 1 artefacts; `content/grade4/DOMAIN.md`. |
 | [40](40-worked-solution-rules-review.md) | Claude's review | Applied | §7.16 rules 8–13; `procedure/check.py`, gate G10. |
 | [43](43-open-problem-declaring-the-base.md) | Question | Answered | Common base and placement without learner data. |
-| [43 resolution](43-declaring-the-base-resolution.md) | Answer | Answered | Direct primitive operations, placement and frontier repair. |
+| [43 resolution](43-declaring-the-base-resolution.md) | Answer | Applied | Note 15 §7.15 item 6 and §7.8 item 4; `procedure/check.py` (B = direct gesture primitives). Placement (Q3) not built. |
 
 ## Interfaces
 
@@ -78,11 +78,11 @@ Next free number: **45**.
 | [09](09-status-after-three-rounds.md) | Summary | Reference | What notes 02–08 settled. |
 | [10](10-simulation-results.md) | Simulation | Applied | Decision "The scheduler is derived": rollout planner over capped component FSRS. Note 41 answers the terminal-value question. Real-learner validation remains open. |
 | [41](41-open-problem-value-of-a-learned-unit.md) | Question | Answered | Long-run value of a learned unit and lesson choice. |
-| [41 resolution](41-learned-unit-value-resolution.md) | Answer | Answered | Maintenance and frontier value, summarized in `decisions.md`. |
+| [41 resolution](41-learned-unit-value-resolution.md) | Answer | Applied | `game/src/core/value.ts` (terminal value, lesson offers); decision of 2026-11-25 on notes 41–44. |
 | [42](42-open-problem-pass-rules.md) | Question | Answered | Lesson pass rules and review stopping. |
-| [42 resolution](42-pass-rules-resolution.md) | Answer | Answered | First-use target, error bounds and review stopping tree. |
+| [42 resolution](42-pass-rules-resolution.md) | Answer | Lesson rule applied; review sizing not built | `game/src/core/lesson.ts`; decision of 2026-11-25 on notes 41–44. |
 | [44](44-open-problem-standard-durations.md) | Question | Answered | Standard task durations. |
-| [44 resolution](44-standard-durations-resolution.md) | Answer | Answered | Trace-derived costs, harvest incentives and daily budget bounds. |
+| [44 resolution](44-standard-durations-resolution.md) | Answer | Applied | `procedure/durations.py` (τ = U, budget charge H); decision of 2026-11-25 on notes 41–44. |
 
 ## Economy (governs `game/src/core/economy.ts`)
 

@@ -63,6 +63,17 @@ A trace step (§7.16 rules 1, 8–12):
   move's declared mode and template (`MoveSpec.mode`, `MoveSpec.template`)
   against `translation.json` and the two-sentence prompt (§7.18 rule 13).
 
+## Standard durations
+
+`python3 procedure/durations.py content/<subject>` computes each task's
+standard duration from its stored traces (note 44): τ = U, the longest
+payable execution at the declared upper cost box, which the harvest
+credits; H, the longest execution of any attempt, which the day budget
+charges; and L, the shortest payable time, so the worst pay spread max U/L
+is reported. The subject declares the cost box and speed range in
+`procedure/durations.json`; the tool supplies no default numbers. Lessons
+follow the note 42 profile (example, practice, two or three scored items).
+
 ## What these checks do not establish
 
 They show that the units come from stored, step-checked worked solutions

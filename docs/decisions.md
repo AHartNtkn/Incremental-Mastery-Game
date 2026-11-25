@@ -501,3 +501,40 @@ restoring them on 2026-11-25 (audit, `docs/audit-research-vs-workflow.md`).
 - **Passing checks is not success** unless the procedure they check was
   actually run: certification against a hand-written unit list certifies
   the list, nothing more.
+
+## 2026-11-25: Lesson offers, pass rules, the base and standard durations follow notes 41–44
+
+Applied by Claude from the researchers' resolutions, as the binding-rules
+decision requires (no new choice of Anthony's is involved).
+
+- **Lesson offers (note 41 §5).** The lessons offered each day are the k
+  best lesson scores q_v given the day's reviews, one per lesson left; a
+  best k-subset loses nothing against the scheduler choosing, whichever
+  the player picks. This replaces the readiness cutoff of 0.45, which no
+  result supports (a common probability cutoff cannot select the optimum,
+  §5). Rollouts end with the terminal value V = (L + U) / 2 of §3 instead
+  of a tail that assumes nothing more is done. The discount δ = 1/180 per
+  day is a declared convention (mean horizon = note 10's 180-day
+  evaluation). Code: `game/src/core/value.ts`, `planner.ts`.
+- **Lesson pass rule (note 42 Q1–Q2).** Target: the new unit's first spaced
+  use, released at p* = 0.9 (declared cost ratio 9 : 1 between a false pass
+  and a false fail) at the first interval S0. Profile: worked example, one
+  practice item with feedback, two scored whole items, a third only if
+  they disagree, majority of the new unit's votes; at channel errors
+  g, s ≤ 0.10 each conditional error is at most 0.028, with at most four
+  whole items. A gate must give the new unit a scored, unaided commit on
+  every route for the certificate to hold. Code: `game/src/core/lesson.ts`.
+- **Review size (note 42 Q3)** is the value-of-information tree indexed by
+  the scheduler's entry state; no fixed number of items is valid. Not yet
+  built: the game still poses one item per review (audit).
+- **The base (note 43).** B is exactly the productions the player performs
+  directly with an interface gesture; every other production used by a
+  worked solution needs an instructional account. Enforced by
+  `procedure/check.py`. Players who already hold units can be placed on
+  the fixed DAG by the chain search of note 43 Q3 when placement is built.
+- **Standard durations (note 44).** Each task's award is τ = U, the
+  longest payable execution at the declared upper cost box; the day budget
+  charges H, the longest execution of any attempt, failed lessons
+  included; the award never depends on the player's record. Computed by
+  `procedure/durations.py` from the stored traces and a declared cost box
+  (no default numbers). Under the note 42 lesson profile H = U.

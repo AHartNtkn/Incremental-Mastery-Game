@@ -21,6 +21,8 @@ Anthony approved fixing the gaps. Done on main:
 - The two reviews are in the repo (`docs/reviews/`, and the Book I review
   beside its content).
 
+Answered and applied (2026-11-25): notes 41–44; see the decision "Lesson offers, pass rules, the base and standard durations follow notes 41–44". Remaining build work from them: review sizing (note 42 Q3) and placement (note 43 Q3, optional).
+
 Open problems written up for the researchers (2026-11-25): note 41 (long-run
 value of a learned unit; which lessons to offer, replacing the 0.45 cutoff),
 note 42 (lesson and review pass rules, applying note 17 Q3), note 43
@@ -165,10 +167,10 @@ open; none is settled here.
 | Theorems 1–6 and their hypotheses (§7.4) | Under (T), (Bs), (H), (A), (Acc) the units are unique, leaps are impossible, mastering every node means mastering D, and one-atom stages are within a bounded factor of optimal. | Partly Gate: the Book I build checks one new unit per node (the no-leap condition) and lesson availability | (A) needs a stopping certificate before concluding no separating problem exists; nothing asks for one. (Acc) is never tested; accessibility repair by Steiner tree (§7.8 item 5, note 20 R5) has no code. |
 | Two grains (§7.6, Prop. 8, Theorem 6; note 18 Q7(c)) | State grain = atoms; lesson grain has an exact optimum as a shortest path over cut points. "When unsure, split" holds for stages, not topics. | Procedure | No build computes stages or topics (see gap 6). |
 | Transfer tests of the hypotheses (§7.5, §7.8 items 1, 3, 7; notes 17, 18 Q9, 20 R1, R3, R7) | Whole-matrix cone test of (H); costs of certifying a unit, recovering a split, locating an error. | Procedure | Under the fixed-DAG decision these can only be evaluation after release. No evaluation plan or logging requirement exists for them. Note 15 §9 item 4 still says edges are hypotheses "so the data can later overturn" them (see contradictions). |
-| Base chosen by expected cost (§7.8 item 4; note 20 R4) | Include a step in the common base exactly when omitting it for those who lack it costs less than teaching it to those who have it. | Procedure | Builds declare the base by judgment (Book I README; grade 4 LOG item 7). No cost comparison was ever run. |
+| Base chosen by expected cost (§7.8 item 4; note 20 R4) | Include a step in the common base exactly when omitting it for those who lack it costs less than teaching it to those who have it. | Procedure | Superseded by note 43: B is exactly the direct gesture primitives, enforced by `procedure/check.py` (2026-11-25). The Book I base predates this and is rebuilt with Book I. |
 | Inseparability certificates for grammar-generated problems (§7.8 item 6; note 20 R6) | Linear-time certificate that two productions cannot be separated; sampling bound for a generator. | Procedure | Not used. §7.15 item 9 later stopped merging executions by co-occurrence, which removes most of the need, but choice and scope steps are still merged and get no certificate. |
 | Measure the procedure's consistency (§5 extensional comparison; §9 item 2) | Run the breakdown several times on the same target and compare overlap matrices. A number for how inconsistent a procedure is, before any learner data. | None | Never done. This is the direct test of Anthony's original complaint (different breakdowns on different days). |
-| Optimal tests and bank design (note 17 Q3) | Posterior recursion for sequential tests; one distinct witness per component to diagnose; one final-stage item can pass a chain. | None | Not used anywhere. Brainstorm 04 §5 says the lesson pass rule should come from the response model and is "unwritten"; it is still unwritten. The game's lesson is worked example, hinted problem, one scored problem. |
+| Optimal tests and bank design (note 17 Q3) | Posterior recursion for sequential tests; one distinct witness per component to diagnose; one final-stage item can pass a chain. | None | Note 42 applies it: the lesson pass rule is built (`game/src/core/lesson.ts`). Review sizing by the value-of-information tree (note 42 Q3) is not built; the game poses one item per review. |
 
 ## Trial-run, input and pricing rules (§§7.9–7.12; notes 21–22, 24/26, 27/28, 29–32)
 
@@ -247,8 +249,8 @@ Mostly built in. The game ports the simulator's model and planner.
 |---|---|---|
 | Rollout planner over capped component FSRS; no hard due-first rule (decision 2026-11-24) | Code (`game/src/core/planner.ts`, `memory.ts`) | The rollouts' base policy is the Math Academy rule ranked by coverage per minute, which note 09 says not to use alone; the rollout evaluation is what guards against it. |
 | LP rounding stays in as a candidate plan (decision 2026-11-24) | None | Left out of the game (needs an LP solver; `game/README.md` choice 5). |
-| Strictly positive prerequisite gates in the lesson model; cap stability (note 09) | Code (`readiness` = ρ∏R; `S_MAX` = 3650) | Lesson availability uses a hard readiness cutoff of 0.45 taken from the simulator, with no derivation. |
-| Long-horizon value for a new topic (note 10) | None | Note 41 derives a maintenance and frontier value. The game still scores a passive terminal tail. [Research note](theory/41-learned-unit-value-resolution.md) |
+| Strictly positive prerequisite gates in the lesson model; cap stability (note 09) | Code (`readiness` = ρ∏R; `S_MAX` = 3650) | Offers now follow note 41 §5 (`game/src/core/value.ts`); 0.45 survives only inside the rollouts' Math Academy-style continuation policy. |
+| Long-horizon value for a new topic (note 10) | None | Built: rollouts end with V = (L + U) / 2 of note 41 §3 (`game/src/core/value.ts`). `sim/mastery_sim.py` still has the passive tail. |
 | Validation on real learners (note 10) | None | Open. |
 | Learned models as a later layer (note 07) | None | Recommendation only. |
 | "Every engine rule traces to a derivation" (principle 12) | None | `game/README.md` lists eleven "choices made here" that fill gaps no decision covers. They are labelled as stopgaps, but nothing tracks them to a derivation. |
@@ -308,15 +310,15 @@ schema survives in `game/src/content/schema.ts`).
 
 | Answer | What was not applied |
 |---|---|
-| Note 17 Q3 (tests and banks) | No lesson or review test is designed by the posterior recursion or the minimax LP; the lesson pass rule is still unwritten. |
+| Note 17 Q3 (tests and banks) | Applied through note 42: the lesson rule is built; review sizing (Q3) is not built yet. |
 | Note 17 Q1, Q4–Q6; note 18 Q9; note 20 R1, R3, R7 | Data-driven identification and repair. Under the fixed-DAG decision they can only evaluate a released DAG; no evaluation step exists. |
 | Note 18 Q7(d) | The proof that name-only proposers cannot recover atoms is not attached to the rule that relies on it. |
 | Note 20 R2 | Shared one-atom stages with per-player topics was rejected for fixed topics (decided). The fixed-topic price it gives was never used to choose topics, because no topic grouping was ever made. |
-| Note 20 R4, R5, R6 | Base by expected cost, accessibility repair, inseparability certificates: no build uses them. |
+| Note 20 R4, R5, R6 | R4 superseded by note 43 (base = direct gestures, enforced). R5, R6: no build uses them. |
 | Note 22, minimum in-game experiments | No plan. |
 | Note 25 C2–C7 | Adopted in `decisions.md`, not built (gap 7). |
 | Note 26 items 2 and 4; note 28 G4 | Width cap and tool unlock dates never set. |
-| Note 10, round 3 | The rollout implementation still uses its passive tail. The long-horizon alternative is derived in [note 41](theory/41-learned-unit-value-resolution.md). |
+| Note 10, round 3 | Applied in the game (note 41 terminal value and offers). |
 | Brainstorm 04 §3 (own analysis, not a researcher answer) | The re-simulation under whole-problem outcomes. |
 
 Applied in full, for the record: notes 03, 05 and 08 (scheduler design

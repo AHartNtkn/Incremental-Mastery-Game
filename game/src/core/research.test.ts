@@ -57,9 +57,9 @@ describe("note 42 lesson rule", () => {
   it("the rule's error is 3e^2 - 2e^3 (0.028 at e = 0.10) and takes at most 3 scored items", () => {
     const e = 0.1;
     let wrong = 0, maxLen = 0;
-    const go = (votes: boolean[], p: number) => {
+    const go = (votes: boolean[], p: number): void => {
       const v = lessonVerdict(votes);
-      if (v === "more") return go([...votes, true], p * (1 - e)), go([...votes, false], p * e);
+      if (v === "more") { go([...votes, true], p * (1 - e)); go([...votes, false], p * e); return; }
       maxLen = Math.max(maxLen, votes.length);
       if (v === "fail") wrong += p; // truth: holds; a sound vote has probability 1 - e
     };
