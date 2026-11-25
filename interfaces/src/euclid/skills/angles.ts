@@ -4,7 +4,7 @@
 
 import type { SkillModule } from "../../engine/types";
 import { inferenceOracle, inferenceSpec, type InferenceDef } from "../kit/ledger";
-import { ang, angleDeg as angleDegOf, between, drawnThrough, fact, onObj, pt, seg, type EState } from "../kit/state";
+import { ang, angleDeg as angleDegOf, between, drawnThrough, fact, onObj, oppositeSides, pt, seg, type EState } from "../kit/state";
 
 /** D on the line AC as drawn (read off the figure; a marked point on the extension counts too). */
 const collinear = (s: EState, a: string, c: string, d: string) => {
@@ -34,7 +34,9 @@ export const straightDef: InferenceDef = {
     return null;
   },
   follows: (_s, [a, b, c, d]) => [[ang(a, b, d), ang(d, b, c)]],
-  conclusionSegs: (_s, p) => anglesAmong(p),
+  // the angles at the point on the line: the statement is about them (angles elsewhere are no plausible slip,
+  // and offering them multiplied the search by hundreds; review of batch E)
+  conclusionSegs: (_s, p) => anglesAmong(p).filter((x) => x[1] === p[1]),
   deps: (s, p) => lineDeps(s, p),
 };
 
@@ -43,15 +45,16 @@ export const straightDef: InferenceDef = {
 export const straight3Def: InferenceDef = {
   unit: "inf.straight", kind: "infer.straight3", slots: ["pt", "pt", "pt", "pt", "pt"], caption: "three angles on a straight line", concl: "sum2R", ordered: true, maxDeps: 12,
   // the two segments in either order are one binding (same key)
-  canon: ([a, b, c, d, e]) => (d < e ? [a, b, c, d, e] : [a, b, c, e, d]),
+  canon: ([a, b, c, d, e]) => [...(a < c ? [a, b, c] : [c, b, a]), ...(d < e ? [d, e] : [e, d])],
+  roles: ["line end", "point on the line", "line end", "segment end", "segment end"],
   shape: (s, [a, b, c, d, e]) => (s.objs.some((o) => o.kind !== "circle" && [a, b, c].every((x) => onObj(s, x, o.id))) || between(s, a, b, c)) && drawn(s, b, d) && drawn(s, b, e),
   premiseError: (s, [a, b, c, d, e]) => {
     if (!between(s, a, b, c)) return `${b} is not on the straight line ${a}${c} between ${a} and ${c}.`;
     if (!drawn(s, b, d) || !drawn(s, b, e)) return `The segments from ${b} are not drawn.`;
     for (const x of [d, e]) if (collinear(s, a, c, x)) return `${x} is on the line itself.`;
-    // both segments stand on the same side of the line (read off the figure, as the straight-line rule does)
-    const side = (x: string) => { const [A, C, X] = [a, c, x].map((q) => pt(s, q)); return Math.sign((C.x - A.x) * (X.y - A.y) - (C.y - A.y) * (X.x - A.x)); };
-    if (side(d) !== side(e)) return `${d} and ${e} are on opposite sides of the line.`;
+    // both segments stand on the same side of the line, along different lines (read off the figure, as the straight-line rule does)
+    if (oppositeSides(s, d, e, a, c)) return `${d} and ${e} are on opposite sides of the line.`;
+    if (collinear(s, b, d, e)) return `${b}${d} and ${b}${e} lie along one line.`;
     return null;
   },
   follows: (s, [a, b, c, d, e]) => {
@@ -124,7 +127,7 @@ export const equalSuppRightDef: InferenceDef = {
 const angleModule = (def: InferenceDef, ann: { goal: string; direction: string; why: string }, explainExtra: string): SkillModule<EState> => ({
   unit: def.unit, role: "infer", node: `gate:${def.unit}`, moves: [inferenceSpec(def)], oracle: inferenceOracle(def),
   annotations: { "state with reason": { ...ann, direction: ann.direction.replace("{caption}", def.caption) } },
-  explain: (_s, _m, v) => `${v.error ?? ""} ${explainExtra}`.trim(),
+  explain: (_s, m, v) => `${v.error ?? ""} ${m.kind === def.kind ? explainExtra : ""}`.trim(),
 });
 
 const STRAIGHT2 = angleModule(straightDef, {

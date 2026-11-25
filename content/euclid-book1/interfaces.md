@@ -130,3 +130,7 @@ this file (decision 2026-11-25). The organization and gates are in
   segments from one point of the line on one side of it; it gives the three angles' sum, offering only
   angles at that point as parts. A cited parallel's two ends are named left to right, so a relettering
   of the given line does not swap them.
+- **Review of batch E:** the two straight-line cards share a unit, so a pick between them is never graded
+  (a design choice: they are one rule read across one or two segments). Point slots name their role in
+  the builder (line end, point on the line, segment end). A copied angle must have both arms drawn to
+  count. Every point a worked example makes stays on the 640x460 canvas on 200 seeds.

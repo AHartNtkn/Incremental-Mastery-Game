@@ -87,7 +87,7 @@ export const RULES_MENU = {
     "inf.trans_seg": "chaining two equalities that share no segment",
     "inf.sub_seg": "taking away parts that do not start at the shared end or do not lie along the wholes",
     "tool.equilateral": "reading equal sides off a triangle that was not built with the construction",
-    "inf.straight": "reading two angles as making two right angles when they do not stand on one straight line at one point",
+    "inf.straight": "reading two angles as making two right angles when they do not stand on one straight line at one point; with two segments, taking segments on opposite sides of the line or naming the wrong middle angle",
     "inf.sub_sum": "equating the left-over angles of two sums that share no angle",
     "inf.sum_ang": "replacing an angle of a sum by one that is not shown equal to it",
     "inf.right_eq": "equating angles that are not both shown right",

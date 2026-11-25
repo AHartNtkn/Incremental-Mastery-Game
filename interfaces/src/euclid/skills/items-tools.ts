@@ -1,8 +1,8 @@
-// Authored problems, batch D: constructions that cite proved constructions (compact tools), and the
-// common-side statement they need. Subject content: the learner does not read this.
+// Authored problems, batches D and E: constructions that cite proved constructions (compact tools), the
+// common-side statement they need, and problems that use those tools. Subject content: the learner does not read this.
 
 import type { Item } from "../../engine/types";
-import { angPts, hasFact, hasStmt, kindOf, pt, seg, type EState } from "../kit/state";
+import { angPts, drawnThrough, hasFact, hasStmt, kindOf, pt, seg, type EState } from "../kit/state";
 import { g, givens, jitter, mv, need, polar, step, strict } from "./items-kit";
 
 const segs = (...xs: string[]) => xs.map((x) => ({ kind: "seg" as const, a: x[0], b: x[1] }));
@@ -83,7 +83,7 @@ export const bisectSegment: Item<EState> = {
   palette: ["tool.equilateral", "tool.bisect_angle", "inf.common", "inf.sas_side", "-op.circle", "-op.join", "-op.extend", "-op.mark"], budget: 6, goalLeaves: 1,
   givens: (seed) => {
     const j = jitter(seed);
-    return givens([{ id: "A", at: { x: j(150, 15), y: j(330, 15) } }, { id: "B", at: { x: j(490, 15), y: j(310, 15) } }], segs("AB"));
+    return givens([{ id: "A", at: { x: j(150, 15), y: j(380, 15) } }, { id: "B", at: { x: j(490, 15), y: j(370, 15) } }], segs("AB"));
   },
   grade: strict((s) => need(pointsOn(s, "o1", ["A", "B"]).some((x) => hasFact(s, seg("A", x), seg("B", x))), "AB is not yet shown cut into two equal parts.")),
   script: [
@@ -106,7 +106,7 @@ export const parallelThroughPoint: Item<EState> = {
   palette: ["tool.copy_angle", "inf.alt_par", "-op.circle", "-op.extend", "-op.mark"], budget: 4, goalLeaves: 1,
   givens: (seed) => {
     const j = jitter(seed), B = { x: j(110, 15), y: j(360, 15) }, C = { x: j(530, 15), y: j(350, 15) }, t = j(0.45, 0.08);
-    return givens([{ id: "A", at: { x: j(250, 25), y: j(140, 15) } }, { id: "B", at: B }, { id: "C", at: C }, { id: "D", at: { x: B.x + t * (C.x - B.x), y: B.y + t * (C.y - B.y) }, on: ["o1"] }],
+    return givens([{ id: "A", at: { x: j(360, 20), y: j(160, 15) } }, { id: "B", at: B }, { id: "C", at: C }, { id: "D", at: { x: B.x + t * (C.x - B.x), y: B.y + t * (C.y - B.y) }, on: ["o1"] }],
       segs("BC"));
   },
   grade: strict((s) => need(parallelThrough(s, "A", "o1"), "No line through A is yet shown parallel to BC.")),
@@ -122,20 +122,22 @@ export const AUTHORED_D = [commonGate, cutOffFromGreater, bisectAngle, bisectSeg
 
 /** A sound equality of the given angle with an angle at A one of whose arms runs along AB. */
 const copiedAt = (s: EState, A: string, line: string, given: string) => s.facts.some((f) =>
-  f.sound && kindOf(f) === "ang_eq" && f.s.includes(given) && f.s.some((x) => { const [a, v, b] = angPts(x); return v === A && [a, b].some((p) => pt(s, p).on.includes(line)); }));
+  f.sound && kindOf(f) === "ang_eq" && f.s.includes(given) && f.s.some((x) => { const [a, v, b] = angPts(x); return v === A && [a, b].some((p) => pt(s, p).on.includes(line)) && [a, b].every((p) => drawnThrough(s, A, p)); }));
 
 export const copyAngle: Item<EState> = {
   id: "copy-angle", node: "copy-angle", claim: "tool.copy_angle", kind: "gate",
   prompt: "At A, on the line AB, make an angle equal to the angle DCE, and show that it is equal.",
   // the triangle DCE is rebuilt at A from its three sides: cut, two placed lengths, two circles
-  palette: ["tool.cut", "tool.copy", "inf.radii", "inf.trans_seg", "inf.sss_ang", "-op.join", "-op.extend"], budget: 15, goalLeaves: 1,
+  palette: ["tool.cut", "tool.copy", "inf.radii", "inf.trans_seg", "inf.sss_ang", "-op.extend"], budget: 16,
+  // two leaves: the equality, and the drawn arm AI that the grade asks for (no statement rests on it)
+  goalLeaves: 2,
   givens: (seed) => {
     const j = jitter(seed), C = { x: j(100, 10), y: j(390, 10) };
     return givens([{ id: "A", at: { x: j(290, 15), y: j(330, 10) } }, { id: "B", at: { x: j(600, 10), y: j(345, 10) } }, { id: "C", at: C },
       { id: "D", at: polar(C, j(135, 10), j(-12, 5)) }, { id: "E", at: polar(C, j(115, 10), j(-62, 6)) }],
       segs("AB", "CD", "CE", "DE"));
   },
-  grade: strict((s) => need(copiedAt(s, "A", "o1", "DCE"), "No angle at A on AB is yet shown equal to the angle DCE.")),
+  grade: strict((s) => need(copiedAt(s, "A", "o1", "DCE"), "No drawn angle at A on AB is yet shown equal to the angle DCE.")),
   script: [
     step(mv("cite.cut", "A", "B", "C", "D", 0), true, g("Cut off from AB, at A, a part equal to CD.", "Tap the cut-off tool, tap A and B, then C and D, and choose result 1.")),
     step(mv("infer.cut", "F", "AF", "CD"), true, g("Say what the part cut off equals.", undefined, "The construction proved it equal to CD.")),
@@ -150,10 +152,10 @@ export const copyAngle: Item<EState> = {
     step(mv("infer.radii", "o8", "H", "I", "FH", "FI"), true, g("Say what the circle about F gives.", undefined, "Radii of one circle are equal.")),
     step(mv("infer.trans", "f2", "f4", "AI", "CE"), true, g("Link AI to CE.", undefined, "Both equal AG.")),
     step(mv("infer.trans", "f3", "f5", "DE", "FI"), true, g("Link FI to DE.", undefined, "Both equal FH.")),
+    step(mv("join", "A", "I"), true, g("Draw the angle's second arm.", "Drag the straightedge from A to I.")),
     step(mv("infer.sss_ang", "f1", "f6", "f7", "DCE", "FAI"), true, g("Compare the triangles AFI and CDE.", undefined, "All three sides match, so the angles at A and at C, opposite FI and DE, are equal.")),
   ],
 };
-AUTHORED_D.push(copyAngle);
 
 export const triangleAngleSum: Item<EState> = {
   id: "triangle-angle-sum", node: "triangle-angle-sum", claim: "triangle-angle-sum", kind: "gate",
@@ -161,7 +163,7 @@ export const triangleAngleSum: Item<EState> = {
   palette: ["tool.parallel", "inf.par_alt", "inf.straight", "inf.sum_ang", "-op.circle", "-op.join", "-op.extend", "-op.mark"], budget: 6, goalLeaves: 1,
   givens: (seed) => {
     const j = jitter(seed);
-    return givens([{ id: "A", at: { x: j(260, 25), y: j(150, 15) } }, { id: "B", at: { x: j(130, 15), y: j(390, 10) } }, { id: "C", at: { x: j(520, 15), y: j(380, 10) } }],
+    return givens([{ id: "A", at: { x: j(300, 20), y: j(150, 15) } }, { id: "B", at: { x: j(130, 15), y: j(390, 10) } }, { id: "C", at: { x: j(520, 15), y: j(380, 10) } }],
       segs("AB", "AC", "BC"));
   },
   grade: strict((s) => need(hasStmt(s, "sum2R", ["ABC", "ACB", "BAC"]), "The three angles of ABC are not yet shown to make two right angles.")),
@@ -170,8 +172,11 @@ export const triangleAngleSum: Item<EState> = {
     step(mv("infer.parallel", "D", "BC", "DE"), true, g("Say what the drawn line is parallel to.", undefined, "The construction proved it parallel to BC.")),
     step(mv("infer.par_alt", "f1", "A", "B", "ABC", "BAD"), true, g("AB falls on the two parallels.", undefined, "Alternate angles on AB are equal.")),
     step(mv("infer.par_alt", "f1", "A", "C", "ACB", "CAE"), true, g("AC falls on them too.", undefined, "Alternate angles on AC are equal.")),
-    step(mv("infer.straight3", "D", "A", "E", "B", "C", "BAC", "BAD", "CAE"), true, g("The angles at A stand on the straight line DE.", undefined, "The three angles at A on one side of a straight line make two right angles.")),
+    step(mv("infer.straight3", "D", "A", "E", "B", "C", "BAC", "BAD", "CAE"), true, g("The angles at A stand on the straight line DE.", "Tap the card 'three angles on a straight line', tap D, A and E, then B and C, then name the three angles at A.", "The three angles at A on one side of a straight line make two right angles.")),
     step(mv("infer.sum_ang", "f2", "f3", "f4", "ABC", "ACB", "BAC"), true, g("Put the triangle's angles into that sum.", undefined, "Each outer angle at A equals an angle of the triangle, so the triangle's three angles make two right angles.")),
   ],
 };
-AUTHORED_D.push(triangleAngleSum);
+// copy-angle is not in the bank yet: its 16-move witness has more than 5000 orders, past what the
+// partial certificate replays. It waits for the trace conversion (note 15 §7.16), with the copy gate.
+export const AUTHORED_E = [triangleAngleSum];
+void copyAngle;

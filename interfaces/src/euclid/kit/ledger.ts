@@ -43,6 +43,8 @@ export type InferenceDef = {
   menu?: string;
   /** The registry recognition whose pattern covers this rule (rec.alt for the parallel rules, ...). */
   recognizedBy?: string;
+  /** What each premise slot is, for the view (the line's end, the point on the line, ...). */
+  roles?: string[];
   /** The statement names one part twice (a side common to two triangles: AD = AD). */
   reflexive?: boolean;
 };
@@ -84,13 +86,13 @@ const validPart = (s: EState, k: FactKind, x: string) =>
     : x.length === 3 && new Set(x).size === 3 && angPts(x).every((p) => hasPt(s, p)) && x[0] < x[2];
 
 /** Slot kinds and conclusion kind per inference move kind, for views that build the bundle. */
-export const SLOTS: Record<string, { slots: Slot[]; caption: string; concl: FactKind }> = {};
+export const SLOTS: Record<string, { slots: Slot[]; caption: string; concl: FactKind; roles?: string[] }> = {};
 
 const soundPremises = (def: InferenceDef, s: EState, p: Premises) => p.every((v, i) => !isFactSlot(def.slots[i]) || fact(s, v)!.sound);
 
 export function inferenceSpec(def: InferenceDef): MoveSpec<EState> {
   const ck = conclKind(def);
-  SLOTS[def.kind] = { slots: def.slots, caption: def.caption, concl: ck };
+  SLOTS[def.kind] = { slots: def.slots, caption: def.caption, concl: ck, roles: def.roles };
   const n = def.slots.length;
   const split = (m: Move) => ({ p: m.args.slice(0, n).map(String), c: m.args.slice(n).map(String) });
   const verdict = (s: EState, m: Move) => {

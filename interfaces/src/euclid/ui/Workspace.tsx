@@ -285,7 +285,7 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
         {b && (
           <div className="slots">
             {b.slots.map((k, i) => (
-              <span key={i} className={i === b.filled.length ? "cur" : ""}>{k}: {b.filled[i] ?? "_"} </span>
+              <span key={i} className={i === b.filled.length ? "cur" : ""}>{SLOTS[b.kind].roles?.[i] ?? k}: {b.filled[i] ?? "_"} </span>
             ))}
             <div className={b.filled.length === b.slots.length ? "cur" : ""}>
               so {parts.length ? stmtText(bck, parts) : "…"}{b.concl.length % partSize(bck) ? ` (naming ${b.concl.slice(b.concl.length - (b.concl.length % partSize(bck))).join("")}…)` : ""}

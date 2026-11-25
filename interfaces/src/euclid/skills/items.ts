@@ -3,7 +3,7 @@
 
 import { AUTHORED_A } from "./items-authored-a";
 import { AUTHORED_B } from "./items-authored-b";
-import { AUTHORED_D } from "./items-tools";
+import { AUTHORED_D, AUTHORED_E } from "./items-tools";
 import { AUTHORED_C } from "./items-authored-c";
 import type { Item, Verdict } from "../../engine/types";
 import { g, givens, jitter, mv, need, polar, relabeled, step, strict } from "./items-kit";
@@ -120,5 +120,5 @@ const RELABEL = new Set(["radii-gate", "trans-gate", "sub-gate", "choose-trans-g
   "choose-sub-sum-gate", "sas-third-side", "sas-angle", "sss-angle", "greater-side-greater-angle", "greater-angle-greater-side", "vertical-angles",
   "alternate-angles-from-parallel", "parallel-from-alternate", "exterior-angle-use",
   "perp-bisector-equidistant", "isosceles-median-perpendicular", "parallelogram-opposite-sides", "common-gate", "bisect-segment", "triangle-angle-sum"]);
-export const SLICE_ITEMS = [radiiGate, transGate, equilateralGate, copySegmentGate, ...SEGMENT_GATES, ...ANGLE_GATES, ...PARALLEL_GATES, ...TRIANGLE_GATES, ...INEQUALITY_GATES, ...AUTHORED_A, ...AUTHORED_B, ...AUTHORED_C, ...AUTHORED_D]
+export const SLICE_ITEMS = [radiiGate, transGate, equilateralGate, copySegmentGate, ...SEGMENT_GATES, ...ANGLE_GATES, ...PARALLEL_GATES, ...TRIANGLE_GATES, ...INEQUALITY_GATES, ...AUTHORED_A, ...AUTHORED_B, ...AUTHORED_C, ...AUTHORED_D, ...AUTHORED_E]
   .map((it) => (RELABEL.has(it.id) ? relabeled(it) : it));
