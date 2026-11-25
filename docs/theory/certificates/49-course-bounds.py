@@ -111,6 +111,7 @@ def verify_reserved_root():
     anchor, contraction, shift = I("5.1618"), I("0.969"), I("1.795")
     difficulty_cost, cap_bonus = I("0.2"), I("0.01")
     minimum = Decimal("Infinity")
+    minimum_time_drift = Decimal("Infinity")
     left = Decimal("0.05")
     while left < cap.lo:
         right = min(cap.lo, left * Decimal("1.015"))
@@ -123,19 +124,28 @@ def verify_reserved_root():
         low_d = anchor.lo
         while low_d < 10:
             high_d = min(Decimal(10), low_d + Decimal("0.25"))
-            log_good = (one + (I(11)-I(high_d))*good_factor).ln()
-            log_again = one.minimum(lapse_factor*I(high_d).power(I("-0.0793"))).ln()
+            good_increment = (I(11)-I(high_d))*good_factor
+            again_ratio = one.minimum(lapse_factor*I(high_d).power(I("-0.0793")))
+            log_good = (one + good_increment).ln()
+            log_again = again_ratio.ln()
             good_drop = slope*log_good + extra_slope*log_good.minimum(below_break)
             again_drop = slope*log_again + extra_slope*I(0).minimum(log_again+above_break)
             d_drop = (one-contraction)*(I(low_d)-anchor)*(one+I(9)*a) - contraction*shift
             scaled_drop = I(9)*a*good_drop + again_drop + difficulty_cost*d_drop
             minimum = min(minimum, scaled_drop.lo)
+            # Lower bound on the absolute growth of strength on either branch.
+            good_time = I("1.1")*a*good_increment + I(50)*log_good
+            again_time = I("1.1")*b*(again_ratio-one) + I(50)*log_again
+            time_drift = miss*(I(9)*a*good_time + again_time + I(8)*d_drop)
+            minimum_time_drift = min(minimum_time_drift, time_drift.lo)
             low_d = high_d
         left = right
     assert minimum > 2
+    assert minimum_time_drift > Decimal("1.05")
     miss = one / (one + I(9)*cap)
     overshoot = I(10)*growth*cap.power(I("-0.1367"))*((I("1.0461")*miss).exp()-one)
     assert (slope*(one+overshoot).ln()).hi < cap_bonus.lo
+    assert (I("1.1")*cap*overshoot + I(50)*(one+overshoot).ln()).hi < 3
     strength = I("2.1072")*((one+cap).power(I("0.3246"))-one)*(I("1.587")*miss).exp()
     assert (strength*I(10).power(I("-0.0793"))).lo > 23
     log_cost = slope*(cap/I(23)).ln()+cap_bonus
@@ -150,6 +160,26 @@ def verify_reserved_root():
     assert (alternating-missed_day).hi < Decimal("0.000112")
     print("C2 released slot: expected loss <=", loan_cost.hi)
     print("C2 alternating pair: daily deficit <=", alternating.hi)
+
+    floor = I("0.05")
+    max_u = slope*(cap/floor).ln() + extra_slope*(breakpoint/floor).ln() + cap_bonus
+    max_u += difficulty_cost*(I(10)-anchor)
+    max_w = I("1.1")*cap + I(50)*(cap/floor).ln() + I(3) + I(8)*(I(10)-anchor)
+    cap_risk = miss*(I("1.1")*(cap-I(23)) + I(50)*(cap/I(23)).ln() + I(3) + I(8)*contraction*shift)
+    cooling = 51
+    assert (contraction.power(I(cooling))*(I(10)-anchor)).hi < 1
+    success = (one-miss).power(I(5*cooling))
+    frames = (I(5)*max_w/(I("1.05")-I(4)*cap_risk) + I(cooling))/success
+    deficit = I(12) + I(5)*max_u + I(5)*alternating*frames
+    assert frames.hi < 44000 and deficit.hi < 143
+    print("C2 five-root preparation: mean frames <=", frames.hi, "mean node-days lost <=", deficit.hi)
+
+    outside_margin = alternating + I("0.00000009")
+    assert (fresh - I(9)*I(354)*(one+one/(I(9)*I(354))).ln()).lo > outside_margin.hi
+    assert (fresh - I(9)*cap*(one+one/(I(9)*cap+I(5))).ln()).lo > outside_margin.hi
+    suffix_cost = I(25)*I(5)/(I(9)*cap)
+    suffix_success = recall(cap, I(5), False).power(I(5))
+    assert ((deficit+suffix_cost)/suffix_success).hi < 143
 
 
 def verify_lapse_reversal_cost():
