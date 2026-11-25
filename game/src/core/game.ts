@@ -17,6 +17,8 @@ export type DayPlan = {
   budget: number;
   reviews: string[];
   lessonSlots: number;
+  /** Nodes the planner chose for today's lessons, in its order. */
+  lessons?: string[];
   candidate: string;
   rounds: number;
 };
@@ -89,6 +91,7 @@ function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameS
     key, start: t, price, budget, candidate: plan.candidate, rounds: 1,
     reviews: plan.actions.filter((a) => a.kind === "review").map((a) => nodes[a.node].id),
     lessonSlots: plan.actions.filter((a) => a.kind === "lesson").length,
+    lessons: plan.actions.filter((a) => a.kind === "lesson").map((a) => nodes[a.node].id),
   };
   return { ...g, day, doneReviews: [], lessonsDone: 0, events: [...g.events, { t, kind: "day", note: `plan ${plan.candidate}: ${day.reviews.length} reviews, ${day.lessonSlots} lessons, budget ${budget.toFixed(0)} min` }] };
 }
@@ -105,16 +108,24 @@ export function studyMore(g: GameState, nodes: Node[], model: Model): GameState 
   let slots = plan.actions.filter((a) => a.kind === "lesson").length;
   // A player asking for more with nothing planned gets a lesson if one is ready.
   if (!reviews.length && !slots && readyNodes(model, st).length) slots = 1;
-  return { ...g, day: { ...g.day, reviews: [...g.day.reviews, ...reviews], lessonSlots: g.day.lessonSlots + slots, rounds: g.day.rounds + 1 } };
+  const lessons = [...(g.day.lessons ?? []), ...plan.actions.filter((a) => a.kind === "lesson").map((a) => nodes[a.node].id)];
+  return { ...g, day: { ...g.day, reviews: [...g.day.reviews, ...reviews], lessonSlots: g.day.lessonSlots + slots, lessons, rounds: g.day.rounds + 1 } };
 }
 
 export const pendingReviews = (g: GameState) => (g.day?.reviews ?? []).filter((r) => !g.doneReviews.includes(r));
 export const lessonsLeft = (g: GameState) => Math.max(0, (g.day?.lessonSlots ?? 0) - g.lessonsDone);
 
-/** Nodes the player may start a lesson on now (planner-ready frontier, plus sites laid out after a failed lesson). */
+/** Plots offered for a lesson now: one per lesson left today. Sites laid out after a
+ *  failed lesson come first, then the planner's picks, then the rest of the ready frontier. */
 export function lessonChoices(g: GameState, nodes: Node[], model: Model): string[] {
+  const left = lessonsLeft(g);
+  if (!left) return [];
   const st = SimState.from(model, g.mem, nowDays(g));
-  return readyNodes(model, st).map((i) => nodes[i].id);
+  const ready = readyNodes(model, st).map((i) => nodes[i].id).filter((id) => g.sites[id] !== "built");
+  const ok = new Set(ready);
+  const laid = Object.keys(g.sites).filter((id) => g.sites[id] === "laid" && ok.has(id));
+  const planned = (g.day?.lessons ?? []).filter((id) => ok.has(id));
+  return [...new Set([...laid, ...planned, ...ready])].slice(0, left);
 }
 
 export const canAfford = (g: GameState, n: Node) => g.sites[n.id] === "laid" || g.purse.store + 1e-6 >= (g.day?.price ?? Infinity);
@@ -179,3 +190,28 @@ export function researchFill(g: GameState, n: Node): number {
 }
 
 export const recallOf = (g: GameState, u: string) => unitRecall(g.mem, u, nowDays(g));
+
+/** What a task pays if it goes well, shown before the player starts it (rewards are never opaque).
+ *  coins: the harvest it funds; perDay: how much more a standard study day then earns. */
+export type Reward = { coins: number; perDay: number };
+
+function rewardAfter(g: GameState, mem: Memory, minutes: number): Reward {
+  const before = rateOf(g.mem), after = rateOf(mem);
+  return { coins: minutes * after, perDay: (after - before) * TUNING.standardDayMin };
+}
+
+export function buildReward(g: GameState, n: Node): Reward {
+  return rewardAfter(g, { ...g.mem, [n.unit]: { s: S0, last: nowDays(g) } }, n.lessonMin);
+}
+
+export function reviewReward(g: GameState, n: Node): Reward {
+  const mem = { ...g.mem }, t = nowDays(g);
+  for (const u of n.components) observe(mem, u, true, t);
+  return rewardAfter(g, mem, n.reviewMin);
+}
+
+/** Days until a built building's research bar fills (0 when full). */
+export function researchDue(g: GameState, n: Node): number {
+  const m = g.mem[n.unit];
+  return m ? Math.max(0, m.last + m.s - nowDays(g)) : Infinity;
+}

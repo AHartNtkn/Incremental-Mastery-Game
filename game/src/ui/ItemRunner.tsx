@@ -35,8 +35,7 @@ export function ItemRunner(props: {
   const commit = (m: Move) => {
     try {
       const r = session.commit(m);
-      if (!r.accepted) setMsg({ text: r.explanation ?? "Not that move.", tone: "bad" });
-      else if (mode === "lesson") setMsg(r.verdict.ok ? { text: "Good.", tone: "good" } : null);
+      if (!r.accepted) setMsg({ text: mode === "guide" ? "Not that one." : r.explanation ?? "Not that move.", tone: "bad" });
       else setMsg(null);
     } catch (e) {
       setMsg({ text: String((e as Error).message), tone: "bad" });
@@ -48,7 +47,7 @@ export function ItemRunner(props: {
     const v = session.submit();
     refresh();
     if (mode === "lesson" && !v.ok) {
-      setMsg({ text: `Not yet: ${v.error ?? "the requirements aren't met."}`, tone: "bad" });
+      setMsg({ text: "Not quite yet. Have another look.", tone: "bad" });
       return;
     }
     props.onDone({ verdict: v, log: session.log });
@@ -69,28 +68,17 @@ export function ItemRunner(props: {
   const directed = gv?.direction ? scriptOf(item, seed)[gv.step]?.move : undefined;
   const prompt = item.promptFor?.(seed) ?? item.prompt;
   const guideDone = !!session.guide?.done;
+  // At most two lines of text: the prompt, and the guide's goal or (once shown) its direction.
   return (
     <div className="runner">
       <p className="prompt">{prompt}</p>
-      {session.guide && (
-        <div className="guide">
-          {gv?.why && <p className="why">{gv.why}</p>}
-          {guideDone ? <p>That's the whole solution. Continue when you're ready.</p> : (
-            <>
-              <p>{gv?.goal ?? "Next step."}</p>
-              {gv?.direction ? <p className="dir">{gv.direction}</p> : <p className="muted small">Try it; a hint appears shortly.</p>}
-            </>
-          )}
-        </div>
-      )}
+      {session.guide && !guideDone && <p className="guide">{gv?.direction ?? gv?.goal}</p>}
       <Widget session={session} commit={commit} disabled={!!session.submitted || guideDone} show={props.show} directed={directed} widget={props.widget} />
-      {msg && <p className={msg.tone === "bad" ? "fail" : msg.tone === "good" ? "pass" : ""}>{msg.text}</p>}
-      <div className="row">
-        <button onClick={() => { session.undo(); setMsg(null); refresh(); }} disabled={!session.kept || !!session.submitted || guideDone}>Undo</button>
-        <button className="primary" onClick={submit} disabled={!!session.guide && !guideDone}>
-          {session.guide ? "Continue" : props.submitLabel ?? "Submit"}
-        </button>
-        {props.dev && !session.guide && <button className="dev" onClick={devSolve}>dev: play solution</button>}
+      {msg && <p className="say">{msg.text}</p>}
+      <div className="actions">
+        <button className="ghost" aria-label="Undo" title="Undo" onClick={() => { session.undo(); setMsg(null); refresh(); }} disabled={!session.kept || !!session.submitted || guideDone}>↶</button>
+        {props.dev && !session.guide && <button className="ghost dev" onClick={devSolve}>solve</button>}
+        <button className="primary" onClick={submit} disabled={!!session.guide && !guideDone}>{props.submitLabel ?? "Done"}</button>
       </div>
     </div>
   );

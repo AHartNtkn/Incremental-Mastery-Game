@@ -1,117 +1,131 @@
-// The town: one building per DAG node on a fixed layout derived from the DAG
-// (columns by depth, rows grouped by topic), so it is the same for every
-// player. Roads are prerequisite edges, drawn as each prerequisite is built.
-// A node shows as a construction site once a road reaches it; beyond that,
-// fog. Placeholder art: shapes and colours by topic.
+// The town fills the screen. Plots sit on a fixed spiral around the town hall
+// (earlier skills nearer the centre), the same for every player. Only built
+// buildings and plots with work on them are drawn, so the town grows outward
+// as the player learns. No roads or graph: those are later polish.
+// Bubbles float above whatever has something to do; tapping one is the only
+// way into a task.
 
 import type { Node } from "../content/schema";
 
-export type NodeView = {
+export type Bubble = { kind: "build" | "research" | "harvest" | "more"; label: string };
+
+export type PlotView = {
   node: Node;
-  built: boolean;
-  laid: boolean;
-  visible: boolean;
-  choosable: boolean;
-  findings: boolean;
+  state: "built" | "laid" | "plot";
+  bubble?: Bubble;
+  /** Research bar, 0..1. */
   fill: number;
+  /** Size step from how far its research has gone. */
+  growth: number;
 };
 
-const COL = 190, ROW = 112, PADX = 90, PADY = 70;
+const SPACING = 74;
+const spiral = (i: number) => {
+  const r = SPACING * Math.sqrt(i + 3.2), a = i * 2.39996;
+  return { x: r * Math.cos(a), y: r * Math.sin(a) * 0.72 };
+};
+export const HALL = { x: 0, y: 0 }, GRANARY = { x: 118, y: 30 };
 
-export function layout(nodes: Node[]): { pos: Record<string, { x: number; y: number }>; width: number; height: number; wonder: { x: number; y: number } } {
+export function plotPositions(nodes: Node[]): Record<string, { x: number; y: number }> {
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const depth = new Map<string, number>();
   const d = (id: string): number => {
-    if (depth.has(id)) return depth.get(id)!;
-    const n = byId.get(id)!;
-    const v = n.prereqs.length ? 1 + Math.max(...n.prereqs.map(d)) : 0;
-    depth.set(id, v);
-    return v;
+    if (!depth.has(id)) depth.set(id, byId.get(id)!.prereqs.length ? 1 + Math.max(...byId.get(id)!.prereqs.map(d)) : 0);
+    return depth.get(id)!;
   };
-  nodes.forEach((n) => d(n.id));
-  const topics = [...new Set(nodes.map((n) => n.topic))];
-  const cols: Node[][] = [];
-  for (const n of nodes) (cols[depth.get(n.id)!] ??= []).push(n);
-  const pos: Record<string, { x: number; y: number }> = {};
-  let rows = 0;
-  cols.forEach((col, c) => {
-    col.sort((a, b) => topics.indexOf(a.topic) - topics.indexOf(b.topic) || a.id.localeCompare(b.id));
-    col.forEach((n, r) => (pos[n.id] = { x: PADX + c * COL, y: PADY + r * ROW + (c % 2) * 28 }));
-    rows = Math.max(rows, col.length);
-  });
-  const width = PADX * 2 + cols.length * COL + 60;
-  const height = PADY * 2 + Math.max(rows, 2) * ROW;
-  return { pos, width, height, wonder: { x: PADX + cols.length * COL + 20, y: height / 2 - 20 } };
+  const order = nodes.map((n, i) => ({ n, i })).sort((a, b) => d(a.n.id) - d(b.n.id) || a.i - b.i);
+  return Object.fromEntries(order.map(({ n }, k) => [n.id, spiral(k + 1)]));
 }
+export const wonderPosition = (count: number) => spiral(count + 4);
 
-export function topicHue(topic: string, topics: string[]): number {
-  return Math.round((topics.indexOf(topic) * 360) / Math.max(topics.length, 1) + 25) % 360;
-}
+const hue = (topic: string) => [...topic].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 17);
 
-function Building({ v, hue, at, onClick, selected }: { v: NodeView; hue: number; at: { x: number; y: number }; onClick: () => void; selected: boolean }) {
-  const { node } = v;
-  const cls = ["bld", v.built ? "built" : v.laid ? "laid" : "site", v.choosable ? "choosable" : "", v.findings ? "findings" : "", selected ? "sel" : ""].join(" ");
-  const fill = `hsl(${hue} 55% 62%)`, roof = `hsl(${hue} 45% 38%)`;
-  const shape = Math.abs([...node.topic].reduce((a, c) => a * 31 + c.charCodeAt(0), 7)) % 3;
+function BubbleMark({ b, onClick }: { b: Bubble; onClick: () => void }) {
+  const w = Math.max(44, 14 + b.label.length * 8.5);
   return (
-    <g className={cls} transform={`translate(${at.x},${at.y})`} onClick={onClick} role="button" aria-label={node.title} tabIndex={0} onKeyDown={(e) => e.key === "Enter" && onClick()}>
-      <ellipse cx={0} cy={30} rx={48} ry={12} className="plot" />
-      {v.built ? (
-        <g>
-          {shape === 0 && <><rect x={-28} y={-12} width={56} height={40} fill={fill} rx={3} /><path d="M-34 -10 L0 -36 L34 -10 Z" fill={roof} /></>}
-          {shape === 1 && <><rect x={-22} y={-30} width={44} height={58} fill={fill} rx={3} /><rect x={-26} y={-36} width={52} height={10} fill={roof} rx={2} /><rect x={-6} y={8} width={12} height={20} fill={roof} /></>}
-          {shape === 2 && <><rect x={-32} y={-4} width={64} height={32} fill={fill} rx={3} /><path d="M-32 -4 Q0 -40 32 -4 Z" fill={roof} /><circle cx={0} cy={-14} r={5} fill="var(--canvas)" /></>}
-        </g>
-      ) : (
-        <g className="scaffold">
-          <rect x={-28} y={-14} width={56} height={42} rx={3} fill="none" strokeDasharray="5 4" />
-          {v.laid && <path d="M-28 28 L28 -14 M-28 -14 L28 28" strokeDasharray="3 4" />}
-        </g>
-      )}
-      <text y={52} textAnchor="middle" className="label">{node.title.length > 28 ? node.title.slice(0, 26) + "…" : node.title}</text>
-      {v.built && (
-        <g transform="translate(-30,-52)" className="bar">
-          <rect width={60} height={7} rx={3.5} className="bar-bg" />
-          <rect width={60 * v.fill} height={7} rx={3.5} className="bar-fg" />
-        </g>
-      )}
-      {v.findings && <g transform="translate(30,-46)" className="badge"><circle r={11} /><text y={4.5} textAnchor="middle">★</text></g>}
-      {v.choosable && <g transform="translate(0,-34)" className="tag"><rect x={-26} y={-11} width={52} height={20} rx={10} /><text y={4} textAnchor="middle">{v.laid ? "retry" : "build"}</text></g>}
+    <g className={`bubble ${b.kind}`} onClick={(e) => { e.stopPropagation(); onClick(); }} role="button" tabIndex={0} aria-label={b.label}
+      onKeyDown={(e) => e.key === "Enter" && onClick()}>
+      <g className="bob">
+        <path d={`M${-w / 2} -46 h${w} a14 14 0 0 1 0 28 h${-w / 2 + 7} l-7 8 l-7 -8 h${-w / 2 + 7} a14 14 0 0 1 0 -28 z`} />
+        <text y={-27} textAnchor="middle">{b.label}</text>
+      </g>
     </g>
   );
 }
 
-export function Town(props: { views: NodeView[]; selected?: string; onSelect: (id: string) => void; wonderOpen: boolean; onWonder: () => void }) {
-  const nodes = props.views.map((v) => v.node);
-  const { pos, width, height, wonder } = layout(nodes);
-  const topics = [...new Set(nodes.map((n) => n.topic))];
-  const byId = new Map(props.views.map((v) => [v.node.id, v]));
+function House({ topic, growth }: { topic: string; growth: number }) {
+  const h = hue(topic), wall = `hsl(${h} 42% 74%)`, roof = `hsl(${h} 38% 42%)`;
+  const shape = hue(topic + "s") % 3;
   return (
-    <div className="townwrap">
-      <svg className="town" viewBox={`0 0 ${width + 80} ${height}`} width={width + 80} height={height}>
-        <rect width={width + 80} height={height} className="ground" />
-        {props.views.filter((v) => v.visible).flatMap((v) =>
-          v.node.prereqs.filter((p) => byId.get(p)?.built).map((p) => {
-            const a = pos[p], b = pos[v.node.id];
-            const mx = (a.x + b.x) / 2;
-            return <path key={`${p}-${v.node.id}`} className="road" d={`M${a.x + 30} ${a.y + 22} C${mx} ${a.y + 22}, ${mx} ${b.y + 22}, ${b.x - 30} ${b.y + 22}`} />;
-          }),
-        )}
-        {props.views.map((v) =>
-          v.visible ? (
-            <Building key={v.node.id} v={v} hue={topicHue(v.node.topic, topics)} at={pos[v.node.id]} selected={props.selected === v.node.id} onClick={() => props.onSelect(v.node.id)} />
-          ) : (
-            <g key={v.node.id} className="fog" transform={`translate(${pos[v.node.id].x},${pos[v.node.id].y})`}>
-              <circle r={34} cx={-14} cy={6} /><circle r={30} cx={18} cy={0} /><circle r={24} cx={2} cy={-16} />
-            </g>
-          ),
-        )}
-        <g className={`wonder ${props.wonderOpen ? "open" : ""}`} transform={`translate(${wonder.x},${wonder.y})`} onClick={props.onWonder} role="button" aria-label="The wonder">
-          <ellipse cx={0} cy={60} rx={70} ry={16} className="plot" />
-          <path d="M-40 58 L-40 -10 L0 -70 L40 -10 L40 58 Z" className="wonder-shape" />
-          <text y={86} textAnchor="middle" className="label">The wonder</text>
+    <g transform={`scale(${0.92 + 0.06 * growth})`}>
+      {shape === 0 && <><rect x={-22} y={-10} width={44} height={30} fill={wall} rx={2} /><path d="M-27 -8 L0 -30 L27 -8 Z" fill={roof} /><rect x={-5} y={6} width={10} height={14} fill={roof} /></>}
+      {shape === 1 && <><rect x={-16} y={-26} width={32} height={46} fill={wall} rx={2} /><path d="M-20 -24 L0 -40 L20 -24 Z" fill={roof} /><rect x={-5} y={6} width={10} height={14} fill={roof} /></>}
+      {shape === 2 && <><rect x={-26} y={-4} width={52} height={24} fill={wall} rx={2} /><path d="M-26 -4 Q0 -34 26 -4 Z" fill={roof} /><rect x={-5} y={6} width={10} height={14} fill={roof} /></>}
+    </g>
+  );
+}
+
+export function Town(props: {
+  plots: PlotView[];
+  positions: Record<string, { x: number; y: number }>;
+  wonder: { x: number; y: number; open: boolean; show: boolean };
+  hall?: Bubble;
+  granary: { fill: number; bubble?: Bubble };
+  onBubble: (id: string | "hall" | "granary" | "wonder") => void;
+  onBuilding: (id: string, at: { x: number; y: number }) => void;
+  onGround: () => void;
+}) {
+  const pts = [HALL, GRANARY, ...props.plots.map((p) => props.positions[p.node.id]), ...(props.wonder.show ? [props.wonder] : [])];
+  const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
+  let x0 = Math.min(...xs) - 110, x1 = Math.max(...xs) + 110, y0 = Math.min(...ys) - 120, y1 = Math.max(...ys) + 80;
+  // A phone held upright gets a narrower frame, so the town isn't drawn tiny.
+  const portrait = typeof window !== "undefined" && window.innerHeight > window.innerWidth;
+  const minW = portrait ? 340 : 640, minH = portrait ? 540 : 440;
+  if (x1 - x0 < minW) { const c = (x0 + x1) / 2; x0 = c - minW / 2; x1 = c + minW / 2; }
+  if (y1 - y0 < minH) { const c = (y0 + y1) / 2; y0 = c - minH / 2; y1 = c + minH / 2; }
+  return (
+    <svg className="town" viewBox={`${x0} ${y0} ${x1 - x0} ${y1 - y0}`} preserveAspectRatio="xMidYMid meet" onClick={props.onGround}>
+      <rect x={x0 - 2000} y={y0 - 2000} width={x1 - x0 + 4000} height={y1 - y0 + 4000} className="ground" />
+      <g className="hall" transform={`translate(${HALL.x},${HALL.y})`}>
+        <ellipse cy={22} rx={44} ry={11} className="shadow" />
+        <rect x={-30} y={-16} width={60} height={38} rx={2} className="hall-wall" />
+        <path d="M-36 -14 L0 -44 L36 -14 Z" className="hall-roof" />
+        <rect x={-4} y={-62} width={2} height={20} className="hall-roof" /><path d="M-2 -62 l14 5 l-14 5 z" className="flag" />
+        <rect x={-7} y={4} width={14} height={18} className="hall-roof" />
+        {props.hall && <g transform="translate(0,-36)"><BubbleMark b={props.hall} onClick={() => props.onBubble("hall")} /></g>}
+      </g>
+      <g className="granary" transform={`translate(${GRANARY.x},${GRANARY.y})`}>
+        <ellipse cy={20} rx={30} ry={8} className="shadow" />
+        <rect x={-18} y={-18} width={36} height={38} rx={14} className="granary-wall" />
+        <rect x={-18} y={20 - 38 * props.granary.fill} width={36} height={38 * props.granary.fill} rx={4} className="granary-fill" />
+        <path d="M-22 -14 Q0 -36 22 -14 Z" className="hall-roof" />
+        {props.granary.bubble && <g transform="translate(0,-16)"><BubbleMark b={props.granary.bubble} onClick={() => props.onBubble("granary")} /></g>}
+      </g>
+      {props.plots.map((p) => {
+        const at = props.positions[p.node.id];
+        return (
+          <g key={p.node.id} className={`plot ${p.state}`} transform={`translate(${at.x},${at.y})`}
+            onClick={(e) => { e.stopPropagation(); p.bubble ? props.onBubble(p.node.id) : props.onBuilding(p.node.id, at); }}>
+            <ellipse cy={20} rx={36} ry={9} className={p.state === "built" ? "shadow" : "dirt"} />
+            {p.state === "built" ? <House topic={p.node.topic} growth={p.growth} /> : (
+              <g className="stakes">
+                <path d="M-22 18 L-22 -4 M22 18 L22 -4 M-22 -4 L22 -4" />
+                {p.state === "laid" && <path d="M-22 18 L22 -4 M-22 -4 L22 18" />}
+              </g>
+            )}
+            {p.state === "built" && (
+              <g transform="translate(-18,28)" className="bar"><rect width={36} height={4} rx={2} className="bar-bg" /><rect width={36 * p.fill} height={4} rx={2} className="bar-fg" /></g>
+            )}
+            {p.bubble && <g transform={p.state === "built" ? `translate(0,${-26 - 3 * p.growth})` : undefined}><BubbleMark b={p.bubble} onClick={() => props.onBubble(p.node.id)} /></g>}
+          </g>
+        );
+      })}
+      {props.wonder.show && (
+        <g className={`wonder ${props.wonder.open ? "open" : ""}`} transform={`translate(${props.wonder.x},${props.wonder.y})`} onClick={(e) => { e.stopPropagation(); props.onBubble("wonder"); }}>
+          <ellipse cy={24} rx={50} ry={12} className="dirt" />
+          <path d="M-30 22 L-30 -20 L0 -64 L30 -20 L30 22 Z" className="wonder-shape" />
         </g>
-      </svg>
-    </div>
+      )}
+    </svg>
   );
 }

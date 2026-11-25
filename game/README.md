@@ -20,27 +20,35 @@ by an hour, six hours, a day or a week.
 
 ## How it plays
 
-- **Construction sites.** A node is a site once a road (a built
-  prerequisite) reaches it, or if it has no prerequisites; the rest is fog.
+The screen is the town and one counter (coins, the harvest meter, and how
+fast it fills). There is no menu, panel or log. Anything to do shows as a
+bubble over the town; tapping a bubble is the only way into a task. The
+design is in [`docs/brainstorm/09-the-screen.md`](../docs/brainstorm/09-the-screen.md).
+
+- **Bubbles.** Research over a built building (a review), build over a plot
+  (a lesson), harvest over the granary, and "more" over the town hall once
+  the day's plan is cleared. Each shows what it pays before you start.
 - **Today.** At the first visit of each day the planner plans the day for
   the study time of your recent days (15 minutes at first): which buildings
-  have findings ready (reviews) and how many constructions (lessons). You
-  pick which ready site to build. When the plan is done, "I'd like to keep
-  going" replans with another 15 minutes.
-- **Building** costs the day's posted price and is the lesson: a worked
-  example you walk through with the guide (you make every move; the goal
-  shows first and the direction after four seconds), practice with lesson
-  feedback, then one scored problem on fresh numbers. A failed attempt
-  leaves the site laid out; trying again is free.
-- **Findings** are reviews: one scored problem on fresh numbers. If it
-  doesn't pass, the guide can walk you through that same problem.
-- **Harvest.** Passed lessons and all reviews fund the fields at their
-  standard minutes × the town rate; the fields ripen into the storehouse
-  over a day. The storehouse holds just under two buildings' worth; while
-  it is full, ripening waits (nothing is lost). Starting a construction
-  frees a little of its price for the next site.
-- **The wonder** sits at the end of the town and opens when every building
-  stands. Its capstone is not built yet.
+  get research (reviews) and how many plots (lessons). One build bubble
+  shows per lesson left, chosen by the planner. "More" replans with another
+  15 minutes.
+- **A task** opens in a card over the town, with a one-line offer and its
+  reward, and closes when it is over. Building costs the day's posted price
+  and is the lesson: a worked example you walk through with the guide (you
+  make every move; the goal shows first and the direction after four
+  seconds), one with hints, then one that counts, on fresh numbers. Three
+  dots show where you are. A miss leaves the plot laid out; trying again is
+  free. Research is one problem that counts; after a miss the guide can
+  walk you through that same problem.
+- **Harvest.** Passed lessons and all research fund the fields at their
+  standard minutes × the town rate; the harvest ripens over a day and the
+  granary bubble collects it. The granary holds just under two buildings'
+  worth; while it is full, ripening waits (nothing is lost). Starting a
+  construction frees a little of its price for the next one.
+- **Tapping a building** says when its research is due, in plain words.
+- **The wonder** appears once a few buildings stand and opens when every
+  building stands. Its capstone is not built yet.
 
 ## Content contract
 
@@ -63,15 +71,16 @@ layout order, opening once the slots it reads are filled); an item with no view 
 | `src/core/game.ts` | Game state and every rule that changes it (pure functions) |
 | `src/core/blame.ts` | One attempt's log → per-unit outcomes |
 | `src/content/` | The schema, the loader, placeholders, and the stub package |
-| `src/ui/` | Town, task flow, item runner, widgets |
+| `src/ui/` | Town, the task card, item runner, widgets |
 
 ## Choices made here (simplest reversible option; each can be changed)
 
 These fill gaps no decision covers yet. None is settled design.
 
-1. **One building per DAG node**, laid out by depth with nodes of a topic
-   next to each other, so the layout is the same for every player. Topics
-   are colours, not districts, for now. Placeholder art.
+1. **One building per DAG node**, on a fixed spiral around the town hall
+   ordered by depth, so the layout is the same for every player. Only
+   buildings and plots with work on them are drawn. Topics are colours, not
+   districts, for now. Placeholder art.
 2. **Rate** = 10 × (1 + Σ over learned units of log(1 + I)), I the unit's
    stability (its full interval at the 90% target, as prototype-blockers
    asks). The 1 is a town hall so a new town earns; the 10 is display scale.
@@ -87,7 +96,7 @@ These fill gaps no decision covers yet. None is settled design.
    with modeled readiness ≥ 0.45, as in the simulator's lesson rule.
 6. **The research bar** fills over the unit's interval (full at the 90%
    recall target) and shows full whenever the planner has scheduled that
-   building's findings, which can be earlier.
+   building's research, which can be earlier.
 7. **Blame**: a passed scored problem is success on every unit of K(node);
    a failed one is failure on each unit with a wrong commit, success on
    units whose commits were all right, failure on the node's own unit if no

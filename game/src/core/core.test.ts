@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COINS, capacity, priceAt, rateOf, ripen, TUNING } from "./economy";
+import { COINS, collect, capacity, priceAt, rateOf, ripen, TUNING } from "./economy";
 import { recall, S0, TARGET } from "./memory";
 import { Model, SimState, planDay } from "./planner";
 import { DAY_MS, advance, buy, finishLesson, finishReview, lessonChoices, lessonsLeft, meanLessonMin, newGame, pendingReviews, studyMore, type GameState } from "./game";
@@ -19,17 +19,18 @@ describe("memory", () => {
 describe("harvest", () => {
   it("ripens over the window and never beyond what was funded", () => {
     const p = ripen({ store: 0, fields: [{ total: 100, left: 100, start: 0 }] }, 0, 0.5, 1000);
-    expect(p.store).toBeCloseTo(50);
+    expect(p.ripe).toBeCloseTo(50);
     const q = ripen(p, 0.5, 30, 1000);
-    expect(q.store).toBeCloseTo(100);
+    expect(q.ripe).toBeCloseTo(100);
+    expect(collect(q).store).toBeCloseTo(100);
     expect(q.fields).toHaveLength(0);
   });
   it("pauses while the storehouse is full and loses nothing", () => {
     const p = ripen({ store: 0, fields: [{ total: 100, left: 100, start: 0 }] }, 0, 5, 40);
-    expect(p.store).toBeCloseTo(40);
+    expect(p.ripe).toBeCloseTo(40);
     expect(p.fields[0].left).toBeCloseTo(60);
-    const q = ripen({ ...p, store: 0 }, 5, 10, 1000);
-    expect(q.store).toBeCloseTo(60);
+    const q = ripen({ ...p, ripe: 0 }, 5, 10, 1000);
+    expect(q.ripe).toBeCloseTo(60);
   });
 });
 
@@ -72,6 +73,7 @@ describe("a few days of play", () => {
         if (!pendingReviews(g).length && !lessonsLeft(g)) break;
       }
       g = advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
+      g = { ...g, purse: collect(g.purse) };
       expect(g.purse.store).toBeLessThanOrEqual(capacity(g.day!.price) + TUNING.freedShare * g.day!.price + 1e-6);
     }
     expect(built).toBe(nodes.length);
