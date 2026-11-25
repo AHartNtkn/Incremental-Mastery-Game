@@ -5,7 +5,8 @@ the [question-quality review](../reviews/research-question-quality.md)
 (pattern 7): the asks and the code use three different objectives and no
 decision says which one the project optimizes. This note settles the
 *form* of the objective. The value of a discount rate, if one were needed,
-is [note 45](45-open-problem-discount-rate.md) (audit thread). The parts
+is note 48 Q1(d) ([note 45](45-open-problem-discount-rate.md) is withdrawn
+into it). The parts
 that existing results cannot settle are posed in
 [note 48](48-open-problem-bias-terminal-value.md).
 
@@ -149,9 +150,9 @@ Why this is the objective answer:
 - **δ is a computational device, not part of the objective.** A
   discounted planner is acceptable only as an approximation of the bias
   criterion, with a stated bound on its loss against it. δ = 1/180 stays
-  provisional until note 48 is answered. Note 45 now asks how small δ must
-  be for the discounted choice to agree with the bias criterion, or what
-  replaces it.
+  provisional until note 48 is answered. How small δ must be for the discounted
+  choice to agree with the bias criterion is note 48 Q1(d) (note 45 is
+  withdrawn into it).
 - **Simulation reports** state the knowledge held at the end of the run
   (a proxy for gain) together with the total node-days of knowledge over
   the run (a proxy for bias), and not only a 180-day mean.

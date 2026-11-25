@@ -22,8 +22,8 @@ playing changes which policy is optimal enough to matter.
 
 | Outcome | What the project does |
 |---|---|
-| Q1 positive: computable bounds L_h ≤ h ≤ U_h with a loss bound | `game/src/core/value.ts` uses them; δ is removed from the planner; note 45 is closed as unnecessary |
-| Q1 positive only for discounted values with an explicit δ₀(model) below which the discounted optimum is bias-optimal | The planner keeps a discount, set to that δ₀ by formula (not by choice); note 45 is answered by it |
+| Q1 positive: computable bounds L_h ≤ h ≤ U_h with a loss bound | `game/src/core/value.ts` uses them; δ is removed from the planner |
+| Q1 positive only for discounted values with an explicit δ₀(model) below which the discounted optimum is bias-optimal | The planner keeps a discount, set to that δ₀ by formula (not by choice). Withdrawn note 45 maps here |
 | Q1 negative (no finite-state Blackwell policy, or no computable bound) | The planner keeps δ = 1/180 marked provisional, and the shipped rule is the best certified approximation the answer gives, with its loss stated in the day log |
 | Q2: the bias-optimal policy loses at most 1% of the hazard-aware optimum for every hazard in the declared range | Quitting is ignored by the scheduler |
 | Q2: it loses more | The objective is amended to the hazard-aware form with the minimax-regret policy over the declared range, recorded as a decision |
