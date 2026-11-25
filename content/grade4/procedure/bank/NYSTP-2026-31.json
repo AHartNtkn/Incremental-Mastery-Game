@@ -11,10 +11,26 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s3",
+   "answer": "step:s4",
    "steps": [
     {
      "id": "s1",
+     "rule": "meth.divide",
+     "inputs": [
+      "given:D",
+      "given:a_d"
+     ],
+     "result": "÷",
+     "reason": "divide: 10 ÷ 5",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
      "rule": "div.fact",
      "inputs": [
       "given:D",
@@ -24,20 +40,75 @@
      "reason": "10 ÷ 5: 5 × 2 = 10"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "mul.fact",
      "inputs": [
       "given:a_n",
-      "step:s1"
+      "step:s2"
      ],
      "result": 6,
      "reason": "3 × 2"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "ans.state",
      "inputs": [
-      "step:s2",
+      "step:s3",
+      "given:D"
+     ],
+     "result": [
+      6,
+      10
+     ],
+     "reason": "each part split into 2: 6/10"
+    }
+   ]
+  },
+  {
+   "method": "taught: the factor from 10 and 5 by ×",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "given:D",
+      "given:a_d"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 5 × ? = 10",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "given:a_d",
+      "given:D"
+     ],
+     "result": 2,
+     "reason": "5 × what is 10? 2"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "step:s2"
+     ],
+     "result": 6,
+     "reason": "3 × 2"
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
       "given:D"
      ],
      "result": [

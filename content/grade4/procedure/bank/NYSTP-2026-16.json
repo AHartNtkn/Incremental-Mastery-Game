@@ -13,7 +13,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s6",
+   "answer": "step:s7",
    "steps": [
     {
      "id": "s1",
@@ -54,6 +54,22 @@
     },
     {
      "id": "s3",
+     "rule": "meth.divide",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": "÷",
+     "reason": "divide: 6 ÷ 3",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s4",
      "rule": "div.fact",
      "inputs": [
       "given:a_d",
@@ -63,32 +79,133 @@
      "reason": "6 ÷ 3: 3 × 2 = 6"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "mul.one",
      "inputs": [
-      "step:s3",
+      "step:s4",
       "given:c_n"
      ],
      "result": 2,
      "reason": "1 × 2 is 2"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "frac.cmp_like",
      "inputs": [
       "given:a_n",
       "given:a_d",
-      "step:s4",
+      "step:s5",
       "given:a_d"
      ],
      "result": ">",
      "reason": "both in sixths: compare how many, 4 and 2"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "test.relation",
      "inputs": [
+      "step:s6",
+      "given:op"
+     ],
+     "result": true,
+     "reason": "the statement says >; the fractions say >"
+    }
+   ]
+  },
+  {
+   "method": "taught: the factor from 6 and 3 by ×",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.meth_common",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ],
+     "result": "use a common denominator",
+     "reason": "put both over a common denominator",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare each with one half",
+      "compare what each is short of a whole",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_scale_one",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": "scale one fraction",
+     "reason": "6 is a multiple of 3: rewrite the fraction in thirds as sixths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s3",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 3 × ? = 6",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "given:c_d",
+      "given:a_d"
+     ],
+     "result": 2,
+     "reason": "3 × what is 6? 2"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s4",
+      "given:c_n"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2"
+    },
+    {
+     "id": "s6",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
       "step:s5",
+      "given:a_d"
+     ],
+     "result": ">",
+     "reason": "both in sixths: compare how many, 4 and 2"
+    },
+    {
+     "id": "s7",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s6",
       "given:op"
      ],
      "result": true,

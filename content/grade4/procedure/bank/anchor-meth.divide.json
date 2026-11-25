@@ -1,0 +1,34 @@
+{
+ "id": "anchor-meth.divide",
+ "family": "step:meth.divide",
+ "numbers": "written (the inputs of MCAS-2024-15 step s1)",
+ "params": {},
+ "givens": {
+  "in0": 8,
+  "in1": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.divide",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "÷",
+     "reason": "divide: 8 ÷ 2",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    }
+   ]
+  }
+ ]
+}

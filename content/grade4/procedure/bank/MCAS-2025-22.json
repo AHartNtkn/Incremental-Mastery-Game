@@ -8,10 +8,10 @@
   "s": 1901,
   "story": [
    {
-    "text": "A school needs 1,901 chairs and has 736. How many more chairs does it need?",
+    "text": "736 + □ = 1,901. What number goes in the box?",
     "asks": [
      {
-      "situation": "missing_part",
+      "situation": "equation_addend",
       "q": [
        1901,
        736
@@ -28,7 +28,7 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "rel.missing_part",
+     "rule": "rel.equation_addend",
      "inputs": [
       "given:story#0"
      ],
@@ -36,7 +36,7 @@
       1901,
       736
      ],
-     "reason": "1,901 in all, and 736 of it known: the rest is the missing part"
+     "reason": "the equation: 736 and the unknown make 1,901, so the unknown is the missing part"
     },
     {
      "id": "s2",
@@ -50,7 +50,7 @@
       9,
       1
      ],
-     "reason": "write the chairs needed, 1,901, in the place-value chart, one digit per place"
+     "reason": "write the sum, 1,901, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -63,7 +63,7 @@
       3,
       7
      ],
-     "reason": "write the chairs it has, 736, in the place-value chart, one digit per place"
+     "reason": "write the addend given, 736, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",

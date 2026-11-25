@@ -10,7 +10,7 @@ Find the sum a + b. Givens: a, b. Checker: `sum`. Items: MCAS-2024-33, MCAS-2026
 Find the difference a − b. Givens: a, b. Checker: `difference`. Items: MCAS-2024-16, MCAS-2025-12, MCAS-2026-27.
 
 ## add_missing
-Find the missing addend: a + ? = s, told as a story. Givens: a, s, story. Checker: `missing_addend`. Items: MCAS-2025-22.
+Find the missing addend: a + ? = s, shown as an equation. Givens: a, s, story. Checker: `missing_addend`. Items: MCAS-2025-22.
 
 ## mul_1digit
 Find the product a × b. Givens: a, b. Checker: `product`. Items: NYSTP-2024-29, NYSTP-2025-5, NYSTP-2026-25.

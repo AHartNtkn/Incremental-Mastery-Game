@@ -685,7 +685,8 @@ Review: [`reviews/trace-review-13.md`](reviews/trace-review-13.md).
     is a multiple of the other, each fraction is scaled by the other's
     numerator (`frac.decide_num_scale_both`, the rival of "already the
     same" and "scale one fraction"); the part-size route is offered
-    whenever both numerators are at least 1. *A digit's value*: one key
+    whenever both numerators are at least 1 and the denominators
+    differ (item 73). *A digit's value*: one key
     per place everywhere (`pv.term_<place>`), with the place found as an
     input where a step found it; `pv.digit_value` is gone. Whether the
     place-generic grain or the per-place grain is right is not decidable
@@ -715,17 +716,42 @@ Review: [`reviews/trace-review-13.md`](reviews/trace-review-13.md).
     `frac.whole_as`, then w of them by multiplying (`to_improper`; item
     51, review 13 M-2). In `other_rectangle` the perimeter method is
     chosen once, a step only for the first rectangle (review 13 M-1); the
-    given rectangle is drawn with sides that differ, since the item gives
-    a length and a width. A new rectangle that happens to be a square is
+    given rectangle is drawn with sides that differ, since the item names
+    its rectangles by a length and a width (item 73). A new rectangle that happens to be a square is
     worked by the rectangle methods: its four sides are written
     (`geo.rect_sides`), unlike a square given by one side (items 60, 63).
     A shape fully shaded is 1 whole by `frac.as_whole`, the one key for
     n/n (review 13 L-1). The refusal of the unequal-gap route rests on its
     first reason alone (item 66; review 13 L-2). Anchor reasons for
     `frac.decide_same`, `cmp.decide_take`, `fac.decide_go_on` and the
-    rounding methods are written from their inputs (item 49). **Kept:**
+    rounding methods are written from their inputs (item 49). ~~**Kept:**
     MCAS-2025-22 stays a "needs/has" story read as a missing part
     (review 13 L-3): the item is unreleased and its one-line description
     names an addend and a sum, which both readings fit; the recognition
     (`rel.missing_part` against `rel.equation_addend`) has the same
-    pattern sought, a missing part.
+    pattern sought, a missing part.~~ (withdrawn by item 73)
+
+## Trace rework after review 14 (P step 2)
+
+Review: [`reviews/trace-review-14.md`](reviews/trace-review-14.md).
+
+73. **Smaller rules from review 14.** *A missing factor within the facts*
+    is found by dividing or by recalling the times fact wherever it
+    occurs (items 28, 38), not only after a clause: a scale factor, a
+    width, a numerator's scale. The choice is `meth.divide` /
+    `meth.recall_factor` with the two quantities as inputs where no
+    relation was read; where a relation was read, its choice stands and
+    the quotient does not choose again. *Common numerators* are offered
+    only when the denominators differ: with the parts already the same
+    size, scaling the numerators shortens nothing (the reason item 66
+    gives for the unequal-gap route), so that route is refused.
+    *A count of a place's units* is that place's term key everywhere
+    (`from_units`; item 70); `pv.times_pow10` stays for a product shown
+    as "× 10,000" and for unit conversions. *Halfway rounding* compares
+    numbers below 1,000 in one step (`cmp.whole`, item 51). *MCAS-2025-22*
+    names an addend and a sum and no context, so it is an equation read
+    by `rel.equation_addend` (item 58), not an invented story. The
+    `other_rectangle` comment and item 72 now say what the item's
+    description says: its rectangles are named by a length and a width,
+    and part c gives the rectangle by its area and length, as part b.
+    The anchor reason for `frac.meth_numerators` fits a scale-both case.

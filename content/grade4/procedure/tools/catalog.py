@@ -143,17 +143,18 @@ class SubMulti:
         return ans(t, [as_number(t, column_sub(t, t.g("a"), t.g("b")), "the difference")])
 
 
-@family("add_missing", ["a", "s", "story"], "the missing addend: a + ? = s, told as a story", {"a_digits": {"values": [3]}, "s_digits": {"values": [4]}}, "missing_addend")
+@family("add_missing", ["a", "s", "story"], "the missing addend: a + ? = s, shown as an equation", {"a_digits": {"values": [3]}, "s_digits": {"values": [4]}}, "missing_addend")
 class AddMissing:
     def draw(r, a_digits=3, s_digits=4):
         return {"a": ndig(r, a_digits), "s": ndig(r, s_digits)}
 
     def tell(g):
-        return {**g, "story": [Pt(f"A school needs {g['s']:,} chairs and has {g['a']:,}. How many more chairs does it need?", A("missing_part", [g["s"], g["a"]]))]}
+        # the item names an addend and a sum, no context: an equation (LOG item 58; review 14 L-3)
+        return {**g, "story": [Pt(f"{g['a']:,} + □ = {g['s']:,}. What number goes in the box?", A("equation_addend", [g["s"], g["a"]]))]}
 
     def solve(t):
         o, xs = setup(t, t.g("story")[0])
-        n = unknown(t, o.value, xs, lambda w, k: as_number(t, column_sub(t, w, k, "the chairs needed", "the chairs it has"), "the missing number"))
+        n = unknown(t, o.value, xs, lambda w, k: as_number(t, column_sub(t, w, k, "the sum", "the addend given"), "the missing number"))
         return ans(t, [n])
 
 
@@ -498,8 +499,9 @@ class FromUnits:
         return {"c1": r.randint(1, 9), "u1": 1000, "c2": 10 * r.randint(1, 9), "u2": 10}
 
     def solve(t):
-        a = t.step("pv.times_pow10", [t.g("c1"), t.g("u1")], f"{t.givens['c1']} {t.givens['u1']:,}s is {t.givens['c1'] * t.givens['u1']:,}")
-        b = t.step("pv.times_pow10", [t.g("c2"), t.g("u2")], f"{t.givens['c2']} {t.givens['u2']}s is {t.givens['c2'] * t.givens['u2']:,}")
+        # a count of one place's units is that place's term key, as everywhere (LOG item 70; review 14 M-3)
+        a = term(t, t.g("c1"), len(str(t.givens["u1"])) - 1, f"{t.givens['c1']} {t.givens['u1']:,}s is {t.givens['c1'] * t.givens['u1']:,}")
+        b = term(t, t.g("c2"), len(str(t.givens["u2"])) - 1, f"{t.givens['c2']} {t.givens['u2']}s is {t.givens['c2'] * t.givens['u2']:,}")
         return ans(t, [add_any(t, a, b, "the thousands", "the tens")])
 
 
@@ -1732,7 +1734,7 @@ class LargerPerimeter:
         {"A": {"range": [4, 90]}, "l": {"range": [2, 9]}}, "other_rectangle")
 class OtherRectangle:
     def draw(r):
-        # the item gives a rectangle by its length and width (MCAS-2024-12 description), drawn with sides that differ
+        # the item's rectangles are named by a length and a width (MCAS-2024-12 description): drawn with sides that differ
         l, w = r.randint(2, 9), r.randint(2, 9)
         return {"A": l * w, "l": l} if l != w else None
 

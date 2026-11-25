@@ -217,7 +217,11 @@ def unknown(t, sym, xs, inverse):
         return t.step("mul.missing_fact", xs, f"{xs[0].value} × what is {xs[1].value}? {xs[1].value // xs[0].value}")
     if sym == "+":
         return t.step("add.missing_fact", xs, f"{xs[0].value} + what is {xs[1].value}? {xs[1].value - xs[0].value}")
-    return inverse(*xs)
+    t.chosen = True      # the method is already chosen: the quotient does not choose again
+    try:
+        return inverse(*xs)
+    finally:
+        t.chosen = False
 
 
 # ------------------------------------------------------------------ place value
@@ -576,6 +580,14 @@ def quotient(t, a, b, what="the number being divided"):
     if b.value == 10 and a.value % 10 == 0 and a.value <= 990:
         return t.step("pv.div10", [a, b], f"{a.value:,} ÷ 10: each digit moves one place down, {a.value // 10:,}")
     if b.value <= 10 and a.value <= 10 * b.value and a.value % b.value == 0:
+        # a missing factor within the facts: divide, or recall the times fact (LOG items 28, 73), unless the
+        # relation read already chose (unknown)
+        if not getattr(t, "chosen", False) and P._missing_mul(b.value, a.value):
+            ms = ["÷", "×"]
+            sym = t.pick(f"fact/{a.ref}/{b.ref}", ms, f"the factor from {a.value} and {b.value}")
+            t.step(METHOD[sym], [a, b], METHOD_WHY[sym]([a.value, b.value]), (ms, FEATURE["factor"]), result=sym)
+            if sym == "×":
+                return t.step("mul.missing_fact", [b, a], f"{b.value} × what is {a.value}? {a.value // b.value}")
         return t.step("div.fact", [a, b], f"{a.value} ÷ {b.value}: {b.value} × {a.value // b.value} = {a.value}")
     q, r = divide(t, a, b, what)
     if r.value:
@@ -702,7 +714,10 @@ def round_half(t, n, unit, what):
     low = as_number(t, digits, "the multiple below")
     half = t.step("pv.half_unit", [unit], f"half of {unit.value:,} is {unit.value // 2:,}")
     mid = add_any(t, low, half, "the multiple below", "half the unit")
-    rel = compare_big(t, n, mid, what, "the halfway number")
+    if n.value < 1000 and mid.value < 1000:      # whole numbers up to 1,000 in one step (LOG item 51; review 14 M-4)
+        rel = t.step("cmp.whole", [n, mid], f"{n.value} against the halfway number {mid.value}")
+    else:
+        rel = compare_big(t, n, mid, what, "the halfway number")
     opts = (["round up", "round down"], "the number is at or past the halfway number")
     if rel.value == "<":
         t.step("rnd.decide_down_half", [rel], f"{n.value:,} is below the halfway number {mid.value:,}: round down to {low.value:,}", opts)

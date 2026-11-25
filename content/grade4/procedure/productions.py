@@ -177,7 +177,7 @@ def _numerators_apply(an, ad, cn, cd):
     """Comparing by the sizes of the parts applies whenever both numerators are at least 1 (creating
     common numerators, 4.NF.2: equal already, one scaled, or both scaled by the other's numerator;
     review 13 S-1), unless the fractions are the same."""
-    return an >= 1 and cn >= 1 and (an != cn or ad != cd)
+    return an >= 1 and cn >= 1 and ad != cd     # parts already the same size: scaling numerators shortens nothing (review 14 M-2)
 
 def _rel(a, b):
     return "<" if a < b else ">" if a > b else "="
@@ -253,11 +253,13 @@ def _method(sym):
     recalling the fact (`k × ? = total`, `k + ? = total`). Input: the relation's known quantities
     [total, k]. Either is correct when the fact is one the learner knows; the step records the choice."""
     def ok(v, r):
-        x = v[0]
+        # the relation read (a list), or, where no clause or figure states one, the two quantities themselves
+        # (a scale factor, a side; review 14 M-1)
+        x = v[0] if len(v) == 1 else list(v)
         if not (isinstance(x, list) and len(x) == 2 and r == sym):
             return False
         return {"÷": True, "×": _missing_mul(x[1], x[0]), "−": True, "+": _missing_add(x[1], x[0])}[sym]
-    return dict(role="choose", arity=1, picks=sym, in_bounds=lambda v: isinstance(v[0], list), check=ok)
+    return dict(role="choose", arity=None, picks=sym, in_bounds=lambda v: len(v) == 1 and isinstance(v[0], list) or len(v) == 2 and _int(*v), check=ok)
 
 def _rect_sides(v, r):
     """A rectangle's four sides from its length and width: two of each (opposite sides are equal). Read from

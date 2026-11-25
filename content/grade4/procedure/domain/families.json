@@ -56,7 +56,7 @@
    "s",
    "story"
   ],
-  "requested": "the missing addend: a + ? = s, told as a story",
+  "requested": "the missing addend: a + ? = s, shown as an equation",
   "params": {
    "a_digits": {
     "values": [
@@ -2772,52 +2772,27 @@
   "method": null
  },
  {
-  "id": "step:div.fact",
+  "id": "step:ang.decide_inner",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of ang.decide_inner",
+  "params": {},
+  "fixed": {},
+  "checker": "step:ang.decide_inner",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.div10",
   "givens": [
    "in0",
    "in1"
   ],
-  "requested": "the result of one step of div.fact",
+  "requested": "the result of one step of pv.div10",
   "params": {},
   "fixed": {},
-  "checker": "step:div.fact",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:frac.unit_count",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of frac.unit_count",
-  "params": {},
-  "fixed": {},
-  "checker": "step:frac.unit_count",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:rel.area_side",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of rel.area_side",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rel.area_side",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:meth.recall_factor",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of meth.recall_factor",
-  "params": {},
-  "fixed": {},
-  "checker": "step:meth.recall_factor",
+  "checker": "step:pv.div10",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2835,14 +2810,52 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:ang.decide_inner",
+  "id": "step:pv.place_ratio",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of pv.place_ratio",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.place_ratio",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:frac.decide_scale_one",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of frac.decide_scale_one",
+  "params": {},
+  "fixed": {},
+  "checker": "step:frac.decide_scale_one",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:dec.read",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of ang.decide_inner",
+  "requested": "the result of one step of dec.read",
   "params": {},
   "fixed": {},
-  "checker": "step:ang.decide_inner",
+  "checker": "step:dec.read",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:cnt.meth_next",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of cnt.meth_next",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cnt.meth_next",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2860,45 +2873,40 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:frac.cmp_like",
-  "givens": [
-   "in0",
-   "in1",
-   "in2",
-   "in3"
-  ],
-  "requested": "the result of one step of frac.cmp_like",
-  "params": {},
-  "fixed": {},
-  "checker": "step:frac.cmp_like",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:frac.meth_common",
-  "givens": [
-   "in0",
-   "in1",
-   "in2",
-   "in3"
-  ],
-  "requested": "the result of one step of frac.meth_common",
-  "params": {},
-  "fixed": {},
-  "checker": "step:frac.meth_common",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:cnt.meth_next",
+  "id": "step:frac.unit_count",
   "givens": [
    "in0",
    "in1"
   ],
-  "requested": "the result of one step of cnt.meth_next",
+  "requested": "the result of one step of frac.unit_count",
   "params": {},
   "fixed": {},
-  "checker": "step:cnt.meth_next",
+  "checker": "step:frac.unit_count",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:meth.divide",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of meth.divide",
+  "params": {},
+  "fixed": {},
+  "checker": "step:meth.divide",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:meth.recall_factor",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of meth.recall_factor",
+  "params": {},
+  "fixed": {},
+  "checker": "step:meth.recall_factor",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -3371,6 +3379,31 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
+  "id": "step:rnd.meth_halfway",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of rnd.meth_halfway",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rnd.meth_halfway",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.half_unit",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of pv.half_unit",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.half_unit",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
   "id": "step:mix.decide_wholes_differ",
   "givens": [
    "in0"
@@ -3513,31 +3546,6 @@
   "params": {},
   "fixed": {},
   "checker": "step:cmp.digits",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:rnd.meth_halfway",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of rnd.meth_halfway",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rnd.meth_halfway",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:pv.half_unit",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of pv.half_unit",
-  "params": {},
-  "fixed": {},
-  "checker": "step:pv.half_unit",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },

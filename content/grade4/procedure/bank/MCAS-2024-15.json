@@ -11,10 +11,26 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s3",
+   "answer": "step:s4",
    "steps": [
     {
      "id": "s1",
+     "rule": "meth.divide",
+     "inputs": [
+      "given:D",
+      "given:a_d"
+     ],
+     "result": "÷",
+     "reason": "divide: 8 ÷ 2",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
      "rule": "div.fact",
      "inputs": [
       "given:D",
@@ -24,20 +40,75 @@
      "reason": "8 ÷ 2: 2 × 4 = 8"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "mul.one",
      "inputs": [
-      "step:s1",
+      "step:s2",
       "given:a_n"
      ],
      "result": 4,
      "reason": "1 × 4 is 4"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "ans.state",
      "inputs": [
+      "step:s3",
+      "given:D"
+     ],
+     "result": [
+      4,
+      8
+     ],
+     "reason": "each part split into 4: 4/8"
+    }
+   ]
+  },
+  {
+   "method": "taught: the factor from 8 and 2 by ×",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "given:D",
+      "given:a_d"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 2 × ? = 8",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "given:a_d",
+      "given:D"
+     ],
+     "result": 4,
+     "reason": "2 × what is 8? 4"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
       "step:s2",
+      "given:a_n"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4"
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
       "given:D"
      ],
      "result": [

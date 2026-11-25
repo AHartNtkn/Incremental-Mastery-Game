@@ -128,7 +128,9 @@ SAY = {
     "fac.pick_side": lambda v, r: f"try {r} as a side of a rectangle with area {v[0]}",
     "frac.decide_scale_both": lambda v, r: f"neither {v[0]} nor {v[1]} is a multiple of the other: use {v[0]} × {v[1]}",
     "frac.meth_numerators": lambda v, r: (f"{v[0]}/{v[1]} and {v[2]}/{v[3]} have the same number of parts: compare the sizes of the parts" if v[0] == v[2] else
-                                          f"{max(v[0], v[2])} parts is a multiple of {min(v[0], v[2])}: the numbers of parts can be made the same, so compare the sizes of the parts"),
+                                          f"{max(v[0], v[2])} parts is a multiple of {min(v[0], v[2])}: the numbers of parts can be made the same, so compare the sizes of the parts"
+                                          if max(v[0], v[2]) % min(v[0], v[2]) == 0 else
+                                          f"{v[0]} and {v[2]} parts can be made the same, {v[0]} × {v[2]} each, so compare the sizes of the parts"),
     "ord.place": lambda v, r: f"place {v[0]} where the comparisons put it ({', '.join(str(x) for x in v[1:])})" if len(v) > 1 else f"place {v[0]}",
     "frac.meth_half": lambda v, r: f"compare {v[0]}/{v[1]} and {v[2]}/{v[3]} each with one half",
     "frac.decide_same": lambda v, r: f"both are in {teacher.parts_name(v[0])}: the parts are already the same size",
@@ -157,8 +159,8 @@ SAY = {
     "frac.via_numerators": lambda v, r: f"{v[0]}/{v[1]} and {v[2]}/{v[3]} have the same number of parts: compare the sizes of the parts, {r}",
     "meth.add_sides": lambda v, r: f"the sides are {', '.join(map(str, v[0]))}: add the four sides",
     "meth.double_sum": lambda v, r: f"the sides are {', '.join(map(str, v[0]))}: add a length and a width, then double",
-    "meth.recall_factor": lambda v, r: f"recall the fact: {v[0][1]} × ? = {v[0][0]}",
-    "meth.divide": lambda v, r: f"divide: {v[0][0]} ÷ {v[0][1]}",
+    "meth.recall_factor": lambda v, r: (lambda x: f"recall the fact: {x[1]} × ? = {x[0]}")(v[0] if len(v) == 1 else v),
+    "meth.divide": lambda v, r: (lambda x: f"divide: {x[0]} ÷ {x[1]}")(v[0] if len(v) == 1 else v),
     "mix.decide_make_whole": lambda v, r: f"{v[0]} parts are at least the {v[1]} in a whole: make wholes",
     "mix.decide_keep": lambda v, r: f"{v[0]} parts are fewer than the {v[1]} in a whole: keep the fraction",
     "mix.decide_wholes_differ": lambda v, r: "the wholes are not equal: they settle which is larger",
