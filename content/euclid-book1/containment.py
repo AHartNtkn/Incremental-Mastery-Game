@@ -1,46 +1,45 @@
-"""The DAG from containment in execution (note 15 §7.13).
+"""The DAG from containment in execution (note 15 §7.13-7.14).
 
-Every gate is a whole problem in the skill's own interface, with no supplied
-work (decision 2026-11-24: supplied work only in lessons' worked examples).
-A problem's call tree holds every sub-skill it executes; a sub-skill that
-occurs on every admitted route of a node's gate problem must be mastered
-before that node can pass its gate. That is a content fact, fixed up front.
+Gates are whole problems with no supplied work. The gate bank is the
+authored problems plus one dedicated gate for each execute/infer production
+(§7.14 item 1: generate gates from the registry; a dedicated gate poses the
+production's inputs as marked or drawn givens and asks for its output).
+Declared: choice, recognition and scope steps have no standalone whole task
+in the drag interface, so they stay local work of the gates that execute
+them. inf.contra is only meaningful inside an indirect-proof scope: local.
 
-Nodes: one per problem (a tool is the problem that provides it; a problem
-whose only non-base step is X is X's own skill), plus each step type that
-has a single-step whole problem. A step type with no gate of its own is
-inseparable from the smallest problem containing it on every route, and is
-merged into that problem's node.
-Run from the repo root: python3 content/euclid-book1/containment.py
+An occurrence on a route is a call of node H only if it fulfils H's whole
+contract (§7.14 item 3): a step with a dedicated gate, or a tool whose
+providing problem is H. Edges: a -> q iff a is called on every admitted
+route of q. Run from the repo root: python3 content/euclid-book1/containment.py
 """
-import pathlib, runpy, itertools, collections
+import pathlib, runpy, collections
 HERE = pathlib.Path(__file__).parent
 T = runpy.run_path(str(HERE / "traces.py"))
-REG, BASE, P = T["REGISTRY"], T["BASE"], T["PROBLEMS"]
+REG, BASE, P, expand = T["REGISTRY"], T["BASE"], T["PROBLEMS"], T["expand"]
 PROVIDES = {"tool.equilateral": "equilateral-on-segment", "tool.cut": "copy-segment-to-point",
-            "tool.bisect_angle": "bisect-angle"}           # tool.parallel: no providing problem in the bank (opaque leaf)
-
-common = {q: set.intersection(*[set(r) - BASE for r in s["routes"].values()]) for q, s in P.items()}
-union = {q: set().union(*[set(r) - BASE for r in s["routes"].values()]) for q, s in P.items()}
-single = {next(iter(c)): q for q, c in common.items() if len(c) == 1 and len(union[q]) == 1}   # step -> its one-step problem
-steps = sorted({x for c in common.values() for x in c})   # a step on only some routes of every problem is not a requirement
-
-def node_of(x):
+            "tool.bisect_angle": "bisect-angle"}
+LOCAL_ONLY = {"inf.contra"}
+dedicated = {p for p, t in REG.items() if t["role"] in ("execute", "infer") and p not in PROVIDES and p not in LOCAL_ONLY}
+single = {}                                            # authored problem that already is a dedicated gate
+for q, s in P.items():
+    rs = [set(r) - BASE for r in s["routes"].values()]
+    if len(rs) == 1 and len(rs[0]) == 1 and next(iter(rs[0])) in dedicated: single[next(iter(rs[0]))] = q
+def node(x):
     if x in PROVIDES: return PROVIDES[x]
-    if x in single: return single[x]
-    # no gate of its own: merged into the smallest problem that contains it on every route
-    hosts = [q for q in P if x in common[q]]
-    if hosts: return min(hosts, key=lambda q: (len(common[q]), q))
-nodes = sorted({node_of(x) for x in steps} | set(P))
-members = collections.defaultdict(set)
-for x in steps: members[node_of(x)].add(x)
+    if x in dedicated: return single.get(x, "gate:" + x)
+    return None                                        # local work
+nodes = sorted(set(P) | {node(x) for x in dedicated})
 
-edges = set()
-for q in P:
-    for x in common[q]:
-        a = node_of(x)
-        if a != q: edges.add((a, q))
-# cycle check and transitive reduction
+def calls(route, q):
+    return {node(x) for x in route if node(x) and node(x) != q}
+routes = {q: [list(r) for r in s["routes"].values()] for q, s in P.items()}
+for x in dedicated:
+    if node(x) not in P: routes[node(x)] = [[x]]
+need = {q: [calls(r, q) for r in rs] for q, rs in routes.items()}
+common = {q: set.intersection(*ns) for q, ns in need.items()}
+edges = {(a, q) for q in nodes for a in common[q]}
+
 succ = collections.defaultdict(set)
 for a, b in edges: succ[a].add(b)
 def reach(a):
@@ -50,14 +49,13 @@ def reach(a):
             if b not in seen: seen.add(b); st.append(b)
     return seen
 R = {a: reach(a) for a in nodes}
+pred = {b: {a for a in nodes if b in R[a]} for b in nodes}
 cyc = [a for a in nodes if a in R[a]]
-red = {(a, b) for a, b in edges if not any(b in R[c] for c in succ[a] if c != b)}
+red = sorted((a, b) for a, b in edges if not any(b in R[c] for c in succ[a] if c != b))
 depth = {}
 def d(n):
     if n not in depth: depth[n] = 1 + max([d(a) for a, b in edges if b == n], default=0)
     return depth[n]
-longest = max(d(n) for n in nodes)
-# width = n - maximum matching on the comparability bipartite graph (Dilworth)
 match = {}
 def aug(u, seen):
     for v in R[u]:
@@ -65,24 +63,35 @@ def aug(u, seen):
         seen.add(v)
         if v not in match or aug(match[v], seen): match[v] = u; return True
     return False
-mm = sum(aug(u, set()) for u in nodes)
-width = len(nodes) - mm
-pairs = sum(len(R[a]) for a in nodes)
+width = len(nodes) - sum(aug(u, set()) for u in nodes)
 levels = collections.defaultdict(list)
 for n in nodes: levels[d(n)].append(n)
 
-out = ["# The DAG from containment in execution (note 15 §7.13)", "", "Generated by `containment.py`.", "",
-       f"Nodes: {len(nodes)} ({len(P)} problems; step types without a gate of their own are merged into the smallest problem containing them).",
-       f"Edges: {len(edges)} containment edges, {len(red)} after transitive reduction; {pairs} ordered pairs in the closure"
-       f" of {len(nodes)*(len(nodes)-1)}. Cycles: {cyc or 'none'}.",
-       f"Shape: longest chain {longest} nodes, width {width} (largest set of nodes with no order between them),"
-       f" {len(levels[1])} sources.", "", "## Levels (longest path from a source)", ""]
+# §7.14 item 4 (lesson availability): some admitted route must be doable at the ideal of v's predecessors
+unavailable = {q: ns for q, ns in need.items() if not any(n <= pred[q] for n in ns)}
+# what the old host merge manufactured: edges it had that the call test does not certify
+old = runpy.run_path(str(HERE / "containment_hostmerge.py"), run_name="lib")["edges"] if (HERE / "containment_hostmerge.py").exists() else set()
+problem_edges = {(a, b) for a, b in edges if a in P and b in P}
+local = collections.Counter(x for q in P for r in P[q]["routes"].values() for x in set(r) - BASE if node(x) is None)
+
+out = ["# The DAG from containment in execution (note 15 §7.13-7.14)", "", "Generated by `containment.py`.", "",
+       f"Nodes: {len(nodes)} = {len(P)} authored problems + {len(nodes) - len(P)} dedicated gates generated from the registry"
+       f" ({len(single)} authored problems already were dedicated gates).",
+       f"Edges: {len(edges)} call edges, {len(red)} after transitive reduction; {sum(len(R[a]) for a in nodes)} ordered pairs"
+       f" in the closure of {len(nodes)*(len(nodes)-1)}. Cycles: {cyc or 'none'}.",
+       f"Shape: longest chain {max(levels)} nodes, width {width}, {len(levels[1])} sources.", "",
+       f"Edges between authored problems: {len(problem_edges)}. Edges the earlier host merge had but the call test"
+       f" does not certify: {len(old - edges) if old else 'n/a'}.",
+       "Lesson availability (some route doable at the node's predecessors): "
+       + (", ".join(f"`{q}` fails" for q in unavailable) or "every node passes") + ".", "",
+       "Local work (choice, recognition and scope steps, never edges), occurrences across authored problems: "
+       + ", ".join(f"`{x}` {c}" for x, c in local.most_common()) + ".", "", "## Levels", ""]
 for k in sorted(levels):
-    out.append(f"{k}. " + ", ".join(f"`{n}`" + (f" (+{len(members[n] - {n})})" if n in P and members[n] else "") for n in sorted(levels[k])))
-out += ["", "## Covering edges", ""] + [f"- `{a}` → `{b}`" for a, b in sorted(red)]
-out += ["", "## Sub-skills used on only some routes (not edges; §7.11 item 8)", ""]
+    out.append(f"{k}. " + ", ".join(f"`{n}`" for n in sorted(levels[k])))
+out += ["", "## Covering edges", ""] + [f"- `{a}` → `{b}`" for a, b in red]
+out += ["", "## Called on only some routes (not edges)", ""]
 for q in P:
-    extra = union[q] - common[q]
+    extra = set().union(*need[q]) - common[q]
     if extra: out.append(f"- `{q}`: " + ", ".join(f"`{x}`" for x in sorted(extra)))
 (HERE / "containment_report.md").write_text("\n".join(out) + "\n")
-print("\n".join(out[:12 + len(levels)]))
+print("\n".join(out[:12]))

@@ -41,6 +41,7 @@ composite riders for shortcuts (`figure_engine.py`). Each script writes a
 (`figure_engine.py`), plans keyed by expanded body, menu-read decisions
 (`derived_grammar.py`) and the DAG choice under the reference play law
 (`choose_dag.py`, now superseded for edges). The DAG's edges come from
-containment in execution (`containment.py`, note 15 §7.13): 24 nodes, 24
-covering edges, longest chain 4, width 13. Theory note 33 asks what
-containment still leaves open.
+containment in execution (`containment.py`, note 15 §7.13–7.14): 46 nodes
+(24 authored problems and 22 dedicated gates generated from the registry),
+45 covering edges, longest chain 4, width 30. One gate (which-congruence)
+fails lesson availability and needs a different realization.

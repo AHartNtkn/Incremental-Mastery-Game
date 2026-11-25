@@ -528,8 +528,9 @@ adds the rules from the first trial run (notes 21 and 22), and §7.10 the
 rules for setting its inputs (notes 24 and 26), §7.11 the rules for
 gates, generators and ties (notes 27 and 28), and §7.12 the rules for
 pricing the DAG, reading decisions, forcing when givens are coupled, and
-free readings (notes 29–32), and §7.13 fixes the edges by containment in
-execution.
+free readings (notes 29–32), §7.13 fixes the edges by containment in
+execution, and §7.14 says how gates are chosen and what they certify
+(notes 33–35).
 
 **Scope (decision 2026-11-25).** The DAG is fixed up front from content
 analysis and never formed or revised from learner data. Wherever this
@@ -1616,6 +1617,56 @@ The rule:
 4. **Lessons may supply work.** Partly worked examples and single-step
    practice are lesson formats. They change what a lesson costs, never the
    edges.
+
+### 7.14 Choosing the gates, and what a gate certifies
+
+[Note 33](33-open-problem-content-blind-pricing.md) asked what §7.13 leaves
+open; [note 34](34-content-blind-pricing-resolution.md) and
+[note 35](35-containment-gate-resolution.md) answer. The rules:
+
+1. **Generate the gate bank from the registry.** One candidate class per
+   registered whole task (root production or registered plan, with its
+   whole-interface goal), plus a dedicated gate for each step where one
+   exists (item 3). Rank realizations by constructor count, then by a
+   canonical encoding; keep candidates that replay as whole tasks, have a
+   success and certify their claim on every scored success; take the
+   least feasible tuple in stable class order. Adding practice items never
+   changes the DAG; changing the registry, the checker's routes or the
+   interface contract does. Over an infinite grammar, nonexistence needs
+   an exhaustion argument or a domain proof, not a search cutoff.
+2. **Edges come from validated calls.** For each route of gate v, S_r is
+   the set of other whole nodes called on it; a sub-call counts as node u
+   only if that execution fulfils u's whole contract. Edges are
+   ∩_r S_r; publish the reduction. What the gate certifies depends on its
+   scored claim: a whole-outcome gate certifies the outcome and the common
+   calls; a required-method gate must force its method (d₊ ≤ k < d₋, or
+   d₋ = ∞ uncapped); split into method nodes only when each method has its
+   own scoreable whole gate. OR-prerequisites need an AND/OR graph
+   contract; under the DAG contract they are not available.
+3. **A step gets a dedicated gate iff one exists, and otherwise stays
+   local.** x has a dedicated gate iff some unsupplied whole item has a
+   success, every success executes x in its declared role, and every
+   success's work lies within x and its frozen context. If none exists,
+   give x a teaching home in the smallest gate that executes it on every
+   route, but count an occurrence elsewhere as a call of that home only if
+   it fulfils the home's whole contract; otherwise it is local work of the
+   gate where it occurs. A merge is sound iff per-route called sets,
+   intersected per gate, are unchanged by it.
+4. **Every lesson must be available when it opens.** For the chosen lesson
+   option of v (anchor, practice, a promised witness route), every other
+   node it needs must precede v in the containment order: the least order
+   of those requirements must be contained in G. With alternative routes,
+   common-only edges can open a gate before any route is doable; then
+   choose another realization or report that the gate cannot ship on this
+   graph. Data flow, co-occurrence, citation and presentation order give
+   no precedence.
+5. **Price only the open choices, without guessing learner numbers.**
+   Embedded practice credits review of earlier atoms (s_t = Σ_u min(due,
+   served)), so a richer anchor can pay for its edge. Measure time in
+   interface actions and review opportunities. Keep designs that are not
+   dominated over the whole declared range of prices and that win
+   somewhere; among them ship the fewest strict pairs, then the first in
+   registry order. Omitted speculative learning gates are charged nothing.
 
 ## 8. The theorems and conjectures that would settle the process
 

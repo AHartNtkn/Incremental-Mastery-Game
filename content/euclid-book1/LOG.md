@@ -414,3 +414,30 @@ step with no problem of its own joins the smallest problem that executes
 it, so a later problem using that step depends on the whole host. Two
 alternative routes for the isosceles base angles leave it with only one
 incoming edge. → theory note 33, L1–L3.
+
+## 33. Containment under §7.14: dedicated gates, validated calls, one unavailable lesson
+
+`containment.py` now applies notes 34–35. It generates a dedicated gate
+for each execute or infer production: the production's inputs are given,
+and its output is the goal. Choice, recognition and scope steps stay local
+work, because the drag interface has no standalone whole task for them (a
+declaration). An occurrence counts as a call only if it fulfils the called
+node's whole contract. Result: 46 nodes (24 authored + 22 generated), 45
+covering edges, longest chain 4, width 30. 17 edges from the earlier host
+merge are not certified by the call test and are gone
+(`containment_hostmerge.py` keeps the old build for comparison).
+
+The lesson availability test (§7.14 item 4) flags one node:
+which-congruence. Its two routes call SAS or SSS but share nothing, so
+containment gives it no prerequisites, yet neither route is doable at the
+empty set. This is the case Anthony's familiarity question found by hand,
+and the procedure now catches it. Under the DAG contract (no OR edges), the
+fixes are a different realization (for example a gate with one item of
+each kind, so every success calls both), or not shipping this gate. The
+same test is the general rule: a gate whose alternative routes share
+nothing cannot open before some route is doable.
+
+Recognition and choice steps (`rec.sas` 6 occurrences, `ch.sas` 6,
+`rec.alt` 5) are the largest local work. Whether the interface can pose
+"find the triangles that match SAS" as a scored whole task decides
+whether they become nodes with edges; it is a declaration, not settled.
