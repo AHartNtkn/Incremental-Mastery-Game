@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { COINS, collect, capacity, priceAt, rateOf, ripen, TUNING } from "./economy";
-import { recall, S0, TARGET } from "./memory";
+import { recall, S0, S_MAX, sLapse, sSuccess, TARGET } from "./memory";
 import { Model, SimState, planDay } from "./planner";
 import { DAY_MS, advance, buy, finishLesson, finishReview, lessonChoices, lessonsLeft, meanLessonMin, newGame, pendingReviews, studyMore, type GameState } from "./game";
 import { normalize } from "../content/schema";
@@ -37,10 +37,56 @@ describe("harvest", () => {
 describe("planner", () => {
   it("plans a first lesson on an empty town within the budget", () => {
     const st = SimState.from(model, {}, 100);
-    const plan = planDay(model, st, 15, 1);
-    expect(plan.actions.some((a) => a.kind === "lesson")).toBe(true);
-    const minutes = plan.actions.reduce((a, x) => a + (x.kind === "lesson" ? model.lessonMin[x.node] : model.reviewMin[x.node]), 0);
-    expect(minutes).toBeLessThanOrEqual(15);
+    for (let seed = 0; seed < 32; seed++) {
+      const plan = planDay(model, st, 15, seed);
+      expect(plan.actions.some((a) => a.kind === "lesson")).toBe(true);
+      const minutes = plan.actions.reduce((a, x) => a + (x.kind === "lesson" ? model.lessonMin[x.node] : model.reviewMin[x.node]), 0);
+      expect(minutes).toBeLessThanOrEqual(15);
+    }
+    expect(planDay(model, st, 0, 1).actions).toEqual([]);
+  });
+
+  it("reaches and holds the cap on the singleton success path after a lapse", () => {
+    const single = new Model([{ ...nodes[0], components: [], prereqs: [] }]);
+    const st = SimState.from(single, {}, 0);
+    expect(planDay(single, st, 8, 1).actions).toEqual([]);
+    expect(planDay(single, st, 8.5, 1).actions).toEqual([{ kind: "lesson", node: 0 }]);
+    const u = single.own[0];
+    st.learned[u] = 1;
+    st.s[u] = S0;
+    let reviews = 0;
+    while (st.s[u] < S_MAX && st.t < 100000) {
+      if (planDay(single, st, 2, 1).actions.length) {
+        const s = st.s[u], r = st.R()[u];
+        st.s[u] = reviews++ === 0 ? sLapse(s, r) : sSuccess(s, r);
+        expect(st.s[u]).toBeGreaterThanOrEqual(reviews === 1 ? 1 : Math.min(2 * s, S_MAX));
+        st.last[u] = st.t + 1;
+      }
+      st.t++;
+    }
+    expect(st.s[u]).toBe(S_MAX);
+    expect(reviews).toBeLessThanOrEqual(1 + Math.ceil(Math.log2(S_MAX)));
+    const locked = planDay(single, st, 2, 1);
+    expect(locked.actions).toEqual([{ kind: "review", node: 0 }]);
+    expect(st.R()[u]).toBe(1);
+    expect(sSuccess(st.s[u], st.R()[u])).toBe(S_MAX);
+    expect(locked.biasLossLog2Upper).toBe(-Infinity);
+    expect(planDay(single, st, 1.5, 1).biasLossLog2Upper).toBeUndefined();
+  });
+
+  it("preserves a tiny positive starting stability on a qualifying lapse", () => {
+    expect(sLapse(1e-20, recall(1e-20, 1))).toBe(1e-20);
+    expect(recall(Number.MIN_VALUE, 1)).toBeGreaterThan(0);
+    expect(sLapse(Number.MIN_VALUE, recall(Number.MIN_VALUE, 1))).toBe(Number.MIN_VALUE);
+  });
+
+  it("records the multi-node and single-unit guarantees in the saved day event", () => {
+    const town = advance(newGame("stub"), nodes, model);
+    expect(town.events.at(-1)?.note).toContain(`gain loss ≤ ${nodes.length} nodes, equal-gain bias loss has no finite general bound`);
+    const one = [{ ...nodes[0], components: [], prereqs: [] }];
+    const start = advance(newGame("single"), one, new Model(one));
+    expect(start.day?.lessonSlots).toBe(1);
+    expect(start.events.at(-1)?.note).toMatch(/gain loss ≤ 0 nodes, bias loss ≤ 2\^\d+ node-days/);
   });
 });
 

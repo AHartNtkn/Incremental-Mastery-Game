@@ -230,8 +230,8 @@ still lack is pattern 1: the declared parameters have no owner.
 **Follow-up (2026-11-25, later):** item 1 is settled by
 [note 47](../theory/47-lesson-menu-size.md) (offer ℓ + 1) and built; item 3
 and pattern 7 by [note 46](../theory/46-the-learning-objective.md) (gain
-first, then bias), with [open problem 48](../theory/48-open-problem-bias-terminal-value.md)
-for what remains, including the value of δ ([note 45](../theory/45-open-problem-discount-rate.md) is withdrawn into 48).
+first, then bias). Problem 48 rules out a universal safe discount and shows
+why its proposed quit percentage is undefined. [Resolution of 48](../theory/48-bias-terminal-value-resolution.md)
 
 The four conflicts the audit found in note 15 are settled in §7.17 and
 §7.16 rule 13; they are not repeated here.

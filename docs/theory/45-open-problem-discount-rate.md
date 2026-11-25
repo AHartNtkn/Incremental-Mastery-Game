@@ -10,8 +10,8 @@
 > choose) and, if a discount stays in the planner, by the δ₀ of 48 Q1(d);
 > Q2 (decisions independent of δ) is 48 Q1(a) and (d), since a
 > Blackwell-optimal policy is optimal for every δ below δ₀; Q3 (bounds that
-> survive small δ) is 48 Q1(b). The game's δ = 1/180 stays provisional
-> until 48 is answered. The text below is kept as written.
+> survive small δ) is 48 Q1(b). The game's multi-node δ = 1/180 remains
+> provisional by the [resolution of 48](48-bias-terminal-value-resolution.md). The text below is kept as written.
 
 2026-11-25. Procedure only (decision 2026-11-24): no subject content, no
 learner data or experiments. Raised when the resolution of

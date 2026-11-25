@@ -108,7 +108,10 @@ These fill gaps no decision covers yet. None is settled design.
    discount δ = 1/180 per day is a declared convention: its mean horizon is
    the 180-day evaluation length of theory/10. **δ is provisional**: no
    result fixes it. Note 46 makes the objective gain, then bias, so δ is
-   only a computational device; its bound δ₀ is open problem 48 Q1(d).
+   only a computational device. The two-root counterexample rules out a safe
+   all-state threshold. On a single root with one unit the planner uses a
+   gain-optimal continuation directly. The saved day event gives the model
+   gain and bias guarantees at its budget. [Proofs](../docs/theory/48-bias-terminal-value-resolution.md)
 6. **The research bar** fills over the unit's interval (full at the 90%
    recall target) and shows full whenever the planner has scheduled that
    building's research, which can be earlier.

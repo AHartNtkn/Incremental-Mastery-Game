@@ -517,9 +517,8 @@ decision requires (no new choice of Anthony's is involved).
   §5). Rollouts end with the terminal value V = (L + U) / 2 of §3 instead
   of a tail that assumes nothing more is done. Code:
   `game/src/core/value.ts`, `planner.ts`. **The discount δ = 1/180 per day
-  is provisional.** It was chosen, not derived. Its value is open problem
-  48 Q1(d) (note 45 was withdrawn into 46 and 48); note 46 settles the
-  objective as gain, then bias.
+  is provisional.** Note 46 sets gain first, then bias. The resolution of
+  48 Q1(d) rules out a positive all-state discount threshold.
 - **Lesson pass rule (note 42 Q1–Q2).** Target: the new unit's first spaced
   use, released at p* = 0.9 (declared cost ratio 9 : 1 between a false pass
   and a false fail) at the first interval S0. Profile: worked example, one
@@ -569,22 +568,19 @@ decision requires (no new choice of Anthony's is involved).
 - **Rule (Claude, from research note 46):** the scheduler maximizes the
   long-run average of value-weighted recall over nodes (gain), and among
   policies with the greatest gain, the bias: the total undiscounted
-  node-days of knowledge relative to that level (Blackwell optimality).
-  Unit value 1 per node.
+  node-days of knowledge relative to that level. Unit value 1 per node.
 - **Why:** a discount rate is an exchange rate with no admissible source
   (no time preference belongs in a learning objective, and a quit hazard
   is a learner quantity and does not act as discounting), while the long-run
   average alone ties every policy that eventually learns and keeps the
   course, so it cannot choose today's lesson. The gain-then-bias criterion
-  has no free parameter and is the limit of discounting as δ → 0.
+  has no free parameter. In a finite MDP a Blackwell policy attains it.
   [Note 46](theory/46-the-learning-objective.md).
 - **Consequences:** δ is only a computational device, allowed with a
-  bound on its loss against this criterion; δ = 1/180 stays provisional
-  until [open problem 48](theory/48-open-problem-bias-terminal-value.md)
-  (terminal values for the bias criterion; whether quitting matters) is
-  answered. Note 45 is withdrawn into 46 and 48. Simulations report knowledge
-  held at the end and total node-days of knowledge, not only a 180-day
-  mean.
+  bound on its loss against this criterion. The resolution of 48 keeps
+  δ = 1/180 provisional and gives the day-log bounds. Note 45 is withdrawn
+  into 46 and 48. Simulations report knowledge held at the end and total
+  node-days of knowledge alongside the 180-day mean.
 
 ## 2026-11-25: The lesson offer is one more than the lessons planned
 
@@ -603,3 +599,16 @@ decision requires (no new choice of Anthony's is involved).
   `core.test.ts`. The exact joint selection for ℓ ≥ 2 is not built; the
   game uses top single scores.
 
+## 2026-11-25: Planner guarantees after problem 48
+
+The two-root counterexample rules out a positive discount threshold valid
+at every state. Apply the negative Q1 decision. Keep the multi-node
+planner at provisional δ = 1/180 and record its model gain-loss ceiling
+of N nodes in the day event. Equal-gain bias loss has no finite general
+bound. For one root with one unit use the certified continuation, with
+zero gain loss and the applicable bias bound at the stated budget.
+
+Gain first, then bias continues to govern. The geometric-quit payoff is
+infinite on a learned root throughout the declared range, so the specified
+relative regret cannot select either percentage decision. [Research note
+and proofs](theory/48-bias-terminal-value-resolution.md)

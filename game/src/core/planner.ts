@@ -7,7 +7,7 @@
 // candidate plan (theory/08) is left out, because it needs an LP solver in the
 // browser; every other candidate is the simulator's.
 
-import { RHO, S0, recall, sLapse, sSuccess } from "./memory";
+import { RHO, S0, S_MAX, recall, sLapse, sSuccess } from "./memory";
 import type { Memory } from "./memory";
 import type { Node } from "../content/schema";
 import { BETA, lowerValue, offerLessons, rDay, upperValue } from "./value";
@@ -234,10 +234,47 @@ function evaluate(m: Model, st: SimState, first: Action[], budget: number, H: nu
   return tot / rollouts;
 }
 
-export type Plan = { actions: Action[]; candidate: string; candidates: Record<string, number> };
+export type Plan = {
+  actions: Action[];
+  candidate: string;
+  candidates: Record<string, number>;
+  /** Bounds for repeating the planner on its daily model at the given budget (note 48). */
+  gainLossUpper: number;
+  /** A finite bias-loss bound of 2^k node-days. Zero loss uses -Infinity. */
+  biasLossLog2Upper?: number;
+};
+
+/** Note 48, singleton fallback. A run of successful reviews doubles stability
+ *  up to the cap. A lapse preserves the floor min(1, starting stability). */
+function planSingleUnit(m: Model, st: SimState, budget: number): Plan {
+  const u = m.own[0];
+  const learned = nodeLearned(m, st, 0);
+  const s = learned ? st.s[u] : S0;
+  const age = st.t - st.last[u];
+  const actions: Action[] = [];
+  if (!learned && m.lessonMin[0] <= budget) actions.push({ kind: "lesson", node: 0 });
+  if (learned && m.reviewMin[0] <= budget) {
+    const r = recall(s, age);
+    if (sSuccess(s, r) >= Math.min(S_MAX, 2 * s) && sLapse(s, r) >= Math.min(s, 1))
+      actions.push({ kind: "review", node: 0 });
+  }
+  const plan: Plan = { actions, candidate: "single_unit", candidates: {}, gainLossUpper: 0 };
+  if ((!learned && !actions.length) || (learned && s === S_MAX && age === 0 && actions.length)) {
+    plan.biasLossLog2Upper = -Infinity;
+  } else if (m.reviewMin[0] <= budget) {
+    // Bound the expected time to a fresh cap, including acquisition and
+    // the first reset. Keep the exponent even for very small imported S.
+    const j = Math.max(0, Math.ceil(-Math.log2(s)));
+    const mReviews = Math.ceil(Math.log2(S_MAX)) + j;
+    plan.biasLossLog2Upper = (2 + j) * mReviews + Math.ceil(Math.log2(mReviews + 1))
+      + Math.ceil(Math.log2(Math.ceil(18 * S_MAX) + 1)) + 1 + Math.max(0, Math.ceil(-Math.log2(RHO)));
+  }
+  return plan;
+}
 
 /** Plan one day with `budget` minutes. `st.t` should be the start of the day. */
 export function planDay(m: Model, st: SimState, budget: number, seed: number, H = 10, rollouts = 8): Plan {
+  if (m.N === 1 && m.K[0].length === 1 && m.PRE[0].length === 0) return planSingleUnit(m, st, budget);
   const cands: Record<string, Action[]> = {
     ma: policyMa(m, st, budget),
     ma_lessons_first: policyMa(m, st, budget, { lessonsFirst: true }),
@@ -253,10 +290,14 @@ export function planDay(m: Model, st: SimState, budget: number, seed: number, H 
     if (pre.reduce((a, p) => a + m.reviewMin[p], 0) + m.lessonMin[i] <= budget)
       cands.prep_bundle = [...pre.map((p): Action => ({ kind: "review", node: p })), { kind: "lesson", node: i }];
   }
+  // An idle empty day earns zero and returns to the identical state.
+  // It strictly delays any positive discounted acquisition value (note 48).
+  const canBegin = !st.learned.some(Boolean) && Object.values(cands).some(plan => plan.some(a => a.kind === "lesson"));
   const seen = new Set<string>();
   const values: Record<string, number> = {};
   let best = "ma", bv = -Infinity;
   for (const [name, plan] of Object.entries(cands)) {
+    if (canBegin && !plan.length) continue;
     const key = plan.map((a) => `${a.kind}${a.node}`).sort().join(",");
     if (seen.has(key)) continue;
     seen.add(key);
@@ -267,7 +308,7 @@ export function planDay(m: Model, st: SimState, budget: number, seed: number, H 
       bv = v;
     }
   }
-  return { actions: cands[best], candidate: best, candidates: values };
+  return { actions: cands[best], candidate: best, candidates: values, gainLossUpper: m.N };
 }
 
 /** The k frontier lessons to offer today, given the day's reviews: the k best

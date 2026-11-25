@@ -12,13 +12,21 @@ export const RHO = 0.9;
 /** Recall target: R(S) = 0.9 exactly, so a unit's interval equals its stability. */
 export const TARGET = 0.9;
 
-export const recall = (s: number, age: number) => Math.pow(1 + (FACT * Math.max(age, 0)) / s, DECAY);
+// Take the square roots before dividing. Even at tiny positive stability
+// the success branch of a finite-age review has positive probability.
+export const recall = (s: number, age: number) => Math.pow(s, -DECAY) / Math.pow(s + FACT * Math.max(age, 0), -DECAY);
 
 export const sSuccess = (s: number, r: number) =>
   Math.min(S_MAX, s * (1 + Math.exp(W[8]) * (11 - DIFF) * Math.pow(s, -W[9]) * (Math.exp(W[10] * (1 - r)) - 1)));
 
-export const sLapse = (s: number, r: number) =>
-  Math.min(s, W[11] * Math.pow(DIFF, -W[12]) * (Math.pow(s + 1, W[13]) - 1) * Math.exp(W[14] * (1 - r)));
+export function sLapse(s: number, r: number): number {
+  const scale = W[11] * Math.pow(DIFF, -W[12]) * Math.exp(W[14] * (1 - r));
+  // Below machine epsilon the power increment is q*S to relative machine
+  // precision. Multiply S last so an intermediate cannot round it to zero.
+  const lapse = s < Number.EPSILON ? s * (W[13] * scale)
+    : Math.expm1(W[13] * Math.log1p(s)) * scale;
+  return Math.min(s, lapse);
+}
 
 export type UnitMem = { s: number; last: number };
 /** Memory of every learned unit, keyed by unit id. Absent = not learned. */

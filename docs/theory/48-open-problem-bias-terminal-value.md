@@ -1,5 +1,7 @@
 # Open problem 48: planning for the bias criterion, and whether quitting changes it
 
+**Answered.** Stability rounding admits a two-root counterexample at every discount. An affordable singleton has a certified gain-optimal continuation. The quit objective diverges on a learned root throughout the proposed hazard range. [Research note and proofs](48-bias-terminal-value-resolution.md)
+
 2026-11-25. Procedure only (decision 2026-11-24): no subject content, no
 learner data or experiments. Written to the question standard
 (decision 2026-11-25; [Q1–Q12](../reviews/research-question-quality.md#the-standard-for-future-open-problems)).

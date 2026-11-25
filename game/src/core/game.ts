@@ -119,7 +119,11 @@ function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameS
     lessonSlots: plan.actions.filter((a) => a.kind === "lesson").length,
     lessons: plan.actions.filter((a) => a.kind === "lesson").map((a) => nodes[a.node].id),
   };
-  return { ...g, day, doneReviews: [], lessonsDone: 0, events: [...g.events, { t, kind: "day", note: `plan ${plan.candidate}: ${day.reviews.length} reviews, ${day.lessonSlots} lessons, budget ${budget.toFixed(0)} min` }] };
+  const bias = plan.biasLossLog2Upper === undefined ? "equal-gain bias loss has no finite general bound"
+    : plan.biasLossLog2Upper === -Infinity ? "bias loss 0 node-days" : `bias loss ≤ 2^${plan.biasLossLog2Upper} node-days`;
+  const note = `plan ${plan.candidate}: ${day.reviews.length} reviews, ${day.lessonSlots} lessons, budget ${budget.toFixed(0)} min. `
+    + `Daily model at this budget: gain loss ≤ ${plan.gainLossUpper} nodes, ${bias}.`;
+  return { ...g, day, doneReviews: [], lessonsDone: 0, events: [...g.events, { t, kind: "day", note }] };
 }
 
 /** The player keeps going after the day's plan: replan with one more standard day's minutes. */

@@ -82,7 +82,7 @@ finishes in ten tie. Any finite stretch of time has zero weight in a
 lim inf of averages. So the average criterion is *under-selective*: it
 violates R4, and it cannot choose today's lesson.
 
-## 5. The rule: gain first, then bias (Blackwell optimality)
+## 5. The scheduler maximizes gain first, then bias
 
 The standard resolution of exactly this tension in Markov decision
 processes is Blackwell optimality (Blackwell 1962; Veinott 1969; Puterman
@@ -112,10 +112,10 @@ Why this is the objective answer:
 
 1. **It has no free parameter.** It needs no δ, so R3 is met without a
    convention.
-2. **It is what the discounted family converges to.** 01 §2.5 offered
-   discounting "or" the average. Blackwell optimality is the limit of the
-   first as δ → 0, and it refines the second. It is the unique member of
-   the family the project already uses that requires no exchange rate.
+2. **It agrees with Blackwell policies where they exist.** In a finite MDP
+   such a policy first optimizes gain and then bias. The resolution of 48
+   shows why an interval of common discounted optimizers can fail on the
+   scheduler’s state space.
 3. **It meets R4.** Bias separates the one-year and ten-year policies of
    §4. Each node-day a node is unlearned costs its whole value, so faster
    correct learning is strictly preferred.
@@ -128,19 +128,15 @@ Why this is the objective answer:
 
 ## 6. Limits of this derivation
 
-- **Existence beyond finite models.** The theorems above are for finite
-  state and action spaces. The engine's memory state is continuous
-  (stability, difficulty, age). It is finite only after rounding. Whether a
-  Blackwell-optimal policy exists for the capped continuous FSRS model,
-  and whether rounding preserves it, is open (note 48 Q1).
-- **The planner needs a relative value, not a discounted one.** The
-  rollout planner scores a few days ahead and adds a terminal value. Under
-  this criterion the terminal value must be the relative value function h.
-  41 §3's bounds are for discounted values and become vacuous as δ → 0
-  (U ≤ N/δ). Computable bounds on h are open (note 48 Q1).
-- **Quitting.** This note assumes the learner keeps playing. Whether a
-  declared range of quit hazards would change the optimal policy enough to
-  matter is open (note 48 Q2).
+- **Existence.** A stability grid still leaves unbounded ages. Two gridded
+  roots suffice to rule out a common Blackwell interval. On one continuous
+  unit every positive discount can sacrifice gain near the stability cap.
+- **Terminal value.** The discounted bounds of 41 §3 grow as δ tends to
+  zero. An affordable singleton admits direct bias bounds. The full budget
+  and start-state domain includes states with infinite bias.
+- **Quitting.** The passive recall integral of a learned root diverges.
+  The specified relative regret is undefined throughout the hazard range.
+  [Research note and proofs](48-bias-terminal-value-resolution.md)
 
 ## 7. Consequences
 
@@ -150,9 +146,8 @@ Why this is the objective answer:
 - **δ is a computational device, not part of the objective.** A
   discounted planner is acceptable only as an approximation of the bias
   criterion, with a stated bound on its loss against it. δ = 1/180 stays
-  provisional until note 48 is answered. How small δ must be for the discounted
-  choice to agree with the bias criterion is note 48 Q1(d) (note 45 is
-  withdrawn into it).
+  provisional for the multi-node planner. The resolution of 48 Q1(d)
+  rules out a positive all-state safe rate.
 - **Simulation reports** state the knowledge held at the end of the run
   (a proxy for gain) together with the total node-days of knowledge over
   the run (a proxy for bias), and not only a 180-day mean.

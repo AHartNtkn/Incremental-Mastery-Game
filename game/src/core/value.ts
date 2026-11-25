@@ -8,15 +8,16 @@
 //   policies (repeat a review basket daily, attempt one target until it
 //   passes, then review it daily).
 // - The rollout scores its prefix with discounted daily integrals and ends
-//   with V = (L + U) / 2; its loss is bounded by (9) (§4).
+//   with V = (L + U) / 2. Equation (9) is for full discounted search;
+//   §4 gives the additional terms for restricted, sampled rollouts.
 // - Lesson offers (§5): each frontier lesson gets an interval [l_v, u_v] for
 //   its score q_v; the k offers are the k best by interval midpoint.
 //
 // DELTA is PROVISIONAL: chosen, not derived, so that its mean horizon 1/δ
 // equals the 180-day evaluation length of note 10. Note 46 makes the
 // objective gain, then bias (Blackwell), so δ is only a computational device;
-// the δ₀ below which a discount is safe is open problem 48 Q1(d). Replace it
-// when 48 is answered.
+// note 48's resolution rules out an all-state safe discount. The day log
+// records the separate gain and bias guarantees.
 
 import { RHO, S0, S_MAX, recall, sLapse, sSuccess } from "./memory";
 import { frontier, nodeLearned, readiness, type Model, type SimState } from "./planner";
