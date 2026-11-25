@@ -288,12 +288,13 @@
     },
     {
      "id": "s23",
-     "rule": "copy",
+     "rule": "pv.all_zero",
      "inputs": [
-      "step:s21#0"
+      "step:s21#0",
+      "step:s22#0"
      ],
      "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
+     "reason": "every digit in the ones is 0: write 0"
     },
     {
      "id": "s24",
@@ -362,12 +363,13 @@
     },
     {
      "id": "s29",
-     "rule": "copy",
+     "rule": "pv.all_zero",
      "inputs": [
-      "step:s23"
+      "step:s23",
+      "step:s28#0"
      ],
      "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
+     "reason": "every digit in the ones is 0: write 0"
     },
     {
      "id": "s30",
@@ -730,12 +732,13 @@
     },
     {
      "id": "s23",
-     "rule": "copy",
+     "rule": "pv.all_zero",
      "inputs": [
-      "step:s21#0"
+      "step:s21#0",
+      "step:s22#0"
      ],
      "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
+     "reason": "every digit in the ones is 0: write 0"
     },
     {
      "id": "s24",
@@ -841,12 +844,13 @@
     },
     {
      "id": "s33",
-     "rule": "copy",
+     "rule": "pv.all_zero",
      "inputs": [
-      "step:s32#0"
+      "step:s32#0",
+      "step:s23"
      ],
      "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
+     "reason": "every digit in the ones is 0: write 0"
     },
     {
      "id": "s34",

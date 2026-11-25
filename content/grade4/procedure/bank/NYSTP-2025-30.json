@@ -1,12 +1,15 @@
 {
  "id": "NYSTP-2025-30",
- "family": "equiv_numerator",
+ "family": "equiv_numerator_model",
  "numbers": "released",
  "params": {},
  "givens": {
   "a_n": 3,
   "a_d": 4,
-  "D": 12
+  "model": [
+   12,
+   0
+  ]
  },
  "traces": [
   {
@@ -15,36 +18,32 @@
    "steps": [
     {
      "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:model"
+     ],
+     "result": 12,
+     "reason": "count the equal parts of the model"
+    },
+    {
+     "id": "s2",
      "rule": "div.fact",
      "inputs": [
-      "given:D",
+      "step:s1",
       "given:a_d"
      ],
      "result": 3,
      "reason": "12 ÷ 4: 4 × 3 = 12"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "mul.fact",
      "inputs": [
       "given:a_n",
-      "step:s1"
+      "step:s2"
      ],
      "result": 9,
      "reason": "3 × 3"
-    },
-    {
-     "id": "s3",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s2",
-      "given:D"
-     ],
-     "result": [
-      9,
-      12
-     ],
-     "reason": "each part split into 3: 9/12"
     }
    ]
   }

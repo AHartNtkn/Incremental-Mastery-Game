@@ -4,31 +4,84 @@
  "numbers": "generated from the description",
  "params": {},
  "givens": {
-  "a_n": 7,
-  "c_n": 5,
-  "d": 9
+  "models": [
+   [
+    9,
+    7
+   ],
+   [
+    9,
+    5
+   ]
+  ]
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s2",
+   "answer": "step:s7",
    "steps": [
     {
      "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 9,
+     "reason": "count the equal parts of the first shape: that is the denominator"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": 9,
+     "reason": "count the equal parts of shape 2"
+    },
+    {
+     "id": "s3",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": true,
+     "reason": "shape 2 is cut into 9 parts too: the parts are the same size"
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 7,
+     "reason": "count the shaded parts of the first model"
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": 5,
+     "reason": "count the shaded parts of the second model"
+    },
+    {
+     "id": "s6",
      "rule": "sub.fact",
      "inputs": [
-      "given:a_n",
-      "given:c_n"
+      "step:s4",
+      "step:s5"
      ],
      "result": 2,
      "reason": "7 − 5"
     },
     {
-     "id": "s2",
+     "id": "s7",
      "rule": "ans.state",
      "inputs": [
-      "step:s1",
-      "given:d"
+      "step:s6",
+      "step:s1"
      ],
      "result": [
       2,

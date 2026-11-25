@@ -115,12 +115,14 @@
     },
     {
      "id": "s10",
-     "rule": "copy",
+     "rule": "pv.bring_down",
      "inputs": [
-      "step:s9#0"
+      "step:s9#0",
+      "step:s7#0",
+      "step:s8#0"
      ],
      "result": 5,
-     "reason": "the only digit other than 0 in the ones is 5: bring it down"
+     "reason": "5 and only 0s in the ones: bring the 5 down"
     },
     {
      "id": "s11",
@@ -149,12 +151,13 @@
     },
     {
      "id": "s13",
-     "rule": "copy",
+     "rule": "pv.bring_down",
      "inputs": [
-      "step:s8#2"
+      "step:s8#2",
+      "step:s7#2"
      ],
      "result": 2,
-     "reason": "the only digit other than 0 in the hundreds is 2: bring it down"
+     "reason": "2 and a 0 in the hundreds: bring the 2 down"
     },
     {
      "id": "s14",
@@ -163,7 +166,7 @@
       "step:s7#3"
      ],
      "result": 1,
-     "reason": "the only digit other than 0 in the thousands is 1: bring it down"
+     "reason": "nothing else in the thousands: bring the 1 down"
     },
     {
      "id": "s15",

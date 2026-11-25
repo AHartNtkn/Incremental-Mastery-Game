@@ -1,40 +1,66 @@
 {
  "id": "NYSTP-2024-15",
- "family": "whole_times",
+ "family": "whole_times_story",
  "numbers": "released",
  "params": {},
  "givens": {
   "k": 7,
   "a_n": 8,
-  "a_d": 10
+  "a_d": 10,
+  "story": [
+   {
+    "text": "A runner runs 8/10 mile each day for 7 days. How many miles does the runner run, as a fraction?",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       7,
+       8
+      ]
+     }
+    ]
+   }
+  ]
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s2",
+   "answer": "step:s3",
    "steps": [
     {
      "id": "s1",
+     "rule": "rel.equal_groups_total",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      7,
+      8
+     ],
+     "reason": "equal groups, 7 and 8, and the total is wanted: it is the product of the two (7 × 8/10: 7 × 8 parts of size 1/10)"
+    },
+    {
+     "id": "s2",
      "rule": "mul.fact",
      "inputs": [
-      "given:k",
-      "given:a_n"
+      "step:s1#0",
+      "step:s1#1"
      ],
      "result": 56,
      "reason": "7 × 8"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "ans.state",
      "inputs": [
-      "step:s1",
+      "step:s2",
       "given:a_d"
      ],
      "result": [
       56,
       10
      ],
-     "reason": "7 groups of 8/10: 56/10; the parts keep their size"
+     "reason": "56 parts of size 1/10: 56/10"
     }
    ]
   }

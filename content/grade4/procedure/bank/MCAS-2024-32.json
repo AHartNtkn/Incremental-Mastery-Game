@@ -119,12 +119,13 @@
     },
     {
      "id": "s8",
-     "rule": "copy",
+     "rule": "pv.bring_down",
      "inputs": [
-      "step:s7#0"
+      "step:s7#0",
+      "step:s6#0"
      ],
      "result": 4,
-     "reason": "0 in the other number's ones: bring the 4 down"
+     "reason": "4 and a 0 in the ones: bring the 4 down"
     },
     {
      "id": "s9",
@@ -158,7 +159,7 @@
       "step:s6#2"
      ],
      "result": 1,
-     "reason": "nothing in the other number's hundreds: bring the 1 down"
+     "reason": "nothing else in the hundreds: bring the 1 down"
     },
     {
      "id": "s12",

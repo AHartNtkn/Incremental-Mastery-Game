@@ -52,9 +52,10 @@
     },
     {
      "id": "s4",
-     "rule": "copy",
+     "rule": "ord.place",
      "inputs": [
-      "given:units#1"
+      "given:units#1",
+      "step:s2"
      ],
      "result": "km",
      "reason": "place a km just after a m"
@@ -111,9 +112,11 @@
     },
     {
      "id": "s9",
-     "rule": "copy",
+     "rule": "ord.place",
      "inputs": [
-      "given:units#2"
+      "given:units#2",
+      "step:s5",
+      "step:s7"
      ],
      "result": "mm",
      "reason": "place a mm at the start of the row"
@@ -195,9 +198,12 @@
     },
     {
      "id": "s16",
-     "rule": "copy",
+     "rule": "ord.place",
      "inputs": [
-      "given:units#3"
+      "given:units#3",
+      "step:s10",
+      "step:s12",
+      "step:s14"
      ],
      "result": "cm",
      "reason": "place a cm just after a mm"

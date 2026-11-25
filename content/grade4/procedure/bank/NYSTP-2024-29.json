@@ -137,12 +137,14 @@
     },
     {
      "id": "s12",
-     "rule": "copy",
+     "rule": "pv.bring_down",
      "inputs": [
-      "step:s10#1"
+      "step:s10#1",
+      "step:s8#1",
+      "step:s9#1"
      ],
      "result": 1,
-     "reason": "the only digit other than 0 in the tens is 1: bring it down"
+     "reason": "1 and only 0s in the tens: bring the 1 down"
     },
     {
      "id": "s13",

@@ -109,12 +109,13 @@
     },
     {
      "id": "s8",
-     "rule": "copy",
+     "rule": "pv.bring_down",
      "inputs": [
-      "step:s7#0"
+      "step:s7#0",
+      "step:s6#0"
      ],
      "result": 5,
-     "reason": "0 in the other number's ones: bring the 5 down"
+     "reason": "5 and a 0 in the ones: bring the 5 down"
     },
     {
      "id": "s9",

@@ -780,6 +780,49 @@
   "method": null
  },
  {
+  "id": "equiv_numerator_model",
+  "givens": [
+   "a_n",
+   "a_d",
+   "model"
+  ],
+  "requested": "how many parts of a model cut into equal parts make a_n/a_d",
+  "params": {
+   "a_d": {
+    "values": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "model_parts_for",
+  "method": null
+ },
+ {
+  "id": "equiv_test_model",
+  "givens": [
+   "a_n",
+   "a_d",
+   "model"
+  ],
+  "requested": "whether the shaded model shows a_n/a_d",
+  "params": {
+   "a_d": {
+    "range": [
+     2,
+     6
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "equiv_test_model",
+  "method": null
+ },
+ {
   "id": "equiv_test",
   "givens": [
    "a_n",
@@ -954,11 +997,9 @@
  {
   "id": "frac_sub_like",
   "givens": [
-   "a_n",
-   "c_n",
-   "d"
+   "models"
   ],
-  "requested": "a_n/d − c_n/d",
+  "requested": "the difference of two fractions with the same denominator, each shown by a shaded model (the larger first)",
   "params": {
    "d": {
     "range": [
@@ -968,7 +1009,47 @@
    }
   },
   "fixed": {},
-  "checker": "like_difference",
+  "checker": "model_difference",
+  "method": null
+ },
+ {
+  "id": "frac_add_story",
+  "givens": [
+   "nums",
+   "d",
+   "story"
+  ],
+  "requested": "the sum of two fractions with the same denominator, told as a story, the sum more than 1",
+  "params": {
+   "d": {
+    "range": [
+     3,
+     12
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "like_sum",
+  "method": null
+ },
+ {
+  "id": "frac_from_whole_story",
+  "givens": [
+   "nums",
+   "d",
+   "story"
+  ],
+  "requested": "what is left of one whole after taking away nums/d, told as a story",
+  "params": {
+   "d": {
+    "range": [
+     4,
+     12
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "from_whole",
   "method": null
  },
  {
@@ -1158,9 +1239,10 @@
   "givens": [
    "k",
    "a_n",
-   "a_d"
+   "a_d",
+   "story"
   ],
-  "requested": "k × a_n/a_d as a mixed number",
+  "requested": "k equal pieces of a_n/a_d, told as a story, as a mixed number",
   "params": {
    "k": {
     "range": [
@@ -1177,6 +1259,33 @@
   },
   "fixed": {},
   "checker": "whole_times_mixed",
+  "method": null
+ },
+ {
+  "id": "whole_times_story",
+  "givens": [
+   "k",
+   "a_n",
+   "a_d",
+   "story"
+  ],
+  "requested": "k equal pieces of a_n/a_d, told as a story, as a fraction",
+  "params": {
+   "k": {
+    "range": [
+     2,
+     9
+    ]
+   },
+   "a_d": {
+    "range": [
+     2,
+     12
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "whole_times",
   "method": null
  },
  {
@@ -1839,10 +1948,9 @@
    "A1",
    "s1",
    "A2",
-   "s2",
    "story"
   ],
-  "requested": "the perimeters of two rectangles given their areas and one side each, and which is larger",
+  "requested": "the perimeters of rectangle A (its area and one side given) and square B (its area given), and which is larger",
   "params": {
    "A": {
     "range": [
@@ -2580,6 +2688,32 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
+  "id": "step:frac.decide_same",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of frac.decide_same",
+  "params": {},
+  "fixed": {},
+  "checker": "step:frac.decide_same",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:frac.decide_scale_both",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of frac.decide_scale_both",
+  "params": {},
+  "fixed": {},
+  "checker": "step:frac.decide_scale_both",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
   "id": "step:frac.meth_numerators",
   "givens": [
    "in0",
@@ -2643,19 +2777,6 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:div.decide_divide",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of div.decide_divide",
-  "params": {},
-  "fixed": {},
-  "checker": "step:div.decide_divide",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
   "id": "step:pv.place_of",
   "givens": [
    "in0",
@@ -2665,6 +2786,32 @@
   "params": {},
   "fixed": {},
   "checker": "step:pv.place_of",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:sub.decide_no_regroup",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of sub.decide_no_regroup",
+  "params": {},
+  "fixed": {},
+  "checker": "step:sub.decide_no_regroup",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:div.decide_divide",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of div.decide_divide",
+  "params": {},
+  "fixed": {},
+  "checker": "step:div.decide_divide",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2743,18 +2890,6 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:rel.join",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of rel.join",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rel.join",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
   "id": "step:geo.rect_sides",
   "givens": [
    "in0",
@@ -2782,26 +2917,14 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:meth.add_sides",
+  "id": "step:rel.square_area",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of meth.add_sides",
+  "requested": "the result of one step of rel.square_area",
   "params": {},
   "fixed": {},
-  "checker": "step:meth.add_sides",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:cnt.parts",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of cnt.parts",
-  "params": {},
-  "fixed": {},
-  "checker": "step:cnt.parts",
+  "checker": "step:rel.square_area",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2919,31 +3042,6 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:unit.compare",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of unit.compare",
-  "params": {},
-  "fixed": {},
-  "checker": "step:unit.compare",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:ins.decide_here",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of ins.decide_here",
-  "params": {},
-  "fixed": {},
-  "checker": "step:ins.decide_here",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
   "id": "step:sub.decide_regroup",
   "givens": [
    "in0",
@@ -3026,6 +3124,44 @@
   "params": {},
   "fixed": {},
   "checker": "step:cmp.digits",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:unit.compare",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of unit.compare",
+  "params": {},
+  "fixed": {},
+  "checker": "step:unit.compare",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:ins.decide_here",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of ins.decide_here",
+  "params": {},
+  "fixed": {},
+  "checker": "step:ins.decide_here",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:ord.place",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of ord.place",
+  "params": {},
+  "fixed": {},
+  "checker": "step:ord.place",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },

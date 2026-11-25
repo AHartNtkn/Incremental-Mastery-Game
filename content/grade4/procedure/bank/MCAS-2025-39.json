@@ -1,44 +1,68 @@
 {
  "id": "MCAS-2025-39",
- "family": "frac_add_like",
+ "family": "frac_add_story",
  "numbers": "generated from the description",
- "params": {
-  "terms": 2
- },
+ "params": {},
  "givens": {
   "nums": [
-   4,
-   2
+   2,
+   3
   ],
-  "d": 4
+  "d": 4,
+  "story": [
+   {
+    "text": "A recipe uses 2/4 cup of milk and 3/4 cup of water. How many cups of liquid does it use in all?",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       2,
+       3
+      ]
+     }
+    ]
+   }
+  ]
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s2",
+   "answer": "step:s3",
    "steps": [
     {
      "id": "s1",
-     "rule": "add.fact",
+     "rule": "rel.join",
      "inputs": [
-      "given:nums#0",
-      "given:nums#1"
+      "given:story#0"
      ],
-     "result": 6,
-     "reason": "4 + 2"
+     "result": [
+      2,
+      3
+     ],
+     "reason": "2 and 3 are put together: the total is their sum (2/4 + 3/4)"
     },
     {
      "id": "s2",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": 5,
+     "reason": "2 + 3"
+    },
+    {
+     "id": "s3",
      "rule": "ans.state",
      "inputs": [
-      "step:s1",
+      "step:s2",
       "given:d"
      ],
      "result": [
-      6,
+      5,
       4
      ],
-     "reason": "same-size parts: 6/4"
+     "reason": "same-size parts: 5/4"
     }
    ]
   }

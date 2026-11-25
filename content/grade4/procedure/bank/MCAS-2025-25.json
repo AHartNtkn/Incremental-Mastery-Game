@@ -120,7 +120,7 @@
       "step:s10"
      ],
      "result": 210,
-     "reason": "7 tens × 3 = 21 tens, which is 210"
+     "reason": "7 × 3 tens = 21 tens, which is 210"
     },
     {
      "id": "s12",
@@ -186,12 +186,15 @@
     },
     {
      "id": "s17",
-     "rule": "copy",
+     "rule": "pv.bring_down",
      "inputs": [
-      "step:s16#0"
+      "step:s16#0",
+      "step:s13#0",
+      "step:s14#0",
+      "step:s15#0"
      ],
      "result": 3,
-     "reason": "the only digit other than 0 in the ones is 3: bring it down"
+     "reason": "3 and only 0s in the ones: bring the 3 down"
     },
     {
      "id": "s18",

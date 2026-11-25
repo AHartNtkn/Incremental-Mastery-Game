@@ -212,12 +212,13 @@
     },
     {
      "id": "s15",
-     "rule": "copy",
+     "rule": "pv.all_zero",
      "inputs": [
-      "step:s13#0"
+      "step:s13#0",
+      "step:s14#0"
      ],
      "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
+     "reason": "every digit in the ones is 0: write 0"
     },
     {
      "id": "s16",
@@ -342,12 +343,13 @@
     },
     {
      "id": "s26",
-     "rule": "copy",
+     "rule": "pv.bring_down",
      "inputs": [
-      "step:s24#0"
+      "step:s24#0",
+      "step:s25#0"
      ],
      "result": 5,
-     "reason": "0 in the other number's ones: bring the 5 down"
+     "reason": "5 and a 0 in the ones: bring the 5 down"
     },
     {
      "id": "s27",
@@ -566,7 +568,7 @@
       "step:s13"
      ],
      "result": 50,
-     "reason": "5 tens × 1 = 5 tens, which is 50"
+     "reason": "5 × 1 ten = 5 tens, which is 50"
     },
     {
      "id": "s15",
@@ -630,12 +632,15 @@
     },
     {
      "id": "s20",
-     "rule": "copy",
+     "rule": "pv.bring_down",
      "inputs": [
-      "step:s19#0"
+      "step:s19#0",
+      "step:s16#0",
+      "step:s17#0",
+      "step:s18#0"
      ],
      "result": 5,
-     "reason": "the only digit other than 0 in the ones is 5: bring it down"
+     "reason": "5 and only 0s in the ones: bring the 5 down"
     },
     {
      "id": "s21",

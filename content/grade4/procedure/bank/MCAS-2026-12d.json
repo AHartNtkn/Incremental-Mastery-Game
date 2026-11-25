@@ -60,12 +60,13 @@
     },
     {
      "id": "s4",
-     "rule": "copy",
+     "rule": "pv.all_zero",
      "inputs": [
-      "step:s2#0"
+      "step:s2#0",
+      "step:s3#0"
      ],
      "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
+     "reason": "every digit in the ones is 0: write 0"
     },
     {
      "id": "s5",
@@ -133,7 +134,7 @@
       "step:s7"
      ],
      "result": 6,
-     "reason": "nothing in the other number's hundreds: bring the 6 down"
+     "reason": "nothing else in the hundreds: bring the 6 down"
     },
     {
      "id": "s11",
@@ -142,7 +143,7 @@
       "step:s2#3"
      ],
      "result": 9,
-     "reason": "nothing in the other number's thousands: bring the 9 down"
+     "reason": "nothing else in the thousands: bring the 9 down"
     },
     {
      "id": "s12",
@@ -468,12 +469,13 @@
     },
     {
      "id": "s4",
-     "rule": "copy",
+     "rule": "pv.all_zero",
      "inputs": [
-      "step:s2#0"
+      "step:s2#0",
+      "step:s3#0"
      ],
      "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
+     "reason": "every digit in the ones is 0: write 0"
     },
     {
      "id": "s5",
@@ -541,7 +543,7 @@
       "step:s7"
      ],
      "result": 6,
-     "reason": "nothing in the other number's hundreds: bring the 6 down"
+     "reason": "nothing else in the hundreds: bring the 6 down"
     },
     {
      "id": "s11",
@@ -550,7 +552,7 @@
       "step:s2#3"
      ],
      "result": 9,
-     "reason": "nothing in the other number's thousands: bring the 9 down"
+     "reason": "nothing else in the thousands: bring the 9 down"
     },
     {
      "id": "s12",
@@ -901,12 +903,13 @@
     },
     {
      "id": "s4",
-     "rule": "copy",
+     "rule": "pv.all_zero",
      "inputs": [
-      "step:s2#0"
+      "step:s2#0",
+      "step:s3#0"
      ],
      "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
+     "reason": "every digit in the ones is 0: write 0"
     },
     {
      "id": "s5",
@@ -974,7 +977,7 @@
       "step:s7"
      ],
      "result": 6,
-     "reason": "nothing in the other number's hundreds: bring the 6 down"
+     "reason": "nothing else in the hundreds: bring the 6 down"
     },
     {
      "id": "s11",
@@ -983,7 +986,7 @@
       "step:s2#3"
      ],
      "result": 9,
-     "reason": "nothing in the other number's thousands: bring the 9 down"
+     "reason": "nothing else in the thousands: bring the 9 down"
     },
     {
      "id": "s12",

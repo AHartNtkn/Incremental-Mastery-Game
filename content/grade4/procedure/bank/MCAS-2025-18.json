@@ -134,12 +134,13 @@
     },
     {
      "id": "s11",
-     "rule": "copy",
+     "rule": "pv.bring_down",
      "inputs": [
-      "step:s1#2"
+      "step:s1#2",
+      "step:s10#0"
      ],
      "result": 2,
-     "reason": "0 in the other number's hundreds: bring the 2 down"
+     "reason": "2 and a 0 in the hundreds: bring the 2 down"
     },
     {
      "id": "s12",

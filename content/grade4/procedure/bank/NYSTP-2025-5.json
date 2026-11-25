@@ -114,12 +114,14 @@
     },
     {
      "id": "s10",
-     "rule": "copy",
+     "rule": "pv.bring_down",
      "inputs": [
-      "step:s9#0"
+      "step:s9#0",
+      "step:s7#0",
+      "step:s8#0"
      ],
      "result": 8,
-     "reason": "the only digit other than 0 in the ones is 8: bring it down"
+     "reason": "8 and only 0s in the ones: bring the 8 down"
     },
     {
      "id": "s11",
@@ -178,7 +180,7 @@
       "step:s7#3"
      ],
      "result": 4,
-     "reason": "the only digit other than 0 in the thousands is 4: bring it down"
+     "reason": "nothing else in the thousands: bring the 4 down"
     },
     {
      "id": "s16",

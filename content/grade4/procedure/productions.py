@@ -182,8 +182,8 @@ def _add_fact(a, b):
 # a product of known factors, a sum of known parts, a factor of a known product, or a part of a known whole.
 PATTERN = {"equal_groups_total": "product", "area": "product", "join": "sum", "perimeter": "sum",
            "take_away": "part", "missing_part": "part", "share_equally": "factor", "how_many_groups": "factor",
-           "area_side": "factor", "square_side": "factor"}
-INVERSE = {"product": "×", "sum": "+", "part": "−", "factor": "÷"}
+           "area_side": "factor", "square_side": "factor", "square_area": "square"}
+INVERSE = {"product": "×", "sum": "+", "part": "−", "factor": "÷", "square": "√"}
 
 def _missing_mul(k, total):
     """`k × ? = total` is a recalled fact (the bounds of div.fact)."""
@@ -281,6 +281,8 @@ PRODUCTIONS = {
     "pv.combine": dict(role="execute", arity=None, run=lambda v: sum(v),
                        in_bounds=lambda v: len(v) >= 2 and _int(*v) and all(x >= 0 for x in v) and sum(v) <= 9_999_999 and _disjoint(v)),
     # a column whose digits are all 0, with nothing carried in: 0 (inputs: its digits)
+    # a digit with only 0s with it in its column is written unchanged (inputs: the digit, then the 0s)
+    "pv.bring_down": dict(role="infer", arity=None, run=lambda v: v[0], in_bounds=lambda v: len(v) >= 2 and _int(*v) and v[0] != 0 and all(x == 0 for x in v[1:])),
     "pv.all_zero": dict(role="infer", arity=None, run=lambda v: 0, in_bounds=lambda v: len(v) >= 2 and all(x == 0 for x in v)),
     # a level one interval up a scale is one interval's worth (inputs: the level count, 1, and the interval's worth)
     "scale.one_interval": dict(role="infer", arity=2, run=lambda v: v[1], in_bounds=lambda v: v[0] == 1 and _int(v[1])),
@@ -306,6 +308,8 @@ PRODUCTIONS = {
     "cmp.decide_settled": _decision(lambda v: "compare the next place" if v[0] == "=" else "settled", "settled", 1,
                                     lambda v: v[0] in ("<", ">", "=")),
     # lining up (inputs: place counts, or the digits of one place): the rank of each, ties sharing one
+    # a number written in its spot in the order (inputs: the number, then the comparisons or orderings that put it there)
+    "ord.place": dict(role="execute", arity=None, run=lambda v: v[0], in_bounds=lambda v: len(v) >= 1),
     "ord.by_places": dict(role="infer", arity=None, run=lambda v: _ranks(v), in_bounds=lambda v: len(v) >= 2 and all(_int(x) and 1 <= x <= 7 for x in v)),
     "ord.by_digit": dict(role="infer", arity=None, run=lambda v: _ranks(v), in_bounds=lambda v: len(v) >= 2 and _digit(*v)),
     "ord.decide_settled": _decision(lambda v: "settled" if len(set(v[0])) == len(v[0]) else "compare the next place", "settled", 1, lambda v: isinstance(v[0], list)),
@@ -325,6 +329,8 @@ PRODUCTIONS = {
     # the distance between two numbers: which to take from which (input: the candidate's relation to the number)
     "dist.decide_from_candidate": _decision(lambda v: "take the number from it" if v[0] == ">" else "take it from the number", "take the number from it", 1, lambda v: v[0] in ("<", ">")),
     "dist.decide_from_number": _decision(lambda v: "take the number from it" if v[0] == ">" else "take it from the number", "take it from the number", 1, lambda v: v[0] in ("<", ">")),
+    # two fractions with the same denominator: compare the numerators (inputs: n1, d1, n2, d2)
+    "frac.cmp_like": dict(role="infer", arity=4, run=lambda v: _rel(v[0], v[2]), in_bounds=lambda v: _int(*v) and v[1] == v[3] and v[1] >= 1 and all(0 <= x <= 1000 for x in v)),
     "cmp.whole": dict(role="infer", arity=2, run=lambda v: _rel(*v), in_bounds=lambda v: _int(*v) and all(0 <= x <= 1000 for x in v)),
     "test.relation": dict(role="infer", arity=2, run=lambda v: v[0] == v[1], in_bounds=lambda v: all(x in ("<", ">", "=") for x in v)),
     "test.equal": dict(role="infer", arity=2, run=lambda v: v[0] == v[1], in_bounds=lambda v: _int(*v) or all(isinstance(x, list) for x in v)),
@@ -502,6 +508,9 @@ PRODUCTIONS = {
     "rect.meth_recall": dict(role="choose", arity=3, picks="recall a times fact", in_bounds=lambda v: _int(*v),
                              check=lambda v, r: r == "recall a times fact" and any(v[0] % j == 0 and v[0] // j <= 10 and j not in (v[1], v[2]) for j in range(2, 11))),
     "rect.meth_divide": dict(role="choose", arity=3, picks="choose a side and divide", in_bounds=lambda v: _int(*v), check=lambda v, r: r == "choose a side and divide"),
+    # a square's side from its area, recalled (input: the area): the number that times itself makes it
+    "mul.square_fact": dict(role="execute", arity=1, run=lambda v: _isqrt(v[0]),
+                            in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 100 and _isqrt(v[0]) ** 2 == v[0]),
     "fac.recall_pair": dict(role="recognize", arity=1, in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 100,
                             check=lambda v, r: isinstance(r, list) and len(r) == 2 and _int(*r) and 1 <= r[0] <= r[1] <= 10 and r[0] * r[1] == v[0]),
     # a side chosen to try (input: the area): any whole number from 2 to 9
@@ -549,9 +558,9 @@ PRODUCTIONS["rel.same_count"] = dict(role="recognize", arity=3, in_bounds=_TWO,
                                      check=lambda v, r: _same_count(v) and r == [v[0]["asks"][0]["q"][0], v[0]["asks"][0]["q"][1], v[1]["asks"][0]["q"][1]])
 # the same number of times several amounts (inputs: the count and the amounts): add the amounts and
 # multiply once, or multiply each and add (the distributive property; LOG item 54)
-PRODUCTIONS["meth.sum_first"] = dict(role="choose", arity=None, picks="add them, then multiply", in_bounds=_SEVERAL,
+PRODUCTIONS["meth.sum_first"] = dict(role="choose", arity=None, picks="add them, then multiply", in_bounds=lambda v: len(v) >= 3 and _part(v[0]) and _int(*v[1:]),
                                      check=lambda v, r: r == "add them, then multiply")
-PRODUCTIONS["meth.times_each"] = dict(role="choose", arity=None, picks="multiply each, then add", in_bounds=_SEVERAL,
+PRODUCTIONS["meth.times_each"] = dict(role="choose", arity=None, picks="multiply each, then add", in_bounds=lambda v: len(v) >= 3 and _part(v[0]) and _int(*v[1:]),
                                       check=lambda v, r: r == "multiply each, then add")
 # the order of several numbers (inputs: the numbers): line them up by place, or insert them one by one
 PRODUCTIONS["ord.meth_line_up"] = dict(role="choose", arity=None, picks="line them up", in_bounds=lambda v: len(v) >= 2 and _int(*v),
@@ -565,6 +574,9 @@ READERS = set()
 
 
 # ---- checkers ✓, one per family (each recomputes the answer from the givens)
+def _isqrt(n):
+    return round(n ** 0.5)
+
 def _mixed(n, d):
     """n/d as a mixed number with the same parts (grade 4 does not require lowest terms); a fraction below 1
     stays a fraction, and whole parts with nothing over are a whole number (review 3 M4)."""
@@ -657,8 +669,11 @@ CHECKERS = {
     "side_from_area": lambda g, p, r: r == g["A"] // g["l"],
     "square_side": lambda g, p, r: r == g["P"] // 4,
     "area_perimeter": lambda g, p, r: r == [g["l"] * g["w"], 2 * (g["l"] + g["w"])],
-    "larger_perimeter": lambda g, p, r: r == [2 * (g["A1"] // g["s1"] + g["s1"]), 2 * (g["A2"] // g["s2"] + g["s2"]),
-                                              _rel(2 * (g["A1"] // g["s1"] + g["s1"]), 2 * (g["A2"] // g["s2"] + g["s2"]))],
+    "larger_perimeter": lambda g, p, r: r == [2 * (g["A1"] // g["s1"] + g["s1"]), 4 * _isqrt(g["A2"]),
+                                              _rel(2 * (g["A1"] // g["s1"] + g["s1"]), 4 * _isqrt(g["A2"]))],
+    "model_difference": lambda g, p, r: r == [g["models"][0][1] - g["models"][1][1], g["models"][0][0]],
+    "model_parts_for": lambda g, p, r: r == g["a_n"] * g["model"][0] // g["a_d"],
+    "equiv_test_model": lambda g, p, r: r == (_F(g["a_n"], g["a_d"]) == _F(g["model"][1], g["model"][0])),
     "angle_missing": lambda g, p, r: r == g["whole"] - sum(g["known"]),
     "angle_sum": lambda g, p, r: r == sum(g["parts"]),
     "angle_measure": lambda g, p, r: r == (g["ray"][0] if g["base"] == "right" else g["ray"][1]),

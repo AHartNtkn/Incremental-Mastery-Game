@@ -34,6 +34,27 @@
        5,
        15
       ]
+     },
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       5,
+       7
+      ]
+     },
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       5,
+       5
+      ]
+     },
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       5,
+       3
+      ]
      }
     ]
    }
@@ -61,7 +82,7 @@
      "id": "s2",
      "rule": "meth.sum_first",
      "inputs": [
-      "given:days",
+      "given:story#1",
       "step:s1#0",
       "step:s1#1",
       "step:s1#2"
@@ -176,12 +197,13 @@
     },
     {
      "id": "s12",
-     "rule": "copy",
+     "rule": "pv.bring_down",
      "inputs": [
-      "step:s11#0"
+      "step:s11#0",
+      "step:s10#0"
      ],
      "result": 5,
-     "reason": "0 in the other number's ones: bring the 5 down"
+     "reason": "5 and a 0 in the ones: bring the 5 down"
     },
     {
      "id": "s13",
@@ -337,7 +359,7 @@
   },
   {
    "method": "taught: the total by multiply each, then add",
-   "answer": "step:s27",
+   "answer": "step:s30",
    "steps": [
     {
      "id": "s1",
@@ -356,7 +378,7 @@
      "id": "s2",
      "rule": "meth.times_each",
      "inputs": [
-      "given:days",
+      "given:story#1",
       "step:s1#0",
       "step:s1#1",
       "step:s1#2"
@@ -372,39 +394,81 @@
     },
     {
      "id": "s3",
-     "rule": "mul.fact",
+     "rule": "rel.equal_groups_total",
      "inputs": [
-      "given:days",
+      "given:story#1",
+      "given:story#0",
       "step:s1#0"
      ],
-     "result": 35,
-     "reason": "5 × 7"
+     "result": [
+      5,
+      7
+     ],
+     "reason": "equal groups, 5 and 7, and the total is wanted: it is the product of the two (5 × 7/8)"
     },
     {
      "id": "s4",
      "rule": "mul.fact",
      "inputs": [
-      "given:days",
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "result": 35,
+     "reason": "5 × 7"
+    },
+    {
+     "id": "s5",
+     "rule": "rel.equal_groups_total",
+     "inputs": [
+      "given:story#1",
+      "given:story#0",
       "step:s1#1"
+     ],
+     "result": [
+      5,
+      5
+     ],
+     "reason": "equal groups, 5 and 5, and the total is wanted: it is the product of the two (5 × 5/8)"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s5#0",
+      "step:s5#1"
      ],
      "result": 25,
      "reason": "5 × 5"
     },
     {
-     "id": "s5",
+     "id": "s7",
+     "rule": "rel.equal_groups_total",
+     "inputs": [
+      "given:story#1",
+      "given:story#0",
+      "step:s1#2"
+     ],
+     "result": [
+      5,
+      3
+     ],
+     "reason": "equal groups, 5 and 3, and the total is wanted: it is the product of the two (5 × 3/8)"
+    },
+    {
+     "id": "s8",
      "rule": "mul.fact",
      "inputs": [
-      "given:days",
-      "step:s1#2"
+      "step:s7#0",
+      "step:s7#1"
      ],
      "result": 15,
      "reason": "5 × 3"
     },
     {
-     "id": "s6",
+     "id": "s9",
      "rule": "pv.split",
      "inputs": [
-      "step:s3"
+      "step:s4"
      ],
      "result": [
       5,
@@ -413,10 +477,10 @@
      "reason": "write one of the parts, 35, in the place-value chart, one digit per place"
     },
     {
-     "id": "s7",
+     "id": "s10",
      "rule": "pv.split",
      "inputs": [
-      "step:s4"
+      "step:s6"
      ],
      "result": [
       5,
@@ -425,10 +489,10 @@
      "reason": "write one of the parts, 25, in the place-value chart, one digit per place"
     },
     {
-     "id": "s8",
+     "id": "s11",
      "rule": "pv.split",
      "inputs": [
-      "step:s5"
+      "step:s8"
      ],
      "result": [
       5,
@@ -437,30 +501,30 @@
      "reason": "write one of the parts, 15, in the place-value chart, one digit per place"
     },
     {
-     "id": "s9",
+     "id": "s12",
      "rule": "add.fact",
      "inputs": [
-      "step:s6#0",
-      "step:s7#0"
+      "step:s9#0",
+      "step:s10#0"
      ],
      "result": 10,
      "reason": "add the ones digits: 5 + 5"
     },
     {
-     "id": "s10",
+     "id": "s13",
      "rule": "add.fact",
      "inputs": [
-      "step:s9",
-      "step:s8#0"
+      "step:s12",
+      "step:s11#0"
      ],
      "result": 15,
      "reason": "and the next ones digit: 10 + 5"
     },
     {
-     "id": "s11",
+     "id": "s14",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s10"
+      "step:s13"
      ],
      "result": "carry",
      "reason": "15 is 10 or more: carry to the tens",
@@ -472,58 +536,58 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s12",
+     "id": "s15",
      "rule": "pv.ones",
      "inputs": [
-      "step:s10"
+      "step:s13"
      ],
      "result": 5,
      "reason": "keep the 5 in the ones"
     },
     {
-     "id": "s13",
+     "id": "s16",
      "rule": "pv.tens",
      "inputs": [
-      "step:s10"
+      "step:s13"
      ],
      "result": 1,
      "reason": "the 1 ten of 15 goes to the tens as 1"
     },
     {
-     "id": "s14",
+     "id": "s17",
      "rule": "add.fact",
      "inputs": [
-      "step:s6#1",
-      "step:s7#1"
+      "step:s9#1",
+      "step:s10#1"
      ],
      "result": 5,
      "reason": "add the tens digits: 3 + 2"
     },
     {
-     "id": "s15",
+     "id": "s18",
      "rule": "add.fact",
      "inputs": [
-      "step:s14",
-      "step:s8#1"
+      "step:s17",
+      "step:s11#1"
      ],
      "result": 6,
      "reason": "and the next tens digit: 5 + 1"
     },
     {
-     "id": "s16",
+     "id": "s19",
      "rule": "add.fact",
      "inputs": [
-      "step:s15",
-      "step:s13"
+      "step:s18",
+      "step:s16"
      ],
      "result": 7,
      "reason": "and the 1 carried into the tens: 6 + 1"
     },
     {
-     "id": "s17",
+     "id": "s20",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s16"
+      "step:s19"
      ],
      "result": "no carry",
      "reason": "7 is less than 10: it stays in the tens",
@@ -535,20 +599,20 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s18",
+     "id": "s21",
      "rule": "pv.compose",
      "inputs": [
-      "step:s16",
-      "step:s12"
+      "step:s19",
+      "step:s15"
      ],
      "result": 75,
      "reason": "read the sum off the chart: 75"
     },
     {
-     "id": "s19",
+     "id": "s22",
      "rule": "mix.decide_make_whole",
      "inputs": [
-      "step:s18",
+      "step:s21",
       "given:d"
      ],
      "result": "make a whole",
@@ -561,30 +625,30 @@
      "feature": "the parts make at least one whole"
     },
     {
-     "id": "s20",
+     "id": "s23",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s18",
+      "step:s21",
       "given:d"
      ],
      "result": 9,
      "reason": "how many 8s fit in 75? 9"
     },
     {
-     "id": "s21",
+     "id": "s24",
      "rule": "mul.fact",
      "inputs": [
-      "step:s20",
+      "step:s23",
       "given:d"
      ],
      "result": 72,
      "reason": "9 groups of 8 use up 72"
     },
     {
-     "id": "s22",
+     "id": "s25",
      "rule": "pv.split",
      "inputs": [
-      "step:s21"
+      "step:s24"
      ],
      "result": [
       2,
@@ -593,11 +657,11 @@
      "reason": "write what is used, 72, in the place-value chart, one digit per place"
     },
     {
-     "id": "s23",
+     "id": "s26",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s12",
-      "step:s22#0"
+      "step:s15",
+      "step:s25#0"
      ],
      "result": "no regroup",
      "reason": "5 is at least 2, so subtract the ones as they are",
@@ -609,21 +673,21 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s24",
+     "id": "s27",
      "rule": "sub.fact",
      "inputs": [
-      "step:s12",
-      "step:s22#0"
+      "step:s15",
+      "step:s25#0"
      ],
      "result": 3,
      "reason": "subtract the ones digits: 5 − 2"
     },
     {
-     "id": "s25",
+     "id": "s28",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s16",
-      "step:s22#1"
+      "step:s19",
+      "step:s25#1"
      ],
      "result": "no regroup",
      "reason": "7 is at least 7, so subtract the tens as they are",
@@ -635,21 +699,21 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s26",
+     "id": "s29",
      "rule": "sub.self",
      "inputs": [
-      "step:s16",
-      "step:s22#1"
+      "step:s19",
+      "step:s25#1"
      ],
      "result": 0,
      "reason": "subtract the tens digits: 7 − 7: nothing is left"
     },
     {
-     "id": "s27",
+     "id": "s30",
      "rule": "ans.state",
      "inputs": [
-      "step:s20",
-      "step:s24",
+      "step:s23",
+      "step:s27",
       "given:d"
      ],
      "result": [

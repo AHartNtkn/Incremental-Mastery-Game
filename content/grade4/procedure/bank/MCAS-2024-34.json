@@ -236,7 +236,7 @@
       "step:s3#1"
      ],
      "result": 3,
-     "reason": "nothing in the other number's tens: bring the 3 down"
+     "reason": "nothing else in the tens: bring the 3 down"
     },
     {
      "id": "s8",
@@ -381,12 +381,13 @@
     },
     {
      "id": "s21",
-     "rule": "copy",
+     "rule": "pv.bring_down",
      "inputs": [
-      "step:s5"
+      "step:s5",
+      "step:s14"
      ],
      "result": 7,
-     "reason": "0 in the other number's ones: bring the 7 down"
+     "reason": "7 and a 0 in the ones: bring the 7 down"
     },
     {
      "id": "s22",

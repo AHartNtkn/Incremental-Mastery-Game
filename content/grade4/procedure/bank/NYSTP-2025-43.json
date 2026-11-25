@@ -67,12 +67,13 @@
     },
     {
      "id": "s4",
-     "rule": "copy",
+     "rule": "pv.bring_down",
      "inputs": [
-      "step:s2#0"
+      "step:s2#0",
+      "step:s3#0"
      ],
      "result": 5,
-     "reason": "0 in the other number's ones: bring the 5 down"
+     "reason": "5 and a 0 in the ones: bring the 5 down"
     },
     {
      "id": "s5",

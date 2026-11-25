@@ -169,7 +169,7 @@
       "step:s3#1"
      ],
      "result": 2,
-     "reason": "nothing in the other number's tens: bring the 2 down"
+     "reason": "nothing else in the tens: bring the 2 down"
     },
     {
      "id": "s8",
@@ -294,12 +294,13 @@
     },
     {
      "id": "s19",
-     "rule": "copy",
+     "rule": "pv.bring_down",
      "inputs": [
-      "step:s5"
+      "step:s5",
+      "step:s14"
      ],
      "result": 6,
-     "reason": "0 in the other number's ones: bring the 6 down"
+     "reason": "6 and a 0 in the ones: bring the 6 down"
     },
     {
      "id": "s20",

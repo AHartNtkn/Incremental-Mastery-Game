@@ -1,0 +1,35 @@
+{
+ "id": "anchor-frac.decide_scale_both",
+ "family": "step:frac.decide_scale_both",
+ "numbers": "written (the inputs of MCAS-2024-31 step s1)",
+ "params": {},
+ "givens": {
+  "in0": 5,
+  "in1": 9
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_scale_both",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 5 nor 9 is a multiple of the other: use 5 × 9",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    }
+   ]
+  }
+ ]
+}

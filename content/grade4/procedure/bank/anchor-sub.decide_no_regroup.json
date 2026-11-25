@@ -1,0 +1,34 @@
+{
+ "id": "anchor-sub.decide_no_regroup",
+ "family": "step:sub.decide_no_regroup",
+ "numbers": "written (the inputs of MCAS-2024-5 step s4)",
+ "params": {},
+ "givens": {
+  "in0": 5,
+  "in1": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "no regroup",
+     "reason": "5 is at least 5: no regroup",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    }
+   ]
+  }
+ ]
+}

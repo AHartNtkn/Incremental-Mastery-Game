@@ -443,3 +443,40 @@ one severe and one medium finding.
     relation with the one asked about stays keyed by the relation sought
     (§7.15 item 10); doubling a sum reads each digit of the one row twice,
     which is sound and is what adding a number to itself records.
+
+## Trace rework after review 8 (P step 2)
+
+Review 8 ([reviews/trace-review-8.md](reviews/trace-review-8.md)) found
+two medium findings and five low ones.
+
+56. **Word problems and pictures are read, never given as bare numbers**
+    (extends items 15 and 45). An item whose description is a word
+    problem is a story family: its clauses carry the instance's numbers
+    and each is read by its `rel.*` recognition (`whole_times_story`,
+    `whole_times_mixed`, `mixed_missing`, `frac_from_whole_story`,
+    `frac_add_story`). An item that shows fraction models gives the models,
+    and the parts and shaded parts are counted off them (`frac_sub_like`,
+    `equiv_numerator_model`, `equiv_test_model`). A whole in a story is
+    written as parts (`frac.whole_as`) before the missing part is found.
+    NYSTP-2026-44's shape B is a square given by its area: its side is the
+    number that times itself makes the area (`rel.square_area`,
+    `mul.square_fact`), and its four sides are equal. In the times-each
+    route of `sum_times` the days clause is read once per amount, since
+    that route multiplies each amount by the days.
+57. **Facts that license a result are its inputs, everywhere** (extends
+    item 55). A digit written unchanged takes the 0s in its column
+    (`pv.bring_down`; with nothing else in the column it is a `copy`); two
+    fractions over one denominator are compared with that denominator as
+    an input (`frac.cmp_like`); a number written into its spot in an order
+    takes the comparisons or orderings that put it there (`ord.place`; the
+    first number inserted, with nothing to compare, is a `copy`). A shown
+    term × 1 is `mul.one` (item 42). A partial product's reason names the
+    place of the factor that holds it. **Kept:** a regroup check on a top
+    digit of 9 and a card check against a bound of 0 or 9 stay steps: the
+    learner makes the same check in every column or place, and skipping it
+    would need its own recognition that the rival cannot happen, which is
+    a decision in itself (unlike a 0 below, which leaves nothing to
+    subtract, item 31). NYSTP-2026-19 keeps the estimate to the nearest
+    ten (item 7): the item's key, 350, is an option of the publisher's
+    scoring format (S5, item 2), and the bank problem states its rounding,
+    so its answer is 340; the step types sampled are the same.

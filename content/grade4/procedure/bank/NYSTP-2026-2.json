@@ -1,6 +1,6 @@
 {
  "id": "NYSTP-2026-2",
- "family": "frac_from_whole",
+ "family": "frac_from_whole_story",
  "numbers": "released",
  "params": {},
  "givens": {
@@ -8,12 +8,27 @@
    3,
    4
   ],
-  "d": 8
+  "d": 8,
+  "story": [
+   {
+    "text": "A bag holds 1 pound of flour. A baker uses 3/8 pound and then 4/8 pound. How much flour is left?",
+    "asks": [
+     {
+      "situation": "missing_part",
+      "q": [
+       8,
+       3,
+       4
+      ]
+     }
+    ]
+   }
+  ]
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s5",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
@@ -22,15 +37,29 @@
       "given:d"
      ],
      "result": 8,
-     "reason": "one whole is 8/8"
+     "reason": "1 pound is 8/8"
     },
     {
      "id": "s2",
+     "rule": "rel.missing_part",
+     "inputs": [
+      "given:story#0",
+      "step:s1"
+     ],
+     "result": [
+      8,
+      3,
+      4
+     ],
+     "reason": "8 in all, and 3 and 4 of it known: the rest is the missing part (1 = 8/8)"
+    },
+    {
+     "id": "s3",
      "rule": "meth.subtract_each",
      "inputs": [
-      "step:s1",
-      "given:nums#0",
-      "given:nums#1"
+      "step:s2#0",
+      "step:s2#1",
+      "step:s2#2"
      ],
      "result": "take each away in turn",
      "reason": "take each away in turn",
@@ -42,30 +71,30 @@
      "feature": "either works: taking the parts away one by one or together leaves the same"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "sub.fact",
      "inputs": [
-      "step:s1",
-      "given:nums#0"
+      "step:s2#0",
+      "step:s2#1"
      ],
      "result": 5,
      "reason": "8 − 3"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "sub.fact",
      "inputs": [
-      "step:s3",
-      "given:nums#1"
+      "step:s4",
+      "step:s2#2"
      ],
      "result": 1,
      "reason": "5 − 4"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "ans.state",
      "inputs": [
-      "step:s4",
+      "step:s5",
       "given:d"
      ],
      "result": [
@@ -78,7 +107,7 @@
   },
   {
    "method": "taught: the known parts by add the known parts first",
-   "answer": "step:s5",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
@@ -87,15 +116,29 @@
       "given:d"
      ],
      "result": 8,
-     "reason": "one whole is 8/8"
+     "reason": "1 pound is 8/8"
     },
     {
      "id": "s2",
+     "rule": "rel.missing_part",
+     "inputs": [
+      "given:story#0",
+      "step:s1"
+     ],
+     "result": [
+      8,
+      3,
+      4
+     ],
+     "reason": "8 in all, and 3 and 4 of it known: the rest is the missing part (1 = 8/8)"
+    },
+    {
+     "id": "s3",
      "rule": "meth.add_known_first",
      "inputs": [
-      "step:s1",
-      "given:nums#0",
-      "given:nums#1"
+      "step:s2#0",
+      "step:s2#1",
+      "step:s2#2"
      ],
      "result": "add the known parts first",
      "reason": "add the known parts first",
@@ -107,30 +150,30 @@
      "feature": "either works: taking the parts away one by one or together leaves the same"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "add.fact",
      "inputs": [
-      "given:nums#0",
-      "given:nums#1"
+      "step:s2#1",
+      "step:s2#2"
      ],
      "result": 7,
      "reason": "3 + 4"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "sub.fact",
      "inputs": [
-      "step:s1",
-      "step:s3"
+      "step:s2#0",
+      "step:s4"
      ],
      "result": 1,
      "reason": "8 − 7"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "ans.state",
      "inputs": [
-      "step:s4",
+      "step:s5",
       "given:d"
      ],
      "result": [

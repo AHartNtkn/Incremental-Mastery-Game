@@ -74,12 +74,13 @@
     },
     {
      "id": "s6",
-     "rule": "copy",
+     "rule": "pv.all_zero",
      "inputs": [
-      "step:s4#0"
+      "step:s4#0",
+      "step:s5#0"
      ],
      "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
+     "reason": "every digit in the ones is 0: write 0"
     },
     {
      "id": "s7",

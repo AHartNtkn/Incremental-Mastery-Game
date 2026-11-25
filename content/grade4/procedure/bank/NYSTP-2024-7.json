@@ -67,12 +67,13 @@
     },
     {
      "id": "s4",
-     "rule": "copy",
+     "rule": "pv.all_zero",
      "inputs": [
-      "step:s2#0"
+      "step:s2#0",
+      "step:s3#0"
      ],
      "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
+     "reason": "every digit in the ones is 0: write 0"
     },
     {
      "id": "s5",
@@ -107,7 +108,7 @@
       "step:s2#2"
      ],
      "result": 1,
-     "reason": "nothing in the other number's hundreds: bring the 1 down"
+     "reason": "nothing else in the hundreds: bring the 1 down"
     },
     {
      "id": "s8",

@@ -46,12 +46,13 @@
     },
     {
      "id": "s3",
-     "rule": "copy",
+     "rule": "pv.all_zero",
      "inputs": [
-      "step:s1#0"
+      "step:s1#0",
+      "step:s2#0"
      ],
      "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
+     "reason": "every digit in the ones is 0: write 0"
     },
     {
      "id": "s4",
@@ -237,7 +238,7 @@
       "step:s16"
      ],
      "result": 7,
-     "reason": "nothing in the other number's ten-thousands: bring the 7 down"
+     "reason": "nothing else in the ten-thousands: bring the 7 down"
     },
     {
      "id": "s20",

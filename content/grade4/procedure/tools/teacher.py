@@ -144,6 +144,7 @@ REL_WHY = {
     "share_equally": lambda v: f"{_n(v[0])} shared equally among {_n(v[1])}: one share times {_n(v[1])} makes {_n(v[0])}, so the share is the missing factor",
     "how_many_groups": lambda v: f"{_n(v[0])} in groups of {_n(v[1])}: {_n(v[1])} times the number of groups makes {_n(v[0])}, so that number is the missing factor",
     "area_side": lambda v: f"a rectangle covers {_n(v[0])} square units and one side is {_n(v[1])}: that side times the other makes the area, so the other side is the missing factor",
+    "square_area": lambda v: f"a square covers {_n(v[0])} square units: its side times itself makes {_n(v[0])}",
     "square_side": lambda v: f"a square's {_n(v[1])} equal sides make {_n(v[0])} around: {_n(v[1])} times the side makes {_n(v[0])}, so the side is the missing factor",
 }
 METHOD = {"÷": "meth.divide", "×": "meth.recall_factor", "−": "meth.subtract", "+": "meth.recall_part"}
@@ -176,12 +177,12 @@ def setup(t, part, i=0, extra=(), why=None, show=None):
         n = int(part.ref.rsplit("#", 1)[1])
         ctx = [t.g("story")[j] for j in range(n)]   # the earlier clauses it is read with
     if sit == "perimeter" and len(q) == 4:
-        sides = t.step("geo.rect_sides", [part, *ctx, *extra], f"a rectangle has two sides of {q[0]} and two of {q[1]}", result=q)
+        sides = t.step("geo.rect_sides", [part, *ctx, *extra], (f"a square has four sides of {q[0]}" if q[0] == q[1] else f"a rectangle has two sides of {q[0]} and two of {q[1]}"), result=q)
         extra = [sides]
     r = t.step(f"rel.{sit}", [part, *ctx, *extra], why or REL_WHY[sit](q) + (f" ({show})" if show else ""), result=q)
     xs = [r[k] for k in range(len(q))]
     methods = P._methods(ask)
-    sym = t.pick(f"{part.ref}/{i}", methods, f"the unknown from {_n(q[0])} and {_n(q[1])}")
+    sym = t.pick(f"{part.ref}/{i}", methods, "the unknown from " + " and ".join(_n(x) for x in q))
     if len(methods) == 1:
         return Op(sym), xs
     o = t.step(METHOD[sym], [r], METHOD_WHY[sym](q), (methods, FEATURE[pat]), result=sym)
@@ -260,17 +261,17 @@ def count_places(t, n, what):
 
 
 # ------------------------------------------------------------------ addition and subtraction (4.NBT.4)
-def _bring_down(t, cell, place, zero=False, many=False, cells=None):
-    """A digit written into the answer row unchanged: there is nothing (or 0) to add to it or take
-    from it. Every addition and subtraction writes its answer in a new row, so the digit is always
-    written (LOG item 31)."""
-    if many and cell.value == 0:
-        if cells:
-            return t.step("pv.all_zero", cells, f"every digit in the {place} is 0: write 0")
-        return t.step("copy", [cell], f"the only digit in the {place} is 0: write 0")
-    if many:
-        return t.step("copy", [cell], f"the only digit other than 0 in the {place} is {cell.value}: bring it down")
-    return t.step("copy", [cell], f"{'0' if zero else 'nothing'} in the other number's {place}: bring the {cell.value} down")
+def _bring_down(t, cell, place, others=()):
+    """A digit written into the answer row unchanged: nothing, or only 0s, to add to it or take from it.
+    Every addition and subtraction writes its answer in a new row, so the digit is always written
+    (LOG item 31). The 0s that leave it unchanged are its inputs: they license the result (review 8 L-1)."""
+    others = list(others)
+    if not others:
+        return t.step("copy", [cell], f"nothing else in the {place}: bring the {cell.value} down")
+    if cell.value == 0:
+        return t.step("pv.all_zero", [cell, *others], f"every digit in the {place} is 0: write 0")
+    zs = "a 0" if len(others) == 1 else "only 0s"
+    return t.step("pv.bring_down", [cell, *others], f"{cell.value} and {zs} in the {place}: bring the {cell.value} down")
 
 
 def column_add(t, a, b, wa="the first number", wb="the second number"):
@@ -306,13 +307,14 @@ def column_add_many(t, nums, names):
                 added = True
         if carry is not None:
             if s_ is None:      # only 0s here: what was carried is the digit
-                out.append(t.step("copy", [carry], f"only 0 in the {place}: write the carried {carry.value}"))
+                out.append(_bring_down(t, carry, place, ds))
                 carry = None
                 continue
             s_ = _plus(t, s_, carry, f"and the {carry.value} carried into the {place}: {s_.value} + {carry.value}")
             added = True
         if not added:
-            out.append(_bring_down(t, s_ or ds[0], place, len(ds) >= 2, len(C) > 2, ds if len(ds) >= 2 and not live else None))
+            cell = s_ or ds[0]
+            out.append(_bring_down(t, cell, place, [d for d in ds if d is not cell]))
             carry = None
             continue
         if s_.value >= 10:
@@ -345,7 +347,7 @@ def column_sub(t, a, b, wa="the larger number", wb="the number taken away", off=
             if db is None and k == len(top) - 1 and k > 0 and top[k].value == 0:
                 out.append(top[k])      # a 0 left at the front is not written (review 6 L-6)
                 continue
-            out.append(_bring_down(t, top[k], place, db is not None))
+            out.append(_bring_down(t, top[k], place, [db] if db is not None else []))
             continue
         if top[k].value < db.value:
             t.step("sub.decide_regroup", [top[k], db], f"{top[k].value} is less than {db.value}, so take a ten from the next place", opts)
@@ -494,7 +496,8 @@ def multiply(t, a, b, wa="the first factor", wb="the second factor"):
                 p = t.step("pv.times_pow10", [p, u], f"{p.value} {PLACE[ka + kb]}: {va.value:,} × {vb.value:,} = {p.value * 10 ** (ka + kb):,}")
             elif ka or kb:
                 k = ka + kb
-                p = term(t, p, k, f"{da.value} {PLACE[k]} × {db.value} = {p.value} {PLACE[k]}, which is {p.value * 10 ** k:,}")
+                say = f"{da.value} {PLACE[k]} × {db.value}" if ka else f"{da.value} × {db.value} {PLACE[k]}"   # review 8 L-3
+                p = term(t, p, k, f"{say} = {p.value} {PLACE[k]}, which is {p.value * 10 ** k:,}")
             parts.append(p)
     return add_many(t, parts, "the partial products") if len(parts) > 1 else parts[0]
 
@@ -742,7 +745,8 @@ def frac_compare(t, a_n, a_d, c_n, c_d):
             return t.step("frac.via_benchmark", [r1, r2], "where each falls against one half settles it")
         t.step("frac.meth_common", [a_n, a_d, c_n, c_d], "put both over a common denominator", opts, result=m)
     n1, n2, D = common_scale(t, a_n, a_d, c_n, c_d)
-    return t.step("cmp.whole", [n1, n2], f"both in {parts_name(D.value)}: compare how many, {n1.value} and {n2.value}")
+    # the shared denominator licenses comparing the counts, so it is an input (review 8 L-1)
+    return t.step("frac.cmp_like", [n1, D, n2, D], f"both in {parts_name(D.value)}: compare how many, {n1.value} and {n2.value}")
 
 
 def to_improper(t, w, n, d):

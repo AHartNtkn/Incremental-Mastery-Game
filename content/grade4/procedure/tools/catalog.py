@@ -22,7 +22,7 @@ step of the trace. Revised after the first trace review
 (content/grade4/reviews/trace-review-1.md).
 """
 import itertools
-from teacher import (Ref, Trace, missing_part_of, choose_checked, ans, against_half, range_method, RANGE_METHODS, mix_method, MIX_METHODS, setup, unknown, make_wholes, chart, compose, as_number, term, expanded, column_add, column_sub,
+from teacher import (Ref, times_one, Trace, missing_part_of, choose_checked, ans, against_half, range_method, RANGE_METHODS, mix_method, MIX_METHODS, setup, unknown, make_wholes, chart, compose, as_number, term, expanded, column_add, column_sub,
                      add_any, sub_any, sub_many, add_many, multiply, divide, quotient, divides, partner, pair_decision, factor_pairs, compare_big, count_places,
                      round_to, common_scale, frac_compare, to_improper, compare_mixed, mixed_add, mixed_sub,
                      mixed_answer, read_dec, PLACE, P)
@@ -313,15 +313,19 @@ def insert_all(t, xs, compare, say):
     placed = []
     for n, x in enumerate(xs):
         i = len(placed)
+        seen = []
         while i > 0:
             rel = compare(x, placed[i - 1])
+            seen.append(rel)
             if rel.value == ">":
                 t.step("ins.decide_here", [rel], f"{say(x)} is greater than {say(placed[i - 1])}: it goes just after it", INSERT)
                 break
             t.step("ins.decide_lower", [rel], f"{say(x)} is less than {say(placed[i - 1])}: look lower", INSERT)
             i -= 1
         where = "first in the row" if n == 0 else ("at the start of the row" if i == 0 else f"just after {say(placed[i - 1])}")
-        placed.insert(i, t.step("copy", [x], f"place {say(x)} {where}"))
+        # the comparisons that put it there are its inputs (review 8 L-1)
+        placed.insert(i, t.step("ord.place", [x, *seen], f"place {say(x)} {where}") if seen
+                      else t.step("copy", [x], f"place {say(x)} {where}"))
     return placed
 
 
@@ -334,6 +338,7 @@ def line_up(t, xs):
     opts = (["settled", "compare the next place"], "some numbers are still tied")
     r = t.step("ord.by_places", cnt, "order them by how many places they have: fewer places, smaller number")
     groups = {}
+    why = {x.ref: [r] for x in xs}      # the ordering steps that fix each number's spot (review 8 L-1)
     for x, c, k in zip(xs, cs, r.value):
         groups.setdefault(k, []).append((x, c))
     if all(len(g) == 1 for g in groups.values()):
@@ -342,14 +347,16 @@ def line_up(t, xs):
         t.step("ord.decide_next_place", [r], "some have the same number of places: line them up and compare the highest place", opts)
     out = []
     for key in sorted(groups):
-        out += _order_group(t, groups[key], len(groups[key][0][1]) - 1, opts)
-    return [t.step("copy", [x], f"write {x.value:,} {'first' if i == 0 else 'next'}") for i, x in enumerate(out)]
+        out += _order_group(t, groups[key], len(groups[key][0][1]) - 1, opts, why)
+    return [t.step("ord.place", [x, *why[x.ref]], f"write {x.value:,} {'first' if i == 0 else 'next'}") for i, x in enumerate(out)]
 
 
-def _order_group(t, group, k, opts):
+def _order_group(t, group, k, opts, why):
     if len(group) == 1 or k < 0:
         return [x for x, _ in group]
     r = t.step("ord.by_digit", [c[k] for _, c in group], f"order these by their {PLACE[k]} digits: " + ", ".join(str(c[k].value) for _, c in group))
+    for x, _ in group:
+        why[x.ref].append(r)
     sub = {}
     for (x, c), rk in zip(group, r.value):
         sub.setdefault(rk, []).append((x, c))
@@ -359,7 +366,7 @@ def _order_group(t, group, k, opts):
         t.step("ord.decide_next_place", [r], f"some {PLACE[k]} digits are the same: compare those numbers in the next place", opts)
     out = []
     for key in sorted(sub):
-        out += _order_group(t, sub[key], k - 1, opts)
+        out += _order_group(t, sub[key], k - 1, opts, why)
     return out
 
 
@@ -569,6 +576,34 @@ def frac_rel(t):
     return frac_compare(t, t.g("a_n"), t.g("a_d"), t.g("c_n"), t.g("c_d"))
 
 
+@family("equiv_numerator_model", ["a_n", "a_d", "model"], "how many parts of a model cut into equal parts make a_n/a_d",
+        {"a_d": {"values": [2, 3, 4, 5, 6]}}, "model_parts_for")
+class EquivNumeratorModel:
+    def draw(r):
+        ad = r.choice([2, 3, 4, 5, 6])
+        return {"a_n": r.randint(1, ad - 1), "a_d": ad, "model": [ad * r.randint(2, 3), 0]}
+
+    def solve(t):
+        D = t.step("cnt.parts", [t.g("model")], "count the equal parts of the model")
+        k = quotient(t, D, t.g("a_d"))
+        return ans(t, [multiply(t, t.g("a_n"), k, "the numerator", "the parts in each part")])
+
+
+@family("equiv_test_model", ["a_n", "a_d", "model"], "whether the shaded model shows a_n/a_d", {"a_d": {"range": [2, 6]}}, "equiv_test_model")
+class EquivTestModel:
+    def draw(r):
+        ad = r.randint(2, 6)
+        an = r.randint(1, ad - 1)
+        k = r.randint(2, 3)
+        return {"a_n": an, "a_d": ad, "model": [ad * k, an * k + r.choice([0, 0, 1])]}
+
+    def solve(t):
+        D = t.step("cnt.parts", [t.g("model")], "count the equal parts of the model")
+        n = t.step("cnt.shaded", [t.g("model")], "count the shaded parts")
+        rel = frac_compare(t, t.g("a_n"), t.g("a_d"), n, D)
+        return ans(t, [t.step("test.is_equal", [rel], "the model shows the fraction only if the relation is =" + (": it is" if rel.value == "=" else f": it is {rel.value}, so it does not"))])
+
+
 @family("equiv_test", ["a_n", "a_d", "c_n", "c_d"], "whether c_n/c_d equals a_n/a_d", {"a_d": {"range": [2, 12]}, "c_d": {"range": [2, 12]}}, "equiv_test")
 class EquivTest:
     def draw(r):
@@ -655,16 +690,61 @@ class FracAddLike:
         return ans(t, [s, t.g("d")], f"same-size parts: {s.value}/{t.givens['d']}")
 
 
-@family("frac_sub_like", ["a_n", "c_n", "d"], "a_n/d − c_n/d", {"d": {"range": [3, 12]}}, "like_difference")
+@family("frac_sub_like", ["models"], "the difference of two fractions with the same denominator, each shown by a shaded model (the larger first)",
+        {"d": {"range": [3, 12]}}, "model_difference")
 class FracSubLike:
     def draw(r):
         d = r.randint(3, 12)
         a = r.randint(2, d)
-        return {"a_n": a, "c_n": r.randint(1, a - 1), "d": d}
+        return {"models": [[d, a], [d, r.randint(1, a - 1)]]}
 
     def solve(t):
-        s = sub_any(t, t.g("a_n"), t.g("c_n"), "the parts", "the parts taken away")
-        return ans(t, [s, t.g("d")], f"same-size parts: {s.value}/{t.givens['d']}")
+        sh = items(t, "models")
+        parts = same_parts(t, sh)
+        a = t.step("cnt.shaded", [sh[0]], "count the shaded parts of the first model")
+        c = t.step("cnt.shaded", [sh[1]], "count the shaded parts of the second model")
+        s_ = sub_any(t, a, c, "the parts", "the parts taken away")
+        return ans(t, [s_, parts], f"same-size parts: {s_.value}/{parts.value}")
+
+
+@family("frac_add_story", ["nums", "d", "story"], "the sum of two fractions with the same denominator, told as a story, the sum more than 1",
+        {"d": {"range": [3, 12]}}, "like_sum")
+class FracAddStory:
+    def draw(r):
+        d = r.randint(3, 12)
+        a, b = r.randint(1, d - 1), r.randint(1, d - 1)
+        return {"nums": [a, b], "d": d} if a + b > d else None
+
+    def tell(g):
+        a, b, d = g["nums"][0], g["nums"][1], g["d"]
+        return {**g, "story": [Pt(f"A recipe uses {a}/{d} cup of milk and {b}/{d} cup of water. How many cups of liquid does it use in all?",
+                                  A("join", [a, b]))]}
+
+    def solve(t):
+        d = t.givens["d"]
+        o, xs = setup(t, t.g("story")[0], show=" + ".join(f"{n}/{d}" for n in t.givens["nums"]))
+        s_ = add_many(t, xs, "the parts")
+        return ans(t, [s_, t.g("d")], f"same-size parts: {s_.value}/{d}")
+
+
+@family("frac_from_whole_story", ["nums", "d", "story"], "what is left of one whole after taking away nums/d, told as a story",
+        {"d": {"range": [4, 12]}}, "from_whole")
+class FracFromWholeStory:
+    def draw(r):
+        d = r.randint(4, 12)
+        return {"nums": [r.randint(1, d // 3) for _ in range(2)], "d": d}
+
+    def tell(g):
+        d, ns = g["d"], g["nums"]
+        return {**g, "story": [Pt(f"A bag holds 1 pound of flour. A baker uses {ns[0]}/{d} pound and then {ns[1]}/{d} pound. How much flour is left?",
+                                  A("missing_part", [d, *ns]))]}
+
+    def solve(t):
+        d = t.givens["d"]
+        whole = t.step("frac.whole_as", [t.g("d")], f"1 pound is {d}/{d}")
+        o, xs = setup(t, t.g("story")[0], extra=[whole], show=f"1 = {d}/{d}")
+        left = missing_part_of(t, xs[0], xs[1:], "the parts used")
+        return ans(t, [left, t.g("d")], f"{left.value}/{d} is left")
 
 
 @family("frac_from_whole", ["nums", "d"], "what is left of one whole after taking away nums/d", {"terms": {"range": [1, 2]}, "d": {"range": [4, 12]}}, "from_whole")
@@ -790,17 +870,49 @@ class WholeTimes:
         return ans(t, [n, t.g("a_d")], f"{t.givens['k']} groups of {t.givens['a_n']}/{t.givens['a_d']}: {n.value}/{t.givens['a_d']}; the parts keep their size")
 
 
-@family("whole_times_mixed", ["k", "a_n", "a_d"], "k × a_n/a_d as a mixed number", {"k": {"range": [2, 9]}, "a_d": {"range": [3, 9]}}, "whole_times_mixed")
+def _pieces(g, mixed):
+    k, n, d = g["k"], g["a_n"], g["a_d"]
+    q = "How many yards of ribbon are there in all, as a mixed number?" if mixed else "How many yards of ribbon are there in all?"
+    return {**g, "story": [Pt(f"Each piece of ribbon is {n}/{d} yard long, and there are {k} pieces. {q}",
+                              A("equal_groups_total", [k, n]))]}
+
+
+def _times_story(t, mixed):
+    g = t.givens
+    o, xs = setup(t, t.g("story")[0], show=f"{g['k']} × {g['a_n']}/{g['a_d']}: {g['k']} × {g['a_n']} parts of size 1/{g['a_d']}")
+    n = multiply(t, xs[0], xs[1], "the number of pieces", "the parts in each")
+    if not mixed:
+        return ans(t, [n, t.g("a_d")], f"{n.value} parts of size 1/{g['a_d']}: {n.value}/{g['a_d']}")
+    w, rem = make_wholes(t, n, t.g("a_d"))
+    return mixed_answer(t, w, rem, t.g("a_d"))
+
+
+@family("whole_times_mixed", ["k", "a_n", "a_d", "story"], "k equal pieces of a_n/a_d, told as a story, as a mixed number", {"k": {"range": [2, 9]}, "a_d": {"range": [3, 9]}}, "whole_times_mixed")
 class WholeTimesMixed:
     def draw(r):
         d = r.randint(3, 9)
         g = {"k": r.randint(2, 9), "a_n": r.randint(1, d - 1), "a_d": d}
         return g if g["k"] * g["a_n"] > d else None
 
+    def tell(g):
+        return _pieces(g, True)
+
     def solve(t):
-        n = times_count(t, t.g("k"), t.g("a_n"))
-        w, rem = make_wholes(t, n, t.g("a_d"))
-        return mixed_answer(t, w, rem, t.g("a_d"))
+        return _times_story(t, True)
+
+
+@family("whole_times_story", ["k", "a_n", "a_d", "story"], "k equal pieces of a_n/a_d, told as a story, as a fraction", {"k": {"range": [2, 9]}, "a_d": {"range": [2, 12]}}, "whole_times")
+class WholeTimesStory:
+    def draw(r):
+        d = r.randint(2, 12)
+        return {"k": r.randint(2, 9), "a_n": r.randint(1, min(9, d - 1)), "a_d": d}
+
+    def tell(g):
+        return {**g, "story": [Pt(f"A runner runs {g['a_n']}/{g['a_d']} mile each day for {g['k']} days. How many miles does the runner run, as a fraction?",
+                                  A("equal_groups_total", [g["k"], g["a_n"]]))]}
+
+    def solve(t):
+        return _times_story(t, False)
 
 
 @family("whole_times_test", ["k", "a_n", "a_d", "m", "c_n", "c_d"], "whether k × a_n/a_d equals m × c_n/c_d",
@@ -888,17 +1000,24 @@ class SumTimes:
         d, ns = g["d"], g["nums"]
         runs = ", then ".join(f"{n}/{d} mile" for n in ns)
         return {**g, "story": [Pt(f"Each day a runner runs {runs}.", A("join", ns)),
-                               Pt(f"How many miles does the runner run in {g['days']} days?", A("equal_groups_total", [g["days"], sum(ns)]))]}
+                               # the clause read whole (days × one day's run) or, by the method that multiplies
+                               # each run, once per run (days × that run): review 8 M-2
+                               Pt(f"How many miles does the runner run in {g['days']} days?", A("equal_groups_total", [g["days"], sum(ns)]),
+                                  *[A("equal_groups_total", [g["days"], n]) for n in ns])]}
 
     def solve(t):
         d = t.givens["d"]
         o, xs = setup(t, t.g("story")[0], show=" + ".join(f"{n}/{d}" for n in t.givens["nums"]) + f": parts of size 1/{d}")
         ms = ["add them, then multiply", "multiply each, then add"]
         m = t.pick("sum_times", ms, "the total")
-        t.step("meth.sum_first" if m == ms[0] else "meth.times_each", [t.g("days"), *xs], m,
+        t.step("meth.sum_first" if m == ms[0] else "meth.times_each", [t.g("story")[1], *xs], m,
                (ms, "either works: the same number of days times each run"), result=m)
         if m == ms[1]:
-            n = add_many(t, [multiply(t, t.g("days"), x, "the days", "the parts in one run") for x in xs], "the parts")
+            prods = []
+            for k, x in enumerate(xs):
+                _, ys = setup(t, t.g("story")[1], 1 + k, extra=[x], show=f"{t.givens['days']} × {x.value}/{d}")
+                prods.append(multiply(t, ys[0], ys[1], "the days", "the parts in one run"))
+            n = add_many(t, prods, "the parts")
         else:
             s = add_many(t, xs, "the parts")
             o, ys = setup(t, t.g("story")[1], extra=[s], show=f"{t.givens['days']} × {s.value}/{d}")
@@ -1313,27 +1432,30 @@ class SquareSide:
         return ans(t, [unknown(t, o.value, xs, lambda a, b: quotient(t, a, b, "the perimeter"))])
 
 
-@family("larger_perimeter", ["A1", "s1", "A2", "s2", "story"], "the perimeters of two rectangles given their areas and one side each, and which is larger",
+@family("larger_perimeter", ["A1", "s1", "A2", "story"], "the perimeters of rectangle A (its area and one side given) and square B (its area given), and which is larger",
         {"A": {"range": [4, 81]}, "s": {"range": [2, 9]}}, "larger_perimeter")
 class LargerPerimeter:
     def draw(r):
-        a, b, c, d = (r.randint(2, 9) for _ in range(4))
-        return {"A1": a * b, "s1": a, "A2": c * d, "s2": c}
+        a, b, c = (r.randint(2, 9) for _ in range(3))
+        return {"A1": a * b, "s1": a, "A2": c * c}
 
     def tell(g):
-        A1, s1, A2, s2 = g["A1"], g["s1"], g["A2"], g["s2"]
-        o1, o2 = A1 // s1, A2 // s2
+        A1, s1, A2 = g["A1"], g["s1"], g["A2"]
+        o1, sq = A1 // s1, round(A2 ** 0.5)
         return {**g, "story": [
-            Pt(f"Rectangle A covers {A1} square units and is {s1} units long, and rectangle B covers {A2} square units and is {s2} units long.",
-               A("area_side", [A1, s1]), A("area_side", [A2, s2])),
-            Pt("What is the perimeter of each rectangle, and which perimeter is greater?",
-               A("perimeter", [s1, o1, s1, o1]), A("perimeter", [s2, o2, s2, o2]))]}
+            Pt(f"Rectangle A covers {A1} square units and is {s1} units long, and square B covers {A2} square units.",
+               A("area_side", [A1, s1]), A("square_area", [A2])),
+            Pt("What is the perimeter of each shape, and which perimeter is greater?",
+               A("perimeter", [s1, o1, s1, o1]), A("perimeter", [sq, sq, sq, sq]))]}
 
     def solve(t):
         out = []
         for i in range(2):
             o, xs = setup(t, t.g("story")[0], i)
-            other = unknown(t, o.value, xs, lambda a, b: quotient(t, a, b, "the area"))
+            if o.value == "√":
+                other = t.step("mul.square_fact", [xs[0]], f"which number times itself is {xs[0].value}? {round(xs[0].value ** 0.5)} × {round(xs[0].value ** 0.5)} = {xs[0].value}")
+            else:
+                other = unknown(t, o.value, xs, lambda a, b: quotient(t, a, b, "the area"))
             out.append(rect_perim(t, t.g("story")[1], i, extra=[other]))
         rel = t.step("cmp.whole", out, f"compare {out[0].value} and {out[1].value}")
         return ans(t, [out[0], out[1], rel], "both perimeters and which is larger")
@@ -1718,7 +1840,7 @@ class ExpandedWordsTest:
         return {"coefs": [c for c, u in terms], "units": [u for c, u in terms], "words": P._words(m)}
 
     def solve(t):
-        vals = [c if u.value == 1 else t.step("pv.times_pow10", [c, u], f"{c.value} × {u.value:,} = {c.value * u.value:,}")
+        vals = [times_one(t, c, u) if u.value == 1 else t.step("pv.times_pow10", [c, u], f"{c.value} × {u.value:,} = {c.value * u.value:,}")
                 for c, u in zip(items(t, "coefs"), items(t, "units"))]
         a = add_many(t, vals, "the terms")
         b = from_words(t, t.g("words"))

@@ -85,13 +85,19 @@ Find whether m is a multiple of `of` and has k as a factor. Givens: m, of, k. Ch
 Find whether n is prime. Givens: n. Checker: `prime_test`. Items: MCAS-2025-2, MCAS-2026-37.
 
 ## equiv_numerator
-Find the fraction equal to a_n/a_d with denominator D. Givens: a_n, a_d, D. Checker: `equiv_numerator`. Items: MCAS-2024-15, MCAS-2024-22, MCAS-2025-21, NYSTP-2025-30, NYSTP-2026-31.
+Find the fraction equal to a_n/a_d with denominator D. Givens: a_n, a_d, D. Checker: `equiv_numerator`. Items: MCAS-2024-15, MCAS-2024-22, MCAS-2025-21, NYSTP-2026-31.
 
 ## equiv_denominator
 Find the denominator that makes c_n/? equal to a_n/a_d. Givens: a_n, a_d, c_n. Checker: `equiv_denominator`. Items: NYSTP-2024-2.
 
+## equiv_numerator_model
+Find how many parts of a model cut into equal parts make a_n/a_d. Givens: a_n, a_d, model. Checker: `model_parts_for`. Items: NYSTP-2025-30.
+
+## equiv_test_model
+Find whether the shaded model shows a_n/a_d. Givens: a_n, a_d, model. Checker: `equiv_test_model`. Items: NYSTP-2026-10.
+
 ## equiv_test
-Find whether c_n/c_d equals a_n/a_d. Givens: a_n, a_d, c_n, c_d. Checker: `equiv_test`. Items: MCAS-2025-38, MCAS-2026-34, NYSTP-2025-24, NYSTP-2026-10.
+Find whether c_n/c_d equals a_n/a_d. Givens: a_n, a_d, c_n, c_d. Checker: `equiv_test`. Items: MCAS-2025-38, MCAS-2026-34, NYSTP-2025-24.
 
 ## frac_compare
 Find the relation between a_n/a_d and c_n/c_d. Givens: a_n, a_d, c_n, c_d. Checker: `frac_relation`. Items: MCAS-2024-25, MCAS-2026-24.
@@ -106,13 +112,19 @@ Find the relation between two fractions, found by comparing each with 1/2. Given
 Find whether the middle mixed number is between the other two (each [whole, numerator, denominator]). Givens: lo, mid, hi. Checker: `between_test`. Items: MCAS-2025-36.
 
 ## frac_add_like
-Find the sum of fractions with the same denominator d. Givens: nums, d. Checker: `like_sum`. Items: MCAS-2025-3a, MCAS-2025-39.
+Find the sum of fractions with the same denominator d. Givens: nums, d. Checker: `like_sum`. Items: MCAS-2025-3a.
 
 ## frac_sub_like
-Find a_n/d − c_n/d. Givens: a_n, c_n, d. Checker: `like_difference`. Items: MCAS-2024-6.
+Find the difference of two fractions with the same denominator, each shown by a shaded model (the larger first). Givens: models. Checker: `model_difference`. Items: MCAS-2024-6.
+
+## frac_add_story
+Find the sum of two fractions with the same denominator, told as a story, the sum more than 1. Givens: nums, d, story. Checker: `like_sum`. Items: MCAS-2025-39.
+
+## frac_from_whole_story
+Find what is left of one whole after taking away nums/d, told as a story. Givens: nums, d, story. Checker: `from_whole`. Items: NYSTP-2026-2.
 
 ## frac_from_whole
-Find what is left of one whole after taking away nums/d. Givens: nums, d. Checker: `from_whole`. Items: MCAS-2025-3b, NYSTP-2024-11, NYSTP-2026-2.
+Find what is left of one whole after taking away nums/d. Givens: nums, d. Checker: `from_whole`. Items: MCAS-2025-3b, NYSTP-2024-11.
 
 ## frac_sum_test
 Find whether the sum of nums/d equals t_n/d. Givens: nums, d, t_n. Checker: `sum_test`. Items: MCAS-2025-3c, NYSTP-2025-13.
@@ -121,19 +133,22 @@ Find whether the sum of nums/d equals t_n/d. Givens: nums, d, t_n. Checker: `sum
 Find w1 n1/d + w2 n2/d − w3 n3/d as a mixed number. Givens: w1, n1, w2, n2, w3, n3, d. Checker: `mixed_add_sub`. Items: MCAS-2024-34.
 
 ## mixed_sub
-Find w1 n1/d − w2 n2/d as a mixed number. Givens: w1, n1, w2, n2, d. Checker: `mixed_difference`. Items: MCAS-2025-3d, MCAS-2026-18, MCAS-2026-38, NYSTP-2024-22, NYSTP-2026-26.
+Find w1 n1/d − w2 n2/d as a mixed number. Givens: w1, n1, w2, n2, d. Checker: `mixed_difference`. Items: MCAS-2025-3d, MCAS-2026-18, NYSTP-2024-22, NYSTP-2026-26.
 
 ## mixed_missing
-Find the number to add to w1 n1/d to make w2 n2/d, told as a story. Givens: w1, n1, w2, n2, d, story. Checker: `mixed_missing`. Items: NYSTP-2025-27.
+Find the number to add to w1 n1/d to make w2 n2/d, told as a story. Givens: w1, n1, w2, n2, d, story. Checker: `mixed_missing`. Items: MCAS-2026-38, NYSTP-2025-27.
 
 ## mixed_from_model
 Find the mixed number shown by equal shapes, each cut into the same number of equal parts. Givens: shapes. Checker: `mixed_from_model`. Items: NYSTP-2026-37.
 
 ## whole_times
-Find k × a_n/a_d as a fraction. Givens: k, a_n, a_d. Checker: `whole_times`. Items: MCAS-2024-11, NYSTP-2024-15.
+Find k × a_n/a_d as a fraction. Givens: k, a_n, a_d. Checker: `whole_times`. Items: MCAS-2024-11.
 
 ## whole_times_mixed
-Find k × a_n/a_d as a mixed number. Givens: k, a_n, a_d. Checker: `whole_times_mixed`. Items: MCAS-2025-11, MCAS-2026-20, NYSTP-2026-42.
+Find k equal pieces of a_n/a_d, told as a story, as a mixed number. Givens: k, a_n, a_d, story. Checker: `whole_times_mixed`. Items: MCAS-2025-11, MCAS-2026-20, NYSTP-2026-42.
+
+## whole_times_story
+Find k equal pieces of a_n/a_d, told as a story, as a fraction. Givens: k, a_n, a_d, story. Checker: `whole_times`. Items: NYSTP-2024-15.
 
 ## whole_times_test
 Find whether k × a_n/a_d equals m × c_n/c_d. Givens: k, a_n, a_d, m, c_n, c_d. Checker: `whole_times_test`. Items: MCAS-2024-39, MCAS-2026-8, NYSTP-2024-24, NYSTP-2025-2, NYSTP-2025-18, NYSTP-2026-21.
@@ -214,7 +229,7 @@ Find the width of a rectangle with area A and length l. Givens: A, l, story. Che
 Find the side of a square with perimeter P. Givens: P, shape, story (fixed by the family: shape = square). Checker: `square_side`. Items: NYSTP-2024-30.
 
 ## larger_perimeter
-Find the perimeters of two rectangles given their areas and one side each, and which is larger. Givens: A1, s1, A2, s2, story. Checker: `larger_perimeter`. Items: NYSTP-2026-44.
+Find the perimeters of rectangle A (its area and one side given) and square B (its area given), and which is larger. Givens: A1, s1, A2, story. Checker: `larger_perimeter`. Items: NYSTP-2026-44.
 
 ## other_rectangle
 Find the side lengths of a different rectangle with the same area A as an l by A/l rectangle. Givens: A, l. Checker: `other_rectangle`. Items: MCAS-2024-12c.

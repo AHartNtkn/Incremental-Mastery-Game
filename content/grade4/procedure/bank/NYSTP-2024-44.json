@@ -160,7 +160,7 @@
       "step:s11"
      ],
      "result": 10,
-     "reason": "1 ten × 1 = 1 ten, which is 10"
+     "reason": "1 × 1 ten = 1 ten, which is 10"
     },
     {
      "id": "s13",
@@ -222,12 +222,15 @@
     },
     {
      "id": "s18",
-     "rule": "copy",
+     "rule": "pv.bring_down",
      "inputs": [
-      "step:s17#0"
+      "step:s17#0",
+      "step:s14#0",
+      "step:s15#0",
+      "step:s16#0"
      ],
      "result": 2,
-     "reason": "the only digit other than 0 in the ones is 2: bring it down"
+     "reason": "2 and only 0s in the ones: bring the 2 down"
     },
     {
      "id": "s19",
@@ -261,7 +264,7 @@
       "step:s14#2"
      ],
      "result": 1,
-     "reason": "the only digit other than 0 in the hundreds is 1: bring it down"
+     "reason": "nothing else in the hundreds: bring the 1 down"
     },
     {
      "id": "s22",
