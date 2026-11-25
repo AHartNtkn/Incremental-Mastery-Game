@@ -10,7 +10,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s6",
+   "answer": "step:s7",
    "steps": [
     {
      "id": "s1",
@@ -55,6 +55,22 @@
     },
     {
      "id": "s4",
+     "rule": "cnt.meth_next",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": "count one past the bound",
+     "reason": "count one past the bound",
+     "kind": "decision",
+     "options": [
+      "count one past the bound",
+      "choose a number and check it"
+     ],
+     "feature": "either works: one past the bound is inside the range, and so is any number that checks against both bounds"
+    },
+    {
+     "id": "s5",
      "rule": "cnt.next",
      "inputs": [
       "step:s1#0"
@@ -63,24 +79,127 @@
      "reason": "one more: 18"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s4",
+      "step:s5",
       "step:s2#0"
      ],
      "result": "<",
-     "reason": "18 is still less than 49"
+     "reason": "18 is less than 49"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "dec.write",
      "inputs": [
-      "step:s4",
+      "step:s5",
       "step:s1#1"
      ],
      "result": "0.18",
      "reason": "18 hundredths as a decimal"
+    }
+   ]
+  },
+  {
+   "method": "taught: any number in the range by choose a number and check it",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      17,
+      100
+     ],
+     "reason": "0.17: 17 hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.read",
+     "inputs": [
+      "given:y"
+     ],
+     "result": [
+      49,
+      100
+     ],
+     "reason": "0.49: 49 hundredths"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "already the same",
+     "reason": "both are in hundredths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.meth_choose",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": "choose a number and check it",
+     "reason": "choose a number and check it",
+     "kind": "decision",
+     "options": [
+      "count one past the bound",
+      "choose a number and check it"
+     ],
+     "feature": "either works: one past the bound is inside the range, and so is any number that checks against both bounds"
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.choose",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": 33,
+     "reason": "try 33"
+    },
+    {
+     "id": "s6",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s5",
+      "step:s1#0"
+     ],
+     "result": ">",
+     "reason": "33 is more than 17"
+    },
+    {
+     "id": "s7",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s5",
+      "step:s2#0"
+     ],
+     "result": "<",
+     "reason": "33 is less than 49"
+    },
+    {
+     "id": "s8",
+     "rule": "dec.write",
+     "inputs": [
+      "step:s5",
+      "step:s1#1"
+     ],
+     "result": "0.33",
+     "reason": "33 hundredths as a decimal"
     }
    ]
   }

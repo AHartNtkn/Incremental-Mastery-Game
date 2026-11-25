@@ -56,13 +56,13 @@
     },
     {
      "id": "s4",
-     "rule": "mul.fact",
+     "rule": "mul.one",
      "inputs": [
-      "step:s3",
-      "given:b"
+      "given:b",
+      "step:s3"
      ],
      "result": 5,
-     "reason": "1 × 5 = 5 thousands used"
+     "reason": "1 × 5 is 5 thousands used"
     },
     {
      "id": "s5",
@@ -139,7 +139,7 @@
       "step:s1#2"
      ],
      "result": 2,
-     "reason": "0 in the other number's ones: bring the 2 down"
+     "reason": "0 in the other number's hundreds: bring the 2 down"
     },
     {
      "id": "s12",
@@ -149,7 +149,7 @@
       "step:s10#1"
      ],
      "result": "no regroup",
-     "reason": "4 is at least 4, so subtract the tens as they are",
+     "reason": "4 is at least 4, so subtract the thousands as they are",
      "kind": "decision",
      "options": [
       "regroup",
@@ -159,13 +159,13 @@
     },
     {
      "id": "s13",
-     "rule": "sub.fact",
+     "rule": "sub.self",
      "inputs": [
       "step:s5",
       "step:s10#1"
      ],
      "result": 0,
-     "reason": "subtract the tens digits: 4 − 4"
+     "reason": "subtract the thousands digits: 4 − 4: nothing is left"
     },
     {
      "id": "s14",
@@ -233,7 +233,7 @@
       "step:s18#0"
      ],
      "result": "no regroup",
-     "reason": "7 is at least 5, so subtract the ones as they are",
+     "reason": "7 is at least 5, so subtract the tens as they are",
      "kind": "decision",
      "options": [
       "regroup",
@@ -249,7 +249,7 @@
       "step:s18#0"
      ],
      "result": 2,
-     "reason": "subtract the ones digits: 7 − 5"
+     "reason": "subtract the tens digits: 7 − 5"
     },
     {
      "id": "s21",
@@ -259,7 +259,7 @@
       "step:s18#1"
      ],
      "result": "no regroup",
-     "reason": "2 is at least 2, so subtract the tens as they are",
+     "reason": "2 is at least 2, so subtract the hundreds as they are",
      "kind": "decision",
      "options": [
       "regroup",
@@ -269,13 +269,13 @@
     },
     {
      "id": "s22",
-     "rule": "sub.fact",
+     "rule": "sub.self",
      "inputs": [
       "step:s11",
       "step:s18#1"
      ],
      "result": 0,
-     "reason": "subtract the tens digits: 2 − 2"
+     "reason": "subtract the hundreds digits: 2 − 2: nothing is left"
     },
     {
      "id": "s23",

@@ -37,71 +37,35 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s20",
+   "answer": "step:s19",
    "steps": [
     {
      "id": "s1",
-     "rule": "op.mul",
+     "rule": "rel.product",
      "inputs": [
       "given:story#1"
-     ],
-     "result": "×",
-     "reason": "rows of unit squares cover a rectangle: multiply the length by the width",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s2",
-     "rule": "bind.mul",
-     "inputs": [
-      "given:story#1",
-      "step:s1"
      ],
      "result": [
       8,
       6
      ],
-     "reason": "the numbers it works on: 8 × 6"
+     "reason": "a rectangle 8 by 6 is covered by rows of unit squares: its area is the product of the length and the width"
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "mul.fact",
      "inputs": [
-      "step:s2#0",
-      "step:s2#1"
+      "step:s1#0",
+      "step:s1#1"
      ],
      "result": 48,
      "reason": "8 × 6"
     },
     {
-     "id": "s4",
-     "rule": "op.add",
+     "id": "s3",
+     "rule": "geo.rect_sides",
      "inputs": [
       "given:story#1"
-     ],
-     "result": "+",
-     "reason": "the distance around is the sides added together",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s5",
-     "rule": "bind.add",
-     "inputs": [
-      "given:story#1",
-      "step:s4"
      ],
      "result": [
       8,
@@ -109,23 +73,38 @@
       8,
       6
      ],
-     "reason": "the numbers it works on: 8 + 6 + 8 + 6"
+     "reason": "a rectangle has two sides of 8 and two of 6"
     },
     {
-     "id": "s6",
+     "id": "s4",
+     "rule": "rel.sum",
+     "inputs": [
+      "given:story#1",
+      "step:s3"
+     ],
+     "result": [
+      8,
+      6,
+      8,
+      6
+     ],
+     "reason": "the distance around is the sum of the 4 sides"
+    },
+    {
+     "id": "s5",
      "rule": "add.fact",
      "inputs": [
-      "step:s5#0",
-      "step:s5#1"
+      "step:s4#0",
+      "step:s4#1"
      ],
      "result": 14,
      "reason": "8 + 6"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "pv.split",
      "inputs": [
-      "step:s6"
+      "step:s5"
      ],
      "result": [
       4,
@@ -134,10 +113,10 @@
      "reason": "write the total so far, 14, in the place-value chart, one digit per place"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "pv.split",
      "inputs": [
-      "step:s5#2"
+      "step:s4#2"
      ],
      "result": [
       8
@@ -145,20 +124,20 @@
      "reason": "write the next of the sides, 8, in the place-value chart, one digit per place"
     },
     {
-     "id": "s9",
+     "id": "s8",
      "rule": "add.fact",
      "inputs": [
-      "step:s7#0",
-      "step:s8#0"
+      "step:s6#0",
+      "step:s7#0"
      ],
      "result": 12,
      "reason": "add the ones digits: 4 + 8"
     },
     {
-     "id": "s10",
+     "id": "s9",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s9"
+      "step:s8"
      ],
      "result": "carry",
      "reason": "12 is 10 or more: carry a ten to the tens",
@@ -170,38 +149,38 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s11",
+     "id": "s10",
      "rule": "pv.ones",
      "inputs": [
-      "step:s9"
+      "step:s8"
      ],
      "result": 2,
      "reason": "keep the 2 in the ones"
     },
     {
-     "id": "s12",
+     "id": "s11",
      "rule": "pv.tens",
      "inputs": [
-      "step:s9"
+      "step:s8"
      ],
      "result": 1,
      "reason": "the ten of 12 goes to the tens as 1"
     },
     {
-     "id": "s13",
+     "id": "s12",
      "rule": "add.fact",
      "inputs": [
-      "step:s7#1",
-      "step:s12"
+      "step:s6#1",
+      "step:s11"
      ],
      "result": 2,
      "reason": "and the 1 carried into the tens: 1 + 1"
     },
     {
-     "id": "s14",
+     "id": "s13",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s13"
+      "step:s12"
      ],
      "result": "no carry",
      "reason": "2 is less than 10: it stays in the tens",
@@ -213,10 +192,10 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s15",
+     "id": "s14",
      "rule": "pv.split",
      "inputs": [
-      "step:s5#3"
+      "step:s4#3"
      ],
      "result": [
       6
@@ -224,20 +203,20 @@
      "reason": "write the next of the sides, 6, in the place-value chart, one digit per place"
     },
     {
-     "id": "s16",
+     "id": "s15",
      "rule": "add.fact",
      "inputs": [
-      "step:s11",
-      "step:s15#0"
+      "step:s10",
+      "step:s14#0"
      ],
      "result": 8,
      "reason": "add the ones digits: 2 + 6"
     },
     {
-     "id": "s17",
+     "id": "s16",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s16"
+      "step:s15"
      ],
      "result": "no carry",
      "reason": "8 is less than 10: it stays in the ones",
@@ -249,30 +228,30 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s18",
+     "id": "s17",
      "rule": "copy",
      "inputs": [
-      "step:s13"
+      "step:s12"
      ],
      "result": 2,
      "reason": "nothing in the other number's tens: bring the 2 down"
     },
     {
-     "id": "s19",
+     "id": "s18",
      "rule": "pv.compose",
      "inputs": [
-      "step:s18",
-      "step:s16"
+      "step:s17",
+      "step:s15"
      ],
      "result": 28,
      "reason": "read the sum off the chart: 28"
     },
     {
-     "id": "s20",
+     "id": "s19",
      "rule": "ans.state",
      "inputs": [
-      "step:s3",
-      "step:s19"
+      "step:s2",
+      "step:s18"
      ],
      "result": [
       48,

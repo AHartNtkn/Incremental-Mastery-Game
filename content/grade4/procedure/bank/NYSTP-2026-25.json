@@ -10,7 +10,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s34",
+   "answer": "step:s29",
    "steps": [
     {
      "id": "s1",
@@ -29,100 +29,25 @@
     },
     {
      "id": "s2",
-     "rule": "mul.decide_use",
+     "rule": "mul.one",
      "inputs": [
+      "given:b",
       "step:s1#4"
      ],
-     "result": "multiply this place",
-     "reason": "1 ten-thousands in the first factor: multiply it",
-     "kind": "decision",
-     "options": [
-      "multiply this place",
-      "skip this place"
-     ],
-     "feature": "the digit in this place is not 0"
+     "result": 3,
+     "reason": "1 × 3 is 3"
     },
     {
      "id": "s3",
-     "rule": "mul.decide_skip",
+     "rule": "pv.term_ten_thousands",
      "inputs": [
-      "step:s1#3"
+      "step:s2"
      ],
-     "result": "skip this place",
-     "reason": "0 thousands in the first factor: nothing to multiply",
-     "kind": "decision",
-     "options": [
-      "multiply this place",
-      "skip this place"
-     ],
-     "feature": "the digit in this place is not 0"
+     "result": 30000,
+     "reason": "1 ten-thousand × 3 = 3 ten-thousands, which is 30,000"
     },
     {
      "id": "s4",
-     "rule": "mul.decide_use",
-     "inputs": [
-      "step:s1#2"
-     ],
-     "result": "multiply this place",
-     "reason": "3 hundreds in the first factor: multiply it",
-     "kind": "decision",
-     "options": [
-      "multiply this place",
-      "skip this place"
-     ],
-     "feature": "the digit in this place is not 0"
-    },
-    {
-     "id": "s5",
-     "rule": "mul.decide_use",
-     "inputs": [
-      "step:s1#1"
-     ],
-     "result": "multiply this place",
-     "reason": "1 tens in the first factor: multiply it",
-     "kind": "decision",
-     "options": [
-      "multiply this place",
-      "skip this place"
-     ],
-     "feature": "the digit in this place is not 0"
-    },
-    {
-     "id": "s6",
-     "rule": "mul.decide_use",
-     "inputs": [
-      "step:s1#0"
-     ],
-     "result": "multiply this place",
-     "reason": "7 ones in the first factor: multiply it",
-     "kind": "decision",
-     "options": [
-      "multiply this place",
-      "skip this place"
-     ],
-     "feature": "the digit in this place is not 0"
-    },
-    {
-     "id": "s7",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s1#4",
-      "given:b"
-     ],
-     "result": 3,
-     "reason": "1 × 3 = 3"
-    },
-    {
-     "id": "s8",
-     "rule": "pv.term_ten_thousands",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": 30000,
-     "reason": "1 ten-thousands × 3 = 3 ten-thousands, which is 30,000"
-    },
-    {
-     "id": "s9",
      "rule": "mul.fact",
      "inputs": [
       "step:s1#2",
@@ -132,35 +57,35 @@
      "reason": "3 × 3 = 9"
     },
     {
-     "id": "s10",
+     "id": "s5",
      "rule": "pv.term_hundreds",
      "inputs": [
-      "step:s9"
+      "step:s4"
      ],
      "result": 900,
      "reason": "3 hundreds × 3 = 9 hundreds, which is 900"
     },
     {
-     "id": "s11",
-     "rule": "mul.fact",
+     "id": "s6",
+     "rule": "mul.one",
      "inputs": [
-      "step:s1#1",
-      "given:b"
+      "given:b",
+      "step:s1#1"
      ],
      "result": 3,
-     "reason": "1 × 3 = 3"
+     "reason": "1 × 3 is 3"
     },
     {
-     "id": "s12",
+     "id": "s7",
      "rule": "pv.term_tens",
      "inputs": [
-      "step:s11"
+      "step:s6"
      ],
      "result": 30,
-     "reason": "1 tens × 3 = 3 tens, which is 30"
+     "reason": "1 ten × 3 = 3 tens, which is 30"
     },
     {
-     "id": "s13",
+     "id": "s8",
      "rule": "mul.fact",
      "inputs": [
       "step:s1#0",
@@ -170,10 +95,10 @@
      "reason": "7 × 3 = 21"
     },
     {
-     "id": "s14",
+     "id": "s9",
      "rule": "pv.split",
      "inputs": [
-      "step:s8"
+      "step:s3"
      ],
      "result": [
       0,
@@ -185,10 +110,10 @@
      "reason": "write the total so far, 30,000, in the place-value chart, one digit per place"
     },
     {
-     "id": "s15",
+     "id": "s10",
      "rule": "pv.split",
      "inputs": [
-      "step:s10"
+      "step:s5"
      ],
      "result": [
       0,
@@ -198,55 +123,55 @@
      "reason": "write the next of the partial products, 900, in the place-value chart, one digit per place"
     },
     {
-     "id": "s16",
+     "id": "s11",
      "rule": "copy",
      "inputs": [
-      "step:s14#0"
+      "step:s9#0"
      ],
      "result": 0,
      "reason": "0 in the other number's ones: bring the 0 down"
     },
     {
-     "id": "s17",
+     "id": "s12",
      "rule": "copy",
      "inputs": [
-      "step:s14#1"
+      "step:s9#1"
      ],
      "result": 0,
      "reason": "0 in the other number's tens: bring the 0 down"
     },
     {
-     "id": "s18",
+     "id": "s13",
      "rule": "copy",
      "inputs": [
-      "step:s15#2"
+      "step:s10#2"
      ],
      "result": 9,
      "reason": "0 in the other number's hundreds: bring the 9 down"
     },
     {
-     "id": "s19",
+     "id": "s14",
      "rule": "copy",
      "inputs": [
-      "step:s14#3"
+      "step:s9#3"
      ],
      "result": 0,
      "reason": "nothing in the other number's thousands: bring the 0 down"
     },
     {
-     "id": "s20",
+     "id": "s15",
      "rule": "copy",
      "inputs": [
-      "step:s14#4"
+      "step:s9#4"
      ],
      "result": 3,
      "reason": "nothing in the other number's ten-thousands: bring the 3 down"
     },
     {
-     "id": "s21",
+     "id": "s16",
      "rule": "pv.split",
      "inputs": [
-      "step:s12"
+      "step:s7"
      ],
      "result": [
       0,
@@ -255,55 +180,55 @@
      "reason": "write the next of the partial products, 30, in the place-value chart, one digit per place"
     },
     {
-     "id": "s22",
+     "id": "s17",
      "rule": "copy",
      "inputs": [
-      "step:s16"
+      "step:s11"
      ],
      "result": 0,
      "reason": "0 in the other number's ones: bring the 0 down"
     },
     {
-     "id": "s23",
+     "id": "s18",
      "rule": "copy",
      "inputs": [
-      "step:s21#1"
+      "step:s16#1"
      ],
      "result": 3,
      "reason": "0 in the other number's tens: bring the 3 down"
     },
     {
-     "id": "s24",
+     "id": "s19",
      "rule": "copy",
      "inputs": [
-      "step:s18"
+      "step:s13"
      ],
      "result": 9,
      "reason": "nothing in the other number's hundreds: bring the 9 down"
     },
     {
-     "id": "s25",
+     "id": "s20",
      "rule": "copy",
      "inputs": [
-      "step:s19"
+      "step:s14"
      ],
      "result": 0,
      "reason": "nothing in the other number's thousands: bring the 0 down"
     },
     {
-     "id": "s26",
+     "id": "s21",
      "rule": "copy",
      "inputs": [
-      "step:s20"
+      "step:s15"
      ],
      "result": 3,
      "reason": "nothing in the other number's ten-thousands: bring the 3 down"
     },
     {
-     "id": "s27",
+     "id": "s22",
      "rule": "pv.split",
      "inputs": [
-      "step:s13"
+      "step:s8"
      ],
      "result": [
       1,
@@ -312,29 +237,29 @@
      "reason": "write the next of the partial products, 21, in the place-value chart, one digit per place"
     },
     {
-     "id": "s28",
+     "id": "s23",
      "rule": "copy",
      "inputs": [
-      "step:s27#0"
+      "step:s22#0"
      ],
      "result": 1,
      "reason": "0 in the other number's ones: bring the 1 down"
     },
     {
-     "id": "s29",
+     "id": "s24",
      "rule": "add.fact",
      "inputs": [
-      "step:s23",
-      "step:s27#1"
+      "step:s18",
+      "step:s22#1"
      ],
      "result": 5,
      "reason": "add the tens digits: 3 + 2"
     },
     {
-     "id": "s30",
+     "id": "s25",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s29"
+      "step:s24"
      ],
      "result": "no carry",
      "reason": "5 is less than 10: it stays in the tens",
@@ -346,41 +271,41 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s31",
+     "id": "s26",
      "rule": "copy",
      "inputs": [
-      "step:s24"
+      "step:s19"
      ],
      "result": 9,
      "reason": "nothing in the other number's hundreds: bring the 9 down"
     },
     {
-     "id": "s32",
+     "id": "s27",
      "rule": "copy",
      "inputs": [
-      "step:s25"
+      "step:s20"
      ],
      "result": 0,
      "reason": "nothing in the other number's thousands: bring the 0 down"
     },
     {
-     "id": "s33",
+     "id": "s28",
      "rule": "copy",
      "inputs": [
-      "step:s26"
+      "step:s21"
      ],
      "result": 3,
      "reason": "nothing in the other number's ten-thousands: bring the 3 down"
     },
     {
-     "id": "s34",
+     "id": "s29",
      "rule": "pv.compose",
      "inputs": [
-      "step:s33",
-      "step:s32",
-      "step:s31",
-      "step:s29",
-      "step:s28"
+      "step:s28",
+      "step:s27",
+      "step:s26",
+      "step:s24",
+      "step:s23"
      ],
      "result": 30951,
      "reason": "read the sum off the chart: 30951"

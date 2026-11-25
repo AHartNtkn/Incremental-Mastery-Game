@@ -26,7 +26,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s18",
+   "answer": "step:s15",
    "steps": [
     {
      "id": "s1",
@@ -52,36 +52,6 @@
     },
     {
      "id": "s3",
-     "rule": "mul.decide_use",
-     "inputs": [
-      "step:s2#1"
-     ],
-     "result": "multiply this place",
-     "reason": "6 tens in the small units in one: multiply it",
-     "kind": "decision",
-     "options": [
-      "multiply this place",
-      "skip this place"
-     ],
-     "feature": "the digit in this place is not 0"
-    },
-    {
-     "id": "s4",
-     "rule": "mul.decide_skip",
-     "inputs": [
-      "step:s2#0"
-     ],
-     "result": "skip this place",
-     "reason": "0 ones in the small units in one: nothing to multiply",
-     "kind": "decision",
-     "options": [
-      "multiply this place",
-      "skip this place"
-     ],
-     "feature": "the digit in this place is not 0"
-    },
-    {
-     "id": "s5",
      "rule": "mul.fact",
      "inputs": [
       "step:s2#1",
@@ -91,50 +61,32 @@
      "reason": "6 × 3 = 18"
     },
     {
-     "id": "s6",
+     "id": "s4",
      "rule": "pv.term_tens",
      "inputs": [
-      "step:s5"
+      "step:s3"
      ],
      "result": 180,
      "reason": "6 tens × 3 = 18 tens, which is 180"
     },
     {
-     "id": "s7",
-     "rule": "op.add",
-     "inputs": [
-      "given:story#0"
-     ],
-     "result": "+",
-     "reason": "the amounts are put together: add",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s8",
-     "rule": "bind.add",
+     "id": "s5",
+     "rule": "rel.sum",
      "inputs": [
       "given:story#0",
-      "step:s7",
-      "step:s6"
+      "step:s4"
      ],
      "result": [
       180,
       45
      ],
-     "reason": "the numbers it works on: 180 + 45"
+     "reason": "180 and 45 are put together: the total is their sum"
     },
     {
-     "id": "s9",
+     "id": "s6",
      "rule": "pv.split",
      "inputs": [
-      "step:s8#0"
+      "step:s5#0"
      ],
      "result": [
       0,
@@ -144,10 +96,10 @@
      "reason": "write the minutes in the hours, 180, in the place-value chart, one digit per place"
     },
     {
-     "id": "s10",
+     "id": "s7",
      "rule": "pv.split",
      "inputs": [
-      "step:s8#1"
+      "step:s5#1"
      ],
      "result": [
       5,
@@ -156,29 +108,29 @@
      "reason": "write the extra minutes, 45, in the place-value chart, one digit per place"
     },
     {
-     "id": "s11",
+     "id": "s8",
      "rule": "copy",
      "inputs": [
-      "step:s10#0"
+      "step:s7#0"
      ],
      "result": 5,
      "reason": "0 in the other number's ones: bring the 5 down"
     },
     {
-     "id": "s12",
+     "id": "s9",
      "rule": "add.fact",
      "inputs": [
-      "step:s9#1",
-      "step:s10#1"
+      "step:s6#1",
+      "step:s7#1"
      ],
      "result": 12,
      "reason": "add the tens digits: 8 + 4"
     },
     {
-     "id": "s13",
+     "id": "s10",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s12"
+      "step:s9"
      ],
      "result": "carry",
      "reason": "12 is 10 or more: carry a ten to the hundreds",
@@ -190,38 +142,38 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s14",
+     "id": "s11",
      "rule": "pv.ones",
      "inputs": [
-      "step:s12"
+      "step:s9"
      ],
      "result": 2,
      "reason": "keep the 2 in the tens"
     },
     {
-     "id": "s15",
+     "id": "s12",
      "rule": "pv.tens",
      "inputs": [
-      "step:s12"
+      "step:s9"
      ],
      "result": 1,
      "reason": "the ten of 12 goes to the hundreds as 1"
     },
     {
-     "id": "s16",
+     "id": "s13",
      "rule": "add.fact",
      "inputs": [
-      "step:s9#2",
-      "step:s15"
+      "step:s6#2",
+      "step:s12"
      ],
      "result": 2,
      "reason": "and the 1 carried into the hundreds: 1 + 1"
     },
     {
-     "id": "s17",
+     "id": "s14",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s16"
+      "step:s13"
      ],
      "result": "no carry",
      "reason": "2 is less than 10: it stays in the hundreds",
@@ -233,12 +185,12 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s18",
+     "id": "s15",
      "rule": "pv.compose",
      "inputs": [
-      "step:s16",
-      "step:s14",
-      "step:s11"
+      "step:s13",
+      "step:s11",
+      "step:s8"
      ],
      "result": 225,
      "reason": "read the sum off the chart: 225"

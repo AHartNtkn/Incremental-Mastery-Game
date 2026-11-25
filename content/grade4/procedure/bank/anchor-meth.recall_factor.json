@@ -1,0 +1,35 @@
+{
+ "id": "anchor-meth.recall_factor",
+ "family": "step:meth.recall_factor",
+ "numbers": "written (the inputs of MCAS-2024-12b step s2)",
+ "params": {},
+ "givens": {
+  "in0": [
+   49,
+   7
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 7 × ? = 49",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    }
+   ]
+  }
+ ]
+}

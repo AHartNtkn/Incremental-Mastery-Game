@@ -22,7 +22,7 @@ step of the trace. Revised after the first trace review
 (content/grade4/reviews/trace-review-1.md).
 """
 import itertools
-from teacher import (Trace, ans, setup, unknown, make_wholes, chart, compose, as_number, term, expanded, column_add, column_sub,
+from teacher import (Trace, ans, against_half, range_method, RANGE_METHODS, mix_method, MIX_METHODS, setup, unknown, make_wholes, chart, compose, as_number, term, expanded, column_add, column_sub,
                      add_any, sub_any, sub_many, add_many, multiply, divide, quotient, divides, partner, pair_decision, factor_pairs, compare_big, count_places,
                      round_to, common_scale, frac_compare, to_improper, compare_mixed, mixed_add, mixed_sub,
                      mixed_answer, read_dec, PLACE, P)
@@ -574,7 +574,7 @@ class EquivTest:
 
     def solve(t):
         rel = frac_rel(t)
-        return ans(t, [t.step("test.is_equal", [rel], "equal fractions have the same number of same-size parts")])
+        return ans(t, [t.step("test.is_equal", [rel], "the relation is =, so the fractions are equivalent")])
 
 
 @family("frac_compare", ["a_n", "a_d", "c_n", "c_d"], "the relation between a_n/a_d and c_n/c_d", {"a_d": {"range": [2, 9]}, "c_d": {"range": [2, 9]}}, "frac_relation")
@@ -610,11 +610,7 @@ class FracCompareHalf:
         return {"a_n": an, "a_d": ad, "c_n": cn, "c_d": cd} if (2 * an - ad) * (2 * cn - cd) < 0 else None
 
     def solve(t):
-        rels = []
-        for n, d, what in (("a_n", "a_d", "the first"), ("c_n", "c_d", "the second")):
-            dbl = t.step("mul.double", [t.g(n)], f"{what} fraction against one half: double its {t.givens[n]} parts, {t.givens[n]} × 2")
-            rels.append(t.step("cmp.whole", [dbl, t.g(d)], f"{dbl.value} against the {t.givens[d]} parts of the whole: {what} fraction is "
-                                                          f"{'more' if dbl.value > t.givens[d] else 'less'} than one half"))
+        rels = [against_half(t, t.g("a_n"), t.g("a_d"), "the first fraction"), against_half(t, t.g("c_n"), t.g("c_d"), "the second fraction")]
         return ans(t, [t.step("frac.via_benchmark", rels, "one is above one half and the other below, so that settles it")])
 
 
@@ -703,8 +699,14 @@ class MixedAddSub:
 
     def solve(t):
         d = t.g("d")
-        w, n = mixed_add(t, t.g("w1"), t.g("n1"), t.g("w2"), t.g("n2"), d)
-        w, n = mixed_sub(t, w, n, t.g("w3"), t.g("n3"), d)
+        g = [t.g(k) for k in ("w1", "n1", "w2", "n2", "w3", "n3")]
+        if mix_method(t, [*g, d]) == MIX_METHODS[0]:
+            w, n = mixed_add(t, *g[:4], d)
+            w, n = mixed_sub(t, w, n, g[4], g[5], d)
+        else:
+            a, b, c = (to_improper(t, g[2 * i], g[2 * i + 1], d) for i in range(3))
+            s = add_any(t, a, b, "the first number's parts", "the second number's parts")
+            w, n = make_wholes(t, sub_any(t, s, c, "the parts of the sum", "the parts taken away"), d)
         return mixed_answer(t, w, n, d)
 
 
@@ -717,8 +719,13 @@ class MixedSub:
         return {"w1": a // d, "n1": a % d, "w2": b // d, "n2": b % d, "d": d} if a // d > b // d else None
 
     def solve(t):
-        w, n = mixed_sub(t, t.g("w1"), t.g("n1"), t.g("w2"), t.g("n2"), t.g("d"))
-        return mixed_answer(t, w, n, t.g("d"))
+        g, d = [t.g(k) for k in ("w1", "n1", "w2", "n2")], t.g("d")
+        if mix_method(t, [*g, d]) == MIX_METHODS[0]:
+            w, n = mixed_sub(t, *g, d)
+        else:
+            a, b = to_improper(t, g[0], g[1], d), to_improper(t, g[2], g[3], d)
+            w, n = make_wholes(t, sub_any(t, a, b, "the first number's parts", "the parts taken away"), d)
+        return mixed_answer(t, w, n, d)
 
 
 @family("mixed_missing", ["w1", "n1", "w2", "n2", "d", "story"], "the number to add to w1 n1/d to make w2 n2/d, told as a story", {"d": {"range": [3, 10]}}, "mixed_missing")
@@ -891,10 +898,21 @@ class MixedSumTest:
         return {"wholes": w, "nums": nums, "d": d, "t_w": tot // d, "t_n": tot % d}
 
     def solve(t):
-        parts = [t.step("frac.whole_as", [t.g("d")], f"a whole is {t.givens['d']}/{t.givens['d']}") for _ in range(t.givens["wholes"])]
-        s = add_many(t, parts + items(t, "nums"), "the parts")
-        tgt = to_improper(t, t.g("t_w"), t.g("t_n"), t.g("d")) if t.givens["t_w"] else t.g("t_n")
-        return ans(t, [t.step("test.equal", [s, tgt], f"{s.value} parts and {tgt.value} parts")])
+        d = t.g("d")
+        if mix_method(t, [t.g("wholes"), *items(t, "nums"), d, t.g("t_w"), t.g("t_n")]) == MIX_METHODS[1]:
+            parts = [t.step("frac.whole_as", [d], f"a whole is {t.givens['d']}/{t.givens['d']}") for _ in range(t.givens["wholes"])]
+            s = add_many(t, parts + items(t, "nums"), "the parts")
+            tgt = to_improper(t, t.g("t_w"), t.g("t_n"), d) if t.givens["t_w"] else t.g("t_n")
+            return ans(t, [t.step("test.equal", [s, tgt], f"{s.value} parts and {tgt.value} parts")])
+        s = add_many(t, items(t, "nums"), "the parts")
+        w, n = make_wholes(t, s, d)
+        if w is None:
+            w = t.g("wholes")
+        elif t.givens["wholes"]:
+            w = add_any(t, t.g("wholes"), w, "the whole given", "the wholes the parts make")
+        a = t.step("test.equal", [w, t.g("t_w")], f"{w.value} wholes and {t.givens['t_w']} wholes")
+        b = t.step("test.equal", [n, t.g("t_n")], f"{n.value} parts over and {t.givens['t_n']} parts over")
+        return ans(t, [t.step("logic.and", [a, b], "equal when both the wholes and the parts over match")])
 
 
 # ============================================================ tenths and hundredths, decimals
@@ -1046,8 +1064,12 @@ class DecBetween:
         xn, xd = read_dec(t, t.g("x"))
         yn, yd = read_dec(t, t.g("y"))
         n1, n2, D = common_scale(t, xn, xd, yn, yd)
-        n = t.step("cnt.next", [n1], f"one more: {n1.value + 1}")
-        t.step("cmp.whole", [n, n2], f"{n.value} is still less than {n2.value}")
+        if range_method(t, [n1, n2]) == RANGE_METHODS[0]:
+            n = t.step("cnt.next", [n1], f"one more: {n1.value + 1}")
+        else:
+            n = t.step("cnt.choose", [n1, n2], f"try {(n1.value + n2.value) // 2}", result=(n1.value + n2.value) // 2)
+            t.step("cmp.whole", [n, n1], f"{n.value} is more than {n1.value}")
+        t.step("cmp.whole", [n, n2], f"{n.value} is less than {n2.value}")
         return ans(t, [t.step("dec.write", [n, D], f"{n.value} {'hundredths' if D.value == 100 else 'tenths'} as a decimal")])
 
 
@@ -1058,7 +1080,11 @@ class DecLess:
 
     def solve(t):
         xn, xd = read_dec(t, t.g("x"))
-        n = t.step("cnt.prev", [xn], f"one less: {xn.value - 1}")
+        if range_method(t, [xn]) == RANGE_METHODS[0]:
+            n = t.step("cnt.prev", [xn], f"one less: {xn.value - 1}")
+        else:
+            n = t.step("cnt.choose", [xn], f"try {max(1, xn.value // 2)}", result=max(1, xn.value // 2))
+            t.step("cmp.whole", [n, xn], f"{n.value} is less than {xn.value}")
         return ans(t, [t.step("dec.write", [n, xd], f"{n.value} {'hundredths' if xd.value == 100 else 'tenths'} as a decimal")])
 
 
@@ -1144,7 +1170,12 @@ class BetweenUnits:
     def solve(t):
         k = t.step("unit.factor", [t.g("from"), t.g("to")], "how many grams in one kilogram?")
         hi = t.step("pv.times_pow10", [t.g("q"), k], f"{t.givens['q']} kg = {t.givens['q']} × 1,000 g")
-        n = t.step("cnt.next", [t.g("low")], f"one gram more than {t.givens['low']:,}")
+        if range_method(t, [t.g("low"), hi]) == RANGE_METHODS[0]:
+            n = t.step("cnt.next", [t.g("low")], f"one gram more than {t.givens['low']:,}")
+        else:
+            m = (t.givens["low"] + hi.value) // 2
+            n = t.step("cnt.choose", [t.g("low"), hi], f"try {m:,} g", result=m)
+            compare_big(t, n, t.g("low"), "that mass", "the lower limit")
         compare_big(t, n, hi, "that mass", "the upper limit")
         return ans(t, [n], f"{n.value:,} g is more than {t.givens['low']:,} g and less than {hi.value:,} g")
 
@@ -1280,29 +1311,35 @@ class OtherRectangle:
         return {"A": l * w, "l": l}
 
     @staticmethod
-    def solve(t, k=1):
-        """One right answer: the k by A ÷ k rectangle, found by the factor search (1, 2, … in turn, as in
-        teacher.factor_pairs) up to k; it is different when k is neither side of the given rectangle."""
+    def solve(t, route="one", k=1):
+        """Any other pair of sides whose product is A (LOG item 39). Three taught routes: 1 by A (1 is
+        a factor of every number); a times fact with product A, recalled; or a chosen side k, with A ÷ k
+        found by dividing. Each is checked to be a different rectangle."""
         A, l = t.g("A"), t.g("l")
         w = quotient(t, A, l, "the area")
-        pair = t.step("fac.one", [A], f"1 × {A.value} = {A.value}: a 1 by {A.value} rectangle has the same area")
-        K, mate = pair[0], pair[1]
-        opts = (["try it", "stop"], "the number to try is below the last partner found and at most 9")
-        while K.value < k:
-            K = t.step("cnt.next", [K], f"try {K.value + 1} as a side")
-            t.step("fac.decide_try", [K, mate], f"{K.value} is below the partner {mate.value}: a new pair is possible", opts)
-            t.last_quotient = None
-            d = divides(t, A, K, "the area")
-            if pair_decision(t, d, K):
-                mate = partner(t, A, K)
+        if route == "one":
+            pair = t.step("fac.one", [A], f"1 × {A.value} = {A.value}: a 1 by {A.value} rectangle has the same area")
+            K, mate = pair[0], pair[1]
+        elif route == "recall":
+            pair = t.step("fac.recall_pair", [A], f"{k} × {A.value // k} = {A.value} is a times fact", result=[k, A.value // k])
+            K, mate = pair[0], pair[1]
+        else:
+            K = t.step("fac.pick_side", [A], f"try {k} as a side", result=k)
+            mate = quotient(t, A, K, "the area")
         t.step("test.equal", [K, l], f"{K.value} is not {l.value}")
-        t.step("test.equal", [K, w], f"{K.value} is not {w.value}, so the rectangle is a different one")
+        t.step("test.equal", [K, w], f"{K.value} is not {w.value}, so the {K.value} by {mate.value} rectangle is a different one")
         return ans(t, [K, mate], f"{K.value} by {mate.value}")
 
     def solve_all(g):
         A, l = g["A"], g["l"]
-        ks = [k for k in range(1, A + 1) if A % k == 0 and k <= A // k and k not in (l, A // l)]
-        return [(f"taught: {k} by {A // k}", _run(OtherRectangle.solve, g, k)) for k in ks]
+        sides = (l, A // l)
+        out = [("taught: 1 by the area", _run(OtherRectangle.solve, g, "one"))]
+        for k in range(2, 11):
+            if A % k == 0 and k <= A // k and k not in sides:
+                route = "recall" if A // k <= 10 else "divide"
+                out.append((f"taught: {k} by {A // k}, " + ("a times fact" if route == "recall" else "dividing by a chosen side"),
+                            _run(OtherRectangle.solve, g, route, k)))
+        return out
 
 
 # ============================================================ angles
@@ -1661,6 +1698,8 @@ class RoundCards:
         hopts = (["it fits", "too big"], f"the card is at most the digit of the greatest number in this place")
 
         def order(left, k):
+            if want == "any" and digits == "shown":
+                return list(left)          # the cards in the order they are shown, backing up when stuck
             if want == "any":
                 return [digits[k]]
             return sorted(left, reverse=(want == "greatest"))
@@ -1704,7 +1743,13 @@ class RoundCards:
         u = g["unit"]
         nums = sorted({int("".join(map(str, q))) for q in itertools.permutations(g["cards"])
                        if q[0] and (int("".join(map(str, q))) + u // 2) // u * u == g["target"]})
-        return [(f"taught: {n}", _run(RoundCards.solve, g, [int(c) for c in str(n)])) for n in nums]
+        out = [(f"taught: {n}", _run(RoundCards.solve, g, [int(c) for c in str(n)])) for n in nums]
+        # the order of trying is free (LOG item 35): a route that tries the cards as they are shown meets
+        # cards that do not fit, and backs up (review 3 M3)
+        shown = _run(RoundCards.solve, g, "shown")
+        if any(s["rule"] in ("card.decide_too_small", "card.decide_too_big") for s in shown.steps):
+            out.append((f"taught: the cards in the order shown, {shown.steps[-1]['result']}", shown))
+        return out
 
 
 @family("div_place_test", ["a", "b", "c"], "whether a ÷ b = c, where a and b have the same digits and a has more zeros",

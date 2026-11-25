@@ -12,7 +12,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s4",
+   "answer": "step:s5",
    "steps": [
     {
      "id": "s1",
@@ -35,14 +35,24 @@
      "id": "s2",
      "rule": "mul.fact",
      "inputs": [
-      "given:a_n",
+      "given:a_d",
       "given:c_d"
      ],
-     "result": 5,
-     "reason": "1 × 5"
+     "result": 20,
+     "reason": "4 × 5"
     },
     {
      "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "given:c_d",
+      "given:a_n"
+     ],
+     "result": 5,
+     "reason": "1 × 5 is 5"
+    },
+    {
+     "id": "s4",
      "rule": "mul.fact",
      "inputs": [
       "given:c_n",
@@ -52,14 +62,14 @@
      "reason": "2 × 4"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s2",
-      "step:s3"
+      "step:s3",
+      "step:s4"
      ],
      "result": "<",
-     "reason": "same-size parts, so compare how many: 5 and 8"
+     "reason": "both in twentieths: compare how many, 5 and 8"
     }
    ]
   }

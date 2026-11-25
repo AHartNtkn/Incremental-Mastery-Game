@@ -9,7 +9,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s3",
+   "answer": "step:s4",
    "steps": [
     {
      "id": "s1",
@@ -25,6 +25,21 @@
     },
     {
      "id": "s2",
+     "rule": "cnt.meth_next",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": "count one past the bound",
+     "reason": "count one past the bound",
+     "kind": "decision",
+     "options": [
+      "count one past the bound",
+      "choose a number and check it"
+     ],
+     "feature": "either works: one past the bound is inside the range, and so is any number that checks against both bounds"
+    },
+    {
+     "id": "s3",
      "rule": "cnt.prev",
      "inputs": [
       "step:s1#0"
@@ -33,14 +48,76 @@
      "reason": "one less: 8"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "dec.write",
      "inputs": [
-      "step:s2",
+      "step:s3",
       "step:s1#1"
      ],
      "result": "0.08",
      "reason": "8 hundredths as a decimal"
+    }
+   ]
+  },
+  {
+   "method": "taught: any number in the range by choose a number and check it",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      9,
+      100
+     ],
+     "reason": "0.09: 9 hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.meth_choose",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": "choose a number and check it",
+     "reason": "choose a number and check it",
+     "kind": "decision",
+     "options": [
+      "count one past the bound",
+      "choose a number and check it"
+     ],
+     "feature": "either works: one past the bound is inside the range, and so is any number that checks against both bounds"
+    },
+    {
+     "id": "s3",
+     "rule": "cnt.choose",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 4,
+     "reason": "try 4"
+    },
+    {
+     "id": "s4",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s3",
+      "step:s1#0"
+     ],
+     "result": "<",
+     "reason": "4 is less than 9"
+    },
+    {
+     "id": "s5",
+     "rule": "dec.write",
+     "inputs": [
+      "step:s3",
+      "step:s1#1"
+     ],
+     "result": "0.04",
+     "reason": "4 hundredths as a decimal"
     }
    ]
   }

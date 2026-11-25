@@ -12,10 +12,28 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s5",
+   "answer": "step:s7",
    "steps": [
     {
      "id": "s1",
+     "rule": "frac.meth_common",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ],
+     "result": "use a common denominator",
+     "reason": "put both over a common denominator",
+     "kind": "decision",
+     "options": [
+      "compare each with one half",
+      "use a common denominator"
+     ],
+     "feature": "comparing with one half settles it only when the fractions fall on different sides of one half or both are one half"
+    },
+    {
+     "id": "s2",
      "rule": "frac.decide_scale_both",
      "inputs": [
       "given:a_d",
@@ -32,7 +50,17 @@
      "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s2",
+     "id": "s3",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:c_d",
+      "given:a_d"
+     ],
+     "result": 60,
+     "reason": "6 × 10: each digit moves 1 place up"
+    },
+    {
+     "id": "s4",
      "rule": "mul.fact",
      "inputs": [
       "given:a_n",
@@ -42,7 +70,7 @@
      "reason": "5 × 6"
     },
     {
-     "id": "s3",
+     "id": "s5",
      "rule": "pv.times_pow10",
      "inputs": [
       "given:c_n",
@@ -52,23 +80,104 @@
      "reason": "3 × 10: each digit moves 1 place up"
     },
     {
-     "id": "s4",
+     "id": "s6",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s4",
+      "step:s5"
+     ],
+     "result": "=",
+     "reason": "both in sixtieths: compare how many, 30 and 30"
+    },
+    {
+     "id": "s7",
+     "rule": "test.is_equal",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": true,
+     "reason": "the relation is =, so the fractions are equivalent"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one half",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.meth_half",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ],
+     "result": "compare each with one half",
+     "reason": "compare each with one half",
+     "kind": "decision",
+     "options": [
+      "compare each with one half",
+      "use a common denominator"
+     ],
+     "feature": "comparing with one half settles it only when the fractions fall on different sides of one half or both are one half"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.double",
+     "inputs": [
+      "given:a_n"
+     ],
+     "result": 10,
+     "reason": "the first fraction against one half: double its 5 parts, 5 × 2"
+    },
+    {
+     "id": "s3",
      "rule": "cmp.whole",
      "inputs": [
       "step:s2",
-      "step:s3"
+      "given:a_d"
      ],
      "result": "=",
-     "reason": "same-size parts, so compare how many: 30 and 30"
+     "reason": "10 against the 10 parts of the whole: the first fraction is exactly one half"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.double",
+     "inputs": [
+      "given:c_n"
+     ],
+     "result": 6,
+     "reason": "the second fraction against one half: double its 3 parts, 3 × 2"
     },
     {
      "id": "s5",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s4",
+      "given:c_d"
+     ],
+     "result": "=",
+     "reason": "6 against the 6 parts of the whole: the second fraction is exactly one half"
+    },
+    {
+     "id": "s6",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s3",
+      "step:s5"
+     ],
+     "result": "=",
+     "reason": "where each falls against one half settles it"
+    },
+    {
+     "id": "s7",
      "rule": "test.is_equal",
      "inputs": [
-      "step:s4"
+      "step:s6"
      ],
      "result": true,
-     "reason": "equal fractions have the same number of same-size parts"
+     "reason": "the relation is =, so the fractions are equivalent"
     }
    ]
   }

@@ -12,7 +12,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s9",
+   "answer": "step:s3",
    "steps": [
     {
      "id": "s1",
@@ -36,78 +36,13 @@
     },
     {
      "id": "s3",
-     "rule": "pv.split",
+     "rule": "pv.combine",
      "inputs": [
-      "step:s1"
-     ],
-     "result": [
-      0,
-      0,
-      0,
-      4
-     ],
-     "reason": "write the thousands, 4,000, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s4",
-     "rule": "pv.split",
-     "inputs": [
+      "step:s1",
       "step:s2"
      ],
-     "result": [
-      0,
-      0,
-      3
-     ],
-     "reason": "write the tens, 300, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s5",
-     "rule": "copy",
-     "inputs": [
-      "step:s3#0"
-     ],
-     "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
-    },
-    {
-     "id": "s6",
-     "rule": "copy",
-     "inputs": [
-      "step:s3#1"
-     ],
-     "result": 0,
-     "reason": "0 in the other number's tens: bring the 0 down"
-    },
-    {
-     "id": "s7",
-     "rule": "copy",
-     "inputs": [
-      "step:s4#2"
-     ],
-     "result": 3,
-     "reason": "0 in the other number's hundreds: bring the 3 down"
-    },
-    {
-     "id": "s8",
-     "rule": "copy",
-     "inputs": [
-      "step:s3#3"
-     ],
-     "result": 4,
-     "reason": "nothing in the other number's thousands: bring the 4 down"
-    },
-    {
-     "id": "s9",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s8",
-      "step:s7",
-      "step:s6",
-      "step:s5"
-     ],
      "result": 4300,
-     "reason": "read the sum off the chart: 4300"
+     "reason": "no two of them share a place: write each digit in its place, 4,300"
     }
    ]
   }

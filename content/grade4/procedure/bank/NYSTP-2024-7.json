@@ -26,43 +26,25 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s9",
+   "answer": "step:s8",
    "steps": [
     {
      "id": "s1",
-     "rule": "op.sub",
+     "rule": "rel.part",
      "inputs": [
       "given:story#0"
-     ],
-     "result": "−",
-     "reason": "the whole and one part are known: subtract that part from the whole",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s2",
-     "rule": "bind.sub",
-     "inputs": [
-      "given:story#0",
-      "step:s1"
      ],
      "result": [
       180,
       70
      ],
-     "reason": "the numbers it works on: 180 − 70"
+     "reason": "180 in all, and 70 of it known: the rest is the missing part"
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "pv.split",
      "inputs": [
-      "step:s2#0"
+      "step:s1#0"
      ],
      "result": [
       0,
@@ -72,10 +54,10 @@
      "reason": "write what is left so far, 180, in the place-value chart, one digit per place"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "pv.split",
      "inputs": [
-      "step:s2#1"
+      "step:s1#1"
      ],
      "result": [
       0,
@@ -84,20 +66,20 @@
      "reason": "write the next of the known parts, 70, in the place-value chart, one digit per place"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "copy",
      "inputs": [
-      "step:s3#0"
+      "step:s2#0"
      ],
      "result": 0,
      "reason": "0 in the other number's ones: bring the 0 down"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s3#1",
-      "step:s4#1"
+      "step:s2#1",
+      "step:s3#1"
      ],
      "result": "no regroup",
      "reason": "8 is at least 7, so subtract the tens as they are",
@@ -109,31 +91,31 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "sub.fact",
      "inputs": [
-      "step:s3#1",
-      "step:s4#1"
+      "step:s2#1",
+      "step:s3#1"
      ],
      "result": 1,
      "reason": "subtract the tens digits: 8 − 7"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "copy",
      "inputs": [
-      "step:s3#2"
+      "step:s2#2"
      ],
      "result": 1,
      "reason": "nothing in the other number's hundreds: bring the 1 down"
     },
     {
-     "id": "s9",
+     "id": "s8",
      "rule": "pv.compose",
      "inputs": [
-      "step:s8",
       "step:s7",
-      "step:s5"
+      "step:s6",
+      "step:s4"
      ],
      "result": 110,
      "reason": "read what is left off the chart: 110"

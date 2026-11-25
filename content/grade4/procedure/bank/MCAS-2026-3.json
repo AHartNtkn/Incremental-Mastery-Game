@@ -10,7 +10,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s6",
+   "answer": "step:s2",
    "steps": [
     {
      "id": "s1",
@@ -23,54 +23,13 @@
     },
     {
      "id": "s2",
-     "rule": "pv.split",
+     "rule": "pv.combine",
      "inputs": [
-      "step:s1"
-     ],
-     "result": [
-      0,
-      4
-     ],
-     "reason": "write the hundredths from the tenths, 40, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s3",
-     "rule": "pv.split",
-     "inputs": [
+      "step:s1",
       "given:b"
      ],
-     "result": [
-      5
-     ],
-     "reason": "write the hundredths, 5, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s4",
-     "rule": "copy",
-     "inputs": [
-      "step:s3#0"
-     ],
-     "result": 5,
-     "reason": "0 in the other number's ones: bring the 5 down"
-    },
-    {
-     "id": "s5",
-     "rule": "copy",
-     "inputs": [
-      "step:s2#1"
-     ],
-     "result": 4,
-     "reason": "nothing in the other number's tens: bring the 4 down"
-    },
-    {
-     "id": "s6",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s5",
-      "step:s4"
-     ],
      "result": 45,
-     "reason": "read the sum off the chart: 45"
+     "reason": "no two of them share a place: write each digit in its place, 45"
     }
    ]
   }

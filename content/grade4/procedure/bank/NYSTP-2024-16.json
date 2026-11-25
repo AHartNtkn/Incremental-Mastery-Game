@@ -33,7 +33,7 @@
       "given:b"
      ],
      "result": "zero in this place",
-     "reason": "1 hundreds is less than 6: no group of 6 hundreds",
+     "reason": "1 hundred is less than 6: no group of 6 hundreds",
      "kind": "decision",
      "options": [
       "divide",
@@ -49,7 +49,7 @@
       "step:s1#1"
      ],
      "result": 10,
-     "reason": "1 hundreds left and 0 tens make 10 tens"
+     "reason": "1 hundred left and 0 tens make 10 tens"
     },
     {
      "id": "s4",
@@ -79,13 +79,13 @@
     },
     {
      "id": "s6",
-     "rule": "mul.fact",
+     "rule": "mul.one",
      "inputs": [
-      "step:s5",
-      "given:b"
+      "given:b",
+      "step:s5"
      ],
      "result": 6,
-     "reason": "1 × 6 = 6 tens used"
+     "reason": "1 × 6 is 6 tens used"
     },
     {
      "id": "s7",

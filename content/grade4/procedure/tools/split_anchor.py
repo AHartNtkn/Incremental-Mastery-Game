@@ -20,7 +20,7 @@ order), and among its new atoms the one used first on its trace. The
 written anchors are bank problems of the family `step:<production>`, with
 the inputs that step had on that trace.
 """
-import json, pathlib, sys
+import json, re, pathlib, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 PROC = HERE.parent
@@ -111,10 +111,16 @@ def single_step(key, st, bank):
     # the reason in the anchor's own terms: the original reason names things from its problem (review 2, D23)
     shown = ", ".join(json.dumps(givens[f"in{i}"], ensure_ascii=False) if not isinstance(givens[f"in{i}"], dict)
                       else "the " + ("clause" if "asks" in givens[f"in{i}"] else "picture") for i in range(len(st["inputs"])))
-    if st.get("kind") == "decision":
-        step["reason"] = f"from {shown}: {json.dumps(st['result'], ensure_ascii=False)}, decided by whether {st['feature']}"
+    # the original reason when everything it names is on the anchor (its numbers are among the inputs and
+    # the result, and it names no quantity of the story); otherwise a reason from the anchor's own inputs
+    nums = set(re.findall(r"\d[\d,]*(?:\.\d+)?", json.dumps([givens, st["result"]], ensure_ascii=False).replace(",", "")))
+    said = set(x.replace(",", "") for x in re.findall(r"\d[\d,]*(?:\.\d+)?", st["reason"]))
+    if said <= nums and not re.search(r"\b(the (total|candidate|number|area|parts|sides|wholes|terms|minutes|hours|best|first|second|third|lower|middle|upper|next|base)|that|these)\b", st["reason"]):
+        step["reason"] = st["reason"]
+    elif st.get("kind") == "decision":
+        step["reason"] = f"{st['result']}: it turns on whether {st['feature']} (here {shown})"
     else:
-        step["reason"] = f"from {shown}: {json.dumps(st['result'], ensure_ascii=False)}"
+        step["reason"] = f"from {shown}, the result is {json.dumps(st['result'], ensure_ascii=False)}"
     step["inputs"] = [f"given:in{i}" for i in range(len(st["inputs"]))]
     return {"id": f"anchor-{st['rule']}", "family": f"step:{st['rule']}", "numbers": f"written (the inputs of {qid} step {st['id']})",
             "params": {}, "givens": givens, "traces": [{"method": "taught", "answer": "step:s1", "steps": [step]}]}

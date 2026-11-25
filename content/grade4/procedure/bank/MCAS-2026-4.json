@@ -20,6 +20,108 @@
    "steps": [
     {
      "id": "s1",
+     "rule": "mix.meth_wholes",
+     "inputs": [
+      "given:wholes",
+      "given:nums#0",
+      "given:nums#1",
+      "given:d",
+      "given:t_w",
+      "given:t_n"
+     ],
+     "result": "wholes and parts separately",
+     "reason": "wholes and parts separately",
+     "kind": "decision",
+     "options": [
+      "wholes and parts separately",
+      "turn each into parts"
+     ],
+     "feature": "either works: add or subtract the wholes and the parts, or turn each mixed number into parts first"
+    },
+    {
+     "id": "s2",
+     "rule": "add.fact",
+     "inputs": [
+      "given:nums#0",
+      "given:nums#1"
+     ],
+     "result": 7,
+     "reason": "4 + 3"
+    },
+    {
+     "id": "s3",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s2",
+      "given:d"
+     ],
+     "result": "keep the fraction",
+     "reason": "7 parts are less than a whole: keep them as a fraction",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole"
+    },
+    {
+     "id": "s4",
+     "rule": "test.equal",
+     "inputs": [
+      "given:wholes",
+      "given:t_w"
+     ],
+     "result": true,
+     "reason": "1 whole and 1 whole"
+    },
+    {
+     "id": "s5",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s2",
+      "given:t_n"
+     ],
+     "result": true,
+     "reason": "7 parts over and 7 parts over"
+    },
+    {
+     "id": "s6",
+     "rule": "logic.and",
+     "inputs": [
+      "step:s4",
+      "step:s5"
+     ],
+     "result": true,
+     "reason": "equal when both the wholes and the parts over match"
+    }
+   ]
+  },
+  {
+   "method": "taught: mixed numbers by turn each into parts",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mix.meth_convert",
+     "inputs": [
+      "given:wholes",
+      "given:nums#0",
+      "given:nums#1",
+      "given:d",
+      "given:t_w",
+      "given:t_n"
+     ],
+     "result": "turn each into parts",
+     "reason": "turn each into parts",
+     "kind": "decision",
+     "options": [
+      "wholes and parts separately",
+      "turn each into parts"
+     ],
+     "feature": "either works: add or subtract the wholes and the parts, or turn each mixed number into parts first"
+    },
+    {
+     "id": "s2",
      "rule": "frac.whole_as",
      "inputs": [
       "given:d"
@@ -28,51 +130,51 @@
      "reason": "a whole is 8/8"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "add.fact",
      "inputs": [
-      "step:s1",
+      "step:s2",
       "given:nums#0"
      ],
      "result": 12,
      "reason": "8 + 4"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "add.fact",
      "inputs": [
-      "step:s2",
+      "step:s3",
       "given:nums#1"
      ],
      "result": 15,
      "reason": "12 + 3"
     },
     {
-     "id": "s4",
-     "rule": "mul.fact",
+     "id": "s5",
+     "rule": "mul.one",
      "inputs": [
-      "given:t_w",
-      "given:d"
+      "given:d",
+      "given:t_w"
      ],
      "result": 8,
-     "reason": "1 × 8"
+     "reason": "1 × 8 is 8"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "add.fact",
      "inputs": [
-      "step:s4",
+      "step:s5",
       "given:t_n"
      ],
      "result": 15,
      "reason": "8 + 7"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "test.equal",
      "inputs": [
-      "step:s3",
-      "step:s5"
+      "step:s4",
+      "step:s6"
      ],
      "result": true,
      "reason": "15 parts and 15 parts"

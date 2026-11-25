@@ -122,9 +122,9 @@ reference; nothing here is a rule beyond this subject.
     reason in item 18 (open gap for the second review).~~ *Not sound (trace review 2, A4): superseded by item 28.*
 20. **The letter** in NYSTP-2026-41 is stored as `n`; the release's own
     letter was not recorded in the item table. Any letter is the same task.
-21. **Several right answers.** Where a family's problem admits several
+21. ~~**Several right answers.** Where a family's problem admits several
     answers (`round_cards` with "any", `other_rectangle`), each answer has
-    its own trace, named by the answer.
+    its own trace, named by the answer.~~ *Superseded for `other_rectangle` by item 39, and for ranges and `round_cards` by item 41.*
 22. **MCAS-2026-6** is generated with two ticks per third (n = 5, d = 3),
     so the equivalence its standard (4.NF.A.1) samples is on the trace.
 23. **No wholes.** A mixed-number answer with 0 wholes is written as the
@@ -151,7 +151,7 @@ The findings and their dispositions are in
     e = 1 − a/m = 0 (§7.18), so it would carry no evidence. `ans.state`
     remains where the answer is several values or a value produced
     earlier. Each stored trace names its answer (`answer`).
-27. **Stories** (replaces item 14). A story is shown as its text, written
+27. ~~**Stories** (replaces item 14). A story is shown as its text, written
     in our own words with the instance's numbers (note 39 S4), in at most
     two sentences (§7.18 rule 13). It is stored as parts: each part is a
     clause and the relations it states (situation and operands). Two steps
@@ -162,7 +162,7 @@ The findings and their dispositions are in
     the operands, note 43 Q1). The situation is not a separate step: no
     step uses a situation label except this choice, so the commit is the
     operation. A remainder is handled as the question says (`rem.*`).
-    The arithmetic takes the bound operands as its inputs.
+    The arithmetic takes the bound operands as its inputs.~~ *Not sound (trace review 3, S1): superseded by item 38.*
 28. **Missing factors and parts** (replaces item 19). Where the unknown is
     a factor or an addend, the operation that computes it is always the
     inverse one; the direct one (`k × ? = total`, `k + ? = total`) is a
@@ -171,7 +171,7 @@ The findings and their dispositions are in
     `div.fact` and `add.fact`). Both are traced (§7.16 rule 11; `taught:
     … by ×`). An equation is written in the form the method uses:
     `total ÷ k = n` (`eq.write`) or `k × n = total` (`eq.write_missing`);
-    the checker accepts both.
+    the checker accepts both. *Amended by item 38: the method is now its own decision step (`meth.*`).*
 29. **Factor search** (replaces item 17). 1 and n first; then 2, 3, … in
     turn. Before each number, decide whether to try it: stop when it
     reaches the partner of the last pair found, or when the times tables
@@ -199,11 +199,11 @@ The findings and their dispositions are in
 32. **Multiplication** (amends item 16). Both factors one digit: a fact.
     1 × a number: that number (`mul.one`). A number times 10, 100 or 1,000:
     its digits move up (`pv.times_pow10`). Otherwise partial products:
-    each place of a factor is used or skipped (`mul.decide_use`,
-    `mul.decide_skip`); each product of two used places is a fact, and
+    ~~each place of a factor is used or skipped (`mul.decide_use`,
+    `mul.decide_skip`);~~ each product of two used places is a fact, and
     where both places are above the ones, which place it lands in is its
     own step (`pv.unit_product`: tens × tens make hundreds) before it is
-    written as a number.
+    written as a number. *Amended by item 42: no use/skip decision for a 0 place.*
 33. **Division** (amends item 16): place by place, the units of a place
     (with what was left from the place above, `pv.count_units`) make
     groups of the divisor; what they use up is taken away within the
@@ -240,7 +240,7 @@ The findings and their dispositions are in
     whose result licenses the answer (that the number found lies between,
     that the parts match, that the rectangle is a different one) stays a
     step though no later step takes it as input. Anchors' reasons are
-    rewritten from their own inputs.
+    rewritten from their own inputs (amended by item 44).
 37. **NYSTP-2024-44** (review 2, C21). The publisher's scoring guide
     (2024 grade 4 scoring materials, question 44, guide paper 1) credits
     the exact answer, 15, found by computing the total, dividing and
@@ -248,3 +248,66 @@ The findings and their dispositions are in
     paper 2 also credits a drawing with repeated addition; the trace
     follows multiply then divide and that route is refused (§7.16 rule
     11).
+
+## Trace rework after review 3 (P step 2)
+
+Review 3 ([reviews/trace-review-3.md](reviews/trace-review-3.md)) found
+that the bank does not pass. These rules answer it.
+
+38. **Stories** (replaces item 27). Reading a clause is one recognition,
+    keyed by the pattern sought (§7.15 item 10): a product of known
+    factors (`rel.product`), a sum of known parts (`rel.sum`), a missing
+    factor of a known product (`rel.factor`), or a missing part of a known
+    whole (`rel.part`). The step places the known quantities in the
+    relation (note 43 Q1): factors or parts in any order, and for a
+    missing factor or part the total first. Where two methods find the
+    unknown (item 28: dividing or recalling the times fact; subtracting or
+    recalling the addition fact), the choice is a decision keyed by the
+    option picked (`meth.divide`, `meth.recall_factor`, `meth.subtract`,
+    `meth.recall_part`). Where only the operation applies, there is no
+    choice step: a choice with no rival is not a unit (§7.15 item 13). A
+    rectangle's perimeter clause first takes "two sides of l and two of
+    w" (`geo.rect_sides`), as the square takes `geo.side_count`. Reason
+    for the change: with `op.*` keyed by the operation, × and ÷ both
+    passed in a missing-factor clause, and `op.mul` covered two patterns.
+39. **A different rectangle** (replaces item 21 for `other_rectangle`).
+    Three taught routes: 1 by the area (`fac.one`); a times fact with
+    that product, recalled (`fac.recall_pair`, both factors at most 10);
+    or a side chosen and the area divided by it (`fac.pick_side`, then
+    the quotient), for pairs beyond the facts. Each is checked against
+    the sides shown. One trace per pair.
+40. **Two taught methods, both traced** (§7.16 rule 11). Comparing two
+    fractions: over a common denominator, which is written (4 × 5 = 20),
+    always; against one half (`frac.meth_half`, `frac.via_benchmark`) when
+    that settles it (the fractions fall on different sides of one half,
+    or both are one half). Adding or subtracting mixed numbers (4.NF.3c):
+    wholes and parts separately, or each turned into parts first
+    (`mix.meth_wholes`, `mix.meth_convert`); this covers `mixed_sub`,
+    `mixed_add_sub` and `mixed_sum_test`. The choice is a decision step
+    in each case.
+41. **Any number in a range** (replaces item 21 for ranges and amends
+    item 35). Two routes: one past the bound (`cnt.next`, `cnt.prev`), or
+    a number chosen and checked against both bounds (`cnt.choose`); the
+    choice is a decision (`cnt.meth_*`). For `round_cards` with "any",
+    besides one trace per number, one trace tries the cards in the order
+    shown and backs up where a card does not fit, so the decisions
+    `card.decide_too_small` and `card.decide_too_big` are on a stored
+    trace.
+42. **Trivial operands** (completes item 32 and review 2's A9). A number
+    times 1 or 1 times a number, anywhere, is `mul.one`; a number divided
+    by 1 is `div.one`, by itself `div.self`, and a number minus itself is
+    `sub.self` at any size, digits included (one rule, not a size bound).
+    Dividing by 10 reads the tens as the groups and the ones digit as
+    what is left. A partial product is made only for a place that holds a
+    digit other than 0, with no decision (as a 0 column in adding). Adding
+    numbers whose digits fill different places (60,000 + 300 + 80 + 1)
+    writes each digit in its place in one step (`pv.combine`).
+43. **Mixed answers.** Wholes with no parts over are a whole number (2,
+    not 2 0/3), as item 23 drops 0 wholes; the checker agrees.
+44. **Wording.** Inside a division, column subtraction names the places of
+    the dividend's chart (30 hundreds − 28 hundreds). One of a unit is
+    singular (1 ten, 1 is left over). Fraction parts are named in words up
+    to 99ths (twentieths). Anchor reasons keep the source step's reason
+    where everything it names is on the anchor; otherwise they are
+    written from the anchor's inputs. Method names on traces name the
+    quantities, so no two traces of a problem share one.

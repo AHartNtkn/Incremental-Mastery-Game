@@ -126,7 +126,7 @@
       "step:s1#3"
      ],
      "result": "take one here",
-     "reason": "the tens hold 3: take one here",
+     "reason": "the thousands hold 3: take one here",
      "kind": "decision",
      "options": [
       "look further left",
@@ -141,7 +141,7 @@
       "step:s1#3"
      ],
      "result": 2,
-     "reason": "take one from the tens: 3 becomes 2"
+     "reason": "take one from the thousands: 3 becomes 2"
     },
     {
      "id": "s11",
@@ -150,7 +150,7 @@
       "step:s1#2"
      ],
      "result": 10,
-     "reason": "the ten you took joins the ones: 0 becomes 10"
+     "reason": "the ten you took joins the hundreds: 0 becomes 10"
     },
     {
      "id": "s12",
@@ -160,7 +160,7 @@
       "step:s7#0"
      ],
      "result": 2,
-     "reason": "subtract the ones digits: 10 − 8"
+     "reason": "subtract the hundreds digits: 10 − 8"
     },
     {
      "id": "s13",
@@ -170,7 +170,7 @@
       "step:s7#1"
      ],
      "result": "no regroup",
-     "reason": "2 is at least 2, so subtract the tens as they are",
+     "reason": "2 is at least 2, so subtract the thousands as they are",
      "kind": "decision",
      "options": [
       "regroup",
@@ -180,13 +180,13 @@
     },
     {
      "id": "s14",
-     "rule": "sub.fact",
+     "rule": "sub.self",
      "inputs": [
       "step:s10",
       "step:s7#1"
      ],
      "result": 0,
-     "reason": "subtract the tens digits: 2 − 2"
+     "reason": "subtract the thousands digits: 2 − 2: nothing is left"
     },
     {
      "id": "s15",
@@ -254,7 +254,7 @@
       "step:s19#0"
      ],
      "result": "no regroup",
-     "reason": "9 is at least 8, so subtract the ones as they are",
+     "reason": "9 is at least 8, so subtract the tens as they are",
      "kind": "decision",
      "options": [
       "regroup",
@@ -270,7 +270,7 @@
       "step:s19#0"
      ],
      "result": 1,
-     "reason": "subtract the ones digits: 9 − 8"
+     "reason": "subtract the tens digits: 9 − 8"
     },
     {
      "id": "s22",
@@ -280,7 +280,7 @@
       "step:s19#1"
      ],
      "result": "no regroup",
-     "reason": "2 is at least 2, so subtract the tens as they are",
+     "reason": "2 is at least 2, so subtract the hundreds as they are",
      "kind": "decision",
      "options": [
       "regroup",
@@ -290,13 +290,13 @@
     },
     {
      "id": "s23",
-     "rule": "sub.fact",
+     "rule": "sub.self",
      "inputs": [
       "step:s12",
       "step:s19#1"
      ],
      "result": 0,
-     "reason": "subtract the tens digits: 2 − 2"
+     "reason": "subtract the hundreds digits: 2 − 2: nothing is left"
     },
     {
      "id": "s24",
@@ -306,7 +306,7 @@
       "step:s1#0"
      ],
      "result": 15,
-     "reason": "1 tens left and 5 ones make 15 ones"
+     "reason": "1 ten left and 5 ones make 15 ones"
     },
     {
      "id": "s25",

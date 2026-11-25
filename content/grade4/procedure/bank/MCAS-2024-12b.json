@@ -28,40 +28,37 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "op.div",
+     "rule": "rel.factor",
      "inputs": [
       "given:story#0"
-     ],
-     "result": "÷",
-     "reason": "the product and one factor are known: divide",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s2",
-     "rule": "bind.div",
-     "inputs": [
-      "given:story#0",
-      "step:s1"
      ],
      "result": [
       49,
       7
      ],
-     "reason": "the numbers it works on: 49 ÷ 7"
+     "reason": "the product 49 and the factor 7 are known: the other factor is missing"
+    },
+    {
+     "id": "s2",
+     "rule": "meth.divide",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "÷",
+     "reason": "divide: 49 ÷ 7",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
     },
     {
      "id": "s3",
      "rule": "div.fact",
      "inputs": [
-      "step:s2#0",
-      "step:s2#1"
+      "step:s1#0",
+      "step:s1#1"
      ],
      "result": 7,
      "reason": "49 ÷ 7: 7 × 7 = 49"
@@ -69,45 +66,42 @@
    ]
   },
   {
-   "method": "taught: missing factor by ×",
+   "method": "taught: the unknown from 49 and 7 by ×",
    "answer": "step:s3",
    "steps": [
     {
      "id": "s1",
-     "rule": "op.mul",
+     "rule": "rel.factor",
      "inputs": [
       "given:story#0"
      ],
-     "result": "×",
-     "reason": "the product and one factor are known: the factor times the other makes the product",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
+     "result": [
+      49,
+      7
      ],
-     "feature": "the situation the clause describes"
+     "reason": "the product 49 and the factor 7 are known: the other factor is missing"
     },
     {
      "id": "s2",
-     "rule": "bind.mul",
+     "rule": "meth.recall_factor",
      "inputs": [
-      "given:story#0",
       "step:s1"
      ],
-     "result": [
-      7,
-      49
+     "result": "×",
+     "reason": "recall the fact: 7 × ? = 49",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
      ],
-     "reason": "the numbers it works on: 7 × ? = 49"
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
     },
     {
      "id": "s3",
      "rule": "mul.missing_fact",
      "inputs": [
-      "step:s2#0",
-      "step:s2#1"
+      "step:s1#1",
+      "step:s1#0"
      ],
      "result": 7,
      "reason": "7 × what is 49? 7"

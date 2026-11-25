@@ -29,41 +29,38 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "op.div",
+     "rule": "rel.factor",
      "inputs": [
       "given:story#0"
-     ],
-     "result": "÷",
-     "reason": "groups of a known size: divide to find how many groups",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s2",
-     "rule": "bind.div",
-     "inputs": [
-      "given:story#0",
-      "step:s1"
      ],
      "result": [
       27,
       3
      ],
-     "reason": "the numbers it works on: 27 ÷ 3"
+     "reason": "27 in groups of 3: 3 times the number of groups makes 27, so that number is the missing factor"
+    },
+    {
+     "id": "s2",
+     "rule": "meth.divide",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "÷",
+     "reason": "divide: 27 ÷ 3",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
     },
     {
      "id": "s3",
      "rule": "eq.write",
      "inputs": [
-      "step:s2#0",
-      "step:s1",
-      "step:s2#1",
+      "step:s1#0",
+      "step:s2",
+      "step:s1#1",
       "given:letter"
      ],
      "result": "27 ÷ 3 = n",
@@ -73,8 +70,8 @@
      "id": "s4",
      "rule": "div.fact",
      "inputs": [
-      "step:s2#0",
-      "step:s2#1"
+      "step:s1#0",
+      "step:s1#1"
      ],
      "result": 9,
      "reason": "27 ÷ 3: 3 × 9 = 27"
@@ -95,47 +92,44 @@
    ]
   },
   {
-   "method": "taught: how many groups by ×",
+   "method": "taught: the unknown from 27 and 3 by ×",
    "answer": "step:s5",
    "steps": [
     {
      "id": "s1",
-     "rule": "op.mul",
+     "rule": "rel.factor",
      "inputs": [
       "given:story#0"
      ],
-     "result": "×",
-     "reason": "groups of a known size: the size times the number of groups makes the total",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
+     "result": [
+      27,
+      3
      ],
-     "feature": "the situation the clause describes"
+     "reason": "27 in groups of 3: 3 times the number of groups makes 27, so that number is the missing factor"
     },
     {
      "id": "s2",
-     "rule": "bind.mul",
+     "rule": "meth.recall_factor",
      "inputs": [
-      "given:story#0",
       "step:s1"
      ],
-     "result": [
-      3,
-      27
+     "result": "×",
+     "reason": "recall the fact: 3 × ? = 27",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
      ],
-     "reason": "the numbers it works on: 3 × ? = 27"
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
     },
     {
      "id": "s3",
      "rule": "eq.write_missing",
      "inputs": [
-      "step:s2#0",
-      "step:s1",
+      "step:s1#1",
+      "step:s2",
       "given:letter",
-      "step:s2#1"
+      "step:s1#0"
      ],
      "result": "3 × n = 27",
      "reason": "write the equation, with the letter for the number of pens"
@@ -144,8 +138,8 @@
      "id": "s4",
      "rule": "mul.missing_fact",
      "inputs": [
-      "step:s2#0",
-      "step:s2#1"
+      "step:s1#1",
+      "step:s1#0"
      ],
      "result": 9,
      "reason": "3 × what is 27? 9"

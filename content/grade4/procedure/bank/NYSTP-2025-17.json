@@ -37,43 +37,25 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s26",
+   "answer": "step:s18",
    "steps": [
     {
      "id": "s1",
-     "rule": "op.mul",
+     "rule": "rel.product",
      "inputs": [
       "given:story#0"
-     ],
-     "result": "×",
-     "reason": "equal groups, and the total is not known: multiply",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s2",
-     "rule": "bind.mul",
-     "inputs": [
-      "given:story#0",
-      "step:s1"
      ],
      "result": [
       4,
       12
      ],
-     "reason": "the numbers it works on: 4 × 12"
+     "reason": "equal groups, 4 and 12, and the total is wanted: it is the product of the two"
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "pv.split",
      "inputs": [
-      "step:s2#1"
+      "step:s1#1"
      ],
      "result": [
       2,
@@ -82,151 +64,62 @@
      "reason": "write the pencils in a box, 12, in the place-value chart, one digit per place"
     },
     {
-     "id": "s4",
-     "rule": "mul.decide_use",
+     "id": "s3",
+     "rule": "mul.one",
      "inputs": [
-      "step:s3#1"
+      "step:s1#0",
+      "step:s2#1"
      ],
-     "result": "multiply this place",
-     "reason": "1 tens in the pencils in a box: multiply it",
-     "kind": "decision",
-     "options": [
-      "multiply this place",
-      "skip this place"
+     "result": 4,
+     "reason": "1 × 4 is 4"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s3"
      ],
-     "feature": "the digit in this place is not 0"
+     "result": 40,
+     "reason": "1 ten × 4 = 4 tens, which is 40"
     },
     {
      "id": "s5",
-     "rule": "mul.decide_use",
-     "inputs": [
-      "step:s3#0"
-     ],
-     "result": "multiply this place",
-     "reason": "2 ones in the pencils in a box: multiply it",
-     "kind": "decision",
-     "options": [
-      "multiply this place",
-      "skip this place"
-     ],
-     "feature": "the digit in this place is not 0"
-    },
-    {
-     "id": "s6",
      "rule": "mul.fact",
      "inputs": [
-      "step:s3#1",
-      "step:s2#0"
-     ],
-     "result": 4,
-     "reason": "1 × 4 = 4"
-    },
-    {
-     "id": "s7",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": 40,
-     "reason": "1 tens × 4 = 4 tens, which is 40"
-    },
-    {
-     "id": "s8",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s3#0",
-      "step:s2#0"
+      "step:s2#0",
+      "step:s1#0"
      ],
      "result": 8,
      "reason": "2 × 4 = 8"
     },
     {
-     "id": "s9",
-     "rule": "pv.split",
+     "id": "s6",
+     "rule": "pv.combine",
      "inputs": [
-      "step:s7"
-     ],
-     "result": [
-      0,
-      4
-     ],
-     "reason": "write the total so far, 40, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s10",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s8"
-     ],
-     "result": [
-      8
-     ],
-     "reason": "write the next of the partial products, 8, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s11",
-     "rule": "copy",
-     "inputs": [
-      "step:s10#0"
-     ],
-     "result": 8,
-     "reason": "0 in the other number's ones: bring the 8 down"
-    },
-    {
-     "id": "s12",
-     "rule": "copy",
-     "inputs": [
-      "step:s9#1"
-     ],
-     "result": 4,
-     "reason": "nothing in the other number's tens: bring the 4 down"
-    },
-    {
-     "id": "s13",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s12",
-      "step:s11"
+      "step:s4",
+      "step:s5"
      ],
      "result": 48,
-     "reason": "read the sum off the chart: 48"
+     "reason": "no two of them share a place: write each digit in its place, 48"
     },
     {
-     "id": "s14",
-     "rule": "op.div",
-     "inputs": [
-      "given:story#1"
-     ],
-     "result": "÷",
-     "reason": "shared equally among a known number: divide",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s15",
-     "rule": "bind.div",
+     "id": "s7",
+     "rule": "rel.factor",
      "inputs": [
       "given:story#1",
-      "step:s14",
-      "step:s13"
+      "step:s6"
      ],
      "result": [
       48,
       3
      ],
-     "reason": "the numbers it works on: 48 ÷ 3"
+     "reason": "48 shared equally among 3: one share times 3 makes 48, so the share is the missing factor"
     },
     {
-     "id": "s16",
+     "id": "s8",
      "rule": "pv.split",
      "inputs": [
-      "step:s15#0"
+      "step:s7#0"
      ],
      "result": [
       8,
@@ -235,11 +128,11 @@
      "reason": "write the pencils, 48, in the place-value chart, one digit per place"
     },
     {
-     "id": "s17",
+     "id": "s9",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s16#1",
-      "step:s15#1"
+      "step:s8#1",
+      "step:s7#1"
      ],
      "result": "divide",
      "reason": "4 tens is at least 3: make groups of 3",
@@ -251,51 +144,51 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s18",
+     "id": "s10",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s16#1",
-      "step:s15#1"
+      "step:s8#1",
+      "step:s7#1"
      ],
      "result": 1,
      "reason": "how many 3s fit in 4 tens? 1, so 1 in the tens of the quotient"
     },
     {
-     "id": "s19",
-     "rule": "mul.fact",
+     "id": "s11",
+     "rule": "mul.one",
      "inputs": [
-      "step:s18",
-      "step:s15#1"
+      "step:s7#1",
+      "step:s10"
      ],
      "result": 3,
-     "reason": "1 × 3 = 3 tens used"
+     "reason": "1 × 3 is 3 tens used"
     },
     {
-     "id": "s20",
+     "id": "s12",
      "rule": "sub.fact",
      "inputs": [
-      "step:s16#1",
-      "step:s19"
+      "step:s8#1",
+      "step:s11"
      ],
      "result": 1,
      "reason": "4 − 3"
     },
     {
-     "id": "s21",
+     "id": "s13",
      "rule": "pv.count_units",
      "inputs": [
-      "step:s20",
-      "step:s16#0"
+      "step:s12",
+      "step:s8#0"
      ],
      "result": 18,
-     "reason": "1 tens left and 8 ones make 18 ones"
+     "reason": "1 ten left and 8 ones make 18 ones"
     },
     {
-     "id": "s22",
+     "id": "s14",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s21",
-      "step:s15#1"
+      "step:s13",
+      "step:s7#1"
      ],
      "result": "divide",
      "reason": "18 ones is at least 3: make groups of 3",
@@ -307,41 +200,41 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s23",
+     "id": "s15",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s21",
-      "step:s15#1"
+      "step:s13",
+      "step:s7#1"
      ],
      "result": 6,
      "reason": "how many 3s fit in 18 ones? 6, so 6 in the ones of the quotient"
     },
     {
-     "id": "s24",
+     "id": "s16",
      "rule": "mul.fact",
      "inputs": [
-      "step:s23",
-      "step:s15#1"
+      "step:s15",
+      "step:s7#1"
      ],
      "result": 18,
      "reason": "6 × 3 = 18 ones used"
     },
     {
-     "id": "s25",
-     "rule": "sub.fact",
+     "id": "s17",
+     "rule": "sub.self",
      "inputs": [
-      "step:s21",
-      "step:s24"
+      "step:s13",
+      "step:s16"
      ],
      "result": 0,
-     "reason": "18 − 18"
+     "reason": "18 − 18: nothing is left"
     },
     {
-     "id": "s26",
+     "id": "s18",
      "rule": "pv.compose",
      "inputs": [
-      "step:s18",
-      "step:s23"
+      "step:s10",
+      "step:s15"
      ],
      "result": 16,
      "reason": "read the quotient: the groups from each place off the chart: 16"

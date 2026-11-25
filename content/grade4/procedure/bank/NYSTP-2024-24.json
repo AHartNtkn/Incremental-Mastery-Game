@@ -14,7 +14,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s18",
+   "answer": "step:s16",
    "steps": [
     {
      "id": "s1",
@@ -34,7 +34,7 @@
       "given:m"
      ],
      "result": 15,
-     "reason": "1 group of 15 is 15"
+     "reason": "1 × 15 is 15"
     },
     {
      "id": "s3",
@@ -44,7 +44,7 @@
       "given:c_d"
      ],
      "result": "scale one fraction",
-     "reason": "20 is a multiple of 4: rewrite the fraction in fourths as parts of size 1/20",
+     "reason": "20 is a multiple of 4: rewrite the fraction in fourths as twentieths",
      "kind": "decision",
      "options": [
       "already the same",
@@ -77,55 +77,25 @@
     },
     {
      "id": "s6",
-     "rule": "mul.decide_use",
+     "rule": "mul.one",
      "inputs": [
+      "step:s4",
       "step:s5#1"
      ],
-     "result": "multiply this place",
-     "reason": "1 tens in the numerator: multiply it",
-     "kind": "decision",
-     "options": [
-      "multiply this place",
-      "skip this place"
-     ],
-     "feature": "the digit in this place is not 0"
+     "result": 5,
+     "reason": "1 × 5 is 5"
     },
     {
      "id": "s7",
-     "rule": "mul.decide_use",
+     "rule": "pv.term_tens",
      "inputs": [
-      "step:s5#0"
+      "step:s6"
      ],
-     "result": "multiply this place",
-     "reason": "5 ones in the numerator: multiply it",
-     "kind": "decision",
-     "options": [
-      "multiply this place",
-      "skip this place"
-     ],
-     "feature": "the digit in this place is not 0"
+     "result": 50,
+     "reason": "1 ten × 5 = 5 tens, which is 50"
     },
     {
      "id": "s8",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s5#1",
-      "step:s4"
-     ],
-     "result": 5,
-     "reason": "1 × 5 = 5"
-    },
-    {
-     "id": "s9",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s8"
-     ],
-     "result": 50,
-     "reason": "1 tens × 5 = 5 tens, which is 50"
-    },
-    {
-     "id": "s10",
      "rule": "mul.fact",
      "inputs": [
       "step:s5#0",
@@ -135,10 +105,10 @@
      "reason": "5 × 5 = 25"
     },
     {
-     "id": "s11",
+     "id": "s9",
      "rule": "pv.split",
      "inputs": [
-      "step:s9"
+      "step:s7"
      ],
      "result": [
       0,
@@ -147,10 +117,10 @@
      "reason": "write the total so far, 50, in the place-value chart, one digit per place"
     },
     {
-     "id": "s12",
+     "id": "s10",
      "rule": "pv.split",
      "inputs": [
-      "step:s10"
+      "step:s8"
      ],
      "result": [
       5,
@@ -159,29 +129,29 @@
      "reason": "write the next of the partial products, 25, in the place-value chart, one digit per place"
     },
     {
-     "id": "s13",
+     "id": "s11",
      "rule": "copy",
      "inputs": [
-      "step:s12#0"
+      "step:s10#0"
      ],
      "result": 5,
      "reason": "0 in the other number's ones: bring the 5 down"
     },
     {
-     "id": "s14",
+     "id": "s12",
      "rule": "add.fact",
      "inputs": [
-      "step:s11#1",
-      "step:s12#1"
+      "step:s9#1",
+      "step:s10#1"
      ],
      "result": 7,
      "reason": "add the tens digits: 5 + 2"
     },
     {
-     "id": "s15",
+     "id": "s13",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s14"
+      "step:s12"
      ],
      "result": "no carry",
      "reason": "7 is less than 10: it stays in the tens",
@@ -193,30 +163,30 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s16",
+     "id": "s14",
      "rule": "pv.compose",
      "inputs": [
-      "step:s14",
-      "step:s13"
+      "step:s12",
+      "step:s11"
      ],
      "result": 75,
      "reason": "read the sum off the chart: 75"
     },
     {
-     "id": "s17",
+     "id": "s15",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s16",
+      "step:s14",
       "step:s2"
      ],
      "result": ">",
-     "reason": "same-size parts, so compare how many: 75 and 15"
+     "reason": "both in twentieths: compare how many, 75 and 15"
     },
     {
-     "id": "s18",
+     "id": "s16",
      "rule": "test.is_equal",
      "inputs": [
-      "step:s17"
+      "step:s15"
      ],
      "result": false,
      "reason": "the two sides are equal only if the fractions are"

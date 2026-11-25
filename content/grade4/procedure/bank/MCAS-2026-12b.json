@@ -17,7 +17,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s41",
+   "answer": "step:s37",
    "steps": [
     {
      "id": "s1",
@@ -143,66 +143,28 @@
     },
     {
      "id": "s12",
-     "rule": "copy",
+     "rule": "pv.combine",
      "inputs": [
-      "step:s2#0"
+      "given:target",
+      "step:s1"
      ],
-     "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
+     "result": 4500,
+     "reason": "no two of them share a place: write each digit in its place, 4,500"
     },
     {
      "id": "s13",
-     "rule": "copy",
-     "inputs": [
-      "step:s2#1"
-     ],
-     "result": 0,
-     "reason": "0 in the other number's tens: bring the 0 down"
-    },
-    {
-     "id": "s14",
-     "rule": "copy",
-     "inputs": [
-      "step:s3#2"
-     ],
-     "result": 5,
-     "reason": "0 in the other number's hundreds: bring the 5 down"
-    },
-    {
-     "id": "s15",
-     "rule": "copy",
-     "inputs": [
-      "step:s2#3"
-     ],
-     "result": 4,
-     "reason": "nothing in the other number's thousands: bring the 4 down"
-    },
-    {
-     "id": "s16",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s15",
-      "step:s14",
-      "step:s13",
-      "step:s12"
-     ],
-     "result": 4500,
-     "reason": "read the sum off the chart: 4500"
-    },
-    {
-     "id": "s17",
      "rule": "cnt.prev",
      "inputs": [
-      "step:s16"
+      "step:s12"
      ],
      "result": 4499,
      "reason": "4,500 already rounds up to the next 1,000; the largest that rounds to 4,000 is 4,499"
     },
     {
-     "id": "s18",
+     "id": "s14",
      "rule": "pv.split",
      "inputs": [
-      "step:s17"
+      "step:s13"
      ],
      "result": [
       9,
@@ -213,7 +175,7 @@
      "reason": "write the greatest number in the range, 4,499, in the place-value chart, one digit per place"
     },
     {
-     "id": "s19",
+     "id": "s15",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#0",
@@ -223,10 +185,10 @@
      "reason": "9 against 3, the thousands of 3,500"
     },
     {
-     "id": "s20",
+     "id": "s16",
      "rule": "card.decide_fits_low",
      "inputs": [
-      "step:s19"
+      "step:s15"
      ],
      "result": "it fits",
      "reason": "9 is not less than 3",
@@ -238,20 +200,20 @@
      "feature": "the card is at least the digit of the least number in this place"
     },
     {
-     "id": "s21",
+     "id": "s17",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#0",
-      "step:s18#3"
+      "step:s14#3"
      ],
      "result": ">",
      "reason": "9 against 4, the thousands of 4,499"
     },
     {
-     "id": "s22",
+     "id": "s18",
      "rule": "card.decide_too_big",
      "inputs": [
-      "step:s21"
+      "step:s17"
      ],
      "result": "too big",
      "reason": "9 is more than 4: the number would be above 4,499",
@@ -263,7 +225,7 @@
      "feature": "the card is at most the digit of the greatest number in this place"
     },
     {
-     "id": "s23",
+     "id": "s19",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#2",
@@ -273,10 +235,10 @@
      "reason": "8 against 3, the thousands of 3,500"
     },
     {
-     "id": "s24",
+     "id": "s20",
      "rule": "card.decide_fits_low",
      "inputs": [
-      "step:s23"
+      "step:s19"
      ],
      "result": "it fits",
      "reason": "8 is not less than 3",
@@ -288,20 +250,20 @@
      "feature": "the card is at least the digit of the least number in this place"
     },
     {
-     "id": "s25",
+     "id": "s21",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#2",
-      "step:s18#3"
+      "step:s14#3"
      ],
      "result": ">",
      "reason": "8 against 4, the thousands of 4,499"
     },
     {
-     "id": "s26",
+     "id": "s22",
      "rule": "card.decide_too_big",
      "inputs": [
-      "step:s25"
+      "step:s21"
      ],
      "result": "too big",
      "reason": "8 is more than 4: the number would be above 4,499",
@@ -313,7 +275,7 @@
      "feature": "the card is at most the digit of the greatest number in this place"
     },
     {
-     "id": "s27",
+     "id": "s23",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#3",
@@ -323,10 +285,10 @@
      "reason": "5 against 3, the thousands of 3,500"
     },
     {
-     "id": "s28",
+     "id": "s24",
      "rule": "card.decide_fits_low",
      "inputs": [
-      "step:s27"
+      "step:s23"
      ],
      "result": "it fits",
      "reason": "5 is not less than 3",
@@ -338,20 +300,20 @@
      "feature": "the card is at least the digit of the least number in this place"
     },
     {
-     "id": "s29",
+     "id": "s25",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#3",
-      "step:s18#3"
+      "step:s14#3"
      ],
      "result": ">",
      "reason": "5 against 4, the thousands of 4,499"
     },
     {
-     "id": "s30",
+     "id": "s26",
      "rule": "card.decide_too_big",
      "inputs": [
-      "step:s29"
+      "step:s25"
      ],
      "result": "too big",
      "reason": "5 is more than 4: the number would be above 4,499",
@@ -363,7 +325,7 @@
      "feature": "the card is at most the digit of the greatest number in this place"
     },
     {
-     "id": "s31",
+     "id": "s27",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#1",
@@ -373,10 +335,10 @@
      "reason": "3 against 3, the thousands of 3,500"
     },
     {
-     "id": "s32",
+     "id": "s28",
      "rule": "card.decide_fits_low",
      "inputs": [
-      "step:s31"
+      "step:s27"
      ],
      "result": "it fits",
      "reason": "3 is not less than 3",
@@ -388,20 +350,20 @@
      "feature": "the card is at least the digit of the least number in this place"
     },
     {
-     "id": "s33",
+     "id": "s29",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#1",
-      "step:s18#3"
+      "step:s14#3"
      ],
      "result": "<",
      "reason": "3 against 4, the thousands of 4,499"
     },
     {
-     "id": "s34",
+     "id": "s30",
      "rule": "card.decide_fits_high",
      "inputs": [
-      "step:s33"
+      "step:s29"
      ],
      "result": "it fits",
      "reason": "3 is not more than 4",
@@ -413,7 +375,7 @@
      "feature": "the card is at most the digit of the greatest number in this place"
     },
     {
-     "id": "s35",
+     "id": "s31",
      "rule": "copy",
      "inputs": [
       "given:cards#1"
@@ -422,7 +384,7 @@
      "reason": "put the 3 in the thousands"
     },
     {
-     "id": "s36",
+     "id": "s32",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#0",
@@ -432,10 +394,10 @@
      "reason": "9 against 5, the hundreds of 3,500"
     },
     {
-     "id": "s37",
+     "id": "s33",
      "rule": "card.decide_fits_low",
      "inputs": [
-      "step:s36"
+      "step:s32"
      ],
      "result": "it fits",
      "reason": "9 is not less than 5",
@@ -447,7 +409,7 @@
      "feature": "the card is at least the digit of the least number in this place"
     },
     {
-     "id": "s38",
+     "id": "s34",
      "rule": "copy",
      "inputs": [
       "given:cards#0"
@@ -456,7 +418,7 @@
      "reason": "put the 9 in the hundreds"
     },
     {
-     "id": "s39",
+     "id": "s35",
      "rule": "copy",
      "inputs": [
       "given:cards#2"
@@ -465,7 +427,7 @@
      "reason": "put the 8 in the tens: the number is already inside the range, so any card fits"
     },
     {
-     "id": "s40",
+     "id": "s36",
      "rule": "copy",
      "inputs": [
       "given:cards#3"
@@ -474,13 +436,13 @@
      "reason": "put the 5 in the ones: the number is already inside the range, so any card fits"
     },
     {
-     "id": "s41",
+     "id": "s37",
      "rule": "pv.compose",
      "inputs": [
+      "step:s31",
+      "step:s34",
       "step:s35",
-      "step:s38",
-      "step:s39",
-      "step:s40"
+      "step:s36"
      ],
      "result": 3985,
      "reason": "read the number off the chart: 3985"

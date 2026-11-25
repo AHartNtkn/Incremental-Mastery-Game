@@ -126,23 +126,23 @@
     },
     {
      "id": "s10",
-     "rule": "mul.fact",
+     "rule": "mul.one",
      "inputs": [
-      "step:s9",
-      "given:b"
+      "given:b",
+      "step:s9"
      ],
      "result": 4,
-     "reason": "1 × 4 = 4 tens used"
+     "reason": "1 × 4 is 4 tens used"
     },
     {
      "id": "s11",
-     "rule": "sub.fact",
+     "rule": "sub.self",
      "inputs": [
       "step:s1#1",
       "step:s10"
      ],
      "result": 0,
-     "reason": "4 − 4"
+     "reason": "4 − 4: nothing is left"
     },
     {
      "id": "s12",

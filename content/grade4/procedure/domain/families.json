@@ -1884,7 +1884,7 @@
   },
   "fixed": {},
   "checker": "other_rectangle",
-  "method": "One right answer: the k by A ÷ k rectangle, found by the factor search (1, 2, … in turn, as in\nteacher.factor_pairs) up to k; it is different when k is neither side of the given rectangle."
+  "method": "Any other pair of sides whose product is A (LOG item 39). Three taught routes: 1 by A (1 is\na factor of every number); a times fact with product A, recalled; or a chosen side k, with A ÷ k\nfound by dividing. Each is checked to be a different rectangle."
  },
  {
   "id": "angle_missing",
@@ -2424,14 +2424,26 @@
   "method": null
  },
  {
-  "id": "step:op.div",
+  "id": "step:rel.factor",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of op.div",
+  "requested": "the result of one step of rel.factor",
   "params": {},
   "fixed": {},
-  "checker": "step:op.div",
+  "checker": "step:rel.factor",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:meth.recall_factor",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of meth.recall_factor",
+  "params": {},
+  "fixed": {},
+  "checker": "step:meth.recall_factor",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2461,14 +2473,28 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:dec.read",
+  "id": "step:cnt.meth_next",
   "givens": [
-   "in0"
+   "in0",
+   "in1"
   ],
-  "requested": "the result of one step of dec.read",
+  "requested": "the result of one step of cnt.meth_next",
   "params": {},
   "fixed": {},
-  "checker": "step:dec.read",
+  "checker": "step:cnt.meth_next",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:cnt.meth_choose",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of cnt.meth_choose",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cnt.meth_choose",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2498,6 +2524,47 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
+  "id": "step:dec.in_units",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of dec.in_units",
+  "params": {},
+  "fixed": {},
+  "checker": "step:dec.in_units",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:mix.meth_wholes",
+  "givens": [
+   "in0",
+   "in1",
+   "in2",
+   "in3",
+   "in4"
+  ],
+  "requested": "the result of one step of mix.meth_wholes",
+  "params": {},
+  "fixed": {},
+  "checker": "step:mix.meth_wholes",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:mul.double",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of mul.double",
+  "params": {},
+  "fixed": {},
+  "checker": "step:mul.double",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
   "id": "step:pv.split",
   "givens": [
    "in0"
@@ -2510,15 +2577,14 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:div.decide_divide",
+  "id": "step:fac.pick_side",
   "givens": [
-   "in0",
-   "in1"
+   "in0"
   ],
-  "requested": "the result of one step of div.decide_divide",
+  "requested": "the result of one step of fac.pick_side",
   "params": {},
   "fixed": {},
-  "checker": "step:div.decide_divide",
+  "checker": "step:fac.pick_side",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2532,66 +2598,6 @@
   "params": {},
   "fixed": {},
   "checker": "step:pv.place_of",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:rnd.decide_down",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of rnd.decide_down",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rnd.decide_down",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:op.mul",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of op.mul",
-  "params": {},
-  "fixed": {},
-  "checker": "step:op.mul",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:rnd.decide_up",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of rnd.decide_up",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rnd.decide_up",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:op.sub",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of op.sub",
-  "params": {},
-  "fixed": {},
-  "checker": "step:op.sub",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:mul.decide_use",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of mul.decide_use",
-  "params": {},
-  "fixed": {},
-  "checker": "step:mul.decide_use",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2620,38 +2626,26 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:test.zero",
+  "id": "step:rnd.decide_down",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of test.zero",
+  "requested": "the result of one step of rnd.decide_down",
   "params": {},
   "fixed": {},
-  "checker": "step:test.zero",
+  "checker": "step:rnd.decide_down",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:mul.double",
+  "id": "step:rnd.decide_up",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of mul.double",
+  "requested": "the result of one step of rnd.decide_up",
   "params": {},
   "fixed": {},
-  "checker": "step:mul.double",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:op.add",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of op.add",
-  "params": {},
-  "fixed": {},
-  "checker": "step:op.add",
+  "checker": "step:rnd.decide_up",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2701,18 +2695,6 @@
   "params": {},
   "fixed": {},
   "checker": "step:fac.decide_try",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:test.even",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of test.even",
-  "params": {},
-  "fixed": {},
-  "checker": "step:test.even",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },

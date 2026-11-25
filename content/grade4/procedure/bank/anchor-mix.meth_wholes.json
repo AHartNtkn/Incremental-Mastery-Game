@@ -1,0 +1,40 @@
+{
+ "id": "anchor-mix.meth_wholes",
+ "family": "step:mix.meth_wholes",
+ "numbers": "written (the inputs of MCAS-2025-3d step s1)",
+ "params": {},
+ "givens": {
+  "in0": 7,
+  "in1": 3,
+  "in2": 4,
+  "in3": 1,
+  "in4": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mix.meth_wholes",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2",
+      "given:in3",
+      "given:in4"
+     ],
+     "result": "wholes and parts separately",
+     "reason": "wholes and parts separately",
+     "kind": "decision",
+     "options": [
+      "wholes and parts separately",
+      "turn each into parts"
+     ],
+     "feature": "either works: add or subtract the wholes and the parts, or turn each mixed number into parts first"
+    }
+   ]
+  }
+ ]
+}

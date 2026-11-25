@@ -60,67 +60,46 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "op.div",
+     "rule": "rel.factor",
      "inputs": [
       "given:story#0"
-     ],
-     "result": "÷",
-     "reason": "the product and one factor are known: divide",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s2",
-     "rule": "bind.div",
-     "inputs": [
-      "given:story#0",
-      "step:s1"
      ],
      "result": [
       32,
       4
      ],
-     "reason": "the numbers it works on: 32 ÷ 4"
+     "reason": "the product 32 and the factor 4 are known: the other factor is missing"
+    },
+    {
+     "id": "s2",
+     "rule": "meth.divide",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "÷",
+     "reason": "divide: 32 ÷ 4",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
     },
     {
      "id": "s3",
      "rule": "div.fact",
      "inputs": [
-      "step:s2#0",
-      "step:s2#1"
+      "step:s1#0",
+      "step:s1#1"
      ],
      "result": 8,
      "reason": "32 ÷ 4: 4 × 8 = 32"
     },
     {
      "id": "s4",
-     "rule": "op.add",
-     "inputs": [
-      "given:story#1"
-     ],
-     "result": "+",
-     "reason": "the distance around is the sides added together",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s5",
-     "rule": "bind.add",
+     "rule": "geo.rect_sides",
      "inputs": [
       "given:story#1",
-      "step:s4",
       "step:s3"
      ],
      "result": [
@@ -129,7 +108,22 @@
       4,
       8
      ],
-     "reason": "the numbers it works on: 4 + 8 + 4 + 8"
+     "reason": "a rectangle has two sides of 4 and two of 8"
+    },
+    {
+     "id": "s5",
+     "rule": "rel.sum",
+     "inputs": [
+      "given:story#1",
+      "step:s4"
+     ],
+     "result": [
+      4,
+      8,
+      4,
+      8
+     ],
+     "reason": "the distance around is the sum of the 4 sides"
     },
     {
      "id": "s6",
@@ -254,67 +248,46 @@
     },
     {
      "id": "s17",
-     "rule": "op.div",
+     "rule": "rel.factor",
      "inputs": [
       "given:story#0"
-     ],
-     "result": "÷",
-     "reason": "the product and one factor are known: divide",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s18",
-     "rule": "bind.div",
-     "inputs": [
-      "given:story#0",
-      "step:s17"
      ],
      "result": [
       25,
       5
      ],
-     "reason": "the numbers it works on: 25 ÷ 5"
+     "reason": "the product 25 and the factor 5 are known: the other factor is missing"
+    },
+    {
+     "id": "s18",
+     "rule": "meth.divide",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "÷",
+     "reason": "divide: 25 ÷ 5",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
     },
     {
      "id": "s19",
      "rule": "div.fact",
      "inputs": [
-      "step:s18#0",
-      "step:s18#1"
+      "step:s17#0",
+      "step:s17#1"
      ],
      "result": 5,
      "reason": "25 ÷ 5: 5 × 5 = 25"
     },
     {
      "id": "s20",
-     "rule": "op.add",
-     "inputs": [
-      "given:story#1"
-     ],
-     "result": "+",
-     "reason": "the distance around is the sides added together",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s21",
-     "rule": "bind.add",
+     "rule": "geo.rect_sides",
      "inputs": [
       "given:story#1",
-      "step:s20",
       "step:s19"
      ],
      "result": [
@@ -323,7 +296,22 @@
       5,
       5
      ],
-     "reason": "the numbers it works on: 5 + 5 + 5 + 5"
+     "reason": "a rectangle has two sides of 5 and two of 5"
+    },
+    {
+     "id": "s21",
+     "rule": "rel.sum",
+     "inputs": [
+      "given:story#1",
+      "step:s20"
+     ],
+     "result": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "reason": "the distance around is the sum of the 4 sides"
     },
     {
      "id": "s22",
@@ -474,72 +462,51 @@
    ]
   },
   {
-   "method": "taught: missing factor by ×",
+   "method": "taught: the unknown from 25 and 5 by ×",
    "answer": "step:s34",
    "steps": [
     {
      "id": "s1",
-     "rule": "op.div",
+     "rule": "rel.factor",
      "inputs": [
       "given:story#0"
-     ],
-     "result": "÷",
-     "reason": "the product and one factor are known: divide",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s2",
-     "rule": "bind.div",
-     "inputs": [
-      "given:story#0",
-      "step:s1"
      ],
      "result": [
       32,
       4
      ],
-     "reason": "the numbers it works on: 32 ÷ 4"
+     "reason": "the product 32 and the factor 4 are known: the other factor is missing"
+    },
+    {
+     "id": "s2",
+     "rule": "meth.divide",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "÷",
+     "reason": "divide: 32 ÷ 4",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
     },
     {
      "id": "s3",
      "rule": "div.fact",
      "inputs": [
-      "step:s2#0",
-      "step:s2#1"
+      "step:s1#0",
+      "step:s1#1"
      ],
      "result": 8,
      "reason": "32 ÷ 4: 4 × 8 = 32"
     },
     {
      "id": "s4",
-     "rule": "op.add",
-     "inputs": [
-      "given:story#1"
-     ],
-     "result": "+",
-     "reason": "the distance around is the sides added together",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s5",
-     "rule": "bind.add",
+     "rule": "geo.rect_sides",
      "inputs": [
       "given:story#1",
-      "step:s4",
       "step:s3"
      ],
      "result": [
@@ -548,7 +515,22 @@
       4,
       8
      ],
-     "reason": "the numbers it works on: 4 + 8 + 4 + 8"
+     "reason": "a rectangle has two sides of 4 and two of 8"
+    },
+    {
+     "id": "s5",
+     "rule": "rel.sum",
+     "inputs": [
+      "given:story#1",
+      "step:s4"
+     ],
+     "result": [
+      4,
+      8,
+      4,
+      8
+     ],
+     "reason": "the distance around is the sum of the 4 sides"
     },
     {
      "id": "s6",
@@ -673,67 +655,46 @@
     },
     {
      "id": "s17",
-     "rule": "op.mul",
+     "rule": "rel.factor",
      "inputs": [
       "given:story#0"
      ],
-     "result": "×",
-     "reason": "the product and one factor are known: the factor times the other makes the product",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
+     "result": [
+      25,
+      5
      ],
-     "feature": "the situation the clause describes"
+     "reason": "the product 25 and the factor 5 are known: the other factor is missing"
     },
     {
      "id": "s18",
-     "rule": "bind.mul",
+     "rule": "meth.recall_factor",
      "inputs": [
-      "given:story#0",
       "step:s17"
      ],
-     "result": [
-      5,
-      25
+     "result": "×",
+     "reason": "recall the fact: 5 × ? = 25",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
      ],
-     "reason": "the numbers it works on: 5 × ? = 25"
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
     },
     {
      "id": "s19",
      "rule": "mul.missing_fact",
      "inputs": [
-      "step:s18#0",
-      "step:s18#1"
+      "step:s17#1",
+      "step:s17#0"
      ],
      "result": 5,
      "reason": "5 × what is 25? 5"
     },
     {
      "id": "s20",
-     "rule": "op.add",
-     "inputs": [
-      "given:story#1"
-     ],
-     "result": "+",
-     "reason": "the distance around is the sides added together",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s21",
-     "rule": "bind.add",
+     "rule": "geo.rect_sides",
      "inputs": [
       "given:story#1",
-      "step:s20",
       "step:s19"
      ],
      "result": [
@@ -742,7 +703,22 @@
       5,
       5
      ],
-     "reason": "the numbers it works on: 5 + 5 + 5 + 5"
+     "reason": "a rectangle has two sides of 5 and two of 5"
+    },
+    {
+     "id": "s21",
+     "rule": "rel.sum",
+     "inputs": [
+      "given:story#1",
+      "step:s20"
+     ],
+     "result": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "reason": "the distance around is the sum of the 4 sides"
     },
     {
      "id": "s22",
@@ -893,72 +869,51 @@
    ]
   },
   {
-   "method": "taught: missing factor by ×",
+   "method": "taught: the unknown from 32 and 4 by ×",
    "answer": "step:s34",
    "steps": [
     {
      "id": "s1",
-     "rule": "op.mul",
+     "rule": "rel.factor",
      "inputs": [
       "given:story#0"
      ],
-     "result": "×",
-     "reason": "the product and one factor are known: the factor times the other makes the product",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
+     "result": [
+      32,
+      4
      ],
-     "feature": "the situation the clause describes"
+     "reason": "the product 32 and the factor 4 are known: the other factor is missing"
     },
     {
      "id": "s2",
-     "rule": "bind.mul",
+     "rule": "meth.recall_factor",
      "inputs": [
-      "given:story#0",
       "step:s1"
      ],
-     "result": [
-      4,
-      32
+     "result": "×",
+     "reason": "recall the fact: 4 × ? = 32",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
      ],
-     "reason": "the numbers it works on: 4 × ? = 32"
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
     },
     {
      "id": "s3",
      "rule": "mul.missing_fact",
      "inputs": [
-      "step:s2#0",
-      "step:s2#1"
+      "step:s1#1",
+      "step:s1#0"
      ],
      "result": 8,
      "reason": "4 × what is 32? 8"
     },
     {
      "id": "s4",
-     "rule": "op.add",
-     "inputs": [
-      "given:story#1"
-     ],
-     "result": "+",
-     "reason": "the distance around is the sides added together",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s5",
-     "rule": "bind.add",
+     "rule": "geo.rect_sides",
      "inputs": [
       "given:story#1",
-      "step:s4",
       "step:s3"
      ],
      "result": [
@@ -967,7 +922,22 @@
       4,
       8
      ],
-     "reason": "the numbers it works on: 4 + 8 + 4 + 8"
+     "reason": "a rectangle has two sides of 4 and two of 8"
+    },
+    {
+     "id": "s5",
+     "rule": "rel.sum",
+     "inputs": [
+      "given:story#1",
+      "step:s4"
+     ],
+     "result": [
+      4,
+      8,
+      4,
+      8
+     ],
+     "reason": "the distance around is the sum of the 4 sides"
     },
     {
      "id": "s6",
@@ -1092,67 +1062,46 @@
     },
     {
      "id": "s17",
-     "rule": "op.div",
+     "rule": "rel.factor",
      "inputs": [
       "given:story#0"
-     ],
-     "result": "÷",
-     "reason": "the product and one factor are known: divide",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s18",
-     "rule": "bind.div",
-     "inputs": [
-      "given:story#0",
-      "step:s17"
      ],
      "result": [
       25,
       5
      ],
-     "reason": "the numbers it works on: 25 ÷ 5"
+     "reason": "the product 25 and the factor 5 are known: the other factor is missing"
+    },
+    {
+     "id": "s18",
+     "rule": "meth.divide",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "÷",
+     "reason": "divide: 25 ÷ 5",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
     },
     {
      "id": "s19",
      "rule": "div.fact",
      "inputs": [
-      "step:s18#0",
-      "step:s18#1"
+      "step:s17#0",
+      "step:s17#1"
      ],
      "result": 5,
      "reason": "25 ÷ 5: 5 × 5 = 25"
     },
     {
      "id": "s20",
-     "rule": "op.add",
-     "inputs": [
-      "given:story#1"
-     ],
-     "result": "+",
-     "reason": "the distance around is the sides added together",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s21",
-     "rule": "bind.add",
+     "rule": "geo.rect_sides",
      "inputs": [
       "given:story#1",
-      "step:s20",
       "step:s19"
      ],
      "result": [
@@ -1161,7 +1110,22 @@
       5,
       5
      ],
-     "reason": "the numbers it works on: 5 + 5 + 5 + 5"
+     "reason": "a rectangle has two sides of 5 and two of 5"
+    },
+    {
+     "id": "s21",
+     "rule": "rel.sum",
+     "inputs": [
+      "given:story#1",
+      "step:s20"
+     ],
+     "result": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "reason": "the distance around is the sum of the 4 sides"
     },
     {
      "id": "s22",
@@ -1312,72 +1276,51 @@
    ]
   },
   {
-   "method": "taught: missing factor by ×, missing factor by ×",
+   "method": "taught: the unknown from 32 and 4 by ×, the unknown from 25 and 5 by ×",
    "answer": "step:s34",
    "steps": [
     {
      "id": "s1",
-     "rule": "op.mul",
+     "rule": "rel.factor",
      "inputs": [
       "given:story#0"
      ],
-     "result": "×",
-     "reason": "the product and one factor are known: the factor times the other makes the product",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
+     "result": [
+      32,
+      4
      ],
-     "feature": "the situation the clause describes"
+     "reason": "the product 32 and the factor 4 are known: the other factor is missing"
     },
     {
      "id": "s2",
-     "rule": "bind.mul",
+     "rule": "meth.recall_factor",
      "inputs": [
-      "given:story#0",
       "step:s1"
      ],
-     "result": [
-      4,
-      32
+     "result": "×",
+     "reason": "recall the fact: 4 × ? = 32",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
      ],
-     "reason": "the numbers it works on: 4 × ? = 32"
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
     },
     {
      "id": "s3",
      "rule": "mul.missing_fact",
      "inputs": [
-      "step:s2#0",
-      "step:s2#1"
+      "step:s1#1",
+      "step:s1#0"
      ],
      "result": 8,
      "reason": "4 × what is 32? 8"
     },
     {
      "id": "s4",
-     "rule": "op.add",
-     "inputs": [
-      "given:story#1"
-     ],
-     "result": "+",
-     "reason": "the distance around is the sides added together",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s5",
-     "rule": "bind.add",
+     "rule": "geo.rect_sides",
      "inputs": [
       "given:story#1",
-      "step:s4",
       "step:s3"
      ],
      "result": [
@@ -1386,7 +1329,22 @@
       4,
       8
      ],
-     "reason": "the numbers it works on: 4 + 8 + 4 + 8"
+     "reason": "a rectangle has two sides of 4 and two of 8"
+    },
+    {
+     "id": "s5",
+     "rule": "rel.sum",
+     "inputs": [
+      "given:story#1",
+      "step:s4"
+     ],
+     "result": [
+      4,
+      8,
+      4,
+      8
+     ],
+     "reason": "the distance around is the sum of the 4 sides"
     },
     {
      "id": "s6",
@@ -1511,67 +1469,46 @@
     },
     {
      "id": "s17",
-     "rule": "op.mul",
+     "rule": "rel.factor",
      "inputs": [
       "given:story#0"
      ],
-     "result": "×",
-     "reason": "the product and one factor are known: the factor times the other makes the product",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
+     "result": [
+      25,
+      5
      ],
-     "feature": "the situation the clause describes"
+     "reason": "the product 25 and the factor 5 are known: the other factor is missing"
     },
     {
      "id": "s18",
-     "rule": "bind.mul",
+     "rule": "meth.recall_factor",
      "inputs": [
-      "given:story#0",
       "step:s17"
      ],
-     "result": [
-      5,
-      25
+     "result": "×",
+     "reason": "recall the fact: 5 × ? = 25",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
      ],
-     "reason": "the numbers it works on: 5 × ? = 25"
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
     },
     {
      "id": "s19",
      "rule": "mul.missing_fact",
      "inputs": [
-      "step:s18#0",
-      "step:s18#1"
+      "step:s17#1",
+      "step:s17#0"
      ],
      "result": 5,
      "reason": "5 × what is 25? 5"
     },
     {
      "id": "s20",
-     "rule": "op.add",
-     "inputs": [
-      "given:story#1"
-     ],
-     "result": "+",
-     "reason": "the distance around is the sides added together",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s21",
-     "rule": "bind.add",
+     "rule": "geo.rect_sides",
      "inputs": [
       "given:story#1",
-      "step:s20",
       "step:s19"
      ],
      "result": [
@@ -1580,7 +1517,22 @@
       5,
       5
      ],
-     "reason": "the numbers it works on: 5 + 5 + 5 + 5"
+     "reason": "a rectangle has two sides of 5 and two of 5"
+    },
+    {
+     "id": "s21",
+     "rule": "rel.sum",
+     "inputs": [
+      "given:story#1",
+      "step:s20"
+     ],
+     "result": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "reason": "the distance around is the sum of the 4 sides"
     },
     {
      "id": "s22",

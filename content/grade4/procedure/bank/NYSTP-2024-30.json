@@ -24,7 +24,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s12",
+   "answer": "step:s11",
    "steps": [
     {
      "id": "s1",
@@ -37,40 +37,22 @@
     },
     {
      "id": "s2",
-     "rule": "op.div",
-     "inputs": [
-      "given:story#0"
-     ],
-     "result": "÷",
-     "reason": "shared equally among a known number: divide",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s3",
-     "rule": "bind.div",
+     "rule": "rel.factor",
      "inputs": [
       "given:story#0",
-      "step:s2",
       "step:s1"
      ],
      "result": [
       120,
       4
      ],
-     "reason": "the numbers it works on: 120 ÷ 4"
+     "reason": "120 shared equally among 4: one share times 4 makes 120, so the share is the missing factor"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "pv.split",
      "inputs": [
-      "step:s3#0"
+      "step:s2#0"
      ],
      "result": [
       0,
@@ -80,14 +62,14 @@
      "reason": "write the perimeter, 120, in the place-value chart, one digit per place"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "div.decide_zero",
      "inputs": [
-      "step:s4#2",
-      "step:s3#1"
+      "step:s3#2",
+      "step:s2#1"
      ],
      "result": "zero in this place",
-     "reason": "1 hundreds is less than 4: no group of 4 hundreds",
+     "reason": "1 hundred is less than 4: no group of 4 hundreds",
      "kind": "decision",
      "options": [
       "divide",
@@ -96,21 +78,21 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "pv.count_units",
      "inputs": [
-      "step:s4#2",
-      "step:s4#1"
+      "step:s3#2",
+      "step:s3#1"
      ],
      "result": 12,
-     "reason": "1 hundreds left and 2 tens make 12 tens"
+     "reason": "1 hundred left and 2 tens make 12 tens"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s6",
-      "step:s3#1"
+      "step:s5",
+      "step:s2#1"
      ],
      "result": "divide",
      "reason": "12 tens is at least 4: make groups of 4",
@@ -122,51 +104,51 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s6",
-      "step:s3#1"
+      "step:s5",
+      "step:s2#1"
      ],
      "result": 3,
      "reason": "how many 4s fit in 12 tens? 3, so 3 in the tens of the quotient"
     },
     {
-     "id": "s9",
+     "id": "s8",
      "rule": "mul.fact",
      "inputs": [
-      "step:s8",
-      "step:s3#1"
+      "step:s7",
+      "step:s2#1"
      ],
      "result": 12,
      "reason": "3 × 4 = 12 tens used"
     },
     {
-     "id": "s10",
-     "rule": "sub.fact",
+     "id": "s9",
+     "rule": "sub.self",
      "inputs": [
-      "step:s6",
-      "step:s9"
+      "step:s5",
+      "step:s8"
      ],
      "result": 0,
-     "reason": "12 − 12"
+     "reason": "12 − 12: nothing is left"
     },
     {
-     "id": "s11",
+     "id": "s10",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s4#0",
-      "step:s3#1"
+      "step:s3#0",
+      "step:s2#1"
      ],
      "result": 0,
      "reason": "so 0 in the ones of the quotient"
     },
     {
-     "id": "s12",
+     "id": "s11",
      "rule": "pv.compose",
      "inputs": [
-      "step:s8",
-      "step:s11"
+      "step:s7",
+      "step:s10"
      ],
      "result": 30,
      "reason": "read the quotient: the groups from each place off the chart: 30"

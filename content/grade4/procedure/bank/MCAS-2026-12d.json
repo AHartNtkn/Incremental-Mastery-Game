@@ -21,6 +21,697 @@
  "traces": [
   {
    "method": "taught: 9674",
+   "answer": "step:s29",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.half_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 50,
+     "reason": "half of 100 is 50"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:target"
+     ],
+     "result": [
+      0,
+      0,
+      7,
+      9
+     ],
+     "reason": "write the target, 9,700, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": [
+      0,
+      5
+     ],
+     "reason": "write half the unit, 50, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": 0,
+     "reason": "0 in the other number's ones: bring the 0 down"
+    },
+    {
+     "id": "s5",
+     "rule": "sub.decide_regroup",
+     "inputs": [
+      "step:s2#1",
+      "step:s3#1"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 5, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": "take one here",
+     "reason": "the hundreds hold 7: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 6,
+     "reason": "take one from the hundreds: 7 becomes 6"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the tens: 0 becomes 10"
+    },
+    {
+     "id": "s9",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s8",
+      "step:s3#1"
+     ],
+     "result": 5,
+     "reason": "subtract the tens digits: 10 − 5"
+    },
+    {
+     "id": "s10",
+     "rule": "copy",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 6,
+     "reason": "nothing in the other number's hundreds: bring the 6 down"
+    },
+    {
+     "id": "s11",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#3"
+     ],
+     "result": 9,
+     "reason": "nothing in the other number's thousands: bring the 9 down"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.combine",
+     "inputs": [
+      "given:target",
+      "step:s1"
+     ],
+     "result": 9750,
+     "reason": "no two of them share a place: write each digit in its place, 9,750"
+    },
+    {
+     "id": "s13",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 9749,
+     "reason": "9,750 already rounds up to the next 100; the largest that rounds to 9,700 is 9,749"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": [
+      9,
+      4,
+      7,
+      9
+     ],
+     "reason": "write the greatest number in the range, 9,749, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#0",
+      "step:s11"
+     ],
+     "result": "=",
+     "reason": "9 against 9, the thousands of 9,650"
+    },
+    {
+     "id": "s16",
+     "rule": "card.decide_fits_low",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "it fits",
+     "reason": "9 is not less than 9",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too small"
+     ],
+     "feature": "the card is at least the digit of the least number in this place"
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#0",
+      "step:s14#3"
+     ],
+     "result": "=",
+     "reason": "9 against 9, the thousands of 9,749"
+    },
+    {
+     "id": "s18",
+     "rule": "card.decide_fits_high",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "it fits",
+     "reason": "9 is not more than 9",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too big"
+     ],
+     "feature": "the card is at most the digit of the greatest number in this place"
+    },
+    {
+     "id": "s19",
+     "rule": "copy",
+     "inputs": [
+      "given:cards#0"
+     ],
+     "result": 9,
+     "reason": "put the 9 in the thousands"
+    },
+    {
+     "id": "s20",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#2",
+      "step:s10"
+     ],
+     "result": "=",
+     "reason": "6 against 6, the hundreds of 9,650"
+    },
+    {
+     "id": "s21",
+     "rule": "card.decide_fits_low",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": "it fits",
+     "reason": "6 is not less than 6",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too small"
+     ],
+     "feature": "the card is at least the digit of the least number in this place"
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#2",
+      "step:s14#2"
+     ],
+     "result": "<",
+     "reason": "6 against 7, the hundreds of 9,749"
+    },
+    {
+     "id": "s23",
+     "rule": "card.decide_fits_high",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": "it fits",
+     "reason": "6 is not more than 7",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too big"
+     ],
+     "feature": "the card is at most the digit of the greatest number in this place"
+    },
+    {
+     "id": "s24",
+     "rule": "copy",
+     "inputs": [
+      "given:cards#2"
+     ],
+     "result": 6,
+     "reason": "put the 6 in the hundreds"
+    },
+    {
+     "id": "s25",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#1",
+      "step:s9"
+     ],
+     "result": ">",
+     "reason": "7 against 5, the tens of 9,650"
+    },
+    {
+     "id": "s26",
+     "rule": "card.decide_fits_low",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": "it fits",
+     "reason": "7 is not less than 5",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too small"
+     ],
+     "feature": "the card is at least the digit of the least number in this place"
+    },
+    {
+     "id": "s27",
+     "rule": "copy",
+     "inputs": [
+      "given:cards#1"
+     ],
+     "result": 7,
+     "reason": "put the 7 in the tens"
+    },
+    {
+     "id": "s28",
+     "rule": "copy",
+     "inputs": [
+      "given:cards#3"
+     ],
+     "result": 4,
+     "reason": "put the 4 in the ones: the number is already inside the range, so any card fits"
+    },
+    {
+     "id": "s29",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s19",
+      "step:s24",
+      "step:s27",
+      "step:s28"
+     ],
+     "result": 9674,
+     "reason": "read the number off the chart: 9674"
+    }
+   ]
+  },
+  {
+   "method": "taught: 9746",
+   "answer": "step:s31",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.half_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 50,
+     "reason": "half of 100 is 50"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:target"
+     ],
+     "result": [
+      0,
+      0,
+      7,
+      9
+     ],
+     "reason": "write the target, 9,700, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": [
+      0,
+      5
+     ],
+     "reason": "write half the unit, 50, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": 0,
+     "reason": "0 in the other number's ones: bring the 0 down"
+    },
+    {
+     "id": "s5",
+     "rule": "sub.decide_regroup",
+     "inputs": [
+      "step:s2#1",
+      "step:s3#1"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 5, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": "take one here",
+     "reason": "the hundreds hold 7: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 6,
+     "reason": "take one from the hundreds: 7 becomes 6"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the tens: 0 becomes 10"
+    },
+    {
+     "id": "s9",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s8",
+      "step:s3#1"
+     ],
+     "result": 5,
+     "reason": "subtract the tens digits: 10 − 5"
+    },
+    {
+     "id": "s10",
+     "rule": "copy",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 6,
+     "reason": "nothing in the other number's hundreds: bring the 6 down"
+    },
+    {
+     "id": "s11",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#3"
+     ],
+     "result": 9,
+     "reason": "nothing in the other number's thousands: bring the 9 down"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.combine",
+     "inputs": [
+      "given:target",
+      "step:s1"
+     ],
+     "result": 9750,
+     "reason": "no two of them share a place: write each digit in its place, 9,750"
+    },
+    {
+     "id": "s13",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 9749,
+     "reason": "9,750 already rounds up to the next 100; the largest that rounds to 9,700 is 9,749"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": [
+      9,
+      4,
+      7,
+      9
+     ],
+     "reason": "write the greatest number in the range, 9,749, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#0",
+      "step:s11"
+     ],
+     "result": "=",
+     "reason": "9 against 9, the thousands of 9,650"
+    },
+    {
+     "id": "s16",
+     "rule": "card.decide_fits_low",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "it fits",
+     "reason": "9 is not less than 9",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too small"
+     ],
+     "feature": "the card is at least the digit of the least number in this place"
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#0",
+      "step:s14#3"
+     ],
+     "result": "=",
+     "reason": "9 against 9, the thousands of 9,749"
+    },
+    {
+     "id": "s18",
+     "rule": "card.decide_fits_high",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "it fits",
+     "reason": "9 is not more than 9",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too big"
+     ],
+     "feature": "the card is at most the digit of the greatest number in this place"
+    },
+    {
+     "id": "s19",
+     "rule": "copy",
+     "inputs": [
+      "given:cards#0"
+     ],
+     "result": 9,
+     "reason": "put the 9 in the thousands"
+    },
+    {
+     "id": "s20",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#1",
+      "step:s10"
+     ],
+     "result": ">",
+     "reason": "7 against 6, the hundreds of 9,650"
+    },
+    {
+     "id": "s21",
+     "rule": "card.decide_fits_low",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": "it fits",
+     "reason": "7 is not less than 6",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too small"
+     ],
+     "feature": "the card is at least the digit of the least number in this place"
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#1",
+      "step:s14#2"
+     ],
+     "result": "=",
+     "reason": "7 against 7, the hundreds of 9,749"
+    },
+    {
+     "id": "s23",
+     "rule": "card.decide_fits_high",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": "it fits",
+     "reason": "7 is not more than 7",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too big"
+     ],
+     "feature": "the card is at most the digit of the greatest number in this place"
+    },
+    {
+     "id": "s24",
+     "rule": "copy",
+     "inputs": [
+      "given:cards#1"
+     ],
+     "result": 7,
+     "reason": "put the 7 in the hundreds"
+    },
+    {
+     "id": "s25",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#3",
+      "step:s14#1"
+     ],
+     "result": "=",
+     "reason": "4 against 4, the tens of 9,749"
+    },
+    {
+     "id": "s26",
+     "rule": "card.decide_fits_high",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": "it fits",
+     "reason": "4 is not more than 4",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too big"
+     ],
+     "feature": "the card is at most the digit of the greatest number in this place"
+    },
+    {
+     "id": "s27",
+     "rule": "copy",
+     "inputs": [
+      "given:cards#3"
+     ],
+     "result": 4,
+     "reason": "put the 4 in the tens"
+    },
+    {
+     "id": "s28",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#2",
+      "step:s14#0"
+     ],
+     "result": "<",
+     "reason": "6 against 9, the ones of 9,749"
+    },
+    {
+     "id": "s29",
+     "rule": "card.decide_fits_high",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": "it fits",
+     "reason": "6 is not more than 9",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too big"
+     ],
+     "feature": "the card is at most the digit of the greatest number in this place"
+    },
+    {
+     "id": "s30",
+     "rule": "copy",
+     "inputs": [
+      "given:cards#2"
+     ],
+     "result": 6,
+     "reason": "put the 6 in the ones"
+    },
+    {
+     "id": "s31",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s19",
+      "step:s24",
+      "step:s27",
+      "step:s30"
+     ],
+     "result": 9746,
+     "reason": "read the number off the chart: 9746"
+    }
+   ]
+  },
+  {
+   "method": "taught: the cards in the order shown, 9746",
    "answer": "step:s33",
    "steps": [
     {
@@ -146,437 +837,28 @@
     },
     {
      "id": "s12",
-     "rule": "copy",
+     "rule": "pv.combine",
      "inputs": [
-      "step:s2#0"
-     ],
-     "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
-    },
-    {
-     "id": "s13",
-     "rule": "copy",
-     "inputs": [
-      "step:s3#1"
-     ],
-     "result": 5,
-     "reason": "0 in the other number's tens: bring the 5 down"
-    },
-    {
-     "id": "s14",
-     "rule": "copy",
-     "inputs": [
-      "step:s2#2"
-     ],
-     "result": 7,
-     "reason": "nothing in the other number's hundreds: bring the 7 down"
-    },
-    {
-     "id": "s15",
-     "rule": "copy",
-     "inputs": [
-      "step:s2#3"
-     ],
-     "result": 9,
-     "reason": "nothing in the other number's thousands: bring the 9 down"
-    },
-    {
-     "id": "s16",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s15",
-      "step:s14",
-      "step:s13",
-      "step:s12"
-     ],
-     "result": 9750,
-     "reason": "read the sum off the chart: 9750"
-    },
-    {
-     "id": "s17",
-     "rule": "cnt.prev",
-     "inputs": [
-      "step:s16"
-     ],
-     "result": 9749,
-     "reason": "9,750 already rounds up to the next 100; the largest that rounds to 9,700 is 9,749"
-    },
-    {
-     "id": "s18",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s17"
-     ],
-     "result": [
-      9,
-      4,
-      7,
-      9
-     ],
-     "reason": "write the greatest number in the range, 9,749, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s19",
-     "rule": "cmp.digits",
-     "inputs": [
-      "given:cards#0",
-      "step:s11"
-     ],
-     "result": "=",
-     "reason": "9 against 9, the thousands of 9,650"
-    },
-    {
-     "id": "s20",
-     "rule": "card.decide_fits_low",
-     "inputs": [
-      "step:s19"
-     ],
-     "result": "it fits",
-     "reason": "9 is not less than 9",
-     "kind": "decision",
-     "options": [
-      "it fits",
-      "too small"
-     ],
-     "feature": "the card is at least the digit of the least number in this place"
-    },
-    {
-     "id": "s21",
-     "rule": "cmp.digits",
-     "inputs": [
-      "given:cards#0",
-      "step:s18#3"
-     ],
-     "result": "=",
-     "reason": "9 against 9, the thousands of 9,749"
-    },
-    {
-     "id": "s22",
-     "rule": "card.decide_fits_high",
-     "inputs": [
-      "step:s21"
-     ],
-     "result": "it fits",
-     "reason": "9 is not more than 9",
-     "kind": "decision",
-     "options": [
-      "it fits",
-      "too big"
-     ],
-     "feature": "the card is at most the digit of the greatest number in this place"
-    },
-    {
-     "id": "s23",
-     "rule": "copy",
-     "inputs": [
-      "given:cards#0"
-     ],
-     "result": 9,
-     "reason": "put the 9 in the thousands"
-    },
-    {
-     "id": "s24",
-     "rule": "cmp.digits",
-     "inputs": [
-      "given:cards#2",
-      "step:s10"
-     ],
-     "result": "=",
-     "reason": "6 against 6, the hundreds of 9,650"
-    },
-    {
-     "id": "s25",
-     "rule": "card.decide_fits_low",
-     "inputs": [
-      "step:s24"
-     ],
-     "result": "it fits",
-     "reason": "6 is not less than 6",
-     "kind": "decision",
-     "options": [
-      "it fits",
-      "too small"
-     ],
-     "feature": "the card is at least the digit of the least number in this place"
-    },
-    {
-     "id": "s26",
-     "rule": "cmp.digits",
-     "inputs": [
-      "given:cards#2",
-      "step:s18#2"
-     ],
-     "result": "<",
-     "reason": "6 against 7, the hundreds of 9,749"
-    },
-    {
-     "id": "s27",
-     "rule": "card.decide_fits_high",
-     "inputs": [
-      "step:s26"
-     ],
-     "result": "it fits",
-     "reason": "6 is not more than 7",
-     "kind": "decision",
-     "options": [
-      "it fits",
-      "too big"
-     ],
-     "feature": "the card is at most the digit of the greatest number in this place"
-    },
-    {
-     "id": "s28",
-     "rule": "copy",
-     "inputs": [
-      "given:cards#2"
-     ],
-     "result": 6,
-     "reason": "put the 6 in the hundreds"
-    },
-    {
-     "id": "s29",
-     "rule": "cmp.digits",
-     "inputs": [
-      "given:cards#1",
-      "step:s9"
-     ],
-     "result": ">",
-     "reason": "7 against 5, the tens of 9,650"
-    },
-    {
-     "id": "s30",
-     "rule": "card.decide_fits_low",
-     "inputs": [
-      "step:s29"
-     ],
-     "result": "it fits",
-     "reason": "7 is not less than 5",
-     "kind": "decision",
-     "options": [
-      "it fits",
-      "too small"
-     ],
-     "feature": "the card is at least the digit of the least number in this place"
-    },
-    {
-     "id": "s31",
-     "rule": "copy",
-     "inputs": [
-      "given:cards#1"
-     ],
-     "result": 7,
-     "reason": "put the 7 in the tens"
-    },
-    {
-     "id": "s32",
-     "rule": "copy",
-     "inputs": [
-      "given:cards#3"
-     ],
-     "result": 4,
-     "reason": "put the 4 in the ones: the number is already inside the range, so any card fits"
-    },
-    {
-     "id": "s33",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s23",
-      "step:s28",
-      "step:s31",
-      "step:s32"
-     ],
-     "result": 9674,
-     "reason": "read the number off the chart: 9674"
-    }
-   ]
-  },
-  {
-   "method": "taught: 9746",
-   "answer": "step:s35",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "pv.half_unit",
-     "inputs": [
-      "given:unit"
-     ],
-     "result": 50,
-     "reason": "half of 100 is 50"
-    },
-    {
-     "id": "s2",
-     "rule": "pv.split",
-     "inputs": [
-      "given:target"
-     ],
-     "result": [
-      0,
-      0,
-      7,
-      9
-     ],
-     "reason": "write the target, 9,700, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s3",
-     "rule": "pv.split",
-     "inputs": [
+      "given:target",
       "step:s1"
      ],
-     "result": [
-      0,
-      5
-     ],
-     "reason": "write half the unit, 50, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s4",
-     "rule": "copy",
-     "inputs": [
-      "step:s2#0"
-     ],
-     "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
-    },
-    {
-     "id": "s5",
-     "rule": "sub.decide_regroup",
-     "inputs": [
-      "step:s2#1",
-      "step:s3#1"
-     ],
-     "result": "regroup",
-     "reason": "0 is less than 5, so take a ten from the next place",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s6",
-     "rule": "sub.decide_lend_here",
-     "inputs": [
-      "step:s2#2"
-     ],
-     "result": "take one here",
-     "reason": "the hundreds hold 7: take one here",
-     "kind": "decision",
-     "options": [
-      "look further left",
-      "take one here"
-     ],
-     "feature": "the next place holds 0"
-    },
-    {
-     "id": "s7",
-     "rule": "sub.lend",
-     "inputs": [
-      "step:s2#2"
-     ],
-     "result": 6,
-     "reason": "take one from the hundreds: 7 becomes 6"
-    },
-    {
-     "id": "s8",
-     "rule": "pv.add_ten",
-     "inputs": [
-      "step:s2#1"
-     ],
-     "result": 10,
-     "reason": "the ten you took joins the tens: 0 becomes 10"
-    },
-    {
-     "id": "s9",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s8",
-      "step:s3#1"
-     ],
-     "result": 5,
-     "reason": "subtract the tens digits: 10 − 5"
-    },
-    {
-     "id": "s10",
-     "rule": "copy",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": 6,
-     "reason": "nothing in the other number's hundreds: bring the 6 down"
-    },
-    {
-     "id": "s11",
-     "rule": "copy",
-     "inputs": [
-      "step:s2#3"
-     ],
-     "result": 9,
-     "reason": "nothing in the other number's thousands: bring the 9 down"
-    },
-    {
-     "id": "s12",
-     "rule": "copy",
-     "inputs": [
-      "step:s2#0"
-     ],
-     "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
+     "result": 9750,
+     "reason": "no two of them share a place: write each digit in its place, 9,750"
     },
     {
      "id": "s13",
-     "rule": "copy",
-     "inputs": [
-      "step:s3#1"
-     ],
-     "result": 5,
-     "reason": "0 in the other number's tens: bring the 5 down"
-    },
-    {
-     "id": "s14",
-     "rule": "copy",
-     "inputs": [
-      "step:s2#2"
-     ],
-     "result": 7,
-     "reason": "nothing in the other number's hundreds: bring the 7 down"
-    },
-    {
-     "id": "s15",
-     "rule": "copy",
-     "inputs": [
-      "step:s2#3"
-     ],
-     "result": 9,
-     "reason": "nothing in the other number's thousands: bring the 9 down"
-    },
-    {
-     "id": "s16",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s15",
-      "step:s14",
-      "step:s13",
-      "step:s12"
-     ],
-     "result": 9750,
-     "reason": "read the sum off the chart: 9750"
-    },
-    {
-     "id": "s17",
      "rule": "cnt.prev",
      "inputs": [
-      "step:s16"
+      "step:s12"
      ],
      "result": 9749,
      "reason": "9,750 already rounds up to the next 100; the largest that rounds to 9,700 is 9,749"
     },
     {
-     "id": "s18",
+     "id": "s14",
      "rule": "pv.split",
      "inputs": [
-      "step:s17"
+      "step:s13"
      ],
      "result": [
       9,
@@ -587,7 +869,7 @@
      "reason": "write the greatest number in the range, 9,749, in the place-value chart, one digit per place"
     },
     {
-     "id": "s19",
+     "id": "s15",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#0",
@@ -597,10 +879,10 @@
      "reason": "9 against 9, the thousands of 9,650"
     },
     {
-     "id": "s20",
+     "id": "s16",
      "rule": "card.decide_fits_low",
      "inputs": [
-      "step:s19"
+      "step:s15"
      ],
      "result": "it fits",
      "reason": "9 is not less than 9",
@@ -612,20 +894,20 @@
      "feature": "the card is at least the digit of the least number in this place"
     },
     {
-     "id": "s21",
+     "id": "s17",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#0",
-      "step:s18#3"
+      "step:s14#3"
      ],
      "result": "=",
      "reason": "9 against 9, the thousands of 9,749"
     },
     {
-     "id": "s22",
+     "id": "s18",
      "rule": "card.decide_fits_high",
      "inputs": [
-      "step:s21"
+      "step:s17"
      ],
      "result": "it fits",
      "reason": "9 is not more than 9",
@@ -637,7 +919,7 @@
      "feature": "the card is at most the digit of the greatest number in this place"
     },
     {
-     "id": "s23",
+     "id": "s19",
      "rule": "copy",
      "inputs": [
       "given:cards#0"
@@ -646,7 +928,7 @@
      "reason": "put the 9 in the thousands"
     },
     {
-     "id": "s24",
+     "id": "s20",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#1",
@@ -656,10 +938,10 @@
      "reason": "7 against 6, the hundreds of 9,650"
     },
     {
-     "id": "s25",
+     "id": "s21",
      "rule": "card.decide_fits_low",
      "inputs": [
-      "step:s24"
+      "step:s20"
      ],
      "result": "it fits",
      "reason": "7 is not less than 6",
@@ -671,20 +953,20 @@
      "feature": "the card is at least the digit of the least number in this place"
     },
     {
-     "id": "s26",
+     "id": "s22",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#1",
-      "step:s18#2"
+      "step:s14#2"
      ],
      "result": "=",
      "reason": "7 against 7, the hundreds of 9,749"
     },
     {
-     "id": "s27",
+     "id": "s23",
      "rule": "card.decide_fits_high",
      "inputs": [
-      "step:s26"
+      "step:s22"
      ],
      "result": "it fits",
      "reason": "7 is not more than 7",
@@ -696,7 +978,7 @@
      "feature": "the card is at most the digit of the greatest number in this place"
     },
     {
-     "id": "s28",
+     "id": "s24",
      "rule": "copy",
      "inputs": [
       "given:cards#1"
@@ -705,20 +987,45 @@
      "reason": "put the 7 in the hundreds"
     },
     {
-     "id": "s29",
+     "id": "s25",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#2",
+      "step:s14#1"
+     ],
+     "result": ">",
+     "reason": "6 against 4, the tens of 9,749"
+    },
+    {
+     "id": "s26",
+     "rule": "card.decide_too_big",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": "too big",
+     "reason": "6 is more than 4: the number would be above 9,749",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too big"
+     ],
+     "feature": "the card is at most the digit of the greatest number in this place"
+    },
+    {
+     "id": "s27",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#3",
-      "step:s18#1"
+      "step:s14#1"
      ],
      "result": "=",
      "reason": "4 against 4, the tens of 9,749"
     },
     {
-     "id": "s30",
+     "id": "s28",
      "rule": "card.decide_fits_high",
      "inputs": [
-      "step:s29"
+      "step:s27"
      ],
      "result": "it fits",
      "reason": "4 is not more than 4",
@@ -730,7 +1037,7 @@
      "feature": "the card is at most the digit of the greatest number in this place"
     },
     {
-     "id": "s31",
+     "id": "s29",
      "rule": "copy",
      "inputs": [
       "given:cards#3"
@@ -739,20 +1046,20 @@
      "reason": "put the 4 in the tens"
     },
     {
-     "id": "s32",
+     "id": "s30",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#2",
-      "step:s18#0"
+      "step:s14#0"
      ],
      "result": "<",
      "reason": "6 against 9, the ones of 9,749"
     },
     {
-     "id": "s33",
+     "id": "s31",
      "rule": "card.decide_fits_high",
      "inputs": [
-      "step:s32"
+      "step:s30"
      ],
      "result": "it fits",
      "reason": "6 is not more than 9",
@@ -764,7 +1071,7 @@
      "feature": "the card is at most the digit of the greatest number in this place"
     },
     {
-     "id": "s34",
+     "id": "s32",
      "rule": "copy",
      "inputs": [
       "given:cards#2"
@@ -773,13 +1080,13 @@
      "reason": "put the 6 in the ones"
     },
     {
-     "id": "s35",
+     "id": "s33",
      "rule": "pv.compose",
      "inputs": [
-      "step:s23",
-      "step:s28",
-      "step:s31",
-      "step:s34"
+      "step:s19",
+      "step:s24",
+      "step:s29",
+      "step:s32"
      ],
      "result": 9746,
      "reason": "read the number off the chart: 9746"

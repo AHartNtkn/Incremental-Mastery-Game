@@ -109,7 +109,7 @@
       "step:s7#0"
      ],
      "result": "no regroup",
-     "reason": "6 is at least 1, so subtract the ones as they are",
+     "reason": "6 is at least 1, so subtract the thousands as they are",
      "kind": "decision",
      "options": [
       "regroup",
@@ -125,7 +125,7 @@
       "step:s7#0"
      ],
      "result": 5,
-     "reason": "subtract the ones digits: 6 − 1"
+     "reason": "subtract the thousands digits: 6 − 1"
     },
     {
      "id": "s10",
@@ -135,7 +135,7 @@
       "step:s7#1"
      ],
      "result": "no regroup",
-     "reason": "2 is at least 2, so subtract the tens as they are",
+     "reason": "2 is at least 2, so subtract the ten-thousands as they are",
      "kind": "decision",
      "options": [
       "regroup",
@@ -145,13 +145,13 @@
     },
     {
      "id": "s11",
-     "rule": "sub.fact",
+     "rule": "sub.self",
      "inputs": [
       "step:s1#4",
       "step:s7#1"
      ],
      "result": 0,
-     "reason": "subtract the tens digits: 2 − 2"
+     "reason": "subtract the ten-thousands digits: 2 − 2: nothing is left"
     },
     {
      "id": "s12",
@@ -219,7 +219,7 @@
       "step:s16#0"
      ],
      "result": "no regroup",
-     "reason": "9 is at least 6, so subtract the ones as they are",
+     "reason": "9 is at least 6, so subtract the hundreds as they are",
      "kind": "decision",
      "options": [
       "regroup",
@@ -235,7 +235,7 @@
       "step:s16#0"
      ],
      "result": 3,
-     "reason": "subtract the ones digits: 9 − 6"
+     "reason": "subtract the hundreds digits: 9 − 6"
     },
     {
      "id": "s19",
@@ -245,7 +245,7 @@
       "step:s16#1"
      ],
      "result": "no regroup",
-     "reason": "5 is at least 5, so subtract the tens as they are",
+     "reason": "5 is at least 5, so subtract the thousands as they are",
      "kind": "decision",
      "options": [
       "regroup",
@@ -255,13 +255,13 @@
     },
     {
      "id": "s20",
-     "rule": "sub.fact",
+     "rule": "sub.self",
      "inputs": [
       "step:s9",
       "step:s16#1"
      ],
      "result": 0,
-     "reason": "subtract the tens digits: 5 − 5"
+     "reason": "subtract the thousands digits: 5 − 5: nothing is left"
     },
     {
      "id": "s21",
@@ -344,7 +344,7 @@
       "step:s18"
      ],
      "result": "take one here",
-     "reason": "the tens hold 3: take one here",
+     "reason": "the hundreds hold 3: take one here",
      "kind": "decision",
      "options": [
       "look further left",
@@ -359,7 +359,7 @@
       "step:s18"
      ],
      "result": 2,
-     "reason": "take one from the tens: 3 becomes 2"
+     "reason": "take one from the hundreds: 3 becomes 2"
     },
     {
      "id": "s29",
@@ -368,7 +368,7 @@
       "step:s1#1"
      ],
      "result": 10,
-     "reason": "the ten you took joins the ones: 0 becomes 10"
+     "reason": "the ten you took joins the tens: 0 becomes 10"
     },
     {
      "id": "s30",
@@ -378,7 +378,7 @@
       "step:s25#0"
      ],
      "result": 2,
-     "reason": "subtract the ones digits: 10 − 8"
+     "reason": "subtract the tens digits: 10 − 8"
     },
     {
      "id": "s31",
@@ -388,7 +388,7 @@
       "step:s25#1"
      ],
      "result": "no regroup",
-     "reason": "2 is at least 2, so subtract the tens as they are",
+     "reason": "2 is at least 2, so subtract the hundreds as they are",
      "kind": "decision",
      "options": [
       "regroup",
@@ -398,13 +398,13 @@
     },
     {
      "id": "s32",
-     "rule": "sub.fact",
+     "rule": "sub.self",
      "inputs": [
       "step:s28",
       "step:s25#1"
      ],
      "result": 0,
-     "reason": "subtract the tens digits: 2 − 2"
+     "reason": "subtract the hundreds digits: 2 − 2: nothing is left"
     },
     {
      "id": "s33",

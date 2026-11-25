@@ -13,10 +13,29 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s4",
+   "answer": "step:s5",
    "steps": [
     {
      "id": "s1",
+     "rule": "mix.meth_wholes",
+     "inputs": [
+      "given:w1",
+      "given:n1",
+      "given:w2",
+      "given:n2",
+      "given:d"
+     ],
+     "result": "wholes and parts separately",
+     "reason": "wholes and parts separately",
+     "kind": "decision",
+     "options": [
+      "wholes and parts separately",
+      "turn each into parts"
+     ],
+     "feature": "either works: add or subtract the wholes and the parts, or turn each mixed number into parts first"
+    },
+    {
+     "id": "s2",
      "rule": "mix.decide_no_trade",
      "inputs": [
       "given:n1",
@@ -32,7 +51,7 @@
      "feature": "the first fraction's parts are fewer than the second's"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "sub.fact",
      "inputs": [
       "given:w1",
@@ -42,7 +61,7 @@
      "reason": "8 − 3"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "sub.fact",
      "inputs": [
       "given:n1",
@@ -52,11 +71,251 @@
      "reason": "2 − 1"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "ans.state",
      "inputs": [
-      "step:s2",
       "step:s3",
+      "step:s4",
+      "given:d"
+     ],
+     "result": [
+      5,
+      1,
+      3
+     ],
+     "reason": "5 1/3"
+    }
+   ]
+  },
+  {
+   "method": "taught: mixed numbers by turn each into parts",
+   "answer": "step:s20",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mix.meth_convert",
+     "inputs": [
+      "given:w1",
+      "given:n1",
+      "given:w2",
+      "given:n2",
+      "given:d"
+     ],
+     "result": "turn each into parts",
+     "reason": "turn each into parts",
+     "kind": "decision",
+     "options": [
+      "wholes and parts separately",
+      "turn each into parts"
+     ],
+     "feature": "either works: add or subtract the wholes and the parts, or turn each mixed number into parts first"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:w1",
+      "given:d"
+     ],
+     "result": 24,
+     "reason": "8 × 3"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      4,
+      2
+     ],
+     "reason": "write the parts in the wholes, 24, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n1"
+     ],
+     "result": [
+      2
+     ],
+     "reason": "write the extra parts, 2, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3#0",
+      "step:s4#0"
+     ],
+     "result": 6,
+     "reason": "add the ones digits: 4 + 2"
+    },
+    {
+     "id": "s6",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "no carry",
+     "reason": "6 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s7",
+     "rule": "copy",
+     "inputs": [
+      "step:s3#1"
+     ],
+     "result": 2,
+     "reason": "nothing in the other number's tens: bring the 2 down"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s7",
+      "step:s5"
+     ],
+     "result": 26,
+     "reason": "read the sum off the chart: 26"
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:w2",
+      "given:d"
+     ],
+     "result": 9,
+     "reason": "3 × 3"
+    },
+    {
+     "id": "s10",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9",
+      "given:n2"
+     ],
+     "result": 10,
+     "reason": "9 + 1"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write the parts taken away, 10, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s12",
+     "rule": "copy",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 6,
+     "reason": "0 in the other number's ones: bring the 6 down"
+    },
+    {
+     "id": "s13",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s7",
+      "step:s11#1"
+     ],
+     "result": "no regroup",
+     "reason": "2 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s14",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s7",
+      "step:s11#1"
+     ],
+     "result": 1,
+     "reason": "subtract the tens digits: 2 − 1"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s14",
+      "step:s12"
+     ],
+     "result": 16,
+     "reason": "read the difference off the chart: 16"
+    },
+    {
+     "id": "s16",
+     "rule": "mix.decide_make_whole",
+     "inputs": [
+      "step:s15",
+      "given:d"
+     ],
+     "result": "make a whole",
+     "reason": "16 parts are at least 3: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole"
+    },
+    {
+     "id": "s17",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s15",
+      "given:d"
+     ],
+     "result": 5,
+     "reason": "how many 3s fit in 16? 5"
+    },
+    {
+     "id": "s18",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s17",
+      "given:d"
+     ],
+     "result": 15,
+     "reason": "5 groups of 3 use up 15"
+    },
+    {
+     "id": "s19",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s15",
+      "step:s18"
+     ],
+     "result": 1,
+     "reason": "16 − 15"
+    },
+    {
+     "id": "s20",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s17",
+      "step:s19",
       "given:d"
      ],
      "result": [

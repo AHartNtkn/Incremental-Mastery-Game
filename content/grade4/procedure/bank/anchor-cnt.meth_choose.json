@@ -1,0 +1,34 @@
+{
+ "id": "anchor-cnt.meth_choose",
+ "family": "step:cnt.meth_choose",
+ "numbers": "written (the inputs of MCAS-2024-28b step s4)",
+ "params": {},
+ "givens": {
+  "in0": 17,
+  "in1": 49
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.meth_choose",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "choose a number and check it",
+     "reason": "choose a number and check it",
+     "kind": "decision",
+     "options": [
+      "count one past the bound",
+      "choose a number and check it"
+     ],
+     "feature": "either works: one past the bound is inside the range, and so is any number that checks against both bounds"
+    }
+   ]
+  }
+ ]
+}

@@ -24,43 +24,25 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s22",
+   "answer": "step:s21",
    "steps": [
     {
      "id": "s1",
-     "rule": "op.div",
+     "rule": "rel.factor",
      "inputs": [
       "given:story#0"
-     ],
-     "result": "÷",
-     "reason": "shared equally among a known number: divide",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s2",
-     "rule": "bind.div",
-     "inputs": [
-      "given:story#0",
-      "step:s1"
      ],
      "result": [
       882,
       3
      ],
-     "reason": "the numbers it works on: 882 ÷ 3"
+     "reason": "882 shared equally among 3: one share times 3 makes 882, so the share is the missing factor"
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "pv.split",
      "inputs": [
-      "step:s2#0"
+      "step:s1#0"
      ],
      "result": [
       2,
@@ -70,11 +52,11 @@
      "reason": "write the stickers, 882, in the place-value chart, one digit per place"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s3#2",
-      "step:s2#1"
+      "step:s2#2",
+      "step:s1#1"
      ],
      "result": "divide",
      "reason": "8 hundreds is at least 3: make groups of 3",
@@ -86,51 +68,51 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s3#2",
-      "step:s2#1"
+      "step:s2#2",
+      "step:s1#1"
      ],
      "result": 2,
      "reason": "how many 3s fit in 8 hundreds? 2, so 2 in the hundreds of the quotient"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "mul.fact",
      "inputs": [
-      "step:s5",
-      "step:s2#1"
+      "step:s4",
+      "step:s1#1"
      ],
      "result": 6,
      "reason": "2 × 3 = 6 hundreds used"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "sub.fact",
      "inputs": [
-      "step:s3#2",
-      "step:s6"
+      "step:s2#2",
+      "step:s5"
      ],
      "result": 2,
      "reason": "8 − 6"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "pv.count_units",
      "inputs": [
-      "step:s7",
-      "step:s3#1"
+      "step:s6",
+      "step:s2#1"
      ],
      "result": 28,
      "reason": "2 hundreds left and 8 tens make 28 tens"
     },
     {
-     "id": "s9",
+     "id": "s8",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s8",
-      "step:s2#1"
+      "step:s7",
+      "step:s1#1"
      ],
      "result": "divide",
      "reason": "28 tens is at least 3: make groups of 3",
@@ -142,30 +124,30 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s10",
+     "id": "s9",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s8",
-      "step:s2#1"
+      "step:s7",
+      "step:s1#1"
      ],
      "result": 9,
      "reason": "how many 3s fit in 28 tens? 9, so 9 in the tens of the quotient"
     },
     {
-     "id": "s11",
+     "id": "s10",
      "rule": "mul.fact",
      "inputs": [
-      "step:s10",
-      "step:s2#1"
+      "step:s9",
+      "step:s1#1"
      ],
      "result": 27,
      "reason": "9 × 3 = 27 tens used"
     },
     {
-     "id": "s12",
+     "id": "s11",
      "rule": "pv.split",
      "inputs": [
-      "step:s11"
+      "step:s10"
      ],
      "result": [
       7,
@@ -174,40 +156,40 @@
      "reason": "write the tens used, 27, in the place-value chart, one digit per place"
     },
     {
-     "id": "s13",
+     "id": "s12",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s3#1",
-      "step:s12#0"
+      "step:s2#1",
+      "step:s11#0"
      ],
      "result": "no regroup",
-     "reason": "8 is at least 7, so subtract the ones as they are",
+     "reason": "8 is at least 7, so subtract the tens as they are",
      "kind": "decision",
      "options": [
       "regroup",
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s13",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s11#0"
+     ],
+     "result": 1,
+     "reason": "subtract the tens digits: 8 − 7"
     },
     {
      "id": "s14",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s3#1",
-      "step:s12#0"
-     ],
-     "result": 1,
-     "reason": "subtract the ones digits: 8 − 7"
-    },
-    {
-     "id": "s15",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s7",
-      "step:s12#1"
+      "step:s6",
+      "step:s11#1"
      ],
      "result": "no regroup",
-     "reason": "2 is at least 2, so subtract the tens as they are",
+     "reason": "2 is at least 2, so subtract the hundreds as they are",
      "kind": "decision",
      "options": [
       "regroup",
@@ -216,31 +198,31 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s16",
-     "rule": "sub.fact",
+     "id": "s15",
+     "rule": "sub.self",
      "inputs": [
-      "step:s7",
-      "step:s12#1"
+      "step:s6",
+      "step:s11#1"
      ],
      "result": 0,
-     "reason": "subtract the tens digits: 2 − 2"
+     "reason": "subtract the hundreds digits: 2 − 2: nothing is left"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s13",
+      "step:s2#0"
+     ],
+     "result": 12,
+     "reason": "1 ten left and 2 ones make 12 ones"
     },
     {
      "id": "s17",
-     "rule": "pv.count_units",
-     "inputs": [
-      "step:s14",
-      "step:s3#0"
-     ],
-     "result": 12,
-     "reason": "1 tens left and 2 ones make 12 ones"
-    },
-    {
-     "id": "s18",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s17",
-      "step:s2#1"
+      "step:s16",
+      "step:s1#1"
      ],
      "result": "divide",
      "reason": "12 ones is at least 3: make groups of 3",
@@ -252,42 +234,42 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s19",
+     "id": "s18",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s17",
-      "step:s2#1"
+      "step:s16",
+      "step:s1#1"
      ],
      "result": 4,
      "reason": "how many 3s fit in 12 ones? 4, so 4 in the ones of the quotient"
     },
     {
-     "id": "s20",
+     "id": "s19",
      "rule": "mul.fact",
      "inputs": [
-      "step:s19",
-      "step:s2#1"
+      "step:s18",
+      "step:s1#1"
      ],
      "result": 12,
      "reason": "4 × 3 = 12 ones used"
     },
     {
-     "id": "s21",
-     "rule": "sub.fact",
+     "id": "s20",
+     "rule": "sub.self",
      "inputs": [
-      "step:s17",
-      "step:s20"
+      "step:s16",
+      "step:s19"
      ],
      "result": 0,
-     "reason": "12 − 12"
+     "reason": "12 − 12: nothing is left"
     },
     {
-     "id": "s22",
+     "id": "s21",
      "rule": "pv.compose",
      "inputs": [
-      "step:s5",
-      "step:s10",
-      "step:s19"
+      "step:s4",
+      "step:s9",
+      "step:s18"
      ],
      "result": 294,
      "reason": "read the quotient: the groups from each place off the chart: 294"

@@ -24,44 +24,26 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s3",
+   "answer": "step:s2",
    "steps": [
     {
      "id": "s1",
-     "rule": "op.mul",
+     "rule": "rel.product",
      "inputs": [
       "given:story#0"
-     ],
-     "result": "×",
-     "reason": "rows of unit squares cover a rectangle: multiply the length by the width",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s2",
-     "rule": "bind.mul",
-     "inputs": [
-      "given:story#0",
-      "step:s1"
      ],
      "result": [
       4,
       9
      ],
-     "reason": "the numbers it works on: 4 × 9"
+     "reason": "a rectangle 4 by 9 is covered by rows of unit squares: its area is the product of the length and the width"
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "mul.fact",
      "inputs": [
-      "step:s2#0",
-      "step:s2#1"
+      "step:s1#0",
+      "step:s1#1"
      ],
      "result": 36,
      "reason": "4 × 9"

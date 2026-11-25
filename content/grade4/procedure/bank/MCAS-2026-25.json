@@ -38,43 +38,25 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s44",
+   "answer": "step:s42",
    "steps": [
     {
      "id": "s1",
-     "rule": "op.sub",
+     "rule": "rel.part",
      "inputs": [
       "given:story#0"
-     ],
-     "result": "−",
-     "reason": "some are taken from the whole: subtract them",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s2",
-     "rule": "bind.sub",
-     "inputs": [
-      "given:story#0",
-      "step:s1"
      ],
      "result": [
       650,
       58
      ],
-     "reason": "the numbers it works on: 650 − 58"
+     "reason": "58 taken from 650: what is left is the other part of 650"
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "pv.split",
      "inputs": [
-      "step:s2#0"
+      "step:s1#0"
      ],
      "result": [
       0,
@@ -84,10 +66,10 @@
      "reason": "write the apples picked, 650, in the place-value chart, one digit per place"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "pv.split",
      "inputs": [
-      "step:s2#1"
+      "step:s1#1"
      ],
      "result": [
       8,
@@ -96,11 +78,11 @@
      "reason": "write the apples sold, 58, in the place-value chart, one digit per place"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "sub.decide_regroup",
      "inputs": [
-      "step:s3#0",
-      "step:s4#0"
+      "step:s2#0",
+      "step:s3#0"
      ],
      "result": "regroup",
      "reason": "0 is less than 8, so take a ten from the next place",
@@ -112,10 +94,10 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s3#1"
+      "step:s2#1"
      ],
      "result": "take one here",
      "reason": "the tens hold 5: take one here",
@@ -127,39 +109,39 @@
      "feature": "the next place holds 0"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "sub.lend",
      "inputs": [
-      "step:s3#1"
+      "step:s2#1"
      ],
      "result": 4,
      "reason": "take one from the tens: 5 becomes 4"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s3#0"
+      "step:s2#0"
      ],
      "result": 10,
      "reason": "the ten you took joins the ones: 0 becomes 10"
     },
     {
-     "id": "s9",
+     "id": "s8",
      "rule": "sub.fact",
      "inputs": [
-      "step:s8",
-      "step:s4#0"
+      "step:s7",
+      "step:s3#0"
      ],
      "result": 2,
      "reason": "subtract the ones digits: 10 − 8"
     },
     {
-     "id": "s10",
+     "id": "s9",
      "rule": "sub.decide_regroup",
      "inputs": [
-      "step:s7",
-      "step:s4#1"
+      "step:s6",
+      "step:s3#1"
      ],
      "result": "regroup",
      "reason": "4 is less than 5, so take a ten from the next place",
@@ -171,10 +153,10 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s11",
+     "id": "s10",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s3#2"
+      "step:s2#2"
      ],
      "result": "take one here",
      "reason": "the hundreds hold 6: take one here",
@@ -186,89 +168,71 @@
      "feature": "the next place holds 0"
     },
     {
-     "id": "s12",
+     "id": "s11",
      "rule": "sub.lend",
      "inputs": [
-      "step:s3#2"
+      "step:s2#2"
      ],
      "result": 5,
      "reason": "take one from the hundreds: 6 becomes 5"
     },
     {
-     "id": "s13",
+     "id": "s12",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s7"
+      "step:s6"
      ],
      "result": 14,
      "reason": "the ten you took joins the tens: 4 becomes 14"
     },
     {
-     "id": "s14",
+     "id": "s13",
      "rule": "sub.fact",
      "inputs": [
-      "step:s13",
-      "step:s4#1"
+      "step:s12",
+      "step:s3#1"
      ],
      "result": 9,
      "reason": "subtract the tens digits: 14 − 5"
     },
     {
-     "id": "s15",
+     "id": "s14",
      "rule": "copy",
      "inputs": [
-      "step:s12"
+      "step:s11"
      ],
      "result": 5,
      "reason": "nothing in the other number's hundreds: bring the 5 down"
     },
     {
-     "id": "s16",
+     "id": "s15",
      "rule": "pv.compose",
      "inputs": [
-      "step:s15",
       "step:s14",
-      "step:s9"
+      "step:s13",
+      "step:s8"
      ],
      "result": 592,
      "reason": "read the difference off the chart: 592"
     },
     {
-     "id": "s17",
-     "rule": "op.div",
-     "inputs": [
-      "given:story#1"
-     ],
-     "result": "÷",
-     "reason": "groups of a known size: divide to find how many groups",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s18",
-     "rule": "bind.div",
+     "id": "s16",
+     "rule": "rel.factor",
      "inputs": [
       "given:story#1",
-      "step:s17",
-      "step:s16"
+      "step:s15"
      ],
      "result": [
       592,
       3
      ],
-     "reason": "the numbers it works on: 592 ÷ 3"
+     "reason": "592 in groups of 3: 3 times the number of groups makes 592, so that number is the missing factor"
     },
     {
-     "id": "s19",
+     "id": "s17",
      "rule": "pv.split",
      "inputs": [
-      "step:s18#0"
+      "step:s16#0"
      ],
      "result": [
       2,
@@ -278,11 +242,11 @@
      "reason": "write the apples left, 592, in the place-value chart, one digit per place"
     },
     {
-     "id": "s20",
+     "id": "s18",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s19#2",
-      "step:s18#1"
+      "step:s17#2",
+      "step:s16#1"
      ],
      "result": "divide",
      "reason": "5 hundreds is at least 3: make groups of 3",
@@ -294,51 +258,51 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s21",
+     "id": "s19",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s19#2",
-      "step:s18#1"
+      "step:s17#2",
+      "step:s16#1"
      ],
      "result": 1,
      "reason": "how many 3s fit in 5 hundreds? 1, so 1 in the hundreds of the quotient"
     },
     {
-     "id": "s22",
-     "rule": "mul.fact",
+     "id": "s20",
+     "rule": "mul.one",
      "inputs": [
-      "step:s21",
-      "step:s18#1"
+      "step:s16#1",
+      "step:s19"
      ],
      "result": 3,
-     "reason": "1 × 3 = 3 hundreds used"
+     "reason": "1 × 3 is 3 hundreds used"
     },
     {
-     "id": "s23",
+     "id": "s21",
      "rule": "sub.fact",
      "inputs": [
-      "step:s19#2",
-      "step:s22"
+      "step:s17#2",
+      "step:s20"
      ],
      "result": 2,
      "reason": "5 − 3"
     },
     {
-     "id": "s24",
+     "id": "s22",
      "rule": "pv.count_units",
      "inputs": [
-      "step:s23",
-      "step:s19#1"
+      "step:s21",
+      "step:s17#1"
      ],
      "result": 29,
      "reason": "2 hundreds left and 9 tens make 29 tens"
     },
     {
-     "id": "s25",
+     "id": "s23",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s24",
-      "step:s18#1"
+      "step:s22",
+      "step:s16#1"
      ],
      "result": "divide",
      "reason": "29 tens is at least 3: make groups of 3",
@@ -350,30 +314,30 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s26",
+     "id": "s24",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s24",
-      "step:s18#1"
+      "step:s22",
+      "step:s16#1"
      ],
      "result": 9,
      "reason": "how many 3s fit in 29 tens? 9, so 9 in the tens of the quotient"
     },
     {
-     "id": "s27",
+     "id": "s25",
      "rule": "mul.fact",
      "inputs": [
-      "step:s26",
-      "step:s18#1"
+      "step:s24",
+      "step:s16#1"
      ],
      "result": 27,
      "reason": "9 × 3 = 27 tens used"
     },
     {
-     "id": "s28",
+     "id": "s26",
      "rule": "pv.split",
      "inputs": [
-      "step:s27"
+      "step:s25"
      ],
      "result": [
       7,
@@ -382,14 +346,40 @@
      "reason": "write the tens used, 27, in the place-value chart, one digit per place"
     },
     {
+     "id": "s27",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s17#1",
+      "step:s26#0"
+     ],
+     "result": "no regroup",
+     "reason": "9 is at least 7, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s28",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s17#1",
+      "step:s26#0"
+     ],
+     "result": 2,
+     "reason": "subtract the tens digits: 9 − 7"
+    },
+    {
      "id": "s29",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s19#1",
-      "step:s28#0"
+      "step:s21",
+      "step:s26#1"
      ],
      "result": "no regroup",
-     "reason": "9 is at least 7, so subtract the ones as they are",
+     "reason": "2 is at least 2, so subtract the hundreds as they are",
      "kind": "decision",
      "options": [
       "regroup",
@@ -399,56 +389,30 @@
     },
     {
      "id": "s30",
-     "rule": "sub.fact",
+     "rule": "sub.self",
      "inputs": [
-      "step:s19#1",
-      "step:s28#0"
+      "step:s21",
+      "step:s26#1"
      ],
-     "result": 2,
-     "reason": "subtract the ones digits: 9 − 7"
+     "result": 0,
+     "reason": "subtract the hundreds digits: 2 − 2: nothing is left"
     },
     {
      "id": "s31",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s23",
-      "step:s28#1"
-     ],
-     "result": "no regroup",
-     "reason": "2 is at least 2, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s32",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s23",
-      "step:s28#1"
-     ],
-     "result": 0,
-     "reason": "subtract the tens digits: 2 − 2"
-    },
-    {
-     "id": "s33",
      "rule": "pv.count_units",
      "inputs": [
-      "step:s30",
-      "step:s19#0"
+      "step:s28",
+      "step:s17#0"
      ],
      "result": 22,
      "reason": "2 tens left and 2 ones make 22 ones"
     },
     {
-     "id": "s34",
+     "id": "s32",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s33",
-      "step:s18#1"
+      "step:s31",
+      "step:s16#1"
      ],
      "result": "divide",
      "reason": "22 ones is at least 3: make groups of 3",
@@ -460,30 +424,30 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s35",
+     "id": "s33",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s33",
-      "step:s18#1"
+      "step:s31",
+      "step:s16#1"
      ],
      "result": 7,
      "reason": "how many 3s fit in 22 ones? 7, so 7 in the ones of the quotient"
     },
     {
-     "id": "s36",
+     "id": "s34",
      "rule": "mul.fact",
      "inputs": [
-      "step:s35",
-      "step:s18#1"
+      "step:s33",
+      "step:s16#1"
      ],
      "result": 21,
      "reason": "7 × 3 = 21 ones used"
     },
     {
-     "id": "s37",
+     "id": "s35",
      "rule": "pv.split",
      "inputs": [
-      "step:s36"
+      "step:s34"
      ],
      "result": [
       1,
@@ -492,11 +456,11 @@
      "reason": "write the ones used, 21, in the place-value chart, one digit per place"
     },
     {
-     "id": "s38",
+     "id": "s36",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s19#0",
-      "step:s37#0"
+      "step:s17#0",
+      "step:s35#0"
      ],
      "result": "no regroup",
      "reason": "2 is at least 1, so subtract the ones as they are",
@@ -508,21 +472,21 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s39",
+     "id": "s37",
      "rule": "sub.fact",
      "inputs": [
-      "step:s19#0",
-      "step:s37#0"
+      "step:s17#0",
+      "step:s35#0"
      ],
      "result": 1,
      "reason": "subtract the ones digits: 2 − 1"
     },
     {
-     "id": "s40",
+     "id": "s38",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s30",
-      "step:s37#1"
+      "step:s28",
+      "step:s35#1"
      ],
      "result": "no regroup",
      "reason": "2 is at least 2, so subtract the tens as they are",
@@ -534,35 +498,35 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s41",
-     "rule": "sub.fact",
+     "id": "s39",
+     "rule": "sub.self",
      "inputs": [
-      "step:s30",
-      "step:s37#1"
+      "step:s28",
+      "step:s35#1"
      ],
      "result": 0,
-     "reason": "subtract the tens digits: 2 − 2"
+     "reason": "subtract the tens digits: 2 − 2: nothing is left"
     },
     {
-     "id": "s42",
+     "id": "s40",
      "rule": "pv.compose",
      "inputs": [
-      "step:s21",
-      "step:s26",
-      "step:s35"
+      "step:s19",
+      "step:s24",
+      "step:s33"
      ],
      "result": 197,
      "reason": "read the quotient: the groups from each place off the chart: 197"
     },
     {
-     "id": "s43",
+     "id": "s41",
      "rule": "rem.decide_round_up",
      "inputs": [
       "given:story#1",
-      "step:s39"
+      "step:s37"
      ],
      "result": "one more for what is left",
-     "reason": "1 are left over and every one must go somewhere: one more",
+     "reason": "1 is left over and every one must go somewhere: one more",
      "kind": "decision",
      "options": [
       "one more for what is left",
@@ -571,10 +535,10 @@
      "feature": "what the question says about every item"
     },
     {
-     "id": "s44",
+     "id": "s42",
      "rule": "cnt.next",
      "inputs": [
-      "step:s42"
+      "step:s40"
      ],
      "result": 198,
      "reason": "197 + 1"

@@ -13,7 +13,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s5",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
@@ -36,6 +36,16 @@
      "id": "s2",
      "rule": "mul.fact",
      "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": 20,
+     "reason": "4 × 5"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
       "given:a_n",
       "given:c_d"
      ],
@@ -43,7 +53,7 @@
      "reason": "3 × 5"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "mul.fact",
      "inputs": [
       "given:c_n",
@@ -53,20 +63,20 @@
      "reason": "4 × 4"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s2",
-      "step:s3"
+      "step:s3",
+      "step:s4"
      ],
      "result": "<",
-     "reason": "same-size parts, so compare how many: 15 and 16"
+     "reason": "both in twentieths: compare how many, 15 and 16"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "test.relation",
      "inputs": [
-      "step:s4",
+      "step:s5",
       "given:op"
      ],
      "result": true,

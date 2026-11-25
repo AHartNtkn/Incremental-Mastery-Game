@@ -17,8 +17,9 @@ Givens that are pictures (shapes cut into parts, a scale, a number line, a
 figure of rays, a protractor reading) are displayed objects, not numbers:
 what a learner counts or reads off them is a step (`cnt.*`, `line.*`,
 `ang.*`). A story is displayed as its text, with its quantities; which operation a
-clause calls for (`op.*`), which quantities go into it (`bind.*`) and what
-to do with a remainder (`rem.*`) are steps.
+clause states, read as a relation with its known quantities in place
+(`rel.*`), the method where two are taught (`meth.*`) and what to do with a
+remainder (`rem.*`) are steps.
 
 Revised after the first trace review (content/grade4/reviews/trace-review-1.md).
 """
@@ -34,6 +35,16 @@ def _digit(*xs):
 
 def _pow10(p):
     return _int(p) and p in (10, 100, 1000, 10000, 100000, 1000000)
+
+def _disjoint(vals):
+    seen = set()
+    for v in vals:
+        for k, c in enumerate(reversed(str(v))):
+            if c != "0":
+                if k in seen:
+                    return False
+                seen.add(k)
+    return True
 
 def _zeros(n):
     return len(str(n)) - len(str(n).rstrip("0"))
@@ -140,6 +151,12 @@ def _ranks(v):
     order = sorted(set(v))
     return [order.index(x) for x in v]
 
+_HALF = {"<": -1, "=": 0, ">": 1}
+
+def _half_settles(an, ad, cn, cd):
+    a, c = _rel(2 * an, ad), _rel(2 * cn, cd)
+    return a != c or a == "="
+
 def _rel(a, b):
     return "<" if a < b else ">" if a > b else "="
 
@@ -155,9 +172,13 @@ def _add_fact(a, b):
 # with the quantities in it, and the relations it states ("asks"), each with its situation and its
 # operands `q` (values, in the order the inverse operation takes them: whole first, then the part
 # or the divisor). The learner reads the text; the asks are what the checker knows.
-DIRECT = {"equal_groups_total": "×", "area": "×", "join": "+", "perimeter": "+",
-          "take_away": "−", "missing_part": "−", "share_equally": "÷", "how_many_groups": "÷", "missing_factor": "÷"}
-OP_NAME = {"+": "add", "−": "sub", "×": "mul", "÷": "div"}
+# Each situation is recognised by the pattern sought (§7.15 item 10; LOG item 38): which quantity of
+# which relation is unknown. A product of known factors, a sum of known parts, a factor of a known
+# product, or a part of a known whole.
+PATTERN = {"equal_groups_total": "product", "area": "product", "join": "sum", "perimeter": "sum",
+           "take_away": "part", "missing_part": "part", "share_equally": "factor", "how_many_groups": "factor",
+           "missing_factor": "factor"}
+INVERSE = {"product": "×", "sum": "+", "part": "−", "factor": "÷"}
 
 def _missing_mul(k, total):
     """`k × ? = total` is a recalled fact (the bounds of div.fact)."""
@@ -166,43 +187,51 @@ def _missing_mul(k, total):
 def _missing_add(k, total):
     return _int(k, total) and 0 <= k <= total and _add_fact(k, total - k)
 
-def _ops(ask):
-    """The operations that compute the ask's unknown with a grade 4 step: the inverse operation always;
-    for a missing factor or part, the direct operation too when the unknown is a recalled fact
-    (`k × ? = total`, `k + ? = total`; LOG item 28)."""
-    base = DIRECT[ask["situation"]]
-    q = ask["q"]
-    out = [base]
-    if base == "÷" and len(q) == 2 and _missing_mul(q[1], q[0]):
+def _methods(ask):
+    """The methods that find the unknown of an ask: its operation always; for a missing factor or part,
+    recalling it as a fact too when `k × ? = total` or `k + ? = total` is one (LOG item 28)."""
+    pat, q = PATTERN[ask["situation"]], ask["q"]
+    out = [INVERSE[pat]]
+    if pat == "factor" and len(q) == 2 and _missing_mul(q[1], q[0]):
         out.append("×")
-    if base == "−" and len(q) == 2 and _missing_add(q[1], q[0]):
+    if pat == "part" and len(q) == 2 and _missing_add(q[1], q[0]):
         out.append("+")
     return out
 
 def _part(x):
     return isinstance(x, dict) and isinstance(x.get("asks"), list) and isinstance(x.get("text"), str)
 
-def _bound(ask, sym, r):
-    base, q = DIRECT[ask["situation"]], ask["q"]
-    if sym not in _ops(ask) or not isinstance(r, list):
+def _matches(ask, pat, r):
+    """The known quantities of the relation, as the recognition writes them: a product's factors and a
+    sum's parts in any order; a factor's product then the known factor; a part's whole then the known parts."""
+    if PATTERN[ask["situation"]] != pat or not isinstance(r, list):
         return False
-    if sym != base:                      # the direct form: known, then total (`k × ? = total`)
-        return r == [q[1], q[0]]
-    if sym in ("+", "×"):
-        return sorted(r) == sorted(q)
-    return r == list(q)
+    q = ask["q"]
+    return sorted(r) == sorted(q) if pat in ("product", "sum") else r == list(q)
 
-def _op_choice(sym):
-    """Which operation the clause calls for: a decision keyed by the option picked (§7.15 item 13);
-    the situation the clause describes is its deciding feature."""
-    return dict(role="choose", arity=1, picks=sym, in_bounds=lambda v: _part(v[0]),
-                check=lambda v, r: r == sym and any(sym in _ops(a) for a in v[0]["asks"]))
+def _relation(pat):
+    """Reading a clause as a relation with one quantity unknown, and putting its known quantities in their
+    places (note 43 Q1: which quantities go where is part of the step). Inputs: the clause and any earlier
+    result it refers to (each must be one of the quantities placed, or all of them)."""
+    return dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and _part(v[0]),
+                check=lambda v, r: any(_matches(a, pat, r) for a in v[0]["asks"]) and all(x in r or x == r for x in v[1:]))
 
-def _bind(sym):
-    """Which quantities go into the operation, in which order (note 43 Q1: the choice of operands is a
-    step): inputs the clause, the operation, and any earlier result the clause refers to."""
-    return dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 2 and _part(v[0]) and v[1] == sym,
-                check=lambda v, r: any(_bound(a, sym, r) for a in v[0]["asks"]) and all(x in r for x in v[2:]))
+def _method(sym):
+    """Which method finds a missing factor or part where two are taught: the inverse operation, or
+    recalling the fact (`k × ? = total`, `k + ? = total`). Input: the relation's known quantities
+    [total, k]. Either is correct when the fact is one the learner knows; the step records the choice."""
+    def ok(v, r):
+        x = v[0]
+        if not (isinstance(x, list) and len(x) == 2 and r == sym):
+            return False
+        return {"÷": True, "×": _missing_mul(x[1], x[0]), "−": True, "+": _missing_add(x[1], x[0])}[sym]
+    return dict(role="choose", arity=1, picks=sym, in_bounds=lambda v: isinstance(v[0], list), check=ok)
+
+def _rect_sides(v, r):
+    """A rectangle's four sides from its length and width: two of each (opposite sides are equal)."""
+    if not (isinstance(r, list) and len(r) == 4 and r[0] == r[2] and r[1] == r[3]):
+        return False
+    return any(PATTERN[a["situation"]] == "sum" and sorted(a["q"]) == sorted(r) for a in v[0]["asks"]) and all(x in r for x in v[1:])
 
 def _leftover_kind(part):
     return next((a["leftover"] for a in part["asks"] if "leftover" in a), None) if _part(part) else None
@@ -235,6 +264,9 @@ PRODUCTIONS = {
     # the place a product of two places lands in: tens × tens make hundreds (inputs: the two place values, e.g. 20 and 30)
     "pv.unit_product": dict(role="infer", arity=2, run=lambda v: 10 ** (_zeros(v[0]) + _zeros(v[1])),
                             in_bounds=lambda v: _int(*v) and all(x >= 10 and len(str(x).rstrip("0")) == 1 for x in v)),
+    # numbers whose nonzero digits are in different places, added by writing each digit in its place
+    "pv.combine": dict(role="execute", arity=None, run=lambda v: sum(v),
+                       in_bounds=lambda v: len(v) >= 2 and _int(*v) and all(x >= 0 for x in v) and sum(v) <= 9_999_999 and _disjoint(v)),
     "pv.half_unit": dict(role="execute", arity=1, run=lambda v: v[0] // 2, in_bounds=lambda v: _pow10(v[0])),
     "pv.units_in": dict(role="execute", arity=2, run=lambda v: v[0] // v[1],
                         in_bounds=lambda v: _pow10(v[0]) and _pow10(v[1]) and v[0] > v[1]),
@@ -291,12 +323,12 @@ PRODUCTIONS = {
     # a subtraction fact is an addition fact read backwards: a − b where b + (a − b) is an addition fact
     "sub.fact": dict(role="execute", arity=2, run=lambda v: v[0] - v[1], in_bounds=lambda v: _int(*v) and v[1] <= v[0] and _add_fact(v[1], v[0] - v[1])),
     # a number take away itself leaves nothing
-    "sub.self": dict(role="infer", arity=2, run=lambda v: 0, in_bounds=lambda v: _int(*v) and v[0] == v[1] and v[0] >= 0),
+    "sub.self": dict(role="infer", arity=2, run=lambda v: 0, in_bounds=lambda v: _int(*v) and v[0] == v[1] and v[0] >= 1),
     # 1 group of a number is the number (inputs: the number, 1)
+    "div.one": dict(role="infer", arity=2, run=lambda v: v[0], in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 9_999_999 and v[1] == 1),
+    "div.self": dict(role="infer", arity=2, run=lambda v: 1, in_bounds=lambda v: _int(*v) and v[0] == v[1] and v[0] >= 1),
     "mul.one": dict(role="infer", arity=2, run=lambda v: v[0], in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 9_999_999 and v[1] == 1),
     # whether a place of a factor takes part in the partial products
-    "mul.decide_use": _decision(lambda v: "multiply this place" if v[0] else "skip this place", "multiply this place", 1, lambda v: _digit(v[0])),
-    "mul.decide_skip": _decision(lambda v: "multiply this place" if v[0] else "skip this place", "skip this place", 1, lambda v: _digit(v[0])),
     "mul.fact": dict(role="execute", arity=2, run=lambda v: v[0] * v[1], in_bounds=lambda v: _digit(*v)),
     "div.fact": dict(role="execute", arity=2, run=lambda v: v[0] // v[1],
                      in_bounds=lambda v: _int(*v) and 1 <= v[1] <= 10 and 0 <= v[0] <= 10 * v[1] and v[0] % v[1] == 0),
@@ -352,8 +384,31 @@ PRODUCTIONS = {
     "mix.decide_no_trade": _decision(lambda v: "trade a whole" if v[0] < v[1] else "subtract as is", "subtract as is", 2, lambda v: _int(*v)),
     "mix.decide_make_whole": _decision(lambda v: "make a whole" if v[0] >= v[1] else "keep the fraction", "make a whole", 2, lambda v: _int(*v) and v[1] >= 1),
     "mix.decide_keep": _decision(lambda v: "make a whole" if v[0] >= v[1] else "keep the fraction", "keep the fraction", 2, lambda v: _int(*v) and v[1] >= 1),
-    "frac.via_benchmark": dict(role="infer", arity=2, run=lambda v: ">" if (v[0], v[1]) == (">", "<") else "<" if (v[0], v[1]) == ("<", ">") else None,
-                               in_bounds=lambda v: {v[0], v[1]} == {"<", ">"}),
+    # two fractions placed against one half (each "<", "=" or ">" one half): that settles the order when
+    # they fall on different sides, or both are one half
+    "frac.via_benchmark": dict(role="infer", arity=2, run=lambda v: _rel(_HALF[v[0]], _HALF[v[1]]),
+                               in_bounds=lambda v: v[0] in _HALF and v[1] in _HALF and (v[0] != v[1] or v[0] == "=")),
+    # how two fractions are compared, where both taught methods apply (inputs: the two numerators and
+    # denominators): against one half, or over a common denominator (LOG item 40)
+    # how mixed numbers are added or subtracted: wholes and parts separately, or each turned into parts
+    # first (4.NF.3c teaches both; LOG item 40). Either always works.
+    "mix.meth_wholes": dict(role="choose", arity=None, picks="wholes and parts separately", in_bounds=lambda v: _int(*v),
+                            check=lambda v, r: r == "wholes and parts separately"),
+    "mix.meth_convert": dict(role="choose", arity=None, picks="turn each into parts", in_bounds=lambda v: _int(*v),
+                             check=lambda v, r: r == "turn each into parts"),
+    # a number to try where any number in a range will do (inputs: the bounds); whether it is in the
+    # range is found by comparing it with them
+    "cnt.choose": dict(role="recognize", arity=None, in_bounds=lambda v: _int(*v), check=lambda v, r: _int(r) and r >= 1),
+    # where any number in a range is an answer (review 3 M3): one past the bound, by counting, or a number
+    # chosen and checked against the bounds. Either always works.
+    "cnt.meth_next": dict(role="choose", arity=None, picks="count one past the bound", in_bounds=lambda v: _int(*v),
+                          check=lambda v, r: r == "count one past the bound"),
+    "cnt.meth_choose": dict(role="choose", arity=None, picks="choose a number and check it", in_bounds=lambda v: _int(*v),
+                            check=lambda v, r: r == "choose a number and check it"),
+    "frac.meth_half": dict(role="choose", arity=4, picks="compare each with one half", in_bounds=lambda v: _int(*v),
+                           check=lambda v, r: r == "compare each with one half" and _half_settles(*v)),
+    "frac.meth_common": dict(role="choose", arity=4, picks="use a common denominator", in_bounds=lambda v: _int(*v),
+                             check=lambda v, r: r == "use a common denominator"),
 
     # ---- decimals
     "dec.read": dict(role="execute", arity=1, run=lambda v: _dec_read(v[0]),
@@ -401,6 +456,12 @@ PRODUCTIONS = {
 
     # ---- factors
     "fac.one": dict(role="execute", arity=1, run=lambda v: [1, v[0]], in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 100),
+    # a pair of factors recalled as a times fact (both at most 10)
+    "fac.recall_pair": dict(role="recognize", arity=1, in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 100,
+                            check=lambda v, r: isinstance(r, list) and len(r) == 2 and _int(*r) and 1 <= r[0] <= r[1] <= 10 and r[0] * r[1] == v[0]),
+    # a side chosen to try (input: the area): any whole number from 2 to 9
+    "fac.pick_side": dict(role="recognize", arity=1, in_bounds=lambda v: _int(*v),
+                          check=lambda v, r: _int(r) and 2 <= r <= 9),
     "fac.decide_pair": _decision(lambda v: "write the pair" if v[0] else "go on", "write the pair", 1, lambda v: isinstance(v[0], bool)),
     "fac.decide_go_on": _decision(lambda v: "write the pair" if v[0] else "go on", "go on", 1, lambda v: isinstance(v[0], bool)),
     # inputs: the number to try next and the partner of the last pair found; stop when it reaches that
@@ -415,9 +476,11 @@ PRODUCTIONS = {
     "eq.write_missing": dict(role="execute", arity=4, run=lambda v: f"{v[0]} {v[1]} {v[2]} = {v[3]}", in_bounds=lambda v: v[1] in ("+", "×") and isinstance(v[2], str)),
 }
 
-for _sym, _name in OP_NAME.items():
-    PRODUCTIONS[f"op.{_name}"] = _op_choice(_sym)
-    PRODUCTIONS[f"bind.{_name}"] = _bind(_sym)
+for _pat in INVERSE:
+    PRODUCTIONS[f"rel.{_pat}"] = _relation(_pat)
+for _sym, _name in (("÷", "divide"), ("×", "recall_factor"), ("−", "subtract"), ("+", "recall_part")):
+    PRODUCTIONS[f"meth.{_name}"] = _method(_sym)
+PRODUCTIONS["geo.rect_sides"] = dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and _part(v[0]), check=_rect_sides)
 
 BASE = {"copy", "ans.state"}
 READERS = set()
@@ -425,7 +488,10 @@ READERS = set()
 
 # ---- checkers ✓, one per family (each recomputes the answer from the givens)
 def _mixed(n, d):
-    """n/d as a mixed number with the same parts (grade 4 does not require lowest terms); a fraction below 1 stays a fraction."""
+    """n/d as a mixed number with the same parts (grade 4 does not require lowest terms); a fraction below 1
+    stays a fraction, and whole parts with nothing over are a whole number (review 3 M4)."""
+    if n >= d and n % d == 0:
+        return n // d
     return [n // d, n % d, d] if n >= d else [n, d]
 
 def _factors(n):

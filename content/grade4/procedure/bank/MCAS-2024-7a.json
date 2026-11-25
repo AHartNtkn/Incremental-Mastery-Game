@@ -11,7 +11,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s12",
+   "answer": "step:s5",
    "steps": [
     {
      "id": "s1",
@@ -54,89 +54,13 @@
     },
     {
      "id": "s5",
-     "rule": "pv.split",
+     "rule": "pv.combine",
      "inputs": [
-      "step:s3"
-     ],
-     "result": [
-      0,
-      0,
-      0,
-      4,
-      3
-     ],
-     "reason": "write the thousands, 34,000, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s6",
-     "rule": "pv.split",
-     "inputs": [
+      "step:s3",
       "step:s4"
      ],
-     "result": [
-      7,
-      4,
-      9
-     ],
-     "reason": "write the rest, 947, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s7",
-     "rule": "copy",
-     "inputs": [
-      "step:s6#0"
-     ],
-     "result": 7,
-     "reason": "0 in the other number's ones: bring the 7 down"
-    },
-    {
-     "id": "s8",
-     "rule": "copy",
-     "inputs": [
-      "step:s6#1"
-     ],
-     "result": 4,
-     "reason": "0 in the other number's tens: bring the 4 down"
-    },
-    {
-     "id": "s9",
-     "rule": "copy",
-     "inputs": [
-      "step:s6#2"
-     ],
-     "result": 9,
-     "reason": "0 in the other number's hundreds: bring the 9 down"
-    },
-    {
-     "id": "s10",
-     "rule": "copy",
-     "inputs": [
-      "step:s5#3"
-     ],
-     "result": 4,
-     "reason": "nothing in the other number's thousands: bring the 4 down"
-    },
-    {
-     "id": "s11",
-     "rule": "copy",
-     "inputs": [
-      "step:s5#4"
-     ],
-     "result": 3,
-     "reason": "nothing in the other number's ten-thousands: bring the 3 down"
-    },
-    {
-     "id": "s12",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s11",
-      "step:s10",
-      "step:s9",
-      "step:s8",
-      "step:s7"
-     ],
      "result": 34947,
-     "reason": "read the sum off the chart: 34947"
+     "reason": "no two of them share a place: write each digit in its place, 34,947"
     }
    ]
   }

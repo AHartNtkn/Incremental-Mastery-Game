@@ -20,10 +20,34 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s8",
+   "answer": "step:s13",
    "steps": [
     {
      "id": "s1",
+     "rule": "mix.meth_wholes",
+     "inputs": [
+      "given:wholes",
+      "given:nums#0",
+      "given:nums#1",
+      "given:nums#2",
+      "given:nums#3",
+      "given:nums#4",
+      "given:nums#5",
+      "given:d",
+      "given:t_w",
+      "given:t_n"
+     ],
+     "result": "wholes and parts separately",
+     "reason": "wholes and parts separately",
+     "kind": "decision",
+     "options": [
+      "wholes and parts separately",
+      "turn each into parts"
+     ],
+     "feature": "either works: add or subtract the wholes and the parts, or turn each mixed number into parts first"
+    },
+    {
+     "id": "s2",
      "rule": "add.fact",
      "inputs": [
       "given:nums#0",
@@ -33,47 +57,203 @@
      "reason": "6 + 6"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "add.fact",
      "inputs": [
-      "step:s1",
+      "step:s2",
       "given:nums#2"
      ],
      "result": 13,
      "reason": "12 + 1"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "add.fact",
      "inputs": [
-      "step:s2",
+      "step:s3",
       "given:nums#3"
      ],
      "result": 14,
      "reason": "13 + 1"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "add.fact",
      "inputs": [
-      "step:s3",
+      "step:s4",
       "given:nums#4"
      ],
      "result": 15,
      "reason": "14 + 1"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "add.fact",
      "inputs": [
-      "step:s4",
+      "step:s5",
       "given:nums#5"
      ],
      "result": 16,
      "reason": "15 + 1"
     },
     {
+     "id": "s7",
+     "rule": "mix.decide_make_whole",
+     "inputs": [
+      "step:s6",
+      "given:d"
+     ],
+     "result": "make a whole",
+     "reason": "16 parts are at least 6: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole"
+    },
+    {
+     "id": "s8",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s6",
+      "given:d"
+     ],
+     "result": 2,
+     "reason": "how many 6s fit in 16? 2"
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s8",
+      "given:d"
+     ],
+     "result": 12,
+     "reason": "2 groups of 6 use up 12"
+    },
+    {
+     "id": "s10",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s6",
+      "step:s9"
+     ],
+     "result": 4,
+     "reason": "16 − 12"
+    },
+    {
+     "id": "s11",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s8",
+      "given:t_w"
+     ],
+     "result": true,
+     "reason": "2 wholes and 2 wholes"
+    },
+    {
+     "id": "s12",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s10",
+      "given:t_n"
+     ],
+     "result": true,
+     "reason": "4 parts over and 4 parts over"
+    },
+    {
+     "id": "s13",
+     "rule": "logic.and",
+     "inputs": [
+      "step:s11",
+      "step:s12"
+     ],
+     "result": true,
+     "reason": "equal when both the wholes and the parts over match"
+    }
+   ]
+  },
+  {
+   "method": "taught: mixed numbers by turn each into parts",
+   "answer": "step:s9",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mix.meth_convert",
+     "inputs": [
+      "given:wholes",
+      "given:nums#0",
+      "given:nums#1",
+      "given:nums#2",
+      "given:nums#3",
+      "given:nums#4",
+      "given:nums#5",
+      "given:d",
+      "given:t_w",
+      "given:t_n"
+     ],
+     "result": "turn each into parts",
+     "reason": "turn each into parts",
+     "kind": "decision",
+     "options": [
+      "wholes and parts separately",
+      "turn each into parts"
+     ],
+     "feature": "either works: add or subtract the wholes and the parts, or turn each mixed number into parts first"
+    },
+    {
+     "id": "s2",
+     "rule": "add.fact",
+     "inputs": [
+      "given:nums#0",
+      "given:nums#1"
+     ],
+     "result": 12,
+     "reason": "6 + 6"
+    },
+    {
+     "id": "s3",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2",
+      "given:nums#2"
+     ],
+     "result": 13,
+     "reason": "12 + 1"
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3",
+      "given:nums#3"
+     ],
+     "result": 14,
+     "reason": "13 + 1"
+    },
+    {
+     "id": "s5",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s4",
+      "given:nums#4"
+     ],
+     "result": 15,
+     "reason": "14 + 1"
+    },
+    {
      "id": "s6",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5",
+      "given:nums#5"
+     ],
+     "result": 16,
+     "reason": "15 + 1"
+    },
+    {
+     "id": "s7",
      "rule": "mul.fact",
      "inputs": [
       "given:t_w",
@@ -83,21 +263,21 @@
      "reason": "2 × 6"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "add.fact",
      "inputs": [
-      "step:s6",
+      "step:s7",
       "given:t_n"
      ],
      "result": 16,
      "reason": "12 + 4"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "test.equal",
      "inputs": [
-      "step:s5",
-      "step:s7"
+      "step:s6",
+      "step:s8"
      ],
      "result": true,
      "reason": "16 parts and 16 parts"

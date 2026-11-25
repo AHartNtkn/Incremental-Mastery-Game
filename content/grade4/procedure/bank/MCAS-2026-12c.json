@@ -17,7 +17,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s35",
+   "answer": "step:s31",
    "steps": [
     {
      "id": "s1",
@@ -142,66 +142,28 @@
     },
     {
      "id": "s12",
-     "rule": "copy",
+     "rule": "pv.combine",
      "inputs": [
-      "step:s2#0"
+      "given:target",
+      "step:s1"
      ],
-     "result": 0,
-     "reason": "0 in the other number's ones: bring the 0 down"
+     "result": 3550,
+     "reason": "no two of them share a place: write each digit in its place, 3,550"
     },
     {
      "id": "s13",
-     "rule": "copy",
-     "inputs": [
-      "step:s3#1"
-     ],
-     "result": 5,
-     "reason": "0 in the other number's tens: bring the 5 down"
-    },
-    {
-     "id": "s14",
-     "rule": "copy",
-     "inputs": [
-      "step:s2#2"
-     ],
-     "result": 5,
-     "reason": "nothing in the other number's hundreds: bring the 5 down"
-    },
-    {
-     "id": "s15",
-     "rule": "copy",
-     "inputs": [
-      "step:s2#3"
-     ],
-     "result": 3,
-     "reason": "nothing in the other number's thousands: bring the 3 down"
-    },
-    {
-     "id": "s16",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s15",
-      "step:s14",
-      "step:s13",
-      "step:s12"
-     ],
-     "result": 3550,
-     "reason": "read the sum off the chart: 3550"
-    },
-    {
-     "id": "s17",
      "rule": "cnt.prev",
      "inputs": [
-      "step:s16"
+      "step:s12"
      ],
      "result": 3549,
      "reason": "3,550 already rounds up to the next 100; the largest that rounds to 3,500 is 3,549"
     },
     {
-     "id": "s18",
+     "id": "s14",
      "rule": "pv.split",
      "inputs": [
-      "step:s17"
+      "step:s13"
      ],
      "result": [
       9,
@@ -212,7 +174,7 @@
      "reason": "write the greatest number in the range, 3,549, in the place-value chart, one digit per place"
     },
     {
-     "id": "s19",
+     "id": "s15",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#2",
@@ -222,10 +184,10 @@
      "reason": "3 against 3, the thousands of 3,450"
     },
     {
-     "id": "s20",
+     "id": "s16",
      "rule": "card.decide_fits_low",
      "inputs": [
-      "step:s19"
+      "step:s15"
      ],
      "result": "it fits",
      "reason": "3 is not less than 3",
@@ -237,20 +199,20 @@
      "feature": "the card is at least the digit of the least number in this place"
     },
     {
-     "id": "s21",
+     "id": "s17",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#2",
-      "step:s18#3"
+      "step:s14#3"
      ],
      "result": "=",
      "reason": "3 against 3, the thousands of 3,549"
     },
     {
-     "id": "s22",
+     "id": "s18",
      "rule": "card.decide_fits_high",
      "inputs": [
-      "step:s21"
+      "step:s17"
      ],
      "result": "it fits",
      "reason": "3 is not more than 3",
@@ -262,7 +224,7 @@
      "feature": "the card is at most the digit of the greatest number in this place"
     },
     {
-     "id": "s23",
+     "id": "s19",
      "rule": "copy",
      "inputs": [
       "given:cards#2"
@@ -271,7 +233,7 @@
      "reason": "put the 3 in the thousands"
     },
     {
-     "id": "s24",
+     "id": "s20",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#3",
@@ -281,10 +243,10 @@
      "reason": "4 against 4, the hundreds of 3,450"
     },
     {
-     "id": "s25",
+     "id": "s21",
      "rule": "card.decide_fits_low",
      "inputs": [
-      "step:s24"
+      "step:s20"
      ],
      "result": "it fits",
      "reason": "4 is not less than 4",
@@ -296,20 +258,20 @@
      "feature": "the card is at least the digit of the least number in this place"
     },
     {
-     "id": "s26",
+     "id": "s22",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#3",
-      "step:s18#2"
+      "step:s14#2"
      ],
      "result": "<",
      "reason": "4 against 5, the hundreds of 3,549"
     },
     {
-     "id": "s27",
+     "id": "s23",
      "rule": "card.decide_fits_high",
      "inputs": [
-      "step:s26"
+      "step:s22"
      ],
      "result": "it fits",
      "reason": "4 is not more than 5",
@@ -321,7 +283,7 @@
      "feature": "the card is at most the digit of the greatest number in this place"
     },
     {
-     "id": "s28",
+     "id": "s24",
      "rule": "copy",
      "inputs": [
       "given:cards#3"
@@ -330,7 +292,7 @@
      "reason": "put the 4 in the hundreds"
     },
     {
-     "id": "s29",
+     "id": "s25",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#0",
@@ -340,10 +302,10 @@
      "reason": "5 against 5, the tens of 3,450"
     },
     {
-     "id": "s30",
+     "id": "s26",
      "rule": "card.decide_fits_low",
      "inputs": [
-      "step:s29"
+      "step:s25"
      ],
      "result": "it fits",
      "reason": "5 is not less than 5",
@@ -355,7 +317,7 @@
      "feature": "the card is at least the digit of the least number in this place"
     },
     {
-     "id": "s31",
+     "id": "s27",
      "rule": "copy",
      "inputs": [
       "given:cards#0"
@@ -364,7 +326,7 @@
      "reason": "put the 5 in the tens"
     },
     {
-     "id": "s32",
+     "id": "s28",
      "rule": "cmp.digits",
      "inputs": [
       "given:cards#1",
@@ -374,10 +336,10 @@
      "reason": "9 against 0, the ones of 3,450"
     },
     {
-     "id": "s33",
+     "id": "s29",
      "rule": "card.decide_fits_low",
      "inputs": [
-      "step:s32"
+      "step:s28"
      ],
      "result": "it fits",
      "reason": "9 is not less than 0",
@@ -389,7 +351,7 @@
      "feature": "the card is at least the digit of the least number in this place"
     },
     {
-     "id": "s34",
+     "id": "s30",
      "rule": "copy",
      "inputs": [
       "given:cards#1"
@@ -398,13 +360,13 @@
      "reason": "put the 9 in the ones"
     },
     {
-     "id": "s35",
+     "id": "s31",
      "rule": "pv.compose",
      "inputs": [
-      "step:s23",
-      "step:s28",
-      "step:s31",
-      "step:s34"
+      "step:s19",
+      "step:s24",
+      "step:s27",
+      "step:s30"
      ],
      "result": 3459,
      "reason": "read the number off the chart: 3459"

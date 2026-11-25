@@ -1,6 +1,6 @@
 {
- "id": "anchor-op.div",
- "family": "step:op.div",
+ "id": "anchor-rel.factor",
+ "family": "step:rel.factor",
  "numbers": "written (the inputs of MCAS-2024-12b step s1)",
  "params": {},
  "givens": {
@@ -24,20 +24,15 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "op.div",
+     "rule": "rel.factor",
      "inputs": [
       "given:in0"
      ],
-     "result": "÷",
-     "reason": "from the clause: \"÷\", decided by whether the situation the clause describes",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
+     "result": [
+      49,
+      7
      ],
-     "feature": "the situation the clause describes"
+     "reason": "the product 49 and the factor 7 are known: the other factor is missing"
     }
    ]
   }

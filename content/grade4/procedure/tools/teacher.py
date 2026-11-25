@@ -13,6 +13,7 @@ the way is a decision step with its options and the feature that settles
 it (§7.16 rule 10). Revised after the first trace review
 (content/grade4/reviews/trace-review-1.md).
 """
+import re
 import importlib.util, pathlib
 
 _spec = importlib.util.spec_from_file_location("productions", pathlib.Path(__file__).resolve().parents[1] / "productions.py")
@@ -23,13 +24,26 @@ NAMES = {2: "halves", 3: "thirds", 4: "fourths", 5: "fifths", 6: "sixths", 7: "s
          10: "tenths", 12: "twelfths", 100: "hundredths"}
 
 
+_TEENS = {11: "elevenths", 13: "thirteenths", 14: "fourteenths", 15: "fifteenths", 16: "sixteenths", 17: "seventeenths",
+          18: "eighteenths", 19: "nineteenths"}
+_TENS = {2: "twent", 3: "thirt", 4: "fort", 5: "fift", 6: "sixt", 7: "sevent", 8: "eight", 9: "ninet"}
+_UNIT = {1: "first", 2: "second", 3: "third", 4: "fourth", 5: "fifth", 6: "sixth", 7: "seventh", 8: "eighth", 9: "ninth"}
+
+
 def parts_name(d):
-    return NAMES.get(d, f"parts of size 1/{d}")
+    """The name of the parts of a whole cut into d (thirds, twentieths, twenty-fourths)."""
+    if d in NAMES:
+        return NAMES[d]
+    if d in _TEENS:
+        return _TEENS[d]
+    if 20 <= d <= 99:
+        tens, u = divmod(d, 10)
+        return _TENS[tens] + ("ieths" if u == 0 else "y-" + _UNIT[u] + "s")
+    return f"parts of size 1/{d}"
 
 
 PLACE = ["ones", "tens", "hundreds", "thousands", "ten-thousands", "hundred-thousands", "millions"]
 TERM = {1: "pv.term_tens", 2: "pv.term_hundreds", 3: "pv.term_thousands", 4: "pv.term_ten_thousands", 5: "pv.term_hundred_thousands"}
-OPS = (["+", "−", "×", "÷"], "the situation the clause describes")
 
 
 class Ref:
@@ -43,6 +57,14 @@ class Ref:
 
     def __repr__(self):
         return f"{self.ref}={self.value}"
+
+
+_SING = re.compile(r"(?<![\d.,])1 (hundred-thousands|ten-thousands|thousands|hundreds|tens|ones|hundredths|tenths|parts|wholes|groups|are)\b")
+
+
+def _grammar(text):
+    """One of a unit is singular: 1 ten, 1 hundredth, 1 is left (review 3 L3)."""
+    return _SING.sub(lambda m: "1 " + ("is" if m.group(1) == "are" else m.group(1)[:-1]), text)
 
 
 class Trace:
@@ -76,6 +98,7 @@ class Trace:
             result = prod["run"](vals)
         elif not prod["check"](vals, result):
             raise ValueError(f"{rule} does not accept {result} on {vals}")
+        reason = _grammar(reason)
         sid = f"s{len(self.steps) + 1}"
         st = {"id": sid, "rule": rule, "inputs": [i.ref for i in inputs], "result": result, "reason": reason}
         if prod.get("role") == "choose":
@@ -105,39 +128,58 @@ def ans(t, refs, reason="write the answer"):
     return r
 
 
-WHY = {
-    ("equal_groups_total", "×"): "equal groups, and the total is not known: multiply",
-    ("area", "×"): "rows of unit squares cover a rectangle: multiply the length by the width",
-    ("join", "+"): "the amounts are put together: add",
-    ("perimeter", "+"): "the distance around is the sides added together",
-    ("take_away", "−"): "some are taken from the whole: subtract them",
-    ("missing_part", "−"): "the whole and one part are known: subtract that part from the whole",
-    ("share_equally", "÷"): "shared equally among a known number: divide",
-    ("how_many_groups", "÷"): "groups of a known size: divide to find how many groups",
-    ("missing_factor", "÷"): "the product and one factor are known: divide",
+def _n(v):
+    return f"{v:,}" if isinstance(v, int) else str(v)
+
+
+# how a learner reads each situation as a relation (rel.*), in words; v: the known quantities as placed
+REL_WHY = {
+    "equal_groups_total": lambda v: f"equal groups, {_n(v[0])} and {_n(v[1])}, and the total is wanted: it is the product of the two",
+    "area": lambda v: f"a rectangle {_n(v[0])} by {_n(v[1])} is covered by rows of unit squares: its area is the product of the length and the width",
+    "join": lambda v: f"{' and '.join(_n(x) for x in v)} are put together: the total is their sum",
+    "perimeter": lambda v: f"the distance around is the sum of the {len(v)} sides",
+    "take_away": lambda v: f"{' and '.join(_n(x) for x in v[1:])} taken from {_n(v[0])}: what is left is the other part of {_n(v[0])}",
+    "missing_part": lambda v: f"{_n(v[0])} in all, and {' and '.join(_n(x) for x in v[1:])} of it known: the rest is the missing part",
+    "share_equally": lambda v: f"{_n(v[0])} shared equally among {_n(v[1])}: one share times {_n(v[1])} makes {_n(v[0])}, so the share is the missing factor",
+    "how_many_groups": lambda v: f"{_n(v[0])} in groups of {_n(v[1])}: {_n(v[1])} times the number of groups makes {_n(v[0])}, so that number is the missing factor",
+    "missing_factor": lambda v: f"the product {_n(v[0])} and the factor {_n(v[1])} are known: the other factor is missing",
 }
-WHY_DIRECT = {
-    "share_equally": "shared equally among a known number: that number times the share makes the total",
-    "how_many_groups": "groups of a known size: the size times the number of groups makes the total",
-    "missing_factor": "the product and one factor are known: the factor times the other makes the product",
-    "missing_part": "the whole and one part are known: the part plus the other makes the whole",
-    "take_away": "some are taken from the whole: what was taken plus what is left makes the whole",
-}
+METHOD = {"÷": "meth.divide", "×": "meth.recall_factor", "−": "meth.subtract", "+": "meth.recall_part"}
+METHOD_WHY = {"÷": lambda v: f"divide: {_n(v[0])} ÷ {_n(v[1])}", "×": lambda v: f"recall the fact: {_n(v[1])} × ? = {_n(v[0])}",
+              "−": lambda v: f"subtract: {_n(v[0])} − {_n(v[1])}", "+": lambda v: f"recall the fact: {_n(v[1])} + ? = {_n(v[0])}"}
+
+
+FEATURE = {"factor": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows",
+           "part": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"}
+
+
+class Op:
+    """The operation a relation is worked with where only one method applies (no step: a choice with no rival)."""
+    def __init__(self, value):
+        self.value, self.ref = value, None
 
 
 def setup(t, part, i=0, extra=(), why=None, show=None):
-    """The operation a clause calls for (a decision keyed by the option picked) and the quantities
-    that go into it (a recognition). part: the clause (a Ref); i: which of its asks; extra: earlier
-    results the clause refers to. Returns (the operation's Ref, [operand Refs])."""
+    """Read a clause as a relation and put its known quantities in place (rel.*, keyed by the pattern
+    sought), then, where two methods are taught, choose one (meth.*). part: the clause (a Ref); i: which
+    of its asks; extra: earlier results the clause refers to. Returns (the method, [operand Refs]): the
+    operands in the order the method takes them (total first for an inverse operation; the known factor
+    or part first for a recalled fact)."""
     ask = part.value["asks"][i]
-    sit, q = ask["situation"], ask["q"]
-    base = P.DIRECT[sit]
-    sym = t.pick(f"{part.ref}/{i}", P._ops(ask), sit.replace("_", " "))
-    o = t.step(f"op.{P.OP_NAME[sym]}", [part], why or (WHY[(sit, sym)] if sym == base else WHY_DIRECT[sit]), OPS, result=sym)
-    vals = list(q) if sym == base else [q[1], q[0]]
-    form = show or (f" {sym} ".join(f"{v:,}" for v in vals) if sym == base else f"{vals[0]:,} {sym} ? = {vals[1]:,}")
-    b = t.step(f"bind.{P.OP_NAME[sym]}", [part, o, *extra], f"the numbers it works on: {form}", result=vals)
-    return o, [b[k] for k in range(len(vals))]
+    sit, q = ask["situation"], list(ask["q"])
+    pat = P.PATTERN[sit]
+    extra = list(extra)
+    if sit == "perimeter" and len(q) == 4:
+        sides = t.step("geo.rect_sides", [part, *extra], f"a rectangle has two sides of {q[0]} and two of {q[1]}", result=q)
+        extra = [sides]
+    r = t.step(f"rel.{pat}", [part, *extra], why or REL_WHY[sit](q) + (f" ({show})" if show else ""), result=q)
+    xs = [r[k] for k in range(len(q))]
+    methods = P._methods(ask)
+    sym = t.pick(f"{part.ref}/{i}", methods, f"the unknown from {_n(q[0])} and {_n(q[1])}")
+    if len(methods) == 1:
+        return Op(sym), xs
+    o = t.step(METHOD[sym], [r], METHOD_WHY[sym](q), (methods, FEATURE[pat]), result=sym)
+    return o, (xs if sym in ("÷", "−") else [xs[1], xs[0]])
 
 
 def unknown(t, sym, xs, inverse):
@@ -260,17 +302,18 @@ def column_add(t, a, b, wa="the first number", wb="the second number"):
     return out
 
 
-def column_sub(t, a, b, wa="the larger number", wb="the number taken away"):
+def column_sub(t, a, b, wa="the larger number", wb="the number taken away", off=0):
     """Column subtraction with regrouping. Returns the difference's chart (lowest place first, all places kept).
     A column with nothing taken away (no digit or a 0 below) brings its top digit down; it never needs
     regrouping, so there is nothing to decide (§7.15 item 13)."""
     A, B = chart(t, a, wa), chart(t, b, wb)
+    PL = PLACE[off:]      # off: the place of the numbers' ones digit (counts of hundreds inside a division)
     top = list(A)
     out = []
     opts = (["regroup", "no regroup"], "the top digit is smaller than the digit taken away")
     lopts = (["look further left", "take one here"], "the next place holds 0")
     for k in range(len(top)):
-        place = PLACE[k]
+        place = PL[k]
         db = B[k] if k < len(B) else None
         if db is None or db.value == 0:
             out.append(_bring_down(t, top[k], place, db is not None))
@@ -279,17 +322,17 @@ def column_sub(t, a, b, wa="the larger number", wb="the number taken away"):
             t.step("sub.decide_regroup", [top[k], db], f"{top[k].value} is less than {db.value}, so take a ten from the next place", opts)
             j = k + 1
             while top[j].value == 0:
-                t.step("sub.decide_look_further", [top[j]], f"the {PLACE[j]} hold 0: look further left", lopts)
+                t.step("sub.decide_look_further", [top[j]], f"the {PL[j]} hold 0: look further left", lopts)
                 j += 1
-            t.step("sub.decide_lend_here", [top[j]], f"the {PLACE[j]} hold {top[j].value}: take one here", lopts)
-            top[j] = t.step("sub.lend", [top[j]], f"take one from the {PLACE[j]}: {top[j].value} becomes {top[j].value - 1}")
+            t.step("sub.decide_lend_here", [top[j]], f"the {PL[j]} hold {top[j].value}: take one here", lopts)
+            top[j] = t.step("sub.lend", [top[j]], f"take one from the {PL[j]}: {top[j].value} becomes {top[j].value - 1}")
             for i in range(j - 1, k, -1):
-                ten = t.step("pv.add_ten", [top[i]], f"that one is ten {PLACE[i]}: {top[i].value} becomes {top[i].value + 10}")
-                top[i] = t.step("sub.lend", [ten], f"lend one of them on to the {PLACE[i - 1]}: {ten.value} becomes {ten.value - 1}")
+                ten = t.step("pv.add_ten", [top[i]], f"that one is ten {PL[i]}: {top[i].value} becomes {top[i].value + 10}")
+                top[i] = t.step("sub.lend", [ten], f"lend one of them on to the {PL[i - 1]}: {ten.value} becomes {ten.value - 1}")
             top[k] = t.step("pv.add_ten", [top[k]], f"the ten you took joins the {place}: {top[k].value} becomes {top[k].value + 10}")
         else:
             t.step("sub.decide_no_regroup", [top[k], db], f"{top[k].value} is at least {db.value}, so subtract the {place} as they are", opts)
-        out.append(t.step("sub.fact", [top[k], db], f"subtract the {place} digits: {top[k].value} − {db.value}"))
+        out.append(sub_digits(t, top[k], db, f"subtract the {place} digits: "))
     return out
 
 
@@ -297,18 +340,44 @@ def _add_fact(a, b):
     return min(a, b) <= 9 and max(a, b) <= 18 and a + b <= 19
 
 
+def disjoint(vals):
+    """No two of the numbers have a nonzero digit in the same place (60,000, 300, 80 and 1)."""
+    seen = set()
+    for v in vals:
+        for k, c in enumerate(reversed(str(v))):
+            if c != "0":
+                if k in seen:
+                    return False
+                seen.add(k)
+    return True
+
+
+def combine(t, refs):
+    """Numbers whose digits fill different places are added by writing each digit in its place
+    (review 3 M5): one step."""
+    v = sum(r.value for r in refs)
+    return t.step("pv.combine", refs, f"no two of them share a place: write each digit in its place, {v:,}")
+
+
 def add_any(t, a, b, wa="the first number", wb="the second number"):
+    if not _add_fact(a.value, b.value) and disjoint([a.value, b.value]):
+        return combine(t, [a, b])
     if _add_fact(a.value, b.value):
         return t.step("add.fact", [a, b], f"{a.value} + {b.value}")
     return as_number(t, column_add(t, a, b, wa, wb), "the sum")
 
 
-def sub_any(t, a, b, wa="the larger number", wb="the number taken away"):
-    if a.value == b.value and a.value > 18:
-        return t.step("sub.self", [a, b], f"{a.value} − {a.value}: nothing is left")
-    if _add_fact(b.value, a.value - b.value):
-        return t.step("sub.fact", [a, b], f"{a.value} − {b.value}")
-    return as_number(t, column_sub(t, a, b, wa, wb), "the difference")
+def sub_digits(t, a, b, lead=""):
+    """a − b within the facts; a number minus itself is 0 whatever its size (sub.self; review 3 M6)."""
+    if a.value == b.value:
+        return t.step("sub.self", [a, b], f"{lead}{a.value} − {a.value}: nothing is left")
+    return t.step("sub.fact", [a, b], f"{lead}{a.value} − {b.value}")
+
+
+def sub_any(t, a, b, wa="the larger number", wb="the number taken away", off=0):
+    if a.value == b.value or _add_fact(b.value, a.value - b.value):
+        return sub_digits(t, a, b)
+    return as_number(t, column_sub(t, a, b, wa, wb, off), "the difference")
 
 
 def sub_many(t, w, parts, what="the parts taken away"):
@@ -316,7 +385,7 @@ def sub_many(t, w, parts, what="the parts taken away"):
     x = w
     for k in parts:
         if not isinstance(x, list) and k.value <= x.value and _add_fact(k.value, x.value - k.value):
-            x = t.step("sub.fact", [x, k], f"{x.value} − {k.value}")
+            x = sub_digits(t, x, k)
         else:
             x = column_sub(t, x, k, "what is left so far", f"the next of {what}")
     return as_number(t, x, "what is left") if isinstance(x, list) else x
@@ -325,6 +394,8 @@ def sub_many(t, w, parts, what="the parts taken away"):
 def add_many(t, refs, what="the parts"):
     """Several numbers added in turn; a running total that is in the chart stays there for the next
     addition and is read off the chart once, at the end."""
+    if len(refs) > 1 and disjoint([r.value for r in refs]) and not (len(refs) == 2 and _add_fact(refs[0].value, refs[1].value)):
+        return combine(t, refs)
     s_ = refs[0]
     for x in refs[1:]:
         if not isinstance(s_, list) and _add_fact(s_.value, x.value):
@@ -339,16 +410,27 @@ def _pow10(x):
     return x in (10, 100, 1000)
 
 
+def times_one(t, a, b, tail=""):
+    """A number times 1, or 1 times a number, is that number (review 3 M5, L2)."""
+    one, other = (a, b) if a.value == 1 else (b, a)
+    return t.step("mul.one", [other, one], f"{a.value:,} × {b.value:,} is {other.value:,}{tail}")
+
+
+def fact_or_one(t, a, b, reason, tail=""):
+    if 1 in (a.value, b.value):
+        return times_one(t, a, b, tail)
+    return t.step("mul.fact", [a, b], reason)
+
+
 def multiply(t, a, b, wa="the first factor", wb="the second factor"):
     """a × b. A fact when both are one digit; 1 × a number is that number; a number times 10, 100 or
     1,000 shifts it; otherwise partial products (4.NBT.5): each nonzero place of one factor times each
     nonzero place of the other, then added. Where both places are above the ones, which place the
     product lands in is its own step (tens × tens make hundreds)."""
+    if 1 in (a.value, b.value):
+        return times_one(t, a, b)
     if a.value <= 9 and b.value <= 9:
         return t.step("mul.fact", [a, b], f"{a.value} × {b.value}")
-    if 1 in (a.value, b.value):
-        one, other = (a, b) if a.value == 1 else (b, a)
-        return t.step("mul.one", [other, one], f"1 group of {other.value:,} is {other.value:,}")
     if _pow10(a.value) or _pow10(b.value):
         p, other = (a, b) if _pow10(a.value) else (b, a)
         if other.value <= 9_999:
@@ -357,19 +439,11 @@ def multiply(t, a, b, wa="the first factor", wb="the second factor"):
         a, b, wa, wb = b, a, wb, wa
     A = chart(t, a, wa)
     B = [b] if b.value <= 9 else chart(t, b, wb)
-    opts = (["multiply this place", "skip this place"], "the digit in this place is not 0")
 
     def places(C, what):
-        out = []
-        for k in reversed(range(len(C))):
-            if len(C) == 1:
-                out.append((k, C[k]))
-            elif C[k].value == 0:
-                t.step("mul.decide_skip", [C[k]], f"0 {PLACE[k]} in {what}: nothing to multiply", opts)
-            else:
-                t.step("mul.decide_use", [C[k]], f"{C[k].value} {PLACE[k]} in {what}: multiply it", opts)
-                out.append((k, C[k]))
-        return out
+        """The places that hold a digit other than 0: a 0 place gives no partial product, with nothing
+        to decide (as a 0 column in adding, LOG item 31; review 3 M5)."""
+        return [(k, C[k]) for k in reversed(range(len(C))) if len(C) == 1 or C[k].value != 0]
     pa, pb = places(A, wa), places(B, wb)
     terms = {}
 
@@ -381,7 +455,7 @@ def multiply(t, a, b, wa="the first factor", wb="the second factor"):
     parts = []
     for ka, da in pa:
         for kb, db in pb:
-            p = t.step("mul.fact", [da, db], f"{da.value} × {db.value} = {da.value * db.value}")
+            p = fact_or_one(t, da, db, f"{da.value} × {db.value} = {da.value * db.value}")
             if ka and kb:
                 va, vb = value(ka, da, "a"), value(kb, db, "b")
                 u = t.step("pv.unit_product", [va, vb], f"{PLACE[ka]} times {PLACE[kb]} make {PLACE[ka + kb]}")
@@ -399,9 +473,13 @@ def divide(t, a, b, what="the number being divided", need_q=True):
     this place make, what they use up, and what is left, which joins the next place's units.
     Returns (quotient, remainder); without need_q, the quotient's digits are left in the chart
     (a list, highest first) and read off only by a caller that uses it."""
+    if b.value == 10 and a.value >= 10:
+        # dividing by ten: the tens are the groups and the ones digit is what is left (place value)
+        D = chart(t, a, what)
+        return compose(t, list(reversed(D[1:])), f"the groups of ten: the digits above the ones"), D[0]
     if a.value < 10 * b.value:
         q = t.step("div.qdigit", [a, b], f"how many {b.value}s fit in {a.value}? {a.value // b.value}")
-        used = t.step("mul.fact", [q, b], f"{q.value} groups of {b.value} use up {q.value * b.value}")
+        used = fact_or_one(t, q, b, f"{q.value} groups of {b.value} use up {q.value * b.value}", ": that is what is used")
         return q, sub_any(t, a, used, "what there is", "what is used")
     D = chart(t, a, what)
     qdigits, left = [], None
@@ -423,8 +501,8 @@ def divide(t, a, b, what="the number being divided", need_q=True):
         t.step("div.decide_divide", [part, b], f"{part.value} {PLACE[k]} is at least {b.value}: make groups of {b.value}", opts)
         q = t.step("div.qdigit", [part, b], f"how many {b.value}s fit in {part.value} {PLACE[k]}? {part.value // b.value}, so {part.value // b.value} in the {PLACE[k]} of the quotient")
         qdigits.append(q)
-        used = t.step("mul.fact", [q, b], f"{q.value} × {b.value} = {q.value * b.value} {PLACE[k]} used")
-        left = sub_any(t, part, used, f"the {PLACE[k]} there are", f"the {PLACE[k]} used")
+        used = fact_or_one(t, q, b, f"{q.value} × {b.value} = {q.value * b.value} {PLACE[k]} used", f" {PLACE[k]} used")
+        left = sub_any(t, part, used, f"the {PLACE[k]} there are", f"the {PLACE[k]} used", off=k)
     if not need_q:
         return qdigits, left
     q = compose(t, qdigits, "the quotient: the groups from each place")
@@ -432,7 +510,12 @@ def divide(t, a, b, what="the number being divided", need_q=True):
 
 
 def quotient(t, a, b, what="the number being divided"):
-    """An exact quotient: a fact when it is one, otherwise by partial quotients."""
+    """An exact quotient: by 1, or a number by itself, at once (review 3 M5); a fact when it is one;
+    otherwise place by place."""
+    if b.value == 1:
+        return t.step("div.one", [a, b], f"{a.value} ÷ 1 is {a.value}")
+    if a.value == b.value:
+        return t.step("div.self", [a, b], f"{a.value} ÷ {a.value} is 1")
     if b.value <= 10 and a.value <= 10 * b.value and a.value % b.value == 0:
         return t.step("div.fact", [a, b], f"{a.value} ÷ {b.value}: {b.value} × {a.value // b.value} = {a.value}")
     q, r = divide(t, a, b, what)
@@ -565,9 +648,8 @@ def round_to(t, n, unit, what="the number"):
 
 
 # ------------------------------------------------------------------ fractions (4.NF.1, 4.NF.2)
-def common_scale(t, a_n, a_d, c_n, c_d, need_d=True):
-    """Two fractions over one denominator. Returns (num1, num2, den); the common denominator is
-    written only when the caller uses it (need_d), not to compare numerators."""
+def common_scale(t, a_n, a_d, c_n, c_d):
+    """Two fractions over one denominator, which is written (review 3 M1). Returns (num1, num2, den)."""
     opts = (["already the same", "scale one fraction", "use the product of the denominators"],
             "the denominators are equal, or one is a multiple of the other")
     if a_d.value == c_d.value:
@@ -581,15 +663,33 @@ def common_scale(t, a_n, a_d, c_n, c_d, need_d=True):
             return multiply(t, a_n, k, "the numerator", "the scale"), c_n, c_d
         return a_n, multiply(t, c_n, k, "the numerator", "the scale"), a_d
     t.step("frac.decide_scale_both", [a_d, c_d], f"neither {a_d.value} nor {c_d.value} is a multiple of the other: use {a_d.value} × {c_d.value}", opts)
-    D = multiply(t, a_d, c_d, "the first denominator", "the second denominator") if need_d else None
+    D = multiply(t, a_d, c_d, "the first denominator", "the second denominator")
     n1 = multiply(t, a_n, c_d, "the first numerator", "the second denominator")
     n2 = multiply(t, c_n, a_d, "the second numerator", "the first denominator")
     return n1, n2, D
 
 
+def against_half(t, n, d, what):
+    dbl = t.step("mul.double", [n], f"{what} against one half: double its {n.value} parts, {n.value} × 2")
+    side = {">": "more than", "<": "less than", "=": "exactly"}[P._rel(dbl.value, d.value)]
+    return t.step("cmp.whole", [dbl, d], f"{dbl.value} against the {d.value} parts of the whole: {what} is {side} one half")
+
+
 def frac_compare(t, a_n, a_d, c_n, c_d):
-    n1, n2, D = common_scale(t, a_n, a_d, c_n, c_d, need_d=False)
-    return t.step("cmp.whole", [n1, n2], f"same-size parts, so compare how many: {n1.value} and {n2.value}")
+    """Two taught methods (§7.16 rule 11; LOG item 40): over a common denominator always; against one
+    half when that settles it (the fractions fall on different sides of one half, or both are one half)."""
+    vals = [a_n.value, a_d.value, c_n.value, c_d.value]
+    opts = (["compare each with one half", "use a common denominator"], "comparing with one half settles it only when the fractions fall on different sides of one half or both are one half")
+    if P._half_settles(*vals):
+        m = t.pick("frac_compare", ["use a common denominator", "compare each with one half"], "comparing")
+        if m == "compare each with one half":
+            t.step("frac.meth_half", [a_n, a_d, c_n, c_d], "compare each with one half", opts, result=m)
+            r1 = against_half(t, a_n, a_d, "the first fraction")
+            r2 = against_half(t, c_n, c_d, "the second fraction")
+            return t.step("frac.via_benchmark", [r1, r2], "where each falls against one half settles it")
+        t.step("frac.meth_common", [a_n, a_d, c_n, c_d], "put both over a common denominator", opts, result=m)
+    n1, n2, D = common_scale(t, a_n, a_d, c_n, c_d)
+    return t.step("cmp.whole", [n1, n2], f"both in {parts_name(D.value)}: compare how many, {n1.value} and {n2.value}")
 
 
 def to_improper(t, w, n, d):
@@ -644,7 +744,30 @@ def make_wholes(t, n, d):
     return divide(t, n, d, "the parts")
 
 
+RANGE_METHODS = ["count one past the bound", "choose a number and check it"]
+RANGE_OPTS = (RANGE_METHODS, "either works: one past the bound is inside the range, and so is any number that checks against both bounds")
+
+
+def range_method(t, inputs):
+    m = t.pick("range", RANGE_METHODS, "any number in the range")
+    t.step("cnt.meth_next" if m == RANGE_METHODS[0] else "cnt.meth_choose", inputs, m, RANGE_OPTS, result=m)
+    return m
+
+
+MIX_METHODS = ["wholes and parts separately", "turn each into parts"]
+MIX_OPTS = (MIX_METHODS, "either works: add or subtract the wholes and the parts, or turn each mixed number into parts first")
+
+
+def mix_method(t, inputs):
+    """The learner's choice of method for adding or subtracting mixed numbers (LOG item 40)."""
+    m = t.pick("mixed", MIX_METHODS, "mixed numbers")
+    t.step("mix.meth_wholes" if m == MIX_METHODS[0] else "mix.meth_convert", inputs, m, MIX_OPTS, result=m)
+    return m
+
+
 def mixed_answer(t, w, n, d):
+    if w is not None and w.value and n.value == 0:
+        return ans(t, [w], f"{w.value} wholes and no parts over: {w.value}")
     if w is None or w.value == 0:
         return ans(t, [n, d], f"no wholes: {n.value}/{d.value}")
     return ans(t, [w, n, d], f"{w.value} {n.value}/{d.value}")

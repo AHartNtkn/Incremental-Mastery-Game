@@ -54,23 +54,23 @@
     },
     {
      "id": "s4",
-     "rule": "mul.fact",
+     "rule": "mul.one",
      "inputs": [
-      "step:s3",
-      "given:b"
+      "given:b",
+      "step:s3"
      ],
      "result": 4,
-     "reason": "1 × 4 = 4 thousands used"
+     "reason": "1 × 4 is 4 thousands used"
     },
     {
      "id": "s5",
-     "rule": "sub.fact",
+     "rule": "sub.self",
      "inputs": [
       "step:s1#3",
       "step:s4"
      ],
      "result": 0,
-     "reason": "4 − 4"
+     "reason": "4 − 4: nothing is left"
     },
     {
      "id": "s6",
@@ -100,13 +100,13 @@
     },
     {
      "id": "s8",
-     "rule": "mul.fact",
+     "rule": "mul.one",
      "inputs": [
-      "step:s7",
-      "given:b"
+      "given:b",
+      "step:s7"
      ],
      "result": 4,
-     "reason": "1 × 4 = 4 hundreds used"
+     "reason": "1 × 4 is 4 hundreds used"
     },
     {
      "id": "s9",
@@ -126,7 +126,7 @@
       "step:s1#1"
      ],
      "result": 12,
-     "reason": "1 hundreds left and 2 tens make 12 tens"
+     "reason": "1 hundred left and 2 tens make 12 tens"
     },
     {
      "id": "s11",
@@ -166,13 +166,13 @@
     },
     {
      "id": "s14",
-     "rule": "sub.fact",
+     "rule": "sub.self",
      "inputs": [
       "step:s10",
       "step:s13"
      ],
      "result": 0,
-     "reason": "12 − 12"
+     "reason": "12 − 12: nothing is left"
     },
     {
      "id": "s15",

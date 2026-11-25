@@ -30,24 +30,21 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "op.add",
+     "rule": "geo.rect_sides",
      "inputs": [
       "given:story#0"
      ],
-     "result": "+",
-     "reason": "the distance around is the sides added together",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
+     "result": [
+      15,
+      12,
+      15,
+      12
      ],
-     "feature": "the situation the clause describes"
+     "reason": "a rectangle has two sides of 15 and two of 12"
     },
     {
      "id": "s2",
-     "rule": "bind.add",
+     "rule": "rel.sum",
      "inputs": [
       "given:story#0",
       "step:s1"
@@ -58,7 +55,7 @@
       15,
       12
      ],
-     "reason": "the numbers it works on: 15 + 12 + 15 + 12"
+     "reason": "the distance around is the sum of the 4 sides"
     },
     {
      "id": "s3",

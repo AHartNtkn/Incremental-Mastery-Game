@@ -26,43 +26,25 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s12",
+   "answer": "step:s11",
    "steps": [
     {
      "id": "s1",
-     "rule": "op.sub",
+     "rule": "rel.part",
      "inputs": [
       "given:story#0"
-     ],
-     "result": "−",
-     "reason": "the whole and one part are known: subtract that part from the whole",
-     "kind": "decision",
-     "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-     ],
-     "feature": "the situation the clause describes"
-    },
-    {
-     "id": "s2",
-     "rule": "bind.sub",
-     "inputs": [
-      "given:story#0",
-      "step:s1"
      ],
      "result": [
       135,
       90
      ],
-     "reason": "the numbers it works on: 135 − 90"
+     "reason": "135 in all, and 90 of it known: the rest is the missing part"
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "pv.split",
      "inputs": [
-      "step:s2#0"
+      "step:s1#0"
      ],
      "result": [
       5,
@@ -72,10 +54,10 @@
      "reason": "write what is left so far, 135, in the place-value chart, one digit per place"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "pv.split",
      "inputs": [
-      "step:s2#1"
+      "step:s1#1"
      ],
      "result": [
       0,
@@ -84,20 +66,20 @@
      "reason": "write the next of the known parts, 90, in the place-value chart, one digit per place"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "copy",
      "inputs": [
-      "step:s3#0"
+      "step:s2#0"
      ],
      "result": 5,
      "reason": "0 in the other number's ones: bring the 5 down"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "sub.decide_regroup",
      "inputs": [
-      "step:s3#1",
-      "step:s4#1"
+      "step:s2#1",
+      "step:s3#1"
      ],
      "result": "regroup",
      "reason": "3 is less than 9, so take a ten from the next place",
@@ -109,10 +91,10 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s3#2"
+      "step:s2#2"
      ],
      "result": "take one here",
      "reason": "the hundreds hold 1: take one here",
@@ -124,48 +106,48 @@
      "feature": "the next place holds 0"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "sub.lend",
      "inputs": [
-      "step:s3#2"
+      "step:s2#2"
      ],
      "result": 0,
      "reason": "take one from the hundreds: 1 becomes 0"
     },
     {
-     "id": "s9",
+     "id": "s8",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s3#1"
+      "step:s2#1"
      ],
      "result": 13,
      "reason": "the ten you took joins the tens: 3 becomes 13"
     },
     {
-     "id": "s10",
+     "id": "s9",
      "rule": "sub.fact",
      "inputs": [
-      "step:s9",
-      "step:s4#1"
+      "step:s8",
+      "step:s3#1"
      ],
      "result": 4,
      "reason": "subtract the tens digits: 13 − 9"
     },
     {
-     "id": "s11",
+     "id": "s10",
      "rule": "copy",
      "inputs": [
-      "step:s8"
+      "step:s7"
      ],
      "result": 0,
      "reason": "nothing in the other number's hundreds: bring the 0 down"
     },
     {
-     "id": "s12",
+     "id": "s11",
      "rule": "pv.compose",
      "inputs": [
-      "step:s10",
-      "step:s5"
+      "step:s9",
+      "step:s4"
      ],
      "result": 45,
      "reason": "read what is left off the chart: 45"
