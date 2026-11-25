@@ -97,3 +97,44 @@ and what a rebuild should revisit. Numbered so later items can refer back.
     form, number names, simplest form (needs common factors, grade 6 in the
     standards), line plots, symmetry and shape classification. They are not
     in the 22 topics. Adding any of them is a registry change and a rebuild.
+
+## 2026-11-25, v2 (all 43 gate items realized)
+
+11. **One slot workspace for every format.** `interfaces/src/grade4/kit.ts`
+    lays each task out as named slots, each owned by one unit and filled
+    only by a player commit; a slot's right value is recomputed from what
+    the player actually wrote (forward recursion). Planners per format are
+    in `numeric.ts` and `other.ts`. The route enumeration runs the real
+    module code (offers, oracle, apply, grade) on 25 seeds per item; every
+    seed must give the same unit set, which is how the generators'
+    constraints are checked (two generators failed this and were fixed:
+    a padded zero column counted as a carry, and multiplication rows
+    without carries were drawn for a node that needs one).
+
+12. **What "certified" means here, and what it does not.** In these
+    interfaces every instance has one layout, so the enumeration finds one
+    route per instance (frac.compare's common denominator is the exception:
+    any common multiple is accepted, and the routes agree on units). What
+    the enumeration certifies is that the gates pass, the generators stay
+    inside the item, and the units executed match the hand traces. The
+    compact holes (a fact inside a column product, a carry coming in, a
+    borrow, the tenths-to-hundredths rewrite inside 3/10 + 4/100) are
+    declared per slot from the arithmetic; they are content analysis, not
+    something the search observes. A player who does a step mentally in a
+    way the hole does not name (adding 3/4 and 5/8 against 1/2 instead of
+    a common denominator) is outside the format, which is why the compare
+    format asks for the common denominator as its own commit.
+
+13. **Formats that require written work.** Long division grades the
+    quotient digit over every column, each remainder and each bring-down;
+    fraction comparison grades the common denominator and the rewritten
+    numerators. That is what makes those steps graded, and so what makes
+    their edges. A format that graded only the final answer would leave
+    the method unforced (two routes, mental or written) and the edges
+    would fall to what every route shares.
+
+14. **Widgets.** `dag.json` items now name the realized widget (place,
+    compare, round, add, sub, mul, fact, longdiv, chain, equiv,
+    frac_compare, frac_op, dec_add, mixed, dec_write, dec_place,
+    dec_compare, factor_list, rect, protractor, convert); the game picks a
+    view by it.

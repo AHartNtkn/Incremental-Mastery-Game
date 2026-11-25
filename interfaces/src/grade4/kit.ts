@@ -23,6 +23,8 @@ export type Slot = {
   deps: string[];
   /** The right value given the values committed so far. */
   right: Val;
+  /** Other right values, where the task admits several (a common denominator: any common multiple). */
+  accept?: Val[];
   /** Committable values, right and wrong (finite). */
   options: Val[];
   /** Compact hole fills of this commit. */
@@ -55,7 +57,7 @@ function writeSpec(unit: UnitId, maxDeps: number): MoveSpec<G4State> {
     apply: (s, m) => ({ state: { ...s, v: { ...s.v, [String(m.args[0])]: m.args[1] } }, effects: [{ kind: "write", unit, detail: `${m.args[0]} = ${m.args[1]}` } as Effect] }),
     verdict: (s, m): Verdict => {
       const x = slotOf(s, String(m.args[0]));
-      return x && same(x.right, m.args[1]) ? { ok: true } : { ok: false, error: `${x?.label ?? m.args[0]}: ${m.args[1]} is not right` };
+      return x && isRight(x, m.args[1]) ? { ok: true } : { ok: false, error: `${x?.label ?? m.args[0]}: ${m.args[1]} is not right` };
     },
     holes: (s, m) => slotOf(s, String(m.args[0]))?.holes ?? [],
     deps: (s, m) => (slotOf(s, String(m.args[0]))?.deps ?? []).map((d) => `slot:${d}`),
@@ -66,7 +68,8 @@ function writeSpec(unit: UnitId, maxDeps: number): MoveSpec<G4State> {
 }
 
 /** The sound commits in s (search and gates only, through the module's oracle). */
-const soundIn = (unit: UnitId) => (s: G4State): Move[] => openSlots(s, unit).map((x) => ({ kind: unit, args: [x.id, x.right] }));
+const soundIn = (unit: UnitId) => (s: G4State): Move[] => openSlots(s, unit).flatMap((x) => [x.right, ...(x.accept ?? [])].map((v) => ({ kind: unit, args: [x.id, v] })));
+const isRight = (x: Slot, v: Val) => same(x.right, v) || (x.accept ?? []).some((a) => same(a, v));
 
 export function moduleFor(unit: UnitId, role: SkillModule<G4State>["role"], caption: string, maxDeps = 8): SkillModule<G4State> {
   const ann: Annotation = { goal: `Fill the slot: {0}.`, direction: `Write {1}.`, why: caption };
@@ -96,7 +99,7 @@ export function gradeAll(s: G4State): Verdict {
   const slots = plan(s);
   const missing = slots.filter((x) => !filled(s, x.id));
   if (missing.length) return { ok: false, error: `not filled: ${missing[0].label}` };
-  const wrong = slots.find((x) => !same(x.right, s.v[x.id]));
+  const wrong = slots.find((x) => !isRight(x, s.v[x.id]));
   return wrong ? { ok: false, error: `${wrong.label} is not right` } : { ok: true };
 }
 

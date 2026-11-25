@@ -1,7 +1,7 @@
 {
  "schema": "mastery-dag/1",
  "subject": "grade4",
- "built": "637581970177",
+ "built": "05594c4d2d9d",
  "base": {
   "op.gesture": "operate the interface: drag, drop, tap, type a digit",
   "op.read": "read a numeral, a fraction or a mixed number as written",
@@ -1033,7 +1033,7 @@
   "pv.place/main": {
    "node": "pv.place",
    "kind": "gate",
-   "format": "chart",
+   "format": "place",
    "params": {
     "numbers": 3,
     "digits": [
@@ -1118,7 +1118,7 @@
   "frac.add_like/main": {
    "node": "frac.add_like",
    "kind": "gate",
-   "format": "fraction",
+   "format": "frac_op",
    "params": {
     "den": [
      2,
@@ -1130,9 +1130,10 @@
     "prompt": "3/8 + 4/8",
     "answer": "7/8"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
+     "frac.add_like",
      "frac.add_like"
     ]
    }
@@ -1140,7 +1141,7 @@
   "frac.sub_like/main": {
    "node": "frac.sub_like",
    "kind": "gate",
-   "format": "fraction",
+   "format": "frac_op",
    "params": {
     "den": [
      2,
@@ -1151,9 +1152,10 @@
     "prompt": "7/10 - 3/10",
     "answer": "4/10"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
+     "frac.sub_like",
      "frac.sub_like"
     ]
    }
@@ -1161,7 +1163,7 @@
   "dec.write/main": {
    "node": "dec.write",
    "kind": "gate",
-   "format": "dec_chart",
+   "format": "dec_write",
    "params": {
     "den": [
      10,
@@ -1176,7 +1178,7 @@
     "prompt": "Write 3 7/100 as a decimal.",
     "answer": "3.07"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "dec.write"
@@ -1186,8 +1188,9 @@
   "dec.place/main": {
    "node": "dec.place",
    "kind": "gate",
-   "format": "dec_chart",
+   "format": "dec_place",
    "params": {
+    "numbers": 3,
     "whole_digits": [
      0,
      2
@@ -1198,12 +1201,14 @@
     ]
    },
    "example": {
-    "prompt": "Put 30.4 in the chart.",
-    "answer": "3|0|.|4"
+    "prompt": "Put 30.4, 0.07, 5.62 in the chart.",
+    "answer": "first digits in tens, hundredths, ones"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
+     "dec.place",
+     "dec.place",
      "dec.place"
     ]
    }
@@ -1222,7 +1227,7 @@
     "prompt": "A 12 m by 9 m rectangle: perimeter?",
     "answer": "42 m"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "geo.perim"
@@ -1245,7 +1250,7 @@
     "prompt": "Measure the angle.",
     "answer": "65 deg"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "ang.measure"
@@ -1266,7 +1271,7 @@
     "prompt": "Draw a 125 degree angle on ray BA.",
     "answer": "ray at 125 deg"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "ang.draw"
@@ -1288,7 +1293,7 @@
     "prompt": "Angle ABC is 90 deg, ABD is 35 deg. Angle DBC?",
     "answer": "55 deg"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "ang.add"
@@ -1300,15 +1305,18 @@
    "kind": "gate",
    "format": "convert",
    "params": {
-    "pairs": "km-m, m-cm, kg-g, L-mL, h-min, min-s"
+    "pairs": "km-m, m-cm, kg-g, L-mL, h-min, min-s",
+    "asked": 3
    },
    "example": {
-    "prompt": "1 km = _ m",
-    "answer": "1,000"
+    "prompt": "1 km = _ m; 1 h = _ min; 1 L = _ mL",
+    "answer": "1,000; 60; 1,000"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
+     "unit.factor",
+     "unit.factor",
      "unit.factor"
     ]
    }
@@ -1316,7 +1324,7 @@
   "pv.compare/main": {
    "node": "pv.compare",
    "kind": "gate",
-   "format": "chart",
+   "format": "compare",
    "params": {
     "digits": [
      4,
@@ -1340,7 +1348,7 @@
   "rnd.round/main": {
    "node": "rnd.round",
    "kind": "gate",
-   "format": "chart",
+   "format": "round",
    "params": {
     "digits": [
      4,
@@ -1368,7 +1376,7 @@
   "add.col/main": {
    "node": "add.col",
    "kind": "gate",
-   "format": "column",
+   "format": "add",
    "params": {
     "digits": [
      3,
@@ -1395,7 +1403,7 @@
   "sub.col/main": {
    "node": "sub.col",
    "kind": "gate",
-   "format": "column",
+   "format": "sub",
    "params": {
     "digits": [
      3,
@@ -1445,7 +1453,7 @@
   "mul.col/main": {
    "node": "mul.col",
    "kind": "gate",
-   "format": "column",
+   "format": "mul",
    "params": {
     "digits": [
      2,
@@ -1519,10 +1527,15 @@
     "prompt": "List every factor pair of 24.",
     "answer": "1x24, 2x12, 3x8, 4x6"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
+     "fac.pairs",
+     "fac.pairs",
      "div.fact",
+     "fac.pairs",
+     "div.fact",
+     "fac.pairs",
      "fac.pairs"
     ]
    }
@@ -1530,7 +1543,7 @@
   "frac.equiv/up": {
    "node": "frac.equiv",
    "kind": "gate",
-   "format": "fraction",
+   "format": "equiv",
    "params": {
     "den": [
      2,
@@ -1542,7 +1555,7 @@
     "prompt": "3/4 = _/12",
     "answer": "9"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "div.fact",
@@ -1554,7 +1567,7 @@
   "frac.equiv/down": {
    "node": "frac.equiv",
    "kind": "gate",
-   "format": "fraction",
+   "format": "equiv",
    "params": {
     "den": [
      4,
@@ -1566,7 +1579,7 @@
     "prompt": "18/24 = _/4",
     "answer": "3"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "div.fact",
@@ -1593,10 +1606,11 @@
     "prompt": "2 3/4 as a fraction",
     "answer": "11/4"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "mul.fact",
+     "mix.join",
      "mix.join"
     ]
    }
@@ -1616,9 +1630,10 @@
     "prompt": "2 1/5 + 1 3/5",
     "answer": "3 4/5"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
+     "frac.add_like",
      "frac.add_like",
      "mix.combine"
     ]
@@ -1639,9 +1654,10 @@
     "prompt": "4 5/8 - 1 2/8",
     "answer": "3 3/8"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
+     "frac.sub_like",
      "frac.sub_like",
      "mix.combine"
     ]
@@ -1650,7 +1666,7 @@
   "frac.times_whole/main": {
    "node": "frac.times_whole",
    "kind": "gate",
-   "format": "fraction",
+   "format": "frac_op",
    "params": {
     "whole": [
      2,
@@ -1666,10 +1682,11 @@
     "prompt": "3 x 2/5",
     "answer": "6/5"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "mul.fact",
+     "frac.times_whole",
      "frac.times_whole"
     ]
    }
@@ -1688,7 +1705,7 @@
     "prompt": "A 7 m by 8 m rectangle: area?",
     "answer": "56 m^2"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "mul.fact",
@@ -1707,7 +1724,7 @@
     "prompt": "Area 48 m^2, width 6 m: length?",
     "answer": "8 m"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "div.fact",
@@ -1718,7 +1735,7 @@
   "add.carry/main": {
    "node": "add.carry",
    "kind": "gate",
-   "format": "column",
+   "format": "add",
    "params": {
     "digits": [
      3,
@@ -1751,7 +1768,7 @@
   "sub.borrow/main": {
    "node": "sub.borrow",
    "kind": "gate",
-   "format": "column",
+   "format": "sub",
    "params": {
     "digits": [
      3,
@@ -1786,7 +1803,7 @@
   "mul.2d/main": {
    "node": "mul.2d",
    "kind": "gate",
-   "format": "column",
+   "format": "mul",
    "params": {
     "a": [
      11,
@@ -1854,7 +1871,7 @@
   "frac.compare/main": {
    "node": "frac.compare",
    "kind": "gate",
-   "format": "fraction",
+   "format": "frac_compare",
    "params": {
     "dens": "2,3,4,5,6,8,10,12,100; unequal",
     "unequal_values": true
@@ -1863,9 +1880,10 @@
     "prompt": "Compare 3/4 and 5/8.",
     "answer": "3/4 > 5/8 (6/8 > 5/8)"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
+     "frac.compare",
      "div.fact",
      "mul.fact",
      "frac.equiv",
@@ -1888,10 +1906,12 @@
     "prompt": "3 1/4 - 1 3/4",
     "answer": "1 2/4"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "mix.rename",
+     "mix.rename",
+     "frac.sub_like",
      "frac.sub_like",
      "mix.combine"
     ]
@@ -1900,7 +1920,7 @@
   "dec.add/main": {
    "node": "dec.add",
    "kind": "gate",
-   "format": "fraction",
+   "format": "dec_add",
    "params": {
     "tenths": [
      1,
@@ -1915,7 +1935,7 @@
     "prompt": "3/10 + 4/100 = _/100",
     "answer": "34"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "div.fact",
@@ -1928,7 +1948,7 @@
   "dec.compare/main": {
    "node": "dec.compare",
    "kind": "gate",
-   "format": "dec_chart",
+   "format": "dec_compare",
    "params": {
     "decimals": [
      1,
@@ -1940,7 +1960,7 @@
     "prompt": "Compare 0.4 and 0.38.",
     "answer": ">"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "dec.place",
@@ -1964,7 +1984,7 @@
     "prompt": "7 h = _ min",
     "answer": "420"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "unit.factor",
@@ -1977,7 +1997,7 @@
   "mul.1d/main": {
    "node": "mul.1d",
    "kind": "gate",
-   "format": "column",
+   "format": "mul",
    "params": {
     "digits": [
      2,
@@ -2076,13 +2096,15 @@
     "prompt": "11/4 as a mixed number",
     "answer": "2 3/4"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "mul.fact",
      "div.quot",
+     "mix.split",
      "mul.fact",
      "div.rem",
+     "mix.split",
      "mix.split"
     ]
    }
@@ -2090,7 +2112,7 @@
   "mul.2d_full/main": {
    "node": "mul.2d_full",
    "kind": "gate",
-   "format": "column",
+   "format": "mul",
    "params": {
     "a": [
      11,
@@ -2148,15 +2170,16 @@
     "prompt": "2 3/4 + 1 2/4",
     "answer": "4 1/4"
    },
-   "status": "provisional",
+   "status": "certified",
    "routes": {
     "r1": [
      "frac.add_like",
-     "mul.fact",
-     "div.quot",
+     "frac.add_like",
      "mul.fact",
      "div.rem",
      "mix.split",
+     "mul.fact",
+     "div.quot",
      "mix.combine"
     ]
    }
@@ -2164,7 +2187,7 @@
   "ms.chain/main": {
    "node": "ms.chain",
    "kind": "gate",
-   "format": "column",
+   "format": "chain",
    "params": {
     "a": [
      11,

@@ -88,17 +88,27 @@ UNITS = {
 # One interface per format (a domain kit widget). Every result is a player
 # commit; the interface never computes a step that is a unit.
 FORMATS = {
-    "chart":      "place-value chart: rows of digit cells under labelled columns; the player drags digits into cells",
-    "column":     "column sheet: operands arrive written in a line; the player sets them up in the chart, then fills answer digits, carries and borrow marks",
-    "longdiv":    "long-division frame: dividend set up by the player; quotient digits above, products and remainders below, bring-down arrows",
-    "fact":       "single fact card: type the answer",
-    "factor_list": "factor-pair list: the player adds pairs (a, b) and marks the list complete",
-    "fraction":   "fraction slots: numerator and denominator cells, sign slot for comparisons",
-    "mixed":      "mixed-number slots: whole, numerator, denominator; workspace rows for renaming",
-    "dec_chart":  "place-value chart with tenths and hundredths columns",
-    "rect":       "rectangle with labelled sides (no grid lines, so squares cannot be counted)",
-    "protractor": "draggable protractor and rays on a canvas",
-    "convert":    "two-column conversion table: the player types the equivalent",
+    "place":        "place-value chart: drag each number in by its first digit",
+    "compare":      "place-value chart with two rows, then a sign slot",
+    "round":        "place-value chart, then type the rounded number",
+    "add":          "column sheet: operands arrive in a line; set them up, then fill answer digits (carries are scratch marks)",
+    "sub":          "column sheet for subtraction (borrow marks are scratch)",
+    "mul":          "column sheet for multiplication; a two-digit multiplier adds a tens row and a sum row",
+    "fact":         "single answer card (facts, times tens, quotient, quotient and remainder)",
+    "longdiv":      "long-division frame: quotient digit over each column, remainders, bring-downs",
+    "chain":        "multiplication sheet whose product goes into a long-division frame",
+    "equiv":        "fraction with a blank numerator over a given denominator",
+    "frac_compare": "pick a common denominator, rewrite, then a sign slot",
+    "frac_op":      "numerator and denominator slots for a sum, difference or whole-number product",
+    "dec_add":      "tenths plus hundredths, answer in hundredths",
+    "mixed":        "mixed-number slots (whole, numerator, denominator), with a renaming row where needed",
+    "dec_write":    "type the decimal for a fraction or mixed number over 10 or 100",
+    "dec_place":    "place-value chart with tenths and hundredths: drag each decimal in by its first digit",
+    "dec_compare":  "decimal chart with two rows, then a sign slot",
+    "factor_list":  "list of factor pairs in order, then mark it complete",
+    "rect":         "rectangle with labelled sides (no grid lines)",
+    "protractor":   "draggable protractor and rays",
+    "convert":      "two-column conversion table",
 }
 
 # --------------------------------------------------------------- gates
@@ -227,7 +237,7 @@ NODES = {
         "main": I({"den": [10, 100], "whole": [0, 99]}, {"prompt": "Write 3 7/100 as a decimal.", "answer": "3.07"},
                   {"r1": ["dec.write"]})}, target="4.NF.6"),
     "dec.place": G("decimals", "Decimal chart", "dec.place", "dec_chart", {
-        "main": I({"whole_digits": [0, 2], "decimals": [1, 2]}, {"prompt": "Put 30.4 in the chart.", "answer": "3|0|.|4"},
+        "main": I({"numbers": 3, "whole_digits": [0, 2], "decimals": [1, 2]}, {"prompt": "Put 30.4, 0.07, 5.62 in the chart.", "answer": "first digits in tens, hundredths, ones"},
                   {"r1": ["dec.place"]})}),
     "dec.add": G("decimals", "Adding tenths and hundredths", None, "fraction", {
         "main": I({"tenths": [1, 9], "hundredths": [1, 99]}, {"prompt": "3/10 + 4/100 = _/100", "answer": "34"},
@@ -255,7 +265,7 @@ NODES = {
         "main": I({"whole": [20, 99], "part": "labelled"}, {"prompt": "Angle ABC is 90 deg, ABD is 35 deg. Angle DBC?", "answer": "55 deg"},
                   {"r1": ["ang.add"]})}, target="4.MD.7"),
     "unit.factor": G("unit_conversion", "Unit sizes", "unit.factor", "convert", {
-        "main": I({"pairs": "km-m, m-cm, kg-g, L-mL, h-min, min-s"}, {"prompt": "1 km = _ m", "answer": "1,000"},
+        "main": I({"pairs": "km-m, m-cm, kg-g, L-mL, h-min, min-s", "asked": 3}, {"prompt": "1 km = _ m; 1 h = _ min; 1 L = _ mL", "answer": "1,000; 60; 1,000"},
                   {"r1": ["unit.factor"]})}),
     "unit.convert": G("unit_conversion", "Converting units", "unit.convert", "convert", {
         "main": I({"pairs": "km-m, m-cm, kg-g, L-mL, h-min, min-s", "count": [2, 9]}, {"prompt": "7 h = _ min", "answer": "420"},
@@ -281,3 +291,20 @@ TOY = {
     'angles': ['add_multi'], 'unit_conversion': ['mult_1digit', 'decimals'],
 }
 TOPIC_ALIAS = {"multi_step": "word_problems"}
+
+# The interface (widget) each node's gate uses, as realized in interfaces/src/grade4/.
+WIDGET = {
+    "pv.place": "place", "pv.compare": "compare", "rnd.round": "round", "add.col": "add", "add.carry": "add",
+    "sub.col": "sub", "sub.borrow": "sub", "mul.fact": "fact", "div.fact": "fact", "mul.ten": "fact",
+    "mul.col": "mul", "mul.1d": "mul", "mul.2d": "mul", "mul.2d_full": "mul", "div.quot": "fact", "div.rem": "fact",
+    "div.long": "longdiv", "fac.pairs": "factor_list", "frac.equiv": "equiv", "frac.compare": "frac_compare",
+    "frac.add_like": "frac_op", "frac.sub_like": "frac_op", "mix.split": "mixed", "mix.join": "mixed",
+    "mix.combine": "mixed", "mix.regroup": "mixed", "mix.rename": "mixed", "frac.times_whole": "frac_op",
+    "dec.write": "dec_write", "dec.place": "dec_place", "dec.add": "dec_add", "dec.compare": "dec_compare",
+    "geo.area": "rect", "geo.perim": "rect", "geo.side": "rect", "ang.measure": "protractor", "ang.draw": "protractor",
+    "ang.add": "protractor", "unit.factor": "convert", "unit.convert": "convert", "ms.chain": "chain",
+}
+for _q, _w in WIDGET.items():
+    assert _w in FORMATS, _w
+    NODES[_q]["format"] = _w
+assert set(WIDGET) == set(NODES)

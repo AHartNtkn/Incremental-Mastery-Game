@@ -653,5 +653,648 @@
    "mul.fact",
    "pv.place"
   ]
+ },
+ "frac.equiv/up": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 50,
+  "budget": 1,
+  "routes": {
+   "r1": [
+    "div.fact",
+    "mul.fact",
+    "frac.equiv"
+   ]
+  },
+  "witness": [
+   "the numerator of 3/4 written over 12: 9"
+  ],
+  "forced": [
+   "div.fact",
+   "frac.equiv",
+   "mul.fact"
+  ],
+  "possible": [
+   "div.fact",
+   "frac.equiv",
+   "mul.fact"
+  ]
+ },
+ "frac.equiv/down": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 50,
+  "budget": 1,
+  "routes": {
+   "r1": [
+    "div.fact",
+    "div.fact",
+    "frac.equiv"
+   ]
+  },
+  "witness": [
+   "the numerator of 18/24 written over 4: 3"
+  ],
+  "forced": [
+   "div.fact",
+   "frac.equiv"
+  ],
+  "possible": [
+   "div.fact",
+   "frac.equiv"
+  ]
+ },
+ "frac.compare/main": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 391,
+  "budget": 4,
+  "routes": {
+   "r1": [
+    "frac.compare",
+    "div.fact",
+    "mul.fact",
+    "frac.equiv",
+    "frac.compare"
+   ]
+  },
+  "witness": [
+   "a common denominator: 8",
+   "the numerator of 3/4 over the common denominator: 6",
+   "the sign between 3/4 and 5/8: >"
+  ],
+  "forced": [
+   "div.fact",
+   "frac.compare",
+   "frac.equiv",
+   "mul.fact"
+  ],
+  "possible": [
+   "div.fact",
+   "frac.compare",
+   "frac.equiv",
+   "mul.fact"
+  ]
+ },
+ "frac.add_like/main": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 100,
+  "budget": 2,
+  "routes": {
+   "r1": [
+    "frac.add_like",
+    "frac.add_like"
+   ]
+  },
+  "witness": [
+   "the numerator of the sum: 7",
+   "the denominator of the sum: 8"
+  ],
+  "forced": [
+   "frac.add_like"
+  ],
+  "possible": [
+   "frac.add_like"
+  ]
+ },
+ "frac.sub_like/main": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 100,
+  "budget": 2,
+  "routes": {
+   "r1": [
+    "frac.sub_like",
+    "frac.sub_like"
+   ]
+  },
+  "witness": [
+   "the numerator of the difference: 4",
+   "the denominator of the difference: 10"
+  ],
+  "forced": [
+   "frac.sub_like"
+  ],
+  "possible": [
+   "frac.sub_like"
+  ]
+ },
+ "frac.times_whole/main": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 100,
+  "budget": 2,
+  "routes": {
+   "r1": [
+    "mul.fact",
+    "frac.times_whole",
+    "frac.times_whole"
+   ]
+  },
+  "witness": [
+   "the numerator of the product: 6",
+   "the denominator of the product: 5"
+  ],
+  "forced": [
+   "frac.times_whole",
+   "mul.fact"
+  ],
+  "possible": [
+   "frac.times_whole",
+   "mul.fact"
+  ]
+ },
+ "mix.split/main": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 150,
+  "budget": 3,
+  "routes": {
+   "r1": [
+    "mul.fact",
+    "div.quot",
+    "mix.split",
+    "mul.fact",
+    "div.rem",
+    "mix.split",
+    "mix.split"
+   ]
+  },
+  "witness": [
+   "the whole part: 2",
+   "the numerator of the fraction part: 3",
+   "the denominator: 4"
+  ],
+  "forced": [
+   "div.quot",
+   "div.rem",
+   "mix.split",
+   "mul.fact"
+  ],
+  "possible": [
+   "div.quot",
+   "div.rem",
+   "mix.split",
+   "mul.fact"
+  ]
+ },
+ "mix.join/main": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 100,
+  "budget": 2,
+  "routes": {
+   "r1": [
+    "mul.fact",
+    "mix.join",
+    "mix.join"
+   ]
+  },
+  "witness": [
+   "the numerator: 11",
+   "the denominator: 4"
+  ],
+  "forced": [
+   "mix.join",
+   "mul.fact"
+  ],
+  "possible": [
+   "mix.join",
+   "mul.fact"
+  ]
+ },
+ "mix.combine/add": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 200,
+  "budget": 3,
+  "routes": {
+   "r1": [
+    "frac.add_like",
+    "frac.add_like",
+    "mix.combine"
+   ]
+  },
+  "witness": [
+   "the numerator of the fraction part: 4",
+   "the denominator: 5",
+   "the whole part: 3"
+  ],
+  "forced": [
+   "frac.add_like",
+   "mix.combine"
+  ],
+  "possible": [
+   "frac.add_like",
+   "mix.combine"
+  ]
+ },
+ "mix.combine/sub": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 200,
+  "budget": 3,
+  "routes": {
+   "r1": [
+    "frac.sub_like",
+    "frac.sub_like",
+    "mix.combine"
+   ]
+  },
+  "witness": [
+   "the numerator of the fraction part: 3",
+   "the denominator: 8",
+   "the whole part: 3"
+  ],
+  "forced": [
+   "frac.sub_like",
+   "mix.combine"
+  ],
+  "possible": [
+   "frac.sub_like",
+   "mix.combine"
+  ]
+ },
+ "mix.regroup/main": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 200,
+  "budget": 3,
+  "routes": {
+   "r1": [
+    "frac.add_like",
+    "frac.add_like",
+    "mul.fact",
+    "div.rem",
+    "mix.split",
+    "mul.fact",
+    "div.quot",
+    "mix.combine"
+   ]
+  },
+  "witness": [
+   "the denominator: 4",
+   "the numerator of the fraction part: 1",
+   "the whole part: 4"
+  ],
+  "forced": [
+   "div.quot",
+   "div.rem",
+   "frac.add_like",
+   "mix.combine",
+   "mix.split",
+   "mul.fact"
+  ],
+  "possible": [
+   "div.quot",
+   "div.rem",
+   "frac.add_like",
+   "mix.combine",
+   "mix.split",
+   "mul.fact"
+  ]
+ },
+ "mix.rename/main": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 250,
+  "budget": 5,
+  "routes": {
+   "r1": [
+    "mix.rename",
+    "mix.rename",
+    "frac.sub_like",
+    "frac.sub_like",
+    "mix.combine"
+   ]
+  },
+  "witness": [
+   "the whole part of 3 1/4 renamed: 2",
+   "the numerator of 3 1/4 renamed: 5",
+   "the numerator of the difference: 2",
+   "the denominator: 4",
+   "the whole part of the difference: 1"
+  ],
+  "forced": [
+   "frac.sub_like",
+   "mix.combine",
+   "mix.rename"
+  ],
+  "possible": [
+   "frac.sub_like",
+   "mix.combine",
+   "mix.rename"
+  ]
+ },
+ "dec.write/main": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 50,
+  "budget": 1,
+  "routes": {
+   "r1": [
+    "dec.write"
+   ]
+  },
+  "witness": [
+   "3 7/100 as a decimal: 3.07"
+  ],
+  "forced": [
+   "dec.write"
+  ],
+  "possible": [
+   "dec.write"
+  ]
+ },
+ "dec.place/main": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 200,
+  "budget": 3,
+  "routes": {
+   "r1": [
+    "dec.place",
+    "dec.place",
+    "dec.place"
+   ]
+  },
+  "witness": [
+   "the column for the first digit of 30.4: tens",
+   "the column for the first digit of 0.07: hundredths",
+   "the column for the first digit of 5.62: ones"
+  ],
+  "forced": [
+   "dec.place"
+  ],
+  "possible": [
+   "dec.place"
+  ]
+ },
+ "dec.add/main": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 50,
+  "budget": 1,
+  "routes": {
+   "r1": [
+    "div.fact",
+    "mul.fact",
+    "frac.equiv",
+    "frac.add_like"
+   ]
+  },
+  "witness": [
+   "the number of hundredths: 34"
+  ],
+  "forced": [
+   "div.fact",
+   "frac.add_like",
+   "frac.equiv",
+   "mul.fact"
+  ],
+  "possible": [
+   "div.fact",
+   "frac.add_like",
+   "frac.equiv",
+   "mul.fact"
+  ]
+ },
+ "dec.compare/main": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 125,
+  "budget": 3,
+  "routes": {
+   "r1": [
+    "dec.place",
+    "dec.place",
+    "pv.compare"
+   ]
+  },
+  "witness": [
+   "the column for the first digit of 0.4: tenths",
+   "the column for the first digit of 0.38: tenths",
+   "the sign between them: >"
+  ],
+  "forced": [
+   "dec.place",
+   "pv.compare"
+  ],
+  "possible": [
+   "dec.place",
+   "pv.compare"
+  ]
+ },
+ "fac.pairs/main": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 140,
+  "budget": 6,
+  "routes": {
+   "r1": [
+    "fac.pairs",
+    "fac.pairs",
+    "div.fact",
+    "fac.pairs",
+    "div.fact",
+    "fac.pairs",
+    "fac.pairs"
+   ]
+  },
+  "witness": [
+   "factor pair 1: 1x24",
+   "factor pair 2: 2x12",
+   "factor pair 3: 3x8",
+   "factor pair 4: 4x6",
+   "whether the list is complete: complete"
+  ],
+  "forced": [
+   "div.fact",
+   "fac.pairs"
+  ],
+  "possible": [
+   "div.fact",
+   "fac.pairs"
+  ]
+ },
+ "geo.area/main": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 50,
+  "budget": 1,
+  "routes": {
+   "r1": [
+    "mul.fact",
+    "geo.area"
+   ]
+  },
+  "witness": [
+   "the area in square units: 56"
+  ],
+  "forced": [
+   "geo.area",
+   "mul.fact"
+  ],
+  "possible": [
+   "geo.area",
+   "mul.fact"
+  ]
+ },
+ "geo.perim/main": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 50,
+  "budget": 1,
+  "routes": {
+   "r1": [
+    "geo.perim"
+   ]
+  },
+  "witness": [
+   "the perimeter: 42"
+  ],
+  "forced": [
+   "geo.perim"
+  ],
+  "possible": [
+   "geo.perim"
+  ]
+ },
+ "geo.side/main": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 50,
+  "budget": 1,
+  "routes": {
+   "r1": [
+    "div.fact",
+    "geo.side"
+   ]
+  },
+  "witness": [
+   "the missing side: 8"
+  ],
+  "forced": [
+   "div.fact",
+   "geo.side"
+  ],
+  "possible": [
+   "div.fact",
+   "geo.side"
+  ]
+ },
+ "ang.measure/main": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 50,
+  "budget": 1,
+  "routes": {
+   "r1": [
+    "ang.measure"
+   ]
+  },
+  "witness": [
+   "the angle in degrees: 65"
+  ],
+  "forced": [
+   "ang.measure"
+  ],
+  "possible": [
+   "ang.measure"
+  ]
+ },
+ "ang.draw/main": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 50,
+  "budget": 1,
+  "routes": {
+   "r1": [
+    "ang.draw"
+   ]
+  },
+  "witness": [
+   "where the second ray points (degrees from the first): 125"
+  ],
+  "forced": [
+   "ang.draw"
+  ],
+  "possible": [
+   "ang.draw"
+  ]
+ },
+ "ang.add/main": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 50,
+  "budget": 1,
+  "routes": {
+   "r1": [
+    "ang.add"
+   ]
+  },
+  "witness": [
+   "the unknown angle in degrees: 55"
+  ],
+  "forced": [
+   "ang.add"
+  ],
+  "possible": [
+   "ang.add"
+  ]
+ },
+ "unit.factor/main": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 200,
+  "budget": 3,
+  "routes": {
+   "r1": [
+    "unit.factor",
+    "unit.factor",
+    "unit.factor"
+   ]
+  },
+  "witness": [
+   "1 km in m: 1000",
+   "1 h in min: 60",
+   "1 L in mL: 1000"
+  ],
+  "forced": [
+   "unit.factor"
+  ],
+  "possible": [
+   "unit.factor"
+  ]
+ },
+ "unit.convert/main": {
+  "exhausted": true,
+  "seedsChecked": 25,
+  "states": 50,
+  "budget": 1,
+  "routes": {
+   "r1": [
+    "unit.factor",
+    "mul.fact",
+    "mul.ten",
+    "unit.convert"
+   ]
+  },
+  "witness": [
+   "7 h in min: 420"
+  ],
+  "forced": [
+   "mul.fact",
+   "mul.ten",
+   "unit.convert",
+   "unit.factor"
+  ],
+  "possible": [
+   "mul.fact",
+   "mul.ten",
+   "unit.convert",
+   "unit.factor"
+  ]
  }
 }

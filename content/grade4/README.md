@@ -43,12 +43,11 @@ See `report.md`. In short: 41 nodes (35 one-unit lessons, 6 composition
 lessons), 41 covering edges, longest chain 6, width 23. Every node passes
 the one-new-unit and lesson-availability checks.
 
-Realized so far: the whole-number formats (chart, column, fact, longdiv,
-chain), 18 gate items. Their routes come from exhaustive enumeration of the
-headless interfaces in `interfaces/src/grade4/` on 25 seeds each, with all
-gates G2–G9 passing (`derived/gates_report.md`), and they match the hand
-traces, so the DAG did not change. The other 25 items (fractions, mixed
-numbers, decimals, geometry, units) are still hand traces (provisional).
+All 43 gate items are realized as headless interfaces in
+`interfaces/src/grade4/`. Their routes come from exhaustive enumeration on
+25 seeds each, every gate G2–G9 passes (`derived/gates_report.md`, 218
+checks), and the enumerated units match the hand traces, so the DAG did
+not change. See LOG items 11–13 for what that certifies.
 
 Rebuild everything: `cd interfaces && npm run gates:grade4` (gates and
 enumeration, then `build.py`). After editing units in `traces.py`, run
