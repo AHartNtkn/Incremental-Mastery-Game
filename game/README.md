@@ -51,7 +51,8 @@ on the engine in `interfaces/src/grade4/index.ts`, exporting `CATALOG` and
 placeholder automatically. A DAG item with no module yet runs as a
 placeholder: its worked example as one fixed typed-answer problem
 (`src/content/fallback.ts`). Views for the real interfaces are in
-`src/ui/widgets.tsx`; an item with no view yet runs in a generic view
+`src/ui/widgets.tsx`: the 4th-grade slot kit gets a worksheet view (each slot in
+layout order, opening once the slots it reads are filled); an item with no view yet runs in a generic view
 (its text rendering plus the engine's offered moves as buttons).
 
 | Path | What it holds |
@@ -90,7 +91,8 @@ These fill gaps no decision covers yet. None is settled design.
 7. **Blame**: a passed scored problem is success on every unit of K(node);
    a failed one is failure on each unit with a wrong commit, success on
    units whose commits were all right, failure on the node's own unit if no
-   unit took the blame, and no update for units with no commit. A stand-in
+   unit took the blame, and no update for units with no commit. A commit's
+   compact holes (a times-table fact inside a column digit) share its outcome. A stand-in
    for the joint per-unit update of theory/25 (an engine question).
 8. **Composition nodes** (newUnit null) are tracked as their own memory
    unit under the node id.

@@ -19,10 +19,13 @@ export function outcomeOf(node: Node, pass: boolean, log: LogEntry[]): Outcome {
     return { pass, units };
   }
   const commits = log.filter((e) => e.accepted && e.unit !== "glue");
-  for (const e of commits) {
-    if (!node.components.includes(e.unit)) continue;
-    units[e.unit] = (units[e.unit] ?? true) && e.verdict.ok;
-  }
+  // A commit also executes the units of its compact holes (a times-table fact inside a column
+  // digit): they share the commit's outcome.
+  for (const e of commits)
+    for (const u of [e.unit, ...(e.holes ?? [])]) {
+      if (!node.components.includes(u)) continue;
+      units[u] = (units[u] ?? true) && e.verdict.ok;
+    }
   if (!Object.values(units).some((ok) => !ok)) units[node.unit] = false;
   return { pass, units };
 }

@@ -7,6 +7,7 @@ import { DraggableRenderer, inOrder, param, translate, type Draggable } from "dr
 import { useMemo, useState } from "react";
 import type { Move } from "../../../interfaces/src/engine/types";
 import type { Session } from "../../../interfaces/src/engine/session";
+import { openSlots, plan, type G4State } from "../../../interfaces/src/grade4/kit";
 
 export type WidgetProps = {
   session: Session<any>;
@@ -116,10 +117,44 @@ function GenericWidget({ session, commit, disabled, show, directed }: WidgetProp
   );
 }
 
+/** The 4th-grade slot kit: a worksheet of the task's slots in layout order. A slot opens once the
+ *  slots it reads are filled; the player picks or types its value. The view never fills a slot. */
+function SlotWidget({ session, commit, disabled, directed }: WidgetProps) {
+  const s = session.state as G4State;
+  const slots = plan(s);
+  const open = new Set(openSlots(s).map((x) => x.id));
+  const [typed, setTyped] = useState<Record<string, string>>({});
+  const put = (unit: string, id: string, v: string | number) => commit({ kind: unit, args: [id, v] });
+  return (
+    <ol className="slots">
+      {slots.map((x) => {
+        const has = Object.prototype.hasOwnProperty.call(s.v, x.id);
+        const isDir = directed && String(directed.args[0]) === x.id;
+        return (
+          <li key={x.id} className={`${has ? "filled" : open.has(x.id) ? "open" : "waiting"}${isDir ? " directed" : ""}`}>
+            <span className="slabel">{x.label}</span>
+            {has ? <span className="sval">{String(s.v[x.id])}</span> : !open.has(x.id) ? <span className="muted small">after the slots it needs</span> : x.options.length <= 12 ? (
+              <span className="chips">{x.options.map((o) => <button key={String(o)} disabled={disabled} onClick={() => put(x.unit, x.id, o)}>{String(o)}</button>)}</span>
+            ) : (
+              <span className="row">
+                <input id={`slot-${x.id}`} aria-label={x.label} value={typed[x.id] ?? ""} disabled={disabled} onChange={(e) => setTyped({ ...typed, [x.id]: e.target.value })}
+                  onKeyDown={(e) => { if (e.key === "Enter") { const o = x.options.find((v) => String(v) === (typed[x.id] ?? "").trim()); if (o !== undefined) put(x.unit, x.id, o); } }} />
+                <button disabled={disabled} onClick={() => { const o = x.options.find((v) => String(v) === (typed[x.id] ?? "").trim()); if (o !== undefined) put(x.unit, x.id, o); }}>Enter</button>
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 const WIDGETS: Record<string, (p: WidgetProps) => React.JSX.Element> = { number: NumberWidget, text: NumberWidget, rect: RectWidget };
 
 export function Widget(p: WidgetProps & { widget?: string }) {
   // The state's own widget tag wins (a placeholder item declares "text" whatever the DAG's format).
-  const W = WIDGETS[(p.session.state as { widget?: string })?.widget ?? ""] || (p.widget && WIDGETS[p.widget]) || GenericWidget;
+  const st = p.session.state as { widget?: string; g?: unknown; v?: unknown };
+  if (st && typeof st === "object" && st.g && st.v) return <SlotWidget {...p} />;
+  const W = WIDGETS[st?.widget ?? ""] || (p.widget && WIDGETS[p.widget]) || GenericWidget;
   return <W {...p} />;
 }

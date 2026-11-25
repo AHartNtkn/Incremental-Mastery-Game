@@ -140,3 +140,12 @@ input { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid 
 .generic .offers { display: flex; flex-wrap: wrap; gap: 6px; }
 input.wide { width: 16em; }
 .numa { font-size: 18px; } .numa .blank { color: var(--muted); }
+.slots { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 6px; }
+.slots li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 6px 10px; border-radius: 8px; background: var(--well); }
+.slots li.open { background: var(--chip-x); }
+.slots li.waiting { opacity: .6; }
+.slots li.directed { outline: 2px solid var(--accent); }
+.slabel { flex: 1 1 220px; min-width: 0; }
+.sval { font-weight: 600; font-variant-numeric: tabular-nums; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chips button { padding: 3px 9px; min-width: 2.2em; }
