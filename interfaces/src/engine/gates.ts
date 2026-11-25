@@ -155,8 +155,8 @@ export function g4Solvable<S>(cat: Catalog<S>, it: Item<S>, fresh = 90): GateRes
   }
   if (it.script.length > it.budget) f.push(`script has ${it.script.length} moves, over the cap ${it.budget}`);
   // A worked example copied into a test must not pass (review of batch 4): replay the seed-0 script on
-  // other seeds. Construction scripts are exempt (copying the construction is doing it), cited tools included.
-  if (!it.script.some((st) => cat.base.some((b) => b.unit === cat.spec(st.move.kind).unit) || cat.spec(st.move.kind).effects.includes("draw"))) {
+  // other seeds. Construction scripts are exempt (copying the construction is doing it).
+  if (!it.script.some((st) => cat.base.some((b) => b.unit === cat.spec(st.move.kind).unit))) {
     let copied = 0;
     for (let seed = 1; seed <= fresh; seed++) {
       const s = new Session(cat, it, "test", () => 0, seed);

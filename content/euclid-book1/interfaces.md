@@ -113,9 +113,16 @@ this file (decision 2026-11-25). The organization and gates are in
   graded there. Incidence of a new point (a cut on AB, a bisector meeting the base) is set by the
   construction, never read off the picture. Which tool to use is a plan (ch.*), not a graded card pick.
 - **Common side** is its own rule card (inf.common, "a side shared by two triangles is common to both"),
-  needed where the figure is constructed and no common side can be given. Given figures keep the
-  "common" given of batch C.
+  needed where the figure is constructed and no common side can be given. Its premises are the two
+  triangles' corners off the shared side, and the player finds the side; naming a side of only one
+  triangle is the wrong option. Given figures keep the "common" given of batch C.
+- **Misused tools are committable** (review of batch D): cutting off from the less is offered and scored
+  as a misuse, and its statement gives nothing. The citation record keeps the result chosen (which end,
+  which side), so a statement never re-reads the picture to learn it. The builder checks each tap for its
+  type only, names each input's role, and can be cancelled.
+- **Relettering and constructions:** points a script creates are relettered in the order they appear;
+  a cited tool's inputs are put back in canonical order and its variant mapped to the same result.
 - **I.27 without a through-line:** equal alternate angles give parallels when the arms are drawn lines;
   the arm need not run on past the crossing (the copied angle of I.31 ends at the crossing).
-- **Worked-example copy check** exempts scripts that draw (a base gesture or a cited tool): copying a
-  construction is doing it.
+- **Worked-example copy check** still exempts only scripts with base gestures; a problem made only of
+  cited tools and statements (bisect-segment) is relettered per seed instead.

@@ -12,7 +12,7 @@ import { addObj, angKey, drawnThrough, hasPt, nextLabel, pt, ptKey, segKey, type
 /** A tool input: a point, a drawn segment object (its two ends, sorted), a drawn length (two points on one drawn
  *  straight object, as AD on AB), or an angle between two drawn lines (end, vertex, end). */
 export type CiteInput = "pt" | "seg" | "part" | "angle";
-const SIZE: Record<CiteInput, number> = { pt: 1, seg: 2, part: 2, angle: 3 };
+export const SIZE: Record<CiteInput, number> = { pt: 1, seg: 2, part: 2, angle: 3 };
 
 /** One possible result: new points (in order), segments to draw (new points by index), and the existing
  *  objects each new point lies on by the construction (incidence read off the construction, not the picture). */
@@ -32,8 +32,15 @@ export type CiteDef = {
   place(s: EState, ins: string[][], variant: number): CiteResult | null;
   /** Inputs the construction cannot take (beyond being of the right type). */
   valid?(s: EState, ins: string[][]): boolean;
+  /** Why these inputs misuse the construction (scoring only: the citation is committable and marked wrong). */
+  misuse?(s: EState, ins: string[][]): string | null;
+  /** The same result's variant when inputs are named in the other order (a relettering can swap a
+   *  segment's ends, which flips variants read relative to that order). Default: unchanged. */
+  reorder?(variant: number, swapped: boolean[]): number;
+  /** What each input is, for the view's prompt (the greater, the less, ...). */
+  roles?: string[];
   /** The points the citation record keeps: inputs and new points, in the order the statement rule reads them. */
-  record(ins: string[][], made: string[]): string[];
+  record(ins: string[][], made: string[], variant: number): string[];
 };
 
 const segObj = (s: EState, p: string, q: string) => s.objs.find((o) => o.kind === "seg" && [o.a, o.b].sort().join() === [p, q].sort().join());
@@ -64,7 +71,8 @@ function split(def: CiteDef, m: Move): { ins: string[][]; variant: number } | nu
   return { ins, variant: Number(a[n]) };
 }
 
-function inputOk(s: EState, k: CiteInput, x: string[]): boolean {
+/** An input of this type exists in the figure (views check each tap with it). */
+export function inputOk(s: EState, k: CiteInput, x: string[]): boolean {
   if (!x.every((p) => hasPt(s, p))) return false;
   if (k === "pt") return true;
   if (k === "seg") return x[0] < x[1] && !!segObj(s, x[0], x[1]);
@@ -109,10 +117,10 @@ export function citeSpec(def: CiteDef): MoveSpec<EState> {
       const name = (x: number | string) => (typeof x === "number" ? made[x] : x);
       const ids = r.segs.map(([a, b]) => { const x = addObj(t, "seg", name(a), name(b)); t = x.state; return x.id; });
       for (const [k, p] of r.through ?? []) t = { ...t, pts: t.pts.map((q) => (q.id === p ? { ...q, on: [...q.on, ids[k]] } : q)) };
-      t = { ...t, cited: [...(t.cited ?? []), { unit: def.unit, pts: def.record(ins, made) }] };
+      t = { ...t, cited: [...(t.cited ?? []), { unit: def.unit, pts: def.record(ins, made, variant) }] };
       return { state: t, effects: [{ kind: "draw", unit: def.unit, detail: `${def.caption}: ${made.join(", ")}` }, { kind: "citation", unit: def.unit }] };
     },
-    verdict: () => ({ ok: true }),
+    verdict: (s, m) => { const sp = split(def, m); const e = sp && def.misuse?.(s, sp.ins); return e ? { ok: false, error: e } : { ok: true }; },
     deps: (s, m) => {
       const { ins } = split(def, m)!;
       return ins.flatMap((x, i) => {
@@ -152,12 +160,12 @@ export function citeChoices(def: CiteDef, s: EState, ins: string[][]): { variant
  *  supplies the rest. Wrong options are the other parts among the record's points. */
 export function citedStatement(o: {
   unit: string; kind: string; caption: string; concl: FactKind;
-  /** Index of the constructed point in the record (the premise). */
-  at: number;
+  /** Indices in the record of the constructed points, any of which can be the premise. */
+  at: number[];
   gives(rec: string[]): string[][];
   parts(rec: string[]): string[];
 }): InferenceDef {
-  const rec = (s: EState, p: string) => (s.cited ?? []).find((c) => c.unit === o.unit && c.pts[o.at] === p)?.pts;
+  const rec = (s: EState, p: string) => (s.cited ?? []).find((c) => c.unit === o.unit && o.at.some((i) => c.pts[i] === p))?.pts;
   return {
     // its own shelf: only this card states what this construction gives, so no pick is graded
     unit: o.unit, kind: o.kind, slots: ["pt"], caption: o.caption, concl: o.concl, maxDeps: 1, menu: `cite:${o.unit}`,

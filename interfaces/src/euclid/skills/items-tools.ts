@@ -11,7 +11,7 @@ const pointsOn = (s: EState, o: string, not: string[]) => s.pts.filter((p) => p.
 
 export const commonGate: Item<EState> = {
   id: "common-gate", node: "gate:inf.common", claim: "inf.common", kind: "gate",
-  prompt: "The triangles ABD and ACD share a side. State that it is common to both, with its reason.",
+  prompt: "B and C are corners of two drawn triangles that share a side. State the shared side as common to both, with its reason.",
   palette: ["inf.common", "-op.circle", "-op.join", "-op.extend", "-op.mark"], budget: 1, goalLeaves: 1,
   givens: (seed) => {
     const j = jitter(seed), B = { x: j(140, 15), y: j(370, 15) }, C = { x: j(500, 15), y: j(380, 15) }, t = j(0.55, 0.1);
@@ -19,7 +19,7 @@ export const commonGate: Item<EState> = {
       segs("AB", "AC", "BC", "AD"));
   },
   grade: strict((s) => need(hasStmt(s, "seg_eq", ["AD", "AD"]), "The side the two triangles share has not been stated.")),
-  script: [step(mv("infer.common", "A", "D", "AD", "AD"), true, g("Find the side both triangles have.", undefined, "ABD and ACD both have the side AD, so AD = AD is one pair of equal sides."))],
+  script: [step(mv("infer.common", "B", "C", "AD", "AD"), true, g("Find the side both triangles have.", undefined, "ABD and ACD both have the side AD, so AD = AD is one pair of equal sides."))],
 };
 
 export const cutOffFromGreater: Item<EState> = {
@@ -37,8 +37,8 @@ export const cutOffFromGreater: Item<EState> = {
     step(mv("infer.copy", "E", "AE", "CD"), true, g("Say what the placed segment equals.", undefined, "The construction proved AE equal to CD.")),
     step(mv("circle", "A", "E"), true, g("Carry the length AE around A, so it can land on AB.", "Drag the compass from A to E.")),
     step(mv("mark", "o1", "o4", 0), true, g("Mark where the circle meets AB.", "Tap where the circle crosses AB.")),
-    step(mv("infer.radii", "o4", "E", "F", "AE", "AF"), true, g("Show AE = AF.", undefined, "Both are radii of the circle about A.")),
-    step(mv("infer.trans", "f1", "f2", "AF", "CD"), true, g("Show AF = CD.", undefined, "AF and CD are both equal to AE.")),
+    step(mv("infer.radii", "o4", "E", "F", "AE", "AF"), true, g("Say what the circle gives.", undefined, "Both are radii of the circle about A.")),
+    step(mv("infer.trans", "f1", "f2", "AF", "CD"), true, g("Link the part on AB to CD.", undefined, "AF and CD are both equal to AE.")),
   ],
 };
 
@@ -70,9 +70,9 @@ export const bisectAngle: Item<EState> = {
     step(mv("infer.cut", "E", "AD", "AE"), true, g("Say what the part cut off equals.", undefined, "The construction proved AE equal to AD.")),
     step(mv("join", "D", "E"), true, g("Join D and E.", "Drag the straightedge from D to E.")),
     step(mv("cite.equilateral", "D", "E", 1), true, g("Build an equilateral triangle on DE, on the side away from A.", "Tap the triangle tool, tap DE, and choose result 2.")),
-    step(mv("infer.equilateral", "D", "E", "F", "DF", "EF"), true, g("Say what the triangle gives: DF = EF.")),
+    step(mv("infer.equilateral", "D", "E", "F", "DF", "EF"), true, g("Say what the triangle gives about its sides at F.")),
     step(mv("join", "A", "F"), true, g("Join A to the new corner F.", "Drag the straightedge from A to F.")),
-    step(mv("infer.common", "A", "F", "AF", "AF"), true, g("AF is a side of both triangles ADF and AEF.", undefined, "A shared side is common to both triangles.")),
+    step(mv("infer.common", "D", "E", "AF", "AF"), true, g("Find the side the triangles at D and at E share.", undefined, "A shared side is common to both triangles.")),
     step(mv("infer.sss_ang", "f1", "f2", "f3", "DAF", "EAF"), true, g("Compare the triangles ADF and AEF.", undefined, "All three sides match, so the angles at A, opposite DF and EF, are equal.")),
   ],
 };
@@ -88,10 +88,10 @@ export const bisectSegment: Item<EState> = {
   grade: strict((s) => need(pointsOn(s, "o1", ["A", "B"]).some((x) => hasFact(s, seg("A", x), seg("B", x))), "AB is not yet shown cut into two equal parts.")),
   script: [
     step(mv("cite.equilateral", "A", "B", 0), true, g("Build an equilateral triangle on AB.", "Tap the triangle tool, tap AB, and choose result 1.")),
-    step(mv("infer.equilateral", "A", "B", "C", "AC", "BC"), true, g("Say what the triangle gives: AC = BC.")),
+    step(mv("infer.equilateral", "A", "B", "C", "AC", "BC"), true, g("Say what the triangle gives about its sides at C.")),
     step(mv("cite.bisect_angle", "A", "C", "B", 0), true, g("Bisect the angle at the new corner C; the bisector meets AB.", "Tap the bisector tool, then tap A, C and B.")),
     step(mv("infer.bisect_angle", "D", "ACD", "BCD"), true, g("Say what the bisector gives.", undefined, "The two halves of the angle ACB are equal.")),
-    step(mv("infer.common", "C", "D", "CD", "CD"), true, g("CD is a side of both triangles ACD and BCD.", undefined, "A shared side is common to both triangles.")),
+    step(mv("infer.common", "A", "B", "CD", "CD"), true, g("Find the side the triangles at A and at B share.", undefined, "A shared side is common to both triangles.")),
     step(mv("infer.sas_side", "f1", "f3", "f2", "AD", "BD"), true, g("Compare the triangles ACD and BCD.", undefined, "AC = BC, CD is common, and the angles at C between them are equal, so the third sides AD and BD are equal.")),
   ],
 };

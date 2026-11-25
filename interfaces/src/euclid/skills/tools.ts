@@ -7,7 +7,7 @@ import type { SkillModule } from "../../engine/types";
 import { inferenceOracle, inferenceSpec, type InferenceDef } from "../kit/ledger";
 import { crossings, dist, type XY } from "../kit/geom";
 import { along, citedStatement, citeSpec, rotate, unit, type CiteDef } from "../kit/cite";
-import { ang, angleDeg, drawnThrough, pt, seg, type EState } from "../kit/state";
+import { ang, angleDeg, pt, seg, type EState } from "../kit/state";
 
 const apexXY = (P: XY, Q: XY, side: number) => crossings({ kind: "circle", c: P, r: dist(P, Q) }, { kind: "circle", c: Q, r: dist(P, Q) })[side];
 /** Straight objects through both points (by the construction's record of incidence). */
@@ -18,6 +18,7 @@ const segsAmong = (ps: string[]) => [...new Set(ps.flatMap((a, i) => ps.slice(i 
 
 const EQUILATERAL: CiteDef = {
   unit: "tool.equilateral", kind: "cite.equilateral", caption: "equilateral triangle on a segment", inputs: ["seg"], variants: 2,
+  reorder: (v, [sw]) => (sw ? 1 - v : v),
   place: (s, [[p, q]], side) => ({ pts: [apexXY(pt(s, p), pt(s, q), side)], segs: [[p, 0], [q, 0]] }),
   record: ([[p, q]], [r]) => [p, q, r],
 };
@@ -69,7 +70,8 @@ function toolModule(def: CiteDef, stmt: InferenceDef, node: string, cite: { goal
 /** I.2: at a point, a segment equal to a given one. The result's direction follows the construction (the
  *  triangle on the join to either end of the given segment, on either side), so there are four results. */
 export const COPY: CiteDef = {
-  unit: "tool.copy", kind: "cite.copy", caption: "segment placed at a point", inputs: ["pt", "part"], variants: 4,
+  unit: "tool.copy", kind: "cite.copy", caption: "segment placed at a point", inputs: ["pt", "part"], variants: 4, roles: ["the point", "the length"],
+  reorder: (v, [, sw]) => (sw ? v ^ 2 : v),
   valid: (_s, [[a], [b, c]]) => a !== b && a !== c,
   place: (s, [[a], [b, c]], v) => {
     const [q, r] = v >> 1 ? [c, b] : [b, c];
@@ -78,59 +80,62 @@ export const COPY: CiteDef = {
   },
   record: ([[a], [b, c]], [l]) => [a, l, b, c],
 };
-const copyStmt = citedStatement({ unit: "tool.copy", kind: "infer.copy", caption: "a segment placed at a point equals the given one", concl: "seg_eq", at: 1,
+const copyStmt = citedStatement({ unit: "tool.copy", kind: "infer.copy", caption: "a segment placed at a point equals the given one", concl: "seg_eq", at: [1],
   gives: ([a, l, b, c]) => [[seg(a, l), seg(b, c)]], parts: (r) => segsAmong(r) });
 export const COPY_TOOL = toolModule(COPY, copyStmt, "copy-segment-to-point",
   { goal: "Put a length at a point.", direction: "Tap the tool, tap the point {0} and the segment {1}{2}, and choose result {3}." },
   { goal: "Say what the placed segment equals.", direction: "Tap the card, tap the point the tool made, then name {1} and {2}.", why: "The construction proved the placed segment equal to the given one." });
 
-/** I.3: from the greater of two segments, cut off at either end a part equal to the less. */
+/** I.3: from the greater of two segments, cut off at either end a part equal to the less. Taken the
+ *  wrong way round (from the less) the citation is still committable, and is scored as a misuse. */
+const longer = (s: EState, [a, b]: string[], [c, d]: string[]) => dist(pt(s, c), pt(s, d)) < dist(pt(s, a), pt(s, b)) - 1e-6;
 export const CUT: CiteDef = {
-  unit: "tool.cut", kind: "cite.cut", caption: "part cut off from a segment", inputs: ["part", "part"], variants: 2,
-  valid: (s, [[a, b], [c, d]]) => `${a}${b}` !== `${c}${d}` && dist(pt(s, c), pt(s, d)) < dist(pt(s, a), pt(s, b)) - 1e-6,
+  unit: "tool.cut", kind: "cite.cut", caption: "part cut off from a segment", inputs: ["part", "part"], variants: 2, roles: ["the greater", "the less"],
+  reorder: (v, [sw]) => (sw ? v ^ 1 : v),
+  valid: (_s, [[a, b], [c, d]]) => `${a}${b}` !== `${c}${d}`,
+  misuse: (s, [g, l]) => (longer(s, g, l) ? null : `${l.join("")} is not less than ${g.join("")}, so it cannot be cut off from it.`),
   place: (s, [[a, b], [c, d]], v) => {
     const [e, o] = v ? [b, a] : [a, b];
-    return { pts: [along(pt(s, e), unit(pt(s, e), pt(s, o)), dist(pt(s, c), pt(s, d)))], segs: [], on: [linesThrough(s, a, b)] };
+    const ok = longer(s, [a, b], [c, d]);
+    // from the less, the length runs past the far end, off the segment: no incidence is recorded
+    return { pts: [along(pt(s, e), unit(pt(s, e), pt(s, o)), dist(pt(s, c), pt(s, d)))], segs: [], on: [ok ? linesThrough(s, a, b) : []] };
   },
-  record: ([[a, b], [c, d]], [x]) => [a, x, b, c, d],
+  // the end the cut was made at comes first
+  record: ([[a, b], [c, d]], [x], v) => (v ? [b, x, a, c, d] : [a, x, b, c, d]),
 };
-const cutStmt = citedStatement({ unit: "tool.cut", kind: "infer.cut", caption: "the part cut off equals the less", concl: "seg_eq", at: 1,
-  gives: ([a, x, , c, d]) => [[seg(a, x), seg(c, d)]], parts: (r) => segsAmong(r) });
-const cutGives: InferenceDef = { ...cutStmt, follows: (s, [x]) => {
-  // the part runs from the end the cut was made at: the end whose distance is the less (both, at the middle)
-  const [a, , b, c, d] = (s.cited ?? []).find((r) => r.unit === "tool.cut" && r.pts[1] === x)!.pts;
-  return [a, b].filter((e) => Math.abs(dist(pt(s, e), pt(s, x)) - dist(pt(s, c), pt(s, d))) < 1e-6).map((e) => [seg(e, x), seg(c, d)]);
-} };
+const cutStmt = citedStatement({ unit: "tool.cut", kind: "infer.cut", caption: "the part cut off equals the less", concl: "seg_eq", at: [1],
+  gives: ([e, x, , c, d]) => [[seg(e, x), seg(c, d)]], parts: (r) => segsAmong(r) });
+const cutGives: InferenceDef = { ...cutStmt,
+  premiseError: (s, p) => {
+    const r = (s.cited ?? []).find((c) => c.unit === "tool.cut" && c.pts[1] === p[0]);
+    return r && !longer(s, [r.pts[0], r.pts[2]], [r.pts[3], r.pts[4]]) ? "That cut was made from the less, so it gives nothing." : cutStmt.premiseError(s, p);
+  } };
 export const CUT_TOOL = toolModule(CUT, cutGives, "cut-off-from-greater",
   { goal: "Cut off from the greater segment a part equal to the less.", direction: "Tap the tool, tap {0}{1} and then {2}{3}, and choose result {4}." },
   { goal: "Say what the part cut off equals.", direction: "Tap the card, tap the point the tool made, then name {1} and {2}.", why: "The construction proved the part cut off equal to the less." });
 
 /** I.23: at an end of a drawn segment, on either side of it, an angle equal to a given angle. */
 export const COPY_ANGLE: CiteDef = {
-  unit: "tool.copy_angle", kind: "cite.copy_angle", caption: "angle copied at a point", inputs: ["part", "angle"], variants: 4,
+  unit: "tool.copy_angle", kind: "cite.copy_angle", caption: "angle copied at a point", inputs: ["part", "angle"], variants: 4, roles: ["the line", "the angle"],
+  reorder: (v, [sw]) => (sw ? v ^ 2 : v),
   place: (s, [[x, y], [a, v, b]], k) => {
     const [p, q] = k >> 1 ? [y, x] : [x, y];
     const P = pt(s, p), d = rotate(unit(P, pt(s, q)), (k & 1 ? 1 : -1) * angleDeg(s, ang(a, v, b)));
     return { pts: [along(P, d, dist(P, pt(s, q)))], segs: [[p, 0]] };
   },
-  record: ([[x, y], [a, v, b]], [f]) => [x, f, y, a, v, b],
+  // the end the angle was made at comes first
+  record: ([[x, y], [a, v, b]], [f], k) => (k >> 1 ? [y, f, x, a, v, b] : [x, f, y, a, v, b]),
 };
-const copyAngleStmt = citedStatement({ unit: "tool.copy_angle", kind: "infer.copy_angle", caption: "a copied angle equals the given one", concl: "ang_eq", at: 1,
+const copyAngleStmt = citedStatement({ unit: "tool.copy_angle", kind: "infer.copy_angle", caption: "a copied angle equals the given one", concl: "ang_eq", at: [1],
   gives: ([x, f, y, a, v, b]) => [[ang(f, x, y), ang(a, v, b)]],
   parts: ([x, f, y, a, v, b]) => [ang(f, x, y), ang(f, y, x), ang(x, f, y), ang(a, v, b), ang(v, a, b), ang(v, b, a)] });
-const copyAngleGives: InferenceDef = { ...copyAngleStmt, follows: (s, [f]) => {
-  // the copy is at the end of the segment that the tool joined to the new point
-  const [x, , y, a, v, b] = (s.cited ?? []).find((c) => c.unit === "tool.copy_angle" && c.pts[1] === f)!.pts;
-  const [p, q] = drawnThrough(s, f, x) ? [x, y] : [y, x];
-  return [[ang(f, p, q), ang(a, v, b)]];
-} };
-export const COPY_ANGLE_TOOL = toolModule(COPY_ANGLE, copyAngleGives, "copy-angle",
+export const COPY_ANGLE_TOOL = toolModule(COPY_ANGLE, copyAngleStmt, "copy-angle",
   { goal: "Put a given angle at a point on a line.", direction: "Tap the tool, tap the segment {0}{1}, tap the angle {2}{3}{4}, and choose result {5}." },
   { goal: "Say what the copied angle equals.", direction: "Tap the card, tap the point the tool made, then name {1} and {2}.", why: "The construction proved the copied angle equal to the given one." });
 
 /** I.31: through a point off a drawn segment, a line parallel to it (drawn both ways from the point). */
 export const PARALLEL: CiteDef = {
-  unit: "tool.parallel", kind: "cite.parallel", caption: "parallel through a point", inputs: ["pt", "part"], variants: 1,
+  unit: "tool.parallel", kind: "cite.parallel", caption: "parallel through a point", inputs: ["pt", "part"], variants: 1, roles: ["the point", "the line"],
   valid: (s, [[a], [b, c]]) => {
     if (a === b || a === c) return false;
     const [A, B, C] = [pt(s, a), pt(s, b), pt(s, c)];
@@ -142,7 +147,7 @@ export const PARALLEL: CiteDef = {
   },
   record: ([[a], [b, c]], [e, f]) => [e, f, a, b, c],
 };
-const parallelStmt = citedStatement({ unit: "tool.parallel", kind: "infer.parallel", caption: "the line drawn is parallel", concl: "par", at: 0,
+const parallelStmt = citedStatement({ unit: "tool.parallel", kind: "infer.parallel", caption: "the line drawn is parallel", concl: "par", at: [0, 1],
   gives: ([e, f, a, b, c]) => [[seg(e, f), seg(b, c)], [seg(e, a), seg(b, c)], [seg(a, f), seg(b, c)]], parts: (r) => segsAmong(r) });
 export const PARALLEL_TOOL = toolModule(PARALLEL, parallelStmt, "parallel-through-point",
   { goal: "Draw a line through a point parallel to a given line.", direction: "Tap the tool, tap the point {0} and the segment {1}{2}." },
@@ -161,7 +166,7 @@ export const BISECT_ANGLE: CiteDef = {
   },
   record: ([[a, v, b]], [f]) => [v, f, a, b],
 };
-const bisectStmt = citedStatement({ unit: "tool.bisect_angle", kind: "infer.bisect_angle", caption: "the bisector makes equal angles", concl: "ang_eq", at: 1,
+const bisectStmt = citedStatement({ unit: "tool.bisect_angle", kind: "infer.bisect_angle", caption: "the bisector makes equal angles", concl: "ang_eq", at: [1],
   gives: ([v, f, a, b]) => [[ang(a, v, f), ang(f, v, b)]],
   parts: ([v, f, a, b]) => [ang(a, v, f), ang(f, v, b), ang(a, v, b), ang(v, f, a), ang(v, f, b), ang(v, a, f), ang(v, b, f)] });
 export const BISECT_ANGLE_TOOL = toolModule(BISECT_ANGLE, bisectStmt, "bisect-angle",

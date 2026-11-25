@@ -378,7 +378,7 @@
     [
      "circle centre B through C",
      "join AB",
-     "equilateral triangle on AB (side 0)",
+     "equilateral triangle on a segment on AB (result 1)",
      "extend DA beyond A",
      "extend DB beyond B",
      "mark where the circle centre B through C meets DB extended beyond B",
@@ -758,44 +758,6 @@
   "possible": [
    "choose[inf.sub_sum|inf.right_eq,inf.straight,inf.sub_sum]",
    "inf.sub_sum"
-  ],
-  "certificate": {
-   "status": "certified"
-  }
- },
- "gate:choose[inf.equal_supp_right]": {
-  "item": "choose-equal-supp-right-gate",
-  "claim": "choose[inf.equal_supp_right|inf.equal_supp_right,inf.straight]",
-  "palette": [
-   "inf.equal_supp_right",
-   "inf.straight",
-   "-op.circle",
-   "-op.join",
-   "-op.extend",
-   "-op.mark"
-  ],
-  "cap": 1,
-  "exhausted": true,
-  "depthCompleted": 1,
-  "states": 5,
-  "routes": {
-   "r1": [
-    "choose[inf.equal_supp_right|inf.equal_supp_right,inf.straight]",
-    "inf.equal_supp_right"
-   ]
-  },
-  "witnesses": [
-   [
-    "∠ABD is right by equal angles making two right angles are right from f1, f2"
-   ]
-  ],
-  "forced": [
-   "choose[inf.equal_supp_right|inf.equal_supp_right,inf.straight]",
-   "inf.equal_supp_right"
-  ],
-  "possible": [
-   "choose[inf.equal_supp_right|inf.equal_supp_right,inf.straight]",
-   "inf.equal_supp_right"
   ],
   "certificate": {
    "status": "certified"
@@ -1682,7 +1644,6 @@
    "r1": [
     "inf.straight",
     "inf.straight",
-    "choose[inf.sub_sum|inf.straight,inf.sub_sum]",
     "inf.sub_sum"
    ]
   },
@@ -1694,12 +1655,10 @@
    ]
   ],
   "forced": [
-   "choose[inf.sub_sum|inf.straight,inf.sub_sum]",
    "inf.straight",
    "inf.sub_sum"
   ],
   "possible": [
-   "choose[inf.sub_sum|inf.straight,inf.sub_sum]",
    "inf.straight",
    "inf.sub_sum"
   ],
@@ -2038,10 +1997,7 @@
   "claim": "perp-bisector-equidistant",
   "palette": [
    "inf.right_eq",
-   "inf.asa_side",
-   "inf.sas_ang",
    "inf.sas_side",
-   "inf.sss_ang",
    "-op.circle",
    "-op.join",
    "-op.extend",
@@ -2050,29 +2006,29 @@
   "cap": 2,
   "exhausted": true,
   "depthCompleted": 2,
-  "states": 5,
+  "states": 3,
   "routes": {
    "r1": [
     "inf.right_eq",
-    "choose[inf.sas_side|inf.sas_ang,inf.sas_side]",
+    "rec.sas",
     "inf.sas_side"
    ]
   },
   "witnesses": [
    [
     "∠AMP = ∠BMP by right angles are equal from f2, f3",
-    "AP = BP by SAS: the third sides from f1, f4, f5"
+    "AP = BP by SAS: the third sides from f1, f4, f6"
    ]
   ],
   "forced": [
-   "choose[inf.sas_side|inf.sas_ang,inf.sas_side]",
    "inf.right_eq",
-   "inf.sas_side"
+   "inf.sas_side",
+   "rec.sas"
   ],
   "possible": [
-   "choose[inf.sas_side|inf.sas_ang,inf.sas_side]",
    "inf.right_eq",
-   "inf.sas_side"
+   "inf.sas_side",
+   "rec.sas"
   ],
   "certificate": {
    "status": "certified"
@@ -2098,13 +2054,11 @@
    "r1": [
     "inf.straight",
     "inf.sss_ang",
-    "choose[inf.equal_supp_right|inf.equal_supp_right,inf.straight]",
     "inf.equal_supp_right"
    ],
    "r2": [
     "inf.sss_ang",
     "inf.straight",
-    "choose[inf.equal_supp_right|inf.equal_supp_right,inf.straight]",
     "inf.equal_supp_right"
    ]
   },
@@ -2121,13 +2075,11 @@
    ]
   ],
   "forced": [
-   "choose[inf.equal_supp_right|inf.equal_supp_right,inf.straight]",
    "inf.equal_supp_right",
    "inf.sss_ang",
    "inf.straight"
   ],
   "possible": [
-   "choose[inf.equal_supp_right|inf.equal_supp_right,inf.straight]",
    "inf.equal_supp_right",
    "inf.sss_ang",
    "inf.straight"
@@ -2176,6 +2128,370 @@
    "inf.asa_side",
    "inf.par_alt",
    "rec.alt"
+  ],
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:inf.common": {
+  "item": "common-gate",
+  "claim": "inf.common",
+  "palette": [
+   "inf.common",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 4,
+  "routes": {
+   "r1": [
+    "inf.common"
+   ]
+  },
+  "witnesses": [
+   [
+    "AD = AD by a side shared by two triangles is common to both from B, C"
+   ]
+  ],
+  "forced": [
+   "inf.common"
+  ],
+  "possible": [
+   "inf.common"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "cut-off-from-greater": {
+  "item": "cut-off-from-greater",
+  "claim": "tool.cut",
+  "palette": [
+   "tool.copy",
+   "inf.radii",
+   "inf.trans_seg",
+   "-op.join",
+   "-op.extend"
+  ],
+  "cap": 6,
+  "exhausted": false,
+  "depthCompleted": 3,
+  "states": 1500001,
+  "routes": {},
+  "witnesses": [],
+  "certificate": {
+   "status": "provisional",
+   "completedDepth": 3,
+   "cap": 6,
+   "shortest": {
+    "lower": 4,
+    "upper": 6,
+    "exact": false
+   },
+   "forcedAtMost": [
+    "choose[inf.trans_seg|inf.radii,inf.trans_seg]",
+    "inf.radii",
+    "inf.trans_seg",
+    "op.circle",
+    "op.mark",
+    "tool.copy"
+   ],
+   "possibleAtLeast": [
+    "choose[inf.trans_seg|inf.radii,inf.trans_seg]",
+    "inf.radii",
+    "inf.trans_seg",
+    "op.circle",
+    "op.mark",
+    "tool.copy"
+   ],
+   "certifiedTies": [],
+   "orderDependentEvents": [],
+   "disposition": "provisional, no credit: no success through 3, so a cap of 3 is unsolvable; the shortest admitted length is in [4, 6]",
+   "witnesses": [
+    [
+     "segment placed at a point on A, CD (result 1)",
+     "circle centre A through E",
+     "mark where AB meets the circle centre A through E",
+     "AE = AF by radii of one circle from o4, E, F",
+     "AE = CD by a segment placed at a point equals the given one from E",
+     "AF = CD by equal to the same are equal from f1, f2"
+    ]
+   ],
+   "witnessOrders": 4
+  }
+ },
+ "bisect-angle": {
+  "item": "bisect-angle",
+  "claim": "tool.bisect_angle",
+  "palette": [
+   "tool.cut",
+   "tool.equilateral",
+   "inf.common",
+   "inf.sss_ang",
+   "-op.circle",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 8,
+  "exhausted": false,
+  "depthCompleted": 3,
+  "states": 1500001,
+  "routes": {},
+  "witnesses": [],
+  "certificate": {
+   "status": "provisional",
+   "completedDepth": 3,
+   "cap": 8,
+   "shortest": {
+    "lower": 4,
+    "upper": 8,
+    "exact": false
+   },
+   "forcedAtMost": [
+    "inf.common",
+    "inf.sss_ang",
+    "op.join",
+    "tool.cut",
+    "tool.equilateral"
+   ],
+   "possibleAtLeast": [
+    "inf.common",
+    "inf.sss_ang",
+    "op.join",
+    "tool.cut",
+    "tool.equilateral"
+   ],
+   "certifiedTies": [],
+   "orderDependentEvents": [],
+   "disposition": "provisional, no credit: no success through 3, so a cap of 3 is unsolvable; the shortest admitted length is in [4, 8]",
+   "witnesses": [
+    [
+     "part cut off from a segment on AC, AD (result 1)",
+     "join DE",
+     "equilateral triangle on a segment on DE (result 2)",
+     "join AF",
+     "DF = EF by sides of a constructed equilateral triangle from D, E, F",
+     "AF = AF by a side shared by two triangles is common to both from D, E",
+     "AE = AD by the part cut off equals the less from E",
+     "∠DAF = ∠EAF by SSS: the angles from f1, f2, f3"
+    ]
+   ],
+   "witnessOrders": 18
+  }
+ },
+ "bisect-segment": {
+  "item": "bisect-segment",
+  "claim": "bisect-segment",
+  "palette": [
+   "tool.equilateral",
+   "tool.bisect_angle",
+   "inf.common",
+   "inf.sas_side",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 6,
+  "exhausted": true,
+  "depthCompleted": 6,
+  "states": 1305340,
+  "routes": {
+   "r1": [
+    "tool.equilateral",
+    "tool.equilateral",
+    "tool.bisect_angle",
+    "inf.common",
+    "tool.bisect_angle",
+    "inf.sas_side"
+   ],
+   "r2": [
+    "tool.equilateral",
+    "tool.equilateral",
+    "tool.bisect_angle",
+    "tool.bisect_angle",
+    "inf.common",
+    "inf.sas_side"
+   ],
+   "r3": [
+    "tool.equilateral",
+    "tool.bisect_angle",
+    "tool.equilateral",
+    "inf.common",
+    "tool.bisect_angle",
+    "inf.sas_side"
+   ],
+   "r4": [
+    "tool.equilateral",
+    "tool.bisect_angle",
+    "tool.equilateral",
+    "tool.bisect_angle",
+    "inf.common",
+    "inf.sas_side"
+   ],
+   "r5": [
+    "tool.equilateral",
+    "tool.bisect_angle",
+    "inf.common",
+    "tool.equilateral",
+    "tool.bisect_angle",
+    "inf.sas_side"
+   ],
+   "r6": [
+    "tool.equilateral",
+    "tool.bisect_angle",
+    "inf.common",
+    "tool.bisect_angle",
+    "tool.equilateral",
+    "inf.sas_side"
+   ],
+   "r7": [
+    "tool.equilateral",
+    "tool.bisect_angle",
+    "tool.bisect_angle",
+    "tool.equilateral",
+    "inf.common",
+    "inf.sas_side"
+   ],
+   "r8": [
+    "tool.equilateral",
+    "tool.bisect_angle",
+    "tool.bisect_angle",
+    "inf.common",
+    "tool.equilateral",
+    "inf.sas_side"
+   ]
+  },
+  "witnesses": [
+   [
+    "equilateral triangle on a segment on AB (result 2)",
+    "AC = BC by sides of a constructed equilateral triangle from A, B, C",
+    "bisector of an angle on ACB (result 1)",
+    "CD = CD by a side shared by two triangles is common to both from A, B",
+    "∠ACD = ∠BCD by the bisector makes equal angles from D",
+    "AD = BD by SAS: the third sides from f1, f2, f3"
+   ],
+   [
+    "equilateral triangle on a segment on AB (result 2)",
+    "AC = BC by sides of a constructed equilateral triangle from A, B, C",
+    "bisector of an angle on ACB (result 1)",
+    "CD = CD by a side shared by two triangles is common to both from A, B",
+    "∠ACD = ∠BCD by the bisector makes equal angles from D",
+    "AD = BD by SAS: the third sides from f1, f2, f3"
+   ],
+   [
+    "equilateral triangle on a segment on AB (result 2)",
+    "AC = BC by sides of a constructed equilateral triangle from A, B, C",
+    "bisector of an angle on ACB (result 1)",
+    "CD = CD by a side shared by two triangles is common to both from A, B",
+    "∠ACD = ∠BCD by the bisector makes equal angles from D",
+    "AD = BD by SAS: the third sides from f1, f2, f3"
+   ],
+   [
+    "equilateral triangle on a segment on AB (result 2)",
+    "AC = BC by sides of a constructed equilateral triangle from A, B, C",
+    "bisector of an angle on ACB (result 1)",
+    "CD = CD by a side shared by two triangles is common to both from A, B",
+    "∠ACD = ∠BCD by the bisector makes equal angles from D",
+    "AD = BD by SAS: the third sides from f1, f2, f3"
+   ],
+   [
+    "equilateral triangle on a segment on AB (result 2)",
+    "AC = BC by sides of a constructed equilateral triangle from A, B, C",
+    "bisector of an angle on ACB (result 1)",
+    "CD = CD by a side shared by two triangles is common to both from A, B",
+    "∠ACD = ∠BCD by the bisector makes equal angles from D",
+    "AD = BD by SAS: the third sides from f1, f2, f3"
+   ],
+   [
+    "equilateral triangle on a segment on AB (result 2)",
+    "AC = BC by sides of a constructed equilateral triangle from A, B, C",
+    "bisector of an angle on ACB (result 1)",
+    "CD = CD by a side shared by two triangles is common to both from A, B",
+    "∠ACD = ∠BCD by the bisector makes equal angles from D",
+    "AD = BD by SAS: the third sides from f1, f2, f3"
+   ],
+   [
+    "equilateral triangle on a segment on AB (result 2)",
+    "AC = BC by sides of a constructed equilateral triangle from A, B, C",
+    "bisector of an angle on ACB (result 1)",
+    "CD = CD by a side shared by two triangles is common to both from A, B",
+    "∠ACD = ∠BCD by the bisector makes equal angles from D",
+    "AD = BD by SAS: the third sides from f1, f2, f3"
+   ],
+   [
+    "equilateral triangle on a segment on AB (result 2)",
+    "AC = BC by sides of a constructed equilateral triangle from A, B, C",
+    "bisector of an angle on ACB (result 1)",
+    "CD = CD by a side shared by two triangles is common to both from A, B",
+    "∠ACD = ∠BCD by the bisector makes equal angles from D",
+    "AD = BD by SAS: the third sides from f1, f2, f3"
+   ]
+  ],
+  "forced": [
+   "inf.common",
+   "inf.sas_side",
+   "tool.bisect_angle",
+   "tool.equilateral"
+  ],
+  "possible": [
+   "inf.common",
+   "inf.sas_side",
+   "tool.bisect_angle",
+   "tool.equilateral"
+  ],
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "parallel-through-point": {
+  "item": "parallel-through-point",
+  "claim": "tool.parallel",
+  "palette": [
+   "tool.copy_angle",
+   "inf.alt_par",
+   "-op.circle",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 4,
+  "exhausted": true,
+  "depthCompleted": 4,
+  "states": 630097,
+  "routes": {
+   "r1": [
+    "op.join",
+    "tool.copy_angle",
+    "tool.copy_angle",
+    "inf.alt_par"
+   ]
+  },
+  "witnesses": [
+   [
+    "join AD",
+    "angle copied at a point on AD, ADC (result 2)",
+    "∠DAE = ∠ADC by a copied angle equals the given one from E",
+    "AE ∥ CD by equal alternate angles make lines parallel from f1, A, D"
+   ]
+  ],
+  "forced": [
+   "inf.alt_par",
+   "op.join",
+   "tool.copy_angle"
+  ],
+  "possible": [
+   "inf.alt_par",
+   "op.join",
+   "tool.copy_angle"
   ],
   "certificate": {
    "status": "certified"

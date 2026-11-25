@@ -14,7 +14,7 @@ import { scriptOf } from "../../engine/annotate";
 import type { Item, Move } from "../../engine/types";
 import { catalog } from "../catalog";
 import { arities, isFactSlot, RECOG_Q, SLOT_KIND, SLOTS, type Slot } from "../kit/ledger";
-import { citeChoices, CITES } from "../kit/cite";
+import { citeChoices, CITES, inputOk } from "../kit/cite";
 import { ang, segParts, EXT_LEN, kindOf as factKind, openCrossings, pt, shape, stmtText, type EState, type FactKind } from "../kit/state";
 
 type Tool = "compass" | "straightedge" | "extend";
@@ -119,16 +119,21 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
   const tapPoint = (id: string) => {
     if (isCite(builder)) {
       const k = CITES[builder.kind].inputs[builder.ins.length];
+      // each tap is checked against the figure only for its type (a drawn length, an angle between drawn lines)
+      const push = (x: string[]) => {
+        if (inputOk(ws, k, x)) { setMsg(null); setBuilder({ ...builder, cur: [], ins: [...builder.ins, x] }); }
+        else { setMsg({ text: k === "part" ? `${x.join("")} is not drawn.` : `${x.join("")} is not an angle between two drawn lines.`, tone: "bad" }); setBuilder({ ...builder, cur: [] }); }
+      };
       if (k === "pt") setBuilder({ ...builder, ins: [...builder.ins, [id]] });
       // a drawn length is tapped as its two ends (it may be part of a longer drawn line)
       if (k === "part" && !builder.cur.includes(id)) {
         const cur = [...builder.cur, id];
-        setBuilder(cur.length < 2 ? { ...builder, cur } : { ...builder, cur: [], ins: [...builder.ins, cur.sort()] });
+        if (cur.length < 2) setBuilder({ ...builder, cur }); else push(cur.sort());
       }
       if (k === "angle" && !builder.cur.includes(id)) {
         const cur = [...builder.cur, id];
         // an angle is tapped arm end, vertex, arm end; its name keeps the vertex in the middle
-        setBuilder(cur.length < 3 ? { ...builder, cur } : { ...builder, cur: [], ins: [...builder.ins, [[cur[0], cur[2]].sort()[0], cur[1], [cur[0], cur[2]].sort()[1]]] });
+        if (cur.length < 3) setBuilder({ ...builder, cur }); else push([[cur[0], cur[2]].sort()[0], cur[1], [cur[0], cur[2]].sort()[1]]);
       }
       return;
     }
@@ -289,8 +294,17 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
             <button onClick={() => setBuilder(null)}>Cancel</button>
           </div>
         )}
-        {cite && <p className="slots">{citeReady ? "Choose the result."
-          : { pt: "Tap a point.", seg: "Tap a drawn segment.", part: `Tap the two ends of a drawn length${cite.cur.length ? ` (${cite.cur.join("")}…)` : ""}.`, angle: `Tap an angle: arm end, vertex, arm end${cite.cur.length ? ` (${cite.cur.join("")}…)` : ""}.` }[CITES[cite.kind].inputs[cite.ins.length]]}</p>}
+        {cite && (() => {
+          const d = CITES[cite.kind], i = cite.ins.length, role = d.roles?.[i] ? ` (${d.roles[i]})` : "";
+          const n = citeReady ? citeChoices(d, ws, cite.ins).length : 0;
+          return (
+            <div className="slots">
+              {citeReady ? (n ? "Choose the result." : "These inputs give no new point.")
+                : { pt: `Tap a point${role}.`, seg: `Tap a drawn segment${role}.`, part: `Tap the two ends of a drawn length${role}${cite.cur.length ? ` (${cite.cur.join("")}…)` : ""}.`, angle: `Tap an angle${role}: arm end, vertex, arm end${cite.cur.length ? ` (${cite.cur.join("")}…)` : ""}.` }[d.inputs[i]]}
+              {" "}<button onClick={() => setBuilder(null)}>Cancel</button>
+            </div>
+          );
+        })()}
         {!!ws.cands?.length && <>
           <h4>To check</h4>
           <ul className="ledger">

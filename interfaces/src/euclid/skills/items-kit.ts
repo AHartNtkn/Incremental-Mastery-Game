@@ -3,6 +3,7 @@
 
 import type { Item, Move, ScriptStep, Verdict } from "../../engine/types";
 import { SLOTS } from "../kit/ledger";
+import { CITES, SIZE } from "../kit/cite";
 import { rng, type XY } from "../kit/geom";
 import { ang, ordered, type EState, type Fact, type FactKind, type Obj, type Pt } from "../kit/state";
 
@@ -77,8 +78,17 @@ export function relabeled(item: Item<EState>): Item<EState> {
     (w === "A" && ARTICLE.test(text.slice(at + 1)) ? w : [...w].every((c) => m.has(c)) ? [...w].map((c) => m.get(c)).join("") : w));
   const scriptAt = (seed: number) => {
     if (!seed) return item.script;
-    const { m, fid } = mapState(item.givens(seed), seed);
-    return (item.scriptFor ? item.scriptFor(seed) : item.script).map((st) => {
+    const g0 = item.givens(seed), { m, fid, state } = mapState(g0, seed);
+    const script = item.scriptFor ? item.scriptFor(seed) : item.script;
+    // Points the script creates take the next free letters, in order, in both letterings (labels are
+    // handed out in order and never reused): map them in the order they first appear.
+    const given = new Set(g0.pts.map((p) => p.id)), used = new Set(state.pts.map((p) => p.id));
+    const fresh = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].filter((c) => !used.has(c));
+    for (const st of script) for (const a of st.move.args) {
+      const x = String(a);
+      if (/^[A-Z]$/.test(x) && !given.has(x) && !m.has(x)) m.set(x, fresh.shift()!);
+    }
+    return script.map((st) => {
       const concl = SLOTS[st.move.kind];
       const n = concl?.slots.length ?? 0;
       const args = st.move.args.map((a, i) => {
@@ -89,6 +99,22 @@ export function relabeled(item: Item<EState>): Item<EState> {
         if (st.move.kind.startsWith("pick.") && x.length === 3 && [...x].every((c) => m.has(c))) return mapPart(m, undefined, x);
         return [...x].every((c) => m.has(c)) ? [...x].map((c) => m.get(c)).join("") : x;
       });
+      const cd = CITES[st.move.kind];
+      if (cd) {
+        // a cited tool's inputs stay in canonical order (segments sorted, angle arms sorted); swapping
+        // a segment's ends changes which variant names the same result
+        let i = 0;
+        const swapped = cd.inputs.map((k) => {
+          const x = args.slice(i, i + SIZE[k]).map(String), at = i;
+          i += SIZE[k];
+          const [a0, b0] = k === "angle" ? [x[0], x[2]] : [x[0], x[1]];
+          if (k === "pt" || a0 < b0) return false;
+          if (k === "angle") { args[at] = b0; args[at + 2] = a0; return false; }
+          args[at] = b0; args[at + 1] = a0;
+          return true;
+        });
+        args[i] = cd.reorder ? cd.reorder(Number(args[i]), swapped) : args[i];
+      }
       return { ...st, move: { ...st.move, args }, goal: st.goal && words(m, st.goal), why: st.why && words(m, st.why), direction: st.direction && words(m, st.direction) };
     });
   };
