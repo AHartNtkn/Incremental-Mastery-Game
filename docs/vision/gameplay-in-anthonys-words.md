@@ -181,3 +181,41 @@ sets*):
 2026-11-24 20:00, project chat:
 
 > I'm also against textbooks style problems where they can be avoided for regular skills
+
+## Answers to the open questions, 2026-11-25
+
+2026-11-25 15:00, project chat, in full. Each *[Claude]* line is the question
+it answers.
+
+*[Claude] Does a problem appear inside the town?*
+
+> "Does a problem appear inside the town" a bubble popup is most appropriate. These bubbles should build up and be on top of the town. The player should have an intuitive sensation of cleaning up the bubbles from the town by doing the reviews and learning new material.
+
+*[Claude] Besides a building's bar filling, what draws the eye to a task that's ready?*
+
+> "Besides a building's bar filling, what draws the eye to a task that's ready?" as mentioned, it can be a bubble above the building.
+
+*[Claude] When you choose what to build, what shows you why that choice matters?*
+
+> "When you choose what to build, what shows you why that choice matters?" I don't know what this is asking. The choice matters because you can't have everything. Maybe I'm not understanding the context of this question. Can you give me an example in an existing game to demonstrate what you're talking about?
+
+*[Claude] Should the screen show any text?*
+
+> "Should the screen show any text" minimize text. There can be some text, but ALL text should be short and sweet. Two sentences at once *at most*. Use writing for humans for all of it. It may be good to collect references for the style of writing I'm talking about.
+
+*[Claude] Does the player see scheduler reasoning or memory estimates at all?*
+
+> "scheduler reasoning or memory estimates at all?" the player should not be aware of this stuff, for the most part. Bars w/ timers can fill up to communicate to the player that there are upcoming things. "The forgetting model stays hidden" that's not the actual decision I made. I said to frame it in such a way that the player doesn't know their forgetting curves are being modeled. Information relevant to player attention should be available to the player, but it should be presented diagnostically. "the DAG appears only as roads" we don't need to do that, even, since the player can't interact with this. This is just aesthetic nice-to-haves which don't need to be in the first prototype.
+
+**Corrections from this message.** Claude had summarized two points wrongly.
+
+- Claude wrote that "the forgetting model stays hidden". That is not the
+  decision. The decision is in the quote above: "frame it in such a way that
+  the player doesn't know their forgetting curves are being modeled", and
+  "Information relevant to player attention should be available to the player,
+  but it should be presented diagnostically."
+- The roads that show the skill graph (under "What the player looks at") are
+  "aesthetic nice-to-haves which don't need to be in the first prototype."
+
+The writing references he asked for are in
+[writing-style-references.md](writing-style-references.md).
