@@ -1746,6 +1746,15 @@ rules that close them:
     the palette without being predecessors: a pick grades recognising the
     selected option, not knowing the others (item 5). The forcing test
     still has to show that no foil can be used to succeed.
+13. **One choice node per selected option; the menu is a distraction
+    field.** A choice is keyed by its goal and the option picked; the menu
+    it was picked from is recorded as a distraction field, not part of the
+    key, so adding cards does not multiply nodes. The choice's gate must
+    present the union of the menus at which any caller makes that pick.
+    Declared monotonicity: a correct pick among a menu certifies the same
+    pick among any sub-menu, because the extra options only add foils.
+    A choice gate realized at a smaller menu than some caller presents is
+    provisional until it is rebuilt at the union.
 11. **Decision events may depend on move order; the shelf rule stays.**
     The menu at a commit is computed from the state the player is in, so a
     choice or negative judgment can appear on some orders of the same

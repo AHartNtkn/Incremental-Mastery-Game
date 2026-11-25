@@ -97,7 +97,7 @@ BASE = {"rec.mark", "op.join", "op.circle", "op.extend", "op.mark"}
 
 # Declared menus (§7.12 item 3, P8): the menu class enters the choice's key.
 MENUS = {"congruence": ["ch.sas", "ch.sss", "ch.asa"]}
-JUDGE = {"ch.sas": "jdg.sas", "ch.sss": "jdg.sss", "ch.asa": "jdg.asa"}
+JUDGE = {"ch.sas": "jdg.sas", "ch.sss": "jdg.sss", "ch.asa": "jdg.asa"}   # unused since §7.15 item 5 was revised
 
 def with_menu_checks(route):
     """Revised 2026-11-25 (note 15 §7.15 item 5): a correct pick from a menu grades the choice (keyed with
