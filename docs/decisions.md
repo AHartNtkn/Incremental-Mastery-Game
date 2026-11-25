@@ -189,8 +189,10 @@ From [`prototype-blockers.md`](prototype-blockers.md).
   test real learning.
 - **The learning content is decoupled from the game.** The DAG (topics,
   prerequisites, components, problems) is its own package, and a separate
-  adapter maps it onto the game (topics to buildings and so on). The DAG is
-  expected to grow and change; the game less so.
+  adapter maps it onto the game (topics to buildings and so on).
+  ~~The DAG is expected to grow and change; the game less so.~~ Superseded
+  by "The DAG is fixed up front from content analysis" (2026-11-25): the
+  DAG is fixed before release and never revised from learner data.
 - **The player picks which ready topic to build.** The planner decides how
   many lessons today and which frontier topics are ready; the player chooses
   among them. Simulated cost: none (`sim/frontier_choice.py`).

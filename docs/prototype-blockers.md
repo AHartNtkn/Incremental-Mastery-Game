@@ -1,5 +1,9 @@
 # What still blocks a playable prototype
 
+> **Historical (2026-11-25).** The current answers are in
+> [`decisions.md`](decisions.md) and the
+> [task construction for problem 38](theory/38-hands-on-task-resolution.md).
+
 Written 2026-11-24, after reading everything in `docs/`. **Update:** 1, 2
 and 5 are settled (decisions.md, "Prototype scope"): 4th-grade math first,
 the player picks among ready topics, browser prototype. 3 and 4 are settled

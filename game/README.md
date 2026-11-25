@@ -57,8 +57,10 @@ design is in [`docs/brainstorm/09-the-screen.md`](../docs/brainstorm/09-the-scre
 > rebuilt from scratch under the project's procedure. Until a new
 > `content/grade4/dag.json` exists, the game runs its built-in stub.
 
-`content/grade4/dag.json` in schema `mastery-dag/1` (documented in
-[`content/grade4/README.md`](../content/grade4/README.md)), and item modules
+`content/grade4/dag.json` in schema `mastery-dag/1` (defined in
+[`src/content/schema.ts`](src/content/schema.ts); the earlier
+`content/grade4/README.md` that documented it was deleted with the old
+DAG), and item modules
 on the engine in `interfaces/src/grade4/index.ts`, exporting `CATALOG` and
 `ITEMS` keyed by the DAG's item ids. Each module that lands replaces its
 placeholder automatically. A DAG item with no module yet runs as a
