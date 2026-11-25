@@ -1,10 +1,8 @@
 {
  "id": "MCAS-2025-23",
- "family": "angle_missing",
+ "family": "angle_equation",
  "numbers": "generated from the description",
- "params": {
-  "parts": 1
- },
+ "params": {},
  "givens": {
   "whole": 360,
   "known": [
@@ -12,7 +10,7 @@
   ],
   "story": [
    {
-    "text": "A 360° angle is split into parts, and one part measures 29°. How many degrees is the part that is left?",
+    "text": "An angle of 360° is made of two angles, and one of them measures 29°. Write an equation with the letter x for the measure of the other angle.",
     "asks": [
      {
       "situation": "missing_part",
@@ -23,12 +21,13 @@
      }
     ]
    }
-  ]
+  ],
+  "letter": "x"
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s12",
+   "answer": "step:s3",
    "steps": [
     {
      "id": "s1",
@@ -44,133 +43,73 @@
     },
     {
      "id": "s2",
-     "rule": "pv.split",
+     "rule": "eq.decide_difference",
      "inputs": [
-      "step:s1#0"
+      "step:s1"
      ],
-     "result": [
-      0,
-      6,
-      3
+     "result": "whole − part",
+     "reason": "write it as whole − part",
+     "kind": "decision",
+     "options": [
+      "whole − part",
+      "part + ? = whole"
      ],
-     "reason": "write the whole, 360, in the place-value chart, one digit per place"
+     "feature": "either is a correct equation: the whole less the known part, or the known part plus the unknown"
     },
     {
      "id": "s3",
-     "rule": "pv.split",
+     "rule": "eq.write_difference",
      "inputs": [
-      "step:s1#1"
+      "step:s1#0",
+      "step:s1#1",
+      "given:letter"
+     ],
+     "result": "360 − 29 = x",
+     "reason": "write the equation, with the letter x for the unknown angle"
+    }
+   ]
+  },
+  {
+   "method": "taught: the equation by part + ? = whole",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.missing_part",
+     "inputs": [
+      "given:story#0"
      ],
      "result": [
-      9,
-      2
+      360,
+      29
      ],
-     "reason": "write the known part, 29, in the place-value chart, one digit per place"
+     "reason": "360 in all, and 29 of it known: the rest is the missing part"
     },
     {
-     "id": "s4",
-     "rule": "sub.decide_regroup",
+     "id": "s2",
+     "rule": "eq.decide_addend",
      "inputs": [
-      "step:s2#0",
-      "step:s3#0"
+      "step:s1"
      ],
-     "result": "regroup",
-     "reason": "0 is less than 9, so take a ten from the next place",
+     "result": "part + ? = whole",
+     "reason": "write it as part + ? = whole",
      "kind": "decision",
      "options": [
-      "regroup",
-      "no regroup"
+      "whole − part",
+      "part + ? = whole"
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "feature": "either is a correct equation: the whole less the known part, or the known part plus the unknown"
     },
     {
-     "id": "s5",
-     "rule": "sub.decide_lend_here",
+     "id": "s3",
+     "rule": "eq.write_missing_addend",
      "inputs": [
-      "step:s2#1"
+      "step:s1#1",
+      "given:letter",
+      "step:s1#0"
      ],
-     "result": "take one here",
-     "reason": "the tens hold 6: take one here",
-     "kind": "decision",
-     "options": [
-      "look further left",
-      "take one here"
-     ],
-     "feature": "the next place holds 0"
-    },
-    {
-     "id": "s6",
-     "rule": "sub.lend",
-     "inputs": [
-      "step:s2#1"
-     ],
-     "result": 5,
-     "reason": "take one from the tens: 6 becomes 5"
-    },
-    {
-     "id": "s7",
-     "rule": "pv.add_ten",
-     "inputs": [
-      "step:s2#0"
-     ],
-     "result": 10,
-     "reason": "the ten you took joins the ones: 0 becomes 10"
-    },
-    {
-     "id": "s8",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s7",
-      "step:s3#0"
-     ],
-     "result": 1,
-     "reason": "subtract the ones digits: 10 − 9"
-    },
-    {
-     "id": "s9",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s6",
-      "step:s3#1"
-     ],
-     "result": "no regroup",
-     "reason": "5 is at least 2, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s10",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s6",
-      "step:s3#1"
-     ],
-     "result": 3,
-     "reason": "subtract the tens digits: 5 − 2"
-    },
-    {
-     "id": "s11",
-     "rule": "copy",
-     "inputs": [
-      "step:s2#2"
-     ],
-     "result": 3,
-     "reason": "nothing else in the hundreds: bring the 3 down"
-    },
-    {
-     "id": "s12",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s11",
-      "step:s10",
-      "step:s8"
-     ],
-     "result": 331,
-     "reason": "read the difference off the chart: 331"
+     "result": "29 + x = 360",
+     "reason": "write the equation, with the letter x for the unknown angle"
     }
    ]
   }

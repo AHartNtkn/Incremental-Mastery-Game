@@ -1,6 +1,6 @@
 {
  "id": "NYSTP-2025-43",
- "family": "angle_missing",
+ "family": "angle_equation_solve",
  "numbers": "released",
  "params": {},
  "givens": {
@@ -8,9 +8,10 @@
   "known": [
    90
   ],
+  "letter": "x",
   "story": [
    {
-    "text": "A 135° angle is split into parts, and one part measures 90°. How many degrees is the part that is left?",
+    "text": "An angle of 135° is made of two angles, and one of them measures 90°. Write and solve an equation with the letter x for the measure of the other angle.",
     "asks": [
      {
       "situation": "missing_part",
@@ -26,7 +27,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s10",
+   "answer": "step:s13",
    "steps": [
     {
      "id": "s1",
@@ -42,6 +43,32 @@
     },
     {
      "id": "s2",
+     "rule": "eq.decide_difference",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "whole − part",
+     "reason": "write it as whole − part",
+     "kind": "decision",
+     "options": [
+      "whole − part",
+      "part + ? = whole"
+     ],
+     "feature": "either is a correct equation: the whole less the known part, or the known part plus the unknown"
+    },
+    {
+     "id": "s3",
+     "rule": "eq.write_difference",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1",
+      "given:letter"
+     ],
+     "result": "135 − 90 = x",
+     "reason": "write the equation, with the letter x for the unknown angle"
+    },
+    {
+     "id": "s4",
      "rule": "pv.split",
      "inputs": [
       "step:s1#0"
@@ -54,7 +81,7 @@
      "reason": "write the whole, 135, in the place-value chart, one digit per place"
     },
     {
-     "id": "s3",
+     "id": "s5",
      "rule": "pv.split",
      "inputs": [
       "step:s1#1"
@@ -66,21 +93,21 @@
      "reason": "write the known part, 90, in the place-value chart, one digit per place"
     },
     {
-     "id": "s4",
+     "id": "s6",
      "rule": "pv.bring_down",
      "inputs": [
-      "step:s2#0",
-      "step:s3#0"
+      "step:s4#0",
+      "step:s5#0"
      ],
      "result": 5,
      "reason": "5 and a 0 in the ones: bring the 5 down"
     },
     {
-     "id": "s5",
+     "id": "s7",
      "rule": "sub.decide_regroup",
      "inputs": [
-      "step:s2#1",
-      "step:s3#1"
+      "step:s4#1",
+      "step:s5#1"
      ],
      "result": "regroup",
      "reason": "3 is less than 9, so take a ten from the next place",
@@ -92,10 +119,10 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s6",
+     "id": "s8",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s2#2"
+      "step:s4#2"
      ],
      "result": "take one here",
      "reason": "the hundreds hold 1: take one here",
@@ -107,42 +134,216 @@
      "feature": "the next place holds 0"
     },
     {
-     "id": "s7",
+     "id": "s9",
      "rule": "sub.lend",
      "inputs": [
-      "step:s2#2"
+      "step:s4#2"
      ],
      "result": 0,
      "reason": "take one from the hundreds: 1 becomes 0"
     },
     {
-     "id": "s8",
+     "id": "s10",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s2#1"
+      "step:s4#1"
      ],
      "result": 13,
      "reason": "the ten you took joins the tens: 3 becomes 13"
     },
     {
-     "id": "s9",
+     "id": "s11",
      "rule": "sub.fact",
      "inputs": [
-      "step:s8",
-      "step:s3#1"
+      "step:s10",
+      "step:s5#1"
      ],
      "result": 4,
      "reason": "subtract the tens digits: 13 − 9"
     },
     {
-     "id": "s10",
+     "id": "s12",
      "rule": "pv.compose",
      "inputs": [
-      "step:s9",
-      "step:s4"
+      "step:s11",
+      "step:s6"
      ],
      "result": 45,
      "reason": "read the difference off the chart: 45"
+    },
+    {
+     "id": "s13",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
+      "step:s12"
+     ],
+     "result": [
+      "135 − 90 = x",
+      45
+     ],
+     "reason": "the equation and the measure"
+    }
+   ]
+  },
+  {
+   "method": "taught: the equation by part + ? = whole",
+   "answer": "step:s13",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.missing_part",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      135,
+      90
+     ],
+     "reason": "135 in all, and 90 of it known: the rest is the missing part"
+    },
+    {
+     "id": "s2",
+     "rule": "eq.decide_addend",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "part + ? = whole",
+     "reason": "write it as part + ? = whole",
+     "kind": "decision",
+     "options": [
+      "whole − part",
+      "part + ? = whole"
+     ],
+     "feature": "either is a correct equation: the whole less the known part, or the known part plus the unknown"
+    },
+    {
+     "id": "s3",
+     "rule": "eq.write_missing_addend",
+     "inputs": [
+      "step:s1#1",
+      "given:letter",
+      "step:s1#0"
+     ],
+     "result": "90 + x = 135",
+     "reason": "write the equation, with the letter x for the unknown angle"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      5,
+      3,
+      1
+     ],
+     "reason": "write the whole, 135, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": [
+      0,
+      9
+     ],
+     "reason": "write the known part, 90, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s4#0",
+      "step:s5#0"
+     ],
+     "result": 5,
+     "reason": "5 and a 0 in the ones: bring the 5 down"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.decide_regroup",
+     "inputs": [
+      "step:s4#1",
+      "step:s5#1"
+     ],
+     "result": "regroup",
+     "reason": "3 is less than 9, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s4#2"
+     ],
+     "result": "take one here",
+     "reason": "the hundreds hold 1: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0"
+    },
+    {
+     "id": "s9",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s4#2"
+     ],
+     "result": 0,
+     "reason": "take one from the hundreds: 1 becomes 0"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s4#1"
+     ],
+     "result": 13,
+     "reason": "the ten you took joins the tens: 3 becomes 13"
+    },
+    {
+     "id": "s11",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s10",
+      "step:s5#1"
+     ],
+     "result": 4,
+     "reason": "subtract the tens digits: 13 − 9"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s11",
+      "step:s6"
+     ],
+     "result": 45,
+     "reason": "read the difference off the chart: 45"
+    },
+    {
+     "id": "s13",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
+      "step:s12"
+     ],
+     "result": [
+      "90 + x = 135",
+      45
+     ],
+     "reason": "the equation and the measure"
     }
    ]
   }

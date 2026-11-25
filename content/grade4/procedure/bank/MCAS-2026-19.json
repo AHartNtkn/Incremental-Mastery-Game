@@ -10,10 +10,10 @@
   "t": 29,
   "story": [
    {
-    "text": "Some tenths and 9/100 together make 29/100. How many tenths are there?",
+    "text": "□/10 + 9/100 = 29/100. What number goes in the box?",
     "asks": [
      {
-      "situation": "missing_part",
+      "situation": "equation_addend",
       "q": [
        29,
        9
@@ -30,7 +30,7 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "rel.missing_part",
+     "rule": "rel.equation_addend",
      "inputs": [
       "given:story#0"
      ],
@@ -38,7 +38,7 @@
       29,
       9
      ],
-     "reason": "29 in all, and 9 of it known: the rest is the missing part"
+     "reason": "the equation: 9 and the unknown make 29, so the unknown is the missing part"
     },
     {
      "id": "s2",

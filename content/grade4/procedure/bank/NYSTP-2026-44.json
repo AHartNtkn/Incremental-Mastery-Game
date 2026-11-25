@@ -39,22 +39,21 @@
       ]
      },
      {
-      "situation": "perimeter",
+      "situation": "square_perimeter",
       "q": [
-       5,
-       5,
-       5,
+       4,
        5
       ]
      }
     ]
    }
-  ]
+  ],
+  "shape": "square"
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s19",
+   "answer": "step:s16",
    "steps": [
     {
      "id": "s1",
@@ -136,9 +135,10 @@
      "kind": "decision",
      "options": [
       "add the four sides",
-      "double a length plus a width"
+      "double a length plus a width",
+      "double each side and add"
      ],
-     "feature": "either works: the four sides are two lengths and two widths"
+     "feature": "each works: the four sides are two lengths and two widths"
     },
     {
      "id": "s7",
@@ -192,558 +192,277 @@
     },
     {
      "id": "s12",
+     "rule": "geo.side_count",
+     "inputs": [
+      "given:shape"
+     ],
+     "result": 4,
+     "reason": "a square has 4 equal sides"
+    },
+    {
+     "id": "s13",
+     "rule": "rel.square_perimeter",
+     "inputs": [
+      "given:story#1",
+      "given:story#0",
+      "step:s12",
+      "step:s11"
+     ],
+     "result": [
+      4,
+      5
+     ],
+     "reason": "a square has 4 equal sides of 5: the distance around is 4 times the side"
+    },
+    {
+     "id": "s14",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s13#0",
+      "step:s13#1"
+     ],
+     "result": 20,
+     "reason": "4 × 5"
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s9",
+      "step:s14"
+     ],
+     "result": ">",
+     "reason": "compare 24 and 20"
+    },
+    {
+     "id": "s16",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s9",
+      "step:s14",
+      "step:s15"
+     ],
+     "result": [
+      24,
+      20,
+      ">"
+     ],
+     "reason": "both perimeters and which is larger"
+    }
+   ]
+  },
+  {
+   "method": "taught: the perimeter by double each side and add",
+   "answer": "step:s24",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.area_side",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      32,
+      4
+     ],
+     "reason": "a rectangle covers 32 square units and one side is 4: that side times the other makes the area, so the other side is the missing factor"
+    },
+    {
+     "id": "s2",
+     "rule": "meth.divide",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "÷",
+     "reason": "divide: 32 ÷ 4",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s3",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": 8,
+     "reason": "32 ÷ 4: 4 × 8 = 32"
+    },
+    {
+     "id": "s4",
      "rule": "geo.rect_sides",
      "inputs": [
       "given:story#1",
       "given:story#0",
-      "step:s11"
+      "step:s3"
      ],
      "result": [
-      5,
-      5,
-      5,
-      5
+      4,
+      8,
+      4,
+      8
      ],
-     "reason": "a square has four sides of 5"
+     "reason": "a rectangle has two sides of 4 and two of 8"
     },
     {
-     "id": "s13",
+     "id": "s5",
      "rule": "rel.perimeter",
      "inputs": [
       "given:story#1",
       "given:story#0",
-      "step:s12"
+      "step:s4"
      ],
      "result": [
-      5,
-      5,
-      5,
-      5
+      4,
+      8,
+      4,
+      8
      ],
      "reason": "the distance around is the sum of the 4 sides"
     },
     {
-     "id": "s14",
-     "rule": "meth.add_sides",
+     "id": "s6",
+     "rule": "meth.twice_each",
      "inputs": [
-      "step:s13"
+      "step:s5"
      ],
-     "result": "add the four sides",
-     "reason": "add the four sides",
+     "result": "double each side and add",
+     "reason": "double each side and add",
      "kind": "decision",
      "options": [
       "add the four sides",
-      "double a length plus a width"
+      "double a length plus a width",
+      "double each side and add"
      ],
-     "feature": "either works: the four sides are two lengths and two widths"
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5#0",
+      "step:s5#0"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s8",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": 16,
+     "reason": "8 + 8"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      8
+     ],
+     "reason": "write two lengths, 8, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      6,
+      1
+     ],
+     "reason": "write two widths, 16, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s11",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9#0",
+      "step:s10#0"
+     ],
+     "result": 14,
+     "reason": "add the ones digits: 8 + 6"
+    },
+    {
+     "id": "s12",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "carry",
+     "reason": "14 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 4,
+     "reason": "keep the 4 in the ones"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 14 goes to the tens as 1"
     },
     {
      "id": "s15",
      "rule": "add.fact",
      "inputs": [
-      "step:s13#0",
-      "step:s13#1"
+      "step:s10#1",
+      "step:s14"
      ],
-     "result": 10,
-     "reason": "5 + 5"
+     "result": 2,
+     "reason": "and the 1 carried into the tens: 1 + 1"
     },
     {
      "id": "s16",
-     "rule": "add.fact",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.compose",
      "inputs": [
       "step:s15",
-      "step:s13#2"
-     ],
-     "result": 15,
-     "reason": "10 + 5"
-    },
-    {
-     "id": "s17",
-     "rule": "add.digit_on",
-     "inputs": [
-      "step:s16",
-      "step:s13#3"
-     ],
-     "result": 20,
-     "reason": "15 + 5"
-    },
-    {
-     "id": "s18",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s9",
-      "step:s17"
-     ],
-     "result": ">",
-     "reason": "compare 24 and 20"
-    },
-    {
-     "id": "s19",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s9",
-      "step:s17",
-      "step:s18"
-     ],
-     "result": [
-      24,
-      20,
-      ">"
-     ],
-     "reason": "both perimeters and which is larger"
-    }
-   ]
-  },
-  {
-   "method": "taught: the perimeter by double a length plus a width",
-   "answer": "step:s22",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "rel.area_side",
-     "inputs": [
-      "given:story#0"
-     ],
-     "result": [
-      32,
-      4
-     ],
-     "reason": "a rectangle covers 32 square units and one side is 4: that side times the other makes the area, so the other side is the missing factor"
-    },
-    {
-     "id": "s2",
-     "rule": "meth.divide",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "÷",
-     "reason": "divide: 32 ÷ 4",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
-    },
-    {
-     "id": "s3",
-     "rule": "div.fact",
-     "inputs": [
-      "step:s1#0",
-      "step:s1#1"
-     ],
-     "result": 8,
-     "reason": "32 ÷ 4: 4 × 8 = 32"
-    },
-    {
-     "id": "s4",
-     "rule": "geo.rect_sides",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s3"
-     ],
-     "result": [
-      4,
-      8,
-      4,
-      8
-     ],
-     "reason": "a rectangle has two sides of 4 and two of 8"
-    },
-    {
-     "id": "s5",
-     "rule": "rel.perimeter",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s4"
-     ],
-     "result": [
-      4,
-      8,
-      4,
-      8
-     ],
-     "reason": "the distance around is the sum of the 4 sides"
-    },
-    {
-     "id": "s6",
-     "rule": "meth.add_sides",
-     "inputs": [
-      "step:s5"
-     ],
-     "result": "add the four sides",
-     "reason": "add the four sides",
-     "kind": "decision",
-     "options": [
-      "add the four sides",
-      "double a length plus a width"
-     ],
-     "feature": "either works: the four sides are two lengths and two widths"
-    },
-    {
-     "id": "s7",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s5#0",
-      "step:s5#1"
-     ],
-     "result": 12,
-     "reason": "4 + 8"
-    },
-    {
-     "id": "s8",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s7",
-      "step:s5#2"
-     ],
-     "result": 16,
-     "reason": "12 + 4"
-    },
-    {
-     "id": "s9",
-     "rule": "add.digit_on",
-     "inputs": [
-      "step:s8",
-      "step:s5#3"
-     ],
-     "result": 24,
-     "reason": "16 + 8"
-    },
-    {
-     "id": "s10",
-     "rule": "rel.square_area",
-     "inputs": [
-      "given:story#0"
-     ],
-     "result": [
-      25
-     ],
-     "reason": "a square covers 25 square units: its side times itself makes 25"
-    },
-    {
-     "id": "s11",
-     "rule": "mul.square_fact",
-     "inputs": [
-      "step:s10#0"
-     ],
-     "result": 5,
-     "reason": "which number times itself is 25? 5 × 5 = 25"
-    },
-    {
-     "id": "s12",
-     "rule": "geo.rect_sides",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s11"
-     ],
-     "result": [
-      5,
-      5,
-      5,
-      5
-     ],
-     "reason": "a square has four sides of 5"
-    },
-    {
-     "id": "s13",
-     "rule": "rel.perimeter",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s12"
-     ],
-     "result": [
-      5,
-      5,
-      5,
-      5
-     ],
-     "reason": "the distance around is the sum of the 4 sides"
-    },
-    {
-     "id": "s14",
-     "rule": "meth.double_sum",
-     "inputs": [
       "step:s13"
      ],
-     "result": "double a length plus a width",
-     "reason": "double a length plus a width",
-     "kind": "decision",
-     "options": [
-      "add the four sides",
-      "double a length plus a width"
-     ],
-     "feature": "either works: the four sides are two lengths and two widths"
-    },
-    {
-     "id": "s15",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s13#0",
-      "step:s13#1"
-     ],
-     "result": 10,
-     "reason": "5 + 5"
-    },
-    {
-     "id": "s16",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s15"
-     ],
-     "result": [
-      0,
-      1
-     ],
-     "reason": "write a length and a width, 10, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s17",
-     "rule": "copy",
-     "inputs": [
-      "step:s16#0"
-     ],
-     "result": 0,
-     "reason": "nothing else in the ones: bring the 0 down"
-    },
-    {
-     "id": "s18",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s16#1",
-      "step:s16#1"
-     ],
-     "result": 2,
-     "reason": "add the tens digits: 1 + 1"
-    },
-    {
-     "id": "s19",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s18"
-     ],
-     "result": "no carry",
-     "reason": "2 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s20",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s18",
-      "step:s17"
-     ],
-     "result": 20,
-     "reason": "read the sum off the chart: 20"
-    },
-    {
-     "id": "s21",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s9",
-      "step:s20"
-     ],
-     "result": ">",
-     "reason": "compare 24 and 20"
-    },
-    {
-     "id": "s22",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s9",
-      "step:s20",
-      "step:s21"
-     ],
-     "result": [
-      24,
-      20,
-      ">"
-     ],
-     "reason": "both perimeters and which is larger"
-    }
-   ]
-  },
-  {
-   "method": "taught: the perimeter by double a length plus a width",
-   "answer": "step:s23",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "rel.area_side",
-     "inputs": [
-      "given:story#0"
-     ],
-     "result": [
-      32,
-      4
-     ],
-     "reason": "a rectangle covers 32 square units and one side is 4: that side times the other makes the area, so the other side is the missing factor"
-    },
-    {
-     "id": "s2",
-     "rule": "meth.divide",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "÷",
-     "reason": "divide: 32 ÷ 4",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
-    },
-    {
-     "id": "s3",
-     "rule": "div.fact",
-     "inputs": [
-      "step:s1#0",
-      "step:s1#1"
-     ],
-     "result": 8,
-     "reason": "32 ÷ 4: 4 × 8 = 32"
-    },
-    {
-     "id": "s4",
-     "rule": "geo.rect_sides",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s3"
-     ],
-     "result": [
-      4,
-      8,
-      4,
-      8
-     ],
-     "reason": "a rectangle has two sides of 4 and two of 8"
-    },
-    {
-     "id": "s5",
-     "rule": "rel.perimeter",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s4"
-     ],
-     "result": [
-      4,
-      8,
-      4,
-      8
-     ],
-     "reason": "the distance around is the sum of the 4 sides"
-    },
-    {
-     "id": "s6",
-     "rule": "meth.double_sum",
-     "inputs": [
-      "step:s5"
-     ],
-     "result": "double a length plus a width",
-     "reason": "double a length plus a width",
-     "kind": "decision",
-     "options": [
-      "add the four sides",
-      "double a length plus a width"
-     ],
-     "feature": "either works: the four sides are two lengths and two widths"
-    },
-    {
-     "id": "s7",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s5#0",
-      "step:s5#1"
-     ],
-     "result": 12,
-     "reason": "4 + 8"
-    },
-    {
-     "id": "s8",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": [
-      2,
-      1
-     ],
-     "reason": "write a length and a width, 12, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s9",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s8#0",
-      "step:s8#0"
-     ],
-     "result": 4,
-     "reason": "add the ones digits: 2 + 2"
-    },
-    {
-     "id": "s10",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": "no carry",
-     "reason": "4 is less than 10: it stays in the ones",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s11",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s8#1",
-      "step:s8#1"
-     ],
-     "result": 2,
-     "reason": "add the tens digits: 1 + 1"
-    },
-    {
-     "id": "s12",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": "no carry",
-     "reason": "2 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s13",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s11",
-      "step:s9"
-     ],
      "result": 24,
      "reason": "read the sum off the chart: 24"
     },
     {
-     "id": "s14",
+     "id": "s18",
      "rule": "rel.square_area",
      "inputs": [
       "given:story#0"
@@ -754,401 +473,226 @@
      "reason": "a square covers 25 square units: its side times itself makes 25"
     },
     {
-     "id": "s15",
+     "id": "s19",
      "rule": "mul.square_fact",
      "inputs": [
-      "step:s14#0"
+      "step:s18#0"
      ],
      "result": 5,
      "reason": "which number times itself is 25? 5 × 5 = 25"
     },
     {
-     "id": "s16",
-     "rule": "geo.rect_sides",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s15"
-     ],
-     "result": [
-      5,
-      5,
-      5,
-      5
-     ],
-     "reason": "a square has four sides of 5"
-    },
-    {
-     "id": "s17",
-     "rule": "rel.perimeter",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s16"
-     ],
-     "result": [
-      5,
-      5,
-      5,
-      5
-     ],
-     "reason": "the distance around is the sum of the 4 sides"
-    },
-    {
-     "id": "s18",
-     "rule": "meth.add_sides",
-     "inputs": [
-      "step:s17"
-     ],
-     "result": "add the four sides",
-     "reason": "add the four sides",
-     "kind": "decision",
-     "options": [
-      "add the four sides",
-      "double a length plus a width"
-     ],
-     "feature": "either works: the four sides are two lengths and two widths"
-    },
-    {
-     "id": "s19",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s17#0",
-      "step:s17#1"
-     ],
-     "result": 10,
-     "reason": "5 + 5"
-    },
-    {
      "id": "s20",
-     "rule": "add.fact",
+     "rule": "geo.side_count",
      "inputs": [
-      "step:s19",
-      "step:s17#2"
+      "given:shape"
      ],
-     "result": 15,
-     "reason": "10 + 5"
+     "result": 4,
+     "reason": "a square has 4 equal sides"
     },
     {
      "id": "s21",
-     "rule": "add.digit_on",
+     "rule": "rel.square_perimeter",
      "inputs": [
+      "given:story#1",
+      "given:story#0",
       "step:s20",
-      "step:s17#3"
-     ],
-     "result": 20,
-     "reason": "15 + 5"
-    },
-    {
-     "id": "s22",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s13",
-      "step:s21"
-     ],
-     "result": ">",
-     "reason": "compare 24 and 20"
-    },
-    {
-     "id": "s23",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s13",
-      "step:s21",
-      "step:s22"
-     ],
-     "result": [
-      24,
-      20,
-      ">"
-     ],
-     "reason": "both perimeters and which is larger"
-    }
-   ]
-  },
-  {
-   "method": "taught: the perimeter by double a length plus a width, the perimeter by double a length plus a width",
-   "answer": "step:s26",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "rel.area_side",
-     "inputs": [
-      "given:story#0"
-     ],
-     "result": [
-      32,
-      4
-     ],
-     "reason": "a rectangle covers 32 square units and one side is 4: that side times the other makes the area, so the other side is the missing factor"
-    },
-    {
-     "id": "s2",
-     "rule": "meth.divide",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "÷",
-     "reason": "divide: 32 ÷ 4",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
-    },
-    {
-     "id": "s3",
-     "rule": "div.fact",
-     "inputs": [
-      "step:s1#0",
-      "step:s1#1"
-     ],
-     "result": 8,
-     "reason": "32 ÷ 4: 4 × 8 = 32"
-    },
-    {
-     "id": "s4",
-     "rule": "geo.rect_sides",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s3"
-     ],
-     "result": [
-      4,
-      8,
-      4,
-      8
-     ],
-     "reason": "a rectangle has two sides of 4 and two of 8"
-    },
-    {
-     "id": "s5",
-     "rule": "rel.perimeter",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s4"
-     ],
-     "result": [
-      4,
-      8,
-      4,
-      8
-     ],
-     "reason": "the distance around is the sum of the 4 sides"
-    },
-    {
-     "id": "s6",
-     "rule": "meth.double_sum",
-     "inputs": [
-      "step:s5"
-     ],
-     "result": "double a length plus a width",
-     "reason": "double a length plus a width",
-     "kind": "decision",
-     "options": [
-      "add the four sides",
-      "double a length plus a width"
-     ],
-     "feature": "either works: the four sides are two lengths and two widths"
-    },
-    {
-     "id": "s7",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s5#0",
-      "step:s5#1"
-     ],
-     "result": 12,
-     "reason": "4 + 8"
-    },
-    {
-     "id": "s8",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": [
-      2,
-      1
-     ],
-     "reason": "write a length and a width, 12, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s9",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s8#0",
-      "step:s8#0"
-     ],
-     "result": 4,
-     "reason": "add the ones digits: 2 + 2"
-    },
-    {
-     "id": "s10",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": "no carry",
-     "reason": "4 is less than 10: it stays in the ones",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s11",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s8#1",
-      "step:s8#1"
-     ],
-     "result": 2,
-     "reason": "add the tens digits: 1 + 1"
-    },
-    {
-     "id": "s12",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": "no carry",
-     "reason": "2 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s13",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s11",
-      "step:s9"
-     ],
-     "result": 24,
-     "reason": "read the sum off the chart: 24"
-    },
-    {
-     "id": "s14",
-     "rule": "rel.square_area",
-     "inputs": [
-      "given:story#0"
-     ],
-     "result": [
-      25
-     ],
-     "reason": "a square covers 25 square units: its side times itself makes 25"
-    },
-    {
-     "id": "s15",
-     "rule": "mul.square_fact",
-     "inputs": [
-      "step:s14#0"
-     ],
-     "result": 5,
-     "reason": "which number times itself is 25? 5 × 5 = 25"
-    },
-    {
-     "id": "s16",
-     "rule": "geo.rect_sides",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s15"
-     ],
-     "result": [
-      5,
-      5,
-      5,
-      5
-     ],
-     "reason": "a square has four sides of 5"
-    },
-    {
-     "id": "s17",
-     "rule": "rel.perimeter",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s16"
-     ],
-     "result": [
-      5,
-      5,
-      5,
-      5
-     ],
-     "reason": "the distance around is the sum of the 4 sides"
-    },
-    {
-     "id": "s18",
-     "rule": "meth.double_sum",
-     "inputs": [
-      "step:s17"
-     ],
-     "result": "double a length plus a width",
-     "reason": "double a length plus a width",
-     "kind": "decision",
-     "options": [
-      "add the four sides",
-      "double a length plus a width"
-     ],
-     "feature": "either works: the four sides are two lengths and two widths"
-    },
-    {
-     "id": "s19",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s17#0",
-      "step:s17#1"
-     ],
-     "result": 10,
-     "reason": "5 + 5"
-    },
-    {
-     "id": "s20",
-     "rule": "pv.split",
-     "inputs": [
       "step:s19"
      ],
      "result": [
-      0,
-      1
+      4,
+      5
      ],
-     "reason": "write a length and a width, 10, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s21",
-     "rule": "copy",
-     "inputs": [
-      "step:s20#0"
-     ],
-     "result": 0,
-     "reason": "nothing else in the ones: bring the 0 down"
+     "reason": "a square has 4 equal sides of 5: the distance around is 4 times the side"
     },
     {
      "id": "s22",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s21#0",
+      "step:s21#1"
+     ],
+     "result": 20,
+     "reason": "4 × 5"
+    },
+    {
+     "id": "s23",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s17",
+      "step:s22"
+     ],
+     "result": ">",
+     "reason": "compare 24 and 20"
+    },
+    {
+     "id": "s24",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s17",
+      "step:s22",
+      "step:s23"
+     ],
+     "result": [
+      24,
+      20,
+      ">"
+     ],
+     "reason": "both perimeters and which is larger"
+    }
+   ]
+  },
+  {
+   "method": "taught: the perimeter by double a length plus a width",
+   "answer": "step:s20",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.area_side",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      32,
+      4
+     ],
+     "reason": "a rectangle covers 32 square units and one side is 4: that side times the other makes the area, so the other side is the missing factor"
+    },
+    {
+     "id": "s2",
+     "rule": "meth.divide",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "÷",
+     "reason": "divide: 32 ÷ 4",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s3",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": 8,
+     "reason": "32 ÷ 4: 4 × 8 = 32"
+    },
+    {
+     "id": "s4",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:story#1",
+      "given:story#0",
+      "step:s3"
+     ],
+     "result": [
+      4,
+      8,
+      4,
+      8
+     ],
+     "reason": "a rectangle has two sides of 4 and two of 8"
+    },
+    {
+     "id": "s5",
+     "rule": "rel.perimeter",
+     "inputs": [
+      "given:story#1",
+      "given:story#0",
+      "step:s4"
+     ],
+     "result": [
+      4,
+      8,
+      4,
+      8
+     ],
+     "reason": "the distance around is the sum of the 4 sides"
+    },
+    {
+     "id": "s6",
+     "rule": "meth.double_sum",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "double a length plus a width",
+     "reason": "double a length plus a width",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s7",
      "rule": "add.fact",
      "inputs": [
-      "step:s20#1",
-      "step:s20#1"
+      "step:s5#0",
+      "step:s5#1"
+     ],
+     "result": 12,
+     "reason": "4 + 8"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write a length and a width, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s8#0",
+      "step:s8#0"
+     ],
+     "result": 4,
+     "reason": "add the ones digits: 2 + 2"
+    },
+    {
+     "id": "s10",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s11",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s8#1",
+      "step:s8#1"
      ],
      "result": 2,
      "reason": "add the tens digits: 1 + 1"
     },
     {
-     "id": "s23",
+     "id": "s12",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s22"
+      "step:s11"
      ],
      "result": "no carry",
      "reason": "2 is less than 10: it stays in the tens",
@@ -1160,32 +704,86 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s24",
+     "id": "s13",
      "rule": "pv.compose",
      "inputs": [
-      "step:s22",
-      "step:s21"
+      "step:s11",
+      "step:s9"
      ],
-     "result": 20,
-     "reason": "read the sum off the chart: 20"
+     "result": 24,
+     "reason": "read the sum off the chart: 24"
     },
     {
-     "id": "s25",
+     "id": "s14",
+     "rule": "rel.square_area",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      25
+     ],
+     "reason": "a square covers 25 square units: its side times itself makes 25"
+    },
+    {
+     "id": "s15",
+     "rule": "mul.square_fact",
+     "inputs": [
+      "step:s14#0"
+     ],
+     "result": 5,
+     "reason": "which number times itself is 25? 5 × 5 = 25"
+    },
+    {
+     "id": "s16",
+     "rule": "geo.side_count",
+     "inputs": [
+      "given:shape"
+     ],
+     "result": 4,
+     "reason": "a square has 4 equal sides"
+    },
+    {
+     "id": "s17",
+     "rule": "rel.square_perimeter",
+     "inputs": [
+      "given:story#1",
+      "given:story#0",
+      "step:s16",
+      "step:s15"
+     ],
+     "result": [
+      4,
+      5
+     ],
+     "reason": "a square has 4 equal sides of 5: the distance around is 4 times the side"
+    },
+    {
+     "id": "s18",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s17#0",
+      "step:s17#1"
+     ],
+     "result": 20,
+     "reason": "4 × 5"
+    },
+    {
+     "id": "s19",
      "rule": "cmp.whole",
      "inputs": [
       "step:s13",
-      "step:s24"
+      "step:s18"
      ],
      "result": ">",
      "reason": "compare 24 and 20"
     },
     {
-     "id": "s26",
+     "id": "s20",
      "rule": "ans.state",
      "inputs": [
       "step:s13",
-      "step:s24",
-      "step:s25"
+      "step:s18",
+      "step:s19"
      ],
      "result": [
       24,
@@ -1198,7 +796,7 @@
   },
   {
    "method": "taught: the unknown from 32 and 4 by ×",
-   "answer": "step:s19",
+   "answer": "step:s16",
    "steps": [
     {
      "id": "s1",
@@ -1280,9 +878,10 @@
      "kind": "decision",
      "options": [
       "add the four sides",
-      "double a length plus a width"
+      "double a length plus a width",
+      "double each side and add"
      ],
-     "feature": "either works: the four sides are two lengths and two widths"
+     "feature": "each works: the four sides are two lengths and two widths"
     },
     {
      "id": "s7",
@@ -1336,558 +935,277 @@
     },
     {
      "id": "s12",
+     "rule": "geo.side_count",
+     "inputs": [
+      "given:shape"
+     ],
+     "result": 4,
+     "reason": "a square has 4 equal sides"
+    },
+    {
+     "id": "s13",
+     "rule": "rel.square_perimeter",
+     "inputs": [
+      "given:story#1",
+      "given:story#0",
+      "step:s12",
+      "step:s11"
+     ],
+     "result": [
+      4,
+      5
+     ],
+     "reason": "a square has 4 equal sides of 5: the distance around is 4 times the side"
+    },
+    {
+     "id": "s14",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s13#0",
+      "step:s13#1"
+     ],
+     "result": 20,
+     "reason": "4 × 5"
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s9",
+      "step:s14"
+     ],
+     "result": ">",
+     "reason": "compare 24 and 20"
+    },
+    {
+     "id": "s16",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s9",
+      "step:s14",
+      "step:s15"
+     ],
+     "result": [
+      24,
+      20,
+      ">"
+     ],
+     "reason": "both perimeters and which is larger"
+    }
+   ]
+  },
+  {
+   "method": "taught: the unknown from 32 and 4 by ×, the perimeter by double each side and add",
+   "answer": "step:s24",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.area_side",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      32,
+      4
+     ],
+     "reason": "a rectangle covers 32 square units and one side is 4: that side times the other makes the area, so the other side is the missing factor"
+    },
+    {
+     "id": "s2",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 4 × ? = 32",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "step:s1#1",
+      "step:s1#0"
+     ],
+     "result": 8,
+     "reason": "4 × what is 32? 8"
+    },
+    {
+     "id": "s4",
      "rule": "geo.rect_sides",
      "inputs": [
       "given:story#1",
       "given:story#0",
-      "step:s11"
+      "step:s3"
      ],
      "result": [
-      5,
-      5,
-      5,
-      5
+      4,
+      8,
+      4,
+      8
      ],
-     "reason": "a square has four sides of 5"
+     "reason": "a rectangle has two sides of 4 and two of 8"
     },
     {
-     "id": "s13",
+     "id": "s5",
      "rule": "rel.perimeter",
      "inputs": [
       "given:story#1",
       "given:story#0",
-      "step:s12"
+      "step:s4"
      ],
      "result": [
-      5,
-      5,
-      5,
-      5
+      4,
+      8,
+      4,
+      8
      ],
      "reason": "the distance around is the sum of the 4 sides"
     },
     {
-     "id": "s14",
-     "rule": "meth.add_sides",
+     "id": "s6",
+     "rule": "meth.twice_each",
      "inputs": [
-      "step:s13"
+      "step:s5"
      ],
-     "result": "add the four sides",
-     "reason": "add the four sides",
+     "result": "double each side and add",
+     "reason": "double each side and add",
      "kind": "decision",
      "options": [
       "add the four sides",
-      "double a length plus a width"
+      "double a length plus a width",
+      "double each side and add"
      ],
-     "feature": "either works: the four sides are two lengths and two widths"
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5#0",
+      "step:s5#0"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s8",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": 16,
+     "reason": "8 + 8"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      8
+     ],
+     "reason": "write two lengths, 8, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      6,
+      1
+     ],
+     "reason": "write two widths, 16, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s11",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9#0",
+      "step:s10#0"
+     ],
+     "result": 14,
+     "reason": "add the ones digits: 8 + 6"
+    },
+    {
+     "id": "s12",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "carry",
+     "reason": "14 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 4,
+     "reason": "keep the 4 in the ones"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 14 goes to the tens as 1"
     },
     {
      "id": "s15",
      "rule": "add.fact",
      "inputs": [
-      "step:s13#0",
-      "step:s13#1"
+      "step:s10#1",
+      "step:s14"
      ],
-     "result": 10,
-     "reason": "5 + 5"
+     "result": 2,
+     "reason": "and the 1 carried into the tens: 1 + 1"
     },
     {
      "id": "s16",
-     "rule": "add.fact",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.compose",
      "inputs": [
       "step:s15",
-      "step:s13#2"
-     ],
-     "result": 15,
-     "reason": "10 + 5"
-    },
-    {
-     "id": "s17",
-     "rule": "add.digit_on",
-     "inputs": [
-      "step:s16",
-      "step:s13#3"
-     ],
-     "result": 20,
-     "reason": "15 + 5"
-    },
-    {
-     "id": "s18",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s9",
-      "step:s17"
-     ],
-     "result": ">",
-     "reason": "compare 24 and 20"
-    },
-    {
-     "id": "s19",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s9",
-      "step:s17",
-      "step:s18"
-     ],
-     "result": [
-      24,
-      20,
-      ">"
-     ],
-     "reason": "both perimeters and which is larger"
-    }
-   ]
-  },
-  {
-   "method": "taught: the unknown from 32 and 4 by ×, the perimeter by double a length plus a width",
-   "answer": "step:s22",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "rel.area_side",
-     "inputs": [
-      "given:story#0"
-     ],
-     "result": [
-      32,
-      4
-     ],
-     "reason": "a rectangle covers 32 square units and one side is 4: that side times the other makes the area, so the other side is the missing factor"
-    },
-    {
-     "id": "s2",
-     "rule": "meth.recall_factor",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "×",
-     "reason": "recall the fact: 4 × ? = 32",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
-    },
-    {
-     "id": "s3",
-     "rule": "mul.missing_fact",
-     "inputs": [
-      "step:s1#1",
-      "step:s1#0"
-     ],
-     "result": 8,
-     "reason": "4 × what is 32? 8"
-    },
-    {
-     "id": "s4",
-     "rule": "geo.rect_sides",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s3"
-     ],
-     "result": [
-      4,
-      8,
-      4,
-      8
-     ],
-     "reason": "a rectangle has two sides of 4 and two of 8"
-    },
-    {
-     "id": "s5",
-     "rule": "rel.perimeter",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s4"
-     ],
-     "result": [
-      4,
-      8,
-      4,
-      8
-     ],
-     "reason": "the distance around is the sum of the 4 sides"
-    },
-    {
-     "id": "s6",
-     "rule": "meth.add_sides",
-     "inputs": [
-      "step:s5"
-     ],
-     "result": "add the four sides",
-     "reason": "add the four sides",
-     "kind": "decision",
-     "options": [
-      "add the four sides",
-      "double a length plus a width"
-     ],
-     "feature": "either works: the four sides are two lengths and two widths"
-    },
-    {
-     "id": "s7",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s5#0",
-      "step:s5#1"
-     ],
-     "result": 12,
-     "reason": "4 + 8"
-    },
-    {
-     "id": "s8",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s7",
-      "step:s5#2"
-     ],
-     "result": 16,
-     "reason": "12 + 4"
-    },
-    {
-     "id": "s9",
-     "rule": "add.digit_on",
-     "inputs": [
-      "step:s8",
-      "step:s5#3"
-     ],
-     "result": 24,
-     "reason": "16 + 8"
-    },
-    {
-     "id": "s10",
-     "rule": "rel.square_area",
-     "inputs": [
-      "given:story#0"
-     ],
-     "result": [
-      25
-     ],
-     "reason": "a square covers 25 square units: its side times itself makes 25"
-    },
-    {
-     "id": "s11",
-     "rule": "mul.square_fact",
-     "inputs": [
-      "step:s10#0"
-     ],
-     "result": 5,
-     "reason": "which number times itself is 25? 5 × 5 = 25"
-    },
-    {
-     "id": "s12",
-     "rule": "geo.rect_sides",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s11"
-     ],
-     "result": [
-      5,
-      5,
-      5,
-      5
-     ],
-     "reason": "a square has four sides of 5"
-    },
-    {
-     "id": "s13",
-     "rule": "rel.perimeter",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s12"
-     ],
-     "result": [
-      5,
-      5,
-      5,
-      5
-     ],
-     "reason": "the distance around is the sum of the 4 sides"
-    },
-    {
-     "id": "s14",
-     "rule": "meth.double_sum",
-     "inputs": [
       "step:s13"
      ],
-     "result": "double a length plus a width",
-     "reason": "double a length plus a width",
-     "kind": "decision",
-     "options": [
-      "add the four sides",
-      "double a length plus a width"
-     ],
-     "feature": "either works: the four sides are two lengths and two widths"
-    },
-    {
-     "id": "s15",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s13#0",
-      "step:s13#1"
-     ],
-     "result": 10,
-     "reason": "5 + 5"
-    },
-    {
-     "id": "s16",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s15"
-     ],
-     "result": [
-      0,
-      1
-     ],
-     "reason": "write a length and a width, 10, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s17",
-     "rule": "copy",
-     "inputs": [
-      "step:s16#0"
-     ],
-     "result": 0,
-     "reason": "nothing else in the ones: bring the 0 down"
-    },
-    {
-     "id": "s18",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s16#1",
-      "step:s16#1"
-     ],
-     "result": 2,
-     "reason": "add the tens digits: 1 + 1"
-    },
-    {
-     "id": "s19",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s18"
-     ],
-     "result": "no carry",
-     "reason": "2 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s20",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s18",
-      "step:s17"
-     ],
-     "result": 20,
-     "reason": "read the sum off the chart: 20"
-    },
-    {
-     "id": "s21",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s9",
-      "step:s20"
-     ],
-     "result": ">",
-     "reason": "compare 24 and 20"
-    },
-    {
-     "id": "s22",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s9",
-      "step:s20",
-      "step:s21"
-     ],
-     "result": [
-      24,
-      20,
-      ">"
-     ],
-     "reason": "both perimeters and which is larger"
-    }
-   ]
-  },
-  {
-   "method": "taught: the unknown from 32 and 4 by ×, the perimeter by double a length plus a width",
-   "answer": "step:s23",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "rel.area_side",
-     "inputs": [
-      "given:story#0"
-     ],
-     "result": [
-      32,
-      4
-     ],
-     "reason": "a rectangle covers 32 square units and one side is 4: that side times the other makes the area, so the other side is the missing factor"
-    },
-    {
-     "id": "s2",
-     "rule": "meth.recall_factor",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "×",
-     "reason": "recall the fact: 4 × ? = 32",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
-    },
-    {
-     "id": "s3",
-     "rule": "mul.missing_fact",
-     "inputs": [
-      "step:s1#1",
-      "step:s1#0"
-     ],
-     "result": 8,
-     "reason": "4 × what is 32? 8"
-    },
-    {
-     "id": "s4",
-     "rule": "geo.rect_sides",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s3"
-     ],
-     "result": [
-      4,
-      8,
-      4,
-      8
-     ],
-     "reason": "a rectangle has two sides of 4 and two of 8"
-    },
-    {
-     "id": "s5",
-     "rule": "rel.perimeter",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s4"
-     ],
-     "result": [
-      4,
-      8,
-      4,
-      8
-     ],
-     "reason": "the distance around is the sum of the 4 sides"
-    },
-    {
-     "id": "s6",
-     "rule": "meth.double_sum",
-     "inputs": [
-      "step:s5"
-     ],
-     "result": "double a length plus a width",
-     "reason": "double a length plus a width",
-     "kind": "decision",
-     "options": [
-      "add the four sides",
-      "double a length plus a width"
-     ],
-     "feature": "either works: the four sides are two lengths and two widths"
-    },
-    {
-     "id": "s7",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s5#0",
-      "step:s5#1"
-     ],
-     "result": 12,
-     "reason": "4 + 8"
-    },
-    {
-     "id": "s8",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": [
-      2,
-      1
-     ],
-     "reason": "write a length and a width, 12, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s9",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s8#0",
-      "step:s8#0"
-     ],
-     "result": 4,
-     "reason": "add the ones digits: 2 + 2"
-    },
-    {
-     "id": "s10",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": "no carry",
-     "reason": "4 is less than 10: it stays in the ones",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s11",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s8#1",
-      "step:s8#1"
-     ],
-     "result": 2,
-     "reason": "add the tens digits: 1 + 1"
-    },
-    {
-     "id": "s12",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": "no carry",
-     "reason": "2 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s13",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s11",
-      "step:s9"
-     ],
      "result": 24,
      "reason": "read the sum off the chart: 24"
     },
     {
-     "id": "s14",
+     "id": "s18",
      "rule": "rel.square_area",
      "inputs": [
       "given:story#0"
@@ -1898,401 +1216,226 @@
      "reason": "a square covers 25 square units: its side times itself makes 25"
     },
     {
-     "id": "s15",
+     "id": "s19",
      "rule": "mul.square_fact",
      "inputs": [
-      "step:s14#0"
+      "step:s18#0"
      ],
      "result": 5,
      "reason": "which number times itself is 25? 5 × 5 = 25"
     },
     {
-     "id": "s16",
-     "rule": "geo.rect_sides",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s15"
-     ],
-     "result": [
-      5,
-      5,
-      5,
-      5
-     ],
-     "reason": "a square has four sides of 5"
-    },
-    {
-     "id": "s17",
-     "rule": "rel.perimeter",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s16"
-     ],
-     "result": [
-      5,
-      5,
-      5,
-      5
-     ],
-     "reason": "the distance around is the sum of the 4 sides"
-    },
-    {
-     "id": "s18",
-     "rule": "meth.add_sides",
-     "inputs": [
-      "step:s17"
-     ],
-     "result": "add the four sides",
-     "reason": "add the four sides",
-     "kind": "decision",
-     "options": [
-      "add the four sides",
-      "double a length plus a width"
-     ],
-     "feature": "either works: the four sides are two lengths and two widths"
-    },
-    {
-     "id": "s19",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s17#0",
-      "step:s17#1"
-     ],
-     "result": 10,
-     "reason": "5 + 5"
-    },
-    {
      "id": "s20",
-     "rule": "add.fact",
+     "rule": "geo.side_count",
      "inputs": [
-      "step:s19",
-      "step:s17#2"
+      "given:shape"
      ],
-     "result": 15,
-     "reason": "10 + 5"
+     "result": 4,
+     "reason": "a square has 4 equal sides"
     },
     {
      "id": "s21",
-     "rule": "add.digit_on",
+     "rule": "rel.square_perimeter",
      "inputs": [
+      "given:story#1",
+      "given:story#0",
       "step:s20",
-      "step:s17#3"
-     ],
-     "result": 20,
-     "reason": "15 + 5"
-    },
-    {
-     "id": "s22",
-     "rule": "cmp.whole",
-     "inputs": [
-      "step:s13",
-      "step:s21"
-     ],
-     "result": ">",
-     "reason": "compare 24 and 20"
-    },
-    {
-     "id": "s23",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s13",
-      "step:s21",
-      "step:s22"
-     ],
-     "result": [
-      24,
-      20,
-      ">"
-     ],
-     "reason": "both perimeters and which is larger"
-    }
-   ]
-  },
-  {
-   "method": "taught: the unknown from 32 and 4 by ×, the perimeter by double a length plus a width, the perimeter by double a length plus a width",
-   "answer": "step:s26",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "rel.area_side",
-     "inputs": [
-      "given:story#0"
-     ],
-     "result": [
-      32,
-      4
-     ],
-     "reason": "a rectangle covers 32 square units and one side is 4: that side times the other makes the area, so the other side is the missing factor"
-    },
-    {
-     "id": "s2",
-     "rule": "meth.recall_factor",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "×",
-     "reason": "recall the fact: 4 × ? = 32",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
-    },
-    {
-     "id": "s3",
-     "rule": "mul.missing_fact",
-     "inputs": [
-      "step:s1#1",
-      "step:s1#0"
-     ],
-     "result": 8,
-     "reason": "4 × what is 32? 8"
-    },
-    {
-     "id": "s4",
-     "rule": "geo.rect_sides",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s3"
-     ],
-     "result": [
-      4,
-      8,
-      4,
-      8
-     ],
-     "reason": "a rectangle has two sides of 4 and two of 8"
-    },
-    {
-     "id": "s5",
-     "rule": "rel.perimeter",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s4"
-     ],
-     "result": [
-      4,
-      8,
-      4,
-      8
-     ],
-     "reason": "the distance around is the sum of the 4 sides"
-    },
-    {
-     "id": "s6",
-     "rule": "meth.double_sum",
-     "inputs": [
-      "step:s5"
-     ],
-     "result": "double a length plus a width",
-     "reason": "double a length plus a width",
-     "kind": "decision",
-     "options": [
-      "add the four sides",
-      "double a length plus a width"
-     ],
-     "feature": "either works: the four sides are two lengths and two widths"
-    },
-    {
-     "id": "s7",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s5#0",
-      "step:s5#1"
-     ],
-     "result": 12,
-     "reason": "4 + 8"
-    },
-    {
-     "id": "s8",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": [
-      2,
-      1
-     ],
-     "reason": "write a length and a width, 12, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s9",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s8#0",
-      "step:s8#0"
-     ],
-     "result": 4,
-     "reason": "add the ones digits: 2 + 2"
-    },
-    {
-     "id": "s10",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": "no carry",
-     "reason": "4 is less than 10: it stays in the ones",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s11",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s8#1",
-      "step:s8#1"
-     ],
-     "result": 2,
-     "reason": "add the tens digits: 1 + 1"
-    },
-    {
-     "id": "s12",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": "no carry",
-     "reason": "2 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s13",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s11",
-      "step:s9"
-     ],
-     "result": 24,
-     "reason": "read the sum off the chart: 24"
-    },
-    {
-     "id": "s14",
-     "rule": "rel.square_area",
-     "inputs": [
-      "given:story#0"
-     ],
-     "result": [
-      25
-     ],
-     "reason": "a square covers 25 square units: its side times itself makes 25"
-    },
-    {
-     "id": "s15",
-     "rule": "mul.square_fact",
-     "inputs": [
-      "step:s14#0"
-     ],
-     "result": 5,
-     "reason": "which number times itself is 25? 5 × 5 = 25"
-    },
-    {
-     "id": "s16",
-     "rule": "geo.rect_sides",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s15"
-     ],
-     "result": [
-      5,
-      5,
-      5,
-      5
-     ],
-     "reason": "a square has four sides of 5"
-    },
-    {
-     "id": "s17",
-     "rule": "rel.perimeter",
-     "inputs": [
-      "given:story#1",
-      "given:story#0",
-      "step:s16"
-     ],
-     "result": [
-      5,
-      5,
-      5,
-      5
-     ],
-     "reason": "the distance around is the sum of the 4 sides"
-    },
-    {
-     "id": "s18",
-     "rule": "meth.double_sum",
-     "inputs": [
-      "step:s17"
-     ],
-     "result": "double a length plus a width",
-     "reason": "double a length plus a width",
-     "kind": "decision",
-     "options": [
-      "add the four sides",
-      "double a length plus a width"
-     ],
-     "feature": "either works: the four sides are two lengths and two widths"
-    },
-    {
-     "id": "s19",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s17#0",
-      "step:s17#1"
-     ],
-     "result": 10,
-     "reason": "5 + 5"
-    },
-    {
-     "id": "s20",
-     "rule": "pv.split",
-     "inputs": [
       "step:s19"
      ],
      "result": [
-      0,
-      1
+      4,
+      5
      ],
-     "reason": "write a length and a width, 10, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s21",
-     "rule": "copy",
-     "inputs": [
-      "step:s20#0"
-     ],
-     "result": 0,
-     "reason": "nothing else in the ones: bring the 0 down"
+     "reason": "a square has 4 equal sides of 5: the distance around is 4 times the side"
     },
     {
      "id": "s22",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s21#0",
+      "step:s21#1"
+     ],
+     "result": 20,
+     "reason": "4 × 5"
+    },
+    {
+     "id": "s23",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s17",
+      "step:s22"
+     ],
+     "result": ">",
+     "reason": "compare 24 and 20"
+    },
+    {
+     "id": "s24",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s17",
+      "step:s22",
+      "step:s23"
+     ],
+     "result": [
+      24,
+      20,
+      ">"
+     ],
+     "reason": "both perimeters and which is larger"
+    }
+   ]
+  },
+  {
+   "method": "taught: the unknown from 32 and 4 by ×, the perimeter by double a length plus a width",
+   "answer": "step:s20",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.area_side",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      32,
+      4
+     ],
+     "reason": "a rectangle covers 32 square units and one side is 4: that side times the other makes the area, so the other side is the missing factor"
+    },
+    {
+     "id": "s2",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 4 × ? = 32",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "step:s1#1",
+      "step:s1#0"
+     ],
+     "result": 8,
+     "reason": "4 × what is 32? 8"
+    },
+    {
+     "id": "s4",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:story#1",
+      "given:story#0",
+      "step:s3"
+     ],
+     "result": [
+      4,
+      8,
+      4,
+      8
+     ],
+     "reason": "a rectangle has two sides of 4 and two of 8"
+    },
+    {
+     "id": "s5",
+     "rule": "rel.perimeter",
+     "inputs": [
+      "given:story#1",
+      "given:story#0",
+      "step:s4"
+     ],
+     "result": [
+      4,
+      8,
+      4,
+      8
+     ],
+     "reason": "the distance around is the sum of the 4 sides"
+    },
+    {
+     "id": "s6",
+     "rule": "meth.double_sum",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "double a length plus a width",
+     "reason": "double a length plus a width",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s7",
      "rule": "add.fact",
      "inputs": [
-      "step:s20#1",
-      "step:s20#1"
+      "step:s5#0",
+      "step:s5#1"
+     ],
+     "result": 12,
+     "reason": "4 + 8"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write a length and a width, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s8#0",
+      "step:s8#0"
+     ],
+     "result": 4,
+     "reason": "add the ones digits: 2 + 2"
+    },
+    {
+     "id": "s10",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s11",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s8#1",
+      "step:s8#1"
      ],
      "result": 2,
      "reason": "add the tens digits: 1 + 1"
     },
     {
-     "id": "s23",
+     "id": "s12",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s22"
+      "step:s11"
      ],
      "result": "no carry",
      "reason": "2 is less than 10: it stays in the tens",
@@ -2304,32 +1447,86 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s24",
+     "id": "s13",
      "rule": "pv.compose",
      "inputs": [
-      "step:s22",
-      "step:s21"
+      "step:s11",
+      "step:s9"
      ],
-     "result": 20,
-     "reason": "read the sum off the chart: 20"
+     "result": 24,
+     "reason": "read the sum off the chart: 24"
     },
     {
-     "id": "s25",
+     "id": "s14",
+     "rule": "rel.square_area",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      25
+     ],
+     "reason": "a square covers 25 square units: its side times itself makes 25"
+    },
+    {
+     "id": "s15",
+     "rule": "mul.square_fact",
+     "inputs": [
+      "step:s14#0"
+     ],
+     "result": 5,
+     "reason": "which number times itself is 25? 5 × 5 = 25"
+    },
+    {
+     "id": "s16",
+     "rule": "geo.side_count",
+     "inputs": [
+      "given:shape"
+     ],
+     "result": 4,
+     "reason": "a square has 4 equal sides"
+    },
+    {
+     "id": "s17",
+     "rule": "rel.square_perimeter",
+     "inputs": [
+      "given:story#1",
+      "given:story#0",
+      "step:s16",
+      "step:s15"
+     ],
+     "result": [
+      4,
+      5
+     ],
+     "reason": "a square has 4 equal sides of 5: the distance around is 4 times the side"
+    },
+    {
+     "id": "s18",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s17#0",
+      "step:s17#1"
+     ],
+     "result": 20,
+     "reason": "4 × 5"
+    },
+    {
+     "id": "s19",
      "rule": "cmp.whole",
      "inputs": [
       "step:s13",
-      "step:s24"
+      "step:s18"
      ],
      "result": ">",
      "reason": "compare 24 and 20"
     },
     {
-     "id": "s26",
+     "id": "s20",
      "rule": "ans.state",
      "inputs": [
       "step:s13",
-      "step:s24",
-      "step:s25"
+      "step:s18",
+      "step:s19"
      ],
      "result": [
       24,

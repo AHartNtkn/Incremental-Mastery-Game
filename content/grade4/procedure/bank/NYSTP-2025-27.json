@@ -1,6 +1,6 @@
 {
  "id": "NYSTP-2025-27",
- "family": "mixed_missing",
+ "family": "mixed_missing_eq",
  "numbers": "released",
  "params": {},
  "givens": {
@@ -11,10 +11,10 @@
   "d": 4,
   "story": [
    {
-    "text": "A trail is 4 1/4 miles long, and a hiker has walked 3 2/4 miles of it. How many miles are left to walk?",
+    "text": "3 2/4 + □ = 4 1/4. What goes in the box?",
     "asks": [
      {
-      "situation": "missing_part",
+      "situation": "equation_addend",
       "q": [
        4,
        1,
@@ -29,11 +29,11 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s8",
+   "answer": "step:s9",
    "steps": [
     {
      "id": "s1",
-     "rule": "rel.missing_part",
+     "rule": "rel.equation_addend",
      "inputs": [
       "given:story#0"
      ],
@@ -43,7 +43,7 @@
       3,
       2
      ],
-     "reason": "4 1/4 miles in all, and 3 2/4 of it walked: what is left is the missing part"
+     "reason": "the equation: 3 2/4 and the unknown make 4 1/4, so the unknown is the missing part"
     },
     {
      "id": "s2",
@@ -91,16 +91,25 @@
     },
     {
      "id": "s5",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:d"
+     ],
+     "result": 4,
+     "reason": "the whole traded is 4/4"
+    },
+    {
+     "id": "s6",
      "rule": "add.fact",
      "inputs": [
       "step:s1#1",
-      "given:d"
+      "step:s5"
      ],
      "result": 5,
      "reason": "1 + 4"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "sub.self",
      "inputs": [
       "step:s4",
@@ -110,20 +119,20 @@
      "reason": "3 − 3: nothing is left"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "sub.fact",
      "inputs": [
-      "step:s5",
+      "step:s6",
       "step:s1#3"
      ],
      "result": 3,
      "reason": "5 − 2"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "ans.state",
      "inputs": [
-      "step:s7",
+      "step:s8",
       "given:d"
      ],
      "result": [
@@ -140,7 +149,7 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "rel.missing_part",
+     "rule": "rel.equation_addend",
      "inputs": [
       "given:story#0"
      ],
@@ -150,7 +159,7 @@
       3,
       2
      ],
-     "reason": "4 1/4 miles in all, and 3 2/4 of it walked: what is left is the missing part"
+     "reason": "the equation: 3 2/4 and the unknown make 4 1/4, so the unknown is the missing part"
     },
     {
      "id": "s2",

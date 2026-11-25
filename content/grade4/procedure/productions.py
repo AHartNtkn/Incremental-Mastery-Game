@@ -182,7 +182,9 @@ def _add_fact(a, b):
 # a product of known factors, a sum of known parts, a factor of a known product, or a part of a known whole.
 PATTERN = {"equal_groups_total": "product", "area": "product", "join": "sum", "perimeter": "sum",
            "take_away": "part", "missing_part": "part", "share_equally": "factor", "how_many_groups": "factor",
-           "area_side": "factor", "square_side": "factor", "square_area": "square"}
+           "area_side": "factor", "square_side": "factor", "square_area": "square",
+           # an equation with an unknown addend, read as a missing part (review 9 M-5); a square's perimeter, 4 × side
+           "equation_addend": "part", "square_perimeter": "product"}
 INVERSE = {"product": "×", "sum": "+", "part": "−", "factor": "÷", "square": "√"}
 
 def _missing_mul(k, total):
@@ -524,10 +526,31 @@ PRODUCTIONS = {
     "fac.decide_stop": _decision(lambda v: "try it" if v[0] < v[1] and v[0] < 10 else "stop", "stop", 2, lambda v: _int(*v) and 2 <= v[0] and v[1] <= 99),
 
     # ---- equations
-    # the equation with a letter for the unknown: `total ÷ k = n` (the letter alone on the right) …
-    "eq.write": dict(role="execute", arity=4, run=lambda v: f"{v[0]} {v[1]} {v[2]} = {v[3]}", in_bounds=lambda v: v[1] in ("+", "−", "×", "÷") and isinstance(v[3], str)),
-    # … or `k × n = total` (the letter in an operand slot)
-    "eq.write_missing": dict(role="execute", arity=4, run=lambda v: f"{v[0]} {v[1]} {v[2]} = {v[3]}", in_bounds=lambda v: v[1] in ("+", "×") and isinstance(v[2], str)),
+    # an equation written from a relation, one key per form (review 9 M-5; §7.15 item 13):
+    # `total ÷ k = n`, `whole − k = n` (the letter alone on the right) …
+    "eq.write_quotient": dict(role="execute", arity=3, run=lambda v: f"{v[0]} ÷ {v[1]} = {v[2]}", in_bounds=lambda v: _int(v[0], v[1]) and isinstance(v[2], str)),
+    "eq.write_difference": dict(role="execute", arity=3, run=lambda v: f"{v[0]} − {v[1]} = {v[2]}", in_bounds=lambda v: _int(v[0], v[1]) and isinstance(v[2], str)),
+    # … `k × n = total`, `k + n = whole` (the letter in an operand slot) …
+    "eq.write_missing_factor": dict(role="execute", arity=3, run=lambda v: f"{v[0]} × {v[1]} = {v[2]}", in_bounds=lambda v: _int(v[0], v[2]) and isinstance(v[1], str)),
+    "eq.write_missing_addend": dict(role="execute", arity=3, run=lambda v: f"{v[0]} + {v[1]} = {v[2]}", in_bounds=lambda v: _int(v[0], v[2]) and isinstance(v[1], str)),
+    # … or a product with its value found: `a × b = p`
+    "eq.write_product": dict(role="execute", arity=3, run=lambda v: f"{v[0]} × {v[1]} = {v[2]}", in_bounds=lambda v: _int(*v) and v[0] * v[1] == v[2]),
+    # which equation to write for a missing part (inputs: the relation's whole and known part): either is a
+    # correct equation, whatever the numbers
+    "eq.decide_difference": dict(role="choose", arity=1, picks="whole − part", in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2,
+                                 check=lambda v, r: r == "whole − part"),
+    "eq.decide_addend": dict(role="choose", arity=1, picks="part + ? = whole", in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2,
+                             check=lambda v, r: r == "part + ? = whole"),
+
+    # a straight angle measures 180° (input: the clause that names it)
+    "ang.straight": dict(role="recognize", arity=1, run=lambda v: 180, in_bounds=lambda v: _part(v[0]) and any(a.get("named") == "straight" for a in v[0]["asks"])),
+    # a decimal model: a grid cut into 10 or 100 equal parts, some shaded, read as tenths or hundredths
+    "dec.read_model": dict(role="execute", arity=1, run=lambda v: [v[0][1], v[0][0]], in_bounds=lambda v: isinstance(v[0], list) and v[0][0] in (10, 100) and 0 <= v[0][1] <= v[0][0]),
+    # a card put in its place, with the checks or decisions that let it go there (review 9 L-2)
+    "card.put": dict(role="execute", arity=None, run=lambda v: v[0], in_bounds=lambda v: len(v) >= 2 and _digit(v[0])),
+    # the unit a perimeter or an area is measured in, from the clause that gives the side lengths' unit
+    "unit.perimeter": dict(role="recognize", arity=1, run=lambda v: v[0]["unit"], in_bounds=lambda v: _part(v[0]) and isinstance(v[0].get("unit"), str)),
+    "unit.area": dict(role="recognize", arity=1, run=lambda v: "square " + v[0]["unit"], in_bounds=lambda v: _part(v[0]) and isinstance(v[0].get("unit"), str)),
 }
 
 for _sit in PATTERN:
@@ -539,10 +562,18 @@ for _sym, _name in (("÷", "divide"), ("×", "recall_factor"), ("−", "subtract
 _PERIM = lambda v: isinstance(v[0], list) and len(v[0]) == 4 and v[0][0] == v[0][2] and v[0][1] == v[0][3]
 PRODUCTIONS["meth.add_sides"] = dict(role="choose", arity=1, picks="add the four sides", in_bounds=_PERIM,
                                      check=lambda v, r: r == "add the four sides")
+PRODUCTIONS["meth.twice_each"] = dict(role="choose", arity=1, picks="double each side and add", in_bounds=_PERIM,
+                                      check=lambda v, r: r == "double each side and add")
 PRODUCTIONS["meth.double_sum"] = dict(role="choose", arity=1, picks="double a length plus a width", in_bounds=_PERIM,
                                       check=lambda v, r: r == "double a length plus a width")
 # a whole less several known parts (input: the relation's known quantities, the whole first)
 _SEVERAL = lambda v: len(v) >= 3 and _int(*v)
+# about how many are left, from candidates (inputs: the whole and the known parts): work it out exactly, or
+# round each to the nearest ten first; rounding is a method only where it picks the same candidate
+PRODUCTIONS["est.meth_exact"] = dict(role="choose", arity=None, picks="work it out exactly", in_bounds=_SEVERAL,
+                                     check=lambda v, r: r == "work it out exactly")
+PRODUCTIONS["est.meth_round"] = dict(role="choose", arity=None, picks="round each to the nearest ten first", in_bounds=_SEVERAL,
+                                     check=lambda v, r: r == "round each to the nearest ten first")
 PRODUCTIONS["meth.subtract_each"] = dict(role="choose", arity=None, picks="take each away in turn", in_bounds=_SEVERAL,
                                          check=lambda v, r: r == "take each away in turn")
 PRODUCTIONS["meth.add_known_first"] = dict(role="choose", arity=None, picks="add the known parts first", in_bounds=_SEVERAL,
@@ -690,7 +721,8 @@ CHECKERS = {
     "dec_less": lambda g, p, r: 0 < _dec_h(r) < _dec_h(g["x"]),
     "dec_closest": lambda g, p, r: r in g["cands"] and all(abs(_dec_h(r) - _dec_h(g["x"])) <= abs(_dec_h(c) - _dec_h(g["x"])) for c in g["cands"]),
     "estimate_total": lambda g, p, r: r == sum(_round(n, g["unit"]) for n in g["nums"]),
-    "estimate_left": lambda g, p, r: r == _round(g["goal"], g["unit"]) - _round(g["done1"], g["unit"]) - _round(g["done2"], g["unit"]),
+    "closest_left": lambda g, p, r: r in g["cands"] and all(abs(r - (g["goal"] - g["done1"] - g["done2"])) < abs(c - (g["goal"] - g["done1"] - g["done2"]))
+                                                           for c in g["cands"] if c != r),
     "scale_read": lambda g, p, r: r == g["label"] // g["scale"]["intervals"] * g["scale"]["level"],
     "between_units": lambda g, p, r: g["low"] < r < g["q"] * 1000,
     "rounds_to_with_cards": lambda g, p, r: _cards_ok(g, r),
@@ -704,6 +736,18 @@ CHECKERS = {
     "chain_mul_add": lambda g, p, r: r == g["n"] * g["p1"] + g["n"] * g["p2"],
     "chain_mul_group": lambda g, p, r: r == _leftover(g["story"], g["rows"] * g["per_row"], g["size"]),
     "chain_sub_div": lambda g, p, r: r == _leftover(g["story"], g["total"] - g["used"], g["size"]),
+    "angle_equation_straight": lambda g, p, r: r in (f"180 − {g['known'][0]} = {g['letter']}", f"{g['known'][0]} + {g['letter']} = 180"),
+    "angle_equation": lambda g, p, r: r in (f"{g['whole']} − {g['known'][0]} = {g['letter']}", f"{g['known'][0]} + {g['letter']} = {g['whole']}"),
+    "angle_equation_solve": lambda g, p, r: isinstance(r, list) and len(r) == 2 and r[1] == g["whole"] - g["known"][0] and r[0] in (
+        f"{g['whole']} − {g['known'][0]} = {g['letter']}", f"{g['known'][0]} + {g['letter']} = {g['whole']}"),
+    "equations_mul_div": lambda g, p, r: isinstance(r, list) and len(r) == 2 and r[0] in (f"{g['a']} × {g['b']} = {g['a'] * g['b']}", f"{g['b']} × {g['a']} = {g['a'] * g['b']}")
+        and r[1] in (f"{g['a'] * g['b']} ÷ {g['c']} = {g['letter']}", f"{g['c']} × {g['letter']} = {g['a'] * g['b']}"),
+    "frac_relation_model": lambda g, p, r: r == _rel(_F(g["models"][0][1], g["models"][0][0]), _F(g["models"][1][1], g["models"][1][0])),
+    "frac_relation_model_write": lambda g, p, r: r == [g["models"][0][1], g["models"][0][0], g["models"][1][1], g["models"][1][0],
+                                                       _rel(_F(g["models"][0][1], g["models"][0][0]), _F(g["models"][1][1], g["models"][1][0]))],
+    "dec_less_model": lambda g, p, r: 0 < _dec_h(r) < g["model"][1] * (100 // g["model"][0]),
+    "perimeter_units": lambda g, p, r: r == [2 * (g["l"] + g["w"]), g["unit"]],
+    "area_units": lambda g, p, r: r == [g["l"] * g["w"], "square " + g["unit"]],
     "equation_and_answer": lambda g, p, r: isinstance(r, list) and len(r) == 2 and r[1] == g["total"] // g["each"] and r[0] in (
         f"{g['total']} ÷ {g['each']} = {g['letter']}", f"{g['each']} × {g['letter']} = {g['total']}", f"{g['letter']} × {g['each']} = {g['total']}"),
 }

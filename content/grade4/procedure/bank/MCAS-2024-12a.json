@@ -104,9 +104,10 @@
      "kind": "decision",
      "options": [
       "add the four sides",
-      "double a length plus a width"
+      "double a length plus a width",
+      "double each side and add"
      ],
-     "feature": "either works: the four sides are two lengths and two widths"
+     "feature": "each works: the four sides are two lengths and two widths"
     },
     {
      "id": "s6",
@@ -144,6 +145,199 @@
      "inputs": [
       "step:s2",
       "step:s8"
+     ],
+     "result": [
+      48,
+      28
+     ],
+     "reason": "the area and the perimeter"
+    }
+   ]
+  },
+  {
+   "method": "taught: the perimeter by double each side and add",
+   "answer": "step:s15",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.area",
+     "inputs": [
+      "given:story#1",
+      "given:story#0"
+     ],
+     "result": [
+      8,
+      6
+     ],
+     "reason": "a rectangle 8 by 6 is covered by rows of unit squares: its area is the product of the length and the width"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": 48,
+     "reason": "8 × 6"
+    },
+    {
+     "id": "s3",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:story#1",
+      "given:story#0"
+     ],
+     "result": [
+      8,
+      6,
+      8,
+      6
+     ],
+     "reason": "a rectangle has two sides of 8 and two of 6"
+    },
+    {
+     "id": "s4",
+     "rule": "rel.perimeter",
+     "inputs": [
+      "given:story#1",
+      "given:story#0",
+      "step:s3"
+     ],
+     "result": [
+      8,
+      6,
+      8,
+      6
+     ],
+     "reason": "the distance around is the sum of the 4 sides"
+    },
+    {
+     "id": "s5",
+     "rule": "meth.twice_each",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": "double each side and add",
+     "reason": "double each side and add",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s6",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s4#0",
+      "step:s4#0"
+     ],
+     "result": 16,
+     "reason": "8 + 8"
+    },
+    {
+     "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s4#1"
+     ],
+     "result": 12,
+     "reason": "6 + 6"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      6,
+      1
+     ],
+     "reason": "write two lengths, 16, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write two widths, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s10",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s8#0",
+      "step:s9#0"
+     ],
+     "result": 8,
+     "reason": "add the ones digits: 6 + 2"
+    },
+    {
+     "id": "s11",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": "no carry",
+     "reason": "8 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s12",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s8#1",
+      "step:s9#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s13",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s12",
+      "step:s10"
+     ],
+     "result": 28,
+     "reason": "read the sum off the chart: 28"
+    },
+    {
+     "id": "s15",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "step:s14"
      ],
      "result": [
       48,
@@ -222,9 +416,10 @@
      "kind": "decision",
      "options": [
       "add the four sides",
-      "double a length plus a width"
+      "double a length plus a width",
+      "double each side and add"
      ],
-     "feature": "either works: the four sides are two lengths and two widths"
+     "feature": "each works: the four sides are two lengths and two widths"
     },
     {
      "id": "s6",

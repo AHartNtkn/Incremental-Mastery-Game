@@ -1,0 +1,35 @@
+{
+ "id": "anchor-eq.decide_addend",
+ "family": "step:eq.decide_addend",
+ "numbers": "written (the inputs of MCAS-2025-23 step s2)",
+ "params": {},
+ "givens": {
+  "in0": [
+   360,
+   29
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "eq.decide_addend",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "part + ? = whole",
+     "reason": "write it as part + ? = whole",
+     "kind": "decision",
+     "options": [
+      "whole − part",
+      "part + ? = whole"
+     ],
+     "feature": "either is a correct equation: the whole less the known part, or the known part plus the unknown"
+    }
+   ]
+  }
+ ]
+}

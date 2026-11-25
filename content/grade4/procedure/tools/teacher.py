@@ -145,6 +145,8 @@ REL_WHY = {
     "how_many_groups": lambda v: f"{_n(v[0])} in groups of {_n(v[1])}: {_n(v[1])} times the number of groups makes {_n(v[0])}, so that number is the missing factor",
     "area_side": lambda v: f"a rectangle covers {_n(v[0])} square units and one side is {_n(v[1])}: that side times the other makes the area, so the other side is the missing factor",
     "square_area": lambda v: f"a square covers {_n(v[0])} square units: its side times itself makes {_n(v[0])}",
+    "equation_addend": lambda v: f"the equation: {_n(v[1])} and the unknown make {_n(v[0])}, so the unknown is the missing part",
+    "square_perimeter": lambda v: f"a square has {_n(v[0])} equal sides of {_n(v[1])}: the distance around is {_n(v[0])} times the side",
     "square_side": lambda v: f"a square's {_n(v[1])} equal sides make {_n(v[0])} around: {_n(v[1])} times the side makes {_n(v[0])}, so the side is the missing factor",
 }
 METHOD = {"÷": "meth.divide", "×": "meth.recall_factor", "−": "meth.subtract", "+": "meth.recall_part"}
@@ -783,7 +785,8 @@ def mixed_sub(t, w1, n1, w2, n2, d):
     if n1.value < n2.value:
         t.step("mix.decide_trade", [n1, n2], f"{n1.value} parts are fewer than {n2.value}: trade one whole for parts", opts)
         w1 = t.step("cnt.prev", [w1], f"one whole fewer: {w1.value} − 1")
-        n1 = add_any(t, n1, d, "the parts", "one whole's parts")
+        one = t.step("frac.whole_as", [d], f"the whole traded is {d.value}/{d.value}")     # LOG item 51; review 9 M-3
+        n1 = add_any(t, n1, one, "the parts", "one whole's parts")
     else:
         t.step("mix.decide_no_trade", [n1, n2], f"{n1.value} parts are enough to take {n2.value} away", opts)
     w = sub_any(t, w1, w2, "the wholes", "the wholes taken away")

@@ -1,10 +1,13 @@
 {
- "id": "anchor-dec.read",
- "family": "step:dec.read",
+ "id": "anchor-dec.read_model",
+ "family": "step:dec.read_model",
  "numbers": "written (the inputs of MCAS-2025-13 step s1)",
  "params": {},
  "givens": {
-  "in0": "0.09"
+  "in0": [
+   100,
+   9
+  ]
  },
  "traces": [
   {
@@ -13,7 +16,7 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "dec.read",
+     "rule": "dec.read_model",
      "inputs": [
       "given:in0"
      ],
@@ -21,7 +24,7 @@
       9,
       100
      ],
-     "reason": "0.09: 9 hundredths"
+     "reason": "the grid is cut into equal parts: count the shaded ones"
     }
    ]
   }

@@ -1,14 +1,15 @@
 {
  "id": "MCAS-2026-21",
- "family": "rect_area",
+ "family": "rect_area_units",
  "numbers": "generated from the description",
  "params": {},
  "givens": {
   "l": 4,
   "w": 9,
+  "unit": "inches",
   "story": [
    {
-    "text": "A rectangle is 4 units long and 9 units wide. How many square units cover it?",
+    "text": "A rectangle is 4 inches long and 9 inches wide. What is its area, and in what unit?",
     "asks": [
      {
       "situation": "area",
@@ -17,14 +18,15 @@
        9
       ]
      }
-    ]
+    ],
+    "unit": "inches"
    }
   ]
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s2",
+   "answer": "step:s4",
    "steps": [
     {
      "id": "s1",
@@ -47,6 +49,28 @@
      ],
      "result": 36,
      "reason": "4 × 9"
+    },
+    {
+     "id": "s3",
+     "rule": "unit.area",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": "square inches",
+     "reason": "the sides are in inches, so the area is in square inches"
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": [
+      36,
+      "square inches"
+     ],
+     "reason": "the area and its unit"
     }
    ]
   }

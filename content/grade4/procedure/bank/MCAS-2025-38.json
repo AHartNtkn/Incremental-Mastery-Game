@@ -2,11 +2,13 @@
  "id": "MCAS-2025-38",
  "family": "equiv_test",
  "numbers": "generated from the description",
- "params": {},
+ "params": {
+  "over1": true
+ },
  "givens": {
-  "a_n": 2,
+  "a_n": 8,
   "a_d": 6,
-  "c_n": 6,
+  "c_n": 24,
   "c_d": 18
  },
  "traces": [
@@ -66,8 +68,8 @@
       "given:a_n",
       "step:s3"
      ],
-     "result": 6,
-     "reason": "2 × 3"
+     "result": 24,
+     "reason": "8 × 3"
     },
     {
      "id": "s5",
@@ -79,7 +81,7 @@
       "given:c_d"
      ],
      "result": "=",
-     "reason": "both in eighteenths: compare how many, 6 and 6"
+     "reason": "both in eighteenths: compare how many, 24 and 24"
     },
     {
      "id": "s6",
@@ -122,7 +124,7 @@
       "given:a_n"
      ],
      "result": 3,
-     "reason": "6 ÷ 2: 2 × 3 = 6"
+     "reason": "24 ÷ 8: 8 × 3 = 24"
     },
     {
      "id": "s3",
@@ -131,8 +133,8 @@
       "given:a_n",
       "step:s2"
      ],
-     "result": 6,
-     "reason": "2 × 3"
+     "result": 24,
+     "reason": "8 × 3"
     },
     {
      "id": "s4",

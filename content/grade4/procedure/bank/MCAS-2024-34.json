@@ -15,7 +15,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s10",
+   "answer": "step:s11",
    "steps": [
     {
      "id": "s1",
@@ -101,16 +101,25 @@
     },
     {
      "id": "s7",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:d"
+     ],
+     "result": 6,
+     "reason": "the whole traded is 6/6"
+    },
+    {
+     "id": "s8",
      "rule": "add.fact",
      "inputs": [
       "step:s3",
-      "given:d"
+      "step:s7"
      ],
      "result": 9,
      "reason": "3 + 6"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "sub.fact",
      "inputs": [
       "step:s6",
@@ -120,21 +129,21 @@
      "reason": "13 − 5"
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "sub.fact",
      "inputs": [
-      "step:s7",
+      "step:s8",
       "given:n3"
      ],
      "result": 5,
      "reason": "9 − 4"
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "ans.state",
      "inputs": [
-      "step:s8",
       "step:s9",
+      "step:s10",
       "given:d"
      ],
      "result": [

@@ -1,25 +1,67 @@
 {
  "id": "MCAS-2026-24",
- "family": "frac_compare",
+ "family": "frac_compare_model_write",
  "numbers": "generated from the description",
  "params": {},
  "givens": {
-  "a_n": 2,
-  "a_d": 3,
-  "c_n": 7,
-  "c_d": 8
+  "models": [
+   [
+    3,
+    2
+   ],
+   [
+    8,
+    7
+   ]
+  ]
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s5",
+   "answer": "step:s10",
    "steps": [
     {
      "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 3,
+     "reason": "count the equal parts of the first model"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": 2,
+     "reason": "count the shaded parts of the first model"
+    },
+    {
+     "id": "s3",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": 8,
+     "reason": "count the equal parts of the second model"
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": 7,
+     "reason": "count the shaded parts of the second model"
+    },
+    {
+     "id": "s5",
      "rule": "frac.decide_scale_both",
      "inputs": [
-      "given:a_d",
-      "given:c_d"
+      "step:s1",
+      "step:s3"
      ],
      "result": "use the product of the denominators",
      "reason": "neither 3 nor 8 is a multiple of the other: use 3 × 8",
@@ -32,46 +74,65 @@
      "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s2",
+     "id": "s6",
      "rule": "mul.fact",
      "inputs": [
-      "given:a_d",
-      "given:c_d"
+      "step:s1",
+      "step:s3"
      ],
      "result": 24,
      "reason": "3 × 8"
     },
     {
-     "id": "s3",
+     "id": "s7",
      "rule": "mul.fact",
      "inputs": [
-      "given:a_n",
-      "given:c_d"
+      "step:s2",
+      "step:s3"
      ],
      "result": 16,
      "reason": "2 × 8"
     },
     {
-     "id": "s4",
+     "id": "s8",
      "rule": "mul.fact",
      "inputs": [
-      "given:c_n",
-      "given:a_d"
+      "step:s4",
+      "step:s1"
      ],
      "result": 21,
      "reason": "7 × 3"
     },
     {
-     "id": "s5",
+     "id": "s9",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s3",
-      "step:s2",
-      "step:s4",
-      "step:s2"
+      "step:s7",
+      "step:s6",
+      "step:s8",
+      "step:s6"
      ],
      "result": "<",
      "reason": "both in twenty-fourths: compare how many, 16 and 21"
+    },
+    {
+     "id": "s10",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "step:s1",
+      "step:s4",
+      "step:s3",
+      "step:s9"
+     ],
+     "result": [
+      2,
+      3,
+      7,
+      8,
+      "<"
+     ],
+     "reason": "the two fractions and the symbol between them"
     }
    ]
   }

@@ -850,30 +850,39 @@
   "method": null
  },
  {
-  "id": "frac_compare",
+  "id": "frac_compare_model",
   "givens": [
-   "a_n",
-   "a_d",
-   "c_n",
-   "c_d"
+   "models"
   ],
-  "requested": "the relation between a_n/a_d and c_n/c_d",
+  "requested": "the relation between the fractions shown by two models of the same size and shape",
   "params": {
-   "a_d": {
+   "parts": {
     "range": [
      2,
-     9
-    ]
-   },
-   "c_d": {
-    "range": [
-     2,
-     9
+     12
     ]
    }
   },
   "fixed": {},
-  "checker": "frac_relation",
+  "checker": "frac_relation_model",
+  "method": null
+ },
+ {
+  "id": "frac_compare_model_write",
+  "givens": [
+   "models"
+  ],
+  "requested": "the fractions shown by two models of the same size and shape, and their relation",
+  "params": {
+   "parts": {
+    "range": [
+     2,
+     12
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "frac_relation_model_write",
   "method": null
  },
  {
@@ -1177,6 +1186,29 @@
     "range": [
      3,
      10
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "mixed_missing",
+  "method": null
+ },
+ {
+  "id": "mixed_missing_eq",
+  "givens": [
+   "w1",
+   "n1",
+   "w2",
+   "n2",
+   "d",
+   "story"
+  ],
+  "requested": "the unknown addend of w1 n1/d + ? = w2 n2/d, shown as an equation",
+  "params": {
+   "d": {
+    "range": [
+     2,
+     12
     ]
    }
   },
@@ -1672,11 +1704,11 @@
   "method": null
  },
  {
-  "id": "dec_less",
+  "id": "dec_less_model",
   "givens": [
-   "x"
+   "model"
   ],
-  "requested": "a decimal less than x (and more than 0)",
+  "requested": "a decimal less than the one a decimal model shows (and more than 0)",
   "params": {
    "x": {
     "range": [
@@ -1686,7 +1718,7 @@
    }
   },
   "fixed": {},
-  "checker": "dec_less",
+  "checker": "dec_less_model",
   "method": null
  },
  {
@@ -1817,13 +1849,14 @@
   "method": null
  },
  {
-  "id": "rect_area",
+  "id": "rect_area_units",
   "givens": [
    "l",
    "w",
+   "unit",
    "story"
   ],
-  "requested": "the area of an l by w rectangle, in square units",
+  "requested": "the area of an l by w rectangle and the unit it is measured in",
   "params": {
    "l": {
     "range": [
@@ -1839,17 +1872,18 @@
    }
   },
   "fixed": {},
-  "checker": "area",
+  "checker": "area_units",
   "method": null
  },
  {
-  "id": "rect_perimeter",
+  "id": "rect_perimeter_units",
   "givens": [
    "l",
    "w",
+   "unit",
    "story"
   ],
-  "requested": "the perimeter of an l by w rectangle",
+  "requested": "the perimeter of an l by w rectangle and the unit it is measured in",
   "params": {
    "l": {
     "range": [
@@ -1865,7 +1899,7 @@
    }
   },
   "fixed": {},
-  "checker": "perimeter",
+  "checker": "perimeter_units",
   "method": null
  },
  {
@@ -1948,6 +1982,7 @@
    "A1",
    "s1",
    "A2",
+   "shape",
    "story"
   ],
   "requested": "the perimeters of rectangle A (its area and one side given) and square B (its area given), and which is larger",
@@ -1965,7 +2000,9 @@
     ]
    }
   },
-  "fixed": {},
+  "fixed": {
+   "shape": "square"
+  },
   "checker": "larger_perimeter",
   "method": null
  },
@@ -2021,6 +2058,74 @@
   },
   "fixed": {},
   "checker": "angle_missing",
+  "method": null
+ },
+ {
+  "id": "angle_equation",
+  "givens": [
+   "whole",
+   "known",
+   "letter",
+   "story"
+  ],
+  "requested": "an equation, with a letter for the unknown part, for an angle made of a known part and an unknown part",
+  "params": {
+   "whole": {
+    "values": [
+     90,
+     120,
+     135,
+     180,
+     360
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "angle_equation",
+  "method": null
+ },
+ {
+  "id": "angle_equation_solve",
+  "givens": [
+   "whole",
+   "known",
+   "letter",
+   "story"
+  ],
+  "requested": "an equation for the unknown part of an angle, and its measure",
+  "params": {
+   "whole": {
+    "values": [
+     90,
+     120,
+     135,
+     180,
+     360
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "angle_equation_solve",
+  "method": null
+ },
+ {
+  "id": "angle_equation_straight",
+  "givens": [
+   "known",
+   "letter",
+   "story"
+  ],
+  "requested": "an equation, with a symbol for the unknown, for the other part of a straight angle split by a ray",
+  "params": {
+   "known": {
+    "range": [
+     10,
+     170
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "angle_equation_straight",
   "method": null
  },
  {
@@ -2200,6 +2305,40 @@
   "method": null
  },
  {
+  "id": "equations_mul_div",
+  "givens": [
+   "a",
+   "b",
+   "c",
+   "letter",
+   "story"
+  ],
+  "requested": "two equations for (a × b) ÷ c: the product found, then the share with a letter",
+  "params": {
+   "a": {
+    "range": [
+     2,
+     9
+    ]
+   },
+   "b": {
+    "range": [
+     6,
+     24
+    ]
+   },
+   "c": {
+    "range": [
+     2,
+     9
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "equations_mul_div",
+  "method": null
+ },
+ {
   "id": "mul_then_add",
   "givens": [
    "n",
@@ -2357,15 +2496,15 @@
   "method": null
  },
  {
-  "id": "estimate_left",
+  "id": "closest_left",
   "givens": [
    "goal",
    "done1",
    "done2",
-   "unit",
+   "cands",
    "story"
   ],
-  "requested": "about how many are left of goal after done1 and then done2, rounding each to the unit first",
+  "requested": "which candidate is closest to what is left of goal after done1 and then done2",
   "params": {
    "goal": {
     "range": [
@@ -2373,14 +2512,14 @@
      999
     ]
    },
-   "unit": {
+   "cands": {
     "values": [
-     10
+     4
     ]
    }
   },
   "fixed": {},
-  "checker": "estimate_left",
+  "checker": "closest_left",
   "method": null
  },
  {
@@ -2622,6 +2761,30 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
+  "id": "step:eq.decide_difference",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of eq.decide_difference",
+  "params": {},
+  "fixed": {},
+  "checker": "step:eq.decide_difference",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:eq.decide_addend",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of eq.decide_addend",
+  "params": {},
+  "fixed": {},
+  "checker": "step:eq.decide_addend",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
   "id": "step:rel.how_many_groups",
   "givens": [
    "in0"
@@ -2663,40 +2826,26 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:dec.read",
+  "id": "step:dec.read_model",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of dec.read",
+  "requested": "the result of one step of dec.read_model",
   "params": {},
   "fixed": {},
-  "checker": "step:dec.read",
+  "checker": "step:dec.read_model",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:frac.decide_scale_one",
+  "id": "step:rel.area",
   "givens": [
-   "in0",
-   "in1"
+   "in0"
   ],
-  "requested": "the result of one step of frac.decide_scale_one",
+  "requested": "the result of one step of rel.area",
   "params": {},
   "fixed": {},
-  "checker": "step:frac.decide_scale_one",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:frac.decide_same",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of frac.decide_same",
-  "params": {},
-  "fixed": {},
-  "checker": "step:frac.decide_same",
+  "checker": "step:rel.area",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2710,6 +2859,18 @@
   "params": {},
   "fixed": {},
   "checker": "step:frac.decide_scale_both",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:cnt.next",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of cnt.next",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cnt.next",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2917,18 +3078,6 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:rel.square_area",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of rel.square_area",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rel.square_area",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
   "id": "step:rect.meth_divide",
   "givens": [
    "in0",
@@ -3042,6 +3191,30 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
+  "id": "step:rel.square_area",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of rel.square_area",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rel.square_area",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:mul.square_fact",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of mul.square_fact",
+  "params": {},
+  "fixed": {},
+  "checker": "step:mul.square_fact",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
   "id": "step:sub.decide_regroup",
   "givens": [
    "in0",
@@ -3087,6 +3260,32 @@
   "params": {},
   "fixed": {},
   "checker": "step:dist.decide_from_number",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:est.meth_exact",
+  "givens": [
+   "in0",
+   "in1",
+   "in2"
+  ],
+  "requested": "the result of one step of est.meth_exact",
+  "params": {},
+  "fixed": {},
+  "checker": "step:est.meth_exact",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:cmp.decide_take",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of cmp.decide_take",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cmp.decide_take",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -3255,6 +3454,20 @@
   "params": {},
   "fixed": {},
   "checker": "step:card.decide_fits_high",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:card.put",
+  "givens": [
+   "in0",
+   "in1",
+   "in2"
+  ],
+  "requested": "the result of one step of card.put",
+  "params": {},
+  "fixed": {},
+  "checker": "step:card.put",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },

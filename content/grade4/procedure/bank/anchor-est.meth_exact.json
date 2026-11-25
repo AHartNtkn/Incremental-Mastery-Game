@@ -1,0 +1,36 @@
+{
+ "id": "anchor-est.meth_exact",
+ "family": "step:est.meth_exact",
+ "numbers": "written (the inputs of NYSTP-2026-19 step s2)",
+ "params": {},
+ "givens": {
+  "in0": 750,
+  "in1": 252,
+  "in2": 155
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "est.meth_exact",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2"
+     ],
+     "result": "work it out exactly",
+     "reason": "work it out exactly",
+     "kind": "decision",
+     "options": [
+      "work it out exactly",
+      "round each to the nearest ten first"
+     ],
+     "feature": "working it out always settles it; rounding each to the nearest ten first settles it when the estimate is nearest the same candidate"
+    }
+   ]
+  }
+ ]
+}

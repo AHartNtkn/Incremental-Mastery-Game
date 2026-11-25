@@ -44,9 +44,9 @@ reference; nothing here is a rule beyond this subject.
 7. ~~**"Closest to"** in NYSTP-2026-19 is the option format around an exact
    two-step subtraction; the family is the subtraction (S5).~~ Superseded:
    the item's standard (NY-4.OA.3b) is assessing reasonableness by
-   estimation, so the family is `estimate_left` (round each amount to the
+   ~~estimation, so the family is `estimate_left` (round each amount to the
    nearest ten, then subtract), the estimate the item scores (trace review
-   1, finding 34).
+   1, finding 34).~~ Superseded by item 59.
 
 ## Trace (P step 2)
 
@@ -170,7 +170,7 @@ The findings and their dispositions are in
     (`mul.missing_fact`, `add.missing_fact`, within the bounds of
     `div.fact` and `add.fact`). Both are traced (§7.16 rule 11; `taught:
     … by ×`). An equation is written in the form the method uses:
-    `total ÷ k = n` (`eq.write`) or `k × n = total` (`eq.write_missing`);
+    `total ÷ k = n` (`eq.write`) or `k × n = total` (`eq.write_missing`; keys renamed per form in item 58);
     the checker accepts both. *Amended by item 38: the method is now its own decision step (`meth.*`).*
 29. **Factor search** (replaces item 17). 1 and n first; then 2, 3, … in
     turn. Before each number, decide whether to try it: stop when it
@@ -476,7 +476,62 @@ two medium findings and five low ones.
     learner makes the same check in every column or place, and skipping it
     would need its own recognition that the rival cannot happen, which is
     a decision in itself (unlike a 0 below, which leaves nothing to
-    subtract, item 31). NYSTP-2026-19 keeps the estimate to the nearest
+    subtract, item 31). ~~NYSTP-2026-19 keeps the estimate to the nearest
     ten (item 7): the item's key, 350, is an option of the publisher's
     scoring format (S5, item 2), and the bank problem states its rounding,
-    so its answer is 340; the step types sampled are the same.
+    so its answer is 340; the step types sampled are the same.~~
+    Superseded by item 59.
+
+## Trace rework after review 9 (P step 2)
+
+Review 9 ([reviews/trace-review-9.md](reviews/trace-review-9.md)) found
+one severe and five medium findings. Three New York items were checked
+against the released test (nysedregents.org, 2024–2026 grade 4 released
+items); only the facts used are recorded here.
+
+58. **What the item shows decides what is read** (extends item 56).
+    A straight angle that is named, not measured, is recognised as 180°
+    (`ang.straight`; NYSTP-2024-7, whose item asks for the equation). An
+    item that asks for an equation has it written, one key per form
+    (`eq.write_difference`, `eq.write_missing_addend`,
+    `eq.write_quotient`, `eq.write_missing_factor`, `eq.write_product`;
+    `eq.write`/`eq.write_missing` are gone): for a missing part either
+    form is correct, so the form is a decision (`eq.decide_difference`,
+    `eq.decide_addend`; MCAS-2025-23, NYSTP-2025-43, NYSTP-2024-7); a
+    two-step story whose options are equations writes the product found
+    and then the share (NYSTP-2025-17). An item shown as an equation is a
+    clause that is the equation, read as one (`rel.equation_addend`;
+    MCAS-2024-5, MCAS-2026-19, NYSTP-2025-27). Items that show fraction
+    or decimal models give the models (`frac_compare_model`,
+    `frac_compare_model_write`, `equiv_test_model`, `dec_less_model` with
+    `dec.read_model`). Items that ask for the unit of a perimeter or area
+    give it (`unit.perimeter`, `unit.area`). Generated instances follow
+    their descriptions (a unit fraction in MCAS-2025-30, fractions
+    greater than 1 in MCAS-2025-38).
+59. **NYSTP-2026-19** (replaces item 7 and the item 57 sentence on it).
+    The released item gives four options, 250, 300, 350 and 400, which
+    are needed to state it, so they are givens (item 2's second case):
+    `closest_left` finds what is left and keeps the nearest option
+    (`cmp.decide_take`/`keep`). Working it out exactly always settles it;
+    rounding each amount to the nearest ten first is a second method
+    where it picks the same option (here 340, nearest 350), and refused
+    where it would not (`est.meth_exact`, `est.meth_round`). The story no
+    longer states a rounding.
+60. **Perimeter** (amends item 46). A rectangle's perimeter has three
+    traced methods: add the four sides, double a length plus a width, and
+    double each side and add (`meth.twice_each`, 2 × l + 2 × w, where
+    doubling is adding a number to itself as in item 55). A square's is
+    4 × its side: the square's 4 equal sides are `geo.side_count`, the
+    one key for that recognition, and `rel.square_perimeter` reads the
+    clause; adding a square's four equal sides is refused (§7.16 rule 11),
+    since the square interface takes the side count and the side.
+61. **Smaller rules from review 9.** Trading a whole writes it as parts
+    (`frac.whole_as`, item 51). Decimal counts are compared with their
+    shared unit as an input (`frac.cmp_like`), as fractions are. A card
+    goes in its place by `card.put`, which takes the checks made there
+    and the decisions that freed the bounds. **Kept:** `other_rectangle`
+    checks that the new sides differ from both old ones (one check when
+    they are equal); a rectangle is fixed by its area and perimeter, so a
+    different rectangle with the same area has a different perimeter, and
+    the item's answer is the sides. `pv.place_ratio` stays one step: the
+    digits are the same and the learner reads how far they moved.

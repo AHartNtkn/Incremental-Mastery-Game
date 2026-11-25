@@ -8,10 +8,10 @@
   "t": 65,
   "story": [
    {
-    "text": "Some tenths and 5/100 together make 65/100. How many tenths are there?",
+    "text": "□/10 + 5/100 = 65/100. What number goes in the box?",
     "asks": [
      {
-      "situation": "missing_part",
+      "situation": "equation_addend",
       "q": [
        65,
        5
@@ -28,7 +28,7 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "rel.missing_part",
+     "rule": "rel.equation_addend",
      "inputs": [
       "given:story#0"
      ],
@@ -36,7 +36,7 @@
       65,
       5
      ],
-     "reason": "65 in all, and 5 of it known: the rest is the missing part"
+     "reason": "the equation: 5 and the unknown make 65, so the unknown is the missing part"
     },
     {
      "id": "s2",

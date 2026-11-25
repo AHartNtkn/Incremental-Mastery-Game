@@ -52,7 +52,7 @@ def family(fid, givens, requested, params, checker, fixed=None):
             return finish(g) if g else g
         cls.draw = staticmethod(draw)
         cls.finish = staticmethod(finish)
-        if not hasattr(cls, "solve_all"):
+        if "solve_all" not in cls.__dict__:      # a subclass family runs its own solve
             cls.solve_all = staticmethod(lambda g, _s=cls.solve: _run_all(_s, g))
         FAMILIES[fid] = cls
         return cls
@@ -595,6 +595,8 @@ class EquivTestModel:
         ad = r.randint(2, 6)
         an = r.randint(1, ad - 1)
         k = r.randint(2, 3)
+        if ad * k > 12:       # a model is cut into at most 12 parts (cnt.parts)
+            return None
         return {"a_n": an, "a_d": ad, "model": [ad * k, an * k + r.choice([0, 0, 1])]}
 
     def solve(t):
@@ -606,9 +608,9 @@ class EquivTestModel:
 
 @family("equiv_test", ["a_n", "a_d", "c_n", "c_d"], "whether c_n/c_d equals a_n/a_d", {"a_d": {"range": [2, 12]}, "c_d": {"range": [2, 12]}}, "equiv_test")
 class EquivTest:
-    def draw(r):
+    def draw(r, over1=False):
         ad = r.randint(2, 6)
-        an = r.randint(1, ad - 1)
+        an = r.randint(ad + 1, 2 * ad - 1) if over1 else r.randint(1, ad - 1)
         k = r.randint(2, 3)
         return {"a_n": an, "a_d": ad, "c_n": an * k + r.choice([0, 0, 1]), "c_d": ad * k}
 
@@ -617,7 +619,7 @@ class EquivTest:
         return ans(t, [t.step("test.is_equal", [rel], "the fractions are equivalent only if the relation is =" + (": it is" if rel.value == "=" else f": it is {rel.value}, so they are not"))])
 
 
-@family("frac_compare", ["a_n", "a_d", "c_n", "c_d"], "the relation between a_n/a_d and c_n/c_d", {"a_d": {"range": [2, 9]}, "c_d": {"range": [2, 9]}}, "frac_relation")
+# no sampled item uses frac_compare since review 9 (its items show models or ask for units); kept for the families built on it
 class FracCompare:
     def draw(r):
         ad, cd = r.randint(2, 9), r.randint(2, 9)
@@ -625,6 +627,35 @@ class FracCompare:
 
     def solve(t):
         return ans(t, [frac_rel(t)])
+
+
+def read_model(t, m, which):
+    d = t.step("cnt.parts", [m], f"count the equal parts of the {which} model")
+    n = t.step("cnt.shaded", [m], f"count the shaded parts of the {which} model")
+    return n, d
+
+
+@family("frac_compare_model", ["models"], "the relation between the fractions shown by two models of the same size and shape",
+        {"parts": {"range": [2, 12]}}, "frac_relation_model")
+class FracCompareModel:
+    def draw(r):
+        g = FracCompare.draw(r)
+        return g and {"models": [[g["a_d"], g["a_n"]], [g["c_d"], g["c_n"]]]}
+
+    def solve(t):
+        m = items(t, "models")
+        (a_n, a_d), (c_n, c_d) = read_model(t, m[0], "first"), read_model(t, m[1], "second")
+        return ans(t, [frac_compare(t, a_n, a_d, c_n, c_d)])
+
+
+@family("frac_compare_model_write", ["models"], "the fractions shown by two models of the same size and shape, and their relation",
+        {"parts": {"range": [2, 12]}}, "frac_relation_model_write")
+class FracCompareModelWrite(FracCompareModel):
+    def solve(t):
+        m = items(t, "models")
+        (a_n, a_d), (c_n, c_d) = read_model(t, m[0], "first"), read_model(t, m[1], "second")
+        rel = frac_compare(t, a_n, a_d, c_n, c_d)
+        return ans(t, [a_n, a_d, c_n, c_d, rel], "the two fractions and the symbol between them")
 
 
 @family("frac_compare_test", ["a_n", "a_d", "op", "c_n", "c_d"], "whether a_n/a_d op c_n/c_d is true",
@@ -824,10 +855,12 @@ class MixedMissing:
         return {**g, "story": [Pt(f"A trail is {w2} {n2}/{d} miles long, and a hiker has walked {w1} {n1}/{d} miles of it. How many miles are left to walk?",
                                   A("missing_part", [w2, n2, w1, n1]))]}
 
-    def solve(t):
+    WHY = "{w2} {n2}/{d} miles in all, and {w1} {n1}/{d} of it walked: what is left is the missing part"
+
+    @classmethod
+    def solve(cls, t):
         g = t.givens
-        o, xs = setup(t, t.g("story")[0], why=f"{g['w2']} {g['n2']}/{g['d']} miles in all, and {g['w1']} {g['n1']}/{g['d']} of it walked: "
-                                                 "what is left is the missing part")
+        o, xs = setup(t, t.g("story")[0], why=cls.WHY.format(**g))
         d = t.g("d")
         if mix_method(t, [*xs, d]) == MIX_METHODS[0]:
             w, n = mixed_sub(t, xs[0], xs[1], xs[2], xs[3], d)
@@ -835,6 +868,16 @@ class MixedMissing:
             a, b = to_improper(t, xs[0], xs[1], d), to_improper(t, xs[2], xs[3], d)
             w, n = make_wholes(t, sub_any(t, a, b, "the parts in all", "the parts walked"), d)
         return mixed_answer(t, w, n, d)
+
+
+@family("mixed_missing_eq", ["w1", "n1", "w2", "n2", "d", "story"], "the unknown addend of w1 n1/d + ? = w2 n2/d, shown as an equation",
+        {"d": {"range": [2, 12]}}, "mixed_missing")
+class MixedMissingEq(MixedMissing):
+    WHY = "the equation: {w1} {n1}/{d} and the unknown make {w2} {n2}/{d}, so the unknown is the missing part"
+
+    def tell(g):
+        w1, n1, w2, n2, d = (g[k] for k in ("w1", "n1", "w2", "n2", "d"))
+        return {**g, "story": [Pt(f"{w1} {n1}/{d} + □ = {w2} {n2}/{d}. What goes in the box?", A("equation_addend", [w2, n2, w1, n1]))]}
 
 
 @family("mixed_from_model", ["shapes"], "the mixed number shown by equal shapes, each cut into the same number of equal parts",
@@ -959,9 +1002,9 @@ def same_parts(t, sh):
 
 @family("model_product", ["shapes"], "the product shown by equal shapes with the same fraction shaded", {"shapes": {"range": [2, 5]}, "parts": {"range": [3, 8]}}, "model_product")
 class ModelProduct:
-    def draw(r):
+    def draw(r, unit=False):
         p, s = r.randint(3, 8), r.randint(2, 4)
-        return {"shapes": [[p, r.randint(1, p - 1)]] * s}
+        return {"shapes": [[p, 1 if unit else r.randint(1, p - 1)]] * s}
 
     def solve(t):
         sh = items(t, "shapes")
@@ -1072,7 +1115,8 @@ class THMissing:
         return {"b": b, "t": 10 * a + b}
 
     def tell(g):
-        return {**g, "story": [Pt(f"Some tenths and {g['b']}/100 together make {g['t']}/100. How many tenths are there?", A("missing_part", [g["t"], g["b"]]))]}
+        # the item shows an equation, so the clause is the equation, read as one (review 9 M-5)
+        return {**g, "story": [Pt(f"□/10 + {g['b']}/100 = {g['t']}/100. What number goes in the box?", A("equation_addend", [g["t"], g["b"]]))]}
 
     def solve(t):
         o, xs = setup(t, t.g("story")[0], show=None)
@@ -1117,9 +1161,12 @@ def dec_rel(t):
         t.step("frac.decide_scale_one", [xd, yd], "one is in tenths and one in hundredths: write the tenths as hundredths", opts)
         if xd.value == 10:
             xn = t.step("pv.times10", [xn], f"{xn.value} tenths is {xn.value * 10} hundredths")
+            xd = yd
         else:
             yn = t.step("pv.times10", [yn], f"{yn.value} tenths is {yn.value * 10} hundredths")
-    return t.step("cmp.whole", [xn, yn], f"same-size parts, so compare how many: {xn.value} and {yn.value}")
+            yd = xd
+    # the same unit read off both is what lets the counts be compared (review 9 L-1)
+    return t.step("frac.cmp_like", [xn, xd, yn, yd], f"same-size parts, so compare how many: {xn.value} and {yn.value}")
 
 
 def _fmt(v):
@@ -1216,13 +1263,29 @@ class DecBetween:
         return ans(t, [t.step("dec.write", [n, D], f"{n.value} {'hundredths' if D.value == 100 else 'tenths'} as a decimal")])
 
 
-@family("dec_less", ["x"], "a decimal less than x (and more than 0)", {"x": {"range": [2, 99]}}, "dec_less")
+# no sampled item uses dec_less since review 9 (its items show models or ask for units); kept for the families built on it
 class DecLess:
     def draw(r):
         return {"x": f"0.{r.randint(2, 99):02d}"}
 
     def solve(t):
         xn, xd = read_dec(t, t.g("x"))
+        if range_method(t, [xn]) == RANGE_METHODS[0]:
+            n = t.step("cnt.prev", [xn], f"one less: {xn.value - 1}")
+        else:
+            n = choose_checked(t, [xn], max(1, xn.value // 2), xn.value + max(1, xn.value // 2) if xn.value + max(1, xn.value // 2) <= 99 else None,
+                               lambda n: [t.step("cmp.whole", [n, xn], f"{n.value} against {xn.value}")])
+        return ans(t, [t.step("dec.write", [n, xd], f"{n.value} {'hundredths' if xd.value == 100 else 'tenths'} as a decimal")])
+
+
+@family("dec_less_model", ["model"], "a decimal less than the one a decimal model shows (and more than 0)", {"x": {"range": [2, 99]}}, "dec_less_model")
+class DecLessModel:
+    def draw(r):
+        return {"model": [100, r.randint(2, 99)]}
+
+    def solve(t):
+        x = t.step("dec.read_model", [t.g("model")], "the grid is cut into equal parts: count the shaded ones")
+        xn, xd = x[0], x[1]
         if range_method(t, [xn]) == RANGE_METHODS[0]:
             n = t.step("cnt.prev", [xn], f"one less: {xn.value - 1}")
         else:
@@ -1346,23 +1409,27 @@ def rect_area(t, part, i=0):
     return multiply(t, xs[0], xs[1], "the length", "the width")
 
 
-PERIM = ["add the four sides", "double a length plus a width"]
+PERIM = ["add the four sides", "double a length plus a width", "double each side and add"]
+PERIM_METH = {PERIM[0]: "meth.add_sides", PERIM[1]: "meth.double_sum", PERIM[2]: "meth.twice_each"}
 
 
 def rect_perim(t, part, i=0, extra=()):
-    """Two taught methods (LOG item 46): add the four sides, or 2 × (l + w)."""
+    """Three taught methods (LOG items 46, 58): add the four sides, 2 × (l + w), or 2 × l + 2 × w."""
     o, xs = setup(t, part, i, extra=extra)
     sides = Ref(xs[0].ref.rsplit("#", 1)[0], [x.value for x in xs])
     m = t.pick(f"perimeter/{part.ref}/{i}", PERIM, "the perimeter")
-    t.step("meth.add_sides" if m == PERIM[0] else "meth.double_sum", [sides], m,
-           (PERIM, "either works: the four sides are two lengths and two widths"), result=m)
+    t.step(PERIM_METH[m], [sides], m, (PERIM, "each works: the four sides are two lengths and two widths"), result=m)
     if m == PERIM[0]:
         return add_many(t, xs, "the sides")
+    if m == PERIM[2]:      # double each: add it to itself, as in doubling the sum
+        dl = add_any(t, xs[0], xs[0], "the length", "the same again")
+        dw = add_any(t, xs[1], xs[1], "the width", "the same again")
+        return add_any(t, dl, dw, "two lengths", "two widths")
     half = add_any(t, xs[0], xs[1], "the length", "the width")
     return add_any(t, half, half, "a length and a width", "the same again")      # double it: add it to itself, at any size
 
 
-@family("rect_area", ["l", "w", "story"], "the area of an l by w rectangle, in square units", {"l": {"range": [2, 12]}, "w": {"range": [2, 9]}}, "area")
+# no sampled item uses rect_area since review 9 (its items show models or ask for units); kept for the families built on it
 class RectArea:
     def draw(r):
         return {"l": r.randint(2, 12), "w": r.randint(2, 9)}
@@ -1374,7 +1441,7 @@ class RectArea:
         return ans(t, [rect_area(t, t.g("story")[0])])
 
 
-@family("rect_perimeter", ["l", "w", "story"], "the perimeter of an l by w rectangle", {"l": {"range": [3, 25]}, "w": {"range": [2, 20]}}, "perimeter")
+# no sampled item uses rect_perimeter since review 9 (its items show models or ask for units); kept for the families built on it
 class RectPerimeter:
     def draw(r):
         return {"l": r.randint(3, 25), "w": r.randint(2, 20)}
@@ -1385,6 +1452,39 @@ class RectPerimeter:
 
     def solve(t):
         return ans(t, [rect_perim(t, t.g("story")[0])])
+
+
+@family("rect_area_units", ["l", "w", "unit", "story"], "the area of an l by w rectangle and the unit it is measured in",
+        {"l": {"range": [2, 12]}, "w": {"range": [2, 9]}}, "area_units")
+class RectAreaUnits:
+    def draw(r):
+        return {"l": r.randint(2, 12), "w": r.randint(2, 9), "unit": r.choice(["centimeters", "meters", "inches", "feet"])}
+
+    def tell(g):
+        return {**g, "story": [{**Pt(f"A rectangle is {g['l']} {g['unit']} long and {g['w']} {g['unit']} wide. What is its area, and in what unit?",
+                                     A("area", [g["l"], g["w"]])), "unit": g["unit"]}]}
+
+    def solve(t):
+        a = rect_area(t, t.g("story")[0])
+        u = t.step("unit.area", [t.g("story")[0]], f"the sides are in {t.givens['unit']}, so the area is in square {t.givens['unit']}")
+        return ans(t, [a, u], "the area and its unit")
+
+
+@family("rect_perimeter_units", ["l", "w", "unit", "story"], "the perimeter of an l by w rectangle and the unit it is measured in",
+        {"l": {"range": [3, 25]}, "w": {"range": [2, 20]}}, "perimeter_units")
+class RectPerimeterUnits:
+    def draw(r):
+        return {"l": r.randint(3, 25), "w": r.randint(2, 20), "unit": r.choice(["centimeters", "meters", "inches", "feet"])}
+
+    def tell(g):
+        l, w = g["l"], g["w"]
+        return {**g, "story": [{**Pt(f"A rectangle is {l} {g['unit']} long and {w} {g['unit']} wide. What is its perimeter, and in what unit?",
+                                     A("perimeter", [l, w, l, w])), "unit": g["unit"]}]}
+
+    def solve(t):
+        p = rect_perim(t, t.g("story")[0])
+        u = t.step("unit.perimeter", [t.g("story")[0]], f"the sides are in {t.givens['unit']}, so the distance around is in {t.givens['unit']}")
+        return ans(t, [p, u], "the perimeter and its unit")
 
 
 @family("area_perimeter", ["l", "w", "story"], "the area and the perimeter of an l by w rectangle", {"l": {"range": [3, 12]}, "w": {"range": [2, 9]}}, "area_perimeter")
@@ -1432,8 +1532,8 @@ class SquareSide:
         return ans(t, [unknown(t, o.value, xs, lambda a, b: quotient(t, a, b, "the perimeter"))])
 
 
-@family("larger_perimeter", ["A1", "s1", "A2", "story"], "the perimeters of rectangle A (its area and one side given) and square B (its area given), and which is larger",
-        {"A": {"range": [4, 81]}, "s": {"range": [2, 9]}}, "larger_perimeter")
+@family("larger_perimeter", ["A1", "s1", "A2", "shape", "story"], "the perimeters of rectangle A (its area and one side given) and square B (its area given), and which is larger",
+        {"A": {"range": [4, 81]}, "s": {"range": [2, 9]}}, "larger_perimeter", fixed={"shape": "square"})
 class LargerPerimeter:
     def draw(r):
         a, b, c = (r.randint(2, 9) for _ in range(3))
@@ -1446,7 +1546,7 @@ class LargerPerimeter:
             Pt(f"Rectangle A covers {A1} square units and is {s1} units long, and square B covers {A2} square units.",
                A("area_side", [A1, s1]), A("square_area", [A2])),
             Pt("What is the perimeter of each shape, and which perimeter is greater?",
-               A("perimeter", [s1, o1, s1, o1]), A("perimeter", [sq, sq, sq, sq]))]}
+               A("perimeter", [s1, o1, s1, o1]), A("square_perimeter", [4, sq]))]}
 
     def solve(t):
         out = []
@@ -1456,7 +1556,13 @@ class LargerPerimeter:
                 other = t.step("mul.square_fact", [xs[0]], f"which number times itself is {xs[0].value}? {round(xs[0].value ** 0.5)} × {round(xs[0].value ** 0.5)} = {xs[0].value}")
             else:
                 other = unknown(t, o.value, xs, lambda a, b: quotient(t, a, b, "the area"))
-            out.append(rect_perim(t, t.g("story")[1], i, extra=[other]))
+            if i == 0:
+                out.append(rect_perim(t, t.g("story")[1], i, extra=[other]))
+            else:
+                # a square: 4 equal sides, so 4 times the side (LOG item 58; review 9 M-4)
+                four = t.step("geo.side_count", [t.g("shape")], "a square has 4 equal sides")
+                o, ys = setup(t, t.g("story")[1], i, extra=[four, other])
+                out.append(multiply(t, ys[0], ys[1], "the sides", "the side"))
         rel = t.step("cmp.whole", out, f"compare {out[0].value} and {out[1].value}")
         return ans(t, [out[0], out[1], rel], "both perimeters and which is larger")
 
@@ -1543,6 +1649,71 @@ class AngleMissing:
         if len(xs) > 2:
             return ans(t, [missing_part_of(t, xs[0], xs[1:])])
         return ans(t, [unknown(t, o.value, xs, lambda w, k: sub_any(t, w, k, "the whole", "the known part"))])
+
+
+EQ_FORMS = ["whole − part", "part + ? = whole"]
+
+
+def part_equation(t, r, xs, L, what):
+    """An equation for a missing part, with a letter for it: `whole − part = x` or `part + x = whole`.
+    Either is a correct equation whatever the numbers, so the form is a decision (review 9 M-5)."""
+    rel = Ref(xs[0].ref.rsplit("#", 1)[0], [x.value for x in xs])
+    f = t.pick("equation_form", EQ_FORMS, "the equation")
+    t.step("eq.decide_difference" if f == EQ_FORMS[0] else "eq.decide_addend", [rel], f"write it as {f}",
+           (EQ_FORMS, "either is a correct equation: the whole less the known part, or the known part plus the unknown"), result=f)
+    if f == EQ_FORMS[0]:
+        return t.step("eq.write_difference", [xs[0], xs[1], L], f"write the equation, with {L.value if L.value == '?' else 'the letter ' + L.value} for {what}")
+    return t.step("eq.write_missing_addend", [xs[1], L, xs[0]], f"write the equation, with {L.value if L.value == '?' else 'the letter ' + L.value} for {what}")
+
+
+@family("angle_equation", ["whole", "known", "letter", "story"], "an equation, with a letter for the unknown part, for an angle made of a known part and an unknown part",
+        {"whole": {"values": [90, 120, 135, 180, 360]}}, "angle_equation")
+class AngleEquation:
+    def draw(r):
+        g = AngleMissing.draw(r)
+        return {**g, "letter": "x"}
+
+    def tell(g):
+        return {**g, "story": [Pt(f"An angle of {g['whole']}° is made of two angles, and one of them measures {g['known'][0]}°. "
+                                  f"Write an equation with the letter {g['letter']} for the measure of the other angle.",
+                                  A("missing_part", [g["whole"], *g["known"]]))]}
+
+    def solve(t):
+        o, xs = setup(t, t.g("story")[0])
+        return ans(t, [part_equation(t, None, xs, t.g("letter"), "the unknown angle")])
+
+
+@family("angle_equation_solve", ["whole", "known", "letter", "story"], "an equation for the unknown part of an angle, and its measure",
+        {"whole": {"values": [90, 120, 135, 180, 360]}}, "angle_equation_solve")
+class AngleEquationSolve(AngleEquation):
+    def tell(g):
+        return {**g, "story": [Pt(f"An angle of {g['whole']}° is made of two angles, and one of them measures {g['known'][0]}°. "
+                                  f"Write and solve an equation with the letter {g['letter']} for the measure of the other angle.",
+                                  A("missing_part", [g["whole"], *g["known"]]))]}
+
+    def solve(t):
+        o, xs = setup(t, t.g("story")[0])
+        eq = part_equation(t, None, xs, t.g("letter"), "the unknown angle")
+        # either form is solved by taking the known part from the whole
+        return ans(t, [eq, sub_any(t, xs[0], xs[1], "the whole", "the known part")], "the equation and the measure")
+
+
+@family("angle_equation_straight", ["known", "letter", "story"], "an equation, with a symbol for the unknown, for the other part of a straight angle split by a ray",
+        {"known": {"range": [10, 170]}}, "angle_equation_straight")
+class AngleEquationStraight:
+    def draw(r):
+        return {"known": [r.randint(10, 170)], "letter": "?"}
+
+    def tell(g):
+        return {**g, "story": [Pt(f"A ray splits a straight angle into two angles, and one of them measures {g['known'][0]}°. "
+                                  f"Write an equation, with {g['letter']} for the measure of the other angle, that finds it.",
+                                  A("missing_part", [180, g["known"][0]], named="straight"))]}
+
+    def solve(t):
+        # the 180 is not shown: a straight angle is known to measure 180° (review 9 S-1)
+        s = t.step("ang.straight", [t.g("story")[0]], "a straight angle measures 180°")
+        o, xs = setup(t, t.g("story")[0], extra=[s])
+        return ans(t, [part_equation(t, None, xs, t.g("letter"), "the other angle")])
 
 
 @family("angle_sum", ["parts", "story"], "the measure of an angle made of the given parts", {"parts": {"range": [2, 3]}}, "angle_sum")
@@ -1654,6 +1825,32 @@ class MulThenDiv:
         return ans(t, [unknown(t, o.value, ys, lambda a, b: quotient(t, a, b, "the pencils"))])
 
 
+@family("equations_mul_div", ["a", "b", "c", "letter", "story"], "two equations for (a × b) ÷ c: the product found, then the share with a letter",
+        {"a": {"range": [2, 9]}, "b": {"range": [6, 24]}, "c": {"range": [2, 9]}}, "equations_mul_div")
+class EquationsMulDiv:
+    def draw(r):
+        g = MulThenDiv.draw(r)
+        return g and {**g, "letter": "c"}
+
+    def tell(g):
+        a, b, c, L = g["a"], g["b"], g["c"], g["letter"]
+        return {**g, "story": [Pt(f"Sam buys {a} packs with {b} cards in each,", A("equal_groups_total", [a, b])),
+                               Pt(f"and shares all the cards equally among {c} friends. Write an equation for the number of cards, "
+                                  f"and an equation with the letter {L} for the cards each friend gets.", A("share_equally", [a * b, c]))]}
+
+    def solve(t):
+        o, xs = setup(t, t.g("story")[0])
+        p = multiply(t, xs[0], xs[1], "the packs", "the cards in a pack")
+        e1 = t.step("eq.write_product", [xs[0], xs[1], p], "write the first equation, with the number of cards found")
+        o, ys = setup(t, t.g("story")[1], extra=[p])
+        L = t.g("letter")
+        if o.value == "×":
+            e2 = t.step("eq.write_missing_factor", [ys[0], L, ys[1]], f"write the second equation, with the letter {L.value} for each friend's cards")
+        else:
+            e2 = t.step("eq.write_quotient", [ys[0], ys[1], L], f"write the second equation, with the letter {L.value} for each friend's cards")
+        return ans(t, [e1, e2], "the two equations")
+
+
 @family("mul_then_add", ["n", "p1", "p2", "story"], "the total cost: n items at p1 each and n at p2 each",
         {"n": {"range": [12, 90]}, "p1": {"range": [2, 9]}, "p2": {"range": [2, 9]}}, "chain_mul_add")
 class MulThenAdd:
@@ -1749,10 +1946,10 @@ class EquationDiv:
         o, xs = setup(t, t.g("story")[0])
         L = t.g("letter")
         if o.value == "×":
-            eq = t.step("eq.write_missing", [xs[0], o, L, xs[1]], "write the equation, with the letter for the number of pens")
+            eq = t.step("eq.write_missing_factor", [xs[0], L, xs[1]], "write the equation, with the letter for the number of pens")
             n = t.step("mul.missing_fact", xs, f"{xs[0].value} × what is {xs[1].value}? {xs[1].value // xs[0].value}")
         else:
-            eq = t.step("eq.write", [xs[0], o, xs[1], L], "write the equation, with the letter for the number of pens")
+            eq = t.step("eq.write_quotient", [xs[0], xs[1], L], "write the equation, with the letter for the number of pens")
             n = quotient(t, xs[0], xs[1], "the dollars spent")
         return ans(t, [eq, n], "the equation and the number")
 
@@ -1776,23 +1973,73 @@ class EstimateTotal:
         return ans(t, [add_many(t, xs, "the rounded numbers")])
 
 
-@family("estimate_left", ["goal", "done1", "done2", "unit", "story"], "about how many are left of goal after done1 and then done2, rounding each to the unit first",
-        {"goal": {"range": [300, 999]}, "unit": {"values": [10]}}, "estimate_left")
-class EstimateLeft:
+EST = ["work it out exactly", "round each to the nearest ten first"]
+
+
+def closest_of(t, x, cands, unit):
+    """The candidate nearest x: for each, how far it is (the larger less the smaller), keeping the nearest so far."""
+    best, bestd = None, None
+    opts = (["take the new one", "keep the one you have"], "the new candidate is closer than the best so far")
+    dopts = (["take the number from it", "take it from the number"], "the candidate is above the number")
+    for c in cands:
+        rel = t.step("cmp.whole", [c, x], f"is {c.value:,} above or below {x.value:,}?")
+        if rel.value == ">":
+            t.step("dist.decide_from_candidate", [rel], f"{c.value:,} is above {x.value:,}: the distance is {c.value:,} − {x.value:,}", dopts)
+            dist = sub_any(t, c, x, "the candidate", "the number")
+        else:
+            t.step("dist.decide_from_number", [rel], f"{c.value:,} is below {x.value:,}: the distance is {x.value:,} − {c.value:,}", dopts)
+            dist = sub_any(t, x, c, "the number", "the candidate")
+        if best is None:
+            best, bestd = c, dist
+            continue
+        rr = t.step("cmp.whole", [dist, bestd], f"{dist.value:,} {unit} away, against {bestd.value:,} for the best so far")
+        if rr.value == "<":
+            t.step("cmp.decide_take", [rr], f"{c.value:,} is closer", opts)
+            best, bestd = c, dist
+        else:
+            t.step("cmp.decide_keep", [rr], f"{best.value:,} is still closer", opts)
+    return best
+
+
+def _nearest(x, cands):
+    return min(cands, key=lambda c: abs(c - x))
+
+
+@family("closest_left", ["goal", "done1", "done2", "cands", "story"], "which candidate is closest to what is left of goal after done1 and then done2",
+        {"goal": {"range": [300, 999]}, "cands": {"values": [4]}}, "closest_left")
+class ClosestLeft:
     def draw(r):
         g = r.randint(300, 999)
-        return {"goal": g, "done1": r.randint(50, g // 3), "done2": r.randint(50, g // 3), "unit": 10}
+        d1, d2 = r.randint(50, g // 3), r.randint(50, g // 3)
+        x = g - d1 - d2
+        near = (x + 25) // 50 * 50
+        start = max(0, near - 50 * r.randint(0, 3))
+        cands = [start + 50 * i for i in range(4)]
+        ds = sorted(abs(c - x) for c in cands)
+        return {"goal": g, "done1": d1, "done2": d2, "cands": cands} if ds[0] < ds[1] else None
 
     def tell(g):
-        rg, r1, r2 = ((g[k] + 5) // 10 * 10 for k in ("goal", "done1", "done2"))
-        return {**g, "story": [Pt(f"A class wants to read {g['goal']} pages and reads {g['done1']} pages one week and {g['done2']} pages the next. "
-                                  "About how many pages are left to read, if each number is rounded to the nearest ten?",
-                                  A("missing_part", [rg, r1, r2]))]}
+        cs = ", ".join(str(c) for c in g["cands"][:-1]) + f" or {g['cands'][-1]}"
+        return {**g, "story": [Pt(f"A puzzle has {g['goal']} pieces. {g['done1']} pieces are put in on the first day and {g['done2']} on the second. "
+                                  f"Which is closest to the number of pieces still to put in: {cs}?",
+                                  A("missing_part", [g["goal"], g["done1"], g["done2"]]))]}
 
     def solve(t):
-        rs = [round_to(t, t.g(k), t.g("unit"), "the number of pages") for k in ("goal", "done1", "done2")]
-        o, xs = setup(t, t.g("story")[0], extra=rs)
-        return ans(t, [missing_part_of(t, xs[0], xs[1:], "the pages read")])
+        o, xs = setup(t, t.g("story")[0])
+        g = t.givens
+        exact = g["goal"] - g["done1"] - g["done2"]
+        rnd = P._round(g["goal"], 10) - P._round(g["done1"], 10) - P._round(g["done2"], 10)
+        # rounding first is a method only where it picks the same candidate (otherwise it is refused)
+        ms = EST if _nearest(rnd, g["cands"]) == _nearest(exact, g["cands"]) else EST[:1]
+        m = t.pick("estimate", ms, "what is left")
+        if len(ms) > 1:
+            t.step("est.meth_exact" if m == EST[0] else "est.meth_round", xs, m,
+                   (ms, "working it out always settles it; rounding each to the nearest ten first settles it when the estimate is nearest the same candidate"), result=m)
+        if m == EST[1]:
+            ten = Ref("place:tens", 10)      # the rounding place, named by the method (not an input of any step)
+            xs = [round_to(t, x, ten, "the number of pieces") for x in xs]
+        left = missing_part_of(t, xs[0], xs[1:], "the pieces put in")
+        return ans(t, [closest_of(t, left, items(t, "cands"), "pieces")])
 
 
 # ============================================================ number names, scales, cards
@@ -1903,7 +2150,7 @@ class RoundCards:
                 return [digits[k]]
             return sorted(left, reverse=(want == "greatest"))
 
-        def place(k, picked, tight_lo, tight_hi):
+        def place(k, picked, tight_lo, tight_hi, free=()):
             """Fill place k (0 = thousands). Returns the cards placed from here on, or None if stuck."""
             left = list(cards)
             for p_ in picked:
@@ -1920,33 +2167,40 @@ class RoundCards:
                            f"the {'largest' if want == 'greatest' else 'smallest'} card not yet tried here: {c}", result=c)
                 tried.append(c)
                 rl = rh = "<"
+                lic = []
                 if tight_lo:
                     rl = t.step("cmp.digits", [cref, L[pk]], f"{c} against {L[pk].value}, the {PLACE[pk]} of {lo_v:,}")
                     if rl.value == "<":
                         t.step("card.decide_too_small", [rl], f"{c} is less than {L[pk].value}: the number would be below {lo_v:,}", lopts)
                         continue
-                    t.step("card.decide_fits_low", [rl], f"{c} is not less than {L[pk].value}", lopts)
+                    lic.append(t.step("card.decide_fits_low", [rl], f"{c} is not less than {L[pk].value}", lopts))
                 if tight_hi:
                     rh = t.step("cmp.digits", [cref, H[pk]], f"{c} against {H[pk].value}, the {PLACE[pk]} of {hi.value:,}")
                     if rh.value == ">":
                         t.step("card.decide_too_big", [rh], f"{c} is more than {H[pk].value}: the number would be above {hi.value:,}", hopts)
                         continue
-                    t.step("card.decide_fits_high", [rh], f"{c} is not more than {H[pk].value}", hopts)
-                d = t.step("copy", [cref], f"put the {c} in {where}" + ("" if tight_lo or tight_hi else ": the number is already inside the range, so the card fits"))
+                    lic.append(t.step("card.decide_fits_high", [rh], f"{c} is not more than {H[pk].value}", hopts))
+                # the checks here, and the decisions that freed the bounds, let the card go here (review 9 L-2)
+                d = t.step("card.put", [cref, *lic, *free], f"put the {c} in {where}" + ("" if tight_lo or tight_hi else ": the number is already inside the range, so the card fits"))
                 if k == 3:
                     return [d]
                 # does each bound still bind the places below? only while the digits so far equal its digits (LOG item 48)
                 bopts = (["still binds", "no longer binds"], "the card equals the bound's digit in this place")
                 nlo, nhi = tight_lo and rl.value == "=", tight_hi and rh.value == "="
+                nfree = list(free)
                 if tight_lo:
-                    t.step("card.decide_low_binds" if nlo else "card.decide_low_free", [rl],
+                    bl = t.step("card.decide_low_binds" if nlo else "card.decide_low_free", [rl],
                            f"{c} equals {L[pk].value}: the least number still limits the next place" if nlo else
                            f"{c} is more than {L[pk].value}: the number is above {lo_v:,} whatever comes next", bopts)
+                    if not nlo:
+                        nfree.append(bl)
                 if tight_hi:
-                    t.step("card.decide_high_binds" if nhi else "card.decide_high_free", [rh],
+                    bh = t.step("card.decide_high_binds" if nhi else "card.decide_high_free", [rh],
                            f"{c} equals {H[pk].value}: the greatest number still limits the next place" if nhi else
                            f"{c} is less than {H[pk].value}: the number is below {hi.value:,} whatever comes next", bopts)
-                rest = place(k + 1, picked + [d], nlo, nhi)
+                    if not nhi:
+                        nfree.append(bh)
+                rest = place(k + 1, picked + [d], nlo, nhi, nfree)
                 if rest is not None:
                     return [d] + rest
             return None

@@ -94,13 +94,16 @@ Find the denominator that makes c_n/? equal to a_n/a_d. Givens: a_n, a_d, c_n. C
 Find how many parts of a model cut into equal parts make a_n/a_d. Givens: a_n, a_d, model. Checker: `model_parts_for`. Items: NYSTP-2025-30.
 
 ## equiv_test_model
-Find whether the shaded model shows a_n/a_d. Givens: a_n, a_d, model. Checker: `equiv_test_model`. Items: NYSTP-2026-10.
+Find whether the shaded model shows a_n/a_d. Givens: a_n, a_d, model. Checker: `equiv_test_model`. Items: MCAS-2026-34, NYSTP-2026-10.
 
 ## equiv_test
-Find whether c_n/c_d equals a_n/a_d. Givens: a_n, a_d, c_n, c_d. Checker: `equiv_test`. Items: MCAS-2025-38, MCAS-2026-34, NYSTP-2025-24.
+Find whether c_n/c_d equals a_n/a_d. Givens: a_n, a_d, c_n, c_d. Checker: `equiv_test`. Items: MCAS-2025-38, NYSTP-2025-24.
 
-## frac_compare
-Find the relation between a_n/a_d and c_n/c_d. Givens: a_n, a_d, c_n, c_d. Checker: `frac_relation`. Items: MCAS-2024-25, MCAS-2026-24.
+## frac_compare_model
+Find the relation between the fractions shown by two models of the same size and shape. Givens: models. Checker: `frac_relation_model`. Items: MCAS-2024-25.
+
+## frac_compare_model_write
+Find the fractions shown by two models of the same size and shape, and their relation. Givens: models. Checker: `frac_relation_model_write`. Items: MCAS-2026-24.
 
 ## frac_compare_test
 Find whether a_n/a_d op c_n/c_d is true. Givens: a_n, a_d, op, c_n, c_d. Checker: `frac_relation_test`. Items: MCAS-2024-31, MCAS-2025-1, NYSTP-2024-33, NYSTP-2026-5, NYSTP-2026-16.
@@ -136,7 +139,10 @@ Find w1 n1/d + w2 n2/d − w3 n3/d as a mixed number. Givens: w1, n1, w2, n2, w3
 Find w1 n1/d − w2 n2/d as a mixed number. Givens: w1, n1, w2, n2, d. Checker: `mixed_difference`. Items: MCAS-2025-3d, MCAS-2026-18, NYSTP-2024-22, NYSTP-2026-26.
 
 ## mixed_missing
-Find the number to add to w1 n1/d to make w2 n2/d, told as a story. Givens: w1, n1, w2, n2, d, story. Checker: `mixed_missing`. Items: MCAS-2026-38, NYSTP-2025-27.
+Find the number to add to w1 n1/d to make w2 n2/d, told as a story. Givens: w1, n1, w2, n2, d, story. Checker: `mixed_missing`. Items: MCAS-2026-38.
+
+## mixed_missing_eq
+Find the unknown addend of w1 n1/d + ? = w2 n2/d, shown as an equation. Givens: w1, n1, w2, n2, d, story. Checker: `mixed_missing`. Items: NYSTP-2025-27.
 
 ## mixed_from_model
 Find the mixed number shown by equal shapes, each cut into the same number of equal parts. Givens: shapes. Checker: `mixed_from_model`. Items: NYSTP-2026-37.
@@ -195,8 +201,8 @@ Find the tick (counting from 0, with the line's ticks per whole) where n/d lies.
 ## dec_between
 Find a decimal between x and y. Givens: x, y. Checker: `dec_between`. Items: MCAS-2024-28b.
 
-## dec_less
-Find a decimal less than x (and more than 0). Givens: x. Checker: `dec_less`. Items: MCAS-2025-13.
+## dec_less_model
+Find a decimal less than the one a decimal model shows (and more than 0). Givens: model. Checker: `dec_less_model`. Items: MCAS-2025-13.
 
 ## dec_closest
 Find which of the candidate decimals is closest to x. Givens: x, cands. Checker: `dec_closest`. Items: MCAS-2024-28c.
@@ -213,11 +219,11 @@ Find a mass in grams more than `low` grams and less than q kilograms. Givens: q,
 ## order_units
 Find metric length units from smallest to largest. Givens: units. Checker: `units_ascending`. Items: MCAS-2026-13.
 
-## rect_area
-Find the area of an l by w rectangle, in square units. Givens: l, w, story. Checker: `area`. Items: MCAS-2026-21.
+## rect_area_units
+Find the area of an l by w rectangle and the unit it is measured in. Givens: l, w, unit, story. Checker: `area_units`. Items: MCAS-2026-21.
 
-## rect_perimeter
-Find the perimeter of an l by w rectangle. Givens: l, w, story. Checker: `perimeter`. Items: MCAS-2025-4.
+## rect_perimeter_units
+Find the perimeter of an l by w rectangle and the unit it is measured in. Givens: l, w, unit, story. Checker: `perimeter_units`. Items: MCAS-2025-4.
 
 ## area_perimeter
 Find the area and the perimeter of an l by w rectangle. Givens: l, w, story. Checker: `area_perimeter`. Items: MCAS-2024-12a.
@@ -229,13 +235,22 @@ Find the width of a rectangle with area A and length l. Givens: A, l, story. Che
 Find the side of a square with perimeter P. Givens: P, shape, story (fixed by the family: shape = square). Checker: `square_side`. Items: NYSTP-2024-30.
 
 ## larger_perimeter
-Find the perimeters of rectangle A (its area and one side given) and square B (its area given), and which is larger. Givens: A1, s1, A2, story. Checker: `larger_perimeter`. Items: NYSTP-2026-44.
+Find the perimeters of rectangle A (its area and one side given) and square B (its area given), and which is larger. Givens: A1, s1, A2, shape, story (fixed by the family: shape = square). Checker: `larger_perimeter`. Items: NYSTP-2026-44.
 
 ## other_rectangle
 Find the side lengths of a different rectangle with the same area A as an l by A/l rectangle. Givens: A, l. Checker: `other_rectangle`. Items: MCAS-2024-12c.
 
 ## angle_missing
-Find the unknown part of an angle made of known parts. Givens: whole, known, story. Checker: `angle_missing`. Items: MCAS-2024-4, MCAS-2025-23, NYSTP-2024-7, NYSTP-2025-43.
+Find the unknown part of an angle made of known parts. Givens: whole, known, story. Checker: `angle_missing`. Items: MCAS-2024-4.
+
+## angle_equation
+Find an equation, with a letter for the unknown part, for an angle made of a known part and an unknown part. Givens: whole, known, letter, story. Checker: `angle_equation`. Items: MCAS-2025-23.
+
+## angle_equation_solve
+Find an equation for the unknown part of an angle, and its measure. Givens: whole, known, letter, story. Checker: `angle_equation_solve`. Items: NYSTP-2025-43.
+
+## angle_equation_straight
+Find an equation, with a symbol for the unknown, for the other part of a straight angle split by a ray. Givens: known, letter, story. Checker: `angle_equation_straight`. Items: NYSTP-2024-7.
 
 ## angle_sum
 Find the measure of an angle made of the given parts. Givens: parts, story. Checker: `angle_sum`. Items: MCAS-2026-7.
@@ -259,7 +274,10 @@ Find whether the angle between two rays (their directions in degrees) is a strai
 Find the name of a figure made of rays. Givens: figure. Checker: `figure_name`. Items: NYSTP-2025-36.
 
 ## mul_then_div
-Find (a × b) ÷ c: groups of equal size, then shared equally. Givens: a, b, c, story. Checker: `chain_mul_div`. Items: MCAS-2024-32, NYSTP-2025-17.
+Find (a × b) ÷ c: groups of equal size, then shared equally. Givens: a, b, c, story. Checker: `chain_mul_div`. Items: MCAS-2024-32.
+
+## equations_mul_div
+Find two equations for (a × b) ÷ c: the product found, then the share with a letter. Givens: a, b, c, letter, story. Checker: `equations_mul_div`. Items: NYSTP-2025-17.
 
 ## mul_then_add
 Find the total cost: n items at p1 each and n at p2 each. Givens: n, p1, p2, story. Checker: `chain_mul_add`. Items: MCAS-2025-29a, MCAS-2026-32, NYSTP-2024-32.
@@ -276,8 +294,8 @@ Find an equation for the number of items bought, with a letter for the unknown, 
 ## estimate_total
 Find about how many in all, rounding each number to the unit first. Givens: nums, unit, story. Checker: `estimate_total`. Items: MCAS-2024-40.
 
-## estimate_left
-Find about how many are left of goal after done1 and then done2, rounding each to the unit first. Givens: goal, done1, done2, unit, story. Checker: `estimate_left`. Items: NYSTP-2026-19.
+## closest_left
+Find which candidate is closest to what is left of goal after done1 and then done2. Givens: goal, done1, done2, cands, story. Checker: `closest_left`. Items: NYSTP-2026-19.
 
 ## from_words
 Find the number named by `words`, in standard form. Givens: words. Checker: `from_words`. Items: MCAS-2024-7a.

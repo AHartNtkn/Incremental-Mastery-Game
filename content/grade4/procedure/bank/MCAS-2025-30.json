@@ -2,20 +2,22 @@
  "id": "MCAS-2025-30",
  "family": "model_product",
  "numbers": "generated from the description",
- "params": {},
+ "params": {
+  "unit": true
+ },
  "givens": {
   "shapes": [
    [
     8,
-    7
+    1
    ],
    [
     8,
-    7
+    1
    ],
    [
     8,
-    7
+    1
    ]
   ]
  },
@@ -86,7 +88,7 @@
      "inputs": [
       "given:shapes#0"
      ],
-     "result": 7,
+     "result": 1,
      "reason": "count the shaded parts of the first shape"
     },
     {
@@ -95,7 +97,7 @@
      "inputs": [
       "given:shapes#1"
      ],
-     "result": 7,
+     "result": 1,
      "reason": "count the shaded parts of shape 2"
     },
     {
@@ -106,7 +108,7 @@
       "step:s7"
      ],
      "result": true,
-     "reason": "shape 2 has 7 shaded, the same as the first"
+     "reason": "shape 2 has 1 shaded, the same as the first"
     },
     {
      "id": "s10",
@@ -114,7 +116,7 @@
      "inputs": [
       "given:shapes#2"
      ],
-     "result": 7,
+     "result": 1,
      "reason": "count the shaded parts of shape 3"
     },
     {
@@ -125,7 +127,7 @@
       "step:s7"
      ],
      "result": true,
-     "reason": "shape 3 has 7 shaded, the same as the first"
+     "reason": "shape 3 has 1 shaded, the same as the first"
     },
     {
      "id": "s12",
@@ -137,10 +139,10 @@
      ],
      "result": [
       3,
-      7,
+      1,
       8
      ],
-     "reason": "3 groups of 7/8: 3 × 7/8"
+     "reason": "3 groups of 1/8: 3 × 1/8"
     }
    ]
   }

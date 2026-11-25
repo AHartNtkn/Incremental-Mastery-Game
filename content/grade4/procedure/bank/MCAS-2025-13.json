@@ -1,10 +1,13 @@
 {
  "id": "MCAS-2025-13",
- "family": "dec_less",
+ "family": "dec_less_model",
  "numbers": "released",
  "params": {},
  "givens": {
-  "x": "0.09"
+  "model": [
+   100,
+   9
+  ]
  },
  "traces": [
   {
@@ -13,15 +16,15 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "dec.read",
+     "rule": "dec.read_model",
      "inputs": [
-      "given:x"
+      "given:model"
      ],
      "result": [
       9,
       100
      ],
-     "reason": "0.09: 9 hundredths"
+     "reason": "the grid is cut into equal parts: count the shaded ones"
     },
     {
      "id": "s2",
@@ -65,15 +68,15 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "dec.read",
+     "rule": "dec.read_model",
      "inputs": [
-      "given:x"
+      "given:model"
      ],
      "result": [
       9,
       100
      ],
-     "reason": "0.09: 9 hundredths"
+     "reason": "the grid is cut into equal parts: count the shaded ones"
     },
     {
      "id": "s2",
@@ -142,15 +145,15 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "dec.read",
+     "rule": "dec.read_model",
      "inputs": [
-      "given:x"
+      "given:model"
      ],
      "result": [
       9,
       100
      ],
-     "reason": "0.09: 9 hundredths"
+     "reason": "the grid is cut into equal parts: count the shaded ones"
     },
     {
      "id": "s2",
