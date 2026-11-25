@@ -530,6 +530,14 @@ gates, generators and ties (notes 27 and 28), and §7.12 the rules for
 pricing the DAG, reading decisions, forcing when givens are coupled, and
 free readings (notes 29–32).
 
+**Scope (decision 2026-11-25).** The DAG is fixed up front from content
+analysis and never formed or revised from learner data. Wherever this
+section uses a gate probability, a transfer kernel, a learning law or
+"data" (§7.5, the priors of §7.10 item 1, the worlds of §§7.11–7.12), it
+enters only as a fixed declared convention or as evaluation after release;
+none of it changes an edge. [Note 33](33-open-problem-content-blind-pricing.md)
+asks for content-derived criteria that fix every edge.
+
 ### 7.1 What the theory must exclude
 
 Asked for the skills in a subject, an LLM (or a textbook-trained expert)

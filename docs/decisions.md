@@ -381,3 +381,16 @@ build rules; details in
   write it up as a self-contained note in `docs/theory/` (next free number),
   commit it, and tell Anthony it is there. Do not ask whether to send it.
   The procedure-only rule above still applies.
+
+## 2026-11-25: The DAG is fixed up front from content analysis
+
+- **Rule (Anthony):** "We are not evolving the DAG over time. That's not
+  practical. We CANNOT form the DAG in a data driven manner." Every node
+  and edge is fixed before release by analysis of the content (traces,
+  registry, anchors, formats). Learner data never add, remove or reorder
+  an edge, and the DAG is not revised after release.
+- **Consequence for the theory:** quantities that need learner data
+  (gate probabilities, transfer measurements, fitted learning laws) can
+  enter only as fixed declared conventions, never as estimates that change
+  the DAG. Research asks about the DAG must ask for content-derived
+  criteria that fix every edge.

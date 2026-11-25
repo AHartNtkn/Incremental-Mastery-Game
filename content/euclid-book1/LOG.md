@@ -387,8 +387,10 @@ equal six-minute blocks and λ = 1, the closed-form thresholds are: flat
 only if f ≤ 0.07 minutes, total order once f ≥ 3. The prefix design
 matches the total order to within one pair for f ≥ 0.5. Every linear
 extension of the 101 forced pairs ties, so the published order is just the
-tie rule. The subject only enters through the anchors. → theory note 33,
-K1–K2.
+tie rule. The subject only enters through the anchors. Since the DAG must be fixed
+from content alone and never from data (decision 2026-11-25), this is a
+gap in the procedure, not a placeholder awaiting data. → theory note 33,
+K1–K3.
 
 ## 31. Decisions read from the menu
 

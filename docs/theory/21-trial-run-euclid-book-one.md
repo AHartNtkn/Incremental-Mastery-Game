@@ -305,6 +305,12 @@ frontier on it.
 > as data arrives; give the exploration rule and its price against knowing the
 > gates.
 
+**Withdrawn, 2026-11-25:** part (c), and the framing "before there is
+data", no longer apply. The DAG is fixed up front from content analysis and
+is never revised from learner data
+([decision](../decisions.md#2026-11-25-the-dag-is-fixed-up-front-from-content-analysis)).
+The open form of this question is [note 33](33-open-problem-content-blind-pricing.md).
+
 Partial results: (a) with independent priors and a tree of candidate
 edges; (a) for one edge, giving the threshold explicitly.
 
