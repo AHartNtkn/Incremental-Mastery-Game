@@ -7,10 +7,11 @@
 > criterion must be bounded. Where this note's questions survive, they are
 > asked in [open problem 48](48-open-problem-bias-terminal-value.md):
 > Q1 (δ from the course) is answered by note 46 (there is no rate to
-> choose) and, if a discount stays in the planner, by the δ₀ of 48 Q1(d);
-> Q2 (decisions independent of δ) is 48 Q1(a) and (d), since a
-> Blackwell-optimal policy is optimal for every δ below δ₀; Q3 (bounds that
-> survive small δ) is 48 Q1(b). The game's multi-node δ = 1/180 remains
+> choose); Q2 (decisions independent of δ) and Q3 (bounds that survive
+> small δ) were asked as 48 Q1. Their answers are in
+> [resolution 48](48-bias-terminal-value-resolution.md) §§1–2: there is no
+> positive discount threshold that is safe in every state, so no δ₀ formula
+> is pending. The game's multi-node δ = 1/180 remains
 > provisional by the [resolution of 48](48-bias-terminal-value-resolution.md). The text below is kept as written.
 
 2026-11-25. Procedure only (decision 2026-11-24): no subject content, no
