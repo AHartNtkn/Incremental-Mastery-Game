@@ -630,6 +630,10 @@ Choosing the skills bundles two further choices that should be kept apart.
    stages into one topic. An optimization that depends on how big a step
    learners can take (§7.6).
 
+How a sampled problem, usually a short statement, becomes the hands-on
+item the game poses, and what that change must preserve, is not yet
+specified; it is open problem [note 38](38-open-problem-hands-on-tasks.md).
+
 ### 7.3 The procedure
 
 **In plain terms.** The only reliable way to find out what a skill consists
