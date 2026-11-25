@@ -1,5 +1,7 @@
 # Open problem: candidate gates, generators, and ties between routes
 
+Resolved in [Choosing gates and tools, generating items, and certifying routes](28-gates-generators-ties-resolution.md).
+
 Research ask, 2026-11-24. Procedure only: no subject content and no learner
 data, and each answer should be a rule the builder can apply alone. It
 follows [note 15 §7.9–7.10](15-skill-structure-formulation.md#79-rules-from-the-first-trial-run)
