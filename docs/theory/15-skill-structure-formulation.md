@@ -1766,6 +1766,15 @@ rules that close them:
     recognition. A larger authored problem is never a choice's dedicated
     gate, so the choice does not bring that problem's content with it; if
     no minimal authored gate exists, the choice gets a generated one.
+    A pick is graded only where it has a rival: another card on the
+    same menu that has a binding at that point and concludes a statement of
+    the same kind. Without a rival the card is named by what it concludes,
+    so committing it is the inference alone and no choice event is
+    emitted. A choice no admissible state can give a rival is never a unit
+    and needs no gate. A palette exemption for cards outside a gate's
+    predecessors covers only the certified menu of a realized choice gate
+    for a choice the item makes on every route, never mere membership of
+    the same shelf.
 11. **Decision events may depend on move order; the shelf rule stays.**
     The menu at a commit is computed from the state the player is in, so a
     choice or negative judgment can appear on some orders of the same

@@ -630,3 +630,13 @@ it. DAG: 58 nodes (31 authored + 27 generated), 70 covering edges, longest
 chain 7, width 29. Provisional: 1 generated choice gate, 2 covering edges.
 Authored gates on hand routes: 13 of 31. Every node passes lesson
 availability and one-new-unit; no choice gate is short-menu.
+
+## 47. Picks need a rival
+
+The interfaces thread's batch C review fixes (9fc55b1) emit a choice event
+only when another bindable card on the menu concludes the same kind of
+statement. Folded into note 15 §7.15 item 13 with the narrowed palette
+exemption. routes.json was not regenerated with this commit, so the DAG is
+unchanged until the batch D gate run. Then one realized choice gate drops
+out as a node, and the next rebuild needs `inf.common` registered in
+traces.py.
