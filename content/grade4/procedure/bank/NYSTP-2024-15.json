@@ -1,0 +1,41 @@
+{
+ "id": "NYSTP-2024-15",
+ "family": "whole_times",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "k": 7,
+  "a_n": 8,
+  "a_d": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:k",
+      "given:a_n"
+     ],
+     "result": 56,
+     "reason": "7 groups of 8 parts: 7 × 8"
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1",
+      "given:a_d"
+     ],
+     "result": [
+      56,
+      10
+     ],
+     "reason": "56/10: the size of the parts stays the same"
+    }
+   ]
+  }
+ ]
+}

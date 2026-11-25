@@ -1,0 +1,69 @@
+{
+ "id": "MCAS-2025-29b",
+ "family": "equation_div",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "total": 14,
+  "each": 7,
+  "relation": "how_many_groups"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "op.how_many_groups",
+     "inputs": [
+      "given:relation"
+     ],
+     "result": "÷",
+     "reason": "the total and the price of one are known: divide",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "the total and the size of one group are known"
+    },
+    {
+     "id": "s2",
+     "rule": "eq.write",
+     "inputs": [
+      "given:total",
+      "step:s1",
+      "given:each"
+     ],
+     "result": "14 ÷ 7 = ?",
+     "reason": "write the equation with a letter for the unknown"
+    },
+    {
+     "id": "s3",
+     "rule": "div.w100",
+     "inputs": [
+      "given:total",
+      "given:each"
+     ],
+     "result": 2,
+     "reason": "14 ÷ 7"
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": [
+      "14 ÷ 7 = ?",
+      2
+     ],
+     "reason": "the equation and the number"
+    }
+   ]
+  }
+ ]
+}

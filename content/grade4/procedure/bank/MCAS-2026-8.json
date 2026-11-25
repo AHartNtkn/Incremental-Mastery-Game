@@ -1,0 +1,61 @@
+{
+ "id": "MCAS-2026-8",
+ "family": "whole_times_test",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "k": 6,
+  "a_n": 7,
+  "a_d": 8,
+  "m": 1,
+  "c_n": 43,
+  "c_d": 8
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:k",
+      "given:a_n"
+     ],
+     "result": 42,
+     "reason": "6 groups of 7 parts: 6 × 7"
+    },
+    {
+     "id": "s2",
+     "rule": "test.equal",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": true,
+     "reason": "are the parts the same size?"
+    },
+    {
+     "id": "s3",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s1",
+      "given:c_n"
+     ],
+     "result": false,
+     "reason": "42 parts and 43 parts"
+    },
+    {
+     "id": "s4",
+     "rule": "logic.and",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": false,
+     "reason": "same size and same count"
+    }
+   ]
+  }
+ ]
+}

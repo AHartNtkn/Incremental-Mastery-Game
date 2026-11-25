@@ -1,0 +1,55 @@
+{
+ "id": "MCAS-2025-30",
+ "family": "model_product",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "shaded": [
+   7,
+   7,
+   7
+  ],
+  "parts": 8
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.items",
+     "inputs": [
+      "given:shaded"
+     ],
+     "result": 3,
+     "reason": "count the shapes"
+    },
+    {
+     "id": "s2",
+     "rule": "test.equal",
+     "inputs": [
+      "given:shaded#0",
+      "given:shaded#1"
+     ],
+     "result": true,
+     "reason": "each shape has the same part shaded"
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1",
+      "given:shaded#0",
+      "given:parts"
+     ],
+     "result": [
+      3,
+      7,
+      8
+     ],
+     "reason": "3 × 7/8"
+    }
+   ]
+  }
+ ]
+}

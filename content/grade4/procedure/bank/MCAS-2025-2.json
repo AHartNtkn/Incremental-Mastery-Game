@@ -1,0 +1,110 @@
+{
+ "id": "MCAS-2025-2",
+ "family": "prime_test",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "n": 7
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fac.one",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      1,
+      7
+     ],
+     "reason": "1 is a factor of every number: 1 × 7 = 7"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 2,
+     "reason": "try the next number, 2"
+    },
+    {
+     "id": "s3",
+     "rule": "fac.decide_try",
+     "inputs": [
+      "step:s2",
+      "given:n"
+     ],
+     "result": "try it",
+     "reason": "2 × 2 is not more than 7, so 2 could still start a new pair",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number tried, times itself, is not more than the number"
+    },
+    {
+     "id": "s4",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s2"
+     ],
+     "result": false,
+     "reason": "does 2 divide 7 with nothing left?"
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 3,
+     "reason": "try the next number, 3"
+    },
+    {
+     "id": "s6",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s5",
+      "given:n"
+     ],
+     "result": "stop",
+     "reason": "3 × 3 is more than 7: every pair has been found",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number tried, times itself, is not more than the number"
+    },
+    {
+     "id": "s7",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": [
+      1,
+      7
+     ],
+     "reason": "all its factors"
+    },
+    {
+     "id": "s8",
+     "rule": "fac.is_prime",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": true,
+     "reason": "prime means exactly two factors: 1 and itself"
+    }
+   ]
+  }
+ ]
+}

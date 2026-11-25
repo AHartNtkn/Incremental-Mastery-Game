@@ -1,0 +1,90 @@
+{
+ "id": "NYSTP-2026-9",
+ "family": "compare_whole_test",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "a": 369254,
+  "op": ">",
+  "b": 368459
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      4,
+      5,
+      2,
+      9,
+      6,
+      3
+     ],
+     "reason": "write the first number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      9,
+      5,
+      4,
+      8,
+      6,
+      3
+     ],
+     "reason": "write the second number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#5",
+      "step:s2#5"
+     ],
+     "result": "=",
+     "reason": "compare the hundred-thousands: 3 and 3"
+    },
+    {
+     "id": "s4",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#4",
+      "step:s2#4"
+     ],
+     "result": "=",
+     "reason": "compare the ten-thousands: 6 and 6"
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#3",
+      "step:s2#3"
+     ],
+     "result": ">",
+     "reason": "compare the thousands: 9 and 8"
+    },
+    {
+     "id": "s6",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s5",
+      "given:op"
+     ],
+     "result": true,
+     "reason": "the statement says >; the numbers say >"
+    }
+   ]
+  }
+ ]
+}

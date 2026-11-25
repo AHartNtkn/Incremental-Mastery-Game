@@ -1,0 +1,175 @@
+{
+ "id": "NYSTP-2025-44",
+ "family": "sum_times",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "nums": [
+   7,
+   5,
+   3
+  ],
+  "d": 8,
+  "days": 5,
+  "relation": "equal_groups_total"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "add.w100",
+     "inputs": [
+      "given:nums#0",
+      "given:nums#1"
+     ],
+     "result": 12,
+     "reason": "same-size parts: add the counts, 7 + 5"
+    },
+    {
+     "id": "s2",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s1",
+      "given:nums#2"
+     ],
+     "result": 15,
+     "reason": "same-size parts: add the counts, 12 + 3"
+    },
+    {
+     "id": "s3",
+     "rule": "op.equal_groups_total",
+     "inputs": [
+      "given:relation"
+     ],
+     "result": "×",
+     "reason": "the same distance every day: multiply",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "equal amounts repeated; the total is unknown"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write the parts in one day in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s4#0",
+      "given:days"
+     ],
+     "result": 25,
+     "reason": "multiply the ones: 5 × 5"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 5,
+     "reason": "keep the ones digit of 25 in the ones"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 2,
+     "reason": "carry the 2 to the tens"
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s4#1",
+      "given:days"
+     ],
+     "result": 5,
+     "reason": "multiply the tens: 1 × 5"
+    },
+    {
+     "id": "s9",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s8",
+      "step:s7"
+     ],
+     "result": 7,
+     "reason": "add the 2 carried from the ones"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s9",
+      "step:s6"
+     ],
+     "result": 75,
+     "reason": "read the parts in all off the chart"
+    },
+    {
+     "id": "s11",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s10",
+      "given:d"
+     ],
+     "result": 9,
+     "reason": "how many wholes (8 parts each) are in 75 parts? 9"
+    },
+    {
+     "id": "s12",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s11",
+      "given:d"
+     ],
+     "result": 72,
+     "reason": "9 wholes use 72 parts"
+    },
+    {
+     "id": "s13",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s10",
+      "step:s12"
+     ],
+     "result": 3,
+     "reason": "parts left over: 75 − 72"
+    },
+    {
+     "id": "s14",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s11",
+      "step:s13",
+      "given:d"
+     ],
+     "result": [
+      9,
+      3,
+      8
+     ],
+     "reason": "9 3/8"
+    }
+   ]
+  }
+ ]
+}

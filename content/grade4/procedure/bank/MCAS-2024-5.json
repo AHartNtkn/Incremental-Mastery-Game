@@ -1,0 +1,36 @@
+{
+ "id": "MCAS-2024-5",
+ "family": "th_missing",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "b": 5,
+  "t": 65
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "sub.w100",
+     "inputs": [
+      "given:t",
+      "given:b"
+     ],
+     "result": 60,
+     "reason": "take the 5 hundredths away: 65 − 5"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.div10",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": 6,
+     "reason": "60 hundredths is 6 tenths"
+    }
+   ]
+  }
+ ]
+}

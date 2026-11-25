@@ -1,0 +1,68 @@
+{
+ "id": "NYSTP-2024-12",
+ "family": "round_test",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "n": 16921,
+  "unit": 1000,
+  "target": 17000
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      1,
+      2,
+      9,
+      6,
+      1
+     ],
+     "reason": "write the number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "rnd.decide_up",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": "round up",
+     "reason": "the digit after the thousands is 9, 5 or more, so round up",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more"
+    },
+    {
+     "id": "s3",
+     "rule": "rnd.up",
+     "inputs": [
+      "given:n",
+      "given:unit"
+     ],
+     "result": 17000,
+     "reason": "go up to the next 1,000: keep the higher places, add one thousand, zeros after"
+    },
+    {
+     "id": "s4",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s3",
+      "given:target"
+     ],
+     "result": true,
+     "reason": "compare 17000 with 17000"
+    }
+   ]
+  }
+ ]
+}

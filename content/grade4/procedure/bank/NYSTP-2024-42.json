@@ -1,0 +1,37 @@
+{
+ "id": "NYSTP-2024-42",
+ "family": "more_than_one",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "k": 5,
+  "a_n": 1,
+  "a_d": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cmp.whole",
+     "inputs": [
+      "given:k",
+      "given:a_d"
+     ],
+     "result": ">",
+     "reason": "5 parts against the 2 parts in one whole"
+    },
+    {
+     "id": "s2",
+     "rule": "test.is_greater",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": true,
+     "reason": "more parts than a whole holds means more than 1"
+    }
+   ]
+  }
+ ]
+}

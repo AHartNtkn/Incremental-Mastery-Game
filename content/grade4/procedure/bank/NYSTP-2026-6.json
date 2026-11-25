@@ -1,0 +1,49 @@
+{
+ "id": "NYSTP-2026-6",
+ "family": "multiple_factor_test",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "m": 8,
+  "of": 4,
+  "b": 36,
+  "factor": false
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "test.divides",
+     "inputs": [
+      "given:m",
+      "given:of"
+     ],
+     "result": true,
+     "reason": "is 8 a multiple of 4? does 4 divide it?"
+    },
+    {
+     "id": "s2",
+     "rule": "test.divides",
+     "inputs": [
+      "given:b",
+      "given:m"
+     ],
+     "result": false,
+     "reason": "is 8 a factor of 36? does it divide 36?"
+    },
+    {
+     "id": "s3",
+     "rule": "logic.and_not",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": true,
+     "reason": "both conditions must hold"
+    }
+   ]
+  }
+ ]
+}

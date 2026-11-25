@@ -1,0 +1,185 @@
+{
+ "id": "NYSTP-2024-37",
+ "family": "factors",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "n": 21
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fac.one",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      1,
+      21
+     ],
+     "reason": "1 is a factor of every number: 1 × 21 = 21"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 2,
+     "reason": "try the next number, 2"
+    },
+    {
+     "id": "s3",
+     "rule": "fac.decide_try",
+     "inputs": [
+      "step:s2",
+      "given:n"
+     ],
+     "result": "try it",
+     "reason": "2 × 2 is not more than 21, so 2 could still start a new pair",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number tried, times itself, is not more than the number"
+    },
+    {
+     "id": "s4",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s2"
+     ],
+     "result": false,
+     "reason": "does 2 divide 21 with nothing left?"
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 3,
+     "reason": "try the next number, 3"
+    },
+    {
+     "id": "s6",
+     "rule": "fac.decide_try",
+     "inputs": [
+      "step:s5",
+      "given:n"
+     ],
+     "result": "try it",
+     "reason": "3 × 3 is not more than 21, so 3 could still start a new pair",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number tried, times itself, is not more than the number"
+    },
+    {
+     "id": "s7",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s5"
+     ],
+     "result": true,
+     "reason": "does 3 divide 21 with nothing left?"
+    },
+    {
+     "id": "s8",
+     "rule": "div.w100",
+     "inputs": [
+      "given:n",
+      "step:s5"
+     ],
+     "result": 7,
+     "reason": "21 ÷ 3 = 7: 3 and 7 are a factor pair"
+    },
+    {
+     "id": "s9",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 4,
+     "reason": "try the next number, 4"
+    },
+    {
+     "id": "s10",
+     "rule": "fac.decide_try",
+     "inputs": [
+      "step:s9",
+      "given:n"
+     ],
+     "result": "try it",
+     "reason": "4 × 4 is not more than 21, so 4 could still start a new pair",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number tried, times itself, is not more than the number"
+    },
+    {
+     "id": "s11",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s9"
+     ],
+     "result": false,
+     "reason": "does 4 divide 21 with nothing left?"
+    },
+    {
+     "id": "s12",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 5,
+     "reason": "try the next number, 5"
+    },
+    {
+     "id": "s13",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s12",
+      "given:n"
+     ],
+     "result": "stop",
+     "reason": "5 × 5 is more than 21: every pair has been found",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number tried, times itself, is not more than the number"
+    },
+    {
+     "id": "s14",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1#0",
+      "step:s5",
+      "step:s8",
+      "step:s1#1"
+     ],
+     "result": [
+      1,
+      3,
+      7,
+      21
+     ],
+     "reason": "the factors, smallest to largest"
+    }
+   ]
+  }
+ ]
+}

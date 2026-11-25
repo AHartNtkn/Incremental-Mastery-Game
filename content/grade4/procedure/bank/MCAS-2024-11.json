@@ -1,0 +1,41 @@
+{
+ "id": "MCAS-2024-11",
+ "family": "whole_times",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "k": 3,
+  "a_n": 7,
+  "a_d": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:k",
+      "given:a_n"
+     ],
+     "result": 21,
+     "reason": "3 groups of 7 parts: 3 × 7"
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1",
+      "given:a_d"
+     ],
+     "result": [
+      21,
+      10
+     ],
+     "reason": "21/10: the size of the parts stays the same"
+    }
+   ]
+  }
+ ]
+}

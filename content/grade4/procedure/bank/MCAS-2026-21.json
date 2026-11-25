@@ -1,0 +1,45 @@
+{
+ "id": "MCAS-2026-21",
+ "family": "rect_area",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "l": 4,
+  "w": 9,
+  "quantity": "area"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "op.area",
+     "inputs": [
+      "given:quantity"
+     ],
+     "result": "×",
+     "reason": "the area of a rectangle is rows of unit squares: length × width",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "the area of a rectangle is asked for"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:l",
+      "given:w"
+     ],
+     "result": 36,
+     "reason": "4 × 9"
+    }
+   ]
+  }
+ ]
+}

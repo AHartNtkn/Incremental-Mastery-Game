@@ -1,0 +1,110 @@
+{
+ "id": "MCAS-2026-12d",
+ "family": "round_cards",
+ "numbers": "generated from the description",
+ "params": {
+  "target": 9700,
+  "unit": 100,
+  "want": "any"
+ },
+ "givens": {
+  "cards": [
+   9,
+   7,
+   6,
+   4
+  ],
+  "target": 9700,
+  "unit": 100,
+  "want": "any"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rnd.lowest",
+     "inputs": [
+      "given:target",
+      "given:unit"
+     ],
+     "result": 9650,
+     "reason": "the least number that rounds to 9,700"
+    },
+    {
+     "id": "s2",
+     "rule": "rnd.highest",
+     "inputs": [
+      "given:target",
+      "given:unit"
+     ],
+     "result": 9749,
+     "reason": "the greatest number that rounds to 9,700"
+    },
+    {
+     "id": "s3",
+     "rule": "card.least",
+     "inputs": [
+      "given:cards",
+      "step:s1",
+      "step:s2"
+     ],
+     "result": 9,
+     "reason": "the smallest card left for the thousands that still lets the number land from 9,650 to 9,749"
+    },
+    {
+     "id": "s4",
+     "rule": "card.least",
+     "inputs": [
+      "given:cards",
+      "step:s3",
+      "step:s1",
+      "step:s2"
+     ],
+     "result": 6,
+     "reason": "the smallest card left for the hundreds that still lets the number land from 9,650 to 9,749"
+    },
+    {
+     "id": "s5",
+     "rule": "card.least",
+     "inputs": [
+      "given:cards",
+      "step:s3",
+      "step:s4",
+      "step:s1",
+      "step:s2"
+     ],
+     "result": 7,
+     "reason": "the smallest card left for the tens that still lets the number land from 9,650 to 9,749"
+    },
+    {
+     "id": "s6",
+     "rule": "card.least",
+     "inputs": [
+      "given:cards",
+      "step:s3",
+      "step:s4",
+      "step:s5",
+      "step:s1",
+      "step:s2"
+     ],
+     "result": 4,
+     "reason": "the smallest card left for the ones that still lets the number land from 9,650 to 9,749"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s3",
+      "step:s4",
+      "step:s5",
+      "step:s6"
+     ],
+     "result": 9674,
+     "reason": "read the number off the chart"
+    }
+   ]
+  }
+ ]
+}

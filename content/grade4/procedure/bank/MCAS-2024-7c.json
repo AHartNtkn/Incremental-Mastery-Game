@@ -1,0 +1,203 @@
+{
+ "id": "MCAS-2024-7c",
+ "family": "forms_compare",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "a": 5350,
+  "b": 5269
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      0,
+      5,
+      3,
+      5
+     ],
+     "reason": "write the first number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.term_thousands",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": 5000,
+     "reason": "5 in the thousands is worth 5000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term_hundreds",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": 300,
+     "reason": "3 in the hundreds is worth 300"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 50,
+     "reason": "5 in the tens is worth 50"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      9,
+      6,
+      2,
+      5
+     ],
+     "reason": "write the second number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.term_thousands",
+     "inputs": [
+      "step:s5#3"
+     ],
+     "result": 5000,
+     "reason": "5 in the thousands is worth 5000"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.term_hundreds",
+     "inputs": [
+      "step:s5#2"
+     ],
+     "result": 200,
+     "reason": "2 in the hundreds is worth 200"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s5#1"
+     ],
+     "result": 60,
+     "reason": "6 in the tens is worth 60"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      0,
+      5,
+      3,
+      5
+     ],
+     "reason": "write the first number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      9,
+      6,
+      2,
+      5
+     ],
+     "reason": "write the second number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s9#3",
+      "step:s10#3"
+     ],
+     "result": "=",
+     "reason": "compare the thousands: 5 and 5"
+    },
+    {
+     "id": "s12",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s9#2",
+      "step:s10#2"
+     ],
+     "result": ">",
+     "reason": "compare the hundreds: 3 and 2"
+    },
+    {
+     "id": "s13",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "step:s3",
+      "step:s4"
+     ],
+     "result": [
+      5000,
+      300,
+      50
+     ],
+     "reason": "the first number in expanded form"
+    },
+    {
+     "id": "s14",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s6",
+      "step:s7",
+      "step:s8",
+      "step:s5#0"
+     ],
+     "result": [
+      5000,
+      200,
+      60,
+      9
+     ],
+     "reason": "the second number in expanded form"
+    },
+    {
+     "id": "s15",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s13",
+      "step:s14",
+      "step:s12"
+     ],
+     "result": [
+      [
+       5000,
+       300,
+       50
+      ],
+      [
+       5000,
+       200,
+       60,
+       9
+      ],
+      ">"
+     ],
+     "reason": "both forms and the comparison"
+    }
+   ]
+  }
+ ]
+}

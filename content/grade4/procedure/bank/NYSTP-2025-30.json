@@ -1,0 +1,51 @@
+{
+ "id": "NYSTP-2025-30",
+ "family": "equiv_numerator",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "a_n": 3,
+  "a_d": 4,
+  "D": 12
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.w100",
+     "inputs": [
+      "given:D",
+      "given:a_d"
+     ],
+     "result": 3,
+     "reason": "12 ÷ 4: each part splits into 3"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "step:s1"
+     ],
+     "result": 9,
+     "reason": "so 3 parts become 3 × 3"
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "given:D"
+     ],
+     "result": [
+      9,
+      12
+     ],
+     "reason": "9/12"
+    }
+   ]
+  }
+ ]
+}

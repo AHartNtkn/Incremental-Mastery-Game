@@ -1,0 +1,75 @@
+{
+ "id": "MCAS-2026-24",
+ "family": "frac_compare",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "a_n": 2,
+  "a_d": 3,
+  "c_n": 7,
+  "c_d": 8
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_scale_both",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 3 nor 8 is a multiple of the other, so use 3 × 8",
+     "kind": "decision",
+     "options": [
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "one denominator is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": 24,
+     "reason": "3 × 8"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "given:c_d"
+     ],
+     "result": 16,
+     "reason": "2 × 8"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:c_n",
+      "given:a_d"
+     ],
+     "result": 21,
+     "reason": "7 × 3"
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": "<",
+     "reason": "same size parts, so compare how many: 16 and 21"
+    }
+   ]
+  }
+ ]
+}

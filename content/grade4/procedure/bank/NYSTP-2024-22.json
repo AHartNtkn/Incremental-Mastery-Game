@@ -1,0 +1,86 @@
+{
+ "id": "NYSTP-2024-22",
+ "family": "mixed_sub",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "w1": 4,
+  "n1": 1,
+  "w2": 2,
+  "n2": 2,
+  "d": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mix.decide_trade",
+     "inputs": [
+      "given:n1",
+      "given:n2"
+     ],
+     "result": "trade a whole",
+     "reason": "1 parts are fewer than 2, so trade a whole for parts",
+     "kind": "decision",
+     "options": [
+      "trade a whole",
+      "subtract as is"
+     ],
+     "feature": "the first fraction part is smaller than the second"
+    },
+    {
+     "id": "s2",
+     "rule": "mix.trade_whole",
+     "inputs": [
+      "given:w1",
+      "given:n1",
+      "given:d"
+     ],
+     "result": [
+      3,
+      5,
+      4
+     ],
+     "reason": "one whole is 4 parts: 4 1/4 = 3 5/4"
+    },
+    {
+     "id": "s3",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s2#0",
+      "given:w2"
+     ],
+     "result": 1,
+     "reason": "subtract the wholes"
+    },
+    {
+     "id": "s4",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s2#1",
+      "given:n2"
+     ],
+     "result": 3,
+     "reason": "subtract the parts"
+    },
+    {
+     "id": "s5",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
+      "step:s4",
+      "given:d"
+     ],
+     "result": [
+      1,
+      3,
+      4
+     ],
+     "reason": "1 3/4"
+    }
+   ]
+  }
+ ]
+}

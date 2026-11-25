@@ -1,0 +1,61 @@
+{
+ "id": "MCAS-2024-39",
+ "family": "whole_times_test",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "k": 7,
+  "a_n": 4,
+  "a_d": 5,
+  "m": 28,
+  "c_n": 1,
+  "c_d": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:k",
+      "given:a_n"
+     ],
+     "result": 28,
+     "reason": "7 groups of 4 parts: 7 × 4"
+    },
+    {
+     "id": "s2",
+     "rule": "test.equal",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": true,
+     "reason": "are the parts the same size?"
+    },
+    {
+     "id": "s3",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s1",
+      "given:m"
+     ],
+     "result": true,
+     "reason": "28 parts and 28 parts"
+    },
+    {
+     "id": "s4",
+     "rule": "logic.and",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": true,
+     "reason": "same size and same count"
+    }
+   ]
+  }
+ ]
+}

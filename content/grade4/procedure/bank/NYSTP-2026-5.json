@@ -1,0 +1,178 @@
+{
+ "id": "NYSTP-2026-5",
+ "family": "frac_compare_test",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "a_n": 5,
+  "a_d": 12,
+  "op": "<",
+  "c_n": 4,
+  "c_d": 8
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_scale_both",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 12 nor 8 is a multiple of the other, so use 12 × 8",
+     "kind": "decision",
+     "options": [
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "one denominator is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a_d"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the first denominator in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#0",
+      "given:c_d"
+     ],
+     "result": 16,
+     "reason": "multiply the ones: 2 × 8"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 6,
+     "reason": "keep the ones digit of 16 in the ones"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 1,
+     "reason": "carry the 1 to the tens"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#1",
+      "given:c_d"
+     ],
+     "result": 8,
+     "reason": "multiply the tens: 1 × 8"
+    },
+    {
+     "id": "s7",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s6",
+      "step:s5"
+     ],
+     "result": 9,
+     "reason": "add the 1 carried from the ones"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s7",
+      "step:s4"
+     ],
+     "result": 96,
+     "reason": "read the product off the chart"
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "given:c_d"
+     ],
+     "result": 40,
+     "reason": "5 × 8"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a_d"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the first denominator in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s11",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s10#0",
+      "given:c_n"
+     ],
+     "result": 8,
+     "reason": "multiply the ones: 2 × 4"
+    },
+    {
+     "id": "s12",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s10#1",
+      "given:c_n"
+     ],
+     "result": 4,
+     "reason": "multiply the tens: 1 × 4"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s12",
+      "step:s11"
+     ],
+     "result": 48,
+     "reason": "read the product off the chart"
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s9",
+      "step:s13"
+     ],
+     "result": "<",
+     "reason": "same size parts, so compare how many: 40 and 48"
+    },
+    {
+     "id": "s15",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s14",
+      "given:op"
+     ],
+     "result": true,
+     "reason": "the statement says <; the fractions say <"
+    }
+   ]
+  }
+ ]
+}

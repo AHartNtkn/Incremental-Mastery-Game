@@ -1,0 +1,51 @@
+{
+ "id": "MCAS-2024-22",
+ "family": "equiv_numerator",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "a_n": 3,
+  "a_d": 5,
+  "D": 20
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.w100",
+     "inputs": [
+      "given:D",
+      "given:a_d"
+     ],
+     "result": 4,
+     "reason": "20 ÷ 5: each part splits into 4"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "step:s1"
+     ],
+     "result": 12,
+     "reason": "so 3 parts become 3 × 4"
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "given:D"
+     ],
+     "result": [
+      12,
+      20
+     ],
+     "reason": "12/20"
+    }
+   ]
+  }
+ ]
+}

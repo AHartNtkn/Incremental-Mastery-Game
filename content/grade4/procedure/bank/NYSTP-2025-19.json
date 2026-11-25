@@ -1,0 +1,87 @@
+{
+ "id": "NYSTP-2025-19",
+ "family": "digit_ratio_test",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "a": 27325,
+  "b": 74538,
+  "digit": 7,
+  "ratio": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      5,
+      2,
+      3,
+      7,
+      2
+     ],
+     "reason": "write the first number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      8,
+      3,
+      5,
+      4,
+      7
+     ],
+     "reason": "write the second number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term_thousands",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": 7000,
+     "reason": "the 7 in the first number is in the thousands: worth 7000"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.term_ten_thousands",
+     "inputs": [
+      "step:s2#4"
+     ],
+     "result": 70000,
+     "reason": "the 7 in the second number is in the ten-thousands: worth 70000"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.place_ratio",
+     "inputs": [
+      "step:s4",
+      "step:s3"
+     ],
+     "result": 10,
+     "reason": "70000 is 10 times 7000: each place is ten times the one to its right"
+    },
+    {
+     "id": "s6",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s5",
+      "given:ratio"
+     ],
+     "result": true,
+     "reason": "the statement says 10 times; it is 10 times"
+    }
+   ]
+  }
+ ]
+}

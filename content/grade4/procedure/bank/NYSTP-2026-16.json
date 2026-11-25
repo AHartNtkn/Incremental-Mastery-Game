@@ -1,0 +1,76 @@
+{
+ "id": "NYSTP-2026-16",
+ "family": "frac_compare_test",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "a_n": 4,
+  "a_d": 6,
+  "op": ">",
+  "c_n": 1,
+  "c_d": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_scale_one",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": "scale one fraction",
+     "reason": "6 is a multiple of 3, so rewrite one fraction",
+     "kind": "decision",
+     "options": [
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "one denominator is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "div.w100",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": 2,
+     "reason": "6 ÷ 3: each part splits into 2"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:c_n",
+      "step:s2"
+     ],
+     "result": 2,
+     "reason": "1 × 2"
+    },
+    {
+     "id": "s4",
+     "rule": "cmp.whole",
+     "inputs": [
+      "given:a_n",
+      "step:s3"
+     ],
+     "result": ">",
+     "reason": "same size parts, so compare how many: 4 and 2"
+    },
+    {
+     "id": "s5",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s4",
+      "given:op"
+     ],
+     "result": true,
+     "reason": "the statement says >; the fractions say >"
+    }
+   ]
+  }
+ ]
+}

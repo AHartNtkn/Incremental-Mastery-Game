@@ -1,0 +1,347 @@
+{
+ "id": "MCAS-2024-40",
+ "family": "estimate_total",
+ "numbers": "generated from the description",
+ "params": {
+  "terms": 3
+ },
+ "givens": {
+  "nums": [
+   893,
+   497,
+   856
+  ],
+  "unit": 100,
+  "relation": "join"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:nums#0"
+     ],
+     "result": [
+      3,
+      9,
+      8
+     ],
+     "reason": "write the number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "rnd.decide_up",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": "round up",
+     "reason": "the digit after the hundreds is 9, 5 or more, so round up",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more"
+    },
+    {
+     "id": "s3",
+     "rule": "rnd.up",
+     "inputs": [
+      "given:nums#0",
+      "given:unit"
+     ],
+     "result": 900,
+     "reason": "go up to the next 100: keep the higher places, add one hundred, zeros after"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:nums#1"
+     ],
+     "result": [
+      7,
+      9,
+      4
+     ],
+     "reason": "write the number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "rnd.decide_up",
+     "inputs": [
+      "step:s4#1"
+     ],
+     "result": "round up",
+     "reason": "the digit after the hundreds is 9, 5 or more, so round up",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more"
+    },
+    {
+     "id": "s6",
+     "rule": "rnd.up",
+     "inputs": [
+      "given:nums#1",
+      "given:unit"
+     ],
+     "result": 500,
+     "reason": "go up to the next 100: keep the higher places, add one hundred, zeros after"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "given:nums#2"
+     ],
+     "result": [
+      6,
+      5,
+      8
+     ],
+     "reason": "write the number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s8",
+     "rule": "rnd.decide_up",
+     "inputs": [
+      "step:s7#1"
+     ],
+     "result": "round up",
+     "reason": "the digit after the hundreds is 5, 5 or more, so round up",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more"
+    },
+    {
+     "id": "s9",
+     "rule": "rnd.up",
+     "inputs": [
+      "given:nums#2",
+      "given:unit"
+     ],
+     "result": 900,
+     "reason": "go up to the next 100: keep the higher places, add one hundred, zeros after"
+    },
+    {
+     "id": "s10",
+     "rule": "op.join",
+     "inputs": [
+      "given:relation"
+     ],
+     "result": "+",
+     "reason": "the amounts together: add",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "parts are known, the whole is not"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      0,
+      0,
+      9
+     ],
+     "reason": "write the first number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      0,
+      0,
+      5
+     ],
+     "reason": "write the second number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s13",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s11#0",
+      "step:s12#0"
+     ],
+     "result": 0,
+     "reason": "add the ones: 0 + 0"
+    },
+    {
+     "id": "s14",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s11#1",
+      "step:s12#1"
+     ],
+     "result": 0,
+     "reason": "add the tens: 0 + 0"
+    },
+    {
+     "id": "s15",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s11#2",
+      "step:s12#2"
+     ],
+     "result": 14,
+     "reason": "add the hundreds: 9 + 5"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": 4,
+     "reason": "14 is too big for one place: keep its ones digit in the hundreds"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": 1,
+     "reason": "carry the ten of 14 to the thousands"
+    },
+    {
+     "id": "s18",
+     "rule": "copy",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": 1,
+     "reason": "write the carried 1 in the thousands"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s18",
+      "step:s16",
+      "step:s14",
+      "step:s13"
+     ],
+     "result": 1400,
+     "reason": "read the sum off the chart"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": [
+      0,
+      0,
+      4,
+      1
+     ],
+     "reason": "write the first number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      0,
+      0,
+      9
+     ],
+     "reason": "write the second number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s22",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s20#0",
+      "step:s21#0"
+     ],
+     "result": 0,
+     "reason": "add the ones: 0 + 0"
+    },
+    {
+     "id": "s23",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s20#1",
+      "step:s21#1"
+     ],
+     "result": 0,
+     "reason": "add the tens: 0 + 0"
+    },
+    {
+     "id": "s24",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s20#2",
+      "step:s21#2"
+     ],
+     "result": 13,
+     "reason": "add the hundreds: 4 + 9"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": 3,
+     "reason": "13 is too big for one place: keep its ones digit in the hundreds"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": 1,
+     "reason": "carry the ten of 13 to the thousands"
+    },
+    {
+     "id": "s27",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s20#3",
+      "step:s26"
+     ],
+     "result": 2,
+     "reason": "add the carried 1 to the thousands"
+    },
+    {
+     "id": "s28",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s27",
+      "step:s25",
+      "step:s23",
+      "step:s22"
+     ],
+     "result": 2300,
+     "reason": "read the sum off the chart"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "id": "NYSTP-2026-17",
+ "family": "regroup_units",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "count": 10,
+  "from_unit": 10,
+  "to_unit": 100
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.units_value",
+     "inputs": [
+      "given:count",
+      "given:from_unit"
+     ],
+     "result": 100,
+     "reason": "10 groups of 10 is 100"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.units_in",
+     "inputs": [
+      "step:s1",
+      "given:to_unit"
+     ],
+     "result": 1,
+     "reason": "how many 100s make 100"
+    }
+   ]
+  }
+ ]
+}

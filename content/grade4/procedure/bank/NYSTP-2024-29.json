@@ -1,0 +1,139 @@
+{
+ "id": "NYSTP-2024-29",
+ "family": "mul_1digit",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "a": 2470,
+  "b": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      0,
+      7,
+      4,
+      2
+     ],
+     "reason": "write the larger factor in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#0",
+      "given:b"
+     ],
+     "result": 0,
+     "reason": "multiply the ones: 0 × 3"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#1",
+      "given:b"
+     ],
+     "result": 21,
+     "reason": "multiply the tens: 7 × 3"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 1,
+     "reason": "keep the ones digit of 21 in the tens"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 2,
+     "reason": "carry the 2 to the hundreds"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#2",
+      "given:b"
+     ],
+     "result": 12,
+     "reason": "multiply the hundreds: 4 × 3"
+    },
+    {
+     "id": "s7",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s6",
+      "step:s5"
+     ],
+     "result": 14,
+     "reason": "add the 2 carried from the tens"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 4,
+     "reason": "keep the ones digit of 14 in the hundreds"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 1,
+     "reason": "carry the 1 to the thousands"
+    },
+    {
+     "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#3",
+      "given:b"
+     ],
+     "result": 6,
+     "reason": "multiply the thousands: 2 × 3"
+    },
+    {
+     "id": "s11",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s10",
+      "step:s9"
+     ],
+     "result": 7,
+     "reason": "add the 1 carried from the hundreds"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s11",
+      "step:s8",
+      "step:s4",
+      "step:s2"
+     ],
+     "result": 7410,
+     "reason": "read the product off the chart"
+    }
+   ]
+  }
+ ]
+}

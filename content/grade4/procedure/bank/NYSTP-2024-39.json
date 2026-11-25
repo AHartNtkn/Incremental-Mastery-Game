@@ -1,0 +1,211 @@
+{
+ "id": "NYSTP-2024-39",
+ "family": "div_in_context",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "a": 170,
+  "b": 9,
+  "context": "whole_groups_only",
+  "relation": "how_many_groups"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "op.how_many_groups",
+     "inputs": [
+      "given:relation"
+     ],
+     "result": "÷",
+     "reason": "how many groups of the size fit: divide",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "the total and the size of one group are known"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      0,
+      7,
+      1
+     ],
+     "reason": "write the number being divided in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "div.decide_take_next",
+     "inputs": [
+      "step:s2#2",
+      "given:b"
+     ],
+     "result": "take the next digit too",
+     "reason": "1 is less than 9, so take the next digit too",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s2#2",
+      "step:s2#1"
+     ],
+     "result": 17,
+     "reason": "bring the next digit in: 17"
+    },
+    {
+     "id": "s5",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "17 is at least 9, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s6",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4",
+      "given:b"
+     ],
+     "result": 1,
+     "reason": "how many 9s fit in 17? 1"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s6",
+      "given:b"
+     ],
+     "result": 9,
+     "reason": "1 × 9 = 9 is used up"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s4",
+      "step:s7"
+     ],
+     "result": 8,
+     "reason": "what is left: 17 − 9"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s8",
+      "step:s2#0"
+     ],
+     "result": 80,
+     "reason": "bring down the next digit: 8 and 0 make 80"
+    },
+    {
+     "id": "s10",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s9",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "80 is at least 9, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s11",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s9",
+      "given:b"
+     ],
+     "result": 8,
+     "reason": "how many 9s fit in 80? 8"
+    },
+    {
+     "id": "s12",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s11",
+      "given:b"
+     ],
+     "result": 72,
+     "reason": "8 × 9 = 72 is used up"
+    },
+    {
+     "id": "s13",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s9",
+      "step:s12"
+     ],
+     "result": 8,
+     "reason": "what is left: 80 − 72"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6",
+      "step:s11"
+     ],
+     "result": 18,
+     "reason": "read the quotient off the chart"
+    },
+    {
+     "id": "s15",
+     "rule": "rem.decide_drop",
+     "inputs": [
+      "given:context"
+     ],
+     "result": "drop what is left",
+     "reason": "the 8 left over are not enough for another one",
+     "kind": "decision",
+     "options": [
+      "one more for what is left",
+      "drop what is left"
+     ],
+     "feature": "whether every item must be placed"
+    },
+    {
+     "id": "s16",
+     "rule": "copy",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": 18,
+     "reason": "so the answer is 18"
+    }
+   ]
+  }
+ ]
+}

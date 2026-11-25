@@ -1,0 +1,130 @@
+{
+ "id": "MCAS-2025-36",
+ "family": "between_test",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "lo_w": 3,
+  "lo_n": 2,
+  "m_w": 5,
+  "m_n": 0,
+  "hi_w": 5,
+  "hi_n": 3,
+  "d": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:lo_w",
+      "given:d"
+     ],
+     "result": 15,
+     "reason": "3 wholes are 3 × 5 parts"
+    },
+    {
+     "id": "s2",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s1",
+      "given:lo_n"
+     ],
+     "result": 17,
+     "reason": "with the 2 parts: 15 + 2"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:m_w",
+      "given:d"
+     ],
+     "result": 25,
+     "reason": "5 wholes are 5 × 5 parts"
+    },
+    {
+     "id": "s4",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s3",
+      "given:m_n"
+     ],
+     "result": 25,
+     "reason": "with the 0 parts: 25 + 0"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:hi_w",
+      "given:d"
+     ],
+     "result": 25,
+     "reason": "5 wholes are 5 × 5 parts"
+    },
+    {
+     "id": "s6",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s5",
+      "given:hi_n"
+     ],
+     "result": 28,
+     "reason": "with the 3 parts: 25 + 3"
+    },
+    {
+     "id": "s7",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s2",
+      "step:s4"
+     ],
+     "result": "<",
+     "reason": "compare 17 and 25 parts"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s4",
+      "step:s6"
+     ],
+     "result": "<",
+     "reason": "compare 25 and 28 parts"
+    },
+    {
+     "id": "s9",
+     "rule": "test.is_less",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": true,
+     "reason": "is the lower one smaller?"
+    },
+    {
+     "id": "s10",
+     "rule": "test.is_less",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": true,
+     "reason": "is the upper one larger?"
+    },
+    {
+     "id": "s11",
+     "rule": "logic.and",
+     "inputs": [
+      "step:s9",
+      "step:s10"
+     ],
+     "result": true,
+     "reason": "between means both"
+    }
+   ]
+  }
+ ]
+}

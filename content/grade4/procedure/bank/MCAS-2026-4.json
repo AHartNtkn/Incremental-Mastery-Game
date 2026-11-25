@@ -1,0 +1,85 @@
+{
+ "id": "MCAS-2026-4",
+ "family": "mixed_sum_test",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "wholes": 1,
+  "nums": [
+   4,
+   3
+  ],
+  "d": 8,
+  "t_w": 1,
+  "t_n": 7
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:d"
+     ],
+     "result": [
+      8,
+      8
+     ],
+     "reason": "a whole is 8/8"
+    },
+    {
+     "id": "s2",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s1#0",
+      "given:nums#0"
+     ],
+     "result": 12,
+     "reason": "same-size parts: add the counts, 8 + 4"
+    },
+    {
+     "id": "s3",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s2",
+      "given:nums#1"
+     ],
+     "result": 15,
+     "reason": "same-size parts: add the counts, 12 + 3"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:t_w",
+      "given:d"
+     ],
+     "result": 8,
+     "reason": "1 wholes are 1 × 8 parts"
+    },
+    {
+     "id": "s5",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s4",
+      "given:t_n"
+     ],
+     "result": 15,
+     "reason": "with the 7 parts: 8 + 7"
+    },
+    {
+     "id": "s6",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s3",
+      "step:s5"
+     ],
+     "result": true,
+     "reason": "15 parts and 15 parts"
+    }
+   ]
+  }
+ ]
+}

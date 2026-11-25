@@ -1,0 +1,289 @@
+{
+ "id": "NYSTP-2024-32",
+ "family": "mul_then_add",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "n": 80,
+  "p1": 3,
+  "p2": 2,
+  "relation_p1": "equal_groups_total",
+  "relation_p2": "equal_groups_total",
+  "relation_total": "join"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "op.equal_groups_total",
+     "inputs": [
+      "given:relation_p1"
+     ],
+     "result": "×",
+     "reason": "the same price for each: multiply",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "equal groups; the total is unknown"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      0,
+      8
+     ],
+     "reason": "write the first number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#0",
+      "given:p1"
+     ],
+     "result": 0,
+     "reason": "multiply the ones: 0 × 3"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#1",
+      "given:p1"
+     ],
+     "result": 24,
+     "reason": "multiply the tens: 8 × 3"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 4,
+     "reason": "write the ones digit of 24 in the tens"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 2,
+     "reason": "and its tens digit in the hundreds"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6",
+      "step:s5",
+      "step:s3"
+     ],
+     "result": 240,
+     "reason": "read the product off the chart"
+    },
+    {
+     "id": "s8",
+     "rule": "op.equal_groups_total",
+     "inputs": [
+      "given:relation_p2"
+     ],
+     "result": "×",
+     "reason": "the same price for each: multiply",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "equal groups; the total is unknown"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      0,
+      8
+     ],
+     "reason": "write the first number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s9#0",
+      "given:p2"
+     ],
+     "result": 0,
+     "reason": "multiply the ones: 0 × 2"
+    },
+    {
+     "id": "s11",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s9#1",
+      "given:p2"
+     ],
+     "result": 16,
+     "reason": "multiply the tens: 8 × 2"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 6,
+     "reason": "write the ones digit of 16 in the tens"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 1,
+     "reason": "and its tens digit in the hundreds"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s13",
+      "step:s12",
+      "step:s10"
+     ],
+     "result": 160,
+     "reason": "read the product off the chart"
+    },
+    {
+     "id": "s15",
+     "rule": "op.join",
+     "inputs": [
+      "given:relation_total"
+     ],
+     "result": "+",
+     "reason": "both costs together: add",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "parts are known, the whole is not"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      0,
+      4,
+      2
+     ],
+     "reason": "write the first number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": [
+      0,
+      6,
+      1
+     ],
+     "reason": "write the second number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s18",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s16#0",
+      "step:s17#0"
+     ],
+     "result": 0,
+     "reason": "add the ones: 0 + 0"
+    },
+    {
+     "id": "s19",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s16#1",
+      "step:s17#1"
+     ],
+     "result": 10,
+     "reason": "add the tens: 4 + 6"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": 0,
+     "reason": "10 is too big for one place: keep its ones digit in the tens"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": 1,
+     "reason": "carry the ten of 10 to the hundreds"
+    },
+    {
+     "id": "s22",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s16#2",
+      "step:s17#2"
+     ],
+     "result": 3,
+     "reason": "add the hundreds: 2 + 1"
+    },
+    {
+     "id": "s23",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s22",
+      "step:s21"
+     ],
+     "result": 4,
+     "reason": "add the 1 carried into the hundreds"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s23",
+      "step:s20",
+      "step:s18"
+     ],
+     "result": 400,
+     "reason": "read the sum off the chart"
+    }
+   ]
+  }
+ ]
+}

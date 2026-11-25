@@ -1,0 +1,51 @@
+{
+ "id": "MCAS-2024-15",
+ "family": "equiv_numerator",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "a_n": 1,
+  "a_d": 2,
+  "D": 8
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.w100",
+     "inputs": [
+      "given:D",
+      "given:a_d"
+     ],
+     "result": 4,
+     "reason": "8 ÷ 2: each part splits into 4"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "step:s1"
+     ],
+     "result": 4,
+     "reason": "so 1 parts become 1 × 4"
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "given:D"
+     ],
+     "result": [
+      4,
+      8
+     ],
+     "reason": "4/8"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "id": "MCAS-2026-14",
+ "family": "add_multi",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "a": 68713,
+  "b": 4529
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      3,
+      1,
+      7,
+      8,
+      6
+     ],
+     "reason": "write the first number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      9,
+      2,
+      5,
+      4
+     ],
+     "reason": "write the second number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": 12,
+     "reason": "add the ones: 3 + 9"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 2,
+     "reason": "12 is too big for one place: keep its ones digit in the ones"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 1,
+     "reason": "carry the ten of 12 to the tens"
+    },
+    {
+     "id": "s6",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": 3,
+     "reason": "add the tens: 1 + 2"
+    },
+    {
+     "id": "s7",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s6",
+      "step:s5"
+     ],
+     "result": 4,
+     "reason": "add the 1 carried into the tens"
+    },
+    {
+     "id": "s8",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s1#2",
+      "step:s2#2"
+     ],
+     "result": 12,
+     "reason": "add the hundreds: 7 + 5"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": 2,
+     "reason": "12 is too big for one place: keep its ones digit in the hundreds"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": 1,
+     "reason": "carry the ten of 12 to the thousands"
+    },
+    {
+     "id": "s11",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s1#3",
+      "step:s2#3"
+     ],
+     "result": 12,
+     "reason": "add the thousands: 8 + 4"
+    },
+    {
+     "id": "s12",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s11",
+      "step:s10"
+     ],
+     "result": 13,
+     "reason": "add the 1 carried into the thousands"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 3,
+     "reason": "13 is too big for one place: keep its ones digit in the thousands"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 1,
+     "reason": "carry the ten of 13 to the ten-thousands"
+    },
+    {
+     "id": "s15",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s1#4",
+      "step:s14"
+     ],
+     "result": 7,
+     "reason": "add the carried 1 to the ten-thousands"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s15",
+      "step:s13",
+      "step:s9",
+      "step:s7",
+      "step:s4"
+     ],
+     "result": 73242,
+     "reason": "read the sum off the chart"
+    }
+   ]
+  }
+ ]
+}

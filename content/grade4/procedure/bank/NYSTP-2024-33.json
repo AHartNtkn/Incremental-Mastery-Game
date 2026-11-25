@@ -1,0 +1,86 @@
+{
+ "id": "NYSTP-2024-33",
+ "family": "frac_compare_test",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "a_n": 3,
+  "a_d": 4,
+  "op": "<",
+  "c_n": 4,
+  "c_d": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_scale_both",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 4 nor 5 is a multiple of the other, so use 4 × 5",
+     "kind": "decision",
+     "options": [
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "one denominator is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": 20,
+     "reason": "4 × 5"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "given:c_d"
+     ],
+     "result": 15,
+     "reason": "3 × 5"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:c_n",
+      "given:a_d"
+     ],
+     "result": 16,
+     "reason": "4 × 4"
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": "<",
+     "reason": "same size parts, so compare how many: 15 and 16"
+    },
+    {
+     "id": "s6",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s5",
+      "given:op"
+     ],
+     "result": true,
+     "reason": "the statement says <; the fractions say <"
+    }
+   ]
+  }
+ ]
+}

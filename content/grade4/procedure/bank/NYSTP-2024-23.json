@@ -1,0 +1,38 @@
+{
+ "id": "NYSTP-2024-23",
+ "family": "regroup_units",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "count": 1,
+  "from_unit": 1000,
+  "to_unit": 100
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.units_value",
+     "inputs": [
+      "given:count",
+      "given:from_unit"
+     ],
+     "result": 1000,
+     "reason": "1 groups of 1,000 is 1,000"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.units_in",
+     "inputs": [
+      "step:s1",
+      "given:to_unit"
+     ],
+     "result": 10,
+     "reason": "how many 100s make 1,000"
+    }
+   ]
+  }
+ ]
+}

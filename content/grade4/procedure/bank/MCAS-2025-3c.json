@@ -1,0 +1,43 @@
+{
+ "id": "MCAS-2025-3c",
+ "family": "frac_sum_test",
+ "numbers": "generated from the description",
+ "params": {
+  "terms": 2
+ },
+ "givens": {
+  "nums": [
+   4,
+   2
+  ],
+  "d": 4,
+  "t_n": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "add.w100",
+     "inputs": [
+      "given:nums#0",
+      "given:nums#1"
+     ],
+     "result": 6,
+     "reason": "same-size parts: add the counts, 4 + 2"
+    },
+    {
+     "id": "s2",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s1",
+      "given:t_n"
+     ],
+     "result": true,
+     "reason": "6 parts compared with 6 parts"
+    }
+   ]
+  }
+ ]
+}

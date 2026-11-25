@@ -1,0 +1,77 @@
+{
+ "id": "MCAS-2024-7b",
+ "family": "expanded",
+ "numbers": "generated from the description",
+ "params": {
+  "n_digits": 5
+ },
+ "givens": {
+  "n": 77501
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      1,
+      0,
+      5,
+      7,
+      7
+     ],
+     "reason": "write the number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.term_ten_thousands",
+     "inputs": [
+      "step:s1#4"
+     ],
+     "result": 70000,
+     "reason": "7 in the ten-thousands is worth 70000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term_thousands",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": 7000,
+     "reason": "7 in the thousands is worth 7000"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.term_hundreds",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": 500,
+     "reason": "5 in the hundreds is worth 500"
+    },
+    {
+     "id": "s5",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "step:s3",
+      "step:s4",
+      "step:s1#0"
+     ],
+     "result": [
+      70000,
+      7000,
+      500,
+      1
+     ],
+     "reason": "the expanded form is the sum of these values"
+    }
+   ]
+  }
+ ]
+}

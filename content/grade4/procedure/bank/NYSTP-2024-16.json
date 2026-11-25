@@ -1,0 +1,168 @@
+{
+ "id": "NYSTP-2024-16",
+ "family": "div_exact",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "a": 102,
+  "b": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      2,
+      0,
+      1
+     ],
+     "reason": "write the number being divided in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "div.decide_take_next",
+     "inputs": [
+      "step:s1#2",
+      "given:b"
+     ],
+     "result": "take the next digit too",
+     "reason": "1 is less than 6, so take the next digit too",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s1#2",
+      "step:s1#1"
+     ],
+     "result": 10,
+     "reason": "bring the next digit in: 10"
+    },
+    {
+     "id": "s4",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s3",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "10 is at least 6, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s5",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s3",
+      "given:b"
+     ],
+     "result": 1,
+     "reason": "how many 6s fit in 10? 1"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s5",
+      "given:b"
+     ],
+     "result": 6,
+     "reason": "1 × 6 = 6 is used up"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s3",
+      "step:s6"
+     ],
+     "result": 4,
+     "reason": "what is left: 10 − 6"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s7",
+      "step:s1#0"
+     ],
+     "result": 42,
+     "reason": "bring down the next digit: 4 and 2 make 42"
+    },
+    {
+     "id": "s9",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s8",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "42 is at least 6, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s10",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s8",
+      "given:b"
+     ],
+     "result": 7,
+     "reason": "how many 6s fit in 42? 7"
+    },
+    {
+     "id": "s11",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s10",
+      "given:b"
+     ],
+     "result": 42,
+     "reason": "7 × 6 = 42 is used up"
+    },
+    {
+     "id": "s12",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s8",
+      "step:s11"
+     ],
+     "result": 0,
+     "reason": "what is left: 42 − 42"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s5",
+      "step:s10"
+     ],
+     "result": 17,
+     "reason": "read the quotient off the chart"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "id": "NYSTP-2024-11",
+ "family": "frac_from_whole",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "nums": [
+   4
+  ],
+  "d": 12
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:d"
+     ],
+     "result": [
+      12,
+      12
+     ],
+     "reason": "one whole is 12/12"
+    },
+    {
+     "id": "s2",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s1#0",
+      "given:nums#0"
+     ],
+     "result": 8,
+     "reason": "take away 4 parts"
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "given:d"
+     ],
+     "result": [
+      8,
+      12
+     ],
+     "reason": "8/12 is left"
+    }
+   ]
+  }
+ ]
+}

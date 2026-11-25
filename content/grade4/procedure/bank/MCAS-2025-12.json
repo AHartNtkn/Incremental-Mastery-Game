@@ -1,0 +1,220 @@
+{
+ "id": "MCAS-2025-12",
+ "family": "sub_multi",
+ "numbers": "generated from the description",
+ "params": {
+  "a_digits": 5,
+  "b_digits": 4
+ },
+ "givens": {
+  "a": 83600,
+  "b": 8650
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      0,
+      0,
+      6,
+      3,
+      8
+     ],
+     "reason": "write the larger number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      0,
+      5,
+      6,
+      8
+     ],
+     "reason": "write the number taken away in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": "no regroup",
+     "reason": "0 is at least 0, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s4",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": 0,
+     "reason": "subtract the ones: 0 − 0"
+    },
+    {
+     "id": "s5",
+     "rule": "sub.decide_regroup",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 5, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": 5,
+     "reason": "take one from the hundreds: 6 becomes 5"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the tens: 0 becomes 10"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s7",
+      "step:s2#1"
+     ],
+     "result": 5,
+     "reason": "subtract the tens: 10 − 5"
+    },
+    {
+     "id": "s9",
+     "rule": "sub.decide_regroup",
+     "inputs": [
+      "step:s6",
+      "step:s2#2"
+     ],
+     "result": "regroup",
+     "reason": "5 is less than 6, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s10",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": 2,
+     "reason": "take one from the thousands: 3 becomes 2"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 15,
+     "reason": "the ten you took joins the hundreds: 5 becomes 15"
+    },
+    {
+     "id": "s12",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s11",
+      "step:s2#2"
+     ],
+     "result": 9,
+     "reason": "subtract the hundreds: 15 − 6"
+    },
+    {
+     "id": "s13",
+     "rule": "sub.decide_regroup",
+     "inputs": [
+      "step:s10",
+      "step:s2#3"
+     ],
+     "result": "regroup",
+     "reason": "2 is less than 8, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s14",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s1#4"
+     ],
+     "result": 7,
+     "reason": "take one from the ten-thousands: 8 becomes 7"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": 12,
+     "reason": "the ten you took joins the thousands: 2 becomes 12"
+    },
+    {
+     "id": "s16",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s15",
+      "step:s2#3"
+     ],
+     "result": 4,
+     "reason": "subtract the thousands: 12 − 8"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s14",
+      "step:s16",
+      "step:s12",
+      "step:s8",
+      "step:s4"
+     ],
+     "result": 74950,
+     "reason": "read the difference off the chart"
+    }
+   ]
+  }
+ ]
+}

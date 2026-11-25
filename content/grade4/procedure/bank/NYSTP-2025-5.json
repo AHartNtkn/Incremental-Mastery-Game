@@ -1,0 +1,146 @@
+{
+ "id": "NYSTP-2025-5",
+ "family": "mul_1digit",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "a": 542,
+  "b": 9
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      2,
+      4,
+      5
+     ],
+     "reason": "write the larger factor in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#0",
+      "given:b"
+     ],
+     "result": 18,
+     "reason": "multiply the ones: 2 × 9"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 8,
+     "reason": "keep the ones digit of 18 in the ones"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 1,
+     "reason": "carry the 1 to the tens"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#1",
+      "given:b"
+     ],
+     "result": 36,
+     "reason": "multiply the tens: 4 × 9"
+    },
+    {
+     "id": "s6",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s5",
+      "step:s4"
+     ],
+     "result": 37,
+     "reason": "add the 1 carried from the ones"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 7,
+     "reason": "keep the ones digit of 37 in the tens"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 3,
+     "reason": "carry the 3 to the hundreds"
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#2",
+      "given:b"
+     ],
+     "result": 45,
+     "reason": "multiply the hundreds: 5 × 9"
+    },
+    {
+     "id": "s10",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s9",
+      "step:s8"
+     ],
+     "result": 48,
+     "reason": "add the 3 carried from the tens"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": 8,
+     "reason": "write the ones digit of 48 in the hundreds"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": 4,
+     "reason": "and its tens digit in the thousands"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s12",
+      "step:s11",
+      "step:s7",
+      "step:s3"
+     ],
+     "result": 4878,
+     "reason": "read the product off the chart"
+    }
+   ]
+  }
+ ]
+}

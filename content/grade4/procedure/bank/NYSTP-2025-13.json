@@ -1,0 +1,52 @@
+{
+ "id": "NYSTP-2025-13",
+ "family": "frac_sum_test",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "nums": [
+   8,
+   2,
+   3
+  ],
+  "d": 10,
+  "t_n": 13
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "add.w100",
+     "inputs": [
+      "given:nums#0",
+      "given:nums#1"
+     ],
+     "result": 10,
+     "reason": "same-size parts: add the counts, 8 + 2"
+    },
+    {
+     "id": "s2",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s1",
+      "given:nums#2"
+     ],
+     "result": 13,
+     "reason": "same-size parts: add the counts, 10 + 3"
+    },
+    {
+     "id": "s3",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s2",
+      "given:t_n"
+     ],
+     "result": true,
+     "reason": "13 parts compared with 13 parts"
+    }
+   ]
+  }
+ ]
+}

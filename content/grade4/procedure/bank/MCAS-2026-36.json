@@ -1,0 +1,56 @@
+{
+ "id": "MCAS-2026-36",
+ "family": "dec_plot",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "x": "0.13",
+  "start": "0.1",
+  "step": 1
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.hundredths",
+     "inputs": [
+      "given:x"
+     ],
+     "result": 13,
+     "reason": "0.13 is how many hundredths?"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.hundredths",
+     "inputs": [
+      "given:start"
+     ],
+     "result": 10,
+     "reason": "the line starts at 0.1"
+    },
+    {
+     "id": "s3",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": 3,
+     "reason": "13 − 10 hundredths past the start"
+    },
+    {
+     "id": "s4",
+     "rule": "div.w100",
+     "inputs": [
+      "step:s3",
+      "given:step"
+     ],
+     "result": 3,
+     "reason": "each tick is 1 hundredth: tick 3"
+    }
+   ]
+  }
+ ]
+}

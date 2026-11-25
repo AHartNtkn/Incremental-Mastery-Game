@@ -1,0 +1,36 @@
+{
+ "id": "MCAS-2026-3",
+ "family": "th_sum",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "a": 4,
+  "b": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.times10",
+     "inputs": [
+      "given:a"
+     ],
+     "result": 40,
+     "reason": "each tenth is ten hundredths: 4 tenths = 40 hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s1",
+      "given:b"
+     ],
+     "result": 45,
+     "reason": "add the hundredths: 40 + 5"
+    }
+   ]
+  }
+ ]
+}

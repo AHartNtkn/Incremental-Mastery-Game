@@ -1,0 +1,73 @@
+{
+ "id": "MCAS-2026-20",
+ "family": "whole_times_mixed",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "k": 4,
+  "a_n": 2,
+  "a_d": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:k",
+      "given:a_n"
+     ],
+     "result": 8,
+     "reason": "4 groups of 2 parts: 4 × 2"
+    },
+    {
+     "id": "s2",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s1",
+      "given:a_d"
+     ],
+     "result": 2,
+     "reason": "how many wholes (3 parts each) are in 8 parts? 2"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2",
+      "given:a_d"
+     ],
+     "result": 6,
+     "reason": "2 wholes use 6 parts"
+    },
+    {
+     "id": "s4",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s1",
+      "step:s3"
+     ],
+     "result": 2,
+     "reason": "parts left over: 8 − 6"
+    },
+    {
+     "id": "s5",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "step:s4",
+      "given:a_d"
+     ],
+     "result": [
+      2,
+      2,
+      3
+     ],
+     "reason": "2 2/3"
+    }
+   ]
+  }
+ ]
+}

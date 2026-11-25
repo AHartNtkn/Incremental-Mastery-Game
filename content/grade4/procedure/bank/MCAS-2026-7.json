@@ -1,0 +1,216 @@
+{
+ "id": "MCAS-2026-7",
+ "family": "angle_sum",
+ "numbers": "generated from the description",
+ "params": {
+  "total": 142,
+  "parts": 3
+ },
+ "givens": {
+  "parts": [
+   97,
+   32,
+   13
+  ],
+  "relation": "join"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "op.join",
+     "inputs": [
+      "given:relation"
+     ],
+     "result": "+",
+     "reason": "the parts together make the whole angle: add",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "parts are known, the whole is not"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:parts#0"
+     ],
+     "result": [
+      7,
+      9
+     ],
+     "reason": "write the first number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:parts#1"
+     ],
+     "result": [
+      2,
+      3
+     ],
+     "reason": "write the second number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": 9,
+     "reason": "add the ones: 7 + 2"
+    },
+    {
+     "id": "s5",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s2#1",
+      "step:s3#1"
+     ],
+     "result": 12,
+     "reason": "add the tens: 9 + 3"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 2,
+     "reason": "12 is too big for one place: keep its ones digit in the tens"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 1,
+     "reason": "carry the ten of 12 to the hundreds"
+    },
+    {
+     "id": "s8",
+     "rule": "copy",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 1,
+     "reason": "write the carried 1 in the hundreds"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s8",
+      "step:s6",
+      "step:s4"
+     ],
+     "result": 129,
+     "reason": "read the sum off the chart"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      9,
+      2,
+      1
+     ],
+     "reason": "write the first number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "given:parts#2"
+     ],
+     "result": [
+      3,
+      1
+     ],
+     "reason": "write the second number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s12",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s10#0",
+      "step:s11#0"
+     ],
+     "result": 12,
+     "reason": "add the ones: 9 + 3"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 2,
+     "reason": "12 is too big for one place: keep its ones digit in the ones"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 1,
+     "reason": "carry the ten of 12 to the tens"
+    },
+    {
+     "id": "s15",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s10#1",
+      "step:s11#1"
+     ],
+     "result": 3,
+     "reason": "add the tens: 2 + 1"
+    },
+    {
+     "id": "s16",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s15",
+      "step:s14"
+     ],
+     "result": 4,
+     "reason": "add the 1 carried into the tens"
+    },
+    {
+     "id": "s17",
+     "rule": "copy",
+     "inputs": [
+      "step:s10#2"
+     ],
+     "result": 1,
+     "reason": "nothing to add in the hundreds: bring the 1 down"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s17",
+      "step:s16",
+      "step:s13"
+     ],
+     "result": 142,
+     "reason": "read the sum off the chart"
+    }
+   ]
+  }
+ ]
+}

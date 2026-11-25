@@ -1,0 +1,45 @@
+{
+ "id": "MCAS-2024-28a",
+ "family": "dec_compare",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "x": "0.89",
+  "y": "0.2"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.hundredths",
+     "inputs": [
+      "given:x"
+     ],
+     "result": 89,
+     "reason": "0.89 is how many hundredths?"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.hundredths",
+     "inputs": [
+      "given:y"
+     ],
+     "result": 20,
+     "reason": "0.2 is how many hundredths?"
+    },
+    {
+     "id": "s3",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": ">",
+     "reason": "compare 89 and 20 hundredths"
+    }
+   ]
+  }
+ ]
+}

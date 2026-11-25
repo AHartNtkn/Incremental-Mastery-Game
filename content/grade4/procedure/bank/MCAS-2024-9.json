@@ -1,0 +1,71 @@
+{
+ "id": "MCAS-2024-9",
+ "family": "round_test",
+ "numbers": "generated from the description",
+ "params": {
+  "n_digits": 5,
+  "unit": 10000
+ },
+ "givens": {
+  "n": 23400,
+  "unit": 10000,
+  "target": 20000
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      0,
+      0,
+      4,
+      3,
+      2
+     ],
+     "reason": "write the number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": "round down",
+     "reason": "the digit after the ten-thousands is 3, less than 5, so round down",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more"
+    },
+    {
+     "id": "s3",
+     "rule": "rnd.down",
+     "inputs": [
+      "given:n",
+      "given:unit"
+     ],
+     "result": 20000,
+     "reason": "keep the ten-thousands as it is and put zeros after it"
+    },
+    {
+     "id": "s4",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s3",
+      "given:target"
+     ],
+     "result": true,
+     "reason": "compare 20000 with 20000"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "id": "MCAS-2025-3a",
+ "family": "frac_add_like",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "nums": [
+   5,
+   1
+  ],
+  "d": 8
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "add.w100",
+     "inputs": [
+      "given:nums#0",
+      "given:nums#1"
+     ],
+     "result": 6,
+     "reason": "same-size parts: add the counts, 5 + 1"
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1",
+      "given:d"
+     ],
+     "result": [
+      6,
+      8
+     ],
+     "reason": "6/8"
+    }
+   ]
+  }
+ ]
+}

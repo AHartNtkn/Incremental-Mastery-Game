@@ -1,0 +1,38 @@
+{
+ "id": "MCAS-2024-18",
+ "family": "convert",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "q": 3,
+  "from": "L",
+  "to": "mL"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:from",
+      "given:to"
+     ],
+     "result": 1000,
+     "reason": "how many mL in one L?"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:q",
+      "step:s1"
+     ],
+     "result": 3000,
+     "reason": "3 × 1,000"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "id": "MCAS-2024-7d",
+ "family": "round_test",
+ "numbers": "generated from the description",
+ "params": {
+  "n_digits": 4,
+  "unit": 100
+ },
+ "givens": {
+  "n": 9719,
+  "unit": 100,
+  "target": 9600
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      9,
+      1,
+      7,
+      9
+     ],
+     "reason": "write the number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": "round down",
+     "reason": "the digit after the hundreds is 1, less than 5, so round down",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more"
+    },
+    {
+     "id": "s3",
+     "rule": "rnd.down",
+     "inputs": [
+      "given:n",
+      "given:unit"
+     ],
+     "result": 9700,
+     "reason": "keep the hundreds as it is and put zeros after it"
+    },
+    {
+     "id": "s4",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s3",
+      "given:target"
+     ],
+     "result": false,
+     "reason": "compare 9700 with 9600"
+    }
+   ]
+  }
+ ]
+}

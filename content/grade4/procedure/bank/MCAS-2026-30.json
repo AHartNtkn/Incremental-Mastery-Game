@@ -1,0 +1,217 @@
+{
+ "id": "MCAS-2026-30",
+ "family": "div_word",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "a": 882,
+  "b": 3,
+  "relation": "share_equally"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "op.share_equally",
+     "inputs": [
+      "given:relation"
+     ],
+     "result": "÷",
+     "reason": "shared equally: divide",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "a total split into equal parts"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      2,
+      8,
+      8
+     ],
+     "reason": "write the number being divided in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s2#2",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "8 is at least 3, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s4",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s2#2",
+      "given:b"
+     ],
+     "result": 2,
+     "reason": "how many 3s fit in 8? 2"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s4",
+      "given:b"
+     ],
+     "result": 6,
+     "reason": "2 × 3 = 6 is used up"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s2#2",
+      "step:s5"
+     ],
+     "result": 2,
+     "reason": "what is left: 8 − 6"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6",
+      "step:s2#1"
+     ],
+     "result": 28,
+     "reason": "bring down the next digit: 2 and 8 make 28"
+    },
+    {
+     "id": "s8",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s7",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "28 is at least 3, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s9",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s7",
+      "given:b"
+     ],
+     "result": 9,
+     "reason": "how many 3s fit in 28? 9"
+    },
+    {
+     "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s9",
+      "given:b"
+     ],
+     "result": 27,
+     "reason": "9 × 3 = 27 is used up"
+    },
+    {
+     "id": "s11",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s7",
+      "step:s10"
+     ],
+     "result": 1,
+     "reason": "what is left: 28 − 27"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s11",
+      "step:s2#0"
+     ],
+     "result": 12,
+     "reason": "bring down the next digit: 1 and 2 make 12"
+    },
+    {
+     "id": "s13",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s12",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "12 is at least 3, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s14",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s12",
+      "given:b"
+     ],
+     "result": 4,
+     "reason": "how many 3s fit in 12? 4"
+    },
+    {
+     "id": "s15",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s14",
+      "given:b"
+     ],
+     "result": 12,
+     "reason": "4 × 3 = 12 is used up"
+    },
+    {
+     "id": "s16",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s12",
+      "step:s15"
+     ],
+     "result": 0,
+     "reason": "what is left: 12 − 12"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s4",
+      "step:s9",
+      "step:s14"
+     ],
+     "result": 294,
+     "reason": "read the quotient off the chart"
+    }
+   ]
+  }
+ ]
+}

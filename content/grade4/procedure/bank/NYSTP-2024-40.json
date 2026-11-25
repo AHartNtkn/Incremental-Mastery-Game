@@ -1,0 +1,203 @@
+{
+ "id": "NYSTP-2024-40",
+ "family": "forms_compare",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "a": 4699,
+  "b": 4780
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      9,
+      9,
+      6,
+      4
+     ],
+     "reason": "write the first number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.term_thousands",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": 4000,
+     "reason": "4 in the thousands is worth 4000"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term_hundreds",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": 600,
+     "reason": "6 in the hundreds is worth 600"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 90,
+     "reason": "9 in the tens is worth 90"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      0,
+      8,
+      7,
+      4
+     ],
+     "reason": "write the second number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.term_thousands",
+     "inputs": [
+      "step:s5#3"
+     ],
+     "result": 4000,
+     "reason": "4 in the thousands is worth 4000"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.term_hundreds",
+     "inputs": [
+      "step:s5#2"
+     ],
+     "result": 700,
+     "reason": "7 in the hundreds is worth 700"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s5#1"
+     ],
+     "result": 80,
+     "reason": "8 in the tens is worth 80"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      9,
+      9,
+      6,
+      4
+     ],
+     "reason": "write the first number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      0,
+      8,
+      7,
+      4
+     ],
+     "reason": "write the second number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s9#3",
+      "step:s10#3"
+     ],
+     "result": "=",
+     "reason": "compare the thousands: 4 and 4"
+    },
+    {
+     "id": "s12",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s9#2",
+      "step:s10#2"
+     ],
+     "result": "<",
+     "reason": "compare the hundreds: 6 and 7"
+    },
+    {
+     "id": "s13",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "step:s3",
+      "step:s4",
+      "step:s1#0"
+     ],
+     "result": [
+      4000,
+      600,
+      90,
+      9
+     ],
+     "reason": "the first number in expanded form"
+    },
+    {
+     "id": "s14",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s6",
+      "step:s7",
+      "step:s8"
+     ],
+     "result": [
+      4000,
+      700,
+      80
+     ],
+     "reason": "the second number in expanded form"
+    },
+    {
+     "id": "s15",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s13",
+      "step:s14",
+      "step:s12"
+     ],
+     "result": [
+      [
+       4000,
+       600,
+       90,
+       9
+      ],
+      [
+       4000,
+       700,
+       80
+      ],
+      "<"
+     ],
+     "reason": "both forms and the comparison"
+    }
+   ]
+  }
+ ]
+}

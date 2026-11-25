@@ -1,0 +1,107 @@
+{
+ "id": "NYSTP-2024-35",
+ "family": "mixed_sum_test",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "wholes": 0,
+  "nums": [
+   6,
+   6,
+   1,
+   1,
+   1,
+   1
+  ],
+  "d": 6,
+  "t_w": 2,
+  "t_n": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "add.w100",
+     "inputs": [
+      "given:nums#0",
+      "given:nums#1"
+     ],
+     "result": 12,
+     "reason": "same-size parts: add the counts, 6 + 6"
+    },
+    {
+     "id": "s2",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s1",
+      "given:nums#2"
+     ],
+     "result": 13,
+     "reason": "same-size parts: add the counts, 12 + 1"
+    },
+    {
+     "id": "s3",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s2",
+      "given:nums#3"
+     ],
+     "result": 14,
+     "reason": "same-size parts: add the counts, 13 + 1"
+    },
+    {
+     "id": "s4",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s3",
+      "given:nums#4"
+     ],
+     "result": 15,
+     "reason": "same-size parts: add the counts, 14 + 1"
+    },
+    {
+     "id": "s5",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s4",
+      "given:nums#5"
+     ],
+     "result": 16,
+     "reason": "same-size parts: add the counts, 15 + 1"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:t_w",
+      "given:d"
+     ],
+     "result": 12,
+     "reason": "2 wholes are 2 × 6 parts"
+    },
+    {
+     "id": "s7",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s6",
+      "given:t_n"
+     ],
+     "result": 16,
+     "reason": "with the 4 parts: 12 + 4"
+    },
+    {
+     "id": "s8",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s5",
+      "step:s7"
+     ],
+     "result": true,
+     "reason": "16 parts and 16 parts"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "id": "NYSTP-2026-42",
+ "family": "whole_times_mixed",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "k": 7,
+  "a_n": 5,
+  "a_d": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:k",
+      "given:a_n"
+     ],
+     "result": 35,
+     "reason": "7 groups of 5 parts: 7 × 5"
+    },
+    {
+     "id": "s2",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s1",
+      "given:a_d"
+     ],
+     "result": 5,
+     "reason": "how many wholes (6 parts each) are in 35 parts? 5"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2",
+      "given:a_d"
+     ],
+     "result": 30,
+     "reason": "5 wholes use 30 parts"
+    },
+    {
+     "id": "s4",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s1",
+      "step:s3"
+     ],
+     "result": 5,
+     "reason": "parts left over: 35 − 30"
+    },
+    {
+     "id": "s5",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "step:s4",
+      "given:a_d"
+     ],
+     "result": [
+      5,
+      5,
+      6
+     ],
+     "reason": "5 5/6"
+    }
+   ]
+  }
+ ]
+}

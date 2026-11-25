@@ -1,0 +1,42 @@
+{
+ "id": "MCAS-2026-15",
+ "family": "angle_measure",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "base": 180,
+  "ray": 158
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ang.decide_outer",
+     "inputs": [
+      "given:base"
+     ],
+     "result": "outer scale",
+     "reason": "the ray along the base line passes through 0 on the outer scale",
+     "kind": "decision",
+     "options": [
+      "inner scale",
+      "outer scale"
+     ],
+     "feature": "which scale reads 0 where the first ray lies"
+    },
+    {
+     "id": "s2",
+     "rule": "ang.read_scale",
+     "inputs": [
+      "given:ray",
+      "step:s1"
+     ],
+     "result": 22,
+     "reason": "read that scale where the other ray crosses it"
+    }
+   ]
+  }
+ ]
+}

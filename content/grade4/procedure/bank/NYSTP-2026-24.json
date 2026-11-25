@@ -1,0 +1,54 @@
+{
+ "id": "NYSTP-2026-24",
+ "family": "model_product",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "shaded": [
+   4,
+   4
+  ],
+  "parts": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.items",
+     "inputs": [
+      "given:shaded"
+     ],
+     "result": 2,
+     "reason": "count the shapes"
+    },
+    {
+     "id": "s2",
+     "rule": "test.equal",
+     "inputs": [
+      "given:shaded#0",
+      "given:shaded#1"
+     ],
+     "result": true,
+     "reason": "each shape has the same part shaded"
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1",
+      "given:shaded#0",
+      "given:parts"
+     ],
+     "result": [
+      2,
+      4,
+      5
+     ],
+     "reason": "2 × 4/5"
+    }
+   ]
+  }
+ ]
+}

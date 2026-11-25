@@ -1,0 +1,106 @@
+{
+ "id": "NYSTP-2025-17",
+ "family": "mul_then_div",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "a": 4,
+  "b": 12,
+  "c": 3,
+  "relation1": "equal_groups_total",
+  "relation2": "share_equally"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "op.equal_groups_total",
+     "inputs": [
+      "given:relation1"
+     ],
+     "result": "×",
+     "reason": "equal groups, total unknown: multiply",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "equal groups; the total is unknown"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the second number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#0",
+      "given:a"
+     ],
+     "result": 8,
+     "reason": "multiply the ones: 2 × 4"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#1",
+      "given:a"
+     ],
+     "result": 4,
+     "reason": "multiply the tens: 1 × 4"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s4",
+      "step:s3"
+     ],
+     "result": 48,
+     "reason": "read the product off the chart"
+    },
+    {
+     "id": "s6",
+     "rule": "op.share_equally",
+     "inputs": [
+      "given:relation2"
+     ],
+     "result": "÷",
+     "reason": "shared equally: divide",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "a total split into equal parts"
+    },
+    {
+     "id": "s7",
+     "rule": "div.w100",
+     "inputs": [
+      "step:s5",
+      "given:c"
+     ],
+     "result": 16,
+     "reason": "48 ÷ 3"
+    }
+   ]
+  }
+ ]
+}

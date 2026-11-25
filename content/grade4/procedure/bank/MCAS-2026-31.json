@@ -1,0 +1,115 @@
+{
+ "id": "MCAS-2026-31",
+ "family": "mul_test",
+ "numbers": "generated from the description",
+ "params": {
+  "a_digits": 4
+ },
+ "givens": {
+  "a": 5131,
+  "b": 2,
+  "c": 10262
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      1,
+      3,
+      1,
+      5
+     ],
+     "reason": "write the larger factor in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#0",
+      "given:b"
+     ],
+     "result": 2,
+     "reason": "multiply the ones: 1 × 2"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#1",
+      "given:b"
+     ],
+     "result": 6,
+     "reason": "multiply the tens: 3 × 2"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#2",
+      "given:b"
+     ],
+     "result": 2,
+     "reason": "multiply the hundreds: 1 × 2"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#3",
+      "given:b"
+     ],
+     "result": 10,
+     "reason": "multiply the thousands: 5 × 2"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 0,
+     "reason": "write the ones digit of 10 in the thousands"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 1,
+     "reason": "and its tens digit in the ten-thousands"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s7",
+      "step:s6",
+      "step:s4",
+      "step:s3",
+      "step:s2"
+     ],
+     "result": 10262,
+     "reason": "read the product off the chart"
+    },
+    {
+     "id": "s9",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s8",
+      "given:c"
+     ],
+     "result": true,
+     "reason": "compare 10262 with the stated 10262"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "id": "MCAS-2026-11",
+ "family": "dec_compare_test",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "x": "1.32",
+  "op": ">",
+  "y": "1.23"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.hundredths",
+     "inputs": [
+      "given:x"
+     ],
+     "result": 132,
+     "reason": "1.32 is how many hundredths?"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.hundredths",
+     "inputs": [
+      "given:y"
+     ],
+     "result": 123,
+     "reason": "1.23 is how many hundredths?"
+    },
+    {
+     "id": "s3",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": ">",
+     "reason": "compare 132 and 123 hundredths"
+    },
+    {
+     "id": "s4",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s3",
+      "given:op"
+     ],
+     "result": true,
+     "reason": "the statement says >; the decimals say >"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "id": "NYSTP-2026-30",
+ "family": "frac_from_model",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "shaded": [
+   8,
+   8,
+   8,
+   3
+  ],
+  "parts": 8
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "add.w100",
+     "inputs": [
+      "given:shaded#0",
+      "given:shaded#1"
+     ],
+     "result": 16,
+     "reason": "same-size parts: add the counts, 8 + 8"
+    },
+    {
+     "id": "s2",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s1",
+      "given:shaded#2"
+     ],
+     "result": 24,
+     "reason": "same-size parts: add the counts, 16 + 8"
+    },
+    {
+     "id": "s3",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s2",
+      "given:shaded#3"
+     ],
+     "result": 27,
+     "reason": "same-size parts: add the counts, 24 + 3"
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
+      "given:parts"
+     ],
+     "result": [
+      27,
+      8
+     ],
+     "reason": "27/8"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,259 @@
+{
+ "id": "MCAS-2025-18",
+ "family": "div_exact",
+ "numbers": "generated from the description",
+ "params": {
+  "a_digits": 4
+ },
+ "givens": {
+  "a": 9275,
+  "b": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      5,
+      7,
+      2,
+      9
+     ],
+     "reason": "write the number being divided in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s1#3",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "9 is at least 5, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s3",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s1#3",
+      "given:b"
+     ],
+     "result": 1,
+     "reason": "how many 5s fit in 9? 1"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s3",
+      "given:b"
+     ],
+     "result": 5,
+     "reason": "1 × 5 = 5 is used up"
+    },
+    {
+     "id": "s5",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s1#3",
+      "step:s4"
+     ],
+     "result": 4,
+     "reason": "what is left: 9 − 5"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s5",
+      "step:s1#2"
+     ],
+     "result": 42,
+     "reason": "bring down the next digit: 4 and 2 make 42"
+    },
+    {
+     "id": "s7",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s6",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "42 is at least 5, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s8",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s6",
+      "given:b"
+     ],
+     "result": 8,
+     "reason": "how many 5s fit in 42? 8"
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s8",
+      "given:b"
+     ],
+     "result": 40,
+     "reason": "8 × 5 = 40 is used up"
+    },
+    {
+     "id": "s10",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s6",
+      "step:s9"
+     ],
+     "result": 2,
+     "reason": "what is left: 42 − 40"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s10",
+      "step:s1#1"
+     ],
+     "result": 27,
+     "reason": "bring down the next digit: 2 and 7 make 27"
+    },
+    {
+     "id": "s12",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s11",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "27 is at least 5, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s13",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s11",
+      "given:b"
+     ],
+     "result": 5,
+     "reason": "how many 5s fit in 27? 5"
+    },
+    {
+     "id": "s14",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s13",
+      "given:b"
+     ],
+     "result": 25,
+     "reason": "5 × 5 = 25 is used up"
+    },
+    {
+     "id": "s15",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s11",
+      "step:s14"
+     ],
+     "result": 2,
+     "reason": "what is left: 27 − 25"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s15",
+      "step:s1#0"
+     ],
+     "result": 25,
+     "reason": "bring down the next digit: 2 and 5 make 25"
+    },
+    {
+     "id": "s17",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s16",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "25 is at least 5, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s18",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s16",
+      "given:b"
+     ],
+     "result": 5,
+     "reason": "how many 5s fit in 25? 5"
+    },
+    {
+     "id": "s19",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s18",
+      "given:b"
+     ],
+     "result": 25,
+     "reason": "5 × 5 = 25 is used up"
+    },
+    {
+     "id": "s20",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s16",
+      "step:s19"
+     ],
+     "result": 0,
+     "reason": "what is left: 25 − 25"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s3",
+      "step:s8",
+      "step:s13",
+      "step:s18"
+     ],
+     "result": 1855,
+     "reason": "read the quotient off the chart"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "id": "MCAS-2025-4",
+ "family": "rect_perimeter",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "l": 15,
+  "w": 12,
+  "quantity_p": "perimeter"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "op.perimeter",
+     "inputs": [
+      "given:quantity_p"
+     ],
+     "result": "+",
+     "reason": "the perimeter is the distance around: add all four sides",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "the perimeter is asked for"
+    },
+    {
+     "id": "s2",
+     "rule": "add.w100",
+     "inputs": [
+      "given:l",
+      "given:w"
+     ],
+     "result": 27,
+     "reason": "15 + 12"
+    },
+    {
+     "id": "s3",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s2",
+      "given:l"
+     ],
+     "result": 42,
+     "reason": "27 + 15"
+    },
+    {
+     "id": "s4",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s3",
+      "given:w"
+     ],
+     "result": 54,
+     "reason": "42 + 12"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "id": "MCAS-2025-14d",
+ "family": "between_units",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "q": 8,
+  "low": 7900,
+  "from": "kg",
+  "to": "g"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.factor",
+     "inputs": [
+      "given:from",
+      "given:to"
+     ],
+     "result": 1000,
+     "reason": "how many grams in one kilogram?"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:q",
+      "step:s1"
+     ],
+     "result": 8000,
+     "reason": "8 kg = 8 × 1,000 g"
+    },
+    {
+     "id": "s3",
+     "rule": "cnt.next",
+     "inputs": [
+      "given:low"
+     ],
+     "result": 7901,
+     "reason": "one gram more than 7,900 is still less than 8,000"
+    }
+   ]
+  }
+ ]
+}

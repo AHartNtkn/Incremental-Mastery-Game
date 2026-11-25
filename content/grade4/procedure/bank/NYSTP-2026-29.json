@@ -1,0 +1,239 @@
+{
+ "id": "NYSTP-2026-29",
+ "family": "div_1digit",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "a": 2913,
+  "b": 8
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      3,
+      1,
+      9,
+      2
+     ],
+     "reason": "write the number being divided in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "div.decide_take_next",
+     "inputs": [
+      "step:s1#3",
+      "given:b"
+     ],
+     "result": "take the next digit too",
+     "reason": "2 is less than 8, so take the next digit too",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s1#3",
+      "step:s1#2"
+     ],
+     "result": 29,
+     "reason": "bring the next digit in: 29"
+    },
+    {
+     "id": "s4",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s3",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "29 is at least 8, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s5",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s3",
+      "given:b"
+     ],
+     "result": 3,
+     "reason": "how many 8s fit in 29? 3"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s5",
+      "given:b"
+     ],
+     "result": 24,
+     "reason": "3 × 8 = 24 is used up"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s3",
+      "step:s6"
+     ],
+     "result": 5,
+     "reason": "what is left: 29 − 24"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s7",
+      "step:s1#1"
+     ],
+     "result": 51,
+     "reason": "bring down the next digit: 5 and 1 make 51"
+    },
+    {
+     "id": "s9",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s8",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "51 is at least 8, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s10",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s8",
+      "given:b"
+     ],
+     "result": 6,
+     "reason": "how many 8s fit in 51? 6"
+    },
+    {
+     "id": "s11",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s10",
+      "given:b"
+     ],
+     "result": 48,
+     "reason": "6 × 8 = 48 is used up"
+    },
+    {
+     "id": "s12",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s8",
+      "step:s11"
+     ],
+     "result": 3,
+     "reason": "what is left: 51 − 48"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s12",
+      "step:s1#0"
+     ],
+     "result": 33,
+     "reason": "bring down the next digit: 3 and 3 make 33"
+    },
+    {
+     "id": "s14",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s13",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "33 is at least 8, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s15",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s13",
+      "given:b"
+     ],
+     "result": 4,
+     "reason": "how many 8s fit in 33? 4"
+    },
+    {
+     "id": "s16",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s15",
+      "given:b"
+     ],
+     "result": 32,
+     "reason": "4 × 8 = 32 is used up"
+    },
+    {
+     "id": "s17",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s13",
+      "step:s16"
+     ],
+     "result": 1,
+     "reason": "what is left: 33 − 32"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s5",
+      "step:s10",
+      "step:s15"
+     ],
+     "result": 364,
+     "reason": "read the quotient off the chart"
+    },
+    {
+     "id": "s19",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s18",
+      "step:s17"
+     ],
+     "result": [
+      364,
+      1
+     ],
+     "reason": "2913 ÷ 8 is 364 with 1 left over"
+    }
+   ]
+  }
+ ]
+}

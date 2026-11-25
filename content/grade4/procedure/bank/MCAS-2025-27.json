@@ -1,0 +1,38 @@
+{
+ "id": "MCAS-2025-27",
+ "family": "div_place_test",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "a": 90000,
+  "b": 90,
+  "c": 100
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.place_ratio",
+     "inputs": [
+      "given:a",
+      "given:b"
+     ],
+     "result": 1000,
+     "reason": "90,000 is 90 moved 3 places left"
+    },
+    {
+     "id": "s2",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s1",
+      "given:c"
+     ],
+     "result": false,
+     "reason": "the quotient is 1,000; the equation says 100"
+    }
+   ]
+  }
+ ]
+}

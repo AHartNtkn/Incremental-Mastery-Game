@@ -1,0 +1,50 @@
+{
+ "id": "MCAS-2025-21",
+ "family": "equiv_numerator",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "a_n": 3,
+  "a_d": 10,
+  "D": 100
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.w100",
+     "inputs": [
+      "given:D",
+      "given:a_d"
+     ],
+     "result": 10,
+     "reason": "100 ÷ 10: each part splits into 10"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.times10",
+     "inputs": [
+      "given:a_n"
+     ],
+     "result": 30,
+     "reason": "each tenth is ten hundredths: 3 × 10"
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "given:D"
+     ],
+     "result": [
+      30,
+      100
+     ],
+     "reason": "30/100"
+    }
+   ]
+  }
+ ]
+}

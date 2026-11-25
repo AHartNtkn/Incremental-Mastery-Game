@@ -1,0 +1,134 @@
+{
+ "id": "NYSTP-2024-7",
+ "family": "angle_missing",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "whole": 180,
+  "known": [
+   70
+  ],
+  "relation": "take_away"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "op.take_away",
+     "inputs": [
+      "given:relation"
+     ],
+     "result": "−",
+     "reason": "the parts add up to the whole angle, so take the known parts away",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "a whole and some of its parts are known"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:whole"
+     ],
+     "result": [
+      0,
+      8,
+      1
+     ],
+     "reason": "write the larger number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:known#0"
+     ],
+     "result": [
+      0,
+      7
+     ],
+     "reason": "write the number taken away in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": "no regroup",
+     "reason": "0 is at least 0, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s5",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": 0,
+     "reason": "subtract the ones: 0 − 0"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s2#1",
+      "step:s3#1"
+     ],
+     "result": "no regroup",
+     "reason": "8 is at least 7, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s2#1",
+      "step:s3#1"
+     ],
+     "result": 1,
+     "reason": "subtract the tens: 8 − 7"
+    },
+    {
+     "id": "s8",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 1,
+     "reason": "nothing to take from the hundreds: bring the 1 down"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s8",
+      "step:s7",
+      "step:s5"
+     ],
+     "result": 110,
+     "reason": "read the difference off the chart"
+    }
+   ]
+  }
+ ]
+}

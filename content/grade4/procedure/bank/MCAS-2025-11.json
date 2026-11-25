@@ -1,0 +1,73 @@
+{
+ "id": "MCAS-2025-11",
+ "family": "whole_times_mixed",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "k": 5,
+  "a_n": 3,
+  "a_d": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:k",
+      "given:a_n"
+     ],
+     "result": 15,
+     "reason": "5 groups of 3 parts: 5 × 3"
+    },
+    {
+     "id": "s2",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s1",
+      "given:a_d"
+     ],
+     "result": 3,
+     "reason": "how many wholes (4 parts each) are in 15 parts? 3"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2",
+      "given:a_d"
+     ],
+     "result": 12,
+     "reason": "3 wholes use 12 parts"
+    },
+    {
+     "id": "s4",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s1",
+      "step:s3"
+     ],
+     "result": 3,
+     "reason": "parts left over: 15 − 12"
+    },
+    {
+     "id": "s5",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "step:s4",
+      "given:a_d"
+     ],
+     "result": [
+      3,
+      3,
+      4
+     ],
+     "reason": "3 3/4"
+    }
+   ]
+  }
+ ]
+}

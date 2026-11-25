@@ -1,0 +1,256 @@
+{
+ "id": "MCAS-2024-3",
+ "family": "div_1digit",
+ "numbers": "generated from the description",
+ "params": {
+  "a_digits": 4
+ },
+ "givens": {
+  "a": 7640,
+  "b": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      0,
+      4,
+      6,
+      7
+     ],
+     "reason": "write the number being divided in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s1#3",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "7 is at least 2, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s3",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s1#3",
+      "given:b"
+     ],
+     "result": 3,
+     "reason": "how many 2s fit in 7? 3"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s3",
+      "given:b"
+     ],
+     "result": 6,
+     "reason": "3 × 2 = 6 is used up"
+    },
+    {
+     "id": "s5",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s1#3",
+      "step:s4"
+     ],
+     "result": 1,
+     "reason": "what is left: 7 − 6"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s5",
+      "step:s1#2"
+     ],
+     "result": 16,
+     "reason": "bring down the next digit: 1 and 6 make 16"
+    },
+    {
+     "id": "s7",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s6",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "16 is at least 2, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s8",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s6",
+      "given:b"
+     ],
+     "result": 8,
+     "reason": "how many 2s fit in 16? 8"
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s8",
+      "given:b"
+     ],
+     "result": 16,
+     "reason": "8 × 2 = 16 is used up"
+    },
+    {
+     "id": "s10",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s6",
+      "step:s9"
+     ],
+     "result": 0,
+     "reason": "what is left: 16 − 16"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s10",
+      "step:s1#1"
+     ],
+     "result": 4,
+     "reason": "bring down the next digit: 0 and 4 make 4"
+    },
+    {
+     "id": "s12",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s11",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "4 is at least 2, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s13",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s11",
+      "given:b"
+     ],
+     "result": 2,
+     "reason": "how many 2s fit in 4? 2"
+    },
+    {
+     "id": "s14",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s13",
+      "given:b"
+     ],
+     "result": 4,
+     "reason": "2 × 2 = 4 is used up"
+    },
+    {
+     "id": "s15",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s11",
+      "step:s14"
+     ],
+     "result": 0,
+     "reason": "what is left: 4 − 4"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s15",
+      "step:s1#0"
+     ],
+     "result": 0,
+     "reason": "bring down the next digit: 0 and 0 make 0"
+    },
+    {
+     "id": "s17",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s16",
+      "given:b"
+     ],
+     "result": 0,
+     "reason": "how many 2s fit in 0? 0"
+    },
+    {
+     "id": "s18",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s17",
+      "given:b"
+     ],
+     "result": 0,
+     "reason": "0 × 2 = 0 is used up"
+    },
+    {
+     "id": "s19",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s16",
+      "step:s18"
+     ],
+     "result": 0,
+     "reason": "what is left: 0 − 0"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s3",
+      "step:s8",
+      "step:s13",
+      "step:s17"
+     ],
+     "result": 3820,
+     "reason": "read the quotient off the chart"
+    },
+    {
+     "id": "s21",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s20",
+      "step:s19"
+     ],
+     "result": [
+      3820,
+      0
+     ],
+     "reason": "7640 ÷ 2 is 3820 with 0 left over"
+    }
+   ]
+  }
+ ]
+}

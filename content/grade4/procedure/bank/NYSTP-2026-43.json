@@ -1,0 +1,74 @@
+{
+ "id": "NYSTP-2026-43",
+ "family": "digit_ratio",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "a": 3451,
+  "b": 3526,
+  "digit": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      1,
+      5,
+      4,
+      3
+     ],
+     "reason": "write the first number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      6,
+      2,
+      5,
+      3
+     ],
+     "reason": "write the second number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 50,
+     "reason": "the 5 in the first number is in the tens: worth 50"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.term_hundreds",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 500,
+     "reason": "the 5 in the second number is in the hundreds: worth 500"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.place_ratio",
+     "inputs": [
+      "step:s4",
+      "step:s3"
+     ],
+     "result": 10,
+     "reason": "500 is 10 times 50: each place is ten times the one to its right"
+    }
+   ]
+  }
+ ]
+}

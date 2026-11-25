@@ -1,0 +1,388 @@
+{
+ "id": "NYSTP-2024-44",
+ "family": "mul_then_group",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "rows": 11,
+  "per_row": 12,
+  "size": 9,
+  "relation1": "equal_groups_total",
+  "relation2": "how_many_groups",
+  "context": "all_must_fit"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "op.equal_groups_total",
+     "inputs": [
+      "given:relation1"
+     ],
+     "result": "×",
+     "reason": "equal rows, total unknown: multiply",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "equal groups; the total is unknown"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:rows"
+     ],
+     "result": [
+      1,
+      1
+     ],
+     "reason": "write the top factor in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:per_row"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the bottom factor in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": 2,
+     "reason": "multiply the ones by the ones digit: 1 × 2"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s3#0"
+     ],
+     "result": 2,
+     "reason": "multiply the tens by the ones digit: 1 × 2"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s5",
+      "step:s4"
+     ],
+     "result": 22,
+     "reason": "read the first row off the chart"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#1"
+     ],
+     "result": 1,
+     "reason": "multiply the ones by the tens digit: 1 × 1"
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s3#1"
+     ],
+     "result": 1,
+     "reason": "multiply the tens by the tens digit: 1 × 1"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s8",
+      "step:s7"
+     ],
+     "result": 11,
+     "reason": "read the second row, in tens off the chart"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.times10",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 110,
+     "reason": "those are tens: 11 tens is 110"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      2,
+      2
+     ],
+     "reason": "write the first row in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      0,
+      1,
+      1
+     ],
+     "reason": "write the second row in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s13",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s11#0",
+      "step:s12#0"
+     ],
+     "result": 2,
+     "reason": "add the ones: 2 + 0"
+    },
+    {
+     "id": "s14",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s11#1",
+      "step:s12#1"
+     ],
+     "result": 3,
+     "reason": "add the tens: 2 + 1"
+    },
+    {
+     "id": "s15",
+     "rule": "copy",
+     "inputs": [
+      "step:s12#2"
+     ],
+     "result": 1,
+     "reason": "nothing to add in the hundreds: bring the 1 down"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s15",
+      "step:s14",
+      "step:s13"
+     ],
+     "result": 132,
+     "reason": "read the product off the chart"
+    },
+    {
+     "id": "s17",
+     "rule": "op.how_many_groups",
+     "inputs": [
+      "given:relation2"
+     ],
+     "result": "÷",
+     "reason": "how many groups of that size: divide",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "the total and the size of one group are known"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": [
+      2,
+      3,
+      1
+     ],
+     "reason": "write the number being divided in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s19",
+     "rule": "div.decide_take_next",
+     "inputs": [
+      "step:s18#2",
+      "given:size"
+     ],
+     "result": "take the next digit too",
+     "reason": "1 is less than 9, so take the next digit too",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s18#2",
+      "step:s18#1"
+     ],
+     "result": 13,
+     "reason": "bring the next digit in: 13"
+    },
+    {
+     "id": "s21",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s20",
+      "given:size"
+     ],
+     "result": "divide",
+     "reason": "13 is at least 9, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s22",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s20",
+      "given:size"
+     ],
+     "result": 1,
+     "reason": "how many 9s fit in 13? 1"
+    },
+    {
+     "id": "s23",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s22",
+      "given:size"
+     ],
+     "result": 9,
+     "reason": "1 × 9 = 9 is used up"
+    },
+    {
+     "id": "s24",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s20",
+      "step:s23"
+     ],
+     "result": 4,
+     "reason": "what is left: 13 − 9"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s24",
+      "step:s18#0"
+     ],
+     "result": 42,
+     "reason": "bring down the next digit: 4 and 2 make 42"
+    },
+    {
+     "id": "s26",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s25",
+      "given:size"
+     ],
+     "result": "divide",
+     "reason": "42 is at least 9, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s27",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s25",
+      "given:size"
+     ],
+     "result": 4,
+     "reason": "how many 9s fit in 42? 4"
+    },
+    {
+     "id": "s28",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s27",
+      "given:size"
+     ],
+     "result": 36,
+     "reason": "4 × 9 = 36 is used up"
+    },
+    {
+     "id": "s29",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s25",
+      "step:s28"
+     ],
+     "result": 6,
+     "reason": "what is left: 42 − 36"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s22",
+      "step:s27"
+     ],
+     "result": 14,
+     "reason": "read the quotient off the chart"
+    },
+    {
+     "id": "s31",
+     "rule": "rem.decide_round_up",
+     "inputs": [
+      "given:context"
+     ],
+     "result": "one more for what is left",
+     "reason": "the 6 left over still need a place",
+     "kind": "decision",
+     "options": [
+      "one more for what is left",
+      "drop what is left"
+     ],
+     "feature": "whether every item must be placed"
+    },
+    {
+     "id": "s32",
+     "rule": "rem.one_more",
+     "inputs": [
+      "step:s30"
+     ],
+     "result": 15,
+     "reason": "so one more: 14 + 1"
+    }
+   ]
+  }
+ ]
+}

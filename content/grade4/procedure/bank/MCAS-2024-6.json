@@ -1,0 +1,41 @@
+{
+ "id": "MCAS-2024-6",
+ "family": "frac_sub_like",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "a_n": 7,
+  "c_n": 5,
+  "d": 9
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "sub.w100",
+     "inputs": [
+      "given:a_n",
+      "given:c_n"
+     ],
+     "result": 2,
+     "reason": "same-size parts: take 5 away from 7"
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1",
+      "given:d"
+     ],
+     "result": [
+      2,
+      9
+     ],
+     "reason": "2/9"
+    }
+   ]
+  }
+ ]
+}

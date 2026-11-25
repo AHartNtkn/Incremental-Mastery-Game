@@ -1,0 +1,139 @@
+{
+ "id": "MCAS-2025-7b",
+ "family": "words_compare_test",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "words": "thirteen thousand, eight hundred thirty-one",
+  "op": ">",
+  "b": 13084,
+  "thousand": 1000
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "name.periods",
+     "inputs": [
+      "given:words"
+     ],
+     "result": [
+      "thirteen",
+      "eight hundred thirty-one"
+     ],
+     "reason": "split the name at the word “thousand”"
+    },
+    {
+     "id": "s2",
+     "rule": "name.read",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 13,
+     "reason": "read the thousands: “thirteen”"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s2",
+      "given:thousand"
+     ],
+     "result": 13000,
+     "reason": "13 thousands is 13,000"
+    },
+    {
+     "id": "s4",
+     "rule": "name.read",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 831,
+     "reason": "read the rest: “eight hundred thirty-one”"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": 13831,
+     "reason": "put the two parts together"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      1,
+      3,
+      8,
+      3,
+      1
+     ],
+     "reason": "write the first number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      4,
+      8,
+      0,
+      3,
+      1
+     ],
+     "reason": "write the second number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s6#4",
+      "step:s7#4"
+     ],
+     "result": "=",
+     "reason": "compare the ten-thousands: 1 and 1"
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s6#3",
+      "step:s7#3"
+     ],
+     "result": "=",
+     "reason": "compare the thousands: 3 and 3"
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s6#2",
+      "step:s7#2"
+     ],
+     "result": ">",
+     "reason": "compare the hundreds: 8 and 0"
+    },
+    {
+     "id": "s11",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s10",
+      "given:op"
+     ],
+     "result": true,
+     "reason": "the statement says >; the numbers say >"
+    }
+   ]
+  }
+ ]
+}

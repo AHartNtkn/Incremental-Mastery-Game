@@ -1,0 +1,51 @@
+{
+ "id": "NYSTP-2024-2",
+ "family": "equiv_denominator",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "a_n": 3,
+  "a_d": 4,
+  "c_n": 9
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.w100",
+     "inputs": [
+      "given:c_n",
+      "given:a_n"
+     ],
+     "result": 3,
+     "reason": "9 ÷ 3: the top was multiplied by 3"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_d",
+      "step:s1"
+     ],
+     "result": 12,
+     "reason": "multiply the bottom by the same: 4 × 3"
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "given:c_n",
+      "step:s2"
+     ],
+     "result": [
+      9,
+      12
+     ],
+     "reason": "9/12"
+    }
+   ]
+  }
+ ]
+}

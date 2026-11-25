@@ -1,0 +1,302 @@
+{
+ "id": "NYSTP-2026-19",
+ "family": "sub_two",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "goal": 750,
+  "done1": 252,
+  "done2": 155,
+  "relation": "take_away"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "op.take_away",
+     "inputs": [
+      "given:relation"
+     ],
+     "result": "−",
+     "reason": "what is done comes off the goal: subtract",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "a whole and some of its parts are known"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:goal"
+     ],
+     "result": [
+      0,
+      5,
+      7
+     ],
+     "reason": "write the larger number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:done1"
+     ],
+     "result": [
+      2,
+      5,
+      2
+     ],
+     "reason": "write the number taken away in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "sub.decide_regroup",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 2, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s5",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 4,
+     "reason": "take one from the tens: 5 becomes 4"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the ones: 0 becomes 10"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s6",
+      "step:s3#0"
+     ],
+     "result": 8,
+     "reason": "subtract the ones: 10 − 2"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.decide_regroup",
+     "inputs": [
+      "step:s5",
+      "step:s3#1"
+     ],
+     "result": "regroup",
+     "reason": "4 is less than 5, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s9",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 6,
+     "reason": "take one from the hundreds: 7 becomes 6"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 14,
+     "reason": "the ten you took joins the tens: 4 becomes 14"
+    },
+    {
+     "id": "s11",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s10",
+      "step:s3#1"
+     ],
+     "result": 9,
+     "reason": "subtract the tens: 14 − 5"
+    },
+    {
+     "id": "s12",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s9",
+      "step:s3#2"
+     ],
+     "result": "no regroup",
+     "reason": "6 is at least 2, so subtract the hundreds as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s13",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s9",
+      "step:s3#2"
+     ],
+     "result": 4,
+     "reason": "subtract the hundreds: 6 − 2"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s13",
+      "step:s11",
+      "step:s7"
+     ],
+     "result": 498,
+     "reason": "read the difference off the chart"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": [
+      8,
+      9,
+      4
+     ],
+     "reason": "write the larger number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "given:done2"
+     ],
+     "result": [
+      5,
+      5,
+      1
+     ],
+     "reason": "write the number taken away in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s17",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s15#0",
+      "step:s16#0"
+     ],
+     "result": "no regroup",
+     "reason": "8 is at least 5, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s18",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s15#0",
+      "step:s16#0"
+     ],
+     "result": 3,
+     "reason": "subtract the ones: 8 − 5"
+    },
+    {
+     "id": "s19",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s15#1",
+      "step:s16#1"
+     ],
+     "result": "no regroup",
+     "reason": "9 is at least 5, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s20",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s15#1",
+      "step:s16#1"
+     ],
+     "result": 4,
+     "reason": "subtract the tens: 9 − 5"
+    },
+    {
+     "id": "s21",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s15#2",
+      "step:s16#2"
+     ],
+     "result": "no regroup",
+     "reason": "4 is at least 1, so subtract the hundreds as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s22",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s15#2",
+      "step:s16#2"
+     ],
+     "result": 3,
+     "reason": "subtract the hundreds: 4 − 1"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s22",
+      "step:s20",
+      "step:s18"
+     ],
+     "result": 343,
+     "reason": "read the difference off the chart"
+    }
+   ]
+  }
+ ]
+}

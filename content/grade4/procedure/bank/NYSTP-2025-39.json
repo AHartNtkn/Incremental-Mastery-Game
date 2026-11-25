@@ -1,0 +1,81 @@
+{
+ "id": "NYSTP-2025-39",
+ "family": "frac_compare_half",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "a_n": 3,
+  "a_d": 5,
+  "c_n": 4,
+  "c_d": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.double",
+     "inputs": [
+      "given:a_n"
+     ],
+     "result": 6,
+     "reason": "half of the whole is half of the 5 parts; double the 3 to compare: 3 × 2"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_vs_half_more",
+     "inputs": [
+      "step:s1",
+      "given:a_d"
+     ],
+     "result": ">",
+     "reason": "the first fraction is more than one half (6 > 5)",
+     "kind": "decision",
+     "options": [
+      ">",
+      "<",
+      "="
+     ],
+     "feature": "whether twice the numerator is more or less than the denominator"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.double",
+     "inputs": [
+      "given:c_n"
+     ],
+     "result": 8,
+     "reason": "half of the whole is half of the 10 parts; double the 4 to compare: 4 × 2"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.decide_vs_half_less",
+     "inputs": [
+      "step:s3",
+      "given:c_d"
+     ],
+     "result": "<",
+     "reason": "the second fraction is less than one half (8 < 10)",
+     "kind": "decision",
+     "options": [
+      ">",
+      "<",
+      "="
+     ],
+     "feature": "whether twice the numerator is more or less than the denominator"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s2",
+      "step:s4"
+     ],
+     "result": ">",
+     "reason": "one is above one half and the other below, so that settles it"
+    }
+   ]
+  }
+ ]
+}

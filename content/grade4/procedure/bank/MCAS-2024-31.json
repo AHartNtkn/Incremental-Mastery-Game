@@ -1,0 +1,86 @@
+{
+ "id": "MCAS-2024-31",
+ "family": "frac_compare_test",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "a_n": 4,
+  "a_d": 5,
+  "c_n": 5,
+  "c_d": 9,
+  "op": "<"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_scale_both",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 5 nor 9 is a multiple of the other, so use 5 × 9",
+     "kind": "decision",
+     "options": [
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "one denominator is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": 45,
+     "reason": "5 × 9"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "given:c_d"
+     ],
+     "result": 36,
+     "reason": "4 × 9"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:c_n",
+      "given:a_d"
+     ],
+     "result": 25,
+     "reason": "5 × 5"
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": ">",
+     "reason": "same size parts, so compare how many: 36 and 25"
+    },
+    {
+     "id": "s6",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s5",
+      "given:op"
+     ],
+     "result": false,
+     "reason": "the statement says <; the fractions say >"
+    }
+   ]
+  }
+ ]
+}

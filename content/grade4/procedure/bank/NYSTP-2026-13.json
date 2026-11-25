@@ -1,0 +1,223 @@
+{
+ "id": "NYSTP-2026-13",
+ "family": "div_1digit",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "a": 3642,
+  "b": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      2,
+      4,
+      6,
+      3
+     ],
+     "reason": "write the number being divided in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "div.decide_take_next",
+     "inputs": [
+      "step:s1#3",
+      "given:b"
+     ],
+     "result": "take the next digit too",
+     "reason": "3 is less than 4, so take the next digit too",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s1#3",
+      "step:s1#2"
+     ],
+     "result": 36,
+     "reason": "bring the next digit in: 36"
+    },
+    {
+     "id": "s4",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s3",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "36 is at least 4, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s5",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s3",
+      "given:b"
+     ],
+     "result": 9,
+     "reason": "how many 4s fit in 36? 9"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s5",
+      "given:b"
+     ],
+     "result": 36,
+     "reason": "9 × 4 = 36 is used up"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s3",
+      "step:s6"
+     ],
+     "result": 0,
+     "reason": "what is left: 36 − 36"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s7",
+      "step:s1#1"
+     ],
+     "result": 4,
+     "reason": "bring down the next digit: 0 and 4 make 4"
+    },
+    {
+     "id": "s9",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s8",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "4 is at least 4, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s10",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s8",
+      "given:b"
+     ],
+     "result": 1,
+     "reason": "how many 4s fit in 4? 1"
+    },
+    {
+     "id": "s11",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s10",
+      "given:b"
+     ],
+     "result": 4,
+     "reason": "1 × 4 = 4 is used up"
+    },
+    {
+     "id": "s12",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s8",
+      "step:s11"
+     ],
+     "result": 0,
+     "reason": "what is left: 4 − 4"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s12",
+      "step:s1#0"
+     ],
+     "result": 2,
+     "reason": "bring down the next digit: 0 and 2 make 2"
+    },
+    {
+     "id": "s14",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s13",
+      "given:b"
+     ],
+     "result": 0,
+     "reason": "how many 4s fit in 2? 0"
+    },
+    {
+     "id": "s15",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s14",
+      "given:b"
+     ],
+     "result": 0,
+     "reason": "0 × 4 = 0 is used up"
+    },
+    {
+     "id": "s16",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s13",
+      "step:s15"
+     ],
+     "result": 2,
+     "reason": "what is left: 2 − 0"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s5",
+      "step:s10",
+      "step:s14"
+     ],
+     "result": 910,
+     "reason": "read the quotient off the chart"
+    },
+    {
+     "id": "s18",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s17",
+      "step:s16"
+     ],
+     "result": [
+      910,
+      2
+     ],
+     "reason": "3642 ÷ 4 is 910 with 2 left over"
+    }
+   ]
+  }
+ ]
+}

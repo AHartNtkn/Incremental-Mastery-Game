@@ -1,0 +1,141 @@
+{
+ "id": "MCAS-2025-7a",
+ "family": "expanded_words_test",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "coefs": [
+   6,
+   3,
+   8,
+   1
+  ],
+  "units": [
+   10000,
+   100,
+   10,
+   1
+  ],
+  "words": "sixty thousand, three hundred eighty-one",
+  "thousand": 1000
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.units_value",
+     "inputs": [
+      "given:coefs#0",
+      "given:units#0"
+     ],
+     "result": 60000,
+     "reason": "6 × 10,000 = 60,000"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.units_value",
+     "inputs": [
+      "given:coefs#1",
+      "given:units#1"
+     ],
+     "result": 300,
+     "reason": "3 × 100 = 300"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.units_value",
+     "inputs": [
+      "given:coefs#2",
+      "given:units#2"
+     ],
+     "result": 80,
+     "reason": "8 × 10 = 80"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.units_value",
+     "inputs": [
+      "given:coefs#3",
+      "given:units#3"
+     ],
+     "result": 1,
+     "reason": "1 × 1 = 1"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s1",
+      "step:s2",
+      "step:s3",
+      "step:s4"
+     ],
+     "result": 60381,
+     "reason": "add the terms: one digit per place"
+    },
+    {
+     "id": "s6",
+     "rule": "name.periods",
+     "inputs": [
+      "given:words"
+     ],
+     "result": [
+      "sixty",
+      "three hundred eighty-one"
+     ],
+     "reason": "split the name at the word “thousand”"
+    },
+    {
+     "id": "s7",
+     "rule": "name.read",
+     "inputs": [
+      "step:s6#0"
+     ],
+     "result": 60,
+     "reason": "read the thousands: “sixty”"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s7",
+      "given:thousand"
+     ],
+     "result": 60000,
+     "reason": "60 thousands is 60,000"
+    },
+    {
+     "id": "s9",
+     "rule": "name.read",
+     "inputs": [
+      "step:s6#1"
+     ],
+     "result": 381,
+     "reason": "read the rest: “three hundred eighty-one”"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s8",
+      "step:s9"
+     ],
+     "result": 60381,
+     "reason": "put the two parts together"
+    },
+    {
+     "id": "s11",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s5",
+      "step:s10"
+     ],
+     "result": true,
+     "reason": "60,381 and 60,381"
+    }
+   ]
+  }
+ ]
+}

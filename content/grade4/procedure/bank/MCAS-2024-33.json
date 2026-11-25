@@ -1,0 +1,227 @@
+{
+ "id": "MCAS-2024-33",
+ "family": "add_multi",
+ "numbers": "generated from the description",
+ "params": {
+  "a_digits": 5,
+  "b_digits": 6
+ },
+ "givens": {
+  "a": 86992,
+  "b": 633611
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      2,
+      9,
+      9,
+      6,
+      8
+     ],
+     "reason": "write the first number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      1,
+      1,
+      6,
+      3,
+      3,
+      6
+     ],
+     "reason": "write the second number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": 3,
+     "reason": "add the ones: 2 + 1"
+    },
+    {
+     "id": "s4",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": 10,
+     "reason": "add the tens: 9 + 1"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 0,
+     "reason": "10 is too big for one place: keep its ones digit in the tens"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 1,
+     "reason": "carry the ten of 10 to the hundreds"
+    },
+    {
+     "id": "s7",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s1#2",
+      "step:s2#2"
+     ],
+     "result": 15,
+     "reason": "add the hundreds: 9 + 6"
+    },
+    {
+     "id": "s8",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s7",
+      "step:s6"
+     ],
+     "result": 16,
+     "reason": "add the 1 carried into the hundreds"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": 6,
+     "reason": "16 is too big for one place: keep its ones digit in the hundreds"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": 1,
+     "reason": "carry the ten of 16 to the thousands"
+    },
+    {
+     "id": "s11",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s1#3",
+      "step:s2#3"
+     ],
+     "result": 9,
+     "reason": "add the thousands: 6 + 3"
+    },
+    {
+     "id": "s12",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s11",
+      "step:s10"
+     ],
+     "result": 10,
+     "reason": "add the 1 carried into the thousands"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 0,
+     "reason": "10 is too big for one place: keep its ones digit in the thousands"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 1,
+     "reason": "carry the ten of 10 to the ten-thousands"
+    },
+    {
+     "id": "s15",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s1#4",
+      "step:s2#4"
+     ],
+     "result": 11,
+     "reason": "add the ten-thousands: 8 + 3"
+    },
+    {
+     "id": "s16",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s15",
+      "step:s14"
+     ],
+     "result": 12,
+     "reason": "add the 1 carried into the ten-thousands"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": 2,
+     "reason": "12 is too big for one place: keep its ones digit in the ten-thousands"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": 1,
+     "reason": "carry the ten of 12 to the hundred-thousands"
+    },
+    {
+     "id": "s19",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s2#5",
+      "step:s18"
+     ],
+     "result": 7,
+     "reason": "add the carried 1 to the hundred-thousands"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s19",
+      "step:s17",
+      "step:s13",
+      "step:s9",
+      "step:s5",
+      "step:s3"
+     ],
+     "result": 720603,
+     "reason": "read the sum off the chart"
+    }
+   ]
+  }
+ ]
+}

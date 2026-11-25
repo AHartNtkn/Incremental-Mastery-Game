@@ -1,0 +1,284 @@
+{
+ "id": "NYSTP-2026-35",
+ "family": "div_exact",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "a": 26908,
+  "b": 7
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      8,
+      0,
+      9,
+      6,
+      2
+     ],
+     "reason": "write the number being divided in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "div.decide_take_next",
+     "inputs": [
+      "step:s1#4",
+      "given:b"
+     ],
+     "result": "take the next digit too",
+     "reason": "2 is less than 7, so take the next digit too",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s1#4",
+      "step:s1#3"
+     ],
+     "result": 26,
+     "reason": "bring the next digit in: 26"
+    },
+    {
+     "id": "s4",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s3",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "26 is at least 7, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s5",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s3",
+      "given:b"
+     ],
+     "result": 3,
+     "reason": "how many 7s fit in 26? 3"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s5",
+      "given:b"
+     ],
+     "result": 21,
+     "reason": "3 × 7 = 21 is used up"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s3",
+      "step:s6"
+     ],
+     "result": 5,
+     "reason": "what is left: 26 − 21"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s7",
+      "step:s1#2"
+     ],
+     "result": 59,
+     "reason": "bring down the next digit: 5 and 9 make 59"
+    },
+    {
+     "id": "s9",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s8",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "59 is at least 7, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s10",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s8",
+      "given:b"
+     ],
+     "result": 8,
+     "reason": "how many 7s fit in 59? 8"
+    },
+    {
+     "id": "s11",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s10",
+      "given:b"
+     ],
+     "result": 56,
+     "reason": "8 × 7 = 56 is used up"
+    },
+    {
+     "id": "s12",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s8",
+      "step:s11"
+     ],
+     "result": 3,
+     "reason": "what is left: 59 − 56"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s12",
+      "step:s1#1"
+     ],
+     "result": 30,
+     "reason": "bring down the next digit: 3 and 0 make 30"
+    },
+    {
+     "id": "s14",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s13",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "30 is at least 7, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s15",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s13",
+      "given:b"
+     ],
+     "result": 4,
+     "reason": "how many 7s fit in 30? 4"
+    },
+    {
+     "id": "s16",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s15",
+      "given:b"
+     ],
+     "result": 28,
+     "reason": "4 × 7 = 28 is used up"
+    },
+    {
+     "id": "s17",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s13",
+      "step:s16"
+     ],
+     "result": 2,
+     "reason": "what is left: 30 − 28"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s17",
+      "step:s1#0"
+     ],
+     "result": 28,
+     "reason": "bring down the next digit: 2 and 8 make 28"
+    },
+    {
+     "id": "s19",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s18",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "28 is at least 7, so divide it",
+     "kind": "decision",
+     "options": [
+      "take the next digit too",
+      "divide"
+     ],
+     "feature": "the part being divided is smaller than the divisor"
+    },
+    {
+     "id": "s20",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s18",
+      "given:b"
+     ],
+     "result": 4,
+     "reason": "how many 7s fit in 28? 4"
+    },
+    {
+     "id": "s21",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s20",
+      "given:b"
+     ],
+     "result": 28,
+     "reason": "4 × 7 = 28 is used up"
+    },
+    {
+     "id": "s22",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s18",
+      "step:s21"
+     ],
+     "result": 0,
+     "reason": "what is left: 28 − 28"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s5",
+      "step:s10",
+      "step:s15",
+      "step:s20"
+     ],
+     "result": 3844,
+     "reason": "read the quotient off the chart"
+    }
+   ]
+  }
+ ]
+}

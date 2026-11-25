@@ -1,0 +1,106 @@
+{
+ "id": "MCAS-2024-12a",
+ "family": "area_perimeter",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "l": 8,
+  "w": 6,
+  "quantity": "area",
+  "quantity_p": "perimeter"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "op.area",
+     "inputs": [
+      "given:quantity"
+     ],
+     "result": "×",
+     "reason": "the area of a rectangle is rows of unit squares: length × width",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "the area of a rectangle is asked for"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:l",
+      "given:w"
+     ],
+     "result": 48,
+     "reason": "8 × 6"
+    },
+    {
+     "id": "s3",
+     "rule": "op.perimeter",
+     "inputs": [
+      "given:quantity_p"
+     ],
+     "result": "+",
+     "reason": "the perimeter is the distance around: add all four sides",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "the perimeter is asked for"
+    },
+    {
+     "id": "s4",
+     "rule": "add.w100",
+     "inputs": [
+      "given:l",
+      "given:w"
+     ],
+     "result": 14,
+     "reason": "8 + 6"
+    },
+    {
+     "id": "s5",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s4",
+      "given:l"
+     ],
+     "result": 22,
+     "reason": "14 + 8"
+    },
+    {
+     "id": "s6",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s5",
+      "given:w"
+     ],
+     "result": 28,
+     "reason": "22 + 6"
+    },
+    {
+     "id": "s7",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "step:s6"
+     ],
+     "result": [
+      48,
+      28
+     ],
+     "reason": "area and perimeter"
+    }
+   ]
+  }
+ ]
+}

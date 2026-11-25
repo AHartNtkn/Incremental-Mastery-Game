@@ -1,0 +1,146 @@
+{
+ "id": "MCAS-2024-28c",
+ "family": "dec_closest",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "x": "0.64",
+  "cands": [
+   "0.34",
+   "0.16",
+   "0.01"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.hundredths",
+     "inputs": [
+      "given:x"
+     ],
+     "result": 64,
+     "reason": "0.64 is how many hundredths?"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.hundredths",
+     "inputs": [
+      "given:cands#0"
+     ],
+     "result": 34,
+     "reason": "0.34 is how many hundredths?"
+    },
+    {
+     "id": "s3",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": "<",
+     "reason": "is 34 above or below 64?"
+    },
+    {
+     "id": "s4",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": 30,
+     "reason": "how far apart: the larger minus the smaller"
+    },
+    {
+     "id": "s5",
+     "rule": "dec.hundredths",
+     "inputs": [
+      "given:cands#1"
+     ],
+     "result": 16,
+     "reason": "0.16 is how many hundredths?"
+    },
+    {
+     "id": "s6",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s5",
+      "step:s1"
+     ],
+     "result": "<",
+     "reason": "is 16 above or below 64?"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s1",
+      "step:s5"
+     ],
+     "result": 48,
+     "reason": "how far apart: the larger minus the smaller"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s7",
+      "step:s4"
+     ],
+     "result": ">",
+     "reason": "is 48 closer than 30?"
+    },
+    {
+     "id": "s9",
+     "rule": "dec.hundredths",
+     "inputs": [
+      "given:cands#2"
+     ],
+     "result": 1,
+     "reason": "0.01 is how many hundredths?"
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s9",
+      "step:s1"
+     ],
+     "result": "<",
+     "reason": "is 1 above or below 64?"
+    },
+    {
+     "id": "s11",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s1",
+      "step:s9"
+     ],
+     "result": 63,
+     "reason": "how far apart: the larger minus the smaller"
+    },
+    {
+     "id": "s12",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s11",
+      "step:s4"
+     ],
+     "result": ">",
+     "reason": "is 63 closer than 30?"
+    },
+    {
+     "id": "s13",
+     "rule": "copy",
+     "inputs": [
+      "given:cands#0"
+     ],
+     "result": "0.34",
+     "reason": "0.34 is the closest"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "id": "NYSTP-2026-32",
+ "family": "mul_tens_by_ones",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "x": 50,
+  "y": 8
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      0,
+      5
+     ],
+     "reason": "write the tens part in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#1",
+      "given:y"
+     ],
+     "result": 40,
+     "reason": "5 tens × 8"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.times10",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 400,
+     "reason": "they are tens: 40 tens is 400"
+    }
+   ]
+  }
+ ]
+}

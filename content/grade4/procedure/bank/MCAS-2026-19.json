@@ -1,0 +1,38 @@
+{
+ "id": "MCAS-2026-19",
+ "family": "th_missing",
+ "numbers": "generated from the description",
+ "params": {
+  "tenths": 2
+ },
+ "givens": {
+  "b": 9,
+  "t": 29
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "sub.w100",
+     "inputs": [
+      "given:t",
+      "given:b"
+     ],
+     "result": 20,
+     "reason": "take the 9 hundredths away: 29 − 9"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.div10",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": 2,
+     "reason": "20 hundredths is 2 tenths"
+    }
+   ]
+  }
+ ]
+}

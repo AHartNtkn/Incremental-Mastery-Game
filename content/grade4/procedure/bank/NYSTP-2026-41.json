@@ -1,0 +1,69 @@
+{
+ "id": "NYSTP-2026-41",
+ "family": "equation_div",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "total": 27,
+  "each": 3,
+  "relation": "how_many_groups"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "op.how_many_groups",
+     "inputs": [
+      "given:relation"
+     ],
+     "result": "÷",
+     "reason": "the total and the price of one are known: divide",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "the total and the size of one group are known"
+    },
+    {
+     "id": "s2",
+     "rule": "eq.write",
+     "inputs": [
+      "given:total",
+      "step:s1",
+      "given:each"
+     ],
+     "result": "27 ÷ 3 = ?",
+     "reason": "write the equation with a letter for the unknown"
+    },
+    {
+     "id": "s3",
+     "rule": "div.w100",
+     "inputs": [
+      "given:total",
+      "given:each"
+     ],
+     "result": 9,
+     "reason": "27 ÷ 3"
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": [
+      "27 ÷ 3 = ?",
+      9
+     ],
+     "reason": "the equation and the number"
+    }
+   ]
+  }
+ ]
+}

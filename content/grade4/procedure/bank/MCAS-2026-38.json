@@ -1,0 +1,71 @@
+{
+ "id": "MCAS-2026-38",
+ "family": "mixed_sub",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "w1": 8,
+  "n1": 2,
+  "w2": 3,
+  "n2": 1,
+  "d": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mix.decide_no_trade",
+     "inputs": [
+      "given:n1",
+      "given:n2"
+     ],
+     "result": "subtract as is",
+     "reason": "2 parts are enough to take 1 away",
+     "kind": "decision",
+     "options": [
+      "trade a whole",
+      "subtract as is"
+     ],
+     "feature": "the first fraction part is smaller than the second"
+    },
+    {
+     "id": "s2",
+     "rule": "sub.w100",
+     "inputs": [
+      "given:w1",
+      "given:w2"
+     ],
+     "result": 5,
+     "reason": "subtract the wholes"
+    },
+    {
+     "id": "s3",
+     "rule": "sub.w100",
+     "inputs": [
+      "given:n1",
+      "given:n2"
+     ],
+     "result": 1,
+     "reason": "subtract the parts"
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "step:s3",
+      "given:d"
+     ],
+     "result": [
+      5,
+      1,
+      3
+     ],
+     "reason": "5 1/3"
+    }
+   ]
+  }
+ ]
+}

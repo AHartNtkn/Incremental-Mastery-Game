@@ -1,0 +1,45 @@
+{
+ "id": "MCAS-2025-13",
+ "family": "dec_less",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "x": "0.09",
+  "hundred": 100
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.hundredths",
+     "inputs": [
+      "given:x"
+     ],
+     "result": 9,
+     "reason": "0.09 is how many hundredths?"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": 8,
+     "reason": "one hundredth less than 9 is 8"
+    },
+    {
+     "id": "s3",
+     "rule": "dec.write",
+     "inputs": [
+      "step:s2",
+      "given:hundred"
+     ],
+     "result": "0.08",
+     "reason": "8 hundredths as a decimal"
+    }
+   ]
+  }
+ ]
+}

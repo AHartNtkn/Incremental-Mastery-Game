@@ -1,0 +1,199 @@
+{
+ "id": "MCAS-2024-30",
+ "family": "factors",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "n": 18
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fac.one",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      1,
+      18
+     ],
+     "reason": "1 is a factor of every number: 1 × 18 = 18"
+    },
+    {
+     "id": "s2",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": 2,
+     "reason": "try the next number, 2"
+    },
+    {
+     "id": "s3",
+     "rule": "fac.decide_try",
+     "inputs": [
+      "step:s2",
+      "given:n"
+     ],
+     "result": "try it",
+     "reason": "2 × 2 is not more than 18, so 2 could still start a new pair",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number tried, times itself, is not more than the number"
+    },
+    {
+     "id": "s4",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s2"
+     ],
+     "result": true,
+     "reason": "does 2 divide 18 with nothing left?"
+    },
+    {
+     "id": "s5",
+     "rule": "div.w100",
+     "inputs": [
+      "given:n",
+      "step:s2"
+     ],
+     "result": 9,
+     "reason": "18 ÷ 2 = 9: 2 and 9 are a factor pair"
+    },
+    {
+     "id": "s6",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 3,
+     "reason": "try the next number, 3"
+    },
+    {
+     "id": "s7",
+     "rule": "fac.decide_try",
+     "inputs": [
+      "step:s6",
+      "given:n"
+     ],
+     "result": "try it",
+     "reason": "3 × 3 is not more than 18, so 3 could still start a new pair",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number tried, times itself, is not more than the number"
+    },
+    {
+     "id": "s8",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s6"
+     ],
+     "result": true,
+     "reason": "does 3 divide 18 with nothing left?"
+    },
+    {
+     "id": "s9",
+     "rule": "div.w100",
+     "inputs": [
+      "given:n",
+      "step:s6"
+     ],
+     "result": 6,
+     "reason": "18 ÷ 3 = 6: 3 and 6 are a factor pair"
+    },
+    {
+     "id": "s10",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 4,
+     "reason": "try the next number, 4"
+    },
+    {
+     "id": "s11",
+     "rule": "fac.decide_try",
+     "inputs": [
+      "step:s10",
+      "given:n"
+     ],
+     "result": "try it",
+     "reason": "4 × 4 is not more than 18, so 4 could still start a new pair",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number tried, times itself, is not more than the number"
+    },
+    {
+     "id": "s12",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s10"
+     ],
+     "result": false,
+     "reason": "does 4 divide 18 with nothing left?"
+    },
+    {
+     "id": "s13",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": 5,
+     "reason": "try the next number, 5"
+    },
+    {
+     "id": "s14",
+     "rule": "fac.decide_stop",
+     "inputs": [
+      "step:s13",
+      "given:n"
+     ],
+     "result": "stop",
+     "reason": "5 × 5 is more than 18: every pair has been found",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number tried, times itself, is not more than the number"
+    },
+    {
+     "id": "s15",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1#0",
+      "step:s2",
+      "step:s6",
+      "step:s9",
+      "step:s5",
+      "step:s1#1"
+     ],
+     "result": [
+      1,
+      2,
+      3,
+      6,
+      9,
+      18
+     ],
+     "reason": "the factors, smallest to largest"
+    }
+   ]
+  }
+ ]
+}

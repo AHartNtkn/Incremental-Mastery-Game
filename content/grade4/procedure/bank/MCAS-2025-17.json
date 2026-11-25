@@ -1,0 +1,37 @@
+{
+ "id": "MCAS-2025-17",
+ "family": "decimal_test",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "x": "0.37",
+  "n": 36,
+  "d": 100
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.hundredths",
+     "inputs": [
+      "given:x"
+     ],
+     "result": 37,
+     "reason": "0.37 is how many hundredths?"
+    },
+    {
+     "id": "s2",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s1",
+      "given:n"
+     ],
+     "result": false,
+     "reason": "37 hundredths and 36 hundredths"
+    }
+   ]
+  }
+ ]
+}

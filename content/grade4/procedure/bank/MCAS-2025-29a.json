@@ -1,0 +1,324 @@
+{
+ "id": "MCAS-2025-29a",
+ "family": "mul_then_add",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "n": 29,
+  "p1": 4,
+  "p2": 2,
+  "relation_p1": "equal_groups_total",
+  "relation_p2": "equal_groups_total",
+  "relation_total": "join"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "op.equal_groups_total",
+     "inputs": [
+      "given:relation_p1"
+     ],
+     "result": "×",
+     "reason": "the same price for each: multiply",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "equal groups; the total is unknown"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      9,
+      2
+     ],
+     "reason": "write the first number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#0",
+      "given:p1"
+     ],
+     "result": 36,
+     "reason": "multiply the ones: 9 × 4"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 6,
+     "reason": "keep the ones digit of 36 in the ones"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 3,
+     "reason": "carry the 3 to the tens"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#1",
+      "given:p1"
+     ],
+     "result": 8,
+     "reason": "multiply the tens: 2 × 4"
+    },
+    {
+     "id": "s7",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s6",
+      "step:s5"
+     ],
+     "result": 11,
+     "reason": "add the 3 carried from the ones"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 1,
+     "reason": "write the ones digit of 11 in the tens"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 1,
+     "reason": "and its tens digit in the hundreds"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s9",
+      "step:s8",
+      "step:s4"
+     ],
+     "result": 116,
+     "reason": "read the product off the chart"
+    },
+    {
+     "id": "s11",
+     "rule": "op.equal_groups_total",
+     "inputs": [
+      "given:relation_p2"
+     ],
+     "result": "×",
+     "reason": "the same price for each: multiply",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "equal groups; the total is unknown"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      9,
+      2
+     ],
+     "reason": "write the first number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s13",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s12#0",
+      "given:p2"
+     ],
+     "result": 18,
+     "reason": "multiply the ones: 9 × 2"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 8,
+     "reason": "keep the ones digit of 18 in the ones"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 1,
+     "reason": "carry the 1 to the tens"
+    },
+    {
+     "id": "s16",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s12#1",
+      "given:p2"
+     ],
+     "result": 4,
+     "reason": "multiply the tens: 2 × 2"
+    },
+    {
+     "id": "s17",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s16",
+      "step:s15"
+     ],
+     "result": 5,
+     "reason": "add the 1 carried from the ones"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s17",
+      "step:s14"
+     ],
+     "result": 58,
+     "reason": "read the product off the chart"
+    },
+    {
+     "id": "s19",
+     "rule": "op.join",
+     "inputs": [
+      "given:relation_total"
+     ],
+     "result": "+",
+     "reason": "both costs together: add",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "parts are known, the whole is not"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      6,
+      1,
+      1
+     ],
+     "reason": "write the first number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": [
+      8,
+      5
+     ],
+     "reason": "write the second number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s22",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s20#0",
+      "step:s21#0"
+     ],
+     "result": 14,
+     "reason": "add the ones: 6 + 8"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": 4,
+     "reason": "14 is too big for one place: keep its ones digit in the ones"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": 1,
+     "reason": "carry the ten of 14 to the tens"
+    },
+    {
+     "id": "s25",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s20#1",
+      "step:s21#1"
+     ],
+     "result": 6,
+     "reason": "add the tens: 1 + 5"
+    },
+    {
+     "id": "s26",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s25",
+      "step:s24"
+     ],
+     "result": 7,
+     "reason": "add the 1 carried into the tens"
+    },
+    {
+     "id": "s27",
+     "rule": "copy",
+     "inputs": [
+      "step:s20#2"
+     ],
+     "result": 1,
+     "reason": "nothing to add in the hundreds: bring the 1 down"
+    },
+    {
+     "id": "s28",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s27",
+      "step:s26",
+      "step:s23"
+     ],
+     "result": 174,
+     "reason": "read the sum off the chart"
+    }
+   ]
+  }
+ ]
+}

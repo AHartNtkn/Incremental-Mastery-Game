@@ -1,0 +1,45 @@
+{
+ "id": "MCAS-2024-12b",
+ "family": "side_from_area",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "A": 49,
+  "l": 7,
+  "relation": "how_many_groups"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "op.how_many_groups",
+     "inputs": [
+      "given:relation"
+     ],
+     "result": "÷",
+     "reason": "area is length × width, so the width is area ÷ length",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "the area and one side are known"
+    },
+    {
+     "id": "s2",
+     "rule": "div.w100",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": 7,
+     "reason": "49 ÷ 7"
+    }
+   ]
+  }
+ ]
+}

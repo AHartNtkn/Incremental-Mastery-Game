@@ -1,0 +1,61 @@
+{
+ "id": "NYSTP-2026-21",
+ "family": "whole_times_test",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "k": 9,
+  "a_n": 5,
+  "a_d": 12,
+  "m": 45,
+  "c_n": 1,
+  "c_d": 12
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:k",
+      "given:a_n"
+     ],
+     "result": 45,
+     "reason": "9 groups of 5 parts: 9 × 5"
+    },
+    {
+     "id": "s2",
+     "rule": "test.equal",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": true,
+     "reason": "are the parts the same size?"
+    },
+    {
+     "id": "s3",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s1",
+      "given:m"
+     ],
+     "result": true,
+     "reason": "45 parts and 45 parts"
+    },
+    {
+     "id": "s4",
+     "rule": "logic.and",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": true,
+     "reason": "same size and same count"
+    }
+   ]
+  }
+ ]
+}

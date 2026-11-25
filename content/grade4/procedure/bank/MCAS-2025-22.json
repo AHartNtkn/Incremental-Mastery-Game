@@ -1,0 +1,197 @@
+{
+ "id": "MCAS-2025-22",
+ "family": "add_missing",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "a": 736,
+  "s": 1901,
+  "relation": "take_away"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "op.take_away",
+     "inputs": [
+      "given:relation"
+     ],
+     "result": "−",
+     "reason": "the sum minus the known part leaves the missing part",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "a whole and one of its parts are known"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:s"
+     ],
+     "result": [
+      1,
+      0,
+      9,
+      1
+     ],
+     "reason": "write the sum in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      6,
+      3,
+      7
+     ],
+     "reason": "write the known addend in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "sub.decide_regroup",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": "regroup",
+     "reason": "1 is less than 6, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s5",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 8,
+     "reason": "take one from the hundreds: 9 becomes 8"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 10,
+     "reason": "that one is ten tens: 0 becomes 10"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 9,
+     "reason": "lend one of them on to the ones"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": 11,
+     "reason": "the ten you took joins the ones: 1 becomes 11"
+    },
+    {
+     "id": "s9",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s8",
+      "step:s3#0"
+     ],
+     "result": 5,
+     "reason": "subtract the ones: 11 − 6"
+    },
+    {
+     "id": "s10",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s7",
+      "step:s3#1"
+     ],
+     "result": "no regroup",
+     "reason": "9 is at least 3, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s11",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s7",
+      "step:s3#1"
+     ],
+     "result": 6,
+     "reason": "subtract the tens: 9 − 3"
+    },
+    {
+     "id": "s12",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s5",
+      "step:s3#2"
+     ],
+     "result": "no regroup",
+     "reason": "8 is at least 7, so subtract the hundreds as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s13",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s5",
+      "step:s3#2"
+     ],
+     "result": 1,
+     "reason": "subtract the hundreds: 8 − 7"
+    },
+    {
+     "id": "s14",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#3"
+     ],
+     "result": 1,
+     "reason": "nothing to take from the thousands: bring the 1 down"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s14",
+      "step:s13",
+      "step:s11",
+      "step:s9"
+     ],
+     "result": 1165,
+     "reason": "read the missing addend off the chart"
+    }
+   ]
+  }
+ ]
+}

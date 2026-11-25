@@ -1,0 +1,254 @@
+{
+ "id": "MCAS-2026-29",
+ "family": "order_whole",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "a": 785262,
+  "b": 695262,
+  "c": 791262,
+  "d": 785342
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      2,
+      6,
+      2,
+      5,
+      8,
+      7
+     ],
+     "reason": "write the first number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      2,
+      6,
+      2,
+      5,
+      9,
+      6
+     ],
+     "reason": "write the second number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#5",
+      "step:s2#5"
+     ],
+     "result": ">",
+     "reason": "compare the hundred-thousands: 7 and 6"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      2,
+      6,
+      2,
+      5,
+      8,
+      7
+     ],
+     "reason": "write the first number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "given:c"
+     ],
+     "result": [
+      2,
+      6,
+      2,
+      1,
+      9,
+      7
+     ],
+     "reason": "write the second number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s6",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s4#5",
+      "step:s5#5"
+     ],
+     "result": "=",
+     "reason": "compare the hundred-thousands: 7 and 7"
+    },
+    {
+     "id": "s7",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s4#4",
+      "step:s5#4"
+     ],
+     "result": "<",
+     "reason": "compare the ten-thousands: 8 and 9"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "given:c"
+     ],
+     "result": [
+      2,
+      6,
+      2,
+      1,
+      9,
+      7
+     ],
+     "reason": "write the first number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "given:d"
+     ],
+     "result": [
+      2,
+      4,
+      3,
+      5,
+      8,
+      7
+     ],
+     "reason": "write the second number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s8#5",
+      "step:s9#5"
+     ],
+     "result": "=",
+     "reason": "compare the hundred-thousands: 7 and 7"
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s8#4",
+      "step:s9#4"
+     ],
+     "result": ">",
+     "reason": "compare the ten-thousands: 9 and 8"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      2,
+      6,
+      2,
+      5,
+      8,
+      7
+     ],
+     "reason": "write the first number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "given:d"
+     ],
+     "result": [
+      2,
+      4,
+      3,
+      5,
+      8,
+      7
+     ],
+     "reason": "write the second number in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s12#5",
+      "step:s13#5"
+     ],
+     "result": "=",
+     "reason": "compare the hundred-thousands: 7 and 7"
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s12#4",
+      "step:s13#4"
+     ],
+     "result": "=",
+     "reason": "compare the ten-thousands: 8 and 8"
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s12#3",
+      "step:s13#3"
+     ],
+     "result": "=",
+     "reason": "compare the thousands: 5 and 5"
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s12#2",
+      "step:s13#2"
+     ],
+     "result": "<",
+     "reason": "compare the hundreds: 2 and 3"
+    },
+    {
+     "id": "s18",
+     "rule": "ans.state",
+     "inputs": [
+      "given:b",
+      "given:a",
+      "given:d",
+      "given:c"
+     ],
+     "result": [
+      695262,
+      785262,
+      785342,
+      791262
+     ],
+     "reason": "least to greatest"
+    }
+   ]
+  }
+ ]
+}

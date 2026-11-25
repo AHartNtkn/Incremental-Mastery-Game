@@ -1,0 +1,65 @@
+{
+ "id": "MCAS-2025-3b",
+ "family": "frac_from_whole",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "nums": [
+   5,
+   1
+  ],
+  "d": 8
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:d"
+     ],
+     "result": [
+      8,
+      8
+     ],
+     "reason": "one whole is 8/8"
+    },
+    {
+     "id": "s2",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s1#0",
+      "given:nums#0"
+     ],
+     "result": 3,
+     "reason": "take away 5 parts"
+    },
+    {
+     "id": "s3",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s2",
+      "given:nums#1"
+     ],
+     "result": 2,
+     "reason": "take away 1 parts"
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
+      "given:d"
+     ],
+     "result": [
+      2,
+      8
+     ],
+     "reason": "2/8 is left"
+    }
+   ]
+  }
+ ]
+}

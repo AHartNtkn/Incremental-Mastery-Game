@@ -1,0 +1,77 @@
+{
+ "id": "NYSTP-2026-37",
+ "family": "mixed_from_model",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "shaded": [
+   12,
+   12,
+   5
+  ],
+  "parts": 12
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "test.equal",
+     "inputs": [
+      "given:shaded#0",
+      "given:parts"
+     ],
+     "result": true,
+     "reason": "shape 1: 12 of 12 parts shaded, a whole"
+    },
+    {
+     "id": "s2",
+     "rule": "test.equal",
+     "inputs": [
+      "given:shaded#1",
+      "given:parts"
+     ],
+     "result": true,
+     "reason": "shape 2: 12 of 12 parts shaded, a whole"
+    },
+    {
+     "id": "s3",
+     "rule": "test.equal",
+     "inputs": [
+      "given:shaded#2",
+      "given:parts"
+     ],
+     "result": false,
+     "reason": "shape 3: 5 of 12 parts shaded"
+    },
+    {
+     "id": "s4",
+     "rule": "cnt.true",
+     "inputs": [
+      "step:s1",
+      "step:s2",
+      "step:s3"
+     ],
+     "result": 2,
+     "reason": "count the whole shapes"
+    },
+    {
+     "id": "s5",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s4",
+      "given:shaded#2",
+      "given:parts"
+     ],
+     "result": [
+      2,
+      5,
+      12
+     ],
+     "reason": "2 wholes and 5/12"
+    }
+   ]
+  }
+ ]
+}

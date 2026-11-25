@@ -1,0 +1,301 @@
+{
+ "id": "MCAS-2025-25",
+ "family": "mul_2by2",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "a": 87,
+  "b": 39
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a"
+     ],
+     "result": [
+      7,
+      8
+     ],
+     "reason": "write the top factor in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      9,
+      3
+     ],
+     "reason": "write the bottom factor in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": 63,
+     "reason": "multiply the ones by the ones digit: 7 × 9"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 3,
+     "reason": "keep the ones digit of 63 in the ones"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 6,
+     "reason": "carry the 6 to the tens"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#0"
+     ],
+     "result": 72,
+     "reason": "multiply the tens by the ones digit: 8 × 9"
+    },
+    {
+     "id": "s7",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s6",
+      "step:s5"
+     ],
+     "result": 78,
+     "reason": "add the 6 carried from the ones"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 8,
+     "reason": "write the ones digit of 78 in the tens"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 7,
+     "reason": "and its tens digit in the hundreds"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s9",
+      "step:s8",
+      "step:s4"
+     ],
+     "result": 783,
+     "reason": "read the first row off the chart"
+    },
+    {
+     "id": "s11",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#1"
+     ],
+     "result": 21,
+     "reason": "multiply the ones by the tens digit: 7 × 3"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 1,
+     "reason": "keep the ones digit of 21 in the ones"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 2,
+     "reason": "carry the 2 to the tens"
+    },
+    {
+     "id": "s14",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": 24,
+     "reason": "multiply the tens by the tens digit: 8 × 3"
+    },
+    {
+     "id": "s15",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s14",
+      "step:s13"
+     ],
+     "result": 26,
+     "reason": "add the 2 carried from the ones"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": 6,
+     "reason": "write the ones digit of 26 in the tens"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": 2,
+     "reason": "and its tens digit in the hundreds"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s17",
+      "step:s16",
+      "step:s12"
+     ],
+     "result": 261,
+     "reason": "read the second row, in tens off the chart"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.times10",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": 2610,
+     "reason": "those are tens: 261 tens is 2610"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      3,
+      8,
+      7
+     ],
+     "reason": "write the first row in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": [
+      0,
+      1,
+      6,
+      2
+     ],
+     "reason": "write the second row in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s22",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s20#0",
+      "step:s21#0"
+     ],
+     "result": 3,
+     "reason": "add the ones: 3 + 0"
+    },
+    {
+     "id": "s23",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s20#1",
+      "step:s21#1"
+     ],
+     "result": 9,
+     "reason": "add the tens: 8 + 1"
+    },
+    {
+     "id": "s24",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s20#2",
+      "step:s21#2"
+     ],
+     "result": 13,
+     "reason": "add the hundreds: 7 + 6"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": 3,
+     "reason": "13 is too big for one place: keep its ones digit in the hundreds"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": 1,
+     "reason": "carry the ten of 13 to the thousands"
+    },
+    {
+     "id": "s27",
+     "rule": "add.w100",
+     "inputs": [
+      "step:s21#3",
+      "step:s26"
+     ],
+     "result": 3,
+     "reason": "add the carried 1 to the thousands"
+    },
+    {
+     "id": "s28",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s27",
+      "step:s25",
+      "step:s23",
+      "step:s22"
+     ],
+     "result": 3393,
+     "reason": "read the product off the chart"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "id": "MCAS-2026-13",
+ "family": "order_units",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "units": [
+   "m",
+   "km",
+   "mm",
+   "cm"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.compare",
+     "inputs": [
+      "given:units#0",
+      "given:units#1"
+     ],
+     "result": "<",
+     "reason": "is a m shorter than a km?"
+    },
+    {
+     "id": "s2",
+     "rule": "unit.compare",
+     "inputs": [
+      "given:units#1",
+      "given:units#2"
+     ],
+     "result": ">",
+     "reason": "is a km shorter than a mm?"
+    },
+    {
+     "id": "s3",
+     "rule": "unit.compare",
+     "inputs": [
+      "given:units#0",
+      "given:units#2"
+     ],
+     "result": ">",
+     "reason": "is a m shorter than a mm?"
+    },
+    {
+     "id": "s4",
+     "rule": "unit.compare",
+     "inputs": [
+      "given:units#1",
+      "given:units#3"
+     ],
+     "result": ">",
+     "reason": "is a km shorter than a cm?"
+    },
+    {
+     "id": "s5",
+     "rule": "unit.compare",
+     "inputs": [
+      "given:units#0",
+      "given:units#3"
+     ],
+     "result": ">",
+     "reason": "is a m shorter than a cm?"
+    },
+    {
+     "id": "s6",
+     "rule": "unit.compare",
+     "inputs": [
+      "given:units#2",
+      "given:units#3"
+     ],
+     "result": "<",
+     "reason": "is a mm shorter than a cm?"
+    },
+    {
+     "id": "s7",
+     "rule": "ans.state",
+     "inputs": [
+      "given:units#2",
+      "given:units#3",
+      "given:units#0",
+      "given:units#1"
+     ],
+     "result": [
+      "mm",
+      "cm",
+      "m",
+      "km"
+     ],
+     "reason": "smallest to largest"
+    }
+   ]
+  }
+ ]
+}

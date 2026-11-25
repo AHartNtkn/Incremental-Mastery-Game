@@ -1,0 +1,60 @@
+{
+ "id": "MCAS-2024-4",
+ "family": "angle_missing",
+ "numbers": "generated from the description",
+ "params": {
+  "parts": 2
+ },
+ "givens": {
+  "whole": 90,
+  "known": [
+   17,
+   21
+  ],
+  "relation": "take_away"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "op.take_away",
+     "inputs": [
+      "given:relation"
+     ],
+     "result": "−",
+     "reason": "the parts add up to the whole angle, so take the known parts away",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "a whole and some of its parts are known"
+    },
+    {
+     "id": "s2",
+     "rule": "sub.w100",
+     "inputs": [
+      "given:whole",
+      "given:known#0"
+     ],
+     "result": 73,
+     "reason": "90 − 17"
+    },
+    {
+     "id": "s3",
+     "rule": "sub.w100",
+     "inputs": [
+      "step:s2",
+      "given:known#1"
+     ],
+     "result": 52,
+     "reason": "73 − 21"
+    }
+   ]
+  }
+ ]
+}

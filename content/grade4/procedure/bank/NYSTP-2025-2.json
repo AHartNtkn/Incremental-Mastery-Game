@@ -1,0 +1,51 @@
+{
+ "id": "NYSTP-2025-2",
+ "family": "whole_times_test",
+ "numbers": "released",
+ "params": {},
+ "givens": {
+  "k": 28,
+  "a_n": 1,
+  "a_d": 6,
+  "m": 1,
+  "c_n": 28,
+  "c_d": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "test.equal",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": true,
+     "reason": "are the parts the same size?"
+    },
+    {
+     "id": "s2",
+     "rule": "test.equal",
+     "inputs": [
+      "given:k",
+      "given:c_n"
+     ],
+     "result": true,
+     "reason": "28 parts and 28 parts"
+    },
+    {
+     "id": "s3",
+     "rule": "logic.and",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": true,
+     "reason": "same size and same count"
+    }
+   ]
+  }
+ ]
+}

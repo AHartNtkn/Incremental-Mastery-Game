@@ -1,0 +1,52 @@
+{
+ "id": "MCAS-2024-12c",
+ "family": "other_rectangle",
+ "numbers": "generated from the description",
+ "params": {},
+ "givens": {
+  "A": 36,
+  "l": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fac.one",
+     "inputs": [
+      "given:A"
+     ],
+     "result": [
+      1,
+      36
+     ],
+     "reason": "1 × 36 = 36, so a 1 by 36 rectangle has the same area"
+    },
+    {
+     "id": "s2",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s1#0",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "its sides are not 6 and 6, so it is a different rectangle"
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": [
+      1,
+      36
+     ],
+     "reason": "1 by 36"
+    }
+   ]
+  }
+ ]
+}
