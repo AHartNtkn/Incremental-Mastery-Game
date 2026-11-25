@@ -207,6 +207,12 @@ it answers.
 
 > "scheduler reasoning or memory estimates at all?" the player should not be aware of this stuff, for the most part. Bars w/ timers can fill up to communicate to the player that there are upcoming things. "The forgetting model stays hidden" that's not the actual decision I made. I said to frame it in such a way that the player doesn't know their forgetting curves are being modeled. Information relevant to player attention should be available to the player, but it should be presented diagnostically. "the DAG appears only as roads" we don't need to do that, even, since the player can't interact with this. This is just aesthetic nice-to-haves which don't need to be in the first prototype.
 
+2026-11-25 15:01, project chat, in full (follow-up to the choice question,
+after Claude gave Cookie Clicker's shop, which shows what one more building
+adds per second, as an example):
+
+> The player *should* be told beforehand which rewards they will get prior to reviews, buildings, harvesting, etc. This information should not be opaque.
+
 **Corrections from this message.** Claude had summarized two points wrongly.
 
 - Claude wrote that "the forgetting model stays hidden". That is not the
