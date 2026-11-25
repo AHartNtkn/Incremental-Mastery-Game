@@ -1,5 +1,7 @@
 # Open problem: scale, delays, and where decisions come from
 
+Resolved in [Pricing the common DAG and identifying the decisions a proof tests](31-scale-delays-decisions-resolution.md).
+
 Research ask, 2026-11-25. Procedure only: no subject content, no learner
 data; each answer should be a rule the builder can apply alone. Follows
 [note 15 §7.11](15-skill-structure-formulation.md#711-rules-for-gates-generators-and-ties)
