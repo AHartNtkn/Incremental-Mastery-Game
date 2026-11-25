@@ -40,6 +40,9 @@ def engine_events(seq):
     out, i = [], 0
     while i < len(seq):
         x = seq[i]
+        if x.startswith("choose[") and "|" in x:        # already keyed by the engine: choose[X|sorted menu]
+            REG.setdefault(x, dict(role="choose", inputs=(), output=x[7:x.index("|")], goal=REG.get(x[7:x.index("|")], {}).get("output", "?")))
+            out.append(x); i += 1; continue
         if x.startswith("choose["):
             sel, j, menu = x[7:-1], i + 1, [x[7:-1]]
             while j < len(seq) and seq[j].startswith("judge-not["): menu.append(seq[j][10:-1]); j += 1

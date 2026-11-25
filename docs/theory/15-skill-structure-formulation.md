@@ -1742,7 +1742,10 @@ rules that close them:
     palette is masked to the base, the node's strict predecessors and its
     own unit; the forcing test runs under that mask. A mask may also hide
     base moves; the gate then certifies its claim only in that masked
-    format.
+    format. Menu options present only as foils may sit in
+    the palette without being predecessors: a pick grades recognising the
+    selected option, not knowing the others (item 5). The forcing test
+    still has to show that no foil can be used to succeed.
 11. **Decision events may depend on move order; the shelf rule stays.**
     The menu at a commit is computed from the state the player is in, so a
     choice or negative judgment can appear on some orders of the same

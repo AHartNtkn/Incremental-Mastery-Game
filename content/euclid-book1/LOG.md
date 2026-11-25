@@ -546,3 +546,13 @@ node, because no gate's route calls it. With 8 more gates realized by the
 interface: 54 nodes, 66 covering edges, longest chain 7, width 29; 10
 gates realized, 15 of 24 generated gates still provisional (29 covering
 edges). Every node passes lesson availability and one-new-unit.
+
+## 40. Pre-keyed choices; foils are not prerequisites
+
+The engine now emits each pick already keyed with its menu class; the
+build accepts that token as is (it was double-wrapping it, which cut the
+choice gate off from its caller). Menu options shown only as foils are not
+prerequisites of a choice gate (§7.15 item 10), because a pick grades
+recognising the selected option, not knowing the others. DAG: 54 nodes, 66
+covering edges, longest chain 7, width 29; 13 gates realized, 12 of 24
+generated gates still provisional (18 covering edges).
