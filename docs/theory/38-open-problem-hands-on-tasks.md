@@ -377,10 +377,10 @@ instances.
 The procedure's existing gates (trace conformance, the floor rule, route
 certification) all passed on items that are statements with entry fields.
 
-> **T7.** Define a textbook-style exercise exactly, and give a condition on an item, checkable by replaying its
-> interface specification, that holds of every item satisfying H1–H8
-> and the rule of T3, and fails for an item whose givens are text and whose commits are entries
-> outside 𝒯. A candidate: every commit's operands include the visible
+> **T7.** Define a textbook-style exercise exactly, and give a condition
+> on an item, checkable by replaying its interface specification, that
+> holds of every item satisfying H1–H8 and the rule of T3, and fails for
+> an item whose givens are text and whose commits are entries outside 𝒯. A candidate: every commit's operands include the visible
 > objects carrying in(t) of its trace step; no commit's inputs are tokens
 > of the statement; every result is the state of a visible object; the
 > number of entries equals the number of trace steps whose type is in 𝒯.
