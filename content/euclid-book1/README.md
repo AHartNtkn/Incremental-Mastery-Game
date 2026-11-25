@@ -9,12 +9,12 @@ evidence for any edge.
 | Input | Declared value | Why |
 |---|---|---|
 | Target D | Using Book I's results and solving new riders. Euclid's own proofs are practice material, not memorization targets. | Anthony, 2026-11-24 |
-| Formats admitted | Whole problems, partly worked problems (any instances supplied), single-decision probes | Partly worked problems are needed anyway to fill gaps (note 22, T1) |
+| Formats admitted | Gates and targets: whole problems only. Lessons: also partly worked problems and single-step practice | Decision 2026-11-24 (supplied work only in lessons); corrected 2026-11-25, it was wrongly applied to gates |
 | Reading supplied work | Its own small step type per supplied type (fixed; the DAG is never revised from data) | §7.9 item 1; the cautious choice |
 | Base B | Operating the drag interface; reading marked equalities on a figure | Everything else, including "equal to the same are equal", is a candidate atom, decided by content analysis alone |
 | Typing key | Canonical template from the published registry in `traces.py` | §7.10 item 3 |
 | Budgets | Move budget = shortest route + slack, set per item when items are written | §7.9 item 4 |
-| DAG choice | Expected study minutes under a prior that Claude writes down explicitly | §7.9 item 2 |
+| DAG choice | Edges by containment in execution (`containment.py`); pricing only for what containment leaves open | Note 15 §7.13 |
 
 ## Files
 
@@ -40,7 +40,7 @@ composite riders for shortcuts (`figure_engine.py`). Each script writes a
 `*_report.md`. Under §7.12 (notes 31–32): the two-distance forcing test
 (`figure_engine.py`), plans keyed by expanded body, menu-read decisions
 (`derived_grammar.py`) and the DAG choice under the reference play law
-(`choose_dag.py`). Under a uniform gate prior the DAG is a chain whose
-order is set by the tie rule; since the DAG must be fixed from content
-alone, theory note 33 (K1–K3) asks for content-derived criteria that fix
-every edge.
+(`choose_dag.py`, now superseded for edges). The DAG's edges come from
+containment in execution (`containment.py`, note 15 §7.13): 24 nodes, 24
+covering edges, longest chain 4, width 13. Theory note 33 asks what
+containment still leaves open.

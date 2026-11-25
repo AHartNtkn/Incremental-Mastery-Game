@@ -394,3 +394,15 @@ build rules; details in
   enter only as fixed declared conventions, never as estimates that change
   the DAG. Research asks about the DAG must ask for content-derived
   criteria that fix every edge.
+
+## 2026-11-25: Edges are containment in execution
+
+- **Rule (restored at Anthony's prompt):** sub-skills and edges are read
+  off example executions. a → b iff a is executed on every admitted route
+  of b's whole gate problem (its call tree, tools expanded). Nothing else
+  adds an edge; unordered pairs stay unordered. Note 15 §7.13.
+- **Why it had been lost (Claude):** the trial admitted partly worked
+  problems and single-decision probes as gate formats, which contradicts
+  the 2026-11-24 rule that supplied work appears only in lessons. With
+  those formats every step can be practised alone, so the requirement
+  order was empty, and the edge decision fell back on a uniform prior.

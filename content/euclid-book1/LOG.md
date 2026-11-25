@@ -400,3 +400,17 @@ can only shrink that). 18 of the 24 productions that had no attached
 decision now get one. Six never emit a choice. One annotation is wrong in
 kind: the circle step's attached choice is a choice of centre and radius
 (a binding), which §7.12 item 3 counts as recognition, not a menu choice.
+
+## 32. The arbitrary chain came from my format declaration
+
+The chain result (item 30) came from declaring partly worked problems and
+single-decision probes as gate formats. Decision 2026-11-24 says supplied
+work appears only in lessons' worked examples, never in gate or target
+problems. With gates as whole problems, the edges are containment in
+execution, read off each problem's call tree (note 15 §7.13).
+`containment.py` gives 24 nodes, 31 containment edges (24 covering),
+longest chain 4, width 13, 11 sources. Some edges come from merging: a
+step with no problem of its own joins the smallest problem that executes
+it, so a later problem using that step depends on the whole host. Two
+alternative routes for the isosceles base angles leave it with only one
+incoming edge. → theory note 33, L1–L3.

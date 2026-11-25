@@ -528,15 +528,17 @@ adds the rules from the first trial run (notes 21 and 22), and §7.10 the
 rules for setting its inputs (notes 24 and 26), §7.11 the rules for
 gates, generators and ties (notes 27 and 28), and §7.12 the rules for
 pricing the DAG, reading decisions, forcing when givens are coupled, and
-free readings (notes 29–32).
+free readings (notes 29–32), and §7.13 fixes the edges by containment in
+execution.
 
 **Scope (decision 2026-11-25).** The DAG is fixed up front from content
 analysis and never formed or revised from learner data. Wherever this
 section uses a gate probability, a transfer kernel, a learning law or
 "data" (§7.5, the priors of §7.10 item 1, the worlds of §§7.11–7.12), it
 enters only as a fixed declared convention or as evaluation after release;
-none of it changes an edge. [Note 33](33-open-problem-content-blind-pricing.md)
-asks for content-derived criteria that fix every edge.
+none of it changes an edge. The edges are fixed by containment in
+execution (§7.13); the pricing rules decide only what containment leaves
+open.
 
 ### 7.1 What the theory must exclude
 
@@ -1249,6 +1251,11 @@ general rules are recorded here.
    give each supplied type a reading type (the same unit, a separate unit,
    or base) and compute rows with it. None of this identifies a learning
    gate.
+   **Restricted by §7.13:** gate and target problems are whole problems
+   (supplied work appears only in lessons' worked examples, decision
+   2026-11-24), so the requirement order that fixes the DAG is the
+   whole-problem composition order. Formats with supplied work shape
+   lessons only and never remove an edge.
 2. **Choose the one common DAG by expected cost.** A design is the common
    DAG plus one anchor per atom (every other atom of the anchor must precede
    it). For a finite menu of designs and a prior over worlds (true gates,
@@ -1560,6 +1567,50 @@ open; [note 28](28-gates-generators-ties-resolution.md) answers. The rules:
    does not make a fact free. Version the reading rule with the DAG; a
    per-item difference must be a declared format difference. Changing it
    triggers a rebuild of givens, traces, ties and forcing certificates.
+
+### 7.13 Edges are containment in execution
+
+Decision 2026-11-25 (Anthony): the DAG is fixed from content and never
+from data. It restores the rule established at the start of the project:
+sub-skills are read off an example execution. Each skill has one
+interface; when its execution needs a sub-skill's result, the player
+fills that hole through the sub-skill's interface, so a problem's
+components are its call tree (decision 2026-11-24). Gates and targets are
+whole problems with no supplied work (decision 2026-11-24).
+
+Why the earlier sections lost the edges: §7.9 item 1 computed the
+requirement order over all admitted formats, and with free supply (any
+step supplied, single decisions probed alone) every step type can be
+practised alone, which leaves no order. §7.10 item 1 then correctly found
+that *learning gates* (whether learning b is easier once a is known, a
+learner fact) are not in the traces, and the edge decision fell back on a
+uniform prior, which makes the order arbitrary (note 33). But an edge here
+is a *requirement*, not a learning gate: b's gate cannot be passed until a
+can be executed, because a's execution is part of b's. That is a fact
+about the content, decidable from the call tree, and being able to
+practise a alone in a lesson does not change it.
+
+The rule:
+
+1. **Nodes.** One node per gate problem class (a skill with its own whole
+   problem). A tool is the node of the problem that provides it. A step
+   type with no whole problem of its own (it cannot be shown without its
+   context) is inseparable from the smallest gate problem that executes it
+   on every admitted route, and joins that node.
+2. **Edges.** a → b iff a's node is executed on **every** admitted route
+   of b's gate problem, with transparent tools expanded (§7.12 item 5).
+   A sub-skill used on only some routes is not an edge; the gate
+   certifies only what all routes share (§7.11 item 8). Publish the
+   transitive reduction. Containment cannot create a cycle unless the
+   bank has a circular call, which is a construction error.
+3. **Nothing else adds an edge.** Pairs that containment leaves unordered
+   stay unordered; the player chooses among them on the frontier. The
+   pricing rules of §§7.10–7.12 apply only to the choices containment
+   leaves open (which problem is a node's gate, merging, anchor choice,
+   width and topic grouping), never to adding or ordering edges.
+4. **Lessons may supply work.** Partly worked examples and single-step
+   practice are lesson formats. They change what a lesson costs, never the
+   edges.
 
 ## 8. The theorems and conjectures that would settle the process
 

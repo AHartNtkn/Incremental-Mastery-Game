@@ -1,80 +1,69 @@
-# Open problem: fixing every edge from content alone
+# Open problem: what containment in execution leaves open
 
-Research ask, 2026-11-25 (revised the same day). Procedure only: no
+Research ask, 2026-11-25 (revised twice the same day). Procedure only: no
 subject content, no learner data; each answer should be a rule the builder
 can apply alone. Follows
-[note 15 §7.12](15-skill-structure-formulation.md#712-rules-for-pricing-the-dag-decisions-forcing-with-coupled-givens-and-readings)
-items 1–2 and [note 31](31-scale-delays-decisions-resolution.md) H2.
+[note 15 §7.13](15-skill-structure-formulation.md#713-edges-are-containment-in-execution).
 
-**Hard constraint
-([decision 2026-11-25](../decisions.md#2026-11-25-the-dag-is-fixed-up-front-from-content-analysis)).**
-The DAG is fixed before release by analysis of the content and is never
-formed, revised or evolved from learner data. There is no "before data"
-phase followed by updates. Any learner quantity the procedure needs must
-be a fixed declared convention.
+**Constraints.** The DAG is fixed before release from content analysis and
+is never formed or revised from learner data
+([decision](../decisions.md#2026-11-25-the-dag-is-fixed-up-front-from-content-analysis)).
+Its edges are containment in execution: a → b iff a is executed on every
+admitted route of b's whole gate problem
+([decision](../decisions.md#2026-11-25-edges-are-containment-in-execution)).
 
-## The problem
+## Background
 
-Under the current rules, the only per-pair inputs to the edge decision are
-gate probabilities, and [note 26](26-procedure-inputs-resolution.md) shows
-no trace-only rule identifies a gate, so §7.10 item 1 puts 1/2 on every
-ordered pair. In a trial with about 90 atoms, the reference play law
-(§7.12 item 2) with that uniform prior and equal block minutes gives:
+An earlier version of this note asked for a content-derived edge rule,
+because pricing every ordered pair with a uniform gate prior made the
+published order arbitrary. The cause was a format declaration: with
+supplied work allowed in gates, every step can be practised alone and the
+requirement order is empty. With whole-problem gates, containment fixes
+the edges. A trial gives 24 nodes, 24 covering edges, longest chain 4 and
+width 13. Three choices inside the containment rule still change the
+edges.
 
-- a total order for any omission price above a few minutes (and the H2
-  prefix-then-open design within one pair of it from half a minute up);
-- every linear extension of the anchor-forced precedences tied, so the
-  order published is set by the tie rule (atom ids), not by the content;
-- under the other uncertainty class note 31 names (every acyclic truth
-  order admitted), no edges at all.
+## L1. The DAG depends on which gate problems were written
 
-The content contributes only the precedences that anchors force (each
-lesson's test item must come after the atoms it co-requires): about 1% of
-ordered pairs. So with a uniform prior, the procedure cannot fix the
-remaining edges from content. Since data will never fix them either, the
-edge decision needs a content-derived criterion.
+Nodes are gate problem classes, and a step with no whole problem of its own
+joins the smallest problem that executes it. So adding or removing one
+problem from the bank can create a node, move a step to a different host,
+and add or remove edges. The DAG is then a function of the author's bank,
+not of the registry.
 
-## K1. What an edge means when it must be fixed from content
+> **L1.** (a) Give a rule that fixes the set of gate problems from the
+> registry and its constructor grammar alone (for example, one gate per
+> production or per registered plan: the least derivation rooted at it
+> under a declared size order), so that the DAG is a function of the
+> registry. (b) Say whether the resulting DAG is invariant to adding
+> further problems to the bank for practice, and if not, which additions
+> can change it. (c) Give the cost of computing it.
 
-> **K1.** (a) Give a definition of a DAG edge whose truth is decidable from
-> the declared content (traces, registry, anchors, formats, palette) and
-> fixed conventions alone, and the objective it serves for the player,
-> stated as a property of the shipped graph (for example: every lesson's
-> anchor and practice items are doable with mastered atoms plus the new
-> one; or expected minutes under a declared, never-fitted learner law).
-> (b) Say which content relations can serve as edge evidence under that
-> definition (anchor co-requirement, data flow from one production's
-> output to another's input, practice incidence, shared sub-steps), and
-> which cannot, in view of note 26's result that learning gates are not in
-> the traces. (c) Give the procedure that fixes every ordered pair, with
-> its complexity, and the tie rule when the criterion leaves pairs
-> undecided, chosen so the frontier a player sees carries no order that
-> the content does not support.
+## L2. Alternative routes remove edges
 
-## K2. Earlier atoms practiced inside later lessons
+An edge needs the sub-skill on every admitted route. A gate problem that
+admits two methods sharing little has few incoming edges, though each
+method alone has many. A DAG cannot say "a or b first".
 
-The reference play law gives each block a fixed review allowance. But a
-later lesson whose anchor or practice items exercise earlier atoms reviews
-them as a side effect, and how much of that happens depends on the order
-and on which atoms co-occur in items. That quantity is computable from
-content (practice incidence M of §7.9) and the DAG together. The current
-price ignores it.
+> **L2.** (a) When a gate problem admits several routes, give the rule
+> that chooses among: forcing one route by realization (§7.11 item 5,
+> §7.12 item 6), keeping only the common sub-skills, publishing an
+> OR-prerequisite (an AND/OR graph instead of a DAG), or splitting the node
+> into one node per method. (b) If OR-prerequisites are allowed, give the
+> frontier and mastery semantics so that the player still sees one
+> frontier on one fixed graph. (c) When forcing is impossible because the
+> givens are coupled (§7.12 item 6), say which option is left.
 
-> **K2.** (a) Extend the reference play law so that practice incidence of
-> later activities on earlier atoms credits their review, with all learner
-> parameters fixed declared conventions, and give C(G) under it in closed
-> form or by a polynomial recursion. (b) Say when this credit makes a
-> nontrivial DAG optimal (one that is neither flat, a chain, nor a chain
-> prefix then an antichain), and whether it decides the order among the
-> linear extensions that tie today. (c) Give how the credit interacts with
-> the anchor choice: an anchor that co-requires more earlier atoms also
-> reviews them.
+## L3. A step merged into a host brings the host's content with it
 
-## K3. Declared learner conventions that are never fitted
+A step with no gate of its own joins its smallest host problem's node.
+Another problem that executes the step then gets an edge from the whole
+host node, so it inherits every other sub-skill of the host as a
+prerequisite, though it executes only the one step.
 
-> **K3.** The procedure prices edges with learner quantities (omission
-> repair minutes, blocked-access price λ, lesson minutes, review allowance,
-> transfer between contexts). With no data ever used to set them, give a
-> rule that fixes each from content and the interface alone, or show which
-> DAG decisions are invariant to them over a declared range, so that the
-> shipped graph does not depend on an arbitrary number.
+> **L3.** (a) Give the rule for such steps: merge into the host (current),
+> add a dedicated minimal gate problem whose call tree is the step plus
+> base and declared context, or treat the step as part of every node that
+> executes it. (b) Give the condition under which a minimal gate problem
+> for a step exists in a whole-problem-only format, and what to do when it
+> does not.
