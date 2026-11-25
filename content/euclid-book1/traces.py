@@ -151,5 +151,19 @@ PLANS = {
   "plan.extend_to_isosceles":    ["op.extend", "tool.cut", "op.join", "rec.self", "inf.sas_ang", "inf.whole_gt",
                                   "inf.ang_side_gt", "inf.eq_gt"],
 }
+# Transparent tools (note 15 §7.12 item 5): registered bodies spliced in at each call site
+# to key a plan by its expanded body. Tools not listed here are opaque named operations.
+TOOL_BODIES = {
+  "tool.equilateral": ["op.circle", "op.circle", "op.join", "op.join", "inf.radii", "inf.radii", "inf.trans_seg"],
+}
+
+def expand(refs):
+    """Fully expanded production body: transparent tools spliced, learner choices dropped (they are decisions, not body)."""
+    out = []
+    for r in refs:
+        if r in TOOL_BODIES: out += expand(TOOL_BODIES[r])
+        elif not r.startswith("ch.") and r != "rec.mark": out.append(r)
+    return out
+
 for _plan, _refs in PLANS.items():
     for _r in _refs: assert _r in REGISTRY, (_plan, _r)

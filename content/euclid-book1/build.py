@@ -8,12 +8,12 @@ import itertools, pathlib, runpy, collections
 
 HERE = pathlib.Path(__file__).parent
 T = runpy.run_path(str(HERE / "traces.py"))
-REG, BASE, P, PLANS = T["REGISTRY"], T["BASE"], T["PROBLEMS"], T["PLANS"]
+REG, BASE, P, PLANS, expand = T["REGISTRY"], T["BASE"], T["PROBLEMS"], T["PLANS"], T["expand"]
 
 def key(pid):                       # §7.10 item 3: canonical template, no caption
     t = REG[pid]
     if t["role"] == "choose":
-        out = tuple(PLANS[t["output"]]) if t["output"] in PLANS else t["output"]   # plan key = its definition
+        out = tuple(expand(PLANS[t["output"]])) if t["output"] in PLANS else t["output"]   # plan key = expanded body (§7.12 item 5)
         return ("choose", t["goal"], tuple(sorted(t["inputs"])), t["feature"], out)
     if t["role"] == "recognize":
         return ("recognize", t["pattern"], tuple(sorted(t["inputs"])), t["output"])
@@ -35,8 +35,8 @@ for q, s_ in P.items():
         for i, pid in enumerate(seq):
             o = REG[pid].get("output", "")
             if REG[pid]["role"] == "choose" and o in PLANS:
-                body = [x for x in seq[i + 1:] if x != "rec.mark"]
-                if body[:len(PLANS[o])] != PLANS[o]: plan_mismatch.append(f"{q}/{r} ({o})")
+                body, want = expand(seq[i + 1:]), expand(PLANS[o])
+                if body[:len(want)] != want: plan_mismatch.append(f"{q}/{r} ({o})")
 
 def masks(seq, fam):
     if fam == "whole": yield frozenset(seq)

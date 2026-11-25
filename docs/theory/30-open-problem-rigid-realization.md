@@ -1,4 +1,4 @@
-# Open problem: realizing composites in rigid domains, and readable facts
+# Open problem: realizing composites when givens are coupled, and readable facts
 
 Research ask, 2026-11-25. Procedure only: no subject content, no learner
 data; each answer should be a rule the builder can apply alone. Follows
@@ -11,7 +11,8 @@ items 5 and 8, and [note 29](29-open-problem-scale-delays-decisions.md).
 
 §7.11 item 5 forces a route with path-shaped gadgets that carry private
 state. That needs a domain where the givens of an item can be chosen
-independently. In a *rigid* domain the givens have consequences of their
+independently. When givens are coupled (consistency, conservation or
+incidence constraints, in any subject), they have consequences of their
 own: fixing the givens a child step needs can fix the rest of the
 configuration, and the configuration then admits other rules. A
 breadth-first replay on every admissible configuration can then show that
@@ -43,8 +44,8 @@ ways out are available, and none is priced by the current rules:
 ## J2. Which features of the display count as given
 
 A presented item shows more than its declared givens. Some relations can
-be read off the display without a rule (two segments meet in a straight
-line; a point lies between two others), and whether a relation counts as
+be read off the display without a rule (an order implied by layout, an
+incidence or adjacency the rendering shows), and whether a relation counts as
 readable changes which routes exist. In one trial the same configuration,
 displayed identically, forced the intended route when a visible relation
 was not treated as a given, and tied it with a shortcut when it was.

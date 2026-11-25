@@ -19,3 +19,23 @@ Single-congruence leaves on concrete figures:
 
 - two separate triangles, SAS marks, goal: an angle: 1 step(s), rules SAS
 - isosceles triangle read against itself, goal: base angles: 1 step(s), rules SAS, SSS
+
+## Two-distance forcing test (note 15 §7.12 item 6)
+
+One charged move per rule application; a monitor tracks whether the parent SSS consumed the child SAS's BE = DE.
+d+ = cheapest history with that wire, d- = cheapest without it. Forced as unique shortest iff d+ < d-.
+
+| cell | reading declaration | palette | d+ | d- | forced | a cheapest bypass |
+|---|---|---|---:|---:|---|---|
+| E between A and C | incidence and order on a drawn line readable | full palette | 2 | 2 | no | SAS ABC/ACD then SAS BCE/CDE |
+| E between A and C | incidence and order on a drawn line readable | supp and ASA masked | 2 | 2 | no | SAS ABC/ACD then SAS BCE/CDE |
+| E between A and C | A-E and E-C read as separate segments | full palette | 2 | inf | yes |  |
+| E between A and C | A-E and E-C read as separate segments | supp and ASA masked | 2 | inf | yes |  |
+| C between A and E | incidence and order on a drawn line readable | full palette | inf | 1 | no | SAS ABE/ADE |
+| C between A and E | incidence and order on a drawn line readable | supp and ASA masked | inf | 1 | no | SAS ABE/ADE |
+| C between A and E | A-E and E-C read as separate segments | full palette | inf | 1 | no | SAS ABE/ADE |
+| C between A and E | A-E and E-C read as separate segments | supp and ASA masked | inf | 1 | no | SAS ABE/ADE |
+| C beyond A | incidence and order on a drawn line readable | full palette | inf | 1 | no | SAS ABE/ADE |
+| C beyond A | incidence and order on a drawn line readable | supp and ASA masked | inf | 1 | no | SAS ABE/ADE |
+| C beyond A | A-E and E-C read as separate segments | full palette | inf | 1 | no | SAS ABE/ADE |
+| C beyond A | A-E and E-C read as separate segments | supp and ASA masked | inf | 1 | no | SAS ABE/ADE |

@@ -525,8 +525,10 @@ tested with learner data. §7.6 gives the two grains, §7.7 runs the
 documented cases through the procedure, §7.8 records how the follow-up
 results (notes 18 and 20) turn its remaining choices into rules, and §7.9
 adds the rules from the first trial run (notes 21 and 22), and §7.10 the
-rules for setting its inputs (notes 24 and 26), and §7.11 the rules for
-gates, generators and ties (notes 27 and 28).
+rules for setting its inputs (notes 24 and 26), §7.11 the rules for
+gates, generators and ties (notes 27 and 28), and §7.12 the rules for
+pricing the DAG, reading decisions, forcing when givens are coupled, and
+free readings (notes 29–32).
 
 ### 7.1 What the theory must exclude
 
@@ -1459,6 +1461,97 @@ open; [note 28](28-gates-generators-ties-resolution.md) answers. The rules:
    format, palette or budget forces it; use the common atoms for necessity
    claims. Knowing a learner's method has a value priced by a regret table,
    with no universal bound.
+
+### 7.12 Rules for pricing the DAG, decisions, forcing with coupled givens, and readings
+
+[Note 29](29-open-problem-scale-delays-decisions.md) and
+[note 30](30-open-problem-rigid-realization.md) asked what §7.11 left open;
+[note 31](31-scale-delays-decisions-resolution.md) and
+[note 32](32-rigid-realization-resolution.md) answer. The rules:
+
+1. **Choosing the DAG is NP-complete in general; use exact blocks or a
+   certified search.** Exact choice with anchors and a width cap is
+   NP-complete (feedback arc set), even with additive weights. Split atoms
+   into blocks with no allowed cross-block arcs or anchor requirements and
+   a cost that is a sum of block costs (a global clock or a frontier-wide
+   charge couples blocks), then combine block tables by width. Otherwise
+   branch and bound over arcs and anchors, keep a priced incumbent U and a
+   lower bound L, and report the gap U − L at any interruption. With
+   additive weights only, the better of an order and its reversal earns at
+   least half the optimal gain.
+2. **Reference play law and its closed form.** Each block is a review
+   allowance r_v (one minute if the base has a reviewable activity) plus
+   the anchor's lesson minutes ℓ_v, m_v = r_v + ℓ_v; the player takes the
+   available lesson of highest declared priority (equal by default, ties by
+   atom id). With λ the price of a minute in which a uniformly chosen
+   unfinished lesson is blocked, D(G) = Σ_t m_{v_t} B_t / k_t and
+   C = Σ m_v + λD. With a common omission price f (= p·f₀ under a common
+   prior), base-only anchors and no binding cap, sort lessons by
+   increasing m; at position t with k lessons left, make that lesson a
+   prerequisite of every later one while f > λ m_(t) / k, then open the
+   rest together. Flat is optimal iff f ≤ λ m_(1) / n; a total order iff
+   f ≥ λ m_(n−1) / 2; between them the optimum is a chain prefix then an
+   antichain. With equal durations and width cap K the gain is
+   Σ_k max{(k−1)c_k, (k−K)₊ c_k}, c_k = f − λm/k. If every acyclic truth
+   order is admitted, worst omission loss is constant and flat wins. With
+   anchors or other constraints, compare designs by closure size q through
+   A_q(λ). Report ties under a declared tie rule; at equal durations in the
+   total-order regime every permutation ties.
+3. **Decisions come from the learner's context.** At each action site
+   compute the menu: in-palette productions whose output matches the goal,
+   with type-correct accessible bindings, grouped by the options the
+   interface exposes. Emit a choice when at least two options remain and
+   the learner selects; skip it when the interface supplies or fixes the
+   option. A quiz with foils includes the foils in the menu. Emit a
+   recognition where the learner must locate or classify among display
+   candidates; a forced or free pick among equivalent witnesses is none.
+   Keep one trace per admitted method. Keys use finite schema classes, so
+   the vocabulary stays finite and old keys never change as the bank grows.
+4. **A generated item's obligations come from matching its statement.**
+   Register each result's premise patterns, conclusion pattern and side
+   condition; r is an obligation iff some substitution maps its conclusion
+   to the item's goal and its premises into the item's givens (premise
+   weakening, guards hold). Then forbid every citation that reaches an
+   obligation in the justification graph, on every route the checker
+   accepts. For a family, check per realization, or prove no realization
+   both matches r and cites some u ⇝* r.
+5. **A plan is keyed by its fully expanded typed body.** Splice each
+   transparent tool's registered body at its call site, with fresh local
+   names and every use of a returned port rewired, then canonicalize and
+   serialize. Opaque tools and primitives stay named operations. The
+   selection is the same decision across palettes when menu, goal, grounds
+   and supplied inputs agree; an unlock that supplies the plan or adds an
+   alternative changes the decision record, not the plan's identity. At
+   each unlock check the one-new-unit condition on practice and probe in
+   the palette where each actually occurs.
+6. **Forcing is a two-distance test on each realization.** Define the
+   claim as a predicate P on successful histories (for a combination atom:
+   the parent consumed the child's output at the named port). Search the
+   product of the replay state and a finite monitor for P, one charged move
+   per edge (never one saturation round per move), and get d₊ and d₋.
+   Unique shortest: d₊ < d₋; capped pass: d₊ ≤ b < d₋; correctness-only:
+   d₋ = ∞. Exhaust realizations by a finite partition whose cells fix the
+   replay graph. In any domain whose givens cannot be varied independently
+   (consistency, conservation or incidence constraints), fixing the givens
+   one step needs constrains the rest, so some cells are empty and the
+   path-gadget construction of §7.11 item 5 may be unavailable; the
+   two-distance test still applies. No finite closure bound
+   decides the outer search in general.
+7. **When no item forces an atom, price the remedies.** Drop it, merge it
+   into a coarser atom some anchor forces, restrict the palette, or keep
+   the tied item and certify only the disjunction; price each as a whole
+   design against the same full-palette target. A palette mask is a format
+   operator: declare it, enforce it in the checker, recompute routes and
+   rows under the intersection. A restricted pass earns structural credit
+   in its own format; no full-palette credit follows without a joint law
+   (the sharp range is [0, 1]).
+8. **Free readings are declared, global and certified.** The base grants
+   stated givens and the literal outputs of declared readers of public
+   cues; no unmarked reading unless declared. Each reader must be sound on
+   every legal configuration with the same observation. Invariance alone
+   does not make a fact free. Version the reading rule with the DAG; a
+   per-item difference must be a declared format difference. Changing it
+   triggers a rebuild of givens, traces, ties and forcing certificates.
 
 ## 8. The theorems and conjectures that would settle the process
 
