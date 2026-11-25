@@ -1,0 +1,133 @@
+// The skill-interface contract (brainstorm 08 §2). Subject-free.
+//
+// A workspace state S is plain data. Each unit (registry production, or a
+// declared base operation) owns move specs. A move spec offers committable
+// instances, right and wrong, and applies them. Nothing in this file takes a
+// mode: lessons, tests and guides offer the same moves and compute the same
+// things (G2). Lesson feedback and the oracle live in separate fields that
+// sessions and views reach only where allowed.
+
+export type UnitId = string;
+export type Role = "base" | "execute" | "infer" | "recognize" | "choose" | "scope" | "glue";
+
+/** A committable move instance: model-level operands only. */
+export type Move = { kind: string; args: (string | number)[] };
+
+/** A primitive effect. `unit` is set only on effects that perform a unit's step:
+ *  those must come from a commit of that same unit (G3). Floor effects have none. */
+export type Effect = { kind: string; unit?: UnitId; detail?: string };
+
+export type Verdict = { ok: boolean; error?: string };
+
+export interface MoveSpec<S> {
+  kind: string;
+  unit: UnitId;
+  /** Step label, unique within the unit. */
+  step: string;
+  /** For a joint gesture: its declared ordered parts. It still commits once. */
+  bundle?: string[];
+  /** The effect kinds this move may produce (audited by G3). */
+  effects: string[];
+  /** Upper bound on how many earlier commits one instance depends on (search pruning). */
+  maxDeps: number;
+  /** All committable instances in s, right and wrong. */
+  offers(s: S): Move[];
+  /** Whether m is committable in s (type-correct operands). Cheaper than searching offers. */
+  accepts(s: S, m: Move): boolean;
+  apply(s: S, m: Move): { state: S; effects: Effect[] };
+  /** Scores a committed move. May look at correctness; never decides an open move. */
+  verdict(s: S, m: Move): Verdict;
+  /** Earlier commits' products this move consumes, as product ids. */
+  deps(s: S, m: Move): string[];
+  /** Product ids this move creates (after apply, in the new state). */
+  products(before: S, after: S, m: Move): string[];
+  /** Canonical, label-free key of the instance (for search dedupe). */
+  key(s: S, m: Move): string;
+  describe(s: S, m: Move): string;
+}
+
+/** A declared menu at a choice or recognition site (G8). */
+export type MenuDecl = {
+  site: string;
+  options: string[];
+  /** For each foil: the confusion it detects. */
+  foils: Record<string, string>;
+  /** Stated response model (theory/25 C3): what a player who wants an absent option does. */
+  responseModel: string;
+};
+
+export type Annotation = { goal: string; direction: string; why: string };
+
+export interface SkillModule<S> {
+  unit: UnitId;
+  role: Role;
+  /** DAG node whose gate certifies this unit (registry/containment naming). */
+  node: string;
+  moves: MoveSpec<S>[];
+  menus?: MenuDecl[];
+  /** Annotation templates per step label; `{0}`, `{1}`… are filled from move args. */
+  annotations: Record<string, Annotation>;
+  /** Lesson-only: why a refused commit is wrong. Called after the commit, never before. */
+  explain?(s: S, m: Move, v: Verdict): string;
+  /** Gates and search only: the sound instances in s. Sessions and views never call it. */
+  oracle?: (s: S) => Move[];
+}
+
+export type ScriptStep = {
+  move: Move;
+  /** Instructional steps are directed move by move; others only name the goal. */
+  instructional: boolean;
+  /** Overrides of the module's annotation template for this item. */
+  goal?: string;
+  direction?: string;
+  why?: string;
+};
+
+export interface Item<S> {
+  id: string;
+  /** The DAG node this item is a gate (or lesson) item of. */
+  node: string;
+  /** The unit the gate's scored claim is about. */
+  claim: UnitId;
+  kind: "gate" | "lesson";
+  prompt: string;
+  /** Units whose moves are offered (base units are always offered). */
+  palette: UnitId[];
+  /** Move cap on the kept construction (undo is free). Infinity when uncapped. */
+  budget: number;
+  /** Givens for a seed; seed 0 is the canonical figure. */
+  givens(seed: number): S;
+  grade(s: S): Verdict;
+  /** Number of leaf commits a success needs (goal facts + required drawings), for pruning. */
+  goalLeaves: number;
+  script: ScriptStep[];
+}
+
+/** One log entry per committed or refused move (theory/25 C1a, brainstorm 07 §6). */
+export type LogEntry = {
+  seq: number;
+  move: Move;
+  unit: UnitId;
+  step: string;
+  frame: number; // frame instance id (0 = root)
+  accepted: boolean;
+  verdict: Verdict;
+  effects: Effect[];
+  onset: number; // when the opportunity began (previous commit or frame open)
+  dragStart?: number;
+  release: number;
+  offered: number; // size of the offer set at commit time
+  guide?: { step: number; revealAt: number; directed: boolean };
+};
+
+export type Frame = {
+  id: number;
+  parent: number;
+  callee: UnitId;
+  input: (string | number)[];
+  form: "compact" | "expanded";
+  openedAt: number;
+  closedAt?: number;
+  output?: (string | number)[];
+  outputOk?: boolean;
+};

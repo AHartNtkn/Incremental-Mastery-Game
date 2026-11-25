@@ -1,0 +1,144 @@
+// A session runs one item in one mode. The mode changes only what happens
+// after a commit (brainstorm 07 §5): lessons refuse a wrong commit with the
+// reason, tests keep it, guides accept only the directed move. What is
+// offered and what a move computes never depend on the mode (G2).
+
+import type { Frame, Item, LogEntry, Move, MoveSpec, SkillModule, UnitId, Verdict } from "./types";
+import { Guide } from "./guide";
+import { annotated } from "./annotate";
+
+export type Mode = "lesson" | "test" | "guide";
+
+export class Catalog<S> {
+  readonly modules = new Map<UnitId, SkillModule<S>>();
+  readonly specs = new Map<string, MoveSpec<S>>();
+  constructor(readonly base: SkillModule<S>[], readonly skills: SkillModule<S>[]) {
+    for (const m of [...base, ...skills]) {
+      if (this.modules.has(m.unit)) throw new Error(`two modules own ${m.unit}`);
+      this.modules.set(m.unit, m);
+      for (const s of m.moves) {
+        if (this.specs.has(s.kind)) throw new Error(`move kind ${s.kind} declared twice`);
+        if (s.unit !== m.unit) throw new Error(`${s.kind} declared in ${m.unit} but owned by ${s.unit}`);
+        this.specs.set(s.kind, s);
+      }
+    }
+  }
+  /** Specs visible under a palette: base units always, skill units if listed. */
+  visible(palette: UnitId[]): MoveSpec<S>[] {
+    const allow = new Set(palette);
+    return [...this.specs.values()].filter((s) => this.base.some((b) => b.unit === s.unit) || allow.has(s.unit));
+  }
+  spec(kind: string): MoveSpec<S> {
+    const s = this.specs.get(kind);
+    if (!s) throw new Error(`unknown move ${kind}`);
+    return s;
+  }
+}
+
+export type CommitResult = { accepted: boolean; verdict: Verdict; explanation?: string };
+
+export class Session<S> {
+  state: S;
+  readonly log: LogEntry[] = [];
+  readonly frames: Frame[] = [];
+  private history: S[] = [];
+  private frameStack: number[] = [0];
+  private lastOnset: number;
+  readonly guide?: Guide<S>;
+
+  constructor(
+    readonly catalog: Catalog<S>,
+    readonly item: Item<S>,
+    readonly mode: Mode,
+    readonly clock: () => number = () => Date.now(),
+    seed = 0,
+    guideDelayMs = 4000,
+  ) {
+    this.state = item.givens(seed);
+    this.lastOnset = clock();
+    if (mode === "guide") this.guide = new Guide(annotated(catalog, item), guideDelayMs, this.lastOnset);
+  }
+
+  get frame(): number {
+    return this.frameStack[this.frameStack.length - 1];
+  }
+
+  /** Kept moves (the cap counts these; undo is free). */
+  get kept(): number {
+    return this.history.length;
+  }
+
+  offers(): Move[] {
+    return this.catalog.visible(this.item.palette).flatMap((s) => s.offers(this.state));
+  }
+
+  commit(m: Move, timing: { dragStart?: number } = {}): CommitResult {
+    const spec = this.catalog.spec(m.kind);
+    const now = this.clock();
+    const visible = this.catalog.visible(this.item.palette).includes(spec);
+    if (!visible || !spec.accepts(this.state, m)) throw new Error(`move not offered: ${m.kind}(${m.args.join(",")})`);
+    const verdict = spec.verdict(this.state, m);
+    let accepted = true;
+    let explanation: string | undefined;
+    let guideRec: LogEntry["guide"];
+    if (this.guide) {
+      const g = this.guide.judge(m, now);
+      guideRec = g.record;
+      if (!g.matches) {
+        accepted = false;
+        explanation = g.message;
+      }
+    } else if (this.mode === "lesson" && !verdict.ok) {
+      accepted = false;
+      explanation = this.catalog.modules.get(spec.unit)?.explain?.(this.state, m, verdict) ?? verdict.error;
+    }
+    let effects: LogEntry["effects"] = [];
+    if (accepted) {
+      const r = spec.apply(this.state, m);
+      this.history.push(this.state);
+      this.state = r.state;
+      effects = r.effects;
+      if (this.guide) this.guide.advance(now);
+    }
+    this.log.push({
+      seq: this.log.length, move: m, unit: spec.unit, step: spec.step, frame: this.frame, accepted, verdict, effects,
+      onset: this.lastOnset, dragStart: timing.dragStart, release: now, offered: this.offers().length, guide: guideRec,
+    });
+    if (accepted) this.lastOnset = now;
+    return { accepted, verdict, explanation };
+  }
+
+  undo(): boolean {
+    const prev = this.history.pop();
+    if (!prev) return false;
+    this.state = prev;
+    this.log.push({
+      seq: this.log.length, move: { kind: "undo", args: [] }, unit: "glue", step: "undo", frame: this.frame, accepted: true,
+      verdict: { ok: true }, effects: [], onset: this.lastOnset, release: this.clock(), offered: 0,
+    });
+    return true;
+  }
+
+  /** Open a hole's expanded form in place (glue: no unit effect). */
+  openFrame(callee: UnitId, input: (string | number)[]): number {
+    const id = this.frames.length + 1;
+    this.frames.push({ id, parent: this.frame, callee, input, form: "expanded", openedAt: this.clock() });
+    this.frameStack.push(id);
+    return id;
+  }
+
+  /** Return the player's output to its own slot; right or wrong, it is used. */
+  closeFrame(output: (string | number)[], check: (out: (string | number)[]) => boolean): void {
+    const id = this.frameStack.pop();
+    if (!id) throw new Error("no open frame");
+    const f = this.frames[id - 1];
+    f.closedAt = this.clock();
+    f.output = output;
+    f.outputOk = check(output);
+  }
+
+  submit(): Verdict {
+    if (this.kept > this.item.budget) return { ok: false, error: `uses ${this.kept} moves; the cap is ${this.item.budget}` };
+    return this.item.grade(this.state);
+  }
+}

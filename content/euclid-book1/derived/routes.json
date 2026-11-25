@@ -1,0 +1,134 @@
+{
+ "gate:inf.radii": {
+  "item": "radii-gate",
+  "claim": "inf.radii",
+  "palette": [
+   "inf.radii"
+  ],
+  "cap": 2,
+  "exhausted": true,
+  "depthCompleted": 2,
+  "states": 2023,
+  "routes": {
+   "r1": [
+    "inf.radii"
+   ]
+  },
+  "witnesses": [
+   [
+    "AB = AE by radii of one circle from o1, B, E"
+   ]
+  ],
+  "forced": [
+   "inf.radii"
+  ],
+  "possible": [
+   "inf.radii"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  }
+ },
+ "gate:inf.trans_seg": {
+  "item": "trans-gate",
+  "claim": "inf.trans_seg",
+  "palette": [
+   "inf.trans_seg"
+  ],
+  "cap": 2,
+  "exhausted": true,
+  "depthCompleted": 2,
+  "states": 4194,
+  "routes": {
+   "r1": [
+    "inf.trans_seg"
+   ]
+  },
+  "witnesses": [
+   [
+    "AB = EF by equal to the same are equal from f1, f2"
+   ]
+  ],
+  "forced": [
+   "inf.trans_seg"
+  ],
+  "possible": [
+   "inf.trans_seg"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  }
+ },
+ "equilateral-on-segment": {
+  "item": "equilateral-gate",
+  "claim": "tool.equilateral",
+  "palette": [
+   "inf.radii",
+   "inf.trans_seg"
+  ],
+  "cap": 8,
+  "exhausted": true,
+  "depthCompleted": 8,
+  "states": 64224,
+  "routes": {
+   "r1": [
+    "op.circle",
+    "op.circle",
+    "op.mark",
+    "op.join",
+    "op.join",
+    "inf.radii",
+    "inf.radii",
+    "inf.trans_seg"
+   ]
+  },
+  "witnesses": [
+   [
+    "circle centre A through B",
+    "circle centre B through A",
+    "mark where the circle centre A through B meets the circle centre B through A",
+    "join AC",
+    "join BC",
+    "AB = AC by radii of one circle from o2, B, C",
+    "AB = BC by radii of one circle from o3, A, C",
+    "AC = BC by equal to the same are equal from f1, f2"
+   ]
+  ],
+  "forced": [
+   "inf.radii",
+   "inf.trans_seg",
+   "op.circle",
+   "op.join",
+   "op.mark"
+  ],
+  "possible": [
+   "inf.radii",
+   "inf.trans_seg",
+   "op.circle",
+   "op.join",
+   "op.mark"
+  ]
+ },
+ "copy-segment-to-point": {
+  "item": "copy-segment-gate",
+  "claim": "tool.copy",
+  "palette": [
+   "inf.radii",
+   "inf.trans_seg",
+   "inf.sub_seg",
+   "tool.equilateral"
+  ],
+  "cap": 12,
+  "exhausted": false,
+  "depthCompleted": 5,
+  "states": 400001,
+  "routes": {},
+  "witnesses": [],
+  "forced": [],
+  "possible": []
+ }
+}

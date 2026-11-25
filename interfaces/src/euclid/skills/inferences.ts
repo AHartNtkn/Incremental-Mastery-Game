@@ -1,0 +1,90 @@
+// Segment-equality inference modules of the first slice. Subject content:
+// the learner does not read this (decision 2026-11-25).
+
+import type { SkillModule } from "../../engine/types";
+import { inferenceOracle, inferenceSpec, type InferenceDef } from "../kit/ledger";
+import { between, fact, obj, onObj, seg, segPts, type EState } from "../kit/state";
+
+const segsAmong = (ids: string[]) => {
+  const u = [...new Set(ids)].sort();
+  return u.flatMap((a, i) => u.slice(i + 1).map((b) => a + b));
+};
+
+export const radiiDef: InferenceDef = {
+  unit: "inf.radii", kind: "infer.radii", slots: ["circle", "pt", "pt"], caption: "radii of one circle",
+  premiseError: (s, [c, x, y]) => {
+    for (const p of [x, y]) if (!onObj(s, p, c)) return `${p} is not marked on that circle.`;
+    return null;
+  },
+  follows: (s, [c, x, y]) => {
+    const O = obj(s, c)!.a;
+    return x === O || y === O ? [] : [[seg(O, x), seg(O, y)]];
+  },
+  conclusionSegs: (s, [c, x, y]) => segsAmong([obj(s, c)!.a, x, y]),
+  deps: (_s, [c, x, y]) => [`obj:${c}`, `on:${x}:${c}`, `on:${y}:${c}`],
+};
+
+export const transDef: InferenceDef = {
+  unit: "inf.trans_seg", kind: "infer.trans", slots: ["fact", "fact"], caption: "equal to the same are equal",
+  premiseError: (s, [f1, f2]) => {
+    const a = fact(s, f1)!.s, b = fact(s, f2)!.s;
+    return a.some((x) => b.includes(x)) ? null : "These two statements share no segment.";
+  },
+  follows: (s, [f1, f2]) => {
+    const a = fact(s, f1)!.s, b = fact(s, f2)!.s;
+    const out: [string, string][] = [];
+    for (const z of a) if (b.includes(z)) {
+      const p = a[0] === z ? a[1] : a[0], q = b[0] === z ? b[1] : b[0];
+      if (p !== q) out.push([p, q]);
+    }
+    return out;
+  },
+  conclusionSegs: (s, [f1, f2]) => [...new Set([...fact(s, f1)!.s, ...fact(s, f2)!.s])],
+  deps: (_s, [f1, f2]) => [`fact:${f1}`, `fact:${f2}`],
+};
+
+/** Equals from equals (segments): wholes DL = DG, parts DA = DB, A between D and L, B between D and G ⇒ AL = BG. */
+function subFollows(s: EState, wholes: string, parts: string): [string, string][] {
+  const W = fact(s, wholes)!.s, P = fact(s, parts)!.s;
+  const out: [string, string][] = [];
+  const [w1, w2] = W.map(segPts), [p1, p2] = P.map(segPts);
+  for (const D of w1) {
+    if (!w2.includes(D) || !p1.includes(D) || !p2.includes(D)) continue;
+    const L = w1.find((x) => x !== D)!, G = w2.find((x) => x !== D)!;
+    const A = p1.find((x) => x !== D)!, B = p2.find((x) => x !== D)!;
+    for (const [a, b] of [[A, B], [B, A]]) if (between(s, D, a, L) && between(s, D, b, G)) out.push([seg(a, L), seg(b, G)]);
+  }
+  return out;
+}
+
+export const subDef: InferenceDef = {
+  unit: "inf.sub_seg", kind: "infer.sub", slots: ["fact", "fact"], caption: "equals from equals",
+  premiseError: () => null,
+  follows: (s, [f1, f2]) => [...subFollows(s, f1, f2), ...subFollows(s, f2, f1)],
+  conclusionSegs: (s, [f1, f2]) => segsAmong([...fact(s, f1)!.s, ...fact(s, f2)!.s].join("").split("")),
+  deps: (_s, [f1, f2]) => [`fact:${f1}`, `fact:${f2}`],
+};
+
+const inferenceModule = (def: InferenceDef, node: string, ann: { goal: string; direction: string; why: string }, explainExtra = ""): SkillModule<EState> => ({
+  unit: def.unit, role: "infer", node, moves: [inferenceSpec(def)], oracle: inferenceOracle(def),
+  annotations: { "state with reason": { ...ann, direction: ann.direction.replace("{caption}", def.caption) } },
+  explain: (_s, _m, v) => `${v.error ?? ""} ${explainExtra}`.trim(),
+});
+
+export const RADII = inferenceModule(radiiDef, "gate:inf.radii", {
+  goal: "Show two segments are equal.",
+  direction: "Drag the card '{caption}' to the ledger, tap the circle and the two points on it, then name {3} and {4}.",
+  why: "Every point marked on a circle is the same distance from its centre as the point it was drawn through.",
+}, "A radius runs from the circle's centre to a point marked on that circle.");
+
+export const TRANS = inferenceModule(transDef, "gate:inf.trans_seg", {
+  goal: "Combine two statements that share a segment.",
+  direction: "Drag the card '{caption}' to the ledger, tap the two statements, then name {2} and {3}.",
+  why: "Two segments each equal to the same segment are equal to each other.",
+}, "The two statements must share one segment; the conclusion pairs the other two.");
+
+export const SUB = inferenceModule(subDef, "gate:inf.sub_seg", {
+  goal: "Take equal parts from equal wholes.",
+  direction: "Drag the card '{caption}' to the ledger, tap the statement about the wholes and the one about the parts, then name {2} and {3}.",
+  why: "If equal parts are cut from equal wholes starting at the same end, the remainders are equal.",
+}, "The wholes and the parts must start at the same point, and each part must lie along its whole.");

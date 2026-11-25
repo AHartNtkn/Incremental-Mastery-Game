@@ -1,0 +1,52 @@
+// The gates must catch what they claim to catch: each test plants one violation.
+import { describe, expect, it } from "vitest";
+import { enumerateRoutes } from "./enumerate";
+import { g2ModeBlind, g3NoAutomation, g5Guide, g7Routes, g8WrongOptions } from "./gates";
+import { Catalog } from "./session";
+import type { MoveSpec, SkillModule } from "./types";
+import { BASE_MODULES } from "../euclid/kit/base";
+import type { EState } from "../euclid/kit/state";
+import { RADII, SUB, TRANS } from "../euclid/skills/inferences";
+import { EQUILATERAL_TOOL } from "../euclid/skills/tools";
+import { equilateralGate, radiiGate } from "../euclid/skills/items";
+import { catalog } from "../euclid/catalog";
+
+const swapRadii = (patch: Partial<MoveSpec<EState>>): Catalog<EState> => {
+  const mod: SkillModule<EState> = { ...RADII, moves: [{ ...RADII.moves[0], ...patch }] };
+  return new Catalog(BASE_MODULES, [mod, TRANS, SUB, EQUILATERAL_TOOL]);
+};
+
+describe("gates catch planted violations", () => {
+  it("G3: a move that performs another unit's step", () => {
+    const join = BASE_MODULES.find((m) => m.unit === "op.join")!;
+    const bad: SkillModule<EState> = { ...join, moves: [{ ...join.moves[0], apply: (s, m) => {
+      const r = join.moves[0].apply(s, m);
+      return { state: r.state, effects: [...r.effects, { kind: "draw", unit: "inf.radii" }] };
+    } }] };
+    const cat = new Catalog(BASE_MODULES.map((b) => (b.unit === "op.join" ? bad : b)), [RADII, TRANS, SUB, EQUILATERAL_TOOL]);
+    expect(g3NoAutomation(cat, [equilateralGate], {}).pass).toBe(false);
+  });
+  it("G3: a view that calls an oracle", () => {
+    expect(g3NoAutomation(catalog, [radiiGate], { "euclid/ui/view.tsx": "const xs = mod.oracle?.(s);" }).pass).toBe(false);
+  });
+  it("G2: a move function that takes a mode", () => {
+    const cat = swapRadii({ offers: ((s: EState, mode?: string) => (mode === "lesson" ? [] : RADII.moves[0].offers(s))) as MoveSpec<EState>["offers"] });
+    expect(g2ModeBlind(cat, [radiiGate], 2).pass).toBe(false);
+  });
+  it("G8: a choice offered with only the right option", () => {
+    const cat = swapRadii({ offers: () => [radiiGate.script[0].move] });
+    expect(g8WrongOptions(cat, radiiGate).pass).toBe(false);
+  });
+  it("G5: a guide step with no goal", () => {
+    const item = { ...radiiGate, script: [{ ...radiiGate.script[0], goal: "" }] };
+    const cat = new Catalog(BASE_MODULES, [{ ...RADII, annotations: {} }, TRANS, SUB, EQUILATERAL_TOOL]);
+    expect(g5Guide(cat, item).pass).toBe(false);
+  });
+  it("G7: a palette that opens a shortcut (the tool inside its own gate)", () => {
+    const item = { ...equilateralGate, palette: [...equilateralGate.palette, "tool.equilateral"] };
+    const e = enumerateRoutes(catalog, item, { stateLimit: 200000 });
+    const r = g7Routes(catalog, item, e, new Set());
+    expect(r.pass).toBe(false);
+    expect(r.findings.join(" ")).toMatch(/tie/);
+  }, 120_000);
+});
