@@ -231,13 +231,13 @@ export function g7Routes<S>(cat: Catalog<S>, it: Item<S>, e: Enumeration, realiz
     const menuOfClaim = cm && e.exhausted ? cm[2].split(",").filter((o) => o !== cm[1] && !e.possible.includes(o)) : [];
     // The same holds for the menu of a choice the item makes on every route: its foils are that choice
     // gate's distraction, not prior help (a problem that poses a realized pick, as sas-in-clutter).
-    // Cards of that choice's shelf count too, even when not bindable at the commit: the choice gate is realized on the whole shelf.
-    const shelfOf = (x: string) => cat.visible(it.palette).find((sp) => sp.unit === x)?.menu;
+    // The menu counted is the one the realized choice gate certified, which may be larger than the menu
+    // at the commit (cards without a binding there); a card on no such menu needs its own edge (review of batch C).
     const menusCalled = e.exhausted ? e.forced.flatMap((c) => {
       const m = /^choose\[([^|\]]+)\|([^\]]*)\]$/.exec(c);
       if (!m) return [];
-      const shelf = shelfOf(m[1]);
-      return [...m[2].split(","), ...it.palette.filter((o) => !!shelf && shelfOf(o) === shelf)].filter((o) => o !== m[1] && !e.possible.includes(o));
+      const certified = certifyingMenus(m[1], m[2].split(","), realizedUnits);
+      return certified.filter((o) => o !== m[1] && !e.possible.includes(o));
     }) : [];
     if (u !== it.claim && n && !preds.has(n) && !viaCall && !menuOfClaim.includes(u) && !menusCalled.includes(u)) f.push(`palette unit ${u} (node ${n}) is not a strict predecessor of ${it.node}`);
   }
@@ -283,9 +283,9 @@ export function g8WrongOptions<S>(cat: Catalog<S>, it: Item<S>): GateResult {
       for (const c of cat.visible(it.palette)) if (c.menu && !c.offers(s.state).length) f.push(`choice gate: the card ${c.unit} has no binding`);
       // a foil that concludes the same kind of statement and has a sound use, or the caption alone picks the card (review of authored batch B)
       const sound = (k: string) => (cat.modules.get(cat.spec(k).unit)?.oracle?.(s.state) ?? []).length > 0;
-      const isAngle = (m: { kind: string; args: (string | number)[] }) => cat.spec(m.kind).describe(s.state, m).split(" by ")[0].includes("∠");
-      const pick = isAngle(st.move);
-      if (!cat.visible(it.palette).some((c) => c.menu && c.unit !== sp.unit && c.offers(s.state).some((m) => isAngle(m) === pick) && sound(c.kind)))
+      // compare the kind of statement each card concludes (review of authored batch C), not its wording
+      const pick = sp.concludes;
+      if (!cat.visible(it.palette).some((c) => c.menu && c.unit !== sp.unit && c.concludes === pick && c.offers(s.state).length > 0 && sound(c.kind)))
         f.push("choice gate: no foil card concludes the same kind of statement with a sound use");
     }
     s.commit(st.move);
@@ -328,6 +328,15 @@ export function g9Log<S>(cat: Catalog<S>, items: Item<S>[]): GateResult {
 }
 
 /** A choice of X on menu M is realized by a realized pick of X on a menu containing M (note 15 §7.15 item 13). */
+/** The menus of realized choice gates that certify the pick x on (a superset of) menu: their union. */
+function certifyingMenus(x: string, menu: string[], realized: Set<string>): string[] {
+  return [...new Set([...realized].flatMap((r) => {
+    const n = /^choose\[([^\]|]+)\|([^\]]*)\]$/.exec(r);
+    const opts = n ? n[2].split(",") : [];
+    return n && n[1] === x && menu.every((o) => opts.includes(o)) ? opts : [];
+  }))];
+}
+
 export function isRealized(u: string, realized: Set<string>): boolean {
   if (realized.has(u)) return true;
   const m = /^choose\[([^\]|]+)\|([^\]]*)\]$/.exec(u);

@@ -101,7 +101,7 @@ export function inferenceSpec(def: InferenceDef): MoveSpec<EState> {
   };
   return {
     kind: def.kind, unit: def.unit, step: "state with reason", bundle: ["choose rule card", "fill premises", "name conclusion"],
-    effects: ["statement"], maxDeps: def.maxDeps ?? def.slots.length, menu: def.menu ?? "rules",
+    effects: ["statement"], maxDeps: def.maxDeps ?? def.slots.length, menu: def.menu ?? "rules", concludes: ck,
     recognition: def.recognizedBy ? (s) => {
       const n = new Set(bindingsOf(def, s).map((p) => (def.canon ? def.canon(p) : p).join(","))).size;
       return n > 1 ? { unit: def.recognizedBy!, bindings: n } : undefined;

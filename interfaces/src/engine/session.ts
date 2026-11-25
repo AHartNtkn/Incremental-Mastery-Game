@@ -40,8 +40,11 @@ export class Catalog<S> {
    *  where the interface asks for it as its own commit. */
   decisions(palette: UnitId[], spec: MoveSpec<S>, s: S): string[] {
     const opts = spec.menu ? this.menuAt(palette, spec.menu, s) : [];
+    // A pick is graded only where another option on the menu concludes the same kind of statement:
+    // otherwise the caption alone names the card, and no discrimination is made (review of authored batch C).
+    const rival = !spec.concludes || this.visible(palette).some((x) => x.menu === spec.menu && x.unit !== spec.unit && x.concludes === spec.concludes && x.offers(s).length > 0);
     const rec = spec.recognition?.(s);
-    return [...(opts.length < 2 ? [] : [`choose[${spec.unit}|${opts.join(",")}]`]), ...(rec ? [rec.unit] : [])];
+    return [...(opts.length < 2 || !rival ? [] : [`choose[${spec.unit}|${opts.join(",")}]`]), ...(rec ? [rec.unit] : [])];
   }
   spec(kind: string): MoveSpec<S> {
     const s = this.specs.get(kind);

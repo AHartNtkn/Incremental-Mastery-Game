@@ -96,3 +96,12 @@ this file (decision 2026-11-25). The organization and gates are in
   does not pick the card. Named-goal problems avoid spelling out the premises in the goal.
 - **Rider palettes** carry only the congruence cards that can bind in their figure; a rider that poses a
   congruence choice carries the whole shelf, whose other cards are that choice gate's foils.
+- **A pick is graded only against a rival** (review of authored batch C): a commit grades
+  `choose[...]` only where another card on its shelf, with a binding, concludes the same kind of
+  statement. Where the pick is the only card that can give that kind (a right angle, a parallel, a
+  contradiction), the caption names it, so no choice is graded and no choice gate exists for it.
+- **Rider palettes and choice gates** (review of authored batch C): a palette card that does not precede
+  the rider is allowed only if it is on the certified menu of a realized choice gate for a choice the
+  rider makes on every route. Shelf membership alone is not enough.
+- **SAS side test:** the target pair carries exactly the SAS data. Any second angle in a pair with two
+  sides at one vertex is ASA data for the same side, a tie, so the inclusion cue is not added there.

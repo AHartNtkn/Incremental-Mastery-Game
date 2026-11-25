@@ -84,7 +84,9 @@ export const chooseSasTest = congItem({
 });
 export const chooseSasSideTest = congItem({
   id: "choose-sas-side-test", node: "choose-sas-side-test", claim: `choose[inf.sas_side|${CONG_SHELF.join(",")}]`, c: "sas", side: true, goalNamed: CG,
-  // the ASA card also concludes a side, and the SSS pair is fully marked: neither gives this side
+  // the ASA card also concludes a side, and the SSS pair is fully marked: neither gives this side.
+  // The target pair has no extra non-included angle (as in choose-sas-test): any second angle in a pair
+  // with two sides at one vertex makes ASA data that gives the same side, a tie (review of batch C, kept).
   draw: drawWith("sas", [["asa", "sss"], ["asa", "ss_c"]]),
   why: "Two sides and the angle between them are marked equal, so SAS gives the third sides.",
 });

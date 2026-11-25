@@ -5,7 +5,6 @@
 import type { Item } from "../../engine/types";
 import type { XY } from "../kit/geom";
 import { hasStmt, type EState } from "../kit/state";
-import { CONG_SHELF } from "./items-authored-b";
 import { g, givens, jitter, mv, need, polar, step, strict } from "./items-kit";
 
 const NOMASK = ["-op.circle", "-op.join", "-op.extend", "-op.mark"];
@@ -14,19 +13,23 @@ const segs = (...xs: string[]) => xs.map((x) => ({ kind: "seg" as const, a: x[0]
 
 export const perpBisectorEquidistant: Item<EState> = {
   id: "perp-bisector-equidistant", node: "perp-bisector-equidistant", claim: "perp-bisector-equidistant", kind: "gate",
-  prompt: "M is the midpoint of AB, and MP is at right angles to AB. Show that PA = PB.",
-  palette: ["inf.right_eq", ...CONG_SHELF, ...NOMASK], budget: 2, goalLeaves: 1,
+  prompt: "M is the midpoint of AB, and MP is at right angles to AB. Q on MP has QA = QB. Show that PA = PB.",
+  // Q gives a second pair of equal sides, so the SAS data must be found among bindings (review of batch C)
+  // one congruence card: no other card on the shelf concludes a side here (ASA has no binding), so no
+  // pick is graded and the other tests would be cards that do not precede this problem
+  palette: ["inf.right_eq", "inf.sas_side", ...NOMASK], budget: 2, goalLeaves: 1,
   givens: (seed) => {
     const j = jitter(seed), A = { x: j(110, 15), y: j(340, 15) }, B = { x: j(510, 15), y: j(330, 15) }, M = lerp(A, B, 0.5);
     const n = (Math.atan2(B.y - A.y, B.x - A.x) * 180) / Math.PI - 90;
-    return givens([{ id: "A", at: A }, { id: "B", at: B }, { id: "M", at: M, on: ["o1"] }, { id: "P", at: polar(M, j(220, 30), n) }],
-      segs("AB", "MP", "AP", "BP"),
-      [["AM", "BM"], { kind: "right", s: ["AMP"] }, { kind: "right", s: ["BMP"] }, { kind: "seg_eq", s: ["MP", "MP"], common: true }]);
+    const h = j(220, 30);
+    return givens([{ id: "A", at: A }, { id: "B", at: B }, { id: "M", at: M, on: ["o1"] }, { id: "P", at: polar(M, h, n) }, { id: "Q", at: polar(M, h * j(0.45, 0.1), n), on: ["o2"] }],
+      segs("AB", "MP", "AP", "BP", "AQ", "BQ"),
+      [["AM", "BM"], { kind: "right", s: ["AMP"] }, { kind: "right", s: ["BMP"] }, { kind: "seg_eq", s: ["MP", "MP"], common: true }, ["AQ", "BQ"]]);
   },
   grade: strict((s) => need(hasStmt(s, "seg_eq", ["AP", "BP"]), "PA = PB has not been shown.")),
   script: [
     step(mv("infer.right_eq", "f2", "f3", "AMP", "BMP"), true, g("The two angles at M are both right: say what that gives.", undefined, "All right angles are equal.")),
-    step(mv("infer.sas_side", "f1", "f4", "f5", "AP", "BP"), true, g("Compare the triangles AMP and BMP.", undefined, "AM = BM, MP is common, and the angles at M between them are equal, so the third sides PA and PB are equal.")),
+    step(mv("infer.sas_side", "f1", "f4", "f6", "AP", "BP"), true, g("Compare the triangles AMP and BMP.", undefined, "AM = BM, MP is common, and the angles at M between them are equal, so the third sides PA and PB are equal.")),
   ],
 };
 

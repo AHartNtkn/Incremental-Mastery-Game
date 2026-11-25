@@ -46,8 +46,9 @@ export const parAltDef: InferenceDef = {
 };
 
 export const altParDef: InferenceDef = {
-  // a binding is the two vertices of the statement's angles, on one drawn line
-  shape: (s, [f, E, F]) => { const v = fact(s, f)!.s.map((x) => angPts(x)[1]); return v.includes(E) && v.includes(F) && E !== F && !!lineThrough(s, E, F); },
+  // a binding is the two vertices of the statement's angles; the verdict needs no single drawn object
+  // through both (one may be on a segment produced), so neither does the shape (review of batch C)
+  shape: (s, [f, E, F]) => { const v = fact(s, f)!.s.map((x) => angPts(x)[1]); return v.includes(E) && v.includes(F) && E !== F; },
   recognizedBy: "rec.alt", unit: "inf.alt_par", kind: "infer.alt_par", slots: ["afact", "pt", "pt"], caption: "equal alternate angles make lines parallel", concl: "par", maxDeps: 10,
   premiseError: (s, [f, E, F]) => {
     const [a1, a2] = fact(s, f)!.s.map(angPts);

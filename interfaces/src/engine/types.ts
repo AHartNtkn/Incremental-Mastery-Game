@@ -32,6 +32,8 @@ export interface MoveSpec<S> {
    *  or more options, the commit grades a choice plus a negative judgment of each other option
    *  (note 15 §7.15 items 5 and 10). Options are the visible specs of the menu with an offer. */
   menu?: string;
+  /** Kind of statement the move concludes (for checks that compare statements across cards). */
+  concludes?: string;
   /** Recognition graded with this move (note 15 §7.12 item 3, §7.15 item 10): the registry's
    *  recognition unit when the state offers more than one type-correct binding of the premises, so
    *  the player had to locate them among foils; with the number of bindings as a distraction field. */
