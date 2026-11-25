@@ -1,5 +1,5 @@
-// A task in a card over the town. It opens with the offer and its reward
-// (one or two short sentences), runs the problem, and closes when it's over.
+// A task in a card over the town. Tapping the bubble (which shows the cost and
+// reward) opens it straight into the problem; it closes when it's over.
 // Building: walk through one with the guide, try one with hints, then one that
 // counts. Research: one that counts. Stages show as dots, never as labels.
 
@@ -8,19 +8,15 @@ import { resolveItem, type ContentPackage, type Node } from "../content/schema";
 import { scriptOf } from "../../../interfaces/src/engine/annotate";
 import { ItemRunner, type RunResult } from "./ItemRunner";
 
-type Stage = "offer" | "walk" | "try" | "count" | "missed" | "show";
+type Stage = "walk" | "try" | "count" | "missed" | "show";
 const seed = () => 1 + Math.floor(Math.random() * 1_000_000);
-export const coins = (x: number) => `${Math.round(x).toLocaleString()} ◆`;
+export const coins = (x: number) => `${(Math.round(x) || 0).toLocaleString()} ◆`;
 
 export function Card(props: {
   pkg: ContentPackage;
   node: Node;
   kind: "build" | "research";
-  offer: string;
-  startLabel: string;
-  canStart: boolean;
   dev: boolean;
-  onStart: () => void;
   onScored: (r: RunResult) => void;
   onClose: () => void;
 }) {
@@ -28,15 +24,12 @@ export function Card(props: {
   const lesson = resolveItem(pkg, node.lessonItems[0]);
   const scored = resolveItem(pkg, (kind === "build" ? node.gateItems : node.reviewItems)[0]);
   const seeds = useMemo(() => ({ walk: seed(), try: seed(), count: seed() }), []);
-  const [stage, setStage] = useState<Stage>("offer");
+  const [stage, setStage] = useState<Stage>(() =>
+    kind === "build" && lesson && scriptOf(lesson.item, seeds.walk).length ? "walk" : kind === "build" && lesson ? "try" : "count");
   const stages: Stage[] = kind === "build" ? ["walk", "try", "count"] : ["count"];
   const widget = (id: string) => pkg.dag.items?.[id]?.widget ?? pkg.dag.items?.[id]?.format;
   const show = (id: string) => (s: any) => pkg.show?.(id, s) ?? (resolveItem(pkg, id)?.item as { show?: (s: any) => string })?.show?.(s) ?? "";
 
-  const begin = () => {
-    props.onStart();
-    setStage(kind === "build" && lesson && scriptOf(lesson.item, seeds.walk).length ? "walk" : kind === "build" && lesson ? "try" : "count");
-  };
   const scoredDone = (r: RunResult) => {
     props.onScored(r);
     if (r.verdict.ok) props.onClose();
@@ -52,12 +45,6 @@ export function Card(props: {
           {busy && stages.length > 1 && <span className="dots" aria-hidden="true">{stages.map((s) => <i key={s} className={s === stage ? "on" : stages.indexOf(s) < stages.indexOf(stage) ? "done" : ""} />)}</span>}
           {!busy && <button className="ghost close" aria-label="Close" onClick={props.onClose}>×</button>}
         </header>
-        {stage === "offer" && (
-          <>
-            <p className="say">{props.offer}</p>
-            <div className="actions"><button className="primary" disabled={!props.canStart || !scored} onClick={begin}>{props.startLabel}</button></div>
-          </>
-        )}
         {stage === "walk" && lesson && (
           <ItemRunner key="walk" catalog={lesson.catalog} item={lesson.item} mode="guide" seed={seeds.walk} widget={widget(lesson.item.id)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Next" onDone={() => setStage("try")} />
         )}

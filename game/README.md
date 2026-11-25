@@ -26,15 +26,16 @@ bubble over the town; tapping a bubble is the only way into a task. The
 design is in [`docs/brainstorm/09-the-screen.md`](../docs/brainstorm/09-the-screen.md).
 
 - **Bubbles.** Research over a built building (a review), build over a plot
-  (a lesson), harvest over the granary, and "more" over the town hall once
-  the day's plan is cleared. Each shows what it pays before you start.
+  (a lesson, showing its price and what it pays), and harvest over the
+  granary. Each shows what it pays before you start; one tap starts it.
 - **Today.** At the first visit of each day the planner plans the day for
   the study time of your recent days (15 minutes at first): which buildings
   get research (reviews) and how many plots (lessons). One build bubble
-  shows per lesson left, chosen by the planner. "More" replans with another
-  15 minutes.
-- **A task** opens in a card over the town, with a one-line offer and its
-  reward, and closes when it is over. Building costs the day's posted price
+  shows per lesson left, chosen by the planner.
+- **Fast forward.** The ⏩ button in the corner moves the clock on a day.
+  It is a prototype testing aid, not part of the game.
+- **A task** opens in a card over the town straight from its bubble and
+  closes when it is over. Building costs the day's posted price
   and is the lesson: a worked example you walk through with the guide (you
   make every move; the goal shows first and the direction after four
   seconds), one with hints, then one that counts, on fresh numbers. Three

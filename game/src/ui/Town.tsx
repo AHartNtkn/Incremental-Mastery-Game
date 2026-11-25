@@ -7,7 +7,7 @@
 
 import type { Node } from "../content/schema";
 
-export type Bubble = { kind: "build" | "research" | "harvest" | "more"; label: string };
+export type Bubble = { kind: "build" | "research" | "harvest" | "more"; label: string; dim?: boolean };
 
 export type PlotView = {
   node: Node;
@@ -43,7 +43,7 @@ const hue = (topic: string) => [...topic].reduce((a, c) => (a * 31 + c.charCodeA
 function BubbleMark({ b, onClick }: { b: Bubble; onClick: () => void }) {
   const w = Math.max(44, 14 + b.label.length * 8.5);
   return (
-    <g className={`bubble ${b.kind}`} onClick={(e) => { e.stopPropagation(); onClick(); }} role="button" tabIndex={0} aria-label={b.label}
+    <g className={`bubble ${b.kind}${b.dim ? " dim" : ""}`} onClick={(e) => { e.stopPropagation(); onClick(); }} role="button" tabIndex={0} aria-label={b.label}
       onKeyDown={(e) => e.key === "Enter" && onClick()}>
       <g className="bob">
         <path d={`M${-w / 2} -46 h${w} a14 14 0 0 1 0 28 h${-w / 2 + 7} l-7 8 l-7 -8 h${-w / 2 + 7} a14 14 0 0 1 0 -28 z`} />

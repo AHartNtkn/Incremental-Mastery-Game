@@ -35,17 +35,22 @@ have an intuitive sensation of cleaning up the bubbles from the town."
 | Bubble | Where | When | What it says |
 |---|---|---|---|
 | Research | Above a built building | The planner scheduled its review today | What doing it pays |
-| Build | Above an empty plot | The planner offers a lesson today and the plot's skill is ready | Its price, and what it pays |
+| Build | Above an empty plot | The planner offers a lesson today and the plot's skill is ready | Its price and what it pays ("93 ◆ → +217"); dimmed while it can't be paid for |
 | Harvest | Above the granary | Some of the harvest is ripe | How much it holds |
-| More | Above the town hall | Every other bubble is gone, and the player may want more | Nothing to pay; tapping asks for more work |
 
 A bubble only appears when there is something to do. A town with no bubbles
 is a finished day, and that is the message, so no text says so.
 
 Rewards come first: "The player *should* be told beforehand which rewards
 they will get prior to reviews, buildings, harvesting, etc." Every bubble
-shows its reward as a number with an icon, for example "+60 ◆, earns more".
-Opening it shows the same reward in one line before the problem starts.
+shows its reward as a number with an icon. The bubble is the whole offer:
+one tap builds, or starts the research, with no confirming card in between
+(Anthony, 2026-11-25: "Just have the player press one button to build, not
+two").
+
+There is no "more" bubble. Asking for extra work would be a new mechanic;
+the prototype has a plain fast-forward button for testing instead (Anthony,
+2026-11-25).
 
 ## Problems open in a card
 

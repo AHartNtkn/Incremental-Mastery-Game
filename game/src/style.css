@@ -55,6 +55,7 @@ input.wide { width: 14em; }
 .bubble.build path { stroke: var(--build); stroke-width: 2; }
 .bubble.harvest path { fill: var(--gold); stroke: var(--gold); } .bubble.harvest text { fill: #fff; }
 .bubble.more text { fill: var(--muted); }
+.bubble.dim { opacity: .55; } .bubble.dim path { stroke: var(--line); }
 .bob { animation: bob 2.6s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) { .bob, .gain { animation: none !important; } }
@@ -97,6 +98,7 @@ input.wide { width: 14em; }
 .generic .show { background: var(--well); padding: 8px; border-radius: 8px; white-space: pre-wrap; } .generic .offers { display: flex; flex-wrap: wrap; gap: 6px; }
 .muted { color: var(--muted); } .small { font-size: 13px; } .fail { color: var(--bad); }
 
+.ffwd { position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); width: 44px; height: 44px; padding: 0; border-radius: 50%; background: color-mix(in srgb, var(--paper) 88%, transparent); font-size: 18px; line-height: 1; }
 .devbtn { position: absolute; right: max(12px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); font-size: 12px; opacity: .6; }
 .devpanel { position: absolute; right: max(12px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); background: var(--paper); border-radius: 14px; padding: 8px 10px; box-shadow: 0 4px 16px var(--shadow); display: grid; gap: 6px; font-size: 13px; }
 .devpanel button { padding: 4px 10px; font-size: 13px; }
