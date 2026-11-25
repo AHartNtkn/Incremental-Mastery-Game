@@ -117,4 +117,23 @@ export const chooseSubSumGate: Item<EState> = {
     "The two sums share CBD, so taking it away leaves ABD equal to CBE. A straight line gives a sum, not an equality."))],
 };
 
-export const ANGLE_GATES = [straightGate, subSumGate, sumAngGate, rightEqGate, equalSuppRightGate, chooseSubSumGate];
+/** The pick of the equal-supplements card on the menu where it is posed (the isosceles median): the
+ *  straight-line card has bindings too, and gives a sum, not the right angle asked for. */
+export const chooseEqualSuppRightGate: Item<EState> = {
+  ...equalSuppRightGate,
+  id: "choose-equal-supp-right-gate", node: "gate:choose[inf.equal_supp_right]", claim: "choose[inf.equal_supp_right|inf.equal_supp_right,inf.straight]",
+  prompt: "Two statements about the angles at B are given. Show that the angle ABD is a right angle, with its reason.",
+  goalNamed: "a choice gate: the goal is known and the question is which rule gives it (note 15 §7.15 item 5)",
+  palette: ["inf.equal_supp_right", "inf.straight", "-op.circle", "-op.join", "-op.extend", "-op.mark"],
+  // a second segment BE below the line, so the straight-line card has a sound use that is still not the goal
+  givens: (seed) => {
+    const s0 = equalSuppRightGate.givens(seed), A = s0.pts.find((p) => p.id === "A")!, B = s0.pts.find((p) => p.id === "B")!, C = s0.pts.find((p) => p.id === "C")!;
+    const n = (Math.atan2(C.y - A.y, C.x - A.x) * 180) / Math.PI + 90 + jitter(seed + 7)(35, 10), E = polar(B, 150, n), id = `o${s0.objs.length + 1}`;
+    return { ...s0, pts: [...s0.pts.map((p) => (p.id === "B" ? { ...p, on: [...p.on, id] } : p)), { id: "E", x: E.x, y: E.y, on: [id] }], objs: [...s0.objs, { id, kind: "seg" as const, a: "B", b: "E" }], nObj: s0.objs.length + 1 };
+  },
+  grade: strict((s) => need(hasStmt(s, "right", ["ABD"]), "ABD is not yet shown to be a right angle.")),
+  script: [step(mv("infer.equal_supp_right", "f1", "f2", "ABD"), true, g("Pick the rule that gives a right angle.", undefined,
+    "The two angles at B are equal and together make two right angles, so each is right. A straight line gives only the sum."))],
+};
+
+export const ANGLE_GATES = [straightGate, subSumGate, sumAngGate, rightEqGate, equalSuppRightGate, chooseSubSumGate, chooseEqualSuppRightGate];

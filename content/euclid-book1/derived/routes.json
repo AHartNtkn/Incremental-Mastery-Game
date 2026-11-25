@@ -763,6 +763,44 @@
    "status": "certified"
   }
  },
+ "gate:choose[inf.equal_supp_right]": {
+  "item": "choose-equal-supp-right-gate",
+  "claim": "choose[inf.equal_supp_right|inf.equal_supp_right,inf.straight]",
+  "palette": [
+   "inf.equal_supp_right",
+   "inf.straight",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 5,
+  "routes": {
+   "r1": [
+    "choose[inf.equal_supp_right|inf.equal_supp_right,inf.straight]",
+    "inf.equal_supp_right"
+   ]
+  },
+  "witnesses": [
+   [
+    "∠ABD is right by equal angles making two right angles are right from f1, f2"
+   ]
+  ],
+  "forced": [
+   "choose[inf.equal_supp_right|inf.equal_supp_right,inf.straight]",
+   "inf.equal_supp_right"
+  ],
+  "possible": [
+   "choose[inf.equal_supp_right|inf.equal_supp_right,inf.straight]",
+   "inf.equal_supp_right"
+  ],
+  "certificate": {
+   "status": "certified"
+  }
+ },
  "gate:inf.par_alt": {
   "item": "par-alt-gate",
   "claim": "inf.par_alt",
@@ -775,7 +813,6 @@
   "states": 90,
   "routes": {
    "r1": [
-    "rec.alt",
     "inf.par_alt"
    ]
   },
@@ -785,12 +822,10 @@
    ]
   ],
   "forced": [
-   "inf.par_alt",
-   "rec.alt"
+   "inf.par_alt"
   ],
   "possible": [
-   "inf.par_alt",
-   "rec.alt"
+   "inf.par_alt"
   ],
   "twoDistance": {
    "dPlus": 1,
@@ -813,7 +848,6 @@
   "states": 97,
   "routes": {
    "r1": [
-    "rec.alt",
     "inf.alt_par"
    ]
   },
@@ -823,12 +857,10 @@
    ]
   ],
   "forced": [
-   "inf.alt_par",
-   "rec.alt"
+   "inf.alt_par"
   ],
   "possible": [
-   "inf.alt_par",
-   "rec.alt"
+   "inf.alt_par"
   ],
   "twoDistance": {
    "dPlus": 1,
@@ -1734,7 +1766,7 @@
   },
   "witnesses": [
    [
-    "AB ∥ CD by equal alternate angles make lines parallel from f1, M, N"
+    "AB ∥ CD by equal alternate angles make lines parallel from f2, M, N"
    ]
   ],
   "forced": [
@@ -1872,6 +1904,49 @@
    "status": "certified"
   }
  },
+ "choose-sas-side-test": {
+  "item": "choose-sas-side-test",
+  "claim": "choose[inf.sas_side|inf.asa_side,inf.sas_ang,inf.sas_side,inf.sss_ang]",
+  "palette": [
+   "inf.asa_side",
+   "inf.sas_ang",
+   "inf.sas_side",
+   "inf.sss_ang",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 9,
+  "routes": {
+   "r1": [
+    "choose[inf.sas_side|inf.asa_side,inf.sas_ang,inf.sas_side,inf.sss_ang]",
+    "rec.sas",
+    "inf.sas_side"
+   ]
+  },
+  "witnesses": [
+   [
+    "BC = EF by SAS: the third sides from f1, f2, f3"
+   ]
+  ],
+  "forced": [
+   "choose[inf.sas_side|inf.asa_side,inf.sas_ang,inf.sas_side,inf.sss_ang]",
+   "inf.sas_side",
+   "rec.sas"
+  ],
+  "possible": [
+   "choose[inf.sas_side|inf.asa_side,inf.sas_ang,inf.sas_side,inf.sss_ang]",
+   "inf.sas_side",
+   "rec.sas"
+  ],
+  "certificate": {
+   "status": "certified"
+  }
+ },
  "choose-sss-test": {
   "item": "choose-sss-test",
   "claim": "choose[inf.sss_ang|inf.asa_side,inf.sas_ang,inf.sas_side,inf.sss_ang]",
@@ -1953,6 +2028,154 @@
    "choose[inf.asa_side|inf.asa_side,inf.sas_ang,inf.sas_side,inf.sss_ang]",
    "inf.asa_side",
    "rec.asa"
+  ],
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "perp-bisector-equidistant": {
+  "item": "perp-bisector-equidistant",
+  "claim": "perp-bisector-equidistant",
+  "palette": [
+   "inf.right_eq",
+   "inf.asa_side",
+   "inf.sas_ang",
+   "inf.sas_side",
+   "inf.sss_ang",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 2,
+  "exhausted": true,
+  "depthCompleted": 2,
+  "states": 5,
+  "routes": {
+   "r1": [
+    "inf.right_eq",
+    "choose[inf.sas_side|inf.sas_ang,inf.sas_side]",
+    "inf.sas_side"
+   ]
+  },
+  "witnesses": [
+   [
+    "∠AMP = ∠BMP by right angles are equal from f2, f3",
+    "AP = BP by SAS: the third sides from f1, f4, f5"
+   ]
+  ],
+  "forced": [
+   "choose[inf.sas_side|inf.sas_ang,inf.sas_side]",
+   "inf.right_eq",
+   "inf.sas_side"
+  ],
+  "possible": [
+   "choose[inf.sas_side|inf.sas_ang,inf.sas_side]",
+   "inf.right_eq",
+   "inf.sas_side"
+  ],
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "isosceles-median-perpendicular": {
+  "item": "isosceles-median-perpendicular",
+  "claim": "isosceles-median-perpendicular",
+  "palette": [
+   "inf.straight",
+   "inf.equal_supp_right",
+   "inf.sss_ang",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 3,
+  "exhausted": true,
+  "depthCompleted": 3,
+  "states": 26,
+  "routes": {
+   "r1": [
+    "inf.straight",
+    "inf.sss_ang",
+    "choose[inf.equal_supp_right|inf.equal_supp_right,inf.straight]",
+    "inf.equal_supp_right"
+   ],
+   "r2": [
+    "inf.sss_ang",
+    "inf.straight",
+    "choose[inf.equal_supp_right|inf.equal_supp_right,inf.straight]",
+    "inf.equal_supp_right"
+   ]
+  },
+  "witnesses": [
+   [
+    "∠ADC + ∠ADB = two right angles by angles on a straight line from C, D, B, A",
+    "∠ADB = ∠ADC by SSS: the angles from f1, f2, f3",
+    "∠ADC is right by equal angles making two right angles are right from f5, f4"
+   ],
+   [
+    "∠ADC + ∠ADB = two right angles by angles on a straight line from C, D, B, A",
+    "∠ADB = ∠ADC by SSS: the angles from f1, f2, f3",
+    "∠ADC is right by equal angles making two right angles are right from f5, f4"
+   ]
+  ],
+  "forced": [
+   "choose[inf.equal_supp_right|inf.equal_supp_right,inf.straight]",
+   "inf.equal_supp_right",
+   "inf.sss_ang",
+   "inf.straight"
+  ],
+  "possible": [
+   "choose[inf.equal_supp_right|inf.equal_supp_right,inf.straight]",
+   "inf.equal_supp_right",
+   "inf.sss_ang",
+   "inf.straight"
+  ],
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "parallelogram-opposite-sides": {
+  "item": "parallelogram-opposite-sides",
+  "claim": "parallelogram-opposite-sides",
+  "palette": [
+   "inf.par_alt",
+   "inf.asa_side",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 3,
+  "exhausted": true,
+  "depthCompleted": 3,
+  "states": 6,
+  "routes": {
+   "r1": [
+    "rec.alt",
+    "inf.par_alt",
+    "rec.alt",
+    "inf.par_alt",
+    "inf.asa_side"
+   ]
+  },
+  "witnesses": [
+   [
+    "∠BAC = ∠ACD by parallels make alternate angles equal from f1, A, C",
+    "∠CAD = ∠ACB by parallels make alternate angles equal from f2, A, C",
+    "CD = AB by ASA: the remaining sides from f4, f5, f3"
+   ]
+  ],
+  "forced": [
+   "inf.asa_side",
+   "inf.par_alt",
+   "rec.alt"
+  ],
+  "possible": [
+   "inf.asa_side",
+   "inf.par_alt",
+   "rec.alt"
   ],
   "certificate": {
    "status": "certified"

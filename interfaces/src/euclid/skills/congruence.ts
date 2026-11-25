@@ -24,7 +24,7 @@ const armAngles = (s: EState, p: string[]) => {
 const cornerAngles = (tris: string[][]) => tris.flatMap(([a, b, c]) => [ang(b, a, c), ang(a, b, c), ang(a, c, b)]);
 
 export const sasSideDef: InferenceDef = {
-  recognizedBy: "rec.sas", unit: "inf.sas_side", kind: "infer.sas_side", slots: ["fact", "fact", "afact"], caption: "SAS: the third sides", maxDeps: 3,
+  menu: "congruence", recognizedBy: "rec.sas", unit: "inf.sas_side", kind: "infer.sas_side", slots: ["fact", "fact", "afact"], caption: "SAS: the third sides", maxDeps: 3,
   premiseError: (s, p) => (sasMatch(s, p) ? null : "These are not two sides and the angle between them, matched in two triangles."),
   follows: (s, p) => { const m = sasMatch(s, p); return m ? [[seg(m[0][1], m[0][2]), seg(m[1][1], m[1][2])]] : []; },
   // drawn segments among the premises' points: every side of the two triangles, and few enough that a full shelf stays small
@@ -34,7 +34,7 @@ export const sasSideDef: InferenceDef = {
 };
 
 export const sasAngDef: InferenceDef = {
-  recognizedBy: "rec.sas", unit: "inf.sas_ang", kind: "infer.sas_ang", slots: ["fact", "fact", "afact"], caption: "SAS: the remaining angles", concl: "ang_eq", maxDeps: 3,
+  menu: "congruence", recognizedBy: "rec.sas", unit: "inf.sas_ang", kind: "infer.sas_ang", slots: ["fact", "fact", "afact"], caption: "SAS: the remaining angles", concl: "ang_eq", maxDeps: 3,
   premiseError: sasSideDef.premiseError,
   follows: (s, p) => {
     const m = sasMatch(s, p);
@@ -65,7 +65,7 @@ export function sssMatch(s: EState, p: string[]): [string[], string[]] | null {
   return null;
 }
 export const sssAngDef: InferenceDef = {
-  recognizedBy: "rec.sss", unit: "inf.sss_ang", kind: "infer.sss_ang", slots: ["fact", "fact", "fact"], caption: "SSS: the angles", concl: "ang_eq", maxDeps: 3,
+  menu: "congruence", recognizedBy: "rec.sss", unit: "inf.sss_ang", kind: "infer.sss_ang", slots: ["fact", "fact", "fact"], caption: "SSS: the angles", concl: "ang_eq", maxDeps: 3,
   premiseError: (s, p) => (sssMatch(s, p) ? null : "These are not the three sides of one triangle each equal to a side of another."),
   follows: (s, p) => {
     const m = sssMatch(s, p);
@@ -120,4 +120,16 @@ export const SAS_ANG = mod(sasAngDef, "sas-angle", { goal: "Say what the matched
 export const SSS_ANG = mod(sssAngDef, "sss-angle", { goal: "Say what the three pairs of equal sides give about the angles.", direction: "Tap the card '{caption}', tap the three side equalities, then name a pair of matching angles.", why: "Two triangles with all three sides equal have their angles equal, each opposite the matching side." }, "Matching angles sit opposite matching sides.");
 export const SIDE_ANG_GT = mod(sideAngGtDef, "greater-side-greater-angle", { goal: "Compare the angles opposite the two sides.", direction: "Tap the card '{caption}', tap the inequality, then name the two angles, greater first.", why: "In a triangle the greater side has the greater angle opposite it." }, "The greater angle is the one opposite the greater side, not at its end.");
 export const ANG_SIDE_GT = mod(angSideGtDef, "greater-angle-greater-side", { goal: "Compare the sides opposite the two angles.", direction: "Tap the card '{caption}', tap the inequality, then name the two sides, greater first.", why: "In a triangle the greater angle has the greater side opposite it." }, "The greater side is the one opposite the greater angle, not one of its arms.");
-export const CONGRUENCE_SKILLS = [SAS_SIDE, SAS_ANG, SSS_ANG, SIDE_ANG_GT, ANG_SIDE_GT];
+/** The congruence shelf (traces.py MENUS "congruence"): the tests and what they give, as one menu. */
+export const CONGRUENCE_MENU = {
+  site: "congruence",
+  options: ["inf.asa_side", "inf.sas_ang", "inf.sas_side", "inf.sss_ang"],
+  foils: {
+    "inf.asa_side": "using two angles and a side that does not join them, or matching the triangles in the wrong order",
+    "inf.sas_side": "using an angle that is not between the two equal sides",
+    "inf.sas_ang": "using an angle that is not between the two equal sides, or pairing angles that are not opposite matching sides",
+    "inf.sss_ang": "pairing angles that are not opposite matching sides, or using it with an angle marked instead of the third side",
+  },
+  responseModel: "A player who wants a test that is not on the shelf commits the closest card or no statement; both are scored as errors of the chosen card.",
+};
+export const CONGRUENCE_SKILLS = [{ ...SAS_SIDE, menus: [CONGRUENCE_MENU] }, SAS_ANG, SSS_ANG, SIDE_ANG_GT, ANG_SIDE_GT];

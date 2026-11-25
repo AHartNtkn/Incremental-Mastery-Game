@@ -55,7 +55,7 @@ export const recSelfDef: RecognitionDef = {
 
 /** ASA: angle at P = angle at Q, angle at R = angle at S, side PR = QS (between them) ⇒ the remaining sides. */
 export const asaSideDef: InferenceDef = {
-  recognizedBy: "rec.asa", unit: "inf.asa_side", kind: "infer.asa_side", slots: ["afact", "afact", "fact"], caption: "ASA: the remaining sides", maxDeps: 3,
+  menu: "congruence", recognizedBy: "rec.asa", unit: "inf.asa_side", kind: "infer.asa_side", slots: ["afact", "afact", "fact"], caption: "ASA: the remaining sides", maxDeps: 3,
   premiseError: (s, p) => (asaMatch(s, p) ? null : "These are not two angles and the side between them, matched in two triangles."),
   follows: (s, p) => {
     const m = asaMatch(s, p);

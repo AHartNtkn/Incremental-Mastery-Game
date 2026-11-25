@@ -90,3 +90,9 @@ this file (decision 2026-11-25). The organization and gates are in
   SAS angles, SAS third side, SSS angles), so its pick is the choice gate's pick on one union menu.
 - **Single-rule problems give exactly the rule's data** (no foil premises), so they grade no recognition;
   their wrong options are in the conclusion. The cluttered problems carry the recognition.
+- **Common sides** shared by two triangles are given statements with the reason "common" (AD = AD).
+- **Choice gates** (review of authored batch B): every card on the shelf has a binding, and at least one
+  foil card concludes the same kind of statement as the pick and has a sound use, so the caption alone
+  does not pick the card. Named-goal problems avoid spelling out the premises in the goal.
+- **Rider palettes** carry only the congruence cards that can bind in their figure; a rider that poses a
+  congruence choice carries the whole shelf, whose other cards are that choice gate's foils.

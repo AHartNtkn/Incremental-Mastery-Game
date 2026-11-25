@@ -15,6 +15,8 @@ const anglesAt = (vs: string[], pts: string[]) => [...new Set(vs.flatMap((v) => 
 
 /** Triangle ABC with BC produced to D: the exterior angle ACD exceeds BAC and ABC. Premises (A, B, C, D). */
 export const extGtDef: InferenceDef = {
+  // a binding is a drawn triangle a b c with d on the line bc (beyond either end, or between: wrong ones stay)
+  shape: (s, [a, b, c, d]) => drawn(s, a, b) && drawn(s, a, c) && (between(s, b, c, d) || between(s, c, b, d) || between(s, b, d, c)),
   recognizedBy: "rec.ext", unit: "inf.ext_gt", kind: "infer.ext_gt", slots: ["pt", "pt", "pt", "pt"], caption: "the exterior angle is greater", concl: "agt", ordered: true, maxDeps: 12,
   premiseError: (s, [a, b, c, d]) => {
     if (!drawn(s, a, b) || !drawn(s, a, c) || !(drawn(s, b, c) || between(s, b, c, d))) return `${a}${b}${c} is not a drawn triangle.`;

@@ -3,6 +3,7 @@
 
 import { AUTHORED_A } from "./items-authored-a";
 import { AUTHORED_B } from "./items-authored-b";
+import { AUTHORED_C } from "./items-authored-c";
 import type { Item, Verdict } from "../../engine/types";
 import { g, givens, jitter, mv, need, polar, relabeled, step, strict } from "./items-kit";
 import { SEGMENT_GATES } from "./items-segments";
@@ -115,7 +116,8 @@ export const copySegmentGate: Item<EState> = {
 // letters, so a move copied from the worked example must not pass a test.
 const RELABEL = new Set(["radii-gate", "trans-gate", "sub-gate", "choose-trans-gate", "straight-gate", "sub-sum-gate", "sum-ang-gate", "right-eq-gate",
   "equal-supp-right-gate", "par-alt-gate", "alt-par-gate", "asa-side-gate", "ext-gt-gate", "whole-gt-gate", "eq-gt-gate", "contra-gate", "cong-area-gate", "sub-area-gate", "rec-ext-gate",
-  "choose-sub-sum-gate", "sas-third-side", "sas-angle", "sss-angle", "greater-side-greater-angle", "greater-angle-greater-side", "vertical-angles",
-  "alternate-angles-from-parallel", "parallel-from-alternate", "exterior-angle-use"]);
-export const SLICE_ITEMS = [radiiGate, transGate, equilateralGate, copySegmentGate, ...SEGMENT_GATES, ...ANGLE_GATES, ...PARALLEL_GATES, ...TRIANGLE_GATES, ...INEQUALITY_GATES, ...AUTHORED_A, ...AUTHORED_B]
+  "choose-sub-sum-gate", "choose-equal-supp-right-gate", "sas-third-side", "sas-angle", "sss-angle", "greater-side-greater-angle", "greater-angle-greater-side", "vertical-angles",
+  "alternate-angles-from-parallel", "parallel-from-alternate", "exterior-angle-use",
+  "perp-bisector-equidistant", "isosceles-median-perpendicular", "parallelogram-opposite-sides"]);
+export const SLICE_ITEMS = [radiiGate, transGate, equilateralGate, copySegmentGate, ...SEGMENT_GATES, ...ANGLE_GATES, ...PARALLEL_GATES, ...TRIANGLE_GATES, ...INEQUALITY_GATES, ...AUTHORED_A, ...AUTHORED_B, ...AUTHORED_C]
   .map((it) => (RELABEL.has(it.id) ? relabeled(it) : it));

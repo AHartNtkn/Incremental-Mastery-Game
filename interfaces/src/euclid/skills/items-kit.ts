@@ -7,7 +7,7 @@ import { rng, type XY } from "../kit/geom";
 import { ang, ordered, type EState, type Fact, type FactKind, type Obj, type Pt } from "../kit/state";
 
 export type GivenPt = { id: string; at: XY; on?: string[] };
-export function givens(pts: GivenPt[], objs: Omit<Obj, "id">[], facts: ([string, string] | { kind: FactKind; s: string[]; assumed?: boolean })[] = []): EState {
+export function givens(pts: GivenPt[], objs: Omit<Obj, "id">[], facts: ([string, string] | { kind: FactKind; s: string[]; assumed?: boolean; common?: boolean })[] = []): EState {
   const o: Obj[] = objs.map((x, i) => ({ ...x, id: `o${i + 1}` }));
   const p: Pt[] = pts.map((g) => ({ id: g.id, x: g.at.x, y: g.at.y, on: [...(g.on ?? [])] }));
   for (const ob of o) for (const d of ob.kind === "seg" ? [ob.a, ob.b] : [ob.b]) {
@@ -15,8 +15,8 @@ export function givens(pts: GivenPt[], objs: Omit<Obj, "id">[], facts: ([string,
     if (!q.on.includes(ob.id)) q.on.push(ob.id);
   }
   const f: Fact[] = facts.map((x, i) => {
-    const t: { kind: FactKind; s: string[]; assumed?: boolean } = Array.isArray(x) ? { kind: "seg_eq", s: x } : x;
-    return { id: `f${i + 1}`, s: ordered(t.kind) ? [...t.s] : [...t.s].sort(), kind: t.kind === "seg_eq" ? undefined : t.kind, rule: t.assumed ? "assumed" : "given", prem: [], sound: true, given: true };
+    const t: { kind: FactKind; s: string[]; assumed?: boolean; common?: boolean } = Array.isArray(x) ? { kind: "seg_eq", s: x } : x;
+    return { id: `f${i + 1}`, s: ordered(t.kind) ? [...t.s] : [...t.s].sort(), kind: t.kind === "seg_eq" ? undefined : t.kind, rule: t.assumed ? "assumed" : t.common ? "common" : "given", prem: [], sound: true, given: true };
   });
   return { pts: p, objs: o, facts: f, nObj: o.length, nFact: f.length };
 }
@@ -96,7 +96,7 @@ export function relabeled(item: Item<EState>): Item<EState> {
     ...item,
     givens: (seed) => (seed ? mapState(item.givens(seed), seed).state : item.givens(0)),
     scriptFor: scriptAt,
-    promptFor: (seed) => (seed ? words(mapState(item.givens(seed), seed).m, item.prompt) : item.prompt),
+    promptFor: (seed) => { const p = item.promptFor?.(seed) ?? item.prompt; return seed ? words(mapState(item.givens(seed), seed).m, p) : p; },
     // in the authored letters: shown letters differ on every seed, which would make G4's check vacuous
     answersOf: item.answersOf ?? ((seed) => JSON.stringify((item.scriptFor ? item.scriptFor(seed) : item.script).map((st) => st.move))),
     // grade the authored figure: map the shown letters back, then the error's letters forward

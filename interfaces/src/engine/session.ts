@@ -106,7 +106,7 @@ export class Session<S> {
     if (!visible || !spec.accepts(this.state, m)) throw new Error(`move not offered: ${m.kind}(${m.args.join(",")})`);
     const verdict = spec.verdict(this.state, m);
     const menu = spec.menu ? this.catalog.menuAt(this.item.palette, spec.menu, this.state) : undefined;
-    const bindings = spec.recognition?.(this.state)?.bindings;
+    const rec = spec.recognition?.(this.state), bindings = rec?.bindings, recognition = rec?.unit;
     let accepted = true;
     let explanation: string | undefined;
     let guideRec: LogEntry["guide"];
@@ -131,7 +131,7 @@ export class Session<S> {
     }
     this.log.push({
       seq: this.log.length, move: m, unit: spec.unit, step: spec.step, frame: this.frame, accepted, verdict, effects,
-      onset: this.lastOnset, dragStart: timing.dragStart, release: now, offered, menu, bindings, guide: guideRec,
+      onset: this.lastOnset, dragStart: timing.dragStart, release: now, offered, menu, bindings, recognition, guide: guideRec,
     });
     if (accepted) this.lastOnset = now;
     return { accepted, verdict, explanation };

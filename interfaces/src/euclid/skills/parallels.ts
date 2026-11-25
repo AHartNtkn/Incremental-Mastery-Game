@@ -7,8 +7,8 @@ import { ang, angKey, angPts, between, fact, onObj, oppositeSides, pt, seg, segP
 
 /** The drawn straight object through both points (a transversal or a line), if any. */
 const lineThrough = (s: EState, p: string, q: string) => s.objs.find((o) => o.kind !== "circle" && onObj(s, p, o.id) && onObj(s, q, o.id));
-/** E lies strictly inside the segment named x (one of the given lines). */
-const inside = (s: EState, x: string, E: string) => { const [a, b] = segPts(x); return between(s, a, E, b); };
+/** E lies on the segment named x (one of the given lines): inside it, or at one of its ends (a parallelogram's corner). */
+const inside = (s: EState, x: string, E: string) => { const [a, b] = segPts(x); return E === a || E === b || between(s, a, E, b); };
 const lineDeps = (s: EState, pts: string[]) =>
   s.objs.filter((o) => o.kind !== "circle").flatMap((o) => pts.filter((p) => onObj(s, p, o.id)).map((p) => `on:${p}:${o.id}`));
 /** Segments between points of one line: its ends and the marked point. */
@@ -23,6 +23,8 @@ function linesFor(s: EState, f: string, E: string, F: string): [string, string] 
 }
 
 export const parAltDef: InferenceDef = {
+  // a binding is a crossing pair: E and F on a drawn line, one on each parallel (in either order)
+  shape: (s, [f, E, F]) => !!lineThrough(s, E, F) && !!linesFor(s, f, E, F),
   recognizedBy: "rec.alt", unit: "inf.par_alt", kind: "infer.par_alt", slots: ["par", "pt", "pt"], caption: "parallels make alternate angles equal", concl: "ang_eq", maxDeps: 10,
   premiseError: (s, [f, E, F]) => {
     if (!linesFor(s, f, E, F)) return `${E} and ${F} are not where the transversal crosses the two parallels.`;
@@ -31,19 +33,21 @@ export const parAltDef: InferenceDef = {
   },
   follows: (s, [f, E, F]) => {
     const [x, y] = linesFor(s, f, E, F)!;
-    return segPts(x).flatMap((P) => segPts(y).filter((Q) => oppositeSides(s, P, Q, E, F)).map((Q) => [ang(P, E, F), ang(E, F, Q)]));
+    return segPts(x).filter((P) => P !== E).flatMap((P) => segPts(y).filter((Q) => Q !== F && oppositeSides(s, P, Q, E, F)).map((Q) => [ang(P, E, F), ang(E, F, Q)]));
   },
   conclusionSegs: (s, [f, E, F]) => {
     const ends = fact(s, f)!.s.flatMap((x) => segPts(x));
     // toward the other crossing and toward the transversal's far end: alternate, same-side, corresponding, vertical
     const tr = lineThrough(s, E, F);
     const away = (v: string, w: string) => (tr ? [tr.a, tr.b].filter((p) => p !== w && Math.hypot(pt(s, p).x - pt(s, v).x, pt(s, p).y - pt(s, v).y) < Math.hypot(pt(s, p).x - pt(s, w).x, pt(s, p).y - pt(s, w).y)) : []);
-    return [E, F].flatMap((v) => { const w = v === E ? F : E; return ends.flatMap((P) => [w, ...away(v, w)].map((R) => ang(P, v, R))); });
+    return [E, F].flatMap((v) => { const w = v === E ? F : E; return ends.filter((P) => P !== v).flatMap((P) => [w, ...away(v, w)].filter((R) => R !== v && R !== P).map((R) => ang(P, v, R))); });
   },
   deps: (s, [f, E, F]) => [`fact:${f}`, ...lineDeps(s, [E, F])],
 };
 
 export const altParDef: InferenceDef = {
+  // a binding is the two vertices of the statement's angles, on one drawn line
+  shape: (s, [f, E, F]) => { const v = fact(s, f)!.s.map((x) => angPts(x)[1]); return v.includes(E) && v.includes(F) && E !== F && !!lineThrough(s, E, F); },
   recognizedBy: "rec.alt", unit: "inf.alt_par", kind: "infer.alt_par", slots: ["afact", "pt", "pt"], caption: "equal alternate angles make lines parallel", concl: "par", maxDeps: 10,
   premiseError: (s, [f, E, F]) => {
     const [a1, a2] = fact(s, f)!.s.map(angPts);

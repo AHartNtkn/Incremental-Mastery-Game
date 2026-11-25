@@ -39,6 +39,8 @@ export type InferenceDef = {
    *  three points on one drawn line and a drawn segment from the middle one). Wrong bindings of that shape stay
    *  committable; without it, n points give n^4 bindings. */
   shape?(s: EState, p: Premises): boolean;
+  /** The shelf the card sits on (default "rules"); the congruence tests share their own shelf. */
+  menu?: string;
   /** The registry recognition whose pattern covers this rule (rec.alt for the parallel rules, ...). */
   recognizedBy?: string;
 };
@@ -99,7 +101,7 @@ export function inferenceSpec(def: InferenceDef): MoveSpec<EState> {
   };
   return {
     kind: def.kind, unit: def.unit, step: "state with reason", bundle: ["choose rule card", "fill premises", "name conclusion"],
-    effects: ["statement"], maxDeps: def.maxDeps ?? def.slots.length, menu: "rules",
+    effects: ["statement"], maxDeps: def.maxDeps ?? def.slots.length, menu: def.menu ?? "rules",
     recognition: def.recognizedBy ? (s) => {
       const n = new Set(bindingsOf(def, s).map((p) => (def.canon ? def.canon(p) : p).join(","))).size;
       return n > 1 ? { unit: def.recognizedBy!, bindings: n } : undefined;

@@ -139,6 +139,8 @@ export type LogEntry = {
   menu?: UnitId[];
   /** Type-correct premise bindings at the commit, when the move grades a recognition (distraction field). */
   bindings?: number;
+  /** The recognition that commit graded, if any. */
+  recognition?: UnitId;
   guide?: { step: number; revealAt: number; directed: boolean };
 };
 

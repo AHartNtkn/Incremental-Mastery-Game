@@ -81,7 +81,7 @@ const inferenceModule = (def: InferenceDef, node: string, ann: { goal: string; d
  *  binding in the current state; each foil names the confusion picking it would show. */
 export const RULES_MENU = {
   site: "rules",
-  options: ["inf.radii", "inf.trans_seg", "inf.sub_seg", "tool.equilateral", "inf.straight", "inf.sub_sum", "inf.sum_ang", "inf.right_eq", "inf.equal_supp_right", "inf.par_alt", "inf.alt_par", "inf.asa_side", "inf.ext_gt", "inf.whole_gt", "inf.eq_gt", "inf.contra", "inf.cong_area", "inf.sub_area", "inf.sas_side", "inf.sas_ang", "inf.sss_ang", "inf.side_ang_gt", "inf.ang_side_gt"],
+  options: ["inf.radii", "inf.trans_seg", "inf.sub_seg", "tool.equilateral", "inf.straight", "inf.sub_sum", "inf.sum_ang", "inf.right_eq", "inf.equal_supp_right", "inf.par_alt", "inf.alt_par", "inf.ext_gt", "inf.whole_gt", "inf.eq_gt", "inf.contra", "inf.cong_area", "inf.sub_area", "inf.side_ang_gt", "inf.ang_side_gt"],
   foils: {
     "inf.radii": "treating any two segments from one point as radii, without a circle through both ends",
     "inf.trans_seg": "chaining two equalities that share no segment",
@@ -94,16 +94,12 @@ export const RULES_MENU = {
     "inf.equal_supp_right": "calling an angle right when the equal angles are not the two parts of one straight angle",
     "inf.par_alt": "taking angles on the same side of the transversal, or corresponding angles, as the alternate pair",
     "inf.alt_par": "concluding parallels from equal angles that are not alternate",
-    "inf.asa_side": "using two angles and a side that does not join them, or matching the triangles in the wrong order",
     "inf.ext_gt": "comparing the exterior angle with the interior angle next to it",
     "inf.whole_gt": "calling a part greater than its whole",
     "inf.eq_gt": "substituting a segment not shown equal, or turning the inequality around",
     "inf.contra": "claiming a contradiction from an equality and an inequality about different parts",
     "inf.cong_area": "claiming equal areas from two sides and an angle not between them",
     "inf.sub_area": "taking away parts that are not cut from their wholes along a side",
-    "inf.sas_side": "using an angle that is not between the two equal sides",
-    "inf.sas_ang": "using an angle that is not between the two equal sides, or pairing angles that are not opposite matching sides",
-    "inf.sss_ang": "pairing angles that are not opposite matching sides",
     "inf.side_ang_gt": "putting the greater angle at an end of the greater side instead of opposite it",
     "inf.ang_side_gt": "taking an arm of the greater angle as the greater side instead of the side opposite it",
   },

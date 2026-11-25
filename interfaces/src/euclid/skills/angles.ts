@@ -25,7 +25,8 @@ const lineDeps = (s: EState, pts: string[]) =>
 export const straightDef: InferenceDef = {
   unit: "inf.straight", kind: "infer.straight", slots: ["pt", "pt", "pt", "pt"], caption: "angles on a straight line", concl: "sum2R", ordered: true, maxDeps: 10,
   // three points on one drawn line, and a drawn segment from the second to the fourth
-  shape: (s, [a, b, c, d]) => s.objs.some((o) => o.kind !== "circle" && [a, b, c].every((x) => onObj(s, x, o.id))) && drawn(s, b, d),
+  // (a produced side counts: between() reads an extension, so the shape must too; review of authored batch B)
+  shape: (s, [a, b, c, d]) => (s.objs.some((o) => o.kind !== "circle" && [a, b, c].every((x) => onObj(s, x, o.id))) || between(s, a, b, c) || between(s, b, a, c) || between(s, a, c, b)) && drawn(s, b, d),
   premiseError: (s, [a, b, c, d]) => {
     if (!between(s, a, b, c)) return `${b} is not on the straight line ${a}${c} between ${a} and ${c}.`;
     if (!drawn(s, b, d)) return `${b}${d} is not drawn.`;

@@ -17,10 +17,14 @@ const factId = (s: EState, kind: FactKind, parts: string[]) => s.facts.find((f) 
 
 type Goal = { kind: FactKind; parts: string[]; rule: string; premises: string[]; text: string };
 /** The congruence fact asked for on the pair at index k (in matched order T, U), with its rule and premises. */
-function congGoal(s: EState, pattern: Pattern, T: string, U: string): Goal {
+function congGoal(s: EState, pattern: Pattern, T: string, U: string, side = false): Goal {
   const A = (i: number, j: number, k: number) => [ang(T[i], T[j], T[k]), ang(U[i], U[j], U[k])];
   const S = (i: number, j: number) => [seg(T[i], T[j]), seg(U[i], U[j])];
-  if (pattern === "sas") {
+  if ((pattern === "sas" || pattern === "sas2") && side) {
+    const parts = S(1, 2);
+    return { kind: "seg_eq", parts, rule: "infer.sas_side", premises: [factId(s, "seg_eq", S(0, 1)), factId(s, "seg_eq", S(0, 2)), factId(s, "ang_eq", A(1, 0, 2))], text: `${parts[0]} = ${parts[1]}` };
+  }
+  if (pattern === "sas" || pattern === "sas2") {
     const parts = A(0, 1, 2);
     return { kind: "ang_eq", parts, rule: "infer.sas_ang", premises: [factId(s, "seg_eq", S(0, 1)), factId(s, "seg_eq", S(0, 2)), factId(s, "ang_eq", A(1, 0, 2))], text: `∠${parts[0]} = ∠${parts[1]}` };
   }
@@ -34,11 +38,11 @@ function congGoal(s: EState, pattern: Pattern, T: string, U: string): Goal {
 }
 
 /** A congruence problem: the pair with the right data first in `patterns`; its goal named in the prompt. */
-function congItem(o: { id: string; node: string; claim: string; c: "sas" | "sss" | "asa"; draw: (seed: number) => Pattern[]; why: string; goalNamed?: string }): Item<EState> {
+function congItem(o: { id: string; node: string; claim: string; c: "sas" | "sas2" | "sss" | "asa"; side?: boolean; draw: (seed: number) => Pattern[]; why: string; goalNamed?: string }): Item<EState> {
   const fig = (seed: number) => figure(o.draw(seed), seed);
   const at = (seed: number) => {
     const f = fig(seed), k = o.draw(seed).indexOf(o.c), [T, U] = f.matched[k];
-    return { s: f.state, goal: congGoal(f.state, o.c, T, U) };
+    return { s: f.state, goal: congGoal(f.state, o.c, T, U, o.side) };
   };
   const script = (seed: number): ScriptStep[] => {
     const { goal } = at(seed);
@@ -57,33 +61,41 @@ function congItem(o: { id: string; node: string; claim: string; c: "sas" | "sss"
   };
 }
 
-const drawWith = (c: "sas" | "sss" | "asa", foils: Pattern[][]) => (seed: number): Pattern[] => {
+const drawWith = (c: "sas" | "sas2" | "sss" | "asa", foils: Pattern[][]) => (seed: number): Pattern[] => {
   if (seed === 0) return [c, ...foils[0]];
   const r = rng(seed * 61 + c.length * 7), f = foils[Math.floor(r() * foils.length)];
   return [c, ...f];
 };
 
 export const sasInClutter = congItem({
-  id: "sas-in-clutter", node: "sas-in-clutter", claim: "sas-in-clutter", c: "sas",
-  // two foil pairs: the congruent-drawn one marked short of SAS, and one drawn per seed
-  draw: (seed) => { const F = FOILS.sas; if (seed === 0) return ["sas", F.always, F.extra[0]]; const r = rng(seed * 37 + 1); return ["sas", F.always, F.extra[Math.floor(r() * F.extra.length)]]; },
+  id: "sas-in-clutter", node: "sas-in-clutter", claim: "sas-in-clutter", c: "sas2",
+  // two foil pairs: the congruent-drawn one marked short of SAS, and one drawn per seed; the target pair
+  // also carries a non-included angle, so its marks must be read, not just its letters
+  draw: (seed) => { const F = FOILS.sas; if (seed === 0) return ["sas2", F.always, F.extra[0]]; const r = rng(seed * 37 + 1); return ["sas2", F.always, F.extra[Math.floor(r() * F.extra.length)]]; },
   why: "Of the three pairs, only this one has two sides and the angle between them marked equal; the angles opposite matching sides are then equal.",
 });
 const CG = "a choice gate: the goal is known and the question is which test gives it (note 15 §7.15 item 5)";
 export const chooseSasTest = congItem({
-  id: "choose-sas-test", node: "choose-sas-test", claim: `choose[inf.sas_ang|${CONG_SHELF.join(",")}]`, c: "sas", goalNamed: CG,
-  // every card has a binding: the foils carry three side marks (SSS) and two angle marks (ASA)
-  draw: drawWith("sas", [["sss", "aas"], ["sss", "aa_c"]]),
+  id: "choose-sas-test", node: "choose-sas-test", claim: `choose[inf.sas_ang|${CONG_SHELF.join(",")}]`, c: "sas2", goalNamed: CG,
+  // every card has a binding, and the SSS card (which also concludes angles) a sound one; the target
+  // pair carries a non-included angle as well
+  draw: drawWith("sas2", [["sss", "aas"], ["sss", "aa_c"]]),
   why: "Two sides and the angle between them are marked equal, so SAS gives the remaining angles.",
+});
+export const chooseSasSideTest = congItem({
+  id: "choose-sas-side-test", node: "choose-sas-side-test", claim: `choose[inf.sas_side|${CONG_SHELF.join(",")}]`, c: "sas", side: true, goalNamed: CG,
+  // the ASA card also concludes a side, and the SSS pair is fully marked: neither gives this side
+  draw: drawWith("sas", [["asa", "sss"], ["asa", "ss_c"]]),
+  why: "Two sides and the angle between them are marked equal, so SAS gives the third sides.",
 });
 export const chooseSssTest = congItem({
   id: "choose-sss-test", node: "choose-sss-test", claim: `choose[inf.sss_ang|${CONG_SHELF.join(",")}]`, c: "sss", goalNamed: CG,
-  draw: drawWith("sss", [["sas", "aas"], ["ssa_c", "aa"]]),
+  draw: drawWith("sss", [["sas", "aas"], ["sas", "aa"]]),
   why: "All three sides are marked equal and no angle is, so SSS gives the angles.",
 });
 export const chooseAsaTest = congItem({
   id: "choose-asa-test", node: "choose-asa-test", claim: `choose[inf.asa_side|${CONG_SHELF.join(",")}]`, c: "asa", goalNamed: CG,
-  draw: drawWith("asa", [["sas", "sss"], ["sss", "ssa_c"]]),
+  draw: drawWith("asa", [["sas", "sss"], ["sas", "aa_c"]]),
   why: "Two angles and the side between them are marked equal, so ASA gives the remaining sides.",
 });
 
@@ -100,7 +112,7 @@ function twoCrossings(seed: number, facts: Parameters<typeof givens>[2]) {
 
 export const alternateFromParallel: Item<EState> = {
   id: "alternate-angles-from-parallel", node: "alternate-angles-from-parallel", claim: "alternate-angles-from-parallel", kind: "gate",
-  prompt: "AB is parallel to CD. GH crosses them at E and F, and KL at M and N. Show that ∠AEF = ∠DFE, with its reason.",
+  prompt: "AB is parallel to CD. GH crosses them at E and F, and KL at M and N. Show that ∠AEF equals an angle at the other crossing of GH, with its reason.",
   palette: ["inf.par_alt", ...NOMASK], budget: 1, goalLeaves: 1,
   givens: (seed) => twoCrossings(seed, [{ kind: "par", s: ["AB", "CD"] }]),
   grade: strict((s) => need(hasStmt(s, "ang_eq", ["AEF", "DFE"]), "∠AEF = ∠DFE has not been shown.")),
@@ -111,22 +123,23 @@ export const parallelFromAlternate: Item<EState> = {
   id: "parallel-from-alternate", node: "parallel-from-alternate", claim: "parallel-from-alternate", kind: "gate",
   prompt: "GH crosses AB and CD at E and F, and KL crosses them at M and N. Show that AB is parallel to CD, with its reason.",
   palette: ["inf.alt_par", ...NOMASK], budget: 1, goalLeaves: 1,
-  givens: (seed) => twoCrossings(seed, [{ kind: "ang_eq", s: ["BMN", "CNM"] }]),
+  // a second equality, of corresponding angles on GH, is a foil: it is not an alternate pair
+  givens: (seed) => twoCrossings(seed, [{ kind: "ang_eq", s: ["BEG", "DFE"] }, { kind: "ang_eq", s: ["BMN", "CNM"] }]),
   grade: strict((s) => need(hasStmt(s, "par", ["AB", "CD"]), "AB ∥ CD has not been shown.")),
-  script: [step(mv("infer.alt_par", "f1", "M", "N", "AB", "CD"), true, g("Find the crossings of the equal angles, then say what they show.", undefined, "BMN and CNM are alternate on KL, so the lines they lie between are parallel."))],
+  script: [step(mv("infer.alt_par", "f2", "M", "N", "AB", "CD"), true, g("Find the crossings of the equal angles, then say what they show.", undefined, "BMN and CNM are alternate on KL, so the lines they lie between are parallel."))],
 };
 
 export const exteriorAngleUse: Item<EState> = {
   id: "exterior-angle-use", node: "exterior-angle-use", claim: "exterior-angle-use", kind: "gate",
-  prompt: "In triangle ABC the side BC is produced to D, and AB is produced to E. Show that ∠ACD > ∠ABC, with its reason.",
+  prompt: "In triangle ABC the side BC is produced to D, and AB is produced to E. Show that ∠ACD is greater than some angle of the triangle, with its reason.",
   palette: ["inf.ext_gt", ...NOMASK], budget: 1, goalLeaves: 1,
   givens: (seed) => {
     const j = jitter(seed), A = { x: j(230, 25), y: j(110, 20) }, B = { x: j(110, 15), y: j(350, 15) }, C = { x: j(370, 20), y: j(350, 15) };
     return givens([{ id: "A", at: A, on: ["o1"] }, { id: "B", at: B, on: ["o1"] }, { id: "C", at: C, on: ["o3"] }, { id: "D", at: lerp(B, C, j(1.55, 0.1)) }, { id: "E", at: lerp(A, B, 1.35) }],
       [{ kind: "seg", a: "A", b: "E" }, { kind: "seg", a: "A", b: "C" }, { kind: "seg", a: "B", b: "D" }]);
   },
-  grade: strict((s) => need(hasStmt(s, "agt", ["ACD", "ABC"]), "∠ACD > ∠ABC has not been shown.")),
+  grade: strict((s) => need(hasStmt(s, "agt", ["ACD", "ABC"]) || hasStmt(s, "agt", ["ACD", "BAC"]), "∠ACD is not yet shown greater than an angle of the triangle.")),
   script: [step(mv("infer.ext_gt", "A", "B", "C", "D", "ACD", "ABC"), true, g("Find the triangle and the produced side the exterior angle belongs to.", undefined, "ACD is exterior at C, where BC is produced; ABC is inside the triangle at a corner away from C."))],
 };
 
-export const AUTHORED_B = [alternateFromParallel, parallelFromAlternate, exteriorAngleUse, sasInClutter, chooseSasTest, chooseSssTest, chooseAsaTest];
+export const AUTHORED_B = [alternateFromParallel, parallelFromAlternate, exteriorAngleUse, sasInClutter, chooseSasTest, chooseSasSideTest, chooseSssTest, chooseAsaTest];

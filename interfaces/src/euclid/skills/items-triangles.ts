@@ -9,7 +9,7 @@ import { type Criterion, pairHas, recSelfDef } from "./triangles";
 import { g, givens, mv, need, step, strict } from "./items-kit";
 
 // "_c" patterns are drawn congruent but marked short of every rule, so the drawing never gives the answer away
-export type Pattern = "sas" | "sss" | "asa" | "aas" | "ssa" | "ss" | "aa" | "ssa_c" | "ss_c" | "aa_c";
+export type Pattern = "sas" | "sas2" | "sss" | "asa" | "aas" | "ssa" | "ss" | "aa" | "ssa_c" | "ss_c" | "aa_c";
 type Tri = [XY, XY, XY];
 const rot = (p: XY, t: number): XY => ({ x: p.x * Math.cos(t) - p.y * Math.sin(t), y: p.x * Math.sin(t) + p.y * Math.cos(t) });
 const centred = (t: Tri): Tri => { const c = { x: (t[0].x + t[1].x + t[2].x) / 3, y: (t[0].y + t[1].y + t[2].y) / 3 }; return t.map((p) => ({ x: p.x - c.x, y: p.y - c.y })) as Tri; };
@@ -24,6 +24,8 @@ function pairFor(p: Pattern, r: () => number): { T: Tri; U: Tri; sides: [number,
   switch (p) {
     case "sas": return { ...same, sides: [[0, 1], [0, 2]], angles: [0] };
     case "sss": return { ...same, sides: [[0, 1], [1, 2], [0, 2]], angles: [] };
+    // SAS data plus a non-included angle: the included one must be picked out (review of authored batch B)
+    case "sas2": return { ...same, sides: [[0, 1], [0, 2]], angles: [0, 2] };
     case "asa": return { ...same, sides: [[0, 1]], angles: [0, 1] };
     case "aas": return { ...same, sides: [[0, 1]], angles: [0, 2] };
     case "ss": return { T: base, U: [base[0], base[1], polarT(b, beta + 30)], sides: [[0, 1], [0, 2]], angles: [] };
