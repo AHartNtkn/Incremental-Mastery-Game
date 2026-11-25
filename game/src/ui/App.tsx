@@ -200,6 +200,7 @@ export function App({ pkg, note }: { pkg: ContentPackage; note?: string }) {
 }
 
 function DevPanel({ g, setG, nodes, pkg, dev, setDev }: { g: GameState; setG: (f: GameState | ((x: GameState) => GameState)) => void; nodes: Node[]; pkg: ContentPackage; dev: boolean; setDev: (b: boolean) => void }) {
+  const [armed, setArmed] = useState(false);
   const jump = (ms: number) => setG((x) => ({ ...x, offsetMs: x.offsetMs + ms }));
   const exportSave = () => {
     const blob = new Blob([JSON.stringify(g, null, 1)], { type: "application/json" });
@@ -224,7 +225,7 @@ function DevPanel({ g, setG, nodes, pkg, dev, setDev }: { g: GameState; setG: (f
           <div className="row wrap">
             <button onClick={exportSave}>Export save</button>
             <label className="filebtn">Import save<input type="file" accept="application/json" onChange={(e) => e.target.files?.[0] && importSave(e.target.files[0])} /></label>
-            <button onClick={() => confirm("Start a new town? This erases the save.") && setG(newGame(pkg.dag.subject, meanLessonMin(nodes)))}>New town</button>
+            <button onClick={() => { if (armed) { setG(newGame(pkg.dag.subject, meanLessonMin(nodes))); setArmed(false); } else setArmed(true); }}>{armed ? "Erase the save and start over" : "New town"}</button>
           </div>
           <p className="small muted">Plan: {g.day?.candidate}, budget {g.day?.budget.toFixed(0)} min, round {g.day?.rounds}. Tuning: {JSON.stringify(TUNING)}</p>
           <table className="mem">
