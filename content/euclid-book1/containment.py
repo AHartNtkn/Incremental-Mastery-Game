@@ -40,9 +40,14 @@ def engine_events(seq):
     out, i = [], 0
     while i < len(seq):
         x = seq[i]
-        if x.startswith("choose[") and "|" in x:        # already keyed by the engine: choose[X|sorted menu]
-            REG.setdefault(x, dict(role="choose", inputs=(), output=x[7:x.index("|")], goal=REG.get(x[7:x.index("|")], {}).get("output", "?")))
-            out.append(x); i += 1; continue
+        if x.startswith("choose[") and "|" in x:        # engine token choose[X|sorted menu]
+            # One node per selected option (note 15 §7.15 item 13): the key is the pick, and the menu is a
+            # distraction field. Callers' menus are collected so the gate can be built at their union.
+            sel, menu = x[7:x.index("|")], x[x.index("|") + 1:-1].split(",")
+            tok = f"choose[{sel}]"
+            REG.setdefault(tok, dict(role="choose", inputs=(), output=sel, goal=REG.get(sel, {}).get("output", "?")))
+            MENU_SEEN.setdefault(tok, []).append(set(menu))
+            out.append(tok); i += 1; continue
         if x.startswith("choose["):
             sel, j, menu = x[7:-1], i + 1, [x[7:-1]]
             while j < len(seq) and seq[j].startswith("judge-not["): menu.append(seq[j][10:-1]); j += 1
@@ -52,9 +57,21 @@ def engine_events(seq):
             i = j
         else: out.append(x); i += 1
     return out
-for _g, _v in DERIVED.items():
+MENU_SEEN, MENU_NEED, MENU_GATE = {}, {}, {}
+for _g in list(DERIVED):
+    _v = DERIVED[_g]
+    MENU_SEEN.clear()
     _v["routes"] = {r: engine_events(seq) for r, seq in _v.get("routes", {}).items()}
+    if _g.startswith("gate:choose[") and "|" in _g:      # a choice gate: record the menu it was realized at
+        _n = "gate:choose[" + _g[12:_g.index("|")] + "]"
+        MENU_GATE[_n] = set(_g[_g.index("|") + 1:-1].split(","))
+        DERIVED[_n] = DERIVED.pop(_g)
+    else:
+        for _t, _ms in MENU_SEEN.items(): MENU_NEED.setdefault(_t, set()).update(*_ms)
 REALIZED = {g for g, v in DERIVED.items() if v.get("exhausted") and v.get("routes")}
+# a choice gate realized at a smaller menu than some caller presents does not cover that caller
+SHORT_MENU = {g: sorted(MENU_NEED.get(g[5:], set()) - MENU_GATE[g]) for g in MENU_GATE if MENU_NEED.get(g[5:], set()) - MENU_GATE[g]}
+REALIZED -= set(SHORT_MENU)
 for g in REALIZED:
     if g in P: ROUTES[g] = {r: menu_checks(seq) for r, seq in DERIVED[g]["routes"].items()}
 ITEM = {q: {r: P[q].get("item_of", {}).get(r, "item") for r in P[q]["routes"]} for q in P}
@@ -191,6 +208,8 @@ out = ["# The DAG from containment in execution (note 15 §7.13-7.15)", "", "Gen
        f"Shape: longest chain {max(levels)} nodes, width {width}, {len(levels[1])} sources.",
        f"Realized by enumerating the interface (derived/routes.json): {', '.join(sorted(REALIZED & set(nodes))) or 'none'}.",
        f"Realized but called by no gate (not DAG nodes): {', '.join(sorted(REALIZED - set(nodes))) or 'none'}.",
+       "Choice gates realized at a smaller menu than a caller presents (provisional until rebuilt at the union): "
+       + ("; ".join(f"`{g}` lacks {', '.join(m)}" for g, m in SHORT_MENU.items()) or "none") + ".",
        f"Provisional (review P7): {len(generated - REALIZED)} of {len(generated)} generated gates unrealized; {prov} of {len(red)} covering edges start at one.", "",
        "Lesson availability: " + (", ".join(f"`{q}` fails" for q in unavailable) or "every node passes") + ".",
        "One new unit per node: " + ("; ".join(f"`{q}` introduces {len(u)} ({', '.join(u)})" for q, u in bundling) or "every node passes") + ".",

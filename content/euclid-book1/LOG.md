@@ -556,3 +556,15 @@ prerequisites of a choice gate (§7.15 item 10), because a pick grades
 recognising the selected option, not knowing the others. DAG: 54 nodes, 66
 covering edges, longest chain 7, width 29; 13 gates realized, 12 of 24
 generated gates still provisional (18 covering edges).
+
+## 41. Choice nodes per pick; leftover judgment gates
+
+Engine choice tokens carry their whole menu, so a key that includes the
+menu would multiply nodes every time a card is added. The key is now the
+pick alone, and the menu is a distraction field. The gate is built at the
+union of its callers' menus, under a declared monotonicity: more options
+only add foils (§7.15 item 13). The three explicit-judgment gates realized
+for the test choices predate the revised item 5. Nothing calls them, so
+they are not nodes. DAG: 54 nodes, 66 covering edges, longest chain 7,
+width 29; 18 gates realized, 7 of 24 generated gates still provisional
+(9 covering edges).
