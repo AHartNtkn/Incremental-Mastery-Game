@@ -457,7 +457,7 @@ class RegroupUnits:
         c, f, to = t.g("count"), t.g("from_unit"), t.g("to_unit")
         if f.value > to.value:
             k = t.step("pv.units_in", [f, to], f"one {f.value:,} is {f.value // to.value} {to.value:,}s")
-            res = multiply(t, c, k, "the count", "the units in one")
+            res = k if c.value == 1 else multiply(t, c, k, "the count", "the units in one")
         else:
             k = t.step("pv.units_in", [to, f], f"{to.value // f.value} {f.value:,}s make one {to.value:,}")
             res = quotient(t, c, k)
@@ -802,16 +802,18 @@ class WholeTimesMixed:
 @family("whole_times_test", ["k", "a_n", "a_d", "m", "c_n", "c_d"], "whether k × a_n/a_d equals m × c_n/c_d",
         {"k": {"range": [2, 30]}, "a_d": {"range": [3, 20]}, "m": {"range": [1, 81]}}, "whole_times_test")
 class WholeTimesTest:
-    def draw(r):
+    def draw(r, holds=None):
+        """holds: whether the statement drawn is true (the option the key marks, LOG item 2); None: either."""
         d = r.randint(3, 12)
         k, a = r.randint(2, 9), r.randint(1, min(9, d - 1))
+        off = r.choice([0, 0, 1]) if holds is None else (0 if holds else 1)
         if r.random() < 0.5:
-            return {"k": k, "a_n": a, "a_d": d, "m": k * a + r.choice([0, 0, 1]), "c_n": 1, "c_d": d}
-        return {"k": k, "a_n": a, "a_d": d, "m": 1, "c_n": k * a + r.choice([0, 0, 1]), "c_d": d}
+            return {"k": k, "a_n": a, "a_d": d, "m": k * a + off, "c_n": 1, "c_d": d}
+        return {"k": k, "a_n": a, "a_d": d, "m": 1, "c_n": k * a + off, "c_d": d}
 
     def solve(t):
         left = times_count(t, t.g("k"), t.g("a_n"))
-        right = times_count(t, t.g("m"), t.g("c_n"))
+        right = t.g("c_n") if t.givens["m"] == 1 else times_count(t, t.g("m"), t.g("c_n"))   # a plain fraction: nothing to multiply
         rel = frac_compare(t, left, t.g("a_d"), right, t.g("c_d"))
         return ans(t, [t.step("test.is_equal", [rel], "the two sides are equal only if the fractions are")])
 
@@ -1227,9 +1229,7 @@ def rect_perim(t, part, i=0, extra=()):
     if m == PERIM[0]:
         return add_many(t, xs, "the sides")
     half = add_any(t, xs[0], xs[1], "the length", "the width")
-    if half.value <= 12:
-        return t.step("mul.double", [half], f"double it: {half.value} × 2")
-    return add_any(t, half, half, "a length and a width", "the same again")
+    return add_any(t, half, half, "a length and a width", "the same again")      # double it: add it to itself, at any size
 
 
 @family("rect_area", ["l", "w", "story"], "the area of an l by w rectangle, in square units", {"l": {"range": [2, 12]}, "w": {"range": [2, 9]}}, "area")
@@ -1342,6 +1342,14 @@ class OtherRectangle:
         found by dividing. Each is checked to be a different rectangle."""
         A, l = t.g("A"), t.g("l")
         w = quotient(t, A, l, "the area")
+        # which route: a decision keyed by the option picked (§7.15 item 13; review 5 S-1). 1 by the area and
+        # a chosen side always apply; a recalled fact only when A is in the times tables with another pair
+        Av = A.value
+        has_fact = any(Av % j == 0 and Av // j <= 10 and j not in (l.value, w.value) for j in range(2, 11))
+        opts = (["1 by the area", "recall a times fact", "choose a side and divide"] if has_fact else ["1 by the area", "choose a side and divide"],
+                "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables")
+        name = {"one": "1 by the area", "recall": "recall a times fact", "divide": "choose a side and divide"}[route]
+        t.step({"one": "rect.meth_one", "recall": "rect.meth_recall", "divide": "rect.meth_divide"}[route], [A, l, w], name, opts, result=name)
         if route == "one":
             pair = t.step("fac.one", [A], f"1 × {A.value} = {A.value}: a 1 by {A.value} rectangle has the same area")
             K, mate = pair[0], pair[1]
@@ -1358,8 +1366,11 @@ class OtherRectangle:
                 if pair_decision(t, z, K):
                     mate = q
                     break
-        t.step("test.equal", [K, l], f"{K.value} is not {l.value}")
-        t.step("test.equal", [K, w], f"{K.value} is not {w.value}, so the {K.value} by {mate.value} rectangle is a different one")
+        if w.value == l.value:
+            t.step("test.equal", [K, l], f"{K.value} is not {l.value}, so the {K.value} by {mate.value} rectangle is a different one")
+        else:
+            t.step("test.equal", [K, l], f"{K.value} is not {l.value}")
+            t.step("test.equal", [K, w], f"{K.value} is not {w.value}, so the {K.value} by {mate.value} rectangle is a different one")
         return ans(t, [K, mate], f"{K.value} by {mate.value}")
 
     def solve_all(g):
@@ -1628,7 +1639,7 @@ class EstimateLeft:
         rg, r1, r2 = ((g[k] + 5) // 10 * 10 for k in ("goal", "done1", "done2"))
         return {**g, "story": [Pt(f"A class wants to read {g['goal']} pages and reads {g['done1']} pages one week and {g['done2']} pages the next. "
                                   "About how many pages are left to read, if each number is rounded to the nearest ten?",
-                                  A("take_away", [rg, r1, r2]))]}
+                                  A("missing_part", [rg, r1, r2]))]}
 
     def solve(t):
         rs = [round_to(t, t.g(k), t.g("unit"), "the number of pages") for k in ("goal", "done1", "done2")]

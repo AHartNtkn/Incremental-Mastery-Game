@@ -264,6 +264,8 @@ def _bring_down(t, cell, place, zero=False, many=False):
     """A digit written into the answer row unchanged: there is nothing (or 0) to add to it or take
     from it. Every addition and subtraction writes its answer in a new row, so the digit is always
     written (LOG item 31)."""
+    if many and cell.value == 0:
+        return t.step("copy", [cell], f"every digit in the {place} is 0: write 0")
     if many:
         return t.step("copy", [cell], f"the only digit other than 0 in the {place} is {cell.value}: bring it down")
     return t.step("copy", [cell], f"{'0' if zero else 'nothing'} in the other number's {place}: bring the {cell.value} down")
@@ -708,16 +710,26 @@ def frac_compare(t, a_n, a_d, c_n, c_d):
     half when that settles it (the fractions fall on different sides of one half, or both are one half)."""
     vals = [a_n.value, a_d.value, c_n.value, c_d.value]
     ms = ["use a common denominator"] + (["compare each with one half"] if P._half_settles(*vals) else []) \
-        + (["compare the sizes of the parts"] if a_n.value == c_n.value and a_d.value != c_d.value else [])
+        + (["compare the sizes of the parts"] if P._numerators_apply(*vals) else [])
     opts = (ms, "a common denominator always works; one half settles it when the fractions fall on different sides of "
                 "one half or both are one half; with the same numerators, the sizes of the parts settle it")
     if len(ms) > 1:
         m = t.pick("frac_compare", ms, "comparing")
         if m == "compare the sizes of the parts":
-            t.step("frac.meth_numerators", [a_n, a_d, c_n, c_d], "the same number of parts: compare the sizes of the parts", opts, result=m)
+            t.step("frac.meth_numerators", [a_n, a_d, c_n, c_d], "the same number of parts, or made the same: compare the sizes of the parts", opts, result=m)
+            if a_n.value != c_n.value:
+                # creating common numerators (4.NF.2): scale the fraction with the smaller numerator
+                big, small = (a_n, c_n) if a_n.value > c_n.value else (c_n, a_n)
+                k = quotient(t, big, small, "the larger numerator")
+                if small is a_n:
+                    a_n, a_d = multiply(t, a_n, k, "the numerator", "the scale"), multiply(t, a_d, k, "the denominator", "the scale")
+                else:
+                    c_n, c_d = multiply(t, c_n, k, "the numerator", "the scale"), multiply(t, c_d, k, "the denominator", "the scale")
+                if a_d.value == c_d.value:
+                    return t.step("cmp.whole", [a_n, c_n], f"the same fraction: compare {a_n.value} and {c_n.value}")
             return t.step("frac.via_numerators", [a_d, c_d], f"the same number of parts: {parts_name(a_d.value)} are "
-                          f"{'larger' if a_d.value < c_d.value else 'smaller'} than {parts_name(c_d.value)}, so that fraction is "
-                          f"{'greater' if a_d.value < c_d.value else 'less'}")
+                          f"{'larger' if a_d.value < c_d.value else 'smaller'} than {parts_name(c_d.value)}, so {a_n.value}/{a_d.value} is "
+                          f"{'greater' if a_d.value < c_d.value else 'less'} than {c_n.value}/{c_d.value}")
         if m == "compare each with one half":
             t.step("frac.meth_half", [a_n, a_d, c_n, c_d], "compare each with one half", opts, result=m)
             r1 = against_half(t, a_n, a_d, "the first fraction")
@@ -729,7 +741,7 @@ def frac_compare(t, a_n, a_d, c_n, c_d):
 
 
 def to_improper(t, w, n, d):
-    a = multiply(t, w, d, "the wholes", "the parts in one whole")
+    a = t.step("frac.whole_as", [d], f"a whole is {d.value}/{d.value}") if w.value == 1 else multiply(t, w, d, "the wholes", "the parts in one whole")
     return add_any(t, a, n, "the parts in the wholes", "the extra parts")
 
 

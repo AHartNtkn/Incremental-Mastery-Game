@@ -2,19 +2,21 @@
  "id": "MCAS-2026-8",
  "family": "whole_times_test",
  "numbers": "generated from the description",
- "params": {},
+ "params": {
+  "holds": true
+ },
  "givens": {
   "k": 6,
   "a_n": 7,
   "a_d": 8,
   "m": 1,
-  "c_n": 43,
+  "c_n": 42,
   "c_d": 8
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s5",
+   "answer": "step:s4",
    "steps": [
     {
      "id": "s1",
@@ -28,16 +30,6 @@
     },
     {
      "id": "s2",
-     "rule": "mul.one",
-     "inputs": [
-      "given:c_n",
-      "given:m"
-     ],
-     "result": 43,
-     "reason": "1 × 43 is 43"
-    },
-    {
-     "id": "s3",
      "rule": "frac.decide_same",
      "inputs": [
       "given:a_d",
@@ -54,22 +46,22 @@
      "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "cmp.whole",
      "inputs": [
       "step:s1",
-      "step:s2"
+      "given:c_n"
      ],
-     "result": "<",
-     "reason": "both in eighths: compare how many, 42 and 43"
+     "result": "=",
+     "reason": "both in eighths: compare how many, 42 and 42"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "test.is_equal",
      "inputs": [
-      "step:s4"
+      "step:s3"
      ],
-     "result": false,
+     "result": true,
      "reason": "the two sides are equal only if the fractions are"
     }
    ]

@@ -14,7 +14,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s5",
+   "answer": "step:s4",
    "steps": [
     {
      "id": "s1",
@@ -28,16 +28,6 @@
     },
     {
      "id": "s2",
-     "rule": "mul.one",
-     "inputs": [
-      "given:c_n",
-      "given:m"
-     ],
-     "result": 28,
-     "reason": "1 × 28 is 28"
-    },
-    {
-     "id": "s3",
      "rule": "frac.decide_same",
      "inputs": [
       "given:a_d",
@@ -54,20 +44,20 @@
      "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "cmp.whole",
      "inputs": [
       "step:s1",
-      "step:s2"
+      "given:c_n"
      ],
      "result": "=",
      "reason": "both in sixths: compare how many, 28 and 28"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "test.is_equal",
      "inputs": [
-      "step:s4"
+      "step:s3"
      ],
      "result": true,
      "reason": "the two sides are equal only if the fractions are"

@@ -29,7 +29,8 @@
      "kind": "decision",
      "options": [
       "use a common denominator",
-      "compare each with one half"
+      "compare each with one half",
+      "compare the sizes of the parts"
      ],
      "feature": "a common denominator always works; one half settles it when the fractions fall on different sides of one half or both are one half; with the same numerators, the sizes of the parts settle it"
     },
@@ -103,6 +104,81 @@
    ]
   },
   {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.meth_numerators",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ],
+     "result": "compare the sizes of the parts",
+     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare each with one half",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half settles it when the fractions fall on different sides of one half or both are one half; with the same numerators, the sizes of the parts settle it"
+    },
+    {
+     "id": "s2",
+     "rule": "div.one",
+     "inputs": [
+      "given:a_n",
+      "given:c_n"
+     ],
+     "result": 2,
+     "reason": "2 ÷ 1 is 2"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s2",
+      "given:c_n"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:c_d",
+      "step:s2"
+     ],
+     "result": 6,
+     "reason": "3 × 2"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "given:a_d",
+      "step:s4"
+     ],
+     "result": ">",
+     "reason": "the same number of parts: fourths are larger than sixths, so 2/4 is greater than 2/6"
+    },
+    {
+     "id": "s6",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s5",
+      "given:op"
+     ],
+     "result": true,
+     "reason": "the statement says >; the fractions say >"
+    }
+   ]
+  },
+  {
    "method": "taught: comparing by compare each with one half",
    "answer": "step:s7",
    "steps": [
@@ -120,7 +196,8 @@
      "kind": "decision",
      "options": [
       "use a common denominator",
-      "compare each with one half"
+      "compare each with one half",
+      "compare the sizes of the parts"
      ],
      "feature": "a common denominator always works; one half settles it when the fractions fall on different sides of one half or both are one half; with the same numerators, the sizes of the parts settle it"
     },

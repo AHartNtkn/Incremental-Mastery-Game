@@ -1,11 +1,11 @@
 {
- "id": "anchor-frac.decide_scale_both",
- "family": "step:frac.decide_scale_both",
- "numbers": "written (the inputs of MCAS-2024-25 step s1)",
+ "id": "anchor-frac.decide_scale_one",
+ "family": "step:frac.decide_scale_one",
+ "numbers": "written (the inputs of MCAS-2024-28a step s3)",
  "params": {},
  "givens": {
-  "in0": 4,
-  "in1": 5
+  "in0": 100,
+  "in1": 10
  },
  "traces": [
   {
@@ -14,13 +14,13 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "frac.decide_scale_both",
+     "rule": "frac.decide_scale_one",
      "inputs": [
       "given:in0",
       "given:in1"
      ],
-     "result": "use the product of the denominators",
-     "reason": "neither 4 nor 5 is a multiple of the other: use 4 × 5",
+     "result": "scale one fraction",
+     "reason": "one is in tenths and one in hundredths: write the tenths as hundredths",
      "kind": "decision",
      "options": [
       "already the same",

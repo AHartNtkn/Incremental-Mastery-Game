@@ -1,0 +1,37 @@
+{
+ "id": "anchor-rect.meth_recall",
+ "family": "step:rect.meth_recall",
+ "numbers": "written (the inputs of MCAS-2024-12c step s2)",
+ "params": {},
+ "givens": {
+  "in0": 36,
+  "in1": 6,
+  "in2": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rect.meth_recall",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2"
+     ],
+     "result": "recall a times fact",
+     "reason": "recall a times fact",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    }
+   ]
+  }
+ ]
+}

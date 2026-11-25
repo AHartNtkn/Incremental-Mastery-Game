@@ -157,6 +157,11 @@ def _half_settles(an, ad, cn, cd):
     a, c = _rel(2 * an, ad), _rel(2 * cn, cd)
     return a != c or a == "="
 
+def _numerators_apply(an, ad, cn, cd):
+    """Comparing by the sizes of the parts applies when the numerators are equal or one is a multiple of
+    the other (creating common numerators, 4.NF.2)."""
+    return an >= 1 and cn >= 1 and (an == cn and ad != cd or an != cn and (an % cn == 0 or cn % an == 0))
+
 def _rel(a, b):
     return "<" if a < b else ">" if a > b else "="
 
@@ -426,7 +431,7 @@ PRODUCTIONS = {
     "card.decide_high_binds": _decision(lambda v: "still binds" if v[0] == "=" else "no longer binds", "still binds", 1, lambda v: v[0] in ("=", "<")),
     "card.decide_high_free": _decision(lambda v: "still binds" if v[0] == "=" else "no longer binds", "no longer binds", 1, lambda v: v[0] in ("=", "<")),
     "frac.meth_numerators": dict(role="choose", arity=4, picks="compare the sizes of the parts", in_bounds=lambda v: _int(*v),
-                                 check=lambda v, r: r == "compare the sizes of the parts" and v[0] == v[2] and v[1] != v[3]),
+                                 check=lambda v, r: r == "compare the sizes of the parts" and _numerators_apply(*v)),
     # the same number of parts (inputs: the two denominators): the fewer the parts in a whole, the larger each
     "frac.via_numerators": dict(role="infer", arity=2, run=lambda v: _rel(v[1], v[0]), in_bounds=lambda v: _int(*v) and min(v) >= 1 and v[0] != v[1]),
     "frac.meth_common": dict(role="choose", arity=4, picks="use a common denominator", in_bounds=lambda v: _int(*v),
@@ -482,6 +487,11 @@ PRODUCTIONS = {
     # prime when the factors written are only 1 and the number (input: the factors written, smallest first)
     "fac.is_prime": dict(role="infer", arity=None, run=lambda v: len(v) == 2 and v[0] == 1,
                          in_bounds=lambda v: len(v) >= 2 and _int(*v) and v[0] == 1),
+    # the route to a different rectangle (inputs: the area and the sides shown)
+    "rect.meth_one": dict(role="choose", arity=3, picks="1 by the area", in_bounds=lambda v: _int(*v), check=lambda v, r: r == "1 by the area"),
+    "rect.meth_recall": dict(role="choose", arity=3, picks="recall a times fact", in_bounds=lambda v: _int(*v),
+                             check=lambda v, r: r == "recall a times fact" and any(v[0] % j == 0 and v[0] // j <= 10 and j not in (v[1], v[2]) for j in range(2, 11))),
+    "rect.meth_divide": dict(role="choose", arity=3, picks="choose a side and divide", in_bounds=lambda v: _int(*v), check=lambda v, r: r == "choose a side and divide"),
     "fac.recall_pair": dict(role="recognize", arity=1, in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 100,
                             check=lambda v, r: isinstance(r, list) and len(r) == 2 and _int(*r) and 1 <= r[0] <= r[1] <= 10 and r[0] * r[1] == v[0]),
     # a side chosen to try (input: the area): any whole number from 2 to 9

@@ -359,3 +359,36 @@ that the bank does not pass. These rules answer it.
     decision (`fac.decide_pair`/`go_on`, `cnt.decide_keep`/`try_again`),
     and one route per family first chooses one that fails. Anchor reasons
     are written per step type from what the anchor shows.
+
+## Trace rework after review 5 (P step 2)
+
+Review 5 ([reviews/trace-review-5.md](reviews/trace-review-5.md)) found
+one severe and three medium findings.
+
+50. **Choices of route are always steps** (amends item 39). A different
+    rectangle's route is a decision keyed by the option picked
+    (`rect.meth_one`, `rect.meth_recall`, `rect.meth_divide`); recalling a
+    fact is an option only when the area has another pair in the times
+    tables. **Creating common numerators** (4.NF.2) joins item 46's
+    part-size method: where one numerator is a multiple of the other, the
+    fraction with the smaller one is scaled to match, then the sizes of
+    the parts decide. **Doubling** in the perimeter formula is adding the
+    sum to itself at every size (one method, not a size bound). **A goal
+    minus what is done** ("wants to read 750 pages … how many are left")
+    is a missing part, like "needs … has …"; take away is for an amount
+    removed from what is there.
+51. **Smaller rules from review 5.** A plain fraction (m = 1 in
+    `whole_times_test`) and a count of 1 are not multiplied. One whole in
+    the parts of a mixed number is `frac.whole_as` wherever it is
+    written. A square's sides are one check. MCAS-2026-8's key marks true
+    statements, so its instance is drawn true (`holds`); NYSTP-2024-24's
+    stem asks which equation is not true and its key marks 5 × 3/4 =
+    15/20, so the stored statement is false. **Kept, with reasons:**
+    whole numbers up to 1,000 are compared in one step (`cmp.whole`) and
+    larger ones place by place (4.NBT.2 is the grade 4 standard; up to
+    1,000 is 2.NBT.4, prior knowledge at this grain); whether k divides n
+    is recalled within the facts and found by dividing beyond them (item
+    30); NYSTP-2026-19 rounds every number its story gives, as its item
+    does. **Refused** (§7.16 rule 11): comparing decimals place by place;
+    the bank compares them as counts of one unit (item 36), and the
+    interface asks for those counts.

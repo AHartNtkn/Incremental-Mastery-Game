@@ -96,7 +96,7 @@ MAP = {
     "MCAS-2026-4": ("mixed_sum_test", {"wholes": 1, "nums": [4, 3], "d": 8, "t_w": 1, "t_n": 7}, {}),
     "MCAS-2026-6": ("frac_plot", G, {"n": 5, "d": 3, "mult": 2}),
     "MCAS-2026-7": ("angle_sum", G, {"total": 142, "parts": 3}),
-    "MCAS-2026-8": ("whole_times_test", G, {}),
+    "MCAS-2026-8": ("whole_times_test", G, {"holds": True}),
     "MCAS-2026-11": ("dec_compare_test", {"x": "1.32", "op": ">", "y": "1.23"}, {}),
     "MCAS-2026-12a": ("round_cards", {"cards": [2, 8, 4, 0], "target": 4000, "unit": 1000, "want": "any"}, {}),
     "MCAS-2026-12b": ("round_cards", {"cards": [9, 3, 8, 5], "target": 4000, "unit": 1000, "want": "greatest"}, {}),

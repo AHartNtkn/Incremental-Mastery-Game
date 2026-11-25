@@ -12,10 +12,28 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s5",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
+     "rule": "frac.meth_common",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ],
+     "result": "use a common denominator",
+     "reason": "put both over a common denominator",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half settles it when the fractions fall on different sides of one half or both are one half; with the same numerators, the sizes of the parts settle it"
+    },
+    {
+     "id": "s2",
      "rule": "frac.decide_scale_both",
      "inputs": [
       "given:a_d",
@@ -32,7 +50,7 @@
      "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "mul.fact",
      "inputs": [
       "given:a_d",
@@ -42,7 +60,7 @@
      "reason": "4 × 5"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "mul.one",
      "inputs": [
       "given:c_d",
@@ -52,7 +70,7 @@
      "reason": "1 × 5 is 5"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "mul.fact",
      "inputs": [
       "given:c_n",
@@ -62,14 +80,78 @@
      "reason": "2 × 4"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s3",
-      "step:s4"
+      "step:s4",
+      "step:s5"
      ],
      "result": "<",
      "reason": "both in twentieths: compare how many, 5 and 8"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.meth_numerators",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ],
+     "result": "compare the sizes of the parts",
+     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half settles it when the fractions fall on different sides of one half or both are one half; with the same numerators, the sizes of the parts settle it"
+    },
+    {
+     "id": "s2",
+     "rule": "div.one",
+     "inputs": [
+      "given:c_n",
+      "given:a_n"
+     ],
+     "result": 2,
+     "reason": "2 ÷ 1 is 2"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s2",
+      "given:a_n"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_d",
+      "step:s2"
+     ],
+     "result": 8,
+     "reason": "4 × 2"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s4",
+      "given:c_d"
+     ],
+     "result": "<",
+     "reason": "the same number of parts: eighths are smaller than fifths, so 2/8 is less than 2/5"
     }
    ]
   }
