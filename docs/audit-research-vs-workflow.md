@@ -21,6 +21,16 @@ Anthony approved fixing the gaps. Done on main:
 - The two reviews are in the repo (`docs/reviews/`, and the Book I review
   beside its content).
 
+Open problems written up for the researchers (2026-11-25): note 41 (long-run
+value of a learned unit; which lessons to offer, replacing the 0.45 cutoff),
+note 42 (lesson and review pass rules, applying note 17 Q3), note 43
+(declaring the base without learner data, note 20 R4), note 44 (standard
+durations from content). Note 38 now cites note 39 S5. Note 14's
+ungameable-pacing question stays unposed: its own condition is that the
+refund design proves not to feel right in play, and there has been no
+playtest yet. Note 13's finding that no aligned income law exists under
+log-growth is not reopened: the rate was then decided with that known.
+
 Still open: gaps 7 and 8 and the tables below, except where a row names
 one of the changes above.
 

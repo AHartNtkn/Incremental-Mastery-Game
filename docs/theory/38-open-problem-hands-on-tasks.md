@@ -155,6 +155,12 @@ constraints. The source of each is in brackets (decisions are in
   1–5.]
 - **H5. Gate items are whole and unsupplied** (§1.4). [Decisions
   2026-11-24 and 2026-11-25; note 15 §7.13.]
+- **H5a. A problem is a family, not a statement.** A task family records
+  its givens and its requested result. How a source happens to state or
+  format its answer (a sentence, a diagram, an answer blank) is not part of
+  the problem, so a task may lay out the givens and ask for the result in
+  any form that meets H1–H8. [Note 39, rule S5: the source's format is not
+  the problem.]
 - **H6. One interface per unit; holes; same moves in lessons and tests**
   (§1.2). [Decision 2026-11-24.]
 - **H7. Readings are declared.** Reading a value off a visible object
