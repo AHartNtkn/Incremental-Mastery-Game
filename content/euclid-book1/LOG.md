@@ -578,7 +578,9 @@ so the edges into them are not yet certified by the interface. DAG
 unchanged in shape: 54 nodes, 66 covering edges, longest chain 7, width 29.
 Every node passes lesson availability and one-new-unit.
 
-43. Rebuilt on authored batch A (interfaces thread, 2ca28ad). Six authored
+## 43. Authored batch A realized
+
+Rebuilt on authored batch A (interfaces thread, 2ca28ad). Six authored
 problems are now realized by exhaustive enumeration, and one new choice gate
 was realized, at the full menu its only caller presents. No id or menu
 handling changes were needed. DAG: 55 nodes (30 authored + 25 generated),
