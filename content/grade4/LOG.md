@@ -578,7 +578,7 @@ three severe and three medium findings.
     perimeter of another rectangle with the same area is not traced
     (item 61).
 
-## Trace rework after review 10's rework: review 11 (P step 2)
+## Trace rework after review 11 (P step 2)
 
 Review 11 ([reviews/trace-review-11.md](reviews/trace-review-11.md)) found
 two severe and four medium findings.
