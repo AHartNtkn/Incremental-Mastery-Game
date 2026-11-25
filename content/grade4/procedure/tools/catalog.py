@@ -22,7 +22,7 @@ step of the trace. Revised after the first trace review
 (content/grade4/reviews/trace-review-1.md).
 """
 import itertools
-from teacher import (Ref, Trace, choose_checked, ans, against_half, range_method, RANGE_METHODS, mix_method, MIX_METHODS, setup, unknown, make_wholes, chart, compose, as_number, term, expanded, column_add, column_sub,
+from teacher import (Ref, Trace, missing_part_of, choose_checked, ans, against_half, range_method, RANGE_METHODS, mix_method, MIX_METHODS, setup, unknown, make_wholes, chart, compose, as_number, term, expanded, column_add, column_sub,
                      add_any, sub_any, sub_many, add_many, multiply, divide, quotient, divides, partner, pair_decision, factor_pairs, compare_big, count_places,
                      round_to, common_scale, frac_compare, to_improper, compare_mixed, mixed_add, mixed_sub,
                      mixed_answer, read_dec, PLACE, P)
@@ -1042,7 +1042,7 @@ class DecPlot:
         off = xn if zero else sub_any(t, xn, s, f"the {unit} of the number", "those of the start")
         # a tick worth one unit: the count in that unit is the count of ticks, with nothing to divide (review 4 L-b)
         n = off if tick.value == 1 else quotient(t, off, tick, f"the {unit} from the start")
-        return ans(t, [t.step("line.count_on", [n], f"each tick is one of the {unit}: count {n.value} ticks on from {t.givens['start']}"
+        return ans(t, [t.step("line.count_on", [n] + ([tick] if tick.value == 1 else []), f"each tick is one of the {unit}: count {n.value} ticks on from {t.givens['start']}"
                               if tick.value == 1 else f"count {n.value} ticks on from {t.givens['start']}")])
 
 
@@ -1407,7 +1407,9 @@ class AngleMissing:
     def solve(t):
         o, xs = setup(t, t.g("story")[0])
 
-        return ans(t, [unknown(t, o.value, xs, lambda w, *ks: sub_many(t, w, ks, "the known parts"))])
+        if len(xs) > 2:
+            return ans(t, [missing_part_of(t, Ref(xs[0].ref.rsplit("#", 1)[0], [x.value for x in xs]), xs[0], xs[1:])])
+        return ans(t, [unknown(t, o.value, xs, lambda w, k: sub_any(t, w, k, "the whole", "the known part"))])
 
 
 @family("angle_sum", ["parts", "story"], "the measure of an angle made of the given parts", {"parts": {"range": [2, 3]}}, "angle_sum")
@@ -1523,7 +1525,8 @@ class MulThenDiv:
         {"n": {"range": [12, 90]}, "p1": {"range": [2, 9]}, "p2": {"range": [2, 9]}}, "chain_mul_add")
 class MulThenAdd:
     def draw(r):
-        return {"n": r.randint(12, 90), "p1": r.randint(2, 9), "p2": r.randint(2, 9)}
+        p1, p2 = r.sample(range(2, 10), 2)      # two different prices
+        return {"n": r.randint(12, 90), "p1": p1, "p2": p2}
 
     def tell(g):
         n, p1, p2 = g["n"], g["p1"], g["p2"]
@@ -1532,11 +1535,23 @@ class MulThenAdd:
                                Pt("How many dollars does it spend in all?", A("join", [n * p1, n * p2]))]}
 
     def solve(t):
+        """Two taught methods (LOG item 52): multiply each and add, or add the prices and multiply once."""
+        st = t.g("story")
+        ms = ["multiply each, then add", "add the prices, then multiply once"]
+        m = t.pick("mul_then_add", ms, "the total cost")
+        t.step("meth.each_then_add" if m == ms[0] else "meth.combine_first", [st[0], st[1], st[2]], m,
+               (ms, "either works: the pens and notebooks are bought in the same number"), result=m)
+        if m == ms[1]:
+            q = t.step("rel.same_count", [st[0], st[1], st[2]],
+                       f"{t.givens['n']} pens and {t.givens['n']} notebooks: {t.givens['n']} groups of one pen and one notebook",
+                       result=[t.givens["n"], t.givens["p1"], t.givens["p2"]])
+            each = add_any(t, q[1], q[2], "the price of a pen", "the price of a notebook")
+            return ans(t, [multiply(t, q[0], each, "the number of pairs", "the price of a pair")])
         out = []
         for i, what in enumerate(("the price of a pen", "the price of a notebook")):
-            o, xs = setup(t, t.g("story")[i])
+            o, xs = setup(t, st[i])
             out.append(multiply(t, xs[0], xs[1], "the number bought", what))
-        o, xs = setup(t, t.g("story")[2], extra=out)
+        o, xs = setup(t, st[2], extra=out)
         return ans(t, [add_any(t, xs[0], xs[1], "the cost of the pens", "the cost of the notebooks")])
 
 
@@ -1644,7 +1659,7 @@ class EstimateLeft:
     def solve(t):
         rs = [round_to(t, t.g(k), t.g("unit"), "the number of pages") for k in ("goal", "done1", "done2")]
         o, xs = setup(t, t.g("story")[0], extra=rs)
-        return ans(t, [sub_many(t, xs[0], xs[1:], "the pages read")])
+        return ans(t, [missing_part_of(t, Ref(xs[0].ref.rsplit("#", 1)[0], [x.value for x in xs]), xs[0], xs[1:], "the pages read")])
 
 
 # ============================================================ number names, scales, cards
@@ -1710,6 +1725,8 @@ class ScaleRead:
         k = t.step("cnt.intervals", [t.g("scale")], "count the equal intervals up to the labelled mark")
         per = quotient(t, t.g("label"), k, "the label")
         lv = t.step("cnt.level", [t.g("scale")], "count the intervals up to the level")
+        if lv.value == 1:      # one interval up: the level is one interval's worth (a count of 1 is not multiplied)
+            return ans(t, [per], f"the level is 1 interval up: {per.value:,}")
         return ans(t, [multiply(t, lv, per, "the intervals", "the amount in each")])
 
 

@@ -49,10 +49,27 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s20",
+   "answer": "step:s21",
    "steps": [
     {
      "id": "s1",
+     "rule": "meth.each_then_add",
+     "inputs": [
+      "given:story#0",
+      "given:story#1",
+      "given:story#2"
+     ],
+     "result": "multiply each, then add",
+     "reason": "multiply each, then add",
+     "kind": "decision",
+     "options": [
+      "multiply each, then add",
+      "add the prices, then multiply once"
+     ],
+     "feature": "either works: the pens and notebooks are bought in the same number"
+    },
+    {
+     "id": "s2",
      "rule": "rel.equal_groups_total",
      "inputs": [
       "given:story#0"
@@ -64,10 +81,10 @@
      "reason": "equal groups, 80 and 3, and the total is wanted: it is the product of the two"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "pv.split",
      "inputs": [
-      "step:s1#0"
+      "step:s2#0"
      ],
      "result": [
       0,
@@ -76,29 +93,30 @@
      "reason": "write the number bought, 80, in the place-value chart, one digit per place"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "mul.fact",
      "inputs": [
-      "step:s2#1",
-      "step:s1#1"
+      "step:s3#1",
+      "step:s2#1"
      ],
      "result": 24,
      "reason": "8 × 3 = 24"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "pv.term_tens",
      "inputs": [
-      "step:s3"
+      "step:s4"
      ],
      "result": 240,
      "reason": "8 tens × 3 = 24 tens, which is 240"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "rel.equal_groups_total",
      "inputs": [
-      "given:story#1"
+      "given:story#1",
+      "given:story#0"
      ],
      "result": [
       80,
@@ -107,10 +125,10 @@
      "reason": "equal groups, 80 and 2, and the total is wanted: it is the product of the two"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "pv.split",
      "inputs": [
-      "step:s5#0"
+      "step:s6#0"
      ],
      "result": [
       0,
@@ -119,31 +137,33 @@
      "reason": "write the number bought, 80, in the place-value chart, one digit per place"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "mul.fact",
      "inputs": [
-      "step:s6#1",
-      "step:s5#1"
+      "step:s7#1",
+      "step:s6#1"
      ],
      "result": 16,
      "reason": "8 × 2 = 16"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "pv.term_tens",
      "inputs": [
-      "step:s7"
+      "step:s8"
      ],
      "result": 160,
      "reason": "8 tens × 2 = 16 tens, which is 160"
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "rel.join",
      "inputs": [
       "given:story#2",
-      "step:s4",
-      "step:s8"
+      "given:story#0",
+      "given:story#1",
+      "step:s5",
+      "step:s9"
      ],
      "result": [
       240,
@@ -152,10 +172,10 @@
      "reason": "240 and 160 are put together: the total is their sum"
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "pv.split",
      "inputs": [
-      "step:s9#0"
+      "step:s10#0"
      ],
      "result": [
       0,
@@ -165,10 +185,10 @@
      "reason": "write the cost of the pens, 240, in the place-value chart, one digit per place"
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "pv.split",
      "inputs": [
-      "step:s9#1"
+      "step:s10#1"
      ],
      "result": [
       0,
@@ -178,29 +198,29 @@
      "reason": "write the cost of the notebooks, 160, in the place-value chart, one digit per place"
     },
     {
-     "id": "s12",
+     "id": "s13",
      "rule": "copy",
      "inputs": [
-      "step:s10#0"
+      "step:s11#0"
      ],
      "result": 0,
      "reason": "0 in the other number's ones: bring the 0 down"
     },
     {
-     "id": "s13",
+     "id": "s14",
      "rule": "add.fact",
      "inputs": [
-      "step:s10#1",
-      "step:s11#1"
+      "step:s11#1",
+      "step:s12#1"
      ],
      "result": 10,
      "reason": "add the tens digits: 4 + 6"
     },
     {
-     "id": "s14",
+     "id": "s15",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s13"
+      "step:s14"
      ],
      "result": "carry",
      "reason": "10 is 10 or more: carry to the hundreds",
@@ -212,48 +232,48 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s15",
+     "id": "s16",
      "rule": "pv.ones",
      "inputs": [
-      "step:s13"
+      "step:s14"
      ],
      "result": 0,
      "reason": "keep the 0 in the tens"
     },
     {
-     "id": "s16",
+     "id": "s17",
      "rule": "pv.tens",
      "inputs": [
-      "step:s13"
+      "step:s14"
      ],
      "result": 1,
      "reason": "the 1 ten of 10 goes to the hundreds as 1"
     },
     {
-     "id": "s17",
+     "id": "s18",
      "rule": "add.fact",
      "inputs": [
-      "step:s10#2",
-      "step:s11#2"
+      "step:s11#2",
+      "step:s12#2"
      ],
      "result": 3,
      "reason": "add the hundreds digits: 2 + 1"
     },
     {
-     "id": "s18",
+     "id": "s19",
      "rule": "add.fact",
      "inputs": [
-      "step:s17",
-      "step:s16"
+      "step:s18",
+      "step:s17"
      ],
      "result": 4,
      "reason": "and the 1 carried into the hundreds: 3 + 1"
     },
     {
-     "id": "s19",
+     "id": "s20",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s18"
+      "step:s19"
      ],
      "result": "no carry",
      "reason": "4 is less than 10: it stays in the hundreds",
@@ -265,15 +285,94 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s20",
+     "id": "s21",
      "rule": "pv.compose",
      "inputs": [
-      "step:s18",
-      "step:s15",
-      "step:s12"
+      "step:s19",
+      "step:s16",
+      "step:s13"
      ],
      "result": 400,
      "reason": "read the sum off the chart: 400"
+    }
+   ]
+  },
+  {
+   "method": "taught: the total cost by add the prices, then multiply once",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.combine_first",
+     "inputs": [
+      "given:story#0",
+      "given:story#1",
+      "given:story#2"
+     ],
+     "result": "add the prices, then multiply once",
+     "reason": "add the prices, then multiply once",
+     "kind": "decision",
+     "options": [
+      "multiply each, then add",
+      "add the prices, then multiply once"
+     ],
+     "feature": "either works: the pens and notebooks are bought in the same number"
+    },
+    {
+     "id": "s2",
+     "rule": "rel.same_count",
+     "inputs": [
+      "given:story#0",
+      "given:story#1",
+      "given:story#2"
+     ],
+     "result": [
+      80,
+      3,
+      2
+     ],
+     "reason": "80 pens and 80 notebooks: 80 groups of one pen and one notebook"
+    },
+    {
+     "id": "s3",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s2#2"
+     ],
+     "result": 5,
+     "reason": "3 + 2"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": [
+      0,
+      8
+     ],
+     "reason": "write the number of pairs, 80, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s3"
+     ],
+     "result": 40,
+     "reason": "8 × 5 = 40"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 400,
+     "reason": "8 tens × 5 = 40 tens, which is 400"
     }
    ]
   }

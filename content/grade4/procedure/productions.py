@@ -239,6 +239,11 @@ def _rect_sides(v, r):
         return False
     return any(PATTERN[a["situation"]] == "sum" and sorted(a["q"]) == sorted(r) for a in v[0]["asks"]) and all(_part(x) or x in r for x in v[1:])
 
+def _same_count(v):
+    a, b = v[0]["asks"], v[1]["asks"]
+    return (len(a) == len(b) == 1 and a[0]["situation"] == b[0]["situation"] == "equal_groups_total"
+            and a[0]["q"][0] == b[0]["q"][0] and any(x["situation"] == "join" for x in v[2]["asks"]))
+
 def _leftover_kind(part):
     return next((a["leftover"] for a in part["asks"] if "leftover" in a), None) if _part(part) else None
 
@@ -433,7 +438,7 @@ PRODUCTIONS = {
     "frac.meth_numerators": dict(role="choose", arity=4, picks="compare the sizes of the parts", in_bounds=lambda v: _int(*v),
                                  check=lambda v, r: r == "compare the sizes of the parts" and _numerators_apply(*v)),
     # the same number of parts (inputs: the two denominators): the fewer the parts in a whole, the larger each
-    "frac.via_numerators": dict(role="infer", arity=2, run=lambda v: _rel(v[1], v[0]), in_bounds=lambda v: _int(*v) and min(v) >= 1 and v[0] != v[1]),
+    "frac.via_numerators": dict(role="infer", arity=2, run=lambda v: _rel(v[1], v[0]), in_bounds=lambda v: _int(*v) and min(v) >= 1),
     "frac.meth_common": dict(role="choose", arity=4, picks="use a common denominator", in_bounds=lambda v: _int(*v),
                              check=lambda v, r: r == "use a common denominator"),
 
@@ -455,7 +460,8 @@ PRODUCTIONS = {
     "cnt.true": dict(role="execute", arity=None, run=lambda v: sum(1 for x in v if x is True), in_bounds=lambda v: all(isinstance(x, bool) for x in v)),
     "cnt.intervals": dict(role="execute", arity=1, run=lambda v: v[0]["intervals"], in_bounds=lambda v: isinstance(v[0], dict) and 1 <= v[0].get("intervals", 0) <= 20),
     "cnt.level": dict(role="execute", arity=1, run=lambda v: v[0]["level"], in_bounds=lambda v: isinstance(v[0], dict) and 0 <= v[0].get("level", -1) <= v[0].get("intervals", 0)),
-    "line.count_on": dict(role="execute", arity=1, run=lambda v: v[0], in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 40),
+    # count ticks on (inputs: how many, and, where it is one unit, the tick's worth it rests on)
+    "line.count_on": dict(role="execute", arity=None, run=lambda v: v[0], in_bounds=lambda v: 1 <= len(v) <= 2 and _int(v[0]) and 0 <= v[0] <= 40 and (len(v) == 1 or v[1] == 1)),
     "line.tick_unit": dict(role="execute", arity=3, run=lambda v: (100 // (_dec_h(v[1]) - _dec_h(v[0]))) * v[2] if _dec_h(v[1]) > _dec_h(v[0]) else None,
                            in_bounds=lambda v: isinstance(v[0], str) and isinstance(v[1], str) and _int(v[2]) and _dec_h(v[1]) - _dec_h(v[0]) in (10, 100)),
 
@@ -522,6 +528,21 @@ PRODUCTIONS["meth.add_sides"] = dict(role="choose", arity=1, picks="add the four
                                      check=lambda v, r: r == "add the four sides")
 PRODUCTIONS["meth.double_sum"] = dict(role="choose", arity=1, picks="double a length plus a width", in_bounds=_PERIM,
                                       check=lambda v, r: r == "double a length plus a width")
+# a whole less several known parts (input: the relation's known quantities, the whole first)
+_SEVERAL = lambda v: isinstance(v[0], list) and len(v[0]) >= 3 and _int(*v[0])
+PRODUCTIONS["meth.subtract_each"] = dict(role="choose", arity=1, picks="take each away in turn", in_bounds=_SEVERAL,
+                                         check=lambda v, r: r == "take each away in turn")
+PRODUCTIONS["meth.add_known_first"] = dict(role="choose", arity=1, picks="add the known parts first", in_bounds=_SEVERAL,
+                                           check=lambda v, r: r == "add the known parts first")
+# equal groups of two kinds with the same count (n at p1 and n at p2; inputs: the three clauses): multiply
+# each and add, or add the prices and multiply once (4.OA.3, the distributive property; LOG item 52)
+_TWO = lambda v: len(v) == 3 and all(_part(x) for x in v)
+PRODUCTIONS["meth.each_then_add"] = dict(role="choose", arity=3, picks="multiply each, then add", in_bounds=_TWO,
+                                         check=lambda v, r: r == "multiply each, then add")
+PRODUCTIONS["meth.combine_first"] = dict(role="choose", arity=3, picks="add the prices, then multiply once", in_bounds=_TWO,
+                                         check=lambda v, r: r == "add the prices, then multiply once" and _same_count(v))
+PRODUCTIONS["rel.same_count"] = dict(role="recognize", arity=3, in_bounds=_TWO,
+                                     check=lambda v, r: _same_count(v) and r == [v[0]["asks"][0]["q"][0], v[0]["asks"][0]["q"][1], v[1]["asks"][0]["q"][1]])
 PRODUCTIONS["geo.rect_sides"] = dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and _part(v[0]), check=_rect_sides)
 
 BASE = {"copy", "ans.state"}

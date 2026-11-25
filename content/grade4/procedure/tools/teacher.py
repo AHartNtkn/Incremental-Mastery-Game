@@ -174,7 +174,7 @@ def setup(t, part, i=0, extra=(), why=None, show=None):
     ctx = []
     if part.ref.startswith("given:story#") and part.ref.count("#") == 1:
         n = int(part.ref.rsplit("#", 1)[1])
-        ctx = [t.g("story")[j] for j in range(n) if not t.givens["story"][j]["asks"]]   # earlier clauses that only set the scene
+        ctx = [t.g("story")[j] for j in range(n)]   # the earlier clauses it is read with
     if sit == "perimeter" and len(q) == 4:
         sides = t.step("geo.rect_sides", [part, *ctx, *extra], f"a rectangle has two sides of {q[0]} and two of {q[1]}", result=q)
         extra = [sides]
@@ -340,6 +340,9 @@ def column_sub(t, a, b, wa="the larger number", wb="the number taken away", off=
         place = PL[k]
         db = B[k] if k < len(B) else None
         if db is None or db.value == 0:
+            if db is None and k == len(top) - 1 and k > 0 and top[k].value == 0:
+                out.append(top[k])      # a 0 left at the front is not written (review 6 L-6)
+                continue
             out.append(_bring_down(t, top[k], place, db is not None))
             continue
         if top[k].value < db.value:
@@ -712,7 +715,7 @@ def frac_compare(t, a_n, a_d, c_n, c_d):
     ms = ["use a common denominator"] + (["compare each with one half"] if P._half_settles(*vals) else []) \
         + (["compare the sizes of the parts"] if P._numerators_apply(*vals) else [])
     opts = (ms, "a common denominator always works; one half settles it when the fractions fall on different sides of "
-                "one half or both are one half; with the same numerators, the sizes of the parts settle it")
+                "one half or both are one half; with the same numerators, or numerators made the same, the sizes of the parts settle it")
     if len(ms) > 1:
         m = t.pick("frac_compare", ms, "comparing")
         if m == "compare the sizes of the parts":
@@ -725,11 +728,11 @@ def frac_compare(t, a_n, a_d, c_n, c_d):
                     a_n, a_d = multiply(t, a_n, k, "the numerator", "the scale"), multiply(t, a_d, k, "the denominator", "the scale")
                 else:
                     c_n, c_d = multiply(t, c_n, k, "the numerator", "the scale"), multiply(t, c_d, k, "the denominator", "the scale")
-                if a_d.value == c_d.value:
-                    return t.step("cmp.whole", [a_n, c_n], f"the same fraction: compare {a_n.value} and {c_n.value}")
-            return t.step("frac.via_numerators", [a_d, c_d], f"the same number of parts: {parts_name(a_d.value)} are "
+            return t.step("frac.via_numerators", [a_d, c_d], (f"the same number of parts, and both in {parts_name(a_d.value)}: the parts are the same size, so the fractions are equal"
+                          if a_d.value == c_d.value else
+                          f"the same number of parts: {parts_name(a_d.value)} are "
                           f"{'larger' if a_d.value < c_d.value else 'smaller'} than {parts_name(c_d.value)}, so {a_n.value}/{a_d.value} is "
-                          f"{'greater' if a_d.value < c_d.value else 'less'} than {c_n.value}/{c_d.value}")
+                          f"{'greater' if a_d.value < c_d.value else 'less'} than {c_n.value}/{c_d.value}"))
         if m == "compare each with one half":
             t.step("frac.meth_half", [a_n, a_d, c_n, c_d], "compare each with one half", opts, result=m)
             r1 = against_half(t, a_n, a_d, "the first fraction")
@@ -790,6 +793,18 @@ def make_wholes(t, n, d):
         return None, n
     t.step("mix.decide_make_whole", [n, d], f"{n.value} parts are at least {d.value}: they make wholes", opts)
     return divide(t, n, d, "the parts")
+
+
+def missing_part_of(t, rel, w, ks, what="the known parts"):
+    """A whole less several known parts (review 6 M-3): take each away in turn, or add the known parts
+    first and take their sum away; either always works (LOG item 52)."""
+    ms = ["take each away in turn", "add the known parts first"]
+    m = t.pick("missing_part", ms, "the known parts")
+    t.step("meth.subtract_each" if m == ms[0] else "meth.add_known_first", [rel], m,
+           (ms, "either works: taking the parts away one by one or together leaves the same"), result=m)
+    if m == ms[0]:
+        return sub_many(t, w, ks, what)
+    return sub_any(t, w, add_many(t, list(ks), what), "the whole", "the known parts together")
 
 
 RANGE_METHODS = ["count one past the bound", "choose a number and check it"]

@@ -392,3 +392,32 @@ one severe and three medium findings.
     does. **Refused** (§7.16 rule 11): comparing decimals place by place;
     the bank compares them as counts of one unit (item 36), and the
     interface asks for those counts.
+
+## Trace rework after review 6 (P step 2)
+
+Review 6 ([reviews/trace-review-6.md](reviews/trace-review-6.md)) found no
+severe findings and three medium ones.
+
+52. **More second methods** (§7.16 rule 11). A whole less several known
+    parts: take each away in turn, or add the known parts and take their
+    sum away (`meth.subtract_each`, `meth.add_known_first`). Two kinds
+    bought in the same number: multiply each and add, or add the prices
+    and multiply once (`meth.each_then_add`, `meth.combine_first`, with
+    `rel.same_count` reading the two clauses as groups of one of each;
+    4.OA.3 with the distributive property). The generator draws two
+    different prices. **Part sizes after creating common numerators**
+    (amends item 50): the part-size step decides every case, equal parts
+    included, so "equal" follows from the parts being the same size.
+53. **Smaller rules from review 6.** A level one interval up is that
+    interval's worth, with no multiplication. Counting ticks worth one
+    unit takes the tick's worth as an input. Every earlier clause of a
+    story is an input of a clause's steps. A 0 left at the front of a
+    difference is not written. **Kept, with reasons:** sums inside the
+    "turn into parts" routes use the same addition rule as everywhere
+    (item 47: a fact, or columns); one-digit division within a place is
+    the same `divide` method at every size (a dividend under ten groups
+    of the divisor has one place to divide); the expanded-form family
+    fills two answer boxes and then submits the three answers as one
+    record; `mul_area_model`'s model shows how the factors split, and
+    its parts are the partial products the trace computes; a common
+    denominator need not be the least (4.NF.2).

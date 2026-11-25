@@ -1,0 +1,38 @@
+{
+ "id": "anchor-frac.meth_numerators",
+ "family": "step:frac.meth_numerators",
+ "numbers": "written (the inputs of MCAS-2025-38 step s1)",
+ "params": {},
+ "givens": {
+  "in0": 2,
+  "in1": 6,
+  "in2": 6,
+  "in3": 18
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.meth_numerators",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2",
+      "given:in3"
+     ],
+     "result": "compare the sizes of the parts",
+     "reason": "2/6 and 6/18 have the same number of parts: compare the sizes of the parts",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half settles it when the fractions fall on different sides of one half or both are one half; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    }
+   ]
+  }
+ ]
+}

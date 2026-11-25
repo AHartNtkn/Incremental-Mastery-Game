@@ -1,0 +1,69 @@
+{
+ "id": "anchor-meth.combine_first",
+ "family": "step:meth.combine_first",
+ "numbers": "written (the inputs of NYSTP-2024-32 step s1)",
+ "params": {},
+ "givens": {
+  "in0": {
+   "text": "A club buys 80 pens at $3 each",
+   "asks": [
+    {
+     "situation": "equal_groups_total",
+     "q": [
+      80,
+      3
+     ]
+    }
+   ]
+  },
+  "in1": {
+   "text": "and 80 notebooks at $2 each.",
+   "asks": [
+    {
+     "situation": "equal_groups_total",
+     "q": [
+      80,
+      2
+     ]
+    }
+   ]
+  },
+  "in2": {
+   "text": "How many dollars does it spend in all?",
+   "asks": [
+    {
+     "situation": "join",
+     "q": [
+      240,
+      160
+     ]
+    }
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.combine_first",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2"
+     ],
+     "result": "add the prices, then multiply once",
+     "reason": "two kinds bought in the same number: add the prices, then multiply once",
+     "kind": "decision",
+     "options": [
+      "multiply each, then add",
+      "add the prices, then multiply once"
+     ],
+     "feature": "either works: the pens and notebooks are bought in the same number"
+    }
+   ]
+  }
+ ]
+}
