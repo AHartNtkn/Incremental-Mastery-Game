@@ -29,6 +29,7 @@ REGISTRY = {
   "tool.bisect_angle": dict(role="execute", inputs=("ang",), output="line", caption="bisect an angle"),
   # inferences
   "inf.radii":     dict(role="infer", inputs=("circle", "on_circle", "on_circle"), output="seg_eq", caption="radii of one circle are equal"),
+  "inf.common":    dict(role="infer", inputs=("segment",), output="seg_eq", caption="a side shared by two triangles is common to both"),
   "inf.trans_seg": dict(role="infer", inputs=("seg_eq", "seg_eq"), output="seg_eq", caption="equal to the same are equal (segments)"),
   "inf.sub_seg":   dict(role="infer", inputs=("seg_eq", "seg_eq", "between", "between"), output="seg_eq", caption="equals from equals (segments)"),
   "inf.sub_ang":   dict(role="infer", inputs=("ang_eq", "ang_eq", "inside", "inside"), output="ang_eq", caption="equals from equals (angles)"),
