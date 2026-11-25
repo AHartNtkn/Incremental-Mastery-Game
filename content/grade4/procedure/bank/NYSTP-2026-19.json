@@ -10,14 +10,24 @@
   "unit": 10,
   "story": [
    {
-    "text": "Some are used or taken away. How many are left?",
-    "situation": "take_away"
+    "text": "A class wants to read 750 pages and reads 252 pages one week and 155 pages the next. About how many pages are left to read, if each number is rounded to the nearest ten?",
+    "asks": [
+     {
+      "situation": "take_away",
+      "q": [
+       750,
+       250,
+       160
+      ]
+     }
+    ]
    }
   ]
  },
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s37",
    "steps": [
     {
      "id": "s1",
@@ -30,7 +40,7 @@
       5,
       7
      ],
-     "reason": "write the amount, 750, in the place-value chart, one digit per place"
+     "reason": "write the number of pages, 750, in the place-value chart, one digit per place"
     },
     {
      "id": "s2",
@@ -96,7 +106,7 @@
       5,
       2
      ],
-     "reason": "write the amount, 252, in the place-value chart, one digit per place"
+     "reason": "write the number of pages, 252, in the place-value chart, one digit per place"
     },
     {
      "id": "s8",
@@ -162,7 +172,7 @@
       5,
       1
      ],
-     "reason": "write the amount, 155, in the place-value chart, one digit per place"
+     "reason": "write the number of pages, 155, in the place-value chart, one digit per place"
     },
     {
      "id": "s14",
@@ -219,12 +229,12 @@
     },
     {
      "id": "s19",
-     "rule": "op.take_away",
+     "rule": "op.sub",
      "inputs": [
       "given:story#0"
      ],
      "result": "−",
-     "reason": "what is done comes off the goal: subtract",
+     "reason": "some are taken from the whole: subtract them",
      "kind": "decision",
      "options": [
       "+",
@@ -232,40 +242,66 @@
       "×",
       "÷"
      ],
-     "feature": "what the sentence asks for"
+     "feature": "the situation the clause describes"
     },
     {
      "id": "s20",
-     "rule": "sub.decide_no_regroup",
+     "rule": "bind.sub",
      "inputs": [
-      "step:s3",
-      "step:s9"
+      "given:story#0",
+      "step:s19",
+      "step:s6",
+      "step:s12",
+      "step:s18"
      ],
-     "result": "no regroup",
-     "reason": "0 is at least 0, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
+     "result": [
+      750,
+      250,
+      160
      ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "reason": "the numbers it works on: 750 − 250 − 160"
     },
     {
      "id": "s21",
-     "rule": "sub.fact",
+     "rule": "pv.split",
      "inputs": [
-      "step:s3",
-      "step:s9"
+      "step:s20#0"
      ],
-     "result": 0,
-     "reason": "subtract the ones: 0 − 0"
+     "result": [
+      0,
+      5,
+      7
+     ],
+     "reason": "write what is left so far, 750, in the place-value chart, one digit per place"
     },
     {
      "id": "s22",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s20#1"
+     ],
+     "result": [
+      0,
+      5,
+      2
+     ],
+     "reason": "write the next of the pages read, 250, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s23",
+     "rule": "copy",
+     "inputs": [
+      "step:s21#0"
+     ],
+     "result": 0,
+     "reason": "0 in the other number's ones: bring the 0 down"
+    },
+    {
+     "id": "s24",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s4",
-      "step:s10"
+      "step:s21#1",
+      "step:s22#1"
      ],
      "result": "no regroup",
      "reason": "5 is at least 5, so subtract the tens as they are",
@@ -277,21 +313,21 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s23",
+     "id": "s25",
      "rule": "sub.fact",
      "inputs": [
-      "step:s4",
-      "step:s10"
+      "step:s21#1",
+      "step:s22#1"
      ],
      "result": 0,
-     "reason": "subtract the tens: 5 − 5"
+     "reason": "subtract the tens digits: 5 − 5"
     },
     {
-     "id": "s24",
+     "id": "s26",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s5",
-      "step:s11"
+      "step:s21#2",
+      "step:s22#2"
      ],
      "result": "no regroup",
      "reason": "7 is at least 2, so subtract the hundreds as they are",
@@ -303,58 +339,43 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s25",
+     "id": "s27",
      "rule": "sub.fact",
      "inputs": [
-      "step:s5",
-      "step:s11"
+      "step:s21#2",
+      "step:s22#2"
      ],
      "result": 5,
-     "reason": "subtract the hundreds: 7 − 2"
-    },
-    {
-     "id": "s26",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s25",
-      "step:s23",
-      "step:s21"
-     ],
-     "result": 500,
-     "reason": "read the difference off the chart: 500"
-    },
-    {
-     "id": "s27",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s21",
-      "step:s16"
-     ],
-     "result": "no regroup",
-     "reason": "0 is at least 0, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "reason": "subtract the hundreds digits: 7 − 2"
     },
     {
      "id": "s28",
-     "rule": "sub.fact",
+     "rule": "pv.split",
      "inputs": [
-      "step:s21",
-      "step:s16"
+      "step:s20#2"
      ],
-     "result": 0,
-     "reason": "subtract the ones: 0 − 0"
+     "result": [
+      0,
+      6,
+      1
+     ],
+     "reason": "write the next of the pages read, 160, in the place-value chart, one digit per place"
     },
     {
      "id": "s29",
+     "rule": "copy",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": 0,
+     "reason": "0 in the other number's ones: bring the 0 down"
+    },
+    {
+     "id": "s30",
      "rule": "sub.decide_regroup",
      "inputs": [
-      "step:s23",
-      "step:s15"
+      "step:s25",
+      "step:s28#1"
      ],
      "result": "regroup",
      "reason": "0 is less than 6, so take a ten from the next place",
@@ -366,10 +387,10 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s30",
+     "id": "s31",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s25"
+      "step:s27"
      ],
      "result": "take one here",
      "reason": "the hundreds hold 5: take one here",
@@ -381,39 +402,39 @@
      "feature": "the next place holds 0"
     },
     {
-     "id": "s31",
+     "id": "s32",
      "rule": "sub.lend",
      "inputs": [
-      "step:s25"
+      "step:s27"
      ],
      "result": 4,
      "reason": "take one from the hundreds: 5 becomes 4"
     },
     {
-     "id": "s32",
+     "id": "s33",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s23"
+      "step:s25"
      ],
      "result": 10,
      "reason": "the ten you took joins the tens: 0 becomes 10"
     },
     {
-     "id": "s33",
+     "id": "s34",
      "rule": "sub.fact",
      "inputs": [
-      "step:s32",
-      "step:s15"
+      "step:s33",
+      "step:s28#1"
      ],
      "result": 4,
-     "reason": "subtract the tens: 10 − 6"
+     "reason": "subtract the tens digits: 10 − 6"
     },
     {
-     "id": "s34",
+     "id": "s35",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s31",
-      "step:s17"
+      "step:s32",
+      "step:s28#2"
      ],
      "result": "no regroup",
      "reason": "4 is at least 1, so subtract the hundreds as they are",
@@ -425,34 +446,25 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s35",
+     "id": "s36",
      "rule": "sub.fact",
      "inputs": [
-      "step:s31",
-      "step:s17"
+      "step:s32",
+      "step:s28#2"
      ],
      "result": 3,
-     "reason": "subtract the hundreds: 4 − 1"
-    },
-    {
-     "id": "s36",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s35",
-      "step:s33",
-      "step:s28"
-     ],
-     "result": 340,
-     "reason": "read the difference off the chart: 340"
+     "reason": "subtract the hundreds digits: 4 − 1"
     },
     {
      "id": "s37",
-     "rule": "ans.state",
+     "rule": "pv.compose",
      "inputs": [
-      "step:s36"
+      "step:s36",
+      "step:s34",
+      "step:s29"
      ],
      "result": 340,
-     "reason": "write the answer"
+     "reason": "read what is left off the chart: 340"
     }
    ]
   }

@@ -1,0 +1,45 @@
+{
+ "id": "anchor-op.mul",
+ "family": "step:op.mul",
+ "numbers": "written (the inputs of MCAS-2026-21 step s1)",
+ "params": {},
+ "givens": {
+  "in0": {
+   "text": "A rectangle is 4 units long and 9 units wide. How many square units cover it?",
+   "asks": [
+    {
+     "situation": "area",
+     "q": [
+      4,
+      9
+     ]
+    }
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "op.mul",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "×",
+     "reason": "from the clause: \"×\", decided by whether the situation the clause describes",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "the situation the clause describes"
+    }
+   ]
+  }
+ ]
+}

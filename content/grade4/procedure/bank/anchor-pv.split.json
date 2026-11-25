@@ -1,14 +1,15 @@
 {
  "id": "anchor-pv.split",
  "family": "step:pv.split",
- "numbers": "written (the inputs of MCAS-2025-11 step s4)",
+ "numbers": "written (the inputs of MCAS-2025-28 step s2)",
  "params": {},
  "givens": {
-  "in0": 15
+  "in0": 50
  },
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s1",
    "steps": [
     {
      "id": "s1",
@@ -17,22 +18,10 @@
       "given:in0"
      ],
      "result": [
-      5,
-      1
+      0,
+      5
      ],
-     "reason": "write what there is, 15, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s2",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": [
-      5,
-      1
-     ],
-     "reason": "write the answer"
+     "reason": "from 50: [0, 5]"
     }
    ]
   }

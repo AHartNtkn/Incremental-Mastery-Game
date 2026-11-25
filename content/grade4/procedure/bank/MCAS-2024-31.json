@@ -13,6 +13,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s5",
    "steps": [
     {
      "id": "s1",
@@ -35,16 +36,6 @@
      "id": "s2",
      "rule": "mul.fact",
      "inputs": [
-      "given:a_d",
-      "given:c_d"
-     ],
-     "result": 45,
-     "reason": "5 × 9"
-    },
-    {
-     "id": "s3",
-     "rule": "mul.fact",
-     "inputs": [
       "given:a_n",
       "given:c_d"
      ],
@@ -52,7 +43,7 @@
      "reason": "4 × 9"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "mul.fact",
      "inputs": [
       "given:c_n",
@@ -62,33 +53,24 @@
      "reason": "5 × 5"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s3",
-      "step:s4"
+      "step:s2",
+      "step:s3"
      ],
      "result": ">",
      "reason": "same-size parts, so compare how many: 36 and 25"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "test.relation",
      "inputs": [
-      "step:s5",
+      "step:s4",
       "given:op"
      ],
      "result": false,
      "reason": "the statement says <; the fractions say >"
-    },
-    {
-     "id": "s7",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": false,
-     "reason": "write the answer"
     }
    ]
   }

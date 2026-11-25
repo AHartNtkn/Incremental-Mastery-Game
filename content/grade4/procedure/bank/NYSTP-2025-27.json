@@ -11,23 +11,34 @@
   "d": 4,
   "story": [
    {
-    "text": "One amount and a missing amount make the total. What is the missing amount?",
-    "situation": "missing_part"
+    "text": "A trail is 4 1/4 miles long, and a hiker has walked 3 2/4 miles of it. How many miles are left to walk?",
+    "asks": [
+     {
+      "situation": "missing_part",
+      "q": [
+       4,
+       1,
+       3,
+       2
+      ]
+     }
+    ]
    }
   ]
  },
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s8",
    "steps": [
     {
      "id": "s1",
-     "rule": "op.missing_part",
+     "rule": "op.sub",
      "inputs": [
       "given:story#0"
      ],
      "result": "−",
-     "reason": "the total minus the part you have is the part missing: subtract",
+     "reason": "the whole and one part are known: subtract that part from the whole",
      "kind": "decision",
      "options": [
       "+",
@@ -35,14 +46,29 @@
       "×",
       "÷"
      ],
-     "feature": "what the sentence asks for"
+     "feature": "the situation the clause describes"
     },
     {
      "id": "s2",
+     "rule": "bind.sub",
+     "inputs": [
+      "given:story#0",
+      "step:s1"
+     ],
+     "result": [
+      4,
+      1,
+      3,
+      2
+     ],
+     "reason": "the numbers it works on: 4 1/4 − 3 2/4"
+    },
+    {
+     "id": "s3",
      "rule": "mix.decide_trade",
      "inputs": [
-      "given:n2",
-      "given:n1"
+      "step:s2#1",
+      "step:s2#3"
      ],
      "result": "trade a whole",
      "reason": "1 parts are fewer than 2: trade one whole for parts",
@@ -54,49 +80,49 @@
      "feature": "the first fraction's parts are fewer than the second's"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "cnt.prev",
      "inputs": [
-      "given:w2"
+      "step:s2#0"
      ],
      "result": 3,
      "reason": "one whole fewer: 4 − 1"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "add.fact",
      "inputs": [
-      "given:n2",
+      "step:s2#1",
       "given:d"
      ],
      "result": 5,
      "reason": "1 + 4"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "sub.fact",
      "inputs": [
-      "step:s3",
-      "given:w1"
+      "step:s4",
+      "step:s2#2"
      ],
      "result": 0,
      "reason": "3 − 3"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "sub.fact",
      "inputs": [
-      "step:s4",
-      "given:n1"
+      "step:s5",
+      "step:s2#3"
      ],
      "result": 3,
      "reason": "5 − 2"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "ans.state",
      "inputs": [
-      "step:s6",
+      "step:s7",
       "given:d"
      ],
      "result": [

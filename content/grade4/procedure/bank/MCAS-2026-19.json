@@ -10,23 +10,32 @@
   "t": 29,
   "story": [
    {
-    "text": "Some tenths and some hundredths make the total. How many tenths?",
-    "situation": "missing_part"
+    "text": "Some tenths and 9/100 together make 29/100. How many tenths are there?",
+    "asks": [
+     {
+      "situation": "missing_part",
+      "q": [
+       29,
+       9
+      ]
+     }
+    ]
    }
   ]
  },
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s9",
    "steps": [
     {
      "id": "s1",
-     "rule": "op.missing_part",
+     "rule": "op.sub",
      "inputs": [
       "given:story#0"
      ],
      "result": "−",
-     "reason": "the total minus the known hundredths is the missing part: subtract",
+     "reason": "the whole and one part are known: subtract that part from the whole",
      "kind": "decision",
      "options": [
       "+",
@@ -34,13 +43,26 @@
       "×",
       "÷"
      ],
-     "feature": "what the sentence asks for"
+     "feature": "the situation the clause describes"
     },
     {
      "id": "s2",
+     "rule": "bind.sub",
+     "inputs": [
+      "given:story#0",
+      "step:s1"
+     ],
+     "result": [
+      29,
+      9
+     ],
+     "reason": "the numbers it works on: 29 − 9"
+    },
+    {
+     "id": "s3",
      "rule": "pv.split",
      "inputs": [
-      "given:t"
+      "step:s2#0"
      ],
      "result": [
       9,
@@ -49,10 +71,10 @@
      "reason": "write the total hundredths, 29, in the place-value chart, one digit per place"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "pv.split",
      "inputs": [
-      "given:b"
+      "step:s2#1"
      ],
      "result": [
       9
@@ -60,11 +82,11 @@
      "reason": "write the hundredths given, 9, in the place-value chart, one digit per place"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s2#0",
-      "step:s3#0"
+      "step:s3#0",
+      "step:s4#0"
      ],
      "result": "no regroup",
      "reason": "9 is at least 9, so subtract the ones as they are",
@@ -76,51 +98,42 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "sub.fact",
      "inputs": [
-      "step:s2#0",
-      "step:s3#0"
+      "step:s3#0",
+      "step:s4#0"
      ],
      "result": 0,
-     "reason": "subtract the ones: 9 − 9"
-    },
-    {
-     "id": "s6",
-     "rule": "copy",
-     "inputs": [
-      "step:s2#1"
-     ],
-     "result": 2,
-     "reason": "nothing to take from the tens: bring the 2 down"
+     "reason": "subtract the ones digits: 9 − 9"
     },
     {
      "id": "s7",
+     "rule": "copy",
+     "inputs": [
+      "step:s3#1"
+     ],
+     "result": 2,
+     "reason": "nothing in the other number's tens: bring the 2 down"
+    },
+    {
+     "id": "s8",
      "rule": "pv.compose",
      "inputs": [
-      "step:s6",
-      "step:s5"
+      "step:s7",
+      "step:s6"
      ],
      "result": 20,
      "reason": "read the difference off the chart: 20"
     },
     {
-     "id": "s8",
-     "rule": "pv.div10",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": 2,
-     "reason": "20 hundredths is 2 tenths"
-    },
-    {
      "id": "s9",
-     "rule": "ans.state",
+     "rule": "pv.div10",
      "inputs": [
       "step:s8"
      ],
      "result": 2,
-     "reason": "write the answer"
+     "reason": "20 hundredths is 2 tenths"
     }
    ]
   }

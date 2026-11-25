@@ -14,29 +14,10 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s14",
    "steps": [
     {
      "id": "s1",
-     "rule": "cnt.intervals",
-     "inputs": [
-      "given:line"
-     ],
-     "result": 10,
-     "reason": "count the equal intervals between the two labels"
-    },
-    {
-     "id": "s2",
-     "rule": "line.tick_unit",
-     "inputs": [
-      "given:start",
-      "given:end",
-      "step:s1"
-     ],
-     "result": 100,
-     "reason": "from 0.10 to 0.20 in 10 equal steps: each tick is one hundredth"
-    },
-    {
-     "id": "s3",
      "rule": "dec.read",
      "inputs": [
       "given:x"
@@ -48,50 +29,67 @@
      "reason": "0.13: 13 hundredths"
     },
     {
-     "id": "s4",
-     "rule": "dec.read",
+     "id": "s2",
+     "rule": "dec.in_units",
      "inputs": [
-      "given:start"
+      "given:start",
+      "step:s1#1"
+     ],
+     "result": 10,
+     "reason": "the start, 0.10, is 10 hundredths"
+    },
+    {
+     "id": "s3",
+     "rule": "dec.in_units",
+     "inputs": [
+      "given:end",
+      "step:s1#1"
+     ],
+     "result": 20,
+     "reason": "the end, 0.20, is 20 hundredths"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
      ],
      "result": [
-      10,
-      100
+      0,
+      2
      ],
-     "reason": "0.10: 10 hundredths"
+     "reason": "write the end, 20, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
      "rule": "pv.split",
      "inputs": [
-      "step:s3#0"
-     ],
-     "result": [
-      3,
-      1
-     ],
-     "reason": "write the hundredths of the number, 13, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s6",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s4#0"
+      "step:s2"
      ],
      "result": [
       0,
       1
      ],
-     "reason": "write those of the start, 10, in the place-value chart, one digit per place"
+     "reason": "write the start, 10, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s6",
+     "rule": "copy",
+     "inputs": [
+      "step:s4#0"
+     ],
+     "result": 0,
+     "reason": "0 in the other number's ones: bring the 0 down"
     },
     {
      "id": "s7",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s5#0",
-      "step:s6#0"
+      "step:s4#1",
+      "step:s5#1"
      ],
      "result": "no regroup",
-     "reason": "3 is at least 0, so subtract the ones as they are",
+     "reason": "2 is at least 1, so subtract the tens as they are",
      "kind": "decision",
      "options": [
       "regroup",
@@ -103,55 +101,69 @@
      "id": "s8",
      "rule": "sub.fact",
      "inputs": [
-      "step:s5#0",
-      "step:s6#0"
+      "step:s4#1",
+      "step:s5#1"
      ],
-     "result": 3,
-     "reason": "subtract the ones: 3 − 0"
+     "result": 1,
+     "reason": "subtract the tens digits: 2 − 1"
     },
     {
      "id": "s9",
-     "rule": "sub.decide_no_regroup",
+     "rule": "pv.compose",
      "inputs": [
-      "step:s5#1",
-      "step:s6#1"
+      "step:s8",
+      "step:s6"
      ],
-     "result": "no regroup",
-     "reason": "1 is at least 1, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "result": 10,
+     "reason": "read the difference off the chart: 10"
     },
     {
      "id": "s10",
-     "rule": "sub.fact",
+     "rule": "cnt.intervals",
      "inputs": [
-      "step:s5#1",
-      "step:s6#1"
+      "given:line"
      ],
-     "result": 0,
-     "reason": "subtract the tens: 1 − 1"
+     "result": 10,
+     "reason": "count the equal intervals between the two labels"
     },
     {
      "id": "s11",
-     "rule": "line.count_on",
+     "rule": "div.fact",
      "inputs": [
-      "step:s8"
+      "step:s9",
+      "step:s10"
      ],
-     "result": 3,
-     "reason": "count 3 ticks on from 0.10"
+     "result": 1,
+     "reason": "10 ÷ 10: 10 × 1 = 10"
     },
     {
      "id": "s12",
-     "rule": "ans.state",
+     "rule": "sub.fact",
      "inputs": [
+      "step:s1#0",
+      "step:s2"
+     ],
+     "result": 3,
+     "reason": "13 − 10"
+    },
+    {
+     "id": "s13",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s12",
       "step:s11"
      ],
      "result": 3,
-     "reason": "write the answer"
+     "reason": "3 ÷ 1: 1 × 3 = 3"
+    },
+    {
+     "id": "s14",
+     "rule": "line.count_on",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 3,
+     "reason": "count 3 ticks on from 0.10"
     }
    ]
   }

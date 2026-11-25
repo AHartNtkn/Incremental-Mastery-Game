@@ -9,6 +9,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s1",
    "steps": [
     {
      "id": "s1",
@@ -17,22 +18,13 @@
       "given:in0"
      ],
      "result": "round up",
-     "reason": "the digit after the thousands is 9, 5 or more: round up",
+     "reason": "from 9: \"round up\", decided by whether the digit to the right of the rounding place is 5 or more",
      "kind": "decision",
      "options": [
       "round up",
       "round down"
      ],
      "feature": "the digit to the right of the rounding place is 5 or more"
-    },
-    {
-     "id": "s2",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "round up",
-     "reason": "write the answer"
     }
    ]
   }

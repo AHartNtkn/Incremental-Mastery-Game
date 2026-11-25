@@ -22,6 +22,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s12",
    "steps": [
     {
      "id": "s1",
@@ -39,10 +40,48 @@
       "given:shapes#0"
      ],
      "result": 8,
-     "reason": "count the equal parts of one shape"
+     "reason": "count the equal parts of the first shape: that is the denominator"
     },
     {
      "id": "s3",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:shapes#1"
+     ],
+     "result": 8,
+     "reason": "count the equal parts of shape 2"
+    },
+    {
+     "id": "s4",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s3",
+      "step:s2"
+     ],
+     "result": true,
+     "reason": "shape 2 is cut into 8 parts too: the parts are the same size"
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:shapes#2"
+     ],
+     "result": 8,
+     "reason": "count the equal parts of shape 3"
+    },
+    {
+     "id": "s6",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s5",
+      "step:s2"
+     ],
+     "result": true,
+     "reason": "shape 3 is cut into 8 parts too: the parts are the same size"
+    },
+    {
+     "id": "s7",
      "rule": "cnt.shaded",
      "inputs": [
       "given:shapes#0"
@@ -51,7 +90,7 @@
      "reason": "count the shaded parts of the first shape"
     },
     {
-     "id": "s4",
+     "id": "s8",
      "rule": "cnt.shaded",
      "inputs": [
       "given:shapes#1"
@@ -60,17 +99,17 @@
      "reason": "count the shaded parts of shape 2"
     },
     {
-     "id": "s5",
+     "id": "s9",
      "rule": "test.equal",
      "inputs": [
-      "step:s4",
-      "step:s3"
+      "step:s8",
+      "step:s7"
      ],
      "result": true,
      "reason": "shape 2 has 7 shaded, the same as the first"
     },
     {
-     "id": "s6",
+     "id": "s10",
      "rule": "cnt.shaded",
      "inputs": [
       "given:shapes#2"
@@ -79,21 +118,21 @@
      "reason": "count the shaded parts of shape 3"
     },
     {
-     "id": "s7",
+     "id": "s11",
      "rule": "test.equal",
      "inputs": [
-      "step:s6",
-      "step:s3"
+      "step:s10",
+      "step:s7"
      ],
      "result": true,
      "reason": "shape 3 has 7 shaded, the same as the first"
     },
     {
-     "id": "s8",
+     "id": "s12",
      "rule": "ans.state",
      "inputs": [
       "step:s1",
-      "step:s3",
+      "step:s7",
       "step:s2"
      ],
      "result": [

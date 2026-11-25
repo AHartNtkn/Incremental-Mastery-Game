@@ -17,6 +17,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s35",
    "steps": [
     {
      "id": "s1",
@@ -55,32 +56,15 @@
     },
     {
      "id": "s4",
-     "rule": "sub.decide_no_regroup",
+     "rule": "copy",
      "inputs": [
-      "step:s2#0",
-      "step:s3#0"
+      "step:s2#0"
      ],
-     "result": "no regroup",
-     "reason": "0 is at least 0, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "result": 0,
+     "reason": "0 in the other number's ones: bring the 0 down"
     },
     {
      "id": "s5",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s2#0",
-      "step:s3#0"
-     ],
-     "result": 0,
-     "reason": "subtract the ones: 0 − 0"
-    },
-    {
-     "id": "s6",
      "rule": "sub.decide_regroup",
      "inputs": [
       "step:s2#1",
@@ -96,7 +80,7 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "sub.decide_lend_here",
      "inputs": [
       "step:s2#2"
@@ -111,7 +95,7 @@
      "feature": "the next place holds 0"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "sub.lend",
      "inputs": [
       "step:s2#2"
@@ -120,7 +104,7 @@
      "reason": "take one from the hundreds: 5 becomes 4"
     },
     {
-     "id": "s9",
+     "id": "s8",
      "rule": "pv.add_ten",
      "inputs": [
       "step:s2#1"
@@ -129,14 +113,23 @@
      "reason": "the ten you took joins the tens: 0 becomes 10"
     },
     {
-     "id": "s10",
+     "id": "s9",
      "rule": "sub.fact",
      "inputs": [
-      "step:s9",
+      "step:s8",
       "step:s3#1"
      ],
      "result": 5,
-     "reason": "subtract the tens: 10 − 5"
+     "reason": "subtract the tens digits: 10 − 5"
+    },
+    {
+     "id": "s10",
+     "rule": "copy",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 4,
+     "reason": "nothing in the other number's hundreds: bring the 4 down"
     },
     {
      "id": "s11",
@@ -145,135 +138,128 @@
       "step:s2#3"
      ],
      "result": 3,
-     "reason": "nothing to take from the thousands: bring the 3 down"
+     "reason": "nothing in the other number's thousands: bring the 3 down"
     },
     {
      "id": "s12",
-     "rule": "pv.compose",
+     "rule": "copy",
      "inputs": [
-      "step:s11",
-      "step:s8",
-      "step:s10",
-      "step:s5"
+      "step:s2#0"
      ],
-     "result": 3450,
-     "reason": "read the difference off the chart: 3450"
+     "result": 0,
+     "reason": "0 in the other number's ones: bring the 0 down"
     },
     {
      "id": "s13",
-     "rule": "add.fact",
+     "rule": "copy",
      "inputs": [
-      "step:s2#0",
-      "step:s3#0"
-     ],
-     "result": 0,
-     "reason": "add the ones: 0 + 0"
-    },
-    {
-     "id": "s14",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s13"
-     ],
-     "result": "no carry",
-     "reason": "0 is less than 10: it stays in the ones",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s15",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s2#1",
       "step:s3#1"
      ],
      "result": 5,
-     "reason": "add the tens: 0 + 5"
+     "reason": "0 in the other number's tens: bring the 5 down"
     },
     {
-     "id": "s16",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s15"
-     ],
-     "result": "no carry",
-     "reason": "5 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s17",
+     "id": "s14",
      "rule": "copy",
      "inputs": [
       "step:s2#2"
      ],
      "result": 5,
-     "reason": "nothing to add in the hundreds: bring the 5 down"
+     "reason": "nothing in the other number's hundreds: bring the 5 down"
     },
     {
-     "id": "s18",
+     "id": "s15",
      "rule": "copy",
      "inputs": [
       "step:s2#3"
      ],
      "result": 3,
-     "reason": "nothing to add in the thousands: bring the 3 down"
+     "reason": "nothing in the other number's thousands: bring the 3 down"
     },
     {
-     "id": "s19",
+     "id": "s16",
      "rule": "pv.compose",
      "inputs": [
-      "step:s18",
-      "step:s17",
       "step:s15",
-      "step:s13"
+      "step:s14",
+      "step:s13",
+      "step:s12"
      ],
      "result": 3550,
      "reason": "read the sum off the chart: 3550"
     },
     {
-     "id": "s20",
+     "id": "s17",
      "rule": "cnt.prev",
      "inputs": [
-      "step:s19"
+      "step:s16"
      ],
      "result": 3549,
      "reason": "3,550 already rounds up to the next 100; the largest that rounds to 3,500 is 3,549"
     },
     {
-     "id": "s21",
-     "rule": "card.fits",
+     "id": "s18",
+     "rule": "pv.split",
      "inputs": [
-      "given:cards",
-      "given:cards#2",
-      "step:s12",
-      "step:s20"
+      "step:s17"
      ],
-     "result": true,
-     "reason": "3 in the thousands: can the cards left still make a number from 3,450 to 3,549?"
+     "result": [
+      9,
+      4,
+      5,
+      3
+     ],
+     "reason": "write the greatest number in the range, 3,549, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s19",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#2",
+      "step:s11"
+     ],
+     "result": "=",
+     "reason": "3 against 3, the thousands of 3,450"
+    },
+    {
+     "id": "s20",
+     "rule": "card.decide_fits_low",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": "it fits",
+     "reason": "3 is not less than 3",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too small"
+     ],
+     "feature": "the card is at least the digit of the least number in this place"
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#2",
+      "step:s18#3"
+     ],
+     "result": "=",
+     "reason": "3 against 3, the thousands of 3,549"
     },
     {
      "id": "s22",
-     "rule": "card.decide_take",
+     "rule": "card.decide_fits_high",
      "inputs": [
       "step:s21"
      ],
-     "result": "take this card",
-     "reason": "yes: 3 goes in the thousands",
+     "result": "it fits",
+     "reason": "3 is not more than 3",
      "kind": "decision",
      "options": [
-      "take this card",
-      "try the next card"
+      "it fits",
+      "too big"
      ],
-     "feature": "with this card here, the cards left can still make a number in the range"
+     "feature": "the card is at most the digit of the greatest number in this place"
     },
     {
      "id": "s23",
@@ -286,34 +272,56 @@
     },
     {
      "id": "s24",
-     "rule": "card.fits",
+     "rule": "cmp.digits",
      "inputs": [
-      "given:cards",
-      "step:s23",
       "given:cards#3",
-      "step:s12",
-      "step:s20"
+      "step:s10"
      ],
-     "result": true,
-     "reason": "4 in the hundreds: can the cards left still make a number from 3,450 to 3,549?"
+     "result": "=",
+     "reason": "4 against 4, the hundreds of 3,450"
     },
     {
      "id": "s25",
-     "rule": "card.decide_take",
+     "rule": "card.decide_fits_low",
      "inputs": [
       "step:s24"
      ],
-     "result": "take this card",
-     "reason": "yes: 4 goes in the hundreds",
+     "result": "it fits",
+     "reason": "4 is not less than 4",
      "kind": "decision",
      "options": [
-      "take this card",
-      "try the next card"
+      "it fits",
+      "too small"
      ],
-     "feature": "with this card here, the cards left can still make a number in the range"
+     "feature": "the card is at least the digit of the least number in this place"
     },
     {
      "id": "s26",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#3",
+      "step:s18#2"
+     ],
+     "result": "<",
+     "reason": "4 against 5, the hundreds of 3,549"
+    },
+    {
+     "id": "s27",
+     "rule": "card.decide_fits_high",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": "it fits",
+     "reason": "4 is not more than 5",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too big"
+     ],
+     "feature": "the card is at most the digit of the greatest number in this place"
+    },
+    {
+     "id": "s28",
      "rule": "copy",
      "inputs": [
       "given:cards#3"
@@ -322,36 +330,32 @@
      "reason": "put the 4 in the hundreds"
     },
     {
-     "id": "s27",
-     "rule": "card.fits",
+     "id": "s29",
+     "rule": "cmp.digits",
      "inputs": [
-      "given:cards",
-      "step:s23",
-      "step:s26",
       "given:cards#0",
-      "step:s12",
-      "step:s20"
+      "step:s9"
      ],
-     "result": true,
-     "reason": "5 in the tens: can the cards left still make a number from 3,450 to 3,549?"
+     "result": "=",
+     "reason": "5 against 5, the tens of 3,450"
     },
     {
-     "id": "s28",
-     "rule": "card.decide_take",
+     "id": "s30",
+     "rule": "card.decide_fits_low",
      "inputs": [
-      "step:s27"
+      "step:s29"
      ],
-     "result": "take this card",
-     "reason": "yes: 5 goes in the tens",
+     "result": "it fits",
+     "reason": "5 is not less than 5",
      "kind": "decision",
      "options": [
-      "take this card",
-      "try the next card"
+      "it fits",
+      "too small"
      ],
-     "feature": "with this card here, the cards left can still make a number in the range"
+     "feature": "the card is at least the digit of the least number in this place"
     },
     {
-     "id": "s29",
+     "id": "s31",
      "rule": "copy",
      "inputs": [
       "given:cards#0"
@@ -360,34 +364,50 @@
      "reason": "put the 5 in the tens"
     },
     {
-     "id": "s30",
+     "id": "s32",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#1",
+      "step:s4"
+     ],
+     "result": ">",
+     "reason": "9 against 0, the ones of 3,450"
+    },
+    {
+     "id": "s33",
+     "rule": "card.decide_fits_low",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": "it fits",
+     "reason": "9 is not less than 0",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too small"
+     ],
+     "feature": "the card is at least the digit of the least number in this place"
+    },
+    {
+     "id": "s34",
      "rule": "copy",
      "inputs": [
       "given:cards#1"
      ],
      "result": 9,
-     "reason": "the last card, 9, goes in the ones"
+     "reason": "put the 9 in the ones"
     },
     {
-     "id": "s31",
+     "id": "s35",
      "rule": "pv.compose",
      "inputs": [
       "step:s23",
-      "step:s26",
-      "step:s29",
-      "step:s30"
+      "step:s28",
+      "step:s31",
+      "step:s34"
      ],
      "result": 3459,
      "reason": "read the number off the chart: 3459"
-    },
-    {
-     "id": "s32",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s31"
-     ],
-     "result": 3459,
-     "reason": "write the answer"
     }
    ]
   }

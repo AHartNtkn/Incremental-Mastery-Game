@@ -13,6 +13,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s15",
    "steps": [
     {
      "id": "s1",
@@ -33,6 +34,16 @@
     },
     {
      "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "given:c_d"
+     ],
+     "result": 40,
+     "reason": "5 × 8"
+    },
+    {
+     "id": "s3",
      "rule": "pv.split",
      "inputs": [
       "given:a_d"
@@ -44,41 +55,32 @@
      "reason": "write the first denominator, 12, in the place-value chart, one digit per place"
     },
     {
-     "id": "s3",
-     "rule": "pv.decide_term",
+     "id": "s4",
+     "rule": "mul.decide_use",
      "inputs": [
-      "step:s2#1"
+      "step:s3#1"
      ],
-     "result": "write a term",
-     "reason": "1 in the tens: write its value",
+     "result": "multiply this place",
+     "reason": "1 tens in the first denominator: multiply it",
      "kind": "decision",
      "options": [
-      "write a term",
-      "no term"
+      "multiply this place",
+      "skip this place"
      ],
      "feature": "the digit in this place is not 0"
     },
     {
-     "id": "s4",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s2#1"
-     ],
-     "result": 10,
-     "reason": "1 tens is 10"
-    },
-    {
      "id": "s5",
-     "rule": "pv.decide_term",
+     "rule": "mul.decide_use",
      "inputs": [
-      "step:s2#0"
+      "step:s3#0"
      ],
-     "result": "write a term",
-     "reason": "2 in the ones: write its value",
+     "result": "multiply this place",
+     "reason": "2 ones in the first denominator: multiply it",
      "kind": "decision",
      "options": [
-      "write a term",
-      "no term"
+      "multiply this place",
+      "skip this place"
      ],
      "feature": "the digit in this place is not 0"
     },
@@ -86,11 +88,11 @@
      "id": "s6",
      "rule": "mul.fact",
      "inputs": [
-      "step:s2#1",
-      "given:c_d"
+      "step:s3#1",
+      "given:c_n"
      ],
-     "result": 8,
-     "reason": "10 × 8: first 1 × 8"
+     "result": 4,
+     "reason": "1 × 4 = 4"
     },
     {
      "id": "s7",
@@ -98,18 +100,18 @@
      "inputs": [
       "step:s6"
      ],
-     "result": 80,
-     "reason": "1 × 8 = 8, and these are tens: 10 × 8 = 80"
+     "result": 40,
+     "reason": "1 tens × 4 = 4 tens, which is 40"
     },
     {
      "id": "s8",
      "rule": "mul.fact",
      "inputs": [
-      "step:s2#0",
-      "given:c_d"
+      "step:s3#0",
+      "given:c_n"
      ],
-     "result": 16,
-     "reason": "2 × 8: first 2 × 8"
+     "result": 8,
+     "reason": "2 × 4 = 8"
     },
     {
      "id": "s9",
@@ -119,9 +121,9 @@
      ],
      "result": [
       0,
-      8
+      4
      ],
-     "reason": "write the total so far, 80, in the place-value chart, one digit per place"
+     "reason": "write the total so far, 40, in the place-value chart, one digit per place"
     },
     {
      "id": "s10",
@@ -130,244 +132,57 @@
       "step:s8"
      ],
      "result": [
-      6,
-      1
-     ],
-     "reason": "write the next of the partial products, 16, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s11",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s9#0",
-      "step:s10#0"
-     ],
-     "result": 6,
-     "reason": "add the ones: 0 + 6"
-    },
-    {
-     "id": "s12",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": "no carry",
-     "reason": "6 is less than 10: it stays in the ones",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s13",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s9#1",
-      "step:s10#1"
-     ],
-     "result": 9,
-     "reason": "add the tens: 8 + 1"
-    },
-    {
-     "id": "s14",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s13"
-     ],
-     "result": "no carry",
-     "reason": "9 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s15",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s13",
-      "step:s11"
-     ],
-     "result": 96,
-     "reason": "read the sum off the chart: 96"
-    },
-    {
-     "id": "s16",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:a_n",
-      "given:c_d"
-     ],
-     "result": 40,
-     "reason": "5 × 8"
-    },
-    {
-     "id": "s17",
-     "rule": "pv.decide_term",
-     "inputs": [
-      "step:s2#1"
-     ],
-     "result": "write a term",
-     "reason": "1 in the tens: write its value",
-     "kind": "decision",
-     "options": [
-      "write a term",
-      "no term"
-     ],
-     "feature": "the digit in this place is not 0"
-    },
-    {
-     "id": "s18",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s2#1"
-     ],
-     "result": 10,
-     "reason": "1 tens is 10"
-    },
-    {
-     "id": "s19",
-     "rule": "pv.decide_term",
-     "inputs": [
-      "step:s2#0"
-     ],
-     "result": "write a term",
-     "reason": "2 in the ones: write its value",
-     "kind": "decision",
-     "options": [
-      "write a term",
-      "no term"
-     ],
-     "feature": "the digit in this place is not 0"
-    },
-    {
-     "id": "s20",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s2#1",
-      "given:c_n"
-     ],
-     "result": 4,
-     "reason": "10 × 4: first 1 × 4"
-    },
-    {
-     "id": "s21",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s20"
-     ],
-     "result": 40,
-     "reason": "1 × 4 = 4, and these are tens: 10 × 4 = 40"
-    },
-    {
-     "id": "s22",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s2#0",
-      "given:c_n"
-     ],
-     "result": 8,
-     "reason": "2 × 4: first 2 × 4"
-    },
-    {
-     "id": "s23",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s21"
-     ],
-     "result": [
-      0,
-      4
-     ],
-     "reason": "write the total so far, 40, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s24",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s22"
-     ],
-     "result": [
       8
      ],
      "reason": "write the next of the partial products, 8, in the place-value chart, one digit per place"
     },
     {
-     "id": "s25",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s23#0",
-      "step:s24#0"
-     ],
-     "result": 8,
-     "reason": "add the ones: 0 + 8"
-    },
-    {
-     "id": "s26",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s25"
-     ],
-     "result": "no carry",
-     "reason": "8 is less than 10: it stays in the ones",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s27",
+     "id": "s11",
      "rule": "copy",
      "inputs": [
-      "step:s23#1"
+      "step:s10#0"
      ],
-     "result": 4,
-     "reason": "nothing to add in the tens: bring the 4 down"
+     "result": 8,
+     "reason": "0 in the other number's ones: bring the 8 down"
     },
     {
-     "id": "s28",
+     "id": "s12",
+     "rule": "copy",
+     "inputs": [
+      "step:s9#1"
+     ],
+     "result": 4,
+     "reason": "nothing in the other number's tens: bring the 4 down"
+    },
+    {
+     "id": "s13",
      "rule": "pv.compose",
      "inputs": [
-      "step:s27",
-      "step:s25"
+      "step:s12",
+      "step:s11"
      ],
      "result": 48,
      "reason": "read the sum off the chart: 48"
     },
     {
-     "id": "s29",
+     "id": "s14",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s16",
-      "step:s28"
+      "step:s2",
+      "step:s13"
      ],
      "result": "<",
      "reason": "same-size parts, so compare how many: 40 and 48"
     },
     {
-     "id": "s30",
+     "id": "s15",
      "rule": "test.relation",
      "inputs": [
-      "step:s29",
+      "step:s14",
       "given:op"
      ],
      "result": true,
      "reason": "the statement says <; the fractions say <"
-    },
-    {
-     "id": "s31",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s30"
-     ],
-     "result": true,
-     "reason": "write the answer"
     }
    ]
   }

@@ -8,27 +8,45 @@
   "w": 6,
   "story": [
    {
-    "text": "How many square units cover the rectangle?",
-    "situation": "area"
+    "text": "A rectangle is 8 units long and 6 units wide.",
+    "asks": []
    },
    {
-    "text": "How far is it around the rectangle?",
-    "situation": "perimeter"
+    "text": "How many square units cover it, and how many units is it around it?",
+    "asks": [
+     {
+      "situation": "area",
+      "q": [
+       8,
+       6
+      ]
+     },
+     {
+      "situation": "perimeter",
+      "q": [
+       8,
+       6,
+       8,
+       6
+      ]
+     }
+    ]
    }
   ]
  },
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s20",
    "steps": [
     {
      "id": "s1",
-     "rule": "op.area",
+     "rule": "op.mul",
      "inputs": [
-      "given:story#0"
+      "given:story#1"
      ],
      "result": "×",
-     "reason": "the area of a rectangle is rows of unit squares: length × width",
+     "reason": "rows of unit squares cover a rectangle: multiply the length by the width",
      "kind": "decision",
      "options": [
       "+",
@@ -36,26 +54,39 @@
       "×",
       "÷"
      ],
-     "feature": "what the sentence asks for"
+     "feature": "the situation the clause describes"
     },
     {
      "id": "s2",
+     "rule": "bind.mul",
+     "inputs": [
+      "given:story#1",
+      "step:s1"
+     ],
+     "result": [
+      8,
+      6
+     ],
+     "reason": "the numbers it works on: 8 × 6"
+    },
+    {
+     "id": "s3",
      "rule": "mul.fact",
      "inputs": [
-      "given:l",
-      "given:w"
+      "step:s2#0",
+      "step:s2#1"
      ],
      "result": 48,
      "reason": "8 × 6"
     },
     {
-     "id": "s3",
-     "rule": "op.perimeter",
+     "id": "s4",
+     "rule": "op.add",
      "inputs": [
       "given:story#1"
      ],
      "result": "+",
-     "reason": "the perimeter is the distance around: add the four sides",
+     "reason": "the distance around is the sides added together",
      "kind": "decision",
      "options": [
       "+",
@@ -63,23 +94,38 @@
       "×",
       "÷"
      ],
-     "feature": "what the sentence asks for"
+     "feature": "the situation the clause describes"
     },
     {
-     "id": "s4",
+     "id": "s5",
+     "rule": "bind.add",
+     "inputs": [
+      "given:story#1",
+      "step:s4"
+     ],
+     "result": [
+      8,
+      6,
+      8,
+      6
+     ],
+     "reason": "the numbers it works on: 8 + 6 + 8 + 6"
+    },
+    {
+     "id": "s6",
      "rule": "add.fact",
      "inputs": [
-      "given:l",
-      "given:w"
+      "step:s5#0",
+      "step:s5#1"
      ],
      "result": 14,
      "reason": "8 + 6"
     },
     {
-     "id": "s5",
+     "id": "s7",
      "rule": "pv.split",
      "inputs": [
-      "step:s4"
+      "step:s6"
      ],
      "result": [
       4,
@@ -88,10 +134,10 @@
      "reason": "write the total so far, 14, in the place-value chart, one digit per place"
     },
     {
-     "id": "s6",
+     "id": "s8",
      "rule": "pv.split",
      "inputs": [
-      "given:l"
+      "step:s5#2"
      ],
      "result": [
       8
@@ -99,20 +145,20 @@
      "reason": "write the next of the sides, 8, in the place-value chart, one digit per place"
     },
     {
-     "id": "s7",
+     "id": "s9",
      "rule": "add.fact",
      "inputs": [
-      "step:s5#0",
-      "step:s6#0"
+      "step:s7#0",
+      "step:s8#0"
      ],
      "result": 12,
-     "reason": "add the ones: 4 + 8"
+     "reason": "add the ones digits: 4 + 8"
     },
     {
-     "id": "s8",
+     "id": "s10",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s7"
+      "step:s9"
      ],
      "result": "carry",
      "reason": "12 is 10 or more: carry a ten to the tens",
@@ -124,38 +170,38 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s9",
+     "id": "s11",
      "rule": "pv.ones",
      "inputs": [
-      "step:s7"
+      "step:s9"
      ],
      "result": 2,
      "reason": "keep the 2 in the ones"
     },
     {
-     "id": "s10",
+     "id": "s12",
      "rule": "pv.tens",
      "inputs": [
-      "step:s7"
+      "step:s9"
      ],
      "result": 1,
      "reason": "the ten of 12 goes to the tens as 1"
     },
     {
-     "id": "s11",
+     "id": "s13",
      "rule": "add.fact",
      "inputs": [
-      "step:s5#1",
-      "step:s10"
+      "step:s7#1",
+      "step:s12"
      ],
      "result": 2,
      "reason": "and the 1 carried into the tens: 1 + 1"
     },
     {
-     "id": "s12",
+     "id": "s14",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s11"
+      "step:s13"
      ],
      "result": "no carry",
      "reason": "2 is less than 10: it stays in the tens",
@@ -167,20 +213,10 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s13",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s11",
-      "step:s9"
-     ],
-     "result": 22,
-     "reason": "read the sum off the chart: 22"
-    },
-    {
-     "id": "s14",
+     "id": "s15",
      "rule": "pv.split",
      "inputs": [
-      "given:w"
+      "step:s5#3"
      ],
      "result": [
       6
@@ -188,20 +224,20 @@
      "reason": "write the next of the sides, 6, in the place-value chart, one digit per place"
     },
     {
-     "id": "s15",
+     "id": "s16",
      "rule": "add.fact",
      "inputs": [
-      "step:s9",
-      "step:s14#0"
+      "step:s11",
+      "step:s15#0"
      ],
      "result": 8,
-     "reason": "add the ones: 2 + 6"
+     "reason": "add the ones digits: 2 + 6"
     },
     {
-     "id": "s16",
+     "id": "s17",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s15"
+      "step:s16"
      ],
      "result": "no carry",
      "reason": "8 is less than 10: it stays in the ones",
@@ -213,21 +249,30 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s17",
+     "id": "s18",
+     "rule": "copy",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 2,
+     "reason": "nothing in the other number's tens: bring the 2 down"
+    },
+    {
+     "id": "s19",
      "rule": "pv.compose",
      "inputs": [
-      "step:s11",
-      "step:s15"
+      "step:s18",
+      "step:s16"
      ],
      "result": 28,
      "reason": "read the sum off the chart: 28"
     },
     {
-     "id": "s18",
+     "id": "s20",
      "rule": "ans.state",
      "inputs": [
-      "step:s2",
-      "step:s17"
+      "step:s3",
+      "step:s19"
      ],
      "result": [
       48,

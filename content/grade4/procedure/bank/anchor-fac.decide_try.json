@@ -1,15 +1,16 @@
 {
  "id": "anchor-fac.decide_try",
  "family": "step:fac.decide_try",
- "numbers": "written (the inputs of MCAS-2024-12c step s24)",
+ "numbers": "written (the inputs of MCAS-2024-12c step s4)",
  "params": {},
  "givens": {
   "in0": 2,
-  "in1": 18
+  "in1": 36
  },
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s1",
    "steps": [
     {
      "id": "s1",
@@ -19,22 +20,13 @@
       "given:in1"
      ],
      "result": "try it",
-     "reason": "2 is not more than 18: a new pair is possible",
+     "reason": "from 2, 36: \"try it\", decided by whether the number to try is below the last partner found and at most 9",
      "kind": "decision",
      "options": [
       "try it",
       "stop"
      ],
-     "feature": "the number tried is not more than its quotient"
-    },
-    {
-     "id": "s2",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "try it",
-     "reason": "write the answer"
+     "feature": "the number to try is below the last partner found and at most 9"
     }
    ]
   }

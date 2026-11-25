@@ -1,19 +1,20 @@
 {
  "id": "anchor-pv.count_places",
  "family": "step:pv.count_places",
- "numbers": "written (the inputs of MCAS-2024-7c step s17)",
+ "numbers": "written (the inputs of MCAS-2025-14d step s5)",
  "params": {},
  "givens": {
   "in0": [
+   1,
    0,
-   5,
-   3,
-   5
+   9,
+   7
   ]
  },
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s1",
    "steps": [
     {
      "id": "s1",
@@ -22,16 +23,7 @@
       "given:in0"
      ],
      "result": 4,
-     "reason": "count the places of the first number: 4"
-    },
-    {
-     "id": "s2",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": 4,
-     "reason": "write the answer"
+     "reason": "from [1, 0, 9, 7]: 4"
     }
    ]
   }

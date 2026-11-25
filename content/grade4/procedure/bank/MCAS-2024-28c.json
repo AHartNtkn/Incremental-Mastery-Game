@@ -14,6 +14,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s36",
    "steps": [
     {
      "id": "s1",
@@ -51,6 +52,21 @@
     },
     {
      "id": "s4",
+     "rule": "dist.decide_from_number",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": "take it from the number",
+     "reason": "34 is below 64: the distance is 64 − 34",
+     "kind": "decision",
+     "options": [
+      "take the number from it",
+      "take it from the number"
+     ],
+     "feature": "the candidate is above the number"
+    },
+    {
+     "id": "s5",
      "rule": "pv.split",
      "inputs": [
       "step:s1#0"
@@ -59,10 +75,10 @@
       4,
       6
      ],
-     "reason": "write the larger, 64, in the place-value chart, one digit per place"
+     "reason": "write the number, 64, in the place-value chart, one digit per place"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "pv.split",
      "inputs": [
       "step:s2#0"
@@ -71,14 +87,14 @@
       4,
       3
      ],
-     "reason": "write the smaller, 34, in the place-value chart, one digit per place"
+     "reason": "write the candidate, 34, in the place-value chart, one digit per place"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s4#0",
-      "step:s5#0"
+      "step:s5#0",
+      "step:s6#0"
      ],
      "result": "no regroup",
      "reason": "4 is at least 4, so subtract the ones as they are",
@@ -90,21 +106,21 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "sub.fact",
      "inputs": [
-      "step:s4#0",
-      "step:s5#0"
+      "step:s5#0",
+      "step:s6#0"
      ],
      "result": 0,
-     "reason": "subtract the ones: 4 − 4"
+     "reason": "subtract the ones digits: 4 − 4"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s4#1",
-      "step:s5#1"
+      "step:s5#1",
+      "step:s6#1"
      ],
      "result": "no regroup",
      "reason": "6 is at least 3, so subtract the tens as they are",
@@ -116,27 +132,27 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "sub.fact",
      "inputs": [
-      "step:s4#1",
-      "step:s5#1"
+      "step:s5#1",
+      "step:s6#1"
      ],
      "result": 3,
-     "reason": "subtract the tens: 6 − 3"
+     "reason": "subtract the tens digits: 6 − 3"
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "pv.compose",
      "inputs": [
-      "step:s9",
-      "step:s7"
+      "step:s10",
+      "step:s8"
      ],
      "result": 30,
      "reason": "read the difference off the chart: 30"
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "dec.read",
      "inputs": [
       "given:cands#1"
@@ -148,33 +164,48 @@
      "reason": "0.16: 16 hundredths"
     },
     {
-     "id": "s12",
+     "id": "s13",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s11#0",
+      "step:s12#0",
       "step:s1#0"
      ],
      "result": "<",
      "reason": "is 16 above or below 64?"
     },
     {
-     "id": "s13",
+     "id": "s14",
+     "rule": "dist.decide_from_number",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "take it from the number",
+     "reason": "16 is below 64: the distance is 64 − 16",
+     "kind": "decision",
+     "options": [
+      "take the number from it",
+      "take it from the number"
+     ],
+     "feature": "the candidate is above the number"
+    },
+    {
+     "id": "s15",
      "rule": "pv.split",
      "inputs": [
-      "step:s11#0"
+      "step:s12#0"
      ],
      "result": [
       6,
       1
      ],
-     "reason": "write the smaller, 16, in the place-value chart, one digit per place"
+     "reason": "write the candidate, 16, in the place-value chart, one digit per place"
     },
     {
-     "id": "s14",
+     "id": "s16",
      "rule": "sub.decide_regroup",
      "inputs": [
-      "step:s4#0",
-      "step:s13#0"
+      "step:s5#0",
+      "step:s15#0"
      ],
      "result": "regroup",
      "reason": "4 is less than 6, so take a ten from the next place",
@@ -186,10 +217,10 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s15",
+     "id": "s17",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s4#1"
+      "step:s5#1"
      ],
      "result": "take one here",
      "reason": "the tens hold 6: take one here",
@@ -201,39 +232,39 @@
      "feature": "the next place holds 0"
     },
     {
-     "id": "s16",
+     "id": "s18",
      "rule": "sub.lend",
      "inputs": [
-      "step:s4#1"
+      "step:s5#1"
      ],
      "result": 5,
      "reason": "take one from the tens: 6 becomes 5"
     },
     {
-     "id": "s17",
+     "id": "s19",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s4#0"
+      "step:s5#0"
      ],
      "result": 14,
      "reason": "the ten you took joins the ones: 4 becomes 14"
     },
     {
-     "id": "s18",
+     "id": "s20",
      "rule": "sub.fact",
      "inputs": [
-      "step:s17",
-      "step:s13#0"
+      "step:s19",
+      "step:s15#0"
      ],
      "result": 8,
-     "reason": "subtract the ones: 14 − 6"
+     "reason": "subtract the ones digits: 14 − 6"
     },
     {
-     "id": "s19",
+     "id": "s21",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s16",
-      "step:s13#1"
+      "step:s18",
+      "step:s15#1"
      ],
      "result": "no regroup",
      "reason": "5 is at least 1, so subtract the tens as they are",
@@ -245,40 +276,40 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s20",
+     "id": "s22",
      "rule": "sub.fact",
      "inputs": [
-      "step:s16",
-      "step:s13#1"
+      "step:s18",
+      "step:s15#1"
      ],
      "result": 4,
-     "reason": "subtract the tens: 5 − 1"
+     "reason": "subtract the tens digits: 5 − 1"
     },
     {
-     "id": "s21",
+     "id": "s23",
      "rule": "pv.compose",
      "inputs": [
-      "step:s20",
-      "step:s18"
+      "step:s22",
+      "step:s20"
      ],
      "result": 48,
      "reason": "read the difference off the chart: 48"
     },
     {
-     "id": "s22",
+     "id": "s24",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s21",
-      "step:s10"
+      "step:s23",
+      "step:s11"
      ],
      "result": ">",
      "reason": "48 hundredths away, against 30 for the best so far"
     },
     {
-     "id": "s23",
+     "id": "s25",
      "rule": "cmp.decide_keep",
      "inputs": [
-      "step:s22"
+      "step:s24"
      ],
      "result": "keep the one you have",
      "reason": "0.34 is still closer",
@@ -290,7 +321,7 @@
      "feature": "the new candidate is closer than the best so far"
     },
     {
-     "id": "s24",
+     "id": "s26",
      "rule": "dec.read",
      "inputs": [
       "given:cands#2"
@@ -302,32 +333,47 @@
      "reason": "0.01: 1 hundredths"
     },
     {
-     "id": "s25",
+     "id": "s27",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s24#0",
+      "step:s26#0",
       "step:s1#0"
      ],
      "result": "<",
      "reason": "is 1 above or below 64?"
     },
     {
-     "id": "s26",
+     "id": "s28",
+     "rule": "dist.decide_from_number",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": "take it from the number",
+     "reason": "1 is below 64: the distance is 64 − 1",
+     "kind": "decision",
+     "options": [
+      "take the number from it",
+      "take it from the number"
+     ],
+     "feature": "the candidate is above the number"
+    },
+    {
+     "id": "s29",
      "rule": "pv.split",
      "inputs": [
-      "step:s24#0"
+      "step:s26#0"
      ],
      "result": [
       1
      ],
-     "reason": "write the smaller, 1, in the place-value chart, one digit per place"
+     "reason": "write the candidate, 1, in the place-value chart, one digit per place"
     },
     {
-     "id": "s27",
+     "id": "s30",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s4#0",
-      "step:s26#0"
+      "step:s5#0",
+      "step:s29#0"
      ],
      "result": "no regroup",
      "reason": "4 is at least 1, so subtract the ones as they are",
@@ -339,49 +385,49 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s28",
+     "id": "s31",
      "rule": "sub.fact",
      "inputs": [
-      "step:s4#0",
-      "step:s26#0"
+      "step:s5#0",
+      "step:s29#0"
      ],
      "result": 3,
-     "reason": "subtract the ones: 4 − 1"
+     "reason": "subtract the ones digits: 4 − 1"
     },
     {
-     "id": "s29",
+     "id": "s32",
      "rule": "copy",
      "inputs": [
-      "step:s4#1"
+      "step:s5#1"
      ],
      "result": 6,
-     "reason": "nothing to take from the tens: bring the 6 down"
+     "reason": "nothing in the other number's tens: bring the 6 down"
     },
     {
-     "id": "s30",
+     "id": "s33",
      "rule": "pv.compose",
      "inputs": [
-      "step:s29",
-      "step:s28"
+      "step:s32",
+      "step:s31"
      ],
      "result": 63,
      "reason": "read the difference off the chart: 63"
     },
     {
-     "id": "s31",
+     "id": "s34",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s30",
-      "step:s10"
+      "step:s33",
+      "step:s11"
      ],
      "result": ">",
      "reason": "63 hundredths away, against 30 for the best so far"
     },
     {
-     "id": "s32",
+     "id": "s35",
      "rule": "cmp.decide_keep",
      "inputs": [
-      "step:s31"
+      "step:s34"
      ],
      "result": "keep the one you have",
      "reason": "0.34 is still closer",
@@ -393,7 +439,7 @@
      "feature": "the new candidate is closer than the best so far"
     },
     {
-     "id": "s33",
+     "id": "s36",
      "rule": "ans.state",
      "inputs": [
       "given:cands#0"

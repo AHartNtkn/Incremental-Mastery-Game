@@ -11,6 +11,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
@@ -24,6 +25,22 @@
     },
     {
      "id": "s2",
+     "rule": "mix.decide_make_whole",
+     "inputs": [
+      "step:s1",
+      "given:a_d"
+     ],
+     "result": "make a whole",
+     "reason": "8 parts are at least 3: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole"
+    },
+    {
+     "id": "s3",
      "rule": "div.qdigit",
      "inputs": [
       "step:s1",
@@ -33,31 +50,31 @@
      "reason": "how many 3s fit in 8? 2"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "mul.fact",
      "inputs": [
-      "step:s2",
+      "step:s3",
       "given:a_d"
      ],
      "result": 6,
      "reason": "2 groups of 3 use up 6"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "sub.fact",
      "inputs": [
       "step:s1",
-      "step:s3"
+      "step:s4"
      ],
      "result": 2,
      "reason": "8 − 6"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "ans.state",
      "inputs": [
-      "step:s2",
-      "step:s4",
+      "step:s3",
+      "step:s5",
       "given:a_d"
      ],
      "result": [
@@ -65,7 +82,7 @@
       2,
       3
      ],
-     "reason": "2 wholes of 3 parts and 2 parts over"
+     "reason": "2 2/3"
     }
    ]
   }

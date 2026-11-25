@@ -1,15 +1,16 @@
 {
  "id": "anchor-div.decide_divide",
  "family": "step:div.decide_divide",
- "numbers": "written (the inputs of MCAS-2025-18 step s2)",
+ "numbers": "written (the inputs of MCAS-2024-3 step s2)",
  "params": {},
  "givens": {
-  "in0": 9,
-  "in1": 5
+  "in0": 7,
+  "in1": 2
  },
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s1",
    "steps": [
     {
      "id": "s1",
@@ -19,22 +20,13 @@
       "given:in1"
      ],
      "result": "divide",
-     "reason": "9 thousands is at least 5: make groups of 5",
+     "reason": "from 7, 2: \"divide\", decided by whether the number of these units is less than the divisor",
      "kind": "decision",
      "options": [
       "divide",
       "zero in this place"
      ],
      "feature": "the number of these units is less than the divisor"
-    },
-    {
-     "id": "s2",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "divide",
-     "reason": "write the answer"
     }
    ]
   }

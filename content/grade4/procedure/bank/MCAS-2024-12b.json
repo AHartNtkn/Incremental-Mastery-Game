@@ -8,23 +8,32 @@
   "l": 7,
   "story": [
    {
-    "text": "The area and one side are known. How long is the other side?",
-    "situation": "missing_factor"
+    "text": "A rectangle covers 49 square units and is 7 units long. How many units wide is it?",
+    "asks": [
+     {
+      "situation": "missing_factor",
+      "q": [
+       49,
+       7
+      ]
+     }
+    ]
    }
   ]
  },
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s3",
    "steps": [
     {
      "id": "s1",
-     "rule": "op.missing_factor",
+     "rule": "op.div",
      "inputs": [
       "given:story#0"
      ],
      "result": "÷",
-     "reason": "area is length × width, so the width is area ÷ length",
+     "reason": "the product and one factor are known: divide",
      "kind": "decision",
      "options": [
       "+",
@@ -32,26 +41,76 @@
       "×",
       "÷"
      ],
-     "feature": "what the sentence asks for"
+     "feature": "the situation the clause describes"
     },
     {
      "id": "s2",
-     "rule": "div.fact",
+     "rule": "bind.div",
      "inputs": [
-      "given:A",
-      "given:l"
+      "given:story#0",
+      "step:s1"
      ],
-     "result": 7,
-     "reason": "49 ÷ 7: 7 × 7 = 49"
+     "result": [
+      49,
+      7
+     ],
+     "reason": "the numbers it works on: 49 ÷ 7"
     },
     {
      "id": "s3",
-     "rule": "ans.state",
+     "rule": "div.fact",
      "inputs": [
-      "step:s2"
+      "step:s2#0",
+      "step:s2#1"
      ],
      "result": 7,
-     "reason": "write the answer"
+     "reason": "49 ÷ 7: 7 × 7 = 49"
+    }
+   ]
+  },
+  {
+   "method": "taught: missing factor by ×",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "op.mul",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": "×",
+     "reason": "the product and one factor are known: the factor times the other makes the product",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "the situation the clause describes"
+    },
+    {
+     "id": "s2",
+     "rule": "bind.mul",
+     "inputs": [
+      "given:story#0",
+      "step:s1"
+     ],
+     "result": [
+      7,
+      49
+     ],
+     "reason": "the numbers it works on: 7 × ? = 49"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "result": 7,
+     "reason": "7 × what is 49? 7"
     }
    ]
   }

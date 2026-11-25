@@ -1,14 +1,15 @@
 {
  "id": "anchor-pv.ones",
  "family": "step:pv.ones",
- "numbers": "written (the inputs of MCAS-2024-33 step s7)",
+ "numbers": "written (the inputs of MCAS-2024-12a step s11)",
  "params": {},
  "givens": {
-  "in0": 10
+  "in0": 12
  },
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s1",
    "steps": [
     {
      "id": "s1",
@@ -16,17 +17,8 @@
      "inputs": [
       "given:in0"
      ],
-     "result": 0,
-     "reason": "keep the 0 in the tens"
-    },
-    {
-     "id": "s2",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": 0,
-     "reason": "write the answer"
+     "result": 2,
+     "reason": "from 12: 2"
     }
    ]
   }

@@ -16,8 +16,9 @@ number facts included, needs an instructional account.
 Givens that are pictures (shapes cut into parts, a scale, a number line, a
 figure of rays, a protractor reading) are displayed objects, not numbers:
 what a learner counts or reads off them is a step (`cnt.*`, `line.*`,
-`ang.*`). A story is displayed as its sentences; recognising what a sentence
-asks for is a step (`op.*`, `rem.*`).
+`ang.*`). A story is displayed as its text, with its quantities; which operation a
+clause calls for (`op.*`), which quantities go into it (`bind.*`) and what
+to do with a remainder (`rem.*`) are steps.
 
 Revised after the first trace review (content/grade4/reviews/trace-review-1.md).
 """
@@ -34,6 +35,9 @@ def _digit(*xs):
 def _pow10(p):
     return _int(p) and p in (10, 100, 1000, 10000, 100000, 1000000)
 
+def _zeros(n):
+    return len(str(n)) - len(str(n).rstrip("0"))
+
 def _split(n):
     return [int(c) for c in reversed(str(n))]
 
@@ -41,6 +45,10 @@ def _dec_read(s):
     """'0.37' -> [37, 100]; '0.4' -> [4, 10]; '1.32' -> [132, 100]: the digits after the whole, counted in the last place's unit."""
     w, _, f = str(s).partition(".")
     return [int((w or "0") + f), 10 ** len(f)]
+
+def _dec_units(s, u):
+    x = _F(str(s)) * u
+    return int(x) if x.denominator == 1 else None
 
 def _dec_h(s):
     n, u = _dec_read(s)
@@ -128,6 +136,10 @@ def _scale(v):
         return "already the same"
     return "scale one fraction" if (v[1] % v[0] == 0 or v[0] % v[1] == 0) else "use the product of the denominators"
 
+def _ranks(v):
+    order = sorted(set(v))
+    return [order.index(x) for x in v]
+
 def _rel(a, b):
     return "<" if a < b else ">" if a > b else "="
 
@@ -135,18 +147,65 @@ def _term(k):
     """A count of one place's units written as a number: 36 tens is 360 (place k)."""
     return dict(role="execute", arity=1, run=lambda v: v[0] * 10 ** k, in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 999)
 
-def _is_sentence(x, *tags):
-    return isinstance(x, dict) and x.get("situation") in tags
+def _add_fact(a, b):
+    return _int(a, b) and min(a, b) >= 0 and min(a, b) <= 9 and max(a, b) <= 18 and a + b <= 19
 
 
-# the operation a sentence of a story calls for (goal: find its unknown)
-OPS = {
-    "equal_groups_total": "×", "share_equally": "÷", "how_many_groups": "÷", "missing_factor": "÷",
-    "join": "+", "take_away": "−", "missing_part": "−", "area": "×", "perimeter": "+",
-}
+# ---- stories (LOG item 27). A story is a list of parts: each part is a clause of the displayed text
+# with the quantities in it, and the relations it states ("asks"), each with its situation and its
+# operands `q` (values, in the order the inverse operation takes them: whole first, then the part
+# or the divisor). The learner reads the text; the asks are what the checker knows.
+DIRECT = {"equal_groups_total": "×", "area": "×", "join": "+", "perimeter": "+",
+          "take_away": "−", "missing_part": "−", "share_equally": "÷", "how_many_groups": "÷", "missing_factor": "÷"}
+OP_NAME = {"+": "add", "−": "sub", "×": "mul", "÷": "div"}
 
-def _op(tag, sym):
-    return _decision(lambda v: OPS.get(v[0].get("situation")), sym, 1, lambda v: _is_sentence(v[0], tag))
+def _missing_mul(k, total):
+    """`k × ? = total` is a recalled fact (the bounds of div.fact)."""
+    return _int(k, total) and 1 <= k <= 10 and 0 <= total <= 10 * k and total % k == 0
+
+def _missing_add(k, total):
+    return _int(k, total) and 0 <= k <= total and _add_fact(k, total - k)
+
+def _ops(ask):
+    """The operations that compute the ask's unknown with a grade 4 step: the inverse operation always;
+    for a missing factor or part, the direct operation too when the unknown is a recalled fact
+    (`k × ? = total`, `k + ? = total`; LOG item 28)."""
+    base = DIRECT[ask["situation"]]
+    q = ask["q"]
+    out = [base]
+    if base == "÷" and len(q) == 2 and _missing_mul(q[1], q[0]):
+        out.append("×")
+    if base == "−" and len(q) == 2 and _missing_add(q[1], q[0]):
+        out.append("+")
+    return out
+
+def _part(x):
+    return isinstance(x, dict) and isinstance(x.get("asks"), list) and isinstance(x.get("text"), str)
+
+def _bound(ask, sym, r):
+    base, q = DIRECT[ask["situation"]], ask["q"]
+    if sym not in _ops(ask) or not isinstance(r, list):
+        return False
+    if sym != base:                      # the direct form: known, then total (`k × ? = total`)
+        return r == [q[1], q[0]]
+    if sym in ("+", "×"):
+        return sorted(r) == sorted(q)
+    return r == list(q)
+
+def _op_choice(sym):
+    """Which operation the clause calls for: a decision keyed by the option picked (§7.15 item 13);
+    the situation the clause describes is its deciding feature."""
+    return dict(role="choose", arity=1, picks=sym, in_bounds=lambda v: _part(v[0]),
+                check=lambda v, r: r == sym and any(sym in _ops(a) for a in v[0]["asks"]))
+
+def _bind(sym):
+    """Which quantities go into the operation, in which order (note 43 Q1: the choice of operands is a
+    step): inputs the clause, the operation, and any earlier result the clause refers to."""
+    return dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 2 and _part(v[0]) and v[1] == sym,
+                check=lambda v, r: any(_bound(a, sym, r) for a in v[0]["asks"]) and all(x in r for x in v[2:]))
+
+def _leftover_kind(part):
+    return next((a["leftover"] for a in part["asks"] if "leftover" in a), None) if _part(part) else None
 
 
 PRODUCTIONS = {
@@ -173,6 +232,9 @@ PRODUCTIONS = {
     "pv.div10": dict(role="execute", arity=1, run=lambda v: v[0] // 10, in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 990 and v[0] % 10 == 0),
     "pv.times_pow10": dict(role="execute", arity=2, run=lambda v: v[0] * v[1],
                            in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 9_999 and _pow10(v[1])),
+    # the place a product of two places lands in: tens × tens make hundreds (inputs: the two place values, e.g. 20 and 30)
+    "pv.unit_product": dict(role="infer", arity=2, run=lambda v: 10 ** (_zeros(v[0]) + _zeros(v[1])),
+                            in_bounds=lambda v: _int(*v) and all(x >= 10 and len(str(x).rstrip("0")) == 1 for x in v)),
     "pv.half_unit": dict(role="execute", arity=1, run=lambda v: v[0] // 2, in_bounds=lambda v: _pow10(v[0])),
     "pv.units_in": dict(role="execute", arity=2, run=lambda v: v[0] // v[1],
                         in_bounds=lambda v: _pow10(v[0]) and _pow10(v[1]) and v[0] > v[1]),
@@ -181,6 +243,8 @@ PRODUCTIONS = {
                            and str(v[0]).rstrip("0") == str(v[1]).rstrip("0")),
     "pv.place_of": dict(role="recognize", arity=2, run=lambda v: v[0].index(v[1]) if v[1] in v[0] else None,
                         in_bounds=lambda v: isinstance(v[0], list) and _digit(v[1]) and v[0].count(v[1]) == 1),
+    # the value of a digit in place k (inputs: the digit, its place found by pv.place_of)
+    "pv.digit_value": dict(role="execute", arity=2, run=lambda v: v[0] * 10 ** v[1], in_bounds=lambda v: _digit(v[0]) and _int(v[1]) and 0 <= v[1] <= 6),
     "pv.count_places": dict(role="recognize", arity=1, run=lambda v: len(v[0]), in_bounds=lambda v: isinstance(v[0], list) and 1 <= len(v[0]) <= 7),
     "pv.ones": dict(role="execute", arity=1, run=lambda v: v[0] % 10, in_bounds=lambda v: _int(v[0]) and 10 <= v[0] <= 19),
     "pv.tens": dict(role="execute", arity=1, run=lambda v: v[0] // 10, in_bounds=lambda v: _int(v[0]) and 10 <= v[0] <= 19),
@@ -192,12 +256,26 @@ PRODUCTIONS = {
                                        lambda v: v[0] in ("<", ">", "=")),
     "cmp.decide_settled": _decision(lambda v: "compare the next place" if v[0] == "=" else "settled", "settled", 1,
                                     lambda v: v[0] in ("<", ">", "=")),
+    # lining up (inputs: place counts, or the digits of one place): the rank of each, ties sharing one
+    "ord.by_places": dict(role="infer", arity=None, run=lambda v: _ranks(v), in_bounds=lambda v: len(v) >= 2 and all(_int(x) and 1 <= x <= 7 for x in v)),
+    "ord.by_digit": dict(role="infer", arity=None, run=lambda v: _ranks(v), in_bounds=lambda v: len(v) >= 2 and _digit(*v)),
+    "ord.decide_settled": _decision(lambda v: "settled" if len(set(v[0])) == len(v[0]) else "compare the next place", "settled", 1, lambda v: isinstance(v[0], list)),
+    "ord.decide_next_place": _decision(lambda v: "settled" if len(set(v[0])) == len(v[0]) else "compare the next place", "compare the next place", 1, lambda v: isinstance(v[0], list)),
+    # comparing whole numbers: first by how many places (input: the relation of the place counts)
+    "cmp.decide_more_places": _decision(lambda v: "line up the places" if v[0] == "=" else "more places wins", "more places wins", 1, lambda v: v[0] in ("<", ">", "=")),
+    "cmp.decide_same_places": _decision(lambda v: "line up the places" if v[0] == "=" else "more places wins", "line up the places", 1, lambda v: v[0] in ("<", ">", "=")),
+    # comparing mixed numbers: first the wholes (input: their relation)
+    "mix.decide_wholes_differ": _decision(lambda v: "compare the fractions" if v[0] == "=" else "the wholes settle it", "the wholes settle it", 1, lambda v: v[0] in ("<", ">", "=")),
+    "mix.decide_wholes_equal": _decision(lambda v: "compare the fractions" if v[0] == "=" else "the wholes settle it", "compare the fractions", 1, lambda v: v[0] in ("<", ">", "=")),
     # keeping the best so far (closest, …): the relation of the new candidate's measure to the best's
     "cmp.decide_take": _decision(lambda v: "take the new one" if v[0] == "<" else "keep the one you have", "take the new one", 1, lambda v: v[0] in ("<", ">", "=")),
     "cmp.decide_keep": _decision(lambda v: "take the new one" if v[0] == "<" else "keep the one you have", "keep the one you have", 1, lambda v: v[0] in ("<", ">", "=")),
     # inserting into an ordered list: the relation of the new item to the one compared
     "ins.decide_here": _decision(lambda v: "place it here" if v[0] == ">" else "go lower", "place it here", 1, lambda v: v[0] in ("<", ">")),
     "ins.decide_lower": _decision(lambda v: "place it here" if v[0] == ">" else "go lower", "go lower", 1, lambda v: v[0] in ("<", ">")),
+    # the distance between two numbers: which to take from which (input: the candidate's relation to the number)
+    "dist.decide_from_candidate": _decision(lambda v: "take the number from it" if v[0] == ">" else "take it from the number", "take the number from it", 1, lambda v: v[0] in ("<", ">")),
+    "dist.decide_from_number": _decision(lambda v: "take the number from it" if v[0] == ">" else "take it from the number", "take it from the number", 1, lambda v: v[0] in ("<", ">")),
     "cmp.whole": dict(role="infer", arity=2, run=lambda v: _rel(*v), in_bounds=lambda v: _int(*v) and all(0 <= x <= 1000 for x in v)),
     "test.relation": dict(role="infer", arity=2, run=lambda v: v[0] == v[1], in_bounds=lambda v: all(x in ("<", ">", "=") for x in v)),
     "test.equal": dict(role="infer", arity=2, run=lambda v: v[0] == v[1], in_bounds=lambda v: _int(*v) or all(isinstance(x, list) for x in v)),
@@ -210,12 +288,24 @@ PRODUCTIONS = {
 
     # ---- facts (recalled in one step)
     "add.fact": dict(role="execute", arity=2, run=lambda v: v[0] + v[1], in_bounds=lambda v: _int(*v) and min(v) >= 0 and min(v) <= 9 and max(v) <= 18 and sum(v) <= 19),
-    "sub.fact": dict(role="execute", arity=2, run=lambda v: v[0] - v[1], in_bounds=lambda v: _int(*v) and 0 <= v[1] <= 9 and v[1] <= v[0] <= 19 and v[0] - v[1] <= 9),
+    # a subtraction fact is an addition fact read backwards: a − b where b + (a − b) is an addition fact
+    "sub.fact": dict(role="execute", arity=2, run=lambda v: v[0] - v[1], in_bounds=lambda v: _int(*v) and v[1] <= v[0] and _add_fact(v[1], v[0] - v[1])),
+    # a number take away itself leaves nothing
+    "sub.self": dict(role="infer", arity=2, run=lambda v: 0, in_bounds=lambda v: _int(*v) and v[0] == v[1] and v[0] >= 0),
+    # 1 group of a number is the number (inputs: the number, 1)
+    "mul.one": dict(role="infer", arity=2, run=lambda v: v[0], in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 9_999_999 and v[1] == 1),
+    # whether a place of a factor takes part in the partial products
+    "mul.decide_use": _decision(lambda v: "multiply this place" if v[0] else "skip this place", "multiply this place", 1, lambda v: _digit(v[0])),
+    "mul.decide_skip": _decision(lambda v: "multiply this place" if v[0] else "skip this place", "skip this place", 1, lambda v: _digit(v[0])),
     "mul.fact": dict(role="execute", arity=2, run=lambda v: v[0] * v[1], in_bounds=lambda v: _digit(*v)),
     "div.fact": dict(role="execute", arity=2, run=lambda v: v[0] // v[1],
                      in_bounds=lambda v: _int(*v) and 1 <= v[1] <= 10 and 0 <= v[0] <= 10 * v[1] and v[0] % v[1] == 0),
     "div.qdigit": dict(role="execute", arity=2, run=lambda v: v[0] // v[1],
                        in_bounds=lambda v: _int(*v) and 1 <= v[1] <= 9 and 0 <= v[0] < 10 * v[1]),
+    # divisibility by the ones digit (4.OA.4): input the ones digit
+    "test.even": dict(role="infer", arity=1, run=lambda v: v[0] % 2 == 0, in_bounds=lambda v: _digit(v[0])),
+    "test.ends_0_or_5": dict(role="infer", arity=1, run=lambda v: v[0] in (0, 5), in_bounds=lambda v: _digit(v[0])),
+    "test.ends_0": dict(role="infer", arity=1, run=lambda v: v[0] == 0, in_bounds=lambda v: _digit(v[0])),
     "test.divides": dict(role="infer", arity=2, run=lambda v: v[0] % v[1] == 0,
                          in_bounds=lambda v: _int(*v) and 1 <= v[1] <= 10 and 0 <= v[0] <= 10 * v[1]),
     "mul.double": dict(role="execute", arity=1, run=lambda v: 2 * v[0], in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 12),
@@ -238,17 +328,20 @@ PRODUCTIONS = {
     # ---- rounding
     "rnd.decide_up": _decision(lambda v: "round up" if v[0] >= 5 else "round down", "round up", 1, lambda v: _digit(v[0])),
     "rnd.decide_down": _decision(lambda v: "round up" if v[0] >= 5 else "round down", "round down", 1, lambda v: _digit(v[0])),
-    # inputs: the cards, the cards already placed, the card tried, the least and greatest numbers allowed
-    "card.fits": dict(role="infer", arity=None, run=lambda v: _fits(v[0], list(v[1:-2]), v[-2], v[-1]),
-                      in_bounds=lambda v: len(v) >= 4 and isinstance(v[0], list) and _digit(*v[0]) and _digit(*v[1:-2]) and _int(v[-2], v[-1])),
-    "card.decide_take": _decision(lambda v: "take this card" if v[0] else "try the next card", "take this card", 1, lambda v: isinstance(v[0], bool)),
-    "card.decide_next": _decision(lambda v: "take this card" if v[0] else "try the next card", "try the next card", 1, lambda v: isinstance(v[0], bool)),
+    # a card against the digit in the same place of the least (low) or greatest (high) number in the range
+    "card.decide_fits_low": _decision(lambda v: "too small" if v[0] == "<" else "it fits", "it fits", 1, lambda v: v[0] in ("<", "=", ">")),
+    "card.decide_too_small": _decision(lambda v: "too small" if v[0] == "<" else "it fits", "too small", 1, lambda v: v[0] in ("<", "=", ">")),
+    "card.decide_fits_high": _decision(lambda v: "too big" if v[0] == ">" else "it fits", "it fits", 1, lambda v: v[0] in ("<", "=", ">")),
+    "card.decide_too_big": _decision(lambda v: "too big" if v[0] == ">" else "it fits", "too big", 1, lambda v: v[0] in ("<", "=", ">")),
 
-    # ---- story sentences: what is asked, and what to do with a remainder
-    "rem.decide_round_up": _decision(lambda v: ("one more for what is left" if v[0].get("leftover") == "must_fit" else "drop what is left") if v[1] > 0 else None,
-                                     "one more for what is left", 2, lambda v: _is_sentence(v[0], "leftover") and _int(v[1])),
-    "rem.decide_drop": _decision(lambda v: ("one more for what is left" if v[0].get("leftover") == "must_fit" else "drop what is left") if v[1] > 0 else None,
-                                 "drop what is left", 2, lambda v: _is_sentence(v[0], "leftover") and _int(v[1])),
+    # ---- stories: what to do with a remainder, as the clause says
+    "rem.decide_round_up": _decision(lambda v: ("one more for what is left" if _leftover_kind(v[0]) == "must_fit" else "drop what is left") if v[1] > 0 else None,
+                                     "one more for what is left", 2, lambda v: _leftover_kind(v[0]) is not None and _int(v[1])),
+    "rem.decide_drop": _decision(lambda v: ("one more for what is left" if _leftover_kind(v[0]) == "must_fit" else "drop what is left") if v[1] > 0 else None,
+                                 "drop what is left", 2, lambda v: _leftover_kind(v[0]) is not None and _int(v[1])),
+    # the unknown of `k × ? = total` and `k + ? = total`, recalled (inputs: k, total)
+    "mul.missing_fact": dict(role="execute", arity=2, run=lambda v: v[1] // v[0], in_bounds=lambda v: _missing_mul(v[0], v[1])),
+    "add.missing_fact": dict(role="execute", arity=2, run=lambda v: v[1] - v[0], in_bounds=lambda v: _missing_add(v[0], v[1])),
 
     # ---- fractions
     "frac.decide_same": _decision(lambda v: _scale(v), "already the same", 2, lambda v: _int(*v) and min(v) >= 1),
@@ -267,6 +360,9 @@ PRODUCTIONS = {
                      in_bounds=lambda v: isinstance(v[0], str) and 1 <= len(str(v[0]).partition(".")[2]) <= 2 and _dec_read(v[0])[0] <= 999),
     "dec.digits": dict(role="execute", arity=1, run=lambda v: _dec_digits(v[0]),
                        in_bounds=lambda v: isinstance(v[0], str) and 1 <= len(str(v[0]).partition(".")[2]) <= 2),
+    # a decimal counted in tenths or hundredths: 1 is 10 tenths, 0.1 is 10 hundredths (inputs: the decimal, 10 or 100)
+    "dec.in_units": dict(role="execute", arity=2, run=lambda v: _dec_units(v[0], v[1]),
+                         in_bounds=lambda v: isinstance(v[0], str) and v[1] in (10, 100) and _dec_units(v[0], v[1]) is not None and _dec_units(v[0], v[1]) <= 999),
     "dec.write": dict(role="execute", arity=2, run=lambda v: _dec_w(v[0], v[1]),
                       in_bounds=lambda v: _int(*v) and v[1] in (10, 100) and 0 <= v[0] <= 999),
 
@@ -305,16 +401,23 @@ PRODUCTIONS = {
 
     # ---- factors
     "fac.one": dict(role="execute", arity=1, run=lambda v: [1, v[0]], in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 100),
-    # inputs: the number tried and its quotient; once the number tried passes its quotient, every pair has been met
-    "fac.decide_try": _decision(lambda v: "try it" if v[0] <= v[1] else "stop", "try it", 2, lambda v: _int(*v) and v[0] >= 1),
-    "fac.decide_stop": _decision(lambda v: "try it" if v[0] <= v[1] else "stop", "stop", 2, lambda v: _int(*v) and v[0] >= 1),
+    "fac.decide_pair": _decision(lambda v: "write the pair" if v[0] else "go on", "write the pair", 1, lambda v: isinstance(v[0], bool)),
+    "fac.decide_go_on": _decision(lambda v: "write the pair" if v[0] else "go on", "go on", 1, lambda v: isinstance(v[0], bool)),
+    # inputs: the number to try next and the partner of the last pair found; stop when it reaches that
+    # partner, or when the times tables are done (10; numbers below 100, LOG item 29)
+    "fac.decide_try": _decision(lambda v: "try it" if v[0] < v[1] and v[0] < 10 else "stop", "try it", 2, lambda v: _int(*v) and 2 <= v[0] and v[1] <= 99),
+    "fac.decide_stop": _decision(lambda v: "try it" if v[0] < v[1] and v[0] < 10 else "stop", "stop", 2, lambda v: _int(*v) and 2 <= v[0] and v[1] <= 99),
 
     # ---- equations
+    # the equation with a letter for the unknown: `total ÷ k = n` (the letter alone on the right) …
     "eq.write": dict(role="execute", arity=4, run=lambda v: f"{v[0]} {v[1]} {v[2]} = {v[3]}", in_bounds=lambda v: v[1] in ("+", "−", "×", "÷") and isinstance(v[3], str)),
+    # … or `k × n = total` (the letter in an operand slot)
+    "eq.write_missing": dict(role="execute", arity=4, run=lambda v: f"{v[0]} {v[1]} {v[2]} = {v[3]}", in_bounds=lambda v: v[1] in ("+", "×") and isinstance(v[2], str)),
 }
 
-for _tag, _sym in OPS.items():
-    PRODUCTIONS[f"op.{_tag}"] = _op(_tag, _sym)
+for _sym, _name in OP_NAME.items():
+    PRODUCTIONS[f"op.{_name}"] = _op_choice(_sym)
+    PRODUCTIONS[f"bind.{_name}"] = _bind(_sym)
 
 BASE = {"copy", "ans.state"}
 READERS = set()
@@ -341,8 +444,8 @@ def _mx(w, n, d):
     return _F(w * d + n, d)
 
 def _leftover(story, total, size):
-    s = next(x for x in story if x.get("situation") == "leftover")
-    return total // size + (1 if s.get("leftover") == "must_fit" and total % size else 0)
+    kind = next(k for k in map(_leftover_kind, story) if k)
+    return total // size + (1 if kind == "must_fit" and total % size else 0)
 
 def _cards_ok(g, r):
     if not _int(r) or sorted(str(r)) != sorted("".join(map(str, g["cards"]))) or _round(r, g["unit"]) != g["target"]:
@@ -442,7 +545,8 @@ CHECKERS = {
     "chain_mul_add": lambda g, p, r: r == g["n"] * g["p1"] + g["n"] * g["p2"],
     "chain_mul_group": lambda g, p, r: r == _leftover(g["story"], g["rows"] * g["per_row"], g["size"]),
     "chain_sub_div": lambda g, p, r: r == _leftover(g["story"], g["total"] - g["used"], g["size"]),
-    "equation_and_answer": lambda g, p, r: r == [f"{g['total']} ÷ {g['each']} = {g['letter']}", g["total"] // g["each"]],
+    "equation_and_answer": lambda g, p, r: isinstance(r, list) and len(r) == 2 and r[1] == g["total"] // g["each"] and r[0] in (
+        f"{g['total']} ÷ {g['each']} = {g['letter']}", f"{g['each']} × {g['letter']} = {g['total']}", f"{g['letter']} × {g['each']} = {g['total']}"),
 }
 
 # ---- single-step problems (anchors written where missing, P step 4): the result of one production on given inputs

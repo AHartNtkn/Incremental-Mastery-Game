@@ -12,6 +12,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s9",
    "steps": [
     {
      "id": "s1",
@@ -62,108 +63,51 @@
     },
     {
      "id": "s5",
-     "rule": "add.fact",
+     "rule": "copy",
      "inputs": [
-      "step:s3#0",
-      "step:s4#0"
+      "step:s3#0"
      ],
      "result": 0,
-     "reason": "add the ones: 0 + 0"
+     "reason": "0 in the other number's ones: bring the 0 down"
     },
     {
      "id": "s6",
-     "rule": "add.decide_no_carry",
+     "rule": "copy",
      "inputs": [
-      "step:s5"
+      "step:s3#1"
      ],
-     "result": "no carry",
-     "reason": "0 is less than 10: it stays in the ones",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
+     "result": 0,
+     "reason": "0 in the other number's tens: bring the 0 down"
     },
     {
      "id": "s7",
-     "rule": "add.fact",
+     "rule": "copy",
      "inputs": [
-      "step:s3#1",
-      "step:s4#1"
-     ],
-     "result": 0,
-     "reason": "add the tens: 0 + 0"
-    },
-    {
-     "id": "s8",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": "no carry",
-     "reason": "0 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s9",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s3#2",
       "step:s4#2"
      ],
      "result": 3,
-     "reason": "add the hundreds: 0 + 3"
+     "reason": "0 in the other number's hundreds: bring the 3 down"
     },
     {
-     "id": "s10",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": "no carry",
-     "reason": "3 is less than 10: it stays in the hundreds",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s11",
+     "id": "s8",
      "rule": "copy",
      "inputs": [
       "step:s3#3"
      ],
      "result": 4,
-     "reason": "nothing to add in the thousands: bring the 4 down"
+     "reason": "nothing in the other number's thousands: bring the 4 down"
     },
     {
-     "id": "s12",
+     "id": "s9",
      "rule": "pv.compose",
      "inputs": [
-      "step:s11",
-      "step:s9",
+      "step:s8",
       "step:s7",
+      "step:s6",
       "step:s5"
      ],
      "result": 4300,
      "reason": "read the sum off the chart: 4300"
-    },
-    {
-     "id": "s13",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s12"
-     ],
-     "result": 4300,
-     "reason": "write the answer"
     }
    ]
   }

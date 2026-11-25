@@ -10,6 +10,7 @@
  "traces": [
   {
    "method": "taught: 1 by 36",
+   "answer": "step:s5",
    "steps": [
     {
      "id": "s1",
@@ -70,6 +71,7 @@
   },
   {
    "method": "taught: 2 by 18",
+   "answer": "step:s20",
    "steps": [
     {
      "id": "s1",
@@ -104,6 +106,22 @@
     },
     {
      "id": "s4",
+     "rule": "fac.decide_try",
+     "inputs": [
+      "step:s3",
+      "step:s2#1"
+     ],
+     "result": "try it",
+     "reason": "2 is below the partner 36: a new pair is possible",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s5",
      "rule": "pv.split",
      "inputs": [
       "given:A"
@@ -115,10 +133,34 @@
      "reason": "write the area, 36, in the place-value chart, one digit per place"
     },
     {
-     "id": "s5",
+     "id": "s6",
+     "rule": "test.even",
+     "inputs": [
+      "step:s5#0"
+     ],
+     "result": true,
+     "reason": "the ones digit is 6: a number is a multiple of 2 when its ones digit is even"
+    },
+    {
+     "id": "s7",
+     "rule": "fac.decide_pair",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": "write the pair",
+     "reason": "2 divides it: write 2 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s8",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s4#1",
+      "step:s5#1",
       "step:s3"
      ],
      "result": "divide",
@@ -131,113 +173,50 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s6",
+     "id": "s9",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s4#1",
+      "step:s5#1",
       "step:s3"
      ],
      "result": 1,
-     "reason": "how many 2s fit in 3? 1, so 10 in each group"
-    },
-    {
-     "id": "s7",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s6",
-      "step:s3"
-     ],
-     "result": 2,
-     "reason": "1 × 2 = 2"
-    },
-    {
-     "id": "s8",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": 20,
-     "reason": "2 tens are used up: 10 × 2 = 20"
-    },
-    {
-     "id": "s9",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s8"
-     ],
-     "result": [
-      0,
-      2
-     ],
-     "reason": "write what is used, 20, in the place-value chart, one digit per place"
+     "reason": "how many 2s fit in 3 tens? 1, so 1 in the tens of the quotient"
     },
     {
      "id": "s10",
-     "rule": "sub.decide_no_regroup",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s4#0",
-      "step:s9#0"
+      "step:s9",
+      "step:s3"
      ],
-     "result": "no regroup",
-     "reason": "6 is at least 0, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "result": 2,
+     "reason": "1 × 2 = 2 tens used"
     },
     {
      "id": "s11",
      "rule": "sub.fact",
      "inputs": [
-      "step:s4#0",
-      "step:s9#0"
+      "step:s5#1",
+      "step:s10"
      ],
-     "result": 6,
-     "reason": "subtract the ones: 6 − 0"
+     "result": 1,
+     "reason": "3 − 2"
     },
     {
      "id": "s12",
-     "rule": "sub.decide_no_regroup",
+     "rule": "pv.count_units",
      "inputs": [
-      "step:s4#1",
-      "step:s9#1"
+      "step:s11",
+      "step:s5#0"
      ],
-     "result": "no regroup",
-     "reason": "3 is at least 2, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "result": 16,
+     "reason": "1 tens left and 6 ones make 16 ones"
     },
     {
      "id": "s13",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s4#1",
-      "step:s9#1"
-     ],
-     "result": 1,
-     "reason": "subtract the tens: 3 − 2"
-    },
-    {
-     "id": "s14",
-     "rule": "pv.count_units",
-     "inputs": [
-      "step:s13",
-      "step:s11"
-     ],
-     "result": 16,
-     "reason": "what is left has 16 ones"
-    },
-    {
-     "id": "s15",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s14",
+      "step:s12",
       "step:s3"
      ],
      "result": "divide",
@@ -250,126 +229,47 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s16",
+     "id": "s14",
      "rule": "div.qdigit",
+     "inputs": [
+      "step:s12",
+      "step:s3"
+     ],
+     "result": 8,
+     "reason": "how many 2s fit in 16 ones? 8, so 8 in the ones of the quotient"
+    },
+    {
+     "id": "s15",
+     "rule": "mul.fact",
      "inputs": [
       "step:s14",
       "step:s3"
      ],
-     "result": 8,
-     "reason": "how many 2s fit in 16? 8, so 8 in each group"
+     "result": 16,
+     "reason": "8 × 2 = 16 ones used"
+    },
+    {
+     "id": "s16",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s12",
+      "step:s15"
+     ],
+     "result": 0,
+     "reason": "16 − 16"
     },
     {
      "id": "s17",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s16",
-      "step:s3"
-     ],
-     "result": 16,
-     "reason": "8 × 2 = 16"
-    },
-    {
-     "id": "s18",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s17"
-     ],
-     "result": [
-      6,
-      1
-     ],
-     "reason": "write what is used, 16, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s19",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s11",
-      "step:s18#0"
-     ],
-     "result": "no regroup",
-     "reason": "6 is at least 6, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s20",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s11",
-      "step:s18#0"
-     ],
-     "result": 0,
-     "reason": "subtract the ones: 6 − 6"
-    },
-    {
-     "id": "s21",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s13",
-      "step:s18#1"
-     ],
-     "result": "no regroup",
-     "reason": "1 is at least 1, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s22",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s13",
-      "step:s18#1"
-     ],
-     "result": 0,
-     "reason": "subtract the tens: 1 − 1"
-    },
-    {
-     "id": "s23",
      "rule": "pv.compose",
      "inputs": [
-      "step:s6",
-      "step:s16"
+      "step:s9",
+      "step:s14"
      ],
      "result": 18,
      "reason": "read the quotient: the groups from each place off the chart: 18"
     },
     {
-     "id": "s24",
-     "rule": "fac.decide_try",
-     "inputs": [
-      "step:s3",
-      "step:s23"
-     ],
-     "result": "try it",
-     "reason": "2 is not more than 18: a new pair is possible",
-     "kind": "decision",
-     "options": [
-      "try it",
-      "stop"
-     ],
-     "feature": "the number tried is not more than its quotient"
-    },
-    {
-     "id": "s25",
-     "rule": "test.zero",
-     "inputs": [
-      "step:s20"
-     ],
-     "result": true,
-     "reason": "0 left over: 2 × 18 = 36"
-    },
-    {
-     "id": "s26",
+     "id": "s18",
      "rule": "test.equal",
      "inputs": [
       "step:s3",
@@ -379,7 +279,7 @@
      "reason": "2 is not 6"
     },
     {
-     "id": "s27",
+     "id": "s19",
      "rule": "test.equal",
      "inputs": [
       "step:s3",
@@ -389,11 +289,11 @@
      "reason": "2 is not 6, so the rectangle is a different one"
     },
     {
-     "id": "s28",
+     "id": "s20",
      "rule": "ans.state",
      "inputs": [
       "step:s3",
-      "step:s23"
+      "step:s17"
      ],
      "result": [
       2,
@@ -405,6 +305,7 @@
   },
   {
    "method": "taught: 3 by 12",
+   "answer": "step:s33",
    "steps": [
     {
      "id": "s1",
@@ -439,6 +340,22 @@
     },
     {
      "id": "s4",
+     "rule": "fac.decide_try",
+     "inputs": [
+      "step:s3",
+      "step:s2#1"
+     ],
+     "result": "try it",
+     "reason": "2 is below the partner 36: a new pair is possible",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s5",
      "rule": "pv.split",
      "inputs": [
       "given:A"
@@ -450,10 +367,34 @@
      "reason": "write the area, 36, in the place-value chart, one digit per place"
     },
     {
-     "id": "s5",
+     "id": "s6",
+     "rule": "test.even",
+     "inputs": [
+      "step:s5#0"
+     ],
+     "result": true,
+     "reason": "the ones digit is 6: a number is a multiple of 2 when its ones digit is even"
+    },
+    {
+     "id": "s7",
+     "rule": "fac.decide_pair",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": "write the pair",
+     "reason": "2 divides it: write 2 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s8",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s4#1",
+      "step:s5#1",
       "step:s3"
      ],
      "result": "divide",
@@ -466,113 +407,50 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s6",
+     "id": "s9",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s4#1",
+      "step:s5#1",
       "step:s3"
      ],
      "result": 1,
-     "reason": "how many 2s fit in 3? 1, so 10 in each group"
-    },
-    {
-     "id": "s7",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s6",
-      "step:s3"
-     ],
-     "result": 2,
-     "reason": "1 × 2 = 2"
-    },
-    {
-     "id": "s8",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": 20,
-     "reason": "2 tens are used up: 10 × 2 = 20"
-    },
-    {
-     "id": "s9",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s8"
-     ],
-     "result": [
-      0,
-      2
-     ],
-     "reason": "write what is used, 20, in the place-value chart, one digit per place"
+     "reason": "how many 2s fit in 3 tens? 1, so 1 in the tens of the quotient"
     },
     {
      "id": "s10",
-     "rule": "sub.decide_no_regroup",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s4#0",
-      "step:s9#0"
+      "step:s9",
+      "step:s3"
      ],
-     "result": "no regroup",
-     "reason": "6 is at least 0, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "result": 2,
+     "reason": "1 × 2 = 2 tens used"
     },
     {
      "id": "s11",
      "rule": "sub.fact",
      "inputs": [
-      "step:s4#0",
-      "step:s9#0"
+      "step:s5#1",
+      "step:s10"
      ],
-     "result": 6,
-     "reason": "subtract the ones: 6 − 0"
+     "result": 1,
+     "reason": "3 − 2"
     },
     {
      "id": "s12",
-     "rule": "sub.decide_no_regroup",
+     "rule": "pv.count_units",
      "inputs": [
-      "step:s4#1",
-      "step:s9#1"
+      "step:s11",
+      "step:s5#0"
      ],
-     "result": "no regroup",
-     "reason": "3 is at least 2, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "result": 16,
+     "reason": "1 tens left and 6 ones make 16 ones"
     },
     {
      "id": "s13",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s4#1",
-      "step:s9#1"
-     ],
-     "result": 1,
-     "reason": "subtract the tens: 3 − 2"
-    },
-    {
-     "id": "s14",
-     "rule": "pv.count_units",
-     "inputs": [
-      "step:s13",
-      "step:s11"
-     ],
-     "result": 16,
-     "reason": "what is left has 16 ones"
-    },
-    {
-     "id": "s15",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s14",
+      "step:s12",
       "step:s3"
      ],
      "result": "divide",
@@ -585,126 +463,47 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s16",
+     "id": "s14",
      "rule": "div.qdigit",
+     "inputs": [
+      "step:s12",
+      "step:s3"
+     ],
+     "result": 8,
+     "reason": "how many 2s fit in 16 ones? 8, so 8 in the ones of the quotient"
+    },
+    {
+     "id": "s15",
+     "rule": "mul.fact",
      "inputs": [
       "step:s14",
       "step:s3"
      ],
-     "result": 8,
-     "reason": "how many 2s fit in 16? 8, so 8 in each group"
+     "result": 16,
+     "reason": "8 × 2 = 16 ones used"
+    },
+    {
+     "id": "s16",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s12",
+      "step:s15"
+     ],
+     "result": 0,
+     "reason": "16 − 16"
     },
     {
      "id": "s17",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s16",
-      "step:s3"
-     ],
-     "result": 16,
-     "reason": "8 × 2 = 16"
-    },
-    {
-     "id": "s18",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s17"
-     ],
-     "result": [
-      6,
-      1
-     ],
-     "reason": "write what is used, 16, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s19",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s11",
-      "step:s18#0"
-     ],
-     "result": "no regroup",
-     "reason": "6 is at least 6, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s20",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s11",
-      "step:s18#0"
-     ],
-     "result": 0,
-     "reason": "subtract the ones: 6 − 6"
-    },
-    {
-     "id": "s21",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s13",
-      "step:s18#1"
-     ],
-     "result": "no regroup",
-     "reason": "1 is at least 1, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s22",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s13",
-      "step:s18#1"
-     ],
-     "result": 0,
-     "reason": "subtract the tens: 1 − 1"
-    },
-    {
-     "id": "s23",
      "rule": "pv.compose",
      "inputs": [
-      "step:s6",
-      "step:s16"
+      "step:s9",
+      "step:s14"
      ],
      "result": 18,
      "reason": "read the quotient: the groups from each place off the chart: 18"
     },
     {
-     "id": "s24",
-     "rule": "fac.decide_try",
-     "inputs": [
-      "step:s3",
-      "step:s23"
-     ],
-     "result": "try it",
-     "reason": "2 is not more than 18: a new pair is possible",
-     "kind": "decision",
-     "options": [
-      "try it",
-      "stop"
-     ],
-     "feature": "the number tried is not more than its quotient"
-    },
-    {
-     "id": "s25",
-     "rule": "test.zero",
-     "inputs": [
-      "step:s20"
-     ],
-     "result": true,
-     "reason": "0 left over: 2 × 18 = 36"
-    },
-    {
-     "id": "s26",
+     "id": "s18",
      "rule": "cnt.next",
      "inputs": [
       "step:s3"
@@ -713,11 +512,27 @@
      "reason": "try 3 as a side"
     },
     {
-     "id": "s27",
+     "id": "s19",
+     "rule": "fac.decide_try",
+     "inputs": [
+      "step:s18",
+      "step:s17"
+     ],
+     "result": "try it",
+     "reason": "3 is below the partner 18: a new pair is possible",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s20",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s4#1",
-      "step:s26"
+      "step:s5#1",
+      "step:s18"
      ],
      "result": "divide",
      "reason": "3 tens is at least 3: make groups of 3",
@@ -729,104 +544,41 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s28",
+     "id": "s21",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s4#1",
-      "step:s26"
+      "step:s5#1",
+      "step:s18"
      ],
      "result": 1,
-     "reason": "how many 3s fit in 3? 1, so 10 in each group"
+     "reason": "how many 3s fit in 3 tens? 1, so 1 in the tens of the quotient"
     },
     {
-     "id": "s29",
+     "id": "s22",
      "rule": "mul.fact",
      "inputs": [
-      "step:s28",
-      "step:s26"
+      "step:s21",
+      "step:s18"
      ],
      "result": 3,
-     "reason": "1 × 3 = 3"
+     "reason": "1 × 3 = 3 tens used"
     },
     {
-     "id": "s30",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s29"
-     ],
-     "result": 30,
-     "reason": "3 tens are used up: 10 × 3 = 30"
-    },
-    {
-     "id": "s31",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s30"
-     ],
-     "result": [
-      0,
-      3
-     ],
-     "reason": "write what is used, 30, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s32",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s4#0",
-      "step:s31#0"
-     ],
-     "result": "no regroup",
-     "reason": "6 is at least 0, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s33",
+     "id": "s23",
      "rule": "sub.fact",
      "inputs": [
-      "step:s4#0",
-      "step:s31#0"
-     ],
-     "result": 6,
-     "reason": "subtract the ones: 6 − 0"
-    },
-    {
-     "id": "s34",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s4#1",
-      "step:s31#1"
-     ],
-     "result": "no regroup",
-     "reason": "3 is at least 3, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s35",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s4#1",
-      "step:s31#1"
+      "step:s5#1",
+      "step:s22"
      ],
      "result": 0,
-     "reason": "subtract the tens: 3 − 3"
+     "reason": "3 − 3"
     },
     {
-     "id": "s36",
+     "id": "s24",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s33",
-      "step:s26"
+      "step:s5#0",
+      "step:s18"
      ],
      "result": "divide",
      "reason": "6 ones is at least 3: make groups of 3",
@@ -838,123 +590,95 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s37",
+     "id": "s25",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s33",
-      "step:s26"
+      "step:s5#0",
+      "step:s18"
      ],
      "result": 2,
-     "reason": "how many 3s fit in 6? 2, so 2 in each group"
+     "reason": "how many 3s fit in 6 ones? 2, so 2 in the ones of the quotient"
     },
     {
-     "id": "s38",
+     "id": "s26",
      "rule": "mul.fact",
      "inputs": [
-      "step:s37",
-      "step:s26"
+      "step:s25",
+      "step:s18"
      ],
      "result": 6,
-     "reason": "2 × 3 = 6"
+     "reason": "2 × 3 = 6 ones used"
     },
     {
-     "id": "s39",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s38"
-     ],
-     "result": [
-      6
-     ],
-     "reason": "write what is used, 6, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s40",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s33",
-      "step:s39#0"
-     ],
-     "result": "no regroup",
-     "reason": "6 is at least 6, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s41",
+     "id": "s27",
      "rule": "sub.fact",
      "inputs": [
-      "step:s33",
-      "step:s39#0"
+      "step:s5#0",
+      "step:s26"
      ],
      "result": 0,
-     "reason": "subtract the ones: 6 − 6"
+     "reason": "6 − 6"
     },
     {
-     "id": "s42",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s28",
-      "step:s37"
-     ],
-     "result": 12,
-     "reason": "read the quotient: the groups from each place off the chart: 12"
-    },
-    {
-     "id": "s43",
-     "rule": "fac.decide_try",
-     "inputs": [
-      "step:s26",
-      "step:s42"
-     ],
-     "result": "try it",
-     "reason": "3 is not more than 12: a new pair is possible",
-     "kind": "decision",
-     "options": [
-      "try it",
-      "stop"
-     ],
-     "feature": "the number tried is not more than its quotient"
-    },
-    {
-     "id": "s44",
+     "id": "s28",
      "rule": "test.zero",
      "inputs": [
-      "step:s41"
+      "step:s27"
      ],
      "result": true,
-     "reason": "0 left over: 3 × 12 = 36"
+     "reason": "0 left over: nothing left, so it divides"
     },
     {
-     "id": "s45",
+     "id": "s29",
+     "rule": "fac.decide_pair",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": "write the pair",
+     "reason": "3 divides it: write 3 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s21",
+      "step:s25"
+     ],
+     "result": 12,
+     "reason": "read the quotient: the partner off the chart: 12"
+    },
+    {
+     "id": "s31",
      "rule": "test.equal",
      "inputs": [
-      "step:s26",
+      "step:s18",
       "given:l"
      ],
      "result": false,
      "reason": "3 is not 6"
     },
     {
-     "id": "s46",
+     "id": "s32",
      "rule": "test.equal",
      "inputs": [
-      "step:s26",
+      "step:s18",
       "step:s1"
      ],
      "result": false,
      "reason": "3 is not 6, so the rectangle is a different one"
     },
     {
-     "id": "s47",
+     "id": "s33",
      "rule": "ans.state",
      "inputs": [
-      "step:s26",
-      "step:s42"
+      "step:s18",
+      "step:s30"
      ],
      "result": [
       3,
@@ -966,6 +690,7 @@
   },
   {
    "method": "taught: 4 by 9",
+   "answer": "step:s38",
    "steps": [
     {
      "id": "s1",
@@ -1000,6 +725,22 @@
     },
     {
      "id": "s4",
+     "rule": "fac.decide_try",
+     "inputs": [
+      "step:s3",
+      "step:s2#1"
+     ],
+     "result": "try it",
+     "reason": "2 is below the partner 36: a new pair is possible",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s5",
      "rule": "pv.split",
      "inputs": [
       "given:A"
@@ -1011,10 +752,34 @@
      "reason": "write the area, 36, in the place-value chart, one digit per place"
     },
     {
-     "id": "s5",
+     "id": "s6",
+     "rule": "test.even",
+     "inputs": [
+      "step:s5#0"
+     ],
+     "result": true,
+     "reason": "the ones digit is 6: a number is a multiple of 2 when its ones digit is even"
+    },
+    {
+     "id": "s7",
+     "rule": "fac.decide_pair",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": "write the pair",
+     "reason": "2 divides it: write 2 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s8",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s4#1",
+      "step:s5#1",
       "step:s3"
      ],
      "result": "divide",
@@ -1027,113 +792,50 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s6",
+     "id": "s9",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s4#1",
+      "step:s5#1",
       "step:s3"
      ],
      "result": 1,
-     "reason": "how many 2s fit in 3? 1, so 10 in each group"
-    },
-    {
-     "id": "s7",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s6",
-      "step:s3"
-     ],
-     "result": 2,
-     "reason": "1 × 2 = 2"
-    },
-    {
-     "id": "s8",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": 20,
-     "reason": "2 tens are used up: 10 × 2 = 20"
-    },
-    {
-     "id": "s9",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s8"
-     ],
-     "result": [
-      0,
-      2
-     ],
-     "reason": "write what is used, 20, in the place-value chart, one digit per place"
+     "reason": "how many 2s fit in 3 tens? 1, so 1 in the tens of the quotient"
     },
     {
      "id": "s10",
-     "rule": "sub.decide_no_regroup",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s4#0",
-      "step:s9#0"
+      "step:s9",
+      "step:s3"
      ],
-     "result": "no regroup",
-     "reason": "6 is at least 0, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "result": 2,
+     "reason": "1 × 2 = 2 tens used"
     },
     {
      "id": "s11",
      "rule": "sub.fact",
      "inputs": [
-      "step:s4#0",
-      "step:s9#0"
+      "step:s5#1",
+      "step:s10"
      ],
-     "result": 6,
-     "reason": "subtract the ones: 6 − 0"
+     "result": 1,
+     "reason": "3 − 2"
     },
     {
      "id": "s12",
-     "rule": "sub.decide_no_regroup",
+     "rule": "pv.count_units",
      "inputs": [
-      "step:s4#1",
-      "step:s9#1"
+      "step:s11",
+      "step:s5#0"
      ],
-     "result": "no regroup",
-     "reason": "3 is at least 2, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "result": 16,
+     "reason": "1 tens left and 6 ones make 16 ones"
     },
     {
      "id": "s13",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s4#1",
-      "step:s9#1"
-     ],
-     "result": 1,
-     "reason": "subtract the tens: 3 − 2"
-    },
-    {
-     "id": "s14",
-     "rule": "pv.count_units",
-     "inputs": [
-      "step:s13",
-      "step:s11"
-     ],
-     "result": 16,
-     "reason": "what is left has 16 ones"
-    },
-    {
-     "id": "s15",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s14",
+      "step:s12",
       "step:s3"
      ],
      "result": "divide",
@@ -1146,126 +848,47 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s16",
+     "id": "s14",
      "rule": "div.qdigit",
+     "inputs": [
+      "step:s12",
+      "step:s3"
+     ],
+     "result": 8,
+     "reason": "how many 2s fit in 16 ones? 8, so 8 in the ones of the quotient"
+    },
+    {
+     "id": "s15",
+     "rule": "mul.fact",
      "inputs": [
       "step:s14",
       "step:s3"
      ],
-     "result": 8,
-     "reason": "how many 2s fit in 16? 8, so 8 in each group"
+     "result": 16,
+     "reason": "8 × 2 = 16 ones used"
+    },
+    {
+     "id": "s16",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s12",
+      "step:s15"
+     ],
+     "result": 0,
+     "reason": "16 − 16"
     },
     {
      "id": "s17",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s16",
-      "step:s3"
-     ],
-     "result": 16,
-     "reason": "8 × 2 = 16"
-    },
-    {
-     "id": "s18",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s17"
-     ],
-     "result": [
-      6,
-      1
-     ],
-     "reason": "write what is used, 16, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s19",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s11",
-      "step:s18#0"
-     ],
-     "result": "no regroup",
-     "reason": "6 is at least 6, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s20",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s11",
-      "step:s18#0"
-     ],
-     "result": 0,
-     "reason": "subtract the ones: 6 − 6"
-    },
-    {
-     "id": "s21",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s13",
-      "step:s18#1"
-     ],
-     "result": "no regroup",
-     "reason": "1 is at least 1, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s22",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s13",
-      "step:s18#1"
-     ],
-     "result": 0,
-     "reason": "subtract the tens: 1 − 1"
-    },
-    {
-     "id": "s23",
      "rule": "pv.compose",
      "inputs": [
-      "step:s6",
-      "step:s16"
+      "step:s9",
+      "step:s14"
      ],
      "result": 18,
      "reason": "read the quotient: the groups from each place off the chart: 18"
     },
     {
-     "id": "s24",
-     "rule": "fac.decide_try",
-     "inputs": [
-      "step:s3",
-      "step:s23"
-     ],
-     "result": "try it",
-     "reason": "2 is not more than 18: a new pair is possible",
-     "kind": "decision",
-     "options": [
-      "try it",
-      "stop"
-     ],
-     "feature": "the number tried is not more than its quotient"
-    },
-    {
-     "id": "s25",
-     "rule": "test.zero",
-     "inputs": [
-      "step:s20"
-     ],
-     "result": true,
-     "reason": "0 left over: 2 × 18 = 36"
-    },
-    {
-     "id": "s26",
+     "id": "s18",
      "rule": "cnt.next",
      "inputs": [
       "step:s3"
@@ -1274,11 +897,27 @@
      "reason": "try 3 as a side"
     },
     {
-     "id": "s27",
+     "id": "s19",
+     "rule": "fac.decide_try",
+     "inputs": [
+      "step:s18",
+      "step:s17"
+     ],
+     "result": "try it",
+     "reason": "3 is below the partner 18: a new pair is possible",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s20",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s4#1",
-      "step:s26"
+      "step:s5#1",
+      "step:s18"
      ],
      "result": "divide",
      "reason": "3 tens is at least 3: make groups of 3",
@@ -1290,104 +929,41 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s28",
+     "id": "s21",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s4#1",
-      "step:s26"
+      "step:s5#1",
+      "step:s18"
      ],
      "result": 1,
-     "reason": "how many 3s fit in 3? 1, so 10 in each group"
+     "reason": "how many 3s fit in 3 tens? 1, so 1 in the tens of the quotient"
     },
     {
-     "id": "s29",
+     "id": "s22",
      "rule": "mul.fact",
      "inputs": [
-      "step:s28",
-      "step:s26"
+      "step:s21",
+      "step:s18"
      ],
      "result": 3,
-     "reason": "1 × 3 = 3"
+     "reason": "1 × 3 = 3 tens used"
     },
     {
-     "id": "s30",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s29"
-     ],
-     "result": 30,
-     "reason": "3 tens are used up: 10 × 3 = 30"
-    },
-    {
-     "id": "s31",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s30"
-     ],
-     "result": [
-      0,
-      3
-     ],
-     "reason": "write what is used, 30, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s32",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s4#0",
-      "step:s31#0"
-     ],
-     "result": "no regroup",
-     "reason": "6 is at least 0, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s33",
+     "id": "s23",
      "rule": "sub.fact",
      "inputs": [
-      "step:s4#0",
-      "step:s31#0"
-     ],
-     "result": 6,
-     "reason": "subtract the ones: 6 − 0"
-    },
-    {
-     "id": "s34",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s4#1",
-      "step:s31#1"
-     ],
-     "result": "no regroup",
-     "reason": "3 is at least 3, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s35",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s4#1",
-      "step:s31#1"
+      "step:s5#1",
+      "step:s22"
      ],
      "result": 0,
-     "reason": "subtract the tens: 3 − 3"
+     "reason": "3 − 3"
     },
     {
-     "id": "s36",
+     "id": "s24",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s33",
-      "step:s26"
+      "step:s5#0",
+      "step:s18"
      ],
      "result": "divide",
      "reason": "6 ones is at least 3: make groups of 3",
@@ -1399,241 +975,155 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s37",
+     "id": "s25",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s33",
-      "step:s26"
+      "step:s5#0",
+      "step:s18"
      ],
      "result": 2,
-     "reason": "how many 3s fit in 6? 2, so 2 in each group"
+     "reason": "how many 3s fit in 6 ones? 2, so 2 in the ones of the quotient"
     },
     {
-     "id": "s38",
+     "id": "s26",
      "rule": "mul.fact",
      "inputs": [
-      "step:s37",
-      "step:s26"
+      "step:s25",
+      "step:s18"
      ],
      "result": 6,
-     "reason": "2 × 3 = 6"
+     "reason": "2 × 3 = 6 ones used"
     },
     {
-     "id": "s39",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s38"
-     ],
-     "result": [
-      6
-     ],
-     "reason": "write what is used, 6, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s40",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s33",
-      "step:s39#0"
-     ],
-     "result": "no regroup",
-     "reason": "6 is at least 6, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s41",
+     "id": "s27",
      "rule": "sub.fact",
      "inputs": [
-      "step:s33",
-      "step:s39#0"
+      "step:s5#0",
+      "step:s26"
      ],
      "result": 0,
-     "reason": "subtract the ones: 6 − 6"
+     "reason": "6 − 6"
     },
     {
-     "id": "s42",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s28",
-      "step:s37"
-     ],
-     "result": 12,
-     "reason": "read the quotient: the groups from each place off the chart: 12"
-    },
-    {
-     "id": "s43",
-     "rule": "fac.decide_try",
-     "inputs": [
-      "step:s26",
-      "step:s42"
-     ],
-     "result": "try it",
-     "reason": "3 is not more than 12: a new pair is possible",
-     "kind": "decision",
-     "options": [
-      "try it",
-      "stop"
-     ],
-     "feature": "the number tried is not more than its quotient"
-    },
-    {
-     "id": "s44",
+     "id": "s28",
      "rule": "test.zero",
      "inputs": [
-      "step:s41"
+      "step:s27"
      ],
      "result": true,
-     "reason": "0 left over: 3 × 12 = 36"
+     "reason": "0 left over: nothing left, so it divides"
     },
     {
-     "id": "s45",
+     "id": "s29",
+     "rule": "fac.decide_pair",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": "write the pair",
+     "reason": "3 divides it: write 3 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s21",
+      "step:s25"
+     ],
+     "result": 12,
+     "reason": "read the quotient: the partner off the chart: 12"
+    },
+    {
+     "id": "s31",
      "rule": "cnt.next",
      "inputs": [
-      "step:s26"
+      "step:s18"
      ],
      "result": 4,
      "reason": "try 4 as a side"
     },
     {
-     "id": "s46",
-     "rule": "div.qdigit",
-     "inputs": [
-      "given:A",
-      "step:s45"
-     ],
-     "result": 9,
-     "reason": "how many 4s fit in 36? 9"
-    },
-    {
-     "id": "s47",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s46",
-      "step:s45"
-     ],
-     "result": 36,
-     "reason": "9 groups of 4 use up 36"
-    },
-    {
-     "id": "s48",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s47"
-     ],
-     "result": [
-      6,
-      3
-     ],
-     "reason": "write what is used, 36, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s49",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s4#0",
-      "step:s48#0"
-     ],
-     "result": "no regroup",
-     "reason": "6 is at least 6, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s50",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s4#0",
-      "step:s48#0"
-     ],
-     "result": 0,
-     "reason": "subtract the ones: 6 − 6"
-    },
-    {
-     "id": "s51",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s4#1",
-      "step:s48#1"
-     ],
-     "result": "no regroup",
-     "reason": "3 is at least 3, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s52",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s4#1",
-      "step:s48#1"
-     ],
-     "result": 0,
-     "reason": "subtract the tens: 3 − 3"
-    },
-    {
-     "id": "s53",
+     "id": "s32",
      "rule": "fac.decide_try",
      "inputs": [
-      "step:s45",
-      "step:s46"
+      "step:s31",
+      "step:s30"
      ],
      "result": "try it",
-     "reason": "4 is not more than 9: a new pair is possible",
+     "reason": "4 is below the partner 12: a new pair is possible",
      "kind": "decision",
      "options": [
       "try it",
       "stop"
      ],
-     "feature": "the number tried is not more than its quotient"
+     "feature": "the number to try is below the last partner found and at most 9"
     },
     {
-     "id": "s54",
-     "rule": "test.zero",
+     "id": "s33",
+     "rule": "test.divides",
      "inputs": [
-      "step:s50"
+      "given:A",
+      "step:s31"
      ],
      "result": true,
-     "reason": "0 left over: 4 × 9 = 36"
+     "reason": "is 36 in the 4s facts?"
     },
     {
-     "id": "s55",
+     "id": "s34",
+     "rule": "fac.decide_pair",
+     "inputs": [
+      "step:s33"
+     ],
+     "result": "write the pair",
+     "reason": "4 divides it: write 4 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s35",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "step:s31",
+      "given:A"
+     ],
+     "result": 9,
+     "reason": "4 × what is 36? 9"
+    },
+    {
+     "id": "s36",
      "rule": "test.equal",
      "inputs": [
-      "step:s45",
+      "step:s31",
       "given:l"
      ],
      "result": false,
      "reason": "4 is not 6"
     },
     {
-     "id": "s56",
+     "id": "s37",
      "rule": "test.equal",
      "inputs": [
-      "step:s45",
+      "step:s31",
       "step:s1"
      ],
      "result": false,
      "reason": "4 is not 6, so the rectangle is a different one"
     },
     {
-     "id": "s57",
+     "id": "s38",
      "rule": "ans.state",
      "inputs": [
-      "step:s45",
-      "step:s46"
+      "step:s31",
+      "step:s35"
      ],
      "result": [
       4,

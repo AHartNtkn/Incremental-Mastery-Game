@@ -13,6 +13,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s25",
    "steps": [
     {
      "id": "s1",
@@ -68,7 +69,7 @@
       "step:s2#0"
      ],
      "result": 5,
-     "reason": "subtract the ones: 8 − 3"
+     "reason": "subtract the ones digits: 8 − 3"
     },
     {
      "id": "s5",
@@ -127,7 +128,7 @@
       "step:s2#1"
      ],
      "result": 5,
-     "reason": "subtract the tens: 11 − 6"
+     "reason": "subtract the tens digits: 11 − 6"
     },
     {
      "id": "s10",
@@ -186,7 +187,7 @@
       "step:s2#2"
      ],
      "result": 7,
-     "reason": "subtract the hundreds: 12 − 5"
+     "reason": "subtract the hundreds digits: 12 − 5"
     },
     {
      "id": "s15",
@@ -278,14 +279,32 @@
       "step:s2#3"
      ],
      "result": 2,
-     "reason": "subtract the thousands: 11 − 9"
+     "reason": "subtract the thousands digits: 11 − 9"
     },
     {
      "id": "s23",
+     "rule": "copy",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": 9,
+     "reason": "nothing in the other number's ten-thousands: bring the 9 down"
+    },
+    {
+     "id": "s24",
+     "rule": "copy",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": 5,
+     "reason": "nothing in the other number's hundred-thousands: bring the 5 down"
+    },
+    {
+     "id": "s25",
      "rule": "pv.compose",
      "inputs": [
-      "step:s18",
-      "step:s20",
+      "step:s24",
+      "step:s23",
       "step:s22",
       "step:s14",
       "step:s9",
@@ -293,15 +312,6 @@
      ],
      "result": 592755,
      "reason": "read the difference off the chart: 592755"
-    },
-    {
-     "id": "s24",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s23"
-     ],
-     "result": 592755,
-     "reason": "write the answer"
     }
    ]
   }

@@ -13,27 +13,45 @@
   "days": 5,
   "story": [
    {
-    "text": "The distances in one day are added.",
-    "situation": "join"
+    "text": "Each day a runner runs 7/8 mile, then 5/8 mile, then 3/8 mile.",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       7,
+       5,
+       3
+      ]
+     }
+    ]
    },
    {
-    "text": "The same is done every day. How far in all?",
-    "situation": "equal_groups_total"
+    "text": "How many miles does the runner run in 5 days?",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       5,
+       15
+      ]
+     }
+    ]
    }
   ]
  },
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s27",
    "steps": [
     {
      "id": "s1",
-     "rule": "op.join",
+     "rule": "op.add",
      "inputs": [
       "given:story#0"
      ],
      "result": "+",
-     "reason": "one day's distances together: add",
+     "reason": "the amounts are put together: add",
      "kind": "decision",
      "options": [
       "+",
@@ -41,36 +59,50 @@
       "×",
       "÷"
      ],
-     "feature": "what the sentence asks for"
+     "feature": "the situation the clause describes"
     },
     {
      "id": "s2",
-     "rule": "add.fact",
+     "rule": "bind.add",
      "inputs": [
-      "given:nums#0",
-      "given:nums#1"
+      "given:story#0",
+      "step:s1"
      ],
-     "result": 12,
-     "reason": "7 + 5"
+     "result": [
+      7,
+      5,
+      3
+     ],
+     "reason": "the numbers it works on: 7/8 + 5/8 + 3/8: parts of size 1/8"
     },
     {
      "id": "s3",
      "rule": "add.fact",
      "inputs": [
-      "step:s2",
-      "given:nums#2"
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "result": 12,
+     "reason": "7 + 5"
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s3",
+      "step:s2#2"
      ],
      "result": 15,
      "reason": "12 + 3"
     },
     {
-     "id": "s4",
-     "rule": "op.equal_groups_total",
+     "id": "s5",
+     "rule": "op.mul",
      "inputs": [
       "given:story#1"
      ],
      "result": "×",
-     "reason": "the same distance every day: multiply",
+     "reason": "equal groups, and the total is not known: multiply",
      "kind": "decision",
      "options": [
       "+",
@@ -78,13 +110,27 @@
       "×",
       "÷"
      ],
-     "feature": "what the sentence asks for"
+     "feature": "the situation the clause describes"
     },
     {
-     "id": "s5",
+     "id": "s6",
+     "rule": "bind.mul",
+     "inputs": [
+      "given:story#1",
+      "step:s5",
+      "step:s4"
+     ],
+     "result": [
+      5,
+      15
+     ],
+     "reason": "the numbers it works on: 5 × 15/8"
+    },
+    {
+     "id": "s7",
      "rule": "pv.split",
      "inputs": [
-      "step:s3"
+      "step:s6#1"
      ],
      "result": [
       5,
@@ -93,84 +139,63 @@
      "reason": "write the parts in one day, 15, in the place-value chart, one digit per place"
     },
     {
-     "id": "s6",
-     "rule": "pv.decide_term",
-     "inputs": [
-      "step:s5#1"
-     ],
-     "result": "write a term",
-     "reason": "1 in the tens: write its value",
-     "kind": "decision",
-     "options": [
-      "write a term",
-      "no term"
-     ],
-     "feature": "the digit in this place is not 0"
-    },
-    {
-     "id": "s7",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s5#1"
-     ],
-     "result": 10,
-     "reason": "1 tens is 10"
-    },
-    {
      "id": "s8",
-     "rule": "pv.decide_term",
+     "rule": "mul.decide_use",
      "inputs": [
-      "step:s5#0"
+      "step:s7#1"
      ],
-     "result": "write a term",
-     "reason": "5 in the ones: write its value",
+     "result": "multiply this place",
+     "reason": "1 tens in the parts in one day: multiply it",
      "kind": "decision",
      "options": [
-      "write a term",
-      "no term"
+      "multiply this place",
+      "skip this place"
      ],
      "feature": "the digit in this place is not 0"
     },
     {
      "id": "s9",
-     "rule": "mul.fact",
+     "rule": "mul.decide_use",
      "inputs": [
-      "step:s5#1",
-      "given:days"
+      "step:s7#0"
      ],
-     "result": 5,
-     "reason": "10 × 5: first 1 × 5"
+     "result": "multiply this place",
+     "reason": "5 ones in the parts in one day: multiply it",
+     "kind": "decision",
+     "options": [
+      "multiply this place",
+      "skip this place"
+     ],
+     "feature": "the digit in this place is not 0"
     },
     {
      "id": "s10",
-     "rule": "pv.term_tens",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s9"
+      "step:s7#1",
+      "step:s6#0"
      ],
-     "result": 50,
-     "reason": "1 × 5 = 5, and these are tens: 10 × 5 = 50"
+     "result": 5,
+     "reason": "1 × 5 = 5"
     },
     {
      "id": "s11",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s5#0",
-      "given:days"
-     ],
-     "result": 25,
-     "reason": "5 × 5: first 5 × 5"
-    },
-    {
-     "id": "s12",
-     "rule": "pv.split",
+     "rule": "pv.term_tens",
      "inputs": [
       "step:s10"
      ],
-     "result": [
-      0,
-      5
+     "result": 50,
+     "reason": "1 tens × 5 = 5 tens, which is 50"
+    },
+    {
+     "id": "s12",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s7#0",
+      "step:s6#0"
      ],
-     "reason": "write the total so far, 50, in the place-value chart, one digit per place"
+     "result": 25,
+     "reason": "5 × 5 = 25"
     },
     {
      "id": "s13",
@@ -179,45 +204,41 @@
       "step:s11"
      ],
      "result": [
+      0,
+      5
+     ],
+     "reason": "write the total so far, 50, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": [
       5,
       2
      ],
      "reason": "write the next of the partial products, 25, in the place-value chart, one digit per place"
     },
     {
-     "id": "s14",
-     "rule": "add.fact",
+     "id": "s15",
+     "rule": "copy",
      "inputs": [
-      "step:s12#0",
-      "step:s13#0"
+      "step:s14#0"
      ],
      "result": 5,
-     "reason": "add the ones: 0 + 5"
-    },
-    {
-     "id": "s15",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s14"
-     ],
-     "result": "no carry",
-     "reason": "5 is less than 10: it stays in the ones",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
+     "reason": "0 in the other number's ones: bring the 5 down"
     },
     {
      "id": "s16",
      "rule": "add.fact",
      "inputs": [
-      "step:s12#1",
-      "step:s13#1"
+      "step:s13#1",
+      "step:s14#1"
      ],
      "result": 7,
-     "reason": "add the tens: 5 + 2"
+     "reason": "add the tens digits: 5 + 2"
     },
     {
      "id": "s17",
@@ -239,13 +260,29 @@
      "rule": "pv.compose",
      "inputs": [
       "step:s16",
-      "step:s14"
+      "step:s15"
      ],
      "result": 75,
      "reason": "read the sum off the chart: 75"
     },
     {
      "id": "s19",
+     "rule": "mix.decide_make_whole",
+     "inputs": [
+      "step:s18",
+      "given:d"
+     ],
+     "result": "make a whole",
+     "reason": "75 parts are at least 8: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole"
+    },
+    {
+     "id": "s20",
      "rule": "div.qdigit",
      "inputs": [
       "step:s18",
@@ -255,20 +292,20 @@
      "reason": "how many 8s fit in 75? 9"
     },
     {
-     "id": "s20",
+     "id": "s21",
      "rule": "mul.fact",
      "inputs": [
-      "step:s19",
+      "step:s20",
       "given:d"
      ],
      "result": 72,
      "reason": "9 groups of 8 use up 72"
     },
     {
-     "id": "s21",
+     "id": "s22",
      "rule": "pv.split",
      "inputs": [
-      "step:s20"
+      "step:s21"
      ],
      "result": [
       2,
@@ -277,11 +314,11 @@
      "reason": "write what is used, 72, in the place-value chart, one digit per place"
     },
     {
-     "id": "s22",
+     "id": "s23",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s14",
-      "step:s21#0"
+      "step:s15",
+      "step:s22#0"
      ],
      "result": "no regroup",
      "reason": "5 is at least 2, so subtract the ones as they are",
@@ -293,21 +330,21 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s23",
+     "id": "s24",
      "rule": "sub.fact",
      "inputs": [
-      "step:s14",
-      "step:s21#0"
+      "step:s15",
+      "step:s22#0"
      ],
      "result": 3,
-     "reason": "subtract the ones: 5 − 2"
+     "reason": "subtract the ones digits: 5 − 2"
     },
     {
-     "id": "s24",
+     "id": "s25",
      "rule": "sub.decide_no_regroup",
      "inputs": [
       "step:s16",
-      "step:s21#1"
+      "step:s22#1"
      ],
      "result": "no regroup",
      "reason": "7 is at least 7, so subtract the tens as they are",
@@ -319,21 +356,21 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s25",
+     "id": "s26",
      "rule": "sub.fact",
      "inputs": [
       "step:s16",
-      "step:s21#1"
+      "step:s22#1"
      ],
      "result": 0,
-     "reason": "subtract the tens: 7 − 7"
+     "reason": "subtract the tens digits: 7 − 7"
     },
     {
-     "id": "s26",
+     "id": "s27",
      "rule": "ans.state",
      "inputs": [
-      "step:s19",
-      "step:s23",
+      "step:s20",
+      "step:s24",
       "given:d"
      ],
      "result": [
@@ -341,7 +378,7 @@
       3,
       8
      ],
-     "reason": "9 wholes and 3/8"
+     "reason": "9 3/8"
     }
    ]
   }

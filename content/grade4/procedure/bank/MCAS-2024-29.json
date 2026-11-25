@@ -14,29 +14,10 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
-     "rule": "cnt.intervals",
-     "inputs": [
-      "given:line"
-     ],
-     "result": 10,
-     "reason": "count the equal intervals between the two labels"
-    },
-    {
-     "id": "s2",
-     "rule": "line.tick_unit",
-     "inputs": [
-      "given:start",
-      "given:end",
-      "step:s1"
-     ],
-     "result": 10,
-     "reason": "from 0 to 1 in 10 equal steps: each tick is one tenth"
-    },
-    {
-     "id": "s3",
      "rule": "dec.read",
      "inputs": [
       "given:x"
@@ -48,22 +29,52 @@
      "reason": "0.6: 6 tenths"
     },
     {
-     "id": "s4",
-     "rule": "line.count_on",
+     "id": "s2",
+     "rule": "dec.in_units",
      "inputs": [
-      "step:s3#0"
+      "given:end",
+      "step:s1#1"
      ],
-     "result": 6,
-     "reason": "count 6 ticks on from 0"
+     "result": 10,
+     "reason": "the end, 1, is 10 tenths"
+    },
+    {
+     "id": "s3",
+     "rule": "cnt.intervals",
+     "inputs": [
+      "given:line"
+     ],
+     "result": 10,
+     "reason": "count the equal intervals between the two labels"
+    },
+    {
+     "id": "s4",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": 1,
+     "reason": "10 ÷ 10: 10 × 1 = 10"
     },
     {
      "id": "s5",
-     "rule": "ans.state",
+     "rule": "div.fact",
      "inputs": [
+      "step:s1#0",
       "step:s4"
      ],
      "result": 6,
-     "reason": "write the answer"
+     "reason": "6 ÷ 1: 1 × 6 = 6"
+    },
+    {
+     "id": "s6",
+     "rule": "line.count_on",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 6,
+     "reason": "count 6 ticks on from 0"
     }
    ]
   }

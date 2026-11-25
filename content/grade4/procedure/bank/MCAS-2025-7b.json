@@ -11,6 +11,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s25",
    "steps": [
     {
      "id": "s1",
@@ -81,115 +82,67 @@
     },
     {
      "id": "s7",
-     "rule": "add.fact",
+     "rule": "copy",
      "inputs": [
-      "step:s5#0",
       "step:s6#0"
      ],
      "result": 1,
-     "reason": "add the ones: 0 + 1"
+     "reason": "0 in the other number's ones: bring the 1 down"
     },
     {
      "id": "s8",
-     "rule": "add.decide_no_carry",
+     "rule": "copy",
      "inputs": [
-      "step:s7"
-     ],
-     "result": "no carry",
-     "reason": "1 is less than 10: it stays in the ones",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s9",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s5#1",
       "step:s6#1"
      ],
      "result": 3,
-     "reason": "add the tens: 0 + 3"
+     "reason": "0 in the other number's tens: bring the 3 down"
     },
     {
-     "id": "s10",
-     "rule": "add.decide_no_carry",
+     "id": "s9",
+     "rule": "copy",
      "inputs": [
-      "step:s9"
-     ],
-     "result": "no carry",
-     "reason": "3 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s11",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s5#2",
       "step:s6#2"
      ],
      "result": 8,
-     "reason": "add the hundreds: 0 + 8"
+     "reason": "0 in the other number's hundreds: bring the 8 down"
     },
     {
-     "id": "s12",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": "no carry",
-     "reason": "8 is less than 10: it stays in the hundreds",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s13",
+     "id": "s10",
      "rule": "copy",
      "inputs": [
       "step:s5#3"
      ],
      "result": 3,
-     "reason": "nothing to add in the thousands: bring the 3 down"
+     "reason": "nothing in the other number's thousands: bring the 3 down"
     },
     {
-     "id": "s14",
+     "id": "s11",
      "rule": "copy",
      "inputs": [
       "step:s5#4"
      ],
      "result": 1,
-     "reason": "nothing to add in the ten-thousands: bring the 1 down"
+     "reason": "nothing in the other number's ten-thousands: bring the 1 down"
     },
     {
-     "id": "s15",
+     "id": "s12",
      "rule": "pv.compose",
      "inputs": [
-      "step:s14",
-      "step:s13",
       "step:s11",
+      "step:s10",
       "step:s9",
+      "step:s8",
       "step:s7"
      ],
      "result": 13831,
      "reason": "read the sum off the chart: 13831"
     },
     {
-     "id": "s16",
+     "id": "s13",
      "rule": "pv.split",
      "inputs": [
-      "step:s15"
+      "step:s12"
      ],
      "result": [
       1,
@@ -201,16 +154,16 @@
      "reason": "write the number named, 13,831, in the place-value chart, one digit per place"
     },
     {
-     "id": "s17",
+     "id": "s14",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s16"
+      "step:s13"
      ],
      "result": 5,
      "reason": "count the places of the number named: 5"
     },
     {
-     "id": "s18",
+     "id": "s15",
      "rule": "pv.split",
      "inputs": [
       "given:b"
@@ -225,54 +178,54 @@
      "reason": "write the other number, 13,084, in the place-value chart, one digit per place"
     },
     {
-     "id": "s19",
+     "id": "s16",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s18"
+      "step:s15"
      ],
      "result": 5,
      "reason": "count the places of the other number: 5"
     },
     {
-     "id": "s20",
-     "rule": "cmp.digits",
+     "id": "s17",
+     "rule": "cmp.whole",
      "inputs": [
-      "step:s17",
-      "step:s19"
+      "step:s14",
+      "step:s16"
      ],
      "result": "=",
      "reason": "5 places and 5 places"
     },
     {
-     "id": "s21",
-     "rule": "cmp.decide_next_place",
+     "id": "s18",
+     "rule": "cmp.decide_same_places",
      "inputs": [
-      "step:s20"
+      "step:s17"
      ],
-     "result": "compare the next place",
+     "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
      "kind": "decision",
      "options": [
-      "compare the next place",
-      "settled"
+      "more places wins",
+      "line up the places"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "one number has more places"
     },
     {
-     "id": "s22",
+     "id": "s19",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s16#4",
-      "step:s18#4"
+      "step:s13#4",
+      "step:s15#4"
      ],
      "result": "=",
      "reason": "compare the ten-thousands: 1 and 1"
     },
     {
-     "id": "s23",
+     "id": "s20",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "step:s22"
+      "step:s19"
      ],
      "result": "compare the next place",
      "reason": "the ten-thousands are equal: go to the next place",
@@ -284,20 +237,20 @@
      "feature": "the digits compared so far are equal"
     },
     {
-     "id": "s24",
+     "id": "s21",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s16#3",
-      "step:s18#3"
+      "step:s13#3",
+      "step:s15#3"
      ],
      "result": "=",
      "reason": "compare the thousands: 3 and 3"
     },
     {
-     "id": "s25",
+     "id": "s22",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "step:s24"
+      "step:s21"
      ],
      "result": "compare the next place",
      "reason": "the thousands are equal: go to the next place",
@@ -309,20 +262,20 @@
      "feature": "the digits compared so far are equal"
     },
     {
-     "id": "s26",
+     "id": "s23",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s16#2",
-      "step:s18#2"
+      "step:s13#2",
+      "step:s15#2"
      ],
      "result": ">",
      "reason": "compare the hundreds: 8 and 0"
     },
     {
-     "id": "s27",
+     "id": "s24",
      "rule": "cmp.decide_settled",
      "inputs": [
-      "step:s26"
+      "step:s23"
      ],
      "result": "settled",
      "reason": "the hundreds differ, so that settles it",
@@ -334,23 +287,14 @@
      "feature": "the digits compared so far are equal"
     },
     {
-     "id": "s28",
+     "id": "s25",
      "rule": "test.relation",
      "inputs": [
-      "step:s26",
+      "step:s23",
       "given:op"
      ],
      "result": true,
      "reason": "the statement says >; the numbers say >"
-    },
-    {
-     "id": "s29",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s28"
-     ],
-     "result": true,
-     "reason": "write the answer"
     }
    ]
   }

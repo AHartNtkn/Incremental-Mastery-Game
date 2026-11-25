@@ -22,8 +22,8 @@ step of the trace. Revised after the first trace review
 (content/grade4/reviews/trace-review-1.md).
 """
 import itertools
-from teacher import (Trace, ans, op, chart, compose, as_number, term, expanded, column_add, column_sub,
-                     add_any, sub_any, add_many, multiply, divide, quotient, divides, factor_pairs, compare_big,
+from teacher import (Trace, ans, setup, unknown, make_wholes, chart, compose, as_number, term, expanded, column_add, column_sub,
+                     add_any, sub_any, sub_many, add_many, multiply, divide, quotient, divides, partner, pair_decision, factor_pairs, compare_big, count_places,
                      round_to, common_scale, frac_compare, to_improper, compare_mixed, mixed_add, mixed_sub,
                      mixed_answer, read_dec, PLACE, P)
 
@@ -41,27 +41,56 @@ def family(fid, givens, requested, params, checker, fixed=None):
         cls.givens = list(givens) + [k for k in fixed if k not in givens]
         cls.fixed = fixed
         orig = cls.draw
+        tell = getattr(cls, "tell", None)
+
+        def finish(g):
+            """Givens as displayed: the story told from the numbers, and the family's fixed givens."""
+            return {**(tell(g) if tell else g), **fixed}
 
         def draw(*a, **k):
             g = orig(*a, **k)
-            return {**g, **fixed} if g else g
+            return finish(g) if g else g
         cls.draw = staticmethod(draw)
+        cls.finish = staticmethod(finish)
         if not hasattr(cls, "solve_all"):
-            cls.solve_all = staticmethod(lambda g, _s=cls.solve: [("taught", _run(_s, g))])
+            cls.solve_all = staticmethod(lambda g, _s=cls.solve: _run_all(_s, g))
         FAMILIES[fid] = cls
         return cls
     return deco
 
 
-def _run(solve, g, *a):
+def _run(solve, g, *a, forced=None):
     t = Trace(dict(g))
+    t.forced = dict(forced or {})
     solve(t, *a)
     return t
 
 
-def S(situation, text, **kw):
-    """A sentence of a story: its text and the situation it describes."""
-    return {"text": text, "situation": situation, **kw}
+def _run_all(solve, g, *a):
+    """One trace per taught method (§7.16 rule 11): where a step admits more than one method
+    (Trace.pick), run each, depth first. The first is named "taught"; the others by their choices."""
+    out, stack = [], [{}]
+    while stack:
+        forced = stack.pop()
+        t = _run(solve, g, *a, forced=forced)
+        for n, (key, o, opts, label) in enumerate(t.taken):
+            if key in forced:
+                continue
+            prefix = {k: x for k, x, _, _ in t.taken[:n]}
+            for alt in opts[1:]:
+                stack.append({**prefix, key: alt})
+        alts = [f"{label} by {o}" for key, o, opts, label in t.taken if o != opts[0]]
+        out.append(("taught: " + ", ".join(alts) if alts else "taught", t))
+    return out
+
+
+def Pt(text, *asks):
+    """A part of a story: a clause of the displayed text and the relations it states (productions.py, stories)."""
+    return {"text": text, "asks": list(asks)}
+
+
+def A(situation, q, **kw):
+    return {"situation": situation, "q": list(q), **kw}
 
 
 def ndig(r, k):
@@ -72,18 +101,14 @@ def items(t, name):
     return [t.g(name)[i] for i in range(len(t.givens[name]))]
 
 
-def leftover(t, sentence, q, rem):
+def leftover(t, part, q, rem):
     """What the story does with what is left over: one more group for it, or leave it out."""
-    opts = (["one more for what is left", "drop what is left"], "the sentence says every item must be placed")
-    if sentence.value.get("leftover") == "must_fit":
-        t.step("rem.decide_round_up", [sentence, rem], f"{rem.value} are left over and they must go somewhere: one more", opts)
+    opts = (["one more for what is left", "drop what is left"], "what the question says about every item")
+    if P._leftover_kind(part.value) == "must_fit":
+        t.step("rem.decide_round_up", [part, rem], f"{rem.value} are left over and every one must go somewhere: one more", opts)
         return t.step("cnt.next", [q], f"{q.value} + 1")
-    t.step("rem.decide_drop", [sentence, rem], f"the {rem.value} left over are not enough for another, and only full groups count", opts)
+    t.step("rem.decide_drop", [part, rem], f"the {rem.value} left over cannot fill another, and only full ones count", opts)
     return q
-
-
-def LEFT(kind):
-    return S("leftover", "Every one must be packed." if kind == "must_fit" else "Only full groups count.", leftover=kind)
 
 
 # ============================================================ whole-number operations
@@ -106,15 +131,18 @@ class SubMulti:
         return ans(t, [as_number(t, column_sub(t, t.g("a"), t.g("b")), "the difference")])
 
 
-@family("add_missing", ["a", "s"], "the missing addend: a + ? = s", {"a_digits": {"values": [3]}, "s_digits": {"values": [4]}}, "missing_addend",
-        fixed={"story": [S("missing_part", "A number and a missing number add up to the total. What is the missing number?")]})
+@family("add_missing", ["a", "s", "story"], "the missing addend: a + ? = s, told as a story", {"a_digits": {"values": [3]}, "s_digits": {"values": [4]}}, "missing_addend")
 class AddMissing:
     def draw(r, a_digits=3, s_digits=4):
         return {"a": ndig(r, a_digits), "s": ndig(r, s_digits)}
 
+    def tell(g):
+        return {**g, "story": [Pt(f"A school needs {g['s']:,} chairs and has {g['a']:,}. How many more chairs does it need?", A("missing_part", [g["s"], g["a"]]))]}
+
     def solve(t):
-        op(t, t.g("story")[0], "missing_part", "the total minus the known part leaves the missing part: subtract")
-        return ans(t, [as_number(t, column_sub(t, t.g("s"), t.g("a"), "the total", "the known addend"), "the missing addend")])
+        o, xs = setup(t, t.g("story")[0])
+        n = unknown(t, o.value, xs, lambda w, k: as_number(t, column_sub(t, w, k, "the chairs needed", "the chairs it has"), "the missing number"))
+        return ans(t, [n])
 
 
 @family("mul_1digit", ["a", "b"], "the product a × b", {"a_digits": {"range": [3, 5]}, "b": {"range": [2, 9]}}, "product")
@@ -193,21 +221,25 @@ class DivExact:
         return ans(t, [q], f"nothing is left over: {q.value:,}")
 
 
-@family("div_word", ["a", "b"], "a story: a items shared equally among b; how many each", {"a": {"range": [100, 999]}, "b": {"range": [2, 9]}}, "quotient",
-        fixed={"story": [S("share_equally", "The items are shared equally. How many does each get?")]})
+@family("div_word", ["a", "b", "story"], "a story: a items shared equally among b; how many each", {"a": {"range": [100, 999]}, "b": {"range": [2, 9]}}, "quotient")
 class DivWord:
     def draw(r):
         b = r.randint(2, 9)
         return {"a": b * r.randint(-(-100 // b), 999 // b), "b": b}
 
+    def tell(g):
+        return {**g, "story": [Pt(f"{g['a']:,} stickers are shared equally among {g['b']} friends. How many stickers does each friend get?",
+                                  A("share_equally", [g["a"], g["b"]]))]}
+
     def solve(t):
-        op(t, t.g("story")[0], "share_equally", "shared equally: divide")
-        q, rem = divide(t, t.g("a"), t.g("b"))
-        return ans(t, [q], f"each gets {q.value}")
+        o, xs = setup(t, t.g("story")[0])
+        return ans(t, [unknown(t, o.value, xs, lambda a, b: quotient(t, a, b, "the stickers"))])
 
 
-def _groups_story(kind):
-    return [S("how_many_groups", "The items are put in groups of the same size. How many groups?"), LEFT(kind)]
+def _groups_text(a, b, kind):
+    if kind == "must_fit":
+        return f"{a:,} people need a ride, and each van holds {b} people. How many vans are needed so that everyone gets a ride?"
+    return f"{a:,} eggs are packed in cartons of {b}. How many cartons can be filled?"
 
 
 @family("div_in_context", ["a", "b", "story"], "how many groups, with what is left over treated as the story says",
@@ -215,15 +247,17 @@ def _groups_story(kind):
 class DivInContext:
     def draw(r, leftover=None):
         a, b = r.randint(20, 999), r.randint(2, 9)
-        return {"a": a, "b": b, "story": _groups_story(leftover or r.choice(["must_fit", "drop"]))} if a % b else None
+        return {"a": a, "b": b, "leftover": leftover or r.choice(["must_fit", "drop"])} if a % b else None
 
-    def complete(g):
-        return {"a": g["a"], "b": g["b"], "story": _groups_story(g["leftover"])}
+    def tell(g):
+        a, b, kind = g["a"], g["b"], g["leftover"]
+        return {"a": a, "b": b, "story": [Pt(_groups_text(a, b, kind), A("how_many_groups", [a, b], leftover=kind))]}
 
     def solve(t):
-        op(t, t.g("story")[0], "how_many_groups", "how many groups of that size fit: divide")
-        q, rem = divide(t, t.g("a"), t.g("b"))
-        return ans(t, [leftover(t, t.g("story")[1], q, rem)])
+        part = t.g("story")[0]
+        o, xs = setup(t, part)
+        q, rem = divide(t, xs[0], xs[1])
+        return ans(t, [leftover(t, part, q, rem)])
 
 
 # ============================================================ place value and rounding
@@ -273,6 +307,62 @@ class CompareWholeTest:
 INSERT = (["go lower", "place it here"], "the new one is less than the one compared")
 
 
+def insert_all(t, xs, compare, say):
+    """Insertion: put the first in the row, then each next one in turn, compared with those already
+    placed from the greatest down, and put where it belongs (every placing is a step, LOG item 34)."""
+    placed = []
+    for n, x in enumerate(xs):
+        i = len(placed)
+        while i > 0:
+            rel = compare(x, placed[i - 1])
+            if rel.value == ">":
+                t.step("ins.decide_here", [rel], f"{say(x)} is greater than {say(placed[i - 1])}: it goes just after it", INSERT)
+                break
+            t.step("ins.decide_lower", [rel], f"{say(x)} is less than {say(placed[i - 1])}: look lower", INSERT)
+            i -= 1
+        where = "first in the row" if n == 0 else ("at the start of the row" if i == 0 else f"just after {say(placed[i - 1])}")
+        placed.insert(i, t.step("copy", [x], f"place {say(x)} {where}"))
+    return placed
+
+
+def line_up(t, xs):
+    """Lining up (4.NBT.2): write the numbers in one place-value chart, order them by how many places
+    they have, then, among those still tied, by the digits of each place from the highest. Returns the
+    numbers from least to greatest."""
+    cs = [chart(t, x, "a number") for x in xs]
+    cnt = [count_places(t, x, "a number") for x in xs]
+    opts = (["settled", "compare the next place"], "some numbers are still tied")
+    r = t.step("ord.by_places", cnt, "order them by how many places they have: fewer places, smaller number")
+    groups = {}
+    for x, c, k in zip(xs, cs, r.value):
+        groups.setdefault(k, []).append((x, c))
+    if all(len(g) == 1 for g in groups.values()):
+        t.step("ord.decide_settled", [r], "no two have the same number of places: that settles the order", opts)
+    else:
+        t.step("ord.decide_next_place", [r], "some have the same number of places: line them up and compare the highest place", opts)
+    out = []
+    for key in sorted(groups):
+        out += _order_group(t, groups[key], len(groups[key][0][1]) - 1, opts)
+    return [t.step("copy", [x], f"write {x.value:,} {'first' if i == 0 else 'next'}") for i, x in enumerate(out)]
+
+
+def _order_group(t, group, k, opts):
+    if len(group) == 1 or k < 0:
+        return [x for x, _ in group]
+    r = t.step("ord.by_digit", [c[k] for _, c in group], f"order these by their {PLACE[k]} digits: " + ", ".join(str(c[k].value) for _, c in group))
+    sub = {}
+    for (x, c), rk in zip(group, r.value):
+        sub.setdefault(rk, []).append((x, c))
+    if all(len(g) == 1 for g in sub.values()):
+        t.step("ord.decide_settled", [r], f"the {PLACE[k]} digits are all different: that settles these", opts)
+    else:
+        t.step("ord.decide_next_place", [r], f"some {PLACE[k]} digits are the same: compare those numbers in the next place", opts)
+    out = []
+    for key in sorted(sub):
+        out += _order_group(t, sub[key], k - 1, opts)
+    return out
+
+
 @family("order_whole", ["a", "b", "c", "d"], "the four numbers from least to greatest", {"digits": {"values": [6]}}, "ascending")
 class OrderWhole:
     def draw(r, digits=6):
@@ -280,20 +370,18 @@ class OrderWhole:
         xs = {base, base + r.randint(1, 9) * 1000, base + r.randint(1, 9) * 10, base - r.randint(1, 9) * 10000}
         return dict(zip("abcd", r.sample(sorted(xs), 4))) if len(xs) == 4 and all(len(str(x)) == digits for x in xs) else None
 
-    def solve(t):
-        """Insert each number in turn, comparing it with those already placed from the greatest down."""
-        placed = []
-        for x in (t.g(k) for k in "abcd"):
-            i = len(placed)
-            while i > 0:
-                rel = compare_big(t, x, placed[i - 1], "the new number", "a placed number")
-                if rel.value == ">":
-                    t.step("ins.decide_here", [rel], f"{x.value:,} is greater than {placed[i - 1].value:,}: it goes just after it", INSERT)
-                    break
-                t.step("ins.decide_lower", [rel], f"{x.value:,} is less than {placed[i - 1].value:,}: look lower", INSERT)
-                i -= 1
-            placed.insert(i, x)
+    @staticmethod
+    def solve(t, method="line up"):
+        xs = [t.g(k) for k in "abcd"]
+        if method == "insert":
+            placed = insert_all(t, xs, lambda x, y: compare_big(t, x, y, "the new number", "a placed number"), lambda x: f"{x.value:,}")
+        else:
+            placed = line_up(t, xs)
         return ans(t, placed, "least to greatest")
+
+    def solve_all(g):
+        """Two taught methods (§7.16 rule 11): lining the numbers up by place, and inserting them one by one."""
+        return [("taught: line up", _run(OrderWhole.solve, g, "line up")), ("taught: insert", _run(OrderWhole.solve, g, "insert"))]
 
 
 @family("forms_compare", ["a", "b"], "a and b in expanded form, and the relation between them", {"digits": {"values": [4]}}, "forms_compare")
@@ -315,9 +403,9 @@ class FormsCompare:
 def digit_value(t, n, digit, what):
     """The value of one digit of n: find its place in the chart, then write it as a number."""
     chart(t, n, what)
-    k = t.step("pv.place_of", [t.wholes[n.ref], digit], f"find the {digit.value} in {what}")
+    k = t.step("pv.place_of", [t.wholes[n.ref], digit], f"find the {digit.value} in {what}: it is in the {PLACE[t.wholes[n.ref].value.index(digit.value)]}")
     cell = t.charts[n.ref][k.value]
-    return term(t, cell, k.value, f"the {digit.value} is in the {PLACE[k.value]}: it is worth {digit.value * 10 ** k.value:,}")
+    return t.step("pv.digit_value", [cell, k], f"a {digit.value} in the {PLACE[k.value]} is worth {digit.value * 10 ** k.value:,}")
 
 
 def digit_ratio(t):
@@ -439,7 +527,7 @@ class PrimeTest:
         return {"n": r.randint(11, 60)}
 
     def solve(t):
-        fs, tests = factor_pairs(t, t.g("n"))
+        fs, tests = factor_pairs(t, t.g("n"), first_only=True)
         c = t.step("cnt.true", tests, "count the numbers after 1 that divided it")
         return ans(t, [t.step("test.zero", [c], f"{c.value} of them: {'no factors but 1 and itself, so prime' if c.value == 0 else 'it has another factor, so not prime'}")])
 
@@ -633,16 +721,21 @@ class MixedSub:
         return mixed_answer(t, w, n, t.g("d"))
 
 
-@family("mixed_missing", ["w1", "n1", "w2", "n2", "d"], "the number to add to w1 n1/d to make w2 n2/d", {"d": {"range": [3, 10]}}, "mixed_missing",
-        fixed={"story": [S("missing_part", "One amount and a missing amount make the total. What is the missing amount?")]})
+@family("mixed_missing", ["w1", "n1", "w2", "n2", "d", "story"], "the number to add to w1 n1/d to make w2 n2/d, told as a story", {"d": {"range": [3, 10]}}, "mixed_missing")
 class MixedMissing:
     def draw(r):
         g = MixedSub.draw(r)
         return g and {"w1": g["w2"], "n1": g["n2"], "w2": g["w1"], "n2": g["n1"], "d": g["d"]}
 
+    def tell(g):
+        w1, n1, w2, n2, d = (g[k] for k in ("w1", "n1", "w2", "n2", "d"))
+        return {**g, "story": [Pt(f"A trail is {w2} {n2}/{d} miles long, and a hiker has walked {w1} {n1}/{d} miles of it. How many miles are left to walk?",
+                                  A("missing_part", [w2, n2, w1, n1]))]}
+
     def solve(t):
-        op(t, t.g("story")[0], "missing_part", "the total minus the part you have is the part missing: subtract")
-        w, n = mixed_sub(t, t.g("w2"), t.g("n2"), t.g("w1"), t.g("n1"), t.g("d"))
+        g = t.givens
+        o, xs = setup(t, t.g("story")[0], show=f"{g['w2']} {g['n2']}/{g['d']} − {g['w1']} {g['n1']}/{g['d']}")
+        w, n = mixed_sub(t, xs[0], xs[1], xs[2], xs[3], t.g("d"))
         return mixed_answer(t, w, n, t.g("d"))
 
 
@@ -688,8 +781,8 @@ class WholeTimesMixed:
 
     def solve(t):
         n = times_count(t, t.g("k"), t.g("a_n"))
-        w, rem = divide(t, n, t.g("a_d"), "the parts")
-        return ans(t, [w, rem, t.g("a_d")], f"{w.value} wholes of {t.givens['a_d']} parts and {rem.value} parts over")
+        w, rem = make_wholes(t, n, t.g("a_d"))
+        return mixed_answer(t, w, rem, t.g("a_d"))
 
 
 @family("whole_times_test", ["k", "a_n", "a_d", "m", "c_n", "c_d"], "whether k × a_n/a_d equals m × c_n/c_d",
@@ -722,6 +815,16 @@ class MoreThanOne:
         return ans(t, [t.step("test.is_greater", [rel], "more parts than one whole holds means more than 1")])
 
 
+def same_parts(t, sh):
+    """Count the equal parts of every shape: they must all be cut the same way for the parts to be one
+    size (the shapes are drawn as equal wholes, a given of the picture). Returns the first count."""
+    parts = t.step("cnt.parts", [sh[0]], "count the equal parts of the first shape: that is the denominator")
+    for i, x in enumerate(sh[1:], 2):
+        p_ = t.step("cnt.parts", [x], f"count the equal parts of shape {i}")
+        t.step("test.equal", [p_, parts], f"shape {i} is cut into {p_.value} parts too: the parts are the same size")
+    return parts
+
+
 @family("model_product", ["shapes"], "the product shown by equal shapes with the same fraction shaded", {"shapes": {"range": [2, 5]}, "parts": {"range": [3, 8]}}, "model_product")
 class ModelProduct:
     def draw(r):
@@ -731,7 +834,7 @@ class ModelProduct:
     def solve(t):
         sh = items(t, "shapes")
         cnt = t.step("cnt.items", [t.g("shapes")], "count the shapes")
-        parts = t.step("cnt.parts", [sh[0]], "count the equal parts of one shape")
+        parts = same_parts(t, sh)
         first = t.step("cnt.shaded", [sh[0]], "count the shaded parts of the first shape")
         for i, s in enumerate(sh[1:], 2):
             x = t.step("cnt.shaded", [s], f"count the shaded parts of shape {i}")
@@ -748,26 +851,33 @@ class FracFromModel:
 
     def solve(t):
         sh = items(t, "shapes")
-        parts = t.step("cnt.parts", [sh[0]], "count the equal parts of one shape: that is the denominator")
+        parts = same_parts(t, sh)
         shaded = [t.step("cnt.shaded", [s], f"count the shaded parts of shape {i}") for i, s in enumerate(sh, 1)]
         s = add_many(t, shaded, "the shaded parts")
         return ans(t, [s, parts], f"{s.value} parts of size 1/{parts.value}: {s.value}/{parts.value}")
 
 
-@family("sum_times", ["nums", "d", "days"], "days × (the sum of nums/d), as a mixed number", {"terms": {"range": [2, 3]}, "d": {"range": [4, 8]}, "days": {"range": [2, 6]}}, "sum_times",
-        fixed={"story": [S("join", "The distances in one day are added."), S("equal_groups_total", "The same is done every day. How far in all?")]})
+@family("sum_times", ["nums", "d", "days", "story"], "days × (the sum of nums/d), as a mixed number, told as a story",
+        {"terms": {"range": [2, 3]}, "d": {"range": [4, 8]}, "days": {"range": [2, 6]}}, "sum_times")
 class SumTimes:
     def draw(r):
         d = r.randint(4, 8)
         return {"nums": [r.randint(1, d - 1) for _ in range(3)], "d": d, "days": r.randint(2, 6)}
 
+    def tell(g):
+        d, ns = g["d"], g["nums"]
+        runs = ", then ".join(f"{n}/{d} mile" for n in ns)
+        return {**g, "story": [Pt(f"Each day a runner runs {runs}.", A("join", ns)),
+                               Pt(f"How many miles does the runner run in {g['days']} days?", A("equal_groups_total", [g["days"], sum(ns)]))]}
+
     def solve(t):
-        op(t, t.g("story")[0], "join", "one day's distances together: add")
-        s = add_many(t, items(t, "nums"), "the parts")
-        op(t, t.g("story")[1], "equal_groups_total", "the same distance every day: multiply")
-        n = multiply(t, t.g("days"), s, "the days", "the parts in one day")
-        w, rem = divide(t, n, t.g("d"), "the parts")
-        return ans(t, [w, rem, t.g("d")], f"{w.value} wholes and {rem.value}/{t.givens['d']}")
+        d = t.givens["d"]
+        o, xs = setup(t, t.g("story")[0], show=" + ".join(f"{n}/{d}" for n in t.givens["nums"]) + f": parts of size 1/{d}")
+        s = add_many(t, xs, "the parts")
+        o, ys = setup(t, t.g("story")[1], extra=[s], show=f"{t.givens['days']} × {s.value}/{d}")
+        n = multiply(t, ys[0], ys[1], "the days", "the parts in one day")
+        w, rem = make_wholes(t, n, t.g("d"))
+        return mixed_answer(t, w, rem, t.g("d"))
 
 
 @family("mixed_sum_test", ["wholes", "nums", "d", "t_w", "t_n"], "whether wholes + the sum of nums/d equals t_w t_n/d",
@@ -798,16 +908,18 @@ class THSum:
         return ans(t, [add_any(t, h, t.g("b"), "the hundredths from the tenths", "the hundredths")])
 
 
-@family("th_missing", ["b", "t"], "the tenths that make ?/10 + b/100 = t/100", {"b": {"range": [1, 9]}, "t": {"range": [11, 99]}}, "th_missing_tenths",
-        fixed={"story": [S("missing_part", "Some tenths and some hundredths make the total. How many tenths?")]})
+@family("th_missing", ["b", "t", "story"], "the tenths that make ?/10 + b/100 = t/100", {"b": {"range": [1, 9]}, "t": {"range": [11, 99]}}, "th_missing_tenths")
 class THMissing:
     def draw(r, tenths=None):
         a, b = tenths or r.randint(1, 9), r.randint(1, 9)
         return {"b": b, "t": 10 * a + b}
 
+    def tell(g):
+        return {**g, "story": [Pt(f"Some tenths and {g['b']}/100 together make {g['t']}/100. How many tenths are there?", A("missing_part", [g["t"], g["b"]]))]}
+
     def solve(t):
-        op(t, t.g("story")[0], "missing_part", "the total minus the known hundredths is the missing part: subtract")
-        h = sub_any(t, t.g("t"), t.g("b"), "the total hundredths", "the hundredths given")
+        o, xs = setup(t, t.g("story")[0], show=None)
+        h = unknown(t, o.value, xs, lambda w, k: sub_any(t, w, k, "the total hundredths", "the hundredths given"))
         return ans(t, [t.step("pv.div10", [h], f"{h.value} hundredths is {h.value // 10} tenths")])
 
 
@@ -836,9 +948,21 @@ class DecimalTest:
 
 
 def dec_rel(t):
+    """Compare two decimals as counts of one unit: tenths are turned into hundredths when the other
+    has hundredths (4.NF.5: each tenth is ten hundredths)."""
     xn, xd = read_dec(t, t.g("x"))
     yn, yd = read_dec(t, t.g("y"))
-    return frac_compare(t, xn, xd, yn, yd)
+    opts = (["already the same", "scale one fraction", "use the product of the denominators"],
+            "the denominators are equal, or one is a multiple of the other")
+    if xd.value == yd.value:
+        t.step("frac.decide_same", [xd, yd], f"both are counted in {'tenths' if xd.value == 10 else 'hundredths'}: compare the counts", opts)
+    else:
+        t.step("frac.decide_scale_one", [xd, yd], "one is in tenths and one in hundredths: write the tenths as hundredths", opts)
+        if xd.value == 10:
+            xn = t.step("pv.times10", [xn], f"{xn.value} tenths is {xn.value * 10} hundredths")
+        else:
+            yn = t.step("pv.times10", [yn], f"{yn.value} tenths is {yn.value * 10} hundredths")
+    return t.step("cmp.whole", [xn, yn], f"same-size parts, so compare how many: {xn.value} and {yn.value}")
 
 
 def _fmt(v):
@@ -878,17 +1002,19 @@ class DecPlot:
         return {"x": f"0.{lo}{r.randint(1, 9)}", "start": f"0.{lo}0", "end": f"0.{lo + 1}0", "line": {"intervals": 10}}
 
     def solve(t):
-        k = t.step("cnt.intervals", [t.g("line")], "count the equal intervals between the two labels")
-        tenths = P._dec_h(t.givens["end"]) - P._dec_h(t.givens["start"]) == 100
-        u = t.step("line.tick_unit", [t.g("start"), t.g("end"), k],
-                   f"from {t.givens['start']} to {t.givens['end']} in {k.value} equal steps: each tick is one {'tenth' if tenths else 'hundredth'}")
+        """Count the labels and x in x's unit, find what one tick is worth, then how many ticks x is from
+        the start (4.NF.6)."""
         xn, xd = read_dec(t, t.g("x"))
-        if t.givens["start"] == "0":
-            off = xn
-        else:
-            sn, sd = read_dec(t, t.g("start"))
-            off = sub_any(t, xn, sn, "the hundredths of the number", "those of the start")
-        return ans(t, [t.step("line.count_on", [off], f"count {off.value} ticks on from {t.givens['start']}")])
+        unit = "tenths" if xd.value == 10 else "hundredths"
+        zero = t.givens["start"] == "0"      # 0 is 0 of any unit: nothing to count or take away
+        s = None if zero else t.step("dec.in_units", [t.g("start"), xd], f"the start, {t.givens['start']}, is {P._dec_units(t.givens['start'], xd.value)} {unit}")
+        e = t.step("dec.in_units", [t.g("end"), xd], f"the end, {t.givens['end']}, is {P._dec_units(t.givens['end'], xd.value)} {unit}")
+        span = e if zero else sub_any(t, e, s, "the end", "the start")
+        k = t.step("cnt.intervals", [t.g("line")], "count the equal intervals between the two labels")
+        tick = quotient(t, span, k, f"the {unit} from start to end")
+        off = xn if zero else sub_any(t, xn, s, f"the {unit} of the number", "those of the start")
+        n = quotient(t, off, tick, f"the {unit} from the start")
+        return ans(t, [t.step("line.count_on", [n], f"count {n.value} ticks on from {t.givens['start']}")])
 
 
 @family("frac_plot", ["n", "d", "line"], "the tick (counting from 0, with the line's ticks per whole) where n/d lies",
@@ -947,10 +1073,16 @@ class DecClosest:
         x, _ = read_dec(t, t.g("x"))
         best, bestd = None, None
         opts = (["take the new one", "keep the one you have"], "the new candidate is closer than the best so far")
+        dopts = (["take the number from it", "take it from the number"], "the candidate is above the number")
         for c in items(t, "cands"):
             cn, _ = read_dec(t, c)
             rel = t.step("cmp.whole", [cn, x], f"is {cn.value} above or below {x.value}?")
-            dist = sub_any(t, *((cn, x) if rel.value == ">" else (x, cn)), "the larger", "the smaller")
+            if rel.value == ">":
+                t.step("dist.decide_from_candidate", [rel], f"{cn.value} is above {x.value}: the distance is {cn.value} − {x.value}", dopts)
+                dist = sub_any(t, cn, x, "the candidate", "the number")
+            else:
+                t.step("dist.decide_from_number", [rel], f"{cn.value} is below {x.value}: the distance is {x.value} − {cn.value}", dopts)
+                dist = sub_any(t, x, cn, "the number", "the candidate")
             if best is None:
                 best, bestd = c, dist
                 continue
@@ -985,18 +1117,21 @@ class Convert:
         return ans(t, [unit_times(t, t.g("q"), k)])
 
 
-@family("convert_compound", ["q", "from", "to", "extra"], "q `from` and `extra` `to`, all in `to`",
-        {"q": {"range": [1, 9]}, "extra": {"range": [1, 59]}}, "converted",
-        fixed={"story": [S("join", "The hours and the extra minutes together: how many minutes?")]})
+@family("convert_compound", ["q", "from", "to", "extra", "story"], "q `from` and `extra` `to`, all in `to`, told as a story",
+        {"q": {"range": [1, 9]}, "extra": {"range": [1, 59]}}, "converted")
 class ConvertCompound:
     def draw(r):
         return {"q": r.randint(1, 9), "from": "h", "to": "min", "extra": r.randint(1, 59)}
 
+    def tell(g):
+        m = g["q"] * FACTORS[(g["from"], g["to"])]
+        return {**g, "story": [Pt(f"A movie lasts {g['q']} hours and {g['extra']} minutes. How many minutes long is the movie?", A("join", [m, g["extra"]]))]}
+
     def solve(t):
         k = t.step("unit.factor", [t.g("from"), t.g("to")], f"how many {t.givens['to']} in one {t.givens['from']}?")
         m = unit_times(t, t.g("q"), k)
-        op(t, t.g("story")[0], "join", "and the extra minutes on top: add")
-        return ans(t, [add_any(t, m, t.g("extra"), "the minutes in the hours", "the extra minutes")])
+        o, xs = setup(t, t.g("story")[0], extra=[m])
+        return ans(t, [add_any(t, xs[0], xs[1], "the minutes in the hours", "the extra minutes")])
 
 
 @family("between_units", ["q", "low", "from", "to"], "a mass in grams more than `low` grams and less than q kilograms",
@@ -1022,104 +1157,117 @@ class OrderUnits:
         return {"units": u}
 
     def solve(t):
-        placed = []
-        for x in items(t, "units"):
-            j = len(placed)
-            while j > 0:
-                rel = t.step("unit.compare", [x, placed[j - 1]], f"is a {x.value} shorter or longer than a {placed[j - 1].value}?")
-                if rel.value == ">":
-                    t.step("ins.decide_here", [rel], f"a {x.value} is longer than a {placed[j - 1].value}: it goes just after it", INSERT)
-                    break
-                t.step("ins.decide_lower", [rel], f"a {x.value} is shorter than a {placed[j - 1].value}: look lower", INSERT)
-                j -= 1
-            placed.insert(j, x)
+        placed = insert_all(t, items(t, "units"), lambda x, y: t.step("unit.compare", [x, y], f"is a {x.value} shorter or longer than a {y.value}?"),
+                            lambda x: f"a {x.value}")
         return ans(t, placed, "smallest to largest")
 
 
-AREA = S("area", "How many square units cover the rectangle?")
-PERIM = S("perimeter", "How far is it around the rectangle?")
-SIDE = S("missing_factor", "The area and one side are known. How long is the other side?")
+def _rect_text(l, w, name="A rectangle"):
+    return f"{name} is {l} units long and {w} units wide."
 
 
-def rect_area(t, sentence, l, w):
-    op(t, sentence, "area", "the area of a rectangle is rows of unit squares: length × width")
-    return multiply(t, l, w, "the length", "the width")
+def rect_area(t, part, i=0):
+    o, xs = setup(t, part, i)
+    return multiply(t, xs[0], xs[1], "the length", "the width")
 
 
-def rect_perim(t, sentence, l, w):
-    op(t, sentence, "perimeter", "the perimeter is the distance around: add the four sides")
-    return add_many(t, [l, w, l, w], "the sides")
+def rect_perim(t, part, i=0, extra=()):
+    o, xs = setup(t, part, i, extra=extra)
+    return add_many(t, xs, "the sides")
 
 
-@family("rect_area", ["l", "w"], "the area of an l by w rectangle, in square units", {"l": {"range": [2, 12]}, "w": {"range": [2, 9]}}, "area",
-        fixed={"story": [AREA]})
+@family("rect_area", ["l", "w", "story"], "the area of an l by w rectangle, in square units", {"l": {"range": [2, 12]}, "w": {"range": [2, 9]}}, "area")
 class RectArea:
     def draw(r):
         return {"l": r.randint(2, 12), "w": r.randint(2, 9)}
 
+    def tell(g):
+        return {**g, "story": [Pt(_rect_text(g["l"], g["w"]) + " How many square units cover it?", A("area", [g["l"], g["w"]]))]}
+
     def solve(t):
-        return ans(t, [rect_area(t, t.g("story")[0], t.g("l"), t.g("w"))])
+        return ans(t, [rect_area(t, t.g("story")[0])])
 
 
-@family("rect_perimeter", ["l", "w"], "the perimeter of an l by w rectangle", {"l": {"range": [3, 25]}, "w": {"range": [2, 20]}}, "perimeter",
-        fixed={"story": [PERIM]})
+@family("rect_perimeter", ["l", "w", "story"], "the perimeter of an l by w rectangle", {"l": {"range": [3, 25]}, "w": {"range": [2, 20]}}, "perimeter")
 class RectPerimeter:
     def draw(r):
         return {"l": r.randint(3, 25), "w": r.randint(2, 20)}
 
+    def tell(g):
+        l, w = g["l"], g["w"]
+        return {**g, "story": [Pt(_rect_text(l, w) + " How many units is it around the rectangle?", A("perimeter", [l, w, l, w]))]}
+
     def solve(t):
-        return ans(t, [rect_perim(t, t.g("story")[0], t.g("l"), t.g("w"))])
+        return ans(t, [rect_perim(t, t.g("story")[0])])
 
 
-@family("area_perimeter", ["l", "w"], "the area and the perimeter of an l by w rectangle", {"l": {"range": [3, 12]}, "w": {"range": [2, 9]}}, "area_perimeter",
-        fixed={"story": [AREA, PERIM]})
+@family("area_perimeter", ["l", "w", "story"], "the area and the perimeter of an l by w rectangle", {"l": {"range": [3, 12]}, "w": {"range": [2, 9]}}, "area_perimeter")
 class AreaPerimeter:
     def draw(r):
         return {"l": r.randint(3, 12), "w": r.randint(2, 9)}
 
+    def tell(g):
+        l, w = g["l"], g["w"]
+        return {**g, "story": [Pt(_rect_text(l, w)), Pt("How many square units cover it, and how many units is it around it?",
+                                                     A("area", [l, w]), A("perimeter", [l, w, l, w]))]}
+
     def solve(t):
-        a = rect_area(t, t.g("story")[0], t.g("l"), t.g("w"))
-        p = rect_perim(t, t.g("story")[1], t.g("l"), t.g("w"))
+        a = rect_area(t, t.g("story")[1], 0)
+        p = rect_perim(t, t.g("story")[1], 1)
         return ans(t, [a, p], "the area and the perimeter")
 
 
-@family("side_from_area", ["A", "l"], "the width of a rectangle with area A and length l", {"A": {"range": [4, 100]}, "l": {"range": [2, 10]}}, "side_from_area",
-        fixed={"story": [SIDE]})
+@family("side_from_area", ["A", "l", "story"], "the width of a rectangle with area A and length l", {"A": {"range": [4, 100]}, "l": {"range": [2, 10]}}, "side_from_area")
 class SideFromArea:
     def draw(r):
         l, w = r.randint(2, 10), r.randint(2, 10)
         return {"A": l * w, "l": l}
 
+    def tell(g):
+        return {**g, "story": [Pt(f"A rectangle covers {g['A']} square units and is {g['l']} units long. How many units wide is it?",
+                                  A("missing_factor", [g["A"], g["l"]]))]}
+
     def solve(t):
-        op(t, t.g("story")[0], "missing_factor", "area is length × width, so the width is area ÷ length")
-        return ans(t, [quotient(t, t.g("A"), t.g("l"), "the area")])
+        o, xs = setup(t, t.g("story")[0])
+        return ans(t, [unknown(t, o.value, xs, lambda a, b: quotient(t, a, b, "the area"))])
 
 
-@family("square_side", ["P", "shape"], "the side of a square with perimeter P", {"P": {"range": [12, 240]}}, "square_side",
-        fixed={"shape": "square", "story": [S("share_equally", "The distance around is shared equally by the sides. How long is one side?")]})
+@family("square_side", ["P", "shape", "story"], "the side of a square with perimeter P", {"P": {"range": [12, 240]}}, "square_side", fixed={"shape": "square"})
 class SquareSide:
     def draw(r):
         return {"P": 4 * r.randint(3, 60)}
 
+    def tell(g):
+        return {**g, "story": [Pt(f"A square is {g['P']} units around. How many units long is each side?", A("share_equally", [g["P"], 4]))]}
+
     def solve(t):
         four = t.step("geo.side_count", [t.g("shape")], "a square has 4 equal sides")
-        op(t, t.g("story")[0], "share_equally", "the four equal sides share the perimeter: divide")
-        return ans(t, [quotient(t, t.g("P"), four, "the perimeter")])
+        o, xs = setup(t, t.g("story")[0], extra=[four])
+        return ans(t, [unknown(t, o.value, xs, lambda a, b: quotient(t, a, b, "the perimeter"))])
 
 
-@family("larger_perimeter", ["A1", "s1", "A2", "s2"], "the perimeters of two rectangles given their areas and one side each, and which is larger",
-        {"A": {"range": [4, 81]}, "s": {"range": [2, 9]}}, "larger_perimeter", fixed={"story": [SIDE, PERIM]})
+@family("larger_perimeter", ["A1", "s1", "A2", "s2", "story"], "the perimeters of two rectangles given their areas and one side each, and which is larger",
+        {"A": {"range": [4, 81]}, "s": {"range": [2, 9]}}, "larger_perimeter")
 class LargerPerimeter:
     def draw(r):
         a, b, c, d = (r.randint(2, 9) for _ in range(4))
         return {"A1": a * b, "s1": a, "A2": c * d, "s2": c}
 
+    def tell(g):
+        A1, s1, A2, s2 = g["A1"], g["s1"], g["A2"], g["s2"]
+        o1, o2 = A1 // s1, A2 // s2
+        return {**g, "story": [
+            Pt(f"Rectangle A covers {A1} square units and is {s1} units long, and rectangle B covers {A2} square units and is {s2} units long.",
+               A("missing_factor", [A1, s1]), A("missing_factor", [A2, s2])),
+            Pt("What is the perimeter of each rectangle, and which perimeter is greater?",
+               A("perimeter", [s1, o1, s1, o1]), A("perimeter", [s2, o2, s2, o2]))]}
+
     def solve(t):
         out = []
-        for A, s in (("A1", "s1"), ("A2", "s2")):
-            op(t, t.g("story")[0], "missing_factor", "the other side is the area ÷ the known side")
-            o = quotient(t, t.g(A), t.g(s), "the area")
-            out.append(rect_perim(t, t.g("story")[1], t.g(s), o))
+        for i in range(2):
+            o, xs = setup(t, t.g("story")[0], i)
+            other = unknown(t, o.value, xs, lambda a, b: quotient(t, a, b, "the area"))
+            out.append(rect_perim(t, t.g("story")[1], i, extra=[other]))
         rel = t.step("cmp.whole", out, f"compare {out[0].value} and {out[1].value}")
         return ans(t, [out[0], out[1], rel], "both perimeters and which is larger")
 
@@ -1133,21 +1281,23 @@ class OtherRectangle:
 
     @staticmethod
     def solve(t, k=1):
-        """One right answer: the k by A ÷ k rectangle, found by trying sides 1, 2, … in turn as in a factor search;
-        it is different when k is neither side of the given rectangle."""
+        """One right answer: the k by A ÷ k rectangle, found by the factor search (1, 2, … in turn, as in
+        teacher.factor_pairs) up to k; it is different when k is neither side of the given rectangle."""
         A, l = t.g("A"), t.g("l")
         w = quotient(t, A, l, "the area")
         pair = t.step("fac.one", [A], f"1 × {A.value} = {A.value}: a 1 by {A.value} rectangle has the same area")
-        K, q = pair[0], pair[1]
-        opts = (["try it", "stop"], "the number tried is not more than its quotient")
+        K, mate = pair[0], pair[1]
+        opts = (["try it", "stop"], "the number to try is below the last partner found and at most 9")
         while K.value < k:
             K = t.step("cnt.next", [K], f"try {K.value + 1} as a side")
-            q, rem = divide(t, A, K, "the area")
-            t.step("fac.decide_try", [K, q], f"{K.value} is not more than {q.value}: a new pair is possible", opts)
-            t.step("test.zero", [rem], f"{rem.value} left over" + (f": {K.value} × {q.value} = {A.value}" if rem.value == 0 else ""))
+            t.step("fac.decide_try", [K, mate], f"{K.value} is below the partner {mate.value}: a new pair is possible", opts)
+            t.last_quotient = None
+            d = divides(t, A, K, "the area")
+            if pair_decision(t, d, K):
+                mate = partner(t, A, K)
         t.step("test.equal", [K, l], f"{K.value} is not {l.value}")
         t.step("test.equal", [K, w], f"{K.value} is not {w.value}, so the rectangle is a different one")
-        return ans(t, [K, q], f"{K.value} by {q.value}")
+        return ans(t, [K, mate], f"{K.value} by {mate.value}")
 
     def solve_all(g):
         A, l = g["A"], g["l"]
@@ -1156,23 +1306,25 @@ class OtherRectangle:
 
 
 # ============================================================ angles
-@family("angle_missing", ["whole", "known"], "the unknown part of an angle made of known parts", {"whole": {"values": [90, 120, 135, 180, 360]}, "parts": {"range": [1, 2]}}, "angle_missing",
-        fixed={"story": [S("missing_part", "The angle is made of parts; one part is not known. How big is it?")]})
+@family("angle_missing", ["whole", "known", "story"], "the unknown part of an angle made of known parts", {"whole": {"values": [90, 120, 135, 180, 360]}, "parts": {"range": [1, 2]}}, "angle_missing")
 class AngleMissing:
     def draw(r, parts=1):
         whole = r.choice([90, 180, 360, 135, 120])
         return {"whole": whole, "known": [r.randint(10, whole // (parts + 1)) for _ in range(parts)]}
 
+    def tell(g):
+        ks = g["known"]
+        known = f"one part measures {ks[0]}°" if len(ks) == 1 else "the known parts measure " + " and ".join(f"{k}°" for k in ks)
+        return {**g, "story": [Pt(f"A {g['whole']}° angle is split into parts, and {known}. How many degrees is the part that is left?",
+                                  A("missing_part", [g["whole"], *ks]))]}
+
     def solve(t):
-        op(t, t.g("story")[0], "missing_part", "the parts add up to the whole angle, so take the known parts away")
-        left = t.g("whole")
-        for x in items(t, "known"):
-            left = sub_any(t, left, x, "the degrees left", "a known part")
-        return ans(t, [left])
+        o, xs = setup(t, t.g("story")[0])
+
+        return ans(t, [unknown(t, o.value, xs, lambda w, *ks: sub_many(t, w, ks, "the known parts"))])
 
 
-@family("angle_sum", ["parts"], "the measure of an angle made of the given parts", {"parts": {"range": [2, 3]}}, "angle_sum",
-        fixed={"story": [S("join", "The angle is made of these parts. How big is the whole angle?")]})
+@family("angle_sum", ["parts", "story"], "the measure of an angle made of the given parts", {"parts": {"range": [2, 3]}}, "angle_sum")
 class AngleSum:
     def draw(r, total=None, parts=2):
         if total is None:
@@ -1181,9 +1333,13 @@ class AngleSum:
         xs = [b - a for a, b in zip([0] + cuts, cuts + [total])]
         return {"parts": xs} if min(xs) >= 10 else None
 
+    def tell(g):
+        ps = ", ".join(f"{p}°" for p in g["parts"][:-1]) + f" and {g['parts'][-1]}°"
+        return {**g, "story": [Pt(f"An angle is made of parts that measure {ps}. How many degrees is the whole angle?", A("join", g["parts"]))]}
+
     def solve(t):
-        op(t, t.g("story")[0], "join", "the parts together make the whole angle: add")
-        return ans(t, [add_many(t, items(t, "parts"), "the parts")])
+        o, xs = setup(t, t.g("story")[0])
+        return ans(t, [add_many(t, xs, "the parts")])
 
 
 @family("angle_measure", ["base", "ray"], "the measure of an angle on a protractor: the base ray points right or left, the other ray crosses the two scales at `ray`",
@@ -1223,6 +1379,8 @@ class TurnDegrees:
     def solve(t):
         full = t.step("ang.full_turn", [t.g("turn")], "a full turn is 360 degrees")
         one = quotient(t, full, t.g("d"), "360 degrees")
+        if t.givens["n"] == 1:
+            return ans(t, [one], f"one 1/{t.givens['d']} turn is {one.value} degrees")
         return ans(t, [multiply(t, t.g("n"), one, "the parts of the turn", "the degrees in each")])
 
 
@@ -1255,56 +1413,66 @@ class NameFigure:
 
 
 # ============================================================ several steps
-GROUPS = S("equal_groups_total", "There are equal groups. How many in all?")
-SHARE = S("share_equally", "They are shared equally. How many in each share?")
-HOWMANY = S("how_many_groups", "They are put in groups of the same size. How many groups?")
-JOIN = S("join", "The amounts together: how much in all?")
-TAKE = S("take_away", "Some are used or taken away. How many are left?")
-
-
-@family("mul_then_div", ["a", "b", "c"], "(a × b) ÷ c: groups of equal size, then shared equally",
-        {"a": {"range": [2, 9]}, "b": {"range": [6, 24]}, "c": {"range": [2, 9]}}, "chain_mul_div", fixed={"story": [GROUPS, SHARE]})
+@family("mul_then_div", ["a", "b", "c", "story"], "(a × b) ÷ c: groups of equal size, then shared equally",
+        {"a": {"range": [2, 9]}, "b": {"range": [6, 24]}, "c": {"range": [2, 9]}}, "chain_mul_div")
 class MulThenDiv:
     def draw(r):
         a, b, c = r.randint(2, 9), r.randint(6, 24), r.randint(2, 9)
         return {"a": a, "b": b, "c": c} if (a * b) % c == 0 else None
 
+    def tell(g):
+        a, b, c = g["a"], g["b"], g["c"]
+        return {**g, "story": [Pt(f"There are {a} boxes with {b} pencils in each,", A("equal_groups_total", [a, b])),
+                               Pt(f"and the pencils are shared equally among {c} classes. How many pencils does each class get?",
+                                  A("share_equally", [a * b, c]))]}
+
     def solve(t):
-        op(t, t.g("story")[0], "equal_groups_total", "equal groups, total unknown: multiply")
-        p = multiply(t, t.g("a"), t.g("b"))
-        op(t, t.g("story")[1], "share_equally", "shared equally: divide")
-        return ans(t, [quotient(t, p, t.g("c"), "the total")])
+        o, xs = setup(t, t.g("story")[0])
+        p = multiply(t, xs[0], xs[1], "the boxes", "the pencils in a box")
+        o, ys = setup(t, t.g("story")[1], extra=[p])
+        return ans(t, [unknown(t, o.value, ys, lambda a, b: quotient(t, a, b, "the pencils"))])
 
 
-@family("mul_then_add", ["n", "p1", "p2"], "the total cost: n items at p1 each and n at p2 each",
-        {"n": {"range": [12, 90]}, "p1": {"range": [2, 9]}, "p2": {"range": [2, 9]}}, "chain_mul_add", fixed={"story": [GROUPS, GROUPS, JOIN]})
+@family("mul_then_add", ["n", "p1", "p2", "story"], "the total cost: n items at p1 each and n at p2 each",
+        {"n": {"range": [12, 90]}, "p1": {"range": [2, 9]}, "p2": {"range": [2, 9]}}, "chain_mul_add")
 class MulThenAdd:
     def draw(r):
         return {"n": r.randint(12, 90), "p1": r.randint(2, 9), "p2": r.randint(2, 9)}
 
+    def tell(g):
+        n, p1, p2 = g["n"], g["p1"], g["p2"]
+        return {**g, "story": [Pt(f"A club buys {n} pens at ${p1} each", A("equal_groups_total", [n, p1])),
+                               Pt(f"and {n} notebooks at ${p2} each.", A("equal_groups_total", [n, p2])),
+                               Pt("How many dollars does it spend in all?", A("join", [n * p1, n * p2]))]}
+
     def solve(t):
         out = []
-        for i, p in enumerate(("p1", "p2")):
-            op(t, t.g("story")[i], "equal_groups_total", "the same price for each: multiply")
-            out.append(multiply(t, t.g("n"), t.g(p), "the number of items", "the price of one"))
-        op(t, t.g("story")[2], "join", "both costs together: add")
-        return ans(t, [add_any(t, out[0], out[1], "the first cost", "the second cost")])
+        for i, what in enumerate(("the price of a pen", "the price of a notebook")):
+            o, xs = setup(t, t.g("story")[i])
+            out.append(multiply(t, xs[0], xs[1], "the number bought", what))
+        o, xs = setup(t, t.g("story")[2], extra=out)
+        return ans(t, [add_any(t, xs[0], xs[1], "the cost of the pens", "the cost of the notebooks")])
 
 
-@family("mul_then_group", ["rows", "per_row", "size"], "how many containers of `size` hold rows × per_row items (every item packed)",
-        {"rows": {"range": [6, 12]}, "per_row": {"range": [6, 12]}, "size": {"range": [4, 9]}}, "chain_mul_group",
-        fixed={"story": [GROUPS, HOWMANY, LEFT("must_fit")]})
+@family("mul_then_group", ["rows", "per_row", "size", "story"], "how many containers of `size` hold rows × per_row items (every item packed)",
+        {"rows": {"range": [6, 12]}, "per_row": {"range": [6, 12]}, "size": {"range": [4, 9]}}, "chain_mul_group")
 class MulThenGroup:
     def draw(r):
         a, b, c = r.randint(6, 12), r.randint(6, 12), r.randint(4, 9)
         return {"rows": a, "per_row": b, "size": c} if (a * b) % c else None
 
+    def tell(g):
+        a, b, c = g["rows"], g["per_row"], g["size"]
+        return {**g, "story": [Pt(f"A garden has {a} rows of {b} plants.", A("equal_groups_total", [a, b])),
+                               Pt(f"How many trays of {c} are needed to hold every plant?", A("how_many_groups", [a * b, c], leftover="must_fit"))]}
+
     def solve(t):
-        op(t, t.g("story")[0], "equal_groups_total", "equal rows, total unknown: multiply")
-        n = multiply(t, t.g("rows"), t.g("per_row"), "the rows", "the items in a row")
-        op(t, t.g("story")[1], "how_many_groups", "how many containers of that size: divide")
-        q, rem = divide(t, n, t.g("size"), "the items")
-        return ans(t, [leftover(t, t.g("story")[2], q, rem)])
+        o, xs = setup(t, t.g("story")[0])
+        n = multiply(t, xs[0], xs[1], "the rows", "the plants in a row")
+        part = t.g("story")[1]
+        o, ys = setup(t, part, extra=[n])
+        q, rem = divide(t, ys[0], ys[1], "the plants")
+        return ans(t, [leftover(t, part, q, rem)])
 
 
 @family("sub_then_div", ["total", "used", "size", "story"], "(total − used) ÷ size, with what is left over treated as the story says",
@@ -1312,54 +1480,85 @@ class MulThenGroup:
 class SubThenDiv:
     def draw(r):
         tot, used, c = r.randint(200, 999), r.randint(20, 150), r.randint(3, 9)
-        return {"total": tot, "used": used, "size": c, "story": [TAKE, HOWMANY, LEFT(r.choice(["must_fit", "drop"]))]} if (tot - used) % c else None
+        return {"total": tot, "used": used, "size": c, "leftover": r.choice(["must_fit", "drop"])} if (tot - used) % c else None
+
+    def tell(g):
+        tot, used, c, kind = g["total"], g["used"], g["size"], g["leftover"]
+        ask = (f"How many bags of {c} are needed to hold every apple that is left?" if kind == "must_fit"
+               else f"How many bags of {c} can be filled with the apples that are left?")
+        return {"total": tot, "used": used, "size": c,
+                "story": [Pt(f"A farm picks {tot} apples and sells {used} of them.", A("take_away", [tot, used])),
+                          Pt(ask, A("how_many_groups", [tot - used, c], leftover=kind))]}
 
     def solve(t):
-        op(t, t.g("story")[0], "take_away", "some are used first: subtract")
-        left = sub_any(t, t.g("total"), t.g("used"), "the total", "the number used")
-        op(t, t.g("story")[1], "how_many_groups", "how many groups of that size: divide")
-        q, rem = divide(t, left, t.g("size"), "what is left")
-        return ans(t, [leftover(t, t.g("story")[2], q, rem)])
+        o, xs = setup(t, t.g("story")[0])
+        left = unknown(t, o.value, xs, lambda a, b: sub_any(t, a, b, "the apples picked", "the apples sold"))
+        part = t.g("story")[1]
+        o, ys = setup(t, part, extra=[left])
+        q, rem = divide(t, ys[0], ys[1], "the apples left")
+        return ans(t, [leftover(t, part, q, rem)])
 
 
-@family("equation_div", ["total", "each", "letter"], "an equation for the number of items bought, with a letter for the unknown, and its solution",
-        {"total": {"range": [4, 81]}, "each": {"range": [2, 9]}}, "equation_and_answer", fixed={"story": [HOWMANY]})
+@family("equation_div", ["total", "each", "letter", "story"], "an equation for the number of items bought, with a letter for the unknown, and its solution",
+        {"total": {"range": [4, 81]}, "each": {"range": [2, 9]}}, "equation_and_answer")
 class EquationDiv:
     def draw(r):
         e, n = r.randint(2, 9), r.randint(2, 9)
         return {"total": e * n, "each": e, "letter": "n"}
 
+    def tell(g):
+        return {**g, "story": [Pt(f"Pens cost ${g['each']} each, and Sam spends ${g['total']} on pens. "
+                                  f"Write an equation with the letter {g['letter']} for the number of pens, and solve it.",
+                                  A("how_many_groups", [g["total"], g["each"]]))]}
+
     def solve(t):
-        o = op(t, t.g("story")[0], "how_many_groups", "the total and the price of one are known: divide")
-        eq = t.step("eq.write", [t.g("total"), o, t.g("each"), t.g("letter")], "write the equation, with the letter for the unknown")
-        n = quotient(t, t.g("total"), t.g("each"), "the total")
+        o, xs = setup(t, t.g("story")[0])
+        L = t.g("letter")
+        if o.value == "×":
+            eq = t.step("eq.write_missing", [xs[0], o, L, xs[1]], "write the equation, with the letter for the number of pens")
+            n = t.step("mul.missing_fact", xs, f"{xs[0].value} × what is {xs[1].value}? {xs[1].value // xs[0].value}")
+        else:
+            eq = t.step("eq.write", [xs[0], o, xs[1], L], "write the equation, with the letter for the number of pens")
+            n = quotient(t, xs[0], xs[1], "the dollars spent")
         return ans(t, [eq, n], "the equation and the number")
 
 
-@family("estimate_total", ["nums", "unit"], "about how many in all, rounding each number to the unit first",
-        {"terms": {"range": [2, 3]}, "unit": {"values": [100]}}, "estimate_total", fixed={"story": [JOIN]})
+@family("estimate_total", ["nums", "unit", "story"], "about how many in all, rounding each number to the unit first",
+        {"terms": {"range": [2, 3]}, "unit": {"values": [100]}}, "estimate_total")
 class EstimateTotal:
     def draw(r, terms=3):
         return {"nums": [r.randint(100, 999) for _ in range(terms)], "unit": 100}
 
+    def tell(g):
+        ns = g["nums"]
+        listed = ", ".join(str(n) for n in ns[:-1]) + f" and {ns[-1]}"
+        months = {2: "two", 3: "three"}[len(ns)]
+        return {**g, "story": [Pt(f"A store sells {listed} books in {months} months. About how many books is that in all, if each number is rounded to the nearest hundred?",
+                                  A("join", [(n + 50) // 100 * 100 for n in ns]))]}
+
     def solve(t):
-        rs = [round_to(t, x, t.g("unit"), "the amount") for x in items(t, "nums")]
-        op(t, t.g("story")[0], "join", "the amounts together: add")
-        return ans(t, [add_many(t, rs, "the rounded amounts")])
+        rs = [round_to(t, x, t.g("unit"), "the number of books") for x in items(t, "nums")]
+        o, xs = setup(t, t.g("story")[0], extra=rs)
+        return ans(t, [add_many(t, xs, "the rounded numbers")])
 
 
-@family("estimate_left", ["goal", "done1", "done2", "unit"], "about how many are left of goal after done1 and then done2, rounding each to the unit first",
-        {"goal": {"range": [300, 999]}, "unit": {"values": [10]}}, "estimate_left", fixed={"story": [TAKE]})
+@family("estimate_left", ["goal", "done1", "done2", "unit", "story"], "about how many are left of goal after done1 and then done2, rounding each to the unit first",
+        {"goal": {"range": [300, 999]}, "unit": {"values": [10]}}, "estimate_left")
 class EstimateLeft:
     def draw(r):
         g = r.randint(300, 999)
         return {"goal": g, "done1": r.randint(50, g // 3), "done2": r.randint(50, g // 3), "unit": 10}
 
+    def tell(g):
+        rg, r1, r2 = ((g[k] + 5) // 10 * 10 for k in ("goal", "done1", "done2"))
+        return {**g, "story": [Pt(f"A class wants to read {g['goal']} pages and reads {g['done1']} pages one week and {g['done2']} pages the next. "
+                                  "About how many pages are left to read, if each number is rounded to the nearest ten?",
+                                  A("take_away", [rg, r1, r2]))]}
+
     def solve(t):
-        g, a, b = (round_to(t, t.g(k), t.g("unit"), "the amount") for k in ("goal", "done1", "done2"))
-        op(t, t.g("story")[0], "take_away", "what is done comes off the goal: subtract")
-        left = sub_any(t, g, a, "the goal", "the first amount done")
-        return ans(t, [sub_any(t, left, b, "what is left", "the second amount done")])
+        rs = [round_to(t, t.g(k), t.g("unit"), "the number of pages") for k in ("goal", "done1", "done2")]
+        o, xs = setup(t, t.g("story")[0], extra=rs)
+        return ans(t, [sub_many(t, xs[0], xs[1:], "the pages read")])
 
 
 # ============================================================ number names, scales, cards
@@ -1439,41 +1638,64 @@ class RoundCards:
             target = (r.choice(nums) + unit // 2) // unit * unit
         elif not any((n + unit // 2) // unit * unit == target for n in nums):
             return None
+        if target - unit // 2 < 1000:
+            return None      # the range starts at a 4-digit number (LOG item 33)
         return {"cards": cards, "target": target, "unit": unit, "want": want or r.choice(["greatest", "least", "any"])}
 
     @staticmethod
     def solve(t, digits=None):
-        """The numbers that round to target lie from target − unit/2 to target + unit/2 − 1. Place cards from the
-        highest place, each time a card that still lets the number land in that range: the largest such card for the
-        greatest number, the smallest for the least, any for a number (one trace per number it can be). Each card tried
-        is checked: with it in place, can the cards left still make a number in the range?"""
+        """The numbers that round to target lie from lo = target − unit/2 to hi = target + unit/2 − 1. Place
+        cards from the highest place. While the number so far matches lo's digits, a card must be at least
+        lo's digit in its place; while it matches hi's digits, at most hi's digit. Try the cards from the
+        largest down for the greatest number, from the smallest up for the least, and any card for some
+        number (one trace per number it can be). If no card is left that fits a place, the card in the
+        place before comes back out and the next one is tried there."""
         half = t.step("pv.half_unit", [t.g("unit")], f"half of {t.givens['unit']:,} is {t.givens['unit'] // 2:,}")
-        lo = sub_any(t, t.g("target"), half, "the target", "half the unit")
+        L = column_sub(t, t.g("target"), half, "the target", "half the unit")      # the least number in the range, in the chart
         up = add_any(t, t.g("target"), half, "the target", "half the unit")
         hi = t.step("cnt.prev", [up], f"{up.value:,} already rounds up to the next {t.givens['unit']:,}; the largest that rounds to {t.givens['target']:,} is {up.value - 1:,}")
-        want = t.givens["want"]
-        picked = []
-        cards = t.givens["cards"]
-        for k in range(4):
+        H = chart(t, hi, "the greatest number in the range")
+        lo_v = int("".join(str(c.value) for c in reversed(L)))
+        want, cards = t.givens["want"], t.givens["cards"]
+        lopts = (["it fits", "too small"], f"the card is at least the digit of the least number in this place")
+        hopts = (["it fits", "too big"], f"the card is at most the digit of the greatest number in this place")
+
+        def order(left, k):
+            if want == "any":
+                return [digits[k]]
+            return sorted(left, reverse=(want == "greatest"))
+
+        def place(k, picked, tight_lo, tight_hi):
+            """Fill place k (0 = thousands). Returns the cards placed from here on, or None if stuck."""
             left = list(cards)
-            for p in picked:
-                left.remove(p.value)
-            where = f"the {PLACE[3 - k]}"
-            if len(left) == 1:
-                picked.append(t.step("copy", [t.g("cards")[cards.index(left[0])]], f"the last card, {left[0]}, goes in {where}"))
-                break
-            opts = (["take this card", "try the next card"], "with this card here, the cards left can still make a number in the range")
-            order = [digits[k]] if want == "any" else sorted(set(left), reverse=(want == "greatest"))
-            for c in order:
+            for p_ in picked:
+                left.remove(p_.value)
+            pk = 3 - k
+            where = f"the {PLACE[pk]}"
+            for c in order(left, k):
                 cref = t.g("cards")[cards.index(c)]
-                ok = t.step("card.fits", [t.g("cards"), *picked, cref, lo, hi],
-                            f"{c} in {where}: can the cards left still make a number from {lo.value:,} to {hi.value:,}?")
-                if ok.value:
-                    t.step("card.decide_take", [ok], f"yes: {c} goes in {where}", opts)
-                    d = t.step("copy", [cref], f"put the {c} in {where}")
-                    break
-                t.step("card.decide_next", [ok], f"no: try the {'next largest' if want == 'greatest' else 'next smallest'} card", opts)
-            picked.append(d)
+                rl = rh = "<"
+                if tight_lo:
+                    rl = t.step("cmp.digits", [cref, L[pk]], f"{c} against {L[pk].value}, the {PLACE[pk]} of {lo_v:,}")
+                    if rl.value == "<":
+                        t.step("card.decide_too_small", [rl], f"{c} is less than {L[pk].value}: the number would be below {lo_v:,}", lopts)
+                        continue
+                    t.step("card.decide_fits_low", [rl], f"{c} is not less than {L[pk].value}", lopts)
+                if tight_hi:
+                    rh = t.step("cmp.digits", [cref, H[pk]], f"{c} against {H[pk].value}, the {PLACE[pk]} of {hi.value:,}")
+                    if rh.value == ">":
+                        t.step("card.decide_too_big", [rh], f"{c} is more than {H[pk].value}: the number would be above {hi.value:,}", hopts)
+                        continue
+                    t.step("card.decide_fits_high", [rh], f"{c} is not more than {H[pk].value}", hopts)
+                d = t.step("copy", [cref], f"put the {c} in {where}" + ("" if tight_lo or tight_hi else ": the number is already inside the range, so any card fits"))
+                if k == 3:
+                    return [d]
+                rest = place(k + 1, picked + [d], tight_lo and rl.value == "=", tight_hi and rh.value == "=")
+                if rest is not None:
+                    return [d] + rest
+            return None
+
+        picked = place(0, [], True, True)
         return ans(t, [compose(t, picked, "the number")])
 
     def solve_all(g):

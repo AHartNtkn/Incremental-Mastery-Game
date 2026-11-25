@@ -1,0 +1,37 @@
+{
+ "id": "anchor-ord.decide_next_place",
+ "family": "step:ord.decide_next_place",
+ "numbers": "written (the inputs of MCAS-2026-29 step s10)",
+ "params": {},
+ "givens": {
+  "in0": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ord.decide_next_place",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "compare the next place",
+     "reason": "from [0, 0, 0, 0]: \"compare the next place\", decided by whether some numbers are still tied",
+     "kind": "decision",
+     "options": [
+      "settled",
+      "compare the next place"
+     ],
+     "feature": "some numbers are still tied"
+    }
+   ]
+  }
+ ]
+}

@@ -10,6 +10,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s5",
    "steps": [
     {
      "id": "s1",
@@ -25,70 +26,52 @@
     },
     {
      "id": "s2",
-     "rule": "pv.decide_term",
+     "rule": "mul.decide_use",
      "inputs": [
       "step:s1#1"
      ],
-     "result": "write a term",
-     "reason": "5 in the tens: write its value",
+     "result": "multiply this place",
+     "reason": "5 tens in the first factor: multiply it",
      "kind": "decision",
      "options": [
-      "write a term",
-      "no term"
+      "multiply this place",
+      "skip this place"
      ],
      "feature": "the digit in this place is not 0"
     },
     {
      "id": "s3",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s1#1"
-     ],
-     "result": 50,
-     "reason": "5 tens is 50"
-    },
-    {
-     "id": "s4",
-     "rule": "pv.decide_no_term",
+     "rule": "mul.decide_skip",
      "inputs": [
       "step:s1#0"
      ],
-     "result": "no term",
-     "reason": "0 ones: nothing to write for this place",
+     "result": "skip this place",
+     "reason": "0 ones in the first factor: nothing to multiply",
      "kind": "decision",
      "options": [
-      "write a term",
-      "no term"
+      "multiply this place",
+      "skip this place"
      ],
      "feature": "the digit in this place is not 0"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "mul.fact",
      "inputs": [
       "step:s1#1",
       "given:y"
      ],
      "result": 40,
-     "reason": "50 × 8: first 5 × 8"
+     "reason": "5 × 8 = 40"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "pv.term_tens",
      "inputs": [
-      "step:s5"
+      "step:s4"
      ],
      "result": 400,
-     "reason": "5 × 8 = 40, and these are tens: 50 × 8 = 400"
-    },
-    {
-     "id": "s7",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": 400,
-     "reason": "write the answer"
+     "reason": "5 tens × 8 = 40 tens, which is 400"
     }
    ]
   }

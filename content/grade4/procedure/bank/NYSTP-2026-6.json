@@ -12,6 +12,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s3",
    "steps": [
     {
      "id": "s1",
@@ -21,7 +22,7 @@
       "given:of"
      ],
      "result": true,
-     "reason": "is 8 in the 4s facts? does 4 divide it with nothing left?"
+     "reason": "is 8 in the 4s facts?"
     },
     {
      "id": "s2",
@@ -31,7 +32,7 @@
       "given:m"
      ],
      "result": false,
-     "reason": "is 36 in the 8s facts? does 8 divide it with nothing left?"
+     "reason": "is 36 in the 8s facts?"
     },
     {
      "id": "s3",
@@ -42,15 +43,6 @@
      ],
      "result": true,
      "reason": "the statement asks for both: a multiple, and not a factor"
-    },
-    {
-     "id": "s4",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s3"
-     ],
-     "result": true,
-     "reason": "write the answer"
     }
    ]
   }

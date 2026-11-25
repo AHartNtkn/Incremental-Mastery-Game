@@ -10,23 +10,32 @@
   ],
   "story": [
    {
-    "text": "The angle is made of parts; one part is not known. How big is it?",
-    "situation": "missing_part"
+    "text": "A 135° angle is split into parts, and one part measures 90°. How many degrees is the part that is left?",
+    "asks": [
+     {
+      "situation": "missing_part",
+      "q": [
+       135,
+       90
+      ]
+     }
+    ]
    }
   ]
  },
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s12",
    "steps": [
     {
      "id": "s1",
-     "rule": "op.missing_part",
+     "rule": "op.sub",
      "inputs": [
       "given:story#0"
      ],
      "result": "−",
-     "reason": "the parts add up to the whole angle, so take the known parts away",
+     "reason": "the whole and one part are known: subtract that part from the whole",
      "kind": "decision",
      "options": [
       "+",
@@ -34,65 +43,61 @@
       "×",
       "÷"
      ],
-     "feature": "what the sentence asks for"
+     "feature": "the situation the clause describes"
     },
     {
      "id": "s2",
+     "rule": "bind.sub",
+     "inputs": [
+      "given:story#0",
+      "step:s1"
+     ],
+     "result": [
+      135,
+      90
+     ],
+     "reason": "the numbers it works on: 135 − 90"
+    },
+    {
+     "id": "s3",
      "rule": "pv.split",
      "inputs": [
-      "given:whole"
+      "step:s2#0"
      ],
      "result": [
       5,
       3,
       1
      ],
-     "reason": "write the degrees left, 135, in the place-value chart, one digit per place"
+     "reason": "write what is left so far, 135, in the place-value chart, one digit per place"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "pv.split",
      "inputs": [
-      "given:known#0"
+      "step:s2#1"
      ],
      "result": [
       0,
       9
      ],
-     "reason": "write a known part, 90, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s4",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s2#0",
-      "step:s3#0"
-     ],
-     "result": "no regroup",
-     "reason": "5 is at least 0, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "reason": "write the next of the known parts, 90, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
-     "rule": "sub.fact",
+     "rule": "copy",
      "inputs": [
-      "step:s2#0",
       "step:s3#0"
      ],
      "result": 5,
-     "reason": "subtract the ones: 5 − 0"
+     "reason": "0 in the other number's ones: bring the 5 down"
     },
     {
      "id": "s6",
      "rule": "sub.decide_regroup",
      "inputs": [
-      "step:s2#1",
-      "step:s3#1"
+      "step:s3#1",
+      "step:s4#1"
      ],
      "result": "regroup",
      "reason": "3 is less than 9, so take a ten from the next place",
@@ -107,7 +112,7 @@
      "id": "s7",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s2#2"
+      "step:s3#2"
      ],
      "result": "take one here",
      "reason": "the hundreds hold 1: take one here",
@@ -122,7 +127,7 @@
      "id": "s8",
      "rule": "sub.lend",
      "inputs": [
-      "step:s2#2"
+      "step:s3#2"
      ],
      "result": 0,
      "reason": "take one from the hundreds: 1 becomes 0"
@@ -131,7 +136,7 @@
      "id": "s9",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s2#1"
+      "step:s3#1"
      ],
      "result": 13,
      "reason": "the ten you took joins the tens: 3 becomes 13"
@@ -141,29 +146,29 @@
      "rule": "sub.fact",
      "inputs": [
       "step:s9",
-      "step:s3#1"
+      "step:s4#1"
      ],
      "result": 4,
-     "reason": "subtract the tens: 13 − 9"
+     "reason": "subtract the tens digits: 13 − 9"
     },
     {
      "id": "s11",
+     "rule": "copy",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": 0,
+     "reason": "nothing in the other number's hundreds: bring the 0 down"
+    },
+    {
+     "id": "s12",
      "rule": "pv.compose",
      "inputs": [
       "step:s10",
       "step:s5"
      ],
      "result": 45,
-     "reason": "read the difference off the chart: 45"
-    },
-    {
-     "id": "s12",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": 45,
-     "reason": "write the answer"
+     "reason": "read what is left off the chart: 45"
     }
    ]
   }

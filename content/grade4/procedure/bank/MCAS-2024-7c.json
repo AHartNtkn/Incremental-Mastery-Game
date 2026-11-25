@@ -10,6 +10,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s27",
    "steps": [
     {
      "id": "s1",
@@ -233,7 +234,7 @@
     },
     {
      "id": "s19",
-     "rule": "cmp.digits",
+     "rule": "cmp.whole",
      "inputs": [
       "step:s17",
       "step:s18"
@@ -243,18 +244,18 @@
     },
     {
      "id": "s20",
-     "rule": "cmp.decide_next_place",
+     "rule": "cmp.decide_same_places",
      "inputs": [
       "step:s19"
      ],
-     "result": "compare the next place",
+     "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
      "kind": "decision",
      "options": [
-      "compare the next place",
-      "settled"
+      "more places wins",
+      "line up the places"
      ],
-     "feature": "the digits compared so far are equal"
+     "feature": "one number has more places"
     },
     {
      "id": "s21",

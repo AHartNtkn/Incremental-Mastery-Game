@@ -9,31 +9,56 @@
   "p2": 8,
   "story": [
    {
-    "text": "There are equal groups. How many in all?",
-    "situation": "equal_groups_total"
+    "text": "A club buys 39 pens at $8 each",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       39,
+       8
+      ]
+     }
+    ]
    },
    {
-    "text": "There are equal groups. How many in all?",
-    "situation": "equal_groups_total"
+    "text": "and 39 notebooks at $8 each.",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       39,
+       8
+      ]
+     }
+    ]
    },
    {
-    "text": "The amounts together: how much in all?",
-    "situation": "join"
+    "text": "How many dollars does it spend in all?",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       312,
+       312
+      ]
+     }
+    ]
    }
   ]
  },
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s47",
    "steps": [
     {
      "id": "s1",
-     "rule": "op.equal_groups_total",
+     "rule": "op.mul",
      "inputs": [
       "given:story#0"
      ],
      "result": "×",
-     "reason": "the same price for each: multiply",
+     "reason": "equal groups, and the total is not known: multiply",
      "kind": "decision",
      "options": [
       "+",
@@ -41,56 +66,60 @@
       "×",
       "÷"
      ],
-     "feature": "what the sentence asks for"
+     "feature": "the situation the clause describes"
     },
     {
      "id": "s2",
+     "rule": "bind.mul",
+     "inputs": [
+      "given:story#0",
+      "step:s1"
+     ],
+     "result": [
+      39,
+      8
+     ],
+     "reason": "the numbers it works on: 39 × 8"
+    },
+    {
+     "id": "s3",
      "rule": "pv.split",
      "inputs": [
-      "given:n"
+      "step:s2#0"
      ],
      "result": [
       9,
       3
      ],
-     "reason": "write the number of items, 39, in the place-value chart, one digit per place"
+     "reason": "write the number bought, 39, in the place-value chart, one digit per place"
     },
     {
-     "id": "s3",
-     "rule": "pv.decide_term",
+     "id": "s4",
+     "rule": "mul.decide_use",
      "inputs": [
-      "step:s2#1"
+      "step:s3#1"
      ],
-     "result": "write a term",
-     "reason": "3 in the tens: write its value",
+     "result": "multiply this place",
+     "reason": "3 tens in the number bought: multiply it",
      "kind": "decision",
      "options": [
-      "write a term",
-      "no term"
+      "multiply this place",
+      "skip this place"
      ],
      "feature": "the digit in this place is not 0"
     },
     {
-     "id": "s4",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s2#1"
-     ],
-     "result": 30,
-     "reason": "3 tens is 30"
-    },
-    {
      "id": "s5",
-     "rule": "pv.decide_term",
+     "rule": "mul.decide_use",
      "inputs": [
-      "step:s2#0"
+      "step:s3#0"
      ],
-     "result": "write a term",
-     "reason": "9 in the ones: write its value",
+     "result": "multiply this place",
+     "reason": "9 ones in the number bought: multiply it",
      "kind": "decision",
      "options": [
-      "write a term",
-      "no term"
+      "multiply this place",
+      "skip this place"
      ],
      "feature": "the digit in this place is not 0"
     },
@@ -98,11 +127,11 @@
      "id": "s6",
      "rule": "mul.fact",
      "inputs": [
-      "step:s2#1",
-      "given:p1"
+      "step:s3#1",
+      "step:s2#1"
      ],
      "result": 24,
-     "reason": "30 × 8: first 3 × 8"
+     "reason": "3 × 8 = 24"
     },
     {
      "id": "s7",
@@ -111,17 +140,17 @@
       "step:s6"
      ],
      "result": 240,
-     "reason": "3 × 8 = 24, and these are tens: 30 × 8 = 240"
+     "reason": "3 tens × 8 = 24 tens, which is 240"
     },
     {
      "id": "s8",
      "rule": "mul.fact",
      "inputs": [
-      "step:s2#0",
-      "given:p1"
+      "step:s3#0",
+      "step:s2#1"
      ],
      "result": 72,
-     "reason": "9 × 8: first 9 × 8"
+     "reason": "9 × 8 = 72"
     },
     {
      "id": "s9",
@@ -150,44 +179,28 @@
     },
     {
      "id": "s11",
-     "rule": "add.fact",
+     "rule": "copy",
      "inputs": [
-      "step:s9#0",
       "step:s10#0"
      ],
      "result": 2,
-     "reason": "add the ones: 0 + 2"
+     "reason": "0 in the other number's ones: bring the 2 down"
     },
     {
      "id": "s12",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": "no carry",
-     "reason": "2 is less than 10: it stays in the ones",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s13",
      "rule": "add.fact",
      "inputs": [
       "step:s9#1",
       "step:s10#1"
      ],
      "result": 11,
-     "reason": "add the tens: 4 + 7"
+     "reason": "add the tens digits: 4 + 7"
     },
     {
-     "id": "s14",
+     "id": "s13",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s13"
+      "step:s12"
      ],
      "result": "carry",
      "reason": "11 is 10 or more: carry a ten to the hundreds",
@@ -199,38 +212,38 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s15",
+     "id": "s14",
      "rule": "pv.ones",
      "inputs": [
-      "step:s13"
+      "step:s12"
      ],
      "result": 1,
      "reason": "keep the 1 in the tens"
     },
     {
-     "id": "s16",
+     "id": "s15",
      "rule": "pv.tens",
      "inputs": [
-      "step:s13"
+      "step:s12"
      ],
      "result": 1,
      "reason": "the ten of 11 goes to the hundreds as 1"
     },
     {
-     "id": "s17",
+     "id": "s16",
      "rule": "add.fact",
      "inputs": [
       "step:s9#2",
-      "step:s16"
+      "step:s15"
      ],
      "result": 3,
      "reason": "and the 1 carried into the hundreds: 2 + 1"
     },
     {
-     "id": "s18",
+     "id": "s17",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s17"
+      "step:s16"
      ],
      "result": "no carry",
      "reason": "3 is less than 10: it stays in the hundreds",
@@ -242,24 +255,24 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s19",
+     "id": "s18",
      "rule": "pv.compose",
      "inputs": [
-      "step:s17",
-      "step:s15",
+      "step:s16",
+      "step:s14",
       "step:s11"
      ],
      "result": 312,
      "reason": "read the sum off the chart: 312"
     },
     {
-     "id": "s20",
-     "rule": "op.equal_groups_total",
+     "id": "s19",
+     "rule": "op.mul",
      "inputs": [
       "given:story#1"
      ],
      "result": "×",
-     "reason": "the same price for each: multiply",
+     "reason": "equal groups, and the total is not known: multiply",
      "kind": "decision",
      "options": [
       "+",
@@ -267,44 +280,60 @@
       "×",
       "÷"
      ],
-     "feature": "what the sentence asks for"
+     "feature": "the situation the clause describes"
+    },
+    {
+     "id": "s20",
+     "rule": "bind.mul",
+     "inputs": [
+      "given:story#1",
+      "step:s19"
+     ],
+     "result": [
+      39,
+      8
+     ],
+     "reason": "the numbers it works on: 39 × 8"
     },
     {
      "id": "s21",
-     "rule": "pv.decide_term",
+     "rule": "pv.split",
      "inputs": [
-      "step:s2#1"
+      "step:s20#0"
      ],
-     "result": "write a term",
-     "reason": "3 in the tens: write its value",
+     "result": [
+      9,
+      3
+     ],
+     "reason": "write the number bought, 39, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s22",
+     "rule": "mul.decide_use",
+     "inputs": [
+      "step:s21#1"
+     ],
+     "result": "multiply this place",
+     "reason": "3 tens in the number bought: multiply it",
      "kind": "decision",
      "options": [
-      "write a term",
-      "no term"
+      "multiply this place",
+      "skip this place"
      ],
      "feature": "the digit in this place is not 0"
     },
     {
-     "id": "s22",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s2#1"
-     ],
-     "result": 30,
-     "reason": "3 tens is 30"
-    },
-    {
      "id": "s23",
-     "rule": "pv.decide_term",
+     "rule": "mul.decide_use",
      "inputs": [
-      "step:s2#0"
+      "step:s21#0"
      ],
-     "result": "write a term",
-     "reason": "9 in the ones: write its value",
+     "result": "multiply this place",
+     "reason": "9 ones in the number bought: multiply it",
      "kind": "decision",
      "options": [
-      "write a term",
-      "no term"
+      "multiply this place",
+      "skip this place"
      ],
      "feature": "the digit in this place is not 0"
     },
@@ -312,11 +341,11 @@
      "id": "s24",
      "rule": "mul.fact",
      "inputs": [
-      "step:s2#1",
-      "given:p2"
+      "step:s21#1",
+      "step:s20#1"
      ],
      "result": 24,
-     "reason": "30 × 8: first 3 × 8"
+     "reason": "3 × 8 = 24"
     },
     {
      "id": "s25",
@@ -325,17 +354,17 @@
       "step:s24"
      ],
      "result": 240,
-     "reason": "3 × 8 = 24, and these are tens: 30 × 8 = 240"
+     "reason": "3 tens × 8 = 24 tens, which is 240"
     },
     {
      "id": "s26",
      "rule": "mul.fact",
      "inputs": [
-      "step:s2#0",
-      "given:p2"
+      "step:s21#0",
+      "step:s20#1"
      ],
      "result": 72,
-     "reason": "9 × 8: first 9 × 8"
+     "reason": "9 × 8 = 72"
     },
     {
      "id": "s27",
@@ -364,44 +393,28 @@
     },
     {
      "id": "s29",
-     "rule": "add.fact",
+     "rule": "copy",
      "inputs": [
-      "step:s27#0",
       "step:s28#0"
      ],
      "result": 2,
-     "reason": "add the ones: 0 + 2"
+     "reason": "0 in the other number's ones: bring the 2 down"
     },
     {
      "id": "s30",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s29"
-     ],
-     "result": "no carry",
-     "reason": "2 is less than 10: it stays in the ones",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s31",
      "rule": "add.fact",
      "inputs": [
       "step:s27#1",
       "step:s28#1"
      ],
      "result": 11,
-     "reason": "add the tens: 4 + 7"
+     "reason": "add the tens digits: 4 + 7"
     },
     {
-     "id": "s32",
+     "id": "s31",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s31"
+      "step:s30"
      ],
      "result": "carry",
      "reason": "11 is 10 or more: carry a ten to the hundreds",
@@ -413,38 +426,38 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s33",
+     "id": "s32",
      "rule": "pv.ones",
      "inputs": [
-      "step:s31"
+      "step:s30"
      ],
      "result": 1,
      "reason": "keep the 1 in the tens"
     },
     {
-     "id": "s34",
+     "id": "s33",
      "rule": "pv.tens",
      "inputs": [
-      "step:s31"
+      "step:s30"
      ],
      "result": 1,
      "reason": "the ten of 11 goes to the hundreds as 1"
     },
     {
-     "id": "s35",
+     "id": "s34",
      "rule": "add.fact",
      "inputs": [
       "step:s27#2",
-      "step:s34"
+      "step:s33"
      ],
      "result": 3,
      "reason": "and the 1 carried into the hundreds: 2 + 1"
     },
     {
-     "id": "s36",
+     "id": "s35",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s35"
+      "step:s34"
      ],
      "result": "no carry",
      "reason": "3 is less than 10: it stays in the hundreds",
@@ -456,24 +469,24 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s37",
+     "id": "s36",
      "rule": "pv.compose",
      "inputs": [
-      "step:s35",
-      "step:s33",
+      "step:s34",
+      "step:s32",
       "step:s29"
      ],
      "result": 312,
      "reason": "read the sum off the chart: 312"
     },
     {
-     "id": "s38",
-     "rule": "op.join",
+     "id": "s37",
+     "rule": "op.add",
      "inputs": [
       "given:story#2"
      ],
      "result": "+",
-     "reason": "both costs together: add",
+     "reason": "the amounts are put together: add",
      "kind": "decision",
      "options": [
       "+",
@@ -481,23 +494,64 @@
       "×",
       "÷"
      ],
-     "feature": "what the sentence asks for"
+     "feature": "the situation the clause describes"
+    },
+    {
+     "id": "s38",
+     "rule": "bind.add",
+     "inputs": [
+      "given:story#2",
+      "step:s37",
+      "step:s18",
+      "step:s36"
+     ],
+     "result": [
+      312,
+      312
+     ],
+     "reason": "the numbers it works on: 312 + 312"
     },
     {
      "id": "s39",
-     "rule": "add.fact",
+     "rule": "pv.split",
      "inputs": [
-      "step:s11",
-      "step:s29"
+      "step:s38#0"
      ],
-     "result": 4,
-     "reason": "add the ones: 2 + 2"
+     "result": [
+      2,
+      1,
+      3
+     ],
+     "reason": "write the cost of the pens, 312, in the place-value chart, one digit per place"
     },
     {
      "id": "s40",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s38#1"
+     ],
+     "result": [
+      2,
+      1,
+      3
+     ],
+     "reason": "write the cost of the notebooks, 312, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s41",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s39#0",
+      "step:s40#0"
+     ],
+     "result": 4,
+     "reason": "add the ones digits: 2 + 2"
+    },
+    {
+     "id": "s42",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s39"
+      "step:s41"
      ],
      "result": "no carry",
      "reason": "4 is less than 10: it stays in the ones",
@@ -509,20 +563,20 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s41",
+     "id": "s43",
      "rule": "add.fact",
      "inputs": [
-      "step:s15",
-      "step:s33"
+      "step:s39#1",
+      "step:s40#1"
      ],
      "result": 2,
-     "reason": "add the tens: 1 + 1"
+     "reason": "add the tens digits: 1 + 1"
     },
     {
-     "id": "s42",
+     "id": "s44",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s41"
+      "step:s43"
      ],
      "result": "no carry",
      "reason": "2 is less than 10: it stays in the tens",
@@ -534,20 +588,20 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s43",
+     "id": "s45",
      "rule": "add.fact",
      "inputs": [
-      "step:s17",
-      "step:s35"
+      "step:s39#2",
+      "step:s40#2"
      ],
      "result": 6,
-     "reason": "add the hundreds: 3 + 3"
+     "reason": "add the hundreds digits: 3 + 3"
     },
     {
-     "id": "s44",
+     "id": "s46",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s43"
+      "step:s45"
      ],
      "result": "no carry",
      "reason": "6 is less than 10: it stays in the hundreds",
@@ -559,24 +613,15 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s45",
+     "id": "s47",
      "rule": "pv.compose",
      "inputs": [
+      "step:s45",
       "step:s43",
-      "step:s41",
-      "step:s39"
+      "step:s41"
      ],
      "result": 624,
      "reason": "read the sum off the chart: 624"
-    },
-    {
-     "id": "s46",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s45"
-     ],
-     "result": 624,
-     "reason": "write the answer"
     }
    ]
   }

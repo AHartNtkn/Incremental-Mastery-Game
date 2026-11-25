@@ -1,0 +1,32 @@
+{
+ "id": "anchor-cmp.decide_same_places",
+ "family": "step:cmp.decide_same_places",
+ "numbers": "written (the inputs of MCAS-2025-14d step s9)",
+ "params": {},
+ "givens": {
+  "in0": "="
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cmp.decide_same_places",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "line up the places",
+     "reason": "from \"=\": \"line up the places\", decided by whether one number has more places",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    }
+   ]
+  }
+ ]
+}

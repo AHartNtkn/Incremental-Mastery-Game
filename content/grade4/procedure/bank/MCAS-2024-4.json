@@ -13,23 +13,33 @@
   ],
   "story": [
    {
-    "text": "The angle is made of parts; one part is not known. How big is it?",
-    "situation": "missing_part"
+    "text": "A 90° angle is split into parts, and the known parts measure 17° and 21°. How many degrees is the part that is left?",
+    "asks": [
+     {
+      "situation": "missing_part",
+      "q": [
+       90,
+       17,
+       21
+      ]
+     }
+    ]
    }
   ]
  },
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s17",
    "steps": [
     {
      "id": "s1",
-     "rule": "op.missing_part",
+     "rule": "op.sub",
      "inputs": [
       "given:story#0"
      ],
      "result": "−",
-     "reason": "the parts add up to the whole angle, so take the known parts away",
+     "reason": "the whole and one part are known: subtract that part from the whole",
      "kind": "decision",
      "options": [
       "+",
@@ -37,38 +47,52 @@
       "×",
       "÷"
      ],
-     "feature": "what the sentence asks for"
+     "feature": "the situation the clause describes"
     },
     {
      "id": "s2",
-     "rule": "pv.split",
+     "rule": "bind.sub",
      "inputs": [
-      "given:whole"
+      "given:story#0",
+      "step:s1"
      ],
      "result": [
-      0,
-      9
+      90,
+      17,
+      21
      ],
-     "reason": "write the degrees left, 90, in the place-value chart, one digit per place"
+     "reason": "the numbers it works on: 90 − 17 − 21"
     },
     {
      "id": "s3",
      "rule": "pv.split",
      "inputs": [
-      "given:known#0"
+      "step:s2#0"
+     ],
+     "result": [
+      0,
+      9
+     ],
+     "reason": "write what is left so far, 90, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2#1"
      ],
      "result": [
       7,
       1
      ],
-     "reason": "write a known part, 17, in the place-value chart, one digit per place"
+     "reason": "write the next of the known parts, 17, in the place-value chart, one digit per place"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "sub.decide_regroup",
      "inputs": [
-      "step:s2#0",
-      "step:s3#0"
+      "step:s3#0",
+      "step:s4#0"
      ],
      "result": "regroup",
      "reason": "0 is less than 7, so take a ten from the next place",
@@ -80,10 +104,10 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s2#1"
+      "step:s3#1"
      ],
      "result": "take one here",
      "reason": "the tens hold 9: take one here",
@@ -95,39 +119,39 @@
      "feature": "the next place holds 0"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "sub.lend",
      "inputs": [
-      "step:s2#1"
+      "step:s3#1"
      ],
      "result": 8,
      "reason": "take one from the tens: 9 becomes 8"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s2#0"
+      "step:s3#0"
      ],
      "result": 10,
      "reason": "the ten you took joins the ones: 0 becomes 10"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "sub.fact",
      "inputs": [
-      "step:s7",
-      "step:s3#0"
+      "step:s8",
+      "step:s4#0"
      ],
      "result": 3,
-     "reason": "subtract the ones: 10 − 7"
+     "reason": "subtract the ones digits: 10 − 7"
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s6",
-      "step:s3#1"
+      "step:s7",
+      "step:s4#1"
      ],
      "result": "no regroup",
      "reason": "8 is at least 1, so subtract the tens as they are",
@@ -139,42 +163,32 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "sub.fact",
      "inputs": [
-      "step:s6",
-      "step:s3#1"
+      "step:s7",
+      "step:s4#1"
      ],
      "result": 7,
-     "reason": "subtract the tens: 8 − 1"
-    },
-    {
-     "id": "s11",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s10",
-      "step:s8"
-     ],
-     "result": 73,
-     "reason": "read the difference off the chart: 73"
+     "reason": "subtract the tens digits: 8 − 1"
     },
     {
      "id": "s12",
      "rule": "pv.split",
      "inputs": [
-      "given:known#1"
+      "step:s2#2"
      ],
      "result": [
       1,
       2
      ],
-     "reason": "write a known part, 21, in the place-value chart, one digit per place"
+     "reason": "write the next of the known parts, 21, in the place-value chart, one digit per place"
     },
     {
      "id": "s13",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s8",
+      "step:s9",
       "step:s12#0"
      ],
      "result": "no regroup",
@@ -190,17 +204,17 @@
      "id": "s14",
      "rule": "sub.fact",
      "inputs": [
-      "step:s8",
+      "step:s9",
       "step:s12#0"
      ],
      "result": 2,
-     "reason": "subtract the ones: 3 − 1"
+     "reason": "subtract the ones digits: 3 − 1"
     },
     {
      "id": "s15",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s10",
+      "step:s11",
       "step:s12#1"
      ],
      "result": "no regroup",
@@ -216,11 +230,11 @@
      "id": "s16",
      "rule": "sub.fact",
      "inputs": [
-      "step:s10",
+      "step:s11",
       "step:s12#1"
      ],
      "result": 5,
-     "reason": "subtract the tens: 7 − 2"
+     "reason": "subtract the tens digits: 7 − 2"
     },
     {
      "id": "s17",
@@ -230,16 +244,7 @@
       "step:s14"
      ],
      "result": 52,
-     "reason": "read the difference off the chart: 52"
-    },
-    {
-     "id": "s18",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s17"
-     ],
-     "result": 52,
-     "reason": "write the answer"
+     "reason": "read what is left off the chart: 52"
     }
    ]
   }

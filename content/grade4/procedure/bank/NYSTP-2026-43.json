@@ -11,6 +11,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s7",
    "steps": [
     {
      "id": "s1",
@@ -34,16 +35,17 @@
       "given:digit"
      ],
      "result": 1,
-     "reason": "find the 5 in the first number"
+     "reason": "find the 5 in the first number: it is in the tens"
     },
     {
      "id": "s3",
-     "rule": "pv.term_tens",
+     "rule": "pv.digit_value",
      "inputs": [
-      "step:s1#1"
+      "step:s1#1",
+      "step:s2"
      ],
      "result": 50,
-     "reason": "the 5 is in the tens: it is worth 50"
+     "reason": "a 5 in the tens is worth 50"
     },
     {
      "id": "s4",
@@ -67,16 +69,17 @@
       "given:digit"
      ],
      "result": 2,
-     "reason": "find the 5 in the second number"
+     "reason": "find the 5 in the second number: it is in the hundreds"
     },
     {
      "id": "s6",
-     "rule": "pv.term_hundreds",
+     "rule": "pv.digit_value",
      "inputs": [
-      "step:s4#2"
+      "step:s4#2",
+      "step:s5"
      ],
      "result": 500,
-     "reason": "the 5 is in the hundreds: it is worth 500"
+     "reason": "a 5 in the hundreds is worth 500"
     },
     {
      "id": "s7",
@@ -87,15 +90,6 @@
      ],
      "result": 10,
      "reason": "500 is 10 times 50: each place is ten times the one to its right"
-    },
-    {
-     "id": "s8",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": 10,
-     "reason": "write the answer"
     }
    ]
   }

@@ -108,10 +108,16 @@ def single_step(key, st, bank):
         givens[f"in{i}"] = v
     step = {k: v for k, v in st.items()}
     step["id"] = "s1"
+    # the reason in the anchor's own terms: the original reason names things from its problem (review 2, D23)
+    shown = ", ".join(json.dumps(givens[f"in{i}"], ensure_ascii=False) if not isinstance(givens[f"in{i}"], dict)
+                      else "the " + ("clause" if "asks" in givens[f"in{i}"] else "picture") for i in range(len(st["inputs"])))
+    if st.get("kind") == "decision":
+        step["reason"] = f"from {shown}: {json.dumps(st['result'], ensure_ascii=False)}, decided by whether {st['feature']}"
+    else:
+        step["reason"] = f"from {shown}: {json.dumps(st['result'], ensure_ascii=False)}"
     step["inputs"] = [f"given:in{i}" for i in range(len(st["inputs"]))]
-    done = {"id": "s2", "rule": "ans.state", "inputs": ["step:s1"], "result": st["result"], "reason": "write the answer"}
     return {"id": f"anchor-{st['rule']}", "family": f"step:{st['rule']}", "numbers": f"written (the inputs of {qid} step {st['id']})",
-            "params": {}, "givens": givens, "traces": [{"method": "taught", "steps": [step, done]}]}
+            "params": {}, "givens": givens, "traces": [{"method": "taught", "answer": "step:s1", "steps": [step]}]}
 
 
 if __name__ == "__main__":

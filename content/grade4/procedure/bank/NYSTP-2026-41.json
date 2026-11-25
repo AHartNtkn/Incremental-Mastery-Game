@@ -9,23 +9,32 @@
   "letter": "n",
   "story": [
    {
-    "text": "They are put in groups of the same size. How many groups?",
-    "situation": "how_many_groups"
+    "text": "Pens cost $3 each, and Sam spends $27 on pens. Write an equation with the letter n for the number of pens, and solve it.",
+    "asks": [
+     {
+      "situation": "how_many_groups",
+      "q": [
+       27,
+       3
+      ]
+     }
+    ]
    }
   ]
  },
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s5",
    "steps": [
     {
      "id": "s1",
-     "rule": "op.how_many_groups",
+     "rule": "op.div",
      "inputs": [
       "given:story#0"
      ],
      "result": "÷",
-     "reason": "the total and the price of one are known: divide",
+     "reason": "groups of a known size: divide to find how many groups",
      "kind": "decision",
      "options": [
       "+",
@@ -33,39 +42,123 @@
       "×",
       "÷"
      ],
-     "feature": "what the sentence asks for"
+     "feature": "the situation the clause describes"
     },
     {
      "id": "s2",
-     "rule": "eq.write",
+     "rule": "bind.div",
      "inputs": [
-      "given:total",
-      "step:s1",
-      "given:each",
-      "given:letter"
+      "given:story#0",
+      "step:s1"
      ],
-     "result": "27 ÷ 3 = n",
-     "reason": "write the equation, with the letter for the unknown"
+     "result": [
+      27,
+      3
+     ],
+     "reason": "the numbers it works on: 27 ÷ 3"
     },
     {
      "id": "s3",
+     "rule": "eq.write",
+     "inputs": [
+      "step:s2#0",
+      "step:s1",
+      "step:s2#1",
+      "given:letter"
+     ],
+     "result": "27 ÷ 3 = n",
+     "reason": "write the equation, with the letter for the number of pens"
+    },
+    {
+     "id": "s4",
      "rule": "div.fact",
      "inputs": [
-      "given:total",
-      "given:each"
+      "step:s2#0",
+      "step:s2#1"
      ],
      "result": 9,
      "reason": "27 ÷ 3: 3 × 9 = 27"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "ans.state",
      "inputs": [
-      "step:s2",
-      "step:s3"
+      "step:s3",
+      "step:s4"
      ],
      "result": [
       "27 ÷ 3 = n",
+      9
+     ],
+     "reason": "the equation and the number"
+    }
+   ]
+  },
+  {
+   "method": "taught: how many groups by ×",
+   "answer": "step:s5",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "op.mul",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": "×",
+     "reason": "groups of a known size: the size times the number of groups makes the total",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "the situation the clause describes"
+    },
+    {
+     "id": "s2",
+     "rule": "bind.mul",
+     "inputs": [
+      "given:story#0",
+      "step:s1"
+     ],
+     "result": [
+      3,
+      27
+     ],
+     "reason": "the numbers it works on: 3 × ? = 27"
+    },
+    {
+     "id": "s3",
+     "rule": "eq.write_missing",
+     "inputs": [
+      "step:s2#0",
+      "step:s1",
+      "given:letter",
+      "step:s2#1"
+     ],
+     "result": "3 × n = 27",
+     "reason": "write the equation, with the letter for the number of pens"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "result": 9,
+     "reason": "3 × what is 27? 9"
+    },
+    {
+     "id": "s5",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": [
+      "3 × n = 27",
       9
      ],
      "reason": "the equation and the number"

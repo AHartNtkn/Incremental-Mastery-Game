@@ -9,6 +9,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s26",
    "steps": [
     {
      "id": "s1",
@@ -29,10 +30,26 @@
       "step:s1#0"
      ],
      "result": 2,
-     "reason": "try the next number, 2"
+     "reason": "the next number to try: 2"
     },
     {
      "id": "s3",
+     "rule": "fac.decide_try",
+     "inputs": [
+      "step:s2",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "2 is below the partner 21 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s4",
      "rule": "pv.split",
      "inputs": [
       "given:n"
@@ -44,527 +61,271 @@
      "reason": "write the number, 21, in the place-value chart, one digit per place"
     },
     {
-     "id": "s4",
-     "rule": "div.decide_divide",
-     "inputs": [
-      "step:s3#1",
-      "step:s2"
-     ],
-     "result": "divide",
-     "reason": "2 tens is at least 2: make groups of 2",
-     "kind": "decision",
-     "options": [
-      "divide",
-      "zero in this place"
-     ],
-     "feature": "the number of these units is less than the divisor"
-    },
-    {
      "id": "s5",
-     "rule": "div.qdigit",
+     "rule": "test.even",
      "inputs": [
-      "step:s3#1",
-      "step:s2"
+      "step:s4#0"
      ],
-     "result": 1,
-     "reason": "how many 2s fit in 2? 1, so 10 in each group"
+     "result": false,
+     "reason": "the ones digit is 1: a number is a multiple of 2 when its ones digit is even"
     },
     {
      "id": "s6",
-     "rule": "mul.fact",
+     "rule": "fac.decide_go_on",
      "inputs": [
-      "step:s5",
-      "step:s2"
+      "step:s5"
      ],
-     "result": 2,
-     "reason": "1 × 2 = 2"
+     "result": "go on",
+     "reason": "2 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s7",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": 20,
-     "reason": "2 tens are used up: 10 × 2 = 20"
-    },
-    {
-     "id": "s8",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": [
-      0,
-      2
-     ],
-     "reason": "write what is used, 20, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s9",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s3#0",
-      "step:s8#0"
-     ],
-     "result": "no regroup",
-     "reason": "1 is at least 0, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s10",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s3#0",
-      "step:s8#0"
-     ],
-     "result": 1,
-     "reason": "subtract the ones: 1 − 0"
-    },
-    {
-     "id": "s11",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s3#1",
-      "step:s8#1"
-     ],
-     "result": "no regroup",
-     "reason": "2 is at least 2, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s12",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s3#1",
-      "step:s8#1"
-     ],
-     "result": 0,
-     "reason": "subtract the tens: 2 − 2"
-    },
-    {
-     "id": "s13",
-     "rule": "div.decide_zero",
-     "inputs": [
-      "step:s10",
-      "step:s2"
-     ],
-     "result": "zero in this place",
-     "reason": "1 ones is less than 2: no group of 2 ones",
-     "kind": "decision",
-     "options": [
-      "divide",
-      "zero in this place"
-     ],
-     "feature": "the number of these units is less than the divisor"
-    },
-    {
-     "id": "s14",
-     "rule": "div.qdigit",
-     "inputs": [
-      "step:s10",
-      "step:s2"
-     ],
-     "result": 0,
-     "reason": "so 0 in the ones of the quotient"
-    },
-    {
-     "id": "s15",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s5",
-      "step:s14"
-     ],
-     "result": 10,
-     "reason": "read the quotient: the groups from each place off the chart: 10"
-    },
-    {
-     "id": "s16",
-     "rule": "fac.decide_try",
-     "inputs": [
-      "step:s2",
-      "step:s15"
-     ],
-     "result": "try it",
-     "reason": "2 is not more than the quotient 10, so it could start a new pair",
-     "kind": "decision",
-     "options": [
-      "try it",
-      "stop"
-     ],
-     "feature": "the number tried is not more than its quotient"
-    },
-    {
-     "id": "s17",
-     "rule": "test.zero",
-     "inputs": [
-      "step:s10"
-     ],
-     "result": false,
-     "reason": "1 left over: not a factor"
-    },
-    {
-     "id": "s18",
      "rule": "cnt.next",
      "inputs": [
       "step:s2"
      ],
      "result": 3,
-     "reason": "try the next number, 3"
+     "reason": "the next number to try: 3"
+    },
+    {
+     "id": "s8",
+     "rule": "fac.decide_try",
+     "inputs": [
+      "step:s7",
+      "step:s1#1"
+     ],
+     "result": "try it",
+     "reason": "3 is below the partner 21 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s9",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s7"
+     ],
+     "result": true,
+     "reason": "is 21 in the 3s facts?"
+    },
+    {
+     "id": "s10",
+     "rule": "fac.decide_pair",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "write the pair",
+     "reason": "3 divides it: write 3 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s11",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "step:s7",
+      "given:n"
+     ],
+     "result": 7,
+     "reason": "3 × what is 21? 7"
+    },
+    {
+     "id": "s12",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 4,
+     "reason": "the next number to try: 4"
+    },
+    {
+     "id": "s13",
+     "rule": "fac.decide_try",
+     "inputs": [
+      "step:s12",
+      "step:s11"
+     ],
+     "result": "try it",
+     "reason": "4 is below the partner 7 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s14",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s12"
+     ],
+     "result": false,
+     "reason": "is 21 in the 4s facts?"
+    },
+    {
+     "id": "s15",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": "go on",
+     "reason": "4 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s16",
+     "rule": "cnt.next",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 5,
+     "reason": "the next number to try: 5"
+    },
+    {
+     "id": "s17",
+     "rule": "fac.decide_try",
+     "inputs": [
+      "step:s16",
+      "step:s11"
+     ],
+     "result": "try it",
+     "reason": "5 is below the partner 7 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
+    },
+    {
+     "id": "s18",
+     "rule": "test.divides",
+     "inputs": [
+      "given:n",
+      "step:s16"
+     ],
+     "result": false,
+     "reason": "is 21 in the 5s facts?"
     },
     {
      "id": "s19",
-     "rule": "div.qdigit",
+     "rule": "fac.decide_go_on",
      "inputs": [
-      "given:n",
       "step:s18"
      ],
-     "result": 7,
-     "reason": "how many 3s fit in 21? 7"
+     "result": "go on",
+     "reason": "5 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s20",
-     "rule": "mul.fact",
+     "rule": "cnt.next",
      "inputs": [
-      "step:s19",
-      "step:s18"
+      "step:s16"
      ],
-     "result": 21,
-     "reason": "7 groups of 3 use up 21"
+     "result": 6,
+     "reason": "the next number to try: 6"
     },
     {
      "id": "s21",
-     "rule": "pv.split",
+     "rule": "fac.decide_try",
      "inputs": [
-      "step:s20"
+      "step:s20",
+      "step:s11"
      ],
-     "result": [
-      1,
-      2
+     "result": "try it",
+     "reason": "6 is below the partner 7 and at most 9: try it",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
      ],
-     "reason": "write what is used, 21, in the place-value chart, one digit per place"
+     "feature": "the number to try is below the last partner found and at most 9"
     },
     {
      "id": "s22",
-     "rule": "sub.decide_no_regroup",
+     "rule": "test.divides",
      "inputs": [
-      "step:s3#0",
-      "step:s21#0"
+      "given:n",
+      "step:s20"
      ],
-     "result": "no regroup",
-     "reason": "1 is at least 1, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "result": false,
+     "reason": "is 21 in the 6s facts?"
     },
     {
      "id": "s23",
-     "rule": "sub.fact",
+     "rule": "fac.decide_go_on",
      "inputs": [
-      "step:s3#0",
-      "step:s21#0"
+      "step:s22"
      ],
-     "result": 0,
-     "reason": "subtract the ones: 1 − 1"
+     "result": "go on",
+     "reason": "6 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
     },
     {
      "id": "s24",
-     "rule": "sub.decide_no_regroup",
+     "rule": "cnt.next",
      "inputs": [
-      "step:s3#1",
-      "step:s21#1"
+      "step:s20"
      ],
-     "result": "no regroup",
-     "reason": "2 is at least 2, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
+     "result": 7,
+     "reason": "the next number to try: 7"
     },
     {
      "id": "s25",
-     "rule": "sub.fact",
+     "rule": "fac.decide_stop",
      "inputs": [
-      "step:s3#1",
-      "step:s21#1"
+      "step:s24",
+      "step:s11"
      ],
-     "result": 0,
-     "reason": "subtract the tens: 2 − 2"
+     "result": "stop",
+     "reason": "7 has reached the partner 7: every pair from here on is found",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number to try is below the last partner found and at most 9"
     },
     {
      "id": "s26",
-     "rule": "fac.decide_try",
-     "inputs": [
-      "step:s18",
-      "step:s19"
-     ],
-     "result": "try it",
-     "reason": "3 is not more than the quotient 7, so it could start a new pair",
-     "kind": "decision",
-     "options": [
-      "try it",
-      "stop"
-     ],
-     "feature": "the number tried is not more than its quotient"
-    },
-    {
-     "id": "s27",
-     "rule": "test.zero",
-     "inputs": [
-      "step:s23"
-     ],
-     "result": true,
-     "reason": "0 left over: so 3 × 7 = 21"
-    },
-    {
-     "id": "s28",
-     "rule": "cnt.next",
-     "inputs": [
-      "step:s18"
-     ],
-     "result": 4,
-     "reason": "try the next number, 4"
-    },
-    {
-     "id": "s29",
-     "rule": "div.qdigit",
-     "inputs": [
-      "given:n",
-      "step:s28"
-     ],
-     "result": 5,
-     "reason": "how many 4s fit in 21? 5"
-    },
-    {
-     "id": "s30",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s29",
-      "step:s28"
-     ],
-     "result": 20,
-     "reason": "5 groups of 4 use up 20"
-    },
-    {
-     "id": "s31",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s30"
-     ],
-     "result": [
-      0,
-      2
-     ],
-     "reason": "write what is used, 20, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s32",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s3#0",
-      "step:s31#0"
-     ],
-     "result": "no regroup",
-     "reason": "1 is at least 0, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s33",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s3#0",
-      "step:s31#0"
-     ],
-     "result": 1,
-     "reason": "subtract the ones: 1 − 0"
-    },
-    {
-     "id": "s34",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s3#1",
-      "step:s31#1"
-     ],
-     "result": "no regroup",
-     "reason": "2 is at least 2, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s35",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s3#1",
-      "step:s31#1"
-     ],
-     "result": 0,
-     "reason": "subtract the tens: 2 − 2"
-    },
-    {
-     "id": "s36",
-     "rule": "fac.decide_try",
-     "inputs": [
-      "step:s28",
-      "step:s29"
-     ],
-     "result": "try it",
-     "reason": "4 is not more than the quotient 5, so it could start a new pair",
-     "kind": "decision",
-     "options": [
-      "try it",
-      "stop"
-     ],
-     "feature": "the number tried is not more than its quotient"
-    },
-    {
-     "id": "s37",
-     "rule": "test.zero",
-     "inputs": [
-      "step:s33"
-     ],
-     "result": false,
-     "reason": "1 left over: not a factor"
-    },
-    {
-     "id": "s38",
-     "rule": "cnt.next",
-     "inputs": [
-      "step:s28"
-     ],
-     "result": 5,
-     "reason": "try the next number, 5"
-    },
-    {
-     "id": "s39",
-     "rule": "div.qdigit",
-     "inputs": [
-      "given:n",
-      "step:s38"
-     ],
-     "result": 4,
-     "reason": "how many 5s fit in 21? 4"
-    },
-    {
-     "id": "s40",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s39",
-      "step:s38"
-     ],
-     "result": 20,
-     "reason": "4 groups of 5 use up 20"
-    },
-    {
-     "id": "s41",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s40"
-     ],
-     "result": [
-      0,
-      2
-     ],
-     "reason": "write what is used, 20, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s42",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s3#0",
-      "step:s41#0"
-     ],
-     "result": "no regroup",
-     "reason": "1 is at least 0, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s43",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s3#0",
-      "step:s41#0"
-     ],
-     "result": 1,
-     "reason": "subtract the ones: 1 − 0"
-    },
-    {
-     "id": "s44",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s3#1",
-      "step:s41#1"
-     ],
-     "result": "no regroup",
-     "reason": "2 is at least 2, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s45",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s3#1",
-      "step:s41#1"
-     ],
-     "result": 0,
-     "reason": "subtract the tens: 2 − 2"
-    },
-    {
-     "id": "s46",
-     "rule": "fac.decide_stop",
-     "inputs": [
-      "step:s38",
-      "step:s39"
-     ],
-     "result": "stop",
-     "reason": "5 is more than the quotient 4: any pair from here on was already found",
-     "kind": "decision",
-     "options": [
-      "try it",
-      "stop"
-     ],
-     "feature": "the number tried is not more than its quotient"
-    },
-    {
-     "id": "s47",
      "rule": "ans.state",
      "inputs": [
       "step:s1#0",
-      "step:s18",
-      "step:s19",
+      "step:s7",
+      "step:s11",
       "step:s1#1"
      ],
      "result": [

@@ -30,7 +30,7 @@ def instance(key, fid, givens, kwargs):
     cls = catalog.FAMILIES[fid]
     if givens is not None:
         g = cls.complete(givens) if hasattr(cls, "complete") else dict(givens)
-        return {**g, **cls.fixed}, "released"
+        return cls.finish(g), "released"
     r = random.Random(key)
     for _ in range(10000):
         g = cls.draw(r, **kwargs)
@@ -72,9 +72,9 @@ def main():
         for method, t in catalog.FAMILIES[fid].solve_all(g):
             if t.givens != g:
                 sys.exit(f"{key}: the solver changed the givens")
-            if t.steps[-1]["rule"] != "ans.state":
-                sys.exit(f"{key}: the trace does not end by stating the answer")
-            traces.append({"method": method, "steps": t.steps})
+            if t.answer != [f"step:{t.steps[-1]['id']}"]:
+                sys.exit(f"{key}: the trace does not end with the answer")
+            traces.append({"method": method, "answer": t.answer[0], "steps": t.steps})
         q = {"id": key, "family": fid, "numbers": numbers, "params": kwargs, "givens": g, "traces": traces}
         (bank / f"{key}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
         n += 1

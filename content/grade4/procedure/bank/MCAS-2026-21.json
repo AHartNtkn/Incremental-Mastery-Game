@@ -8,23 +8,32 @@
   "w": 9,
   "story": [
    {
-    "text": "How many square units cover the rectangle?",
-    "situation": "area"
+    "text": "A rectangle is 4 units long and 9 units wide. How many square units cover it?",
+    "asks": [
+     {
+      "situation": "area",
+      "q": [
+       4,
+       9
+      ]
+     }
+    ]
    }
   ]
  },
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s3",
    "steps": [
     {
      "id": "s1",
-     "rule": "op.area",
+     "rule": "op.mul",
      "inputs": [
       "given:story#0"
      ],
      "result": "×",
-     "reason": "the area of a rectangle is rows of unit squares: length × width",
+     "reason": "rows of unit squares cover a rectangle: multiply the length by the width",
      "kind": "decision",
      "options": [
       "+",
@@ -32,26 +41,30 @@
       "×",
       "÷"
      ],
-     "feature": "what the sentence asks for"
+     "feature": "the situation the clause describes"
     },
     {
      "id": "s2",
-     "rule": "mul.fact",
+     "rule": "bind.mul",
      "inputs": [
-      "given:l",
-      "given:w"
+      "given:story#0",
+      "step:s1"
      ],
-     "result": 36,
-     "reason": "4 × 9"
+     "result": [
+      4,
+      9
+     ],
+     "reason": "the numbers it works on: 4 × 9"
     },
     {
      "id": "s3",
-     "rule": "ans.state",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s2"
+      "step:s2#0",
+      "step:s2#1"
      ],
      "result": 36,
-     "reason": "write the answer"
+     "reason": "4 × 9"
     }
    ]
   }

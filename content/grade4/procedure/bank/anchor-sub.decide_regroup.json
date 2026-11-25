@@ -10,6 +10,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s1",
    "steps": [
     {
      "id": "s1",
@@ -19,22 +20,13 @@
       "given:in1"
      ],
      "result": "regroup",
-     "reason": "6 is less than 9, so take a ten from the next place",
+     "reason": "from 6, 9: \"regroup\", decided by whether the top digit is smaller than the digit taken away",
      "kind": "decision",
      "options": [
       "regroup",
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s2",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "regroup",
-     "reason": "write the answer"
     }
    ]
   }

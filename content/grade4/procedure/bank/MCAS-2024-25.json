@@ -12,6 +12,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s4",
    "steps": [
     {
      "id": "s1",
@@ -34,16 +35,6 @@
      "id": "s2",
      "rule": "mul.fact",
      "inputs": [
-      "given:a_d",
-      "given:c_d"
-     ],
-     "result": 20,
-     "reason": "4 × 5"
-    },
-    {
-     "id": "s3",
-     "rule": "mul.fact",
-     "inputs": [
       "given:a_n",
       "given:c_d"
      ],
@@ -51,7 +42,7 @@
      "reason": "1 × 5"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "mul.fact",
      "inputs": [
       "given:c_n",
@@ -61,23 +52,14 @@
      "reason": "2 × 4"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s3",
-      "step:s4"
+      "step:s2",
+      "step:s3"
      ],
      "result": "<",
      "reason": "same-size parts, so compare how many: 5 and 8"
-    },
-    {
-     "id": "s6",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s5"
-     ],
-     "result": "<",
-     "reason": "write the answer"
     }
    ]
   }

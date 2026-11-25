@@ -83,14 +83,14 @@ reference; nothing here is a rule beyond this subject.
     are replaced; `name.read` stands (one step for a name up to 999, inner
     zeros included: reading "eight hundred one" as 801 is the recall the
     item tests); `unit.factor` stands (one recalled fact).
-14. **Stories** are displayed as sentences. Each sentence is a given with
+14. ~~**Stories** are displayed as sentences. Each sentence is a given with
     its text and the situation its text describes; recognising the
     operation is a decision whose input is the sentence (`op.*`, keyed by
     the option picked). The situation types follow the problem structures
     of the standards: join, take away, missing part (part–whole with the
     part unknown), equal groups (total unknown), share equally, how many
     groups, missing factor (area ÷ side), area, perimeter; and a leftover
-    sentence says what to do with a remainder.
+    sentence says what to do with a remainder.~~ *Superseded by item 27 (trace review 2, A1–A3).*
 15. **Pictures** are displayed objects: a shape cut into equal parts is
     [parts, shaded], a scale is {intervals, level} beside its labelled top
     mark, a number line is {intervals} between its labels, a protractor
@@ -102,12 +102,12 @@ reference; nothing here is a rule beyond this subject.
     inside the facts: `add.fact` (one addend at most 9, sum at most 19),
     `sub.fact`, `mul.fact` (one-digit factors), `div.fact` (exact, quotient
     at most 10), `test.divides` (n at most 10k).
-17. **Factor search.** Each number k from 2 on is divided into n; the
+17. ~~**Factor search.** Each number k from 2 on is divided into n; the
     search stops when k passes its quotient, because any pair from there
     on has its smaller member already tried. This is the grade 4 rule
     (stop at the partner of a pair found) stated for every quotient, so it
-    needs no product k × k that the trace would not show.
-18. **Ordering four numbers** (`order_whole`, `order_units`) is insertion:
+    needs no product k × k that the trace would not show.~~ *Not sound (trace review 2, A6): superseded by item 29.*
+18. ~~**Ordering four numbers** (`order_whole`, `order_units`) is insertion:
     each new number is compared with the placed ones from the greatest
     down, and where it goes is a decision. Lining all four up by place is
     a second admissible method; it is not traced because the bank has one
@@ -115,11 +115,11 @@ reference; nothing here is a rule beyond this subject.
     type the place-by-place method would (place counts, digit comparisons,
     the stop-or-go-on decision), so it adds no unit (§7.16 rule 11 asks for
     a trace per admitted method; this is recorded as an open gap for the
-    second review).
-19. **Equation form.** `equation_div` traces the division form
+    second review).~~ *Not sound (trace review 2, item 20): superseded by item 34.*
+19. ~~**Equation form.** `equation_div` traces the division form
     (total ÷ each = letter). The multiplication form (each × letter = total)
     is the same equation solved the same way; it is not traced, for the
-    reason in item 18 (open gap for the second review).
+    reason in item 18 (open gap for the second review).~~ *Not sound (trace review 2, A4): superseded by item 28.*
 20. **The letter** in NYSTP-2026-41 is stored as `n`; the release's own
     letter was not recorded in the item table. Any letter is the same task.
 21. **Several right answers.** Where a family's problem admits several
@@ -139,3 +139,112 @@ reference; nothing here is a rule beyond this subject.
 25. **Anchors written where missing** (§7.3 step 4) are single-step
     problems `anchor-<rule>` with the inputs that step had on the first
     trace that needed it. They carry no weight in D.
+
+## Trace rework after review 2 (P step 2)
+
+The findings and their dispositions are in
+[reviews/trace-review-2.md](reviews/trace-review-2.md). The rules adopted:
+
+26. **The answer step.** When the answer is the one value the last step
+    produced, that step's output place is the answer place and no
+    `ans.state` step is written: a commit with one possible response has
+    e = 1 − a/m = 0 (§7.18), so it would carry no evidence. `ans.state`
+    remains where the answer is several values or a value produced
+    earlier. Each stored trace names its answer (`answer`).
+27. **Stories** (replaces item 14). A story is shown as its text, written
+    in our own words with the instance's numbers (note 39 S4), in at most
+    two sentences (§7.18 rule 13). It is stored as parts: each part is a
+    clause and the relations it states (situation and operands). Two steps
+    read a clause: which operation it calls for (`op.add`, `op.sub`,
+    `op.mul`, `op.div`: a decision keyed by the option picked, §7.15 item
+    13, whose deciding feature is the situation the clause describes), and
+    which quantities go into it in which order (`bind.*`, a recognition of
+    the operands, note 43 Q1). The situation is not a separate step: no
+    step uses a situation label except this choice, so the commit is the
+    operation. A remainder is handled as the question says (`rem.*`).
+    The arithmetic takes the bound operands as its inputs.
+28. **Missing factors and parts** (replaces item 19). Where the unknown is
+    a factor or an addend, the operation that computes it is always the
+    inverse one; the direct one (`k × ? = total`, `k + ? = total`) is a
+    second admitted method when the unknown is a recalled fact
+    (`mul.missing_fact`, `add.missing_fact`, within the bounds of
+    `div.fact` and `add.fact`). Both are traced (§7.16 rule 11; `taught:
+    … by ×`). An equation is written in the form the method uses:
+    `total ÷ k = n` (`eq.write`) or `k × n = total` (`eq.write_missing`);
+    the checker accepts both.
+29. **Factor search** (replaces item 17). 1 and n first; then 2, 3, … in
+    turn. Before each number, decide whether to try it: stop when it
+    reaches the partner of the last pair found, or when the times tables
+    are done (10). The second clause is exact for n ≤ 99: a factor pair
+    with both members 10 or more has a product of at least 100. A number
+    tried is tested (item 30); the test's answer decides whether a pair is
+    written (`fac.decide_pair` / `fac.decide_go_on`), and the partner is
+    the missing-factor fact or the quotient already found. The prime test
+    stops at the first factor other than 1.
+30. **Divisibility** (4.OA.4): a fact when n is in k's facts (n ≤ 10k);
+    beyond the facts, 2, 5 and 10 by the ones digit (`test.even`,
+    `test.ends_0_or_5`, `test.ends_0`); any other k by dividing and
+    looking at what is left. For 2, 5 and 10 beyond the facts the division
+    route is refused, not traced (§7.16 rule 11 allows either): the
+    standard names the ones-digit test as the method for these divisors.
+31. **Columns.** A 0 or missing digit is an empty place: the other digit
+    comes down (`copy`) and there is no carry or regroup decision, because
+    no state of such a column can give the other option (§7.15 item 13).
+    Every addition and subtraction writes its answer in a new row, so every
+    digit brought down is a `copy`. A running total (several numbers added
+    or taken away in turn) stays in the chart and is read off once, at the
+    end. A subtraction fact is an addition fact read backwards (`sub.fact`
+    now has the bounds of `add.fact`, replacing item 16's), and a number
+    minus itself is 0 (`sub.self`).
+32. **Multiplication** (amends item 16). Both factors one digit: a fact.
+    1 × a number: that number (`mul.one`). A number times 10, 100 or 1,000:
+    its digits move up (`pv.times_pow10`). Otherwise partial products:
+    each place of a factor is used or skipped (`mul.decide_use`,
+    `mul.decide_skip`); each product of two used places is a fact, and
+    where both places are above the ones, which place it lands in is its
+    own step (`pv.unit_product`: tens × tens make hundreds) before it is
+    written as a number.
+33. **Division** (amends item 16): place by place, the units of a place
+    (with what was left from the place above, `pv.count_units`) make
+    groups of the divisor; what they use up is taken away within the
+    place, and what is left joins the next place. A place with 0 units has
+    no decision. The quotient is read off the chart only where a later
+    step uses it. The last remainder is a product of the division even
+    when the caller needs only the quotient: the learner finishes the
+    division and sees 0.
+34. **Ordering** (replaces item 18). Two methods, both traced for
+    `order_whole`: lining up (count places, order by place count, then the
+    tied numbers by the digits of each place from the highest:
+    `ord.by_places`, `ord.by_digit`, with a decision whether ties remain),
+    and insertion. Every number is placed by a step. `order_units` has
+    only insertion: units have no digits to line up.
+35. **Number cards** (`round_cards`). The range is from target − unit/2 to
+    target + unit/2 − 1. Cards are placed from the highest place: while
+    the number matches the least number's digits so far, a card must be at
+    least that number's digit in its place; while it matches the
+    greatest's, at most that digit. If no card fits a place, the card
+    before comes back out and the next is tried. The order of trying is
+    largest first for the greatest number, smallest first for the least,
+    and free for "any number", so for "any" there is one trace per number
+    it can be. The generator keeps the range within 4-digit numbers.
+36. **Other rules from review 2.** Decimals are compared as counts of one
+    unit (tenths turned into hundredths). A number line is read in the
+    number's unit: the labels counted in that unit, one tick's worth found
+    by dividing, then the ticks counted. A distance is taken in the order
+    the comparison decides (`dist.decide_*`). A digit's value takes the
+    place found as its input (`pv.digit_value`). Every shape's parts are
+    counted and checked equal; that the shapes are equal wholes is a given
+    of the picture. Comparing place counts and comparing wholes of mixed
+    numbers have their own decisions (`cmp.decide_more_places`,
+    `mix.decide_wholes_*`), apart from the digit-by-digit ones. A check
+    whose result licenses the answer (that the number found lies between,
+    that the parts match, that the rectangle is a different one) stays a
+    step though no later step takes it as input. Anchors' reasons are
+    rewritten from their own inputs.
+37. **NYSTP-2024-44** (review 2, C21). The publisher's scoring guide
+    (2024 grade 4 scoring materials, question 44, guide paper 1) credits
+    the exact answer, 15, found by computing the total, dividing and
+    interpreting the remainder. The family keeps its exact answer. Guide
+    paper 2 also credits a drawing with repeated addition; the trace
+    follows multiply then divide and that route is refused (§7.16 rule
+    11).

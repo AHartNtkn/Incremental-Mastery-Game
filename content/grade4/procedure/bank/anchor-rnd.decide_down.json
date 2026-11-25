@@ -9,6 +9,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s1",
    "steps": [
     {
      "id": "s1",
@@ -17,22 +18,13 @@
       "given:in0"
      ],
      "result": "round down",
-     "reason": "the digit after the hundreds is 1, less than 5: round down, the hundreds stay",
+     "reason": "from 1: \"round down\", decided by whether the digit to the right of the rounding place is 5 or more",
      "kind": "decision",
      "options": [
       "round up",
       "round down"
      ],
      "feature": "the digit to the right of the rounding place is 5 or more"
-    },
-    {
-     "id": "s2",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "round down",
-     "reason": "write the answer"
     }
    ]
   }

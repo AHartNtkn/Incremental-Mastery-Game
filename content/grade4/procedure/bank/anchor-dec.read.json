@@ -1,14 +1,15 @@
 {
  "id": "anchor-dec.read",
  "family": "step:dec.read",
- "numbers": "written (the inputs of MCAS-2025-13 step s1)",
+ "numbers": "written (the inputs of MCAS-2024-28a step s1)",
  "params": {},
  "givens": {
-  "in0": "0.09"
+  "in0": "0.89"
  },
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s1",
    "steps": [
     {
      "id": "s1",
@@ -17,22 +18,10 @@
       "given:in0"
      ],
      "result": [
-      9,
+      89,
       100
      ],
-     "reason": "0.09: 9 hundredths"
-    },
-    {
-     "id": "s2",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": [
-      9,
-      100
-     ],
-     "reason": "write the answer"
+     "reason": "from \"0.89\": [89, 100]"
     }
    ]
   }

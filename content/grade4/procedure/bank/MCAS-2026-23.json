@@ -12,6 +12,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s8",
    "steps": [
     {
      "id": "s1",
@@ -36,10 +37,20 @@
       "given:digit"
      ],
      "result": 0,
-     "reason": "find the 1 in the first number"
+     "reason": "find the 1 in the first number: it is in the ones"
     },
     {
      "id": "s3",
+     "rule": "pv.digit_value",
+     "inputs": [
+      "step:s1#0",
+      "step:s2"
+     ],
+     "result": 1,
+     "reason": "a 1 in the ones is worth 1"
+    },
+    {
+     "id": "s4",
      "rule": "pv.split",
      "inputs": [
       "given:b"
@@ -54,52 +65,44 @@
      "reason": "write the second number, 23,415, in the place-value chart, one digit per place"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "pv.place_of",
      "inputs": [
-      "step:s3",
+      "step:s4",
       "given:digit"
      ],
      "result": 1,
-     "reason": "find the 1 in the second number"
-    },
-    {
-     "id": "s5",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s3#1"
-     ],
-     "result": 10,
-     "reason": "the 1 is in the tens: it is worth 10"
+     "reason": "find the 1 in the second number: it is in the tens"
     },
     {
      "id": "s6",
+     "rule": "pv.digit_value",
+     "inputs": [
+      "step:s4#1",
+      "step:s5"
+     ],
+     "result": 10,
+     "reason": "a 1 in the tens is worth 10"
+    },
+    {
+     "id": "s7",
      "rule": "pv.place_ratio",
      "inputs": [
-      "step:s5",
-      "step:s1#0"
+      "step:s6",
+      "step:s3"
      ],
      "result": 10,
      "reason": "10 is 10 times 1: each place is ten times the one to its right"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "test.equal",
      "inputs": [
-      "step:s6",
+      "step:s7",
       "given:ratio"
      ],
      "result": true,
      "reason": "it is 10 times; the statement says 10 times"
-    },
-    {
-     "id": "s8",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": true,
-     "reason": "write the answer"
     }
    ]
   }

@@ -1,0 +1,45 @@
+{
+ "id": "anchor-op.div",
+ "family": "step:op.div",
+ "numbers": "written (the inputs of MCAS-2024-12b step s1)",
+ "params": {},
+ "givens": {
+  "in0": {
+   "text": "A rectangle covers 49 square units and is 7 units long. How many units wide is it?",
+   "asks": [
+    {
+     "situation": "missing_factor",
+     "q": [
+      49,
+      7
+     ]
+    }
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "op.div",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "÷",
+     "reason": "from the clause: \"÷\", decided by whether the situation the clause describes",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "the situation the clause describes"
+    }
+   ]
+  }
+ ]
+}

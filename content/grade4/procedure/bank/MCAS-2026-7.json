@@ -14,23 +14,33 @@
   ],
   "story": [
    {
-    "text": "The angle is made of these parts. How big is the whole angle?",
-    "situation": "join"
+    "text": "An angle is made of parts that measure 97°, 32° and 13°. How many degrees is the whole angle?",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       97,
+       32,
+       13
+      ]
+     }
+    ]
    }
   ]
  },
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s21",
    "steps": [
     {
      "id": "s1",
-     "rule": "op.join",
+     "rule": "op.add",
      "inputs": [
       "given:story#0"
      ],
      "result": "+",
-     "reason": "the parts together make the whole angle: add",
+     "reason": "the amounts are put together: add",
      "kind": "decision",
      "options": [
       "+",
@@ -38,13 +48,27 @@
       "×",
       "÷"
      ],
-     "feature": "what the sentence asks for"
+     "feature": "the situation the clause describes"
     },
     {
      "id": "s2",
+     "rule": "bind.add",
+     "inputs": [
+      "given:story#0",
+      "step:s1"
+     ],
+     "result": [
+      97,
+      32,
+      13
+     ],
+     "reason": "the numbers it works on: 97 + 32 + 13"
+    },
+    {
+     "id": "s3",
      "rule": "pv.split",
      "inputs": [
-      "given:parts#0"
+      "step:s2#0"
      ],
      "result": [
       7,
@@ -53,10 +77,10 @@
      "reason": "write the total so far, 97, in the place-value chart, one digit per place"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "pv.split",
      "inputs": [
-      "given:parts#1"
+      "step:s2#1"
      ],
      "result": [
       2,
@@ -65,20 +89,20 @@
      "reason": "write the next of the parts, 32, in the place-value chart, one digit per place"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "add.fact",
      "inputs": [
-      "step:s2#0",
-      "step:s3#0"
+      "step:s3#0",
+      "step:s4#0"
      ],
      "result": 9,
-     "reason": "add the ones: 7 + 2"
+     "reason": "add the ones digits: 7 + 2"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s4"
+      "step:s5"
      ],
      "result": "no carry",
      "reason": "9 is less than 10: it stays in the ones",
@@ -90,20 +114,20 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "add.fact",
      "inputs": [
-      "step:s2#1",
-      "step:s3#1"
+      "step:s3#1",
+      "step:s4#1"
      ],
      "result": 12,
-     "reason": "add the tens: 9 + 3"
+     "reason": "add the tens digits: 9 + 3"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s6"
+      "step:s7"
      ],
      "result": "carry",
      "reason": "12 is 10 or more: carry a ten to the hundreds",
@@ -115,48 +139,37 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "pv.ones",
      "inputs": [
-      "step:s6"
+      "step:s7"
      ],
      "result": 2,
      "reason": "keep the 2 in the tens"
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "pv.tens",
      "inputs": [
-      "step:s6"
+      "step:s7"
      ],
      "result": 1,
      "reason": "the ten of 12 goes to the hundreds as 1"
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "copy",
      "inputs": [
-      "step:s9"
+      "step:s10"
      ],
      "result": 1,
      "reason": "write the carried 1 in the hundreds"
     },
     {
-     "id": "s11",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s10",
-      "step:s8",
-      "step:s4"
-     ],
-     "result": 129,
-     "reason": "read the sum off the chart: 129"
-    },
-    {
      "id": "s12",
      "rule": "pv.split",
      "inputs": [
-      "given:parts#2"
+      "step:s2#2"
      ],
      "result": [
       3,
@@ -168,11 +181,11 @@
      "id": "s13",
      "rule": "add.fact",
      "inputs": [
-      "step:s4",
+      "step:s5",
       "step:s12#0"
      ],
      "result": 12,
-     "reason": "add the ones: 9 + 3"
+     "reason": "add the ones digits: 9 + 3"
     },
     {
      "id": "s14",
@@ -211,11 +224,11 @@
      "id": "s17",
      "rule": "add.fact",
      "inputs": [
-      "step:s8",
+      "step:s9",
       "step:s12#1"
      ],
      "result": 3,
-     "reason": "add the tens: 2 + 1"
+     "reason": "add the tens digits: 2 + 1"
     },
     {
      "id": "s18",
@@ -244,23 +257,23 @@
     },
     {
      "id": "s20",
+     "rule": "copy",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 1,
+     "reason": "nothing in the other number's hundreds: bring the 1 down"
+    },
+    {
+     "id": "s21",
      "rule": "pv.compose",
      "inputs": [
-      "step:s10",
+      "step:s20",
       "step:s18",
       "step:s15"
      ],
      "result": 142,
      "reason": "read the sum off the chart: 142"
-    },
-    {
-     "id": "s21",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s20"
-     ],
-     "result": 142,
-     "reason": "write the answer"
     }
    ]
   }

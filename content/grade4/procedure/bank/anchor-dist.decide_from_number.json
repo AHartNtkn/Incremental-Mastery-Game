@@ -1,0 +1,32 @@
+{
+ "id": "anchor-dist.decide_from_number",
+ "family": "step:dist.decide_from_number",
+ "numbers": "written (the inputs of MCAS-2024-28c step s4)",
+ "params": {},
+ "givens": {
+  "in0": "<"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dist.decide_from_number",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "take it from the number",
+     "reason": "from \"<\": \"take it from the number\", decided by whether the candidate is above the number",
+     "kind": "decision",
+     "options": [
+      "take the number from it",
+      "take it from the number"
+     ],
+     "feature": "the candidate is above the number"
+    }
+   ]
+  }
+ ]
+}

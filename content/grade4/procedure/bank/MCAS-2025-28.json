@@ -10,6 +10,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
@@ -45,56 +46,31 @@
     },
     {
      "id": "s4",
-     "rule": "add.fact",
+     "rule": "copy",
      "inputs": [
-      "step:s2#0",
       "step:s3#0"
      ],
      "result": 6,
-     "reason": "add the ones: 0 + 6"
+     "reason": "0 in the other number's ones: bring the 6 down"
     },
     {
      "id": "s5",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s4"
-     ],
-     "result": "no carry",
-     "reason": "6 is less than 10: it stays in the ones",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s6",
      "rule": "copy",
      "inputs": [
       "step:s2#1"
      ],
      "result": 5,
-     "reason": "nothing to add in the tens: bring the 5 down"
+     "reason": "nothing in the other number's tens: bring the 5 down"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "pv.compose",
      "inputs": [
-      "step:s6",
+      "step:s5",
       "step:s4"
      ],
      "result": 56,
      "reason": "read the sum off the chart: 56"
-    },
-    {
-     "id": "s8",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": 56,
-     "reason": "write the answer"
     }
    ]
   }

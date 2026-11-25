@@ -1,0 +1,28 @@
+{
+ "id": "anchor-unit.compare",
+ "family": "step:unit.compare",
+ "numbers": "written (the inputs of MCAS-2026-13 step s2)",
+ "params": {},
+ "givens": {
+  "in0": "km",
+  "in1": "m"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "unit.compare",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": ">",
+     "reason": "from \"km\", \"m\": \">\""
+    }
+   ]
+  }
+ ]
+}

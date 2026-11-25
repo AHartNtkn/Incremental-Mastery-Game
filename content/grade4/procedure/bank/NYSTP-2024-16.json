@@ -10,6 +10,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s13",
    "steps": [
     {
      "id": "s1",
@@ -48,7 +49,7 @@
       "step:s1#1"
      ],
      "result": 10,
-     "reason": "what is left has 10 tens"
+     "reason": "1 hundreds left and 0 tens make 10 tens"
     },
     {
      "id": "s4",
@@ -74,7 +75,7 @@
       "given:b"
      ],
      "result": 1,
-     "reason": "how many 6s fit in 10? 1, so 10 in each group"
+     "reason": "how many 6s fit in 10 tens? 1, so 1 in the tens of the quotient"
     },
     {
      "id": "s6",
@@ -84,129 +85,33 @@
       "given:b"
      ],
      "result": 6,
-     "reason": "1 × 6 = 6"
+     "reason": "1 × 6 = 6 tens used"
     },
     {
      "id": "s7",
-     "rule": "pv.term_tens",
+     "rule": "sub.fact",
      "inputs": [
+      "step:s3",
       "step:s6"
      ],
-     "result": 60,
-     "reason": "6 tens are used up: 10 × 6 = 60"
+     "result": 4,
+     "reason": "10 − 6"
     },
     {
      "id": "s8",
-     "rule": "pv.split",
+     "rule": "pv.count_units",
      "inputs": [
-      "step:s7"
+      "step:s7",
+      "step:s1#0"
      ],
-     "result": [
-      0,
-      6
-     ],
-     "reason": "write what is used, 60, in the place-value chart, one digit per place"
+     "result": 42,
+     "reason": "4 tens left and 2 ones make 42 ones"
     },
     {
      "id": "s9",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s1#0",
-      "step:s8#0"
-     ],
-     "result": "no regroup",
-     "reason": "2 is at least 0, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s10",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s1#0",
-      "step:s8#0"
-     ],
-     "result": 2,
-     "reason": "subtract the ones: 2 − 0"
-    },
-    {
-     "id": "s11",
-     "rule": "sub.decide_regroup",
-     "inputs": [
-      "step:s1#1",
-      "step:s8#1"
-     ],
-     "result": "regroup",
-     "reason": "0 is less than 6, so take a ten from the next place",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s12",
-     "rule": "sub.decide_lend_here",
-     "inputs": [
-      "step:s1#2"
-     ],
-     "result": "take one here",
-     "reason": "the hundreds hold 1: take one here",
-     "kind": "decision",
-     "options": [
-      "look further left",
-      "take one here"
-     ],
-     "feature": "the next place holds 0"
-    },
-    {
-     "id": "s13",
-     "rule": "sub.lend",
-     "inputs": [
-      "step:s1#2"
-     ],
-     "result": 0,
-     "reason": "take one from the hundreds: 1 becomes 0"
-    },
-    {
-     "id": "s14",
-     "rule": "pv.add_ten",
-     "inputs": [
-      "step:s1#1"
-     ],
-     "result": 10,
-     "reason": "the ten you took joins the tens: 0 becomes 10"
-    },
-    {
-     "id": "s15",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s14",
-      "step:s8#1"
-     ],
-     "result": 4,
-     "reason": "subtract the tens: 10 − 6"
-    },
-    {
-     "id": "s16",
-     "rule": "pv.count_units",
-     "inputs": [
-      "step:s15",
-      "step:s10"
-     ],
-     "result": 42,
-     "reason": "what is left has 42 ones"
-    },
-    {
-     "id": "s17",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s16",
+      "step:s8",
       "given:b"
      ],
      "result": "divide",
@@ -219,107 +124,44 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s18",
+     "id": "s10",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s16",
+      "step:s8",
       "given:b"
      ],
      "result": 7,
-     "reason": "how many 6s fit in 42? 7, so 7 in each group"
+     "reason": "how many 6s fit in 42 ones? 7, so 7 in the ones of the quotient"
     },
     {
-     "id": "s19",
+     "id": "s11",
      "rule": "mul.fact",
      "inputs": [
-      "step:s18",
+      "step:s10",
       "given:b"
      ],
      "result": 42,
-     "reason": "7 × 6 = 42"
+     "reason": "7 × 6 = 42 ones used"
     },
     {
-     "id": "s20",
-     "rule": "pv.split",
+     "id": "s12",
+     "rule": "sub.self",
      "inputs": [
-      "step:s19"
-     ],
-     "result": [
-      2,
-      4
-     ],
-     "reason": "write what is used, 42, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s21",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s10",
-      "step:s20#0"
-     ],
-     "result": "no regroup",
-     "reason": "2 is at least 2, so subtract the ones as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s22",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s10",
-      "step:s20#0"
+      "step:s8",
+      "step:s11"
      ],
      "result": 0,
-     "reason": "subtract the ones: 2 − 2"
+     "reason": "42 − 42: nothing is left"
     },
     {
-     "id": "s23",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s15",
-      "step:s20#1"
-     ],
-     "result": "no regroup",
-     "reason": "4 is at least 4, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s24",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s15",
-      "step:s20#1"
-     ],
-     "result": 0,
-     "reason": "subtract the tens: 4 − 4"
-    },
-    {
-     "id": "s25",
+     "id": "s13",
      "rule": "pv.compose",
      "inputs": [
       "step:s5",
-      "step:s18"
+      "step:s10"
      ],
      "result": 17,
      "reason": "read the quotient: the groups from each place off the chart: 17"
-    },
-    {
-     "id": "s26",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s25"
-     ],
-     "result": 17,
-     "reason": "nothing is left over: 17"
     }
    ]
   }

@@ -14,6 +14,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s5",
    "steps": [
     {
      "id": "s1",
@@ -27,160 +28,23 @@
     },
     {
      "id": "s2",
-     "rule": "pv.split",
+     "rule": "mul.one",
      "inputs": [
-      "given:m"
+      "given:m",
+      "given:c_n"
      ],
-     "result": [
-      5,
-      4
-     ],
-     "reason": "write the number of groups, 45, in the place-value chart, one digit per place"
+     "result": 45,
+     "reason": "1 group of 45 is 45"
     },
     {
      "id": "s3",
-     "rule": "pv.decide_term",
-     "inputs": [
-      "step:s2#1"
-     ],
-     "result": "write a term",
-     "reason": "4 in the tens: write its value",
-     "kind": "decision",
-     "options": [
-      "write a term",
-      "no term"
-     ],
-     "feature": "the digit in this place is not 0"
-    },
-    {
-     "id": "s4",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s2#1"
-     ],
-     "result": 40,
-     "reason": "4 tens is 40"
-    },
-    {
-     "id": "s5",
-     "rule": "pv.decide_term",
-     "inputs": [
-      "step:s2#0"
-     ],
-     "result": "write a term",
-     "reason": "5 in the ones: write its value",
-     "kind": "decision",
-     "options": [
-      "write a term",
-      "no term"
-     ],
-     "feature": "the digit in this place is not 0"
-    },
-    {
-     "id": "s6",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s2#1",
-      "given:c_n"
-     ],
-     "result": 4,
-     "reason": "40 × 1: first 4 × 1"
-    },
-    {
-     "id": "s7",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": 40,
-     "reason": "4 × 1 = 4, and these are tens: 40 × 1 = 40"
-    },
-    {
-     "id": "s8",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s2#0",
-      "given:c_n"
-     ],
-     "result": 5,
-     "reason": "5 × 1: first 5 × 1"
-    },
-    {
-     "id": "s9",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": [
-      0,
-      4
-     ],
-     "reason": "write the total so far, 40, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s10",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s8"
-     ],
-     "result": [
-      5
-     ],
-     "reason": "write the next of the partial products, 5, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s11",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s9#0",
-      "step:s10#0"
-     ],
-     "result": 5,
-     "reason": "add the ones: 0 + 5"
-    },
-    {
-     "id": "s12",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": "no carry",
-     "reason": "5 is less than 10: it stays in the ones",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s13",
-     "rule": "copy",
-     "inputs": [
-      "step:s9#1"
-     ],
-     "result": 4,
-     "reason": "nothing to add in the tens: bring the 4 down"
-    },
-    {
-     "id": "s14",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s13",
-      "step:s11"
-     ],
-     "result": 45,
-     "reason": "read the sum off the chart: 45"
-    },
-    {
-     "id": "s15",
      "rule": "frac.decide_same",
      "inputs": [
       "given:a_d",
       "given:c_d"
      ],
      "result": "already the same",
-     "reason": "both are 12ths of the same whole: the parts are already the same size",
+     "reason": "both are in twelfths of the same whole: the parts are already the same size",
      "kind": "decision",
      "options": [
       "already the same",
@@ -190,32 +54,23 @@
      "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s16",
+     "id": "s4",
      "rule": "cmp.whole",
      "inputs": [
       "step:s1",
-      "step:s14"
+      "step:s2"
      ],
      "result": "=",
      "reason": "same-size parts, so compare how many: 45 and 45"
     },
     {
-     "id": "s17",
+     "id": "s5",
      "rule": "test.is_equal",
      "inputs": [
-      "step:s16"
+      "step:s4"
      ],
      "result": true,
      "reason": "the two sides are equal only if the fractions are"
-    },
-    {
-     "id": "s18",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s17"
-     ],
-     "result": true,
-     "reason": "write the answer"
     }
    ]
   }

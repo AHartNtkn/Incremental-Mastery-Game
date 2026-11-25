@@ -23,6 +23,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s11",
    "steps": [
     {
      "id": "s1",
@@ -36,16 +37,16 @@
     },
     {
      "id": "s2",
-     "rule": "cmp.decide_settled",
+     "rule": "mix.decide_wholes_differ",
      "inputs": [
       "step:s1"
      ],
-     "result": "settled",
+     "result": "the wholes settle it",
      "reason": "the wholes differ, so that settles it",
      "kind": "decision",
      "options": [
-      "compare the next place",
-      "settled"
+      "the wholes settle it",
+      "compare the fractions"
      ],
      "feature": "the wholes are equal"
     },
@@ -70,16 +71,16 @@
     },
     {
      "id": "s5",
-     "rule": "cmp.decide_next_place",
+     "rule": "mix.decide_wholes_equal",
      "inputs": [
       "step:s4"
      ],
-     "result": "compare the next place",
+     "result": "compare the fractions",
      "reason": "the wholes are equal: compare the fractions",
      "kind": "decision",
      "options": [
-      "compare the next place",
-      "settled"
+      "the wholes settle it",
+      "compare the fractions"
      ],
      "feature": "the wholes are equal"
     },
@@ -91,7 +92,7 @@
       "given:hi#2"
      ],
      "result": "scale one fraction",
-     "reason": "6 is a multiple of 3: rewrite the fraction in 3ths as 6ths",
+     "reason": "6 is a multiple of 3: rewrite the fraction in thirds as sixths",
      "kind": "decision",
      "options": [
       "already the same",
@@ -148,15 +149,6 @@
      ],
      "result": true,
      "reason": "between means both"
-    },
-    {
-     "id": "s12",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": true,
-     "reason": "write the answer"
     }
    ]
   }

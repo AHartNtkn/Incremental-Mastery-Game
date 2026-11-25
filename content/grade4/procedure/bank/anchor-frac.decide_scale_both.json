@@ -10,6 +10,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s1",
    "steps": [
     {
      "id": "s1",
@@ -19,7 +20,7 @@
       "given:in1"
      ],
      "result": "use the product of the denominators",
-     "reason": "neither 4 nor 5 is a multiple of the other: use 4 × 5",
+     "reason": "from 4, 5: \"use the product of the denominators\", decided by whether the denominators are equal, or one is a multiple of the other",
      "kind": "decision",
      "options": [
       "already the same",
@@ -27,15 +28,6 @@
       "use the product of the denominators"
      ],
      "feature": "the denominators are equal, or one is a multiple of the other"
-    },
-    {
-     "id": "s2",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s1"
-     ],
-     "result": "use the product of the denominators",
-     "reason": "write the answer"
     }
    ]
   }

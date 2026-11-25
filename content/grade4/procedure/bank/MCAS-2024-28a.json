@@ -10,6 +10,7 @@
  "traces": [
   {
    "method": "taught",
+   "answer": "step:s5",
    "steps": [
     {
      "id": "s1",
@@ -43,7 +44,7 @@
       "step:s2#1"
      ],
      "result": "scale one fraction",
-     "reason": "100 is a multiple of 10: rewrite the fraction in 10ths as 100ths",
+     "reason": "one is in tenths and one in hundredths: write the tenths as hundredths",
      "kind": "decision",
      "options": [
       "already the same",
@@ -54,102 +55,22 @@
     },
     {
      "id": "s4",
-     "rule": "div.fact",
+     "rule": "pv.times10",
      "inputs": [
-      "step:s1#1",
-      "step:s2#1"
+      "step:s2#0"
      ],
-     "result": 10,
-     "reason": "100 ÷ 10: 10 × 10 = 100"
+     "result": 20,
+     "reason": "2 tenths is 20 hundredths"
     },
     {
      "id": "s5",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s4"
-     ],
-     "result": [
-      0,
-      1
-     ],
-     "reason": "write the scale, 10, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s6",
-     "rule": "pv.decide_term",
-     "inputs": [
-      "step:s5#1"
-     ],
-     "result": "write a term",
-     "reason": "1 in the tens: write its value",
-     "kind": "decision",
-     "options": [
-      "write a term",
-      "no term"
-     ],
-     "feature": "the digit in this place is not 0"
-    },
-    {
-     "id": "s7",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s5#1"
-     ],
-     "result": 10,
-     "reason": "1 tens is 10"
-    },
-    {
-     "id": "s8",
-     "rule": "pv.decide_no_term",
-     "inputs": [
-      "step:s5#0"
-     ],
-     "result": "no term",
-     "reason": "0 ones: nothing to write for this place",
-     "kind": "decision",
-     "options": [
-      "write a term",
-      "no term"
-     ],
-     "feature": "the digit in this place is not 0"
-    },
-    {
-     "id": "s9",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s5#1",
-      "step:s2#0"
-     ],
-     "result": 2,
-     "reason": "10 × 2: first 1 × 2"
-    },
-    {
-     "id": "s10",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": 20,
-     "reason": "1 × 2 = 2, and these are tens: 10 × 2 = 20"
-    },
-    {
-     "id": "s11",
      "rule": "cmp.whole",
      "inputs": [
       "step:s1#0",
-      "step:s10"
+      "step:s4"
      ],
      "result": ">",
      "reason": "same-size parts, so compare how many: 89 and 20"
-    },
-    {
-     "id": "s12",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": ">",
-     "reason": "write the answer"
     }
    ]
   }
