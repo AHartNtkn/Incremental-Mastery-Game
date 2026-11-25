@@ -732,14 +732,24 @@ def against_half(t, n, d, what):
     return t.step("cmp.whole", [dbl, d], f"{dbl.value} against the {d.value} parts of the whole: {what} is {side} one half")
 
 
+def against_one(t, n, d, what):
+    side = {">": "more than", "<": "less than", "=": "exactly"}[P._rel(n.value, d.value)]
+    return t.step("cmp.whole", [n, d], f"{what} against one whole: {n.value} parts against the {d.value} parts of the whole, so it is {side} 1")
+
+
 def frac_compare(t, a_n, a_d, c_n, c_d):
-    """Two taught methods (§7.16 rule 11; LOG item 40): over a common denominator always; against one
-    half when that settles it (the fractions fall on different sides of one half, or both are one half)."""
+    """The taught methods (§7.16 rule 11; LOG items 40, 66): over a common denominator always; against one
+    half, or against one whole, when that settles it (the fractions fall on different sides of the benchmark,
+    or both are on it); by what each is short of a whole when both are short by the same number of parts;
+    by the sizes of the parts when the numerators are, or can be made, the same."""
     vals = [a_n.value, a_d.value, c_n.value, c_d.value]
     ms = ["use a common denominator"] + (["compare each with one half"] if P._half_settles(*vals) else []) \
+        + (["compare each with one whole"] if P._one_settles(*vals) else []) \
+        + (["compare what each is short of a whole"] if P._gap_applies(*vals) else []) \
         + (["compare the sizes of the parts"] if P._numerators_apply(*vals) else [])
-    opts = (ms, "a common denominator always works; one half settles it when the fractions fall on different sides of "
-                "one half, or one or both are exactly one half; with the same numerators, or numerators made the same, the sizes of the parts settle it")
+    opts = (ms, "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of "
+                "it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; "
+                "with the same numerators, or numerators made the same, the sizes of the parts settle it")
     if len(ms) > 1:
         m = t.pick("frac_compare", ms, "comparing")
         if m == "compare the sizes of the parts":
@@ -766,6 +776,19 @@ def frac_compare(t, a_n, a_d, c_n, c_d):
             r1 = against_half(t, a_n, a_d, "the first fraction")
             r2 = against_half(t, c_n, c_d, "the second fraction")
             return t.step("frac.via_benchmark", [r1, r2], "where each falls against one half settles it")
+        if m == "compare each with one whole":
+            t.step("frac.meth_one", [a_n, a_d, c_n, c_d], "compare each with one whole", opts, result=m)
+            r1 = against_one(t, a_n, a_d, "the first fraction")
+            r2 = against_one(t, c_n, c_d, "the second fraction")
+            return t.step("frac.via_benchmark", [r1, r2], "where each falls against one whole settles it")
+        if m == "compare what each is short of a whole":
+            t.step("frac.meth_gap", [a_n, a_d, c_n, c_d], "compare what each is short of a whole", opts, result=m)
+            g1 = sub_any(t, a_d, a_n, "the parts in a whole", "the first fraction's parts")
+            g2 = sub_any(t, c_d, c_n, "the parts in a whole", "the second fraction's parts")
+            r = t.step("frac.via_numerators", [g1, a_d, g2, c_d], f"each is {g1.value} {'part' if g1.value == 1 else 'parts'} short of a whole: "
+                       f"{parts_name(a_d.value)} are {'larger' if a_d.value < c_d.value else 'smaller'} than {parts_name(c_d.value)}, "
+                       f"so the first piece missing is {'larger' if a_d.value < c_d.value else 'smaller'}")
+            return t.step("frac.via_gap", [r], "the larger the piece missing from the whole, the smaller the fraction")
         t.step("frac.meth_common", [a_n, a_d, c_n, c_d], "put both over a common denominator", opts, result=m)
     n1, n2, D = common_scale(t, a_n, a_d, c_n, c_d)
     # the shared denominator licenses comparing the counts, so it is an input (review 8 L-1)
@@ -876,11 +899,13 @@ def mix_method(t, inputs):
 
 
 def mixed_answer(t, w, n, d):
+    """The parts over are named as a fraction (`frac.of_parts`) before they are written (review 12 M-1)."""
     if w is not None and w.value and n.value == 0:
         return ans(t, [w], f"{w.value} wholes and no parts over: {w.value}")
+    f = of_parts(t, n, d, f"the {n.value} parts over, of size 1/{d.value}, are {n.value}/{d.value}")
     if w is None or w.value == 0:
-        return ans(t, [n, d], f"no wholes: {n.value}/{d.value}")
-    return ans(t, [w, n, d], f"{w.value} {n.value}/{d.value}")
+        return ans(t, [f], f"no wholes: {n.value}/{d.value}")
+    return ans(t, [w, f], f"{w.value} {n.value}/{d.value}")
 
 
 # ------------------------------------------------------------------ decimals (4.NF.5–7)

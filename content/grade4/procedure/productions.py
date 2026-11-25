@@ -157,6 +157,17 @@ def _half_settles(an, ad, cn, cd):
     a, c = _rel(2 * an, ad), _rel(2 * cn, cd)
     return a != c or a == "="
 
+def _one_settles(an, ad, cn, cd):
+    """Placing each fraction against 1 (4.NF.2: a benchmark such as 1/2; 1 is the other benchmark the bank
+    uses) settles the order when they fall on different sides of 1, or both are 1 (review 12 S-1)."""
+    a, c = _rel(an, ad), _rel(cn, cd)
+    return a != c or a == "="
+
+def _gap_applies(an, ad, cn, cd):
+    """Comparing what each fraction is short of a whole settles it in one comparison when both are below 1,
+    short by the same number of parts, of different sizes (review 12 S-1)."""
+    return 1 <= an < ad and 1 <= cn < cd and ad - an == cd - cn and ad != cd
+
 def _numerators_apply(an, ad, cn, cd):
     """Comparing by the sizes of the parts applies when the numerators are equal or one is a multiple of
     the other (creating common numerators, 4.NF.2)."""
@@ -236,9 +247,12 @@ def _method(sym):
     return dict(role="choose", arity=1, picks=sym, in_bounds=lambda v: isinstance(v[0], list), check=ok)
 
 def _rect_sides(v, r):
-    """A rectangle's four sides from its length and width: two of each (opposite sides are equal)."""
+    """A rectangle's four sides from its length and width: two of each (opposite sides are equal). Read from
+    a clause, or from a length and width already found (review 12 M-3)."""
     if not (isinstance(r, list) and len(r) == 4 and r[0] == r[2] and r[1] == r[3]):
         return False
+    if not _part(v[0]):
+        return r[:2] == list(v)
     return any(PATTERN[a["situation"]] == "sum" and sorted(a["q"]) == sorted(r) for a in v[0]["asks"]) and all(_part(x) or x in r for x in v[1:])
 
 def _same_count(v):
@@ -440,6 +454,13 @@ PRODUCTIONS = {
                             check=lambda v, r: r == "choose a number and check it"),
     "frac.meth_half": dict(role="choose", arity=4, picks="compare each with one half", in_bounds=lambda v: _int(*v),
                            check=lambda v, r: r == "compare each with one half" and _half_settles(*v)),
+    "frac.meth_one": dict(role="choose", arity=4, picks="compare each with one whole", in_bounds=lambda v: _int(*v),
+                          check=lambda v, r: r == "compare each with one whole" and _one_settles(*v)),
+    "frac.meth_gap": dict(role="choose", arity=4, picks="compare what each is short of a whole", in_bounds=lambda v: _int(*v),
+                          check=lambda v, r: r == "compare what each is short of a whole" and _gap_applies(*v)),
+    # the parts missing from a whole compared (input: their relation): the larger the piece missing, the
+    # smaller the fraction (review 12 S-1)
+    "frac.via_gap": dict(role="infer", arity=1, run=lambda v: {"<": ">", ">": "<", "=": "="}[v[0]], in_bounds=lambda v: v[0] in ("<", ">", "=")),
     # number cards: the card tried next, for the greatest (least) number, among those not yet tried in the place
     "card.largest_left": dict(role="recognize", arity=None, run=lambda v: max(v), in_bounds=lambda v: len(v) >= 2 and _digit(*v)),
     "card.smallest_left": dict(role="recognize", arity=None, run=lambda v: min(v), in_bounds=lambda v: len(v) >= 2 and _digit(*v)),
@@ -610,7 +631,11 @@ PRODUCTIONS["ord.meth_line_up"] = dict(role="choose", arity=None, picks="line th
                                        check=lambda v, r: r == "line them up")
 PRODUCTIONS["ord.meth_insert"] = dict(role="choose", arity=None, picks="insert them one by one", in_bounds=lambda v: len(v) >= 2 and _int(*v),
                                       check=lambda v, r: r == "insert them one by one")
-PRODUCTIONS["geo.rect_sides"] = dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and _part(v[0]), check=_rect_sides)
+PRODUCTIONS["geo.rect_sides"] = dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and (_part(v[0]) or len(v) == 2 and _int(*v)), check=_rect_sides)
+# equal rows of a number with none left over (input: the clause): the number of rows and the number in each
+# row are a factor pair of it, so the row sizes are its factors (4.OA.4; review 12 M-2)
+PRODUCTIONS["rel.arrays"] = dict(role="recognize", arity=1, in_bounds=lambda v: _part(v[0]),
+                                 check=lambda v, r: any(a["situation"] == "arrays" and r == a["q"][0] for a in v[0]["asks"]))
 
 BASE = {"copy", "ans.state"}
 READERS = set()
@@ -622,10 +647,11 @@ def _isqrt(n):
 
 def _mixed(n, d):
     """n/d as a mixed number with the same parts (grade 4 does not require lowest terms); a fraction below 1
-    stays a fraction, and whole parts with nothing over are a whole number (review 3 M4)."""
+    stays a fraction, and whole parts with nothing over are a whole number (review 3 M4). The fraction of a
+    mixed number is its own value [n, d], named by `frac.of_parts` (review 12 M-1)."""
     if n >= d and n % d == 0:
         return n // d
-    return [n // d, n % d, d] if n >= d else [n, d]
+    return [n // d, [n % d, d]] if n >= d else [n, d]
 
 def _factors(n):
     return [k for k in range(1, n + 1) if n % k == 0]
@@ -692,11 +718,11 @@ CHECKERS = {
     "mixed_difference": lambda g, p, r: r == _mixed(g["w1"] * g["d"] + g["n1"] - g["w2"] * g["d"] - g["n2"], g["d"]),
     "mixed_add_sub": lambda g, p, r: r == _mixed(g["w1"] * g["d"] + g["n1"] + g["w2"] * g["d"] + g["n2"] - g["w3"] * g["d"] - g["n3"], g["d"]),
     "mixed_missing": lambda g, p, r: r == _mixed(g["w2"] * g["d"] + g["n2"] - g["w1"] * g["d"] - g["n1"], g["d"]),
-    "mixed_from_model": lambda g, p, r: r == [sum(1 for s in g["shapes"] if s[1] == s[0]), g["shapes"][-1][1], g["shapes"][-1][0]],
+    "mixed_from_model": lambda g, p, r: r == [sum(1 for s in g["shapes"] if s[1] == s[0]), [g["shapes"][-1][1], g["shapes"][-1][0]]],
     "whole_times": lambda g, p, r: r == [g["k"] * g["a_n"], g["a_d"]],
     "whole_times_mixed": lambda g, p, r: r == _mixed(g["k"] * g["a_n"], g["a_d"]),
     "whole_times_test": lambda g, p, r: r == (g["k"] * _F(g["a_n"], g["a_d"]) == g["m"] * _F(g["c_n"], g["c_d"])),
-    "model_product": lambda g, p, r: r == [len(g["shapes"]), g["shapes"][0][1], g["shapes"][0][0]],
+    "model_product": lambda g, p, r: r == [len(g["shapes"]), [g["shapes"][0][1], g["shapes"][0][0]]],
     "sum_times": lambda g, p, r: r == _mixed(g["days"] * sum(g["nums"]), g["d"]),
     "th_sum": lambda g, p, r: r == 10 * g["a"] + g["b"],
     "th_missing_tenths": lambda g, p, r: r == (g["t"] - g["b"]) // 10,

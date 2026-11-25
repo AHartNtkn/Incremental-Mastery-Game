@@ -68,13 +68,20 @@
     },
     {
      "id": "s5",
-     "rule": "test.equal",
+     "rule": "frac.decide_same",
      "inputs": [
       "step:s4",
       "step:s3"
      ],
-     "result": true,
-     "reason": "shape 2 is cut into 8 parts too: the parts are the same size"
+     "result": "already the same",
+     "reason": "shape 2 is cut into 8 parts too: the parts are the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
      "id": "s6",
@@ -87,13 +94,20 @@
     },
     {
      "id": "s7",
-     "rule": "test.equal",
+     "rule": "frac.decide_same",
      "inputs": [
       "step:s6",
       "step:s3"
      ],
-     "result": true,
-     "reason": "shape 3 is cut into 8 parts too: the parts are the same size"
+     "result": "already the same",
+     "reason": "shape 3 is cut into 8 parts too: the parts are the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
      "id": "s8",

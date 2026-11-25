@@ -70,7 +70,10 @@ Find count from_units expressed in to_units. Givens: count, from_unit, to_unit. 
 Find the number made of c1 u1s and c2 u2s, in standard form. Givens: c1, u1, c2, u2. Checker: `from_units`. Items: NYSTP-2025-40.
 
 ## factors
-Find all the factors of n. Givens: n. Checker: `factors`. Items: MCAS-2024-30, NYSTP-2024-37.
+Find all the factors of n. Givens: n. Checker: `factors`. Items: NYSTP-2024-37.
+
+## factors_story
+Find all the factors of n, told as a story of equal rows. Givens: n, story. Checker: `factors`. Items: MCAS-2024-30.
 
 ## factor_test
 Find whether k is a factor of n. Givens: n, k. Checker: `factor_test`. Items: MCAS-2025-16.
@@ -133,7 +136,7 @@ Find what is left of one whole after taking away nums/d. Givens: nums, d. Checke
 Find whether the sum of nums/d equals t_n/d. Givens: nums, d, t_n. Checker: `sum_test`. Items: MCAS-2025-3c, NYSTP-2025-13.
 
 ## mixed_add_sub
-Find w1 n1/d + w2 n2/d − w3 n3/d as a mixed number. Givens: w1, n1, w2, n2, w3, n3, d. Checker: `mixed_add_sub`. Items: MCAS-2024-34.
+Find w1 n1/d + w2 n2/d − w3 n3/d as a mixed number, told as a story. Givens: w1, n1, w2, n2, w3, n3, d, story. Checker: `mixed_add_sub`. Items: MCAS-2024-34.
 
 ## mixed_sub
 Find w1 n1/d − w2 n2/d as a mixed number. Givens: w1, n1, w2, n2, d. Checker: `mixed_difference`. Items: MCAS-2025-3d, MCAS-2026-18, NYSTP-2024-22, NYSTP-2026-26.

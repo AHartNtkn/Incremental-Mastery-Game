@@ -22,7 +22,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s11",
+   "answer": "step:s12",
    "steps": [
     {
      "id": "s1",
@@ -121,16 +121,30 @@
     },
     {
      "id": "s11",
-     "rule": "ans.state",
+     "rule": "frac.of_parts",
      "inputs": [
-      "step:s10",
       "step:s8",
       "step:s7"
      ],
      "result": [
-      2,
       5,
       12
+     ],
+     "reason": "the last shape: 5 parts of size 1/12 is 5/12"
+    },
+    {
+     "id": "s12",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s10",
+      "step:s11"
+     ],
+     "result": [
+      2,
+      [
+       5,
+       12
+      ]
      ],
      "reason": "2 wholes and 5/12"
     }

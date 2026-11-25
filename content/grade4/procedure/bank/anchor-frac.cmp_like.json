@@ -1,0 +1,32 @@
+{
+ "id": "anchor-frac.cmp_like",
+ "family": "step:frac.cmp_like",
+ "numbers": "written (the inputs of MCAS-2024-39 step s5)",
+ "params": {},
+ "givens": {
+  "in0": 28,
+  "in1": 5,
+  "in2": 28,
+  "in3": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2",
+      "given:in3"
+     ],
+     "result": "=",
+     "reason": "both in fifths: compare how many, 28 and 28"
+    }
+   ]
+  }
+ ]
+}

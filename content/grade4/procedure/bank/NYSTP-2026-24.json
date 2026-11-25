@@ -18,7 +18,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s8",
+   "answer": "step:s9",
    "steps": [
     {
      "id": "s1",
@@ -49,13 +49,20 @@
     },
     {
      "id": "s4",
-     "rule": "test.equal",
+     "rule": "frac.decide_same",
      "inputs": [
       "step:s3",
       "step:s2"
      ],
-     "result": true,
-     "reason": "shape 2 is cut into 5 parts too: the parts are the same size"
+     "result": "already the same",
+     "reason": "shape 2 is cut into 5 parts too: the parts are the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
      "id": "s5",
@@ -87,18 +94,32 @@
     },
     {
      "id": "s8",
-     "rule": "ans.state",
+     "rule": "frac.of_parts",
      "inputs": [
-      "step:s1",
       "step:s5",
       "step:s2"
      ],
      "result": [
-      2,
       4,
       5
      ],
-     "reason": "2 groups of 4/5: 2 × 4/5"
+     "reason": "each shape: 4 parts of size 1/5 is 4/5"
+    },
+    {
+     "id": "s9",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1",
+      "step:s8"
+     ],
+     "result": [
+      2,
+      [
+       4,
+       5
+      ]
+     ],
+     "reason": "2 equal groups of 4/5: 2 × 4/5"
     }
    ]
   }

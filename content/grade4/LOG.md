@@ -533,9 +533,10 @@ items); only the facts used are recorded here.
     goes in its place by `card.put`, which takes the checks made there
     and the decisions that freed the bounds. **Kept:** `other_rectangle`
     checks that the new sides differ from both old ones (one check when
-    they are equal); a rectangle is fixed by its area and perimeter, so a
+    they are equal); ~~a rectangle is fixed by its area and perimeter, so a
     different rectangle with the same area has a different perimeter, and
-    the item's answer is the sides. `pv.place_ratio` stays one step: the
+    the item's answer is the sides~~ (superseded by item 67: both
+    perimeters are found and compared). `pv.place_ratio` stays one step: the
     digits are the same and the learner reads how far they moved.
 
 ## Trace rework after review 10 (P step 2)
@@ -574,9 +575,9 @@ three severe and three medium findings.
     perimeter by its formula; the rectangle, whose sides differ, keeps the
     adding route. **Kept:** a one-place quotient below ten groups stays one
     `div.qdigit` (review 6 L-5); the order of trying cards for "any" is
-    free (item 35), so a card tried is not a step; the different
+    free (item 35), so a card tried is not a step; ~~the different
     perimeter of another rectangle with the same area is not traced
-    (item 61).
+    (item 61)~~ (superseded by item 67).
 
 ## Trace rework after review 11 (P step 2)
 
@@ -600,13 +601,73 @@ two severe and four medium findings.
     and their comparison (`frac_compare_model`), each weight 0.5; the
     "reason about the size" it asks for is the comparison's traced method.
     Dividing by ten takes the 10 where it is a value shown (`pv.div10`).
-    **Kept:** comparing two fractions by how far each is from 1 is made
+    ~~**Kept:** comparing two fractions by how far each is from 1 is made
     only of traced units (a missing part to a whole, then the part-size
-    comparison), so it adds no unit and the interfaces admit it;
-    division is traced place by place, which is partial quotients with
+    comparison), so it adds no unit and the interfaces admit it;~~
+    (withdrawn by item 66: the route is traced) **Kept:** division is traced place by place, which is partial quotients with
     place-value chunks (item 16), and other chunk sizes are refused for
     one-digit divisors at this grade (4.NBT.6 names place value first);
-    the ones term in expanded form is the digit written as it is, where a
+    ~~the ones term in expanded form is the digit written as it is, where a
     value-of-a-digit item asks for the value as its question
-    (`pv.digit_value`); the different perimeter of another rectangle stays
-    untraced (items 61, 63).
+    (`pv.digit_value`)~~ (reason restated in item 69); ~~the different
+    perimeter of another rectangle stays untraced (items 61, 63)~~
+    (superseded by item 67).
+
+## Trace rework after review 12 (P step 2)
+
+Review: [`reviews/trace-review-12.md`](reviews/trace-review-12.md).
+
+66. **Every comparison route a learner can take is traced or refused**
+    (§7.16 rule 11; withdraws the item 65 reason). Comparing two
+    fractions now offers, besides a common denominator and common
+    numerators: one half and **one whole** as benchmarks where the
+    fractions fall on different sides or both are on the benchmark
+    (`frac.meth_one`; each placed against 1 by `cmp.whole` of its parts
+    with the parts of a whole; the order read by `frac.via_benchmark`, the
+    same inference as for one half), and **what each is short of a whole**
+    where both are short by the same number of parts
+    (`frac.meth_gap`; the two gaps by subtraction, the missing pieces
+    compared by `frac.via_numerators`, and the order of the fractions as
+    the reverse, `frac.via_gap`). A gap route with unequal gaps is
+    refused: comparing the missing pieces is then itself a comparison of
+    two fractions with different numerators and denominators, so the
+    route does not shorten anything, and 4.NF.2 names only common
+    denominators, common numerators and benchmark fractions as methods.
+    Each method is a choice keyed by the option picked (§7.15 item 13).
+67. **The different perimeter is found** (MCAS-2024-12c; supersedes the
+    reasons kept in items 61, 63 and 65). After the new sides are checked
+    to differ, both rectangles' perimeters are found by one of the three
+    taught methods (item 60), chosen once for both, from their four sides
+    (`geo.rect_sides`, which now also reads a length and width already
+    found), and compared (`test.equal`). Every method is a trace.
+68. **Item 64 applies wherever fractions are worked as counts** (review 12
+    M-1, L-1). The mixed-number families read each fraction as parts of a
+    unit fraction after the method is chosen (`frac.unit_count`, with
+    `frac.decide_same` first when there are several), including a target
+    in `mixed_sum_test`. The fraction in any mixed-number answer is named
+    by `frac.of_parts` before it is written; the answer value is then
+    `[wholes, [n, d]]`. The same holds for a fraction read off models
+    (`model_product`, `mixed_from_model`) and for a turn of n one-degree
+    turns (`circle_fraction`: n/360). `th_missing` decides that its
+    hundredths are the same size before subtracting them. Shapes cut into
+    the same number of parts are decided the same size by
+    `frac.decide_same`, the one key for that recognition, no longer by
+    `test.equal`. Two word problems become stories (item 56):
+    MCAS-2024-34 reads a join clause and a take-away clause
+    (`mixed_add_sub`), and MCAS-2024-30 reads equal rows with none left
+    over as a factor pair (`factors_story`, `rel.arrays`; the item is
+    unreleased, so the context is the one its description names).
+69. **Why the ones digit is sometimes a step** (restates the item 65
+    reason, which did not describe the bank). Where the place of a digit
+    is found by a step (`pv.place_of`, in value-of-a-digit and ratio
+    items), its value is found by `pv.digit_value` from the digit and the
+    place, whatever the place, ones included: the learner applies the
+    place found. In expanded form each place has its own term key fixed by
+    the chart's column (`pv.term_*`), and in the ones that term is the
+    digit itself: a commit with one possible response carries no evidence
+    (item 26), so the digit is written as it is. A ones digit used as a
+    number elsewhere (a sum, a card) is the digit. **Kept:** the method
+    choice in `meth.each_then_add` / `meth.combine_first` reads the
+    displayed clauses before the counts are placed (review 12 L-3): the
+    clauses are on screen (§7.16 rule 9), and the deciding feature is in
+    them.

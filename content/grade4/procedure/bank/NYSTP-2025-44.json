@@ -63,7 +63,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s28",
+   "answer": "step:s29",
    "steps": [
     {
      "id": "s1",
@@ -392,16 +392,30 @@
     },
     {
      "id": "s28",
-     "rule": "ans.state",
+     "rule": "frac.of_parts",
      "inputs": [
-      "step:s21",
       "step:s25",
       "given:d"
      ],
      "result": [
-      9,
       3,
       8
+     ],
+     "reason": "the 3 parts over, of size 1/8, are 3/8"
+    },
+    {
+     "id": "s29",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s21",
+      "step:s28"
+     ],
+     "result": [
+      9,
+      [
+       3,
+       8
+      ]
      ],
      "reason": "9 3/8"
     }
@@ -409,7 +423,7 @@
   },
   {
    "method": "taught: the total by multiply each, then add",
-   "answer": "step:s34",
+   "answer": "step:s35",
    "steps": [
     {
      "id": "s1",
@@ -810,16 +824,30 @@
     },
     {
      "id": "s34",
-     "rule": "ans.state",
+     "rule": "frac.of_parts",
      "inputs": [
-      "step:s27",
       "step:s31",
       "given:d"
      ],
      "result": [
-      9,
       3,
       8
+     ],
+     "reason": "the 3 parts over, of size 1/8, are 3/8"
+    },
+    {
+     "id": "s35",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s27",
+      "step:s34"
+     ],
+     "result": [
+      9,
+      [
+       3,
+       8
+      ]
      ],
      "reason": "9 3/8"
     }

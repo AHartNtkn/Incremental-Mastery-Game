@@ -13,7 +13,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s8",
+   "answer": "step:s12",
    "steps": [
     {
      "id": "s1",
@@ -36,10 +36,47 @@
     },
     {
      "id": "s2",
-     "rule": "mix.decide_trade",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:d",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "all are in tenths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.unit_count",
      "inputs": [
       "given:n1",
-      "given:n2"
+      "given:d"
+     ],
+     "result": 3,
+     "reason": "3/10 is 3 parts of size 1/10"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:n2",
+      "given:d"
+     ],
+     "result": 7,
+     "reason": "7/10 is 7 parts of size 1/10"
+    },
+    {
+     "id": "s5",
+     "rule": "mix.decide_trade",
+     "inputs": [
+      "step:s3",
+      "step:s4"
      ],
      "result": "trade a whole",
      "reason": "3 parts are fewer than 7: trade one whole for parts",
@@ -51,7 +88,7 @@
      "feature": "the first fraction's parts are fewer than the second's"
     },
     {
-     "id": "s3",
+     "id": "s6",
      "rule": "cnt.prev",
      "inputs": [
       "given:w1"
@@ -60,7 +97,7 @@
      "reason": "one whole fewer: 8 − 1"
     },
     {
-     "id": "s4",
+     "id": "s7",
      "rule": "frac.whole_as",
      "inputs": [
       "given:d"
@@ -69,47 +106,61 @@
      "reason": "the whole traded is 10/10"
     },
     {
-     "id": "s5",
+     "id": "s8",
      "rule": "add.fact",
      "inputs": [
-      "given:n1",
-      "step:s4"
+      "step:s3",
+      "step:s7"
      ],
      "result": 13,
      "reason": "3 + 10"
     },
     {
-     "id": "s6",
+     "id": "s9",
      "rule": "sub.fact",
      "inputs": [
-      "step:s3",
+      "step:s6",
       "given:w2"
      ],
      "result": 4,
      "reason": "7 − 3"
     },
     {
-     "id": "s7",
+     "id": "s10",
      "rule": "sub.fact",
      "inputs": [
-      "step:s5",
-      "given:n2"
+      "step:s8",
+      "step:s4"
      ],
      "result": 6,
      "reason": "13 − 7"
     },
     {
-     "id": "s8",
-     "rule": "ans.state",
+     "id": "s11",
+     "rule": "frac.of_parts",
      "inputs": [
-      "step:s6",
-      "step:s7",
+      "step:s10",
       "given:d"
      ],
      "result": [
-      4,
       6,
       10
+     ],
+     "reason": "the 6 parts over, of size 1/10, are 6/10"
+    },
+    {
+     "id": "s12",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s9",
+      "step:s11"
+     ],
+     "result": [
+      4,
+      [
+       6,
+       10
+      ]
      ],
      "reason": "4 6/10"
     }
@@ -117,7 +168,7 @@
   },
   {
    "method": "taught: mixed numbers by turn each into parts",
-   "answer": "step:s18",
+   "answer": "step:s22",
    "steps": [
     {
      "id": "s1",
@@ -140,6 +191,43 @@
     },
     {
      "id": "s2",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:d",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "all are in tenths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:n1",
+      "given:d"
+     ],
+     "result": 3,
+     "reason": "3/10 is 3 parts of size 1/10"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:n2",
+      "given:d"
+     ],
+     "result": 7,
+     "reason": "7/10 is 7 parts of size 1/10"
+    },
+    {
+     "id": "s5",
      "rule": "pv.times_pow10",
      "inputs": [
       "given:w1",
@@ -149,17 +237,17 @@
      "reason": "8 × 10: each digit moves 1 place up"
     },
     {
-     "id": "s3",
+     "id": "s6",
      "rule": "pv.combine",
      "inputs": [
-      "step:s2",
-      "given:n1"
+      "step:s5",
+      "step:s3"
      ],
      "result": 83,
      "reason": "no two of them share a place: write each digit in its place, 83"
     },
     {
-     "id": "s4",
+     "id": "s7",
      "rule": "pv.times_pow10",
      "inputs": [
       "given:w2",
@@ -169,20 +257,20 @@
      "reason": "3 × 10: each digit moves 1 place up"
     },
     {
-     "id": "s5",
+     "id": "s8",
      "rule": "pv.combine",
      "inputs": [
-      "step:s4",
-      "given:n2"
+      "step:s7",
+      "step:s4"
      ],
      "result": 37,
      "reason": "no two of them share a place: write each digit in its place, 37"
     },
     {
-     "id": "s6",
+     "id": "s9",
      "rule": "pv.split",
      "inputs": [
-      "step:s3"
+      "step:s6"
      ],
      "result": [
       3,
@@ -191,10 +279,10 @@
      "reason": "write the first number's parts, 83, in the place-value chart, one digit per place"
     },
     {
-     "id": "s7",
+     "id": "s10",
      "rule": "pv.split",
      "inputs": [
-      "step:s5"
+      "step:s8"
      ],
      "result": [
       7,
@@ -203,11 +291,11 @@
      "reason": "write the parts taken away, 37, in the place-value chart, one digit per place"
     },
     {
-     "id": "s8",
+     "id": "s11",
      "rule": "sub.decide_regroup",
      "inputs": [
-      "step:s6#0",
-      "step:s7#0"
+      "step:s9#0",
+      "step:s10#0"
      ],
      "result": "regroup",
      "reason": "3 is less than 7, so take a ten from the next place",
@@ -219,10 +307,10 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s9",
+     "id": "s12",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s6#1"
+      "step:s9#1"
      ],
      "result": "take one here",
      "reason": "the tens hold 8: take one here",
@@ -234,39 +322,39 @@
      "feature": "the next place holds 0"
     },
     {
-     "id": "s10",
+     "id": "s13",
      "rule": "sub.lend",
      "inputs": [
-      "step:s6#1"
+      "step:s9#1"
      ],
      "result": 7,
      "reason": "take one from the tens: 8 becomes 7"
     },
     {
-     "id": "s11",
+     "id": "s14",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s6#0"
+      "step:s9#0"
      ],
      "result": 13,
      "reason": "the ten you took joins the ones: 3 becomes 13"
     },
     {
-     "id": "s12",
+     "id": "s15",
      "rule": "sub.fact",
      "inputs": [
-      "step:s11",
-      "step:s7#0"
+      "step:s14",
+      "step:s10#0"
      ],
      "result": 6,
      "reason": "subtract the ones digits: 13 − 7"
     },
     {
-     "id": "s13",
+     "id": "s16",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s10",
-      "step:s7#1"
+      "step:s13",
+      "step:s10#1"
      ],
      "result": "no regroup",
      "reason": "7 is at least 3, so subtract the tens as they are",
@@ -278,30 +366,30 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s14",
+     "id": "s17",
      "rule": "sub.fact",
      "inputs": [
-      "step:s10",
-      "step:s7#1"
+      "step:s13",
+      "step:s10#1"
      ],
      "result": 4,
      "reason": "subtract the tens digits: 7 − 3"
     },
     {
-     "id": "s15",
+     "id": "s18",
      "rule": "pv.compose",
      "inputs": [
-      "step:s14",
-      "step:s12"
+      "step:s17",
+      "step:s15"
      ],
      "result": 46,
      "reason": "read the difference off the chart: 46"
     },
     {
-     "id": "s16",
+     "id": "s19",
      "rule": "mix.decide_make_whole",
      "inputs": [
-      "step:s15",
+      "step:s18",
       "given:d"
      ],
      "result": "make a whole",
@@ -314,26 +402,40 @@
      "feature": "the parts make at least one whole"
     },
     {
-     "id": "s17",
+     "id": "s20",
      "rule": "pv.tens_count",
      "inputs": [
-      "step:s15"
+      "step:s18"
      ],
      "result": 4,
      "reason": "46 has 4 tens: 4 groups of ten, and the ones digit, 6, is left"
     },
     {
-     "id": "s18",
-     "rule": "ans.state",
+     "id": "s21",
+     "rule": "frac.of_parts",
      "inputs": [
-      "step:s17",
-      "step:s12",
+      "step:s15",
       "given:d"
      ],
      "result": [
-      4,
       6,
       10
+     ],
+     "reason": "the 6 parts over, of size 1/10, are 6/10"
+    },
+    {
+     "id": "s22",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s20",
+      "step:s21"
+     ],
+     "result": [
+      4,
+      [
+       6,
+       10
+      ]
      ],
      "reason": "4 6/10"
     }

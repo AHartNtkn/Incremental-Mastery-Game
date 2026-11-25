@@ -1,21 +1,43 @@
 {
  "id": "MCAS-2024-30",
- "family": "factors",
+ "family": "factors_story",
  "numbers": "generated from the description",
  "params": {},
  "givens": {
-  "n": 18
+  "n": 18,
+  "story": [
+   {
+    "text": "18 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row.",
+    "asks": [
+     {
+      "situation": "arrays",
+      "q": [
+       18
+      ]
+     }
+    ]
+   }
+  ]
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s22",
+   "answer": "step:s23",
    "steps": [
     {
      "id": "s1",
+     "rule": "rel.arrays",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": 18,
+     "reason": "18 chairs in equal rows with none left over: the rows times the chairs in each row make 18, so a row can hold any factor of 18"
+    },
+    {
+     "id": "s2",
      "rule": "fac.one",
      "inputs": [
-      "given:n"
+      "step:s1"
      ],
      "result": [
       1,
@@ -24,20 +46,20 @@
      "reason": "1 is a factor of every number: 1 × 18 = 18"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "cnt.next",
      "inputs": [
-      "step:s1#0"
+      "step:s2#0"
      ],
      "result": 2,
      "reason": "the next number to try: 2"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "fac.decide_try",
      "inputs": [
-      "step:s2",
-      "step:s1#1"
+      "step:s3",
+      "step:s2#1"
      ],
      "result": "try it",
      "reason": "2 is below the partner 18 and at most 9: try it",
@@ -49,20 +71,20 @@
      "feature": "the number to try is below the last partner found and at most 9"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "test.divides",
      "inputs": [
-      "given:n",
-      "step:s2"
+      "step:s1",
+      "step:s3"
      ],
      "result": true,
      "reason": "is 18 in the 2s facts?"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "fac.decide_pair",
      "inputs": [
-      "step:s4"
+      "step:s5"
      ],
      "result": "write the pair",
      "reason": "2 divides it: write 2 and its partner",
@@ -74,30 +96,30 @@
      "feature": "the number tried divides with nothing left"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "mul.missing_fact",
      "inputs": [
-      "step:s2",
-      "given:n"
+      "step:s3",
+      "step:s1"
      ],
      "result": 9,
      "reason": "2 × what is 18? 9"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "cnt.next",
      "inputs": [
-      "step:s2"
+      "step:s3"
      ],
      "result": 3,
      "reason": "the next number to try: 3"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "fac.decide_try",
      "inputs": [
-      "step:s7",
-      "step:s6"
+      "step:s8",
+      "step:s7"
      ],
      "result": "try it",
      "reason": "3 is below the partner 9 and at most 9: try it",
@@ -109,20 +131,20 @@
      "feature": "the number to try is below the last partner found and at most 9"
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "test.divides",
      "inputs": [
-      "given:n",
-      "step:s7"
+      "step:s1",
+      "step:s8"
      ],
      "result": true,
      "reason": "is 18 in the 3s facts?"
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "fac.decide_pair",
      "inputs": [
-      "step:s9"
+      "step:s10"
      ],
      "result": "write the pair",
      "reason": "3 divides it: write 3 and its partner",
@@ -134,30 +156,30 @@
      "feature": "the number tried divides with nothing left"
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "mul.missing_fact",
      "inputs": [
-      "step:s7",
-      "given:n"
+      "step:s8",
+      "step:s1"
      ],
      "result": 6,
      "reason": "3 × what is 18? 6"
     },
     {
-     "id": "s12",
+     "id": "s13",
      "rule": "cnt.next",
      "inputs": [
-      "step:s7"
+      "step:s8"
      ],
      "result": 4,
      "reason": "the next number to try: 4"
     },
     {
-     "id": "s13",
+     "id": "s14",
      "rule": "fac.decide_try",
      "inputs": [
-      "step:s12",
-      "step:s11"
+      "step:s13",
+      "step:s12"
      ],
      "result": "try it",
      "reason": "4 is below the partner 6 and at most 9: try it",
@@ -169,20 +191,20 @@
      "feature": "the number to try is below the last partner found and at most 9"
     },
     {
-     "id": "s14",
+     "id": "s15",
      "rule": "test.divides",
      "inputs": [
-      "given:n",
-      "step:s12"
+      "step:s1",
+      "step:s13"
      ],
      "result": false,
      "reason": "is 18 in the 4s facts?"
     },
     {
-     "id": "s15",
+     "id": "s16",
      "rule": "fac.decide_go_on",
      "inputs": [
-      "step:s14"
+      "step:s15"
      ],
      "result": "go on",
      "reason": "4 does not divide it: no pair, go on",
@@ -194,20 +216,20 @@
      "feature": "the number tried divides with nothing left"
     },
     {
-     "id": "s16",
+     "id": "s17",
      "rule": "cnt.next",
      "inputs": [
-      "step:s12"
+      "step:s13"
      ],
      "result": 5,
      "reason": "the next number to try: 5"
     },
     {
-     "id": "s17",
+     "id": "s18",
      "rule": "fac.decide_try",
      "inputs": [
-      "step:s16",
-      "step:s11"
+      "step:s17",
+      "step:s12"
      ],
      "result": "try it",
      "reason": "5 is below the partner 6 and at most 9: try it",
@@ -219,20 +241,20 @@
      "feature": "the number to try is below the last partner found and at most 9"
     },
     {
-     "id": "s18",
+     "id": "s19",
      "rule": "test.divides",
      "inputs": [
-      "given:n",
-      "step:s16"
+      "step:s1",
+      "step:s17"
      ],
      "result": false,
      "reason": "is 18 in the 5s facts?"
     },
     {
-     "id": "s19",
+     "id": "s20",
      "rule": "fac.decide_go_on",
      "inputs": [
-      "step:s18"
+      "step:s19"
      ],
      "result": "go on",
      "reason": "5 does not divide it: no pair, go on",
@@ -244,20 +266,20 @@
      "feature": "the number tried divides with nothing left"
     },
     {
-     "id": "s20",
+     "id": "s21",
      "rule": "cnt.next",
      "inputs": [
-      "step:s16"
+      "step:s17"
      ],
      "result": 6,
      "reason": "the next number to try: 6"
     },
     {
-     "id": "s21",
+     "id": "s22",
      "rule": "fac.decide_stop",
      "inputs": [
-      "step:s20",
-      "step:s11"
+      "step:s21",
+      "step:s12"
      ],
      "result": "stop",
      "reason": "6 has reached the partner 6: every pair from here on is found",
@@ -269,15 +291,15 @@
      "feature": "the number to try is below the last partner found and at most 9"
     },
     {
-     "id": "s22",
+     "id": "s23",
      "rule": "ans.state",
      "inputs": [
-      "step:s1#0",
-      "step:s2",
+      "step:s2#0",
+      "step:s3",
+      "step:s8",
+      "step:s12",
       "step:s7",
-      "step:s11",
-      "step:s6",
-      "step:s1#1"
+      "step:s2#1"
      ],
      "result": [
       1,

@@ -131,6 +131,8 @@ SAY = {
                                           f"{max(v[0], v[2])} parts is a multiple of {min(v[0], v[2])}: the numbers of parts can be made the same, so compare the sizes of the parts"),
     "ord.place": lambda v, r: f"place {v[0]} where the comparisons put it ({', '.join(str(x) for x in v[1:])})" if len(v) > 1 else f"place {v[0]}",
     "frac.meth_half": lambda v, r: f"compare {v[0]}/{v[1]} and {v[2]}/{v[3]} each with one half",
+    "frac.meth_one": lambda v, r: f"compare {v[0]}/{v[1]} and {v[2]}/{v[3]} each with one whole",
+    "frac.meth_gap": lambda v, r: f"{v[0]}/{v[1]} and {v[2]}/{v[3]} are each {v[1] - v[0]} {'part' if v[1] - v[0] == 1 else 'parts'} short of a whole: compare the pieces missing",
     "frac.meth_common": lambda v, r: f"put {v[0]}/{v[1]} and {v[2]}/{v[3]} over a common denominator",
     "ins.decide_here": lambda v, r: "the new one is greater than the one it was compared with: place it just after it",
     "ins.decide_lower": lambda v, r: "the new one is less than the one it was compared with: go lower",

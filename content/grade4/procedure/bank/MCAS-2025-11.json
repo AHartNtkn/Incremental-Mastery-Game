@@ -25,7 +25,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s8",
+   "answer": "step:s9",
    "steps": [
     {
      "id": "s1",
@@ -108,16 +108,30 @@
     },
     {
      "id": "s8",
-     "rule": "ans.state",
+     "rule": "frac.of_parts",
      "inputs": [
-      "step:s5",
       "step:s7",
       "given:a_d"
      ],
      "result": [
       3,
-      3,
       4
+     ],
+     "reason": "the 3 parts over, of size 1/4, are 3/4"
+    },
+    {
+     "id": "s9",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s5",
+      "step:s8"
+     ],
+     "result": [
+      3,
+      [
+       3,
+       4
+      ]
      ],
      "reason": "3 3/4"
     }

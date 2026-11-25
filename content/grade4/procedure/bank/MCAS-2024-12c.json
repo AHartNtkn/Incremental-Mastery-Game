@@ -10,7 +10,7 @@
  "traces": [
   {
    "method": "taught: 1 by the area",
-   "answer": "step:s5",
+   "answer": "step:s27",
    "steps": [
     {
      "id": "s1",
@@ -64,6 +64,1050 @@
     },
     {
      "id": "s5",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s1"
+     ],
+     "result": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "reason": "the first rectangle has two sides of 6 and two of 6"
+    },
+    {
+     "id": "s6",
+     "rule": "meth.add_sides",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "add the four sides",
+     "reason": "add the four sides",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5#0",
+      "step:s5#1"
+     ],
+     "result": 12,
+     "reason": "6 + 6"
+    },
+    {
+     "id": "s8",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7",
+      "step:s5#2"
+     ],
+     "result": 18,
+     "reason": "12 + 6"
+    },
+    {
+     "id": "s9",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s8",
+      "step:s5#3"
+     ],
+     "result": 24,
+     "reason": "18 + 6"
+    },
+    {
+     "id": "s10",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "result": [
+      1,
+      36,
+      1,
+      36
+     ],
+     "reason": "the new rectangle has two sides of 1 and two of 36"
+    },
+    {
+     "id": "s11",
+     "rule": "meth.add_sides",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": "add the four sides",
+     "reason": "add the four sides",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10#0"
+     ],
+     "result": [
+      1
+     ],
+     "reason": "write one of the sides, 1, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10#1"
+     ],
+     "result": [
+      6,
+      3
+     ],
+     "reason": "write one of the sides, 36, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10#2"
+     ],
+     "result": [
+      1
+     ],
+     "reason": "write one of the sides, 1, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10#3"
+     ],
+     "result": [
+      6,
+      3
+     ],
+     "reason": "write one of the sides, 36, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s16",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s12#0",
+      "step:s13#0"
+     ],
+     "result": 7,
+     "reason": "add the ones digits: 1 + 6"
+    },
+    {
+     "id": "s17",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s16",
+      "step:s14#0"
+     ],
+     "result": 8,
+     "reason": "and the next ones digit: 7 + 1"
+    },
+    {
+     "id": "s18",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s17",
+      "step:s15#0"
+     ],
+     "result": 14,
+     "reason": "and the next ones digit: 8 + 6"
+    },
+    {
+     "id": "s19",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": "carry",
+     "reason": "14 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": 4,
+     "reason": "keep the 4 in the ones"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 14 goes to the tens as 1"
+    },
+    {
+     "id": "s22",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s13#1",
+      "step:s15#1"
+     ],
+     "result": 6,
+     "reason": "add the tens digits: 3 + 3"
+    },
+    {
+     "id": "s23",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s22",
+      "step:s21"
+     ],
+     "result": 7,
+     "reason": "and the 1 carried into the tens: 6 + 1"
+    },
+    {
+     "id": "s24",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s23",
+      "step:s20"
+     ],
+     "result": 74,
+     "reason": "read the sum off the chart: 74"
+    },
+    {
+     "id": "s26",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s25",
+      "step:s9"
+     ],
+     "result": false,
+     "reason": "74 around against 24 around: the perimeter is different"
+    },
+    {
+     "id": "s27",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "result": [
+      1,
+      36
+     ],
+     "reason": "1 by 36"
+    }
+   ]
+  },
+  {
+   "method": "taught: 1 by the area, the perimeters by double a length plus a width",
+   "answer": "step:s31",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": 6,
+     "reason": "36 ÷ 6: 6 × 6 = 36"
+    },
+    {
+     "id": "s2",
+     "rule": "rect.meth_one",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s1"
+     ],
+     "result": "1 by the area",
+     "reason": "1 by the area",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s3",
+     "rule": "fac.one",
+     "inputs": [
+      "given:A"
+     ],
+     "result": [
+      1,
+      36
+     ],
+     "reason": "1 × 36 = 36: a 1 by 36 rectangle has the same area"
+    },
+    {
+     "id": "s4",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s3#0",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "1 is not 6, so the 1 by 36 rectangle is a different one"
+    },
+    {
+     "id": "s5",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s1"
+     ],
+     "result": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "reason": "the first rectangle has two sides of 6 and two of 6"
+    },
+    {
+     "id": "s6",
+     "rule": "meth.double_sum",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "double a length plus a width",
+     "reason": "double a length plus a width",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5#0",
+      "step:s5#1"
+     ],
+     "result": 12,
+     "reason": "6 + 6"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write a length and a width, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s8#0",
+      "step:s8#0"
+     ],
+     "result": 4,
+     "reason": "add the ones digits: 2 + 2"
+    },
+    {
+     "id": "s10",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s11",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s8#1",
+      "step:s8#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s12",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s11",
+      "step:s9"
+     ],
+     "result": 24,
+     "reason": "read the sum off the chart: 24"
+    },
+    {
+     "id": "s14",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "result": [
+      1,
+      36,
+      1,
+      36
+     ],
+     "reason": "the new rectangle has two sides of 1 and two of 36"
+    },
+    {
+     "id": "s15",
+     "rule": "meth.double_sum",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": "double a length plus a width",
+     "reason": "double a length plus a width",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s14#0"
+     ],
+     "result": [
+      1
+     ],
+     "reason": "write the length, 1, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s14#1"
+     ],
+     "result": [
+      6,
+      3
+     ],
+     "reason": "write the width, 36, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s18",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s16#0",
+      "step:s17#0"
+     ],
+     "result": 7,
+     "reason": "add the ones digits: 1 + 6"
+    },
+    {
+     "id": "s19",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s20",
+     "rule": "copy",
+     "inputs": [
+      "step:s17#1"
+     ],
+     "result": 3,
+     "reason": "nothing else in the tens: bring the 3 down"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s20",
+      "step:s18"
+     ],
+     "result": 37,
+     "reason": "read the sum off the chart: 37"
+    },
+    {
+     "id": "s22",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s18",
+      "step:s18"
+     ],
+     "result": 14,
+     "reason": "add the ones digits: 7 + 7"
+    },
+    {
+     "id": "s23",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": "carry",
+     "reason": "14 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": 4,
+     "reason": "keep the 4 in the ones"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 14 goes to the tens as 1"
+    },
+    {
+     "id": "s26",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s20",
+      "step:s20"
+     ],
+     "result": 6,
+     "reason": "add the tens digits: 3 + 3"
+    },
+    {
+     "id": "s27",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s26",
+      "step:s25"
+     ],
+     "result": 7,
+     "reason": "and the 1 carried into the tens: 6 + 1"
+    },
+    {
+     "id": "s28",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s29",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s27",
+      "step:s24"
+     ],
+     "result": 74,
+     "reason": "read the sum off the chart: 74"
+    },
+    {
+     "id": "s30",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s29",
+      "step:s13"
+     ],
+     "result": false,
+     "reason": "74 around against 24 around: the perimeter is different"
+    },
+    {
+     "id": "s31",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "result": [
+      1,
+      36
+     ],
+     "reason": "1 by 36"
+    }
+   ]
+  },
+  {
+   "method": "taught: 1 by the area, the perimeters by double each side and add",
+   "answer": "step:s34",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": 6,
+     "reason": "36 ÷ 6: 6 × 6 = 36"
+    },
+    {
+     "id": "s2",
+     "rule": "rect.meth_one",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s1"
+     ],
+     "result": "1 by the area",
+     "reason": "1 by the area",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s3",
+     "rule": "fac.one",
+     "inputs": [
+      "given:A"
+     ],
+     "result": [
+      1,
+      36
+     ],
+     "reason": "1 × 36 = 36: a 1 by 36 rectangle has the same area"
+    },
+    {
+     "id": "s4",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s3#0",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "1 is not 6, so the 1 by 36 rectangle is a different one"
+    },
+    {
+     "id": "s5",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s1"
+     ],
+     "result": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "reason": "the first rectangle has two sides of 6 and two of 6"
+    },
+    {
+     "id": "s6",
+     "rule": "meth.twice_each",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "double each side and add",
+     "reason": "double each side and add",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5#0",
+      "step:s5#0"
+     ],
+     "result": 12,
+     "reason": "6 + 6"
+    },
+    {
+     "id": "s8",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": 12,
+     "reason": "6 + 6"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write two lengths, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write two widths, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s11",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9#0",
+      "step:s10#0"
+     ],
+     "result": 4,
+     "reason": "add the ones digits: 2 + 2"
+    },
+    {
+     "id": "s12",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9#1",
+      "step:s10#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s14",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s13",
+      "step:s11"
+     ],
+     "result": 24,
+     "reason": "read the sum off the chart: 24"
+    },
+    {
+     "id": "s16",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "result": [
+      1,
+      36,
+      1,
+      36
+     ],
+     "reason": "the new rectangle has two sides of 1 and two of 36"
+    },
+    {
+     "id": "s17",
+     "rule": "meth.twice_each",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": "double each side and add",
+     "reason": "double each side and add",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s18",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s16#0",
+      "step:s16#0"
+     ],
+     "result": 2,
+     "reason": "1 + 1"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s16#1"
+     ],
+     "result": [
+      6,
+      3
+     ],
+     "reason": "write the width, 36, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s20",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s19#0",
+      "step:s19#0"
+     ],
+     "result": 12,
+     "reason": "add the ones digits: 6 + 6"
+    },
+    {
+     "id": "s21",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": "carry",
+     "reason": "12 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": 2,
+     "reason": "keep the 2 in the ones"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 12 goes to the tens as 1"
+    },
+    {
+     "id": "s24",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s19#1",
+      "step:s19#1"
+     ],
+     "result": 6,
+     "reason": "add the tens digits: 3 + 3"
+    },
+    {
+     "id": "s25",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s24",
+      "step:s23"
+     ],
+     "result": 7,
+     "reason": "and the 1 carried into the tens: 6 + 1"
+    },
+    {
+     "id": "s26",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s27",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s25",
+      "step:s22"
+     ],
+     "result": 72,
+     "reason": "read the sum off the chart: 72"
+    },
+    {
+     "id": "s28",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": [
+      2
+     ],
+     "reason": "write two lengths, 2, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s29",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s28#0",
+      "step:s22"
+     ],
+     "result": 4,
+     "reason": "add the ones digits: 2 + 2"
+    },
+    {
+     "id": "s30",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s29"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s31",
+     "rule": "copy",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": 7,
+     "reason": "nothing else in the tens: bring the 7 down"
+    },
+    {
+     "id": "s32",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s31",
+      "step:s29"
+     ],
+     "result": 74,
+     "reason": "read the sum off the chart: 74"
+    },
+    {
+     "id": "s33",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s32",
+      "step:s15"
+     ],
+     "result": false,
+     "reason": "74 around against 24 around: the perimeter is different"
+    },
+    {
+     "id": "s34",
      "rule": "ans.state",
      "inputs": [
       "step:s3#0",
@@ -79,7 +1123,7 @@
   },
   {
    "method": "taught: 2 by 18, dividing by a chosen side",
-   "answer": "step:s18",
+   "answer": "step:s40",
    "steps": [
     {
      "id": "s1",
@@ -278,6 +1322,1364 @@
     },
     {
      "id": "s18",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s1"
+     ],
+     "result": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "reason": "the first rectangle has two sides of 6 and two of 6"
+    },
+    {
+     "id": "s19",
+     "rule": "meth.add_sides",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": "add the four sides",
+     "reason": "add the four sides",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s20",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s18#0",
+      "step:s18#1"
+     ],
+     "result": 12,
+     "reason": "6 + 6"
+    },
+    {
+     "id": "s21",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s20",
+      "step:s18#2"
+     ],
+     "result": 18,
+     "reason": "12 + 6"
+    },
+    {
+     "id": "s22",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s21",
+      "step:s18#3"
+     ],
+     "result": 24,
+     "reason": "18 + 6"
+    },
+    {
+     "id": "s23",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s3",
+      "step:s14"
+     ],
+     "result": [
+      2,
+      18,
+      2,
+      18
+     ],
+     "reason": "the new rectangle has two sides of 2 and two of 18"
+    },
+    {
+     "id": "s24",
+     "rule": "meth.add_sides",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": "add the four sides",
+     "reason": "add the four sides",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s23#0"
+     ],
+     "result": [
+      2
+     ],
+     "reason": "write one of the sides, 2, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s23#1"
+     ],
+     "result": [
+      8,
+      1
+     ],
+     "reason": "write one of the sides, 18, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s27",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s23#2"
+     ],
+     "result": [
+      2
+     ],
+     "reason": "write one of the sides, 2, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s28",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s23#3"
+     ],
+     "result": [
+      8,
+      1
+     ],
+     "reason": "write one of the sides, 18, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s29",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s25#0",
+      "step:s26#0"
+     ],
+     "result": 10,
+     "reason": "add the ones digits: 2 + 8"
+    },
+    {
+     "id": "s30",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s29",
+      "step:s27#0"
+     ],
+     "result": 12,
+     "reason": "and the next ones digit: 10 + 2"
+    },
+    {
+     "id": "s31",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s30",
+      "step:s28#0"
+     ],
+     "result": 20,
+     "reason": "and the next ones digit: 12 + 8"
+    },
+    {
+     "id": "s32",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": "carry",
+     "reason": "20 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s33",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": 0,
+     "reason": "keep the 0 in the ones"
+    },
+    {
+     "id": "s34",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": 2,
+     "reason": "the 2 tens of 20 go to the tens as 2"
+    },
+    {
+     "id": "s35",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s26#1",
+      "step:s28#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s36",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s35",
+      "step:s34"
+     ],
+     "result": 4,
+     "reason": "and the 2 carried into the tens: 2 + 2"
+    },
+    {
+     "id": "s37",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s36"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s38",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s36",
+      "step:s33"
+     ],
+     "result": 40,
+     "reason": "read the sum off the chart: 40"
+    },
+    {
+     "id": "s39",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s38",
+      "step:s22"
+     ],
+     "result": false,
+     "reason": "40 around against 24 around: the perimeter is different"
+    },
+    {
+     "id": "s40",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
+      "step:s14"
+     ],
+     "result": [
+      2,
+      18
+     ],
+     "reason": "2 by 18"
+    }
+   ]
+  },
+  {
+   "method": "taught: 2 by 18, dividing by a chosen side, the perimeters by double a length plus a width",
+   "answer": "step:s43",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": 6,
+     "reason": "36 ÷ 6: 6 × 6 = 36"
+    },
+    {
+     "id": "s2",
+     "rule": "rect.meth_divide",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s1"
+     ],
+     "result": "choose a side and divide",
+     "reason": "choose a side and divide",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s3",
+     "rule": "fac.pick_side",
+     "inputs": [
+      "given:A"
+     ],
+     "result": 2,
+     "reason": "try 2 as a side"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:A"
+     ],
+     "result": [
+      6,
+      3
+     ],
+     "reason": "write the area, 36, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s3"
+     ],
+     "result": "divide",
+     "reason": "3 tens is at least 2: make groups of 2",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s6",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4#1",
+      "step:s3"
+     ],
+     "result": 1,
+     "reason": "how many 2s fit in 3 tens? 1, so 1 in the tens of the quotient"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s3",
+      "step:s6"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2 tens used"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s7"
+     ],
+     "result": 1,
+     "reason": "3 − 2"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s8",
+      "step:s4#0"
+     ],
+     "result": 16,
+     "reason": "1 ten left and 6 ones make 16 ones"
+    },
+    {
+     "id": "s10",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s9",
+      "step:s3"
+     ],
+     "result": "divide",
+     "reason": "16 ones is at least 2: make groups of 2",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s11",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s9",
+      "step:s3"
+     ],
+     "result": 8,
+     "reason": "how many 2s fit in 16 ones? 8, so 8 in the ones of the quotient"
+    },
+    {
+     "id": "s12",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s11",
+      "step:s3"
+     ],
+     "result": 16,
+     "reason": "8 × 2 = 16 ones used"
+    },
+    {
+     "id": "s13",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s9",
+      "step:s12"
+     ],
+     "result": 0,
+     "reason": "16 − 16: nothing is left"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6",
+      "step:s11"
+     ],
+     "result": 18,
+     "reason": "read the quotient: the groups from each place off the chart: 18"
+    },
+    {
+     "id": "s15",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": true,
+     "reason": "0 left over"
+    },
+    {
+     "id": "s16",
+     "rule": "fac.decide_pair",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "write the pair",
+     "reason": "2 divides it: write 2 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s17",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s3",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "2 is not 6, so the 2 by 18 rectangle is a different one"
+    },
+    {
+     "id": "s18",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s1"
+     ],
+     "result": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "reason": "the first rectangle has two sides of 6 and two of 6"
+    },
+    {
+     "id": "s19",
+     "rule": "meth.double_sum",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": "double a length plus a width",
+     "reason": "double a length plus a width",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s20",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s18#0",
+      "step:s18#1"
+     ],
+     "result": 12,
+     "reason": "6 + 6"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write a length and a width, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s22",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s21#0",
+      "step:s21#0"
+     ],
+     "result": 4,
+     "reason": "add the ones digits: 2 + 2"
+    },
+    {
+     "id": "s23",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s24",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s21#1",
+      "step:s21#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s25",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s24",
+      "step:s22"
+     ],
+     "result": 24,
+     "reason": "read the sum off the chart: 24"
+    },
+    {
+     "id": "s27",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s3",
+      "step:s14"
+     ],
+     "result": [
+      2,
+      18,
+      2,
+      18
+     ],
+     "reason": "the new rectangle has two sides of 2 and two of 18"
+    },
+    {
+     "id": "s28",
+     "rule": "meth.double_sum",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": "double a length plus a width",
+     "reason": "double a length plus a width",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s29",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s27#0"
+     ],
+     "result": [
+      2
+     ],
+     "reason": "write the length, 2, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s27#1"
+     ],
+     "result": [
+      8,
+      1
+     ],
+     "reason": "write the width, 18, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s31",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s29#0",
+      "step:s30#0"
+     ],
+     "result": 10,
+     "reason": "add the ones digits: 2 + 8"
+    },
+    {
+     "id": "s32",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": "carry",
+     "reason": "10 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s33",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": 0,
+     "reason": "keep the 0 in the ones"
+    },
+    {
+     "id": "s34",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 10 goes to the tens as 1"
+    },
+    {
+     "id": "s35",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s30#1",
+      "step:s34"
+     ],
+     "result": 2,
+     "reason": "and the 1 carried into the tens: 1 + 1"
+    },
+    {
+     "id": "s36",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s35"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s37",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s35",
+      "step:s33"
+     ],
+     "result": 20,
+     "reason": "read the sum off the chart: 20"
+    },
+    {
+     "id": "s38",
+     "rule": "copy",
+     "inputs": [
+      "step:s33"
+     ],
+     "result": 0,
+     "reason": "nothing else in the ones: bring the 0 down"
+    },
+    {
+     "id": "s39",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s35",
+      "step:s35"
+     ],
+     "result": 4,
+     "reason": "add the tens digits: 2 + 2"
+    },
+    {
+     "id": "s40",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s39"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s41",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s39",
+      "step:s38"
+     ],
+     "result": 40,
+     "reason": "read the sum off the chart: 40"
+    },
+    {
+     "id": "s42",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s41",
+      "step:s26"
+     ],
+     "result": false,
+     "reason": "40 around against 24 around: the perimeter is different"
+    },
+    {
+     "id": "s43",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
+      "step:s14"
+     ],
+     "result": [
+      2,
+      18
+     ],
+     "reason": "2 by 18"
+    }
+   ]
+  },
+  {
+   "method": "taught: 2 by 18, dividing by a chosen side, the perimeters by double each side and add",
+   "answer": "step:s50",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": 6,
+     "reason": "36 ÷ 6: 6 × 6 = 36"
+    },
+    {
+     "id": "s2",
+     "rule": "rect.meth_divide",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s1"
+     ],
+     "result": "choose a side and divide",
+     "reason": "choose a side and divide",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s3",
+     "rule": "fac.pick_side",
+     "inputs": [
+      "given:A"
+     ],
+     "result": 2,
+     "reason": "try 2 as a side"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:A"
+     ],
+     "result": [
+      6,
+      3
+     ],
+     "reason": "write the area, 36, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s3"
+     ],
+     "result": "divide",
+     "reason": "3 tens is at least 2: make groups of 2",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s6",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4#1",
+      "step:s3"
+     ],
+     "result": 1,
+     "reason": "how many 2s fit in 3 tens? 1, so 1 in the tens of the quotient"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s3",
+      "step:s6"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2 tens used"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s7"
+     ],
+     "result": 1,
+     "reason": "3 − 2"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s8",
+      "step:s4#0"
+     ],
+     "result": 16,
+     "reason": "1 ten left and 6 ones make 16 ones"
+    },
+    {
+     "id": "s10",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s9",
+      "step:s3"
+     ],
+     "result": "divide",
+     "reason": "16 ones is at least 2: make groups of 2",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s11",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s9",
+      "step:s3"
+     ],
+     "result": 8,
+     "reason": "how many 2s fit in 16 ones? 8, so 8 in the ones of the quotient"
+    },
+    {
+     "id": "s12",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s11",
+      "step:s3"
+     ],
+     "result": 16,
+     "reason": "8 × 2 = 16 ones used"
+    },
+    {
+     "id": "s13",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s9",
+      "step:s12"
+     ],
+     "result": 0,
+     "reason": "16 − 16: nothing is left"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6",
+      "step:s11"
+     ],
+     "result": 18,
+     "reason": "read the quotient: the groups from each place off the chart: 18"
+    },
+    {
+     "id": "s15",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": true,
+     "reason": "0 left over"
+    },
+    {
+     "id": "s16",
+     "rule": "fac.decide_pair",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "write the pair",
+     "reason": "2 divides it: write 2 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s17",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s3",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "2 is not 6, so the 2 by 18 rectangle is a different one"
+    },
+    {
+     "id": "s18",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s1"
+     ],
+     "result": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "reason": "the first rectangle has two sides of 6 and two of 6"
+    },
+    {
+     "id": "s19",
+     "rule": "meth.twice_each",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": "double each side and add",
+     "reason": "double each side and add",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s20",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s18#0",
+      "step:s18#0"
+     ],
+     "result": 12,
+     "reason": "6 + 6"
+    },
+    {
+     "id": "s21",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s18#1",
+      "step:s18#1"
+     ],
+     "result": 12,
+     "reason": "6 + 6"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write two lengths, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s23",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write two widths, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s24",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s22#0",
+      "step:s23#0"
+     ],
+     "result": 4,
+     "reason": "add the ones digits: 2 + 2"
+    },
+    {
+     "id": "s25",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s26",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s22#1",
+      "step:s23#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s27",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s28",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s26",
+      "step:s24"
+     ],
+     "result": 24,
+     "reason": "read the sum off the chart: 24"
+    },
+    {
+     "id": "s29",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s3",
+      "step:s14"
+     ],
+     "result": [
+      2,
+      18,
+      2,
+      18
+     ],
+     "reason": "the new rectangle has two sides of 2 and two of 18"
+    },
+    {
+     "id": "s30",
+     "rule": "meth.twice_each",
+     "inputs": [
+      "step:s29"
+     ],
+     "result": "double each side and add",
+     "reason": "double each side and add",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s31",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s29#0",
+      "step:s29#0"
+     ],
+     "result": 4,
+     "reason": "2 + 2"
+    },
+    {
+     "id": "s32",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s29#1"
+     ],
+     "result": [
+      8,
+      1
+     ],
+     "reason": "write the width, 18, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s33",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s32#0",
+      "step:s32#0"
+     ],
+     "result": 16,
+     "reason": "add the ones digits: 8 + 8"
+    },
+    {
+     "id": "s34",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s33"
+     ],
+     "result": "carry",
+     "reason": "16 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s35",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s33"
+     ],
+     "result": 6,
+     "reason": "keep the 6 in the ones"
+    },
+    {
+     "id": "s36",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s33"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 16 goes to the tens as 1"
+    },
+    {
+     "id": "s37",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s32#1",
+      "step:s32#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s38",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s37",
+      "step:s36"
+     ],
+     "result": 3,
+     "reason": "and the 1 carried into the tens: 2 + 1"
+    },
+    {
+     "id": "s39",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": "no carry",
+     "reason": "3 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s40",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s38",
+      "step:s35"
+     ],
+     "result": 36,
+     "reason": "read the sum off the chart: 36"
+    },
+    {
+     "id": "s41",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": [
+      4
+     ],
+     "reason": "write two lengths, 4, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s42",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s41#0",
+      "step:s35"
+     ],
+     "result": 10,
+     "reason": "add the ones digits: 4 + 6"
+    },
+    {
+     "id": "s43",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s42"
+     ],
+     "result": "carry",
+     "reason": "10 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s44",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s42"
+     ],
+     "result": 0,
+     "reason": "keep the 0 in the ones"
+    },
+    {
+     "id": "s45",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s42"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 10 goes to the tens as 1"
+    },
+    {
+     "id": "s46",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s38",
+      "step:s45"
+     ],
+     "result": 4,
+     "reason": "and the 1 carried into the tens: 3 + 1"
+    },
+    {
+     "id": "s47",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s46"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s48",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s46",
+      "step:s44"
+     ],
+     "result": 40,
+     "reason": "read the sum off the chart: 40"
+    },
+    {
+     "id": "s49",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s48",
+      "step:s28"
+     ],
+     "result": false,
+     "reason": "40 around against 24 around: the perimeter is different"
+    },
+    {
+     "id": "s50",
      "rule": "ans.state",
      "inputs": [
       "step:s3",
@@ -293,7 +2695,7 @@
   },
   {
    "method": "taught: 3 by 12, dividing by a chosen side",
-   "answer": "step:s17",
+   "answer": "step:s39",
    "steps": [
     {
      "id": "s1",
@@ -482,6 +2884,1281 @@
     },
     {
      "id": "s17",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s1"
+     ],
+     "result": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "reason": "the first rectangle has two sides of 6 and two of 6"
+    },
+    {
+     "id": "s18",
+     "rule": "meth.add_sides",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "add the four sides",
+     "reason": "add the four sides",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s19",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s17#0",
+      "step:s17#1"
+     ],
+     "result": 12,
+     "reason": "6 + 6"
+    },
+    {
+     "id": "s20",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s19",
+      "step:s17#2"
+     ],
+     "result": 18,
+     "reason": "12 + 6"
+    },
+    {
+     "id": "s21",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s20",
+      "step:s17#3"
+     ],
+     "result": 24,
+     "reason": "18 + 6"
+    },
+    {
+     "id": "s22",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s3",
+      "step:s13"
+     ],
+     "result": [
+      3,
+      12,
+      3,
+      12
+     ],
+     "reason": "the new rectangle has two sides of 3 and two of 12"
+    },
+    {
+     "id": "s23",
+     "rule": "meth.add_sides",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": "add the four sides",
+     "reason": "add the four sides",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s22#0"
+     ],
+     "result": [
+      3
+     ],
+     "reason": "write one of the sides, 3, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s22#1"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write one of the sides, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s22#2"
+     ],
+     "result": [
+      3
+     ],
+     "reason": "write one of the sides, 3, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s27",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s22#3"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write one of the sides, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s28",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s24#0",
+      "step:s25#0"
+     ],
+     "result": 5,
+     "reason": "add the ones digits: 3 + 2"
+    },
+    {
+     "id": "s29",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s28",
+      "step:s26#0"
+     ],
+     "result": 8,
+     "reason": "and the next ones digit: 5 + 3"
+    },
+    {
+     "id": "s30",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s29",
+      "step:s27#0"
+     ],
+     "result": 10,
+     "reason": "and the next ones digit: 8 + 2"
+    },
+    {
+     "id": "s31",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s30"
+     ],
+     "result": "carry",
+     "reason": "10 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s32",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s30"
+     ],
+     "result": 0,
+     "reason": "keep the 0 in the ones"
+    },
+    {
+     "id": "s33",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s30"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 10 goes to the tens as 1"
+    },
+    {
+     "id": "s34",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s25#1",
+      "step:s27#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s35",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s34",
+      "step:s33"
+     ],
+     "result": 3,
+     "reason": "and the 1 carried into the tens: 2 + 1"
+    },
+    {
+     "id": "s36",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s35"
+     ],
+     "result": "no carry",
+     "reason": "3 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s37",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s35",
+      "step:s32"
+     ],
+     "result": 30,
+     "reason": "read the sum off the chart: 30"
+    },
+    {
+     "id": "s38",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s37",
+      "step:s21"
+     ],
+     "result": false,
+     "reason": "30 around against 24 around: the perimeter is different"
+    },
+    {
+     "id": "s39",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
+      "step:s13"
+     ],
+     "result": [
+      3,
+      12
+     ],
+     "reason": "3 by 12"
+    }
+   ]
+  },
+  {
+   "method": "taught: 3 by 12, dividing by a chosen side, the perimeters by double a length plus a width",
+   "answer": "step:s39",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": 6,
+     "reason": "36 ÷ 6: 6 × 6 = 36"
+    },
+    {
+     "id": "s2",
+     "rule": "rect.meth_divide",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s1"
+     ],
+     "result": "choose a side and divide",
+     "reason": "choose a side and divide",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s3",
+     "rule": "fac.pick_side",
+     "inputs": [
+      "given:A"
+     ],
+     "result": 3,
+     "reason": "try 3 as a side"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:A"
+     ],
+     "result": [
+      6,
+      3
+     ],
+     "reason": "write the area, 36, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s3"
+     ],
+     "result": "divide",
+     "reason": "3 tens is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s6",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4#1",
+      "step:s3"
+     ],
+     "result": 1,
+     "reason": "how many 3s fit in 3 tens? 1, so 1 in the tens of the quotient"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s3",
+      "step:s6"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3 tens used"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s4#1",
+      "step:s7"
+     ],
+     "result": 0,
+     "reason": "3 − 3: nothing is left"
+    },
+    {
+     "id": "s9",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#0",
+      "step:s3"
+     ],
+     "result": "divide",
+     "reason": "6 ones is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s10",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4#0",
+      "step:s3"
+     ],
+     "result": 2,
+     "reason": "how many 3s fit in 6 ones? 2, so 2 in the ones of the quotient"
+    },
+    {
+     "id": "s11",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s10",
+      "step:s3"
+     ],
+     "result": 6,
+     "reason": "2 × 3 = 6 ones used"
+    },
+    {
+     "id": "s12",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s4#0",
+      "step:s11"
+     ],
+     "result": 0,
+     "reason": "6 − 6: nothing is left"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6",
+      "step:s10"
+     ],
+     "result": 12,
+     "reason": "read the quotient: the groups from each place off the chart: 12"
+    },
+    {
+     "id": "s14",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": true,
+     "reason": "0 left over"
+    },
+    {
+     "id": "s15",
+     "rule": "fac.decide_pair",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": "write the pair",
+     "reason": "3 divides it: write 3 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s16",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s3",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "3 is not 6, so the 3 by 12 rectangle is a different one"
+    },
+    {
+     "id": "s17",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s1"
+     ],
+     "result": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "reason": "the first rectangle has two sides of 6 and two of 6"
+    },
+    {
+     "id": "s18",
+     "rule": "meth.double_sum",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "double a length plus a width",
+     "reason": "double a length plus a width",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s19",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s17#0",
+      "step:s17#1"
+     ],
+     "result": 12,
+     "reason": "6 + 6"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write a length and a width, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s21",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s20#0",
+      "step:s20#0"
+     ],
+     "result": 4,
+     "reason": "add the ones digits: 2 + 2"
+    },
+    {
+     "id": "s22",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s23",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s20#1",
+      "step:s20#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s24",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s23",
+      "step:s21"
+     ],
+     "result": 24,
+     "reason": "read the sum off the chart: 24"
+    },
+    {
+     "id": "s26",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s3",
+      "step:s13"
+     ],
+     "result": [
+      3,
+      12,
+      3,
+      12
+     ],
+     "reason": "the new rectangle has two sides of 3 and two of 12"
+    },
+    {
+     "id": "s27",
+     "rule": "meth.double_sum",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": "double a length plus a width",
+     "reason": "double a length plus a width",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s28",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s26#0",
+      "step:s26#1"
+     ],
+     "result": 15,
+     "reason": "3 + 12"
+    },
+    {
+     "id": "s29",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write a length and a width, 15, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s30",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s29#0",
+      "step:s29#0"
+     ],
+     "result": 10,
+     "reason": "add the ones digits: 5 + 5"
+    },
+    {
+     "id": "s31",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s30"
+     ],
+     "result": "carry",
+     "reason": "10 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s32",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s30"
+     ],
+     "result": 0,
+     "reason": "keep the 0 in the ones"
+    },
+    {
+     "id": "s33",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s30"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 10 goes to the tens as 1"
+    },
+    {
+     "id": "s34",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s29#1",
+      "step:s29#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s35",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s34",
+      "step:s33"
+     ],
+     "result": 3,
+     "reason": "and the 1 carried into the tens: 2 + 1"
+    },
+    {
+     "id": "s36",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s35"
+     ],
+     "result": "no carry",
+     "reason": "3 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s37",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s35",
+      "step:s32"
+     ],
+     "result": 30,
+     "reason": "read the sum off the chart: 30"
+    },
+    {
+     "id": "s38",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s37",
+      "step:s25"
+     ],
+     "result": false,
+     "reason": "30 around against 24 around: the perimeter is different"
+    },
+    {
+     "id": "s39",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
+      "step:s13"
+     ],
+     "result": [
+      3,
+      12
+     ],
+     "reason": "3 by 12"
+    }
+   ]
+  },
+  {
+   "method": "taught: 3 by 12, dividing by a chosen side, the perimeters by double each side and add",
+   "answer": "step:s46",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": 6,
+     "reason": "36 ÷ 6: 6 × 6 = 36"
+    },
+    {
+     "id": "s2",
+     "rule": "rect.meth_divide",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s1"
+     ],
+     "result": "choose a side and divide",
+     "reason": "choose a side and divide",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s3",
+     "rule": "fac.pick_side",
+     "inputs": [
+      "given:A"
+     ],
+     "result": 3,
+     "reason": "try 3 as a side"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:A"
+     ],
+     "result": [
+      6,
+      3
+     ],
+     "reason": "write the area, 36, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#1",
+      "step:s3"
+     ],
+     "result": "divide",
+     "reason": "3 tens is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s6",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4#1",
+      "step:s3"
+     ],
+     "result": 1,
+     "reason": "how many 3s fit in 3 tens? 1, so 1 in the tens of the quotient"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s3",
+      "step:s6"
+     ],
+     "result": 3,
+     "reason": "1 × 3 is 3 tens used"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s4#1",
+      "step:s7"
+     ],
+     "result": 0,
+     "reason": "3 − 3: nothing is left"
+    },
+    {
+     "id": "s9",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s4#0",
+      "step:s3"
+     ],
+     "result": "divide",
+     "reason": "6 ones is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s10",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s4#0",
+      "step:s3"
+     ],
+     "result": 2,
+     "reason": "how many 3s fit in 6 ones? 2, so 2 in the ones of the quotient"
+    },
+    {
+     "id": "s11",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s10",
+      "step:s3"
+     ],
+     "result": 6,
+     "reason": "2 × 3 = 6 ones used"
+    },
+    {
+     "id": "s12",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s4#0",
+      "step:s11"
+     ],
+     "result": 0,
+     "reason": "6 − 6: nothing is left"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6",
+      "step:s10"
+     ],
+     "result": 12,
+     "reason": "read the quotient: the groups from each place off the chart: 12"
+    },
+    {
+     "id": "s14",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": true,
+     "reason": "0 left over"
+    },
+    {
+     "id": "s15",
+     "rule": "fac.decide_pair",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": "write the pair",
+     "reason": "3 divides it: write 3 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s16",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s3",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "3 is not 6, so the 3 by 12 rectangle is a different one"
+    },
+    {
+     "id": "s17",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s1"
+     ],
+     "result": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "reason": "the first rectangle has two sides of 6 and two of 6"
+    },
+    {
+     "id": "s18",
+     "rule": "meth.twice_each",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "double each side and add",
+     "reason": "double each side and add",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s19",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s17#0",
+      "step:s17#0"
+     ],
+     "result": 12,
+     "reason": "6 + 6"
+    },
+    {
+     "id": "s20",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s17#1",
+      "step:s17#1"
+     ],
+     "result": 12,
+     "reason": "6 + 6"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write two lengths, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write two widths, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s23",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s21#0",
+      "step:s22#0"
+     ],
+     "result": 4,
+     "reason": "add the ones digits: 2 + 2"
+    },
+    {
+     "id": "s24",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s25",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s21#1",
+      "step:s22#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s26",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s27",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s25",
+      "step:s23"
+     ],
+     "result": 24,
+     "reason": "read the sum off the chart: 24"
+    },
+    {
+     "id": "s28",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s3",
+      "step:s13"
+     ],
+     "result": [
+      3,
+      12,
+      3,
+      12
+     ],
+     "reason": "the new rectangle has two sides of 3 and two of 12"
+    },
+    {
+     "id": "s29",
+     "rule": "meth.twice_each",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": "double each side and add",
+     "reason": "double each side and add",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s30",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s28#0",
+      "step:s28#0"
+     ],
+     "result": 6,
+     "reason": "3 + 3"
+    },
+    {
+     "id": "s31",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s28#1"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the width, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s32",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s31#0",
+      "step:s31#0"
+     ],
+     "result": 4,
+     "reason": "add the ones digits: 2 + 2"
+    },
+    {
+     "id": "s33",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s34",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s31#1",
+      "step:s31#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s35",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s34"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s36",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s34",
+      "step:s32"
+     ],
+     "result": 24,
+     "reason": "read the sum off the chart: 24"
+    },
+    {
+     "id": "s37",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s30"
+     ],
+     "result": [
+      6
+     ],
+     "reason": "write two lengths, 6, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s38",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s37#0",
+      "step:s32"
+     ],
+     "result": 10,
+     "reason": "add the ones digits: 6 + 4"
+    },
+    {
+     "id": "s39",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": "carry",
+     "reason": "10 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s40",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": 0,
+     "reason": "keep the 0 in the ones"
+    },
+    {
+     "id": "s41",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s38"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 10 goes to the tens as 1"
+    },
+    {
+     "id": "s42",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s34",
+      "step:s41"
+     ],
+     "result": 3,
+     "reason": "and the 1 carried into the tens: 2 + 1"
+    },
+    {
+     "id": "s43",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s42"
+     ],
+     "result": "no carry",
+     "reason": "3 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s44",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s42",
+      "step:s40"
+     ],
+     "result": 30,
+     "reason": "read the sum off the chart: 30"
+    },
+    {
+     "id": "s45",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s44",
+      "step:s27"
+     ],
+     "result": false,
+     "reason": "30 around against 24 around: the perimeter is different"
+    },
+    {
+     "id": "s46",
      "rule": "ans.state",
      "inputs": [
       "step:s3",
@@ -497,7 +4174,7 @@
   },
   {
    "method": "taught: 4 by 9, a times fact",
-   "answer": "step:s5",
+   "answer": "step:s16",
    "steps": [
     {
      "id": "s1",
@@ -551,6 +4228,809 @@
     },
     {
      "id": "s5",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s1"
+     ],
+     "result": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "reason": "the first rectangle has two sides of 6 and two of 6"
+    },
+    {
+     "id": "s6",
+     "rule": "meth.add_sides",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "add the four sides",
+     "reason": "add the four sides",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5#0",
+      "step:s5#1"
+     ],
+     "result": 12,
+     "reason": "6 + 6"
+    },
+    {
+     "id": "s8",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7",
+      "step:s5#2"
+     ],
+     "result": 18,
+     "reason": "12 + 6"
+    },
+    {
+     "id": "s9",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s8",
+      "step:s5#3"
+     ],
+     "result": 24,
+     "reason": "18 + 6"
+    },
+    {
+     "id": "s10",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "result": [
+      4,
+      9,
+      4,
+      9
+     ],
+     "reason": "the new rectangle has two sides of 4 and two of 9"
+    },
+    {
+     "id": "s11",
+     "rule": "meth.add_sides",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": "add the four sides",
+     "reason": "add the four sides",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s12",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s10#0",
+      "step:s10#1"
+     ],
+     "result": 13,
+     "reason": "4 + 9"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s12",
+      "step:s10#2"
+     ],
+     "result": 17,
+     "reason": "13 + 4"
+    },
+    {
+     "id": "s14",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s13",
+      "step:s10#3"
+     ],
+     "result": 26,
+     "reason": "17 + 9"
+    },
+    {
+     "id": "s15",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s14",
+      "step:s9"
+     ],
+     "result": false,
+     "reason": "26 around against 24 around: the perimeter is different"
+    },
+    {
+     "id": "s16",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "result": [
+      4,
+      9
+     ],
+     "reason": "4 by 9"
+    }
+   ]
+  },
+  {
+   "method": "taught: 4 by 9, a times fact, the perimeters by double a length plus a width",
+   "answer": "step:s24",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": 6,
+     "reason": "36 ÷ 6: 6 × 6 = 36"
+    },
+    {
+     "id": "s2",
+     "rule": "rect.meth_recall",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s1"
+     ],
+     "result": "recall a times fact",
+     "reason": "recall a times fact",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s3",
+     "rule": "fac.recall_pair",
+     "inputs": [
+      "given:A"
+     ],
+     "result": [
+      4,
+      9
+     ],
+     "reason": "4 × 9 = 36 is a times fact"
+    },
+    {
+     "id": "s4",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s3#0",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "4 is not 6, so the 4 by 9 rectangle is a different one"
+    },
+    {
+     "id": "s5",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s1"
+     ],
+     "result": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "reason": "the first rectangle has two sides of 6 and two of 6"
+    },
+    {
+     "id": "s6",
+     "rule": "meth.double_sum",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "double a length plus a width",
+     "reason": "double a length plus a width",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5#0",
+      "step:s5#1"
+     ],
+     "result": 12,
+     "reason": "6 + 6"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write a length and a width, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s8#0",
+      "step:s8#0"
+     ],
+     "result": 4,
+     "reason": "add the ones digits: 2 + 2"
+    },
+    {
+     "id": "s10",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s11",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s8#1",
+      "step:s8#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s12",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s11",
+      "step:s9"
+     ],
+     "result": 24,
+     "reason": "read the sum off the chart: 24"
+    },
+    {
+     "id": "s14",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "result": [
+      4,
+      9,
+      4,
+      9
+     ],
+     "reason": "the new rectangle has two sides of 4 and two of 9"
+    },
+    {
+     "id": "s15",
+     "rule": "meth.double_sum",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": "double a length plus a width",
+     "reason": "double a length plus a width",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s16",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s14#0",
+      "step:s14#1"
+     ],
+     "result": 13,
+     "reason": "4 + 9"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": [
+      3,
+      1
+     ],
+     "reason": "write a length and a width, 13, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s18",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s17#0",
+      "step:s17#0"
+     ],
+     "result": 6,
+     "reason": "add the ones digits: 3 + 3"
+    },
+    {
+     "id": "s19",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": "no carry",
+     "reason": "6 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s20",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s17#1",
+      "step:s17#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s21",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s20",
+      "step:s18"
+     ],
+     "result": 26,
+     "reason": "read the sum off the chart: 26"
+    },
+    {
+     "id": "s23",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s22",
+      "step:s13"
+     ],
+     "result": false,
+     "reason": "26 around against 24 around: the perimeter is different"
+    },
+    {
+     "id": "s24",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "result": [
+      4,
+      9
+     ],
+     "reason": "4 by 9"
+    }
+   ]
+  },
+  {
+   "method": "taught: 4 by 9, a times fact, the perimeters by double each side and add",
+   "answer": "step:s30",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": 6,
+     "reason": "36 ÷ 6: 6 × 6 = 36"
+    },
+    {
+     "id": "s2",
+     "rule": "rect.meth_recall",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s1"
+     ],
+     "result": "recall a times fact",
+     "reason": "recall a times fact",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s3",
+     "rule": "fac.recall_pair",
+     "inputs": [
+      "given:A"
+     ],
+     "result": [
+      4,
+      9
+     ],
+     "reason": "4 × 9 = 36 is a times fact"
+    },
+    {
+     "id": "s4",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s3#0",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "4 is not 6, so the 4 by 9 rectangle is a different one"
+    },
+    {
+     "id": "s5",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s1"
+     ],
+     "result": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "reason": "the first rectangle has two sides of 6 and two of 6"
+    },
+    {
+     "id": "s6",
+     "rule": "meth.twice_each",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "double each side and add",
+     "reason": "double each side and add",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5#0",
+      "step:s5#0"
+     ],
+     "result": 12,
+     "reason": "6 + 6"
+    },
+    {
+     "id": "s8",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5#1",
+      "step:s5#1"
+     ],
+     "result": 12,
+     "reason": "6 + 6"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write two lengths, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write two widths, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s11",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9#0",
+      "step:s10#0"
+     ],
+     "result": 4,
+     "reason": "add the ones digits: 2 + 2"
+    },
+    {
+     "id": "s12",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9#1",
+      "step:s10#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s14",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s13",
+      "step:s11"
+     ],
+     "result": 24,
+     "reason": "read the sum off the chart: 24"
+    },
+    {
+     "id": "s16",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "result": [
+      4,
+      9,
+      4,
+      9
+     ],
+     "reason": "the new rectangle has two sides of 4 and two of 9"
+    },
+    {
+     "id": "s17",
+     "rule": "meth.twice_each",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": "double each side and add",
+     "reason": "double each side and add",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s18",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s16#0",
+      "step:s16#0"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s19",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s16#1",
+      "step:s16#1"
+     ],
+     "result": 18,
+     "reason": "9 + 9"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": [
+      8
+     ],
+     "reason": "write two lengths, 8, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": [
+      8,
+      1
+     ],
+     "reason": "write two widths, 18, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s22",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s20#0",
+      "step:s21#0"
+     ],
+     "result": 16,
+     "reason": "add the ones digits: 8 + 8"
+    },
+    {
+     "id": "s23",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": "carry",
+     "reason": "16 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": 6,
+     "reason": "keep the 6 in the ones"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 16 goes to the tens as 1"
+    },
+    {
+     "id": "s26",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s21#1",
+      "step:s25"
+     ],
+     "result": 2,
+     "reason": "and the 1 carried into the tens: 1 + 1"
+    },
+    {
+     "id": "s27",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s28",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s26",
+      "step:s24"
+     ],
+     "result": 26,
+     "reason": "read the sum off the chart: 26"
+    },
+    {
+     "id": "s29",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s28",
+      "step:s15"
+     ],
+     "result": false,
+     "reason": "26 around against 24 around: the perimeter is different"
+    },
+    {
+     "id": "s30",
      "rule": "ans.state",
      "inputs": [
       "step:s3#0",
@@ -566,7 +5046,7 @@
   },
   {
    "method": "taught: 5 leaves some over, then 2 by 18",
-   "answer": "step:s28",
+   "answer": "step:s50",
    "steps": [
     {
      "id": "s1",
@@ -882,6 +5362,262 @@
     },
     {
      "id": "s28",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s1"
+     ],
+     "result": [
+      6,
+      6,
+      6,
+      6
+     ],
+     "reason": "the first rectangle has two sides of 6 and two of 6"
+    },
+    {
+     "id": "s29",
+     "rule": "meth.add_sides",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": "add the four sides",
+     "reason": "add the four sides",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s30",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s28#0",
+      "step:s28#1"
+     ],
+     "result": 12,
+     "reason": "6 + 6"
+    },
+    {
+     "id": "s31",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s30",
+      "step:s28#2"
+     ],
+     "result": 18,
+     "reason": "12 + 6"
+    },
+    {
+     "id": "s32",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s31",
+      "step:s28#3"
+     ],
+     "result": 24,
+     "reason": "18 + 6"
+    },
+    {
+     "id": "s33",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s14",
+      "step:s24"
+     ],
+     "result": [
+      2,
+      18,
+      2,
+      18
+     ],
+     "reason": "the new rectangle has two sides of 2 and two of 18"
+    },
+    {
+     "id": "s34",
+     "rule": "meth.add_sides",
+     "inputs": [
+      "step:s33"
+     ],
+     "result": "add the four sides",
+     "reason": "add the four sides",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths"
+    },
+    {
+     "id": "s35",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s33#0"
+     ],
+     "result": [
+      2
+     ],
+     "reason": "write one of the sides, 2, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s36",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s33#1"
+     ],
+     "result": [
+      8,
+      1
+     ],
+     "reason": "write one of the sides, 18, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s37",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s33#2"
+     ],
+     "result": [
+      2
+     ],
+     "reason": "write one of the sides, 2, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s38",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s33#3"
+     ],
+     "result": [
+      8,
+      1
+     ],
+     "reason": "write one of the sides, 18, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s39",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s35#0",
+      "step:s36#0"
+     ],
+     "result": 10,
+     "reason": "add the ones digits: 2 + 8"
+    },
+    {
+     "id": "s40",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s39",
+      "step:s37#0"
+     ],
+     "result": 12,
+     "reason": "and the next ones digit: 10 + 2"
+    },
+    {
+     "id": "s41",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s40",
+      "step:s38#0"
+     ],
+     "result": 20,
+     "reason": "and the next ones digit: 12 + 8"
+    },
+    {
+     "id": "s42",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": "carry",
+     "reason": "20 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s43",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": 0,
+     "reason": "keep the 0 in the ones"
+    },
+    {
+     "id": "s44",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": 2,
+     "reason": "the 2 tens of 20 go to the tens as 2"
+    },
+    {
+     "id": "s45",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s36#1",
+      "step:s38#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s46",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s45",
+      "step:s44"
+     ],
+     "result": 4,
+     "reason": "and the 2 carried into the tens: 2 + 2"
+    },
+    {
+     "id": "s47",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s46"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s48",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s46",
+      "step:s43"
+     ],
+     "result": 40,
+     "reason": "read the sum off the chart: 40"
+    },
+    {
+     "id": "s49",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s48",
+      "step:s32"
+     ],
+     "result": false,
+     "reason": "40 around against 24 around: the perimeter is different"
+    },
+    {
+     "id": "s50",
      "rule": "ans.state",
      "inputs": [
       "step:s14",

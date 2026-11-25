@@ -498,6 +498,20 @@ class Factors:
         return ans(t, fs, "the factors, smallest to largest")
 
 
+@family("factors_story", ["n", "story"], "all the factors of n, told as a story of equal rows", {"n": {"range": [12, 60]}}, "factors")
+class FactorsStory(Factors):
+    def tell(g):
+        # the item is a word problem (LOG item 56): the context is read as a factor pair (review 12 M-2)
+        return {**g, "story": [Pt(f"{g['n']} chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row.",
+                                  A("arrays", [g["n"]]))]}
+
+    def solve(t):
+        n = t.step("rel.arrays", [t.g("story")[0]], f"{t.givens['n']} chairs in equal rows with none left over: the rows times the chairs in each row make "
+                   f"{t.givens['n']}, so a row can hold any factor of {t.givens['n']}", result=t.givens["n"])
+        fs, _ = factor_pairs(t, n)
+        return ans(t, fs, "the factors, smallest to largest")
+
+
 @family("factor_test", ["n", "k"], "whether k is a factor of n", {"n": {"range": [10, 99]}, "k": {"range": [2, 9]}}, "factor_test")
 class FactorTest:
     def draw(r):
@@ -805,7 +819,7 @@ class FracSumTest:
         return ans(t, [t.step("test.equal", [s, tgt], f"{s.value} parts and {t.givens['t_n']} parts")])
 
 
-@family("mixed_add_sub", ["w1", "n1", "w2", "n2", "w3", "n3", "d"], "w1 n1/d + w2 n2/d − w3 n3/d as a mixed number",
+@family("mixed_add_sub", ["w1", "n1", "w2", "n2", "w3", "n3", "d", "story"], "w1 n1/d + w2 n2/d − w3 n3/d as a mixed number, told as a story",
         {"d": {"range": [3, 10]}, "w": {"range": [1, 9]}}, "mixed_add_sub")
 class MixedAddSub:
     def draw(r):
@@ -815,10 +829,22 @@ class MixedAddSub:
         tot = (g["w1"] + g["w2"] - g["w3"]) * d + g["n1"] + g["n2"] - g["n3"]
         return g if tot > d else None
 
+    def tell(g):
+        # the item is a word problem (LOG item 56): which amount joins and which is taken away is read (review 12 M-2)
+        w1, n1, w2, n2, w3, n3, d = (g[k] for k in ("w1", "n1", "w2", "n2", "w3", "n3", "d"))
+        return {**g, "story": [Pt(f"A baker has {w1} {n1}/{d} cups of flour and buys {w2} {n2}/{d} cups more.", A("join", [w1, n1, w2, n2])),
+                               Pt(f"The baker uses {w3} {n3}/{d} cups. How many cups of flour are left?", A("take_away", [w3, n3]))]}
+
     def solve(t):
-        d = t.g("d")
-        g = [t.g(k) for k in ("w1", "n1", "w2", "n2", "w3", "n3")]
-        if mix_method(t, [*g, d]) == MIX_METHODS[0]:
+        G, d = t.givens, t.g("d")
+        st = t.g("story")
+        _, xs = setup(t, st[0], why=f"{G['w1']} {G['n1']}/{G['d']} cups and {G['w2']} {G['n2']}/{G['d']} cups more are put together: the flour the baker has is their sum")
+        r = t.step("rel.take_away", [st[1], st[0]], f"{G['w3']} {G['n3']}/{G['d']} cups used are taken away from the flour the baker has: what is left is the rest",
+                   result=[G["w3"], G["n3"]])
+        g = [*xs, r[0], r[1]]
+        m = mix_method(t, [*g, d])
+        g[1], g[3], g[5] = unit_counts(t, [g[1], g[3], g[5]], d)
+        if m == MIX_METHODS[0]:
             w, n = mixed_add(t, *g[:4], d)
             w, n = mixed_sub(t, w, n, g[4], g[5], d)
         else:
@@ -838,7 +864,9 @@ class MixedSub:
 
     def solve(t):
         g, d = [t.g(k) for k in ("w1", "n1", "w2", "n2")], t.g("d")
-        if mix_method(t, [*g, d]) == MIX_METHODS[0]:
+        m = mix_method(t, [*g, d])
+        g[1], g[3] = unit_counts(t, [g[1], g[3]], d)     # the parts as counts of one size (LOG item 64; review 12 M-1)
+        if m == MIX_METHODS[0]:
             w, n = mixed_sub(t, *g, d)
         else:
             a, b = to_improper(t, g[0], g[1], d), to_improper(t, g[2], g[3], d)
@@ -864,7 +892,9 @@ class MixedMissing:
         g = t.givens
         o, xs = setup(t, t.g("story")[0], why=cls.WHY.format(**g))
         d = t.g("d")
-        if mix_method(t, [*xs, d]) == MIX_METHODS[0]:
+        m = mix_method(t, [*xs, d])
+        xs[1], xs[3] = unit_counts(t, [xs[1], xs[3]], d)
+        if m == MIX_METHODS[0]:
             w, n = mixed_sub(t, xs[0], xs[1], xs[2], xs[3], d)
         else:
             a, b = to_improper(t, xs[0], xs[1], d), to_improper(t, xs[2], xs[3], d)
@@ -914,7 +944,8 @@ class MixedFromModel:
             shaded = t.step("cnt.shaded", [sh], f"shape {i}: count the shaded parts")
             whole.append(t.step("test.equal", [shaded, parts], f"shape {i}: {shaded.value} of {parts.value} shaded" + (", a whole" if shaded.value == parts.value else ", not a whole")))
         w = t.step("cnt.true", whole, "count the whole shapes")
-        return ans(t, [w, shaded, parts], f"{w.value} wholes and {shaded.value}/{parts.value}")
+        f = of_parts(t, shaded, parts, f"the last shape: {shaded.value} parts of size 1/{parts.value} is {shaded.value}/{parts.value}")
+        return ans(t, [w, f], f"{w.value} wholes and {shaded.value}/{parts.value}")
 
 
 def times_count(t, k, n):
@@ -1022,7 +1053,9 @@ def same_parts(t, sh):
     parts = t.step("cnt.parts", [sh[0]], "count the equal parts of the first shape: that is the denominator")
     for i, x in enumerate(sh[1:], 2):
         p_ = t.step("cnt.parts", [x], f"count the equal parts of shape {i}")
-        t.step("test.equal", [p_, parts], f"shape {i} is cut into {p_.value} parts too: the parts are the same size")
+        # the same recognition as everywhere else: same denominators, same-size parts (review 12 L-1)
+        t.step("frac.decide_same", [p_, parts], f"shape {i} is cut into {p_.value} parts too: the parts are the same size",
+               (["already the same", "scale one fraction", "use the product of the denominators"], "the denominators are equal, or one is a multiple of the other"))
     return parts
 
 
@@ -1040,7 +1073,8 @@ class ModelProduct:
         for i, s in enumerate(sh[1:], 2):
             x = t.step("cnt.shaded", [s], f"count the shaded parts of shape {i}")
             t.step("test.equal", [x, first], f"shape {i} has {x.value} shaded, the same as the first")
-        return ans(t, [cnt, first, parts], f"{cnt.value} groups of {first.value}/{parts.value}: {cnt.value} × {first.value}/{parts.value}")
+        f = of_parts(t, first, parts, f"each shape: {first.value} parts of size 1/{parts.value} is {first.value}/{parts.value}")
+        return ans(t, [cnt, f], f"{cnt.value} equal groups of {first.value}/{parts.value}: {cnt.value} × {first.value}/{parts.value}")
 
 
 @family("model_product_test", ["k", "a_n", "a_d", "shapes"], "whether the model of equal shapes shows k × a_n/a_d",
@@ -1131,12 +1165,15 @@ class MixedSumTest:
 
     def solve(t):
         d = t.g("d")
-        if mix_method(t, [t.g("wholes"), *items(t, "nums"), d, t.g("t_w"), t.g("t_n")]) == MIX_METHODS[1]:
+        m = mix_method(t, [t.g("wholes"), *items(t, "nums"), d, t.g("t_w"), t.g("t_n")])
+        # every fraction read as a count of parts of one size (LOG item 64; review 12 M-1)
+        us = unit_counts(t, items(t, "nums") + ([t.g("t_n")] if t.givens["t_n"] else []), d)
+        nums, t_n = us[:len(t.givens["nums"])], (us[-1] if t.givens["t_n"] else t.g("t_n"))
+        if m == MIX_METHODS[1]:
             parts = [t.step("frac.whole_as", [d], f"a whole is {t.givens['d']}/{t.givens['d']}") for _ in range(t.givens["wholes"])]
-            s = add_many(t, parts + items(t, "nums"), "the parts")
-            tgt = to_improper(t, t.g("t_w"), t.g("t_n"), d) if t.givens["t_w"] else t.g("t_n")
+            s = add_many(t, parts + nums, "the parts")
+            tgt = to_improper(t, t.g("t_w"), t_n, d) if t.givens["t_w"] else t_n
             return ans(t, [t.step("test.equal", [s, tgt], f"{s.value} parts and {tgt.value} parts")])
-        nums = items(t, "nums")
         ones = [t.step("frac.as_whole", [x, d], f"{x.value}/{d.value} is 1 whole") for x in nums if x.value == d.value]
         rest = [x for x in nums if x.value != d.value]
         if ones and rest:
@@ -1148,7 +1185,7 @@ class MixedSumTest:
             if t.givens["wholes"]:
                 w = add_any(t, t.g("wholes"), w, "the whole given", "the wholes found")
             a = t.step("test.equal", [w, t.g("t_w")], f"{w.value} wholes and {t.givens['t_w']} wholes")
-            b = t.step("test.equal", [n, t.g("t_n")], f"{n.value} parts over and {t.givens['t_n']} parts over")
+            b = t.step("test.equal", [n, t_n], f"{n.value} parts over and {t.givens['t_n']} parts over")
             return ans(t, [t.step("logic.and", [a, b], "equal when both the wholes and the parts over match")])
         s = add_many(t, nums, "the parts")
         w, n = make_wholes(t, s, d)
@@ -1157,7 +1194,7 @@ class MixedSumTest:
         elif t.givens["wholes"]:
             w = add_any(t, t.g("wholes"), w, "the whole given", "the wholes the parts make")
         a = t.step("test.equal", [w, t.g("t_w")], f"{w.value} wholes and {t.givens['t_w']} wholes")
-        b = t.step("test.equal", [n, t.g("t_n")], f"{n.value} parts over and {t.givens['t_n']} parts over")
+        b = t.step("test.equal", [n, t_n], f"{n.value} parts over and {t.givens['t_n']} parts over")
         return ans(t, [t.step("logic.and", [a, b], "equal when both the wholes and the parts over match")])
 
 
@@ -1205,6 +1242,8 @@ class THMissing:
 
     def solve(t):
         o, xs = setup(t, t.g("story")[0], show=None)
+        # the total and the part given are both hundredths: decided before they are worked (review 12 M-1)
+        t.step("frac.decide_same", [t.g("hundredths"), t.g("hundredths")], "the total and the part given are both in hundredths: the parts are the same size", TH_OPTS)
         h = unknown(t, o.value, xs, lambda w, k: sub_any(t, w, k, "the total hundredths", "the hundredths given"))
         t.step("frac.decide_scale_one", [t.g("tenths"), t.g("hundredths")], "the box is in tenths and the rest in hundredths: write the hundredths found as tenths", TH_OPTS)
         return ans(t, [t.step("pv.div10", [h, t.g("tenths")], f"{h.value} hundredths is {h.value // 10} tenths")])
@@ -1499,12 +1538,8 @@ PERIM = ["add the four sides", "double a length plus a width", "double each side
 PERIM_METH = {PERIM[0]: "meth.add_sides", PERIM[1]: "meth.double_sum", PERIM[2]: "meth.twice_each"}
 
 
-def rect_perim(t, part, i=0, extra=()):
-    """Three taught methods (LOG items 46, 58): add the four sides, 2 × (l + w), or 2 × l + 2 × w."""
-    o, xs = setup(t, part, i, extra=extra)
-    sides = Ref(xs[0].ref.rsplit("#", 1)[0], [x.value for x in xs])
-    m = t.pick(f"perimeter/{part.ref}/{i}", PERIM, "the perimeter")
-    t.step(PERIM_METH[m], [sides], m, (PERIM, "each works: the four sides are two lengths and two widths"), result=m)
+def perim_by(t, xs, m):
+    """The perimeter of a rectangle with sides xs (length, width, length, width) by the method m."""
     if m == PERIM[0]:
         return add_many(t, xs, "the sides")
     if m == PERIM[2]:      # double each: add it to itself, as in doubling the sum
@@ -1513,6 +1548,23 @@ def rect_perim(t, part, i=0, extra=()):
         return add_any(t, dl, dw, "two lengths", "two widths")
     half = add_any(t, xs[0], xs[1], "the length", "the width")
     return add_any(t, half, half, "a length and a width", "the same again")      # double it: add it to itself, at any size
+
+
+def perim_of(t, l, w, m, what):
+    """The perimeter of a rectangle whose length and width were found, not read from a clause (review 12 M-3);
+    m: the method, chosen once for both rectangles."""
+    sides = t.step("geo.rect_sides", [l, w], f"{what} has two sides of {l.value} and two of {w.value}", result=[l.value, w.value, l.value, w.value])
+    t.step(PERIM_METH[m], [sides], m, (PERIM, "each works: the four sides are two lengths and two widths"), result=m)
+    return perim_by(t, [sides[k] for k in range(4)], m)
+
+
+def rect_perim(t, part, i=0, extra=()):
+    """Three taught methods (LOG items 46, 58): add the four sides, 2 × (l + w), or 2 × l + 2 × w."""
+    o, xs = setup(t, part, i, extra=extra)
+    sides = Ref(xs[0].ref.rsplit("#", 1)[0], [x.value for x in xs])
+    m = t.pick(f"perimeter/{part.ref}/{i}", PERIM, "the perimeter")
+    t.step(PERIM_METH[m], [sides], m, (PERIM, "each works: the four sides are two lengths and two widths"), result=m)
+    return perim_by(t, xs, m)
 
 
 # no sampled item uses rect_area since review 9 (its items show models or ask for units); kept for the families built on it
@@ -1696,12 +1748,18 @@ class OtherRectangle:
         else:
             t.step("test.equal", [K, l], f"{K.value} is not {l.value}")
             t.step("test.equal", [K, w], f"{K.value} is not {w.value}, so the {K.value} by {mate.value} rectangle is a different one")
+        # the item asks for a different perimeter too: both are found and compared (review 12 M-3)
+        m = t.pick("perimeter/both", PERIM, "the perimeters")
+        p1 = perim_of(t, l, w, m, "the first rectangle")
+        p2 = perim_of(t, K, mate, m, "the new rectangle")
+        t.step("test.equal", [p2, p1], f"{p2.value} around against {p1.value} around: the perimeter is different")
         return ans(t, [K, mate], f"{K.value} by {mate.value}")
 
     def solve_all(g):
         A, l = g["A"], g["l"]
         sides = (l, A // l)
         out = [("taught: 1 by the area", _run(OtherRectangle.solve, g, "one"))]
+        out += [(f"taught: 1 by the area, the perimeters by {m}", _run(OtherRectangle.solve, g, "one", forced={"perimeter/both": m})) for m in PERIM[1:]]
         divs = []
         for k in range(2, 11):
             if A % k == 0 and k <= A // k and k not in sides:
@@ -1710,6 +1768,8 @@ class OtherRectangle:
                     divs.append(k)
                 out.append((f"taught: {k} by {A // k}, " + ("a times fact" if route == "recall" else "dividing by a chosen side"),
                             _run(OtherRectangle.solve, g, route, k)))
+                out += [(f"taught: {k} by {A // k}, " + ("a times fact" if route == "recall" else "dividing by a chosen side") + f", the perimeters by {m}",
+                         _run(OtherRectangle.solve, g, route, k, forced={"perimeter/both": m})) for m in PERIM[1:]]
         miss = [k for k in range(2, 10) if A % k and k not in sides]
         if divs and miss:
             out.append((f"taught: {miss[0]} leaves some over, then {divs[0]} by {A // divs[0]}", _run(OtherRectangle.solve, g, "divide", [miss[0], divs[0]])))
@@ -1858,7 +1918,7 @@ class CircleFraction:
 
     def solve(t):
         full = t.step("ang.full_turn", [t.g("turn")], "a full turn is 360 one-degree turns")
-        return ans(t, [t.g("deg"), full], f"{t.givens['deg']} of the 360 one-degree turns: {t.givens['deg']}/360")
+        return ans(t, [of_parts(t, t.g("deg"), full, f"{t.givens['deg']} of the 360 one-degree turns, each 1/360 of the turn: {t.givens['deg']}/360")])
 
 
 @family("turn_degrees", ["n", "d", "turn"], "the degrees in n/d of a full turn", {"d": {"values": [2, 3, 4, 6, 8]}}, "turn_degrees", fixed=CIRCLE)

@@ -42,7 +42,7 @@ MAP = {
     "MCAS-2024-28b": ("dec_between", G, {}),
     "MCAS-2024-28c": ("dec_closest", G, {}),
     "MCAS-2024-29": ("dec_plot", G, {}),
-    "MCAS-2024-30": ("factors", G, {}),
+    "MCAS-2024-30": ("factors_story", G, {}),
     "MCAS-2024-31": ("frac_compare_test", G, {}),
     "MCAS-2024-32": ("mul_then_div", G, {}),
     "MCAS-2024-33": ("add_multi", G, {"a_digits": 5, "b_digits": 6}),

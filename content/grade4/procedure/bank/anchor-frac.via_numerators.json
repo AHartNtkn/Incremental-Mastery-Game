@@ -1,0 +1,32 @@
+{
+ "id": "anchor-frac.via_numerators",
+ "family": "step:frac.via_numerators",
+ "numbers": "written (the inputs of MCAS-2024-25 step s8)",
+ "params": {},
+ "givens": {
+  "in0": 3,
+  "in1": 4,
+  "in2": 3,
+  "in3": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2",
+      "given:in3"
+     ],
+     "result": ">",
+     "reason": "3/4 and 3/5 have the same number of parts: compare the sizes of the parts, >"
+    }
+   ]
+  }
+ ]
+}

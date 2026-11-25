@@ -1,11 +1,11 @@
 {
- "id": "anchor-frac.decide_scale_one",
- "family": "step:frac.decide_scale_one",
- "numbers": "written (the inputs of MCAS-2025-28 step s1)",
+ "id": "anchor-frac.decide_same",
+ "family": "step:frac.decide_same",
+ "numbers": "written (the inputs of MCAS-2024-6 step s3)",
  "params": {},
  "givens": {
-  "in0": 10,
-  "in1": 100
+  "in0": 9,
+  "in1": 9
  },
  "traces": [
   {
@@ -14,13 +14,13 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "frac.decide_scale_one",
+     "rule": "frac.decide_same",
      "inputs": [
       "given:in0",
       "given:in1"
      ],
-     "result": "scale one fraction",
-     "reason": "100 is a multiple of 10: write the tenths as hundredths",
+     "result": "already the same",
+     "reason": "already the same: it turns on whether the denominators are equal, or one is a multiple of the other (here 9, 9)",
      "kind": "decision",
      "options": [
       "already the same",

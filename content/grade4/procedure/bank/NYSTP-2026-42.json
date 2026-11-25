@@ -25,7 +25,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s12",
+   "answer": "step:s13",
    "steps": [
     {
      "id": "s1",
@@ -158,16 +158,30 @@
     },
     {
      "id": "s12",
-     "rule": "ans.state",
+     "rule": "frac.of_parts",
      "inputs": [
-      "step:s5",
       "step:s9",
       "given:a_d"
      ],
      "result": [
       5,
-      5,
       6
+     ],
+     "reason": "the 5 parts over, of size 1/6, are 5/6"
+    },
+    {
+     "id": "s13",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s5",
+      "step:s12"
+     ],
+     "result": [
+      5,
+      [
+       5,
+       6
+      ]
      ],
      "reason": "5 5/6"
     }

@@ -63,9 +63,10 @@
      "kind": "decision",
      "options": [
       "use a common denominator",
+      "compare each with one whole",
       "compare the sizes of the parts"
      ],
-     "feature": "a common denominator always works; one half settles it when the fractions fall on different sides of one half, or one or both are exactly one half; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
     },
     {
      "id": "s5",
@@ -278,9 +279,10 @@
      "kind": "decision",
      "options": [
       "use a common denominator",
+      "compare each with one whole",
       "compare the sizes of the parts"
      ],
-     "feature": "a common denominator always works; one half settles it when the fractions fall on different sides of one half, or one or both are exactly one half; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
     },
     {
      "id": "s5",
@@ -315,6 +317,103 @@
      "rule": "test.is_equal",
      "inputs": [
       "step:s6"
+     ],
+     "result": false,
+     "reason": "the two sides are equal only if the fractions are"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare each with one whole",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:a_n",
+      "given:a_d"
+     ],
+     "result": 3,
+     "reason": "3/4 is 3 parts of size 1/4"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:k",
+      "step:s1"
+     ],
+     "result": 15,
+     "reason": "5 × 3"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.of_parts",
+     "inputs": [
+      "step:s2",
+      "given:a_d"
+     ],
+     "result": [
+      15,
+      4
+     ],
+     "reason": "15 parts of size 1/4 is 15/4"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.meth_one",
+     "inputs": [
+      "step:s3#0",
+      "step:s3#1",
+      "given:c_n",
+      "given:c_d"
+     ],
+     "result": "compare each with one whole",
+     "reason": "compare each with one whole",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare each with one whole",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s5",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s3#0",
+      "step:s3#1"
+     ],
+     "result": ">",
+     "reason": "the first fraction against one whole: 15 parts against the 4 parts of the whole, so it is more than 1"
+    },
+    {
+     "id": "s6",
+     "rule": "cmp.whole",
+     "inputs": [
+      "given:c_n",
+      "given:c_d"
+     ],
+     "result": "<",
+     "reason": "the second fraction against one whole: 15 parts against the 20 parts of the whole, so it is less than 1"
+    },
+    {
+     "id": "s7",
+     "rule": "frac.via_benchmark",
+     "inputs": [
+      "step:s5",
+      "step:s6"
+     ],
+     "result": ">",
+     "reason": "where each falls against one whole settles it"
+    },
+    {
+     "id": "s8",
+     "rule": "test.is_equal",
+     "inputs": [
+      "step:s7"
      ],
      "result": false,
      "reason": "the two sides are equal only if the fractions are"

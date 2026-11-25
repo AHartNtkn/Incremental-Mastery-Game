@@ -26,7 +26,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s9",
+   "answer": "step:s10",
    "steps": [
     {
      "id": "s1",
@@ -42,6 +42,23 @@
     },
     {
      "id": "s2",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:hundredths",
+      "given:hundredths"
+     ],
+     "result": "already the same",
+     "reason": "the total and the part given are both in hundredths: the parts are the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s3",
      "rule": "pv.split",
      "inputs": [
       "step:s1#0"
@@ -53,7 +70,7 @@
      "reason": "write the total hundredths, 65, in the place-value chart, one digit per place"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "pv.split",
      "inputs": [
       "step:s1#1"
@@ -64,11 +81,11 @@
      "reason": "write the hundredths given, 5, in the place-value chart, one digit per place"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s2#0",
-      "step:s3#0"
+      "step:s3#0",
+      "step:s4#0"
      ],
      "result": "no regroup",
      "reason": "5 is at least 5, so subtract the ones as they are",
@@ -80,36 +97,36 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "sub.self",
      "inputs": [
-      "step:s2#0",
-      "step:s3#0"
+      "step:s3#0",
+      "step:s4#0"
      ],
      "result": 0,
      "reason": "subtract the ones digits: 5 − 5: nothing is left"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "copy",
      "inputs": [
-      "step:s2#1"
+      "step:s3#1"
      ],
      "result": 6,
      "reason": "nothing else in the tens: bring the 6 down"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "pv.compose",
      "inputs": [
-      "step:s6",
-      "step:s5"
+      "step:s7",
+      "step:s6"
      ],
      "result": 60,
      "reason": "read the difference off the chart: 60"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "frac.decide_scale_one",
      "inputs": [
       "given:tenths",
@@ -126,10 +143,10 @@
      "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "pv.div10",
      "inputs": [
-      "step:s7",
+      "step:s8",
       "given:tenths"
      ],
      "result": 6,

@@ -29,7 +29,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s6",
+   "answer": "step:s10",
    "steps": [
     {
      "id": "s1",
@@ -66,10 +66,47 @@
     },
     {
      "id": "s3",
-     "rule": "mix.decide_no_trade",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:d",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "all are in thirds: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.unit_count",
      "inputs": [
       "step:s1#1",
-      "step:s1#3"
+      "given:d"
+     ],
+     "result": 2,
+     "reason": "2/3 is 2 parts of size 1/3"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "step:s1#3",
+      "given:d"
+     ],
+     "result": 1,
+     "reason": "1/3 is 1 part of size 1/3"
+    },
+    {
+     "id": "s6",
+     "rule": "mix.decide_no_trade",
+     "inputs": [
+      "step:s4",
+      "step:s5"
      ],
      "result": "subtract as is",
      "reason": "2 parts are enough to take 1 away",
@@ -81,7 +118,7 @@
      "feature": "the first fraction's parts are fewer than the second's"
     },
     {
-     "id": "s4",
+     "id": "s7",
      "rule": "sub.fact",
      "inputs": [
       "step:s1#0",
@@ -91,27 +128,41 @@
      "reason": "8 − 3"
     },
     {
-     "id": "s5",
+     "id": "s8",
      "rule": "sub.fact",
      "inputs": [
-      "step:s1#1",
-      "step:s1#3"
+      "step:s4",
+      "step:s5"
      ],
      "result": 1,
      "reason": "2 − 1"
     },
     {
-     "id": "s6",
-     "rule": "ans.state",
+     "id": "s9",
+     "rule": "frac.of_parts",
      "inputs": [
-      "step:s4",
-      "step:s5",
+      "step:s8",
       "given:d"
      ],
      "result": [
-      5,
       1,
       3
+     ],
+     "reason": "the 1 part over, of size 1/3, are 1/3"
+    },
+    {
+     "id": "s10",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s7",
+      "step:s9"
+     ],
+     "result": [
+      5,
+      [
+       1,
+       3
+      ]
      ],
      "reason": "5 1/3"
     }
@@ -119,7 +170,7 @@
   },
   {
    "method": "taught: mixed numbers by turn each into parts",
-   "answer": "step:s21",
+   "answer": "step:s25",
    "steps": [
     {
      "id": "s1",
@@ -156,6 +207,43 @@
     },
     {
      "id": "s3",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:d",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "all are in thirds: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "step:s1#1",
+      "given:d"
+     ],
+     "result": 2,
+     "reason": "2/3 is 2 parts of size 1/3"
+    },
+    {
+     "id": "s5",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "step:s1#3",
+      "given:d"
+     ],
+     "result": 1,
+     "reason": "1/3 is 1 part of size 1/3"
+    },
+    {
+     "id": "s6",
      "rule": "mul.fact",
      "inputs": [
       "step:s1#0",
@@ -165,10 +253,10 @@
      "reason": "8 × 3"
     },
     {
-     "id": "s4",
+     "id": "s7",
      "rule": "pv.split",
      "inputs": [
-      "step:s3"
+      "step:s6"
      ],
      "result": [
       4,
@@ -177,10 +265,10 @@
      "reason": "write the parts in the wholes, 24, in the place-value chart, one digit per place"
     },
     {
-     "id": "s5",
+     "id": "s8",
      "rule": "pv.split",
      "inputs": [
-      "step:s1#1"
+      "step:s4"
      ],
      "result": [
       2
@@ -188,20 +276,20 @@
      "reason": "write the extra parts, 2, in the place-value chart, one digit per place"
     },
     {
-     "id": "s6",
+     "id": "s9",
      "rule": "add.fact",
      "inputs": [
-      "step:s4#0",
-      "step:s5#0"
+      "step:s7#0",
+      "step:s8#0"
      ],
      "result": 6,
      "reason": "add the ones digits: 4 + 2"
     },
     {
-     "id": "s7",
+     "id": "s10",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s6"
+      "step:s9"
      ],
      "result": "no carry",
      "reason": "6 is less than 10: it stays in the ones",
@@ -213,26 +301,26 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s8",
+     "id": "s11",
      "rule": "copy",
      "inputs": [
-      "step:s4#1"
+      "step:s7#1"
      ],
      "result": 2,
      "reason": "nothing else in the tens: bring the 2 down"
     },
     {
-     "id": "s9",
+     "id": "s12",
      "rule": "pv.compose",
      "inputs": [
-      "step:s8",
-      "step:s6"
+      "step:s11",
+      "step:s9"
      ],
      "result": 26,
      "reason": "read the sum off the chart: 26"
     },
     {
-     "id": "s10",
+     "id": "s13",
      "rule": "mul.fact",
      "inputs": [
       "step:s1#2",
@@ -242,20 +330,20 @@
      "reason": "3 × 3"
     },
     {
-     "id": "s11",
+     "id": "s14",
      "rule": "add.fact",
      "inputs": [
-      "step:s10",
-      "step:s1#3"
+      "step:s13",
+      "step:s5"
      ],
      "result": 10,
      "reason": "9 + 1"
     },
     {
-     "id": "s12",
+     "id": "s15",
      "rule": "pv.split",
      "inputs": [
-      "step:s11"
+      "step:s14"
      ],
      "result": [
       0,
@@ -264,21 +352,21 @@
      "reason": "write the parts walked, 10, in the place-value chart, one digit per place"
     },
     {
-     "id": "s13",
+     "id": "s16",
      "rule": "pv.bring_down",
      "inputs": [
-      "step:s6",
-      "step:s12#0"
+      "step:s9",
+      "step:s15#0"
      ],
      "result": 6,
      "reason": "6 and a 0 in the ones: bring the 6 down"
     },
     {
-     "id": "s14",
+     "id": "s17",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s8",
-      "step:s12#1"
+      "step:s11",
+      "step:s15#1"
      ],
      "result": "no regroup",
      "reason": "2 is at least 1, so subtract the tens as they are",
@@ -290,30 +378,30 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s15",
+     "id": "s18",
      "rule": "sub.fact",
      "inputs": [
-      "step:s8",
-      "step:s12#1"
+      "step:s11",
+      "step:s15#1"
      ],
      "result": 1,
      "reason": "subtract the tens digits: 2 − 1"
     },
     {
-     "id": "s16",
+     "id": "s19",
      "rule": "pv.compose",
      "inputs": [
-      "step:s15",
-      "step:s13"
+      "step:s18",
+      "step:s16"
      ],
      "result": 16,
      "reason": "read the difference off the chart: 16"
     },
     {
-     "id": "s17",
+     "id": "s20",
      "rule": "mix.decide_make_whole",
      "inputs": [
-      "step:s16",
+      "step:s19",
       "given:d"
      ],
      "result": "make a whole",
@@ -326,47 +414,61 @@
      "feature": "the parts make at least one whole"
     },
     {
-     "id": "s18",
+     "id": "s21",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s16",
+      "step:s19",
       "given:d"
      ],
      "result": 5,
      "reason": "how many 3s fit in 16? 5"
     },
     {
-     "id": "s19",
+     "id": "s22",
      "rule": "mul.fact",
      "inputs": [
-      "step:s18",
+      "step:s21",
       "given:d"
      ],
      "result": 15,
      "reason": "5 groups of 3 use up 15"
     },
     {
-     "id": "s20",
+     "id": "s23",
      "rule": "sub.fact",
      "inputs": [
-      "step:s16",
-      "step:s19"
+      "step:s19",
+      "step:s22"
      ],
      "result": 1,
      "reason": "16 − 15"
     },
     {
-     "id": "s21",
-     "rule": "ans.state",
+     "id": "s24",
+     "rule": "frac.of_parts",
      "inputs": [
-      "step:s18",
-      "step:s20",
+      "step:s23",
       "given:d"
      ],
      "result": [
-      5,
       1,
       3
+     ],
+     "reason": "the 1 part over, of size 1/3, are 1/3"
+    },
+    {
+     "id": "s25",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s21",
+      "step:s24"
+     ],
+     "result": [
+      5,
+      [
+       1,
+       3
+      ]
      ],
      "reason": "5 1/3"
     }
