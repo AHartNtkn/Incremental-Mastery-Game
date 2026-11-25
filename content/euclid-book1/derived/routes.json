@@ -342,7 +342,7 @@
   "routes": {},
   "witnesses": [],
   "certificate": {
-   "status": "reject",
+   "status": "provisional",
    "completedDepth": 5,
    "cap": 13,
    "shortest": {
@@ -385,10 +385,11 @@
     "op.mark",
     "tool.equilateral"
    ],
-   "certifiedTies": [
+   "certifiedTies": [],
+   "orderDependentEvents": [
     "choose[tool.equilateral]"
    ],
-   "disposition": "reject: a certified tie within the cap",
+   "disposition": "provisional, no credit: no success through 5, so a cap of 5 is unsolvable; the shortest admitted length is in [6, 13]",
    "witnesses": [
     [
      "circle centre B through C",

@@ -11,6 +11,9 @@
 import type { Catalog } from "./session";
 import type { Item, Move, MoveSpec } from "./types";
 
+/** choose[...] / judge-not[...]: events of the menu at a commit, which depend on move order. */
+export const isDecisionEvent = (u: string) => /^(choose|judge-not)\[/.test(u);
+
 export type Route = { units: string[]; moves: string[]; size: number };
 export type Enumeration = {
   item: string;
@@ -162,6 +165,8 @@ export type Certificate = {
   possibleAtLeast: string[];
   /** Units witnessed on some admitted route and absent from another: a certified tie. */
   certifiedTies: string[];
+  /** Decision events on some witnesses only: not certified, not units of this gate. */
+  orderDependentEvents: string[];
   /** Two distances of the claim predicate, as bounds. */
   claim?: { dPlus: [number, number | null]; dMinus: [number, number | null]; bypassWithinCap: boolean };
   witnesses: Route[];
@@ -176,7 +181,10 @@ export function partialCertificate<S>(catalog: Catalog<S>, item: Item<S>, e: Enu
   const sets = W.map((r) => new Set(r.units));
   const possibleAtLeast = [...new Set(W.flatMap((r) => r.units))].sort();
   const forcedAtMost = W.length ? possibleAtLeast.filter((u) => sets.every((s) => s.has(u))) : [];
-  const certifiedTies = possibleAtLeast.filter((u) => !forcedAtMost.includes(u));
+  // A decision event on only some admitted orders is not a unit of the gate (note 15 §7.15 item 11):
+  // it is not certified, and it fails the gate only if the claim needs it. Unit ties still reject.
+  const certifiedTies = possibleAtLeast.filter((u) => !forcedAtMost.includes(u) && (!isDecisionEvent(u) || u === item.claim));
+  const orderDependentEvents = possibleAtLeast.filter((u) => !forcedAtMost.includes(u) && isDecisionEvent(u) && u !== item.claim);
   const minLen = (rs: Route[]) => (rs.length ? Math.min(...rs.map((r) => r.size)) : null);
   const bound = (rs: Route[]): [number, number | null] => {
     const inPrefix = minLen(rs.filter((r) => r.size <= k));
@@ -199,5 +207,5 @@ export function partialCertificate<S>(catalog: Catalog<S>, item: Item<S>, e: Enu
   } else {
     disposition = `provisional, no credit: no success through ${k}, so a cap of ${k} is unsolvable; the shortest admitted length is in [${all[0]}, ${all[1] ?? "open"}]`;
   }
-  return { status, completedDepth: k, cap, shortest: { lower: all[0], upper: all[1], exact: all[0] === all[1] }, forcedAtMost, possibleAtLeast, certifiedTies, claim, witnesses: W, disposition };
+  return { status, completedDepth: k, cap, shortest: { lower: all[0], upper: all[1], exact: all[0] === all[1] }, forcedAtMost, possibleAtLeast, certifiedTies, orderDependentEvents, claim, witnesses: W, disposition };
 }

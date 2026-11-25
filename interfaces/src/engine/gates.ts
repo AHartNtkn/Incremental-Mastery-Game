@@ -2,7 +2,7 @@
 // Each gate returns pass/fail with findings; nothing here is waived silently.
 
 import { annotated } from "./annotate";
-import { enumerateRoutes, partialCertificate, twoDistance, type Enumeration } from "./enumerate";
+import { enumerateRoutes, isDecisionEvent, partialCertificate, twoDistance, type Enumeration } from "./enumerate";
 import { sameMove } from "./guide";
 import { Session, type Catalog } from "./session";
 import type { Item, Move } from "./types";
@@ -201,7 +201,8 @@ export function g7Routes<S>(cat: Catalog<S>, it: Item<S>, e: Enumeration, realiz
     return ok("G7 routes", f, it.id);
   }
   if (!e.routes.length && e.exhausted) f.push("no successful route within the cap");
-  const tied = e.possible.filter((u) => !e.forced.includes(u));
+  // order-dependent decision events are not units of the gate unless the claim is one (note 15 §7.15 item 11)
+  const tied = e.possible.filter((u) => !e.forced.includes(u) && (!isDecisionEvent(u) || u === it.claim));
   if (tied.length) f.push(`tie: units on some routes but not all: ${tied.join(", ")}`);
   if (it.palette.includes(it.claim)) {
     const d = twoDistance(e, (r) => r.units.includes(it.claim));

@@ -175,7 +175,9 @@ The rules taken from [theory 37](../theory/37-certifying-route-sets-resolution.m
   the completed depth k; the shortest admitted length (exact if found by
   k, otherwise between k+1 and the shortest proved witness); forced ⊆
   ∩ and possible ⊇ ∪ over the witnesses; units witnessed on some routes
-  and absent from others (a certified tie); and the claim's two
+  and absent from others (a certified tie; a decision event that appears
+  only on some orders is not a unit of the gate and fails it only if the
+  claim needs it, note 15 §7.15 item 11); and the claim's two
   distances as bounds.
 - **Witnesses.** The routes found by depth k, plus an exhaustive search
   restricted to the moves of the item's own script. Every subset of the
