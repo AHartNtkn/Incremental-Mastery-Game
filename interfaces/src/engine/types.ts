@@ -111,6 +111,8 @@ export interface Item<S> {
   /** The solution for a seed, where the answer itself depends on the seed (a recognition item whose
    *  right decisions are drawn per seed, so a remembered answer pattern does not pass). Seed 0 is script. */
   scriptFor?(seed: number): ScriptStep[];
+  /** For a recognition item: its right decisions for a seed, as text (statement or question → answer). */
+  answersOf?(seed: number): string;
 }
 
 /** One log entry per committed or refused move (theory/25 C1a, brainstorm 07 §6). */

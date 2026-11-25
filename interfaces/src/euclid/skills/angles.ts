@@ -4,8 +4,13 @@
 
 import type { SkillModule } from "../../engine/types";
 import { inferenceOracle, inferenceSpec, type InferenceDef } from "../kit/ledger";
-import { ang, angPts, between, fact, onObj, seg, type EState } from "../kit/state";
+import { ang, between, fact, onObj, pt, seg, type EState } from "../kit/state";
 
+/** D on the line AC as drawn (read off the figure; a marked point on the extension counts too). */
+const collinear = (s: EState, a: string, c: string, d: string) => {
+  const [A, C, D] = [a, c, d].map((x) => pt(s, x));
+  return Math.abs((C.x - A.x) * (D.y - A.y) - (C.y - A.y) * (D.x - A.x)) < 1e-6 * Math.hypot(C.x - A.x, C.y - A.y) ** 2;
+};
 const drawn = (s: EState, p: string, q: string) => s.objs.some((o) => o.kind === "seg" && seg(o.a, o.b) === seg(p, q));
 /** Angles with a vertex among the points and both ends among the others (the conclusion's offered parts). */
 const anglesAmong = (pts: string[]) => {
@@ -22,7 +27,7 @@ export const straightDef: InferenceDef = {
   premiseError: (s, [a, b, c, d]) => {
     if (!between(s, a, b, c)) return `${b} is not on the straight line ${a}${c} between ${a} and ${c}.`;
     if (!drawn(s, b, d)) return `${b}${d} is not drawn.`;
-    if (between(s, a, d, c) || between(s, a, b, d) || between(s, c, b, d)) return `${d} is on the line itself.`;
+    if (between(s, a, d, c) || between(s, a, b, d) || between(s, c, b, d) || collinear(s, a, c, d)) return `${d} is on the line itself.`;
     return null;
   },
   follows: (_s, [a, b, c, d]) => [[ang(a, b, d), ang(d, b, c)]],
@@ -42,7 +47,11 @@ export const subSumDef: InferenceDef = {
     const a = fact(s, f1)!.s, b = fact(s, f2)!.s;
     return a.filter((y) => b.includes(y)).map((y) => [a.find((x) => x !== y)!, b.find((x) => x !== y)!]).filter(([x, z]) => x !== z);
   },
-  conclusionSegs: (s, p) => [...new Set(p.flatMap((f) => fact(s, f)!.s))],
+  // every angle at the premises' vertices between points of the figure (the other vertical pair included)
+  conclusionSegs: (s, p) => {
+    const vs = new Set(p.flatMap((f) => fact(s, f)!.s.map((x) => x[1])));
+    return anglesAmong(s.pts.map((q) => q.id)).filter((x) => vs.has(x[1]));
+  },
   deps: (_s, [f1, f2]) => [`fact:${f1}`, `fact:${f2}`],
 };
 

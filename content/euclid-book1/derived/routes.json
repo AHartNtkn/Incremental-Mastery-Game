@@ -89,8 +89,7 @@
     "op.join",
     "inf.radii",
     "inf.radii",
-    "choose[inf.trans_seg]",
-    "judge-not[inf.radii]",
+    "choose[inf.trans_seg|inf.radii,inf.trans_seg]",
     "inf.trans_seg"
    ],
    "r2": [
@@ -101,8 +100,7 @@
     "inf.radii",
     "op.join",
     "inf.radii",
-    "choose[inf.trans_seg]",
-    "judge-not[inf.radii]",
+    "choose[inf.trans_seg|inf.radii,inf.trans_seg]",
     "inf.trans_seg"
    ],
    "r3": [
@@ -113,8 +111,7 @@
     "inf.radii",
     "inf.radii",
     "op.join",
-    "choose[inf.trans_seg]",
-    "judge-not[inf.radii]",
+    "choose[inf.trans_seg|inf.radii,inf.trans_seg]",
     "inf.trans_seg"
    ],
    "r4": [
@@ -124,8 +121,7 @@
     "op.join",
     "inf.radii",
     "inf.radii",
-    "choose[inf.trans_seg]",
-    "judge-not[inf.radii]",
+    "choose[inf.trans_seg|inf.radii,inf.trans_seg]",
     "inf.trans_seg",
     "op.join"
    ],
@@ -137,8 +133,7 @@
     "op.join",
     "op.join",
     "inf.radii",
-    "choose[inf.trans_seg]",
-    "judge-not[inf.radii]",
+    "choose[inf.trans_seg|inf.radii,inf.trans_seg]",
     "inf.trans_seg"
    ],
    "r6": [
@@ -149,8 +144,7 @@
     "op.join",
     "inf.radii",
     "op.join",
-    "choose[inf.trans_seg]",
-    "judge-not[inf.radii]",
+    "choose[inf.trans_seg|inf.radii,inf.trans_seg]",
     "inf.trans_seg"
    ],
    "r7": [
@@ -160,8 +154,7 @@
     "inf.radii",
     "op.join",
     "inf.radii",
-    "choose[inf.trans_seg]",
-    "judge-not[inf.radii]",
+    "choose[inf.trans_seg|inf.radii,inf.trans_seg]",
     "inf.trans_seg",
     "op.join"
    ],
@@ -173,8 +166,7 @@
     "inf.radii",
     "op.join",
     "op.join",
-    "choose[inf.trans_seg]",
-    "judge-not[inf.radii]",
+    "choose[inf.trans_seg|inf.radii,inf.trans_seg]",
     "inf.trans_seg"
    ],
    "r9": [
@@ -184,8 +176,7 @@
     "inf.radii",
     "inf.radii",
     "op.join",
-    "choose[inf.trans_seg]",
-    "judge-not[inf.radii]",
+    "choose[inf.trans_seg|inf.radii,inf.trans_seg]",
     "inf.trans_seg",
     "op.join"
    ],
@@ -195,8 +186,7 @@
     "op.mark",
     "inf.radii",
     "inf.radii",
-    "choose[inf.trans_seg]",
-    "judge-not[inf.radii]",
+    "choose[inf.trans_seg|inf.radii,inf.trans_seg]",
     "inf.trans_seg",
     "op.join",
     "op.join"
@@ -305,19 +295,17 @@
    ]
   ],
   "forced": [
-   "choose[inf.trans_seg]",
+   "choose[inf.trans_seg|inf.radii,inf.trans_seg]",
    "inf.radii",
    "inf.trans_seg",
-   "judge-not[inf.radii]",
    "op.circle",
    "op.join",
    "op.mark"
   ],
   "possible": [
-   "choose[inf.trans_seg]",
+   "choose[inf.trans_seg|inf.radii,inf.trans_seg]",
    "inf.radii",
    "inf.trans_seg",
-   "judge-not[inf.radii]",
    "op.circle",
    "op.join",
    "op.mark"
@@ -351,16 +339,12 @@
     "exact": false
    },
    "forcedAtMost": [
-    "choose[inf.radii]",
-    "choose[inf.sub_seg]",
-    "choose[inf.trans_seg]",
+    "choose[inf.radii|inf.radii,tool.equilateral]",
+    "choose[inf.sub_seg|inf.radii,inf.sub_seg,inf.trans_seg,tool.equilateral]",
+    "choose[inf.trans_seg|inf.radii,inf.sub_seg,inf.trans_seg,tool.equilateral]",
     "inf.radii",
     "inf.sub_seg",
     "inf.trans_seg",
-    "judge-not[inf.radii]",
-    "judge-not[inf.sub_seg]",
-    "judge-not[inf.trans_seg]",
-    "judge-not[tool.equilateral]",
     "op.circle",
     "op.extend",
     "op.join",
@@ -368,17 +352,15 @@
     "tool.equilateral"
    ],
    "possibleAtLeast": [
-    "choose[inf.radii]",
-    "choose[inf.sub_seg]",
-    "choose[inf.trans_seg]",
-    "choose[tool.equilateral]",
+    "choose[inf.radii|inf.radii,inf.sub_seg,inf.trans_seg,tool.equilateral]",
+    "choose[inf.radii|inf.radii,tool.equilateral]",
+    "choose[inf.sub_seg|inf.radii,inf.sub_seg,inf.trans_seg,tool.equilateral]",
+    "choose[inf.trans_seg|inf.radii,inf.sub_seg,inf.trans_seg,tool.equilateral]",
+    "choose[tool.equilateral|inf.radii,inf.sub_seg,inf.trans_seg,tool.equilateral]",
+    "choose[tool.equilateral|inf.radii,tool.equilateral]",
     "inf.radii",
     "inf.sub_seg",
     "inf.trans_seg",
-    "judge-not[inf.radii]",
-    "judge-not[inf.sub_seg]",
-    "judge-not[inf.trans_seg]",
-    "judge-not[tool.equilateral]",
     "op.circle",
     "op.extend",
     "op.join",
@@ -387,7 +369,9 @@
    ],
    "certifiedTies": [],
    "orderDependentEvents": [
-    "choose[tool.equilateral]"
+    "choose[inf.radii|inf.radii,inf.sub_seg,inf.trans_seg,tool.equilateral]",
+    "choose[tool.equilateral|inf.radii,inf.sub_seg,inf.trans_seg,tool.equilateral]",
+    "choose[tool.equilateral|inf.radii,tool.equilateral]"
    ],
    "disposition": "provisional, no credit: no success through 5, so a cap of 5 is unsolvable; the shortest admitted length is in [6, 13]",
    "witnesses": [
@@ -531,7 +515,7 @@
  },
  "gate:choose[inf.trans_seg|inf.radii,inf.trans_seg]": {
   "item": "choose-trans-gate",
-  "claim": "choose[inf.trans_seg]",
+  "claim": "choose[inf.trans_seg|inf.radii,inf.trans_seg]",
   "palette": [
    "inf.radii",
    "inf.trans_seg"
@@ -542,8 +526,7 @@
   "states": 67,
   "routes": {
    "r1": [
-    "choose[inf.trans_seg]",
-    "judge-not[inf.radii]",
+    "choose[inf.trans_seg|inf.radii,inf.trans_seg]",
     "inf.trans_seg"
    ]
   },
@@ -553,14 +536,12 @@
    ]
   ],
   "forced": [
-   "choose[inf.trans_seg]",
-   "inf.trans_seg",
-   "judge-not[inf.radii]"
+   "choose[inf.trans_seg|inf.radii,inf.trans_seg]",
+   "inf.trans_seg"
   ],
   "possible": [
-   "choose[inf.trans_seg]",
-   "inf.trans_seg",
-   "judge-not[inf.radii]"
+   "choose[inf.trans_seg|inf.radii,inf.trans_seg]",
+   "inf.trans_seg"
   ],
   "certificate": {
    "status": "certified"
@@ -575,7 +556,7 @@
   "cap": 1,
   "exhausted": true,
   "depthCompleted": 1,
-  "states": 22,
+  "states": 23,
   "routes": {
    "r1": [
     "inf.straight"
@@ -583,7 +564,7 @@
   },
   "witnesses": [
    [
-    "∠ABD + ∠CBD = two right angles by angles on a straight line from A, B, C, D"
+    "∠CBD + ∠ABD = two right angles by angles on a straight line from C, B, A, D"
    ]
   ],
   "forced": [
@@ -734,6 +715,117 @@
   ],
   "twoDistance": {
    "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:inf.par_alt": {
+  "item": "par-alt-gate",
+  "claim": "inf.par_alt",
+  "palette": [
+   "inf.par_alt"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 92,
+  "routes": {
+   "r1": [
+    "inf.par_alt"
+   ]
+  },
+  "witnesses": [
+   [
+    "∠DFE = ∠AEF by parallels make alternate angles equal from f1, F, E"
+   ]
+  ],
+  "forced": [
+   "inf.par_alt"
+  ],
+  "possible": [
+   "inf.par_alt"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:inf.alt_par": {
+  "item": "alt-par-gate",
+  "claim": "inf.alt_par",
+  "palette": [
+   "inf.alt_par"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 106,
+  "routes": {
+   "r1": [
+    "inf.alt_par"
+   ]
+  },
+  "witnesses": [
+   [
+    "DF ∥ BE by equal alternate angles make lines parallel from f1, F, E"
+   ]
+  ],
+  "forced": [
+   "inf.alt_par"
+  ],
+  "possible": [
+   "inf.alt_par"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:rec.alt": {
+  "item": "rec-alt-gate",
+  "claim": "rec.alt",
+  "palette": [
+   "rec.alt",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 2,
+  "exhausted": true,
+  "depthCompleted": 2,
+  "states": 4,
+  "routes": {
+   "r1": [
+    "rec.alt",
+    "rec.alt"
+   ]
+  },
+  "witnesses": [
+   [
+    "q1: DFE",
+    "q2: BEF"
+   ]
+  ],
+  "forced": [
+   "rec.alt"
+  ],
+  "possible": [
+   "rec.alt"
+  ],
+  "twoDistance": {
+   "dPlus": 2,
    "dMinus": null,
    "forced": true
   },

@@ -81,7 +81,7 @@ try {
   if (rebuilt !== committed) diffs.push("the DAG rebuilt on these routes differs from the committed DAG: hand the routes to the DAG thread");
   if (!/One new unit per node: every node passes/.test(rebuilt)) shape.push("a node introduces more than one new unit");
   if (!/Lesson availability: every node passes/.test(rebuilt)) shape.push("a lesson is unavailable when it opens");
-  for (const it of SLICE_ITEMS) if (!new RegExp(`Realized by enumerating[^\\n]*${it.node.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(rebuilt)) diffs.push(`${it.node}: not counted as realized by the DAG build`);
+  for (const it of SLICE_ITEMS) if (!new RegExp(`Realized (by enumerating|but called by no gate)[^\\n]*${it.node.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(rebuilt)) diffs.push(`${it.node}: not counted as realized by the DAG build`);
 } catch (e) {
   diffs.push(`containment.py failed: ${(e as Error).message.split("\n")[0]}`);
 } finally {

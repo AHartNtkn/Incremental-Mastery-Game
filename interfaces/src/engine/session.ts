@@ -34,11 +34,14 @@ export class Catalog<S> {
   menuAt(palette: UnitId[], menu: string, s: S): UnitId[] {
     return [...new Set(this.visible(palette).filter((x) => x.menu === menu && x.offers(s).length > 0).map((x) => x.unit))].sort();
   }
-  /** Decision events a commit of spec grades at s (empty if no menu or a single option). */
+  /** Decision events a commit of spec grades at s (empty if no menu or a single option): one choice,
+   *  keyed by the picked unit and the menu class. Not picking the other cards is not graded: those can
+   *  be rejected by complement (note 15 §7.15 item 5, revised). A negative judgment is a unit only
+   *  where the interface asks for it as its own commit. */
   decisions(palette: UnitId[], spec: MoveSpec<S>, s: S): string[] {
     if (!spec.menu) return [];
     const opts = this.menuAt(palette, spec.menu, s);
-    return opts.length < 2 ? [] : [`choose[${spec.unit}]`, ...opts.filter((u) => u !== spec.unit).map((u) => `judge-not[${u}]`)];
+    return opts.length < 2 ? [] : [`choose[${spec.unit}|${opts.join(",")}]`];
   }
   spec(kind: string): MoveSpec<S> {
     const s = this.specs.get(kind);

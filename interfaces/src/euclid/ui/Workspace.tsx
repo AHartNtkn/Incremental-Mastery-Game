@@ -10,10 +10,11 @@
 import { DraggableRenderer, translate, type Draggable } from "dragology";
 import { useEffect, useMemo, useState } from "react";
 import { Session, type Mode } from "../../engine/session";
+import { scriptOf } from "../../engine/annotate";
 import type { Item, Move } from "../../engine/types";
 import { catalog } from "../catalog";
-import { arities, isFactSlot, SLOTS, type Slot } from "../kit/ledger";
-import { ang, EXT_LEN, kindOf as factKind, openCrossings, pt, shape, stmtText, type EState, type FactKind } from "../kit/state";
+import { arities, isFactSlot, RECOG, SLOT_KIND, SLOTS, type Slot } from "../kit/ledger";
+import { ang, segParts, EXT_LEN, kindOf as factKind, openCrossings, pt, shape, stmtText, type EState, type FactKind } from "../kit/state";
 
 type Tool = "compass" | "straightedge" | "extend";
 type DState = { ws: EState; draft?: { kind: Tool; from: string; to: string }; pending?: Move };
@@ -21,7 +22,7 @@ type Builder = { kind: string; slots: Slot[]; filled: string[]; concl: string[] 
 
 const W = 640, H = 460;
 /** Points per conclusion part: two name a segment, three an angle (vertex in the middle). */
-const partSize = (k: FactKind) => (k === "seg_eq" ? 2 : 3);
+const partSize = (k: FactKind) => (segParts(k) ? 2 : 3);
 const conclParts = (k: FactKind, pts: string[]) => {
   const n = partSize(k), out: string[] = [];
   for (let i = 0; i + n <= pts.length; i += n) out.push(n === 2 ? [pts[i], pts[i + 1]].sort().join("") : ang(pts[i], pts[i + 1], pts[i + 2]));
@@ -58,7 +59,10 @@ function drawShape(ws: EState, kind: "seg" | "circle" | "ext", a: string, b: str
 }
 
 export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
-  const session = useMemo(() => new Session(catalog, item, mode, () => Date.now(), 0, 4000), [item, mode]);
+  // Guide plays the canonical figure (seed 0, its worked example); lesson and test each draw a fresh
+  // seed, so a test never repeats the example's answers (review of batch 2).
+  const seed = useMemo(() => (mode === "guide" ? 0 : 1 + Math.floor(Math.random() * 90)), [item, mode]);
+  const session = useMemo(() => new Session(catalog, item, mode, () => Date.now(), seed, 4000), [item, mode, seed]);
   const [, bump] = useState(0);
   const refresh = () => bump((x) => x + 1);
   const [tool, setTool] = useState<Tool>("compass");
@@ -91,7 +95,7 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
 
   const guideView = session.guide?.view(now);
   // After the reveal, highlight every operand of the directed move: points, objects, crossings, ledger lines, cards.
-  const directed = guideView?.direction ? item.script[guideView.step]?.move : undefined;
+  const directed = guideView?.direction ? scriptOf(item, seed)[guideView.step]?.move : undefined;
   const highlight = new Set((directed?.args ?? []).map(String));
   const hiCrossing = directed?.kind === "mark" ? `x-${directed.args[0]}-${directed.args[1]}-${directed.args[2]}` : undefined;
   const hiCard = directed && directed.kind !== "mark" && catalog.spec(directed.kind).menu ? directed.kind : undefined;
@@ -126,7 +130,11 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
   const tapFact = (id: string) => {
     if (!builder || builder.kind === "cite.equilateral") return;
     const b = builder as Extract<Builder, { slots: Slot[] }>;
-    if (isFactSlot(b.slots[b.filled.length])) setBuilder({ ...b, filled: [...b.filled, id] });
+    const k = b.slots[b.filled.length];
+    if (!isFactSlot(k)) return;
+    const f = ws.facts.find((x) => x.id === id);
+    if (!f || factKind(f) !== SLOT_KIND[k]) { setMsg({ text: `This slot takes a statement of another kind (${SLOT_KIND[k]?.replace("_", " ")}).`, tone: "bad" }); return; }
+    setBuilder({ ...b, filled: [...b.filled, id] });
   };
 
   const cite = builder?.kind === "cite.equilateral" ? (builder as { kind: "cite.equilateral"; seg?: [string, string] }) : null;
@@ -265,6 +273,18 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
           <h4>To check</h4>
           <ul className="ledger">
             {ws.cands.map((c) => {
+              if (c.ask) {
+                const answered = (ws.answers ?? []).find((x) => x.cand === c.id);
+                const spec = catalog.visible(item.palette).find((sp) => sp.unit === c.ask);
+                return (
+                  <li key={c.id} style={highlight.has(c.id) ? { outline: "2px solid var(--accent)" } : undefined}>
+                    The {RECOG[c.ask] ?? c.ask} to ∠{c.s[0]}:{" "}
+                    {answered ? <span className="why">(picked ∠{answered.ans})</span>
+                      : spec?.offers(ws).filter((m) => m.args[0] === c.id).map((m) => (
+                        <button key={String(m.args[1])} disabled={!!session.submitted} onClick={() => commit(m)}>∠{String(m.args[1])}</button>))}
+                  </li>
+                );
+              }
               const rejected = (ws.rejected ?? []).filter((r) => r.cand === c.id);
               return (
                 <li key={c.id} style={highlight.has(c.id) ? { outline: "2px solid var(--accent)" } : undefined}>

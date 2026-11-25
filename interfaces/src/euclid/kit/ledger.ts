@@ -6,13 +6,14 @@
 // derived from it.
 
 import type { Move, MoveSpec } from "../../engine/types";
-import { addStmt, allSegs, angPts, fact, factKey, hasPt, hasStmt, kindOf, obj, objKey, partsKey, ptKey, stmtForm, stmtText, type EState, type FactKind } from "./state";
+import { angKey, segParts, addStmt, allSegs, angPts, fact, factKey, hasPt, hasStmt, kindOf, obj, objKey, partsKey, ptKey, stmtForm, stmtText, type EState, type FactKind } from "./state";
 
 /** Premise slot kinds. Statement slots are typed by the statement's kind (a type-correct binding). */
-export type Slot = "circle" | "pt" | "fact" | "afact" | "sum" | "right";
+export type Slot = "circle" | "pt" | "fact" | "afact" | "sum" | "right" | "par";
 export type Premises = string[];
-const FACT_SLOT: Partial<Record<Slot, FactKind>> = { fact: "seg_eq", afact: "ang_eq", sum: "sum2R", right: "right" };
+const FACT_SLOT: Partial<Record<Slot, FactKind>> = { fact: "seg_eq", afact: "ang_eq", sum: "sum2R", right: "right", par: "par" };
 export const isFactSlot = (k: Slot) => !!FACT_SLOT[k];
+export const SLOT_KIND = FACT_SLOT;
 
 export type InferenceDef = {
   unit: string;
@@ -63,7 +64,7 @@ function typeOk(s: EState, slots: Slot[], p: Premises): boolean {
 }
 
 const validPart = (s: EState, k: FactKind, x: string) =>
-  k === "seg_eq" ? x.length === 2 && x[0] !== x[1] && hasPt(s, x[0]) && hasPt(s, x[1])
+  segParts(k) ? x.length === 2 && x[0] !== x[1] && hasPt(s, x[0]) && hasPt(s, x[1])
     : x.length === 3 && new Set(x).size === 3 && angPts(x).every((p) => hasPt(s, p)) && x[0] < x[2];
 
 /** Slot kinds and conclusion kind per inference move kind, for views that build the bundle. */
@@ -88,7 +89,7 @@ export function inferenceSpec(def: InferenceDef): MoveSpec<EState> {
     kind: def.kind, unit: def.unit, step: "state with reason", bundle: ["choose rule card", "fill premises", "name conclusion"],
     effects: ["statement"], maxDeps: def.maxDeps ?? def.slots.length, menu: "rules",
     offers: (s) => premiseTuples(s, def.slots, def.ordered).flatMap((p) => {
-      const parts = def.conclusionSegs(s, p).sort();
+      const parts = [...new Set(def.conclusionSegs(s, p))].filter((x) => validPart(s, ck, x)).sort();
       return arities(ck).flatMap((k) => chooseK(parts, k)).map((c) => ({ kind: def.kind, args: [...p, ...c] }));
     }),
     accepts: (s, m) => {
@@ -112,7 +113,10 @@ export function inferenceSpec(def: InferenceDef): MoveSpec<EState> {
       // they were tapped in), so the key sorts them; the conclusion fixes the roles of an ordered
       // rule. The same commit reached by tapping in another order is the same move (theory/37: set
       // keys must not split equivalent commits, or a restricted search misses its own routes).
-      const pk = p.map((v, i) => `${def.slots[i]}:${def.slots[i] === "circle" ? objKey(s, v) : def.slots[i] === "pt" ? ptKey(s, v) : factKey(s, v)}`).sort();
+      // An ordered rule's premises have roles, so its key keeps their order (review of batch 2: sorting
+      // let a commit with the roles swapped share the right commit's key).
+      const pk0 = p.map((v, i) => `${def.slots[i]}:${def.slots[i] === "circle" ? objKey(s, v) : def.slots[i] === "pt" ? ptKey(s, v) : factKey(s, v)}`);
+      const pk = def.ordered ? pk0 : pk0.sort();
       return `${def.unit}(${pk.join(";")}⇒${partsKey(s, ck, c)})`;
     },
     describe: (_s, m) => {
@@ -172,3 +176,42 @@ export function rejectSpec(def: InferenceDef, unit = `judge-not[${def.unit}]`): 
 
 /** Oracle for a rejection: the sound rejections still open. */
 export const rejectOracle = (spec: MoveSpec<EState>) => (s: EState): Move[] => spec.offers(s).filter((m) => spec.verdict(s, m).ok);
+
+/**
+ * Answering a recognition question (find the part of the figure the question is about). The player
+ * picks one answer among every type-correct option; the verdict scores it. The view offers all options
+ * alike and never marks the right one.
+ */
+export type RecognitionDef = {
+  unit: string; kind: string; caption: string;
+  /** Type-correct answers to the question (right and wrong). */
+  options(s: EState, about: string[]): string[];
+  /** Whether the answer is right (scoring only). */
+  correct(s: EState, about: string[], ans: string): boolean;
+  /** Label-free key of an answer. */
+  keyOf(s: EState, ans: string): string;
+};
+/** Captions of recognition questions, for views. */
+export const RECOG: Record<string, string> = {};
+export function answerSpec(def: RecognitionDef): MoveSpec<EState> {
+  RECOG[def.unit] = def.caption;
+  const qs = (s: EState) => (s.cands ?? []).filter((c) => c.ask === def.unit);
+  const open = (s: EState) => qs(s).filter((c) => !(s.answers ?? []).some((a) => a.cand === c.id));
+  const q = (s: EState, m: Move) => qs(s).find((c) => c.id === String(m.args[0]))!;
+  const verdict = (s: EState, m: Move) => def.correct(s, q(s, m).s, String(m.args[1])) ? { ok: true } : { ok: false, error: `That is not the part asked for.` };
+  return {
+    kind: def.kind, unit: def.unit, step: "pick answer", effects: ["judgment"], maxDeps: 0,
+    offers: (s) => open(s).flatMap((c) => def.options(s, c.s).map((a) => ({ kind: def.kind, args: [c.id, a] }))),
+    accepts: (s, m) => m.args.length === 2 && open(s).some((c) => c.id === String(m.args[0]) && def.options(s, c.s).includes(String(m.args[1]))),
+    apply: (s, m) => {
+      const c = q(s, m), sound = verdict(s, m).ok;
+      return { state: { ...s, answers: [...(s.answers ?? []), { cand: c.id, unit: def.unit, ans: String(m.args[1]), sound }] }, effects: [{ kind: "judgment", unit: def.unit, detail: `${c.id}: ${m.args[1]}` }] };
+    },
+    verdict,
+    deps: () => [],
+    products: () => [],
+    key: (s, m) => `${def.unit}(${q(s, m).s.map((x) => (x.length === 3 ? angKey(s, x) : x)).join(",")}⇒${def.keyOf(s, String(m.args[1]))})`,
+    describe: (_s, m) => `${m.args[0]}: ${m.args[1]}`,
+  };
+}
+export const answerOracle = (spec: MoveSpec<EState>) => (s: EState): Move[] => spec.offers(s).filter((m) => spec.verdict(s, m).ok);

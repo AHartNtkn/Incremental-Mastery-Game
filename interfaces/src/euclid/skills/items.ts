@@ -5,6 +5,7 @@ import type { Item, Verdict } from "../../engine/types";
 import { g, givens, jitter, mv, need, polar, step, strict } from "./items-kit";
 import { SEGMENT_GATES } from "./items-segments";
 import { ANGLE_GATES } from "./items-angles";
+import { PARALLEL_GATES } from "./items-parallels";
 import { hasFact, seg, type EState } from "../kit/state";
 
 // Caps (one rule, review P3): the cap is the shortest route's length. Undo is free, so the cap
@@ -106,4 +107,4 @@ export const copySegmentGate: Item<EState> = {
   ],
 };
 
-export const SLICE_ITEMS = [radiiGate, transGate, equilateralGate, copySegmentGate, ...SEGMENT_GATES, ...ANGLE_GATES];
+export const SLICE_ITEMS = [radiiGate, transGate, equilateralGate, copySegmentGate, ...SEGMENT_GATES, ...ANGLE_GATES, ...PARALLEL_GATES];

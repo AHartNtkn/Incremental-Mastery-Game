@@ -22,7 +22,7 @@ export function g1Contract<S>(cat: Catalog<S>, items: Item<S>[], reg: Registry, 
   const f: string[] = [];
   const known = new Set([...Object.keys(reg.registry), ...reg.base]);
   // Decision tokens of a registered production (the DAG build registers them from the traces).
-  const event = (u: string) => /^(choose|judge-not)\[([^\]|]+)\]$/.exec(u);
+  const event = (u: string) => /^(choose|judge-not)\[([^\]|]+)(\|[^\]]*)?\]$/.exec(u);
   for (const [unit, mod] of cat.modules) {
     const ev = event(unit);
     if (ev) {
@@ -34,6 +34,11 @@ export function g1Contract<S>(cat: Catalog<S>, items: Item<S>[], reg: Registry, 
     if (!known.has(unit)) f.push(pendingBase.includes(unit) ? `${unit}: declared base here, not yet in the registry's BASE (pending DAG thread)` : `${unit}: not a registry production or base`);
     if (mod.role !== "base" && reg.registry[unit] && reg.registry[unit].role !== mod.role) f.push(`${unit}: role ${mod.role} but registry says ${reg.registry[unit].role}`);
     for (const sp of mod.moves) if (!sp.step) f.push(`${sp.kind}: no step label`);
+  }
+  for (const it of items) for (const x of it.palette.filter((x) => x.startsWith("-"))) {
+    const u = x.slice(1);
+    if (!cat.base.some((b) => b.unit === u)) f.push(`${it.id}: mask ${x} names a unit that is not base (only base moves are masked)`);
+    if (it.palette.includes(u)) f.push(`${it.id}: ${u} is both listed and masked`);
   }
   for (const it of items) for (const u of it.palette.map((x) => x.replace(/^-/, ""))) if (!cat.modules.has(u)) f.push(`${it.id}: palette unit ${u} has no module`);
   return ok("G1 contract", f);
@@ -152,8 +157,8 @@ export function g4Solvable<S>(cat: Catalog<S>, it: Item<S>, fresh = 90): GateRes
   // A recognition item must not have one answer pattern on every seed (review of batch 1): a pattern
   // learned from one worked example would pass every test.
   if (it.palette.some((u) => cat.modules.get(u)?.role === "recognize")) {
-    const answers = new Set(Array.from({ length: fresh + 1 }, (_, seed) => JSON.stringify(scriptOf(it, seed).map((st) => st.move))));
-    if (answers.size < 2) f.push("a recognition item has the same answers on every seed");
+    if (!it.answersOf) f.push("a recognition item declares no answersOf (its right decisions per seed)");
+    else if (new Set(Array.from({ length: fresh + 1 }, (_, seed) => it.answersOf!(seed))).size < 2) f.push("a recognition item has the same answers on every seed");
   }
   return ok("G4 solvability", f, it.id);
 }
@@ -209,7 +214,9 @@ export function g7Routes<S>(cat: Catalog<S>, it: Item<S>, e: Enumeration, realiz
     // Otherwise it must precede the item without this item's routes: in the committed DAG, or below
     // the node of a unit the item calls (an edge another item's routes make).
     const viaCall = e.exhausted && (e.forced.includes(u) || e.forced.some((c) => { const nc = cat.modules.get(c)?.node; return !!nc && nc !== it.node && (predsOf?.(nc).has(n!) ?? false); }));
-    if (u !== it.claim && n && !preds.has(n) && !viaCall) f.push(`palette unit ${u} (node ${n}) is not a strict predecessor of ${it.node}`);
+    // A choice gate's claim names its menu: the options are the claim, not prior help.
+    const menuOfClaim = /^choose\[[^|\]]+\|([^\]]*)\]$/.exec(it.claim)?.[1].split(",") ?? [];
+    if (u !== it.claim && n && !preds.has(n) && !viaCall && !menuOfClaim.includes(u)) f.push(`palette unit ${u} (node ${n}) is not a strict predecessor of ${it.node}`);
   }
   const baseUnits = new Set(cat.base.map((b) => b.unit));
   if (!e.exhausted) {

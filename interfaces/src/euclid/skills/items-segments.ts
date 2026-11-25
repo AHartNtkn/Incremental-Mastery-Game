@@ -67,10 +67,11 @@ export const judgeNotRadiiGate: Item<EState> = {
   }),
   script: judgeScript(0),
   scriptFor: judgeScript,
+  answersOf: (seed) => judgeDraw(seed).map((c) => `${c.s.join("=")}:${c.ok}`).sort().join(" "),
 };
 
 export const chooseTransGate: Item<EState> = {
-  id: "choose-trans-gate", node: "gate:choose[inf.trans_seg|inf.radii,inf.trans_seg]", claim: "choose[inf.trans_seg]", kind: "gate",
+  id: "choose-trans-gate", node: "gate:choose[inf.trans_seg|inf.radii,inf.trans_seg]", claim: "choose[inf.trans_seg|inf.radii,inf.trans_seg]", kind: "gate",
   prompt: "Show that AB = EF, with its reason.",
   goalNamed: "a choice gate: the goal is known and the question is which rule gives it (note 15 §7.15 item 5)",
   palette: ["inf.radii", "inf.trans_seg"], budget: 1, goalLeaves: 1,

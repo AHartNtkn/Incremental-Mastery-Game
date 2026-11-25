@@ -45,3 +45,15 @@ this file (decision 2026-11-25). The organization and gates are in
 | `tool.equilateral` | `equilateral-on-segment` | construction with inferences inside |
 | `tool.copy` | `copy-segment-to-point` | calls the equilateral construction compact or expanded |
 | `inf.sub_seg` | `gate:inf.sub_seg` | needed by the copy construction |
+
+## Known gaps (from fresh reviews)
+
+- **Statement form is fixed by the card.** A rule card concludes one kind of statement (equal
+  segments, equal angles, a sum of two right angles, a right angle, parallels). Confusing the
+  form (for example, stating that the two angles beside a line are equal) cannot be committed
+  with that card; it shows only at a choice between cards. A builder that lets the player pick
+  the form would make it a committable wrong option.
+- **G8's "prompt names the statement" check** matches only segment equalities.
+- **Hovering an angle statement** does not mark the angle on the figure.
+- **Seeds in the view:** the guide plays seed 0 (the worked example); lesson and test each draw
+  a fresh seed.
