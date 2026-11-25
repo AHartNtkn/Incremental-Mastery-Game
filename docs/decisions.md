@@ -461,18 +461,14 @@ build rules; details in
 - **Consequence:** the 4th-grade and Book I traces, interfaces and DAGs
   are rebuilt under §7.16 before more content is built on them.
 
-## 2026-11-25: Research and decisions are binding; no shortcuts
+## 2026-11-25: Research, procedures and decisions are binding
 
-- **Rule (Anthony approved, via coordinator):** existing research notes,
-  procedures and decisions are binding. Find the governing ones and follow
-  them exactly; never improvise a shortcut around a step.
-- **Skills** come only from running the note 15 procedure (§7.3, procedure
-  P) on worked solutions: never from topic lists, standards or names.
-- **Problems** are hands-on tasks in the game's interfaces, not textbook
-  exercises; source material only estimates which competence to cover.
-- **Passing checks is not success** unless the procedure they check was
-  actually run. Certification against a hand-written list certifies the
-  list, nothing more.
-- **Consequence:** rebuilds of the 4th-grade and Book I content are held
-  until the procedure (including note 15 §7.16, under Anthony's review) is
-  settled.
+- **Rule (Anthony approved, via coordinator; replaces an earlier version
+  that was too specific to one failure):** the project's research,
+  procedures and decisions are binding. Find what governs a piece of work
+  and follow it exactly, never substituting a shortcut, a familiar
+  convention or an invention.
+- **When nothing governs a choice, or the governing text is unclear, ask.**
+- **Done means the governing procedure produced the work** and the work has
+  been checked against the governing documents, not only that its own
+  checks pass.
