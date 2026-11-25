@@ -1,0 +1,37 @@
+{
+ "id": "anchor-rect.meth_divide",
+ "family": "step:rect.meth_divide",
+ "numbers": "written (the inputs of MCAS-2024-12c step s3)",
+ "params": {},
+ "givens": {
+  "in0": 16,
+  "in1": 2,
+  "in2": 8
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rect.meth_divide",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2"
+     ],
+     "result": "choose a side and divide",
+     "reason": "a rectangle with area 16, other than 2 by 8: choose a side and divide 16 by it",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    }
+   ]
+  }
+ ]
+}

@@ -186,7 +186,7 @@ def _term(k):
     """A count of one place's units written as a number: 36 tens is 360 (place k). Where the place was
     found by a step, the place found is an input too (LOG items 36, 70)."""
     return dict(role="execute", arity=None, run=lambda v: v[0] * 10 ** k,
-                in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 999 and (len(v) == 1 or len(v) == 2 and v[1] == k))
+                in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 999 and (len(v) == 1 or len(v) == 2 and v[1] in (k, 10 ** k)))
 
 def _add_fact(a, b):
     return _int(a, b) and min(a, b) >= 0 and min(a, b) <= 9 and max(a, b) <= 18 and a + b <= 19

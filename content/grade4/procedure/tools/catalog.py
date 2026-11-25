@@ -808,7 +808,7 @@ class FracFromWholeStory:
         us = unit_counts(t, items(t, "nums"), t.g("d"))
         o, xs = setup(t, t.g("story")[0], extra=[whole, *us], show=f"1 = {d}/{d}")
         left = missing_part_of(t, xs[0], xs[1:], "the parts used")
-        return ans(t, [of_parts(t, left, t.g("d"), f"{left.value} parts of size 1/{d} are left: {left.value}/{d}")])
+        return ans(t, [of_parts(t, left, t.g("d"), f"{left.value} {'part' if left.value == 1 else 'parts'} of size 1/{d} {'is' if left.value == 1 else 'are'} left: {left.value}/{d}")])
 
 
 @family("frac_from_whole", ["nums", "d"], "what is left of one whole after taking away nums/d", {"terms": {"range": [1, 2]}, "d": {"range": [4, 12]}}, "from_whole")
@@ -821,7 +821,7 @@ class FracFromWhole:
         left = t.step("frac.whole_as", [t.g("d")], f"one whole is {t.givens['d']}/{t.givens['d']}")
         ks = unit_counts(t, items(t, "nums"), t.g("d"))
         left = missing_part_of(t, left, ks, "the parts taken away") if len(ks) > 1 else sub_any(t, left, ks[0], "the parts left", "the parts taken away")
-        return ans(t, [of_parts(t, left, t.g("d"), f"{left.value} parts of size 1/{t.givens['d']} are left: {left.value}/{t.givens['d']}")])
+        return ans(t, [of_parts(t, left, t.g("d"), f"{left.value} {'part' if left.value == 1 else 'parts'} of size 1/{t.givens['d']} {'is' if left.value == 1 else 'are'} left: {left.value}/{t.givens['d']}")])
 
 
 @family("frac_sum_test", ["nums", "d", "t_n"], "whether the sum of nums/d equals t_n/d", {"terms": {"range": [2, 6]}, "d": {"range": [3, 10]}}, "sum_test")
@@ -1764,6 +1764,14 @@ class OtherRectangle:
             # choose again (k: the sides tried in turn, the last one dividing; review 4 L-e)
             for kk in (k if isinstance(k, list) else [k]):
                 K = t.step("fac.pick_side", [A], f"try {kk} as a side", result=kk)
+                if A.value <= 10 * kk:      # within the facts: whether it divides is recalled, then the quotient (review 15 S-1)
+                    z = t.step("test.divides", [A, K], f"is {A.value} in the {kk}s facts?")
+                    if pair_decision(t, z, K):
+                        t.chosen = True      # the route is dividing: the quotient does not choose again
+                        mate = quotient(t, A, K, "the area")
+                        t.chosen = False
+                        break
+                    continue
                 q, left = divide(t, A, K, "the area")
                 z = t.step("test.zero", [left], f"{left.value} left over")
                 if pair_decision(t, z, K):
@@ -1782,23 +1790,28 @@ class OtherRectangle:
         return ans(t, [K, mate], f"{K.value} by {mate.value}")
 
     def solve_all(g):
+        """Every taught route, each run through every method choice inside it (the width, the perimeters):
+        1 by the area; each other pair within the facts recalled; a chosen side divided, always (the route
+        always applies, review 15 S-1), and once after a side that leaves some over (LOG item 49)."""
         A, l = g["A"], g["l"]
         sides = (l, A // l)
-        out = [("taught: 1 by the area", _run(OtherRectangle.solve, g, "one"))]
-        out += [(f"taught: 1 by the area, the perimeters by {m}", _run(OtherRectangle.solve, g, "one", forced={"perimeter/both": m})) for m in PERIM[1:]]
-        divs = []
-        for k in range(2, 11):
-            if A % k == 0 and k <= A // k and k not in sides:
-                route = "recall" if A // k <= 10 else "divide"
-                if route == "divide":
-                    divs.append(k)
-                out.append((f"taught: {k} by {A // k}, " + ("a times fact" if route == "recall" else "dividing by a chosen side"),
-                            _run(OtherRectangle.solve, g, route, k)))
-                out += [(f"taught: {k} by {A // k}, " + ("a times fact" if route == "recall" else "dividing by a chosen side") + f", the perimeters by {m}",
-                         _run(OtherRectangle.solve, g, route, k, forced={"perimeter/both": m})) for m in PERIM[1:]]
-        miss = [k for k in range(2, 10) if A % k and k not in sides]
-        if divs and miss:
-            out.append((f"taught: {miss[0]} leaves some over, then {divs[0]} by {A // divs[0]}", _run(OtherRectangle.solve, g, "divide", [miss[0], divs[0]])))
+        out = []
+
+        def add(name, *a):
+            for label, t in _run_all(OtherRectangle.solve, g, *a):
+                out.append((f"taught: {name}" + label[len("taught"):], t))
+        add("1 by the area", "one")
+        valid = [k for k in range(2, 11) if A % k == 0 and k not in sides]
+        for k in valid:
+            if k <= A // k and A // k <= 10:
+                add(f"{k} by {A // k}, a times fact", "recall", k)
+        big = [k for k in valid if A // k > 10]
+        dk = (big or valid)[0] if valid else None
+        if dk:
+            add(f"{dk} by {A // dk}, dividing by a chosen side", "divide", dk)
+            miss = [k for k in range(2, 10) if A % k and k not in sides]
+            if miss:
+                add(f"{miss[0]} leaves some over, then {dk} by {A // dk}", "divide", [miss[0], dk])
         return out
 
 

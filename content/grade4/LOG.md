@@ -755,3 +755,34 @@ Review: [`reviews/trace-review-14.md`](reviews/trace-review-14.md).
     description says: its rectangles are named by a length and a width,
     and part c gives the rectangle by its area and length, as part b.
     The anchor reason for `frac.meth_numerators` fits a scale-both case.
+
+## Trace rework after review 15 (P step 2)
+
+Review: [`reviews/trace-review-15.md`](reviews/trace-review-15.md).
+
+74. **Rules from review 15.** *Every route of `other_rectangle` is traced at
+    every instance* (S-1): choosing a side and dividing always applies,
+    so it has a trace whatever the area (the first side whose partner is
+    beyond the facts, or else the first other side), with a side that
+    leaves some over first in one more trace (item 49); within the facts
+    the side is tested by recall (`test.divides`) and the quotient is a
+    fact. Each route is run through every method choice inside it (the
+    width, the perimeters). *The divide-or-recall choice* (item 73) comes
+    before ÷ 10 too (`pv.div10`, M-2). It is not offered for ÷ 1 or a
+    number divided by itself (`div.one`, `div.self`): recalling
+    "1 × ? = a" or "a × ? = a" asks the same recognition those keys
+    already are, so there is no second method (item 42). In the factor
+    search the partner is recalled from the fact `test.divides` just
+    recalled (L-5): that fact names both factors, so there is nothing to
+    divide; item 73's "wherever it occurs" means wherever a missing
+    factor is not already named by a recalled fact. *A count of a place's
+    units* is its term key in tens × tens partial products too, with the
+    place found (`pv.unit_product`) as an input (M-3). *Whole number
+    times a fraction by repeated addition is refused* (M-4), for the
+    reason item 63 refuses adding a square's sides: k × n/d means k equal
+    groups of n parts of size 1/d (4.NF.4a, 4.NF.4b, 3.OA.1), so the
+    parts are counted by k × n; the bank multiplies, and the interface
+    takes the multiplication. *Smaller:* a row added to itself keeps its
+    twin as a 0 in a column (`pv.all_zero`, items 31, 55); rounding
+    traces are named by the number rounded (item 44); reasons agree in
+    number; the `pv.place_ratio` anchor reason is written from its inputs.

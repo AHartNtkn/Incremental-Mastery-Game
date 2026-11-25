@@ -339,7 +339,8 @@ def column_add_many(t, nums, names):
             added = True
         if not added:
             cell = s_ or ds[0]
-            out.append(_bring_down(t, cell, place, [d for d in ds if d is not cell]))
+            i = next(j for j, d in enumerate(ds) if d is cell)      # one occurrence: a row added to itself keeps its twin (review 15 L-1)
+            out.append(_bring_down(t, cell, place, ds[:i] + ds[i + 1:]))
             carry = None
             continue
         if s_.value >= 10:
@@ -518,7 +519,8 @@ def multiply(t, a, b, wa="the first factor", wb="the second factor"):
             if ka and kb:
                 va, vb = value(ka, da, "a"), value(kb, db, "b")
                 u = t.step("pv.unit_product", [va, vb], f"{PLACE[ka]} times {PLACE[kb]} make {PLACE[ka + kb]}")
-                p = t.step("pv.times_pow10", [p, u], f"{p.value} {PLACE[ka + kb]}: {va.value:,} × {vb.value:,} = {p.value * 10 ** (ka + kb):,}")
+                # a count of the place's units is its term key, with the place found as an input (LOG items 70, 74)
+                p = t.step(TERM[ka + kb], [p, u], f"{p.value} {PLACE[ka + kb]}: {va.value:,} × {vb.value:,} = {p.value * 10 ** (ka + kb):,}")
             elif ka or kb:
                 k = ka + kb
                 say = f"{da.value} {PLACE[k]} × {db.value}" if ka else f"{da.value} × {db.value} {PLACE[k]}"   # review 8 L-3
@@ -577,17 +579,18 @@ def quotient(t, a, b, what="the number being divided"):
         return t.step("div.one", [a, b], f"{a.value} ÷ 1 is {a.value}")
     if a.value == b.value:
         return t.step("div.self", [a, b], f"{a.value} ÷ {a.value} is 1")
+    fact = b.value <= 10 and a.value <= 10 * b.value and a.value % b.value == 0
+    if fact and not getattr(t, "chosen", False) and P._missing_mul(b.value, a.value):
+        # a missing factor within the facts: divide, or recall the times fact (LOG items 28, 73, 74), unless the
+        # relation read already chose (unknown)
+        ms = ["÷", "×"]
+        sym = t.pick(f"fact/{a.ref}/{b.ref}", ms, f"the factor from {a.value} and {b.value}")
+        t.step(METHOD[sym], [a, b], METHOD_WHY[sym]([a.value, b.value]), (ms, FEATURE["factor"]), result=sym)
+        if sym == "×":
+            return t.step("mul.missing_fact", [b, a], f"{b.value} × what is {a.value}? {a.value // b.value}")
     if b.value == 10 and a.value % 10 == 0 and a.value <= 990:
         return t.step("pv.div10", [a, b], f"{a.value:,} ÷ 10: each digit moves one place down, {a.value // 10:,}")
-    if b.value <= 10 and a.value <= 10 * b.value and a.value % b.value == 0:
-        # a missing factor within the facts: divide, or recall the times fact (LOG items 28, 73), unless the
-        # relation read already chose (unknown)
-        if not getattr(t, "chosen", False) and P._missing_mul(b.value, a.value):
-            ms = ["÷", "×"]
-            sym = t.pick(f"fact/{a.ref}/{b.ref}", ms, f"the factor from {a.value} and {b.value}")
-            t.step(METHOD[sym], [a, b], METHOD_WHY[sym]([a.value, b.value]), (ms, FEATURE["factor"]), result=sym)
-            if sym == "×":
-                return t.step("mul.missing_fact", [b, a], f"{b.value} × what is {a.value}? {a.value // b.value}")
+    if fact:
         return t.step("div.fact", [a, b], f"{a.value} ÷ {b.value}: {b.value} × {a.value // b.value} = {a.value}")
     q, r = divide(t, a, b, what)
     if r.value:
@@ -693,7 +696,7 @@ ROUND_METHODS = ["look at the next digit", "find the halfway number"]
 def round_to(t, n, unit, what="the number"):
     """Two taught methods (§7.16 rule 11; LOG item 70): the next digit to the right, or the halfway number
     between the multiples below and above (a vertical number line)."""
-    m = t.pick(f"round/{n.ref}", ROUND_METHODS, "rounding")
+    m = t.pick(f"round/{n.ref}", ROUND_METHODS, f"rounding {n.value:,}")
     t.step("rnd.meth_digit" if m == ROUND_METHODS[0] else "rnd.meth_halfway", [n, unit], m,
            (ROUND_METHODS, "either works: the next digit, or where the number sits against the halfway number"), result=m)
     if m == ROUND_METHODS[1]:
@@ -977,7 +980,7 @@ def mixed_answer(t, w, n, d):
     """The parts over are named as a fraction (`frac.of_parts`) before they are written (review 12 M-1)."""
     if w is not None and w.value and n.value == 0:
         return ans(t, [w], f"{w.value} wholes and no parts over: {w.value}")
-    f = of_parts(t, n, d, f"the {n.value} parts over, of size 1/{d.value}, are {n.value}/{d.value}")
+    f = of_parts(t, n, d, f"the {n.value} {'part' if n.value == 1 else 'parts'} over, of size 1/{d.value}, {'is' if n.value == 1 else 'are'} {n.value}/{d.value}")
     if w is None or w.value == 0:
         return ans(t, [f], f"no wholes: {n.value}/{d.value}")
     return ans(t, [w, f], f"{w.value} {n.value}/{d.value}")

@@ -138,6 +138,7 @@ SAY = {
     "fac.decide_go_on": lambda v, r: "it does not divide with nothing left: no pair, go on",
     "rnd.meth_digit": lambda v, r: f"round {v[0]:,} to the nearest {v[1]:,} by the next digit to the right",
     "rnd.meth_halfway": lambda v, r: f"round {v[0]:,} to the nearest {v[1]:,} by the halfway number between the multiples",
+    "pv.place_ratio": lambda v, r: f"{v[0]:,} is {r:,} times {v[1]:,}: the same digit, {len(str(r)) - 1} {'place' if r == 10 else 'places'} further left",
     "frac.meth_one": lambda v, r: f"compare {v[0]}/{v[1]} and {v[2]}/{v[3]} each with one whole",
     "frac.meth_gap": lambda v, r: f"{v[0]}/{v[1]} and {v[2]}/{v[3]} are each {v[1] - v[0]} {'part' if v[1] - v[0] == 1 else 'parts'} short of a whole: compare the pieces missing",
     "frac.meth_common": lambda v, r: f"put {v[0]}/{v[1]} and {v[2]}/{v[3]} over a common denominator",

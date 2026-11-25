@@ -344,334 +344,7 @@
    ]
   },
   {
-   "method": "taught: 1 by the area, the perimeters by double a length plus a width",
-   "answer": "step:s27",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "meth.divide",
-     "inputs": [
-      "given:A",
-      "given:l"
-     ],
-     "result": "÷",
-     "reason": "divide: 16 ÷ 2",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
-    },
-    {
-     "id": "s2",
-     "rule": "div.fact",
-     "inputs": [
-      "given:A",
-      "given:l"
-     ],
-     "result": 8,
-     "reason": "16 ÷ 2: 2 × 8 = 16"
-    },
-    {
-     "id": "s3",
-     "rule": "rect.meth_one",
-     "inputs": [
-      "given:A",
-      "given:l",
-      "step:s2"
-     ],
-     "result": "1 by the area",
-     "reason": "1 by the area",
-     "kind": "decision",
-     "options": [
-      "1 by the area",
-      "recall a times fact",
-      "choose a side and divide"
-     ],
-     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
-    },
-    {
-     "id": "s4",
-     "rule": "fac.one",
-     "inputs": [
-      "given:A"
-     ],
-     "result": [
-      1,
-      16
-     ],
-     "reason": "1 × 16 = 16: a 1 by 16 rectangle has the same area"
-    },
-    {
-     "id": "s5",
-     "rule": "test.equal",
-     "inputs": [
-      "step:s4#0",
-      "given:l"
-     ],
-     "result": false,
-     "reason": "1 is not 2"
-    },
-    {
-     "id": "s6",
-     "rule": "test.equal",
-     "inputs": [
-      "step:s4#0",
-      "step:s2"
-     ],
-     "result": false,
-     "reason": "1 is not 8, so the 1 by 16 rectangle is a different one"
-    },
-    {
-     "id": "s7",
-     "rule": "geo.rect_sides",
-     "inputs": [
-      "given:l",
-      "step:s2"
-     ],
-     "result": [
-      2,
-      8,
-      2,
-      8
-     ],
-     "reason": "the first rectangle has two sides of 2 and two of 8"
-    },
-    {
-     "id": "s8",
-     "rule": "meth.double_sum",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": "double a length plus a width",
-     "reason": "double a length plus a width",
-     "kind": "decision",
-     "options": [
-      "add the four sides",
-      "double a length plus a width",
-      "double each side and add"
-     ],
-     "feature": "each works: the four sides are two lengths and two widths, for both rectangles"
-    },
-    {
-     "id": "s9",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s7#0",
-      "step:s7#1"
-     ],
-     "result": 10,
-     "reason": "2 + 8"
-    },
-    {
-     "id": "s10",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": [
-      0,
-      1
-     ],
-     "reason": "write a length and a width, 10, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s11",
-     "rule": "copy",
-     "inputs": [
-      "step:s10#0"
-     ],
-     "result": 0,
-     "reason": "nothing else in the ones: bring the 0 down"
-    },
-    {
-     "id": "s12",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s10#1",
-      "step:s10#1"
-     ],
-     "result": 2,
-     "reason": "add the tens digits: 1 + 1"
-    },
-    {
-     "id": "s13",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s12"
-     ],
-     "result": "no carry",
-     "reason": "2 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s14",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s12",
-      "step:s11"
-     ],
-     "result": 20,
-     "reason": "read the sum off the chart: 20"
-    },
-    {
-     "id": "s15",
-     "rule": "geo.rect_sides",
-     "inputs": [
-      "step:s4#0",
-      "step:s4#1"
-     ],
-     "result": [
-      1,
-      16,
-      1,
-      16
-     ],
-     "reason": "the new rectangle has two sides of 1 and two of 16"
-    },
-    {
-     "id": "s16",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s15#0",
-      "step:s15#1"
-     ],
-     "result": 17,
-     "reason": "1 + 16"
-    },
-    {
-     "id": "s17",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s16"
-     ],
-     "result": [
-      7,
-      1
-     ],
-     "reason": "write a length and a width, 17, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s18",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s17#0",
-      "step:s17#0"
-     ],
-     "result": 14,
-     "reason": "add the ones digits: 7 + 7"
-    },
-    {
-     "id": "s19",
-     "rule": "add.decide_carry",
-     "inputs": [
-      "step:s18"
-     ],
-     "result": "carry",
-     "reason": "14 is 10 or more: carry to the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s20",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s18"
-     ],
-     "result": 4,
-     "reason": "keep the 4 in the ones"
-    },
-    {
-     "id": "s21",
-     "rule": "pv.tens",
-     "inputs": [
-      "step:s18"
-     ],
-     "result": 1,
-     "reason": "the 1 ten of 14 goes to the tens as 1"
-    },
-    {
-     "id": "s22",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s17#1",
-      "step:s17#1"
-     ],
-     "result": 2,
-     "reason": "add the tens digits: 1 + 1"
-    },
-    {
-     "id": "s23",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s22",
-      "step:s21"
-     ],
-     "result": 3,
-     "reason": "and the 1 carried into the tens: 2 + 1"
-    },
-    {
-     "id": "s24",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s23"
-     ],
-     "result": "no carry",
-     "reason": "3 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s25",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s23",
-      "step:s20"
-     ],
-     "result": 34,
-     "reason": "read the sum off the chart: 34"
-    },
-    {
-     "id": "s26",
-     "rule": "test.equal",
-     "inputs": [
-      "step:s25",
-      "step:s14"
-     ],
-     "result": false,
-     "reason": "34 around against 20 around: the perimeter is different"
-    },
-    {
-     "id": "s27",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s4#0",
-      "step:s4#1"
-     ],
-     "result": [
-      1,
-      16
-     ],
-     "reason": "1 by 16"
-    }
-   ]
-  },
-  {
-   "method": "taught: 1 by the area, the perimeters by double each side and add",
+   "method": "taught: 1 by the area: the perimeters by double each side and add",
    "answer": "step:s37",
    "steps": [
     {
@@ -1108,6 +781,1434 @@
    ]
   },
   {
+   "method": "taught: 1 by the area: the perimeters by double a length plus a width",
+   "answer": "step:s27",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.divide",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": "÷",
+     "reason": "divide: 16 ÷ 2",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": 8,
+     "reason": "16 ÷ 2: 2 × 8 = 16"
+    },
+    {
+     "id": "s3",
+     "rule": "rect.meth_one",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s2"
+     ],
+     "result": "1 by the area",
+     "reason": "1 by the area",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s4",
+     "rule": "fac.one",
+     "inputs": [
+      "given:A"
+     ],
+     "result": [
+      1,
+      16
+     ],
+     "reason": "1 × 16 = 16: a 1 by 16 rectangle has the same area"
+    },
+    {
+     "id": "s5",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4#0",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "1 is not 2"
+    },
+    {
+     "id": "s6",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4#0",
+      "step:s2"
+     ],
+     "result": false,
+     "reason": "1 is not 8, so the 1 by 16 rectangle is a different one"
+    },
+    {
+     "id": "s7",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s2"
+     ],
+     "result": [
+      2,
+      8,
+      2,
+      8
+     ],
+     "reason": "the first rectangle has two sides of 2 and two of 8"
+    },
+    {
+     "id": "s8",
+     "rule": "meth.double_sum",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "double a length plus a width",
+     "reason": "double a length plus a width",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths, for both rectangles"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7#0",
+      "step:s7#1"
+     ],
+     "result": 10,
+     "reason": "2 + 8"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write a length and a width, 10, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s10#0",
+      "step:s10#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s12",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s10#1",
+      "step:s10#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s13",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s12",
+      "step:s11"
+     ],
+     "result": 20,
+     "reason": "read the sum off the chart: 20"
+    },
+    {
+     "id": "s15",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s4#0",
+      "step:s4#1"
+     ],
+     "result": [
+      1,
+      16,
+      1,
+      16
+     ],
+     "reason": "the new rectangle has two sides of 1 and two of 16"
+    },
+    {
+     "id": "s16",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s15#0",
+      "step:s15#1"
+     ],
+     "result": 17,
+     "reason": "1 + 16"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": [
+      7,
+      1
+     ],
+     "reason": "write a length and a width, 17, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s18",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s17#0",
+      "step:s17#0"
+     ],
+     "result": 14,
+     "reason": "add the ones digits: 7 + 7"
+    },
+    {
+     "id": "s19",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": "carry",
+     "reason": "14 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": 4,
+     "reason": "keep the 4 in the ones"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 14 goes to the tens as 1"
+    },
+    {
+     "id": "s22",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s17#1",
+      "step:s17#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s23",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s22",
+      "step:s21"
+     ],
+     "result": 3,
+     "reason": "and the 1 carried into the tens: 2 + 1"
+    },
+    {
+     "id": "s24",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": "no carry",
+     "reason": "3 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s23",
+      "step:s20"
+     ],
+     "result": 34,
+     "reason": "read the sum off the chart: 34"
+    },
+    {
+     "id": "s26",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s25",
+      "step:s14"
+     ],
+     "result": false,
+     "reason": "34 around against 20 around: the perimeter is different"
+    },
+    {
+     "id": "s27",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s4#0",
+      "step:s4#1"
+     ],
+     "result": [
+      1,
+      16
+     ],
+     "reason": "1 by 16"
+    }
+   ]
+  },
+  {
+   "method": "taught: 1 by the area: the factor from 16 and 2 by ×",
+   "answer": "step:s28",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 2 × ? = 16",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "given:l",
+      "given:A"
+     ],
+     "result": 8,
+     "reason": "2 × what is 16? 8"
+    },
+    {
+     "id": "s3",
+     "rule": "rect.meth_one",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s2"
+     ],
+     "result": "1 by the area",
+     "reason": "1 by the area",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s4",
+     "rule": "fac.one",
+     "inputs": [
+      "given:A"
+     ],
+     "result": [
+      1,
+      16
+     ],
+     "reason": "1 × 16 = 16: a 1 by 16 rectangle has the same area"
+    },
+    {
+     "id": "s5",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4#0",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "1 is not 2"
+    },
+    {
+     "id": "s6",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4#0",
+      "step:s2"
+     ],
+     "result": false,
+     "reason": "1 is not 8, so the 1 by 16 rectangle is a different one"
+    },
+    {
+     "id": "s7",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s2"
+     ],
+     "result": [
+      2,
+      8,
+      2,
+      8
+     ],
+     "reason": "the first rectangle has two sides of 2 and two of 8"
+    },
+    {
+     "id": "s8",
+     "rule": "meth.add_sides",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "add the four sides",
+     "reason": "add the four sides",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths, for both rectangles"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7#0",
+      "step:s7#1"
+     ],
+     "result": 10,
+     "reason": "2 + 8"
+    },
+    {
+     "id": "s10",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9",
+      "step:s7#2"
+     ],
+     "result": 12,
+     "reason": "10 + 2"
+    },
+    {
+     "id": "s11",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s10",
+      "step:s7#3"
+     ],
+     "result": 20,
+     "reason": "12 + 8"
+    },
+    {
+     "id": "s12",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s4#0",
+      "step:s4#1"
+     ],
+     "result": [
+      1,
+      16,
+      1,
+      16
+     ],
+     "reason": "the new rectangle has two sides of 1 and two of 16"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s12#0"
+     ],
+     "result": [
+      1
+     ],
+     "reason": "write one of the sides, 1, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s12#1"
+     ],
+     "result": [
+      6,
+      1
+     ],
+     "reason": "write one of the sides, 16, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s12#2"
+     ],
+     "result": [
+      1
+     ],
+     "reason": "write one of the sides, 1, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s12#3"
+     ],
+     "result": [
+      6,
+      1
+     ],
+     "reason": "write one of the sides, 16, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s17",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s13#0",
+      "step:s14#0"
+     ],
+     "result": 7,
+     "reason": "add the ones digits: 1 + 6"
+    },
+    {
+     "id": "s18",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s17",
+      "step:s15#0"
+     ],
+     "result": 8,
+     "reason": "and the next ones digit: 7 + 1"
+    },
+    {
+     "id": "s19",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s18",
+      "step:s16#0"
+     ],
+     "result": 14,
+     "reason": "and the next ones digit: 8 + 6"
+    },
+    {
+     "id": "s20",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": "carry",
+     "reason": "14 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": 4,
+     "reason": "keep the 4 in the ones"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 14 goes to the tens as 1"
+    },
+    {
+     "id": "s23",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s14#1",
+      "step:s16#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s24",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s23",
+      "step:s22"
+     ],
+     "result": 3,
+     "reason": "and the 1 carried into the tens: 2 + 1"
+    },
+    {
+     "id": "s25",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": "no carry",
+     "reason": "3 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s24",
+      "step:s21"
+     ],
+     "result": 34,
+     "reason": "read the sum off the chart: 34"
+    },
+    {
+     "id": "s27",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s26",
+      "step:s11"
+     ],
+     "result": false,
+     "reason": "34 around against 20 around: the perimeter is different"
+    },
+    {
+     "id": "s28",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s4#0",
+      "step:s4#1"
+     ],
+     "result": [
+      1,
+      16
+     ],
+     "reason": "1 by 16"
+    }
+   ]
+  },
+  {
+   "method": "taught: 1 by the area: the factor from 16 and 2 by ×, the perimeters by double each side and add",
+   "answer": "step:s37",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 2 × ? = 16",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "given:l",
+      "given:A"
+     ],
+     "result": 8,
+     "reason": "2 × what is 16? 8"
+    },
+    {
+     "id": "s3",
+     "rule": "rect.meth_one",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s2"
+     ],
+     "result": "1 by the area",
+     "reason": "1 by the area",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s4",
+     "rule": "fac.one",
+     "inputs": [
+      "given:A"
+     ],
+     "result": [
+      1,
+      16
+     ],
+     "reason": "1 × 16 = 16: a 1 by 16 rectangle has the same area"
+    },
+    {
+     "id": "s5",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4#0",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "1 is not 2"
+    },
+    {
+     "id": "s6",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4#0",
+      "step:s2"
+     ],
+     "result": false,
+     "reason": "1 is not 8, so the 1 by 16 rectangle is a different one"
+    },
+    {
+     "id": "s7",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s2"
+     ],
+     "result": [
+      2,
+      8,
+      2,
+      8
+     ],
+     "reason": "the first rectangle has two sides of 2 and two of 8"
+    },
+    {
+     "id": "s8",
+     "rule": "meth.twice_each",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "double each side and add",
+     "reason": "double each side and add",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths, for both rectangles"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7#0",
+      "step:s7#0"
+     ],
+     "result": 4,
+     "reason": "2 + 2"
+    },
+    {
+     "id": "s10",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7#1",
+      "step:s7#1"
+     ],
+     "result": 16,
+     "reason": "8 + 8"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      4
+     ],
+     "reason": "write two lengths, 4, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      6,
+      1
+     ],
+     "reason": "write two widths, 16, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s11#0",
+      "step:s12#0"
+     ],
+     "result": 10,
+     "reason": "add the ones digits: 4 + 6"
+    },
+    {
+     "id": "s14",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "carry",
+     "reason": "10 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 0,
+     "reason": "keep the 0 in the ones"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 10 goes to the tens as 1"
+    },
+    {
+     "id": "s17",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s12#1",
+      "step:s16"
+     ],
+     "result": 2,
+     "reason": "and the 1 carried into the tens: 1 + 1"
+    },
+    {
+     "id": "s18",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s17",
+      "step:s15"
+     ],
+     "result": 20,
+     "reason": "read the sum off the chart: 20"
+    },
+    {
+     "id": "s20",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s4#0",
+      "step:s4#1"
+     ],
+     "result": [
+      1,
+      16,
+      1,
+      16
+     ],
+     "reason": "the new rectangle has two sides of 1 and two of 16"
+    },
+    {
+     "id": "s21",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s20#0",
+      "step:s20#0"
+     ],
+     "result": 2,
+     "reason": "1 + 1"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s20#1"
+     ],
+     "result": [
+      6,
+      1
+     ],
+     "reason": "write the width, 16, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s23",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s22#0",
+      "step:s22#0"
+     ],
+     "result": 12,
+     "reason": "add the ones digits: 6 + 6"
+    },
+    {
+     "id": "s24",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": "carry",
+     "reason": "12 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": 2,
+     "reason": "keep the 2 in the ones"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 12 goes to the tens as 1"
+    },
+    {
+     "id": "s27",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s22#1",
+      "step:s22#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s28",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s27",
+      "step:s26"
+     ],
+     "result": 3,
+     "reason": "and the 1 carried into the tens: 2 + 1"
+    },
+    {
+     "id": "s29",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": "no carry",
+     "reason": "3 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s28",
+      "step:s25"
+     ],
+     "result": 32,
+     "reason": "read the sum off the chart: 32"
+    },
+    {
+     "id": "s31",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": [
+      2
+     ],
+     "reason": "write two lengths, 2, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s32",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s31#0",
+      "step:s25"
+     ],
+     "result": 4,
+     "reason": "add the ones digits: 2 + 2"
+    },
+    {
+     "id": "s33",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s34",
+     "rule": "copy",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": 3,
+     "reason": "nothing else in the tens: bring the 3 down"
+    },
+    {
+     "id": "s35",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s34",
+      "step:s32"
+     ],
+     "result": 34,
+     "reason": "read the sum off the chart: 34"
+    },
+    {
+     "id": "s36",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s35",
+      "step:s19"
+     ],
+     "result": false,
+     "reason": "34 around against 20 around: the perimeter is different"
+    },
+    {
+     "id": "s37",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s4#0",
+      "step:s4#1"
+     ],
+     "result": [
+      1,
+      16
+     ],
+     "reason": "1 by 16"
+    }
+   ]
+  },
+  {
+   "method": "taught: 1 by the area: the factor from 16 and 2 by ×, the perimeters by double a length plus a width",
+   "answer": "step:s27",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 2 × ? = 16",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "given:l",
+      "given:A"
+     ],
+     "result": 8,
+     "reason": "2 × what is 16? 8"
+    },
+    {
+     "id": "s3",
+     "rule": "rect.meth_one",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s2"
+     ],
+     "result": "1 by the area",
+     "reason": "1 by the area",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s4",
+     "rule": "fac.one",
+     "inputs": [
+      "given:A"
+     ],
+     "result": [
+      1,
+      16
+     ],
+     "reason": "1 × 16 = 16: a 1 by 16 rectangle has the same area"
+    },
+    {
+     "id": "s5",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4#0",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "1 is not 2"
+    },
+    {
+     "id": "s6",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4#0",
+      "step:s2"
+     ],
+     "result": false,
+     "reason": "1 is not 8, so the 1 by 16 rectangle is a different one"
+    },
+    {
+     "id": "s7",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s2"
+     ],
+     "result": [
+      2,
+      8,
+      2,
+      8
+     ],
+     "reason": "the first rectangle has two sides of 2 and two of 8"
+    },
+    {
+     "id": "s8",
+     "rule": "meth.double_sum",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "double a length plus a width",
+     "reason": "double a length plus a width",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths, for both rectangles"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7#0",
+      "step:s7#1"
+     ],
+     "result": 10,
+     "reason": "2 + 8"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write a length and a width, 10, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s10#0",
+      "step:s10#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s12",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s10#1",
+      "step:s10#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s13",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s12",
+      "step:s11"
+     ],
+     "result": 20,
+     "reason": "read the sum off the chart: 20"
+    },
+    {
+     "id": "s15",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s4#0",
+      "step:s4#1"
+     ],
+     "result": [
+      1,
+      16,
+      1,
+      16
+     ],
+     "reason": "the new rectangle has two sides of 1 and two of 16"
+    },
+    {
+     "id": "s16",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s15#0",
+      "step:s15#1"
+     ],
+     "result": 17,
+     "reason": "1 + 16"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": [
+      7,
+      1
+     ],
+     "reason": "write a length and a width, 17, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s18",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s17#0",
+      "step:s17#0"
+     ],
+     "result": 14,
+     "reason": "add the ones digits: 7 + 7"
+    },
+    {
+     "id": "s19",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": "carry",
+     "reason": "14 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": 4,
+     "reason": "keep the 4 in the ones"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 14 goes to the tens as 1"
+    },
+    {
+     "id": "s22",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s17#1",
+      "step:s17#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s23",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s22",
+      "step:s21"
+     ],
+     "result": 3,
+     "reason": "and the 1 carried into the tens: 2 + 1"
+    },
+    {
+     "id": "s24",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": "no carry",
+     "reason": "3 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s23",
+      "step:s20"
+     ],
+     "result": 34,
+     "reason": "read the sum off the chart: 34"
+    },
+    {
+     "id": "s26",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s25",
+      "step:s14"
+     ],
+     "result": false,
+     "reason": "34 around against 20 around: the perimeter is different"
+    },
+    {
+     "id": "s27",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s4#0",
+      "step:s4#1"
+     ],
+     "result": [
+      1,
+      16
+     ],
+     "reason": "1 by 16"
+    }
+   ]
+  },
+  {
    "method": "taught: 4 by 4, a times fact",
    "answer": "step:s17",
    "steps": [
@@ -1319,244 +2420,7 @@
    ]
   },
   {
-   "method": "taught: 4 by 4, a times fact, the perimeters by double a length plus a width",
-   "answer": "step:s19",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "meth.divide",
-     "inputs": [
-      "given:A",
-      "given:l"
-     ],
-     "result": "÷",
-     "reason": "divide: 16 ÷ 2",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
-    },
-    {
-     "id": "s2",
-     "rule": "div.fact",
-     "inputs": [
-      "given:A",
-      "given:l"
-     ],
-     "result": 8,
-     "reason": "16 ÷ 2: 2 × 8 = 16"
-    },
-    {
-     "id": "s3",
-     "rule": "rect.meth_recall",
-     "inputs": [
-      "given:A",
-      "given:l",
-      "step:s2"
-     ],
-     "result": "recall a times fact",
-     "reason": "recall a times fact",
-     "kind": "decision",
-     "options": [
-      "1 by the area",
-      "recall a times fact",
-      "choose a side and divide"
-     ],
-     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
-    },
-    {
-     "id": "s4",
-     "rule": "fac.recall_pair",
-     "inputs": [
-      "given:A"
-     ],
-     "result": [
-      4,
-      4
-     ],
-     "reason": "4 × 4 = 16 is a times fact"
-    },
-    {
-     "id": "s5",
-     "rule": "test.equal",
-     "inputs": [
-      "step:s4#0",
-      "given:l"
-     ],
-     "result": false,
-     "reason": "4 is not 2"
-    },
-    {
-     "id": "s6",
-     "rule": "test.equal",
-     "inputs": [
-      "step:s4#0",
-      "step:s2"
-     ],
-     "result": false,
-     "reason": "4 is not 8, so the 4 by 4 rectangle is a different one"
-    },
-    {
-     "id": "s7",
-     "rule": "geo.rect_sides",
-     "inputs": [
-      "given:l",
-      "step:s2"
-     ],
-     "result": [
-      2,
-      8,
-      2,
-      8
-     ],
-     "reason": "the first rectangle has two sides of 2 and two of 8"
-    },
-    {
-     "id": "s8",
-     "rule": "meth.double_sum",
-     "inputs": [
-      "step:s7"
-     ],
-     "result": "double a length plus a width",
-     "reason": "double a length plus a width",
-     "kind": "decision",
-     "options": [
-      "add the four sides",
-      "double a length plus a width",
-      "double each side and add"
-     ],
-     "feature": "each works: the four sides are two lengths and two widths, for both rectangles"
-    },
-    {
-     "id": "s9",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s7#0",
-      "step:s7#1"
-     ],
-     "result": 10,
-     "reason": "2 + 8"
-    },
-    {
-     "id": "s10",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": [
-      0,
-      1
-     ],
-     "reason": "write a length and a width, 10, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s11",
-     "rule": "copy",
-     "inputs": [
-      "step:s10#0"
-     ],
-     "result": 0,
-     "reason": "nothing else in the ones: bring the 0 down"
-    },
-    {
-     "id": "s12",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s10#1",
-      "step:s10#1"
-     ],
-     "result": 2,
-     "reason": "add the tens digits: 1 + 1"
-    },
-    {
-     "id": "s13",
-     "rule": "add.decide_no_carry",
-     "inputs": [
-      "step:s12"
-     ],
-     "result": "no carry",
-     "reason": "2 is less than 10: it stays in the tens",
-     "kind": "decision",
-     "options": [
-      "carry",
-      "no carry"
-     ],
-     "feature": "the sum in this column is 10 or more"
-    },
-    {
-     "id": "s14",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s12",
-      "step:s11"
-     ],
-     "result": 20,
-     "reason": "read the sum off the chart: 20"
-    },
-    {
-     "id": "s15",
-     "rule": "geo.rect_sides",
-     "inputs": [
-      "step:s4#0",
-      "step:s4#1"
-     ],
-     "result": [
-      4,
-      4,
-      4,
-      4
-     ],
-     "reason": "the new rectangle has two sides of 4 and two of 4"
-    },
-    {
-     "id": "s16",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s15#0",
-      "step:s15#1"
-     ],
-     "result": 8,
-     "reason": "4 + 4"
-    },
-    {
-     "id": "s17",
-     "rule": "add.fact",
-     "inputs": [
-      "step:s16",
-      "step:s16"
-     ],
-     "result": 16,
-     "reason": "8 + 8"
-    },
-    {
-     "id": "s18",
-     "rule": "test.equal",
-     "inputs": [
-      "step:s17",
-      "step:s14"
-     ],
-     "result": false,
-     "reason": "16 around against 20 around: the perimeter is different"
-    },
-    {
-     "id": "s19",
-     "rule": "ans.state",
-     "inputs": [
-      "step:s4#0",
-      "step:s4#1"
-     ],
-     "result": [
-      4,
-      4
-     ],
-     "reason": "4 by 4"
-    }
-   ]
-  },
-  {
-   "method": "taught: 4 by 4, a times fact, the perimeters by double each side and add",
+   "method": "taught: 4 by 4, a times fact: the perimeters by double each side and add",
    "answer": "step:s25",
    "steps": [
     {
@@ -1848,6 +2712,4587 @@
      "inputs": [
       "step:s4#0",
       "step:s4#1"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "4 by 4"
+    }
+   ]
+  },
+  {
+   "method": "taught: 4 by 4, a times fact: the perimeters by double a length plus a width",
+   "answer": "step:s19",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.divide",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": "÷",
+     "reason": "divide: 16 ÷ 2",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": 8,
+     "reason": "16 ÷ 2: 2 × 8 = 16"
+    },
+    {
+     "id": "s3",
+     "rule": "rect.meth_recall",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s2"
+     ],
+     "result": "recall a times fact",
+     "reason": "recall a times fact",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s4",
+     "rule": "fac.recall_pair",
+     "inputs": [
+      "given:A"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "4 × 4 = 16 is a times fact"
+    },
+    {
+     "id": "s5",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4#0",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "4 is not 2"
+    },
+    {
+     "id": "s6",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4#0",
+      "step:s2"
+     ],
+     "result": false,
+     "reason": "4 is not 8, so the 4 by 4 rectangle is a different one"
+    },
+    {
+     "id": "s7",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s2"
+     ],
+     "result": [
+      2,
+      8,
+      2,
+      8
+     ],
+     "reason": "the first rectangle has two sides of 2 and two of 8"
+    },
+    {
+     "id": "s8",
+     "rule": "meth.double_sum",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "double a length plus a width",
+     "reason": "double a length plus a width",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths, for both rectangles"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7#0",
+      "step:s7#1"
+     ],
+     "result": 10,
+     "reason": "2 + 8"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write a length and a width, 10, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s10#0",
+      "step:s10#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s12",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s10#1",
+      "step:s10#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s13",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s12",
+      "step:s11"
+     ],
+     "result": 20,
+     "reason": "read the sum off the chart: 20"
+    },
+    {
+     "id": "s15",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s4#0",
+      "step:s4#1"
+     ],
+     "result": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "reason": "the new rectangle has two sides of 4 and two of 4"
+    },
+    {
+     "id": "s16",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s15#0",
+      "step:s15#1"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s17",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s16",
+      "step:s16"
+     ],
+     "result": 16,
+     "reason": "8 + 8"
+    },
+    {
+     "id": "s18",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s17",
+      "step:s14"
+     ],
+     "result": false,
+     "reason": "16 around against 20 around: the perimeter is different"
+    },
+    {
+     "id": "s19",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s4#0",
+      "step:s4#1"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "4 by 4"
+    }
+   ]
+  },
+  {
+   "method": "taught: 4 by 4, a times fact: the factor from 16 and 2 by ×",
+   "answer": "step:s17",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 2 × ? = 16",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "given:l",
+      "given:A"
+     ],
+     "result": 8,
+     "reason": "2 × what is 16? 8"
+    },
+    {
+     "id": "s3",
+     "rule": "rect.meth_recall",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s2"
+     ],
+     "result": "recall a times fact",
+     "reason": "recall a times fact",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s4",
+     "rule": "fac.recall_pair",
+     "inputs": [
+      "given:A"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "4 × 4 = 16 is a times fact"
+    },
+    {
+     "id": "s5",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4#0",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "4 is not 2"
+    },
+    {
+     "id": "s6",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4#0",
+      "step:s2"
+     ],
+     "result": false,
+     "reason": "4 is not 8, so the 4 by 4 rectangle is a different one"
+    },
+    {
+     "id": "s7",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s2"
+     ],
+     "result": [
+      2,
+      8,
+      2,
+      8
+     ],
+     "reason": "the first rectangle has two sides of 2 and two of 8"
+    },
+    {
+     "id": "s8",
+     "rule": "meth.add_sides",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "add the four sides",
+     "reason": "add the four sides",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths, for both rectangles"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7#0",
+      "step:s7#1"
+     ],
+     "result": 10,
+     "reason": "2 + 8"
+    },
+    {
+     "id": "s10",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9",
+      "step:s7#2"
+     ],
+     "result": 12,
+     "reason": "10 + 2"
+    },
+    {
+     "id": "s11",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s10",
+      "step:s7#3"
+     ],
+     "result": 20,
+     "reason": "12 + 8"
+    },
+    {
+     "id": "s12",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s4#0",
+      "step:s4#1"
+     ],
+     "result": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "reason": "the new rectangle has two sides of 4 and two of 4"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s12#0",
+      "step:s12#1"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s14",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s13",
+      "step:s12#2"
+     ],
+     "result": 12,
+     "reason": "8 + 4"
+    },
+    {
+     "id": "s15",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s14",
+      "step:s12#3"
+     ],
+     "result": 16,
+     "reason": "12 + 4"
+    },
+    {
+     "id": "s16",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s15",
+      "step:s11"
+     ],
+     "result": false,
+     "reason": "16 around against 20 around: the perimeter is different"
+    },
+    {
+     "id": "s17",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s4#0",
+      "step:s4#1"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "4 by 4"
+    }
+   ]
+  },
+  {
+   "method": "taught: 4 by 4, a times fact: the factor from 16 and 2 by ×, the perimeters by double each side and add",
+   "answer": "step:s25",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 2 × ? = 16",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "given:l",
+      "given:A"
+     ],
+     "result": 8,
+     "reason": "2 × what is 16? 8"
+    },
+    {
+     "id": "s3",
+     "rule": "rect.meth_recall",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s2"
+     ],
+     "result": "recall a times fact",
+     "reason": "recall a times fact",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s4",
+     "rule": "fac.recall_pair",
+     "inputs": [
+      "given:A"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "4 × 4 = 16 is a times fact"
+    },
+    {
+     "id": "s5",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4#0",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "4 is not 2"
+    },
+    {
+     "id": "s6",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4#0",
+      "step:s2"
+     ],
+     "result": false,
+     "reason": "4 is not 8, so the 4 by 4 rectangle is a different one"
+    },
+    {
+     "id": "s7",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s2"
+     ],
+     "result": [
+      2,
+      8,
+      2,
+      8
+     ],
+     "reason": "the first rectangle has two sides of 2 and two of 8"
+    },
+    {
+     "id": "s8",
+     "rule": "meth.twice_each",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "double each side and add",
+     "reason": "double each side and add",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths, for both rectangles"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7#0",
+      "step:s7#0"
+     ],
+     "result": 4,
+     "reason": "2 + 2"
+    },
+    {
+     "id": "s10",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7#1",
+      "step:s7#1"
+     ],
+     "result": 16,
+     "reason": "8 + 8"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      4
+     ],
+     "reason": "write two lengths, 4, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      6,
+      1
+     ],
+     "reason": "write two widths, 16, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s11#0",
+      "step:s12#0"
+     ],
+     "result": 10,
+     "reason": "add the ones digits: 4 + 6"
+    },
+    {
+     "id": "s14",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "carry",
+     "reason": "10 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 0,
+     "reason": "keep the 0 in the ones"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 10 goes to the tens as 1"
+    },
+    {
+     "id": "s17",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s12#1",
+      "step:s16"
+     ],
+     "result": 2,
+     "reason": "and the 1 carried into the tens: 1 + 1"
+    },
+    {
+     "id": "s18",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s17",
+      "step:s15"
+     ],
+     "result": 20,
+     "reason": "read the sum off the chart: 20"
+    },
+    {
+     "id": "s20",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s4#0",
+      "step:s4#1"
+     ],
+     "result": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "reason": "the new rectangle has two sides of 4 and two of 4"
+    },
+    {
+     "id": "s21",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s20#0",
+      "step:s20#0"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s22",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s20#1",
+      "step:s20#1"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s23",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s21",
+      "step:s22"
+     ],
+     "result": 16,
+     "reason": "8 + 8"
+    },
+    {
+     "id": "s24",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s23",
+      "step:s19"
+     ],
+     "result": false,
+     "reason": "16 around against 20 around: the perimeter is different"
+    },
+    {
+     "id": "s25",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s4#0",
+      "step:s4#1"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "4 by 4"
+    }
+   ]
+  },
+  {
+   "method": "taught: 4 by 4, a times fact: the factor from 16 and 2 by ×, the perimeters by double a length plus a width",
+   "answer": "step:s19",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 2 × ? = 16",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "given:l",
+      "given:A"
+     ],
+     "result": 8,
+     "reason": "2 × what is 16? 8"
+    },
+    {
+     "id": "s3",
+     "rule": "rect.meth_recall",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s2"
+     ],
+     "result": "recall a times fact",
+     "reason": "recall a times fact",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s4",
+     "rule": "fac.recall_pair",
+     "inputs": [
+      "given:A"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "4 × 4 = 16 is a times fact"
+    },
+    {
+     "id": "s5",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4#0",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "4 is not 2"
+    },
+    {
+     "id": "s6",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4#0",
+      "step:s2"
+     ],
+     "result": false,
+     "reason": "4 is not 8, so the 4 by 4 rectangle is a different one"
+    },
+    {
+     "id": "s7",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s2"
+     ],
+     "result": [
+      2,
+      8,
+      2,
+      8
+     ],
+     "reason": "the first rectangle has two sides of 2 and two of 8"
+    },
+    {
+     "id": "s8",
+     "rule": "meth.double_sum",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "double a length plus a width",
+     "reason": "double a length plus a width",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths, for both rectangles"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7#0",
+      "step:s7#1"
+     ],
+     "result": 10,
+     "reason": "2 + 8"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write a length and a width, 10, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s10#0",
+      "step:s10#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s12",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s10#1",
+      "step:s10#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s13",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s12",
+      "step:s11"
+     ],
+     "result": 20,
+     "reason": "read the sum off the chart: 20"
+    },
+    {
+     "id": "s15",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s4#0",
+      "step:s4#1"
+     ],
+     "result": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "reason": "the new rectangle has two sides of 4 and two of 4"
+    },
+    {
+     "id": "s16",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s15#0",
+      "step:s15#1"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s17",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s16",
+      "step:s16"
+     ],
+     "result": 16,
+     "reason": "8 + 8"
+    },
+    {
+     "id": "s18",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s17",
+      "step:s14"
+     ],
+     "result": false,
+     "reason": "16 around against 20 around: the perimeter is different"
+    },
+    {
+     "id": "s19",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s4#0",
+      "step:s4#1"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "4 by 4"
+    }
+   ]
+  },
+  {
+   "method": "taught: 4 by 4, dividing by a chosen side",
+   "answer": "step:s20",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.divide",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": "÷",
+     "reason": "divide: 16 ÷ 2",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": 8,
+     "reason": "16 ÷ 2: 2 × 8 = 16"
+    },
+    {
+     "id": "s3",
+     "rule": "rect.meth_divide",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s2"
+     ],
+     "result": "choose a side and divide",
+     "reason": "choose a side and divide",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s4",
+     "rule": "fac.pick_side",
+     "inputs": [
+      "given:A"
+     ],
+     "result": 4,
+     "reason": "try 4 as a side"
+    },
+    {
+     "id": "s5",
+     "rule": "test.divides",
+     "inputs": [
+      "given:A",
+      "step:s4"
+     ],
+     "result": true,
+     "reason": "is 16 in the 4s facts?"
+    },
+    {
+     "id": "s6",
+     "rule": "fac.decide_pair",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "write the pair",
+     "reason": "4 divides it: write 4 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s7",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "step:s4"
+     ],
+     "result": 4,
+     "reason": "16 ÷ 4: 4 × 4 = 16"
+    },
+    {
+     "id": "s8",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "4 is not 2"
+    },
+    {
+     "id": "s9",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4",
+      "step:s2"
+     ],
+     "result": false,
+     "reason": "4 is not 8, so the 4 by 4 rectangle is a different one"
+    },
+    {
+     "id": "s10",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s2"
+     ],
+     "result": [
+      2,
+      8,
+      2,
+      8
+     ],
+     "reason": "the first rectangle has two sides of 2 and two of 8"
+    },
+    {
+     "id": "s11",
+     "rule": "meth.add_sides",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": "add the four sides",
+     "reason": "add the four sides",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths, for both rectangles"
+    },
+    {
+     "id": "s12",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s10#0",
+      "step:s10#1"
+     ],
+     "result": 10,
+     "reason": "2 + 8"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s12",
+      "step:s10#2"
+     ],
+     "result": 12,
+     "reason": "10 + 2"
+    },
+    {
+     "id": "s14",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s13",
+      "step:s10#3"
+     ],
+     "result": 20,
+     "reason": "12 + 8"
+    },
+    {
+     "id": "s15",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s4",
+      "step:s7"
+     ],
+     "result": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "reason": "the new rectangle has two sides of 4 and two of 4"
+    },
+    {
+     "id": "s16",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s15#0",
+      "step:s15#1"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s17",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s16",
+      "step:s15#2"
+     ],
+     "result": 12,
+     "reason": "8 + 4"
+    },
+    {
+     "id": "s18",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s17",
+      "step:s15#3"
+     ],
+     "result": 16,
+     "reason": "12 + 4"
+    },
+    {
+     "id": "s19",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s18",
+      "step:s14"
+     ],
+     "result": false,
+     "reason": "16 around against 20 around: the perimeter is different"
+    },
+    {
+     "id": "s20",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s4",
+      "step:s7"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "4 by 4"
+    }
+   ]
+  },
+  {
+   "method": "taught: 4 by 4, dividing by a chosen side: the perimeters by double each side and add",
+   "answer": "step:s28",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.divide",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": "÷",
+     "reason": "divide: 16 ÷ 2",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": 8,
+     "reason": "16 ÷ 2: 2 × 8 = 16"
+    },
+    {
+     "id": "s3",
+     "rule": "rect.meth_divide",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s2"
+     ],
+     "result": "choose a side and divide",
+     "reason": "choose a side and divide",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s4",
+     "rule": "fac.pick_side",
+     "inputs": [
+      "given:A"
+     ],
+     "result": 4,
+     "reason": "try 4 as a side"
+    },
+    {
+     "id": "s5",
+     "rule": "test.divides",
+     "inputs": [
+      "given:A",
+      "step:s4"
+     ],
+     "result": true,
+     "reason": "is 16 in the 4s facts?"
+    },
+    {
+     "id": "s6",
+     "rule": "fac.decide_pair",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "write the pair",
+     "reason": "4 divides it: write 4 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s7",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "step:s4"
+     ],
+     "result": 4,
+     "reason": "16 ÷ 4: 4 × 4 = 16"
+    },
+    {
+     "id": "s8",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "4 is not 2"
+    },
+    {
+     "id": "s9",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4",
+      "step:s2"
+     ],
+     "result": false,
+     "reason": "4 is not 8, so the 4 by 4 rectangle is a different one"
+    },
+    {
+     "id": "s10",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s2"
+     ],
+     "result": [
+      2,
+      8,
+      2,
+      8
+     ],
+     "reason": "the first rectangle has two sides of 2 and two of 8"
+    },
+    {
+     "id": "s11",
+     "rule": "meth.twice_each",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": "double each side and add",
+     "reason": "double each side and add",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths, for both rectangles"
+    },
+    {
+     "id": "s12",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s10#0",
+      "step:s10#0"
+     ],
+     "result": 4,
+     "reason": "2 + 2"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s10#1",
+      "step:s10#1"
+     ],
+     "result": 16,
+     "reason": "8 + 8"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": [
+      4
+     ],
+     "reason": "write two lengths, 4, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": [
+      6,
+      1
+     ],
+     "reason": "write two widths, 16, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s16",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s14#0",
+      "step:s15#0"
+     ],
+     "result": 10,
+     "reason": "add the ones digits: 4 + 6"
+    },
+    {
+     "id": "s17",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": "carry",
+     "reason": "10 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": 0,
+     "reason": "keep the 0 in the ones"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 10 goes to the tens as 1"
+    },
+    {
+     "id": "s20",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s15#1",
+      "step:s19"
+     ],
+     "result": 2,
+     "reason": "and the 1 carried into the tens: 1 + 1"
+    },
+    {
+     "id": "s21",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s20",
+      "step:s18"
+     ],
+     "result": 20,
+     "reason": "read the sum off the chart: 20"
+    },
+    {
+     "id": "s23",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s4",
+      "step:s7"
+     ],
+     "result": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "reason": "the new rectangle has two sides of 4 and two of 4"
+    },
+    {
+     "id": "s24",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s23#0",
+      "step:s23#0"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s25",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s23#1",
+      "step:s23#1"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s26",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s24",
+      "step:s25"
+     ],
+     "result": 16,
+     "reason": "8 + 8"
+    },
+    {
+     "id": "s27",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s26",
+      "step:s22"
+     ],
+     "result": false,
+     "reason": "16 around against 20 around: the perimeter is different"
+    },
+    {
+     "id": "s28",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s4",
+      "step:s7"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "4 by 4"
+    }
+   ]
+  },
+  {
+   "method": "taught: 4 by 4, dividing by a chosen side: the perimeters by double a length plus a width",
+   "answer": "step:s22",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.divide",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": "÷",
+     "reason": "divide: 16 ÷ 2",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": 8,
+     "reason": "16 ÷ 2: 2 × 8 = 16"
+    },
+    {
+     "id": "s3",
+     "rule": "rect.meth_divide",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s2"
+     ],
+     "result": "choose a side and divide",
+     "reason": "choose a side and divide",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s4",
+     "rule": "fac.pick_side",
+     "inputs": [
+      "given:A"
+     ],
+     "result": 4,
+     "reason": "try 4 as a side"
+    },
+    {
+     "id": "s5",
+     "rule": "test.divides",
+     "inputs": [
+      "given:A",
+      "step:s4"
+     ],
+     "result": true,
+     "reason": "is 16 in the 4s facts?"
+    },
+    {
+     "id": "s6",
+     "rule": "fac.decide_pair",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "write the pair",
+     "reason": "4 divides it: write 4 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s7",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "step:s4"
+     ],
+     "result": 4,
+     "reason": "16 ÷ 4: 4 × 4 = 16"
+    },
+    {
+     "id": "s8",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "4 is not 2"
+    },
+    {
+     "id": "s9",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4",
+      "step:s2"
+     ],
+     "result": false,
+     "reason": "4 is not 8, so the 4 by 4 rectangle is a different one"
+    },
+    {
+     "id": "s10",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s2"
+     ],
+     "result": [
+      2,
+      8,
+      2,
+      8
+     ],
+     "reason": "the first rectangle has two sides of 2 and two of 8"
+    },
+    {
+     "id": "s11",
+     "rule": "meth.double_sum",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": "double a length plus a width",
+     "reason": "double a length plus a width",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths, for both rectangles"
+    },
+    {
+     "id": "s12",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s10#0",
+      "step:s10#1"
+     ],
+     "result": 10,
+     "reason": "2 + 8"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write a length and a width, 10, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s13#0",
+      "step:s13#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s15",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s13#1",
+      "step:s13#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s16",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s15",
+      "step:s14"
+     ],
+     "result": 20,
+     "reason": "read the sum off the chart: 20"
+    },
+    {
+     "id": "s18",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s4",
+      "step:s7"
+     ],
+     "result": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "reason": "the new rectangle has two sides of 4 and two of 4"
+    },
+    {
+     "id": "s19",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s18#0",
+      "step:s18#1"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s20",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s19",
+      "step:s19"
+     ],
+     "result": 16,
+     "reason": "8 + 8"
+    },
+    {
+     "id": "s21",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s20",
+      "step:s17"
+     ],
+     "result": false,
+     "reason": "16 around against 20 around: the perimeter is different"
+    },
+    {
+     "id": "s22",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s4",
+      "step:s7"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "4 by 4"
+    }
+   ]
+  },
+  {
+   "method": "taught: 4 by 4, dividing by a chosen side: the factor from 16 and 2 by ×",
+   "answer": "step:s20",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 2 × ? = 16",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "given:l",
+      "given:A"
+     ],
+     "result": 8,
+     "reason": "2 × what is 16? 8"
+    },
+    {
+     "id": "s3",
+     "rule": "rect.meth_divide",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s2"
+     ],
+     "result": "choose a side and divide",
+     "reason": "choose a side and divide",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s4",
+     "rule": "fac.pick_side",
+     "inputs": [
+      "given:A"
+     ],
+     "result": 4,
+     "reason": "try 4 as a side"
+    },
+    {
+     "id": "s5",
+     "rule": "test.divides",
+     "inputs": [
+      "given:A",
+      "step:s4"
+     ],
+     "result": true,
+     "reason": "is 16 in the 4s facts?"
+    },
+    {
+     "id": "s6",
+     "rule": "fac.decide_pair",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "write the pair",
+     "reason": "4 divides it: write 4 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s7",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "step:s4"
+     ],
+     "result": 4,
+     "reason": "16 ÷ 4: 4 × 4 = 16"
+    },
+    {
+     "id": "s8",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "4 is not 2"
+    },
+    {
+     "id": "s9",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4",
+      "step:s2"
+     ],
+     "result": false,
+     "reason": "4 is not 8, so the 4 by 4 rectangle is a different one"
+    },
+    {
+     "id": "s10",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s2"
+     ],
+     "result": [
+      2,
+      8,
+      2,
+      8
+     ],
+     "reason": "the first rectangle has two sides of 2 and two of 8"
+    },
+    {
+     "id": "s11",
+     "rule": "meth.add_sides",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": "add the four sides",
+     "reason": "add the four sides",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths, for both rectangles"
+    },
+    {
+     "id": "s12",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s10#0",
+      "step:s10#1"
+     ],
+     "result": 10,
+     "reason": "2 + 8"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s12",
+      "step:s10#2"
+     ],
+     "result": 12,
+     "reason": "10 + 2"
+    },
+    {
+     "id": "s14",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s13",
+      "step:s10#3"
+     ],
+     "result": 20,
+     "reason": "12 + 8"
+    },
+    {
+     "id": "s15",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s4",
+      "step:s7"
+     ],
+     "result": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "reason": "the new rectangle has two sides of 4 and two of 4"
+    },
+    {
+     "id": "s16",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s15#0",
+      "step:s15#1"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s17",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s16",
+      "step:s15#2"
+     ],
+     "result": 12,
+     "reason": "8 + 4"
+    },
+    {
+     "id": "s18",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s17",
+      "step:s15#3"
+     ],
+     "result": 16,
+     "reason": "12 + 4"
+    },
+    {
+     "id": "s19",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s18",
+      "step:s14"
+     ],
+     "result": false,
+     "reason": "16 around against 20 around: the perimeter is different"
+    },
+    {
+     "id": "s20",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s4",
+      "step:s7"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "4 by 4"
+    }
+   ]
+  },
+  {
+   "method": "taught: 4 by 4, dividing by a chosen side: the factor from 16 and 2 by ×, the perimeters by double each side and add",
+   "answer": "step:s28",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 2 × ? = 16",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "given:l",
+      "given:A"
+     ],
+     "result": 8,
+     "reason": "2 × what is 16? 8"
+    },
+    {
+     "id": "s3",
+     "rule": "rect.meth_divide",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s2"
+     ],
+     "result": "choose a side and divide",
+     "reason": "choose a side and divide",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s4",
+     "rule": "fac.pick_side",
+     "inputs": [
+      "given:A"
+     ],
+     "result": 4,
+     "reason": "try 4 as a side"
+    },
+    {
+     "id": "s5",
+     "rule": "test.divides",
+     "inputs": [
+      "given:A",
+      "step:s4"
+     ],
+     "result": true,
+     "reason": "is 16 in the 4s facts?"
+    },
+    {
+     "id": "s6",
+     "rule": "fac.decide_pair",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "write the pair",
+     "reason": "4 divides it: write 4 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s7",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "step:s4"
+     ],
+     "result": 4,
+     "reason": "16 ÷ 4: 4 × 4 = 16"
+    },
+    {
+     "id": "s8",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "4 is not 2"
+    },
+    {
+     "id": "s9",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4",
+      "step:s2"
+     ],
+     "result": false,
+     "reason": "4 is not 8, so the 4 by 4 rectangle is a different one"
+    },
+    {
+     "id": "s10",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s2"
+     ],
+     "result": [
+      2,
+      8,
+      2,
+      8
+     ],
+     "reason": "the first rectangle has two sides of 2 and two of 8"
+    },
+    {
+     "id": "s11",
+     "rule": "meth.twice_each",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": "double each side and add",
+     "reason": "double each side and add",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths, for both rectangles"
+    },
+    {
+     "id": "s12",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s10#0",
+      "step:s10#0"
+     ],
+     "result": 4,
+     "reason": "2 + 2"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s10#1",
+      "step:s10#1"
+     ],
+     "result": 16,
+     "reason": "8 + 8"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": [
+      4
+     ],
+     "reason": "write two lengths, 4, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": [
+      6,
+      1
+     ],
+     "reason": "write two widths, 16, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s16",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s14#0",
+      "step:s15#0"
+     ],
+     "result": 10,
+     "reason": "add the ones digits: 4 + 6"
+    },
+    {
+     "id": "s17",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": "carry",
+     "reason": "10 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": 0,
+     "reason": "keep the 0 in the ones"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 10 goes to the tens as 1"
+    },
+    {
+     "id": "s20",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s15#1",
+      "step:s19"
+     ],
+     "result": 2,
+     "reason": "and the 1 carried into the tens: 1 + 1"
+    },
+    {
+     "id": "s21",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s20",
+      "step:s18"
+     ],
+     "result": 20,
+     "reason": "read the sum off the chart: 20"
+    },
+    {
+     "id": "s23",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s4",
+      "step:s7"
+     ],
+     "result": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "reason": "the new rectangle has two sides of 4 and two of 4"
+    },
+    {
+     "id": "s24",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s23#0",
+      "step:s23#0"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s25",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s23#1",
+      "step:s23#1"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s26",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s24",
+      "step:s25"
+     ],
+     "result": 16,
+     "reason": "8 + 8"
+    },
+    {
+     "id": "s27",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s26",
+      "step:s22"
+     ],
+     "result": false,
+     "reason": "16 around against 20 around: the perimeter is different"
+    },
+    {
+     "id": "s28",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s4",
+      "step:s7"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "4 by 4"
+    }
+   ]
+  },
+  {
+   "method": "taught: 4 by 4, dividing by a chosen side: the factor from 16 and 2 by ×, the perimeters by double a length plus a width",
+   "answer": "step:s22",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 2 × ? = 16",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "given:l",
+      "given:A"
+     ],
+     "result": 8,
+     "reason": "2 × what is 16? 8"
+    },
+    {
+     "id": "s3",
+     "rule": "rect.meth_divide",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s2"
+     ],
+     "result": "choose a side and divide",
+     "reason": "choose a side and divide",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s4",
+     "rule": "fac.pick_side",
+     "inputs": [
+      "given:A"
+     ],
+     "result": 4,
+     "reason": "try 4 as a side"
+    },
+    {
+     "id": "s5",
+     "rule": "test.divides",
+     "inputs": [
+      "given:A",
+      "step:s4"
+     ],
+     "result": true,
+     "reason": "is 16 in the 4s facts?"
+    },
+    {
+     "id": "s6",
+     "rule": "fac.decide_pair",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "write the pair",
+     "reason": "4 divides it: write 4 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s7",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "step:s4"
+     ],
+     "result": 4,
+     "reason": "16 ÷ 4: 4 × 4 = 16"
+    },
+    {
+     "id": "s8",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "4 is not 2"
+    },
+    {
+     "id": "s9",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s4",
+      "step:s2"
+     ],
+     "result": false,
+     "reason": "4 is not 8, so the 4 by 4 rectangle is a different one"
+    },
+    {
+     "id": "s10",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s2"
+     ],
+     "result": [
+      2,
+      8,
+      2,
+      8
+     ],
+     "reason": "the first rectangle has two sides of 2 and two of 8"
+    },
+    {
+     "id": "s11",
+     "rule": "meth.double_sum",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": "double a length plus a width",
+     "reason": "double a length plus a width",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths, for both rectangles"
+    },
+    {
+     "id": "s12",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s10#0",
+      "step:s10#1"
+     ],
+     "result": 10,
+     "reason": "2 + 8"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write a length and a width, 10, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s13#0",
+      "step:s13#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s15",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s13#1",
+      "step:s13#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s16",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s15",
+      "step:s14"
+     ],
+     "result": 20,
+     "reason": "read the sum off the chart: 20"
+    },
+    {
+     "id": "s18",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s4",
+      "step:s7"
+     ],
+     "result": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "reason": "the new rectangle has two sides of 4 and two of 4"
+    },
+    {
+     "id": "s19",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s18#0",
+      "step:s18#1"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s20",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s19",
+      "step:s19"
+     ],
+     "result": 16,
+     "reason": "8 + 8"
+    },
+    {
+     "id": "s21",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s20",
+      "step:s17"
+     ],
+     "result": false,
+     "reason": "16 around against 20 around: the perimeter is different"
+    },
+    {
+     "id": "s22",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s4",
+      "step:s7"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "4 by 4"
+    }
+   ]
+  },
+  {
+   "method": "taught: 3 leaves some over, then 4 by 4",
+   "answer": "step:s23",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.divide",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": "÷",
+     "reason": "divide: 16 ÷ 2",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": 8,
+     "reason": "16 ÷ 2: 2 × 8 = 16"
+    },
+    {
+     "id": "s3",
+     "rule": "rect.meth_divide",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s2"
+     ],
+     "result": "choose a side and divide",
+     "reason": "choose a side and divide",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s4",
+     "rule": "fac.pick_side",
+     "inputs": [
+      "given:A"
+     ],
+     "result": 3,
+     "reason": "try 3 as a side"
+    },
+    {
+     "id": "s5",
+     "rule": "test.divides",
+     "inputs": [
+      "given:A",
+      "step:s4"
+     ],
+     "result": false,
+     "reason": "is 16 in the 3s facts?"
+    },
+    {
+     "id": "s6",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "go on",
+     "reason": "3 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s7",
+     "rule": "fac.pick_side",
+     "inputs": [
+      "given:A"
+     ],
+     "result": 4,
+     "reason": "try 4 as a side"
+    },
+    {
+     "id": "s8",
+     "rule": "test.divides",
+     "inputs": [
+      "given:A",
+      "step:s7"
+     ],
+     "result": true,
+     "reason": "is 16 in the 4s facts?"
+    },
+    {
+     "id": "s9",
+     "rule": "fac.decide_pair",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": "write the pair",
+     "reason": "4 divides it: write 4 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s10",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "step:s7"
+     ],
+     "result": 4,
+     "reason": "16 ÷ 4: 4 × 4 = 16"
+    },
+    {
+     "id": "s11",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s7",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "4 is not 2"
+    },
+    {
+     "id": "s12",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s7",
+      "step:s2"
+     ],
+     "result": false,
+     "reason": "4 is not 8, so the 4 by 4 rectangle is a different one"
+    },
+    {
+     "id": "s13",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s2"
+     ],
+     "result": [
+      2,
+      8,
+      2,
+      8
+     ],
+     "reason": "the first rectangle has two sides of 2 and two of 8"
+    },
+    {
+     "id": "s14",
+     "rule": "meth.add_sides",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "add the four sides",
+     "reason": "add the four sides",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths, for both rectangles"
+    },
+    {
+     "id": "s15",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s13#0",
+      "step:s13#1"
+     ],
+     "result": 10,
+     "reason": "2 + 8"
+    },
+    {
+     "id": "s16",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s15",
+      "step:s13#2"
+     ],
+     "result": 12,
+     "reason": "10 + 2"
+    },
+    {
+     "id": "s17",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s16",
+      "step:s13#3"
+     ],
+     "result": 20,
+     "reason": "12 + 8"
+    },
+    {
+     "id": "s18",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s7",
+      "step:s10"
+     ],
+     "result": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "reason": "the new rectangle has two sides of 4 and two of 4"
+    },
+    {
+     "id": "s19",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s18#0",
+      "step:s18#1"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s20",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s19",
+      "step:s18#2"
+     ],
+     "result": 12,
+     "reason": "8 + 4"
+    },
+    {
+     "id": "s21",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s20",
+      "step:s18#3"
+     ],
+     "result": 16,
+     "reason": "12 + 4"
+    },
+    {
+     "id": "s22",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s21",
+      "step:s17"
+     ],
+     "result": false,
+     "reason": "16 around against 20 around: the perimeter is different"
+    },
+    {
+     "id": "s23",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s7",
+      "step:s10"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "4 by 4"
+    }
+   ]
+  },
+  {
+   "method": "taught: 3 leaves some over, then 4 by 4: the perimeters by double each side and add",
+   "answer": "step:s31",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.divide",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": "÷",
+     "reason": "divide: 16 ÷ 2",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": 8,
+     "reason": "16 ÷ 2: 2 × 8 = 16"
+    },
+    {
+     "id": "s3",
+     "rule": "rect.meth_divide",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s2"
+     ],
+     "result": "choose a side and divide",
+     "reason": "choose a side and divide",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s4",
+     "rule": "fac.pick_side",
+     "inputs": [
+      "given:A"
+     ],
+     "result": 3,
+     "reason": "try 3 as a side"
+    },
+    {
+     "id": "s5",
+     "rule": "test.divides",
+     "inputs": [
+      "given:A",
+      "step:s4"
+     ],
+     "result": false,
+     "reason": "is 16 in the 3s facts?"
+    },
+    {
+     "id": "s6",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "go on",
+     "reason": "3 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s7",
+     "rule": "fac.pick_side",
+     "inputs": [
+      "given:A"
+     ],
+     "result": 4,
+     "reason": "try 4 as a side"
+    },
+    {
+     "id": "s8",
+     "rule": "test.divides",
+     "inputs": [
+      "given:A",
+      "step:s7"
+     ],
+     "result": true,
+     "reason": "is 16 in the 4s facts?"
+    },
+    {
+     "id": "s9",
+     "rule": "fac.decide_pair",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": "write the pair",
+     "reason": "4 divides it: write 4 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s10",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "step:s7"
+     ],
+     "result": 4,
+     "reason": "16 ÷ 4: 4 × 4 = 16"
+    },
+    {
+     "id": "s11",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s7",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "4 is not 2"
+    },
+    {
+     "id": "s12",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s7",
+      "step:s2"
+     ],
+     "result": false,
+     "reason": "4 is not 8, so the 4 by 4 rectangle is a different one"
+    },
+    {
+     "id": "s13",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s2"
+     ],
+     "result": [
+      2,
+      8,
+      2,
+      8
+     ],
+     "reason": "the first rectangle has two sides of 2 and two of 8"
+    },
+    {
+     "id": "s14",
+     "rule": "meth.twice_each",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "double each side and add",
+     "reason": "double each side and add",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths, for both rectangles"
+    },
+    {
+     "id": "s15",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s13#0",
+      "step:s13#0"
+     ],
+     "result": 4,
+     "reason": "2 + 2"
+    },
+    {
+     "id": "s16",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s13#1",
+      "step:s13#1"
+     ],
+     "result": 16,
+     "reason": "8 + 8"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": [
+      4
+     ],
+     "reason": "write two lengths, 4, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": [
+      6,
+      1
+     ],
+     "reason": "write two widths, 16, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s19",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s17#0",
+      "step:s18#0"
+     ],
+     "result": 10,
+     "reason": "add the ones digits: 4 + 6"
+    },
+    {
+     "id": "s20",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": "carry",
+     "reason": "10 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": 0,
+     "reason": "keep the 0 in the ones"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 10 goes to the tens as 1"
+    },
+    {
+     "id": "s23",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s18#1",
+      "step:s22"
+     ],
+     "result": 2,
+     "reason": "and the 1 carried into the tens: 1 + 1"
+    },
+    {
+     "id": "s24",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s23",
+      "step:s21"
+     ],
+     "result": 20,
+     "reason": "read the sum off the chart: 20"
+    },
+    {
+     "id": "s26",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s7",
+      "step:s10"
+     ],
+     "result": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "reason": "the new rectangle has two sides of 4 and two of 4"
+    },
+    {
+     "id": "s27",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s26#0",
+      "step:s26#0"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s28",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s26#1",
+      "step:s26#1"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s29",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s27",
+      "step:s28"
+     ],
+     "result": 16,
+     "reason": "8 + 8"
+    },
+    {
+     "id": "s30",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s29",
+      "step:s25"
+     ],
+     "result": false,
+     "reason": "16 around against 20 around: the perimeter is different"
+    },
+    {
+     "id": "s31",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s7",
+      "step:s10"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "4 by 4"
+    }
+   ]
+  },
+  {
+   "method": "taught: 3 leaves some over, then 4 by 4: the perimeters by double a length plus a width",
+   "answer": "step:s25",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.divide",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": "÷",
+     "reason": "divide: 16 ÷ 2",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": 8,
+     "reason": "16 ÷ 2: 2 × 8 = 16"
+    },
+    {
+     "id": "s3",
+     "rule": "rect.meth_divide",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s2"
+     ],
+     "result": "choose a side and divide",
+     "reason": "choose a side and divide",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s4",
+     "rule": "fac.pick_side",
+     "inputs": [
+      "given:A"
+     ],
+     "result": 3,
+     "reason": "try 3 as a side"
+    },
+    {
+     "id": "s5",
+     "rule": "test.divides",
+     "inputs": [
+      "given:A",
+      "step:s4"
+     ],
+     "result": false,
+     "reason": "is 16 in the 3s facts?"
+    },
+    {
+     "id": "s6",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "go on",
+     "reason": "3 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s7",
+     "rule": "fac.pick_side",
+     "inputs": [
+      "given:A"
+     ],
+     "result": 4,
+     "reason": "try 4 as a side"
+    },
+    {
+     "id": "s8",
+     "rule": "test.divides",
+     "inputs": [
+      "given:A",
+      "step:s7"
+     ],
+     "result": true,
+     "reason": "is 16 in the 4s facts?"
+    },
+    {
+     "id": "s9",
+     "rule": "fac.decide_pair",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": "write the pair",
+     "reason": "4 divides it: write 4 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s10",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "step:s7"
+     ],
+     "result": 4,
+     "reason": "16 ÷ 4: 4 × 4 = 16"
+    },
+    {
+     "id": "s11",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s7",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "4 is not 2"
+    },
+    {
+     "id": "s12",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s7",
+      "step:s2"
+     ],
+     "result": false,
+     "reason": "4 is not 8, so the 4 by 4 rectangle is a different one"
+    },
+    {
+     "id": "s13",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s2"
+     ],
+     "result": [
+      2,
+      8,
+      2,
+      8
+     ],
+     "reason": "the first rectangle has two sides of 2 and two of 8"
+    },
+    {
+     "id": "s14",
+     "rule": "meth.double_sum",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "double a length plus a width",
+     "reason": "double a length plus a width",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths, for both rectangles"
+    },
+    {
+     "id": "s15",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s13#0",
+      "step:s13#1"
+     ],
+     "result": 10,
+     "reason": "2 + 8"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write a length and a width, 10, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s16#0",
+      "step:s16#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s18",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s16#1",
+      "step:s16#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s19",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s18",
+      "step:s17"
+     ],
+     "result": 20,
+     "reason": "read the sum off the chart: 20"
+    },
+    {
+     "id": "s21",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s7",
+      "step:s10"
+     ],
+     "result": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "reason": "the new rectangle has two sides of 4 and two of 4"
+    },
+    {
+     "id": "s22",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s21#0",
+      "step:s21#1"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s23",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s22",
+      "step:s22"
+     ],
+     "result": 16,
+     "reason": "8 + 8"
+    },
+    {
+     "id": "s24",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s23",
+      "step:s20"
+     ],
+     "result": false,
+     "reason": "16 around against 20 around: the perimeter is different"
+    },
+    {
+     "id": "s25",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s7",
+      "step:s10"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "4 by 4"
+    }
+   ]
+  },
+  {
+   "method": "taught: 3 leaves some over, then 4 by 4: the factor from 16 and 2 by ×",
+   "answer": "step:s23",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 2 × ? = 16",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "given:l",
+      "given:A"
+     ],
+     "result": 8,
+     "reason": "2 × what is 16? 8"
+    },
+    {
+     "id": "s3",
+     "rule": "rect.meth_divide",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s2"
+     ],
+     "result": "choose a side and divide",
+     "reason": "choose a side and divide",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s4",
+     "rule": "fac.pick_side",
+     "inputs": [
+      "given:A"
+     ],
+     "result": 3,
+     "reason": "try 3 as a side"
+    },
+    {
+     "id": "s5",
+     "rule": "test.divides",
+     "inputs": [
+      "given:A",
+      "step:s4"
+     ],
+     "result": false,
+     "reason": "is 16 in the 3s facts?"
+    },
+    {
+     "id": "s6",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "go on",
+     "reason": "3 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s7",
+     "rule": "fac.pick_side",
+     "inputs": [
+      "given:A"
+     ],
+     "result": 4,
+     "reason": "try 4 as a side"
+    },
+    {
+     "id": "s8",
+     "rule": "test.divides",
+     "inputs": [
+      "given:A",
+      "step:s7"
+     ],
+     "result": true,
+     "reason": "is 16 in the 4s facts?"
+    },
+    {
+     "id": "s9",
+     "rule": "fac.decide_pair",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": "write the pair",
+     "reason": "4 divides it: write 4 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s10",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "step:s7"
+     ],
+     "result": 4,
+     "reason": "16 ÷ 4: 4 × 4 = 16"
+    },
+    {
+     "id": "s11",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s7",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "4 is not 2"
+    },
+    {
+     "id": "s12",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s7",
+      "step:s2"
+     ],
+     "result": false,
+     "reason": "4 is not 8, so the 4 by 4 rectangle is a different one"
+    },
+    {
+     "id": "s13",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s2"
+     ],
+     "result": [
+      2,
+      8,
+      2,
+      8
+     ],
+     "reason": "the first rectangle has two sides of 2 and two of 8"
+    },
+    {
+     "id": "s14",
+     "rule": "meth.add_sides",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "add the four sides",
+     "reason": "add the four sides",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths, for both rectangles"
+    },
+    {
+     "id": "s15",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s13#0",
+      "step:s13#1"
+     ],
+     "result": 10,
+     "reason": "2 + 8"
+    },
+    {
+     "id": "s16",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s15",
+      "step:s13#2"
+     ],
+     "result": 12,
+     "reason": "10 + 2"
+    },
+    {
+     "id": "s17",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s16",
+      "step:s13#3"
+     ],
+     "result": 20,
+     "reason": "12 + 8"
+    },
+    {
+     "id": "s18",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s7",
+      "step:s10"
+     ],
+     "result": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "reason": "the new rectangle has two sides of 4 and two of 4"
+    },
+    {
+     "id": "s19",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s18#0",
+      "step:s18#1"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s20",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s19",
+      "step:s18#2"
+     ],
+     "result": 12,
+     "reason": "8 + 4"
+    },
+    {
+     "id": "s21",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s20",
+      "step:s18#3"
+     ],
+     "result": 16,
+     "reason": "12 + 4"
+    },
+    {
+     "id": "s22",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s21",
+      "step:s17"
+     ],
+     "result": false,
+     "reason": "16 around against 20 around: the perimeter is different"
+    },
+    {
+     "id": "s23",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s7",
+      "step:s10"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "4 by 4"
+    }
+   ]
+  },
+  {
+   "method": "taught: 3 leaves some over, then 4 by 4: the factor from 16 and 2 by ×, the perimeters by double each side and add",
+   "answer": "step:s31",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 2 × ? = 16",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "given:l",
+      "given:A"
+     ],
+     "result": 8,
+     "reason": "2 × what is 16? 8"
+    },
+    {
+     "id": "s3",
+     "rule": "rect.meth_divide",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s2"
+     ],
+     "result": "choose a side and divide",
+     "reason": "choose a side and divide",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s4",
+     "rule": "fac.pick_side",
+     "inputs": [
+      "given:A"
+     ],
+     "result": 3,
+     "reason": "try 3 as a side"
+    },
+    {
+     "id": "s5",
+     "rule": "test.divides",
+     "inputs": [
+      "given:A",
+      "step:s4"
+     ],
+     "result": false,
+     "reason": "is 16 in the 3s facts?"
+    },
+    {
+     "id": "s6",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "go on",
+     "reason": "3 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s7",
+     "rule": "fac.pick_side",
+     "inputs": [
+      "given:A"
+     ],
+     "result": 4,
+     "reason": "try 4 as a side"
+    },
+    {
+     "id": "s8",
+     "rule": "test.divides",
+     "inputs": [
+      "given:A",
+      "step:s7"
+     ],
+     "result": true,
+     "reason": "is 16 in the 4s facts?"
+    },
+    {
+     "id": "s9",
+     "rule": "fac.decide_pair",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": "write the pair",
+     "reason": "4 divides it: write 4 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s10",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "step:s7"
+     ],
+     "result": 4,
+     "reason": "16 ÷ 4: 4 × 4 = 16"
+    },
+    {
+     "id": "s11",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s7",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "4 is not 2"
+    },
+    {
+     "id": "s12",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s7",
+      "step:s2"
+     ],
+     "result": false,
+     "reason": "4 is not 8, so the 4 by 4 rectangle is a different one"
+    },
+    {
+     "id": "s13",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s2"
+     ],
+     "result": [
+      2,
+      8,
+      2,
+      8
+     ],
+     "reason": "the first rectangle has two sides of 2 and two of 8"
+    },
+    {
+     "id": "s14",
+     "rule": "meth.twice_each",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "double each side and add",
+     "reason": "double each side and add",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths, for both rectangles"
+    },
+    {
+     "id": "s15",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s13#0",
+      "step:s13#0"
+     ],
+     "result": 4,
+     "reason": "2 + 2"
+    },
+    {
+     "id": "s16",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s13#1",
+      "step:s13#1"
+     ],
+     "result": 16,
+     "reason": "8 + 8"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": [
+      4
+     ],
+     "reason": "write two lengths, 4, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": [
+      6,
+      1
+     ],
+     "reason": "write two widths, 16, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s19",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s17#0",
+      "step:s18#0"
+     ],
+     "result": 10,
+     "reason": "add the ones digits: 4 + 6"
+    },
+    {
+     "id": "s20",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": "carry",
+     "reason": "10 is 10 or more: carry to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": 0,
+     "reason": "keep the 0 in the ones"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": 1,
+     "reason": "the 1 ten of 10 goes to the tens as 1"
+    },
+    {
+     "id": "s23",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s18#1",
+      "step:s22"
+     ],
+     "result": 2,
+     "reason": "and the 1 carried into the tens: 1 + 1"
+    },
+    {
+     "id": "s24",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s23",
+      "step:s21"
+     ],
+     "result": 20,
+     "reason": "read the sum off the chart: 20"
+    },
+    {
+     "id": "s26",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s7",
+      "step:s10"
+     ],
+     "result": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "reason": "the new rectangle has two sides of 4 and two of 4"
+    },
+    {
+     "id": "s27",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s26#0",
+      "step:s26#0"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s28",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s26#1",
+      "step:s26#1"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s29",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s27",
+      "step:s28"
+     ],
+     "result": 16,
+     "reason": "8 + 8"
+    },
+    {
+     "id": "s30",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s29",
+      "step:s25"
+     ],
+     "result": false,
+     "reason": "16 around against 20 around: the perimeter is different"
+    },
+    {
+     "id": "s31",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s7",
+      "step:s10"
+     ],
+     "result": [
+      4,
+      4
+     ],
+     "reason": "4 by 4"
+    }
+   ]
+  },
+  {
+   "method": "taught: 3 leaves some over, then 4 by 4: the factor from 16 and 2 by ×, the perimeters by double a length plus a width",
+   "answer": "step:s25",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "given:A",
+      "given:l"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 2 × ? = 16",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "given:l",
+      "given:A"
+     ],
+     "result": 8,
+     "reason": "2 × what is 16? 8"
+    },
+    {
+     "id": "s3",
+     "rule": "rect.meth_divide",
+     "inputs": [
+      "given:A",
+      "given:l",
+      "step:s2"
+     ],
+     "result": "choose a side and divide",
+     "reason": "choose a side and divide",
+     "kind": "decision",
+     "options": [
+      "1 by the area",
+      "recall a times fact",
+      "choose a side and divide"
+     ],
+     "feature": "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables"
+    },
+    {
+     "id": "s4",
+     "rule": "fac.pick_side",
+     "inputs": [
+      "given:A"
+     ],
+     "result": 3,
+     "reason": "try 3 as a side"
+    },
+    {
+     "id": "s5",
+     "rule": "test.divides",
+     "inputs": [
+      "given:A",
+      "step:s4"
+     ],
+     "result": false,
+     "reason": "is 16 in the 3s facts?"
+    },
+    {
+     "id": "s6",
+     "rule": "fac.decide_go_on",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "go on",
+     "reason": "3 does not divide it: no pair, go on",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s7",
+     "rule": "fac.pick_side",
+     "inputs": [
+      "given:A"
+     ],
+     "result": 4,
+     "reason": "try 4 as a side"
+    },
+    {
+     "id": "s8",
+     "rule": "test.divides",
+     "inputs": [
+      "given:A",
+      "step:s7"
+     ],
+     "result": true,
+     "reason": "is 16 in the 4s facts?"
+    },
+    {
+     "id": "s9",
+     "rule": "fac.decide_pair",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": "write the pair",
+     "reason": "4 divides it: write 4 and its partner",
+     "kind": "decision",
+     "options": [
+      "write the pair",
+      "go on"
+     ],
+     "feature": "the number tried divides with nothing left"
+    },
+    {
+     "id": "s10",
+     "rule": "div.fact",
+     "inputs": [
+      "given:A",
+      "step:s7"
+     ],
+     "result": 4,
+     "reason": "16 ÷ 4: 4 × 4 = 16"
+    },
+    {
+     "id": "s11",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s7",
+      "given:l"
+     ],
+     "result": false,
+     "reason": "4 is not 2"
+    },
+    {
+     "id": "s12",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s7",
+      "step:s2"
+     ],
+     "result": false,
+     "reason": "4 is not 8, so the 4 by 4 rectangle is a different one"
+    },
+    {
+     "id": "s13",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "given:l",
+      "step:s2"
+     ],
+     "result": [
+      2,
+      8,
+      2,
+      8
+     ],
+     "reason": "the first rectangle has two sides of 2 and two of 8"
+    },
+    {
+     "id": "s14",
+     "rule": "meth.double_sum",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "double a length plus a width",
+     "reason": "double a length plus a width",
+     "kind": "decision",
+     "options": [
+      "add the four sides",
+      "double a length plus a width",
+      "double each side and add"
+     ],
+     "feature": "each works: the four sides are two lengths and two widths, for both rectangles"
+    },
+    {
+     "id": "s15",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s13#0",
+      "step:s13#1"
+     ],
+     "result": 10,
+     "reason": "2 + 8"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write a length and a width, 10, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s16#0",
+      "step:s16#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s18",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s16#1",
+      "step:s16#1"
+     ],
+     "result": 2,
+     "reason": "add the tens digits: 1 + 1"
+    },
+    {
+     "id": "s19",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s18",
+      "step:s17"
+     ],
+     "result": 20,
+     "reason": "read the sum off the chart: 20"
+    },
+    {
+     "id": "s21",
+     "rule": "geo.rect_sides",
+     "inputs": [
+      "step:s7",
+      "step:s10"
+     ],
+     "result": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "reason": "the new rectangle has two sides of 4 and two of 4"
+    },
+    {
+     "id": "s22",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s21#0",
+      "step:s21#1"
+     ],
+     "result": 8,
+     "reason": "4 + 4"
+    },
+    {
+     "id": "s23",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s22",
+      "step:s22"
+     ],
+     "result": 16,
+     "reason": "8 + 8"
+    },
+    {
+     "id": "s24",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s23",
+      "step:s20"
+     ],
+     "result": false,
+     "reason": "16 around against 20 around: the perimeter is different"
+    },
+    {
+     "id": "s25",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s7",
+      "step:s10"
      ],
      "result": [
       4,
