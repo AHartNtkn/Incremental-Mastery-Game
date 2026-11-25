@@ -427,3 +427,12 @@ build rules; details in
 - **Independent review of the Euclid DAG (Claude decided each
   recommendation):** see `content/euclid-book1/LOG.md` item 35. The
   general rules are note 15 §7.15.
+
+## 2026-11-25: Anthony is the future Euclid learner; reports carry no Euclid content
+
+- **Rule (Anthony, via coordinator):** Book I was chosen because Anthony
+  does not know it, and he will learn it with the game. Reports to him
+  carry process, procedure and numbers only: no specific theorems,
+  constructions, proof strategies or problem content. The content files
+  in `content/euclid-book1/` remain in the repo; he chooses whether to
+  open them.
