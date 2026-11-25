@@ -15,6 +15,11 @@ sketches; nothing here extends them.
 
 ## 0. Short answer
 
+> **Superseded in part (2026-11-25).** Note 15 §7.16 (with rules 8–13
+> from note 40) governs: the stored worked solution is the trace, and the
+> interface is derived from it. Route search below still runs, to find
+> untraced methods, shortcuts and ties, never to supply a trace.
+
 1. **The interface is the trace.** Today `traces.py` lists each problem's
    routes by hand. From now on a gate problem's routes are *computed* by
    running its interface headless and enumerating every successful route
@@ -67,6 +72,9 @@ apart, and nobody notices. Three concrete ways they drift:
   gate for one of them shows whether they separate.
 
 So the trace is read off the interface, and the hand trace is a test.
+(Superseded by note 15 §7.16 and note 40 F4: the trace is written and
+checked first; these drifts are caught by the conformance gate G10, which
+fails any admitted route that matches no stored trace.)
 
 ## 2. The skill-module contract
 
