@@ -1,0 +1,2307 @@
+{
+ "schema": "mastery-dag/1",
+ "subject": "grade4",
+ "built": "d3323c0f7fb8",
+ "base": {
+  "op.gesture": "operate the interface: drag, drop, tap, type a digit",
+  "op.read": "read a numeral, a fraction or a mixed number as written",
+  "op.addsub100": "add or subtract two whole numbers within 100 (grade 2 fluency), incl. single-digit facts",
+  "op.cmp1000": "compare two whole numbers below 1000",
+  "op.halve": "halve or double a whole number below 200"
+ },
+ "units": {
+  "pv.place": {
+   "title": "Place value chart",
+   "role": "execute",
+   "caption": "put each digit of a whole number in its column of the place-value chart"
+  },
+  "pv.compare": {
+   "title": "Compare big numbers",
+   "role": "infer",
+   "caption": "from two numbers aligned in the chart, state <, > or = by the first column where they differ"
+  },
+  "rnd.round": {
+   "title": "Rounding",
+   "role": "execute",
+   "caption": "write a number rounded to a given place"
+  },
+  "add.col": {
+   "title": "Column addition",
+   "role": "execute",
+   "caption": "write the ones digit of a column's total (digits plus any carry)"
+  },
+  "add.carry": {
+   "title": "Carrying",
+   "role": "execute",
+   "caption": "when a column's total is 10 or more, carry its tens digit to the next column"
+  },
+  "sub.col": {
+   "title": "Column subtraction",
+   "role": "execute",
+   "caption": "write the difference of a column (top digit minus bottom digit)"
+  },
+  "sub.borrow": {
+   "title": "Borrowing",
+   "role": "execute",
+   "caption": "when a top digit is too small, take one from the next column (across zeros too) and add ten"
+  },
+  "mul.fact": {
+   "title": "Times tables",
+   "role": "execute",
+   "caption": "a single-digit product, 0-10 by 0-10"
+  },
+  "div.fact": {
+   "title": "Division facts",
+   "role": "execute",
+   "caption": "an exact quotient within the 10 by 10 table"
+  },
+  "mul.ten": {
+   "title": "Times tens and hundreds",
+   "role": "execute",
+   "caption": "multiply a one-digit number by 10, 100, 1000 or a multiple of them (6 x 300)"
+  },
+  "mul.col": {
+   "title": "Column multiplication",
+   "role": "execute",
+   "caption": "write the ones digit of a column's product plus any carry, multiplying by a one-digit number"
+  },
+  "mul.2d": {
+   "title": "Two-digit multiplier",
+   "role": "execute",
+   "caption": "start the tens row one place left (placeholder zero) and multiply by the tens digit, then add the rows"
+  },
+  "div.quot": {
+   "title": "How many times it fits",
+   "role": "execute",
+   "caption": "the largest whole number q with d x q not more than n (n < 100, d one digit)"
+  },
+  "div.rem": {
+   "title": "Remainders",
+   "role": "execute",
+   "caption": "the remainder n - d x q once q is chosen"
+  },
+  "div.long": {
+   "title": "Long division",
+   "role": "execute",
+   "caption": "bring down the next digit and continue (quotient digits placed above their columns, 0 where it does not fit)"
+  },
+  "fac.pairs": {
+   "title": "Factor pairs",
+   "role": "execute",
+   "caption": "list every factor pair of a whole number up to 100, in order, and stop when the pairs meet"
+  },
+  "frac.equiv": {
+   "title": "Equivalent fractions",
+   "role": "execute",
+   "caption": "rewrite a fraction with a given denominator by scaling top and bottom by the same number"
+  },
+  "frac.compare": {
+   "title": "Comparing fractions",
+   "role": "infer",
+   "caption": "compare two fractions with different denominators by rewriting to a common one"
+  },
+  "frac.add_like": {
+   "title": "Adding fractions",
+   "role": "execute",
+   "caption": "add two fractions with the same denominator"
+  },
+  "frac.sub_like": {
+   "title": "Subtracting fractions",
+   "role": "execute",
+   "caption": "subtract two fractions with the same denominator"
+  },
+  "mix.split": {
+   "title": "Improper to mixed",
+   "role": "execute",
+   "caption": "write an improper fraction as a mixed number (quotient whole, remainder over the denominator)"
+  },
+  "mix.join": {
+   "title": "Mixed to improper",
+   "role": "execute",
+   "caption": "write a mixed number as an improper fraction"
+  },
+  "mix.combine": {
+   "title": "Adding mixed numbers",
+   "role": "execute",
+   "caption": "add or subtract mixed numbers with like denominators, wholes and fractions separately"
+  },
+  "mix.rename": {
+   "title": "Renaming mixed numbers",
+   "role": "execute",
+   "caption": "rename a mixed number by taking one whole into the fraction (3 1/4 = 2 5/4) so the fraction part can be subtracted"
+  },
+  "frac.times_whole": {
+   "title": "Fraction times whole",
+   "role": "execute",
+   "caption": "multiply a fraction by a whole number"
+  },
+  "dec.write": {
+   "title": "Tenths and hundredths",
+   "role": "execute",
+   "caption": "write a fraction or mixed number with denominator 10 or 100 as a decimal in the chart"
+  },
+  "dec.place": {
+   "title": "Decimal chart",
+   "role": "execute",
+   "caption": "put each digit of a decimal (to hundredths) in its column, aligned by the decimal point"
+  },
+  "geo.area": {
+   "title": "Area",
+   "role": "execute",
+   "caption": "area of a rectangle from its side lengths, in square units"
+  },
+  "geo.perim": {
+   "title": "Perimeter",
+   "role": "execute",
+   "caption": "perimeter of a rectangle from its side lengths"
+  },
+  "geo.side": {
+   "title": "Missing side",
+   "role": "execute",
+   "caption": "a rectangle's missing side from its area and the other side"
+  },
+  "ang.measure": {
+   "title": "Measuring angles",
+   "role": "execute",
+   "caption": "measure an angle with the protractor (centre, baseline, which scale)"
+  },
+  "ang.draw": {
+   "title": "Drawing angles",
+   "role": "execute",
+   "caption": "draw an angle of a given measure with the protractor"
+  },
+  "ang.add": {
+   "title": "Adding angles",
+   "role": "execute",
+   "caption": "find an unknown angle from a whole angle and its other part (angles add)"
+  },
+  "unit.factor": {
+   "title": "Unit sizes",
+   "role": "execute",
+   "caption": "how many of the smaller unit make one of the larger (1 km = 1000 m, 1 h = 60 min)"
+  },
+  "unit.convert": {
+   "title": "Converting units",
+   "role": "execute",
+   "caption": "convert a whole number of a larger unit into the smaller unit"
+  }
+ },
+ "topics": {
+  "place_value": [
+   "pv.place",
+   "pv.compare"
+  ],
+  "rounding": [
+   "rnd.round"
+  ],
+  "add_multi": [
+   "add.col",
+   "add.carry"
+  ],
+  "sub_multi": [
+   "sub.col",
+   "sub.borrow"
+  ],
+  "mult_facts": [
+   "mul.fact"
+  ],
+  "mult_1digit": [
+   "mul.ten",
+   "mul.col",
+   "mul.1d"
+  ],
+  "mult_2digit": [
+   "mul.2d",
+   "mul.2d_full"
+  ],
+  "div_facts": [
+   "div.fact"
+  ],
+  "div_remainder": [
+   "div.quot",
+   "div.rem"
+  ],
+  "long_division": [
+   "div.long"
+  ],
+  "factors": [
+   "fac.pairs"
+  ],
+  "equiv_fractions": [
+   "frac.equiv"
+  ],
+  "compare_frac": [
+   "frac.compare"
+  ],
+  "add_frac_like": [
+   "frac.add_like",
+   "frac.sub_like"
+  ],
+  "mixed_numbers": [
+   "mix.join",
+   "mix.combine",
+   "mix.rename",
+   "mix.split",
+   "mix.regroup"
+  ],
+  "frac_times_whole": [
+   "frac.times_whole"
+  ],
+  "decimals": [
+   "dec.write",
+   "dec.place",
+   "dec.add"
+  ],
+  "compare_dec": [
+   "dec.compare"
+  ],
+  "word_problems": [
+   "ms.chain"
+  ],
+  "area_perimeter": [
+   "geo.perim",
+   "geo.area",
+   "geo.side"
+  ],
+  "angles": [
+   "ang.measure",
+   "ang.draw",
+   "ang.add"
+  ],
+  "unit_conversion": [
+   "unit.factor",
+   "unit.convert"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "pv.place",
+   "title": "Place value chart",
+   "topic": "place_value",
+   "newUnit": "pv.place",
+   "prereqs": [],
+   "components": [
+    "pv.place"
+   ],
+   "gate": [
+    "pv.place/main"
+   ],
+   "lesson": [],
+   "target": null
+  },
+  {
+   "id": "mul.fact",
+   "title": "Times tables",
+   "topic": "mult_facts",
+   "newUnit": "mul.fact",
+   "prereqs": [],
+   "components": [
+    "mul.fact"
+   ],
+   "gate": [
+    "mul.fact/main"
+   ],
+   "lesson": [],
+   "target": null
+  },
+  {
+   "id": "div.fact",
+   "title": "Division facts",
+   "topic": "div_facts",
+   "newUnit": "div.fact",
+   "prereqs": [],
+   "components": [
+    "div.fact"
+   ],
+   "gate": [
+    "div.fact/main"
+   ],
+   "lesson": [],
+   "target": null
+  },
+  {
+   "id": "frac.add_like",
+   "title": "Adding fractions",
+   "topic": "add_frac_like",
+   "newUnit": "frac.add_like",
+   "prereqs": [],
+   "components": [
+    "frac.add_like"
+   ],
+   "gate": [
+    "frac.add_like/main"
+   ],
+   "lesson": [],
+   "target": null
+  },
+  {
+   "id": "frac.sub_like",
+   "title": "Subtracting fractions",
+   "topic": "add_frac_like",
+   "newUnit": "frac.sub_like",
+   "prereqs": [],
+   "components": [
+    "frac.sub_like"
+   ],
+   "gate": [
+    "frac.sub_like/main"
+   ],
+   "lesson": [],
+   "target": null
+  },
+  {
+   "id": "dec.write",
+   "title": "Tenths and hundredths",
+   "topic": "decimals",
+   "newUnit": "dec.write",
+   "prereqs": [],
+   "components": [
+    "dec.write"
+   ],
+   "gate": [
+    "dec.write/main"
+   ],
+   "lesson": [],
+   "target": "4.NF.6"
+  },
+  {
+   "id": "dec.place",
+   "title": "Decimal chart",
+   "topic": "decimals",
+   "newUnit": "dec.place",
+   "prereqs": [],
+   "components": [
+    "dec.place"
+   ],
+   "gate": [
+    "dec.place/main"
+   ],
+   "lesson": [],
+   "target": null
+  },
+  {
+   "id": "geo.perim",
+   "title": "Perimeter",
+   "topic": "area_perimeter",
+   "newUnit": "geo.perim",
+   "prereqs": [],
+   "components": [
+    "geo.perim"
+   ],
+   "gate": [
+    "geo.perim/main"
+   ],
+   "lesson": [],
+   "target": "4.MD.3 perimeter"
+  },
+  {
+   "id": "ang.measure",
+   "title": "Measuring angles",
+   "topic": "angles",
+   "newUnit": "ang.measure",
+   "prereqs": [],
+   "components": [
+    "ang.measure"
+   ],
+   "gate": [
+    "ang.measure/main"
+   ],
+   "lesson": [],
+   "target": "4.MD.6 measure"
+  },
+  {
+   "id": "ang.draw",
+   "title": "Drawing angles",
+   "topic": "angles",
+   "newUnit": "ang.draw",
+   "prereqs": [],
+   "components": [
+    "ang.draw"
+   ],
+   "gate": [
+    "ang.draw/main"
+   ],
+   "lesson": [],
+   "target": "4.MD.6 draw"
+  },
+  {
+   "id": "ang.add",
+   "title": "Adding angles",
+   "topic": "angles",
+   "newUnit": "ang.add",
+   "prereqs": [],
+   "components": [
+    "ang.add"
+   ],
+   "gate": [
+    "ang.add/main"
+   ],
+   "lesson": [],
+   "target": "4.MD.7"
+  },
+  {
+   "id": "unit.factor",
+   "title": "Unit sizes",
+   "topic": "unit_conversion",
+   "newUnit": "unit.factor",
+   "prereqs": [],
+   "components": [
+    "unit.factor"
+   ],
+   "gate": [
+    "unit.factor/main"
+   ],
+   "lesson": [],
+   "target": null
+  },
+  {
+   "id": "pv.compare",
+   "title": "Compare big numbers",
+   "topic": "place_value",
+   "newUnit": "pv.compare",
+   "prereqs": [
+    "pv.place"
+   ],
+   "components": [
+    "pv.compare",
+    "pv.place"
+   ],
+   "gate": [
+    "pv.compare/main"
+   ],
+   "lesson": [],
+   "target": null
+  },
+  {
+   "id": "rnd.round",
+   "title": "Rounding",
+   "topic": "rounding",
+   "newUnit": "rnd.round",
+   "prereqs": [
+    "pv.place"
+   ],
+   "components": [
+    "pv.place",
+    "rnd.round"
+   ],
+   "gate": [
+    "rnd.round/main"
+   ],
+   "lesson": [],
+   "target": null
+  },
+  {
+   "id": "add.col",
+   "title": "Column addition",
+   "topic": "add_multi",
+   "newUnit": "add.col",
+   "prereqs": [
+    "pv.place"
+   ],
+   "components": [
+    "add.col",
+    "pv.place"
+   ],
+   "gate": [
+    "add.col/main"
+   ],
+   "lesson": [],
+   "target": null
+  },
+  {
+   "id": "sub.col",
+   "title": "Column subtraction",
+   "topic": "sub_multi",
+   "newUnit": "sub.col",
+   "prereqs": [
+    "pv.place"
+   ],
+   "components": [
+    "pv.place",
+    "sub.col"
+   ],
+   "gate": [
+    "sub.col/main"
+   ],
+   "lesson": [],
+   "target": null
+  },
+  {
+   "id": "mul.ten",
+   "title": "Times tens and hundreds",
+   "topic": "mult_1digit",
+   "newUnit": "mul.ten",
+   "prereqs": [
+    "mul.fact"
+   ],
+   "components": [
+    "mul.fact",
+    "mul.ten"
+   ],
+   "gate": [
+    "mul.ten/main"
+   ],
+   "lesson": [],
+   "target": null
+  },
+  {
+   "id": "mul.col",
+   "title": "Column multiplication",
+   "topic": "mult_1digit",
+   "newUnit": "mul.col",
+   "prereqs": [
+    "mul.fact",
+    "pv.place"
+   ],
+   "components": [
+    "mul.col",
+    "mul.fact",
+    "pv.place"
+   ],
+   "gate": [
+    "mul.col/main"
+   ],
+   "lesson": [],
+   "target": null
+  },
+  {
+   "id": "div.quot",
+   "title": "How many times it fits",
+   "topic": "div_remainder",
+   "newUnit": "div.quot",
+   "prereqs": [
+    "mul.fact"
+   ],
+   "components": [
+    "div.quot",
+    "mul.fact"
+   ],
+   "gate": [
+    "div.quot/main"
+   ],
+   "lesson": [],
+   "target": null
+  },
+  {
+   "id": "fac.pairs",
+   "title": "Factor pairs",
+   "topic": "factors",
+   "newUnit": "fac.pairs",
+   "prereqs": [
+    "div.fact"
+   ],
+   "components": [
+    "div.fact",
+    "fac.pairs"
+   ],
+   "gate": [
+    "fac.pairs/main"
+   ],
+   "lesson": [],
+   "target": "4.OA.4"
+  },
+  {
+   "id": "frac.equiv",
+   "title": "Equivalent fractions",
+   "topic": "equiv_fractions",
+   "newUnit": "frac.equiv",
+   "prereqs": [
+    "div.fact",
+    "mul.fact"
+   ],
+   "components": [
+    "div.fact",
+    "frac.equiv",
+    "mul.fact"
+   ],
+   "gate": [
+    "frac.equiv/up",
+    "frac.equiv/down"
+   ],
+   "lesson": [],
+   "target": "4.NF.1"
+  },
+  {
+   "id": "mix.join",
+   "title": "Mixed to improper",
+   "topic": "mixed_numbers",
+   "newUnit": "mix.join",
+   "prereqs": [
+    "mul.fact"
+   ],
+   "components": [
+    "mix.join",
+    "mul.fact"
+   ],
+   "gate": [
+    "mix.join/main"
+   ],
+   "lesson": [],
+   "target": null
+  },
+  {
+   "id": "mix.combine",
+   "title": "Adding mixed numbers",
+   "topic": "mixed_numbers",
+   "newUnit": "mix.combine",
+   "prereqs": [
+    "frac.add_like",
+    "frac.sub_like"
+   ],
+   "components": [
+    "frac.add_like",
+    "frac.sub_like",
+    "mix.combine"
+   ],
+   "gate": [
+    "mix.combine/add",
+    "mix.combine/sub"
+   ],
+   "lesson": [],
+   "target": null
+  },
+  {
+   "id": "frac.times_whole",
+   "title": "Fraction times whole",
+   "topic": "frac_times_whole",
+   "newUnit": "frac.times_whole",
+   "prereqs": [
+    "mul.fact"
+   ],
+   "components": [
+    "frac.times_whole",
+    "mul.fact"
+   ],
+   "gate": [
+    "frac.times_whole/main"
+   ],
+   "lesson": [],
+   "target": "4.NF.4"
+  },
+  {
+   "id": "geo.area",
+   "title": "Area",
+   "topic": "area_perimeter",
+   "newUnit": "geo.area",
+   "prereqs": [
+    "mul.fact"
+   ],
+   "components": [
+    "geo.area",
+    "mul.fact"
+   ],
+   "gate": [
+    "geo.area/main"
+   ],
+   "lesson": [],
+   "target": "4.MD.3 area"
+  },
+  {
+   "id": "geo.side",
+   "title": "Missing side",
+   "topic": "area_perimeter",
+   "newUnit": "geo.side",
+   "prereqs": [
+    "div.fact"
+   ],
+   "components": [
+    "div.fact",
+    "geo.side"
+   ],
+   "gate": [
+    "geo.side/main"
+   ],
+   "lesson": [],
+   "target": null
+  },
+  {
+   "id": "add.carry",
+   "title": "Carrying",
+   "topic": "add_multi",
+   "newUnit": "add.carry",
+   "prereqs": [
+    "add.col"
+   ],
+   "components": [
+    "add.carry",
+    "add.col",
+    "pv.place"
+   ],
+   "gate": [
+    "add.carry/main"
+   ],
+   "lesson": [],
+   "target": "4.NBT.4 add"
+  },
+  {
+   "id": "sub.borrow",
+   "title": "Borrowing",
+   "topic": "sub_multi",
+   "newUnit": "sub.borrow",
+   "prereqs": [
+    "sub.col"
+   ],
+   "components": [
+    "pv.place",
+    "sub.borrow",
+    "sub.col"
+   ],
+   "gate": [
+    "sub.borrow/main"
+   ],
+   "lesson": [],
+   "target": "4.NBT.4 subtract"
+  },
+  {
+   "id": "mul.2d",
+   "title": "Two-digit multiplier",
+   "topic": "mult_2digit",
+   "newUnit": "mul.2d",
+   "prereqs": [
+    "add.col",
+    "mul.col"
+   ],
+   "components": [
+    "add.col",
+    "mul.2d",
+    "mul.col",
+    "mul.fact",
+    "pv.place"
+   ],
+   "gate": [
+    "mul.2d/main"
+   ],
+   "lesson": [],
+   "target": null
+  },
+  {
+   "id": "div.rem",
+   "title": "Remainders",
+   "topic": "div_remainder",
+   "newUnit": "div.rem",
+   "prereqs": [
+    "div.quot"
+   ],
+   "components": [
+    "div.quot",
+    "div.rem",
+    "mul.fact"
+   ],
+   "gate": [
+    "div.rem/main"
+   ],
+   "lesson": [],
+   "target": "4.NBT.6 one step"
+  },
+  {
+   "id": "frac.compare",
+   "title": "Comparing fractions",
+   "topic": "compare_frac",
+   "newUnit": "frac.compare",
+   "prereqs": [
+    "frac.equiv"
+   ],
+   "components": [
+    "div.fact",
+    "frac.compare",
+    "frac.equiv",
+    "mul.fact"
+   ],
+   "gate": [
+    "frac.compare/main"
+   ],
+   "lesson": [],
+   "target": "4.NF.2"
+  },
+  {
+   "id": "mix.rename",
+   "title": "Renaming mixed numbers",
+   "topic": "mixed_numbers",
+   "newUnit": "mix.rename",
+   "prereqs": [
+    "mix.combine"
+   ],
+   "components": [
+    "frac.sub_like",
+    "mix.combine",
+    "mix.rename"
+   ],
+   "gate": [
+    "mix.rename/main"
+   ],
+   "lesson": [],
+   "target": "4.NF.3c subtract"
+  },
+  {
+   "id": "dec.add",
+   "title": "Adding tenths and hundredths",
+   "topic": "decimals",
+   "newUnit": null,
+   "prereqs": [
+    "frac.add_like",
+    "frac.equiv"
+   ],
+   "components": [
+    "div.fact",
+    "frac.add_like",
+    "frac.equiv",
+    "mul.fact"
+   ],
+   "gate": [
+    "dec.add/main"
+   ],
+   "lesson": [],
+   "target": "4.NF.5"
+  },
+  {
+   "id": "dec.compare",
+   "title": "Comparing decimals",
+   "topic": "compare_dec",
+   "newUnit": null,
+   "prereqs": [
+    "dec.place",
+    "pv.compare"
+   ],
+   "components": [
+    "dec.place",
+    "pv.compare"
+   ],
+   "gate": [
+    "dec.compare/main"
+   ],
+   "lesson": [],
+   "target": "4.NF.7"
+  },
+  {
+   "id": "unit.convert",
+   "title": "Converting units",
+   "topic": "unit_conversion",
+   "newUnit": "unit.convert",
+   "prereqs": [
+    "mul.ten",
+    "unit.factor"
+   ],
+   "components": [
+    "mul.fact",
+    "mul.ten",
+    "unit.convert",
+    "unit.factor"
+   ],
+   "gate": [
+    "unit.convert/main"
+   ],
+   "lesson": [],
+   "target": "4.MD.1"
+  },
+  {
+   "id": "mul.1d",
+   "title": "Multiply by one digit",
+   "topic": "mult_1digit",
+   "newUnit": null,
+   "prereqs": [
+    "add.carry",
+    "mul.col"
+   ],
+   "components": [
+    "add.carry",
+    "mul.col",
+    "mul.fact",
+    "pv.place"
+   ],
+   "gate": [
+    "mul.1d/main"
+   ],
+   "lesson": [],
+   "target": "4.NBT.5 by one digit"
+  },
+  {
+   "id": "div.long",
+   "title": "Long division",
+   "topic": "long_division",
+   "newUnit": "div.long",
+   "prereqs": [
+    "div.rem",
+    "pv.place"
+   ],
+   "components": [
+    "div.long",
+    "div.quot",
+    "div.rem",
+    "mul.fact",
+    "pv.place"
+   ],
+   "gate": [
+    "div.long/main"
+   ],
+   "lesson": [],
+   "target": "4.NBT.6"
+  },
+  {
+   "id": "mix.split",
+   "title": "Improper to mixed",
+   "topic": "mixed_numbers",
+   "newUnit": "mix.split",
+   "prereqs": [
+    "div.rem"
+   ],
+   "components": [
+    "div.quot",
+    "div.rem",
+    "mix.split",
+    "mul.fact"
+   ],
+   "gate": [
+    "mix.split/main"
+   ],
+   "lesson": [],
+   "target": null
+  },
+  {
+   "id": "mul.2d_full",
+   "title": "Multiply two-digit numbers",
+   "topic": "mult_2digit",
+   "newUnit": null,
+   "prereqs": [
+    "mul.1d",
+    "mul.2d"
+   ],
+   "components": [
+    "add.carry",
+    "add.col",
+    "mul.2d",
+    "mul.col",
+    "mul.fact",
+    "pv.place"
+   ],
+   "gate": [
+    "mul.2d_full/main"
+   ],
+   "lesson": [],
+   "target": "4.NBT.5 two digits"
+  },
+  {
+   "id": "mix.regroup",
+   "title": "Adding mixed numbers with regrouping",
+   "topic": "mixed_numbers",
+   "newUnit": null,
+   "prereqs": [
+    "mix.combine",
+    "mix.split"
+   ],
+   "components": [
+    "div.quot",
+    "div.rem",
+    "frac.add_like",
+    "mix.combine",
+    "mix.split",
+    "mul.fact"
+   ],
+   "gate": [
+    "mix.regroup/main"
+   ],
+   "lesson": [],
+   "target": "4.NF.3c add"
+  },
+  {
+   "id": "ms.chain",
+   "title": "Two-step calculations",
+   "topic": "word_problems",
+   "newUnit": null,
+   "prereqs": [
+    "div.long",
+    "mul.2d_full"
+   ],
+   "components": [
+    "add.carry",
+    "add.col",
+    "div.long",
+    "div.quot",
+    "div.rem",
+    "mul.2d",
+    "mul.col",
+    "mul.fact",
+    "pv.place"
+   ],
+   "gate": [
+    "ms.chain/main"
+   ],
+   "lesson": [],
+   "target": "4.OA.3 (bare)"
+  }
+ ],
+ "items": {
+  "pv.place/main": {
+   "node": "pv.place",
+   "kind": "gate",
+   "format": "chart",
+   "params": {
+    "digits": [
+     4,
+     6
+    ],
+    "interior_zero": true
+   },
+   "example": {
+    "prompt": "Put 40,702 in the chart.",
+    "answer": "4|0|7|0|2 in ten-thousands..ones"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "pv.place"
+    ]
+   }
+  },
+  "mul.fact/main": {
+   "node": "mul.fact",
+   "kind": "gate",
+   "format": "fact",
+   "params": {
+    "a": [
+     0,
+     10
+    ],
+    "b": [
+     0,
+     10
+    ]
+   },
+   "example": {
+    "prompt": "7 x 8",
+    "answer": "56"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "mul.fact"
+    ]
+   }
+  },
+  "div.fact/main": {
+   "node": "div.fact",
+   "kind": "gate",
+   "format": "fact",
+   "params": {
+    "divisor": [
+     1,
+     10
+    ],
+    "quotient": [
+     0,
+     10
+    ]
+   },
+   "example": {
+    "prompt": "56 / 7",
+    "answer": "8"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "div.fact"
+    ]
+   }
+  },
+  "frac.add_like/main": {
+   "node": "frac.add_like",
+   "kind": "gate",
+   "format": "fraction",
+   "params": {
+    "den": [
+     2,
+     12
+    ],
+    "sum": "< 1"
+   },
+   "example": {
+    "prompt": "3/8 + 4/8",
+    "answer": "7/8"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "frac.add_like"
+    ]
+   }
+  },
+  "frac.sub_like/main": {
+   "node": "frac.sub_like",
+   "kind": "gate",
+   "format": "fraction",
+   "params": {
+    "den": [
+     2,
+     12
+    ]
+   },
+   "example": {
+    "prompt": "7/10 - 3/10",
+    "answer": "4/10"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "frac.sub_like"
+    ]
+   }
+  },
+  "dec.write/main": {
+   "node": "dec.write",
+   "kind": "gate",
+   "format": "dec_chart",
+   "params": {
+    "den": [
+     10,
+     100
+    ],
+    "whole": [
+     0,
+     99
+    ]
+   },
+   "example": {
+    "prompt": "Write 3 7/100 as a decimal.",
+    "answer": "3.07"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "dec.write"
+    ]
+   }
+  },
+  "dec.place/main": {
+   "node": "dec.place",
+   "kind": "gate",
+   "format": "dec_chart",
+   "params": {
+    "whole_digits": [
+     0,
+     2
+    ],
+    "decimals": [
+     1,
+     2
+    ]
+   },
+   "example": {
+    "prompt": "Put 30.4 in the chart.",
+    "answer": "3|0|.|4"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "dec.place"
+    ]
+   }
+  },
+  "geo.perim/main": {
+   "node": "geo.perim",
+   "kind": "gate",
+   "format": "rect",
+   "params": {
+    "sides": [
+     2,
+     25
+    ]
+   },
+   "example": {
+    "prompt": "A 12 m by 9 m rectangle: perimeter?",
+    "answer": "42 m"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "geo.perim"
+    ]
+   }
+  },
+  "ang.measure/main": {
+   "node": "ang.measure",
+   "kind": "gate",
+   "format": "protractor",
+   "params": {
+    "degrees": [
+     10,
+     170
+    ],
+    "rotation": "any",
+    "inner_scale_trap": true
+   },
+   "example": {
+    "prompt": "Measure the angle.",
+    "answer": "65 deg"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "ang.measure"
+    ]
+   }
+  },
+  "ang.draw/main": {
+   "node": "ang.draw",
+   "kind": "gate",
+   "format": "protractor",
+   "params": {
+    "degrees": [
+     10,
+     170
+    ]
+   },
+   "example": {
+    "prompt": "Draw a 125 degree angle on ray BA.",
+    "answer": "ray at 125 deg"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "ang.draw"
+    ]
+   }
+  },
+  "ang.add/main": {
+   "node": "ang.add",
+   "kind": "gate",
+   "format": "protractor",
+   "params": {
+    "whole": [
+     20,
+     99
+    ],
+    "part": "labelled"
+   },
+   "example": {
+    "prompt": "Angle ABC is 90 deg, ABD is 35 deg. Angle DBC?",
+    "answer": "55 deg"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "ang.add"
+    ]
+   }
+  },
+  "unit.factor/main": {
+   "node": "unit.factor",
+   "kind": "gate",
+   "format": "convert",
+   "params": {
+    "pairs": "km-m, m-cm, kg-g, L-mL, h-min, min-s"
+   },
+   "example": {
+    "prompt": "1 km = _ m",
+    "answer": "1,000"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "unit.factor"
+    ]
+   }
+  },
+  "pv.compare/main": {
+   "node": "pv.compare",
+   "kind": "gate",
+   "format": "chart",
+   "params": {
+    "digits": [
+     4,
+     6
+    ],
+    "first_difference": "not the leading column, or unequal lengths"
+   },
+   "example": {
+    "prompt": "Compare 52,318 and 52,381.",
+    "answer": "<"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "pv.place",
+     "pv.place",
+     "pv.compare"
+    ]
+   }
+  },
+  "rnd.round/main": {
+   "node": "rnd.round",
+   "kind": "gate",
+   "format": "chart",
+   "params": {
+    "digits": [
+     4,
+     6
+    ],
+    "place": [
+     "ten",
+     "hundred",
+     "thousand"
+    ],
+    "no_cascade": true
+   },
+   "example": {
+    "prompt": "Round 47,362 to the nearest hundred.",
+    "answer": "47,400"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "pv.place",
+     "rnd.round"
+    ]
+   }
+  },
+  "add.col/main": {
+   "node": "add.col",
+   "kind": "gate",
+   "format": "column",
+   "params": {
+    "digits": [
+     3,
+     5
+    ],
+    "carries": 0
+   },
+   "example": {
+    "prompt": "3,421 + 2,356",
+    "answer": "5,777"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "pv.place",
+     "pv.place",
+     "add.col"
+    ]
+   }
+  },
+  "sub.col/main": {
+   "node": "sub.col",
+   "kind": "gate",
+   "format": "column",
+   "params": {
+    "digits": [
+     3,
+     5
+    ],
+    "borrows": 0
+   },
+   "example": {
+    "prompt": "7,869 - 3,425",
+    "answer": "4,444"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "pv.place",
+     "pv.place",
+     "sub.col"
+    ]
+   }
+  },
+  "mul.ten/main": {
+   "node": "mul.ten",
+   "kind": "gate",
+   "format": "fact",
+   "params": {
+    "digit": [
+     2,
+     9
+    ],
+    "multiplier": "d x 10^k, d 1-9, k 1-3"
+   },
+   "example": {
+    "prompt": "6 x 300",
+    "answer": "1,800"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "mul.fact",
+     "mul.ten"
+    ]
+   }
+  },
+  "mul.col/main": {
+   "node": "mul.col",
+   "kind": "gate",
+   "format": "column",
+   "params": {
+    "digits": [
+     2,
+     4
+    ],
+    "multiplier": [
+     2,
+     9
+    ],
+    "carries": 0
+   },
+   "example": {
+    "prompt": "2,312 x 3",
+    "answer": "6,936"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "pv.place",
+     "pv.place",
+     "mul.fact",
+     "mul.col"
+    ]
+   }
+  },
+  "div.quot/main": {
+   "node": "div.quot",
+   "kind": "gate",
+   "format": "fact",
+   "params": {
+    "n": [
+     10,
+     99
+    ],
+    "d": [
+     2,
+     9
+    ],
+    "remainder": "nonzero"
+   },
+   "example": {
+    "prompt": "How many 6s fit in 47?",
+    "answer": "7"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "mul.fact",
+     "div.quot"
+    ]
+   }
+  },
+  "fac.pairs/main": {
+   "node": "fac.pairs",
+   "kind": "gate",
+   "format": "factor_list",
+   "params": {
+    "n": [
+     12,
+     100
+    ],
+    "nontrivial_pairs_in_table": ">= 2"
+   },
+   "example": {
+    "prompt": "List every factor pair of 24.",
+    "answer": "1x24, 2x12, 3x8, 4x6"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "div.fact",
+     "fac.pairs"
+    ]
+   }
+  },
+  "frac.equiv/up": {
+   "node": "frac.equiv",
+   "kind": "gate",
+   "format": "fraction",
+   "params": {
+    "den": [
+     2,
+     12
+    ],
+    "target_den": "multiple of den, <= 100"
+   },
+   "example": {
+    "prompt": "3/4 = _/12",
+    "answer": "9"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "div.fact",
+     "mul.fact",
+     "frac.equiv"
+    ]
+   }
+  },
+  "frac.equiv/down": {
+   "node": "frac.equiv",
+   "kind": "gate",
+   "format": "fraction",
+   "params": {
+    "den": [
+     4,
+     100
+    ],
+    "target_den": "divisor of den"
+   },
+   "example": {
+    "prompt": "18/24 = _/4",
+    "answer": "3"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "div.fact",
+     "div.fact",
+     "frac.equiv"
+    ]
+   }
+  },
+  "mix.join/main": {
+   "node": "mix.join",
+   "kind": "gate",
+   "format": "mixed",
+   "params": {
+    "den": [
+     2,
+     10
+    ],
+    "whole": [
+     1,
+     9
+    ]
+   },
+   "example": {
+    "prompt": "2 3/4 as a fraction",
+    "answer": "11/4"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "mul.fact",
+     "mix.join"
+    ]
+   }
+  },
+  "mix.combine/add": {
+   "node": "mix.combine",
+   "kind": "gate",
+   "format": "mixed",
+   "params": {
+    "den": [
+     2,
+     12
+    ],
+    "fraction_sum": "< 1"
+   },
+   "example": {
+    "prompt": "2 1/5 + 1 3/5",
+    "answer": "3 4/5"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "frac.add_like",
+     "mix.combine"
+    ]
+   }
+  },
+  "mix.combine/sub": {
+   "node": "mix.combine",
+   "kind": "gate",
+   "format": "mixed",
+   "params": {
+    "den": [
+     2,
+     12
+    ],
+    "no_renaming": true
+   },
+   "example": {
+    "prompt": "4 5/8 - 1 2/8",
+    "answer": "3 3/8"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "frac.sub_like",
+     "mix.combine"
+    ]
+   }
+  },
+  "frac.times_whole/main": {
+   "node": "frac.times_whole",
+   "kind": "gate",
+   "format": "fraction",
+   "params": {
+    "whole": [
+     2,
+     9
+    ],
+    "den": [
+     2,
+     12
+    ],
+    "num": "< den"
+   },
+   "example": {
+    "prompt": "3 x 2/5",
+    "answer": "6/5"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "mul.fact",
+     "frac.times_whole"
+    ]
+   }
+  },
+  "geo.area/main": {
+   "node": "geo.area",
+   "kind": "gate",
+   "format": "rect",
+   "params": {
+    "sides": [
+     2,
+     10
+    ]
+   },
+   "example": {
+    "prompt": "A 7 m by 8 m rectangle: area?",
+    "answer": "56 m^2"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "mul.fact",
+     "geo.area"
+    ]
+   }
+  },
+  "geo.side/main": {
+   "node": "geo.side",
+   "kind": "gate",
+   "format": "rect",
+   "params": {
+    "area": "product of two sides 2-10"
+   },
+   "example": {
+    "prompt": "Area 48 m^2, width 6 m: length?",
+    "answer": "8 m"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "div.fact",
+     "geo.side"
+    ]
+   }
+  },
+  "add.carry/main": {
+   "node": "add.carry",
+   "kind": "gate",
+   "format": "column",
+   "params": {
+    "digits": [
+     3,
+     5
+    ],
+    "carries": [
+     1,
+     3
+    ]
+   },
+   "example": {
+    "prompt": "4,386 + 2,795",
+    "answer": "7,181"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "pv.place",
+     "pv.place",
+     "add.col",
+     "add.carry"
+    ]
+   }
+  },
+  "sub.borrow/main": {
+   "node": "sub.borrow",
+   "kind": "gate",
+   "format": "column",
+   "params": {
+    "digits": [
+     3,
+     5
+    ],
+    "borrows": [
+     1,
+     3
+    ],
+    "across_zero": "sometimes (distraction field)"
+   },
+   "example": {
+    "prompt": "6,042 - 2,718",
+    "answer": "3,324"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "pv.place",
+     "pv.place",
+     "sub.col",
+     "sub.borrow"
+    ]
+   }
+  },
+  "mul.2d/main": {
+   "node": "mul.2d",
+   "kind": "gate",
+   "format": "column",
+   "params": {
+    "a": [
+     11,
+     99
+    ],
+    "b": [
+     11,
+     99
+    ],
+    "carries": 0
+   },
+   "example": {
+    "prompt": "21 x 13",
+    "answer": "273"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "pv.place",
+     "pv.place",
+     "mul.fact",
+     "mul.col",
+     "mul.2d",
+     "mul.fact",
+     "mul.col",
+     "add.col"
+    ]
+   }
+  },
+  "div.rem/main": {
+   "node": "div.rem",
+   "kind": "gate",
+   "format": "fact",
+   "params": {
+    "n": [
+     10,
+     99
+    ],
+    "d": [
+     2,
+     9
+    ],
+    "remainder": "nonzero"
+   },
+   "example": {
+    "prompt": "47 / 6 = _ r _",
+    "answer": "7 r 5"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "mul.fact",
+     "div.quot",
+     "mul.fact",
+     "div.rem"
+    ]
+   }
+  },
+  "frac.compare/main": {
+   "node": "frac.compare",
+   "kind": "gate",
+   "format": "fraction",
+   "params": {
+    "dens": "2,3,4,5,6,8,10,12,100; unequal",
+    "unequal_values": true
+   },
+   "example": {
+    "prompt": "Compare 3/4 and 5/8.",
+    "answer": "3/4 > 5/8 (6/8 > 5/8)"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "div.fact",
+     "mul.fact",
+     "frac.equiv",
+     "frac.compare"
+    ]
+   }
+  },
+  "mix.rename/main": {
+   "node": "mix.rename",
+   "kind": "gate",
+   "format": "mixed",
+   "params": {
+    "den": [
+     2,
+     12
+    ],
+    "needs_renaming": true
+   },
+   "example": {
+    "prompt": "3 1/4 - 1 3/4",
+    "answer": "1 2/4"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "mix.rename",
+     "frac.sub_like",
+     "mix.combine"
+    ]
+   }
+  },
+  "dec.add/main": {
+   "node": "dec.add",
+   "kind": "gate",
+   "format": "fraction",
+   "params": {
+    "tenths": [
+     1,
+     9
+    ],
+    "hundredths": [
+     1,
+     99
+    ]
+   },
+   "example": {
+    "prompt": "3/10 + 4/100 = _/100",
+    "answer": "34"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "div.fact",
+     "mul.fact",
+     "frac.equiv",
+     "frac.add_like"
+    ]
+   }
+  },
+  "dec.compare/main": {
+   "node": "dec.compare",
+   "kind": "gate",
+   "format": "dec_chart",
+   "params": {
+    "decimals": [
+     1,
+     2
+    ],
+    "different_lengths": "sometimes"
+   },
+   "example": {
+    "prompt": "Compare 0.4 and 0.38.",
+    "answer": ">"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "dec.place",
+     "dec.place",
+     "pv.compare"
+    ]
+   }
+  },
+  "unit.convert/main": {
+   "node": "unit.convert",
+   "kind": "gate",
+   "format": "convert",
+   "params": {
+    "pairs": "km-m, m-cm, kg-g, L-mL, h-min, min-s",
+    "count": [
+     2,
+     9
+    ]
+   },
+   "example": {
+    "prompt": "7 h = _ min",
+    "answer": "420"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "unit.factor",
+     "mul.fact",
+     "mul.ten",
+     "unit.convert"
+    ]
+   }
+  },
+  "mul.1d/main": {
+   "node": "mul.1d",
+   "kind": "gate",
+   "format": "column",
+   "params": {
+    "digits": [
+     2,
+     4
+    ],
+    "multiplier": [
+     2,
+     9
+    ],
+    "carries": [
+     1,
+     4
+    ]
+   },
+   "example": {
+    "prompt": "4,327 x 6",
+    "answer": "25,962"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "pv.place",
+     "pv.place",
+     "mul.fact",
+     "mul.col",
+     "add.carry"
+    ]
+   }
+  },
+  "div.long/main": {
+   "node": "div.long",
+   "kind": "gate",
+   "format": "longdiv",
+   "params": {
+    "dividend_digits": [
+     3,
+     4
+    ],
+    "divisor": [
+     2,
+     9
+    ],
+    "remainder": "any",
+    "zero_in_quotient": "sometimes"
+   },
+   "example": {
+    "prompt": "1,344 / 9",
+    "answer": "149 r 3"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "pv.place",
+     "mul.fact",
+     "div.quot",
+     "mul.fact",
+     "div.rem",
+     "div.long"
+    ]
+   }
+  },
+  "mix.split/main": {
+   "node": "mix.split",
+   "kind": "gate",
+   "format": "mixed",
+   "params": {
+    "den": [
+     2,
+     9
+    ],
+    "numerator": "not a multiple of den, < 10 x den"
+   },
+   "example": {
+    "prompt": "11/4 as a mixed number",
+    "answer": "2 3/4"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "mul.fact",
+     "div.quot",
+     "mul.fact",
+     "div.rem",
+     "mix.split"
+    ]
+   }
+  },
+  "mul.2d_full/main": {
+   "node": "mul.2d_full",
+   "kind": "gate",
+   "format": "column",
+   "params": {
+    "a": [
+     11,
+     99
+    ],
+    "b": [
+     11,
+     99
+    ],
+    "row_carries": "each row at least 1",
+    "sum_carries": [
+     1,
+     3
+    ]
+   },
+   "example": {
+    "prompt": "47 x 36",
+    "answer": "1,692"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "pv.place",
+     "pv.place",
+     "mul.fact",
+     "mul.col",
+     "add.carry",
+     "mul.2d",
+     "mul.fact",
+     "mul.col",
+     "add.carry",
+     "add.col",
+     "add.carry"
+    ]
+   }
+  },
+  "mix.regroup/main": {
+   "node": "mix.regroup",
+   "kind": "gate",
+   "format": "mixed",
+   "params": {
+    "den": [
+     2,
+     9
+    ],
+    "fraction_sum": "> 1, not a whole"
+   },
+   "example": {
+    "prompt": "2 3/4 + 1 2/4",
+    "answer": "4 1/4"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "frac.add_like",
+     "mul.fact",
+     "div.quot",
+     "mul.fact",
+     "div.rem",
+     "mix.split",
+     "mix.combine"
+    ]
+   }
+  },
+  "ms.chain/main": {
+   "node": "ms.chain",
+   "kind": "gate",
+   "format": "column",
+   "params": {
+    "a": [
+     11,
+     99
+    ],
+    "b": [
+     11,
+     99
+    ],
+    "divisor": [
+     2,
+     9
+    ],
+    "carries": "as mul.2d_full; quotient digits >= 3"
+   },
+   "example": {
+    "prompt": "(34 x 26) / 7",
+    "answer": "126 r 2"
+   },
+   "status": "provisional",
+   "routes": {
+    "r1": [
+     "pv.place",
+     "pv.place",
+     "mul.fact",
+     "mul.col",
+     "add.carry",
+     "mul.2d",
+     "mul.fact",
+     "mul.col",
+     "add.carry",
+     "add.col",
+     "add.carry",
+     "pv.place",
+     "mul.fact",
+     "div.quot",
+     "mul.fact",
+     "div.rem",
+     "div.long"
+    ]
+   }
+  }
+ },
+ "edges": [
+  [
+   "add.carry",
+   "mul.1d"
+  ],
+  [
+   "add.col",
+   "add.carry"
+  ],
+  [
+   "add.col",
+   "mul.2d"
+  ],
+  [
+   "dec.place",
+   "dec.compare"
+  ],
+  [
+   "div.fact",
+   "fac.pairs"
+  ],
+  [
+   "div.fact",
+   "frac.equiv"
+  ],
+  [
+   "div.fact",
+   "geo.side"
+  ],
+  [
+   "div.long",
+   "ms.chain"
+  ],
+  [
+   "div.quot",
+   "div.rem"
+  ],
+  [
+   "div.rem",
+   "div.long"
+  ],
+  [
+   "div.rem",
+   "mix.split"
+  ],
+  [
+   "frac.add_like",
+   "dec.add"
+  ],
+  [
+   "frac.add_like",
+   "mix.combine"
+  ],
+  [
+   "frac.equiv",
+   "dec.add"
+  ],
+  [
+   "frac.equiv",
+   "frac.compare"
+  ],
+  [
+   "frac.sub_like",
+   "mix.combine"
+  ],
+  [
+   "mix.combine",
+   "mix.regroup"
+  ],
+  [
+   "mix.combine",
+   "mix.rename"
+  ],
+  [
+   "mix.split",
+   "mix.regroup"
+  ],
+  [
+   "mul.1d",
+   "mul.2d_full"
+  ],
+  [
+   "mul.2d",
+   "mul.2d_full"
+  ],
+  [
+   "mul.2d_full",
+   "ms.chain"
+  ],
+  [
+   "mul.col",
+   "mul.1d"
+  ],
+  [
+   "mul.col",
+   "mul.2d"
+  ],
+  [
+   "mul.fact",
+   "div.quot"
+  ],
+  [
+   "mul.fact",
+   "frac.equiv"
+  ],
+  [
+   "mul.fact",
+   "frac.times_whole"
+  ],
+  [
+   "mul.fact",
+   "geo.area"
+  ],
+  [
+   "mul.fact",
+   "mix.join"
+  ],
+  [
+   "mul.fact",
+   "mul.col"
+  ],
+  [
+   "mul.fact",
+   "mul.ten"
+  ],
+  [
+   "mul.ten",
+   "unit.convert"
+  ],
+  [
+   "pv.compare",
+   "dec.compare"
+  ],
+  [
+   "pv.place",
+   "add.col"
+  ],
+  [
+   "pv.place",
+   "div.long"
+  ],
+  [
+   "pv.place",
+   "mul.col"
+  ],
+  [
+   "pv.place",
+   "pv.compare"
+  ],
+  [
+   "pv.place",
+   "rnd.round"
+  ],
+  [
+   "pv.place",
+   "sub.col"
+  ],
+  [
+   "sub.col",
+   "sub.borrow"
+  ],
+  [
+   "unit.factor",
+   "unit.convert"
+  ]
+ ]
+}
