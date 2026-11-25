@@ -3,26 +3,38 @@
 
 import type { SkillModule } from "../../engine/types";
 import { inferenceOracle, inferenceSpec, type InferenceDef } from "../kit/ledger";
-import { ang, angPts, fact, seg, segPts, type EState } from "../kit/state";
+import { ang, angPts, drawnThrough, fact, kindOf, pt, seg, segPts, type EState } from "../kit/state";
 import { sasMatch } from "./inequalities";
 
-const drawn = (s: EState, p: string, q: string) => s.objs.some((o) => o.kind === "seg" && seg(o.a, o.b) === seg(p, q));
+const drawn = drawnThrough;
+/** Three points that make a proper triangle (not on one line). */
+const proper = (s: EState, a: string, b: string, c: string) => { const A = pt(s, a), B = pt(s, b), C = pt(s, c); return Math.abs((B.x - A.x) * (C.y - A.y) - (B.y - A.y) * (C.x - A.x)) > 1e-6; };
 const premisePts = (s: EState, p: string[]) => [...new Set(p.flatMap((f) => fact(s, f)!.s.flatMap((x) => [...x])))].sort();
+/** Drawn segments joining two of these points. */
+export const drawnAmong = (s: EState, pts: string[]) => segsAmong(pts).filter((x) => drawnThrough(s, x[0], x[1]));
 const segsAmong = (pts: string[]) => pts.flatMap((a, i) => pts.slice(i + 1).map((b) => a + b));
 const anglesAmong = (pts: string[]) => pts.flatMap((v) => pts.filter((a) => a !== v).flatMap((a) => pts.filter((b) => b !== v && b > a).map((b) => ang(a, v, b))));
+/** Angles whose two arms are premise segments (offered when the premises match no triangles: few, and still
+ *  the tempting ones, so a full shelf's offers stay small). */
+const armAngles = (s: EState, p: string[]) => {
+  const ss = [...new Set(p.flatMap((f) => fact(s, f)!.s).filter((x) => x.length === 2))];
+  return [...new Set(ss.flatMap((x, i) => ss.slice(i + 1).flatMap((y) => { const v = [...x].find((c) => y.includes(c)); return v && x !== y ? [ang(x.replace(v, ""), v, y.replace(v, ""))] : []; })))];
+};
 /** The angles of the two triangles named by the premises (one name per corner). */
 const cornerAngles = (tris: string[][]) => tris.flatMap(([a, b, c]) => [ang(b, a, c), ang(a, b, c), ang(a, c, b)]);
 
 export const sasSideDef: InferenceDef = {
-  unit: "inf.sas_side", kind: "infer.sas_side", slots: ["fact", "fact", "afact"], caption: "SAS: the third sides", maxDeps: 3,
+  recognizedBy: "rec.sas", unit: "inf.sas_side", kind: "infer.sas_side", slots: ["fact", "fact", "afact"], caption: "SAS: the third sides", maxDeps: 3,
   premiseError: (s, p) => (sasMatch(s, p) ? null : "These are not two sides and the angle between them, matched in two triangles."),
   follows: (s, p) => { const m = sasMatch(s, p); return m ? [[seg(m[0][1], m[0][2]), seg(m[1][1], m[1][2])]] : []; },
-  conclusionSegs: (s, p) => segsAmong(premisePts(s, p)),
+  // drawn segments among the premises' points: every side of the two triangles, and few enough that a full shelf stays small
+  // matched: the sides of the two triangles; otherwise the segments the premises name (few, and the tempting ones)
+  conclusionSegs: (s, p) => { const m = sasMatch(s, p); return m ? m.flatMap(([a, b, c]) => [seg(a, b), seg(b, c), seg(a, c)]) : [...new Set(p.flatMap((f) => fact(s, f)!.s).filter((x) => x.length === 2))]; },
   deps: (_s, p) => p.map((f) => `fact:${f}`),
 };
 
 export const sasAngDef: InferenceDef = {
-  unit: "inf.sas_ang", kind: "infer.sas_ang", slots: ["fact", "fact", "afact"], caption: "SAS: the remaining angles", concl: "ang_eq", maxDeps: 3,
+  recognizedBy: "rec.sas", unit: "inf.sas_ang", kind: "infer.sas_ang", slots: ["fact", "fact", "afact"], caption: "SAS: the remaining angles", concl: "ang_eq", maxDeps: 3,
   premiseError: sasSideDef.premiseError,
   follows: (s, p) => {
     const m = sasMatch(s, p);
@@ -30,7 +42,7 @@ export const sasAngDef: InferenceDef = {
     const [[P, x, z], [Q, y, w]] = m;
     return [[ang(P, x, z), ang(Q, y, w)], [ang(P, z, x), ang(Q, w, y)]];
   },
-  conclusionSegs: (s, p) => { const m = sasMatch(s, p); return m ? cornerAngles(m) : anglesAmong(premisePts(s, p)); },
+  conclusionSegs: (s, p) => { const m = sasMatch(s, p); return m ? cornerAngles(m) : armAngles(s, p); },
   deps: (_s, p) => p.map((f) => `fact:${f}`),
 };
 
@@ -42,15 +54,18 @@ export function sssMatch(s: EState, p: string[]): [string[], string[]] | null {
     const T = S.map((x, i) => x[(mask >> i) & 1]), U = S.map((x, i) => x[1 - ((mask >> i) & 1)]);
     const tri = (G: string[]) => { const pts = [...new Set(G.join(""))]; return pts.length === 3 && new Set(G).size === 3 ? pts : null; };
     const tp = tri(T), up = tri(U);
-    if (!tp || !up || tp.some((x) => up.includes(x))) continue;
+    if (!tp || !up) continue;
     // the corner opposite side i of T matches the corner opposite side i of U
     const opp = (G: string[], pts: string[], i: number) => pts.find((x) => !segPts(G[i]).includes(x))!;
-    return [[0, 1, 2].map((i) => opp(T, tp, i)), [0, 1, 2].map((i) => opp(U, up, i))];
+    const a = [0, 1, 2].map((i) => opp(T, tp, i)), b = [0, 1, 2].map((i) => opp(U, up, i));
+    // triangles may share corners (Euclid I.8 often does); only the identical matching says nothing
+    if (a.join("") === b.join("")) continue;
+    return [a, b];
   }
   return null;
 }
 export const sssAngDef: InferenceDef = {
-  unit: "inf.sss_ang", kind: "infer.sss_ang", slots: ["fact", "fact", "fact"], caption: "SSS: the angles", concl: "ang_eq", maxDeps: 3,
+  recognizedBy: "rec.sss", unit: "inf.sss_ang", kind: "infer.sss_ang", slots: ["fact", "fact", "fact"], caption: "SSS: the angles", concl: "ang_eq", maxDeps: 3,
   premiseError: (s, p) => (sssMatch(s, p) ? null : "These are not the three sides of one triangle each equal to a side of another."),
   follows: (s, p) => {
     const m = sssMatch(s, p);
@@ -58,7 +73,7 @@ export const sssAngDef: InferenceDef = {
     const [T, U] = m;
     return [0, 1, 2].map((i) => { const [j, k] = [0, 1, 2].filter((x) => x !== i); return [ang(T[j], T[i], T[k]), ang(U[j], U[i], U[k])]; });
   },
-  conclusionSegs: (s, p) => { const m = sssMatch(s, p); return m ? cornerAngles(m) : anglesAmong(premisePts(s, p)); },
+  conclusionSegs: (s, p) => { const m = sssMatch(s, p); return m ? cornerAngles(m) : armAngles(s, p); },
   deps: (_s, p) => p.map((f) => `fact:${f}`),
 };
 
@@ -67,12 +82,13 @@ function triOf(s: EState, x: string, y: string): { A: string; B: string; C: stri
   const [p, q] = segPts(x), [r, t] = segPts(y), A = [p, q].find((v) => v === r || v === t);
   if (!A || x === y) return null;
   const B = p === A ? q : p, C = r === A ? t : r; // x = AB, y = AC
-  return drawn(s, A, B) && drawn(s, A, C) && drawn(s, B, C) ? { A, B, C } : null;
+  return drawn(s, A, B) && drawn(s, A, C) && drawn(s, B, C) && proper(s, A, B, C) ? { A, B, C } : null;
 }
 /** AC > AB in triangle ABC gives ∠ABC > ∠ACB: the greater side has the greater angle opposite it. */
 export const sideAngGtDef: InferenceDef = {
   unit: "inf.side_ang_gt", kind: "infer.side_ang_gt", slots: ["gt"], caption: "the greater side has the greater angle", concl: "agt", maxDeps: 1,
-  premiseError: (s, [g]) => (triOf(s, fact(s, g)!.s[0], fact(s, g)!.s[1]) ? null : "The two sides are not sides of one drawn triangle from a shared corner."),
+  // the "gt" slot also holds angle inequalities: this rule reads sides only (review of authored batch A)
+  premiseError: (s, [g]) => (kindOf(fact(s, g)!) === "gt" && triOf(s, fact(s, g)!.s[0], fact(s, g)!.s[1]) ? null : "The two sides are not sides of one drawn triangle from a shared corner."),
   follows: (s, [g]) => { const [x, y] = fact(s, g)!.s, t = triOf(s, x, y)!; return [[ang(t.A, t.C, t.B), ang(t.A, t.B, t.C)]]; },
   conclusionSegs: (s, [g]) => { const [x, y] = fact(s, g)!.s, t = triOf(s, x, y); return t ? cornerAngles([[t.A, t.B, t.C]]) : []; },
   deps: (_s, [g]) => [`fact:${g}`],
@@ -84,7 +100,7 @@ function angTri(s: EState, u: string, v: string): { B: string; C: string; A: str
   const pu = new Set([a1, B, b1]), pv = new Set([a2, C, b2]);
   if (B === C || [...pu].some((x) => !pv.has(x)) || pu.size !== 3) return null;
   const A = [...pu].find((x) => x !== B && x !== C)!;
-  return drawn(s, A, B) && drawn(s, A, C) && drawn(s, B, C) ? { A, B, C } : null;
+  return drawn(s, A, B) && drawn(s, A, C) && drawn(s, B, C) && proper(s, A, B, C) ? { A, B, C } : null;
 }
 export const angSideGtDef: InferenceDef = {
   unit: "inf.ang_side_gt", kind: "infer.ang_side_gt", slots: ["agt"], caption: "the greater angle has the greater side", concl: "gt", maxDeps: 1,

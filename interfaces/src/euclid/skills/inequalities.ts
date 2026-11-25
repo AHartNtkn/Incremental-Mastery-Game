@@ -5,9 +5,9 @@
 
 import type { SkillModule } from "../../engine/types";
 import { answerOracle, answerSpec, inferenceOracle, inferenceSpec, type InferenceDef, type RecognitionDef } from "../kit/ledger";
-import { ang, angKey, angPts, between, fact, kindOf, onObj, seg, segPts, type EState } from "../kit/state";
+import { drawnThrough, ang, angKey, angPts, between, fact, kindOf, onObj, seg, segPts, type EState } from "../kit/state";
 
-const drawn = (s: EState, p: string, q: string) => s.objs.some((o) => o.kind === "seg" && seg(o.a, o.b) === seg(p, q));
+const drawn = drawnThrough;
 const tri = (a: string, b: string, c: string) => [a, b, c].sort().join("");
 const lineDeps = (s: EState, pts: string[]) =>
   s.objs.filter((o) => o.kind !== "circle").flatMap((o) => pts.filter((p) => onObj(s, p, o.id)).map((p) => `on:${p}:${o.id}`));
@@ -15,7 +15,7 @@ const anglesAt = (vs: string[], pts: string[]) => [...new Set(vs.flatMap((v) => 
 
 /** Triangle ABC with BC produced to D: the exterior angle ACD exceeds BAC and ABC. Premises (A, B, C, D). */
 export const extGtDef: InferenceDef = {
-  unit: "inf.ext_gt", kind: "infer.ext_gt", slots: ["pt", "pt", "pt", "pt"], caption: "the exterior angle is greater", concl: "agt", ordered: true, maxDeps: 12,
+  recognizedBy: "rec.ext", unit: "inf.ext_gt", kind: "infer.ext_gt", slots: ["pt", "pt", "pt", "pt"], caption: "the exterior angle is greater", concl: "agt", ordered: true, maxDeps: 12,
   premiseError: (s, [a, b, c, d]) => {
     if (!drawn(s, a, b) || !drawn(s, a, c) || !(drawn(s, b, c) || between(s, b, c, d))) return `${a}${b}${c} is not a drawn triangle.`;
     if (!between(s, b, c, d)) return `${d} is not on ${b}${c} produced beyond ${c}.`;

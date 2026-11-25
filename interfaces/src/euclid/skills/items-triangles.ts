@@ -9,7 +9,7 @@ import { type Criterion, pairHas, recSelfDef } from "./triangles";
 import { g, givens, mv, need, step, strict } from "./items-kit";
 
 // "_c" patterns are drawn congruent but marked short of every rule, so the drawing never gives the answer away
-type Pattern = "sas" | "sss" | "asa" | "aas" | "ssa" | "ss" | "aa" | "ssa_c" | "ss_c" | "aa_c";
+export type Pattern = "sas" | "sss" | "asa" | "aas" | "ssa" | "ss" | "aa" | "ssa_c" | "ss_c" | "aa_c";
 type Tri = [XY, XY, XY];
 const rot = (p: XY, t: number): XY => ({ x: p.x * Math.cos(t) - p.y * Math.sin(t), y: p.x * Math.sin(t) + p.y * Math.cos(t) });
 const centred = (t: Tri): Tri => { const c = { x: (t[0].x + t[1].x + t[2].x) / 3, y: (t[0].y + t[1].y + t[2].y) / 3 }; return t.map((p) => ({ x: p.x - c.x, y: p.y - c.y })) as Tri; };
@@ -41,10 +41,11 @@ function pairFor(p: Pattern, r: () => number): { T: Tri; U: Tri; sides: [number,
 }
 
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWX";
-type Fig = { state: EState; pairs: [string, string][] };
+/** matched: each pair's triangles in matched vertex order (vertex i of one matches vertex i of the other). */
+export type Fig = { state: EState; pairs: [string, string][]; matched: [string, string][] };
 /** Three pairs in a 3 x 2 grid; pair k occupies cells shuffled per seed. Vertex order of the second
  *  triangle of a pair is permuted, so names never line up with the matching. */
-function figure(patterns: Pattern[], seed: number): Fig {
+export function figure(patterns: Pattern[], seed: number): Fig {
   const r = rng(seed * 6151 + 11);
   const cells = [0, 1, 2, 3, 4, 5];
   if (seed) for (let i = 5; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [cells[i], cells[k]] = [cells[k], cells[i]]; }
@@ -62,10 +63,12 @@ function figure(patterns: Pattern[], seed: number): Fig {
   const order = tris.map((t, i) => i).sort((a, b) => tris[a].cell - tris[b].cell);
   const name: string[] = [];
   order.forEach((ti, n) => { name[ti] = LETTERS.slice(3 * n, 3 * n + 3); });
+  const matched: [string, string][] = [];
   for (const [k, [ti, ui, perm]] of pairs.entries()) {
     const d = data[k], T = name[ti], Uraw = name[ui];
     // U's stored vertex j is matched vertex perm[j]; so matched vertex i is stored at perm.indexOf(i)
     const U = [0, 1, 2].map((i) => Uraw[perm.indexOf(i)]).join("");
+    matched.push([T, U]);
     for (const [i, j] of d.sides) facts.push({ kind: "seg_eq", s: [seg(T[i], T[j]), seg(U[i], U[j])] });
     for (const i of d.angles) { const [j, k] = [0, 1, 2].filter((x) => x !== i); facts.push({ kind: "ang_eq", s: [ang(T[j], T[i], T[k]), ang(U[j], U[i], U[k])] }); }
   }
@@ -73,12 +76,12 @@ function figure(patterns: Pattern[], seed: number): Fig {
   const objs = tris.flatMap((_, i) => [[0, 1], [1, 2], [0, 2]].map(([a, b]) => ({ kind: "seg" as const, a: name[i][a], b: name[i][b] })));
   if (seed) for (let i = facts.length - 1; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [facts[i], facts[k]] = [facts[k], facts[i]]; }
   const state = { ...givens(pts, objs, facts), tris: tris.map((_, i) => name[i]).sort() };
-  return { state, pairs: pairs.map(([a, b]) => [name[a], name[b]]) };
+  return { state, pairs: pairs.map(([a, b]) => [name[a], name[b]]), matched };
 }
 
 /** Foils per rule (review of batch 4): one always present, drawn congruent with three marks, so neither
  *  the look of the pair nor the count of its marks gives the answer; and one more drawn per seed. */
-const FOILS: Record<Criterion, { always: Pattern; extra: Pattern[] }> = {
+export const FOILS: Record<Criterion, { always: Pattern; extra: Pattern[] }> = {
   sas: { always: "ssa_c", extra: ["ssa", "ss", "aa", "ss_c"] },
   sss: { always: "sas", extra: ["ss", "ss_c", "aa"] },
   asa: { always: "aas", extra: ["aa", "aa_c", "ssa_c"] },

@@ -726,18 +726,23 @@
  },
  "gate:choose[inf.sub_sum]": {
   "item": "choose-sub-sum-gate",
-  "claim": "choose[inf.sub_sum|inf.straight,inf.sub_sum]",
+  "claim": "choose[inf.sub_sum|inf.right_eq,inf.straight,inf.sub_sum]",
   "palette": [
+   "inf.right_eq",
    "inf.straight",
-   "inf.sub_sum"
+   "inf.sub_sum",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
   ],
   "cap": 1,
   "exhausted": true,
   "depthCompleted": 1,
-  "states": 38,
+  "states": 7,
   "routes": {
    "r1": [
-    "choose[inf.sub_sum|inf.straight,inf.sub_sum]",
+    "choose[inf.sub_sum|inf.right_eq,inf.straight,inf.sub_sum]",
     "inf.sub_sum"
    ]
   },
@@ -747,11 +752,11 @@
    ]
   ],
   "forced": [
-   "choose[inf.sub_sum|inf.straight,inf.sub_sum]",
+   "choose[inf.sub_sum|inf.right_eq,inf.straight,inf.sub_sum]",
    "inf.sub_sum"
   ],
   "possible": [
-   "choose[inf.sub_sum|inf.straight,inf.sub_sum]",
+   "choose[inf.sub_sum|inf.right_eq,inf.straight,inf.sub_sum]",
    "inf.sub_sum"
   ],
   "certificate": {
@@ -770,6 +775,7 @@
   "states": 90,
   "routes": {
    "r1": [
+    "rec.alt",
     "inf.par_alt"
    ]
   },
@@ -779,10 +785,12 @@
    ]
   ],
   "forced": [
-   "inf.par_alt"
+   "inf.par_alt",
+   "rec.alt"
   ],
   "possible": [
-   "inf.par_alt"
+   "inf.par_alt",
+   "rec.alt"
   ],
   "twoDistance": {
    "dPlus": 1,
@@ -805,6 +813,7 @@
   "states": 97,
   "routes": {
    "r1": [
+    "rec.alt",
     "inf.alt_par"
    ]
   },
@@ -814,10 +823,12 @@
    ]
   ],
   "forced": [
-   "inf.alt_par"
+   "inf.alt_par",
+   "rec.alt"
   ],
   "possible": [
-   "inf.alt_par"
+   "inf.alt_par",
+   "rec.alt"
   ],
   "twoDistance": {
    "dPlus": 1,
@@ -1203,6 +1214,7 @@
   "states": 24,
   "routes": {
    "r1": [
+    "rec.ext",
     "inf.ext_gt"
    ]
   },
@@ -1212,10 +1224,12 @@
    ]
   ],
   "forced": [
-   "inf.ext_gt"
+   "inf.ext_gt",
+   "rec.ext"
   ],
   "possible": [
-   "inf.ext_gt"
+   "inf.ext_gt",
+   "rec.ext"
   ],
   "twoDistance": {
    "dPlus": 1,
@@ -1622,12 +1636,16 @@
   "claim": "vertical-angles",
   "palette": [
    "inf.straight",
-   "inf.sub_sum"
+   "inf.sub_sum",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
   ],
   "cap": 3,
   "exhausted": true,
   "depthCompleted": 3,
-  "states": 12781,
+  "states": 81,
   "routes": {
    "r1": [
     "inf.straight",
@@ -1652,6 +1670,289 @@
    "choose[inf.sub_sum|inf.straight,inf.sub_sum]",
    "inf.straight",
    "inf.sub_sum"
+  ],
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "alternate-angles-from-parallel": {
+  "item": "alternate-angles-from-parallel",
+  "claim": "alternate-angles-from-parallel",
+  "palette": [
+   "inf.par_alt",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 5,
+  "routes": {
+   "r1": [
+    "rec.alt",
+    "inf.par_alt"
+   ]
+  },
+  "witnesses": [
+   [
+    "∠AEF = ∠DFE by parallels make alternate angles equal from f1, E, F"
+   ]
+  ],
+  "forced": [
+   "inf.par_alt",
+   "rec.alt"
+  ],
+  "possible": [
+   "inf.par_alt",
+   "rec.alt"
+  ],
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "parallel-from-alternate": {
+  "item": "parallel-from-alternate",
+  "claim": "parallel-from-alternate",
+  "palette": [
+   "inf.alt_par",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 10,
+  "routes": {
+   "r1": [
+    "rec.alt",
+    "inf.alt_par"
+   ]
+  },
+  "witnesses": [
+   [
+    "AB ∥ CD by equal alternate angles make lines parallel from f1, M, N"
+   ]
+  ],
+  "forced": [
+   "inf.alt_par",
+   "rec.alt"
+  ],
+  "possible": [
+   "inf.alt_par",
+   "rec.alt"
+  ],
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "exterior-angle-use": {
+  "item": "exterior-angle-use",
+  "claim": "exterior-angle-use",
+  "palette": [
+   "inf.ext_gt",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 5,
+  "routes": {
+   "r1": [
+    "rec.ext",
+    "inf.ext_gt"
+   ]
+  },
+  "witnesses": [
+   [
+    "∠ACD > ∠ABC by the exterior angle is greater from A, B, C, D"
+   ]
+  ],
+  "forced": [
+   "inf.ext_gt",
+   "rec.ext"
+  ],
+  "possible": [
+   "inf.ext_gt",
+   "rec.ext"
+  ],
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "sas-in-clutter": {
+  "item": "sas-in-clutter",
+  "claim": "sas-in-clutter",
+  "palette": [
+   "inf.asa_side",
+   "inf.sas_ang",
+   "inf.sas_side",
+   "inf.sss_ang",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 4,
+  "routes": {
+   "r1": [
+    "choose[inf.sas_ang|inf.asa_side,inf.sas_ang,inf.sas_side,inf.sss_ang]",
+    "rec.sas",
+    "inf.sas_ang"
+   ]
+  },
+  "witnesses": [
+   [
+    "∠ABC = ∠DEF by SAS: the remaining angles from f1, f2, f3"
+   ]
+  ],
+  "forced": [
+   "choose[inf.sas_ang|inf.asa_side,inf.sas_ang,inf.sas_side,inf.sss_ang]",
+   "inf.sas_ang",
+   "rec.sas"
+  ],
+  "possible": [
+   "choose[inf.sas_ang|inf.asa_side,inf.sas_ang,inf.sas_side,inf.sss_ang]",
+   "inf.sas_ang",
+   "rec.sas"
+  ],
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "choose-sas-test": {
+  "item": "choose-sas-test",
+  "claim": "choose[inf.sas_ang|inf.asa_side,inf.sas_ang,inf.sas_side,inf.sss_ang]",
+  "palette": [
+   "inf.asa_side",
+   "inf.sas_ang",
+   "inf.sas_side",
+   "inf.sss_ang",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 7,
+  "routes": {
+   "r1": [
+    "choose[inf.sas_ang|inf.asa_side,inf.sas_ang,inf.sas_side,inf.sss_ang]",
+    "rec.sas",
+    "inf.sas_ang"
+   ]
+  },
+  "witnesses": [
+   [
+    "∠ABC = ∠DEF by SAS: the remaining angles from f1, f2, f3"
+   ]
+  ],
+  "forced": [
+   "choose[inf.sas_ang|inf.asa_side,inf.sas_ang,inf.sas_side,inf.sss_ang]",
+   "inf.sas_ang",
+   "rec.sas"
+  ],
+  "possible": [
+   "choose[inf.sas_ang|inf.asa_side,inf.sas_ang,inf.sas_side,inf.sss_ang]",
+   "inf.sas_ang",
+   "rec.sas"
+  ],
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "choose-sss-test": {
+  "item": "choose-sss-test",
+  "claim": "choose[inf.sss_ang|inf.asa_side,inf.sas_ang,inf.sas_side,inf.sss_ang]",
+  "palette": [
+   "inf.asa_side",
+   "inf.sas_ang",
+   "inf.sas_side",
+   "inf.sss_ang",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 7,
+  "routes": {
+   "r1": [
+    "choose[inf.sss_ang|inf.asa_side,inf.sas_ang,inf.sas_side,inf.sss_ang]",
+    "rec.sss",
+    "inf.sss_ang"
+   ]
+  },
+  "witnesses": [
+   [
+    "∠BAC = ∠EDF by SSS: the angles from f1, f2, f3"
+   ]
+  ],
+  "forced": [
+   "choose[inf.sss_ang|inf.asa_side,inf.sas_ang,inf.sas_side,inf.sss_ang]",
+   "inf.sss_ang",
+   "rec.sss"
+  ],
+  "possible": [
+   "choose[inf.sss_ang|inf.asa_side,inf.sas_ang,inf.sas_side,inf.sss_ang]",
+   "inf.sss_ang",
+   "rec.sss"
+  ],
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "choose-asa-test": {
+  "item": "choose-asa-test",
+  "claim": "choose[inf.asa_side|inf.asa_side,inf.sas_ang,inf.sas_side,inf.sss_ang]",
+  "palette": [
+   "inf.asa_side",
+   "inf.sas_ang",
+   "inf.sas_side",
+   "inf.sss_ang",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 9,
+  "routes": {
+   "r1": [
+    "choose[inf.asa_side|inf.asa_side,inf.sas_ang,inf.sas_side,inf.sss_ang]",
+    "rec.asa",
+    "inf.asa_side"
+   ]
+  },
+  "witnesses": [
+   [
+    "AC = DF by ASA: the remaining sides from f2, f3, f1"
+   ]
+  ],
+  "forced": [
+   "choose[inf.asa_side|inf.asa_side,inf.sas_ang,inf.sas_side,inf.sss_ang]",
+   "inf.asa_side",
+   "rec.asa"
+  ],
+  "possible": [
+   "choose[inf.asa_side|inf.asa_side,inf.sas_ang,inf.sas_side,inf.sss_ang]",
+   "inf.asa_side",
+   "rec.asa"
   ],
   "certificate": {
    "status": "certified"

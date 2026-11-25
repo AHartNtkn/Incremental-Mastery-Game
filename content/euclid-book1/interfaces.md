@@ -81,3 +81,12 @@ this file (decision 2026-11-25). The organization and gates are in
   premises. cong-area-gate carries a non-included angle as a premise foil.
 - **Realized claims** in the gate run come only from items that pass their own gates (G4, G5,
   G8, then G7 to a fixed point).
+- **Recognition on an inference commit** (DAG thread, note 15 §7.12 item 3): when the state offers more
+  than one type-correct binding of a rule's premises, the commit also grades the registry recognition
+  whose pattern covers the rule (rec.alt, rec.sas, rec.sss, rec.asa, rec.ext); the number of bindings is
+  logged as a distraction field. A point-slot rule declares its figure shape (for example three points
+  on one drawn line), which narrows type-correct bindings without removing wrong ones of that shape.
+- **Congruence shelf:** every problem that uses a congruence test shows the same four cards (ASA sides,
+  SAS angles, SAS third side, SSS angles), so its pick is the choice gate's pick on one union menu.
+- **Single-rule problems give exactly the rule's data** (no foil premises), so they grade no recognition;
+  their wrong options are in the conclusion. The cluttered problems carry the recognition.

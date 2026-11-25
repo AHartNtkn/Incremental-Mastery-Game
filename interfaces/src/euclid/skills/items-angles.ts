@@ -92,10 +92,27 @@ export const equalSuppRightGate: Item<EState> = {
  *  card has bindings too, and it cannot give the equality asked for. */
 export const chooseSubSumGate: Item<EState> = {
   ...subSumGate,
-  id: "choose-sub-sum-gate", node: "gate:choose[inf.sub_sum]", claim: "choose[inf.sub_sum|inf.straight,inf.sub_sum]",
+  id: "choose-sub-sum-gate", node: "gate:choose[inf.sub_sum]", claim: "choose[inf.sub_sum|inf.right_eq,inf.straight,inf.sub_sum]",
+  // Two right angles elsewhere in the figure give the right-angle card a binding that also concludes an
+  // equality of angles, so the pick cannot be made on the kind of statement alone (review of authored batch A).
+  // The menu is larger than the caller's; a pick certified on it certifies the smaller one.
+  givens: (seed) => {
+    const s0 = subSumGate.givens(seed), j = jitter(seed + 101);
+    const P = { x: j(90, 10), y: j(420, 10) }, Q = { x: j(520, 10), y: j(410, 10) };
+    const [P1, P2] = corner(P, 60, j(-90, 20)), [Q1, Q2] = corner(Q, 55, j(-100, 20));
+    const extra = givens([{ id: "P", at: P }, { id: "Q", at: P1 }, { id: "R", at: P2 }, { id: "S", at: Q }, { id: "T", at: Q1 }, { id: "U", at: Q2 }],
+      [{ kind: "seg", a: "P", b: "Q" }, { kind: "seg", a: "P", b: "R" }, { kind: "seg", a: "S", b: "T" }, { kind: "seg", a: "S", b: "U" }],
+      [{ kind: "right", s: ["QPR"] }, { kind: "right", s: ["TSU"] }]);
+    const n = s0.objs.length, m = s0.facts.length;
+    const objs = extra.objs.map((o) => ({ ...o, id: `o${Number(o.id.slice(1)) + n}` }));
+    const pts = extra.pts.map((p) => ({ ...p, on: p.on.map((x) => `o${Number(x.slice(1)) + n}`) }));
+    const facts = extra.facts.map((f) => ({ ...f, id: `f${Number(f.id.slice(1)) + m}` }));
+    return { ...s0, pts: [...s0.pts, ...pts], objs: [...s0.objs, ...objs], facts: [...s0.facts, ...facts], nObj: n + objs.length, nFact: m + facts.length };
+  },
   prompt: "Two statements about the angles at B are given. Show that the angles ABD and CBE are equal, with its reason.",
   goalNamed: "a choice gate: the goal is known and the question is which rule gives it (note 15 §7.15 item 5)",
-  palette: ["inf.straight", "inf.sub_sum"],
+  // base moves masked: with constructions the straight-line card's bindings grow without bound
+  palette: ["inf.right_eq", "inf.straight", "inf.sub_sum", "-op.circle", "-op.join", "-op.extend", "-op.mark"],
   script: [step(mv("infer.sub_sum", "f1", "f2", "ABD", "CBE"), true, g("Pick the rule that gives the equality.", undefined,
     "The two sums share CBD, so taking it away leaves ABD equal to CBE. A straight line gives a sum, not an equality."))],
 };

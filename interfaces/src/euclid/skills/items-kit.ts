@@ -37,7 +37,8 @@ export const g = (goal: string, direction?: string, why?: string): Partial<Scrip
 
 
 /**
- * Per-seed relabelling of a single-step item (review of batch 4): seed 0 keeps the worked example's
+ * Per-seed relabelling of a gate item (single-step, or a short chain whose point and fact arguments map
+ * the same way, as vertical angles) (review of batch 4): seed 0 keeps the worked example's
  * letters; every other seed permutes the point letters and the order of the given statements, so a
  * move copied from the worked example does not pass a test. The prompt and the script follow the
  * same map. Statement parts are put back in canonical form for their kind.
@@ -62,6 +63,7 @@ export function relabeled(item: Item<EState>): Item<EState> {
     facts: s.facts.map((f) => { const parts = f.s.map((x) => mapPart(m, f.kind, x)); return { ...f, s: ordered(f.kind ?? "seg_eq") ? parts : parts.sort() }; }),
     cited: s.cited?.map((c) => ({ ...c, pts: c.pts.map((x) => m.get(x) ?? x) })), tris: s.tris?.map((t) => mapPart(m, "area", t)),
     cands: s.cands?.map((c) => ({ ...c, s: c.s.map((x) => mapPart(m, c.kind, x)) })),
+    target: s.target && { ...s.target, parts: s.target.parts.map((x) => mapPart(m, s.target!.kind, x)) },
   });
   const mapState = (s: EState, seed: number) => {
     const { m, order } = perm(seed, s), fid = new Map(order.map((oldI, newI) => [s.facts[oldI].id, `f${newI + 1}`]));

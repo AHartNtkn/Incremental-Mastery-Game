@@ -4,7 +4,7 @@
 
 import type { SkillModule } from "../../engine/types";
 import { answerOracle, answerSpec, inferenceOracle, inferenceSpec, type InferenceDef, type RecognitionDef } from "../kit/ledger";
-import { ang, fact, hasStmt, ptKey, seg, type EState } from "../kit/state";
+import { ang, drawnThrough, fact, hasStmt, ptKey, seg, type EState } from "../kit/state";
 
 export type Criterion = "sas" | "sss" | "asa";
 const PERMS = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
@@ -55,7 +55,7 @@ export const recSelfDef: RecognitionDef = {
 
 /** ASA: angle at P = angle at Q, angle at R = angle at S, side PR = QS (between them) ⇒ the remaining sides. */
 export const asaSideDef: InferenceDef = {
-  unit: "inf.asa_side", kind: "infer.asa_side", slots: ["afact", "afact", "fact"], caption: "ASA: the remaining sides", maxDeps: 3,
+  recognizedBy: "rec.asa", unit: "inf.asa_side", kind: "infer.asa_side", slots: ["afact", "afact", "fact"], caption: "ASA: the remaining sides", maxDeps: 3,
   premiseError: (s, p) => (asaMatch(s, p) ? null : "These are not two angles and the side between them, matched in two triangles."),
   follows: (s, p) => {
     const m = asaMatch(s, p);
@@ -65,7 +65,9 @@ export const asaSideDef: InferenceDef = {
   },
   conclusionSegs: (s, p) => {
     const pts = [...new Set(p.flatMap((f) => fact(s, f)!.s.flatMap((x) => [...x])))].sort();
-    return pts.flatMap((a, i) => pts.slice(i + 1).map((b) => a + b));
+    const m = asaMatch(s, p);
+    // matched: the sides of the two triangles; otherwise the segments joining the premises' points that are drawn
+    return m ? m.flatMap(([a, b, c]) => [seg(a, b), seg(b, c), seg(a, c)]) : pts.flatMap((a, i) => pts.slice(i + 1).map((b) => a + b)).filter((x) => drawnThrough(s, x[0], x[1]) && p.some((f) => fact(s, f)!.s.some((y) => y.length === 2 ? y === x : y.includes(x[0]) && y.includes(x[1]))));
   },
   deps: (_s, p) => p.map((f) => `fact:${f}`),
 };

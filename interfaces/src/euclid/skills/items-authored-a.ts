@@ -54,7 +54,8 @@ export const sssAngle: Item<EState> = {
 /** One triangle with AC drawn longer than AB. */
 const oneTri = (seed: number, facts: Parameters<typeof givens>[2]) => {
   const j = jitter(seed), A = { x: j(200, 20), y: j(120, 20) };
-  return givens([{ id: "A", at: A }, { id: "B", at: polar(A, j(170, 15), j(115, 10)) }, { id: "C", at: polar(A, j(330, 20), j(35, 10)) }], sides("ABC"), facts);
+  // AC only a little longer than AB (about 12%), so the figure's proportions do not give the answer away
+  return givens([{ id: "A", at: A }, { id: "B", at: polar(A, j(240, 8), j(120, 8)) }, { id: "C", at: polar(A, j(270, 8), j(40, 8)) }], sides("ABC"), facts);
 };
 
 export const greaterSideGreaterAngle: Item<EState> = {
@@ -78,7 +79,7 @@ export const greaterAngleGreaterSide: Item<EState> = {
 export const verticalAngles: Item<EState> = {
   id: "vertical-angles", node: "vertical-angles", claim: "vertical-angles", kind: "gate",
   prompt: "The straight lines AC and DE cross at B. Show that the angles ABD and CBE are equal.",
-  palette: ["inf.straight", "inf.sub_sum"], budget: 3, goalLeaves: 1,
+  palette: ["inf.straight", "inf.sub_sum", "-op.circle", "-op.join", "-op.extend", "-op.mark"], budget: 3, goalLeaves: 1,
   givens: (seed) => {
     const j = jitter(seed), B = { x: j(310, 20), y: j(230, 20) }, a1 = j(195, 10), a2 = j(120, 15);
     return givens([{ id: "A", at: polar(B, 200, a1) }, { id: "B", at: B, on: ["o1", "o2"] }, { id: "C", at: polar(B, 200, a1 + 180) }, { id: "D", at: polar(B, 180, a2) }, { id: "E", at: polar(B, 180, a2 + 180) }],

@@ -32,6 +32,10 @@ export interface MoveSpec<S> {
    *  or more options, the commit grades a choice plus a negative judgment of each other option
    *  (note 15 §7.15 items 5 and 10). Options are the visible specs of the menu with an offer. */
   menu?: string;
+  /** Recognition graded with this move (note 15 §7.12 item 3, §7.15 item 10): the registry's
+   *  recognition unit when the state offers more than one type-correct binding of the premises, so
+   *  the player had to locate them among foils; with the number of bindings as a distraction field. */
+  recognition?(s: S): { unit: UnitId; bindings: number } | undefined;
   /** Upper bound on how many earlier commits one instance depends on (search pruning). */
   maxDeps: number;
   /** All committable instances in s, right and wrong. */
@@ -133,6 +137,8 @@ export type LogEntry = {
   offered: number; // size of the offer set at commit time
   /** Menu options at the commit site (units), when the move is picked from a menu. */
   menu?: UnitId[];
+  /** Type-correct premise bindings at the commit, when the move grades a recognition (distraction field). */
+  bindings?: number;
   guide?: { step: number; revealAt: number; directed: boolean };
 };
 

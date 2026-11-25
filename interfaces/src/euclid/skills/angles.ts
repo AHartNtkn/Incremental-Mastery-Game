@@ -4,15 +4,14 @@
 
 import type { SkillModule } from "../../engine/types";
 import { inferenceOracle, inferenceSpec, type InferenceDef } from "../kit/ledger";
-import { ang, between, fact, onObj, pt, seg, type EState } from "../kit/state";
+import { ang, between, drawnThrough, fact, onObj, pt, seg, type EState } from "../kit/state";
 
 /** D on the line AC as drawn (read off the figure; a marked point on the extension counts too). */
 const collinear = (s: EState, a: string, c: string, d: string) => {
   const [A, C, D] = [a, c, d].map((x) => pt(s, x));
   return Math.abs((C.x - A.x) * (D.y - A.y) - (C.y - A.y) * (D.x - A.x)) < 1e-6 * Math.hypot(C.x - A.x, C.y - A.y) ** 2;
 };
-// a drawn segment joins them, or both lie on one drawn line (BD as part of a line DE through B)
-const drawn = (s: EState, p: string, q: string) => s.objs.some((o) => o.kind === "seg" && (seg(o.a, o.b) === seg(p, q) || (onObj(s, p, o.id) && onObj(s, q, o.id))));
+const drawn = drawnThrough;
 /** Angles with a vertex among the points and both ends among the others (the conclusion's offered parts). */
 const anglesAmong = (pts: string[]) => {
   const u = [...new Set(pts)];
@@ -25,6 +24,8 @@ const lineDeps = (s: EState, pts: string[]) =>
 
 export const straightDef: InferenceDef = {
   unit: "inf.straight", kind: "infer.straight", slots: ["pt", "pt", "pt", "pt"], caption: "angles on a straight line", concl: "sum2R", ordered: true, maxDeps: 10,
+  // three points on one drawn line, and a drawn segment from the second to the fourth
+  shape: (s, [a, b, c, d]) => s.objs.some((o) => o.kind !== "circle" && [a, b, c].every((x) => onObj(s, x, o.id))) && drawn(s, b, d),
   premiseError: (s, [a, b, c, d]) => {
     if (!between(s, a, b, c)) return `${b} is not on the straight line ${a}${c} between ${a} and ${c}.`;
     if (!drawn(s, b, d)) return `${b}${d} is not drawn.`;

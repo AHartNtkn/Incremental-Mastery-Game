@@ -35,6 +35,12 @@ export type InferenceDef = {
   deps(s: EState, p: Premises): string[];
   /** Most distinct earlier commits one instance can depend on (checked during search). */
   maxDeps?: number;
+  /** For rules whose premises are points: the figure shape a binding must have to be type-correct (for example
+   *  three points on one drawn line and a drawn segment from the middle one). Wrong bindings of that shape stay
+   *  committable; without it, n points give n^4 bindings. */
+  shape?(s: EState, p: Premises): boolean;
+  /** The registry recognition whose pattern covers this rule (rec.alt for the parallel rules, ...). */
+  recognizedBy?: string;
 };
 
 export const conclKind = (def: InferenceDef): FactKind => def.concl ?? "seg_eq";
@@ -59,6 +65,9 @@ function premiseTuples(s: EState, slots: Slot[], ordered = false): Premises[] {
   }
   return out;
 }
+
+/** Type-correct bindings of a rule: its typed tuples, narrowed by the rule's figure shape when it reads points. */
+const bindingsOf = (def: InferenceDef, s: EState) => premiseTuples(s, def.slots, def.ordered).filter((p) => !def.shape || def.shape(s, p));
 
 function typeOk(s: EState, slots: Slot[], p: Premises): boolean {
   return p.length === slots.length && p.every((v, i) =>
@@ -91,7 +100,11 @@ export function inferenceSpec(def: InferenceDef): MoveSpec<EState> {
   return {
     kind: def.kind, unit: def.unit, step: "state with reason", bundle: ["choose rule card", "fill premises", "name conclusion"],
     effects: ["statement"], maxDeps: def.maxDeps ?? def.slots.length, menu: "rules",
-    offers: (s) => premiseTuples(s, def.slots, def.ordered).flatMap((p) => {
+    recognition: def.recognizedBy ? (s) => {
+      const n = new Set(bindingsOf(def, s).map((p) => (def.canon ? def.canon(p) : p).join(","))).size;
+      return n > 1 ? { unit: def.recognizedBy!, bindings: n } : undefined;
+    } : undefined,
+    offers: (s) => bindingsOf(def, s).flatMap((p) => {
       const parts = [...new Set(def.conclusionSegs(s, p))].filter((x) => validPart(s, ck, x)).sort();
       // a statement whose parts keep their order (greater first) is offered both ways round
       const sets = arities(ck).flatMap((k) => chooseK(parts, k));
@@ -99,7 +112,7 @@ export function inferenceSpec(def: InferenceDef): MoveSpec<EState> {
     }),
     accepts: (s, m) => {
       const { p, c } = split(m);
-      return typeOk(s, def.slots, p) && arities(ck).includes(c.length) && c.every((x) => validPart(s, ck, x)) && new Set(c).size === c.length;
+      return typeOk(s, def.slots, p) && (!def.shape || def.shape(s, p)) && arities(ck).includes(c.length) && c.every((x) => validPart(s, ck, x)) && new Set(c).size === c.length;
     },
     apply: (s, m) => {
       const { p, c } = split(m);
@@ -135,7 +148,7 @@ export function inferenceSpec(def: InferenceDef): MoveSpec<EState> {
 export function inferenceOracle(def: InferenceDef) {
   const ck = conclKind(def);
   return (s: EState): Move[] =>
-    premiseTuples(s, def.slots, def.ordered).filter((p) => !def.premiseError(s, p) && soundPremises(def, s, p))
+    bindingsOf(def, s).filter((p) => !def.premiseError(s, p) && soundPremises(def, s, p))
       .flatMap((p) => def.follows(s, p).filter((c) => !hasStmt(s, ck, c)).map((c) => ({ kind: def.kind, args: [...p, ...c] })));
 }
 
@@ -144,7 +157,7 @@ export { allSegs, choose2 };
 /** True if some sound binding of the rule concludes this statement in this state (scoring only). */
 export function ruleGives(def: InferenceDef, s: EState, parts: string[]): boolean {
   const ck = conclKind(def);
-  return premiseTuples(s, def.slots, def.ordered).some((p) => !def.premiseError(s, p) && soundPremises(def, s, p)
+  return bindingsOf(def, s).some((p) => !def.premiseError(s, p) && soundPremises(def, s, p)
     && def.follows(s, p).some((c) => stmtForm(ck, c) === stmtForm(ck, parts)));
 }
 

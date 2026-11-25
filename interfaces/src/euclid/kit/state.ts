@@ -25,7 +25,9 @@ export type Answer = { cand: string; unit: string; ans: string; sound: boolean }
 export type Rejection = { cand: string; unit: string; sound: boolean };
 export type EState = { pts: Pt[]; objs: Obj[]; facts: Fact[]; nObj: number; nFact: number; cited?: { unit: string; pts: string[] }[]; cands?: Cand[]; rejected?: Rejection[]; answers?: Answer[]; tris?: string[];
   /** A relabelled gate item's map from shown letters back to the authored ones (grading reads the authored figure). */
-  labels?: Record<string, string> };
+  labels?: Record<string, string>;
+  /** The statement a named-goal item asks for, drawn with the figure (grading reads it; nothing displays it). */
+  target?: { kind: FactKind; parts: string[] } };
 
 /** What a commit actually changed, read off the two states (G3 audits this against the commit). */
 export function audit(before: EState, after: EState): { kind: string; unit?: string }[] {
@@ -57,6 +59,9 @@ export function pt(s: EState, id: string): Pt {
 export const hasPt = (s: EState, id: string) => s.pts.some((p) => p.id === id);
 export const obj = (s: EState, id: string) => s.objs.find((o) => o.id === id);
 export const fact = (s: EState, id: string) => s.facts.find((f) => f.id === id);
+/** PQ is drawn: a drawn segment joins them, or both lie on one drawn straight line (BD as part of DE). */
+export const drawnThrough = (s: EState, p: string, q: string) =>
+  p !== q && s.objs.some((o) => o.kind !== "circle" && ([o.a, o.b].sort().join("") === [p, q].sort().join("") || (onObj(s, p, o.id) && onObj(s, q, o.id))));
 export const onObj = (s: EState, p: string, o: string) => hasPt(s, p) && pt(s, p).on.includes(o);
 
 export function shape(s: EState, o: Obj): Shape {

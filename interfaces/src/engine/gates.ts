@@ -229,7 +229,10 @@ export function g7Routes<S>(cat: Catalog<S>, it: Item<S>, e: Enumeration, realiz
     // §7.15 item 10); the forcing test already shows no foil can be used to succeed.
     const cm = /^choose\[([^|\]]+)\|([^\]]*)\]$/.exec(it.claim);
     const menuOfClaim = cm && e.exhausted ? cm[2].split(",").filter((o) => o !== cm[1] && !e.possible.includes(o)) : [];
-    if (u !== it.claim && n && !preds.has(n) && !viaCall && !menuOfClaim.includes(u)) f.push(`palette unit ${u} (node ${n}) is not a strict predecessor of ${it.node}`);
+    // The same holds for the menu of a choice the item makes on every route: its foils are that choice
+    // gate's distraction, not prior help (a problem that poses a realized pick, as sas-in-clutter).
+    const menusCalled = e.exhausted ? e.forced.flatMap((c) => { const m = /^choose\[([^|\]]+)\|([^\]]*)\]$/.exec(c); return m ? m[2].split(",").filter((o) => o !== m[1] && !e.possible.includes(o)) : []; }) : [];
+    if (u !== it.claim && n && !preds.has(n) && !viaCall && !menuOfClaim.includes(u) && !menusCalled.includes(u)) f.push(`palette unit ${u} (node ${n}) is not a strict predecessor of ${it.node}`);
   }
   const baseUnits = new Set(cat.base.map((b) => b.unit));
   if (!e.exhausted) {
@@ -268,6 +271,8 @@ export function g8WrongOptions<S>(cat: Catalog<S>, it: Item<S>): GateResult {
       const wrong = own.filter((m) => !sp.verdict(s.state, m).ok);
       if (!wrong.length) f.push(`step ${i} (${sp.kind}): no committable wrong option`);
     }
+    // at a choice gate every card on the shelf must have a committable binding, or the pick is posed on a smaller menu
+    if (i === 0 && /^choose\[/.test(it.claim)) for (const c of cat.visible(it.palette)) if (c.menu && !c.offers(s.state).length) f.push(`choice gate: the card ${c.unit} has no binding`);
     s.commit(st.move);
   }
   // The prompt must not name a statement the item asks the player to make (review P2).

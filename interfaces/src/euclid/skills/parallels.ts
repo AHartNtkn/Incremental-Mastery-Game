@@ -23,7 +23,7 @@ function linesFor(s: EState, f: string, E: string, F: string): [string, string] 
 }
 
 export const parAltDef: InferenceDef = {
-  unit: "inf.par_alt", kind: "infer.par_alt", slots: ["par", "pt", "pt"], caption: "parallels make alternate angles equal", concl: "ang_eq", maxDeps: 10,
+  recognizedBy: "rec.alt", unit: "inf.par_alt", kind: "infer.par_alt", slots: ["par", "pt", "pt"], caption: "parallels make alternate angles equal", concl: "ang_eq", maxDeps: 10,
   premiseError: (s, [f, E, F]) => {
     if (!linesFor(s, f, E, F)) return `${E} and ${F} are not where the transversal crosses the two parallels.`;
     if (!lineThrough(s, E, F)) return `No drawn line crosses both parallels at ${E} and ${F}.`;
@@ -44,7 +44,7 @@ export const parAltDef: InferenceDef = {
 };
 
 export const altParDef: InferenceDef = {
-  unit: "inf.alt_par", kind: "infer.alt_par", slots: ["afact", "pt", "pt"], caption: "equal alternate angles make lines parallel", concl: "par", maxDeps: 10,
+  recognizedBy: "rec.alt", unit: "inf.alt_par", kind: "infer.alt_par", slots: ["afact", "pt", "pt"], caption: "equal alternate angles make lines parallel", concl: "par", maxDeps: 10,
   premiseError: (s, [f, E, F]) => {
     const [a1, a2] = fact(s, f)!.s.map(angPts);
     const at = (a: string[], v: string, w: string) => a[1] === v && (a[0] === w || a[2] === w);
