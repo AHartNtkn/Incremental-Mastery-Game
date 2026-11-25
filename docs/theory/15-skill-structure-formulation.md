@@ -530,7 +530,8 @@ gates, generators and ties (notes 27 and 28), and §7.12 the rules for
 pricing the DAG, reading decisions, forcing when givens are coupled, and
 free readings (notes 29–32), §7.13 fixes the edges by containment in
 execution, §7.14 says how gates are chosen and what they certify
-(notes 33–35), and §7.15 adds the rules from the first independent review.
+(notes 33–35), §7.15 adds the rules from the first independent review,
+and §7.16 puts the worked solution first (reviewed in note 40).
 
 **Scope (decision 2026-11-25).** The DAG is fixed up front from content
 analysis and never formed or revised from learner data. Wherever this
@@ -629,6 +630,13 @@ Choosing the skills bundles two further choices that should be kept apart.
 2. **The packaging:** how many atoms go into one lesson stage, and how many
    stages into one topic. An optimization that depends on how big a step
    learners can take (§7.6).
+
+Which source material to sample, how to weight it, how a declared scope
+restricts D, and what a build stores as the domain are settled in
+[note 39](39-sampling-the-domain-resolution.md) (rules S1–S5: sample from
+instruments built to sample the target, pool independent forms, filter a
+scope by the publisher's tags, store the domain, and keep the source's
+answer format out of the problem).
 
 How a sampled problem, usually a short statement, becomes the hands-on
 item the game poses, and what that change must preserve, is not yet
@@ -1867,6 +1875,41 @@ with the unit list.
    smallest gate picks the smallest problem family that certifies the
    unit. It may not drop, merge or hide steps of that problem's trace to
    reduce the number of graded commits.
+
+**Clarifications ([note 40](40-worked-solution-rules-review.md)).** A
+review against the governing texts found rules 1–7 apply as written and
+settled six unclear points:
+
+8. **Calls are one step.** A use of another node is one *call step* of the
+   caller's trace (inputs passed, rule "node u on these inputs", result
+   u's output, the caller's reason), with u's trace under it as its
+   expansion. Conformance matches the call step to one commit in the
+   compact form and the expansion's steps in the expanded form. A value a
+   later step uses is the result of some step, so a step folded into
+   another commit, with no commit of its own, fails conformance.
+9. **Readings are not steps.** A declared free reading (§7.12 item 8)
+   makes a displayed value a step's input and has no commit. Any input
+   that is not literally displayed is the result of a step, base or not,
+   and that step is a commit.
+10. **Decisions are fixed with the trace.** They are computed when the
+    trace is written, by §7.12 item 3 and §7.15 items 10 and 13 applied to
+    the item's declared palette (and declared mask), never to a built
+    interface. A gate interface that supplies or fixes a trace decision
+    fails conformance; lessons may supply decisions (§7.13 item 4).
+11. **One trace per admitted method.** Every admitted route matches some
+    stored trace and every stored trace is matched by some route. A route
+    matching none fails until its method's trace is written and checked,
+    or the interface refuses it. The route search finds untraced methods,
+    shortcuts and ties; it never supplies a trace.
+12. **Each step applies one registered production.** A base operation
+    within the base's declared bounds, or one unit. A result another
+    production computes is shown as an earlier step or a call step; a
+    composite rule is a plan and is expanded. The step check executes the
+    production on the recorded inputs and fails on inputs outside its
+    ports or bounds as well as on a wrong result. This is also what "no
+    rule over stated inputs" in rule 2 means.
+13. **This section governs brainstorm 08** wherever that note makes the
+    interface the source of a trace.
 
 **Order of work.** Sample, then trace (rules 1–2, with the trace review),
 then split and anchor (units labelled on trace steps), then interfaces
