@@ -82,6 +82,7 @@ export type Node = {
   lessonItems: string[];
   gateItems: string[];
   reviewItems: string[];
+  /** Standard minutes: τ = U from procedure/durations.py (theory/44); the simulator's formula only when the DAG gives none. */
   lessonMin: number;
   reviewMin: number;
 };

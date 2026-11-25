@@ -7,7 +7,6 @@ import {
   DAY_MS, advance, buildReward, buy, canAfford, finishLesson, finishReview, lessonChoices, lessonsLeft, meanLessonMin, newGame, nowMs,
   pendingReviews, researchDue, researchFill, reviewReward, type GameState,
 } from "../core/game";
-import { outcomeOf } from "../core/blame";
 import { Town, plotPositions, wonderPosition, type Bubble, type PlotView } from "./Town";
 import { Card, coins } from "./Card";
 
@@ -138,8 +137,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           node={card}
           kind={open.kind}
           dev={dev}
-          onScored={(r) => {
-            const out = outcomeOf(card, r.verdict.ok, r.log);
+          onScored={(out) => {
             if (open.kind === "build") {
               const res = finishLesson(g, card, out, open.first);
               setG(res.g);
@@ -147,7 +145,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
             } else {
               const res = finishReview(g, card, out);
               setG(res.g);
-              if (r.verdict.ok) flash(res.earned);
+              if (out.pass) flash(res.earned);
             }
           }}
           onClose={() => setOpen(null)}

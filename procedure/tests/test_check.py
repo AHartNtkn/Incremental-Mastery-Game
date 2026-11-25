@@ -53,6 +53,20 @@ class PlantedViolations(unittest.TestCase):
         self.edit("bank/p1.json", lambda d: d["traces"][0]["steps"][1].pop("reason"))
         self.assertFails("has no 'reason'")
 
+    def prod_edit(self, old, new):
+        f = self.p / "productions.py"
+        src = f.read_text()
+        assert old in src
+        f.write_text(src.replace(old, new))
+
+    def test_base_without_gesture(self):
+        self.prod_edit(', gesture="drop_sum_tile3"', "")
+        self.assertFails("names no interface gesture")
+
+    def test_gesture_not_base(self):
+        self.prod_edit('"u.carry": dict(role="execute", arity=1, run=lambda v: v[0] // 10)', '"u.carry": dict(role="execute", arity=1, run=lambda v: v[0] // 10, gesture="g")')
+        self.assertFails("but is not in BASE")
+
     def test_out_of_bounds_base(self):
         self.edit("bank/p1.json", lambda d: d["traces"][0]["steps"][0].update(inputs=["given:a1", "step:s9"]))
         self.assertFails("is not a given, an earlier step")

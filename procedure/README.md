@@ -13,7 +13,7 @@ Under `content/<subject>/procedure/`:
 | Path | P step | What it holds |
 |---|---|---|
 | `domain/sources.csv`, `domain/items.csv`, `domain/families.json` | 1 Sample | The stored domain of note 39 S4: one row per source, one row per item (with `in_scope` and `family` columns), and each family's `givens`, `requested`, `params` (declared ranges) and `checker` (the name of its ✓ in `productions.py`). |
-| `productions.py` | 2 Trace | The published signature as code: `PRODUCTIONS` (each with `role`, `arity`, and `run` or `check`, optional `in_bounds`), `BASE` (production ids that are base), `READERS` (declared free readers, §7.12 item 8) and `CHECKERS` (one ✓ per family). |
+| `productions.py` | 2 Trace | The published signature as code: `PRODUCTIONS` (each with `role`, `arity`, and `run` or `check`, optional `in_bounds`, and `gesture` for a primitive the player performs directly), `BASE` (production ids that are base: exactly those with a `gesture`, note 43 Q1), `READERS` (declared free readers, §7.12 item 8) and `CHECKERS` (one ✓ per family). |
 | `bank/<problem>.json` | 2 Trace | One sampled bank problem: `id`, `family`, `params`, `givens`, and `traces`, one per admitted method (§7.16 rule 11), each a list of steps. |
 | `split.json` | 3 Split | `atoms`: each atom's step types (production ids), with a `certificate` when it merges several. |
 | `anchors.json` | 4 Anchor | `order` of the atoms and an anchor problem per atom. |
@@ -38,7 +38,9 @@ A trace step (§7.16 rules 1, 8–12):
 
 ## The checks
 
-- `python3 procedure/check.py content/<subject>`: steps 1–4 above, plus
+- `python3 procedure/check.py content/<subject>`: the base rule (B is
+  exactly the direct gesture primitives, note 15 §7.15 item 6 and note 43
+  Q1), steps 1–4 above, plus
   every unit named in the subject's `dag.json` must be an atom produced by
   step 3. Unit ids that no stored trace uses (for example, units taken from
   topic names) fail. Tests with planted violations:
