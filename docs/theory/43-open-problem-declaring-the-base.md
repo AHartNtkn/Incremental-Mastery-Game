@@ -1,5 +1,10 @@
 # Open problem 43: declaring the base without learner data
 
+**Resolved.** The common base consists of direct primitive operations.
+The adjacent note gives the minimax regret comparison, a placement procedure
+on whole gates, and the conditions for ordinary reviews to repair a mistaken
+frontier. [Research note and proofs](43-declaring-the-base-resolution.md)
+
 2026-11-25. Procedure only (decision 2026-11-24): no subject content, no
 learner data or experiments. Raised by the audit of research against the
 workflow: [note 20](20-construction-ambiguity-resolution.md) R4 says to choose

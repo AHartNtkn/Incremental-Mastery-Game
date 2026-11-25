@@ -687,8 +687,9 @@ what it guarantees.
   proofs bound each module's length, so each check needs little context.
   That is the trace format wanted here, with one change of criterion: they
   refine a module until a *verifier* can check it in one step; a trace
-  refines a module until a *learner* can do it in one step, which is the
-  definition of B. Two additions turn module instances into step types.
+  refines a module to one production the *learner* performs. Section
+  7.15 item 6 determines which such productions belong to B.
+  Two additions turn module instances into step types.
   First, a decision (which method, because of which feature) is written as
   its own module, not left implicit in an argument. Second, two modules from
   different solutions are the same step type when their premise–conclusion
@@ -703,9 +704,8 @@ what it guarantees.
   instances are one step is settled only by transfer between them (§7.5).
   Their per-module checking supplies the "every trace solves its problem"
   requirement for proofs and other non-executable solutions.
-- *The base repertoire* B ⊆ Σ: the step types the target population already
-  executes reliably. This is the one input that describes the learners, not
-  the domain.
+- *The base repertoire* B ⊆ Σ contains the operations assumed reliable on
+  entry. Declare B by the direct-gesture rule of §7.15 item 6.
 - Where several solvers are possible, take the one with the shortest
   description of solver plus traces over D (minimum description length;
   Grünwald 2007), the criterion library-learning systems use to find
@@ -1208,14 +1208,15 @@ and are answered in [note 20](20-construction-ambiguity-resolution.md). Each ans
    diagnostics that select a method (marker problems). A gate that accepts
    any method can be tested directly on the item; certifying a specific
    method among m costs a factor m more.
-4. **Choose the base by expected cost, and expect wide effects.** Moving one
+4. **Price the effects of changing the base.** Moving one
    step out of the base changes only problems that use it, but it can
    change quadratically many minimal pairs, linearly many accessibility
-   violations and every boundary of an optimized stage plan. Placing d
-   candidate steps costs Θ(d Δ⁻² log(d/δ)) single-step probes. For a
-   mixed population, include step i in the common base exactly when the
-   expected cost of omitting it for those who don't know it is less than
-   the expected cost of teaching it to those who do.
+   violations and every boundary of an optimized stage plan. Estimating d
+   population threshold labels in note 20 R4's separated score model costs
+   Θ(d Δ⁻² log(d/δ)) individually scored probes. For pre-release
+   construction use §7.15 item 6. Compare complete designs over the
+   declared cost horizon and population intervals.
+   [Regret calculation, note 43](43-declaring-the-base-resolution.md#q2-the-cost-of-a-fixed-declaration)
 5. **Repairing accessibility is a directed Steiner tree.** A repair exists
    exactly when every needed atom set is reachable from the empty set by
    one-atom additions through sets real problems could have. The smallest
@@ -1733,12 +1734,14 @@ rules that close them:
    only where the interface asks for it as an explicit commit, and it has
    its own key (Boolean answer kind). A unit that no gate's route calls is
    not a DAG node, even if a gate for it can be realized.
-6. **Base must be declared, including direct interface operations.** The
-   subject's primitive operations that the player performs directly with
-   the interface's gestures are base: performed by the player, never
-   automated, not taught. Choosing where to apply them is a separate step.
-   Anything not declared base is a step the player performs and the DAG
-   accounts for.
+6. **Declare exactly the direct primitive operations as base.** Match
+   each bounded production to the effect the player performs with the
+   gesture. Keep that commit in the worked solution. Choosing where to
+   apply an operation is a separate step. A certified free reading
+   supplies a displayed input (§7.16 item 9). Account for every other
+   active production when splitting and assigning units. Players who
+   already hold units can demonstrate them on the fixed graph.
+   [Base rule and placement guarantees, note 43](43-declaring-the-base-resolution.md)
 7. **Generated gates are provisional until realized.** A gate generated
    from the registry needs one concrete item that replays, has a success,
    and passes the dedicated-gate test (and the two-distance test where a
