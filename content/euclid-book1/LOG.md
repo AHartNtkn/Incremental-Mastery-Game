@@ -301,3 +301,17 @@ a triangle sum to two right angles". Note 28 says to cite result identities,
 not productions; with a separate result map the hand grammar is legal. But
 for a generated item, which result is it proving? A sort like
 (triangle, angle sum) is coarser than any one result's statement. → H4.
+
+## 25. A plan's key changes when a tool unlocks
+
+Plans are now registered composites (`PLANS` in `traces.py`), and the
+build checks every route against its plan's definition. One route fails:
+the inline route of copy-segment-to-point carries out the same proof idea
+as the tool route, but with the equilateral-triangle tool expanded into its
+circles and joins. Under §7.11 item 3 a different body is a different plan
+definition, so the same proof idea gets two keys depending on whether the
+tool is unlocked. But §7.11 item 4 (from note 28 G4) needs atom identities
+that are stable across the palettes a player can reach. The two rules
+conflict for any plan that uses a derived move. Typed ports and wiring are
+also not yet declared for the plans; each key is its ordered reference
+list. → theory note 29, H5.

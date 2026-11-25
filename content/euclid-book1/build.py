@@ -8,12 +8,13 @@ import itertools, pathlib, runpy, collections
 
 HERE = pathlib.Path(__file__).parent
 T = runpy.run_path(str(HERE / "traces.py"))
-REG, BASE, P = T["REGISTRY"], T["BASE"], T["PROBLEMS"]
+REG, BASE, P, PLANS = T["REGISTRY"], T["BASE"], T["PROBLEMS"], T["PLANS"]
 
 def key(pid):                       # §7.10 item 3: canonical template, no caption
     t = REG[pid]
     if t["role"] == "choose":
-        return ("choose", t["goal"], tuple(sorted(t["inputs"])), t["feature"], t["output"])
+        out = tuple(PLANS[t["output"]]) if t["output"] in PLANS else t["output"]   # plan key = its definition
+        return ("choose", t["goal"], tuple(sorted(t["inputs"])), t["feature"], out)
     if t["role"] == "recognize":
         return ("recognize", t["pattern"], tuple(sorted(t["inputs"])), t["output"])
     return (t["role"], pid, tuple(sorted(t["inputs"])), t["output"])
@@ -24,6 +25,18 @@ rows = [(q, r, [p for p in seq if p not in BASE]) for q, s in P.items() for r, s
 types = sorted({p for _, _, seq in rows for p in seq})
 keys = {p: key(p) for p in types}
 assert len(set(keys.values())) == len(types), "two productions share a key"
+for pid in types:
+    o = REG[pid].get("output", "")
+    if REG[pid]["role"] == "choose" and o.startswith("plan."): assert o in PLANS, f"unregistered plan {o}"
+# each plan-choosing route should follow its plan's definition (checks the traces against the registry)
+plan_mismatch = []
+for q, s_ in P.items():
+    for r, seq in s_["routes"].items():
+        for i, pid in enumerate(seq):
+            o = REG[pid].get("output", "")
+            if REG[pid]["role"] == "choose" and o in PLANS:
+                body = [x for x in seq[i + 1:] if x != "rec.mark"]
+                if body[:len(PLANS[o])] != PLANS[o]: plan_mismatch.append(f"{q}/{r} ({o})")
 
 def masks(seq, fam):
     if fam == "whole": yield frozenset(seq)
@@ -80,6 +93,8 @@ alluse = collections.Counter(p for _, _, seq in rows for p in seq)
 for p in types:
     out.append(f"| `{p}` | {REG[p]['role']} | {' / '.join(map(str, keys[p][1:]))} | {rowuse[p]}, {alluse[p]} | {REG[p]['caption']} |")
 
+out += ["", "## Plans (§7.11 item 3)", "", f"{len(PLANS)} registered plans. Routes whose steps after a plan choice differ from the plan's definition: "
+        + (", ".join(plan_mismatch) or "none") + "."]
 out += ["", "## Repeated uses per route (§7.9 item 8)", ""]
 for q, r, seq in rows:
     rep = {p: c for p, c in collections.Counter(seq).items() if c > 1}

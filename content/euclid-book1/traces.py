@@ -133,3 +133,23 @@ PROBLEMS = {
       "extend": ["ch.extend_isosceles", "op.extend", "tool.cut", "op.join", "rec.self", "inf.sas_ang",
                  "inf.whole_gt", "inf.ang_side_gt", "inf.eq_gt"]}},
 }
+
+# Plans as composite productions (§7.11 item 3). Each lists its ordered
+# production references; typed ports and wiring are not yet declared, so a
+# plan's key is its ordered reference list (LOG item 25).
+PLANS = {
+  "plan.transfer_length":        ["op.join", "tool.equilateral", "op.extend", "op.extend", "op.circle", "op.circle",
+                                  "inf.radii", "inf.radii", "inf.sub_seg", "inf.trans_seg"],
+  "plan.cutoffs_then_apex":      ["tool.cut", "op.join", "tool.equilateral", "op.join", "rec.sss", "inf.sss_ang"],
+  "plan.triangle_then_bisect":   ["tool.equilateral", "tool.bisect_angle", "rec.sas", "inf.sas_side"],
+  "plan.extend_and_pair":        ["op.extend", "op.extend", "tool.cut", "op.join", "op.join", "rec.sas", "inf.sas_side",
+                                  "inf.sas_ang", "inf.sub_seg", "rec.sas", "inf.sas_ang", "inf.sub_ang"],
+  "plan.parallel_through_vertex": ["tool.parallel", "rec.alt", "inf.par_alt", "rec.alt", "inf.par_alt", "inf.straight", "inf.sum_ang"],
+  "plan.add_subtract_common":    ["rec.alt", "inf.par_alt", "ch.sas", "rec.sas", "inf.cong_area", "inf.sub_area"],
+  "plan.indirect":               ["scope.assume_not", "tool.cut", "op.join", "ch.sas", "rec.sas", "inf.cong_area",
+                                  "inf.whole_gt", "inf.contra", "scope.close_contra"],
+  "plan.extend_to_isosceles":    ["op.extend", "tool.cut", "op.join", "rec.self", "inf.sas_ang", "inf.whole_gt",
+                                  "inf.ang_side_gt", "inf.eq_gt"],
+}
+for _plan, _refs in PLANS.items():
+    for _r in _refs: assert _r in REGISTRY, (_plan, _r)

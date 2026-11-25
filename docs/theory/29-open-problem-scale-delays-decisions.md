@@ -73,9 +73,27 @@ an instance may or may not coincide with a registered result.
 > filtering applies to generated items. Say what to do when an item
 > instantiates a result only on some realizations.
 
+## H5. Plan identity across tool palettes
+
+A plan is a composite production whose key is its canonical definition
+(§7.11 item 3). When a derived move becomes a one-move tool, a plan that
+uses it has a different body with the tool than without, so the same
+proof idea gets two keys. But choosing tool dates and the DAG together
+(§7.11 item 4) needs atom identities that are stable across every palette
+a player can reach.
+
+> **H5.** Give an identity rule for plans under tool unlocks: for example,
+> key a plan by its body with every tool expanded to its registered
+> definition (a normal form), and give conditions under which two bodies
+> that differ only by tool expansion are the same decision for the
+> learner model's purposes. Show the rule is stable under bank growth and
+> unlock schedules, and say what it does to the one-new-unit condition
+> when the tool unlocks mid-curriculum.
+
 ## What the answers would decide
 
 H1–H2 decide whether the common DAG can be computed at all for a real
 subject, and what it looks like before data. H3 decides whether a generator
 derived from the registry produces the decisions that items must test. H4
-makes generated proof items legal by construction.
+makes generated proof items legal by construction. H5 decides whether a
+proof idea keeps its identity when tools unlock.
