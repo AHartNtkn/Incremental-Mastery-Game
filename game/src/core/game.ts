@@ -4,6 +4,7 @@
 import { S0, observe, unitRecall, type Memory } from "./memory";
 import { capacity, priceAt, rateOf, ripen, TUNING, type Purse } from "./economy";
 import { Model, SimState, frontier, offerNodes, planDay } from "./planner";
+import { chooseReviewTree, minutePrice, type ReviewTree } from "./review";
 import type { Node } from "../content/schema";
 
 export const DAY_MS = 86_400_000;
@@ -17,6 +18,9 @@ export type DayPlan = {
   budget: number;
   reviews: string[];
   lessonSlots: number;
+  /** Each planned review's item tree (theory/42 Q3); its cap × item minutes is the review's
+   *  standard duration and budget charge (theory/44). */
+  reviewTrees?: Record<string, ReviewTree>;
   /** Nodes the planner chose for today's lessons, in its order. */
   lessons?: string[];
   candidate: string;
@@ -81,15 +85,37 @@ export function advance(g: GameState, nodes: Node[], model: Model): GameState {
   return g;
 }
 
+/** Size each planned review (theory/42 Q3) and keep reviews, in plan order, while every
+ *  task's longest execution fits the budget together (theory/44 Q3 hard certificate). */
+function sizeReviews(model: Model, st: SimState, nodes: Node[], reviews: number[], lessonMinutes: number, budget: number): { kept: string[]; trees: Record<string, ReviewTree> } {
+  const lambda = minutePrice(model, st, budget);
+  let left = budget - lessonMinutes;
+  const kept: string[] = [], trees: Record<string, ReviewTree> = {};
+  for (const i of reviews) {
+    const itemMin = model.reviewMin[i];
+    if (itemMin > left) continue;
+    const tree = chooseReviewTree(model, st, i, Math.floor(left / itemMin), lambda);
+    kept.push(nodes[i].id);
+    trees[nodes[i].id] = tree;
+    left -= tree.cap * itemMin;
+  }
+  return { kept, trees };
+}
+
+/** A review's standard duration: its tree's longest execution (theory/44: τ = U). */
+export const reviewMinutes = (g: GameState, n: Node) => (g.day?.reviewTrees?.[n.id]?.cap ?? 1) * n.reviewMin;
+
 function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameState {
   const t = nowDays(g);
   const budget = assumedBudget(g, key);
   const price = priceAt(rateOf(g.mem), meanLessonMin(nodes));
   const st = SimState.from(model, g.mem, t);
   const plan = planDay(model, st, budget, Math.floor(t * 1000) % 100000);
+  const lessonMinutes = plan.actions.filter((a) => a.kind === "lesson").reduce((a, x) => a + model.lessonMin[x.node], 0);
+  const sized = sizeReviews(model, st, nodes, plan.actions.filter((a) => a.kind === "review").map((a) => a.node), lessonMinutes, budget);
   const day: DayPlan = {
     key, start: t, price, budget, candidate: plan.candidate, rounds: 1,
-    reviews: plan.actions.filter((a) => a.kind === "review").map((a) => nodes[a.node].id),
+    reviews: sized.kept, reviewTrees: sized.trees,
     lessonSlots: plan.actions.filter((a) => a.kind === "lesson").length,
     lessons: plan.actions.filter((a) => a.kind === "lesson").map((a) => nodes[a.node].id),
   };
@@ -102,14 +128,16 @@ export function studyMore(g: GameState, nodes: Node[], model: Model): GameState 
   const t = nowDays(g);
   const st = SimState.from(model, g.mem, t);
   const plan = planDay(model, st, TUNING.standardDayMin, Math.floor(t * 1000) % 100000 + g.day.rounds);
-  const planned = plan.actions.filter((a) => a.kind === "review").map((a) => nodes[a.node].id);
   // A unit already practised today is not practised again today (as in the simulator).
-  const reviews = planned.filter((r) => !g.day!.reviews.includes(r));
+  const planned = plan.actions.filter((a) => a.kind === "review" && !g.day!.reviews.includes(nodes[a.node].id)).map((a) => a.node);
   let slots = plan.actions.filter((a) => a.kind === "lesson").length;
+  const lessonMinutes = plan.actions.filter((a) => a.kind === "lesson").reduce((a, x) => a + model.lessonMin[x.node], 0);
+  const sized = sizeReviews(model, st, nodes, planned, lessonMinutes, TUNING.standardDayMin);
+  const reviews = sized.kept;
   // A player asking for more with nothing planned gets a lesson if one is ready.
   if (!reviews.length && !slots && frontier(model, st).some((i) => model.lessonMin[i] <= TUNING.standardDayMin)) slots = 1;
   const lessons = [...(g.day.lessons ?? []), ...plan.actions.filter((a) => a.kind === "lesson").map((a) => nodes[a.node].id)];
-  return { ...g, day: { ...g.day, reviews: [...g.day.reviews, ...reviews], lessonSlots: g.day.lessonSlots + slots, lessons, rounds: g.day.rounds + 1 } };
+  return { ...g, day: { ...g.day, reviews: [...g.day.reviews, ...reviews], reviewTrees: { ...g.day.reviewTrees, ...sized.trees }, lessonSlots: g.day.lessonSlots + slots, lessons, rounds: g.day.rounds + 1 } };
 }
 
 export const pendingReviews = (g: GameState) => (g.day?.reviews ?? []).filter((r) => !g.doneReviews.includes(r));
@@ -174,12 +202,20 @@ export function finishLesson(g: GameState, n: Node, out: Outcome, firstAttempt: 
   return { g: next, freed, earned };
 }
 
-export function finishReview(g: GameState, n: Node, out: Outcome): { g: GameState; earned: number } {
+/** Finish a review of one or more items (theory/42 Q3). Items are applied in order at their
+ *  standard spacing; the review is credited once at its standard duration (theory/44). */
+export function finishReview(g: GameState, n: Node, outs: Outcome | Outcome[]): { g: GameState; earned: number } {
+  const items = Array.isArray(outs) ? outs : [outs];
   const t = nowDays(g);
   const mem = { ...g.mem };
-  for (const [u, ok] of Object.entries(out.units)) observe(mem, u, ok, t);
-  const c = credit({ ...g, mem, doneReviews: [...g.doneReviews, n.id] }, n.reviewMin);
-  c.g.events = [...c.g.events, { t, kind: "review", node: n.id, ok: out.pass, minutes: n.reviewMin, earned: c.earned }];
+  items.forEach((out, k) => {
+    const tk = t - ((items.length - 1 - k) * n.reviewMin) / 1440;
+    for (const [u, ok] of Object.entries(out.units)) observe(mem, u, ok, tk);
+  });
+  const minutes = reviewMinutes(g, n);
+  const pass = items.every((o) => o.pass);
+  const c = credit({ ...g, mem, doneReviews: [...g.doneReviews, n.id] }, minutes);
+  c.g.events = [...c.g.events, { t, kind: "review", node: n.id, ok: pass, minutes, earned: c.earned, note: `${items.length} item(s)` }];
   return { g: c.g, earned: c.earned };
 }
 
@@ -208,7 +244,7 @@ export function buildReward(g: GameState, n: Node): Reward {
 export function reviewReward(g: GameState, n: Node): Reward {
   const mem = { ...g.mem }, t = nowDays(g);
   for (const u of n.components) observe(mem, u, true, t);
-  return rewardAfter(g, mem, n.reviewMin);
+  return rewardAfter(g, mem, reviewMinutes(g, n));
 }
 
 /** Days until a built building's research bar fills (0 when full). */

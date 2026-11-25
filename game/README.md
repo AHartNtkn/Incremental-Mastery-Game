@@ -106,7 +106,9 @@ These fill gaps no decision covers yet. None is settled design.
    replacing the readiness cutoff of 0.45 (which survives only inside the
    Math Academy-style continuation policy the rollouts follow). The
    discount δ = 1/180 per day is a declared convention: its mean horizon is
-   the 180-day evaluation length of theory/10.
+   the 180-day evaluation length of theory/10. **δ is provisional**: no
+   result fixes it; its value is open problem 45 and the objective's form
+   is note 46.
 6. **The research bar** fills over the unit's interval (full at the 90%
    recall target) and shows full whenever the planner has scheduled that
    building's research, which can be earlier.
@@ -129,5 +131,19 @@ These fill gaps no decision covers yet. None is settled design.
     (theory/44), which also equals the day-budget charge H under the
     theory/42 lesson profile. The simulator's 8 + 0.5|K| and 1.5 + 0.5|K|
     remain only as the stopgap when the DAG gives none (the stub).
+12. **Review length** (theory/42 Q3, `src/core/review.ts`): each planned
+    review gets the item tree with the largest value of information per
+    minute. The scheduling decision it informs is the reviewed node's next
+    maintenance policy among note 41's closed-form families (rest; one more
+    review on day j; a review on day j then daily; j ≤ 14), priced at the
+    minute price λ of note 41 eq. (6). Allowed trees: fixed length k, or
+    stop at the first unsound unit with cap k, for k up to what the day's
+    budget holds. Declared computational limits: first dates up to 14 days,
+    at most 1,024 records per tree. A review's standard duration and budget
+    charge are its cap × item minutes (theory/44), and reviews are kept in
+    plan order while the day's longest executions fit the budget. The
+    decision set and policy families are this implementation's choice
+    within the resolution, not part of it. They are uses of the δ above,
+    so they are provisional with it.
 11. **Guide delay** 4 seconds; fast guides are logged by the engine but
     don't yet move the schedule (theory/23 C6 is open).

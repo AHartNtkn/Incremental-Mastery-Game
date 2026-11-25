@@ -12,6 +12,7 @@ import { ItemRunner, type RunResult } from "./ItemRunner";
 import { outcomeOf } from "../core/blame";
 import { lessonVerdict, mergeOutcomes, voteOf } from "../core/lesson";
 import type { Outcome } from "../core/game";
+import { reviewContinues, type ReviewTree } from "../core/review";
 
 type Stage = "walk" | "try" | "count" | "missed" | "show";
 const seed = () => 1 + Math.floor(Math.random() * 1_000_000);
@@ -22,7 +23,10 @@ export function Card(props: {
   node: Node;
   kind: "build" | "research";
   dev: boolean;
-  onScored: (out: Outcome) => void;
+  /** Build: the lesson's merged outcome. Research: one outcome per item. */
+  onScored: (out: Outcome | Outcome[]) => void;
+  /** Research: the review's item tree (theory/42 Q3). */
+  reviewTree?: ReviewTree;
   onClose: () => void;
 }) {
   const { pkg, node, kind } = props;
@@ -49,8 +53,20 @@ export function Card(props: {
         return;
       }
       pass = v === "pass";
-    } else pass = r.verdict.ok;
-    props.onScored(mergeOutcomes(pass, all.map((x) => outcomeOf(node, x.verdict.ok, x.log))));
+    } else {
+      const outs = all.map((x) => outcomeOf(node, x.verdict.ok, x.log));
+      const sound = outs.map((o) => o.pass && Object.values(o.units).every(Boolean));
+      if (props.reviewTree && reviewContinues(props.reviewTree, sound)) {
+        setResults(all);
+        setScoredSeeds((xs) => [...xs, seed()]);
+        return;
+      }
+      props.onScored(outs);
+      pass = outs.every((o) => o.pass);
+      if (pass) props.onClose();
+      else setStage("missed");
+      return;
+    }
     if (pass) props.onClose();
     else setStage("missed");
   };

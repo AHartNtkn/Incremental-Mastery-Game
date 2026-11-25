@@ -12,8 +12,11 @@
 // - Lesson offers (§5): each frontier lesson gets an interval [l_v, u_v] for
 //   its score q_v; the k offers are the k best by interval midpoint.
 //
-// DELTA is a declared convention, not an estimate: a discount whose mean
-// horizon (1/δ) equals the 180-day evaluation length of note 10.
+// DELTA is PROVISIONAL: chosen, not derived, so that its mean horizon 1/δ
+// equals the 180-day evaluation length of note 10. Its value is open problem
+// 45 (docs/theory/45-open-problem-discount-rate.md), and whether the
+// objective should be discounted at all is note 46. Replace it when they
+// are answered.
 
 import { RHO, S0, S_MAX, recall, sLapse, sSuccess } from "./memory";
 import { frontier, nodeLearned, readiness, type Model, type SimState } from "./planner";

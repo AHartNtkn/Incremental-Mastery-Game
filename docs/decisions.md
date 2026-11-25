@@ -513,9 +513,10 @@ decision requires (no new choice of Anthony's is involved).
   the player picks. This replaces the readiness cutoff of 0.45, which no
   result supports (a common probability cutoff cannot select the optimum,
   §5). Rollouts end with the terminal value V = (L + U) / 2 of §3 instead
-  of a tail that assumes nothing more is done. The discount δ = 1/180 per
-  day is a declared convention (mean horizon = note 10's 180-day
-  evaluation). Code: `game/src/core/value.ts`, `planner.ts`.
+  of a tail that assumes nothing more is done. Code:
+  `game/src/core/value.ts`, `planner.ts`. **The discount δ = 1/180 per day
+  is provisional.** It was chosen, not derived. Its value is open problem
+  45, and whether the objective is discounted at all is note 46.
 - **Lesson pass rule (note 42 Q1–Q2).** Target: the new unit's first spaced
   use, released at p* = 0.9 (declared cost ratio 9 : 1 between a false pass
   and a false fail) at the first interval S0. Profile: worked example, one
@@ -525,8 +526,9 @@ decision requires (no new choice of Anthony's is involved).
   whole items. A gate must give the new unit a scored, unaided commit on
   every route for the certificate to hold. Code: `game/src/core/lesson.ts`.
 - **Review size (note 42 Q3)** is the value-of-information tree indexed by
-  the scheduler's entry state; no fixed number of items is valid. Not yet
-  built: the game still poses one item per review (audit).
+  the scheduler's entry state; no fixed number of items is valid. Built in
+  `game/src/core/review.ts` (details and declared limits in
+  `game/README.md` choice 12). It uses the provisional δ.
 - **The base (note 43).** B is exactly the productions the player performs
   directly with an interface gesture; every other production used by a
   worked solution needs an instructional account. Enforced by

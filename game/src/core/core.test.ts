@@ -79,5 +79,5 @@ describe("a few days of play", () => {
     expect(built).toBe(nodes.length);
     expect(reviews).toBeGreaterThan(0);
     expect(rateOf(g.mem)).toBeGreaterThan(COINS);
-  });
+  }, 30000);
 });

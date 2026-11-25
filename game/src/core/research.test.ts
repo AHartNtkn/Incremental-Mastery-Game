@@ -69,3 +69,31 @@ describe("note 42 lesson rule", () => {
     expect(maxLen).toBe(3);
   });
 });
+
+import { chooseReviewTree, minutePrice, reviewContinues, policyUtilities } from "./review";
+
+describe("note 42 Q3 review length", () => {
+  it("stops at the cap, and on a miss for a stop-on-miss tree", () => {
+    expect(reviewContinues({ kind: "fixed", cap: 3, rate: 0, meanItems: 3 }, [true, false])).toBe(true);
+    expect(reviewContinues({ kind: "stopOnMiss", cap: 3, rate: 0, meanItems: 2 }, [true, false])).toBe(false);
+    expect(reviewContinues({ kind: "fixed", cap: 1, rate: 0, meanItems: 1 }, [true])).toBe(false);
+  });
+  it("chooses a tree within the cap with nonnegative value per minute", () => {
+    const st = someState();
+    const lambda = minutePrice(model, st, 15);
+    expect(lambda).toBeGreaterThanOrEqual(0);
+    for (let i = 0; i < model.N; i++) {
+      if (!st.learned[model.own[i]]) continue;
+      st.t += 3; // let some forgetting happen
+      const tree = chooseReviewTree(model, st, i, 4, lambda);
+      expect(tree.cap).toBeGreaterThanOrEqual(1);
+      expect(tree.cap).toBeLessThanOrEqual(4);
+      expect(tree.rate).toBeGreaterThanOrEqual(0);
+    }
+  });
+  it("with no information to buy, one item suffices", () => {
+    // a unit at the stability cap and age zero: every record leaves the same decision
+    const u = policyUtilities({ s: [3650], age: [0] }, 2, 0);
+    expect(u.length).toBe(1 + 2 * 14);
+  });
+});

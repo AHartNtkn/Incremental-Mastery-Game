@@ -80,8 +80,9 @@ Next free number: **45**.
 | [41](41-open-problem-value-of-a-learned-unit.md) | Question | Answered | Long-run value of a learned unit and lesson choice. |
 | [41 resolution](41-learned-unit-value-resolution.md) | Answer | Applied | `game/src/core/value.ts` (terminal value, lesson offers); decision of 2026-11-25 on notes 41–44. |
 | [42](42-open-problem-pass-rules.md) | Question | Answered | Lesson pass rules and review stopping. |
-| [42 resolution](42-pass-rules-resolution.md) | Answer | Lesson rule applied; review sizing not built | `game/src/core/lesson.ts`; decision of 2026-11-25 on notes 41–44. |
+| [42 resolution](42-pass-rules-resolution.md) | Answer | Applied | `game/src/core/lesson.ts` (lesson rule), `review.ts` (review sizing); decision of 2026-11-25 on notes 41–44. |
 | [44](44-open-problem-standard-durations.md) | Question | Answered | Standard task durations. |
+| [45](45-open-problem-discount-rate.md) | Question | Open | The value of the discount δ. The game's δ = 1/180 is provisional until this is answered. |
 | [44 resolution](44-standard-durations-resolution.md) | Answer | Applied | `procedure/durations.py` (τ = U, budget charge H); decision of 2026-11-25 on notes 41–44. |
 
 ## Economy (governs `game/src/core/economy.ts`)

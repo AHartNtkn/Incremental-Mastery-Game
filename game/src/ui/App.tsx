@@ -137,15 +137,16 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           node={card}
           kind={open.kind}
           dev={dev}
+          reviewTree={g.day?.reviewTrees?.[card.id]}
           onScored={(out) => {
-            if (open.kind === "build") {
+            if (open.kind === "build" && !Array.isArray(out)) {
               const res = finishLesson(g, card, out, open.first);
               setG(res.g);
               flash(res.earned + res.freed);
             } else {
               const res = finishReview(g, card, out);
               setG(res.g);
-              if (out.pass) flash(res.earned);
+              if ((Array.isArray(out) ? out : [out]).every((o) => o.pass)) flash(res.earned);
             }
           }}
           onClose={() => setOpen(null)}

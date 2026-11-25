@@ -21,7 +21,7 @@ Anthony approved fixing the gaps. Done on main:
 - The two reviews are in the repo (`docs/reviews/`, and the Book I review
   beside its content).
 
-Answered and applied (2026-11-25): notes 41–44; see the decision "Lesson offers, pass rules, the base and standard durations follow notes 41–44". Remaining build work from them: review sizing (note 42 Q3) and placement (note 43 Q3, optional).
+Answered and applied (2026-11-25): notes 41–44; see the decision "Lesson offers, pass rules, the base and standard durations follow notes 41–44". Remaining: placement (note 43 Q3, optional). The discount δ these rules use is provisional (open problem 45; the objective's form is note 46).
 
 Open problems written up for the researchers (2026-11-25): note 41 (long-run
 value of a learned unit; which lessons to offer, replacing the 0.45 cutoff),
@@ -175,7 +175,7 @@ open; none is settled here.
 | Base chosen by expected cost (§7.8 item 4; note 20 R4) | Include a step in the common base exactly when omitting it for those who lack it costs less than teaching it to those who have it. | Procedure | Superseded by note 43: B is exactly the direct gesture primitives, enforced by `procedure/check.py` (2026-11-25). The Book I base predates this and is rebuilt with Book I. |
 | Inseparability certificates for grammar-generated problems (§7.8 item 6; note 20 R6) | Linear-time certificate that two productions cannot be separated; sampling bound for a generator. | Procedure | Not used. §7.15 item 9 later stopped merging executions by co-occurrence, which removes most of the need, but choice and scope steps are still merged and get no certificate. |
 | Measure the procedure's consistency (§5 extensional comparison; §9 item 2) | Run the breakdown several times on the same target and compare overlap matrices. A number for how inconsistent a procedure is, before any learner data. | None | Never done. This is the direct test of Anthony's original complaint (different breakdowns on different days). |
-| Optimal tests and bank design (note 17 Q3) | Posterior recursion for sequential tests; one distinct witness per component to diagnose; one final-stage item can pass a chain. | None | Note 42 applies it: the lesson pass rule is built (`game/src/core/lesson.ts`). Review sizing by the value-of-information tree (note 42 Q3) is not built; the game poses one item per review. |
+| Optimal tests and bank design (note 17 Q3) | Posterior recursion for sequential tests; one distinct witness per component to diagnose; one final-stage item can pass a chain. | None | Note 42 applies it: the lesson pass rule (`game/src/core/lesson.ts`) and review sizing by the value-of-information tree (`game/src/core/review.ts`) are built. |
 
 ## Trial-run, input and pricing rules (§§7.9–7.12; notes 21–22, 24/26, 27/28, 29–32)
 
@@ -315,7 +315,7 @@ schema survives in `game/src/content/schema.ts`).
 
 | Answer | What was not applied |
 |---|---|
-| Note 17 Q3 (tests and banks) | Applied through note 42: the lesson rule is built; review sizing (Q3) is not built yet. |
+| Note 17 Q3 (tests and banks) | Applied through note 42: lesson rule and review sizing built. |
 | Note 17 Q1, Q4–Q6; note 18 Q9; note 20 R1, R3, R7 | Data-driven identification and repair. Under the fixed-DAG decision they can only evaluate a released DAG; no evaluation step exists. |
 | Note 18 Q7(d) | The proof that name-only proposers cannot recover atoms is not attached to the rule that relies on it. |
 | Note 20 R2 | Shared one-atom stages with per-player topics was rejected for fixed topics (decided). The fixed-topic price it gives was never used to choose topics, because no topic grouping was ever made. |
