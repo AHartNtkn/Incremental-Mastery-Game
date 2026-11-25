@@ -69,7 +69,9 @@ is a pointer to it.
     you state", "whichever is cleanest"); stay consistent with the
     current objective and notation; end with a recorded **latitude
     check** (two compliant answers that would lead to different decisions
-    mean the ask is not ready); and stay frozen once sent. When applying
+    mean the ask is not ready); check that every quantity it requests is
+    finite on the whole stated domain, starting from its simplest instance
+    (Q13); and stay frozen once sent. When applying
     an answer, a value taken from an example in it is not a derivation:
     an unowned parameter is an open question. Full text and the evidence:
     [`docs/reviews/research-question-quality.md`](docs/reviews/research-question-quality.md).

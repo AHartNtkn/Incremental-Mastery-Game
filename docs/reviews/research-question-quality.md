@@ -233,6 +233,20 @@ and pattern 7 by [note 46](../theory/46-the-learning-objective.md) (gain
 first, then bias). Problem 48 rules out a universal safe discount and shows
 why its proposed quit percentage is undefined. [Resolution of 48](../theory/48-bias-terminal-value-resolution.md)
 
+**Note 48, graded against this standard (2026-11-25, after its
+resolution).** Q1 fired a row of its decision table (the negative row:
+keep δ = 1/180 provisional, log the certified bounds), so the ask did set
+a decision. It still fails as an instrument in two ways. First, the
+negative row leaves the multi-node planner on an underived δ with only
+the trivial gain-loss bound of N nodes, so pattern 1 survives there.
+Second, Q2 was ill-posed: it asked for a relative regret of an objective
+that is infinite. Under the stated forgetting curve a learned unit that
+is never reviewed again has a divergent recall integral, so every policy
+has infinite value and the percentage is undefined in every hazard range.
+The latitude check tested whether two compliant answers could differ; it
+did not test whether any answer could exist. That gap is added to the
+standard as Q13.
+
 The four conflicts the audit found in note 15 are settled in §7.17 and
 §7.16 rule 13; they are not repeated here.
 
@@ -297,6 +311,13 @@ check" paragraph at the end of the note.
 **Q11. Consistent with earlier asks.** Use the current binding objective,
 memory model and notation, or say what changed and cite the decision that
 changed it.
+
+**Q13. Defined on the domain.** Every quantity the ask requests (a value,
+a ratio, a regret, a bound) must be finite and well defined on the whole
+stated domain. Check it on the simplest instance in the domain (one node,
+no budget, one start state) before sending, including the tails of every
+integral and sum. If it is not, restrict the domain or change the
+quantity, and say which.
 
 **Q12. Frozen once written.** No additions after the ask is committed as
 sent. A correction is a dated addendum that says which earlier answers it

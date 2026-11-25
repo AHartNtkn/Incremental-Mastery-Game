@@ -63,7 +63,13 @@ later. The two standard reasons for one do not apply here.
   objective is E[∫₀^∞ K(t) dt] with no actions after T, not
   E[∫₀^T K(t) dt]. So a hazard produces a different objective, not
   exponential discounting. And the hazard is a learner quantity, which R3
-  forbids estimating.
+  forbids estimating. *(2026-11-25, after the resolution of 48 §4: that
+  alternative objective is itself infinite. Under both the question's
+  curve and the game's, a learned unit that is never reviewed again keeps
+  a recall whose integral diverges, so E[∫₀^∞ K(t) dt] is infinite for
+  every policy that learns anything. The conclusion stands: a hazard does
+  not justify a discount. But no hazard-aware objective of this form
+  exists to replace it.)*
 
 Every result that depends on β or δ therefore depends on a number with no
 owner. The research shows the dependence is real: indexability for FSRS
@@ -122,9 +128,22 @@ Why this is the objective answer:
 4. **It meets R2.** Gain comes first, so no transient speed can be
    bought with permanent knowledge. That is the ordering mastery implies:
    a skill learned and then lost is not mastered.
-5. **The cap keeps the engine clear of the known failures.** The
+5. ~~**The cap keeps the engine clear of the known failures.** The
    average-criterion counterexamples of note 08 sit at stabilities of
-   25,000 days and 115,000–162,000 days, outside the engine's cap of 3,650.
+   25,000 days and 115,000–162,000 days, outside the engine's cap of 3,650.~~
+   Withdrawn 2026-11-25: the resolution of 48 §1 gives a counterexample
+   inside the cap (two roots, stabilities rounded to {3.7145, 3650}), and
+   §2 one on a single continuous unit near the cap.
+
+**The form the scheduler uses** (from the resolution of 48 §2). Let G be
+a node's daily gain ceiling, the day integral of recall at a fresh unit
+held at the cap. A policy's deficit is the expected total, over days and
+nodes, of G minus the node's day integral (an unlearned node counts G).
+Finite total deficit implies the greatest gain, so maximizing bias among
+gain-optimal policies is minimizing total deficit, and a policy with
+infinite deficit has bias −∞. This form is defined on every state, where
+a Blackwell policy need not exist and the relative value need not be
+finite.
 
 ## 6. Limits of this derivation
 

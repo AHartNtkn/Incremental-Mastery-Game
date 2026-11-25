@@ -562,6 +562,10 @@ decision requires (no new choice of Anthony's is involved).
   and conditional, and the conditions were filled later by conventions
   nobody derived.
 - **Applies with:** the procedure-only rule of 2026-11-24.
+- **Added after problem 48 (Claude):** Q13, every requested quantity
+  must be finite and well defined on the stated domain, checked on its
+  simplest instance. Problem 48 Q2 passed Q1–Q12 and still asked for the
+  regret of an infinite objective.
 
 ## 2026-11-25: The scheduler's objective is gain first, then bias
 
