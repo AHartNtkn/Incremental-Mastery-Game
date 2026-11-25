@@ -15,8 +15,8 @@ class PlantedViolations(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.tmp)
 
-    def errs(self):
-        return Checker(self.tmp / "s").run()
+    def errs(self, stage="units"):
+        return Checker(self.tmp / "s", stage).run()
 
     def edit(self, rel, fn):
         f = self.p / rel
@@ -24,8 +24,8 @@ class PlantedViolations(unittest.TestCase):
         fn(d)
         f.write_text(json.dumps(d))
 
-    def assertFails(self, needle):
-        e = self.errs()
+    def assertFails(self, needle, stage="units"):
+        e = self.errs(stage)
         self.assertTrue(any(needle in x for x in e), f"expected a finding containing {needle!r}, got {e}")
 
     def test_fixture_passes(self):
@@ -99,6 +99,52 @@ class PlantedViolations(unittest.TestCase):
     def test_decision_needs_options(self):
         self.edit("bank/p3.json", lambda d: d["traces"][0]["steps"][1].update(kind="decision"))
         self.assertFails("decision without")
+
+
+    # ---- translation into hands-on items (note 15 §7.18)
+    def test_translation_fixture_passes(self):
+        self.assertEqual(self.errs("translate"), [])
+
+    def test_no_translation_record(self):
+        (self.p / "translation.json").unlink()
+        self.assertEqual(self.errs(), [])  # steps 1-4 do not need it
+        self.assertFails("translation.json is missing", "translate")
+
+    def test_type_without_mode(self):
+        self.edit("translation.json", lambda d: d["types"].pop("u.carry"))
+        self.assertFails("has no mode and template", "translate")
+
+    def test_entry_with_drag_template(self):
+        self.edit("translation.json", lambda d: d["types"]["u.carry"].update(mode="entry"))
+        self.assertFails("not a published entry template", "translate")
+
+    def test_nonpositive_evidence(self):
+        self.edit("translation.json", lambda d: d["types"]["u.carry"].update(min_evidence=0))
+        self.assertFails("e = 1 - s - g > 0", "translate")
+
+    def test_typed_set_declared_as_convention(self):
+        self.edit("translation.json", lambda d: d["conventions"].update(typed=["u.carry"]))
+        self.assertFails("output of the build", "translate")
+
+    def test_uncertified_support(self):
+        self.edit("translation.json", lambda d: d["families"]["add2"].update(support={"status": "sampled"}))
+        self.assertFails("outstanding obligation", "translate")
+
+    def test_seed_sampling_is_not_a_certificate(self):
+        self.edit("translation.json", lambda d: d["families"]["add2"].update(support={"status": "certified", "method": "seeds"}))
+        self.assertFails("not by sampled seeds", "translate")
+
+    def test_choice_as_medium(self):
+        self.edit("translation.json", lambda d: d.update(media=["u.carry"]))
+        # u.carry is an execution, allowed as a declared transport only if not a choice/test/inference
+        self.assertEqual(self.errs("translate"), [])
+        prod = self.p / "productions.py"
+        prod.write_text(prod.read_text().replace('"u.carry": dict(role="execute"', '"u.carry": dict(role="choose"'))
+        self.assertFails("cannot discharge a choice", "translate")
+
+    def test_family_without_record(self):
+        self.edit("translation.json", lambda d: d["families"].pop("add1"))
+        self.assertFails("has no translation record", "translate")
 
 
 if __name__ == "__main__":

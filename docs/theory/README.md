@@ -49,8 +49,8 @@ Next free number: **45**.
 | [35](35-containment-gate-resolution.md) | Answer | Applied | §7.14 (gates from the registry). |
 | [36](36-open-problem-certifying-route-sets.md) | Question | Answered by 37 | — |
 | [37](37-certifying-route-sets-resolution.md) | Answer | Applied | §7.15 item 12; gate G7 and brainstorm 08 §4.1. |
-| [38](38-open-problem-hands-on-tasks.md) | Question | Answered | Construct hands-on tasks from sampled families. |
-| [38 resolution](38-hands-on-task-resolution.md) | Answer | Answered | Note 15 §7 and procedure P. |
+| [38](38-open-problem-hands-on-tasks.md) | Question | Answered by 38 resolution | — |
+| [38 resolution](38-hands-on-task-resolution.md) | Answer | Applied | Note 15 §7.18 (P's *Translate* step; §7.16 rule 4 and order of work point to it); `procedure/` step 5 (`translation.json`, `check.py --stage translate`); gate G11. Carrier binding, display provenance and the §7.18 rule 4 columns are not yet checked in code (audit). |
 | [39](39-sampling-the-domain-resolution.md) | Claude's research | Applied | Sampling the domain (S1–S5); `procedure/` step 1 artefacts; `content/grade4/DOMAIN.md`. |
 | [40](40-worked-solution-rules-review.md) | Claude's review | Applied | §7.16 rules 8–13; `procedure/check.py`, gate G10. |
 | [43](43-open-problem-declaring-the-base.md) | Question | Answered | Common base and placement without learner data. |

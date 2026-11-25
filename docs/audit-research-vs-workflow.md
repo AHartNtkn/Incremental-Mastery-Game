@@ -40,7 +40,22 @@ scope" line is struck, `README.md` has one row for `decisions.md`,
 copies are marked as snapshots by `/mnt/project-files/README.md`; the
 repo is canonical.
 
-Still open: gaps 7 and 8 and the tables below, except where a row names
+Problem 38 answered and applied (2026-11-25, later): its rules are note 15
+§7.18 (P's *Translate* step). Enforced: `procedure/check.py --stage
+translate` checks the build record `translation.json` (published
+conventions, one mode and template per step type, positive evidence,
+certified support per in-scope family, media that are not choices, tests
+or inferences); gate G11 checks each move's mode and template against it
+and the two-sentence prompt. **Not yet enforced** (procedure text only):
+§7.18 rule 7's carrier-binding and display-provenance checks (the engine
+has no model of carriers or display cues to inspect), rule 4's
+separation, anchor and gate-column comparison, rule 9's counts and the
+gate guess rate, rule 10's layout cue check, rule 11's joint selection
+order, and rule 12's cell certificates (the record states them; nothing
+recomputes them). Gap 8 is closed at the procedure level and partly in
+code.
+
+Still open: gap 7 and the tables below, except where a row names
 one of the changes above.
 
 ## How to read this
@@ -221,7 +236,7 @@ application.
 | Re-simulate the scheduler with whole-problem outcomes (brainstorm 04 §3: "the most important thing to re-simulate before the engine is built") | None | Never done; `sim/mastery_sim.py` still observes each component. Per-skill blame narrows the gap but the joint update (C7) is not built. |
 | Regular problem formats: no story paragraphs, mix construct/reverse/audit/place, avoid multiple choice, a widget's first use in a lesson (brainstorm 05) | None | Its "For Anthony" questions were never answered or decided. |
 | "Against textbook-style problems where they can be avoided" (Anthony, 2026-11-24) | Decision, only as context in the wonder entry | Removed from the 2026-11-25 binding decision (gap 3). |
-| Sampled problem to hands-on task (note 38) | None (open problem) | Open; correctly not settled. No interim rule. |
+| Sampled problem to hands-on task (note 38, resolved) | Procedure (note 15 §7.18); Gate for the build record (`check.py --stage translate`) and per-move mode and prompt length (G11) | Carrier binding, display provenance, rule 4 columns, guess-rate counts, layout cues, joint selection and cell certificates are not recomputed in code. |
 | Wonder capstone shape (brainstorm 05) | None | Still open in `decisions.md`. |
 
 ## Scheduler and memory (notes 01–10)

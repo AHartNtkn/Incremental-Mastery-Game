@@ -26,6 +26,15 @@ procedure P run on stored, step-checked worked solutions:
               base production names its gesture, and every production that
               names a gesture is base.
   Units       every unit a published dag.json names is an atom of split.json.
+  5. Translate (only with --stage translate; note 15 §7.18, from the
+              resolution of problem 38) translation.json records the build:
+              published instrument conventions; declared media that are
+              registered productions and not choices, recognitions,
+              inferences or scope steps; exactly one mode (drag or entry)
+              and one template of that mode per step type used in the
+              traces; positive evidence at every type; and, for every
+              in-scope family, a layout and a certified parameter support.
+              The entry set 𝒯 is printed; it is an output of the build.
 
 The subject supplies its productions as Python in procedure/productions.py:
 
@@ -39,12 +48,17 @@ The subject supplies its productions as Python in procedure/productions.py:
   READERS = set of declared free readers (note 15 §7.12 item 8)
   CHECKERS = {checker name: callable(givens, params, result) -> bool}
 
-Usage:  python3 procedure/check.py content/<subject>
+Usage:  python3 procedure/check.py content/<subject> [--stage translate]
+        Steps 1-4 must pass before the translation is built; interfaces
+        and their gates require --stage translate.
 Exit 0 when compliant, 1 otherwise, with every failure listed.
 """
 import csv, importlib.util, json, pathlib, sys
 
 ROLES_NEVER_MERGED = {"execute", "infer", "recognize"}
+ROLES_NEVER_MEDIUM = {"choose", "recognize", "infer", "scope"}
+CONVENTIONS = ("carriers", "readers", "drag_templates", "field_templates", "canvas",
+               "error_model", "able_law", "blind_law", "bounds")
 
 
 def load_productions(path):
@@ -55,8 +69,10 @@ def load_productions(path):
 
 
 class Checker:
-    def __init__(self, subject):
+    def __init__(self, subject, stage="units"):
         self.root = pathlib.Path(subject)
+        self.stage = stage
+        self.entry_types = None
         self.proc = self.root / "procedure"
         self.errors = []
 
@@ -252,6 +268,76 @@ class Checker:
             if not ok:
                 self.fail(f"Anchor: {q} is not an anchor of {a} (its other atoms must all come earlier)")
 
+    # ---- step 5: translation into hands-on items (note 15 §7.18)
+    def used_rules(self):
+        used = set()
+        def walk(steps):
+            for st in steps:
+                if st.get("kind") == "call":
+                    walk(st.get("expansion") or [])
+                elif st.get("rule"):
+                    used.add(st["rule"])
+        for f in sorted((self.proc / "bank").glob("*.json")) if (self.proc / "bank").exists() else []:
+            for t in json.loads(f.read_text()).get("traces") or []:
+                walk(t.get("steps") or [])
+        return used
+
+    def translation(self, fams, P):
+        p = self.proc / "translation.json"
+        if not p.exists():
+            self.fail("Translate: procedure/translation.json is missing (note 15 §7.18 rule 14: the build's record comes before interfaces)")
+            return
+        tr = json.loads(p.read_text())
+        conv = tr.get("conventions", {})
+        for k in CONVENTIONS:
+            if k not in conv:
+                self.fail(f"Translate: conventions has no '{k}' (§7.18 rule 6: instrument conventions are published before candidates)")
+        for k in ("typed", "entry_types", "fields_for"):
+            if k in conv:
+                self.fail(f"Translate: conventions declare '{k}': which types are typed is an output of the build, never a convention (§7.18 rules 6, 8)")
+        for m in tr.get("media", []):
+            prod = P.PRODUCTIONS.get(m)
+            if prod is None:
+                self.fail(f"Translate: medium '{m}' is not a registered production (§7.18 rule 2)")
+            elif prod.get("role") in ROLES_NEVER_MEDIUM:
+                self.fail(f"Translate: medium '{m}' has role {prod.get('role')}; a transport cannot discharge a choice, test or inference (§7.18 rule 2)")
+        drags, fields = conv.get("drag_templates", {}), conv.get("field_templates", {})
+        types = tr.get("types", {})
+        for rule in sorted(self.used_rules()):
+            t = types.get(rule)
+            if t is None:
+                self.fail(f"Translate: step type {rule} occurs in the traces but has no mode and template (§7.18 rule 7d: one template per type)")
+                continue
+            mode = t.get("mode")
+            if mode not in ("drag", "entry"):
+                self.fail(f"Translate: step type {rule} has mode {mode!r}; it must be 'drag' or 'entry'")
+            elif t.get("template") not in (drags if mode == "drag" else fields):
+                self.fail(f"Translate: step type {rule} uses template {t.get('template')!r}, which is not a published {mode} template (§7.18 rules 6, 7d)")
+            e = t.get("min_evidence")
+            if not isinstance(e, (int, float)) or e <= 0:
+                self.fail(f"Translate: step type {rule} has evidence {e!r}; every required commit needs e = 1 - s - g > 0 (§7.18 rule 8)")
+        in_scope = set()
+        with open(self.proc / "domain" / "items.csv", newline="") as fh:
+            for r in csv.DictReader(fh):
+                if str(r.get("in_scope", "")).strip().lower() in ("1", "true", "yes", "y"):
+                    in_scope.add(r.get("family", ""))
+        frec = tr.get("families", {})
+        for fid in sorted(in_scope & set(fams)):
+            f = frec.get(fid)
+            if f is None:
+                self.fail(f"Translate: in-scope family {fid} has no translation record (§7.18 rule 14)")
+                continue
+            if not f.get("layout"):
+                self.fail(f"Translate: family {fid} has no initial layout (§7.18 rule 10)")
+            sup = f.get("support") or {}
+            if sup.get("status") != "certified":
+                self.fail(f"Translate: family {fid} parameter support is {sup.get('status', 'missing')!r}: an uncovered cell is an outstanding obligation, not a pass (§7.18 rule 12)")
+            elif sup.get("method") not in ("enumerated", "cells"):
+                self.fail(f"Translate: family {fid} support must be certified by enumeration or a cell partition, not by sampled seeds (§7.18 rule 12)")
+            if sup.get("restricted") and not str(sup.get("lost", "")).strip():
+                self.fail(f"Translate: family {fid} restricts its parameters without recording the lost cases and mass (§7.18 rule 12)")
+        self.entry_types = sorted(r for r, t in types.items() if t.get("mode") == "entry")
+
     def dag_units(self, atom_of):
         atoms = set(atom_of.values())
         for dag in sorted(self.root.glob("**/dag.json")):
@@ -286,20 +372,31 @@ class Checker:
         atom_of = self.split(rows, P)
         self.anchors(rows, atom_of)
         self.dag_units(atom_of)
+        if self.stage == "translate":
+            self.translation(fams, P)
         return self.errors
 
 
 def main(argv):
-    if len(argv) != 2:
+    args = [a for a in argv[1:] if not a.startswith("--")]
+    stage = "units"
+    if "--stage" in argv:
+        i = argv.index("--stage")
+        stage = argv[i + 1] if i + 1 < len(argv) else ""
+        args = [a for a in args if a != stage]
+    if len(args) != 1 or stage not in ("units", "translate"):
         print(__doc__)
         return 2
-    errs = Checker(argv[1]).run()
+    c = Checker(args[0], stage)
+    errs = c.run()
     if errs:
-        print(f"PROCEDURE P CHECK FAILED for {argv[1]} ({len(errs)} findings):")
+        print(f"PROCEDURE P CHECK FAILED for {args[0]} ({len(errs)} findings):")
         for e in errs:
             print("  -", e)
         return 1
-    print(f"Procedure P check passed for {argv[1]}.")
+    print(f"Procedure P check passed for {args[0]} (stage {stage}).")
+    if c.entry_types is not None:
+        print("Entry set 𝒯 (types the build assigns fields): " + (", ".join(c.entry_types) or "none"))
     return 0
 
 

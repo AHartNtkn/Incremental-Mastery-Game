@@ -61,7 +61,16 @@ export interface MoveSpec<S> {
   /** The commit's result as the worked solution records it (note 15 §7.16 rule 5): a canonical,
    *  label-free value, compared with the trace step's result by G10. */
   result?(before: S, after: S, m: Move): string | number;
+  /** How the player commits (note 15 §7.18 rules 7–8): a drag on the input carriers, or an entry in
+   *  a field. Must equal the mode the subject's translation record assigns this step type (G11). */
+  mode?: "drag" | "entry";
+  /** The published template (procedure/translation.json conventions) this move instantiates. */
+  template?: string;
 }
+
+/** The translation record of note 15 §7.18 rule 14 (content/<subject>/procedure/translation.json),
+ *  as far as the interface gates read it. */
+export type Translation = { types: Record<string, { mode: "drag" | "entry"; template: string }> };
 
 /** A declared menu at a choice or recognition site (G8). */
 export type MenuDecl = {
