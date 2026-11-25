@@ -4,6 +4,26 @@
 that has not been properly incorporated into the workflow permanently?"
 Read-only: nothing in the procedures or code was changed to write this.
 
+## Status after the fixes (2026-11-25, later the same day)
+
+Anthony approved fixing the gaps. Done on main:
+
+- Gaps 1 and 2: `procedure/` (artefacts, `check.py`, `guard.py`, tests with
+  planted violations); gate P and G10 in `interfaces/` (`conformance.ts`).
+- Gap 3: the two rules are restored in `docs/decisions.md` (2026-11-25,
+  "Skills come only from procedure P; problems are hands-on tasks").
+- Gap 4: note 15 §7.17 settles the edge, merging and data conflicts from
+  the research; the brainstorm 08 conflict is settled by §7.16 rule 13
+  (note 40).
+- Gap 5: Book I is marked in its README and LOG item 49; its DAG builders
+  refuse to run and its gates fail until it passes the check.
+- Gap 6: withdrawn (see below).
+- The two reviews are in the repo (`docs/reviews/`, and the Book I review
+  beside its content).
+
+Still open: gaps 7 and 8 and the tables below, except where a row names
+one of the changes above.
+
 ## How to read this
 
 A result counts as **built in** only if future work is forced through it.
