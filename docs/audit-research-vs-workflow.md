@@ -21,7 +21,7 @@ Anthony approved fixing the gaps. Done on main:
 - The two reviews are in the repo (`docs/reviews/`, and the Book I review
   beside its content).
 
-Answered and applied (2026-11-25): notes 41–44; see the decision "Lesson offers, pass rules, the base and standard durations follow notes 41–44". Remaining: placement (note 43 Q3, optional). The discount δ these rules use is provisional (open problem 45; the objective's form is note 46).
+Answered and applied (2026-11-25): notes 41–44; see the decision "Lesson offers, pass rules, the base and standard durations follow notes 41–44". Remaining: placement (note 43 Q3, optional). The discount δ these rules use is provisional: note 46 fixes the objective as gain, then bias, and the δ₀ that would make a discount safe is open problem 48 Q1(d).
 
 Open problems written up for the researchers (2026-11-25): note 41 (long-run
 value of a learned unit; which lessons to offer, replacing the 0.45 cutoff),

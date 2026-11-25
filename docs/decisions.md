@@ -518,7 +518,8 @@ decision requires (no new choice of Anthony's is involved).
   of a tail that assumes nothing more is done. Code:
   `game/src/core/value.ts`, `planner.ts`. **The discount δ = 1/180 per day
   is provisional.** It was chosen, not derived. Its value is open problem
-  45, and whether the objective is discounted at all is note 46.
+  48 Q1(d) (note 45 was withdrawn into 46 and 48); note 46 settles the
+  objective as gain, then bias.
 - **Lesson pass rule (note 42 Q1–Q2).** Target: the new unit's first spaced
   use, released at p* = 0.9 (declared cost ratio 9 : 1 between a false pass
   and a false fail) at the first interval S0. Profile: worked example, one
@@ -581,7 +582,7 @@ decision requires (no new choice of Anthony's is involved).
   bound on its loss against this criterion; δ = 1/180 stays provisional
   until [open problem 48](theory/48-open-problem-bias-terminal-value.md)
   (terminal values for the bias criterion; whether quitting matters) is
-  answered. Note 45 is read under this rule. Simulations report knowledge
+  answered. Note 45 is withdrawn into 46 and 48. Simulations report knowledge
   held at the end and total node-days of knowledge, not only a 180-day
   mean.
 

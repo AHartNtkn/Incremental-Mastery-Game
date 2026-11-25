@@ -82,7 +82,7 @@ Next free number: **49**.
 | [42](42-open-problem-pass-rules.md) | Question | Answered | Lesson pass rules and review stopping. |
 | [42 resolution](42-pass-rules-resolution.md) | Answer | Applied | `game/src/core/lesson.ts` (lesson rule), `review.ts` (review sizing); decision of 2026-11-25 on notes 41–44. |
 | [44](44-open-problem-standard-durations.md) | Question | Answered | Standard task durations. |
-| [45](45-open-problem-discount-rate.md) | Question | Open | The value of the discount δ. The game's δ = 1/180 is provisional until this is answered. |
+| [45](45-open-problem-discount-rate.md) | Question | Withdrawn | Superseded by 46 (objective: gain, then bias) and 48 Q1 (terminal value; δ₀). The game's δ = 1/180 is provisional until 48 is answered. |
 | [46](46-the-learning-objective.md) | Claude's research | Decided | The scheduler's objective: gain first, then bias (Blackwell optimality); δ only a computational device. Decision 2026-11-25. |
 | [47](47-lesson-menu-size.md) | Claude's research | Applied | The lesson offer is min(ℓ + 1, frontier): `game/src/core/game.ts`; decision 2026-11-25. |
 | [48](48-open-problem-bias-terminal-value.md) | Question | Open | Terminal values for the bias criterion; whether a quit hazard changes the optimal policy. Written to the question standard. |

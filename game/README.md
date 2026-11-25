@@ -107,8 +107,8 @@ These fill gaps no decision covers yet. None is settled design.
    Math Academy-style continuation policy the rollouts follow). The
    discount δ = 1/180 per day is a declared convention: its mean horizon is
    the 180-day evaluation length of theory/10. **δ is provisional**: no
-   result fixes it; its value is open problem 45 and the objective's form
-   is note 46.
+   result fixes it. Note 46 makes the objective gain, then bias, so δ is
+   only a computational device; its bound δ₀ is open problem 48 Q1(d).
 6. **The research bar** fills over the unit's interval (full at the 90%
    recall target) and shows full whenever the planner has scheduled that
    building's research, which can be earlier.
