@@ -533,3 +533,16 @@ one-new-unit check uses a witness route.
   interface certifies that gate's routes, they replace the hand trace.
 - DAG: 58 nodes, 73 covering edges, longest chain 6, width 34; 3 gates
   realized, 26 provisional (45 covering edges).
+
+## 39. A pick does not grade the rejected options
+
+The interfaces reviewer pointed out that a player who knows when the right
+rule applies can reject the others by complement. So a pick from a menu
+grades the choice (keyed with its menu class), not a negative judgment of
+each other option. This reverses the earlier rule (§7.15 item 5, revised).
+The negative-judgment units added to the test-choice gates are gone; the
+realized explicit-judgment gate stays in the derived routes but is no DAG
+node, because no gate's route calls it. With 8 more gates realized by the
+interface: 54 nodes, 66 covering edges, longest chain 7, width 29; 10
+gates realized, 15 of 24 generated gates still provisional (29 covering
+edges). Every node passes lesson availability and one-new-unit.

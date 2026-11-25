@@ -1702,12 +1702,16 @@ rules that close them:
    admitted route of a provider node counts as a call of that node whether
    or not the tool token appears. Expanding or contracting a transparent
    tool must leave every route's call set unchanged.
-5. **Menus are declared, and negative judgments have their own key.**
-   Declare the menu at each action site. A correct choice from a menu with
-   foils grades the judgment that each other option does not apply; that
-   judgment has a Boolean answer kind, so it is a separate key from
-   locating the matching parts, and it is emitted at every site offering
-   that menu.
+5. **Menus are declared; a pick does not grade the rejected options.**
+   Declare the menu at each action site; the menu class is part of the
+   choice's key. A correct pick grades the choice: recognising that the
+   selected option applies, within that menu. It does not grade a judgment
+   that each other option does not apply, because a player who knows when
+   the selected option applies can reject the rest by complement (revised
+   2026-11-25 after an interface review). A negative judgment is a unit
+   only where the interface asks for it as an explicit commit, and it has
+   its own key (Boolean answer kind). A unit that no gate's route calls is
+   not a DAG node, even if a gate for it can be realized.
 6. **Base must be declared, including direct interface operations.** The
    subject's primitive operations that the player performs directly with
    the interface's gestures are base: performed by the player, never
@@ -1733,11 +1737,12 @@ rules that close them:
     new unit is the step. Locating premises among foils is a separate
     recognition unit (keyed by the sought pattern) with its own gate. At
     an inference site, the menu is the in-palette rules whose output type
-    matches the goal (§7.12 item 3); a choice and the negative judgments
-    are emitted only when that menu has two or more options and the
-    player commits to one. A gate's palette is masked to the base, the
-    node's strict predecessors and its own unit; the forcing test runs
-    under that mask.
+    matches the goal (§7.12 item 3); a choice is emitted only when that
+    menu has two or more options and the player commits to one. A gate's
+    palette is masked to the base, the node's strict predecessors and its
+    own unit; the forcing test runs under that mask. A mask may also hide
+    base moves; the gate then certifies its claim only in that masked
+    format.
 11. **Decision events may depend on move order; the shelf rule stays.**
     The menu at a commit is computed from the state the player is in, so a
     choice or negative judgment can appear on some orders of the same

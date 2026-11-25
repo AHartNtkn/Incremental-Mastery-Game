@@ -95,18 +95,15 @@ REGISTRY = {
 # the player, never automated; not taught by the DAG). Where to apply them is a separate choice step.
 BASE = {"rec.mark", "op.join", "op.circle", "op.extend", "op.mark"}
 
-# Declared menus (§7.12 item 3, P8): at a site that offers one of these choices, every other option is
-# on the menu with foils, so a correct choice grades the negative judgment of each other option.
+# Declared menus (§7.12 item 3, P8): the menu class enters the choice's key.
 MENUS = {"congruence": ["ch.sas", "ch.sss", "ch.asa"]}
 JUDGE = {"ch.sas": "jdg.sas", "ch.sss": "jdg.sss", "ch.asa": "jdg.asa"}
 
 def with_menu_checks(route):
-    out = []
-    for x in route:
-        for menu in MENUS.values():
-            if x in menu: out += [JUDGE[y] for y in menu if y != x]
-        out.append(x)
-    return out
+    """Revised 2026-11-25 (note 15 §7.15 item 5): a correct pick from a menu grades the choice (keyed with
+    its menu class), not a negative judgment of each other option, since those can be rejected by
+    complement. Negative judgments are graded only by an explicit judgment commit. No events are added."""
+    return list(route)
 
 PROBLEMS = {
   "equilateral-on-segment": {"kind": "construct", "routes": {

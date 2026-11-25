@@ -36,7 +36,7 @@ ROUTES = {q: admitted(q) for q in P}
 DERIVED = json.loads((HERE / "derived" / "routes.json").read_text()) if (HERE / "derived" / "routes.json").exists() else {}
 def engine_events(seq):
     """Menu decision events from the engine: choose[X] followed by judge-not[Y]... becomes one choice keyed
-    by the selected rule and the menu class (§7.10 item 3); each judge-not[Y] stays a Boolean recognition."""
+    by the selected rule and the menu class (§7.10 item 3). A shelf pick does not grade the judge-not events."""
     out, i = [], 0
     while i < len(seq):
         x = seq[i]
@@ -45,10 +45,7 @@ def engine_events(seq):
             while j < len(seq) and seq[j].startswith("judge-not["): menu.append(seq[j][10:-1]); j += 1
             tok = f"choose[{sel}|{','.join(sorted(menu))}]"
             REG.setdefault(tok, dict(role="choose", inputs=(), output=sel, goal=REG.get(sel, {}).get("output", "?")))
-            out.append(tok)
-            for y in seq[i + 1:j]:
-                REG.setdefault(y, dict(role="recognize", inputs=("figure",), output="bool", pattern=y[10:-1]))
-                out.append(y)
+            out.append(tok)        # the judge-not events give the menu class only (note 15 §7.15 item 5)
             i = j
         else: out.append(x); i += 1
     return out
@@ -189,8 +186,9 @@ out = ["# The DAG from containment in execution (note 15 §7.13-7.15)", "", "Gen
        f"Edges: {len(edges)} certified call edges, {len(red)} after transitive reduction; {sum(len(R[a]) for a in nodes)}"
        f" ordered pairs in the closure of {len(nodes)*(len(nodes)-1)}. Cycles: {cyc or 'none'}.",
        f"Shape: longest chain {max(levels)} nodes, width {width}, {len(levels[1])} sources.",
-       f"Realized by enumerating the interface (derived/routes.json): {', '.join(sorted(REALIZED)) or 'none'}.",
-       f"Provisional (review P7): {len(generated - REALIZED)} generated gates unrealized; {prov} of {len(red)} covering edges start at one.", "",
+       f"Realized by enumerating the interface (derived/routes.json): {', '.join(sorted(REALIZED & set(nodes))) or 'none'}.",
+       f"Realized but called by no gate (not DAG nodes): {', '.join(sorted(REALIZED - set(nodes))) or 'none'}.",
+       f"Provisional (review P7): {len(generated - REALIZED)} of {len(generated)} generated gates unrealized; {prov} of {len(red)} covering edges start at one.", "",
        "Lesson availability: " + (", ".join(f"`{q}` fails" for q in unavailable) or "every node passes") + ".",
        "One new unit per node: " + ("; ".join(f"`{q}` introduces {len(u)} ({', '.join(u)})" for q, u in bundling) or "every node passes") + ".",
        "Composition-only nodes (no new unit; the lesson teaches only the combination): "
