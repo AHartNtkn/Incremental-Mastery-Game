@@ -126,3 +126,7 @@ this file (decision 2026-11-25). The organization and gates are in
   the arm need not run on past the crossing (the copied angle of I.31 ends at the crossing).
 - **Worked-example copy check** still exempts only scripts with base gestures; a problem made only of
   cited tools and statements (bisect-segment) is relettered per seed instead.
+- **Three angles on a straight line** (authored batch E): the straight-line unit has a second card for two
+  segments from one point of the line on one side of it; it gives the three angles' sum, offering only
+  angles at that point as parts. A cited parallel's two ends are named left to right, so a relettering
+  of the given line does not swap them.

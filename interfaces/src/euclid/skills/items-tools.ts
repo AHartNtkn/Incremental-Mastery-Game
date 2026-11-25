@@ -3,7 +3,7 @@
 
 import type { Item } from "../../engine/types";
 import { angPts, hasFact, hasStmt, kindOf, pt, seg, type EState } from "../kit/state";
-import { g, givens, jitter, mv, need, step, strict } from "./items-kit";
+import { g, givens, jitter, mv, need, polar, step, strict } from "./items-kit";
 
 const segs = (...xs: string[]) => xs.map((x) => ({ kind: "seg" as const, a: x[0], b: x[1] }));
 /** A point other than the ends on the drawn object o (a cut or mark made on it). */
@@ -119,3 +119,59 @@ export const parallelThroughPoint: Item<EState> = {
 };
 
 export const AUTHORED_D = [commonGate, cutOffFromGreater, bisectAngle, bisectSegment, parallelThroughPoint];
+
+/** A sound equality of the given angle with an angle at A one of whose arms runs along AB. */
+const copiedAt = (s: EState, A: string, line: string, given: string) => s.facts.some((f) =>
+  f.sound && kindOf(f) === "ang_eq" && f.s.includes(given) && f.s.some((x) => { const [a, v, b] = angPts(x); return v === A && [a, b].some((p) => pt(s, p).on.includes(line)); }));
+
+export const copyAngle: Item<EState> = {
+  id: "copy-angle", node: "copy-angle", claim: "tool.copy_angle", kind: "gate",
+  prompt: "At A, on the line AB, make an angle equal to the angle DCE, and show that it is equal.",
+  // the triangle DCE is rebuilt at A from its three sides: cut, two placed lengths, two circles
+  palette: ["tool.cut", "tool.copy", "inf.radii", "inf.trans_seg", "inf.sss_ang", "-op.join", "-op.extend"], budget: 15, goalLeaves: 1,
+  givens: (seed) => {
+    const j = jitter(seed), C = { x: j(100, 10), y: j(390, 10) };
+    return givens([{ id: "A", at: { x: j(290, 15), y: j(330, 10) } }, { id: "B", at: { x: j(600, 10), y: j(345, 10) } }, { id: "C", at: C },
+      { id: "D", at: polar(C, j(135, 10), j(-12, 5)) }, { id: "E", at: polar(C, j(115, 10), j(-62, 6)) }],
+      segs("AB", "CD", "CE", "DE"));
+  },
+  grade: strict((s) => need(copiedAt(s, "A", "o1", "DCE"), "No angle at A on AB is yet shown equal to the angle DCE.")),
+  script: [
+    step(mv("cite.cut", "A", "B", "C", "D", 0), true, g("Cut off from AB, at A, a part equal to CD.", "Tap the cut-off tool, tap A and B, then C and D, and choose result 1.")),
+    step(mv("infer.cut", "F", "AF", "CD"), true, g("Say what the part cut off equals.", undefined, "The construction proved it equal to CD.")),
+    step(mv("cite.copy", "A", "C", "E", 0), true, g("Put the length CE at A.", "Tap the segment tool, tap A, then C and E, and choose result 1.")),
+    step(mv("infer.copy", "G", "AG", "CE"), true, g("Say what the placed segment equals.", undefined, "The construction proved it equal to CE.")),
+    step(mv("cite.copy", "F", "D", "E", 0), true, g("Put the length DE at F.", "Tap the segment tool, tap F, then D and E, and choose result 1.")),
+    step(mv("infer.copy", "H", "DE", "FH"), true, g("Say what the placed segment equals.", undefined, "The construction proved it equal to DE.")),
+    step(mv("circle", "A", "G"), true, g("Carry the length AG around A.", "Drag the compass from A to G.")),
+    step(mv("circle", "F", "H"), true, g("Carry the length FH around F.", "Drag the compass from F to H.")),
+    step(mv("mark", "o7", "o8", 0), true, g("Mark where the two circles cross, above AB.", "Tap the crossing.")),
+    step(mv("infer.radii", "o7", "G", "I", "AG", "AI"), true, g("Say what the circle about A gives.", undefined, "Radii of one circle are equal.")),
+    step(mv("infer.radii", "o8", "H", "I", "FH", "FI"), true, g("Say what the circle about F gives.", undefined, "Radii of one circle are equal.")),
+    step(mv("infer.trans", "f2", "f4", "AI", "CE"), true, g("Link AI to CE.", undefined, "Both equal AG.")),
+    step(mv("infer.trans", "f3", "f5", "DE", "FI"), true, g("Link FI to DE.", undefined, "Both equal FH.")),
+    step(mv("infer.sss_ang", "f1", "f6", "f7", "DCE", "FAI"), true, g("Compare the triangles AFI and CDE.", undefined, "All three sides match, so the angles at A and at C, opposite FI and DE, are equal.")),
+  ],
+};
+AUTHORED_D.push(copyAngle);
+
+export const triangleAngleSum: Item<EState> = {
+  id: "triangle-angle-sum", node: "triangle-angle-sum", claim: "triangle-angle-sum", kind: "gate",
+  prompt: "Show that the three angles of the triangle ABC together make two right angles.",
+  palette: ["tool.parallel", "inf.par_alt", "inf.straight", "inf.sum_ang", "-op.circle", "-op.join", "-op.extend", "-op.mark"], budget: 6, goalLeaves: 1,
+  givens: (seed) => {
+    const j = jitter(seed);
+    return givens([{ id: "A", at: { x: j(260, 25), y: j(150, 15) } }, { id: "B", at: { x: j(130, 15), y: j(390, 10) } }, { id: "C", at: { x: j(520, 15), y: j(380, 10) } }],
+      segs("AB", "AC", "BC"));
+  },
+  grade: strict((s) => need(hasStmt(s, "sum2R", ["ABC", "ACB", "BAC"]), "The three angles of ABC are not yet shown to make two right angles.")),
+  script: [
+    step(mv("cite.parallel", "A", "B", "C", 0), true, g("Draw through A a line parallel to BC.", "Tap the parallel tool, tap A, then B and C.")),
+    step(mv("infer.parallel", "D", "BC", "DE"), true, g("Say what the drawn line is parallel to.", undefined, "The construction proved it parallel to BC.")),
+    step(mv("infer.par_alt", "f1", "A", "B", "ABC", "BAD"), true, g("AB falls on the two parallels.", undefined, "Alternate angles on AB are equal.")),
+    step(mv("infer.par_alt", "f1", "A", "C", "ACB", "CAE"), true, g("AC falls on them too.", undefined, "Alternate angles on AC are equal.")),
+    step(mv("infer.straight3", "D", "A", "E", "B", "C", "BAC", "BAD", "CAE"), true, g("The angles at A stand on the straight line DE.", undefined, "The three angles at A on one side of a straight line make two right angles.")),
+    step(mv("infer.sum_ang", "f2", "f3", "f4", "ABC", "ACB", "BAC"), true, g("Put the triangle's angles into that sum.", undefined, "Each outer angle at A equals an angle of the triangle, so the triangle's three angles make two right angles.")),
+  ],
+};
+AUTHORED_D.push(triangleAngleSum);

@@ -4,7 +4,7 @@
 
 import type { SkillModule } from "../../engine/types";
 import { inferenceOracle, inferenceSpec, type InferenceDef } from "../kit/ledger";
-import { ang, between, drawnThrough, fact, onObj, pt, seg, type EState } from "../kit/state";
+import { ang, angleDeg as angleDegOf, between, drawnThrough, fact, onObj, pt, seg, type EState } from "../kit/state";
 
 /** D on the line AC as drawn (read off the figure; a marked point on the extension counts too). */
 const collinear = (s: EState, a: string, c: string, d: string) => {
@@ -35,6 +35,31 @@ export const straightDef: InferenceDef = {
   },
   follows: (_s, [a, b, c, d]) => [[ang(a, b, d), ang(d, b, c)]],
   conclusionSegs: (_s, p) => anglesAmong(p),
+  deps: (s, p) => lineDeps(s, p),
+};
+
+/** Two segments from one point of a straight line, on one side of it: the three angles make two right
+ *  angles (the same rule read across two segments; I.13 twice). The middle angle is between the segments. */
+export const straight3Def: InferenceDef = {
+  unit: "inf.straight", kind: "infer.straight3", slots: ["pt", "pt", "pt", "pt", "pt"], caption: "three angles on a straight line", concl: "sum2R", ordered: true, maxDeps: 12,
+  // the two segments in either order are one binding (same key)
+  canon: ([a, b, c, d, e]) => (d < e ? [a, b, c, d, e] : [a, b, c, e, d]),
+  shape: (s, [a, b, c, d, e]) => (s.objs.some((o) => o.kind !== "circle" && [a, b, c].every((x) => onObj(s, x, o.id))) || between(s, a, b, c)) && drawn(s, b, d) && drawn(s, b, e),
+  premiseError: (s, [a, b, c, d, e]) => {
+    if (!between(s, a, b, c)) return `${b} is not on the straight line ${a}${c} between ${a} and ${c}.`;
+    if (!drawn(s, b, d) || !drawn(s, b, e)) return `The segments from ${b} are not drawn.`;
+    for (const x of [d, e]) if (collinear(s, a, c, x)) return `${x} is on the line itself.`;
+    // both segments stand on the same side of the line (read off the figure, as the straight-line rule does)
+    const side = (x: string) => { const [A, C, X] = [a, c, x].map((q) => pt(s, q)); return Math.sign((C.x - A.x) * (X.y - A.y) - (C.y - A.y) * (X.x - A.x)); };
+    if (side(d) !== side(e)) return `${d} and ${e} are on opposite sides of the line.`;
+    return null;
+  },
+  follows: (s, [a, b, c, d, e]) => {
+    const [n, f] = angleDegOf(s, ang(a, b, d)) < angleDegOf(s, ang(a, b, e)) ? [d, e] : [e, d];
+    return [[ang(a, b, n), ang(n, b, f), ang(f, b, c)]];
+  },
+  // the angles at the point only: three of them make the statement
+  conclusionSegs: (_s, [a, b, c, d, e]) => anglesAmong([a, c, d, e, b]).filter((x) => x[1] === b),
   deps: (s, p) => lineDeps(s, p),
 };
 
@@ -102,11 +127,13 @@ const angleModule = (def: InferenceDef, ann: { goal: string; direction: string; 
   explain: (_s, _m, v) => `${v.error ?? ""} ${explainExtra}`.trim(),
 });
 
-export const STRAIGHT = angleModule(straightDef, {
+const STRAIGHT2 = angleModule(straightDef, {
   goal: "Say what the two angles beside the line make together.",
   direction: "Tap the card '{caption}', tap the line's two ends, the point between them, and the end of the drawn segment, then name the two angles.",
   why: "A segment standing on a straight line makes two angles that together are two right angles.",
 }, "The point in the middle must lie on the line between its two ends, and the other segment must be drawn from it.");
+// one unit, two cards: the straight line read across one segment or across two
+export const STRAIGHT: SkillModule<EState> = { ...STRAIGHT2, moves: [...STRAIGHT2.moves, inferenceSpec(straight3Def)], oracle: (s) => [...STRAIGHT2.oracle!(s), ...inferenceOracle(straight3Def)(s)] };
 export const SUB_SUM = angleModule(subSumDef, {
   goal: "Combine the two sums.",
   direction: "Tap the card '{caption}', tap the two sums, then name the two angles that are equal.",

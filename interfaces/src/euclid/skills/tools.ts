@@ -143,7 +143,9 @@ export const PARALLEL: CiteDef = {
   },
   place: (s, [[a], [b, c]]) => {
     const A = pt(s, a), u = unit(pt(s, b), pt(s, c)), L = 0.6 * dist(pt(s, b), pt(s, c));
-    return { pts: [along(A, u, -L), along(A, u, L)], segs: [[0, 1]], through: [[0, a]] };
+    // the two ends in a fixed order (left to right on the canvas), so the result does not depend on how BC is named
+    const ends = [along(A, u, -L), along(A, u, L)].sort((p, q) => p.x - q.x || p.y - q.y);
+    return { pts: ends, segs: [[0, 1]], through: [[0, a]] };
   },
   record: ([[a], [b, c]], [e, f]) => [e, f, a, b, c],
 };

@@ -119,6 +119,6 @@ const RELABEL = new Set(["radii-gate", "trans-gate", "sub-gate", "choose-trans-g
   "equal-supp-right-gate", "par-alt-gate", "alt-par-gate", "asa-side-gate", "ext-gt-gate", "whole-gt-gate", "eq-gt-gate", "contra-gate", "cong-area-gate", "sub-area-gate", "rec-ext-gate",
   "choose-sub-sum-gate", "sas-third-side", "sas-angle", "sss-angle", "greater-side-greater-angle", "greater-angle-greater-side", "vertical-angles",
   "alternate-angles-from-parallel", "parallel-from-alternate", "exterior-angle-use",
-  "perp-bisector-equidistant", "isosceles-median-perpendicular", "parallelogram-opposite-sides", "common-gate", "bisect-segment"]);
+  "perp-bisector-equidistant", "isosceles-median-perpendicular", "parallelogram-opposite-sides", "common-gate", "bisect-segment", "triangle-angle-sum"]);
 export const SLICE_ITEMS = [radiiGate, transGate, equilateralGate, copySegmentGate, ...SEGMENT_GATES, ...ANGLE_GATES, ...PARALLEL_GATES, ...TRIANGLE_GATES, ...INEQUALITY_GATES, ...AUTHORED_A, ...AUTHORED_B, ...AUTHORED_C, ...AUTHORED_D]
   .map((it) => (RELABEL.has(it.id) ? relabeled(it) : it));
