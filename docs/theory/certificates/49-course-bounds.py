@@ -206,6 +206,22 @@ def verify_lapse_reversal_cost():
     print("C2 minimum deficit preceding a potentially order-reversing review >", minimum)
 
 
+def verify_hold_comparison():
+    width = I("0.000001")
+    low = cap*(I(-3)*width).exp()
+    exponent = I("0.3246")
+    elasticity = exponent/(one-(one+low).power(I(0)-exponent))
+    assert elasticity.hi < Decimal("0.4")
+    assert (I("1.587")/I(4)).hi < Decimal("0.4")
+    upper_lapse = I("2.1072")*((one+cap).power(exponent)-one)*I("1.587").exp()
+    assert upper_lapse.hi < low.lo
+    miss = one/(one+I(9)*cap)
+    relative_gain = growth*cap.power(I("-0.1367"))*((I("1.0461")*miss).exp()-one)
+    assert (low*(one+relative_gain)).lo > cap.hi
+    assert (I(3)*width).exp().hi < Decimal("1.05")
+    print("C2 near-cap holds: a positive-age Good caps both copies; a lapse contracts log error by 0.4")
+
+
 def verify_reachable_lapse_reversal():
     anchor = I("5.1618")
     kappa = I("0.969")
@@ -336,6 +352,7 @@ if __name__ == "__main__":
     verify_review_order()
     verify_reserved_root()
     verify_lapse_reversal_cost()
+    verify_hold_comparison()
     verify_reachable_lapse_reversal()
     verify_quit_witness()
     verify_game_exponent()
