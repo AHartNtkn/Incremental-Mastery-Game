@@ -488,3 +488,16 @@ Result: 53 nodes (30 authored, 23 generated), 68 covering edges, longest
 chain 6, width 30. Every node passes lesson availability and the one-new-
 unit check. Nine authored riders teach only a combination of earlier
 skills; their gates' claims are that combination.
+
+## 36. First realized gates from the interfaces thread
+
+The interfaces thread enumerated the real drag interface for three gates
+(`derived/routes.json`); `containment.py` now replaces hand routes with
+realized ones where enumeration finished. Changes: the mark-a-crossing
+move is base; a plan choice the interface never poses is dropped from the
+traces (§7.15 item 8); executions, inferences and recognitions are no
+longer merged by co-occurrence (§7.15 item 9). Result: 56 nodes, 71
+covering edges, longest chain 6, width 32; 3 gates realized, 24 generated
+gates still provisional (43 covering edges). One authored gate could not
+be enumerated within 400k states; its routes stay hand-written and its
+edges provisional.

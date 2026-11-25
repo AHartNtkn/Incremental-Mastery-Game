@@ -21,6 +21,7 @@ REGISTRY = {
   "op.circle":   dict(role="execute", inputs=("pt", "pt"), output="circle", caption="circle with centre through point"),
   "op.join":     dict(role="execute", inputs=("pt", "pt"), output="seg", caption="join two points"),
   "op.extend":   dict(role="execute", inputs=("seg",), output="line", caption="extend a segment"),
+  "op.mark":     dict(role="execute", inputs=("curve", "curve"), output="pt", caption="mark where two curves cross"),
   # tools (derived moves; unlock rule per §7.10 item 4, not yet set)
   "tool.equilateral": dict(role="execute", inputs=("seg",), output="tri", caption="equilateral triangle on a segment"),
   "tool.cut":         dict(role="execute", inputs=("seg", "seg"), output="pt", caption="cut off from the greater a part equal to the less"),
@@ -91,7 +92,7 @@ REGISTRY = {
 # Base (review 2026-11-25, P9-P10): reading marks, and the postulate operations and marking an
 # intersection, which the player performs directly with the drag interface's gestures (performed by
 # the player, never automated; not taught by the DAG). Where to apply them is a separate choice step.
-BASE = {"rec.mark", "op.join", "op.circle", "op.extend"}
+BASE = {"rec.mark", "op.join", "op.circle", "op.extend", "op.mark"}
 
 # Declared menus (§7.12 item 3, P8): at a site that offers one of these choices, every other option is
 # on the menu with foils, so a correct choice grades the negative judgment of each other option.
@@ -108,12 +109,12 @@ def with_menu_checks(route):
 
 PROBLEMS = {
   "equilateral-on-segment": {"kind": "construct", "routes": {
-      "circles": ["ch.circle_locus", "op.circle", "op.circle", "op.join", "op.join",
+      "circles": ["op.circle", "op.circle", "op.mark", "op.join", "op.join",
                   "inf.radii", "inf.radii", "inf.trans_seg"]}},
   "copy-segment-to-point": {"kind": "construct", "routes": {
       "with-tool": ["ch.transfer_len", "op.join", "tool.equilateral", "op.extend", "op.extend",
                     "op.circle", "op.circle", "inf.radii", "inf.radii", "inf.sub_seg", "inf.trans_seg"],
-      "inline": ["ch.transfer_len", "op.join", "ch.circle_locus", "op.circle", "op.circle", "op.join", "op.join",
+      "inline": ["ch.transfer_len", "op.join", "op.circle", "op.circle", "op.mark", "op.join", "op.join",
                  "inf.radii", "inf.radii", "inf.trans_seg", "op.extend", "op.extend", "op.circle", "op.circle",
                  "inf.radii", "inf.radii", "inf.sub_seg", "inf.trans_seg"]}},
   "bisect-angle": {"kind": "construct", "routes": {
@@ -209,7 +210,7 @@ def expand(refs):
     out = []
     for r in refs:
         if r in TOOL_BODIES: out += expand(TOOL_BODIES[r])
-        elif not r.startswith("ch.") and r != "rec.mark": out.append(r)
+        elif not r.startswith("ch.") and r not in BASE: out.append(r)
     return out
 
 for _plan, _refs in PLANS.items():
