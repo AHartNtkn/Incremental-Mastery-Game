@@ -1723,10 +1723,9 @@ rules that close them:
    and passes the dedicated-gate test (and the two-distance test where a
    shortcut is possible). Until then it and its edges are reported as
    provisional.
-8. **A choice is a step only where the interface poses it.** A choice
-   goes on the trace only when the interface asks the player to commit to
-   it from a menu. A plan that shows only through the moves made is the
-   node's own combination unit, not a separate step.
+8. **(Replaced by §7.16 item 4.)** ~~A choice is a step only where the
+   interface poses it.~~ This let the interface decide what the trace
+   records; the trace now decides what the interface poses.
 9. **Executions, inferences and recognitions are never merged by
    co-occurrence.** Two such steps that always appear together in the bank
    still get separate gates; co-occurrence in a finite bank is an artefact
@@ -1795,6 +1794,80 @@ rules that close them:
     set is certified, the gate's edges are provisional. Among items that
     certify the same claims, pick the cheapest to certify under costs
     declared before searching.
+
+### 7.16 The worked solution comes first (rules from the answer-only guides)
+
+On 2026-11-25 the 4th-grade guide for perimeter read "Write 66." Every
+4th-grade guide had the same shape: name a slot, state its value. That is
+not a bad annotation; it is what the procedure as run produces, and so it
+is fixed here, in the procedure, not in the guides.
+
+**What went wrong.** Step 2 of procedure P (*Trace*) asks for the worked
+solution a careful teacher would write, every step a learner takes. The
+runs replaced it with its output: a route written as the list of unit ids
+the gate grades (perimeter: `["geo.perim"]`). Base steps and decisions are
+not units, so they had no place to go, and a step's input, operation and
+result were never recorded at all. Everything downstream was built from
+that list. Interfaces were realized to reproduce it ("the enumerated units
+match the hand traces"), so one unit became one typed answer. The worked
+example was defined as the gate's script on that interface, so it inherited
+the loss, and its text had no source, so it was filled from a template.
+§7.15 item 8 closed the loop: a choice went on the trace only if the
+interface posed it, while the interface posed only what the trace listed.
+A method that was never written down could not come back by any later
+step, and no gate looked for it, because every gate compared the interface
+with the unit list.
+
+**Rules.**
+
+1. **The trace is the worked solution, stored, and it is the primary
+   artefact.** For every bank problem the trace lists every step a learner
+   takes, base steps and decisions included. Each step records its inputs
+   (givens or earlier steps' results), the one rule or base operation it
+   applies, its result, and its reason in the learner's terms (what the step
+   is for). A decision records the options and the feature of the problem
+   that settles it. Unit ids are labels attached to steps after *Split*;
+   a route of unit ids is a derived view, never the trace.
+2. **A trace is checked step by step before anything is built on it.**
+   Each step's result must follow from its recorded inputs by its recorded
+   rule (executed where executable, by ✓ otherwise), and the last result
+   must pass ✓. A step whose rule is "the answer to this problem" (no rule
+   over stated inputs) fails, so an answer-only trace cannot be stored.
+   An independent reviewer reads the traces, not only the interfaces, with
+   one question: would a careful teacher accept this as showing every step
+   a learner takes?
+3. **Base means "not taught", never "not shown".** A base step stays on the
+   trace and is performed by the player as a commit in the interface. It
+   adds no unit and no edge, and the guide may mark it non-instructional
+   (decision 2026-11-24), but it is not removed from the method.
+4. **The interface is derived from the trace, not the reverse.** Every
+   trace step is one player commit, made on the step's inputs as the
+   interface lays them out (the thing worked on is the thing the step
+   reasons about). A decision on the trace is posed as a commit. This
+   replaces §7.15 item 8: what the interface poses follows the trace.
+   Compact holes stay compact in the interface, but the callee's step is
+   still on the trace, so the caller's reason can state it.
+5. **Trace conformance is a gate.** For each item and seed, the
+   interface's admitted routes, replayed, must be the trace's steps in an
+   order the trace allows: each commit matched to one step, with the step's
+   result as its value. A trace step with no commit, or a graded commit with
+   no trace step, fails the gate. With rule 2 this makes an answer-only
+   interface impossible unless the method truly is one step, in which case
+   the step's rule and reason are still recorded and shown.
+6. **The worked example is the trace, walked through the interface.** The
+   guide's goal for a step is the step's reason; its direction is the
+   step's rule applied to its inputs. There is no separate annotation to
+   write, so there is nothing to fill from a template. Lesson items may add
+   worked examples, but each is a trace held to rules 1 and 2.
+7. **Minimal gates shrink the problem, never the method.** §7.14's
+   smallest gate picks the smallest problem family that certifies the
+   unit. It may not drop, merge or hide steps of that problem's trace to
+   reduce the number of graded commits.
+
+**Order of work.** Sample, then trace (rules 1–2, with the trace review),
+then split and anchor (units labelled on trace steps), then interfaces
+(rule 4), then gates including conformance (rule 5), then the DAG. A run
+that builds an interface before its traces pass rule 2 is not following P.
 
 ## 8. The theorems and conjectures that would settle the process
 

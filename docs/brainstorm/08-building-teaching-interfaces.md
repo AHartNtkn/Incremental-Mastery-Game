@@ -81,7 +81,7 @@ Each unit gets one module, named by its registry id. It declares:
 | menus | at each choice or recognition site, the options offered, the foils and why each foil is there (the confusion it detects), and the stated response model (theory/25 C3) | G8 |
 | holes | which moves need another unit's value, typed by callee and input | G1, G9 |
 | checker | is an output correct for an input | G4 |
-| annotations | per move: the goal text (shown first), the direction (shown after the delay), the why; per foil: the explanation shown when a lesson refuses it | G4, review |
+| annotations | per move: the goal text (shown first) and the direction (shown after the delay), taken from the trace step the move realizes (its reason, and its rule applied to its inputs; note 15 §7.16), never written separately; per foil: the explanation shown when a lesson refuses it | G4, G10, review |
 | gate items | whole unsupplied tasks: givens generator, goal, move budget, palette mask if any, and the annotated solution script | G4–G7 |
 | lesson items | worked examples (guide scripts), practice items; may supply work | review |
 
@@ -130,8 +130,9 @@ skill modules + gate items ──enumerate routes──► derived/routes.json
   two distances d₊/d₋ for the item's claim (§7.12 item 6). If the search
   cannot finish within its limits the item fails; a cutoff is never read as
   "no other route".
-- **Annotated solutions** are move scripts in the item's own interface, each
-  step a move id plus annotation. The same script is the lesson's worked
+- **Annotated solutions** are the item's worked solution (its trace, note
+  15 §7.16), walked through the item's own interface: each trace step is
+  one move, and its annotation is the step's own reason and rule. The same script is the lesson's worked
   example, the correction after a failure, and the solvability witness. Its
   call tree pulls in each hole's own script, so a unit's explanation is
   written once.
@@ -155,6 +156,7 @@ registry or base changes. A module ships only when all pass.
 | G6 | **Edges from real traces** | Enumerated routes written to `derived/routes.json`; `containment.py` rebuilt on them; the resulting DAG must equal the committed one, or the diff goes to the DAG thread as a trace change. |
 | G7 | **One new unit, no shortcut, no tie** | From the derived routes: each gate item's routes share the claimed unit (∩ contains it); the item's new units on the DAG are exactly one; where a shortcut exists, d₊ ≤ budget < d₋; routes whose unit sets differ are reported as ties. A search that is not exhausted fails G7 and publishes a partial certificate (§4.1). |
 | G8 | **Wrong options** | Every choice or recognition site has at least two committable options; each foil is committable, is graded wrong by the checker, and names the confusion it detects; required confusable pairs are both present; nothing in the rendering marks the right option (no disabled foils, no snapping to the answer only). Guess floor 1/m recorded. |
+| G10 | **Trace conformance** (note 15 §7.16) | Before the interface is built, each item's worked solution passes the step check (every step's result follows from its recorded inputs by its recorded rule; no answer-only step). Then, per item and seed, the interface's admitted routes are the trace's steps in an allowed order, one commit per step with the step's result; a step with no commit or a commit with no step fails. |
 | G9 | **Log is complete** | Replaying the log reproduces the final state and the call tree; every required field is present; returns close only their own slot. |
 
 ### 4.1 Certifying a route set (theory 37)

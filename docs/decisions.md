@@ -444,3 +444,19 @@ build rules; details in
   (for example the 4th-grade slice) on the same engine. Subject specifics
   of the interfaces live beside the content (`content/euclid-book1/`),
   not in `docs/`.
+
+## 2026-11-25: The worked solution comes first
+
+- **Rule (Anthony, via coordinator):** a guide that only states the answer
+  ("Write 66.") is a symptom of the procedure, and the procedure must make
+  it impossible, not the guides patch it. "If the procedure were done
+  properly, it would be impossible for this issue to arise."
+- **Root cause and rules (Claude):** the runs replaced step 2 of the
+  procedure (the worked solution) with a list of graded unit ids, built
+  interfaces to reproduce that list, and took the worked example from the
+  interface. Note 15 §7.16 now makes the stored, step-checked worked
+  solution the primary artefact; interfaces are derived from it; a trace
+  conformance gate ties them; the guide is the trace itself; base steps
+  stay on the trace; §7.15 item 8 is replaced.
+- **Consequence:** the 4th-grade and Book I traces, interfaces and DAGs
+  are rebuilt under §7.16 before more content is built on them.

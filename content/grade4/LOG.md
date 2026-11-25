@@ -138,3 +138,14 @@ and what a rebuild should revisit. Numbered so later items can refer back.
     frac_compare, frac_op, dec_add, mixed, dec_write, dec_place,
     dec_compare, factor_list, rect, protractor, convert); the game picks a
     view by it.
+
+## 2026-11-25, v3 pending: rebuild under note 15 §7.16
+
+15. **The traces here are not worked solutions.** `traces.py` routes are
+    lists of graded unit ids, the interfaces were built to reproduce them,
+    and the guides were read off the interfaces, so every guide states only
+    answers ("Write 66."). Note 15 §7.16 (2026-11-25) makes the stored,
+    step-checked worked solution the primary artefact and adds the trace
+    conformance gate (brainstorm 08, G10). Everything in this directory and
+    in `interfaces/src/grade4/` is to be rebuilt from worked solutions;
+    until then the DAG stands but its guides do not meet the procedure.
