@@ -3,7 +3,7 @@
 
 import type { SkillModule } from "../../engine/types";
 import { answerOracle, answerSpec, inferenceOracle, inferenceSpec, type InferenceDef, type RecognitionDef } from "../kit/ledger";
-import { ang, angKey, angPts, between, fact, onObj, oppositeSides, pt, seg, segPts, type EState } from "../kit/state";
+import { ang, angKey, angPts, between, drawnThrough, fact, onObj, oppositeSides, pt, seg, segPts, type EState } from "../kit/state";
 
 /** The drawn straight object through both points (a transversal or a line), if any. */
 const lineThrough = (s: EState, p: string, q: string) => s.objs.find((o) => o.kind !== "circle" && onObj(s, p, o.id) && onObj(s, q, o.id));
@@ -12,7 +12,7 @@ const inside = (s: EState, x: string, E: string) => { const [a, b] = segPts(x); 
 const lineDeps = (s: EState, pts: string[]) =>
   s.objs.filter((o) => o.kind !== "circle").flatMap((o) => pts.filter((p) => onObj(s, p, o.id)).map((p) => `on:${p}:${o.id}`));
 /** Segments between points of one line: its ends and the marked point. */
-const segsOn = (x: string, E: string) => { const [a, b] = segPts(x); return [seg(a, b), seg(a, E), seg(E, b)]; };
+const segsOn = (x: string, E: string) => { const [a, b] = segPts(x); return E === a || E === b ? [x] : [seg(a, b), seg(a, E), seg(E, b)]; };
 
 /** Lines of a parallel statement, ordered so the first holds E and the second F. */
 function linesFor(s: EState, f: string, E: string, F: string): [string, string] | null {
@@ -73,10 +73,11 @@ export const altParDef: InferenceDef = {
   }))],
   deps: (s, [f, E, F]) => [`fact:${f}`, ...lineDeps(s, [E, F])],
 };
-/** The drawn segment that E lies strictly inside and P is an end of (the line the arm EP runs along). */
+/** The line the arm EP runs along: the drawn segment that E lies strictly inside and P is an end of, or
+ *  else the drawn arm EP itself (I.27 needs only straight lines; the arm need not run on past E). */
 function lineFor(s: EState, E: string, P: string): string | null {
   const o = s.objs.find((o) => o.kind === "seg" && (o.a === P || o.b === P) && between(s, o.a, E, o.b));
-  return o ? seg(o.a, o.b) : null;
+  return o ? seg(o.a, o.b) : drawnThrough(s, E, P) ? seg(E, P) : null;
 }
 
 /** Same angle as drawn: same vertex, same two ray directions. */

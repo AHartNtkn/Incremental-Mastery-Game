@@ -14,11 +14,16 @@ import { scriptOf } from "../../engine/annotate";
 import type { Item, Move } from "../../engine/types";
 import { catalog } from "../catalog";
 import { arities, isFactSlot, RECOG_Q, SLOT_KIND, SLOTS, type Slot } from "../kit/ledger";
+import { citeChoices, CITES } from "../kit/cite";
 import { ang, segParts, EXT_LEN, kindOf as factKind, openCrossings, pt, shape, stmtText, type EState, type FactKind } from "../kit/state";
 
 type Tool = "compass" | "straightedge" | "extend";
 type DState = { ws: EState; draft?: { kind: Tool; from: string; to: string }; pending?: Move };
-type Builder = { kind: string; slots: Slot[]; filled: string[]; concl: string[] } | { kind: "cite.equilateral"; seg?: [string, string] };
+type RuleBuilder = { kind: string; slots: Slot[]; filled: string[]; concl: string[] };
+/** A citation in progress: inputs filled so far, and the points tapped toward the next angle input. */
+type CiteBuilder = { kind: string; cite: true; ins: string[][]; cur: string[] };
+type Builder = RuleBuilder | CiteBuilder;
+const isCite = (b: Builder | null): b is CiteBuilder => !!b && "cite" in b;
 
 const W = 640, H = 460;
 /** A per-seed order for answer buttons, so a button's position never gives the answer away. */
@@ -105,14 +110,30 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
   const [hoverFact, setHoverFact] = useState<string | null>(null);
 
   // The shelf shows exactly the graded menus: cards with a type-correct binding now (review P11).
-  const onMenu = new Set([...catalog.menuAt(item.palette, "rules", ws), ...catalog.menuAt(item.palette, "tools", ws)]);
+  const menus = [...new Set(catalog.visible(item.palette).flatMap((s) => (s.menu ? [s.menu] : [])))];
+  const onMenu = new Set(menus.flatMap((m) => catalog.menuAt(item.palette, m, ws)));
   const shelf = item.palette.filter((u) => !u.startsWith("-")).flatMap((u) => catalog.modules.get(u)!.moves)
-    .filter((s) => (SLOTS[s.kind] || s.kind === "cite.equilateral") && onMenu.has(s.unit) && s.offers(ws).length > 0);
+    .filter((s) => (SLOTS[s.kind] || CITES[s.kind]) && onMenu.has(s.unit) && s.offers(ws).length > 0);
 
   // --- taps ---------------------------------------------------------------
   const tapPoint = (id: string) => {
-    if (!builder || builder.kind === "cite.equilateral") return;
-    const b = builder as Extract<Builder, { slots: Slot[] }>;
+    if (isCite(builder)) {
+      const k = CITES[builder.kind].inputs[builder.ins.length];
+      if (k === "pt") setBuilder({ ...builder, ins: [...builder.ins, [id]] });
+      // a drawn length is tapped as its two ends (it may be part of a longer drawn line)
+      if (k === "part" && !builder.cur.includes(id)) {
+        const cur = [...builder.cur, id];
+        setBuilder(cur.length < 2 ? { ...builder, cur } : { ...builder, cur: [], ins: [...builder.ins, cur.sort()] });
+      }
+      if (k === "angle" && !builder.cur.includes(id)) {
+        const cur = [...builder.cur, id];
+        // an angle is tapped arm end, vertex, arm end; its name keeps the vertex in the middle
+        setBuilder(cur.length < 3 ? { ...builder, cur } : { ...builder, cur: [], ins: [...builder.ins, [[cur[0], cur[2]].sort()[0], cur[1], [cur[0], cur[2]].sort()[1]]] });
+      }
+      return;
+    }
+    if (!builder) return;
+    const b = builder;
     if (b.filled.length < b.slots.length) {
       if (b.slots[b.filled.length] === "pt") setBuilder({ ...b, filled: [...b.filled, id] });
     } else {
@@ -123,16 +144,16 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
     }
   };
   const tapCircle = (id: string) => {
-    if (!builder || builder.kind === "cite.equilateral") return;
-    const b = builder as Extract<Builder, { slots: Slot[] }>;
+    if (!builder || isCite(builder)) return;
+    const b = builder;
     if (b.slots[b.filled.length] === "circle") setBuilder({ ...b, filled: [...b.filled, id] });
   };
   const tapSeg = (a: string, c: string) => {
-    if (builder?.kind === "cite.equilateral") setBuilder({ kind: "cite.equilateral", seg: [a, c].sort() as [string, string] });
+    if (isCite(builder) && CITES[builder.kind].inputs[builder.ins.length] === "seg") setBuilder({ ...builder, ins: [...builder.ins, [a, c].sort()] });
   };
   const tapFact = (id: string) => {
-    if (!builder || builder.kind === "cite.equilateral") return;
-    const b = builder as Extract<Builder, { slots: Slot[] }>;
+    if (!builder || isCite(builder)) return;
+    const b = builder;
     const k = b.slots[b.filled.length];
     if (!isFactSlot(k)) return;
     const f = ws.facts.find((x) => x.id === id);
@@ -140,7 +161,8 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
     setBuilder({ ...b, filled: [...b.filled, id] });
   };
 
-  const cite = builder?.kind === "cite.equilateral" ? (builder as { kind: "cite.equilateral"; seg?: [string, string] }) : null;
+  const cite = isCite(builder) ? builder : null;
+  const citeReady = cite && cite.ins.length === CITES[cite.kind].inputs.length;
 
   // --- drags --------------------------------------------------------------
   const draggable: Draggable<DState> = ({ state, d, draggedId }) => {
@@ -161,7 +183,7 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
         {w.objs.map((o) =>
           o.kind === "circle"
             ? drawObj(w, o.id, highlight.has(o.id) ? accent : ink, false, builder && !cite ? () => tapCircle(o.id) : undefined)
-            : drawObj(w, o.id, highlight.has(o.id) ? accent : ink, false, cite && o.kind === "seg" ? () => tapSeg(o.a, o.b) : undefined))}
+            : drawObj(w, o.id, highlight.has(o.id) ? accent : ink, false, cite && !citeReady && o.kind === "seg" ? () => tapSeg(o.a, o.b) : undefined))}
         {hoverFact && (() => {
           const f = w.facts.find((x) => x.id === hoverFact);
           return f && factKind(f) === "seg_eq" && f.s.map((sg, k) => {
@@ -191,24 +213,20 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
               dragologyOnDrag={() => d.closest(targets(p.id)).whenFar({ ws: w }, { gap: 28 }).withFloating()} />
           );
         })}
-        {cite?.seg && [0, 1].map((side) => {
-          const [a, c] = cite.seg!.map((x) => pt(w, x));
-          const mx = (a.x + c.x) / 2, my = (a.y + c.y) / 2, nx = -(c.y - a.y), ny = c.x - a.x, L = Math.hypot(nx, ny);
-          const sgn = side === 0 ? -1 : 1; // side 0 is to the left of the first point → second (screen coordinates)
-          return (
-            <g id={`side-${side}`} transform={translate(mx + (sgn * 28 * nx) / L, my + (sgn * 28 * ny) / L)} style={{ cursor: "pointer" }}
-              onClick={() => commit({ kind: "cite.equilateral", args: [...cite.seg!, side] })}>
-              <circle r={10} fill="var(--accent-soft)" stroke={accent} />
-              <text x={-4} y={5} fontSize={13} fill={accent}>{side + 1}</text>
-            </g>
-          );
-        })}
+        {citeReady && citeChoices(CITES[cite.kind], w, cite.ins).map(({ variant, at }) => (
+          // each possible result is shown where it would land; the player chooses one
+          <g id={`side-${variant}`} transform={translate(at.x, at.y)} style={{ cursor: "pointer" }}
+            onClick={() => commit({ kind: cite.kind, args: [...cite.ins.flat(), variant] })}>
+            <circle r={10} fill="var(--accent-soft)" stroke={accent} />
+            <text x={-4} y={5} fontSize={13} fill={accent}>{variant + 1}</text>
+          </g>
+        ))}
       </g>
     );
   };
 
   const rejects = catalog.visible(item.palette).filter((sp) => sp.kind.startsWith("reject."));
-  const b = builder && builder.kind !== "cite.equilateral" ? (builder as Extract<Builder, { slots: Slot[] }>) : null;
+  const b = builder && !isCite(builder) ? builder : null;
   const bck: FactKind = b ? SLOTS[b.kind].concl : "seg_eq";
   const parts = b ? conclParts(bck, b.concl) : [];
   const bundleReady = b && b.filled.length === b.slots.length && b.concl.length % partSize(bck) === 0 && arities(bck).includes(parts.length);
@@ -254,8 +272,8 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
         <div className="shelf">
           {shelf.map((s) => (
             <button key={s.kind} className={`card ${builder?.kind === s.kind ? "on" : ""}`} style={hiCard === s.kind ? { outline: "2px solid var(--accent)" } : undefined}
-              onClick={() => setBuilder(s.kind === "cite.equilateral" ? { kind: s.kind } : { kind: s.kind, slots: SLOTS[s.kind].slots, filled: [], concl: [] })}>
-              {SLOTS[s.kind]?.caption ?? "equilateral triangle on a segment"}
+              onClick={() => setBuilder(CITES[s.kind] ? { kind: s.kind, cite: true, ins: [], cur: [] } : { kind: s.kind, slots: SLOTS[s.kind].slots, filled: [], concl: [] })}>
+              {SLOTS[s.kind]?.caption ?? CITES[s.kind].caption}
             </button>
           ))}
         </div>
@@ -271,7 +289,8 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
             <button onClick={() => setBuilder(null)}>Cancel</button>
           </div>
         )}
-        {cite && <p className="slots">{cite.seg ? "Choose the side." : "Tap a drawn segment."}</p>}
+        {cite && <p className="slots">{citeReady ? "Choose the result."
+          : { pt: "Tap a point.", seg: "Tap a drawn segment.", part: `Tap the two ends of a drawn length${cite.cur.length ? ` (${cite.cur.join("")}…)` : ""}.`, angle: `Tap an angle: arm end, vertex, arm end${cite.cur.length ? ` (${cite.cur.join("")}…)` : ""}.` }[CITES[cite.kind].inputs[cite.ins.length]]}</p>}
         {!!ws.cands?.length && <>
           <h4>To check</h4>
           <ul className="ledger">

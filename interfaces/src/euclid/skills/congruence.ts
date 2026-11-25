@@ -120,6 +120,24 @@ export const SAS_ANG = mod(sasAngDef, "sas-angle", { goal: "Say what the matched
 export const SSS_ANG = mod(sssAngDef, "sss-angle", { goal: "Say what the three pairs of equal sides give about the angles.", direction: "Tap the card '{caption}', tap the three side equalities, then name a pair of matching angles.", why: "Two triangles with all three sides equal have their angles equal, each opposite the matching side." }, "Matching angles sit opposite matching sides.");
 export const SIDE_ANG_GT = mod(sideAngGtDef, "greater-side-greater-angle", { goal: "Compare the angles opposite the two sides.", direction: "Tap the card '{caption}', tap the inequality, then name the two angles, greater first.", why: "In a triangle the greater side has the greater angle opposite it." }, "The greater angle is the one opposite the greater side, not at its end.");
 export const ANG_SIDE_GT = mod(angSideGtDef, "greater-angle-greater-side", { goal: "Compare the sides opposite the two angles.", direction: "Tap the card '{caption}', tap the inequality, then name the two sides, greater first.", why: "In a triangle the greater angle has the greater side opposite it." }, "The greater side is the one opposite the greater angle, not one of its arms.");
+/** A side shared by two triangles is equal to itself ("common"). Its own shelf: no other card states it, so
+ *  no pick is graded; the skill is seeing which side the triangles share. Every reflexive statement is true,
+ *  so a wrong commit is one whose stated side is not the side tapped (the reason does not give it). */
+export const commonDef: InferenceDef = {
+  unit: "inf.common", kind: "infer.common", slots: ["pt", "pt"], caption: "a side shared by two triangles is common to both", concl: "seg_eq", maxDeps: 2,
+  reflexive: true, menu: "common",
+  shape: (s, [p, q]) => drawn(s, p, q),
+  premiseError: (s, [p, q]) => (drawn(s, p, q) ? null : `${p}${q} is not drawn.`),
+  follows: (_s, [p, q]) => [[seg(p, q), seg(p, q)]],
+  // the side tapped and the drawn sides that meet it: naming one of those is the wrong statement
+  conclusionSegs: (s, [p, q]) => [seg(p, q), ...s.pts.flatMap((x) => [p, q].filter((e) => x.id !== p && x.id !== q && drawn(s, e, x.id)).map((e) => seg(e, x.id)))],
+  deps: (s, [p, q]) => s.objs.filter((o) => o.kind !== "circle" && pt(s, p).on.includes(o.id) && pt(s, q).on.includes(o.id)).map((o) => `obj:${o.id}`),
+};
+const COMMON_MENU = { site: "common", options: ["inf.common"], foils: { "inf.common": "naming a side that only one of the triangles has" },
+  responseModel: "One card on its own shelf: no pick is graded; the side named is the player's." };
+const COMMON_BASE = mod(commonDef, "gate:inf.common", { goal: "Say which side the two triangles share.", direction: "Tap the card '{caption}', tap the ends of {0}{1}, then name it twice.", why: "A side shared by two triangles is equal to itself, so it is one pair of equal sides." }, "The common side is the one both triangles have.");
+export const COMMON = { ...COMMON_BASE, menus: [COMMON_MENU] };
+
 /** The congruence shelf (traces.py MENUS "congruence"): the tests and what they give, as one menu. */
 export const CONGRUENCE_MENU = {
   site: "congruence",
@@ -132,4 +150,4 @@ export const CONGRUENCE_MENU = {
   },
   responseModel: "A player who wants a test that is not on the shelf commits the closest card or no statement; both are scored as errors of the chosen card.",
 };
-export const CONGRUENCE_SKILLS = [{ ...SAS_SIDE, menus: [CONGRUENCE_MENU] }, SAS_ANG, SSS_ANG, SIDE_ANG_GT, ANG_SIDE_GT];
+export const CONGRUENCE_SKILLS = [{ ...SAS_SIDE, menus: [CONGRUENCE_MENU] }, SAS_ANG, SSS_ANG, SIDE_ANG_GT, ANG_SIDE_GT, COMMON];

@@ -43,6 +43,8 @@ export type InferenceDef = {
   menu?: string;
   /** The registry recognition whose pattern covers this rule (rec.alt for the parallel rules, ...). */
   recognizedBy?: string;
+  /** The statement names one part twice (a side common to two triangles: AD = AD). */
+  reflexive?: boolean;
 };
 
 export const conclKind = (def: InferenceDef): FactKind => def.concl ?? "seg_eq";
@@ -109,12 +111,12 @@ export function inferenceSpec(def: InferenceDef): MoveSpec<EState> {
     offers: (s) => bindingsOf(def, s).flatMap((p) => {
       const parts = [...new Set(def.conclusionSegs(s, p))].filter((x) => validPart(s, ck, x)).sort();
       // a statement whose parts keep their order (greater first) is offered both ways round
-      const sets = arities(ck).flatMap((k) => chooseK(parts, k));
+      const sets = def.reflexive ? parts.map((x) => [x, x]) : arities(ck).flatMap((k) => chooseK(parts, k));
       return (ordered(ck) && ck !== "right" ? sets.flatMap((c) => (c.length === 2 ? [c, [c[1], c[0]]] : [c])) : sets).map((c) => ({ kind: def.kind, args: [...p, ...c] }));
     }),
     accepts: (s, m) => {
       const { p, c } = split(m);
-      return typeOk(s, def.slots, p) && (!def.shape || def.shape(s, p)) && arities(ck).includes(c.length) && c.every((x) => validPart(s, ck, x)) && new Set(c).size === c.length;
+      return typeOk(s, def.slots, p) && (!def.shape || def.shape(s, p)) && arities(ck).includes(c.length) && c.every((x) => validPart(s, ck, x)) && (def.reflexive ? c.length === 2 && c[0] === c[1] : new Set(c).size === c.length);
     },
     apply: (s, m) => {
       const { p, c } = split(m);

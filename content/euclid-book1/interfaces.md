@@ -105,3 +105,17 @@ this file (decision 2026-11-25). The organization and gates are in
   rider makes on every route. Shelf membership alone is not enough.
 - **SAS side test:** the target pair carries exactly the SAS data. Any second angle in a pair with two
   sides at one vertex is ASA data for the same side, a tie, so the inclusion cue is not added there.
+- **Cited constructions** (authored batch D): every proved construction is a compact tool built from one
+  declaration (kit/cite.ts): its inputs (a point, a drawn segment, a drawn length on a line, an angle
+  between drawn lines), its possible results, and the citation record. The player drops the tool on its
+  inputs and chooses a result shown where it would land. What the construction gives is a separate
+  statement card on the tool's own shelf (the constructed point is its premise), so no card choice is
+  graded there. Incidence of a new point (a cut on AB, a bisector meeting the base) is set by the
+  construction, never read off the picture. Which tool to use is a plan (ch.*), not a graded card pick.
+- **Common side** is its own rule card (inf.common, "a side shared by two triangles is common to both"),
+  needed where the figure is constructed and no common side can be given. Given figures keep the
+  "common" given of batch C.
+- **I.27 without a through-line:** equal alternate angles give parallels when the arms are drawn lines;
+  the arm need not run on past the crossing (the copied angle of I.31 ends at the crossing).
+- **Worked-example copy check** exempts scripts that draw (a base gesture or a cited tool): copying a
+  construction is doing it.
