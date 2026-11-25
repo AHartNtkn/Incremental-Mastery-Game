@@ -1756,11 +1756,16 @@ rules that close them:
     A choice gate realized at a smaller menu than some caller presents is
     provisional until it is rebuilt at the union.
     A choice written by hand on a trace is keyed the same way, by the
-    option it selects, so hand and realized routes name one node. A
-    problem written only to be some unit's dedicated gate stops being a
-    node once that unit has a smaller dedicated gate, for example when its
-    realized routes turn out to grade further units that have gates of
-    their own. It stays in the bank as practice.
+    option it selects, so hand and realized routes name one node. Where
+    the commit is the selected inference itself, a choice's minimal gate
+    is the pick, the recognitions the shown menu forces, and that
+    inference: those are realized predecessors, and the choice is the one
+    new unit. Every card on the shelf must have a binding, because an
+    unbindable card shrinks the menu below the claim, and the bindings a
+    foil needs can give the picked rule several bindings, which forces the
+    recognition. A larger authored problem is never a choice's dedicated
+    gate, so the choice does not bring that problem's content with it; if
+    no minimal authored gate exists, the choice gets a generated one.
 11. **Decision events may depend on move order; the shelf rule stays.**
     The menu at a commit is computed from the state the player is in, so a
     choice or negative judgment can appear on some orders of the same

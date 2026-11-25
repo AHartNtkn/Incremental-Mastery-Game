@@ -126,9 +126,9 @@ PROBLEMS = {
   "sas-in-clutter": {"kind": "use", "distraction": "high", "routes": {"direct": ["rec.mark", "ch.sas", "rec.sas", "inf.sas_ang"]}},
   # Choosing the congruence test: one whole gate per option (review P2-P3). The menu offers all three
   # tests; negative judgments of the others are added from MENUS.
-  "choose-sas-test": {"kind": "use", "routes": {"direct": ["rec.mark", "rec.sas", "ch.sas"]}},
-  "choose-sss-test": {"kind": "use", "routes": {"direct": ["rec.mark", "rec.sss", "ch.sss"]}},
-  "choose-asa-test": {"kind": "use", "routes": {"direct": ["rec.mark", "rec.asa", "ch.asa"]}},
+  "choose-sas-test": {"kind": "use", "routes": {"direct": ["rec.mark", "ch.sas", "rec.sas", "inf.sas_ang"]}},
+  "choose-sss-test": {"kind": "use", "routes": {"direct": ["rec.mark", "ch.sss", "rec.sss", "inf.sss_ang"]}},
+  "choose-asa-test": {"kind": "use", "routes": {"direct": ["rec.mark", "ch.asa", "rec.asa", "inf.asa_side"]}},
   "vertical-angles": {"kind": "use", "routes": {"direct": ["inf.straight", "inf.straight", "inf.sub_sum"]}},
   # Gate realization (note 15 §7.14 item 4): with both routes admitted the gate opens before either is
   # doable. An item-local palette mask (§7.12 item 7) removes the cut-off tool, leaving the
@@ -237,9 +237,7 @@ def _key_choices(seq):
             x = f"choose[{sel}]"
         out.append(x)
     return out
-# Authored problems superseded as dedicated gates by generated single-choice gates: practice items, not nodes.
-for _q in ("choose-sas-test", "choose-sss-test", "choose-asa-test"):
-    PROBLEMS[_q]["practice"] = True
+
 for _q in PROBLEMS.values():
     for _r, _seq in list(_q["routes"].items()):
         _q["routes"][_r] = [x for x in _seq if not (x.startswith("ch.") and x not in POSED_CHOICES)]
@@ -247,6 +245,6 @@ for _t, _body in TOOL_BODIES.items():
     TOOL_BODIES[_t] = [x for x in _body if not (x.startswith("ch.") and x not in POSED_CHOICES)]
 for _q in PROBLEMS.values():
     for _r, _seq in list(_q["routes"].items()):
-        if not _q.get("practice"): _q["routes"][_r] = _key_choices(_seq)
+        _q["routes"][_r] = _key_choices(_seq)
 for _t, _body in TOOL_BODIES.items():
     TOOL_BODIES[_t] = _key_choices(_body)

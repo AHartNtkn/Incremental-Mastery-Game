@@ -118,7 +118,7 @@ for q, rs in CR.items():
 # 2. remaining execute/infer/recognize atoms: generated single-step gates (provisional)
 generated = set()
 for x in sorted(support):
-    if x not in node and (REG[x]["role"] in ("execute", "infer", "recognize") or x.startswith("choose[")):
+    if x not in node and REG[x]["role"] in ("execute", "infer", "recognize"):
         node[x] = "gate:" + atom_of[x]; generated.add(node[x])
 # 3. choice and scope atoms: an authored problem whose only unit without a node is that atom, on every route
 changed = True
@@ -127,7 +127,18 @@ while changed:
     for q, rs in sorted(CR.items(), key=lambda t: (sum(map(len, t[1].values())), t[0])):
         open_units = [{a for a in units(seq) if not has_node(a)} for seq in rs.values()]
         if all(len(u) == 1 for u in open_units) and len(set.union(*open_units)) == 1:
-            assign(next(iter(open_units[0])), q); changed = True
+            a = next(iter(open_units[0]))
+            # A choice's minimal gate grades only the pick, the recognitions it needs and the inference the
+            # commit performs (note 15 §7.15 item 13). A larger problem is not its dedicated gate: the
+            # choice gets a generated gate instead, so it does not bring the host's content (note 35, L3).
+            if a.startswith("choose[") and not all(
+                    u == a or u == REG[a]["output"] or REG[u]["role"] == "recognize" for seq in rs.values() for u in units(seq)):
+                continue
+            assign(a, q); changed = True
+# 4. choice atoms left without an authored gate: generated single-choice gates
+for x in sorted(support):
+    if x not in node and x.startswith("choose["):
+        node[x] = "gate:" + atom_of[x]; generated.add(node[x])
 local = sorted({atom_of[x] for x in support if x not in node})
 
 nodes = sorted(set(P) | generated)

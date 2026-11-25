@@ -604,3 +604,18 @@ generated), 67 covering edges, longest chain 7, width 32. Provisional: 5 of
 30 generated gates, 7 covering edges starting at one. Authored gates on
 hand routes: 16 of 27. Every node passes lesson availability and
 one-new-unit; no choice gate is short-menu.
+
+## 45. Choice gates grade the recognition and inference too
+
+Revised item 44 after the interfaces thread's report. On a full shelf every
+foil card needs a binding, and those bindings give the picked rule several
+bindings, so a choice gate always grades a recognition. Because the commit
+is the inference, it always grades the inference too. A choice's minimal
+gate is therefore pick, recognition and inference, all of which except the
+pick are realized predecessors. The three choice-test problems have exactly
+that shape, so they are again the nodes for their choices, and nothing is
+retired to practice. A choice whose only authored hosts are larger problems
+gets a generated gate (note 15 §7.15 item 13). DAG: 57 nodes (30 authored +
+27 generated), 66 covering edges, longest chain 7, width 29. Provisional:
+2 generated choice gates, 3 covering edges. Authored gates on hand routes:
+16 of 30. Every node passes lesson availability and one-new-unit.
