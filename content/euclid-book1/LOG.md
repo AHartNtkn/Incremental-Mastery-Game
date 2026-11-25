@@ -654,3 +654,15 @@ deficiency the realized partial run exposed. DAG: 56 nodes (31 authored +
 25 generated), 68 covering edges, longest chain 7, width 29. Provisional:
 1 generated choice gate, 2 covering edges. Authored gates on hand routes:
 11 of 31. Every node passes lesson availability and one-new-unit.
+
+## 49. Blocked until rebuilt under procedure P
+
+The audit of 2026-11-25 (`docs/audit-research-vs-workflow.md`) found this
+build in the state the deleted 4th-grade build was in: `traces.py` routes
+are unit-id lists, not the stored worked solutions §7.16 requires, and the
+units were declared, not produced by procedure P. The DAG builders now call
+`procedure/guard.py` and refuse to run, and the interface gates fail gate P
+and G10, until `content/euclid-book1/procedure/` (domain, bank of
+step-checked worked solutions, split, anchors) passes `procedure/check.py`.
+The existing files stay as the record of the trial; nothing new is built on
+them.

@@ -164,7 +164,8 @@ registry or base changes. A module ships only when all pass.
 | G6 | **Edges from real traces** | Enumerated routes written to `derived/routes.json`; `containment.py` rebuilt on them; the resulting DAG must equal the committed one, or the diff goes to the DAG thread as a trace change. |
 | G7 | **One new unit, no shortcut, no tie** | From the derived routes: each gate item's routes share the claimed unit (∩ contains it); the item's new units on the DAG are exactly one; where a shortcut exists, d₊ ≤ budget < d₋; routes whose unit sets differ are reported as ties. A search that is not exhausted fails G7 and publishes a partial certificate (§4.1). |
 | G8 | **Wrong options** | Every choice or recognition site has at least two committable options; each foil is committable, is graded wrong by the checker, and names the confusion it detects; required confusable pairs are both present; nothing in the rendering marks the right option (no disabled foils, no snapping to the answer only). Guess floor 1/m recorded. |
-| G10 | **Trace conformance** (note 15 §7.16) | Before the interface is built, each item's worked solution passes the step check (every step's result follows from its recorded inputs by its recorded rule; no answer-only step). Then, per item and seed, the interface's admitted routes are the trace's steps in an allowed order, one commit per step with the step's result; a step with no commit or a commit with no step fails. |
+| G10 | **Trace conformance** (note 15 §7.16) | Before the interface is built, each item's worked solution passes the step check (every step's result follows from its recorded inputs by its recorded rule; no answer-only step). Then, per item and seed, the interface's admitted routes are the trace's steps in an allowed order, one commit per step with the step's result; a step with no commit or a commit with no step fails. Implemented in `interfaces/src/engine/conformance.ts` (with note 15 §7.16 rules 8–11). |
+| P | **Procedure P produced the units** | `procedure/check.py` on the subject: stored domain, step-checked worked solutions, split and anchors, and every DAG unit an atom of the split. Implemented; see `procedure/README.md`. |
 | G9 | **Log is complete** | Replaying the log reproduces the final state and the call tree; every required field is present; returns close only their own slot. |
 
 ### 4.1 Certifying a route set (theory 37)
@@ -212,8 +213,11 @@ The rules taken from [theory 37](../theory/37-certifying-route-sets-resolution.m
 Automated gates check the rules, not whether an interface teaches well.
 For that, each batch gets a **fresh reviewer** (a separate agent with no
 access to my reasoning) who receives the standards (decisions, note 15
-§§7.9–7.15, brainstorm 07 and this note), the code, and screenshots or a
-recording of each item played in lesson and test mode. The reviewer checks
+§§7.9–7.17, brainstorm 07 and this note), the code, the stored worked
+solutions, and screenshots or a recording of each item played in lesson and
+test mode. For each worked solution the reviewer answers note 15 §7.16 rule
+2's question: would a careful teacher accept this as showing every step a
+learner takes? The reviewer checks
 the rubric below and tries to break the gates (a route the enumerator
 missed, a cue that gives away a choice, an annotation that does the
 thinking). Findings and my decision on each go into the batch's log, as

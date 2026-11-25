@@ -1,0 +1,6 @@
+{"id": "p2", "family": "add2", "params": {}, "givens": {"a10": 2, "a1": 1, "b10": 1, "b1": 3},
+ "traces": [{"method": "columns", "steps": [
+  {"id": "s1", "rule": "base.add_digits", "inputs": ["given:a1", "given:b1"], "result": 4, "reason": "add the ones digits first"},
+  {"id": "s2", "rule": "u.write_ones", "inputs": ["step:s1"], "result": 4, "reason": "the ones column holds 4"},
+  {"id": "s3", "rule": "base.add_digits", "inputs": ["given:a10", "given:b10"], "result": 3, "reason": "add the tens"},
+  {"id": "s4", "rule": "u.compose", "inputs": ["step:s3", "step:s2"], "result": 34, "reason": "read the answer off the two columns"}]}]}

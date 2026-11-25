@@ -7,6 +7,8 @@ import { execFileSync } from "node:child_process";
 import { join, relative } from "node:path";
 import { enumerateRoutes, partialCertificate, twoDistance } from "../src/engine/enumerate";
 import { g1Contract, g2ModeBlind, g3NoAutomation, g4Solvable, g5Guide, g7Routes, g8WrongOptions, g9Log, type GateResult, type Registry } from "../src/engine/gates";
+import { g10Conformance } from "../src/engine/conformance";
+import type { BankProblem } from "../src/engine/types";
 import { catalog } from "../src/euclid/catalog";
 import { SLICE_ITEMS } from "../src/euclid/skills/items";
 
@@ -28,6 +30,20 @@ const sources: Record<string, string> = {};
 })(join(ROOT, "src"));
 
 const results: GateResult[] = [];
+// P: the units must come from procedure P run on stored worked solutions (decision 2026-11-25,
+// note 15 §7.3 and §7.16; procedure/check.py). Nothing built on units that fail this is realized.
+const SUBJECT = join(ROOT, "../content/euclid-book1");
+try {
+  execFileSync("python3", [join(ROOT, "../procedure/check.py"), SUBJECT], { stdio: "pipe" });
+  results.push({ gate: "P procedure P produced the units", pass: true, findings: [] });
+} catch (e) {
+  const out = String((e as { stdout?: Buffer }).stdout ?? (e as Error).message);
+  results.push({ gate: "P procedure P produced the units", pass: false, findings: out.split("\n").filter((l) => l.startsWith("  - ")).map((l) => l.slice(4)) });
+}
+// G10 reads the stored worked solutions of procedure P step 2 (content/<subject>/procedure/bank).
+const BANK_DIR = join(SUBJECT, "procedure/bank");
+const bank: Record<string, BankProblem> = {};
+try { for (const n of readdirSync(BANK_DIR)) if (n.endsWith(".json")) { const q = JSON.parse(readFileSync(join(BANK_DIR, n), "utf8")); bank[q.id] = q; } } catch { /* no bank: G10 fails every item */ }
 results.push(g1Contract(catalog, SLICE_ITEMS, reg, PENDING_BASE));
 results.push(g2ModeBlind(catalog, SLICE_ITEMS, 20, Object.fromEntries(Object.entries(sources).filter(([p]) => /euclid\/(kit|skills)\//.test(p)))));
 results.push(g3NoAutomation(catalog, SLICE_ITEMS, sources));
@@ -61,6 +77,7 @@ for (const it of SLICE_ITEMS) {
   const e = enumerateRoutes(catalog, it, { stateLimit });
   console.error(`${it.id}: ${e.states} states, ${Date.now() - t} ms, exhausted ${e.exhausted}`);
   enumerations.set(it.id, e);
+  results.push(g10Conformance(it, e, bank));
   const claimDist = it.palette.includes(it.claim) ? twoDistance(e, (r) => r.units.includes(it.claim)) : undefined;
   const uniq = [...new Map(e.routes.map((r) => [r.units.join(" "), r])).values()];
   derived[it.node] = {

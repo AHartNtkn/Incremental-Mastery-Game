@@ -11,6 +11,10 @@ ordered pair in the closure (common prior), equal block minutes m, blocked
 access price lambda, priority play with ties by atom id.
 Run from the repo root: python3 content/euclid-book1/choose_dag.py
 """
+import pathlib as _pl, sys as _sys
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[2] / "procedure"))
+from guard import require_procedure_p
+require_procedure_p(_pl.Path(__file__).resolve().parent)   # blocked until Book I is rebuilt under P (README)
 import pathlib, runpy, itertools, math
 HERE = pathlib.Path(__file__).parent
 T = runpy.run_path(str(HERE / "traces.py"))

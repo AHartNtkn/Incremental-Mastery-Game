@@ -1,0 +1,4 @@
+{"id": "p3", "family": "add1", "params": {}, "givens": {"a1": 3, "b1": 4},
+ "traces": [{"method": "columns", "steps": [
+  {"id": "s1", "rule": "base.add_digits", "inputs": ["given:a1", "given:b1"], "result": 7, "reason": "add the two digits"},
+  {"id": "s2", "rule": "u.write_ones", "inputs": ["step:s1"], "result": 7, "reason": "the sum fits in the ones column"}]}]}

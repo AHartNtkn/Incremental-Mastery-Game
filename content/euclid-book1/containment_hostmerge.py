@@ -16,6 +16,10 @@ inseparable from the smallest problem containing it on every route, and is
 merged into that problem's node.
 Run from the repo root: python3 content/euclid-book1/containment.py
 """
+import pathlib as _pl, sys as _sys
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[2] / "procedure"))
+from guard import require_procedure_p
+require_procedure_p(_pl.Path(__file__).resolve().parent)   # blocked until Book I is rebuilt under P (README)
 import pathlib, runpy, itertools, collections
 HERE = pathlib.Path(__file__).parent
 T = runpy.run_path(str(HERE / "traces.py"))

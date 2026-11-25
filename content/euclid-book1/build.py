@@ -4,6 +4,10 @@ Implements note 15 §7.9 items 1, 3, 8 and §7.10 items 1-3. Run from repo root:
     python3 content/euclid-book1/build.py
 Writes content/euclid-book1/report.md.
 """
+import pathlib as _pl, sys as _sys
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[2] / "procedure"))
+from guard import require_procedure_p
+require_procedure_p(_pl.Path(__file__).resolve().parent)   # blocked until Book I is rebuilt under P (README)
 import itertools, pathlib, runpy, collections
 
 HERE = pathlib.Path(__file__).parent

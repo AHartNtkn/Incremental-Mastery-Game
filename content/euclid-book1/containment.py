@@ -18,6 +18,10 @@ not the tool token is used. Declared menus add negative judgments (§7.15
 item 5). Every node must introduce at most one new unit (§7.15 item 1).
 Run from the repo root: python3 content/euclid-book1/containment.py
 """
+import pathlib as _pl, sys as _sys
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[2] / "procedure"))
+from guard import require_procedure_p
+require_procedure_p(_pl.Path(__file__).resolve().parent)   # blocked until Book I is rebuilt under P (README)
 import pathlib, runpy, collections, json
 HERE = pathlib.Path(__file__).parent
 T = runpy.run_path(str(HERE / "traces.py"))

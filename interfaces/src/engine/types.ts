@@ -58,6 +58,9 @@ export interface MoveSpec<S> {
   /** Canonical, label-free key of the instance (for search dedupe). */
   key(s: S, m: Move): string;
   describe(s: S, m: Move): string;
+  /** The commit's result as the worked solution records it (note 15 §7.16 rule 5): a canonical,
+   *  label-free value, compared with the trace step's result by G10. */
+  result?(before: S, after: S, m: Move): string | number;
 }
 
 /** A declared menu at a choice or recognition site (G8). */
@@ -125,7 +128,25 @@ export interface Item<S> {
   answersOf?(seed: number): string;
   /** The prompt for a seed, where the letters are drawn per seed. */
   promptFor?(seed: number): string;
+  /** The bank problem whose stored worked solutions this item poses (content/<subject>/procedure/bank,
+   *  note 15 §7.16). G10 fails an item without one. */
+  problem?: string;
 }
+
+/** A worked-solution step as stored by procedure P (note 15 §7.16 rules 1, 8–12; procedure/README.md). */
+export type TraceStep = {
+  id: string;
+  rule: string;
+  inputs: string[];
+  result: string | number;
+  reason: string;
+  kind?: "op" | "decision" | "call";
+  options?: (string | number)[];
+  feature?: string;
+  node?: string;
+  expansion?: TraceStep[];
+};
+export type BankProblem = { id: string; family: string; givens: Record<string, unknown>; traces: { method: string; steps: TraceStep[] }[] };
 
 /** One log entry per committed or refused move (theory/25 C1a, brainstorm 07 §6). */
 export type LogEntry = {

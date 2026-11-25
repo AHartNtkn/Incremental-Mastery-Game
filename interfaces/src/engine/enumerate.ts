@@ -14,7 +14,9 @@ import type { Item, Move, MoveSpec } from "./types";
 /** choose[...] / judge-not[...]: events of the menu at a commit, which depend on move order. */
 export const isDecisionEvent = (u: string) => /^(choose|judge-not)\[/.test(u);
 
-export type Route = { units: string[]; moves: string[]; size: number };
+/** One commit of a route, for trace conformance (G10): its unit, its result, the commits it consumes. */
+export type RouteStep = { rule: string; result?: string | number; deps: number[]; events: string[] };
+export type Route = { units: string[]; moves: string[]; size: number; steps?: RouteStep[] };
 export type Enumeration = {
   item: string;
   budget: number;
@@ -28,7 +30,7 @@ export type Enumeration = {
   possible: string[];
 };
 
-type Commit = { key: string; unit: string; events: string[]; desc: string; deps: number[] };
+type Commit = { key: string; unit: string; events: string[]; desc: string; deps: number[]; result?: string | number };
 type Node<S> = { state: S; keys: string[]; commits: Commit[]; owner: Map<string, number>; used: Set<number> };
 
 export function enumerateRoutes<S>(catalog: Catalog<S>, item: Item<S>, opts: { seed?: number; stateLimit?: number; budget?: number; onlyKeys?: Set<string> } = {}): Enumeration {
@@ -80,13 +82,13 @@ export function enumerateRoutes<S>(catalog: Catalog<S>, item: Item<S>, opts: { s
         const used = new Set(node.used);
         deps.forEach((d) => used.add(d));
         const events = [...catalog.decisions(item.palette, sp, node.state), ...(sp.holes?.(node.state, m) ?? []), sp.unit];
-        const commits = [...node.commits, { key, unit: sp.unit, events, desc: sp.describe(node.state, m), deps }];
+        const commits = [...node.commits, { key, unit: sp.unit, events, desc: sp.describe(node.state, m), deps, result: sp.result?.(node.state, state, m) }];
         const keySet = new Set(keys);
         if (successes.some((x) => [...x.keys].every((k) => keySet.has(k)))) continue; // superset of a success
         if (item.grade(state).ok) {
           const leaves = commits.length - used.size;
           if (leaves > item.goalLeaves) throw new Error(`${item.id}: a success has ${leaves} unconsumed commits, goalLeaves is ${item.goalLeaves}`);
-          successes.push({ keys: keySet, route: { units: commits.flatMap((c) => c.events), moves: commits.map((c) => c.desc), size: commits.length } });
+          successes.push({ keys: keySet, route: { units: commits.flatMap((c) => c.events), moves: commits.map((c) => c.desc), size: commits.length, steps: commits.map((c) => ({ rule: c.unit, result: c.result, deps: c.deps, events: c.events.filter(isDecisionEvent) })) } });
           continue;
         }
         const leaves = commits.length - used.size;
