@@ -619,3 +619,14 @@ gets a generated gate (note 15 §7.15 item 13). DAG: 57 nodes (30 authored +
 27 generated), 66 covering edges, longest chain 7, width 29. Provisional:
 2 generated choice gates, 3 covering edges. Authored gates on hand routes:
 16 of 30. Every node passes lesson availability and one-new-unit.
+
+## 46. Authored batch C realized
+
+Rebuilt on batch C (4fc036a). Five more gates are realized, including the
+last congruence choice test, which I registered as an authored problem, and
+a new generated choice gate. Declared figure shapes remove the recognition
+from three generated inference gates; the cluttered problems still grade
+it. DAG: 58 nodes (31 authored + 27 generated), 70 covering edges, longest
+chain 7, width 29. Provisional: 1 generated choice gate, 2 covering edges.
+Authored gates on hand routes: 13 of 31. Every node passes lesson
+availability and one-new-unit; no choice gate is short-menu.
