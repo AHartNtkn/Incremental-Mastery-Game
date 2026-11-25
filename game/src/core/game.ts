@@ -1,0 +1,181 @@
+// Game state and the rules that change it. Pure functions over plain data,
+// so the state saves as JSON and the rules can be tested without a browser.
+
+import { S0, observe, unitRecall, type Memory } from "./memory";
+import { capacity, priceAt, rateOf, ripen, TUNING, type Purse } from "./economy";
+import { Model, SimState, planDay, readyNodes } from "./planner";
+import type { Node } from "../content/schema";
+
+export const DAY_MS = 86_400_000;
+
+export type SiteState = "built" | "laid";
+
+export type DayPlan = {
+  key: string;
+  start: number;
+  price: number;
+  budget: number;
+  reviews: string[];
+  lessonSlots: number;
+  candidate: string;
+  rounds: number;
+};
+
+export type Event = { t: number; kind: "lesson" | "review" | "freed" | "day"; node?: string; ok?: boolean; minutes?: number; earned?: number; note?: string };
+
+export type GameState = {
+  version: 1;
+  content: string;
+  offsetMs: number;
+  mem: Memory;
+  sites: Record<string, SiteState>;
+  purse: Purse;
+  tick: number;
+  day?: DayPlan;
+  doneReviews: string[];
+  lessonsDone: number;
+  /** Standard minutes studied per day key. */
+  minutes: Record<string, number>;
+  events: Event[];
+  wonderDone?: boolean;
+};
+
+export const nowMs = (g: GameState) => Date.now() + g.offsetMs;
+export const nowDays = (g: GameState) => nowMs(g) / DAY_MS;
+
+export function dayKey(ms: number): string {
+  const d = new Date(ms);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+export function newGame(content: string, lessonMin = 8): GameState {
+  const g: GameState = {
+    version: 1, content, offsetMs: 0, mem: {}, sites: {}, purse: { store: 0, fields: [] }, tick: 0,
+    doneReviews: [], lessonsDone: 0, minutes: {}, events: [],
+  };
+  g.tick = nowDays(g);
+  g.purse.store = TUNING.startBuildings * priceAt(rateOf(g.mem), lessonMin);
+  return g;
+}
+
+export const meanLessonMin = (nodes: Node[]) => nodes.reduce((a, n) => a + n.lessonMin, 0) / Math.max(nodes.length, 1);
+
+export const isBuilt = (g: GameState, n: Node) => g.sites[n.id] === "built";
+
+/** The study budget the planner assumes: mean of recent study days, 15 minutes for a new player. */
+export function assumedBudget(g: GameState, today: string): number {
+  const days = Object.entries(g.minutes).filter(([k, v]) => k < today && v > 0).sort(([a], [b]) => (a < b ? -1 : 1)).slice(-7);
+  if (!days.length) return TUNING.standardDayMin;
+  return Math.max(TUNING.standardDayMin, days.reduce((a, [, v]) => a + v, 0) / days.length);
+}
+
+/** Bring the state up to the current time: ripen the fields and, on a new day, post prices and plan. */
+export function advance(g: GameState, nodes: Node[], model: Model): GameState {
+  const t = nowDays(g);
+  const price = g.day?.price ?? priceAt(rateOf(g.mem), meanLessonMin(nodes));
+  g = { ...g, purse: ripen(g.purse, g.tick, t, capacity(price)), tick: t };
+  const key = dayKey(nowMs(g));
+  if (g.day?.key !== key) g = startDay(g, nodes, model, key);
+  return g;
+}
+
+function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameState {
+  const t = nowDays(g);
+  const budget = assumedBudget(g, key);
+  const price = priceAt(rateOf(g.mem), meanLessonMin(nodes));
+  const st = SimState.from(model, g.mem, t);
+  const plan = planDay(model, st, budget, Math.floor(t * 1000) % 100000);
+  const day: DayPlan = {
+    key, start: t, price, budget, candidate: plan.candidate, rounds: 1,
+    reviews: plan.actions.filter((a) => a.kind === "review").map((a) => nodes[a.node].id),
+    lessonSlots: plan.actions.filter((a) => a.kind === "lesson").length,
+  };
+  return { ...g, day, doneReviews: [], lessonsDone: 0, events: [...g.events, { t, kind: "day", note: `plan ${plan.candidate}: ${day.reviews.length} reviews, ${day.lessonSlots} lessons, budget ${budget.toFixed(0)} min` }] };
+}
+
+/** The player keeps going after the day's plan: replan with one more standard day's minutes. */
+export function studyMore(g: GameState, nodes: Node[], model: Model): GameState {
+  if (!g.day) return g;
+  const t = nowDays(g);
+  const st = SimState.from(model, g.mem, t);
+  const plan = planDay(model, st, TUNING.standardDayMin, Math.floor(t * 1000) % 100000 + g.day.rounds);
+  const planned = plan.actions.filter((a) => a.kind === "review").map((a) => nodes[a.node].id);
+  // A unit already practised today is not practised again today (as in the simulator).
+  const reviews = planned.filter((r) => !g.day!.reviews.includes(r));
+  let slots = plan.actions.filter((a) => a.kind === "lesson").length;
+  // A player asking for more with nothing planned gets a lesson if one is ready.
+  if (!reviews.length && !slots && readyNodes(model, st).length) slots = 1;
+  return { ...g, day: { ...g.day, reviews: [...g.day.reviews, ...reviews], lessonSlots: g.day.lessonSlots + slots, rounds: g.day.rounds + 1 } };
+}
+
+export const pendingReviews = (g: GameState) => (g.day?.reviews ?? []).filter((r) => !g.doneReviews.includes(r));
+export const lessonsLeft = (g: GameState) => Math.max(0, (g.day?.lessonSlots ?? 0) - g.lessonsDone);
+
+/** Nodes the player may start a lesson on now (planner-ready frontier, plus sites laid out after a failed lesson). */
+export function lessonChoices(g: GameState, nodes: Node[], model: Model): string[] {
+  const st = SimState.from(model, g.mem, nowDays(g));
+  return readyNodes(model, st).map((i) => nodes[i].id);
+}
+
+export const canAfford = (g: GameState, n: Node) => g.sites[n.id] === "laid" || g.purse.store + 1e-6 >= (g.day?.price ?? Infinity);
+
+/** Outcome of one task, per unit (blame through the call tree). Missing = unobserved. */
+export type Outcome = { pass: boolean; units: Record<string, boolean> };
+
+function credit(g: GameState, minutes: number): { g: GameState; earned: number } {
+  const earned = minutes * rateOf(g.mem);
+  const t = nowDays(g);
+  const key = dayKey(nowMs(g));
+  return { g: { ...g, purse: { ...g.purse, fields: [...g.purse.fields, { total: earned, left: earned, start: t }] }, minutes: { ...g.minutes, [key]: (g.minutes[key] ?? 0) + minutes } }, earned };
+}
+
+/** Pay for a construction and start its first lesson. Retakes of a laid-out site are free. */
+export function buy(g: GameState, n: Node): GameState {
+  if (g.sites[n.id] === "laid") return g;
+  const price = g.day!.price;
+  if (g.purse.store + 1e-6 < price) throw new Error("cannot afford");
+  return { ...g, purse: { ...g.purse, store: g.purse.store - price } };
+}
+
+export function finishLesson(g: GameState, n: Node, out: Outcome, firstAttempt: boolean): { g: GameState; freed: number; earned: number } {
+  const t = nowDays(g);
+  const mem = { ...g.mem };
+  // Encompassed units exercised by the lesson's gate get their observed outcomes first.
+  for (const [u, ok] of Object.entries(out.units)) if (u !== n.unit) observe(mem, u, ok, t);
+  if (out.pass) mem[n.unit] = { s: S0, last: t };
+  let next: GameState = { ...g, mem, sites: { ...g.sites, [n.id]: out.pass ? "built" : "laid" }, lessonsDone: g.lessonsDone + 1 };
+  // Resources freed on the attempt, pass or fail (decisions.md 2026-11-24).
+  const freed = firstAttempt ? TUNING.freedShare * (g.day?.price ?? 0) : 0;
+  next = { ...next, purse: { ...next.purse, store: next.purse.store + freed } };
+  let earned = 0;
+  if (out.pass) {
+    const c = credit(next, n.lessonMin);
+    next = c.g;
+    earned = c.earned;
+  } else {
+    // Failed lessons earn no harvest credit, but the time still counts toward the assumed budget.
+    const key = dayKey(nowMs(g));
+    next = { ...next, minutes: { ...next.minutes, [key]: (next.minutes[key] ?? 0) + n.lessonMin } };
+  }
+  next.events = [...next.events, { t, kind: "lesson", node: n.id, ok: out.pass, minutes: n.lessonMin, earned }];
+  if (freed) next.events.push({ t, kind: "freed", node: n.id, earned: freed });
+  return { g: next, freed, earned };
+}
+
+export function finishReview(g: GameState, n: Node, out: Outcome): { g: GameState; earned: number } {
+  const t = nowDays(g);
+  const mem = { ...g.mem };
+  for (const [u, ok] of Object.entries(out.units)) observe(mem, u, ok, t);
+  const c = credit({ ...g, mem, doneReviews: [...g.doneReviews, n.id] }, n.reviewMin);
+  c.g.events = [...c.g.events, { t, kind: "review", node: n.id, ok: out.pass, minutes: n.reviewMin, earned: c.earned }];
+  return { g: c.g, earned: c.earned };
+}
+
+/** Research bar of a built node: 0..1, full when its unit reaches the 90% recall target. */
+export function researchFill(g: GameState, n: Node): number {
+  const m = g.mem[n.unit];
+  if (!m) return 0;
+  return Math.min(1, (nowDays(g) - m.last) / m.s);
+}
+
+export const recallOf = (g: GameState, u: string) => unitRecall(g.mem, u, nowDays(g));

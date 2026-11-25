@@ -1,0 +1,102 @@
+# Mastery Town: the dev prototype
+
+A browser prototype of the incremental mastery game: a town whose buildings
+are the skill DAG's lessons, a harvest economy funded by study, research
+bars as review timers, and the derived day planner deciding what is on offer.
+It reads its content from a DAG file and item modules; nothing about the
+subject is hard-coded.
+
+```
+npm install
+npm run dev        # open the printed URL; add ?dev for developer tools
+npm test           # core rules: memory model, harvest, planner, a month of simulated play
+npm run typecheck
+```
+
+`?content=stub` runs the small built-in stub instead of the 4th-grade DAG.
+The game is saved in the browser (per subject); developer tools can export
+and import the save as a file, start a new town, and move the clock forward
+by an hour, six hours, a day or a week.
+
+## How it plays
+
+- **Construction sites.** A node is a site once a road (a built
+  prerequisite) reaches it, or if it has no prerequisites; the rest is fog.
+- **Today.** At the first visit of each day the planner plans the day for
+  the study time of your recent days (15 minutes at first): which buildings
+  have findings ready (reviews) and how many constructions (lessons). You
+  pick which ready site to build. When the plan is done, "I'd like to keep
+  going" replans with another 15 minutes.
+- **Building** costs the day's posted price and is the lesson: a worked
+  example you walk through with the guide (you make every move; the goal
+  shows first and the direction after four seconds), practice with lesson
+  feedback, then one scored problem on fresh numbers. A failed attempt
+  leaves the site laid out; trying again is free.
+- **Findings** are reviews: one scored problem on fresh numbers. If it
+  doesn't pass, the guide can walk you through that same problem.
+- **Harvest.** Passed lessons and all reviews fund the fields at their
+  standard minutes × the town rate; the fields ripen into the storehouse
+  over a day. The storehouse holds just under two buildings' worth; while
+  it is full, ripening waits (nothing is lost). Starting a construction
+  frees a little of its price for the next site.
+- **The wonder** sits at the end of the town and opens when every building
+  stands. Its capstone is not built yet.
+
+## Content contract
+
+`content/grade4/dag.json` in schema `mastery-dag/1` (documented in
+[`content/grade4/README.md`](../content/grade4/README.md)), and item modules
+on the engine in `interfaces/src/grade4/index.ts`, exporting `CATALOG` and
+`ITEMS` keyed by the DAG's item ids. Each module that lands replaces its
+placeholder automatically. A DAG item with no module yet runs as a
+placeholder: its worked example as one fixed typed-answer problem
+(`src/content/fallback.ts`). Views for the real interfaces are in
+`src/ui/widgets.tsx`; an item with no view yet runs in a generic view
+(its text rendering plus the engine's offered moves as buttons).
+
+| Path | What it holds |
+|---|---|
+| `src/core/memory.ts` | Per-unit capped FSRS, ported from `sim/mastery_sim.py` |
+| `src/core/planner.ts` | The rollout day planner, ported from `sim/mastery_sim.py` |
+| `src/core/economy.ts` | Rate, price, storehouse, ripening; the tuning numbers |
+| `src/core/game.ts` | Game state and every rule that changes it (pure functions) |
+| `src/core/blame.ts` | One attempt's log → per-unit outcomes |
+| `src/content/` | The schema, the loader, placeholders, and the stub package |
+| `src/ui/` | Town, task flow, item runner, widgets |
+
+## Choices made here (simplest reversible option; each can be changed)
+
+These fill gaps no decision covers yet. None is settled design.
+
+1. **One building per DAG node**, laid out by depth with nodes of a topic
+   next to each other, so the layout is the same for every player. Topics
+   are colours, not districts, for now. Placeholder art.
+2. **Rate** = 10 × (1 + Σ over learned units of log(1 + I)), I the unit's
+   stability (its full interval at the 90% target, as prototype-blockers
+   asks). The 1 is a town hall so a new town earns; the 10 is display scale.
+3. **Price** = one mean standard lesson's minutes × the rate at day start,
+   so one passed lesson funds about one building. The storehouse is 1.92
+   prices and the freed share is 0.08 = 2 − 1.92, so a full storehouse plus
+   the freed resources covers exactly a second building (theory/13). A new
+   town starts with a full storehouse.
+4. **A full storehouse pauses ripening** rather than discarding the harvest.
+5. **The planner** is the simulator's rollout planner (H = 10 days, 8
+   rollouts, the same candidate plans) **without the LP candidate**, which
+   needs an LP solver in the browser. Ready sites are the frontier nodes
+   with modeled readiness ≥ 0.45, as in the simulator's lesson rule.
+6. **The research bar** fills over the unit's interval (full at the 90%
+   recall target) and shows full whenever the planner has scheduled that
+   building's findings, which can be earlier.
+7. **Blame**: a passed scored problem is success on every unit of K(node);
+   a failed one is failure on each unit with a wrong commit, success on
+   units whose commits were all right, failure on the node's own unit if no
+   unit took the blame, and no update for units with no commit. A stand-in
+   for the joint per-unit update of theory/25 (an engine question).
+8. **Composition nodes** (newUnit null) are tracked as their own memory
+   unit under the node id.
+9. **Lessons** use the node's lesson items, or its gate item when none are
+   written (the gate's annotated script is the worked example).
+10. **Standard minutes** default to the simulator's 8 + 0.5|K| (lesson) and
+    1.5 + 0.5|K| (review) when the DAG gives none.
+11. **Guide delay** 4 seconds; fast guides are logged by the engine but
+    don't yet move the schedule (theory/23 C6 is open).

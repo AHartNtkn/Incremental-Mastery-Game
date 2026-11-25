@@ -1,0 +1,268 @@
+// The day planner: receding-horizon rollouts over the component memory model
+// (decisions.md 2026-11-24), ported from sim/mastery_sim.py `policy_rollout`.
+// The base policy inside rollouts is the Math Academy-style rule (`policy_ma`),
+// as in the simulator. One difference, noted in game/README.md: the LP
+// candidate plan (theory/08) is left out, because it needs an LP solver in the
+// browser; every other candidate is the simulator's.
+
+import { RHO, S0, recall, sLapse, sSuccess } from "./memory";
+import type { Memory } from "./memory";
+import type { Node } from "../content/schema";
+
+export type Action = { kind: "review" | "lesson"; node: number };
+
+export class Model {
+  readonly N: number;
+  readonly units: string[];
+  readonly unitIdx = new Map<string, number>();
+  readonly own: number[];
+  readonly K: number[][];
+  readonly OLD: number[][];
+  readonly PRE: number[][];
+  readonly lessonMin: number[];
+  readonly reviewMin: number[];
+  constructor(readonly nodes: Node[]) {
+    this.N = nodes.length;
+    const units: string[] = [];
+    const add = (u: string) => {
+      if (!this.unitIdx.has(u)) {
+        this.unitIdx.set(u, units.length);
+        units.push(u);
+      }
+      return this.unitIdx.get(u)!;
+    };
+    nodes.forEach((n) => add(n.unit));
+    nodes.forEach((n) => n.components.forEach(add));
+    this.units = units;
+    const idx = new Map(nodes.map((n, i) => [n.id, i]));
+    this.own = nodes.map((n) => this.unitIdx.get(n.unit)!);
+    this.K = nodes.map((n) => [...new Set([this.unitIdx.get(n.unit)!, ...n.components.map((c) => this.unitIdx.get(c)!)])]);
+    this.OLD = this.K.map((k, i) => k.filter((u) => u !== this.own[i]));
+    this.PRE = nodes.map((n) => n.prereqs.map((p) => idx.get(p)!));
+    this.lessonMin = nodes.map((n) => n.lessonMin);
+    this.reviewMin = nodes.map((n) => n.reviewMin);
+  }
+}
+
+export class SimState {
+  constructor(public learned: Uint8Array, public s: Float64Array, public last: Float64Array, public t: number) {}
+  static from(model: Model, mem: Memory, t: number): SimState {
+    const U = model.units.length;
+    const st = new SimState(new Uint8Array(U), new Float64Array(U).fill(1), new Float64Array(U), t);
+    model.units.forEach((u, k) => {
+      const m = mem[u];
+      if (m) {
+        st.learned[k] = 1;
+        st.s[k] = m.s;
+        st.last[k] = m.last;
+      }
+    });
+    return st;
+  }
+  copy(): SimState {
+    return new SimState(this.learned.slice(), this.s.slice(), this.last.slice(), this.t);
+  }
+  R(t = this.t): Float64Array {
+    const r = new Float64Array(this.s.length);
+    for (let u = 0; u < r.length; u++) r[u] = this.learned[u] ? recall(this.s[u], t - this.last[u]) : 0;
+    return r;
+  }
+}
+
+export const nodeLearned = (m: Model, st: SimState, i: number) => st.learned[m.own[i]] === 1;
+
+export function topicP(m: Model, st: SimState, t = st.t): Float64Array {
+  const r = st.R(t);
+  const P = new Float64Array(m.N);
+  for (let i = 0; i < m.N; i++) {
+    if (!nodeLearned(m, st, i)) continue;
+    let p = 1;
+    for (const u of m.K[i]) p *= r[u];
+    P[i] = p;
+  }
+  return P;
+}
+
+const score = (m: Model, st: SimState) => topicP(m, st).reduce((a, b) => a + b, 0);
+
+export function frontier(m: Model, st: SimState): number[] {
+  const out: number[] = [];
+  for (let i = 0; i < m.N; i++) if (!nodeLearned(m, st, i) && m.PRE[i].every((p) => nodeLearned(m, st, p))) out.push(i);
+  return out;
+}
+
+export function readiness(m: Model, i: number, r: Float64Array): number {
+  let p = RHO;
+  for (const u of m.OLD[i]) p *= r[u];
+  return p;
+}
+
+/** Simulate one day of actions under the model (sampled outcomes). */
+function applyDay(m: Model, st: SimState, actions: Action[], rng: () => number): void {
+  const t = st.t;
+  const r = st.R();
+  const explicit = new Set<number>(), implicit = new Set<number>(), lessons: number[] = [];
+  for (const a of actions) {
+    if (a.kind === "review") {
+      if (nodeLearned(m, st, a.node)) explicit.add(m.own[a.node]);
+      for (const u of m.OLD[a.node]) if (st.learned[u]) implicit.add(u);
+    } else {
+      for (const u of m.OLD[a.node]) implicit.add(u);
+      lessons.push(a.node);
+    }
+  }
+  const lessonUnits = new Set(lessons.map((i) => m.own[i]));
+  for (const i of lessons) {
+    if (nodeLearned(m, st, i)) continue;
+    if (rng() < readiness(m, i, r)) {
+      const u = m.own[i];
+      st.learned[u] = 1;
+      st.s[u] = S0;
+      st.last[u] = t + 1;
+    }
+  }
+  for (const u of new Set([...explicit, ...implicit])) {
+    if (lessonUnits.has(u) || !st.learned[u] || st.last[u] === t + 1) continue;
+    if (rng() < r[u]) st.s[u] = sSuccess(st.s[u], r[u]);
+    else st.s[u] = Math.min(st.s[u], sLapse(st.s[u], r[u]));
+    st.last[u] = t + 1;
+  }
+  st.t = t + 1;
+}
+
+function addLessons(m: Model, st: SimState, r: Float64Array, budget: number, acts: Action[], minReady = 0.45): number {
+  const reviewed = new Set(acts.filter((a) => a.kind === "review").map((a) => a.node));
+  const tried = new Set<number>();
+  for (;;) {
+    const fr = frontier(m, st).filter((i) => !tried.has(i));
+    if (!fr.length) break;
+    const i = fr.reduce((a, b) => (readiness(m, b, r) > readiness(m, a, r) ? b : a));
+    tried.add(i);
+    if (readiness(m, i, r) < minReady) {
+      if (!m.PRE[i].length) continue;
+      const P = topicP(m, st);
+      const weak = m.PRE[i].reduce((a, b) => (P[b] < P[a] ? b : a));
+      if (!reviewed.has(weak) && m.reviewMin[weak] <= budget) {
+        acts.push({ kind: "review", node: weak });
+        reviewed.add(weak);
+        budget -= m.reviewMin[weak];
+      }
+      continue;
+    }
+    if (m.lessonMin[i] <= budget) {
+      acts.push({ kind: "lesson", node: i });
+      budget -= m.lessonMin[i];
+    }
+  }
+  return budget;
+}
+
+function maReviews(m: Model, st: SimState, budget: number, target = 0.9): [Action[], number] {
+  const rTom = st.R(st.t + 1);
+  const due = new Set<number>();
+  for (let u = 0; u < rTom.length; u++) if (st.learned[u] && rTom[u] < target) due.add(u);
+  const acts: Action[] = [];
+  const chosen = new Set<number>();
+  while (due.size) {
+    let best = -1, bv = 0;
+    for (let i = 0; i < m.N; i++) {
+      if (!nodeLearned(m, st, i) || m.reviewMin[i] > budget || chosen.has(i)) continue;
+      let cov = 0;
+      for (const u of m.K[i]) if (due.has(u)) cov++;
+      if (!cov) continue;
+      const v = cov / m.reviewMin[i];
+      if (v > bv) {
+        best = i;
+        bv = v;
+      }
+    }
+    if (best < 0) break;
+    acts.push({ kind: "review", node: best });
+    chosen.add(best);
+    budget -= m.reviewMin[best];
+    for (const u of m.K[best]) due.delete(u);
+  }
+  return [acts, budget];
+}
+
+function policyMa(m: Model, st: SimState, budget: number, opts: { target?: number; lessonsFirst?: boolean } = {}): Action[] {
+  const r = st.R();
+  if (opts.lessonsFirst) {
+    const acts: Action[] = [];
+    const left = addLessons(m, st, r, budget, acts);
+    return [...acts, ...maReviews(m, st, left, opts.target ?? 0.9)[0]];
+  }
+  const [acts, left] = maReviews(m, st, budget, opts.target ?? 0.9);
+  addLessons(m, st, r, left, acts);
+  return acts;
+}
+
+export function mulberry32(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function evaluate(m: Model, st: SimState, first: Action[], budget: number, H: number, rollouts: number, seed: number): number {
+  let tot = 0;
+  for (let k = 0; k < rollouts; k++) {
+    const rng = mulberry32(seed * 1000 + k); // common random numbers across candidates
+    const sim = st.copy();
+    let v = 0;
+    applyDay(m, sim, first, rng);
+    for (let h = 1; h < H; h++) {
+      v += score(m, sim);
+      applyDay(m, sim, policyMa(m, sim, budget), rng);
+    }
+    for (let d = 0; d < 30; d += 3) v += 3 * topicP(m, sim, sim.t + d).reduce((a, b) => a + b, 0) * Math.pow(0.97, d);
+    tot += v;
+  }
+  return tot / rollouts;
+}
+
+export type Plan = { actions: Action[]; candidate: string; candidates: Record<string, number> };
+
+/** Plan one day with `budget` minutes. `st.t` should be the start of the day. */
+export function planDay(m: Model, st: SimState, budget: number, seed: number, H = 10, rollouts = 8): Plan {
+  const cands: Record<string, Action[]> = {
+    ma: policyMa(m, st, budget),
+    ma_lessons_first: policyMa(m, st, budget, { lessonsFirst: true }),
+    ma_t80: policyMa(m, st, budget, { target: 0.8 }),
+    ma_t95: policyMa(m, st, budget, { target: 0.95 }),
+    reviews_only: maReviews(m, st, budget)[0],
+  };
+  const fr = frontier(m, st);
+  if (fr.length) {
+    const r = st.R();
+    const i = fr.reduce((a, b) => (readiness(m, b, r) > readiness(m, a, r) ? b : a));
+    const pre = m.PRE[i];
+    if (pre.reduce((a, p) => a + m.reviewMin[p], 0) + m.lessonMin[i] <= budget)
+      cands.prep_bundle = [...pre.map((p): Action => ({ kind: "review", node: p })), { kind: "lesson", node: i }];
+  }
+  const seen = new Set<string>();
+  const values: Record<string, number> = {};
+  let best = "ma", bv = -Infinity;
+  for (const [name, plan] of Object.entries(cands)) {
+    const key = plan.map((a) => `${a.kind}${a.node}`).sort().join(",");
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const v = evaluate(m, st, plan, budget, H, rollouts, seed);
+    values[name] = v;
+    if (v > bv) {
+      best = name;
+      bv = v;
+    }
+  }
+  return { actions: cands[best], candidate: best, candidates: values };
+}
+
+/** Frontier nodes a lesson may go to today (the player picks among them). */
+export function readyNodes(m: Model, st: SimState, minReady = 0.45): number[] {
+  const r = st.R();
+  return frontier(m, st).filter((i) => readiness(m, i, r) >= minReady);
+}
