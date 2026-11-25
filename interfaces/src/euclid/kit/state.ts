@@ -6,10 +6,14 @@ import { crossings, dist, near, type Shape, type XY } from "./geom";
 
 export type Pt = { id: string; x: number; y: number; on: string[] };
 export type Obj = { id: string; kind: "seg" | "circle" | "ext"; a: string; b: string };
-/** A statement "seg = seg". Segments are named by sorted point ids, e.g. "AB". */
-export type Fact = { id: string; s: [string, string]; rule: string; prem: string[]; sound: boolean; given?: boolean };
+/** Statement kinds. seg_eq: "seg = seg" (segments named by sorted point ids, e.g. "AB"); ang_eq:
+ *  "angle = angle"; sum2R: "angles together make two right angles"; right: "angle is right".
+ *  Angles are named by three points with the vertex in the middle, ends sorted, e.g. "ABD". */
+export type FactKind = "seg_eq" | "ang_eq" | "sum2R" | "right";
+export type Fact = { id: string; s: string[]; kind?: FactKind; rule: string; prem: string[]; sound: boolean; given?: boolean };
+export const kindOf = (f: { kind?: FactKind }): FactKind => f.kind ?? "seg_eq";
 /** A statement the item asks the player to check, and the player's rejections of rules for it. */
-export type Cand = { id: string; s: [string, string] };
+export type Cand = { id: string; s: string[]; kind?: FactKind };
 export type Rejection = { cand: string; unit: string; sound: boolean };
 export type EState = { pts: Pt[]; objs: Obj[]; facts: Fact[]; nObj: number; nFact: number; cited?: { unit: string; pts: string[] }[]; cands?: Cand[]; rejected?: Rejection[] };
 
@@ -82,8 +86,26 @@ export function addFact(s: EState, s1: string, s2: string, rule: string, prem: s
   return { id, state: { ...s, nFact: s.nFact + 1, facts: [...s.facts, { id, s: pair, rule, prem, sound }] } };
 }
 
-export const hasFact = (s: EState, s1: string, s2: string, soundOnly = true) =>
-  s.facts.some((f) => pairKey(f.s[0], f.s[1]) === pairKey(s1, s2) && (!soundOnly || f.sound));
+export const hasFact = (s: EState, s1: string, s2: string, soundOnly = true) => hasStmt(s, "seg_eq", [s1, s2], soundOnly);
+
+/** Angle name with the vertex in the middle and the ends sorted. */
+export const ang = (a: string, v: string, b: string) => { const [x, y] = [a, b].sort(); return x + v + y; };
+export const angPts = (n: string): [string, string, string] => [n[0], n[1], n[2]];
+/** Label-based canonical form of a statement (order of parts does not matter, except a right angle has one). */
+export const stmtForm = (kind: FactKind, parts: string[]) => `${kind}:${[...parts].sort().join(kind === "sum2R" ? "+" : "=")}`;
+export const hasStmt = (s: EState, kind: FactKind, parts: string[], soundOnly = true) =>
+  s.facts.some((f) => kindOf(f) === kind && stmtForm(kind, f.s) === stmtForm(kind, parts) && (!soundOnly || f.sound));
+export function addStmt(s: EState, kind: FactKind, parts: string[], rule: string, prem: string[], sound: boolean): { state: EState; id: string } {
+  const id = `f${s.nFact + 1}`;
+  const sp = kind === "right" ? [...parts] : [...parts].sort();
+  return { id, state: { ...s, nFact: s.nFact + 1, facts: [...s.facts, { id, s: sp, kind: kind === "seg_eq" ? undefined : kind, rule, prem, sound }] } };
+}
+/** Angle size in degrees (0..180), read off the realization (scoring only). */
+export function angleDeg(s: EState, n: string): number {
+  const [a, v, b] = angPts(n).map((x) => pt(s, x));
+  const u = { x: a.x - v.x, y: a.y - v.y }, w = { x: b.x - v.x, y: b.y - v.y };
+  return (Math.acos(Math.max(-1, Math.min(1, (u.x * w.x + u.y * w.y) / (Math.hypot(u.x, u.y) * Math.hypot(w.x, w.y))))) * 180) / Math.PI;
+}
 
 /** Q strictly between P and R, read off the construction (base reading of incidence and order). */
 export function between(s: EState, P: string, Q: string, R: string): boolean {
@@ -133,7 +155,7 @@ export const objKey = (s: EState, id: string) => {
 export const segKey = (s: EState, sg: string) => [ptKey(s, sg[0]), ptKey(s, sg[1])].sort().join("|");
 export const factKey = (s: EState, id: string) => {
   const f = fact(s, id)!;
-  return [segKey(s, f.s[0]), segKey(s, f.s[1])].sort().join("=");
+  return partsKey(s, kindOf(f), f.s);
 };
 
 /** Every nameable segment (pair of points). */
@@ -143,3 +165,13 @@ export const allSegs = (s: EState) => {
   for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) out.push(ids[i] + ids[j]);
   return out;
 };
+
+/** Label-free key of an angle: vertex, then the two ends sorted. */
+export const angKey = (s: EState, n: string) => { const [a, v, b] = angPts(n); return `∠${ptKey(s, v)};${[ptKey(s, a), ptKey(s, b)].sort().join("|")}`; };
+/** Label-free key of a statement's parts. */
+export const partsKey = (s: EState, kind: FactKind, parts: string[]) =>
+  `${kind}:${parts.map((x) => (kind === "seg_eq" ? segKey(s, x) : angKey(s, x))).sort().join(kind === "sum2R" ? "+" : "=")}`;
+/** Human form of a statement. */
+export const stmtText = (kind: FactKind | undefined, parts: string[]) =>
+  kind === "right" ? `∠${parts[0]} is right` : kind === "sum2R" ? `${parts.map((x) => `∠${x}`).join(" + ")} = two right angles`
+    : kind === "ang_eq" ? `∠${parts[0]} = ∠${parts[1]}` : `${parts[0]} = ${parts[1]}`;

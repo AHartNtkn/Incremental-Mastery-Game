@@ -1,120 +1,142 @@
 // Inferences as statement and reason. The player picks the rule card, fills
-// its premise slots, and names the conclusion's two segments; one commit
-// (a declared ordered bundle). The interface never writes a conclusion: it
-// stores what the player stated, scored after the commit. A wrong statement
-// is kept in tests, marked unsound, and taints everything derived from it.
+// its premise slots, and names the conclusion's parts (segments or angles);
+// one commit (a declared ordered bundle). The interface never writes a
+// conclusion: it stores what the player stated, scored after the commit. A
+// wrong statement is kept in tests, marked unsound, and taints everything
+// derived from it.
 
 import type { Move, MoveSpec } from "../../engine/types";
-import { addFact, allSegs, fact, factKey, hasFact, hasPt, obj, objKey, pairKey, ptKey, segKey, type EState } from "./state";
+import { addStmt, allSegs, angPts, fact, factKey, hasPt, hasStmt, kindOf, obj, objKey, partsKey, ptKey, stmtForm, stmtText, type EState, type FactKind } from "./state";
 
-export type Slot = "circle" | "pt" | "fact";
+/** Premise slot kinds. Statement slots are typed by the statement's kind (a type-correct binding). */
+export type Slot = "circle" | "pt" | "fact" | "afact" | "sum" | "right";
 export type Premises = string[];
+const FACT_SLOT: Partial<Record<Slot, FactKind>> = { fact: "seg_eq", afact: "ang_eq", sum: "sum2R", right: "right" };
+export const isFactSlot = (k: Slot) => !!FACT_SLOT[k];
 
 export type InferenceDef = {
   unit: string;
   kind: string;
   slots: Slot[];
   caption: string;
+  /** Kind of statement concluded (default seg_eq). */
+  concl?: FactKind;
+  /** Premise slots play different roles (e.g. a vertex): offer every order, not one per set. */
+  ordered?: boolean;
   /** Why the premises can't be used, or null. Reads the figure; decides nothing. */
   premiseError(s: EState, p: Premises): string | null;
-  /** The statements that follow from these premises by this rule (scoring only). */
-  follows(s: EState, p: Premises): [string, string][];
-  /** Segments offered for the conclusion blanks (right and wrong). */
+  /** The statements that follow from these premises by this rule (scoring only), as part lists. */
+  follows(s: EState, p: Premises): string[][];
+  /** Parts (segments or angles) offered for the conclusion blanks (right and wrong). */
   conclusionSegs(s: EState, p: Premises): string[];
   deps(s: EState, p: Premises): string[];
   /** Most distinct earlier commits one instance can depend on (checked during search). */
   maxDeps?: number;
 };
 
+export const conclKind = (def: InferenceDef): FactKind => def.concl ?? "seg_eq";
+/** How many parts a conclusion of this kind names. */
+export const arities = (k: FactKind): number[] => (k === "right" ? [1] : k === "sum2R" ? [2, 3] : [2]);
+
 const choose2 = <T,>(xs: T[]) => xs.flatMap((a, i) => xs.slice(i + 1).map((b) => [a, b] as [T, T]));
+const chooseK = <T,>(xs: T[], k: number): T[][] => (k === 0 ? [[]] : xs.flatMap((a, i) => chooseK(xs.slice(i + 1), k - 1).map((r) => [a, ...r])));
 
 function slotValues(s: EState, k: Slot): string[] {
   if (k === "circle") return s.objs.filter((o) => o.kind === "circle").map((o) => o.id);
   if (k === "pt") return s.pts.map((p) => p.id);
-  return s.facts.map((f) => f.id);
+  return s.facts.filter((f) => kindOf(f) === FACT_SLOT[k]).map((f) => f.id);
 }
 
-/** All type-correct premise tuples (distinct values in same-kind slots, unordered within a kind run). */
-function premiseTuples(s: EState, slots: Slot[]): Premises[] {
+/** All type-correct premise tuples (distinct values; unordered within a run of one kind unless the rule is ordered). */
+function premiseTuples(s: EState, slots: Slot[], ordered = false): Premises[] {
   let out: Premises[] = [[]];
   for (let i = 0; i < slots.length; i++) {
     const vals = slotValues(s, slots[i]);
-    out = out.flatMap((t) => vals.filter((v) => !(slots[i - 1] === slots[i] && v <= t[i - 1]) && !t.includes(v)).map((v) => [...t, v]));
+    out = out.flatMap((t) => vals.filter((v) => !(!ordered && slots[i - 1] === slots[i] && v <= t[i - 1]) && !t.includes(v)).map((v) => [...t, v]));
   }
   return out;
 }
 
 function typeOk(s: EState, slots: Slot[], p: Premises): boolean {
   return p.length === slots.length && p.every((v, i) =>
-    slots[i] === "circle" ? obj(s, v)?.kind === "circle" : slots[i] === "pt" ? hasPt(s, v) : !!fact(s, v));
+    slots[i] === "circle" ? obj(s, v)?.kind === "circle" : slots[i] === "pt" ? hasPt(s, v) : !!fact(s, v) && kindOf(fact(s, v)!) === FACT_SLOT[slots[i]]);
 }
 
-const validSeg = (s: EState, x: string) => x.length === 2 && x[0] !== x[1] && hasPt(s, x[0]) && hasPt(s, x[1]);
+const validPart = (s: EState, k: FactKind, x: string) =>
+  k === "seg_eq" ? x.length === 2 && x[0] !== x[1] && hasPt(s, x[0]) && hasPt(s, x[1])
+    : x.length === 3 && new Set(x).size === 3 && angPts(x).every((p) => hasPt(s, p)) && x[0] < x[2];
 
-/** Slot kinds per inference move kind, for views that build the bundle. */
-export const SLOTS: Record<string, { slots: Slot[]; caption: string }> = {};
+/** Slot kinds and conclusion kind per inference move kind, for views that build the bundle. */
+export const SLOTS: Record<string, { slots: Slot[]; caption: string; concl: FactKind }> = {};
+
+const soundPremises = (def: InferenceDef, s: EState, p: Premises) => p.every((v, i) => !isFactSlot(def.slots[i]) || fact(s, v)!.sound);
 
 export function inferenceSpec(def: InferenceDef): MoveSpec<EState> {
-  SLOTS[def.kind] = { slots: def.slots, caption: def.caption };
+  const ck = conclKind(def);
+  SLOTS[def.kind] = { slots: def.slots, caption: def.caption, concl: ck };
   const n = def.slots.length;
-  const split = (m: Move) => ({ p: m.args.slice(0, n).map(String), c: [String(m.args[n]), String(m.args[n + 1])] as [string, string] });
+  const split = (m: Move) => ({ p: m.args.slice(0, n).map(String), c: m.args.slice(n).map(String) });
   const verdict = (s: EState, m: Move) => {
     const { p, c } = split(m);
     const e = def.premiseError(s, p);
     if (e) return { ok: false, error: e };
-    if (!def.follows(s, p).some(([a, b]) => pairKey(a, b) === pairKey(c[0], c[1])))
-      return { ok: false, error: `${c[0]} = ${c[1]} does not follow from these premises by this rule.` };
+    if (!def.follows(s, p).some((x) => stmtForm(ck, x) === stmtForm(ck, c)))
+      return { ok: false, error: `${stmtText(ck, c)} does not follow from these premises by this rule.` };
     return { ok: true };
   };
   return {
     kind: def.kind, unit: def.unit, step: "state with reason", bundle: ["choose rule card", "fill premises", "name conclusion"],
     effects: ["statement"], maxDeps: def.maxDeps ?? def.slots.length, menu: "rules",
-    offers: (s) => premiseTuples(s, def.slots).flatMap((p) =>
-      choose2(def.conclusionSegs(s, p).sort()).map(([a, b]) => ({ kind: def.kind, args: [...p, a, b] }))),
+    offers: (s) => premiseTuples(s, def.slots, def.ordered).flatMap((p) => {
+      const parts = def.conclusionSegs(s, p).sort();
+      return arities(ck).flatMap((k) => chooseK(parts, k)).map((c) => ({ kind: def.kind, args: [...p, ...c] }));
+    }),
     accepts: (s, m) => {
       const { p, c } = split(m);
-      return m.args.length === n + 2 && typeOk(s, def.slots, p) && validSeg(s, c[0]) && validSeg(s, c[1]) && c[0] !== c[1];
+      return typeOk(s, def.slots, p) && arities(ck).includes(c.length) && c.every((x) => validPart(s, ck, x)) && new Set(c).size === c.length;
     },
     apply: (s, m) => {
       const { p, c } = split(m);
       const v = verdict(s, m);
-      const premFacts = p.filter((_, i) => def.slots[i] === "fact");
+      const premFacts = p.filter((_, i) => isFactSlot(def.slots[i]));
       const sound = v.ok && premFacts.every((f) => fact(s, f)!.sound);
-      const r = addFact(s, c[0], c[1], def.unit, premFacts, sound);
-      return { state: r.state, effects: [{ kind: "statement", unit: def.unit, detail: `${c[0]} = ${c[1]} (${def.caption})` }] };
+      const r = addStmt(s, ck, c, def.unit, premFacts, sound);
+      return { state: r.state, effects: [{ kind: "statement", unit: def.unit, detail: `${stmtText(ck, c)} (${def.caption})` }] };
     },
     verdict,
     deps: (s, m) => def.deps(s, split(m).p),
     products: (_b, after) => [`fact:${after.facts[after.facts.length - 1].id}`],
     key: (s, m) => {
       const { p, c } = split(m);
-      // Every rule here reads its premises of one slot type as a set (what follows does not change when
-      // they are tapped in another order), so the key sorts them within each type: the same commit
-      // reached by tapping premises in another order is the same move (theory/37: set keys must not split
-      // equivalent commits, or a restricted search over a script's moves misses its own routes).
+      // Premises of one slot type are read as a set (what follows does not change with the order
+      // they were tapped in), so the key sorts them; the conclusion fixes the roles of an ordered
+      // rule. The same commit reached by tapping in another order is the same move (theory/37: set
+      // keys must not split equivalent commits, or a restricted search misses its own routes).
       const pk = p.map((v, i) => `${def.slots[i]}:${def.slots[i] === "circle" ? objKey(s, v) : def.slots[i] === "pt" ? ptKey(s, v) : factKey(s, v)}`).sort();
-      return `${def.unit}(${pk.join(";")}⇒${[segKey(s, c[0]), segKey(s, c[1])].sort().join("=")})`;
+      return `${def.unit}(${pk.join(";")}⇒${partsKey(s, ck, c)})`;
     },
     describe: (_s, m) => {
       const { p, c } = split(m);
-      return `${c[0]} = ${c[1]} by ${def.caption} from ${p.join(", ")}`;
+      return `${stmtText(ck, c)} by ${def.caption} from ${p.join(", ")}`;
     },
   };
 }
 
 /** Oracle for gates and search only: sound instances whose statement is new. */
 export function inferenceOracle(def: InferenceDef) {
+  const ck = conclKind(def);
   return (s: EState): Move[] =>
-    premiseTuples(s, def.slots).filter((p) => !def.premiseError(s, p) && p.every((v, i) => def.slots[i] !== "fact" || fact(s, v)!.sound))
-      .flatMap((p) => def.follows(s, p).filter(([a, b]) => !hasFact(s, a, b)).map(([a, b]) => ({ kind: def.kind, args: [...p, a, b] })));
+    premiseTuples(s, def.slots, def.ordered).filter((p) => !def.premiseError(s, p) && soundPremises(def, s, p))
+      .flatMap((p) => def.follows(s, p).filter((c) => !hasStmt(s, ck, c)).map((c) => ({ kind: def.kind, args: [...p, ...c] })));
 }
 
 export { allSegs, choose2 };
 
-/** True if some sound binding of the rule concludes s1 = s2 in this state (scoring only). */
-export function ruleGives(def: InferenceDef, s: EState, s1: string, s2: string): boolean {
-  return premiseTuples(s, def.slots).some((p) => !def.premiseError(s, p) && p.every((v, i) => def.slots[i] !== "fact" || fact(s, v)!.sound)
-    && def.follows(s, p).some(([a, b]) => pairKey(a, b) === pairKey(s1, s2)));
+/** True if some sound binding of the rule concludes this statement in this state (scoring only). */
+export function ruleGives(def: InferenceDef, s: EState, parts: string[]): boolean {
+  const ck = conclKind(def);
+  return premiseTuples(s, def.slots, def.ordered).some((p) => !def.premiseError(s, p) && soundPremises(def, s, p)
+    && def.follows(s, p).some((c) => stmtForm(ck, c) === stmtForm(ck, parts)));
 }
 
 /**
@@ -125,10 +147,11 @@ export function ruleGives(def: InferenceDef, s: EState, s1: string, s2: string):
 export function rejectSpec(def: InferenceDef, unit = `judge-not[${def.unit}]`): MoveSpec<EState> {
   const kind = `reject.${def.kind.replace(/^infer\./, "")}`;
   const cand = (s: EState, m: Move) => (s.cands ?? []).find((c) => c.id === String(m.args[0]));
-  const open = (s: EState) => (s.cands ?? []).filter((c) => !hasFact(s, c.s[0], c.s[1], false) && !(s.rejected ?? []).some((r) => r.cand === c.id && r.unit === unit));
+  const ck = (c: { kind?: FactKind }) => kindOf(c);
+  const open = (s: EState) => (s.cands ?? []).filter((c) => !hasStmt(s, ck(c), c.s, false) && !(s.rejected ?? []).some((r) => r.cand === c.id && r.unit === unit));
   const verdict = (s: EState, m: Move) => {
     const c = cand(s, m)!;
-    return ruleGives(def, s, c.s[0], c.s[1]) ? { ok: false, error: `${c.s[0]} = ${c.s[1]} does follow by ${def.caption}.` } : { ok: true };
+    return ruleGives(def, s, c.s) ? { ok: false, error: `${stmtText(c.kind, c.s)} does follow by ${def.caption}.` } : { ok: true };
   };
   return {
     kind, unit, step: "reject rule", effects: ["judgment"], maxDeps: 0,
@@ -137,13 +160,13 @@ export function rejectSpec(def: InferenceDef, unit = `judge-not[${def.unit}]`): 
     apply: (s, m) => {
       const c = cand(s, m)!;
       const sound = verdict(s, m).ok;
-      return { state: { ...s, rejected: [...(s.rejected ?? []), { cand: c.id, unit, sound }] }, effects: [{ kind: "judgment", unit, detail: `${c.s[0]} = ${c.s[1]}: not by ${def.caption}` }] };
+      return { state: { ...s, rejected: [...(s.rejected ?? []), { cand: c.id, unit, sound }] }, effects: [{ kind: "judgment", unit, detail: `${stmtText(c.kind, c.s)}: not by ${def.caption}` }] };
     },
     verdict,
     deps: () => [],
     products: () => [],
-    key: (s, m) => { const c = cand(s, m)!; return `${unit}(${[segKey(s, c.s[0]), segKey(s, c.s[1])].sort().join("=")})`; },
-    describe: (s, m) => { const c = cand(s, m)!; return `${c.s[0]} = ${c.s[1]} is not given by ${def.caption}`; },
+    key: (s, m) => { const c = cand(s, m)!; return `${unit}(${partsKey(s, ck(c), c.s)})`; },
+    describe: (_s, m) => `${m.args[0]} is not given by ${def.caption}`,
   };
 }
 

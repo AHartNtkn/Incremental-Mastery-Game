@@ -1,0 +1,119 @@
+// Angle inference modules (batch 2): angles on a straight line, equals from equal sums, substituting
+// equal angles into a sum, right angles are equal, equal adjacent angles on a line are right.
+// Subject content: the learner does not read this (decision 2026-11-25).
+
+import type { SkillModule } from "../../engine/types";
+import { inferenceOracle, inferenceSpec, type InferenceDef } from "../kit/ledger";
+import { ang, angPts, between, fact, onObj, seg, type EState } from "../kit/state";
+
+const drawn = (s: EState, p: string, q: string) => s.objs.some((o) => o.kind === "seg" && seg(o.a, o.b) === seg(p, q));
+/** Angles with a vertex among the points and both ends among the others (the conclusion's offered parts). */
+const anglesAmong = (pts: string[]) => {
+  const u = [...new Set(pts)];
+  return [...new Set(u.flatMap((v) => u.filter((a) => a !== v).flatMap((a) => u.filter((b) => b !== v && b > a).map((b) => ang(a, v, b)))))];
+};
+const ptsOf = (s: EState, ids: string[]) => ids.flatMap((f) => fact(s, f)!.s.flatMap((x) => [...x]));
+/** Incidences of these points on drawn lines: what reading a straight line or a drawn ray rests on. */
+const lineDeps = (s: EState, pts: string[]) =>
+  s.objs.filter((o) => o.kind !== "circle").flatMap((o) => pts.filter((p) => onObj(s, p, o.id)).map((p) => `on:${p}:${o.id}`));
+
+export const straightDef: InferenceDef = {
+  unit: "inf.straight", kind: "infer.straight", slots: ["pt", "pt", "pt", "pt"], caption: "angles on a straight line", concl: "sum2R", ordered: true, maxDeps: 10,
+  premiseError: (s, [a, b, c, d]) => {
+    if (!between(s, a, b, c)) return `${b} is not on the straight line ${a}${c} between ${a} and ${c}.`;
+    if (!drawn(s, b, d)) return `${b}${d} is not drawn.`;
+    if (between(s, a, d, c) || between(s, a, b, d) || between(s, c, b, d)) return `${d} is on the line itself.`;
+    return null;
+  },
+  follows: (_s, [a, b, c, d]) => [[ang(a, b, d), ang(d, b, c)]],
+  conclusionSegs: (_s, p) => anglesAmong(p),
+  deps: (s, p) => lineDeps(s, p),
+};
+
+/** x + y = 2R and y + z = 2R give x = z. */
+export const subSumDef: InferenceDef = {
+  unit: "inf.sub_sum", kind: "infer.sub_sum", slots: ["sum", "sum"], caption: "equals from equal sums", concl: "ang_eq",
+  premiseError: (s, [f1, f2]) => {
+    const a = fact(s, f1)!.s, b = fact(s, f2)!.s;
+    if (a.length !== 2 || b.length !== 2) return "Each sum must have two angles.";
+    return a.some((x) => b.includes(x)) ? null : "The two sums share no angle.";
+  },
+  follows: (s, [f1, f2]) => {
+    const a = fact(s, f1)!.s, b = fact(s, f2)!.s;
+    return a.filter((y) => b.includes(y)).map((y) => [a.find((x) => x !== y)!, b.find((x) => x !== y)!]).filter(([x, z]) => x !== z);
+  },
+  conclusionSegs: (s, p) => [...new Set(p.flatMap((f) => fact(s, f)!.s))],
+  deps: (_s, [f1, f2]) => [`fact:${f1}`, `fact:${f2}`],
+};
+
+/** Replace angles of a sum by angles equal to them (each equality used once). */
+export const sumAngDef: InferenceDef = {
+  unit: "inf.sum_ang", kind: "infer.sum_ang", slots: ["afact", "afact", "sum"], caption: "equals put into a sum", concl: "sum2R",
+  premiseError: (s, [e1, e2, t]) => {
+    const T = fact(s, t)!.s;
+    for (const e of [e1, e2]) if (!fact(s, e)!.s.some((x) => T.includes(x))) return `Neither angle of ${e} is in the sum.`;
+    return null;
+  },
+  follows: (s, [e1, e2, t]) => {
+    const out: string[][] = [];
+    const sub = (T: string[], e: string) => { const [x, y] = fact(s, e)!.s; return [...(T.includes(x) ? [T.map((z) => (z === x ? y : z))] : []), ...(T.includes(y) ? [T.map((z) => (z === y ? x : z))] : [])]; };
+    for (const T1 of sub(fact(s, t)!.s, e1)) for (const T2 of sub(T1, e2)) if (new Set(T2).size === T2.length) out.push(T2);
+    return out;
+  },
+  conclusionSegs: (s, p) => [...new Set(p.flatMap((f) => fact(s, f)!.s))],
+  deps: (_s, p) => p.map((f) => `fact:${f}`),
+};
+
+export const rightEqDef: InferenceDef = {
+  unit: "inf.right_eq", kind: "infer.right_eq", slots: ["right", "right"], caption: "right angles are equal", concl: "ang_eq",
+  premiseError: () => null,
+  follows: (s, [r1, r2]) => [[fact(s, r1)!.s[0], fact(s, r2)!.s[0]]],
+  conclusionSegs: (s, p) => anglesAmong(ptsOf(s, p)),
+  deps: (_s, [r1, r2]) => [`fact:${r1}`, `fact:${r2}`],
+};
+
+/** Two equal angles that together make two right angles are each right. */
+export const equalSuppRightDef: InferenceDef = {
+  unit: "inf.equal_supp_right", kind: "infer.equal_supp_right", slots: ["afact", "sum"], caption: "equal angles making two right angles are right", concl: "right",
+  premiseError: (s, [e, t]) => {
+    const E = [...fact(s, e)!.s].sort().join(), T = [...fact(s, t)!.s].sort().join();
+    return E === T ? null : "The equal angles are not the two angles of the sum.";
+  },
+  follows: (s, [e]) => fact(s, e)!.s.map((x) => [x]),
+  conclusionSegs: (s, p) => anglesAmong(ptsOf(s, p)),
+  deps: (_s, [e, t]) => [`fact:${e}`, `fact:${t}`],
+};
+
+const angleModule = (def: InferenceDef, ann: { goal: string; direction: string; why: string }, explainExtra: string): SkillModule<EState> => ({
+  unit: def.unit, role: "infer", node: `gate:${def.unit}`, moves: [inferenceSpec(def)], oracle: inferenceOracle(def),
+  annotations: { "state with reason": { ...ann, direction: ann.direction.replace("{caption}", def.caption) } },
+  explain: (_s, _m, v) => `${v.error ?? ""} ${explainExtra}`.trim(),
+});
+
+export const STRAIGHT = angleModule(straightDef, {
+  goal: "Say what the two angles beside the line make together.",
+  direction: "Tap the card '{caption}', tap the line's two ends, the point between them, and the end of the drawn segment, then name the two angles.",
+  why: "A segment standing on a straight line makes two angles that together are two right angles.",
+}, "The point in the middle must lie on the line between its two ends, and the other segment must be drawn from it.");
+export const SUB_SUM = angleModule(subSumDef, {
+  goal: "Combine the two sums.",
+  direction: "Tap the card '{caption}', tap the two sums, then name the two angles that are equal.",
+  why: "Both sums are two right angles and share an angle; take it away and what is left is equal.",
+}, "The two sums must share an angle; the two angles left over are equal.");
+export const SUM_ANG = angleModule(sumAngDef, {
+  goal: "Put the equal angles into the sum.",
+  direction: "Tap the card '{caption}', tap the two equalities and the sum, then name the angles of the new sum.",
+  why: "An angle in a sum can be replaced by an angle equal to it; the total stays two right angles.",
+}, "Each equality must replace one angle of the sum by its equal.");
+export const RIGHT_EQ = angleModule(rightEqDef, {
+  goal: "Compare the two right angles.",
+  direction: "Tap the card '{caption}', tap the two statements, then name the two angles.",
+  why: "Every right angle equals every other right angle.",
+}, "Both premises must say an angle is right.");
+export const EQUAL_SUPP_RIGHT = angleModule(equalSuppRightDef, {
+  goal: "Say what kind of angle each of the two equal angles is.",
+  direction: "Tap the card '{caption}', tap the equality and the sum, then name an angle.",
+  why: "Two equal angles that together make two right angles are one right angle each.",
+}, "The two equal angles must be exactly the two angles of the sum.");
+
+export const ANGLE_SKILLS = [STRAIGHT, SUB_SUM, SUM_ANG, RIGHT_EQ, EQUAL_SUPP_RIGHT];

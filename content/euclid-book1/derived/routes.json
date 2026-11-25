@@ -450,24 +450,37 @@
   "claim": "judge-not[inf.radii]",
   "palette": [
    "inf.radii",
-   "judge-not[inf.radii]"
+   "judge-not[inf.radii]",
+   "-op.circle",
+   "-op.join",
+   "-op.extend",
+   "-op.mark"
   ],
-  "cap": 3,
+  "cap": 4,
   "exhausted": true,
-  "depthCompleted": 3,
-  "states": 1889,
+  "depthCompleted": 4,
+  "states": 57,
   "routes": {
    "r1": [
     "inf.radii",
+    "judge-not[inf.radii]",
     "judge-not[inf.radii]",
     "judge-not[inf.radii]"
    ],
    "r2": [
     "judge-not[inf.radii]",
     "inf.radii",
+    "judge-not[inf.radii]",
     "judge-not[inf.radii]"
    ],
    "r3": [
+    "judge-not[inf.radii]",
+    "judge-not[inf.radii]",
+    "inf.radii",
+    "judge-not[inf.radii]"
+   ],
+   "r4": [
+    "judge-not[inf.radii]",
     "judge-not[inf.radii]",
     "judge-not[inf.radii]",
     "inf.radii"
@@ -476,18 +489,27 @@
   "witnesses": [
    [
     "AB = AE by radii of one circle from o1, B, E",
-    "AB = AF is not given by radii of one circle",
-    "AE = BE is not given by radii of one circle"
+    "c2 is not given by radii of one circle",
+    "c3 is not given by radii of one circle",
+    "c4 is not given by radii of one circle"
    ],
    [
     "AB = AE by radii of one circle from o1, B, E",
-    "AB = AF is not given by radii of one circle",
-    "AE = BE is not given by radii of one circle"
+    "c2 is not given by radii of one circle",
+    "c3 is not given by radii of one circle",
+    "c4 is not given by radii of one circle"
    ],
    [
     "AB = AE by radii of one circle from o1, B, E",
-    "AB = AF is not given by radii of one circle",
-    "AE = BE is not given by radii of one circle"
+    "c2 is not given by radii of one circle",
+    "c3 is not given by radii of one circle",
+    "c4 is not given by radii of one circle"
+   ],
+   [
+    "AB = AE by radii of one circle from o1, B, E",
+    "c2 is not given by radii of one circle",
+    "c3 is not given by radii of one circle",
+    "c4 is not given by radii of one circle"
    ]
   ],
   "forced": [
@@ -499,7 +521,7 @@
    "judge-not[inf.radii]"
   ],
   "twoDistance": {
-   "dPlus": 3,
+   "dPlus": 4,
    "dMinus": null,
    "forced": true
   },
@@ -517,7 +539,7 @@
   "cap": 1,
   "exhausted": true,
   "depthCompleted": 1,
-  "states": 112,
+  "states": 67,
   "routes": {
    "r1": [
     "choose[inf.trans_seg]",
@@ -540,6 +562,181 @@
    "inf.trans_seg",
    "judge-not[inf.radii]"
   ],
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:inf.straight": {
+  "item": "straight-gate",
+  "claim": "inf.straight",
+  "palette": [
+   "inf.straight"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 22,
+  "routes": {
+   "r1": [
+    "inf.straight"
+   ]
+  },
+  "witnesses": [
+   [
+    "∠ABD + ∠CBD = two right angles by angles on a straight line from A, B, C, D"
+   ]
+  ],
+  "forced": [
+   "inf.straight"
+  ],
+  "possible": [
+   "inf.straight"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:inf.sub_sum": {
+  "item": "sub-sum-gate",
+  "claim": "inf.sub_sum",
+  "palette": [
+   "inf.sub_sum"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 34,
+  "routes": {
+   "r1": [
+    "inf.sub_sum"
+   ]
+  },
+  "witnesses": [
+   [
+    "∠ABD = ∠CBE by equals from equal sums from f1, f2"
+   ]
+  ],
+  "forced": [
+   "inf.sub_sum"
+  ],
+  "possible": [
+   "inf.sub_sum"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:inf.sum_ang": {
+  "item": "sum-ang-gate",
+  "claim": "inf.sum_ang",
+  "palette": [
+   "inf.sum_ang"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 36,
+  "routes": {
+   "r1": [
+    "inf.sum_ang"
+   ]
+  },
+  "witnesses": [
+   [
+    "∠BAC + ∠ABC + ∠ACB = two right angles by equals put into a sum from f2, f3, f1"
+   ]
+  ],
+  "forced": [
+   "inf.sum_ang"
+  ],
+  "possible": [
+   "inf.sum_ang"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:inf.right_eq": {
+  "item": "right-eq-gate",
+  "claim": "inf.right_eq",
+  "palette": [
+   "inf.right_eq"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 51,
+  "routes": {
+   "r1": [
+    "inf.right_eq"
+   ]
+  },
+  "witnesses": [
+   [
+    "∠ABC = ∠DEF by right angles are equal from f1, f2"
+   ]
+  ],
+  "forced": [
+   "inf.right_eq"
+  ],
+  "possible": [
+   "inf.right_eq"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "gate:inf.equal_supp_right": {
+  "item": "equal-supp-right-gate",
+  "claim": "inf.equal_supp_right",
+  "palette": [
+   "inf.equal_supp_right"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 23,
+  "routes": {
+   "r1": [
+    "inf.equal_supp_right"
+   ]
+  },
+  "witnesses": [
+   [
+    "∠CBD is right by equal angles making two right angles are right from f1, f2"
+   ]
+  ],
+  "forced": [
+   "inf.equal_supp_right"
+  ],
+  "possible": [
+   "inf.equal_supp_right"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  },
   "certificate": {
    "status": "certified"
   }

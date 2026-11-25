@@ -1,0 +1,91 @@
+// Batch 2 of the generated single-step gates: the angle kit. Each item gives exactly the premises
+// of one rule and asks what follows (note 15 §7.15 item 10). Subject content: the learner does not read this.
+
+import type { Item } from "../../engine/types";
+import { hasStmt, type EState } from "../kit/state";
+import { g, givens, jitter, mv, need, polar, step, strict } from "./items-kit";
+
+const made = "The statement that follows has not been made.";
+
+export const straightGate: Item<EState> = {
+  id: "straight-gate", node: "gate:inf.straight", claim: "inf.straight", kind: "gate",
+  prompt: "BD stands on the straight line AC. State what follows about the angles at B, with its reason.",
+  palette: ["inf.straight"], budget: 1, goalLeaves: 1,
+  givens: (seed) => {
+    const j = jitter(seed), A = { x: j(90, 15), y: j(300, 15) }, C = { x: j(520, 15), y: j(290, 15) }, t = j(0.45, 0.1);
+    const B = { x: A.x + t * (C.x - A.x), y: A.y + t * (C.y - A.y) };
+    return givens([{ id: "A", at: A }, { id: "B", at: B, on: ["o1"] }, { id: "C", at: C }, { id: "D", at: polar(B, j(170, 20), j(-60, 25)) }],
+      [{ kind: "seg", a: "A", b: "C" }, { kind: "seg", a: "B", b: "D" }]);
+  },
+  grade: strict((s) => need(hasStmt(s, "sum2R", ["ABD", "CBD"]), made)),
+  script: [step(mv("infer.straight", "A", "B", "C", "D", "ABD", "CBD"), true, g("Say what the two angles at B make together.", undefined,
+    "BD stands on the straight line AC, so the angles on either side of it make two right angles."))],
+};
+
+export const subSumGate: Item<EState> = {
+  id: "sub-sum-gate", node: "gate:inf.sub_sum", claim: "inf.sub_sum", kind: "gate",
+  prompt: "Two statements about the angles at B are given. State what follows from them, with its reason.",
+  palette: ["inf.sub_sum"], budget: 1, goalLeaves: 1,
+  givens: (seed) => {
+    const j = jitter(seed), B = { x: j(310, 20), y: j(230, 20) }, a1 = j(195, 10), a2 = j(120, 15);
+    const A = polar(B, 200, a1), C = polar(B, 200, a1 + 180), D = polar(B, 180, a2), E = polar(B, 180, a2 + 180);
+    return givens([{ id: "A", at: A }, { id: "B", at: B, on: ["o1", "o2"] }, { id: "C", at: C }, { id: "D", at: D }, { id: "E", at: E }],
+      [{ kind: "seg", a: "A", b: "C" }, { kind: "seg", a: "D", b: "E" }],
+      [{ kind: "sum2R", s: ["ABD", "CBD"] }, { kind: "sum2R", s: ["CBD", "CBE"] }]);
+  },
+  grade: strict((s) => need(hasStmt(s, "ang_eq", ["ABD", "CBE"]), made)),
+  script: [step(mv("infer.sub_sum", "f1", "f2", "ABD", "CBE"), true, g("Combine the two sums.", undefined,
+    "Both sums are two right angles and both contain the angle CBD, so what is left of each is equal."))],
+};
+
+export const sumAngGate: Item<EState> = {
+  id: "sum-ang-gate", node: "gate:inf.sum_ang", claim: "inf.sum_ang", kind: "gate",
+  prompt: "Three statements about the angles are given. State the sum that follows from them, with its reason.",
+  palette: ["inf.sum_ang"], budget: 1, goalLeaves: 1,
+  givens: (seed) => {
+    const j = jitter(seed), A = { x: j(310, 20), y: j(110, 15) }, B = { x: j(170, 20), y: j(360, 15) }, C = { x: j(470, 20), y: j(350, 15) };
+    const d = { x: C.x - B.x, y: C.y - B.y }, L = Math.hypot(d.x, d.y);
+    const D = { x: A.x - (200 * d.x) / L, y: A.y - (200 * d.y) / L }, E = { x: A.x + (200 * d.x) / L, y: A.y + (200 * d.y) / L };
+    return givens([{ id: "A", at: A, on: ["o4"] }, { id: "B", at: B }, { id: "C", at: C }, { id: "D", at: D }, { id: "E", at: E }],
+      [{ kind: "seg", a: "A", b: "B" }, { kind: "seg", a: "A", b: "C" }, { kind: "seg", a: "B", b: "C" }, { kind: "seg", a: "D", b: "E" }],
+      [{ kind: "sum2R", s: ["BAD", "BAC", "CAE"] }, { kind: "ang_eq", s: ["BAD", "ABC"] }, { kind: "ang_eq", s: ["CAE", "ACB"] }]);
+  },
+  grade: strict((s) => need(hasStmt(s, "sum2R", ["ABC", "BAC", "ACB"]), made)),
+  script: [step(mv("infer.sum_ang", "f2", "f3", "f1", "ABC", "ACB", "BAC"), true, g("Put the equal angles into the sum.", undefined,
+    "Angle BAD equals ABC and CAE equals ACB, so replacing them leaves a sum that is still two right angles."))],
+};
+
+const corner = (B: { x: number; y: number }, r: number, deg: number) => [polar(B, r, deg), polar(B, r * 0.8, deg + 90)];
+
+export const rightEqGate: Item<EState> = {
+  id: "right-eq-gate", node: "gate:inf.right_eq", claim: "inf.right_eq", kind: "gate",
+  prompt: "Two statements about the angles are given. State what follows from them, with its reason.",
+  palette: ["inf.right_eq"], budget: 1, goalLeaves: 1,
+  givens: (seed) => {
+    const j = jitter(seed), B = { x: j(150, 15), y: j(320, 15) }, E = { x: j(430, 15), y: j(300, 15) };
+    const [A, C] = corner(B, 120, j(-80, 20)), [D, F] = corner(E, 110, j(-10, 30));
+    return givens([{ id: "A", at: A }, { id: "B", at: B }, { id: "C", at: C }, { id: "D", at: D }, { id: "E", at: E }, { id: "F", at: F }],
+      [{ kind: "seg", a: "A", b: "B" }, { kind: "seg", a: "B", b: "C" }, { kind: "seg", a: "D", b: "E" }, { kind: "seg", a: "E", b: "F" }],
+      [{ kind: "right", s: ["ABC"] }, { kind: "right", s: ["DEF"] }]);
+  },
+  grade: strict((s) => need(hasStmt(s, "ang_eq", ["ABC", "DEF"]), made)),
+  script: [step(mv("infer.right_eq", "f1", "f2", "ABC", "DEF"), true, g("Compare the two right angles.", undefined, "All right angles are equal."))],
+};
+
+export const equalSuppRightGate: Item<EState> = {
+  id: "equal-supp-right-gate", node: "gate:inf.equal_supp_right", claim: "inf.equal_supp_right", kind: "gate",
+  prompt: "Two statements about the angles at B are given. State what follows about one of the angles, with its reason.",
+  palette: ["inf.equal_supp_right"], budget: 1, goalLeaves: 1,
+  givens: (seed) => {
+    const j = jitter(seed), A = { x: j(90, 15), y: j(320, 10) }, C = { x: j(520, 15), y: j(320, 10) }, t = j(0.5, 0.1);
+    const B = { x: A.x + t * (C.x - A.x), y: A.y + t * (C.y - A.y) }, n = Math.atan2(C.y - A.y, C.x - A.x) * 180 / Math.PI - 90;
+    return givens([{ id: "A", at: A }, { id: "B", at: B, on: ["o1"] }, { id: "C", at: C }, { id: "D", at: polar(B, j(180, 20), n) }],
+      [{ kind: "seg", a: "A", b: "C" }, { kind: "seg", a: "B", b: "D" }],
+      [{ kind: "ang_eq", s: ["ABD", "CBD"] }, { kind: "sum2R", s: ["ABD", "CBD"] }]);
+  },
+  grade: strict((s) => need(hasStmt(s, "right", ["ABD"]) || hasStmt(s, "right", ["CBD"]), made)),
+  script: [step(mv("infer.equal_supp_right", "f1", "f2", "ABD"), true, g("Say what kind of angle ABD is.", undefined,
+    "The two angles at B are equal and together make two right angles, so each is one right angle."))],
+};
+
+export const ANGLE_GATES = [straightGate, subSumGate, sumAngGate, rightEqGate, equalSuppRightGate];

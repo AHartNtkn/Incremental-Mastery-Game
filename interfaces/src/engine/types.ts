@@ -108,6 +108,9 @@ export interface Item<S> {
    *  question). Its text is the reason; G8 then allows the prompt to name the statement. */
   goalNamed?: string;
   script: ScriptStep[];
+  /** The solution for a seed, where the answer itself depends on the seed (a recognition item whose
+   *  right decisions are drawn per seed, so a remembered answer pattern does not pass). Seed 0 is script. */
+  scriptFor?(seed: number): ScriptStep[];
 }
 
 /** One log entry per committed or refused move (theory/25 C1a, brainstorm 07 §6). */

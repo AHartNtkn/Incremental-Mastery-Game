@@ -12,14 +12,21 @@ import { useEffect, useMemo, useState } from "react";
 import { Session, type Mode } from "../../engine/session";
 import type { Item, Move } from "../../engine/types";
 import { catalog } from "../catalog";
-import { SLOTS, type Slot } from "../kit/ledger";
-import { EXT_LEN, openCrossings, pt, shape, type EState } from "../kit/state";
+import { arities, isFactSlot, SLOTS, type Slot } from "../kit/ledger";
+import { ang, EXT_LEN, kindOf as factKind, openCrossings, pt, shape, stmtText, type EState, type FactKind } from "../kit/state";
 
 type Tool = "compass" | "straightedge" | "extend";
 type DState = { ws: EState; draft?: { kind: Tool; from: string; to: string }; pending?: Move };
 type Builder = { kind: string; slots: Slot[]; filled: string[]; concl: string[] } | { kind: "cite.equilateral"; seg?: [string, string] };
 
 const W = 640, H = 460;
+/** Points per conclusion part: two name a segment, three an angle (vertex in the middle). */
+const partSize = (k: FactKind) => (k === "seg_eq" ? 2 : 3);
+const conclParts = (k: FactKind, pts: string[]) => {
+  const n = partSize(k), out: string[] = [];
+  for (let i = 0; i + n <= pts.length; i += n) out.push(n === 2 ? [pts[i], pts[i + 1]].sort().join("") : ang(pts[i], pts[i + 1], pts[i + 2]));
+  return out;
+};
 const captionOf = (unit: string) => {
   const spec = catalog.modules.get(unit)?.moves.find((m) => SLOTS[m.kind]);
   return (spec && SLOTS[spec.kind]?.caption) ?? unit;
@@ -63,6 +70,8 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
     return () => clearInterval(t);
   }, []);
   const ws = session.state;
+  // Only the drawing tools the item offers (a palette can mask base moves).
+  const toolsOn = (["compass", "straightedge", "extend"] as Tool[]).filter((t) => catalog.visible(item.palette).some((sp) => sp.kind === kindOf[t]));
   const ink = "var(--ink)", accent = "var(--accent)";
 
   const commit = (m: Move) => {
@@ -90,7 +99,7 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
 
   // The shelf shows exactly the graded menus: cards with a type-correct binding now (review P11).
   const onMenu = new Set([...catalog.menuAt(item.palette, "rules", ws), ...catalog.menuAt(item.palette, "tools", ws)]);
-  const shelf = item.palette.flatMap((u) => catalog.modules.get(u)!.moves)
+  const shelf = item.palette.filter((u) => !u.startsWith("-")).flatMap((u) => catalog.modules.get(u)!.moves)
     .filter((s) => (SLOTS[s.kind] || s.kind === "cite.equilateral") && onMenu.has(s.unit) && s.offers(ws).length > 0);
 
   // --- taps ---------------------------------------------------------------
@@ -99,8 +108,10 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
     const b = builder as Extract<Builder, { slots: Slot[] }>;
     if (b.filled.length < b.slots.length) {
       if (b.slots[b.filled.length] === "pt") setBuilder({ ...b, filled: [...b.filled, id] });
-    } else if (b.concl.length < 4) {
-      if (b.concl.length % 2 === 1 && b.concl[b.concl.length - 1] === id) return; // a segment needs two different points
+    } else {
+      const ck = SLOTS[b.kind].concl, size = partSize(ck);
+      if (b.concl.length >= size * Math.max(...arities(ck))) return;
+      if (b.concl.slice(b.concl.length - (b.concl.length % size)).includes(id)) return; // a segment or angle needs different points
       setBuilder({ ...b, concl: [...b.concl, id] });
     }
   };
@@ -115,7 +126,7 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
   const tapFact = (id: string) => {
     if (!builder || builder.kind === "cite.equilateral") return;
     const b = builder as Extract<Builder, { slots: Slot[] }>;
-    if (b.slots[b.filled.length] === "fact") setBuilder({ ...b, filled: [...b.filled, id] });
+    if (isFactSlot(b.slots[b.filled.length])) setBuilder({ ...b, filled: [...b.filled, id] });
   };
 
   const cite = builder?.kind === "cite.equilateral" ? (builder as { kind: "cite.equilateral"; seg?: [string, string] }) : null;
@@ -127,7 +138,7 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
       w.pts.flatMap((q) => {
         const m: Move = { kind: kindOf[tool], args: [from, q.id] };
         if (tool === "straightedge" && from > q.id) m.args = [q.id, from];
-        return catalog.spec(m.kind).accepts(w, m) ? [{ ws: w, draft: { kind: tool, from, to: q.id }, pending: m }] : [];
+        return toolsOn.includes(tool) && catalog.spec(m.kind).accepts(w, m) ? [{ ws: w, draft: { kind: tool, from, to: q.id }, pending: m }] : [];
       });
     const draftShape = state.draft && (() => {
       const { kind, from, to } = state.draft;
@@ -142,13 +153,13 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
             : drawObj(w, o.id, highlight.has(o.id) ? accent : ink, false, cite && o.kind === "seg" ? () => tapSeg(o.a, o.b) : undefined))}
         {hoverFact && (() => {
           const f = w.facts.find((x) => x.id === hoverFact);
-          return f?.s.map((sg, k) => {
+          return f && factKind(f) === "seg_eq" && f.s.map((sg, k) => {
             const a = pt(w, sg[0]), c = pt(w, sg[1]);
             return <line id={`fact-mark-${k}`} x1={a.x} y1={a.y} x2={c.x} y2={c.y} stroke={accent} strokeWidth={5} strokeOpacity={0.35} />;
           });
         })()}
         {draftShape}
-        {openCrossings(w).map((c) => (
+        {(catalog.visible(item.palette).some((sp) => sp.kind === "mark") ? openCrossings(w) : []).map((c) => (
           <circle id={`x-${c.o1}-${c.o2}-${c.idx}`} dragologyZIndex={1} transform={translate(c.xy.x, c.xy.y)} r={7} fill="transparent" stroke={hiCrossing === `x-${c.o1}-${c.o2}-${c.idx}` ? accent : "var(--faint)"} strokeWidth={hiCrossing === `x-${c.o1}-${c.o2}-${c.idx}` ? 2.5 : 1}
             style={{ cursor: "pointer" }} onClick={() => commit({ kind: "mark", args: [c.o1, c.o2, c.idx] })} />
         ))}
@@ -187,7 +198,9 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
 
   const rejects = catalog.visible(item.palette).filter((sp) => sp.kind.startsWith("reject."));
   const b = builder && builder.kind !== "cite.equilateral" ? (builder as Extract<Builder, { slots: Slot[] }>) : null;
-  const bundleReady = b && b.filled.length === b.slots.length && b.concl.length === 4;
+  const bck: FactKind = b ? SLOTS[b.kind].concl : "seg_eq";
+  const parts = b ? conclParts(bck, b.concl) : [];
+  const bundleReady = b && b.filled.length === b.slots.length && b.concl.length % partSize(bck) === 0 && arities(bck).includes(parts.length);
 
   return (
     <div className="ws">
@@ -195,7 +208,7 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
         <p className="prompt">{item.prompt}</p>
         <div className="row">
           <div className="seg" role="group" aria-label="Tool">
-            {(["compass", "straightedge", "extend"] as Tool[]).map((t) => (
+            {toolsOn.map((t) => (
               <button key={t} className={tool === t ? "on" : ""} onClick={() => { setTool(t); setBuilder(null); }}>
                 {t === "compass" ? "Compass" : t === "straightedge" ? "Straightedge" : "Extend"}
               </button>
@@ -241,9 +254,9 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
               <span key={i} className={i === b.filled.length ? "cur" : ""}>{k}: {b.filled[i] ?? "_"} </span>
             ))}
             <div className={b.filled.length === b.slots.length ? "cur" : ""}>
-              so {b.concl.slice(0, 2).join("") || "__"} = {b.concl.slice(2, 4).join("") || "__"}
+              so {parts.length ? stmtText(bck, parts) : "…"}{b.concl.length % partSize(bck) ? ` (naming ${b.concl.slice(b.concl.length - (b.concl.length % partSize(bck))).join("")}…)` : ""}
             </div>
-            <button disabled={!bundleReady} onClick={() => commit({ kind: b.kind, args: [...b.filled, b.concl.slice(0, 2).sort().join(""), b.concl.slice(2, 4).sort().join("")] })}>State it</button>
+            <button disabled={!bundleReady} onClick={() => commit({ kind: b.kind, args: [...b.filled, ...parts] })}>State it</button>
             <button onClick={() => setBuilder(null)}>Cancel</button>
           </div>
         )}
@@ -255,7 +268,7 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
               const rejected = (ws.rejected ?? []).filter((r) => r.cand === c.id);
               return (
                 <li key={c.id} style={highlight.has(c.id) ? { outline: "2px solid var(--accent)" } : undefined}>
-                  {c.s[0]} = {c.s[1]}{" "}
+                  {stmtText(c.kind, c.s)}{" "}
                   {rejected.length ? <span className="why">(marked: not by {rejected.map((r) => captionOf(r.unit.replace(/^judge-not\[|\]$/g, ""))).join(", ")})</span>
                     : rejects.filter((sp) => sp.accepts(ws, { kind: sp.kind, args: [c.id] })).map((sp) => (
                       <button key={sp.kind} disabled={!!session.submitted} onClick={() => commit({ kind: sp.kind, args: [c.id] })}>
@@ -271,7 +284,7 @@ export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
           {ws.facts.map((f) => (
             <li key={f.id} className={b?.filled.includes(f.id) || highlight.has(f.id) ? "picked" : ""} onClick={() => tapFact(f.id)}
               onMouseEnter={() => setHoverFact(f.id)} onMouseLeave={() => setHoverFact(null)}>
-              {f.id}: {f.s[0]} = {f.s[1]} <span className="why">{f.given ? "given" : `(${captionOf(f.rule)})`}</span>
+              {f.id}: {stmtText(f.kind, f.s)} <span className="why">{f.given ? "given" : `(${captionOf(f.rule)})`}</span>
             </li>
           ))}
         </ul>

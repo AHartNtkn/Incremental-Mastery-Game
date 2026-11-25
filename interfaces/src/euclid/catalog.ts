@@ -4,6 +4,7 @@ import { BASE_MODULES } from "./kit/base";
 import { audit, type EState } from "./kit/state";
 import { JUDGE_NOT_RADII, RADII, SUB, TRANS } from "./skills/inferences";
 import { EQUILATERAL_TOOL } from "./skills/tools";
+import { ANGLE_SKILLS } from "./skills/angles";
 
-export const SKILLS = [RADII, TRANS, SUB, EQUILATERAL_TOOL, JUDGE_NOT_RADII];
+export const SKILLS = [RADII, TRANS, SUB, EQUILATERAL_TOOL, JUDGE_NOT_RADII, ...ANGLE_SKILLS];
 export const catalog = new Catalog<EState>(BASE_MODULES, SKILLS, audit);

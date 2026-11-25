@@ -1,7 +1,8 @@
 // Batch 1 of the generated single-step gates: the segment kit (equals from equals, rejecting the
 // radii rule, choosing between two rules). Subject content: the learner does not read this.
 
-import type { Item } from "../../engine/types";
+import type { Item, ScriptStep } from "../../engine/types";
+import { rng } from "../kit/geom";
 import { hasFact, type EState } from "../kit/state";
 import { g, givens, jitter, mv, need, polar, step, strict } from "./items-kit";
 
@@ -22,27 +23,50 @@ export const subGate: Item<EState> = {
     "Equal parts taken from equal wholes, both from the same end, leave equal remainders."))],
 };
 
+/** Statements to check, drawn per seed: one or two radii, and foils for the confusions the menu declares
+ *  (a point inside, a point outside, a chord, radii of another
+ *  circle, a statement true by another rule). Seed 0 is the canonical draw. */
+function judgeDraw(seed: number) {
+  const r = rng(seed * 104729 + 7);
+  const shuffle = <T,>(xs: T[]) => { const a = [...xs]; for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; };
+  const trues = seed === 0 ? ["AE"] : shuffle(["AE", "AG"]).slice(0, r() < 0.5 ? 1 : 2);
+  const foils = seed === 0 ? [["AB", "AN"], ["AE", "BE"], ["AB", "HK"]] : shuffle([["AB", "AF"], ["AB", "AN"], ["AE", "BE"], ["AB", "HK"], ["AE", "PQ"]]).slice(0, 4 - trues.length);
+  const list = [...trues.map((x) => ({ s: ["AB", x], ok: true })), ...foils.map((x) => ({ s: x, ok: false }))];
+  return (seed === 0 ? list : shuffle(list)).map((c, i) => ({ id: `c${i + 1}`, ...c }));
+}
+const judgeScript = (seed: number): ScriptStep[] => {
+  const d = judgeDraw(seed);
+  return [...d.filter((c) => !c.ok).map((c) => step(mv("reject.radii", c.id), true, g(`Decide ${c.s[0]} = ${c.s[1]}.`, undefined,
+    "Radii of one circle start at its centre and end at points marked on that circle; this pair does not."))),
+  ...d.filter((c) => c.ok).map((c) => step(mv("infer.radii", "o1", "B", c.s[1][1], "AB", c.s[1]), true, g(`Decide ${c.s[0]} = ${c.s[1]}.`, undefined,
+    "Both ends are marked on the circle with centre A.")))];
+};
+
 export const judgeNotRadiiGate: Item<EState> = {
   id: "judge-not-radii-gate", node: "gate:judge-not[inf.radii]", claim: "judge-not[inf.radii]", kind: "gate",
-  prompt: "Check each statement in the list. State the ones that are radii of the circle, with the reason; mark the others as not radii.",
-  palette: ["inf.radii", "judge-not[inf.radii]"], budget: 3, goalLeaves: 3,
+  prompt: "Check each statement in the list. State the ones that are radii of one circle, with the reason; mark the others as not radii.",
+  // Palette mask (theory/37 Q3): no drawing. The claim is a judgment about the figure as given; drawing
+  // adds nothing it needs and makes the route set too large to certify. A pass earns credit for
+  // judging a given figure only.
+  palette: ["inf.radii", "judge-not[inf.radii]", "-op.circle", "-op.join", "-op.extend", "-op.mark"], budget: 4, goalLeaves: 4,
   givens: (seed) => {
-    const j = jitter(seed), A = { x: j(290, 25), y: j(230, 20) }, r = j(120, 12);
-    const s = givens([{ id: "A", at: A }, { id: "B", at: polar(A, r, j(5, 10)) }, { id: "E", at: polar(A, r, j(125, 20)), on: ["o1"] },
-      { id: "F", at: polar(A, r * j(0.62, 0.06), j(245, 20)) }], [{ kind: "circle", a: "A", b: "B" }]);
-    // F is not on the circle; BE is a chord. Order is fixed, so no position gives the answer away.
-    return { ...s, cands: [{ id: "c1", s: ["AB", "AF"] }, { id: "c2", s: ["AB", "AE"] }, { id: "c3", s: ["AE", "BE"] }] };
+    const j = jitter(seed), A = { x: j(260, 20), y: j(230, 20) }, rad = j(120, 10), H = { x: j(520, 15), y: j(120, 15) };
+    const s = givens([{ id: "A", at: A }, { id: "B", at: polar(A, rad, j(5, 10)) }, { id: "E", at: polar(A, rad, j(125, 15)), on: ["o1"] },
+      { id: "G", at: polar(A, rad, j(200, 15)), on: ["o1"] }, { id: "F", at: polar(A, rad * j(0.6, 0.06), j(260, 15)) },
+      // N is outside the circle. (A point that only looks on the circle is not used: the view does not
+      // show marks, so that foil would test eyesight, not the rule.)
+      { id: "N", at: polar(A, rad * j(1.35, 0.05), j(300, 12)) },
+      { id: "H", at: H }, { id: "K", at: polar(H, j(70, 8), j(150, 20)) }, { id: "P", at: { x: j(430, 10), y: j(390, 10) } }, { id: "Q", at: { x: j(560, 10), y: j(370, 10) } }],
+      [{ kind: "circle", a: "A", b: "B" }, { kind: "circle", a: "H", b: "K" }, { kind: "seg", a: "P", b: "Q" }], [["AB", "PQ"]]);
+    return { ...s, cands: judgeDraw(seed).map((c) => ({ id: c.id, s: c.s })) };
   },
   grade: strict((s) => {
     const done = (s.cands ?? []).every((c) => hasFact(s, c.s[0], c.s[1]) || (s.rejected ?? []).some((r) => r.cand === c.id && r.sound));
     if ((s.rejected ?? []).some((r) => !r.sound)) return { ok: false, error: "A statement that is radii was marked as not radii." };
     return need(done, "Not every statement in the list has been decided.");
   }),
-  script: [
-    step(mv("reject.radii", "c1"), true, g("Decide the first statement.", undefined, "F is not marked on the circle, so AF is not a radius of it.")),
-    step(mv("reject.radii", "c3"), true, g("Decide the third statement.", undefined, "BE does not start at the centre: it is a chord, not a radius.")),
-    step(mv("infer.radii", "o1", "B", "E", "AB", "AE"), true, g("Decide the second statement.", undefined, "B and E are both on the circle with centre A.")),
-  ],
+  script: judgeScript(0),
+  scriptFor: judgeScript,
 };
 
 export const chooseTransGate: Item<EState> = {
@@ -52,18 +76,19 @@ export const chooseTransGate: Item<EState> = {
   palette: ["inf.radii", "inf.trans_seg"], budget: 1, goalLeaves: 1,
   // Both cards have a binding: two given statements sharing a segment, and a circle with a point marked on it.
   givens: (seed) => {
-    const j = jitter(seed), P = (x: number, y: number) => ({ x: j(x, 12), y: j(y, 12) }), O = P(440, 330), r = j(80, 8);
+    const j = jitter(seed), P = (x: number, y: number) => ({ x: j(x, 12), y: j(y, 12) }), E = P(150, 320), F = P(300, 335);
+    // The circle is centred at an end of EF and passes through F, so EF is a radius: the radii card is
+    // tempting, and it still cannot give AB = EF.
     return givens(
-      [{ id: "A", at: P(80, 90) }, { id: "B", at: P(240, 80) }, { id: "C", at: P(310, 190) }, { id: "D", at: P(470, 170) },
-       { id: "E", at: P(90, 300) }, { id: "F", at: P(250, 320) }, { id: "O", at: O }, { id: "Q", at: polar(O, r, j(0, 10)) },
-       { id: "R", at: polar(O, r, j(140, 15)), on: ["o4"] }],
-      [{ kind: "seg", a: "A", b: "B" }, { kind: "seg", a: "C", b: "D" }, { kind: "seg", a: "E", b: "F" }, { kind: "circle", a: "O", b: "Q" }],
+      [{ id: "A", at: P(80, 90) }, { id: "B", at: P(240, 80) }, { id: "C", at: P(330, 190) }, { id: "D", at: P(490, 170) },
+       { id: "E", at: E }, { id: "F", at: F }, { id: "R", at: polar(E, Math.hypot(F.x - E.x, F.y - E.y), j(240, 15)), on: ["o4"] }],
+      [{ kind: "seg", a: "A", b: "B" }, { kind: "seg", a: "C", b: "D" }, { kind: "seg", a: "E", b: "F" }, { kind: "circle", a: "E", b: "F" }],
       [["AB", "CD"], ["EF", "CD"]],
     );
   },
   grade: strict((s) => need(hasFact(s, "AB", "EF"), "AB = EF has not been shown.")),
   script: [step(mv("infer.trans", "f1", "f2", "AB", "EF"), true, g("Pick the rule that gives AB = EF.", undefined,
-    "AB and EF are each equal to CD; the circle has nothing to do with them."))],
+    "AB and EF are each equal to CD. The circle makes EF equal to ER, which says nothing about AB."))],
 };
 
 export const SEGMENT_GATES = [subGate, judgeNotRadiiGate, chooseTransGate];

@@ -24,10 +24,11 @@ export class Catalog<S> {
       }
     }
   }
-  /** Specs visible under a palette: base units always, skill units if listed. */
+  /** Specs visible under a palette: base units unless masked ("-unit", a palette mask, theory/37 Q3),
+   *  skill units if listed. */
   visible(palette: UnitId[]): MoveSpec<S>[] {
     const allow = new Set(palette);
-    return [...this.specs.values()].filter((s) => this.base.some((b) => b.unit === s.unit) || allow.has(s.unit));
+    return [...this.specs.values()].filter((s) => (this.base.some((b) => b.unit === s.unit) && !allow.has(`-${s.unit}`)) || allow.has(s.unit));
   }
   /** The units on a menu at state s: visible specs of that menu with at least one offer. */
   menuAt(palette: UnitId[], menu: string, s: S): UnitId[] {
@@ -69,7 +70,7 @@ export class Session<S> {
   ) {
     this.state = item.givens(seed);
     this.lastOnset = clock();
-    if (mode === "guide") this.guide = new Guide(annotated(catalog, item), guideDelayMs, this.lastOnset);
+    if (mode === "guide") this.guide = new Guide(annotated(catalog, item, seed), guideDelayMs, this.lastOnset);
   }
 
   get frame(): number {

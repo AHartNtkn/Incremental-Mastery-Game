@@ -3,17 +3,20 @@
 
 import type { Move, ScriptStep, Verdict } from "../../engine/types";
 import { rng, type XY } from "../kit/geom";
-import { type EState, type Fact, type Obj, type Pt } from "../kit/state";
+import { type EState, type Fact, type FactKind, type Obj, type Pt } from "../kit/state";
 
 export type GivenPt = { id: string; at: XY; on?: string[] };
-export function givens(pts: GivenPt[], objs: Omit<Obj, "id">[], facts: [string, string][] = []): EState {
+export function givens(pts: GivenPt[], objs: Omit<Obj, "id">[], facts: ([string, string] | { kind: FactKind; s: string[] })[] = []): EState {
   const o: Obj[] = objs.map((x, i) => ({ ...x, id: `o${i + 1}` }));
   const p: Pt[] = pts.map((g) => ({ id: g.id, x: g.at.x, y: g.at.y, on: [...(g.on ?? [])] }));
   for (const ob of o) for (const d of ob.kind === "seg" ? [ob.a, ob.b] : [ob.b]) {
     const q = p.find((x) => x.id === d)!;
     if (!q.on.includes(ob.id)) q.on.push(ob.id);
   }
-  const f: Fact[] = facts.map(([a, b], i) => ({ id: `f${i + 1}`, s: [a, b].sort() as [string, string], rule: "given", prem: [], sound: true, given: true }));
+  const f: Fact[] = facts.map((x, i) => {
+    const t = Array.isArray(x) ? { kind: "seg_eq" as FactKind, s: x } : x;
+    return { id: `f${i + 1}`, s: t.kind === "right" ? [...t.s] : [...t.s].sort(), kind: t.kind === "seg_eq" ? undefined : t.kind, rule: "given", prem: [], sound: true, given: true };
+  });
   return { pts: p, objs: o, facts: f, nObj: o.length, nFact: f.length };
 }
 

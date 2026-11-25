@@ -1,7 +1,7 @@
 // The automated quality gates of brainstorm 08 §4, subject-free.
 // Each gate returns pass/fail with findings; nothing here is waived silently.
 
-import { annotated } from "./annotate";
+import { annotated, scriptOf } from "./annotate";
 import { enumerateRoutes, isDecisionEvent, partialCertificate, twoDistance, type Enumeration } from "./enumerate";
 import { sameMove } from "./guide";
 import { Session, type Catalog } from "./session";
@@ -35,7 +35,7 @@ export function g1Contract<S>(cat: Catalog<S>, items: Item<S>[], reg: Registry, 
     if (mod.role !== "base" && reg.registry[unit] && reg.registry[unit].role !== mod.role) f.push(`${unit}: role ${mod.role} but registry says ${reg.registry[unit].role}`);
     for (const sp of mod.moves) if (!sp.step) f.push(`${sp.kind}: no step label`);
   }
-  for (const it of items) for (const u of it.palette) if (!cat.modules.has(u)) f.push(`${it.id}: palette unit ${u} has no module`);
+  for (const it of items) for (const u of it.palette.map((x) => x.replace(/^-/, ""))) if (!cat.modules.has(u)) f.push(`${it.id}: palette unit ${u} has no module`);
   return ok("G1 contract", f);
 }
 
@@ -139,7 +139,7 @@ export function g4Solvable<S>(cat: Catalog<S>, it: Item<S>, fresh = 90): GateRes
   for (let seed = 0; seed <= fresh; seed++) {
     const s = new Session(cat, it, "test", () => 0, seed);
     let broke = false;
-    for (const [i, st] of it.script.entries()) {
+    for (const [i, st] of scriptOf(it, seed).entries()) {
       try {
         const r = s.commit(st.move);
         if (!r.verdict.ok) { f.push(`seed ${seed}, step ${i}: ${r.verdict.error}`); broke = true; break; }
@@ -149,6 +149,12 @@ export function g4Solvable<S>(cat: Catalog<S>, it: Item<S>, fresh = 90): GateRes
     if (f.length > 5) break;
   }
   if (it.script.length > it.budget) f.push(`script has ${it.script.length} moves, over the cap ${it.budget}`);
+  // A recognition item must not have one answer pattern on every seed (review of batch 1): a pattern
+  // learned from one worked example would pass every test.
+  if (it.palette.some((u) => cat.modules.get(u)?.role === "recognize")) {
+    const answers = new Set(Array.from({ length: fresh + 1 }, (_, seed) => JSON.stringify(scriptOf(it, seed).map((st) => st.move))));
+    if (answers.size < 2) f.push("a recognition item has the same answers on every seed");
+  }
   return ok("G4 solvability", f, it.id);
 }
 
@@ -193,12 +199,17 @@ export function g5Guide<S>(cat: Catalog<S>, it: Item<S>): GateResult {
 }
 
 /** G7: exhaustive routes, no tie, claim forced, every other unit has a gate somewhere. */
-export function g7Routes<S>(cat: Catalog<S>, it: Item<S>, e: Enumeration, realizedUnits: Set<string>, preds?: Set<string>): GateResult {
+export function g7Routes<S>(cat: Catalog<S>, it: Item<S>, e: Enumeration, realizedUnits: Set<string>, preds?: Set<string>, predsOf?: (node: string) => Set<string>): GateResult {
   const f: string[] = [];
   // Palette rule (note 15 §7.15 item 10): base + strict predecessors + own unit.
-  if (preds) for (const u of it.palette) {
+  if (preds) for (const u of it.palette.filter((x) => !x.startsWith("-"))) {
     const n = cat.modules.get(u)?.node;
-    if (u !== it.claim && n && !preds.has(n)) f.push(`palette unit ${u} (node ${n}) is not a strict predecessor of ${it.node}`);
+    // a unit called on every admitted route is a call of the item (its edge comes from these routes)
+    // A unit called on every admitted route is a call of the item, so its edge comes from these routes.
+    // Otherwise it must precede the item without this item's routes: in the committed DAG, or below
+    // the node of a unit the item calls (an edge another item's routes make).
+    const viaCall = e.exhausted && (e.forced.includes(u) || e.forced.some((c) => { const nc = cat.modules.get(c)?.node; return !!nc && nc !== it.node && (predsOf?.(nc).has(n!) ?? false); }));
+    if (u !== it.claim && n && !preds.has(n) && !viaCall) f.push(`palette unit ${u} (node ${n}) is not a strict predecessor of ${it.node}`);
   }
   const baseUnits = new Set(cat.base.map((b) => b.unit));
   if (!e.exhausted) {
@@ -244,7 +255,7 @@ export function g8WrongOptions<S>(cat: Catalog<S>, it: Item<S>): GateResult {
     const a = st.move.args, n = a.length;
     if (cat.spec(st.move.kind).effects.includes("statement") && n >= 2) {
       const [x, y] = [String(a[n - 2]), String(a[n - 1])];
-      if (it.kind === "gate" && !it.goalNamed && (it.prompt.includes(`${x} = ${y}`) || it.prompt.includes(`${y} = ${x}`))) f.push(`prompt names the statement ${x} = ${y}`);
+      if (it.kind === "gate" && !(it.goalNamed && /^choose\[/.test(it.claim)) && (it.prompt.includes(`${x} = ${y}`) || it.prompt.includes(`${y} = ${x}`))) f.push(`prompt names the statement ${x} = ${y}`);
     }
   }
   // Every menu the palette uses is declared, and every option names the confusion it detects.

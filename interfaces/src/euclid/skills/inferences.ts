@@ -81,12 +81,17 @@ const inferenceModule = (def: InferenceDef, node: string, ann: { goal: string; d
  *  binding in the current state; each foil names the confusion picking it would show. */
 export const RULES_MENU = {
   site: "rules",
-  options: ["inf.radii", "inf.trans_seg", "inf.sub_seg", "tool.equilateral"],
+  options: ["inf.radii", "inf.trans_seg", "inf.sub_seg", "tool.equilateral", "inf.straight", "inf.sub_sum", "inf.sum_ang", "inf.right_eq", "inf.equal_supp_right"],
   foils: {
     "inf.radii": "treating any two segments from one point as radii, without a circle through both ends",
     "inf.trans_seg": "chaining two equalities that share no segment",
     "inf.sub_seg": "taking away parts that do not start at the shared end or do not lie along the wholes",
     "tool.equilateral": "reading equal sides off a triangle that was not built with the construction",
+    "inf.straight": "reading two angles as making two right angles when they do not stand on one straight line at one point",
+    "inf.sub_sum": "equating the left-over angles of two sums that share no angle",
+    "inf.sum_ang": "replacing an angle of a sum by one that is not shown equal to it",
+    "inf.right_eq": "equating angles that are not both shown right",
+    "inf.equal_supp_right": "calling an angle right when the equal angles are not the two parts of one straight angle",
   },
   responseModel: "A player who wants a rule that is not on the shelf commits the closest card or no statement; both are scored as errors of the chosen card.",
 };
@@ -116,7 +121,7 @@ export const JUDGE_NOT_RADII: SkillModule<EState> = {
   unit: rejectRadii.unit, role: "recognize", node: "gate:judge-not[inf.radii]", moves: [rejectRadii], oracle: rejectOracle(rejectRadii),
   annotations: { "reject rule": {
     goal: "Decide whether this statement is two radii of one circle.",
-    direction: "Tap 'not radii' beside {0}.",
+    direction: "Tap 'not radii of one circle' beside the statement.",
     why: "Two segments are radii of one circle only when they start at that circle's centre and both other ends are marked on it.",
   } },
   explain: (_s, _m, v) => `${v.error ?? ""} Radii start at the centre and end at points marked on that circle.`.trim(),

@@ -3,8 +3,10 @@
 import type { Catalog } from "./session";
 import type { Item, ScriptStep } from "./types";
 
-export function annotated<S>(catalog: Catalog<S>, item: Item<S>): ScriptStep[] {
-  return item.script.map((st) => {
+export const scriptOf = <S,>(item: Item<S>, seed = 0): ScriptStep[] => (seed && item.scriptFor ? item.scriptFor(seed) : item.script);
+
+export function annotated<S>(catalog: Catalog<S>, item: Item<S>, seed = 0): ScriptStep[] {
+  return scriptOf(item, seed).map((st) => {
     const spec = catalog.spec(st.move.kind);
     const t = catalog.modules.get(spec.unit)!.annotations[spec.step];
     const fill = (x?: string) => x?.replace(/\{(\d+)\}/g, (_, i) => String(st.move.args[Number(i)]));
