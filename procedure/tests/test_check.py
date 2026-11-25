@@ -3,7 +3,7 @@ import json, pathlib, shutil, sys, tempfile, unittest
 
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
-from check import Checker  # noqa: E402
+from check import Checker, joint_best, brute_best  # noqa: E402
 
 
 class PlantedViolations(unittest.TestCase):
@@ -204,3 +204,23 @@ class PlantedViolations(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class JointSelection(unittest.TestCase):
+    """The decomposed selection (no layout requires a template) equals brute force (§7.18 rule 11)."""
+    def test_decomposed_equals_brute_force(self):
+        import random
+        rng = random.Random(7)
+        for trial in range(400):
+            rules = [f"r{i}" for i in range(rng.randint(1, 4))]
+            fams = [f"f{i}" for i in range(rng.randint(1, 3))]
+            ct = {r: [{"mode": rng.choice(["drag", "entry"]), "template": rng.choice("abcd"),
+                       "e": rng.choice([0, 0.25, 0.5, 0.5, 0.75])} for _ in range(rng.randint(1, 3))] for r in rules}
+            cl = {f: [{"id": rng.choice(["row", "col", "grid", "pile"]), "auxiliary_families": rng.randint(0, 1),
+                       "medium_commits": rng.randint(0, 3), "sentences": rng.randint(1, 2), "cert_cost": rng.randint(0, 2),
+                       "feasible": rng.random() > 0.1} for _ in range(rng.randint(1, 3))] for f in fams}
+            fast, slow = joint_best(ct, cl, rules, fams), brute_best(ct, cl, rules, fams)
+            if slow is None:
+                self.assertIsNone(fast, trial)
+            else:
+                self.assertEqual(fast[0], slow[0], trial)

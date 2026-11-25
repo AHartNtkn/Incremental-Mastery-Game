@@ -75,6 +75,96 @@ def load_productions(path):
     return mod
 
 
+def _score(tys, lays):
+    """§7.18 rule 11's order on a joint build (types: rule -> candidate; layouts: family -> candidate)."""
+    if any(c.get("e", 0) <= 0 for c in tys.values()):
+        return None
+    for l in lays.values():
+        if any(tys[r]["template"] != t for r, t in (l.get("requires") or {}).items() if r in tys):
+            return None
+        if l.get("feasible") is False:
+            return None
+    drags = sum(1 for c in tys.values() if c["mode"] == "drag")
+    fields = sum(1 for c in tys.values() if c["mode"] == "entry")
+    return (sum(l.get("auxiliary_families", 0) for l in lays.values()), -drags, fields,
+            -min(c["e"] for c in tys.values()),
+            max((l.get("medium_commits", 0) for l in lays.values()), default=0),
+            max((l.get("sentences", 0) for l in lays.values()), default=0),
+            sum(l.get("cert_cost", 0) for l in lays.values()))
+
+
+def _code(tys, lays):
+    return json.dumps([{r: [c["mode"], c["template"]] for r, c in sorted(tys.items())},
+                       {f: l["id"] for f, l in sorted(lays.items())}], sort_keys=True)
+
+
+def joint_best(ct, cl, rules, fams, limit=1_000_000):
+    """The least joint build under _score, ties by _code. Returns (key, types, layouts), None when no
+    build is feasible, or "too many" when brute force is needed and exceeds the limit.
+
+    When no layout requires a template, types and layouts do not interact: the order is
+    (aux[L], drags[T], fields[T], min e[T], max commits[L], max sentences[L], cert[L], code T, code L),
+    and the least of a product of independent sets in such an order is the least T with the least L.
+    Each component is then decided exactly: per-type choices for drags and fields (every type with a
+    feasible drag takes one), the minimum e as a bottleneck (e* = the least over types of the best e
+    within the type's mode; then any candidate with e ≥ e*), per-family choices for the sums and
+    bottlenecks for the maxima in order, and per-entry least codes (the code is compared entry by entry
+    in key order, so its least is the per-entry least). procedure/tests/test_check.py checks this against
+    brute force."""
+    if not any(l.get("requires") for f in fams for l in cl[f]):
+        tys = {}
+        ok = {r: [c for c in ct[r] if c.get("e", 0) > 0] for r in rules}
+        if any(not ok[r] for r in rules):
+            return None
+        for r in rules:
+            mode = "drag" if any(c["mode"] == "drag" for c in ok[r]) else "entry"
+            ok[r] = [c for c in ok[r] if c["mode"] == mode]
+        if rules:
+            e_star = min(max(c["e"] for c in ok[r]) for r in rules)
+            for r in rules:
+                tys[r] = min((c for c in ok[r] if c["e"] >= e_star), key=lambda c: json.dumps([c["mode"], c["template"]]))
+        okl = {f: [l for l in cl[f] if l.get("feasible") is not False] for f in fams}
+        if any(not okl[f] for f in fams):
+            return None
+        for f in fams:
+            a = min(l.get("auxiliary_families", 0) for l in okl[f])
+            okl[f] = [l for l in okl[f] if l.get("auxiliary_families", 0) == a]
+        for key in ("medium_commits", "sentences"):
+            if fams:
+                bound = max(min(l.get(key, 0) for l in okl[f]) for f in fams)
+                for f in fams:
+                    okl[f] = [l for l in okl[f] if l.get(key, 0) <= bound]
+        lays = {}
+        for f in fams:
+            c = min(l.get("cert_cost", 0) for l in okl[f])
+            lays[f] = min((l for l in okl[f] if l.get("cert_cost", 0) == c), key=lambda l: json.dumps(l["id"]))
+        sc = _score(tys, lays)
+        return None if sc is None else ((sc, _code(tys, lays)), tys, lays)
+    n = 1
+    for r in rules:
+        n *= len(ct[r])
+    for f in fams:
+        n *= len(cl[f])
+    if n > limit:
+        return "too many"
+    return brute_best(ct, cl, rules, fams)
+
+
+def brute_best(ct, cl, rules, fams):
+    best = None
+    for tchoice in itertools.product(*[ct[r] for r in rules]):
+        tys = dict(zip(rules, tchoice))
+        for lchoice in itertools.product(*[cl[f] for f in fams]):
+            lays = dict(zip(fams, lchoice))
+            sc = _score(tys, lays)
+            if sc is None:
+                continue
+            key = (sc, _code(tys, lays))
+            if best is None or key[0] < best[0][0] or (key[0] == best[0][0] and key[1] < best[0][1]):
+                best = (key, tys, lays)
+    return best
+
+
 class Checker:
     def __init__(self, subject, stage="units"):
         self.root = pathlib.Path(subject)
@@ -375,47 +465,16 @@ class Checker:
                 self.fail(f"Translate: family {f} has no candidate layouts recorded")
         if any(not ct.get(r) for r in rules) or any(not cl.get(f) for f in families):
             return
-        fams = sorted(families)
-        n = 1
-        for r in rules:
-            n *= len(ct[r])
-        for f in fams:
-            n *= len(cl[f])
-        if n > 1_000_000:
-            self.fail(f"Translate: {n} joint candidates; give a finite representation proved equivalent for the comparison (§7.18 rule 11)")
+        best = joint_best(ct, cl, rules, sorted(families))
+        if best == "too many":
+            n = 1
+            for r in rules:
+                n *= len(ct[r])
+            for f in families:
+                n *= len(cl[f])
+            self.fail(f"Translate: {n} joint candidates and a layout that requires a template; give a finite representation proved equivalent for the comparison (§7.18 rule 11)")
             return
-
-        def score(tys, lays):
-            if any(c.get("e", 0) <= 0 for c in tys.values()):
-                return None
-            for l in lays.values():
-                if any(tys[r]["template"] != t for r, t in (l.get("requires") or {}).items() if r in tys):
-                    return None
-                if l.get("feasible") is False:
-                    return None
-            drags = sum(1 for c in tys.values() if c["mode"] == "drag")
-            fields = sum(1 for c in tys.values() if c["mode"] == "entry")
-            return (sum(l.get("auxiliary_families", 0) for l in lays.values()), -drags, fields,
-                    -min(c["e"] for c in tys.values()),
-                    max((l.get("medium_commits", 0) for l in lays.values()), default=0),
-                    max((l.get("sentences", 0) for l in lays.values()), default=0),
-                    sum(l.get("cert_cost", 0) for l in lays.values()))
-
-        def code(tys, lays):
-            return json.dumps([{r: [c["mode"], c["template"]] for r, c in sorted(tys.items())},
-                               {f: l["id"] for f, l in sorted(lays.items())}], sort_keys=True)
-
-        best = None
-        for tchoice in itertools.product(*[ct[r] for r in rules]):
-            tys = dict(zip(rules, tchoice))
-            for lchoice in itertools.product(*[cl[f] for f in fams]):
-                lays = dict(zip(fams, lchoice))
-                sc = score(tys, lays)
-                if sc is None:
-                    continue
-                key = (sc, code(tys, lays))
-                if best is None or key < best[0]:
-                    best = (key, tys, lays)
+        fams = sorted(families)
         if best is None:
             self.fail("Translate: no recorded joint candidate is feasible; report the failed constraints (§7.18 rule 8)")
             return

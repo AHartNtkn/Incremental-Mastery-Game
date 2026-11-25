@@ -2152,8 +2152,9 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
 `procedure/check.py --stage translate` checks the record of rule 14
 (published conventions, declared media, one mode and template per step
 type, positive evidence), the joint selection of rule 11 (it enumerates
-the recorded candidates jointly and requires the built tuple to be the
-least), and the parameter certificates of rule 12 (enumeration of the
+the recorded candidates jointly, or, when no layout requires a template,
+decides the independent type and layout components exactly, which a test
+checks against enumeration; the built tuple must be the least), and the parameter certificates of rule 12 (enumeration of the
 whole declared set, or a partition into cells with representatives and
 proof files). In `interfaces/src/engine/`: G11 (mode and template per
 move, prompt length), G12 carrier binding (rule 7a, rule 13 parts 1–2:
