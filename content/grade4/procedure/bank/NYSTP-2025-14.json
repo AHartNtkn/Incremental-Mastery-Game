@@ -11,10 +11,26 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s10",
+   "answer": "step:s11",
    "steps": [
     {
      "id": "s1",
+     "rule": "rnd.meth_digit",
+     "inputs": [
+      "given:n",
+      "given:unit"
+     ],
+     "result": "look at the next digit",
+     "reason": "look at the next digit",
+     "kind": "decision",
+     "options": [
+      "look at the next digit",
+      "find the halfway number"
+     ],
+     "feature": "either works: the next digit, or where the number sits against the halfway number"
+    },
+    {
+     "id": "s2",
      "rule": "pv.split",
      "inputs": [
       "given:n"
@@ -30,10 +46,10 @@
      "reason": "write the number, 224,830, in the place-value chart, one digit per place"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "rnd.decide_down",
      "inputs": [
-      "step:s1#3"
+      "step:s2#3"
      ],
      "result": "round down",
      "reason": "the digit after the ten-thousands is 4, less than 5: round down, the ten-thousands stay",
@@ -45,58 +61,174 @@
      "feature": "the digit to the right of the rounding place is 5 or more"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "pv.zero_out",
      "inputs": [
-      "step:s1#0"
+      "step:s2#0"
      ],
      "result": 0,
      "reason": "0 in the ones"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "pv.zero_out",
      "inputs": [
-      "step:s1#1"
+      "step:s2#1"
      ],
      "result": 0,
      "reason": "0 in the tens"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "pv.zero_out",
      "inputs": [
-      "step:s1#2"
+      "step:s2#2"
      ],
      "result": 0,
      "reason": "0 in the hundreds"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "pv.zero_out",
      "inputs": [
-      "step:s1#3"
+      "step:s2#3"
      ],
      "result": 0,
      "reason": "0 in the thousands"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "copy",
      "inputs": [
-      "step:s1#4"
+      "step:s2#4"
      ],
      "result": 2,
      "reason": "the ten-thousands stay 2"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "copy",
      "inputs": [
-      "step:s1#5"
+      "step:s2#5"
      ],
      "result": 2,
      "reason": "the hundred-thousands stay 2"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s9",
+      "step:s8",
+      "step:s7",
+      "step:s6",
+      "step:s5",
+      "step:s4"
+     ],
+     "result": 220000,
+     "reason": "read the rounded number off the chart: 220000"
+    },
+    {
+     "id": "s11",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s10",
+      "given:target"
+     ],
+     "result": true,
+     "reason": "it rounds to 220,000; the statement says 220,000"
+    }
+   ]
+  },
+  {
+   "method": "taught: rounding by find the halfway number",
+   "answer": "step:s24",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rnd.meth_halfway",
+     "inputs": [
+      "given:n",
+      "given:unit"
+     ],
+     "result": "find the halfway number",
+     "reason": "find the halfway number",
+     "kind": "decision",
+     "options": [
+      "look at the next digit",
+      "find the halfway number"
+     ],
+     "feature": "either works: the next digit, or where the number sits against the halfway number"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      0,
+      3,
+      8,
+      4,
+      2,
+      2
+     ],
+     "reason": "write the number, 224,830, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the ones"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the tens"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the hundreds"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s2#3"
+     ],
+     "result": 0,
+     "reason": "the multiple below: 0 in the thousands"
+    },
+    {
+     "id": "s7",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#4"
+     ],
+     "result": 2,
+     "reason": "the multiple below: the ten-thousands stay 2"
+    },
+    {
+     "id": "s8",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#5"
+     ],
+     "result": 2,
+     "reason": "the multiple below: the hundred-thousands stay 2"
     },
     {
      "id": "s9",
@@ -110,10 +242,178 @@
       "step:s3"
      ],
      "result": 220000,
-     "reason": "read the rounded number off the chart: 220000"
+     "reason": "read the multiple below off the chart: 220000"
     },
     {
      "id": "s10",
+     "rule": "pv.half_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 5000,
+     "reason": "half of 10,000 is 5,000"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s9",
+      "step:s10"
+     ],
+     "result": 225000,
+     "reason": "no two of them share a place: write each digit in its place, 225,000"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 6,
+     "reason": "count the places of the number: 6"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": [
+      0,
+      0,
+      0,
+      5,
+      2,
+      2
+     ],
+     "reason": "write the halfway number, 225,000, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 6,
+     "reason": "count the places of the halfway number: 6"
+    },
+    {
+     "id": "s15",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s12",
+      "step:s14"
+     ],
+     "result": "=",
+     "reason": "6 places and 6 places"
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.decide_same_places",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "line up the places",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "more places wins",
+      "line up the places"
+     ],
+     "feature": "one number has more places"
+    },
+    {
+     "id": "s17",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s2#5",
+      "step:s13#5"
+     ],
+     "result": "=",
+     "reason": "compare the hundred-thousands: 2 and 2"
+    },
+    {
+     "id": "s18",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundred-thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s19",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s2#4",
+      "step:s13#4"
+     ],
+     "result": "=",
+     "reason": "compare the ten-thousands: 2 and 2"
+    },
+    {
+     "id": "s20",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": "compare the next place",
+     "reason": "the ten-thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s2#3",
+      "step:s13#3"
+     ],
+     "result": "<",
+     "reason": "compare the thousands: 4 and 5"
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.decide_settled",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "settled",
+     "reason": "the thousands differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s23",
+     "rule": "rnd.decide_down_half",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "round down",
+     "reason": "224,830 is below the halfway number 225,000: round down to 220,000",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the number is at or past the halfway number"
+    },
+    {
+     "id": "s24",
      "rule": "test.equal",
      "inputs": [
       "step:s9",

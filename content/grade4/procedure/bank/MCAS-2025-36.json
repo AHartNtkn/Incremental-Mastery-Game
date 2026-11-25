@@ -98,7 +98,8 @@
      "kind": "decision",
      "options": [
       "use a common denominator",
-      "compare what each is short of a whole"
+      "compare what each is short of a whole",
+      "compare the sizes of the parts"
      ],
      "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
     },
@@ -166,6 +167,178 @@
      "inputs": [
       "step:s3",
       "step:s11"
+     ],
+     "result": true,
+     "reason": "between means both"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s14",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cmp.whole",
+     "inputs": [
+      "given:lo#0",
+      "given:mid#0"
+     ],
+     "result": "<",
+     "reason": "compare the wholes: 1 and 4"
+    },
+    {
+     "id": "s2",
+     "rule": "mix.decide_wholes_differ",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "the wholes settle it",
+     "reason": "the wholes differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "the wholes settle it",
+      "compare the fractions"
+     ],
+     "feature": "the wholes are equal"
+    },
+    {
+     "id": "s3",
+     "rule": "test.is_less",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": true,
+     "reason": "is the lower number less than the middle one?"
+    },
+    {
+     "id": "s4",
+     "rule": "cmp.whole",
+     "inputs": [
+      "given:mid#0",
+      "given:hi#0"
+     ],
+     "result": "=",
+     "reason": "compare the wholes: 4 and 4"
+    },
+    {
+     "id": "s5",
+     "rule": "mix.decide_wholes_equal",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": "compare the fractions",
+     "reason": "the wholes are equal: compare the fractions",
+     "kind": "decision",
+     "options": [
+      "the wholes settle it",
+      "compare the fractions"
+     ],
+     "feature": "the wholes are equal"
+    },
+    {
+     "id": "s6",
+     "rule": "frac.meth_numerators",
+     "inputs": [
+      "given:mid#1",
+      "given:mid#2",
+      "given:hi#1",
+      "given:hi#2"
+     ],
+     "result": "compare the sizes of the parts",
+     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare what each is short of a whole",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s7",
+     "rule": "frac.decide_num_scale_both",
+     "inputs": [
+      "given:mid#1",
+      "given:hi#1"
+     ],
+     "result": "use the product of the numerators",
+     "reason": "neither 2 nor 5 is a multiple of the other: use 2 × 5",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "the numerators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:mid#1",
+      "given:hi#1"
+     ],
+     "result": 10,
+     "reason": "2 × 5"
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:mid#2",
+      "given:hi#1"
+     ],
+     "result": 15,
+     "reason": "3 × 5"
+    },
+    {
+     "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:hi#1",
+      "given:mid#1"
+     ],
+     "result": 10,
+     "reason": "5 × 2"
+    },
+    {
+     "id": "s11",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:hi#2",
+      "given:mid#1"
+     ],
+     "result": 12,
+     "reason": "6 × 2"
+    },
+    {
+     "id": "s12",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s8",
+      "step:s9",
+      "step:s10",
+      "step:s11"
+     ],
+     "result": "<",
+     "reason": "the same number of parts: fifteenths are smaller than twelfths, so 10/15 is less than 10/12"
+    },
+    {
+     "id": "s13",
+     "rule": "test.is_less",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": true,
+     "reason": "is the middle number less than the upper one?"
+    },
+    {
+     "id": "s14",
+     "rule": "logic.and",
+     "inputs": [
+      "step:s3",
+      "step:s13"
      ],
      "result": true,
      "reason": "between means both"
@@ -249,7 +422,8 @@
      "kind": "decision",
      "options": [
       "use a common denominator",
-      "compare what each is short of a whole"
+      "compare what each is short of a whole",
+      "compare the sizes of the parts"
      ],
      "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
     },

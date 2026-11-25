@@ -11,7 +11,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s2",
+   "answer": "step:s4",
    "steps": [
     {
      "id": "s1",
@@ -21,17 +21,99 @@
       "given:from_unit"
      ],
      "result": 10,
-     "reason": "10 10s make one 100"
+     "reason": "how many 10s make one 100? 10"
     },
     {
      "id": "s2",
-     "rule": "div.self",
+     "rule": "rel.how_many_groups",
      "inputs": [
       "given:count",
       "step:s1"
      ],
+     "result": [
+      10,
+      10
+     ],
+     "reason": "10 10s in groups of 10: each group makes one 100"
+    },
+    {
+     "id": "s3",
+     "rule": "meth.divide",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": "÷",
+     "reason": "divide: 10 ÷ 10",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s4",
+     "rule": "div.self",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1"
+     ],
      "result": 1,
      "reason": "10 ÷ 10 is 1"
+    }
+   ]
+  },
+  {
+   "method": "taught: the unknown from 10 and 10 by ×",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.units_in",
+     "inputs": [
+      "given:to_unit",
+      "given:from_unit"
+     ],
+     "result": 10,
+     "reason": "how many 10s make one 100? 10"
+    },
+    {
+     "id": "s2",
+     "rule": "rel.how_many_groups",
+     "inputs": [
+      "given:count",
+      "step:s1"
+     ],
+     "result": [
+      10,
+      10
+     ],
+     "reason": "10 10s in groups of 10: each group makes one 100"
+    },
+    {
+     "id": "s3",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 10 × ? = 10",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s2#0"
+     ],
+     "result": 1,
+     "reason": "10 × what is 10? 1"
     }
    ]
   }

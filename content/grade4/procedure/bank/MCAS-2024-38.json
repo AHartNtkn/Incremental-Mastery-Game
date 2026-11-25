@@ -13,7 +13,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s7",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
@@ -42,16 +42,6 @@
     },
     {
      "id": "s3",
-     "rule": "pv.digit_value",
-     "inputs": [
-      "step:s1#0",
-      "step:s2"
-     ],
-     "result": 6,
-     "reason": "a 6 in the ones is worth 6"
-    },
-    {
-     "id": "s4",
      "rule": "pv.split",
      "inputs": [
       "given:b"
@@ -66,31 +56,31 @@
      "reason": "write the second number, 94,769, in the place-value chart, one digit per place"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "pv.place_of",
      "inputs": [
-      "step:s4",
+      "step:s3",
       "given:digit"
      ],
      "result": 1,
      "reason": "find the 6 in the second number: it is in the tens"
     },
     {
-     "id": "s6",
-     "rule": "pv.digit_value",
+     "id": "s5",
+     "rule": "pv.term_tens",
      "inputs": [
-      "step:s4#1",
-      "step:s5"
+      "step:s3#1",
+      "step:s4"
      ],
      "result": 60,
      "reason": "a 6 in the tens is worth 60"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "pv.place_ratio",
      "inputs": [
-      "step:s6",
-      "step:s3"
+      "step:s5",
+      "step:s1#0"
      ],
      "result": 10,
      "reason": "60 is 10 times 6: each place is ten times the one to its right"

@@ -25,7 +25,7 @@ import itertools
 from teacher import (Ref, times_one, Trace, missing_part_of, choose_checked, ans, against_half, range_method, RANGE_METHODS, mix_method, MIX_METHODS, setup, unknown, make_wholes, chart, compose, as_number, term, expanded, column_add, column_sub,
                      add_any, sub_any, sub_many, add_many, multiply, divide, quotient, divides, partner, pair_decision, factor_pairs, compare_big, count_places,
                      round_to, common_scale, frac_compare, to_improper, compare_mixed, mixed_add, mixed_sub,
-                     mixed_answer, read_dec, PLACE, P, REL_WHY, unit_counts, of_parts)
+                     mixed_answer, read_dec, PLACE, P, REL_WHY, unit_counts, of_parts, read_rel, TERM)
 
 FAMILIES = {}
 
@@ -87,6 +87,18 @@ def _run_all(solve, g, *a):
 def Pt(text, *asks):
     """A part of a story: a clause of the displayed text and the relations it states (productions.py, stories)."""
     return {"text": text, "asks": list(asks)}
+
+
+def rel_div(t, sit, total, k, why, what):
+    """A quotient whose relation is read from a figure or from quantities found (review 13 S-2)."""
+    o, xs = read_rel(t, sit, [total, k], why)
+    return unknown(t, o.value, xs, lambda a, b: quotient(t, a, b, what))
+
+
+def rel_mul(t, a, b, why, wa, wb):
+    """A product of equal groups read from a figure or from quantities found (review 13 S-2)."""
+    _, xs = read_rel(t, "equal_groups_total", [a, b], why)
+    return multiply(t, xs[0], xs[1], wa, wb)
 
 
 def A(situation, q, **kw):
@@ -416,7 +428,10 @@ def digit_value(t, n, digit, what):
     chart(t, n, what)
     k = t.step("pv.place_of", [t.wholes[n.ref], digit], f"find the {digit.value} in {what}: it is in the {PLACE[t.wholes[n.ref].value.index(digit.value)]}")
     cell = t.charts[n.ref][k.value]
-    return t.step("pv.digit_value", [cell, k], f"a {digit.value} in the {PLACE[k.value]} is worth {digit.value * 10 ** k.value:,}")
+    # the same term key per place as in expanded form (LOG item 70; review 13 M-3); in the ones the digit is its value
+    if k.value == 0:
+        return cell
+    return t.step(TERM[k.value], [cell, k], f"a {digit.value} in the {PLACE[k.value]} is worth {digit.value * 10 ** k.value:,}")
 
 
 def digit_ratio(t):
@@ -467,11 +482,12 @@ class RegroupUnits:
     def solve(t):
         c, f, to = t.g("count"), t.g("from_unit"), t.g("to_unit")
         if f.value > to.value:
-            k = t.step("pv.units_in", [f, to], f"one {f.value:,} is {f.value // to.value} {to.value:,}s")
-            res = k if c.value == 1 else multiply(t, c, k, "the count", "the units in one")
+            k = t.step("pv.units_in", [f, to], f"how many {to.value:,}s in one {f.value:,}? {f.value // to.value}")
+            res = k if c.value == 1 else rel_mul(t, c, k, f"{c.value} {f.value:,}s, each {k.value} {to.value:,}s", "the count", "the units in one")
         else:
-            k = t.step("pv.units_in", [to, f], f"{to.value // f.value} {f.value:,}s make one {to.value:,}")
-            res = quotient(t, c, k)
+            # the place-value fact alone, then how many groups of it the count makes (review 13 L-4, S-2)
+            k = t.step("pv.units_in", [to, f], f"how many {f.value:,}s make one {to.value:,}? {to.value // f.value}")
+            res = rel_div(t, "how_many_groups", c, k, f"{c.value} {f.value:,}s in groups of {k.value}: each group makes one {to.value:,}", "the count")
         return ans(t, [res])
 
 
@@ -938,12 +954,13 @@ class MixedFromModel:
         return {"shapes": [[p, p]] * (shapes - 1) + [[p, r.randint(1, p - 1)]]}
 
     def solve(t):
-        whole = []
+        ones = []
         for i, sh in enumerate(items(t, "shapes"), 1):
             parts = t.step("cnt.parts", [sh], f"shape {i}: count its equal parts")
             shaded = t.step("cnt.shaded", [sh], f"shape {i}: count the shaded parts")
-            whole.append(t.step("test.equal", [shaded, parts], f"shape {i}: {shaded.value} of {parts.value} shaded" + (", a whole" if shaded.value == parts.value else ", not a whole")))
-        w = t.step("cnt.true", whole, "count the whole shapes")
+            if shaded.value == parts.value:      # the one key for "n/n is 1 whole" (review 13 L-1)
+                ones.append(t.step("frac.as_whole", [shaded, parts], f"shape {i}: {shaded.value}/{parts.value} is 1 whole"))
+        w = ones[0] if len(ones) == 1 else add_many(t, ones, "the wholes")
         f = of_parts(t, shaded, parts, f"the last shape: {shaded.value} parts of size 1/{parts.value} is {shaded.value}/{parts.value}")
         return ans(t, [w, f], f"{w.value} wholes and {shaded.value}/{parts.value}")
 
@@ -1340,10 +1357,12 @@ class DecPlot:
         e = t.step("dec.in_units", [t.g("end"), xd], f"the end, {t.givens['end']}, is {P._dec_units(t.givens['end'], xd.value)} {unit}")
         span = e if zero else sub_any(t, e, s, "the end", "the start")
         k = t.step("cnt.intervals", [t.g("line")], "count the equal intervals between the two labels")
-        tick = quotient(t, span, k, f"the {unit} from start to end")
+        tick = rel_div(t, "share_equally", span, k, f"the {span.value} {unit} from start to end cut into {k.value} equal intervals: one interval times {k.value} makes {span.value}",
+                       f"the {unit} from start to end")
         off = xn if zero else sub_any(t, xn, s, f"the {unit} of the number", "those of the start")
         # a tick worth one unit: the count in that unit is the count of ticks, with nothing to divide (review 4 L-b)
-        n = off if tick.value == 1 else quotient(t, off, tick, f"the {unit} from the start")
+        n = off if tick.value == 1 else rel_div(t, "how_many_groups", off, tick, f"{off.value} {unit} in ticks of {tick.value}: {tick.value} times the number of ticks makes {off.value}",
+                                               f"the {unit} from the start")
         return ans(t, [t.step("line.count_on", [n] + ([tick] if tick.value == 1 else []), f"each tick is one of the {unit}: count {n.value} ticks on from {t.givens['start']}"
                               if tick.value == 1 else f"count {n.value} ticks on from {t.givens['start']}")])
 
@@ -1361,8 +1380,9 @@ class FracPlot:
         k = t.step("cnt.intervals", [t.g("line")], "count the equal intervals from 0 to 1")
         if k.value == t.givens["d"]:
             return ans(t, [t.step("line.count_on", [t.g("n")], f"each tick is 1/{t.givens['d']}: count {t.givens['n']} ticks from 0")])
-        per = quotient(t, k, t.g("d"), "the ticks in one whole")
-        c = multiply(t, t.g("n"), per, "the parts", "the ticks in each part")
+        d = t.givens["d"]
+        per = rel_div(t, "share_equally", k, t.g("d"), f"the {k.value} ticks of one whole shared among its {d} parts of 1/{d}", "the ticks in one whole")
+        c = rel_mul(t, t.g("n"), per, f"{t.givens['n']} parts of 1/{d}, each {per.value} ticks", "the parts", "the ticks in each part")
         return ans(t, [t.step("line.count_on", [c], f"each 1/{t.givens['d']} is {per.value} ticks: count {c.value} ticks from 0")])
 
 
@@ -1457,9 +1477,11 @@ FACTORS = {("L", "mL"): 1000, ("kg", "g"): 1000, ("km", "m"): 1000, ("m", "cm"):
 
 
 def unit_times(t, q, k):
+    """q of the large unit is q groups of the factor (4.MD.1; review 13 S-2)."""
+    _, xs = read_rel(t, "equal_groups_total", [q, k], f"{q.value} of the large unit is {q.value} groups of {k.value:,} of the small unit")
     if k.value in (10, 100, 1000):
-        return t.step("pv.times_pow10", [q, k], f"{q.value} × {k.value:,}")
-    return multiply(t, q, k, "the number of big units", "the small units in one")
+        return t.step("pv.times_pow10", xs, f"{q.value} × {k.value:,}")
+    return multiply(t, xs[0], xs[1], "the number of big units", "the small units in one")
 
 
 @family("convert", ["q", "from", "to"], "q in the unit `from`, expressed in the smaller unit `to`",
@@ -1500,7 +1522,7 @@ class BetweenUnits:
 
     def solve(t):
         k = t.step("unit.factor", [t.g("from"), t.g("to")], "how many grams in one kilogram?")
-        hi = t.step("pv.times_pow10", [t.g("q"), k], f"{t.givens['q']} kg = {t.givens['q']} × 1,000 g")
+        hi = unit_times(t, t.g("q"), k)
         if range_method(t, [t.g("low"), hi]) == RANGE_METHODS[0]:
             n = t.step("cnt.next", [t.g("low")], f"one gram more than {t.givens['low']:,}")
         else:
@@ -1550,11 +1572,12 @@ def perim_by(t, xs, m):
     return add_any(t, half, half, "a length and a width", "the same again")      # double it: add it to itself, at any size
 
 
-def perim_of(t, l, w, m, what):
+def perim_of(t, l, w, m, what, choose=True):
     """The perimeter of a rectangle whose length and width were found, not read from a clause (review 12 M-3);
-    m: the method, chosen once for both rectangles."""
+    m: the method, chosen once for both rectangles, so the choice is a step only the first time (review 13 M-1)."""
     sides = t.step("geo.rect_sides", [l, w], f"{what} has two sides of {l.value} and two of {w.value}", result=[l.value, w.value, l.value, w.value])
-    t.step(PERIM_METH[m], [sides], m, (PERIM, "each works: the four sides are two lengths and two widths"), result=m)
+    if choose:
+        t.step(PERIM_METH[m], [sides], m, (PERIM, "each works: the four sides are two lengths and two widths, for both rectangles"), result=m)
     return perim_by(t, [sides[k] for k in range(4)], m)
 
 
@@ -1709,8 +1732,9 @@ class LargerPerimeter:
         {"A": {"range": [4, 90]}, "l": {"range": [2, 9]}}, "other_rectangle")
 class OtherRectangle:
     def draw(r):
+        # the item gives a rectangle by its length and width (MCAS-2024-12 description), drawn with sides that differ
         l, w = r.randint(2, 9), r.randint(2, 9)
-        return {"A": l * w, "l": l}
+        return {"A": l * w, "l": l} if l != w else None
 
     @staticmethod
     def solve(t, route="one", k=1):
@@ -1751,7 +1775,7 @@ class OtherRectangle:
         # the item asks for a different perimeter too: both are found and compared (review 12 M-3)
         m = t.pick("perimeter/both", PERIM, "the perimeters")
         p1 = perim_of(t, l, w, m, "the first rectangle")
-        p2 = perim_of(t, K, mate, m, "the new rectangle")
+        p2 = perim_of(t, K, mate, m, "the new rectangle", choose=False)
         t.step("test.equal", [p2, p1], f"{p2.value} around against {p1.value} around: the perimeter is different")
         return ans(t, [K, mate], f"{K.value} by {mate.value}")
 
@@ -1929,10 +1953,11 @@ class TurnDegrees:
 
     def solve(t):
         full = t.step("ang.full_turn", [t.g("turn")], "a full turn is 360 degrees")
-        one = quotient(t, full, t.g("d"), "360 degrees")
+        d = t.givens["d"]
+        one = rel_div(t, "share_equally", full, t.g("d"), f"1/{d} of a full turn: the 360 degrees cut into {d} equal parts, so one part times {d} makes 360", "360 degrees")
         if t.givens["n"] == 1:
-            return ans(t, [one], f"one 1/{t.givens['d']} turn is {one.value} degrees")
-        return ans(t, [multiply(t, t.g("n"), one, "the parts of the turn", "the degrees in each")])
+            return ans(t, [one], f"one 1/{d} turn is {one.value} degrees")
+        return ans(t, [rel_mul(t, t.g("n"), one, f"{t.givens['n']}/{d} of a turn is {t.givens['n']} of those parts of {one.value} degrees", "the parts of the turn", "the degrees in each")])
 
 
 @family("count_degrees", ["n"], "the measure of an angle that turns through n one-degree angles", {"n": {"range": [10, 180]}}, "count_degrees")
@@ -2243,11 +2268,12 @@ class ScaleRead:
 
     def solve(t):
         k = t.step("cnt.intervals", [t.g("scale")], "count the equal intervals up to the labelled mark")
-        per = quotient(t, t.g("label"), k, "the label")
+        L = t.givens["label"]
+        per = rel_div(t, "share_equally", t.g("label"), k, f"{L:,} cut into {k.value} equal intervals: one interval times {k.value} makes {L:,}", "the label")
         lv = t.step("cnt.level", [t.g("scale")], "count the intervals up to the level")
         if lv.value == 1:      # one interval up: the level is one interval's worth (a count of 1 is not multiplied)
             return ans(t, [t.step("scale.one_interval", [lv, per], f"the level is 1 interval up: one interval's worth, {per.value:,}")])
-        return ans(t, [multiply(t, lv, per, "the intervals", "the amount in each")])
+        return ans(t, [rel_mul(t, lv, per, f"{lv.value} intervals of {per.value:,} each", "the intervals", "the amount in each")])
 
 
 @family("round_cards", ["cards", "target", "unit", "want"], "the (greatest, least or any) number made of all the cards that rounds to target at the nearest unit",

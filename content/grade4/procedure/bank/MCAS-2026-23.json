@@ -12,7 +12,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s8",
+   "answer": "step:s7",
    "steps": [
     {
      "id": "s1",
@@ -41,16 +41,6 @@
     },
     {
      "id": "s3",
-     "rule": "pv.digit_value",
-     "inputs": [
-      "step:s1#0",
-      "step:s2"
-     ],
-     "result": 1,
-     "reason": "a 1 in the ones is worth 1"
-    },
-    {
-     "id": "s4",
      "rule": "pv.split",
      "inputs": [
       "given:b"
@@ -65,40 +55,40 @@
      "reason": "write the second number, 23,415, in the place-value chart, one digit per place"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "pv.place_of",
      "inputs": [
-      "step:s4",
+      "step:s3",
       "given:digit"
      ],
      "result": 1,
      "reason": "find the 1 in the second number: it is in the tens"
     },
     {
-     "id": "s6",
-     "rule": "pv.digit_value",
+     "id": "s5",
+     "rule": "pv.term_tens",
      "inputs": [
-      "step:s4#1",
-      "step:s5"
+      "step:s3#1",
+      "step:s4"
      ],
      "result": 10,
      "reason": "a 1 in the tens is worth 10"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "pv.place_ratio",
      "inputs": [
-      "step:s6",
-      "step:s3"
+      "step:s5",
+      "step:s1#0"
      ],
      "result": 10,
      "reason": "10 is 10 times 1: each place is ten times the one to its right"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "test.equal",
      "inputs": [
-      "step:s7",
+      "step:s6",
       "given:ratio"
      ],
      "result": true,

@@ -14,7 +14,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s5",
+   "answer": "step:s7",
    "steps": [
     {
      "id": "s1",
@@ -49,20 +49,133 @@
     },
     {
      "id": "s4",
-     "rule": "div.self",
+     "rule": "rel.share_equally",
      "inputs": [
       "step:s2",
       "step:s3"
+     ],
+     "result": [
+      10,
+      10
+     ],
+     "reason": "the 10 tenths from start to end cut into 10 equal intervals: one interval times 10 makes 10"
+    },
+    {
+     "id": "s5",
+     "rule": "meth.divide",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": "÷",
+     "reason": "divide: 10 ÷ 10",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s6",
+     "rule": "div.self",
+     "inputs": [
+      "step:s4#0",
+      "step:s4#1"
      ],
      "result": 1,
      "reason": "10 ÷ 10 is 1"
     },
     {
-     "id": "s5",
+     "id": "s7",
      "rule": "line.count_on",
      "inputs": [
       "step:s1#0",
+      "step:s6"
+     ],
+     "result": 6,
+     "reason": "each tick is one of the tenths: count 6 ticks on from 0"
+    }
+   ]
+  },
+  {
+   "method": "taught: the unknown from 10 and 10 by ×",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read",
+     "inputs": [
+      "given:x"
+     ],
+     "result": [
+      6,
+      10
+     ],
+     "reason": "0.6: 6 tenths"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.in_units",
+     "inputs": [
+      "given:end",
+      "step:s1#1"
+     ],
+     "result": 10,
+     "reason": "the end, 1, is 10 tenths"
+    },
+    {
+     "id": "s3",
+     "rule": "cnt.intervals",
+     "inputs": [
+      "given:line"
+     ],
+     "result": 10,
+     "reason": "count the equal intervals between the two labels"
+    },
+    {
+     "id": "s4",
+     "rule": "rel.share_equally",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": [
+      10,
+      10
+     ],
+     "reason": "the 10 tenths from start to end cut into 10 equal intervals: one interval times 10 makes 10"
+    },
+    {
+     "id": "s5",
+     "rule": "meth.recall_factor",
+     "inputs": [
       "step:s4"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 10 × ? = 10",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s4#0"
+     ],
+     "result": 1,
+     "reason": "10 × what is 10? 1"
+    },
+    {
+     "id": "s7",
+     "rule": "line.count_on",
+     "inputs": [
+      "step:s1#0",
+      "step:s6"
      ],
      "result": 6,
      "reason": "each tick is one of the tenths: count 6 ticks on from 0"

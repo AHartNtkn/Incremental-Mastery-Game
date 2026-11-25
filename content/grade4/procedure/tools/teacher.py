@@ -194,6 +194,22 @@ def setup(t, part, i=0, extra=(), why=None, show=None, then=None):
     return o, (xs if sym in ("÷", "−") else [xs[1], xs[0]])
 
 
+def read_rel(t, sit, refs, why):
+    """A relation read from a figure or from quantities already found (review 13 S-2), keyed like the same
+    relation read from a clause (rel.*); then, where two methods are taught, the choice (as in setup)."""
+    q = [x.value for x in refs]
+    r = t.step(f"rel.{sit}", refs, why, result=q)
+    xs = [r[k] for k in range(len(q))]
+    ask = {"situation": sit, "q": q}
+    pat = P.PATTERN[sit]
+    methods = P._methods(ask)
+    sym = t.pick(f"{r.ref}/rel", methods, "the unknown from " + " and ".join(_n(x) for x in q))
+    if len(methods) == 1:
+        return Op(sym), xs
+    o = t.step(METHOD[sym], [r], METHOD_WHY[sym](q), (methods, FEATURE[pat]), result=sym)
+    return o, (xs if sym in ("÷", "−") else [xs[1], xs[0]])
+
+
 def unknown(t, sym, xs, inverse):
     """The unknown of a missing-factor or missing-part clause: by the inverse operation (inverse(*xs)),
     or, in the direct form, as a recalled fact."""
@@ -659,7 +675,43 @@ def compare_big(t, a, b, wa="the first number", wb="the second number"):
     return rel
 
 
+ROUND_METHODS = ["look at the next digit", "find the halfway number"]
+
+
 def round_to(t, n, unit, what="the number"):
+    """Two taught methods (§7.16 rule 11; LOG item 70): the next digit to the right, or the halfway number
+    between the multiples below and above (a vertical number line)."""
+    m = t.pick(f"round/{n.ref}", ROUND_METHODS, "rounding")
+    t.step("rnd.meth_digit" if m == ROUND_METHODS[0] else "rnd.meth_halfway", [n, unit], m,
+           (ROUND_METHODS, "either works: the next digit, or where the number sits against the halfway number"), result=m)
+    if m == ROUND_METHODS[1]:
+        return round_half(t, n, unit, what)
+    return round_digit(t, n, unit, what)
+
+
+def round_half(t, n, unit, what):
+    """The multiple below (the places after the rounding place made 0), the halfway number (that and half a
+    unit), the number against it, then the multiple below or the one above."""
+    N = chart(t, n, what)
+    k = len(str(unit.value)) - 1
+    digits = list(N)
+    for i in range(k):
+        digits[i] = t.step("pv.zero_out", [N[i]], f"the multiple below: 0 in the {PLACE[i]}")
+    for i in range(k, len(digits)):
+        digits[i] = t.step("copy", [digits[i]], f"the multiple below: the {PLACE[i]} stay {digits[i].value}")
+    low = as_number(t, digits, "the multiple below")
+    half = t.step("pv.half_unit", [unit], f"half of {unit.value:,} is {unit.value // 2:,}")
+    mid = add_any(t, low, half, "the multiple below", "half the unit")
+    rel = compare_big(t, n, mid, what, "the halfway number")
+    opts = (["round up", "round down"], "the number is at or past the halfway number")
+    if rel.value == "<":
+        t.step("rnd.decide_down_half", [rel], f"{n.value:,} is below the halfway number {mid.value:,}: round down to {low.value:,}", opts)
+        return low
+    t.step("rnd.decide_up_half", [rel], f"{n.value:,} is {'at' if rel.value == '=' else 'past'} the halfway number {mid.value:,}: round up", opts)
+    return add_any(t, low, unit, "the multiple below", "one more unit")
+
+
+def round_digit(t, n, unit, what="the number"):
     """Round n to the place of unit: decide from the next digit to the right, change the rounding digit
     (carrying a 10 on), zeros in the places after it."""
     N = chart(t, n, what)
@@ -754,9 +806,15 @@ def frac_compare(t, a_n, a_d, c_n, c_d):
         m = t.pick("frac_compare", ms, "comparing")
         if m == "compare the sizes of the parts":
             t.step("frac.meth_numerators", [a_n, a_d, c_n, c_d], "the same number of parts, or made the same: compare the sizes of the parts", opts, result=m)
-            nopts = (["already the same", "scale one fraction"], "the numerators are equal")
+            nopts = (["already the same", "scale one fraction", "use the product of the numerators"], "the numerators are equal, or one is a multiple of the other")
             if a_n.value == c_n.value:
                 t.step("frac.decide_num_same", [a_n, c_n], f"both have {a_n.value} parts: the numerators are already the same", nopts)
+            elif a_n.value % c_n.value and c_n.value % a_n.value:
+                # neither numerator a multiple of the other: scale each by the other's numerator (review 13 S-1)
+                t.step("frac.decide_num_scale_both", [a_n, c_n], f"neither {a_n.value} nor {c_n.value} is a multiple of the other: use {a_n.value} × {c_n.value}", nopts)
+                a_n0 = a_n
+                a_n, a_d = multiply(t, a_n, c_n, "the numerator", "the other numerator"), multiply(t, a_d, c_n, "the denominator", "the other numerator")
+                c_n, c_d = multiply(t, c_n, a_n0, "the numerator", "the other numerator"), multiply(t, c_d, a_n0, "the denominator", "the other numerator")
             else:
                 # creating common numerators (4.NF.2): scale the fraction with the smaller numerator (review 11 S-2)
                 t.step("frac.decide_num_scale", [a_n, c_n], f"{max(a_n.value, c_n.value)} is a multiple of {min(a_n.value, c_n.value)}: scale the fraction with fewer parts", nopts)
@@ -796,7 +854,9 @@ def frac_compare(t, a_n, a_d, c_n, c_d):
 
 
 def to_improper(t, w, n, d):
-    a = t.step("frac.whole_as", [d], f"a whole is {d.value}/{d.value}") if w.value == 1 else multiply(t, w, d, "the wholes", "the parts in one whole")
+    """Each whole is written as parts (`frac.whole_as`; LOG item 51), then w of them (review 13 M-2)."""
+    one = t.step("frac.whole_as", [d], f"a whole is {d.value}/{d.value}")
+    a = one if w.value == 1 else multiply(t, w, one, "the wholes", "the parts in one whole")
     return add_any(t, a, n, "the parts in the wholes", "the extra parts")
 
 

@@ -29,7 +29,8 @@
      "kind": "decision",
      "options": [
       "use a common denominator",
-      "compare each with one half"
+      "compare each with one half",
+      "compare the sizes of the parts"
      ],
      "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
     },
@@ -234,6 +235,151 @@
    ]
   },
   {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s12",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.meth_numerators",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ],
+     "result": "compare the sizes of the parts",
+     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare each with one half",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_num_scale_both",
+     "inputs": [
+      "given:a_n",
+      "given:c_n"
+     ],
+     "result": "use the product of the numerators",
+     "reason": "neither 5 nor 4 is a multiple of the other: use 5 × 4",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "the numerators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "given:c_n"
+     ],
+     "result": 20,
+     "reason": "5 × 4"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a_d"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the denominator, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.one",
+     "inputs": [
+      "given:c_n",
+      "step:s4#1"
+     ],
+     "result": 4,
+     "reason": "1 × 4 is 4"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": 40,
+     "reason": "1 ten × 4 = 4 tens, which is 40"
+    },
+    {
+     "id": "s7",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s4#0",
+      "given:c_n"
+     ],
+     "result": 8,
+     "reason": "2 × 4 = 8"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s6",
+      "step:s7"
+     ],
+     "result": 48,
+     "reason": "no two of them share a place: write each digit in its place, 48"
+    },
+    {
+     "id": "s9",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:c_n",
+      "given:a_n"
+     ],
+     "result": 20,
+     "reason": "4 × 5"
+    },
+    {
+     "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:c_d",
+      "given:a_n"
+     ],
+     "result": 40,
+     "reason": "8 × 5"
+    },
+    {
+     "id": "s11",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s3",
+      "step:s8",
+      "step:s9",
+      "step:s10"
+     ],
+     "result": "<",
+     "reason": "the same number of parts: forty-eighths are smaller than fortieths, so 20/48 is less than 20/40"
+    },
+    {
+     "id": "s12",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s11",
+      "given:op"
+     ],
+     "result": true,
+     "reason": "the statement says <; the fractions say <"
+    }
+   ]
+  },
+  {
    "method": "taught: comparing by compare each with one half",
    "answer": "step:s7",
    "steps": [
@@ -251,7 +397,8 @@
      "kind": "decision",
      "options": [
       "use a common denominator",
-      "compare each with one half"
+      "compare each with one half",
+      "compare the sizes of the parts"
      ],
      "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
     },

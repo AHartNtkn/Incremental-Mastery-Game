@@ -243,7 +243,7 @@
   },
   {
    "method": "taught: mixed numbers by turn each into parts",
-   "answer": "step:s17",
+   "answer": "step:s18",
    "steps": [
     {
      "id": "s1",
@@ -408,30 +408,39 @@
     },
     {
      "id": "s15",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:d"
+     ],
+     "result": 6,
+     "reason": "a whole is 6/6"
+    },
+    {
+     "id": "s16",
      "rule": "mul.fact",
      "inputs": [
       "given:t_w",
-      "given:d"
+      "step:s15"
      ],
      "result": 12,
      "reason": "2 × 6"
     },
     {
-     "id": "s16",
+     "id": "s17",
      "rule": "add.fact",
      "inputs": [
-      "step:s15",
+      "step:s16",
       "step:s9"
      ],
      "result": 16,
      "reason": "12 + 4"
     },
     {
-     "id": "s17",
+     "id": "s18",
      "rule": "test.equal",
      "inputs": [
       "step:s14",
-      "step:s16"
+      "step:s17"
      ],
      "result": true,
      "reason": "16 parts and 16 parts"

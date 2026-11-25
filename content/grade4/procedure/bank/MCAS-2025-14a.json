@@ -13,7 +13,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s4",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
@@ -26,16 +26,44 @@
     },
     {
      "id": "s2",
-     "rule": "div.fact",
+     "rule": "rel.share_equally",
      "inputs": [
       "given:label",
       "step:s1"
+     ],
+     "result": [
+      20,
+      2
+     ],
+     "reason": "20 cut into 2 equal intervals: one interval times 2 makes 20"
+    },
+    {
+     "id": "s3",
+     "rule": "meth.divide",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": "÷",
+     "reason": "divide: 20 ÷ 2",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s4",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1"
      ],
      "result": 10,
      "reason": "20 ÷ 2: 2 × 10 = 20"
     },
     {
-     "id": "s3",
+     "id": "s5",
      "rule": "cnt.level",
      "inputs": [
       "given:scale"
@@ -44,11 +72,83 @@
      "reason": "count the intervals up to the level"
     },
     {
-     "id": "s4",
+     "id": "s6",
      "rule": "scale.one_interval",
      "inputs": [
-      "step:s3",
+      "step:s5",
+      "step:s4"
+     ],
+     "result": 10,
+     "reason": "the level is 1 interval up: one interval's worth, 10"
+    }
+   ]
+  },
+  {
+   "method": "taught: the unknown from 20 and 2 by ×",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.intervals",
+     "inputs": [
+      "given:scale"
+     ],
+     "result": 2,
+     "reason": "count the equal intervals up to the labelled mark"
+    },
+    {
+     "id": "s2",
+     "rule": "rel.share_equally",
+     "inputs": [
+      "given:label",
+      "step:s1"
+     ],
+     "result": [
+      20,
+      2
+     ],
+     "reason": "20 cut into 2 equal intervals: one interval times 2 makes 20"
+    },
+    {
+     "id": "s3",
+     "rule": "meth.recall_factor",
+     "inputs": [
       "step:s2"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 2 × ? = 20",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s2#0"
+     ],
+     "result": 10,
+     "reason": "2 × what is 20? 10"
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.level",
+     "inputs": [
+      "given:scale"
+     ],
+     "result": 1,
+     "reason": "count the intervals up to the level"
+    },
+    {
+     "id": "s6",
+     "rule": "scale.one_interval",
+     "inputs": [
+      "step:s5",
+      "step:s4"
      ],
      "result": 10,
      "reason": "the level is 1 interval up: one interval's worth, 10"

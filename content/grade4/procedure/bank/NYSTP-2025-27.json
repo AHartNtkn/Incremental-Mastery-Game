@@ -182,7 +182,7 @@
   },
   {
    "method": "taught: mixed numbers by turn each into parts",
-   "answer": "step:s12",
+   "answer": "step:s14",
    "steps": [
     {
      "id": "s1",
@@ -256,59 +256,77 @@
     },
     {
      "id": "s6",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:d"
+     ],
+     "result": 4,
+     "reason": "a whole is 4/4"
+    },
+    {
+     "id": "s7",
      "rule": "mul.fact",
      "inputs": [
       "step:s1#0",
-      "given:d"
+      "step:s6"
      ],
      "result": 16,
      "reason": "4 × 4"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "add.fact",
      "inputs": [
-      "step:s6",
+      "step:s7",
       "step:s4"
      ],
      "result": 17,
      "reason": "16 + 1"
     },
     {
-     "id": "s8",
+     "id": "s9",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:d"
+     ],
+     "result": 4,
+     "reason": "a whole is 4/4"
+    },
+    {
+     "id": "s10",
      "rule": "mul.fact",
      "inputs": [
       "step:s1#2",
-      "given:d"
+      "step:s9"
      ],
      "result": 12,
      "reason": "3 × 4"
     },
     {
-     "id": "s9",
+     "id": "s11",
      "rule": "add.fact",
      "inputs": [
-      "step:s8",
+      "step:s10",
       "step:s5"
      ],
      "result": 14,
      "reason": "12 + 2"
     },
     {
-     "id": "s10",
+     "id": "s12",
      "rule": "sub.fact",
      "inputs": [
-      "step:s7",
-      "step:s9"
+      "step:s8",
+      "step:s11"
      ],
      "result": 3,
      "reason": "17 − 14"
     },
     {
-     "id": "s11",
+     "id": "s13",
      "rule": "mix.decide_keep",
      "inputs": [
-      "step:s10",
+      "step:s12",
       "given:d"
      ],
      "result": "keep the fraction",
@@ -321,10 +339,10 @@
      "feature": "the parts make at least one whole"
     },
     {
-     "id": "s12",
+     "id": "s14",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s10",
+      "step:s12",
       "given:d"
      ],
      "result": [

@@ -168,7 +168,7 @@
   },
   {
    "method": "taught: mixed numbers by turn each into parts",
-   "answer": "step:s22",
+   "answer": "step:s24",
    "steps": [
     {
      "id": "s1",
@@ -228,49 +228,67 @@
     },
     {
      "id": "s5",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:d"
+     ],
+     "result": 10,
+     "reason": "a whole is 10/10"
+    },
+    {
+     "id": "s6",
      "rule": "pv.times_pow10",
      "inputs": [
       "given:w1",
-      "given:d"
+      "step:s5"
      ],
      "result": 80,
      "reason": "8 × 10: each digit moves 1 place up"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "pv.combine",
      "inputs": [
-      "step:s5",
+      "step:s6",
       "step:s3"
      ],
      "result": 83,
      "reason": "no two of them share a place: write each digit in its place, 83"
     },
     {
-     "id": "s7",
+     "id": "s8",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:d"
+     ],
+     "result": 10,
+     "reason": "a whole is 10/10"
+    },
+    {
+     "id": "s9",
      "rule": "pv.times_pow10",
      "inputs": [
       "given:w2",
-      "given:d"
+      "step:s8"
      ],
      "result": 30,
      "reason": "3 × 10: each digit moves 1 place up"
     },
     {
-     "id": "s8",
+     "id": "s10",
      "rule": "pv.combine",
      "inputs": [
-      "step:s7",
+      "step:s9",
       "step:s4"
      ],
      "result": 37,
      "reason": "no two of them share a place: write each digit in its place, 37"
     },
     {
-     "id": "s9",
+     "id": "s11",
      "rule": "pv.split",
      "inputs": [
-      "step:s6"
+      "step:s7"
      ],
      "result": [
       3,
@@ -279,10 +297,10 @@
      "reason": "write the first number's parts, 83, in the place-value chart, one digit per place"
     },
     {
-     "id": "s10",
+     "id": "s12",
      "rule": "pv.split",
      "inputs": [
-      "step:s8"
+      "step:s10"
      ],
      "result": [
       7,
@@ -291,11 +309,11 @@
      "reason": "write the parts taken away, 37, in the place-value chart, one digit per place"
     },
     {
-     "id": "s11",
+     "id": "s13",
      "rule": "sub.decide_regroup",
      "inputs": [
-      "step:s9#0",
-      "step:s10#0"
+      "step:s11#0",
+      "step:s12#0"
      ],
      "result": "regroup",
      "reason": "3 is less than 7, so take a ten from the next place",
@@ -307,10 +325,10 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s12",
+     "id": "s14",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s9#1"
+      "step:s11#1"
      ],
      "result": "take one here",
      "reason": "the tens hold 8: take one here",
@@ -322,39 +340,39 @@
      "feature": "the next place holds 0"
     },
     {
-     "id": "s13",
+     "id": "s15",
      "rule": "sub.lend",
      "inputs": [
-      "step:s9#1"
+      "step:s11#1"
      ],
      "result": 7,
      "reason": "take one from the tens: 8 becomes 7"
     },
     {
-     "id": "s14",
+     "id": "s16",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s9#0"
+      "step:s11#0"
      ],
      "result": 13,
      "reason": "the ten you took joins the ones: 3 becomes 13"
     },
     {
-     "id": "s15",
+     "id": "s17",
      "rule": "sub.fact",
      "inputs": [
-      "step:s14",
-      "step:s10#0"
+      "step:s16",
+      "step:s12#0"
      ],
      "result": 6,
      "reason": "subtract the ones digits: 13 − 7"
     },
     {
-     "id": "s16",
+     "id": "s18",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s13",
-      "step:s10#1"
+      "step:s15",
+      "step:s12#1"
      ],
      "result": "no regroup",
      "reason": "7 is at least 3, so subtract the tens as they are",
@@ -366,30 +384,30 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s17",
+     "id": "s19",
      "rule": "sub.fact",
      "inputs": [
-      "step:s13",
-      "step:s10#1"
+      "step:s15",
+      "step:s12#1"
      ],
      "result": 4,
      "reason": "subtract the tens digits: 7 − 3"
     },
     {
-     "id": "s18",
+     "id": "s20",
      "rule": "pv.compose",
      "inputs": [
-      "step:s17",
-      "step:s15"
+      "step:s19",
+      "step:s17"
      ],
      "result": 46,
      "reason": "read the difference off the chart: 46"
     },
     {
-     "id": "s19",
+     "id": "s21",
      "rule": "mix.decide_make_whole",
      "inputs": [
-      "step:s18",
+      "step:s20",
       "given:d"
      ],
      "result": "make a whole",
@@ -402,19 +420,19 @@
      "feature": "the parts make at least one whole"
     },
     {
-     "id": "s20",
+     "id": "s22",
      "rule": "pv.tens_count",
      "inputs": [
-      "step:s18"
+      "step:s20"
      ],
      "result": 4,
      "reason": "46 has 4 tens: 4 groups of ten, and the ones digit, 6, is left"
     },
     {
-     "id": "s21",
+     "id": "s23",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s15",
+      "step:s17",
       "given:d"
      ],
      "result": [
@@ -424,11 +442,11 @@
      "reason": "the 6 parts over, of size 1/10, are 6/10"
     },
     {
-     "id": "s22",
+     "id": "s24",
      "rule": "ans.state",
      "inputs": [
-      "step:s20",
-      "step:s21"
+      "step:s22",
+      "step:s23"
      ],
      "result": [
       4,

@@ -120,7 +120,7 @@
   },
   {
    "method": "taught: mixed numbers by turn each into parts",
-   "answer": "step:s29",
+   "answer": "step:s31",
    "steps": [
     {
      "id": "s1",
@@ -180,19 +180,28 @@
     },
     {
      "id": "s5",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:d"
+     ],
+     "result": 3,
+     "reason": "a whole is 3/3"
+    },
+    {
+     "id": "s6",
      "rule": "mul.fact",
      "inputs": [
       "given:w1",
-      "given:d"
+      "step:s5"
      ],
      "result": 24,
      "reason": "8 × 3"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "pv.split",
      "inputs": [
-      "step:s5"
+      "step:s6"
      ],
      "result": [
       4,
@@ -201,7 +210,7 @@
      "reason": "write the parts in the wholes, 24, in the place-value chart, one digit per place"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "pv.split",
      "inputs": [
       "step:s3"
@@ -212,20 +221,20 @@
      "reason": "write the extra parts, 2, in the place-value chart, one digit per place"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "add.fact",
      "inputs": [
-      "step:s6#0",
-      "step:s7#0"
+      "step:s7#0",
+      "step:s8#0"
      ],
      "result": 6,
      "reason": "add the ones digits: 4 + 2"
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s8"
+      "step:s9"
      ],
      "result": "no carry",
      "reason": "6 is less than 10: it stays in the ones",
@@ -237,39 +246,48 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "copy",
      "inputs": [
-      "step:s6#1"
+      "step:s7#1"
      ],
      "result": 2,
      "reason": "nothing else in the tens: bring the 2 down"
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "pv.compose",
      "inputs": [
-      "step:s10",
-      "step:s8"
+      "step:s11",
+      "step:s9"
      ],
      "result": 26,
      "reason": "read the sum off the chart: 26"
     },
     {
-     "id": "s12",
+     "id": "s13",
+     "rule": "frac.whole_as",
+     "inputs": [
+      "given:d"
+     ],
+     "result": 3,
+     "reason": "a whole is 3/3"
+    },
+    {
+     "id": "s14",
      "rule": "mul.fact",
      "inputs": [
       "given:w2",
-      "given:d"
+      "step:s13"
      ],
      "result": 18,
      "reason": "6 × 3"
     },
     {
-     "id": "s13",
+     "id": "s15",
      "rule": "pv.split",
      "inputs": [
-      "step:s12"
+      "step:s14"
      ],
      "result": [
       8,
@@ -278,7 +296,7 @@
      "reason": "write the parts in the wholes, 18, in the place-value chart, one digit per place"
     },
     {
-     "id": "s14",
+     "id": "s16",
      "rule": "pv.split",
      "inputs": [
       "step:s4"
@@ -289,20 +307,20 @@
      "reason": "write the extra parts, 2, in the place-value chart, one digit per place"
     },
     {
-     "id": "s15",
+     "id": "s17",
      "rule": "add.fact",
      "inputs": [
-      "step:s13#0",
-      "step:s14#0"
+      "step:s15#0",
+      "step:s16#0"
      ],
      "result": 10,
      "reason": "add the ones digits: 8 + 2"
     },
     {
-     "id": "s16",
+     "id": "s18",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s15"
+      "step:s17"
      ],
      "result": "carry",
      "reason": "10 is 10 or more: carry to the tens",
@@ -314,38 +332,38 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s17",
+     "id": "s19",
      "rule": "pv.ones",
      "inputs": [
-      "step:s15"
+      "step:s17"
      ],
      "result": 0,
      "reason": "keep the 0 in the ones"
     },
     {
-     "id": "s18",
+     "id": "s20",
      "rule": "pv.tens",
      "inputs": [
-      "step:s15"
+      "step:s17"
      ],
      "result": 1,
      "reason": "the 1 ten of 10 goes to the tens as 1"
     },
     {
-     "id": "s19",
+     "id": "s21",
      "rule": "add.fact",
      "inputs": [
-      "step:s13#1",
-      "step:s18"
+      "step:s15#1",
+      "step:s20"
      ],
      "result": 2,
      "reason": "and the 1 carried into the tens: 1 + 1"
     },
     {
-     "id": "s20",
+     "id": "s22",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s19"
+      "step:s21"
      ],
      "result": "no carry",
      "reason": "2 is less than 10: it stays in the tens",
@@ -357,31 +375,31 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s21",
+     "id": "s23",
      "rule": "pv.compose",
      "inputs": [
-      "step:s19",
-      "step:s17"
+      "step:s21",
+      "step:s19"
      ],
      "result": 20,
      "reason": "read the sum off the chart: 20"
     },
     {
-     "id": "s22",
+     "id": "s24",
      "rule": "pv.bring_down",
      "inputs": [
-      "step:s8",
-      "step:s17"
+      "step:s9",
+      "step:s19"
      ],
      "result": 6,
      "reason": "6 and a 0 in the ones: bring the 6 down"
     },
     {
-     "id": "s23",
+     "id": "s25",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s10",
-      "step:s19"
+      "step:s11",
+      "step:s21"
      ],
      "result": "no regroup",
      "reason": "2 is at least 2, so subtract the tens as they are",
@@ -393,20 +411,20 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s24",
+     "id": "s26",
      "rule": "sub.self",
      "inputs": [
-      "step:s10",
-      "step:s19"
+      "step:s11",
+      "step:s21"
      ],
      "result": 0,
      "reason": "subtract the tens digits: 2 − 2: nothing is left"
     },
     {
-     "id": "s25",
+     "id": "s27",
      "rule": "mix.decide_make_whole",
      "inputs": [
-      "step:s22",
+      "step:s24",
       "given:d"
      ],
      "result": "make a whole",
@@ -419,40 +437,40 @@
      "feature": "the parts make at least one whole"
     },
     {
-     "id": "s26",
+     "id": "s28",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s22",
+      "step:s24",
       "given:d"
      ],
      "result": 2,
      "reason": "how many 3s fit in 6? 2"
     },
     {
-     "id": "s27",
+     "id": "s29",
      "rule": "mul.fact",
      "inputs": [
-      "step:s26",
+      "step:s28",
       "given:d"
      ],
      "result": 6,
      "reason": "2 groups of 3 use up 6"
     },
     {
-     "id": "s28",
+     "id": "s30",
      "rule": "sub.self",
      "inputs": [
-      "step:s22",
-      "step:s27"
+      "step:s24",
+      "step:s29"
      ],
      "result": 0,
      "reason": "6 − 6: nothing is left"
     },
     {
-     "id": "s29",
+     "id": "s31",
      "rule": "ans.state",
      "inputs": [
-      "step:s26"
+      "step:s28"
      ],
      "result": 2,
      "reason": "2 wholes and no parts over: 2"

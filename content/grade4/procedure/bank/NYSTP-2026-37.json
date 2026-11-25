@@ -22,7 +22,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s12",
+   "answer": "step:s11",
    "steps": [
     {
      "id": "s1",
@@ -44,13 +44,13 @@
     },
     {
      "id": "s3",
-     "rule": "test.equal",
+     "rule": "frac.as_whole",
      "inputs": [
       "step:s2",
       "step:s1"
      ],
-     "result": true,
-     "reason": "shape 1: 12 of 12 shaded, a whole"
+     "result": 1,
+     "reason": "shape 1: 12/12 is 1 whole"
     },
     {
      "id": "s4",
@@ -72,13 +72,13 @@
     },
     {
      "id": "s6",
-     "rule": "test.equal",
+     "rule": "frac.as_whole",
      "inputs": [
       "step:s5",
       "step:s4"
      ],
-     "result": true,
-     "reason": "shape 2: 12 of 12 shaded, a whole"
+     "result": 1,
+     "reason": "shape 2: 12/12 is 1 whole"
     },
     {
      "id": "s7",
@@ -100,27 +100,16 @@
     },
     {
      "id": "s9",
-     "rule": "test.equal",
+     "rule": "add.fact",
      "inputs": [
-      "step:s8",
-      "step:s7"
+      "step:s3",
+      "step:s6"
      ],
-     "result": false,
-     "reason": "shape 3: 5 of 12 shaded, not a whole"
+     "result": 2,
+     "reason": "1 + 1"
     },
     {
      "id": "s10",
-     "rule": "cnt.true",
-     "inputs": [
-      "step:s3",
-      "step:s6",
-      "step:s9"
-     ],
-     "result": 2,
-     "reason": "count the whole shapes"
-    },
-    {
-     "id": "s11",
      "rule": "frac.of_parts",
      "inputs": [
       "step:s8",
@@ -133,11 +122,11 @@
      "reason": "the last shape: 5 parts of size 1/12 is 5/12"
     },
     {
-     "id": "s12",
+     "id": "s11",
      "rule": "ans.state",
      "inputs": [
-      "step:s10",
-      "step:s11"
+      "step:s9",
+      "step:s10"
      ],
      "result": [
       2,

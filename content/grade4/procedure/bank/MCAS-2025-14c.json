@@ -26,7 +26,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s15",
+   "answer": "step:s16",
    "steps": [
     {
      "id": "s1",
@@ -40,9 +40,22 @@
     },
     {
      "id": "s2",
+     "rule": "rel.equal_groups_total",
+     "inputs": [
+      "given:q",
+      "step:s1"
+     ],
+     "result": [
+      3,
+      60
+     ],
+     "reason": "3 of the large unit is 3 groups of 60 of the small unit"
+    },
+    {
+     "id": "s3",
      "rule": "pv.split",
      "inputs": [
-      "step:s1"
+      "step:s2#1"
      ],
      "result": [
       0,
@@ -51,30 +64,30 @@
      "reason": "write the small units in one, 60, in the place-value chart, one digit per place"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "mul.fact",
      "inputs": [
-      "step:s2#1",
-      "given:q"
+      "step:s3#1",
+      "step:s2#0"
      ],
      "result": 18,
      "reason": "6 × 3 = 18"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "pv.term_tens",
      "inputs": [
-      "step:s3"
+      "step:s4"
      ],
      "result": 180,
      "reason": "6 tens × 3 = 18 tens, which is 180"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "rel.join",
      "inputs": [
       "given:story#0",
-      "step:s4"
+      "step:s5"
      ],
      "result": [
       180,
@@ -83,10 +96,10 @@
      "reason": "180 and 45 are put together: the total is their sum"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "pv.split",
      "inputs": [
-      "step:s5#0"
+      "step:s6#0"
      ],
      "result": [
       0,
@@ -96,10 +109,10 @@
      "reason": "write the minutes in the hours, 180, in the place-value chart, one digit per place"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "pv.split",
      "inputs": [
-      "step:s5#1"
+      "step:s6#1"
      ],
      "result": [
       5,
@@ -108,30 +121,30 @@
      "reason": "write the extra minutes, 45, in the place-value chart, one digit per place"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "pv.bring_down",
      "inputs": [
-      "step:s7#0",
-      "step:s6#0"
+      "step:s8#0",
+      "step:s7#0"
      ],
      "result": 5,
      "reason": "5 and a 0 in the ones: bring the 5 down"
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "add.fact",
      "inputs": [
-      "step:s6#1",
-      "step:s7#1"
+      "step:s7#1",
+      "step:s8#1"
      ],
      "result": 12,
      "reason": "add the tens digits: 8 + 4"
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s9"
+      "step:s10"
      ],
      "result": "carry",
      "reason": "12 is 10 or more: carry to the hundreds",
@@ -143,38 +156,38 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "pv.ones",
      "inputs": [
-      "step:s9"
+      "step:s10"
      ],
      "result": 2,
      "reason": "keep the 2 in the tens"
     },
     {
-     "id": "s12",
+     "id": "s13",
      "rule": "pv.tens",
      "inputs": [
-      "step:s9"
+      "step:s10"
      ],
      "result": 1,
      "reason": "the 1 ten of 12 goes to the hundreds as 1"
     },
     {
-     "id": "s13",
+     "id": "s14",
      "rule": "add.fact",
      "inputs": [
-      "step:s6#2",
-      "step:s12"
+      "step:s7#2",
+      "step:s13"
      ],
      "result": 2,
      "reason": "and the 1 carried into the hundreds: 1 + 1"
     },
     {
-     "id": "s14",
+     "id": "s15",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s13"
+      "step:s14"
      ],
      "result": "no carry",
      "reason": "2 is less than 10: it stays in the hundreds",
@@ -186,12 +199,12 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s15",
+     "id": "s16",
      "rule": "pv.compose",
      "inputs": [
-      "step:s13",
-      "step:s11",
-      "step:s8"
+      "step:s14",
+      "step:s12",
+      "step:s9"
      ],
      "result": 225,
      "reason": "read the sum off the chart: 225"

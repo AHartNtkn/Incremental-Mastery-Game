@@ -12,7 +12,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s13",
+   "answer": "step:s14",
    "steps": [
     {
      "id": "s1",
@@ -26,20 +26,33 @@
     },
     {
      "id": "s2",
-     "rule": "pv.times_pow10",
+     "rule": "rel.equal_groups_total",
      "inputs": [
       "given:q",
       "step:s1"
      ],
-     "result": 8000,
-     "reason": "8 kg = 8 × 1,000 g"
+     "result": [
+      8,
+      1000
+     ],
+     "reason": "8 of the large unit is 8 groups of 1,000 of the small unit"
     },
     {
      "id": "s3",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "result": 8000,
+     "reason": "8 × 1,000"
+    },
+    {
+     "id": "s4",
      "rule": "cnt.meth_next",
      "inputs": [
       "given:low",
-      "step:s2"
+      "step:s3"
      ],
      "result": "count one past the bound",
      "reason": "count one past the bound",
@@ -51,7 +64,7 @@
      "feature": "either works: one past the bound is inside the range, and so is any number that checks against both bounds"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "cnt.next",
      "inputs": [
       "given:low"
@@ -60,10 +73,10 @@
      "reason": "one gram more than 7,900"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "pv.split",
      "inputs": [
-      "step:s4"
+      "step:s5"
      ],
      "result": [
       1,
@@ -74,19 +87,19 @@
      "reason": "write that mass, 7,901, in the place-value chart, one digit per place"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s5"
+      "step:s6"
      ],
      "result": 4,
      "reason": "count the places of that mass: 4"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "pv.split",
      "inputs": [
-      "step:s2"
+      "step:s3"
      ],
      "result": [
       0,
@@ -97,29 +110,29 @@
      "reason": "write the upper limit, 8,000, in the place-value chart, one digit per place"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s7"
+      "step:s8"
      ],
      "result": 4,
      "reason": "count the places of the upper limit: 4"
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s6",
-      "step:s8"
+      "step:s7",
+      "step:s9"
      ],
      "result": "=",
      "reason": "4 places and 4 places"
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "cmp.decide_same_places",
      "inputs": [
-      "step:s9"
+      "step:s10"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -131,20 +144,20 @@
      "feature": "one number has more places"
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s5#3",
-      "step:s7#3"
+      "step:s6#3",
+      "step:s8#3"
      ],
      "result": "<",
      "reason": "compare the thousands: 7 and 8"
     },
     {
-     "id": "s12",
+     "id": "s13",
      "rule": "cmp.decide_settled",
      "inputs": [
-      "step:s11"
+      "step:s12"
      ],
      "result": "settled",
      "reason": "the thousands differ, so that settles it",
@@ -156,10 +169,10 @@
      "feature": "the digits compared so far are equal"
     },
     {
-     "id": "s13",
+     "id": "s14",
      "rule": "ans.state",
      "inputs": [
-      "step:s4"
+      "step:s5"
      ],
      "result": 7901,
      "reason": "7,901 g is more than 7,900 g and less than 8,000 g"
@@ -168,7 +181,7 @@
   },
   {
    "method": "taught: any number in the range by choose a number and check it",
-   "answer": "step:s24",
+   "answer": "step:s25",
    "steps": [
     {
      "id": "s1",
@@ -182,20 +195,33 @@
     },
     {
      "id": "s2",
-     "rule": "pv.times_pow10",
+     "rule": "rel.equal_groups_total",
      "inputs": [
       "given:q",
       "step:s1"
      ],
-     "result": 8000,
-     "reason": "8 kg = 8 × 1,000 g"
+     "result": [
+      8,
+      1000
+     ],
+     "reason": "8 of the large unit is 8 groups of 1,000 of the small unit"
     },
     {
      "id": "s3",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "result": 8000,
+     "reason": "8 × 1,000"
+    },
+    {
+     "id": "s4",
      "rule": "cnt.meth_choose",
      "inputs": [
       "given:low",
-      "step:s2"
+      "step:s3"
      ],
      "result": "choose a number and check it",
      "reason": "choose a number and check it",
@@ -207,20 +233,20 @@
      "feature": "either works: one past the bound is inside the range, and so is any number that checks against both bounds"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "cnt.choose",
      "inputs": [
       "given:low",
-      "step:s2"
+      "step:s3"
      ],
      "result": 7950,
      "reason": "try 7,950 g"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "pv.split",
      "inputs": [
-      "step:s4"
+      "step:s5"
      ],
      "result": [
       0,
@@ -231,16 +257,16 @@
      "reason": "write that mass, 7,950, in the place-value chart, one digit per place"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s5"
+      "step:s6"
      ],
      "result": 4,
      "reason": "count the places of that mass: 4"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "pv.split",
      "inputs": [
       "given:low"
@@ -254,29 +280,29 @@
      "reason": "write the lower limit, 7,900, in the place-value chart, one digit per place"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s7"
+      "step:s8"
      ],
      "result": 4,
      "reason": "count the places of the lower limit: 4"
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s6",
-      "step:s8"
+      "step:s7",
+      "step:s9"
      ],
      "result": "=",
      "reason": "4 places and 4 places"
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "cmp.decide_same_places",
      "inputs": [
-      "step:s9"
+      "step:s10"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -288,20 +314,20 @@
      "feature": "one number has more places"
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s5#3",
-      "step:s7#3"
+      "step:s6#3",
+      "step:s8#3"
      ],
      "result": "=",
      "reason": "compare the thousands: 7 and 7"
     },
     {
-     "id": "s12",
+     "id": "s13",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "step:s11"
+      "step:s12"
      ],
      "result": "compare the next place",
      "reason": "the thousands are equal: go to the next place",
@@ -313,20 +339,20 @@
      "feature": "the digits compared so far are equal"
     },
     {
-     "id": "s13",
+     "id": "s14",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s5#2",
-      "step:s7#2"
+      "step:s6#2",
+      "step:s8#2"
      ],
      "result": "=",
      "reason": "compare the hundreds: 9 and 9"
     },
     {
-     "id": "s14",
+     "id": "s15",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "step:s13"
+      "step:s14"
      ],
      "result": "compare the next place",
      "reason": "the hundreds are equal: go to the next place",
@@ -338,20 +364,20 @@
      "feature": "the digits compared so far are equal"
     },
     {
-     "id": "s15",
+     "id": "s16",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s5#1",
-      "step:s7#1"
+      "step:s6#1",
+      "step:s8#1"
      ],
      "result": ">",
      "reason": "compare the tens: 5 and 0"
     },
     {
-     "id": "s16",
+     "id": "s17",
      "rule": "cmp.decide_settled",
      "inputs": [
-      "step:s15"
+      "step:s16"
      ],
      "result": "settled",
      "reason": "the tens differ, so that settles it",
@@ -363,10 +389,10 @@
      "feature": "the digits compared so far are equal"
     },
     {
-     "id": "s17",
+     "id": "s18",
      "rule": "pv.split",
      "inputs": [
-      "step:s2"
+      "step:s3"
      ],
      "result": [
       0,
@@ -377,29 +403,29 @@
      "reason": "write the upper limit, 8,000, in the place-value chart, one digit per place"
     },
     {
-     "id": "s18",
+     "id": "s19",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s17"
+      "step:s18"
      ],
      "result": 4,
      "reason": "count the places of the upper limit: 4"
     },
     {
-     "id": "s19",
+     "id": "s20",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s6",
-      "step:s18"
+      "step:s7",
+      "step:s19"
      ],
      "result": "=",
      "reason": "4 places and 4 places"
     },
     {
-     "id": "s20",
+     "id": "s21",
      "rule": "cmp.decide_same_places",
      "inputs": [
-      "step:s19"
+      "step:s20"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -411,20 +437,20 @@
      "feature": "one number has more places"
     },
     {
-     "id": "s21",
+     "id": "s22",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s5#3",
-      "step:s17#3"
+      "step:s6#3",
+      "step:s18#3"
      ],
      "result": "<",
      "reason": "compare the thousands: 7 and 8"
     },
     {
-     "id": "s22",
+     "id": "s23",
      "rule": "cmp.decide_settled",
      "inputs": [
-      "step:s21"
+      "step:s22"
      ],
      "result": "settled",
      "reason": "the thousands differ, so that settles it",
@@ -436,11 +462,11 @@
      "feature": "the digits compared so far are equal"
     },
     {
-     "id": "s23",
+     "id": "s24",
      "rule": "cnt.decide_keep",
      "inputs": [
-      "step:s15",
-      "step:s21"
+      "step:s16",
+      "step:s22"
      ],
      "result": "keep it",
      "reason": "7,950 is inside the range: keep it",
@@ -452,10 +478,10 @@
      "feature": "the number is above the lower bound and below the upper one"
     },
     {
-     "id": "s24",
+     "id": "s25",
      "rule": "ans.state",
      "inputs": [
-      "step:s4"
+      "step:s5"
      ],
      "result": 7950,
      "reason": "7,950 g is more than 7,900 g and less than 8,000 g"
@@ -464,7 +490,7 @@
   },
   {
    "method": "taught: any number in the range by choose a number and check it, the first try by a number above the range",
-   "answer": "step:s38",
+   "answer": "step:s39",
    "steps": [
     {
      "id": "s1",
@@ -478,20 +504,33 @@
     },
     {
      "id": "s2",
-     "rule": "pv.times_pow10",
+     "rule": "rel.equal_groups_total",
      "inputs": [
       "given:q",
       "step:s1"
      ],
-     "result": 8000,
-     "reason": "8 kg = 8 × 1,000 g"
+     "result": [
+      8,
+      1000
+     ],
+     "reason": "8 of the large unit is 8 groups of 1,000 of the small unit"
     },
     {
      "id": "s3",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "result": 8000,
+     "reason": "8 × 1,000"
+    },
+    {
+     "id": "s4",
      "rule": "cnt.meth_choose",
      "inputs": [
       "given:low",
-      "step:s2"
+      "step:s3"
      ],
      "result": "choose a number and check it",
      "reason": "choose a number and check it",
@@ -503,20 +542,20 @@
      "feature": "either works: one past the bound is inside the range, and so is any number that checks against both bounds"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "cnt.choose",
      "inputs": [
       "given:low",
-      "step:s2"
+      "step:s3"
      ],
      "result": 8100,
      "reason": "try 8,100 g"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "pv.split",
      "inputs": [
-      "step:s4"
+      "step:s5"
      ],
      "result": [
       0,
@@ -527,16 +566,16 @@
      "reason": "write that mass, 8,100, in the place-value chart, one digit per place"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s5"
+      "step:s6"
      ],
      "result": 4,
      "reason": "count the places of that mass: 4"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "pv.split",
      "inputs": [
       "given:low"
@@ -550,29 +589,29 @@
      "reason": "write the lower limit, 7,900, in the place-value chart, one digit per place"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s7"
+      "step:s8"
      ],
      "result": 4,
      "reason": "count the places of the lower limit: 4"
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s6",
-      "step:s8"
+      "step:s7",
+      "step:s9"
      ],
      "result": "=",
      "reason": "4 places and 4 places"
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "cmp.decide_same_places",
      "inputs": [
-      "step:s9"
+      "step:s10"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -584,20 +623,20 @@
      "feature": "one number has more places"
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s5#3",
-      "step:s7#3"
+      "step:s6#3",
+      "step:s8#3"
      ],
      "result": ">",
      "reason": "compare the thousands: 8 and 7"
     },
     {
-     "id": "s12",
+     "id": "s13",
      "rule": "cmp.decide_settled",
      "inputs": [
-      "step:s11"
+      "step:s12"
      ],
      "result": "settled",
      "reason": "the thousands differ, so that settles it",
@@ -609,10 +648,10 @@
      "feature": "the digits compared so far are equal"
     },
     {
-     "id": "s13",
+     "id": "s14",
      "rule": "pv.split",
      "inputs": [
-      "step:s2"
+      "step:s3"
      ],
      "result": [
       0,
@@ -623,29 +662,29 @@
      "reason": "write the upper limit, 8,000, in the place-value chart, one digit per place"
     },
     {
-     "id": "s14",
+     "id": "s15",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s13"
+      "step:s14"
      ],
      "result": 4,
      "reason": "count the places of the upper limit: 4"
     },
     {
-     "id": "s15",
+     "id": "s16",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s6",
-      "step:s14"
+      "step:s7",
+      "step:s15"
      ],
      "result": "=",
      "reason": "4 places and 4 places"
     },
     {
-     "id": "s16",
+     "id": "s17",
      "rule": "cmp.decide_same_places",
      "inputs": [
-      "step:s15"
+      "step:s16"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -657,20 +696,20 @@
      "feature": "one number has more places"
     },
     {
-     "id": "s17",
+     "id": "s18",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s5#3",
-      "step:s13#3"
+      "step:s6#3",
+      "step:s14#3"
      ],
      "result": "=",
      "reason": "compare the thousands: 8 and 8"
     },
     {
-     "id": "s18",
+     "id": "s19",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "step:s17"
+      "step:s18"
      ],
      "result": "compare the next place",
      "reason": "the thousands are equal: go to the next place",
@@ -682,20 +721,20 @@
      "feature": "the digits compared so far are equal"
     },
     {
-     "id": "s19",
+     "id": "s20",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s5#2",
-      "step:s13#2"
+      "step:s6#2",
+      "step:s14#2"
      ],
      "result": ">",
      "reason": "compare the hundreds: 1 and 0"
     },
     {
-     "id": "s20",
+     "id": "s21",
      "rule": "cmp.decide_settled",
      "inputs": [
-      "step:s19"
+      "step:s20"
      ],
      "result": "settled",
      "reason": "the hundreds differ, so that settles it",
@@ -707,11 +746,11 @@
      "feature": "the digits compared so far are equal"
     },
     {
-     "id": "s21",
+     "id": "s22",
      "rule": "cnt.decide_try_again",
      "inputs": [
-      "step:s11",
-      "step:s19"
+      "step:s12",
+      "step:s20"
      ],
      "result": "try another",
      "reason": "8,100 is not below the upper bound: try another",
@@ -723,20 +762,20 @@
      "feature": "the number is above the lower bound and below the upper one"
     },
     {
-     "id": "s22",
+     "id": "s23",
      "rule": "cnt.choose",
      "inputs": [
       "given:low",
-      "step:s2"
+      "step:s3"
      ],
      "result": 7950,
      "reason": "try 7,950 g"
     },
     {
-     "id": "s23",
+     "id": "s24",
      "rule": "pv.split",
      "inputs": [
-      "step:s22"
+      "step:s23"
      ],
      "result": [
       0,
@@ -747,29 +786,29 @@
      "reason": "write that mass, 7,950, in the place-value chart, one digit per place"
     },
     {
-     "id": "s24",
+     "id": "s25",
      "rule": "pv.count_places",
      "inputs": [
-      "step:s23"
+      "step:s24"
      ],
      "result": 4,
      "reason": "count the places of that mass: 4"
     },
     {
-     "id": "s25",
+     "id": "s26",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s24",
-      "step:s8"
+      "step:s25",
+      "step:s9"
      ],
      "result": "=",
      "reason": "4 places and 4 places"
     },
     {
-     "id": "s26",
+     "id": "s27",
      "rule": "cmp.decide_same_places",
      "inputs": [
-      "step:s25"
+      "step:s26"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -781,20 +820,20 @@
      "feature": "one number has more places"
     },
     {
-     "id": "s27",
+     "id": "s28",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s23#3",
-      "step:s7#3"
+      "step:s24#3",
+      "step:s8#3"
      ],
      "result": "=",
      "reason": "compare the thousands: 7 and 7"
     },
     {
-     "id": "s28",
+     "id": "s29",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "step:s27"
+      "step:s28"
      ],
      "result": "compare the next place",
      "reason": "the thousands are equal: go to the next place",
@@ -806,20 +845,20 @@
      "feature": "the digits compared so far are equal"
     },
     {
-     "id": "s29",
+     "id": "s30",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s23#2",
-      "step:s7#2"
+      "step:s24#2",
+      "step:s8#2"
      ],
      "result": "=",
      "reason": "compare the hundreds: 9 and 9"
     },
     {
-     "id": "s30",
+     "id": "s31",
      "rule": "cmp.decide_next_place",
      "inputs": [
-      "step:s29"
+      "step:s30"
      ],
      "result": "compare the next place",
      "reason": "the hundreds are equal: go to the next place",
@@ -831,20 +870,20 @@
      "feature": "the digits compared so far are equal"
     },
     {
-     "id": "s31",
+     "id": "s32",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s23#1",
-      "step:s7#1"
+      "step:s24#1",
+      "step:s8#1"
      ],
      "result": ">",
      "reason": "compare the tens: 5 and 0"
     },
     {
-     "id": "s32",
+     "id": "s33",
      "rule": "cmp.decide_settled",
      "inputs": [
-      "step:s31"
+      "step:s32"
      ],
      "result": "settled",
      "reason": "the tens differ, so that settles it",
@@ -856,20 +895,20 @@
      "feature": "the digits compared so far are equal"
     },
     {
-     "id": "s33",
+     "id": "s34",
      "rule": "cmp.whole",
      "inputs": [
-      "step:s24",
-      "step:s14"
+      "step:s25",
+      "step:s15"
      ],
      "result": "=",
      "reason": "4 places and 4 places"
     },
     {
-     "id": "s34",
+     "id": "s35",
      "rule": "cmp.decide_same_places",
      "inputs": [
-      "step:s33"
+      "step:s34"
      ],
      "result": "line up the places",
      "reason": "the same number of places: compare from the highest place",
@@ -881,20 +920,20 @@
      "feature": "one number has more places"
     },
     {
-     "id": "s35",
+     "id": "s36",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s23#3",
-      "step:s13#3"
+      "step:s24#3",
+      "step:s14#3"
      ],
      "result": "<",
      "reason": "compare the thousands: 7 and 8"
     },
     {
-     "id": "s36",
+     "id": "s37",
      "rule": "cmp.decide_settled",
      "inputs": [
-      "step:s35"
+      "step:s36"
      ],
      "result": "settled",
      "reason": "the thousands differ, so that settles it",
@@ -906,11 +945,11 @@
      "feature": "the digits compared so far are equal"
     },
     {
-     "id": "s37",
+     "id": "s38",
      "rule": "cnt.decide_keep",
      "inputs": [
-      "step:s31",
-      "step:s35"
+      "step:s32",
+      "step:s36"
      ],
      "result": "keep it",
      "reason": "7,950 is inside the range: keep it",
@@ -922,10 +961,10 @@
      "feature": "the number is above the lower bound and below the upper one"
     },
     {
-     "id": "s38",
+     "id": "s39",
      "rule": "ans.state",
      "inputs": [
-      "step:s22"
+      "step:s23"
      ],
      "result": 7950,
      "reason": "7,950 g is more than 7,900 g and less than 8,000 g"

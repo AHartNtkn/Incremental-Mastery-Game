@@ -28,7 +28,8 @@
      "kind": "decision",
      "options": [
       "use a common denominator",
-      "compare each with one half"
+      "compare each with one half",
+      "compare the sizes of the parts"
      ],
      "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
     },
@@ -103,6 +104,109 @@
    ]
   },
   {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.meth_numerators",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ],
+     "result": "compare the sizes of the parts",
+     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare each with one half",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_num_scale_both",
+     "inputs": [
+      "given:a_n",
+      "given:c_n"
+     ],
+     "result": "use the product of the numerators",
+     "reason": "neither 5 nor 3 is a multiple of the other: use 5 × 3",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "the numerators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "given:c_n"
+     ],
+     "result": 15,
+     "reason": "5 × 3"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:c_n",
+      "given:a_d"
+     ],
+     "result": 30,
+     "reason": "3 × 10: each digit moves 1 place up"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:c_n",
+      "given:a_n"
+     ],
+     "result": 15,
+     "reason": "3 × 5"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:c_d",
+      "given:a_n"
+     ],
+     "result": 30,
+     "reason": "6 × 5"
+    },
+    {
+     "id": "s7",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s3",
+      "step:s4",
+      "step:s5",
+      "step:s6"
+     ],
+     "result": "=",
+     "reason": "the same number of parts, and both in thirtieths: the parts are the same size, so the fractions are equal"
+    },
+    {
+     "id": "s8",
+     "rule": "test.is_equal",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": true,
+     "reason": "the fractions are equivalent only if the relation is =: it is"
+    }
+   ]
+  },
+  {
    "method": "taught: comparing by compare each with one half",
    "answer": "step:s7",
    "steps": [
@@ -120,7 +224,8 @@
      "kind": "decision",
      "options": [
       "use a common denominator",
-      "compare each with one half"
+      "compare each with one half",
+      "compare the sizes of the parts"
      ],
      "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
     },

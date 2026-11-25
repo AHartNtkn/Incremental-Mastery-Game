@@ -13,10 +13,28 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s6",
+   "answer": "step:s7",
    "steps": [
     {
      "id": "s1",
+     "rule": "frac.meth_common",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ],
+     "result": "use a common denominator",
+     "reason": "put both over a common denominator",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s2",
      "rule": "frac.decide_scale_both",
      "inputs": [
       "given:a_d",
@@ -33,7 +51,7 @@
      "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "mul.fact",
      "inputs": [
       "given:a_d",
@@ -43,7 +61,7 @@
      "reason": "5 × 9"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "mul.fact",
      "inputs": [
       "given:a_n",
@@ -53,7 +71,7 @@
      "reason": "4 × 9"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "mul.fact",
      "inputs": [
       "given:c_n",
@@ -63,22 +81,125 @@
      "reason": "5 × 5"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s3",
-      "step:s2",
       "step:s4",
-      "step:s2"
+      "step:s3",
+      "step:s5",
+      "step:s3"
      ],
      "result": ">",
      "reason": "both in forty-fifths: compare how many, 36 and 25"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "test.relation",
      "inputs": [
+      "step:s6",
+      "given:op"
+     ],
+     "result": false,
+     "reason": "the statement says <; the fractions say >"
+    }
+   ]
+  },
+  {
+   "method": "taught: comparing by compare the sizes of the parts",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.meth_numerators",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:c_n",
+      "given:c_d"
+     ],
+     "result": "compare the sizes of the parts",
+     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
+     "kind": "decision",
+     "options": [
+      "use a common denominator",
+      "compare the sizes of the parts"
+     ],
+     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_num_scale_both",
+     "inputs": [
+      "given:a_n",
+      "given:c_n"
+     ],
+     "result": "use the product of the numerators",
+     "reason": "neither 4 nor 5 is a multiple of the other: use 4 × 5",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "the numerators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_n",
+      "given:c_n"
+     ],
+     "result": 20,
+     "reason": "4 × 5"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_d",
+      "given:c_n"
+     ],
+     "result": 25,
+     "reason": "5 × 5"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:c_n",
+      "given:a_n"
+     ],
+     "result": 20,
+     "reason": "5 × 4"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:c_d",
+      "given:a_n"
+     ],
+     "result": 36,
+     "reason": "9 × 4"
+    },
+    {
+     "id": "s7",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s3",
+      "step:s4",
       "step:s5",
+      "step:s6"
+     ],
+     "result": ">",
+     "reason": "the same number of parts: twenty-fifths are larger than thirty-sixths, so 20/25 is greater than 20/36"
+    },
+    {
+     "id": "s8",
+     "rule": "test.relation",
+     "inputs": [
+      "step:s7",
       "given:op"
      ],
      "result": false,

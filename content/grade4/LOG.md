@@ -372,7 +372,8 @@ one severe and three medium findings.
     tables. **Creating common numerators** (4.NF.2) joins item 46's
     part-size method: where one numerator is a multiple of the other, the
     fraction with the smaller one is scaled to match, then the sizes of
-    the parts decide. **Doubling** in the perimeter formula is adding the
+    the parts decide ~~(and only then)~~ (item 70: where neither is a
+    multiple, each is scaled by the other's numerator). **Doubling** in the perimeter formula is adding the
     sum to itself at every size (one method, not a size bound). **A goal
     minus what is done** ("wants to read 750 pages … how many are left")
     is a missing part, like "needs … has …"; take away is for an amount
@@ -631,8 +632,9 @@ Review: [`reviews/trace-review-12.md`](reviews/trace-review-12.md).
     the reverse, `frac.via_gap`). A gap route with unequal gaps is
     refused: comparing the missing pieces is then itself a comparison of
     two fractions with different numerators and denominators, so the
-    route does not shorten anything, and 4.NF.2 names only common
-    denominators, common numerators and benchmark fractions as methods.
+    route does not shorten anything~~, and 4.NF.2 names only common
+    denominators, common numerators and benchmark fractions as methods~~
+    (struck by item 72: the equal-gap route is not named there either).
     Each method is a choice keyed by the option picked (§7.15 item 13).
 67. **The different perimeter is found** (MCAS-2024-12c; supersedes the
     reasons kept in items 61, 63 and 65). After the new sides are checked
@@ -658,11 +660,12 @@ Review: [`reviews/trace-review-12.md`](reviews/trace-review-12.md).
     over as a factor pair (`factors_story`, `rel.arrays`; the item is
     unreleased, so the context is the one its description names).
 69. **Why the ones digit is sometimes a step** (restates the item 65
-    reason, which did not describe the bank). Where the place of a digit
+    reason, which did not describe the bank). ~~Where the place of a digit
     is found by a step (`pv.place_of`, in value-of-a-digit and ratio
     items), its value is found by `pv.digit_value` from the digit and the
     place, whatever the place, ones included: the learner applies the
-    place found. In expanded form each place has its own term key fixed by
+    place found.~~ (superseded by item 70: one term key per place
+    everywhere.) In expanded form each place has its own term key fixed by
     the chart's column (`pv.term_*`), and in the ones that term is the
     digit itself: a commit with one possible response carries no evidence
     (item 26), so the digit is written as it is. A ones digit used as a
@@ -671,3 +674,58 @@ Review: [`reviews/trace-review-12.md`](reviews/trace-review-12.md).
     displayed clauses before the counts are placed (review 12 L-3): the
     clauses are on screen (§7.16 rule 9), and the deciding feature is in
     them.
+
+## Trace rework after review 13 (P step 2)
+
+Review: [`reviews/trace-review-13.md`](reviews/trace-review-13.md).
+
+70. **Taught routes added, one key per recognition** (review 13 S-1, M-3,
+    M-4). *Common numerators*: 4.NF.2 says "creating common denominators
+    or numerators" with no multiple condition, so where neither numerator
+    is a multiple of the other, each fraction is scaled by the other's
+    numerator (`frac.decide_num_scale_both`, the rival of "already the
+    same" and "scale one fraction"); the part-size route is offered
+    whenever both numerators are at least 1. *A digit's value*: one key
+    per place everywhere (`pv.term_<place>`), with the place found as an
+    input where a step found it; `pv.digit_value` is gone. Whether the
+    place-generic grain or the per-place grain is right is not decidable
+    from the bank (note 15 §7.8 table: two contexts of one step, settled
+    by transfer), and over-splitting is harmless for the units (Theorem
+    2a), so the finer grain is kept; in the ones the digit is its value
+    (item 69). *Rounding*: the halfway number between the two multiples
+    is taught for 4.NBT.3 (EngageNY grade 4 module 1, topic D, vertical
+    number lines), so `round_to` offers it beside the next-digit rule
+    (`rnd.meth_digit`, `rnd.meth_halfway`): the multiple below, half a
+    unit added, the number compared with that (`compare_big`), then up
+    (`rnd.decide_up_half`, adding one unit) or down
+    (`rnd.decide_down_half`).
+71. **Relations read from figures and found quantities are steps**
+    (review 13 S-2; extends items 38, 45 and 57). A relation behind an
+    operation is read by the same `rel.*` key as from a clause, its
+    quantities as inputs: a part of a full turn is the 360 degrees shared
+    equally (`turn_degrees`), q large units are q equal groups of the
+    factor (every conversion, `unit_times`), a tick's or interval's worth
+    is the span shared equally among the intervals and the ticks to a
+    number are how many groups of it (`dec_plot`, `frac_plot`,
+    `scale_read`), and a count of units in a larger unit is how many
+    groups (`regroup_units`, whose place-value fact no longer states the
+    answer, review 13 L-4). Where a missing factor is a known fact, the
+    recall method is offered as for a clause.
+72. **Smaller rules from review 13.** A whole written as parts is always
+    `frac.whole_as`, then w of them by multiplying (`to_improper`; item
+    51, review 13 M-2). In `other_rectangle` the perimeter method is
+    chosen once, a step only for the first rectangle (review 13 M-1); the
+    given rectangle is drawn with sides that differ, since the item gives
+    a length and a width. A new rectangle that happens to be a square is
+    worked by the rectangle methods: its four sides are written
+    (`geo.rect_sides`), unlike a square given by one side (items 60, 63).
+    A shape fully shaded is 1 whole by `frac.as_whole`, the one key for
+    n/n (review 13 L-1). The refusal of the unequal-gap route rests on its
+    first reason alone (item 66; review 13 L-2). Anchor reasons for
+    `frac.decide_same`, `cmp.decide_take`, `fac.decide_go_on` and the
+    rounding methods are written from their inputs (item 49). **Kept:**
+    MCAS-2025-22 stays a "needs/has" story read as a missing part
+    (review 13 L-3): the item is unreleased and its one-line description
+    names an addend and a sum, which both readings fit; the recognition
+    (`rel.missing_part` against `rel.equation_addend`) has the same
+    pattern sought, a missing part.

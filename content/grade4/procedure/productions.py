@@ -157,6 +157,11 @@ def _half_settles(an, ad, cn, cd):
     a, c = _rel(2 * an, ad), _rel(2 * cn, cd)
     return a != c or a == "="
 
+def _num_scale(v):
+    if v[0] == v[1]:
+        return "already the same"
+    return "scale one fraction" if (v[1] % v[0] == 0 or v[0] % v[1] == 0) else "use the product of the numerators"
+
 def _one_settles(an, ad, cn, cd):
     """Placing each fraction against 1 (4.NF.2: a benchmark such as 1/2; 1 is the other benchmark the bank
     uses) settles the order when they fall on different sides of 1, or both are 1 (review 12 S-1)."""
@@ -169,16 +174,19 @@ def _gap_applies(an, ad, cn, cd):
     return 1 <= an < ad and 1 <= cn < cd and ad - an == cd - cn and ad != cd
 
 def _numerators_apply(an, ad, cn, cd):
-    """Comparing by the sizes of the parts applies when the numerators are equal or one is a multiple of
-    the other (creating common numerators, 4.NF.2)."""
-    return an >= 1 and cn >= 1 and (an == cn and ad != cd or an != cn and (an % cn == 0 or cn % an == 0))
+    """Comparing by the sizes of the parts applies whenever both numerators are at least 1 (creating
+    common numerators, 4.NF.2: equal already, one scaled, or both scaled by the other's numerator;
+    review 13 S-1), unless the fractions are the same."""
+    return an >= 1 and cn >= 1 and (an != cn or ad != cd)
 
 def _rel(a, b):
     return "<" if a < b else ">" if a > b else "="
 
 def _term(k):
-    """A count of one place's units written as a number: 36 tens is 360 (place k)."""
-    return dict(role="execute", arity=1, run=lambda v: v[0] * 10 ** k, in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 999)
+    """A count of one place's units written as a number: 36 tens is 360 (place k). Where the place was
+    found by a step, the place found is an input too (LOG items 36, 70)."""
+    return dict(role="execute", arity=None, run=lambda v: v[0] * 10 ** k,
+                in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 999 and (len(v) == 1 or len(v) == 2 and v[1] == k))
 
 def _add_fact(a, b):
     return _int(a, b) and min(a, b) >= 0 and min(a, b) <= 9 and max(a, b) <= 18 and a + b <= 19
@@ -232,8 +240,13 @@ def _relation(sit):
     """Reading a clause as a relation with one quantity unknown, and putting its known quantities in their
     places (note 43 Q1: which quantities go where is part of the step). Inputs: the clause, the earlier
     clauses it reads with, and any earlier result it refers to (one of the quantities placed, or all)."""
-    return dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and _part(v[0]),
-                check=lambda v, r: any(_matches(a, sit, r) for a in v[0]["asks"]) and all(_part(x) or x in r or x == r for x in v[1:]))
+    def check(v, r):
+        if not _part(v[0]):
+            # the relation read from a figure or from quantities already found, not from a clause (a part of
+            # a full turn, a tick's worth, units converted; review 13 S-2): its quantities are the inputs
+            return r == list(v)
+        return any(_matches(a, sit, r) for a in v[0]["asks"]) and all(_part(x) or x in r or x == r for x in v[1:])
+    return dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and (_part(v[0]) or len(v) == 2 and _int(*v)), check=check)
 
 def _method(sym):
     """Which method finds a missing factor or part where two are taught: the inverse operation, or
@@ -312,7 +325,6 @@ PRODUCTIONS = {
     "pv.place_of": dict(role="recognize", arity=2, run=lambda v: v[0].index(v[1]) if v[1] in v[0] else None,
                         in_bounds=lambda v: isinstance(v[0], list) and _digit(v[1]) and v[0].count(v[1]) == 1),
     # the value of a digit in place k (inputs: the digit, its place found by pv.place_of)
-    "pv.digit_value": dict(role="execute", arity=2, run=lambda v: v[0] * 10 ** v[1], in_bounds=lambda v: _digit(v[0]) and _int(v[1]) and 0 <= v[1] <= 6),
     "pv.count_places": dict(role="recognize", arity=1, run=lambda v: len(v[0]), in_bounds=lambda v: isinstance(v[0], list) and 1 <= len(v[0]) <= 7),
     "pv.ones": dict(role="execute", arity=1, run=lambda v: v[0] % 10, in_bounds=lambda v: _int(v[0]) and 10 <= v[0] <= 99),
     "pv.tens": dict(role="execute", arity=1, run=lambda v: v[0] // 10, in_bounds=lambda v: _int(v[0]) and 10 <= v[0] <= 99),
@@ -400,6 +412,12 @@ PRODUCTIONS = {
     "div.decide_zero": _decision(lambda v: "zero in this place" if v[0] < v[1] else "divide", "zero in this place", 2, lambda v: _int(*v) and 1 <= v[1] <= 9),
 
     # ---- rounding
+    # rounding by the halfway number between the two multiples (EngageNY grade 4 module 1 topic D; review 13
+    # M-4): the method choice, then up or down by the number against the halfway number (input: that relation)
+    "rnd.meth_digit": dict(role="choose", arity=2, picks="look at the next digit", in_bounds=lambda v: _int(*v), check=lambda v, r: r == "look at the next digit"),
+    "rnd.meth_halfway": dict(role="choose", arity=2, picks="find the halfway number", in_bounds=lambda v: _int(*v), check=lambda v, r: r == "find the halfway number"),
+    "rnd.decide_up_half": _decision(lambda v: "round down" if v[0] == "<" else "round up", "round up", 1, lambda v: v[0] in ("<", "=", ">")),
+    "rnd.decide_down_half": _decision(lambda v: "round down" if v[0] == "<" else "round up", "round down", 1, lambda v: v[0] in ("<", "=", ">")),
     "rnd.decide_up": _decision(lambda v: "round up" if v[0] >= 5 else "round down", "round up", 1, lambda v: _digit(v[0])),
     "rnd.decide_down": _decision(lambda v: "round up" if v[0] >= 5 else "round down", "round down", 1, lambda v: _digit(v[0])),
     # a card against the digit in the same place of the least (low) or greatest (high) number in the range
@@ -573,8 +591,9 @@ PRODUCTIONS = {
     "frac.of_parts": dict(role="infer", arity=2, run=lambda v: [v[0], v[1]], in_bounds=lambda v: _int(*v) and v[0] >= 0 and v[1] >= 2),
     # whether two fractions' numerators are the same, or one fraction must be scaled to make them so
     # (inputs: the two numerators; review 11 S-2)
-    "frac.decide_num_same": _decision(lambda v: "already the same" if v[0] == v[1] else "scale one fraction", "already the same", 2, lambda v: _int(*v)),
-    "frac.decide_num_scale": _decision(lambda v: "already the same" if v[0] == v[1] else "scale one fraction", "scale one fraction", 2, lambda v: _int(*v)),
+    "frac.decide_num_same": _decision(_num_scale, "already the same", 2, lambda v: _int(*v) and min(v) >= 1),
+    "frac.decide_num_scale": _decision(_num_scale, "scale one fraction", 2, lambda v: _int(*v) and min(v) >= 1),
+    "frac.decide_num_scale_both": _decision(_num_scale, "use the product of the numerators", 2, lambda v: _int(*v) and min(v) >= 1),
     "frac.as_whole": dict(role="infer", arity=2, run=lambda v: 1, in_bounds=lambda v: _int(*v) and v[0] == v[1] >= 1),
     "eq.decide_difference": dict(role="choose", arity=1, picks="whole − part", in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2,
                                  check=lambda v, r: r == "whole − part"),
