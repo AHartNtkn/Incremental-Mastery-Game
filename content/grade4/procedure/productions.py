@@ -184,7 +184,7 @@ PATTERN = {"equal_groups_total": "product", "area": "product", "join": "sum", "p
            "take_away": "part", "missing_part": "part", "share_equally": "factor", "how_many_groups": "factor",
            "area_side": "factor", "square_side": "factor", "square_area": "square",
            # an equation with an unknown addend, read as a missing part (review 9 M-5); a square's perimeter, 4 × side
-           "equation_addend": "part", "square_perimeter": "product"}
+           "equation_addend": "part", "square_perimeter": "product", "add_to_make": "part"}
 INVERSE = {"product": "×", "sum": "+", "part": "−", "factor": "÷", "square": "√"}
 
 def _missing_mul(k, total):
@@ -537,6 +537,15 @@ PRODUCTIONS = {
     "eq.write_product": dict(role="execute", arity=3, run=lambda v: f"{v[0]} × {v[1]} = {v[2]}", in_bounds=lambda v: _int(*v) and v[0] * v[1] == v[2]),
     # which equation to write for a missing part (inputs: the relation's whole and known part): either is a
     # correct equation, whatever the numbers
+    # a sum of fractions with its value: `a/d + b/d = s/d` (inputs: a, b, s, d)
+    "eq.write_frac_sum": dict(role="execute", arity=4, run=lambda v: f"{v[0]}/{v[3]} + {v[1]}/{v[3]} = {v[2]}/{v[3]}", in_bounds=lambda v: _int(*v) and v[0] + v[1] == v[2] and v[3] >= 1),
+    # which equation to write for a missing factor (input: the relation's total and known factor)
+    "eq.decide_quotient": dict(role="choose", arity=1, picks="total ÷ factor", in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2,
+                               check=lambda v, r: r == "total ÷ factor"),
+    "eq.decide_factor": dict(role="choose", arity=1, picks="factor × ? = total", in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2,
+                             check=lambda v, r: r == "factor × ? = total"),
+    # d/d of a whole is 1 whole (inputs: the parts, the parts in a whole)
+    "frac.as_whole": dict(role="infer", arity=2, run=lambda v: 1, in_bounds=lambda v: _int(*v) and v[0] == v[1] >= 1),
     "eq.decide_difference": dict(role="choose", arity=1, picks="whole − part", in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2,
                                  check=lambda v, r: r == "whole − part"),
     "eq.decide_addend": dict(role="choose", arity=1, picks="part + ? = whole", in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2,
@@ -568,12 +577,6 @@ PRODUCTIONS["meth.double_sum"] = dict(role="choose", arity=1, picks="double a le
                                       check=lambda v, r: r == "double a length plus a width")
 # a whole less several known parts (input: the relation's known quantities, the whole first)
 _SEVERAL = lambda v: len(v) >= 3 and _int(*v)
-# about how many are left, from candidates (inputs: the whole and the known parts): work it out exactly, or
-# round each to the nearest ten first; rounding is a method only where it picks the same candidate
-PRODUCTIONS["est.meth_exact"] = dict(role="choose", arity=None, picks="work it out exactly", in_bounds=_SEVERAL,
-                                     check=lambda v, r: r == "work it out exactly")
-PRODUCTIONS["est.meth_round"] = dict(role="choose", arity=None, picks="round each to the nearest ten first", in_bounds=_SEVERAL,
-                                     check=lambda v, r: r == "round each to the nearest ten first")
 PRODUCTIONS["meth.subtract_each"] = dict(role="choose", arity=None, picks="take each away in turn", in_bounds=_SEVERAL,
                                          check=lambda v, r: r == "take each away in turn")
 PRODUCTIONS["meth.add_known_first"] = dict(role="choose", arity=None, picks="add the known parts first", in_bounds=_SEVERAL,
@@ -748,8 +751,13 @@ CHECKERS = {
     "dec_less_model": lambda g, p, r: 0 < _dec_h(r) < g["model"][1] * (100 // g["model"][0]),
     "perimeter_units": lambda g, p, r: r == [2 * (g["l"] + g["w"]), g["unit"]],
     "area_units": lambda g, p, r: r == [g["l"] * g["w"], "square " + g["unit"]],
+    "frac_add_equation": lambda g, p, r: r == f"{g['nums'][0]}/{g['d']} + {g['nums'][1]}/{g['d']} = {sum(g['nums'])}/{g['d']}",
+    "to_whole": lambda g, p, r: r == [g["d"] - g["n"], g["d"]],
+    "th_expr": lambda g, p, r: r == [10 * g["a"], g["b"]],
+    "th_expr_model": lambda g, p, r: r == [10 * g["models"][0][1], g["models"][1][1]],
+    "model_product_test": lambda g, p, r: r == (len(g["shapes"]) == g["k"] and all(s == [g["a_d"], g["a_n"]] for s in g["shapes"])),
     "equation_and_answer": lambda g, p, r: isinstance(r, list) and len(r) == 2 and r[1] == g["total"] // g["each"] and r[0] in (
-        f"{g['total']} ÷ {g['each']} = {g['letter']}", f"{g['each']} × {g['letter']} = {g['total']}", f"{g['letter']} × {g['each']} = {g['total']}"),
+        f"{g['total']} ÷ {g['each']} = {g['letter']}", f"{g['each']} × {g['letter']} = {g['total']}"),
 }
 
 # ---- single-step problems (anchors written where missing, P step 4): the result of one production on given inputs

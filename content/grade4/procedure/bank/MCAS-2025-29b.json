@@ -25,7 +25,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s5",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
@@ -41,6 +41,32 @@
     },
     {
      "id": "s2",
+     "rule": "eq.decide_quotient",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "total ÷ factor",
+     "reason": "write it as total ÷ factor",
+     "kind": "decision",
+     "options": [
+      "total ÷ factor",
+      "factor × ? = total"
+     ],
+     "feature": "either is a correct equation: the total divided by the known factor, or the known factor times the unknown"
+    },
+    {
+     "id": "s3",
+     "rule": "eq.write_quotient",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1",
+      "given:letter"
+     ],
+     "result": "14 ÷ 7 = n",
+     "reason": "write the equation, with the letter n for the number of pens"
+    },
+    {
+     "id": "s4",
      "rule": "meth.divide",
      "inputs": [
       "step:s1"
@@ -55,18 +81,7 @@
      "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
     },
     {
-     "id": "s3",
-     "rule": "eq.write_quotient",
-     "inputs": [
-      "step:s1#0",
-      "step:s1#1",
-      "given:letter"
-     ],
-     "result": "14 ÷ 7 = n",
-     "reason": "write the equation, with the letter for the number of pens"
-    },
-    {
-     "id": "s4",
+     "id": "s5",
      "rule": "div.fact",
      "inputs": [
       "step:s1#0",
@@ -76,11 +91,11 @@
      "reason": "14 ÷ 7: 7 × 2 = 14"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "ans.state",
      "inputs": [
       "step:s3",
-      "step:s4"
+      "step:s5"
      ],
      "result": [
       "14 ÷ 7 = n",
@@ -92,7 +107,7 @@
   },
   {
    "method": "taught: the unknown from 14 and 7 by ×",
-   "answer": "step:s5",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
@@ -108,6 +123,32 @@
     },
     {
      "id": "s2",
+     "rule": "eq.decide_quotient",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "total ÷ factor",
+     "reason": "write it as total ÷ factor",
+     "kind": "decision",
+     "options": [
+      "total ÷ factor",
+      "factor × ? = total"
+     ],
+     "feature": "either is a correct equation: the total divided by the known factor, or the known factor times the unknown"
+    },
+    {
+     "id": "s3",
+     "rule": "eq.write_quotient",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1",
+      "given:letter"
+     ],
+     "result": "14 ÷ 7 = n",
+     "reason": "write the equation, with the letter n for the number of pens"
+    },
+    {
+     "id": "s4",
      "rule": "meth.recall_factor",
      "inputs": [
       "step:s1"
@@ -122,18 +163,7 @@
      "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
     },
     {
-     "id": "s3",
-     "rule": "eq.write_missing_factor",
-     "inputs": [
-      "step:s1#1",
-      "given:letter",
-      "step:s1#0"
-     ],
-     "result": "7 × n = 14",
-     "reason": "write the equation, with the letter for the number of pens"
-    },
-    {
-     "id": "s4",
+     "id": "s5",
      "rule": "mul.missing_fact",
      "inputs": [
       "step:s1#1",
@@ -143,11 +173,175 @@
      "reason": "7 × what is 14? 2"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "ans.state",
      "inputs": [
       "step:s3",
-      "step:s4"
+      "step:s5"
+     ],
+     "result": [
+      "14 ÷ 7 = n",
+      2
+     ],
+     "reason": "the equation and the number"
+    }
+   ]
+  },
+  {
+   "method": "taught: the equation by factor × ? = total",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.how_many_groups",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      14,
+      7
+     ],
+     "reason": "14 in groups of 7: 7 times the number of groups makes 14, so that number is the missing factor"
+    },
+    {
+     "id": "s2",
+     "rule": "eq.decide_factor",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "factor × ? = total",
+     "reason": "write it as factor × ? = total",
+     "kind": "decision",
+     "options": [
+      "total ÷ factor",
+      "factor × ? = total"
+     ],
+     "feature": "either is a correct equation: the total divided by the known factor, or the known factor times the unknown"
+    },
+    {
+     "id": "s3",
+     "rule": "eq.write_missing_factor",
+     "inputs": [
+      "step:s1#1",
+      "given:letter",
+      "step:s1#0"
+     ],
+     "result": "7 × n = 14",
+     "reason": "write the equation, with the letter n for the number of pens"
+    },
+    {
+     "id": "s4",
+     "rule": "meth.divide",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "÷",
+     "reason": "divide: 14 ÷ 7",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s5",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": 2,
+     "reason": "14 ÷ 7: 7 × 2 = 14"
+    },
+    {
+     "id": "s6",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
+      "step:s5"
+     ],
+     "result": [
+      "7 × n = 14",
+      2
+     ],
+     "reason": "the equation and the number"
+    }
+   ]
+  },
+  {
+   "method": "taught: the equation by factor × ? = total, the unknown from 14 and 7 by ×",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.how_many_groups",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      14,
+      7
+     ],
+     "reason": "14 in groups of 7: 7 times the number of groups makes 14, so that number is the missing factor"
+    },
+    {
+     "id": "s2",
+     "rule": "eq.decide_factor",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "factor × ? = total",
+     "reason": "write it as factor × ? = total",
+     "kind": "decision",
+     "options": [
+      "total ÷ factor",
+      "factor × ? = total"
+     ],
+     "feature": "either is a correct equation: the total divided by the known factor, or the known factor times the unknown"
+    },
+    {
+     "id": "s3",
+     "rule": "eq.write_missing_factor",
+     "inputs": [
+      "step:s1#1",
+      "given:letter",
+      "step:s1#0"
+     ],
+     "result": "7 × n = 14",
+     "reason": "write the equation, with the letter n for the number of pens"
+    },
+    {
+     "id": "s4",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 7 × ? = 14",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "step:s1#1",
+      "step:s1#0"
+     ],
+     "result": 2,
+     "reason": "7 × what is 14? 2"
+    },
+    {
+     "id": "s6",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
+      "step:s5"
      ],
      "result": [
       "7 × n = 14",

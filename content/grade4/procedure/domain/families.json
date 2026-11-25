@@ -1022,13 +1022,13 @@
   "method": null
  },
  {
-  "id": "frac_add_story",
+  "id": "frac_add_equation",
   "givens": [
    "nums",
    "d",
    "story"
   ],
-  "requested": "the sum of two fractions with the same denominator, told as a story, the sum more than 1",
+  "requested": "the equation, with its sum, for a story adding two fractions with the same denominator, the sum more than 1",
   "params": {
    "d": {
     "range": [
@@ -1038,7 +1038,7 @@
    }
   },
   "fixed": {},
-  "checker": "like_sum",
+  "checker": "frac_add_equation",
   "method": null
  },
  {
@@ -1214,6 +1214,26 @@
   },
   "fixed": {},
   "checker": "mixed_missing",
+  "method": null
+ },
+ {
+  "id": "to_whole",
+  "givens": [
+   "n",
+   "d",
+   "story"
+  ],
+  "requested": "the fraction that is added to n/d to make 1 whole",
+  "params": {
+   "d": {
+    "range": [
+     2,
+     12
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "to_whole",
   "method": null
  },
  {
@@ -1406,6 +1426,33 @@
   "method": null
  },
  {
+  "id": "model_product_test",
+  "givens": [
+   "k",
+   "a_n",
+   "a_d",
+   "shapes"
+  ],
+  "requested": "whether the model of equal shapes shows k × a_n/a_d",
+  "params": {
+   "shapes": {
+    "range": [
+     2,
+     5
+    ]
+   },
+   "parts": {
+    "range": [
+     3,
+     8
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "model_product_test",
+  "method": null
+ },
+ {
   "id": "frac_from_model",
   "givens": [
    "shapes"
@@ -1491,12 +1538,12 @@
   "method": null
  },
  {
-  "id": "th_sum",
+  "id": "th_expr",
   "givens": [
    "a",
    "b"
   ],
-  "requested": "a/10 + b/100 as a number of hundredths",
+  "requested": "the expression in hundredths equal to a/10 + b/100",
   "params": {
    "a": {
     "range": [
@@ -1512,7 +1559,31 @@
    }
   },
   "fixed": {},
-  "checker": "th_sum",
+  "checker": "th_expr",
+  "method": null
+ },
+ {
+  "id": "th_expr_model",
+  "givens": [
+   "models"
+  ],
+  "requested": "the expression in hundredths for a tenths model and a hundredths model",
+  "params": {
+   "a": {
+    "range": [
+     1,
+     9
+    ]
+   },
+   "b": {
+    "range": [
+     1,
+     9
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "th_expr_model",
   "method": null
  },
  {
@@ -2748,6 +2819,18 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
+  "id": "step:cnt.shaded",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of cnt.shaded",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cnt.shaded",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
   "id": "step:mix.decide_make_whole",
   "givens": [
    "in0",
@@ -2757,6 +2840,18 @@
   "params": {},
   "fixed": {},
   "checker": "step:mix.decide_make_whole",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:cnt.meth_next",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of cnt.meth_next",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cnt.meth_next",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2785,14 +2880,14 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:rel.how_many_groups",
+  "id": "step:rel.join",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of rel.how_many_groups",
+  "requested": "the result of one step of rel.join",
   "params": {},
   "fixed": {},
-  "checker": "step:rel.how_many_groups",
+  "checker": "step:rel.join",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2809,31 +2904,6 @@
   "params": {},
   "fixed": {},
   "checker": "step:mix.meth_wholes",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:mix.decide_trade",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of mix.decide_trade",
-  "params": {},
-  "fixed": {},
-  "checker": "step:mix.decide_trade",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:dec.read_model",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of dec.read_model",
-  "params": {},
-  "fixed": {},
-  "checker": "step:dec.read_model",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2859,18 +2929,6 @@
   "params": {},
   "fixed": {},
   "checker": "step:frac.decide_scale_both",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:cnt.next",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of cnt.next",
-  "params": {},
-  "fixed": {},
-  "checker": "step:cnt.next",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2910,6 +2968,44 @@
   "params": {},
   "fixed": {},
   "checker": "step:cnt.level",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:rel.add_to_make",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of rel.add_to_make",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rel.add_to_make",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:meth.recall_part",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of meth.recall_part",
+  "params": {},
+  "fixed": {},
+  "checker": "step:meth.recall_part",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:cmp.whole",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of cmp.whole",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cmp.whole",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -3167,6 +3263,42 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
+  "id": "step:rel.how_many_groups",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of rel.how_many_groups",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rel.how_many_groups",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:eq.decide_quotient",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of eq.decide_quotient",
+  "params": {},
+  "fixed": {},
+  "checker": "step:eq.decide_quotient",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:eq.decide_factor",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of eq.decide_factor",
+  "params": {},
+  "fixed": {},
+  "checker": "step:eq.decide_factor",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
   "id": "step:mix.decide_wholes_differ",
   "givens": [
    "in0"
@@ -3260,20 +3392,6 @@
   "params": {},
   "fixed": {},
   "checker": "step:dist.decide_from_number",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:est.meth_exact",
-  "givens": [
-   "in0",
-   "in1",
-   "in2"
-  ],
-  "requested": "the result of one step of est.meth_exact",
-  "params": {},
-  "fixed": {},
-  "checker": "step:est.meth_exact",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },

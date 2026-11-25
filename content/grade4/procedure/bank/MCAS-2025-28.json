@@ -1,6 +1,6 @@
 {
  "id": "MCAS-2025-28",
- "family": "th_sum",
+ "family": "th_expr",
  "numbers": "generated from the description",
  "params": {},
  "givens": {
@@ -23,13 +23,16 @@
     },
     {
      "id": "s2",
-     "rule": "pv.combine",
+     "rule": "ans.state",
      "inputs": [
       "step:s1",
       "given:b"
      ],
-     "result": 56,
-     "reason": "no two of them share a place: write each digit in its place, 56"
+     "result": [
+      50,
+      6
+     ],
+     "reason": "50/100 + 6/100"
     }
    ]
   }

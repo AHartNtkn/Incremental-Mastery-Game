@@ -1,0 +1,42 @@
+{
+ "id": "anchor-rel.add_to_make",
+ "family": "step:rel.add_to_make",
+ "numbers": "written (the inputs of NYSTP-2024-11 step s2)",
+ "params": {},
+ "givens": {
+  "in0": {
+   "text": "Which fraction can be added to 4/12 to make 1 whole?",
+   "asks": [
+    {
+     "situation": "add_to_make",
+     "q": [
+      12,
+      4
+     ]
+    }
+   ]
+  },
+  "in1": 12
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.add_to_make",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": [
+      12,
+      4
+     ],
+     "reason": "the clause reads: what is added to 4 to make 12 is the missing part"
+    }
+   ]
+  }
+ ]
+}

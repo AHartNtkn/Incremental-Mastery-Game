@@ -145,6 +145,7 @@ REL_WHY = {
     "how_many_groups": lambda v: f"{_n(v[0])} in groups of {_n(v[1])}: {_n(v[1])} times the number of groups makes {_n(v[0])}, so that number is the missing factor",
     "area_side": lambda v: f"a rectangle covers {_n(v[0])} square units and one side is {_n(v[1])}: that side times the other makes the area, so the other side is the missing factor",
     "square_area": lambda v: f"a square covers {_n(v[0])} square units: its side times itself makes {_n(v[0])}",
+    "add_to_make": lambda v: f"what is added to {_n(v[1])} to make {_n(v[0])} is the missing part",
     "equation_addend": lambda v: f"the equation: {_n(v[1])} and the unknown make {_n(v[0])}, so the unknown is the missing part",
     "square_perimeter": lambda v: f"a square has {_n(v[0])} equal sides of {_n(v[1])}: the distance around is {_n(v[0])} times the side",
     "square_side": lambda v: f"a square's {_n(v[1])} equal sides make {_n(v[0])} around: {_n(v[1])} times the side makes {_n(v[0])}, so the side is the missing factor",
@@ -164,7 +165,7 @@ class Op:
         self.value, self.ref = value, None
 
 
-def setup(t, part, i=0, extra=(), why=None, show=None):
+def setup(t, part, i=0, extra=(), why=None, show=None, then=None):
     """Read a clause as a relation and put its known quantities in place (rel.*, keyed by the pattern
     sought), then, where two methods are taught, choose one (meth.*). part: the clause (a Ref); i: which
     of its asks; extra: earlier results the clause refers to. Returns (the method, [operand Refs]): the
@@ -183,6 +184,8 @@ def setup(t, part, i=0, extra=(), why=None, show=None):
         extra = [sides]
     r = t.step(f"rel.{sit}", [part, *ctx, *extra], why or REL_WHY[sit](q) + (f" ({show})" if show else ""), result=q)
     xs = [r[k] for k in range(len(q))]
+    if then:      # what is done with the relation before it is worked (an equation written from it)
+        then(Ref(r.ref, r.value), xs)
     methods = P._methods(ask)
     sym = t.pick(f"{part.ref}/{i}", methods, "the unknown from " + " and ".join(_n(x) for x in q))
     if len(methods) == 1:

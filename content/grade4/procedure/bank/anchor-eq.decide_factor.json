@@ -1,0 +1,35 @@
+{
+ "id": "anchor-eq.decide_factor",
+ "family": "step:eq.decide_factor",
+ "numbers": "written (the inputs of MCAS-2025-29b step s2)",
+ "params": {},
+ "givens": {
+  "in0": [
+   14,
+   7
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "eq.decide_factor",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "factor × ? = total",
+     "reason": "write it as factor × ? = total",
+     "kind": "decision",
+     "options": [
+      "total ÷ factor",
+      "factor × ? = total"
+     ],
+     "feature": "either is a correct equation: the total divided by the known factor, or the known factor times the unknown"
+    }
+   ]
+  }
+ ]
+}

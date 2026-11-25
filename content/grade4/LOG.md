@@ -515,7 +515,8 @@ items); only the facts used are recorded here.
     (`cmp.decide_take`/`keep`). Working it out exactly always settles it;
     rounding each amount to the nearest ten first is a second method
     where it picks the same option (here 340, nearest 350), and refused
-    where it would not (`est.meth_exact`, `est.meth_round`). The story no
+    where it would not (`est.meth_exact`, `est.meth_round`). ~~Rounding
+    as a second method~~ is withdrawn by item 62. The story no
     longer states a rounding.
 60. **Perimeter** (amends item 46). A rectangle's perimeter has three
     traced methods: add the four sides, double a length plus a width, and
@@ -524,7 +525,8 @@ items); only the facts used are recorded here.
     4 × its side: the square's 4 equal sides are `geo.side_count`, the
     one key for that recognition, and `rel.square_perimeter` reads the
     clause; adding a square's four equal sides is refused (§7.16 rule 11),
-    since the square interface takes the side count and the side.
+    ~~since the square interface takes the side count and the side~~
+    (reason replaced in item 63).
 61. **Smaller rules from review 9.** Trading a whole writes it as parts
     (`frac.whole_as`, item 51). Decimal counts are compared with their
     shared unit as an input (`frac.cmp_like`), as fractions are. A card
@@ -535,3 +537,43 @@ items); only the facts used are recorded here.
     different rectangle with the same area has a different perimeter, and
     the item's answer is the sides. `pv.place_ratio` stays one step: the
     digits are the same and the learner reads how far they moved.
+
+## Trace rework after review 10 (P step 2)
+
+Review 10 ([reviews/trace-review-10.md](reviews/trace-review-10.md)) found
+three severe and three medium findings.
+
+62. **Equations, all of them** (extends item 58). An item that asks for an
+    equation for a sum of fractions writes it with its sum
+    (`eq.write_frac_sum`; MCAS-2025-39). For a missing factor the
+    equation's form (`total ÷ k = x` or `k × x = total`) is a decision of
+    its own (`eq.decide_quotient`, `eq.decide_factor`), made after the
+    relation is read and before it is solved, so every form meets every
+    solving method (NYSTP-2026-41, MCAS-2025-29b, NYSTP-2025-17); the
+    method keys (`meth.divide`, `meth.recall_factor`) record only how the
+    unknown is found. NYSTP-2026-41 uses the item's letter, b. "Which
+    fraction can be added to 4/12 to make 1 whole?" is its own reading
+    (`rel.add_to_make`), after writing the whole as parts, with both of
+    item 28's routes (`meth.subtract`, `meth.recall_part` with
+    `add.missing_fact`; NYSTP-2024-11, family `to_whole`). **Closest
+    option:** rounding first is withdrawn as a method (item 59): whether it
+    picks the right option cannot be read at the choice, only checked
+    after, so it is refused and the exact route is the one traced.
+    **Expressions in hundredths:** an item that asks for the equivalent
+    expression answers with it (`th_expr`, MCAS-2025-28; `th_expr_model`,
+    which reads the two models, MCAS-2026-3). "Which model shows the
+    product" is a test of the keyed model (item 2; `model_product_test`,
+    MCAS-2025-30).
+63. **Smaller rules from review 10.** Counts of tenths or hundredths are
+    compared with their unit as an input everywhere (`frac.cmp_like`).
+    A sum of fractions with whole terms (6/6) has a wholes-first route that
+    reads each as 1 whole (`frac.as_whole`; NYSTP-2024-35). **Reason for
+    refusing to add a square's four sides** (item 60): the square's sides
+    are one length four times, so their sum is 4 × side by the meaning of
+    multiplication as equal groups (3.OA.1), and 4.MD.3 gives the square's
+    perimeter by its formula; the rectangle, whose sides differ, keeps the
+    adding route. **Kept:** a one-place quotient below ten groups stays one
+    `div.qdigit` (review 6 L-5); the order of trying cards for "any" is
+    free (item 35), so a card tried is not a step; the different
+    perimeter of another rectangle with the same area is not traced
+    (item 61).

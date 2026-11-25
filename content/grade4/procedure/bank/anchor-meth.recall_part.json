@@ -1,0 +1,35 @@
+{
+ "id": "anchor-meth.recall_part",
+ "family": "step:meth.recall_part",
+ "numbers": "written (the inputs of NYSTP-2024-11 step s3)",
+ "params": {},
+ "givens": {
+  "in0": [
+   12,
+   4
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "meth.recall_part",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "+",
+     "reason": "recall the fact: 4 + ? = 12",
+     "kind": "decision",
+     "options": [
+      "−",
+      "+"
+     ],
+     "feature": "either finds the missing part: subtracting, or recalling the addition fact, which is one the learner knows"
+    }
+   ]
+  }
+ ]
+}

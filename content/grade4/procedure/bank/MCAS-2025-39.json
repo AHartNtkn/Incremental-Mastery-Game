@@ -1,6 +1,6 @@
 {
  "id": "MCAS-2025-39",
- "family": "frac_add_story",
+ "family": "frac_add_equation",
  "numbers": "generated from the description",
  "params": {},
  "givens": {
@@ -11,7 +11,7 @@
   "d": 4,
   "story": [
    {
-    "text": "A recipe uses 2/4 cup of milk and 3/4 cup of water. How many cups of liquid does it use in all?",
+    "text": "A recipe uses 2/4 cup of milk and 3/4 cup of water. Write the equation that shows how many cups of liquid it uses in all.",
     "asks": [
      {
       "situation": "join",
@@ -53,16 +53,15 @@
     },
     {
      "id": "s3",
-     "rule": "ans.state",
+     "rule": "eq.write_frac_sum",
      "inputs": [
+      "step:s1#0",
+      "step:s1#1",
       "step:s2",
       "given:d"
      ],
-     "result": [
-      5,
-      4
-     ],
-     "reason": "same-size parts: 5/4"
+     "result": "2/4 + 3/4 = 5/4",
+     "reason": "same-size parts: 2/4 + 3/4 = 5/4"
     }
    ]
   }

@@ -1,35 +1,70 @@
 {
  "id": "MCAS-2026-3",
- "family": "th_sum",
+ "family": "th_expr_model",
  "numbers": "generated from the description",
  "params": {},
  "givens": {
-  "a": 4,
-  "b": 5
+  "models": [
+   [
+    10,
+    4
+   ],
+   [
+    100,
+    37
+   ]
+  ]
  },
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s2",
+   "answer": "step:s4",
    "steps": [
     {
      "id": "s1",
+     "rule": "dec.read_model",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": [
+      4,
+      10
+     ],
+     "reason": "the first model is cut into 10 equal parts: count the shaded ones"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.read_model",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": [
+      37,
+      100
+     ],
+     "reason": "the second model is cut into 100 equal parts: count the shaded ones"
+    },
+    {
+     "id": "s3",
      "rule": "pv.times10",
      "inputs": [
-      "given:a"
+      "step:s1#0"
      ],
      "result": 40,
      "reason": "each tenth is ten hundredths: 4 tenths = 40 hundredths"
     },
     {
-     "id": "s2",
-     "rule": "pv.combine",
+     "id": "s4",
+     "rule": "ans.state",
      "inputs": [
-      "step:s1",
-      "given:b"
+      "step:s3",
+      "step:s2#0"
      ],
-     "result": 45,
-     "reason": "no two of them share a place: write each digit in its place, 45"
+     "result": [
+      40,
+      37
+     ],
+     "reason": "40/100 + 37/100"
     }
    ]
   }

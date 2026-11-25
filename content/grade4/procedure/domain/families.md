@@ -120,14 +120,14 @@ Find the sum of fractions with the same denominator d. Givens: nums, d. Checker:
 ## frac_sub_like
 Find the difference of two fractions with the same denominator, each shown by a shaded model (the larger first). Givens: models. Checker: `model_difference`. Items: MCAS-2024-6.
 
-## frac_add_story
-Find the sum of two fractions with the same denominator, told as a story, the sum more than 1. Givens: nums, d, story. Checker: `like_sum`. Items: MCAS-2025-39.
+## frac_add_equation
+Find the equation, with its sum, for a story adding two fractions with the same denominator, the sum more than 1. Givens: nums, d, story. Checker: `frac_add_equation`. Items: MCAS-2025-39.
 
 ## frac_from_whole_story
 Find what is left of one whole after taking away nums/d, told as a story. Givens: nums, d, story. Checker: `from_whole`. Items: NYSTP-2026-2.
 
 ## frac_from_whole
-Find what is left of one whole after taking away nums/d. Givens: nums, d. Checker: `from_whole`. Items: MCAS-2025-3b, NYSTP-2024-11.
+Find what is left of one whole after taking away nums/d. Givens: nums, d. Checker: `from_whole`. Items: MCAS-2025-3b.
 
 ## frac_sum_test
 Find whether the sum of nums/d equals t_n/d. Givens: nums, d, t_n. Checker: `sum_test`. Items: MCAS-2025-3c, NYSTP-2025-13.
@@ -143,6 +143,9 @@ Find the number to add to w1 n1/d to make w2 n2/d, told as a story. Givens: w1, 
 
 ## mixed_missing_eq
 Find the unknown addend of w1 n1/d + ? = w2 n2/d, shown as an equation. Givens: w1, n1, w2, n2, d, story. Checker: `mixed_missing`. Items: NYSTP-2025-27.
+
+## to_whole
+Find the fraction that is added to n/d to make 1 whole. Givens: n, d, story. Checker: `to_whole`. Items: NYSTP-2024-11.
 
 ## mixed_from_model
 Find the mixed number shown by equal shapes, each cut into the same number of equal parts. Givens: shapes. Checker: `mixed_from_model`. Items: NYSTP-2026-37.
@@ -163,7 +166,10 @@ Find whether k × a_n/a_d equals m × c_n/c_d. Givens: k, a_n, a_d, m, c_n, c_d.
 Find whether k × a_n/a_d is more than 1. Givens: k, a_n, a_d. Checker: `more_than_one`. Items: NYSTP-2024-42.
 
 ## model_product
-Find the product shown by equal shapes with the same fraction shaded. Givens: shapes. Checker: `model_product`. Items: MCAS-2025-30, NYSTP-2026-24.
+Find the product shown by equal shapes with the same fraction shaded. Givens: shapes. Checker: `model_product`. Items: NYSTP-2026-24.
+
+## model_product_test
+Find whether the model of equal shapes shows k × a_n/a_d. Givens: k, a_n, a_d, shapes. Checker: `model_product_test`. Items: MCAS-2025-30.
 
 ## frac_from_model
 Find the fraction shown by equal shapes, each cut into the same number of parts, as one fraction. Givens: shapes. Checker: `model_sum`. Items: NYSTP-2026-30.
@@ -174,8 +180,11 @@ Find days × (the sum of nums/d), as a mixed number, told as a story. Givens: nu
 ## mixed_sum_test
 Find whether wholes + the sum of nums/d equals t_w t_n/d. Givens: wholes, nums, d, t_w, t_n. Checker: `mixed_sum_test`. Items: MCAS-2026-4, NYSTP-2024-35.
 
-## th_sum
-Find a/10 + b/100 as a number of hundredths. Givens: a, b. Checker: `th_sum`. Items: MCAS-2025-28, MCAS-2026-3.
+## th_expr
+Find the expression in hundredths equal to a/10 + b/100. Givens: a, b. Checker: `th_expr`. Items: MCAS-2025-28.
+
+## th_expr_model
+Find the expression in hundredths for a tenths model and a hundredths model. Givens: models. Checker: `th_expr_model`. Items: MCAS-2026-3.
 
 ## th_missing
 Find the tenths that make ?/10 + b/100 = t/100. Givens: b, t, story. Checker: `th_missing_tenths`. Items: MCAS-2024-5, MCAS-2026-19.

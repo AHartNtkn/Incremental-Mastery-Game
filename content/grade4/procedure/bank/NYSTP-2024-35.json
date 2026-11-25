@@ -20,7 +20,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s13",
+   "answer": "step:s11",
    "steps": [
     {
      "id": "s1",
@@ -48,63 +48,73 @@
     },
     {
      "id": "s2",
-     "rule": "add.fact",
+     "rule": "frac.as_whole",
      "inputs": [
       "given:nums#0",
-      "given:nums#1"
+      "given:d"
      ],
-     "result": 12,
-     "reason": "6 + 6"
+     "result": 1,
+     "reason": "6/6 is 1 whole"
     },
     {
      "id": "s3",
-     "rule": "add.fact",
+     "rule": "frac.as_whole",
      "inputs": [
-      "step:s2",
-      "given:nums#2"
+      "given:nums#1",
+      "given:d"
      ],
-     "result": 13,
-     "reason": "12 + 1"
+     "result": 1,
+     "reason": "6/6 is 1 whole"
     },
     {
      "id": "s4",
      "rule": "add.fact",
      "inputs": [
-      "step:s3",
-      "given:nums#3"
+      "step:s2",
+      "step:s3"
      ],
-     "result": 14,
-     "reason": "13 + 1"
+     "result": 2,
+     "reason": "1 + 1"
     },
     {
      "id": "s5",
      "rule": "add.fact",
      "inputs": [
-      "step:s4",
-      "given:nums#4"
+      "given:nums#2",
+      "given:nums#3"
      ],
-     "result": 15,
-     "reason": "14 + 1"
+     "result": 2,
+     "reason": "1 + 1"
     },
     {
      "id": "s6",
      "rule": "add.fact",
      "inputs": [
       "step:s5",
-      "given:nums#5"
+      "given:nums#4"
      ],
-     "result": 16,
-     "reason": "15 + 1"
+     "result": 3,
+     "reason": "2 + 1"
     },
     {
      "id": "s7",
-     "rule": "mix.decide_make_whole",
+     "rule": "add.fact",
      "inputs": [
       "step:s6",
+      "given:nums#5"
+     ],
+     "result": 4,
+     "reason": "3 + 1"
+    },
+    {
+     "id": "s8",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "step:s7",
       "given:d"
      ],
-     "result": "make a whole",
-     "reason": "16 parts are at least 6: they make wholes",
+     "result": "keep the fraction",
+     "reason": "4 parts are less than a whole: keep them as a fraction",
      "kind": "decision",
      "options": [
       "make a whole",
@@ -113,61 +123,31 @@
      "feature": "the parts make at least one whole"
     },
     {
-     "id": "s8",
-     "rule": "div.qdigit",
-     "inputs": [
-      "step:s6",
-      "given:d"
-     ],
-     "result": 2,
-     "reason": "how many 6s fit in 16? 2"
-    },
-    {
      "id": "s9",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s8",
-      "given:d"
-     ],
-     "result": 12,
-     "reason": "2 groups of 6 use up 12"
-    },
-    {
-     "id": "s10",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s6",
-      "step:s9"
-     ],
-     "result": 4,
-     "reason": "16 − 12"
-    },
-    {
-     "id": "s11",
      "rule": "test.equal",
      "inputs": [
-      "step:s8",
+      "step:s4",
       "given:t_w"
      ],
      "result": true,
      "reason": "2 wholes and 2 wholes"
     },
     {
-     "id": "s12",
+     "id": "s10",
      "rule": "test.equal",
      "inputs": [
-      "step:s10",
+      "step:s7",
       "given:t_n"
      ],
      "result": true,
      "reason": "4 parts over and 4 parts over"
     },
     {
-     "id": "s13",
+     "id": "s11",
      "rule": "logic.and",
      "inputs": [
-      "step:s11",
-      "step:s12"
+      "step:s9",
+      "step:s10"
      ],
      "result": true,
      "reason": "equal when both the wholes and the parts over match"

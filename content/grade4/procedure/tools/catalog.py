@@ -25,7 +25,7 @@ import itertools
 from teacher import (Ref, times_one, Trace, missing_part_of, choose_checked, ans, against_half, range_method, RANGE_METHODS, mix_method, MIX_METHODS, setup, unknown, make_wholes, chart, compose, as_number, term, expanded, column_add, column_sub,
                      add_any, sub_any, sub_many, add_many, multiply, divide, quotient, divides, partner, pair_decision, factor_pairs, compare_big, count_places,
                      round_to, common_scale, frac_compare, to_improper, compare_mixed, mixed_add, mixed_sub,
-                     mixed_answer, read_dec, PLACE, P)
+                     mixed_answer, read_dec, PLACE, P, REL_WHY)
 
 FAMILIES = {}
 
@@ -738,8 +738,8 @@ class FracSubLike:
         return ans(t, [s_, parts], f"same-size parts: {s_.value}/{parts.value}")
 
 
-@family("frac_add_story", ["nums", "d", "story"], "the sum of two fractions with the same denominator, told as a story, the sum more than 1",
-        {"d": {"range": [3, 12]}}, "like_sum")
+@family("frac_add_equation", ["nums", "d", "story"], "the equation, with its sum, for a story adding two fractions with the same denominator, the sum more than 1",
+        {"d": {"range": [3, 12]}}, "frac_add_equation")
 class FracAddStory:
     def draw(r):
         d = r.randint(3, 12)
@@ -748,14 +748,14 @@ class FracAddStory:
 
     def tell(g):
         a, b, d = g["nums"][0], g["nums"][1], g["d"]
-        return {**g, "story": [Pt(f"A recipe uses {a}/{d} cup of milk and {b}/{d} cup of water. How many cups of liquid does it use in all?",
+        return {**g, "story": [Pt(f"A recipe uses {a}/{d} cup of milk and {b}/{d} cup of water. Write the equation that shows how many cups of liquid it uses in all.",
                                   A("join", [a, b]))]}
 
     def solve(t):
         d = t.givens["d"]
         o, xs = setup(t, t.g("story")[0], show=" + ".join(f"{n}/{d}" for n in t.givens["nums"]))
         s_ = add_many(t, xs, "the parts")
-        return ans(t, [s_, t.g("d")], f"same-size parts: {s_.value}/{d}")
+        return ans(t, [t.step("eq.write_frac_sum", [xs[0], xs[1], s_, t.g("d")], f"same-size parts: {xs[0].value}/{d} + {xs[1].value}/{d} = {s_.value}/{d}")])
 
 
 @family("frac_from_whole_story", ["nums", "d", "story"], "what is left of one whole after taking away nums/d, told as a story",
@@ -878,6 +878,23 @@ class MixedMissingEq(MixedMissing):
     def tell(g):
         w1, n1, w2, n2, d = (g[k] for k in ("w1", "n1", "w2", "n2", "d"))
         return {**g, "story": [Pt(f"{w1} {n1}/{d} + □ = {w2} {n2}/{d}. What goes in the box?", A("equation_addend", [w2, n2, w1, n1]))]}
+
+
+@family("to_whole", ["n", "d", "story"], "the fraction that is added to n/d to make 1 whole", {"d": {"range": [2, 12]}}, "to_whole")
+class ToWhole:
+    def draw(r):
+        d = r.randint(2, 12)
+        return {"n": r.randint(1, d - 1), "d": d}
+
+    def tell(g):
+        return {**g, "story": [Pt(f"Which fraction can be added to {g['n']}/{g['d']} to make 1 whole?", A("add_to_make", [g["d"], g["n"]]))]}
+
+    def solve(t):
+        d = t.g("d")
+        w = t.step("frac.whole_as", [d], f"1 whole is {d.value}/{d.value}")
+        o, xs = setup(t, t.g("story")[0], extra=[w], show=f"1 = {d.value}/{d.value}")
+        n = unknown(t, o.value, xs, lambda a, b: sub_any(t, a, b, "the parts in a whole", "the parts given"))
+        return ans(t, [n, d], f"{n.value}/{d.value}")
 
 
 @family("mixed_from_model", ["shapes"], "the mixed number shown by equal shapes, each cut into the same number of equal parts",
@@ -1017,6 +1034,29 @@ class ModelProduct:
         return ans(t, [cnt, first, parts], f"{cnt.value} groups of {first.value}/{parts.value}: {cnt.value} × {first.value}/{parts.value}")
 
 
+@family("model_product_test", ["k", "a_n", "a_d", "shapes"], "whether the model of equal shapes shows k × a_n/a_d",
+        {"shapes": {"range": [2, 5]}, "parts": {"range": [3, 8]}}, "model_product_test")
+class ModelProductTest:
+    def draw(r, unit=False):
+        p, k = r.randint(3, 8), r.randint(2, 4)
+        n = 1 if unit else r.randint(1, p - 1)
+        return {"k": k, "a_n": n, "a_d": p, "shapes": [[p, n]] * k}
+
+    def solve(t):
+        sh = items(t, "shapes")
+        cnt = t.step("cnt.items", [t.g("shapes")], "count the shapes")
+        a = t.step("test.equal", [cnt, t.g("k")], f"{cnt.value} shapes for {t.givens['k']} groups")
+        parts = same_parts(t, sh)
+        first = t.step("cnt.shaded", [sh[0]], "count the shaded parts of the first shape")
+        for i, s_ in enumerate(sh[1:], 2):
+            x = t.step("cnt.shaded", [s_], f"count the shaded parts of shape {i}")
+            t.step("test.equal", [x, first], f"shape {i} has {x.value} shaded, the same as the first")
+        b = t.step("test.equal", [first, t.g("a_n")], f"{first.value} shaded in each, against {t.givens['a_n']}")
+        c = t.step("test.equal", [parts, t.g("a_d")], f"{parts.value} parts in each, against {t.givens['a_d']}")
+        ab = t.step("logic.and", [a, b], "the groups and the parts shaded both match" if a.value and b.value else "not both match")
+        return ans(t, [t.step("logic.and", [ab, c], "and the size of the parts" + (": the model shows the product" if ab.value and c.value else ""))])
+
+
 @family("frac_from_model", ["shapes"], "the fraction shown by equal shapes, each cut into the same number of parts, as one fraction",
         {"shapes": {"range": [2, 4]}, "parts": {"range": [3, 8]}}, "model_sum")
 class FracFromModel:
@@ -1086,7 +1126,21 @@ class MixedSumTest:
             s = add_many(t, parts + items(t, "nums"), "the parts")
             tgt = to_improper(t, t.g("t_w"), t.g("t_n"), d) if t.givens["t_w"] else t.g("t_n")
             return ans(t, [t.step("test.equal", [s, tgt], f"{s.value} parts and {tgt.value} parts")])
-        s = add_many(t, items(t, "nums"), "the parts")
+        nums = items(t, "nums")
+        ones = [t.step("frac.as_whole", [x, d], f"{x.value}/{d.value} is 1 whole") for x in nums if x.value == d.value]
+        rest = [x for x in nums if x.value != d.value]
+        if ones and rest:
+            # the whole terms are counted as wholes, the rest added as parts and made into wholes if they can
+            wsum = ones[0] if len(ones) == 1 else add_many(t, ones, "the wholes")
+            s = rest[0] if len(rest) == 1 else add_many(t, rest, "the parts")
+            w2, n = make_wholes(t, s, d)
+            w = wsum if w2 is None else add_any(t, wsum, w2, "the whole terms", "the wholes the parts make")
+            if t.givens["wholes"]:
+                w = add_any(t, t.g("wholes"), w, "the whole given", "the wholes found")
+            a = t.step("test.equal", [w, t.g("t_w")], f"{w.value} wholes and {t.givens['t_w']} wholes")
+            b = t.step("test.equal", [n, t.g("t_n")], f"{n.value} parts over and {t.givens['t_n']} parts over")
+            return ans(t, [t.step("logic.and", [a, b], "equal when both the wholes and the parts over match")])
+        s = add_many(t, nums, "the parts")
         w, n = make_wholes(t, s, d)
         if w is None:
             w = t.g("wholes")
@@ -1098,14 +1152,27 @@ class MixedSumTest:
 
 
 # ============================================================ tenths and hundredths, decimals
-@family("th_sum", ["a", "b"], "a/10 + b/100 as a number of hundredths", {"a": {"range": [1, 9]}, "b": {"range": [1, 9]}}, "th_sum")
-class THSum:
+@family("th_expr", ["a", "b"], "the expression in hundredths equal to a/10 + b/100", {"a": {"range": [1, 9]}, "b": {"range": [1, 9]}}, "th_expr")
+class THExpr:
     def draw(r):
         return {"a": r.randint(1, 9), "b": r.randint(1, 9)}
 
     def solve(t):
         h = t.step("pv.times10", [t.g("a")], f"each tenth is ten hundredths: {t.givens['a']} tenths = {t.givens['a'] * 10} hundredths")
-        return ans(t, [add_any(t, h, t.g("b"), "the hundredths from the tenths", "the hundredths")])
+        return ans(t, [h, t.g("b")], f"{h.value}/100 + {t.givens['b']}/100")
+
+
+@family("th_expr_model", ["models"], "the expression in hundredths for a tenths model and a hundredths model", {"a": {"range": [1, 9]}, "b": {"range": [1, 9]}}, "th_expr_model")
+class THExprModel:
+    def draw(r):
+        return {"models": [[10, r.randint(1, 9)], [100, r.randint(1, 99)]]}
+
+    def solve(t):
+        m = items(t, "models")
+        a = t.step("dec.read_model", [m[0]], "the first model is cut into 10 equal parts: count the shaded ones")
+        b = t.step("dec.read_model", [m[1]], "the second model is cut into 100 equal parts: count the shaded ones")
+        h = t.step("pv.times10", [a[0]], f"each tenth is ten hundredths: {a.value[0]} tenths = {a.value[0] * 10} hundredths")
+        return ans(t, [h, b[0]], f"{h.value}/100 + {b.value[0]}/100")
 
 
 @family("th_missing", ["b", "t", "story"], "the tenths that make ?/10 + b/100 = t/100", {"b": {"range": [1, 9]}, "t": {"range": [11, 99]}}, "th_missing_tenths")
@@ -1257,9 +1324,9 @@ class DecBetween:
         else:
             out = n2.value + (n2.value - n1.value) // 2
             n = choose_checked(t, [n1, n2], (n1.value + n2.value) // 2, out if out <= 99 else None,
-                               lambda n: [t.step("cmp.whole", [n, n1], f"{n.value} against {n1.value}"), t.step("cmp.whole", [n, n2], f"{n.value} against {n2.value}")])
+                               lambda n: [t.step("frac.cmp_like", [n, D, n1, D], f"{n.value} against {n1.value}"), t.step("frac.cmp_like", [n, D, n2, D], f"{n.value} against {n2.value}")])
         if t.steps[-1]["rule"] == "cnt.next":
-            t.step("cmp.whole", [n, n2], f"{n.value} is less than {n2.value}")
+            t.step("frac.cmp_like", [n, D, n2, D], f"{n.value} is less than {n2.value}")
         return ans(t, [t.step("dec.write", [n, D], f"{n.value} {'hundredths' if D.value == 100 else 'tenths'} as a decimal")])
 
 
@@ -1274,7 +1341,7 @@ class DecLess:
             n = t.step("cnt.prev", [xn], f"one less: {xn.value - 1}")
         else:
             n = choose_checked(t, [xn], max(1, xn.value // 2), xn.value + max(1, xn.value // 2) if xn.value + max(1, xn.value // 2) <= 99 else None,
-                               lambda n: [t.step("cmp.whole", [n, xn], f"{n.value} against {xn.value}")])
+                               lambda n: [t.step("frac.cmp_like", [n, xd, xn, xd], f"{n.value} against {xn.value}")])
         return ans(t, [t.step("dec.write", [n, xd], f"{n.value} {'hundredths' if xd.value == 100 else 'tenths'} as a decimal")])
 
 
@@ -1290,7 +1357,7 @@ class DecLessModel:
             n = t.step("cnt.prev", [xn], f"one less: {xn.value - 1}")
         else:
             n = choose_checked(t, [xn], max(1, xn.value // 2), xn.value + max(1, xn.value // 2) if xn.value + max(1, xn.value // 2) <= 99 else None,
-                               lambda n: [t.step("cmp.whole", [n, xn], f"{n.value} against {xn.value}")])
+                               lambda n: [t.step("frac.cmp_like", [n, xd, xn, xd], f"{n.value} against {xn.value}")])
         return ans(t, [t.step("dec.write", [n, xd], f"{n.value} {'hundredths' if xd.value == 100 else 'tenths'} as a decimal")])
 
 
@@ -1302,13 +1369,13 @@ class DecClosest:
         return {"x": f"0.{xs[0]:02d}", "cands": [f"0.{v:02d}" for v in xs[1:]]} if len(set(d)) == 3 else None
 
     def solve(t):
-        x, _ = read_dec(t, t.g("x"))
+        x, xd = read_dec(t, t.g("x"))
         best, bestd = None, None
         opts = (["take the new one", "keep the one you have"], "the new candidate is closer than the best so far")
         dopts = (["take the number from it", "take it from the number"], "the candidate is above the number")
         for c in items(t, "cands"):
-            cn, _ = read_dec(t, c)
-            rel = t.step("cmp.whole", [cn, x], f"is {cn.value} above or below {x.value}?")
+            cn, cd = read_dec(t, c)
+            rel = t.step("frac.cmp_like", [cn, cd, x, xd], f"is {cn.value} above or below {x.value}?")
             if rel.value == ">":
                 t.step("dist.decide_from_candidate", [rel], f"{cn.value} is above {x.value}: the distance is {cn.value} − {x.value}", dopts)
                 dist = sub_any(t, cn, x, "the candidate", "the number")
@@ -1318,7 +1385,7 @@ class DecClosest:
             if best is None:
                 best, bestd = c, dist
                 continue
-            rr = t.step("cmp.whole", [dist, bestd], f"{dist.value} hundredths away, against {bestd.value} for the best so far")
+            rr = t.step("frac.cmp_like", [dist, xd, bestd, xd], f"{dist.value} hundredths away, against {bestd.value} for the best so far")
             if rr.value == "<":
                 t.step("cmp.decide_take", [rr], f"{c.value} is closer", opts)
                 best, bestd = c, dist
@@ -1652,6 +1719,19 @@ class AngleMissing:
 
 
 EQ_FORMS = ["whole − part", "part + ? = whole"]
+FACTOR_FORMS = ["total ÷ factor", "factor × ? = total"]
+
+
+def factor_equation(t, rel, xs, L, what):
+    """An equation for a missing factor, with a letter for it: `total ÷ k = x` or `k × x = total`. Either is
+    correct whatever the numbers, so the form is a decision of its own, apart from how it is solved."""
+    f = t.pick(f"equation_form/{rel.ref}", FACTOR_FORMS, "the equation")
+    t.step("eq.decide_quotient" if f == FACTOR_FORMS[0] else "eq.decide_factor", [rel], f"write it as {f}",
+           (FACTOR_FORMS, "either is a correct equation: the total divided by the known factor, or the known factor times the unknown"), result=f)
+    say = f"write the equation, with the letter {L.value} for {what}"
+    if f == FACTOR_FORMS[0]:
+        return t.step("eq.write_quotient", [xs[0], xs[1], L], say)
+    return t.step("eq.write_missing_factor", [xs[1], L, xs[0]], say)
 
 
 def part_equation(t, r, xs, L, what):
@@ -1842,12 +1922,10 @@ class EquationsMulDiv:
         o, xs = setup(t, t.g("story")[0])
         p = multiply(t, xs[0], xs[1], "the packs", "the cards in a pack")
         e1 = t.step("eq.write_product", [xs[0], xs[1], p], "write the first equation, with the number of cards found")
-        o, ys = setup(t, t.g("story")[1], extra=[p])
-        L = t.g("letter")
-        if o.value == "×":
-            e2 = t.step("eq.write_missing_factor", [ys[0], L, ys[1]], f"write the second equation, with the letter {L.value} for each friend's cards")
-        else:
-            e2 = t.step("eq.write_quotient", [ys[0], ys[1], L], f"write the second equation, with the letter {L.value} for each friend's cards")
+        L, eqs = t.g("letter"), []
+        rel = t.step("rel.share_equally", [t.g("story")[1], t.g("story")[0], p],
+                     REL_WHY["share_equally"]([p.value, t.givens["c"]]), result=[p.value, t.givens["c"]])
+        e2 = factor_equation(t, rel, [rel[0], rel[1]], L, "each friend's cards")
         return ans(t, [e1, e2], "the two equations")
 
 
@@ -1943,15 +2021,12 @@ class EquationDiv:
                                   A("how_many_groups", [g["total"], g["each"]]))]}
 
     def solve(t):
-        o, xs = setup(t, t.g("story")[0])
+        eqs = []
         L = t.g("letter")
-        if o.value == "×":
-            eq = t.step("eq.write_missing_factor", [xs[0], L, xs[1]], "write the equation, with the letter for the number of pens")
-            n = t.step("mul.missing_fact", xs, f"{xs[0].value} × what is {xs[1].value}? {xs[1].value // xs[0].value}")
-        else:
-            eq = t.step("eq.write_quotient", [xs[0], xs[1], L], "write the equation, with the letter for the number of pens")
-            n = quotient(t, xs[0], xs[1], "the dollars spent")
-        return ans(t, [eq, n], "the equation and the number")
+        # the equation's form is decided apart from how it is solved (review 10 S-2)
+        o, xs = setup(t, t.g("story")[0], then=lambda r, xs: eqs.append(factor_equation(t, r, xs, L, "the number of pens")))
+        n = unknown(t, o.value, xs, lambda a, b: quotient(t, a, b, "the dollars spent"))
+        return ans(t, [eqs[0], n], "the equation and the number")
 
 
 @family("estimate_total", ["nums", "unit", "story"], "about how many in all, rounding each number to the unit first",
@@ -1971,9 +2046,6 @@ class EstimateTotal:
         rs = [round_to(t, x, t.g("unit"), "the number of books") for x in items(t, "nums")]
         o, xs = setup(t, t.g("story")[0], extra=rs)
         return ans(t, [add_many(t, xs, "the rounded numbers")])
-
-
-EST = ["work it out exactly", "round each to the nearest ten first"]
 
 
 def closest_of(t, x, cands, unit):
@@ -2026,18 +2098,7 @@ class ClosestLeft:
 
     def solve(t):
         o, xs = setup(t, t.g("story")[0])
-        g = t.givens
-        exact = g["goal"] - g["done1"] - g["done2"]
-        rnd = P._round(g["goal"], 10) - P._round(g["done1"], 10) - P._round(g["done2"], 10)
-        # rounding first is a method only where it picks the same candidate (otherwise it is refused)
-        ms = EST if _nearest(rnd, g["cands"]) == _nearest(exact, g["cands"]) else EST[:1]
-        m = t.pick("estimate", ms, "what is left")
-        if len(ms) > 1:
-            t.step("est.meth_exact" if m == EST[0] else "est.meth_round", xs, m,
-                   (ms, "working it out always settles it; rounding each to the nearest ten first settles it when the estimate is nearest the same candidate"), result=m)
-        if m == EST[1]:
-            ten = Ref("place:tens", 10)      # the rounding place, named by the method (not an input of any step)
-            xs = [round_to(t, x, ten, "the number of pieces") for x in xs]
+        # rounding first is refused (LOG item 62): whether it picks the right option cannot be read before it is done
         left = missing_part_of(t, xs[0], xs[1:], "the pieces put in")
         return ans(t, [closest_of(t, left, items(t, "cands"), "pieces")])
 

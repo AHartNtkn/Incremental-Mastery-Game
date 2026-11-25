@@ -1,11 +1,14 @@
 {
  "id": "MCAS-2025-30",
- "family": "model_product",
+ "family": "model_product_test",
  "numbers": "generated from the description",
  "params": {
   "unit": true
  },
  "givens": {
+  "k": 3,
+  "a_n": 1,
+  "a_d": 8,
   "shapes": [
    [
     8,
@@ -24,7 +27,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s12",
+   "answer": "step:s16",
    "steps": [
     {
      "id": "s1",
@@ -37,6 +40,16 @@
     },
     {
      "id": "s2",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s1",
+      "given:k"
+     ],
+     "result": true,
+     "reason": "3 shapes for 3 groups"
+    },
+    {
+     "id": "s3",
      "rule": "cnt.parts",
      "inputs": [
       "given:shapes#0"
@@ -45,7 +58,7 @@
      "reason": "count the equal parts of the first shape: that is the denominator"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "cnt.parts",
      "inputs": [
       "given:shapes#1"
@@ -54,17 +67,17 @@
      "reason": "count the equal parts of shape 2"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "test.equal",
      "inputs": [
-      "step:s3",
-      "step:s2"
+      "step:s4",
+      "step:s3"
      ],
      "result": true,
      "reason": "shape 2 is cut into 8 parts too: the parts are the same size"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "cnt.parts",
      "inputs": [
       "given:shapes#2"
@@ -73,17 +86,17 @@
      "reason": "count the equal parts of shape 3"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "test.equal",
      "inputs": [
-      "step:s5",
-      "step:s2"
+      "step:s6",
+      "step:s3"
      ],
      "result": true,
      "reason": "shape 3 is cut into 8 parts too: the parts are the same size"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "cnt.shaded",
      "inputs": [
       "given:shapes#0"
@@ -92,7 +105,7 @@
      "reason": "count the shaded parts of the first shape"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "cnt.shaded",
      "inputs": [
       "given:shapes#1"
@@ -101,17 +114,17 @@
      "reason": "count the shaded parts of shape 2"
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "test.equal",
      "inputs": [
-      "step:s8",
-      "step:s7"
+      "step:s9",
+      "step:s8"
      ],
      "result": true,
      "reason": "shape 2 has 1 shaded, the same as the first"
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "cnt.shaded",
      "inputs": [
       "given:shapes#2"
@@ -120,29 +133,54 @@
      "reason": "count the shaded parts of shape 3"
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "test.equal",
      "inputs": [
-      "step:s10",
-      "step:s7"
+      "step:s11",
+      "step:s8"
      ],
      "result": true,
      "reason": "shape 3 has 1 shaded, the same as the first"
     },
     {
-     "id": "s12",
-     "rule": "ans.state",
+     "id": "s13",
+     "rule": "test.equal",
      "inputs": [
-      "step:s1",
-      "step:s7",
-      "step:s2"
+      "step:s8",
+      "given:a_n"
      ],
-     "result": [
-      3,
-      1,
-      8
+     "result": true,
+     "reason": "1 shaded in each, against 1"
+    },
+    {
+     "id": "s14",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s3",
+      "given:a_d"
      ],
-     "reason": "3 groups of 1/8: 3 × 1/8"
+     "result": true,
+     "reason": "8 parts in each, against 8"
+    },
+    {
+     "id": "s15",
+     "rule": "logic.and",
+     "inputs": [
+      "step:s2",
+      "step:s13"
+     ],
+     "result": true,
+     "reason": "the groups and the parts shaded both match"
+    },
+    {
+     "id": "s16",
+     "rule": "logic.and",
+     "inputs": [
+      "step:s15",
+      "step:s14"
+     ],
+     "result": true,
+     "reason": "and the size of the parts: the model shows the product"
     }
    ]
   }
