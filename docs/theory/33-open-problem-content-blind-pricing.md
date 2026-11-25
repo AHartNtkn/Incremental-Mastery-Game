@@ -12,6 +12,8 @@ Its edges are containment in execution: a → b iff a is executed on every
 admitted route of b's whole gate problem
 ([decision](../decisions.md#2026-11-25-edges-are-containment-in-execution)).
 
+**Resolution.** Note 35 answers L1–L3, including the limits of gate selection from an abstract grammar, frontier semantics for alternative methods, and the test for a sound host merge. [Research note and proofs](35-containment-gate-resolution.md)
+
 ## Background
 
 An earlier version of this note asked for a content-derived edge rule,

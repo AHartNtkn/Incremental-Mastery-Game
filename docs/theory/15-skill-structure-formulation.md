@@ -1594,10 +1594,14 @@ practise a alone in a lesson does not change it.
 The rule:
 
 1. **Nodes.** One node per gate problem class (a skill with its own whole
-   problem). A tool is the node of the problem that provides it. A step
-   type with no whole problem of its own (it cannot be shown without its
-   context) is inseparable from the smallest gate problem that executes it
-   on every admitted route, and joins that node.
+   problem). Generate eligible gates from the registry’s whole-task grammar
+   and select canonical feasible representatives. A tool is the node of
+   the problem that provides it. Give a step a dedicated whole gate when
+   it can certify the step with only base and declared earlier context.
+   Otherwise its teaching home is the smallest gate requiring it on every
+   route, if one exists. Count a use elsewhere as execution of that host
+   only with a witness for the host’s whole skill. Other uses are local
+   practice. [Construction, host test and proofs](35-containment-gate-resolution.md)
 2. **Edges.** a → b iff a's node is executed on **every** admitted route
    of b's gate problem, with transparent tools expanded (§7.12 item 5).
    A sub-skill used on only some routes is not an edge; the gate
