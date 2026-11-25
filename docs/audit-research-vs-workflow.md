@@ -74,12 +74,16 @@ open; none is settled here.
    are unit-id lists, its README and LOG say nothing about §7.16 or about
    procedure P, and no gate stops further work on it.
 
-6. **Packaging into stages and topics was never done.** Procedure step 6,
-   §7.6, §7.8 item 2 (shared one-atom stages) and the decision that topics
-   are fixed for everyone together say how nodes become lessons and
-   buildings. No build has a packaging step, the width cap of §7.10 item 2
-   was deferred in the Book I review (P11) and never declared, and the game
-   uses one building per node as a stopgap (`game/README.md`, choice 1).
+6. **~~Packaging into stages and topics was never done.~~ Withdrawn
+   (2026-11-25, on Anthony's question).** Checked as a research question:
+   the only reason note 15 gives for topics is §7.6 Prop. 8 point 5 ("a
+   topic is reviewed as a unit"), imported from Math Academy via brainstorm
+   04 §4. With one new unit per lesson and per-unit memory and review, it
+   describes nothing the engine does; the research elsewhere treats fixed
+   topics only as a cost (Theorem 6, note 20 R2). The width cap of §7.10
+   item 2 answers a hypothetical in note 24 Q2 ("a game needs some unlock
+   structure for reasons outside learning"), an assumption no decision or
+   result supports. Neither is a workflow gap.
 
 7. **The theory/25 scoring rules were adopted as build rules but not
    built.** Joint per-unit blame (C7), fast-guide evidence (C6), where a
