@@ -386,3 +386,10 @@ CHECKERS = {
                                            + (1 if g["context"] == "all_must_fit" and (g["total"] - g["used"]) % g["size"] else 0)),
     "equation_and_answer": lambda g, p, r: r == [f"{g['total']} ÷ {g['each']} = ?", g["total"] // g["each"]],
 }
+
+# ---- single-step problems (anchors written where missing, P step 4): the result of one production on given inputs
+def _one_step(run):
+    return lambda g, p, r: r == run([g[f"in{i}"] for i in range(len(g))])
+
+for _k, _v in PRODUCTIONS.items():
+    CHECKERS[f"step:{_k}"] = _one_step(_v["run"])

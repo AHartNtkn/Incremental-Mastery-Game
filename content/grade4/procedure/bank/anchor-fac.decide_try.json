@@ -1,0 +1,33 @@
+{
+ "id": "anchor-fac.decide_try",
+ "family": "step:fac.decide_try",
+ "numbers": "written (inputs of MCAS-2024-30 step s3)",
+ "params": {},
+ "givens": {
+  "in0": 2,
+  "in1": 18
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fac.decide_try",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "try it",
+     "reason": "2 × 2 is not more than 18, so 2 could still start a new pair",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number tried, times itself, is not more than the number"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "id": "anchor-ang.decide_inner",
+ "family": "step:ang.decide_inner",
+ "numbers": "written (inputs of MCAS-2024-26 step s1)",
+ "params": {},
+ "givens": {
+  "in0": 0
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ang.decide_inner",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "inner scale",
+     "reason": "the ray along the base line passes through 0 on the inner scale",
+     "kind": "decision",
+     "options": [
+      "inner scale",
+      "outer scale"
+     ],
+     "feature": "which scale reads 0 where the first ray lies"
+    }
+   ]
+  }
+ ]
+}

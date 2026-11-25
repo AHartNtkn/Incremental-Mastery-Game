@@ -1,0 +1,34 @@
+{
+ "id": "anchor-frac.decide_vs_half_less",
+ "family": "step:frac.decide_vs_half_less",
+ "numbers": "written (inputs of NYSTP-2025-39 step s4)",
+ "params": {},
+ "givens": {
+  "in0": 8,
+  "in1": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_vs_half_less",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "<",
+     "reason": "the second fraction is less than one half (8 < 10)",
+     "kind": "decision",
+     "options": [
+      ">",
+      "<",
+      "="
+     ],
+     "feature": "whether twice the numerator is more or less than the denominator"
+    }
+   ]
+  }
+ ]
+}
