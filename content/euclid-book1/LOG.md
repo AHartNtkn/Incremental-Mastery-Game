@@ -260,3 +260,44 @@ which needs a figure grammar alongside the derivation grammar.
 - **G9.** For items whose checker accepts any valid answer (constructions,
   proofs), give the default for which method's trace defines the item's
   atoms before any learner data: the shortest, all of them, or a forced one.
+
+## After note 28 (§7.11)
+
+`derived_grammar.py` derives the rider grammar from the registry (§7.11
+item 6) and checks legality with a declared justification graph (item 7).
+`figures.py` now reports what each tied item certifies (item 8). Scope steps
+were already generic across sorts, as item 8 requires.
+
+## 21. The best DAG is exponential to compute at this size
+
+Item 1's exact methods enumerate DAGs or run a recursion over subsets of
+atoms: 2^51 states for 51 step types, and Book I will have hundreds. No
+tractable version with a guarantee exists yet. → theory note 29, H1.
+
+## 22. Without a delay model, the rule publishes a total order
+
+With no gate data the worst-case weight is w = f − d for every ordered
+pair. Since a false edge in a wide design costs almost nothing, every pair
+has w > 0, and the best DAG takes every forward pair of some order: a total
+order, one skill open at a time. Item 2 fixes this only once d_e(x, w) is
+computed from a play law in the design being priced, and the procedure has
+no default play law. → H2.
+
+## 23. The derived grammar emits a decision only where the registry attaches one
+
+Derived from the registry, the grammar emits 42 step types to the hand
+grammar's 22. The hand grammar's only extras are the two plan choices
+(plans are not yet registered as composites, item 3). But 24 of the 32
+derived constructors emit no decision at all, because the registry attaches
+choices and recognitions to only 8 productions. In a real rider, using
+"equals from equals" needs a decision to decompose. Whether a step needs a
+decision depends on what else could apply at that point. → H3.
+
+## 24. Legality needs result identities, and generated items need an obligation
+
+The first legality run flagged a violation that was mine: I had treated
+the production "substitute equal angles into a sum" as the result "angles of
+a triangle sum to two right angles". Note 28 says to cite result identities,
+not productions; with a separate result map the hand grammar is legal. But
+for a generated item, which result is it proving? A sort like
+(triangle, angle sum) is coarser than any one result's statement. → H4.

@@ -29,10 +29,12 @@ evidence for any edge.
 
 ## Status
 
-Batches 1–3 (under §7.10): 24 problems, 51 step types, registry keys,
-candidate gates and frontier width (`report.md`); a rider grammar with 16
-constructors and coverage sampling (`generator.py`); construction programs
-replayed on fresh givens (`constructions.py`); congruence riders realized as
-figures with a route-forcing check (`figures.py`). Each script writes a
-`*_report.md`. Next: composite riders as joint figures, and choosing the
-common DAG under §7.10 items 1–2 once G1–G2 have answers.
+Batches 1–3 (under §7.10–7.11): 24 problems, 51 step types, registry keys,
+candidate gates and frontier width (`report.md`); a hand rider grammar with
+coverage sampling (`generator.py`) and a registry-derived grammar with a
+legality check (`derived_grammar.py`); construction programs replayed on
+fresh givens (`constructions.py`); congruence riders realized as figures,
+with route forcing and what each tied item certifies (`figures.py`). Each
+script writes a `*_report.md`. Next: register plans as composite
+productions (§7.11 item 3) and joint figures for composite riders. Choosing
+the common DAG waits on theory note 29 (H1–H2).

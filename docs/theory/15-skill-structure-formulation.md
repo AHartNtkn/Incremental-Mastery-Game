@@ -525,7 +525,8 @@ tested with learner data. §7.6 gives the two grains, §7.7 runs the
 documented cases through the procedure, §7.8 records how the follow-up
 results (notes 18 and 20) turn its remaining choices into rules, and §7.9
 adds the rules from the first trial run (notes 21 and 22), and §7.10 the
-rules for setting its inputs (notes 24 and 26).
+rules for setting its inputs (notes 24 and 26), and §7.11 the rules for
+gates, generators and ties (notes 27 and 28).
 
 ### 7.1 What the theory must exclude
 
@@ -1393,6 +1394,71 @@ rules, each applied by the builder alone:
    on every practice and probe. With no promised transfer between levels,
    covering m target levels needs lessons at all m. With a lesson costing c
    and a repair h, plan all m levels when c < h and one when c > h.
+
+### 7.11 Rules for gates, generators and ties
+
+[Note 27](27-open-problem-gates-generators-ties.md) asked what §7.10 left
+open; [note 28](28-gates-generators-ties-resolution.md) answers. The rules:
+
+1. **Price every ordered pair.** Every ordered pair of distinct learnable
+   atoms is a possible gate; data flow may order the search for evidence
+   but never screens a pair out. With a declared lesson law, a pair can be
+   dropped only if toggling its factor changes no lesson success at any
+   admissible anchor and state. Choose the DAG by enumerating feasible
+   designs (acyclic, anchors feasible, coverage, evidence, width) and
+   minimizing the declared loss; that is exact. When acyclicity is the only
+   coupling and weights add, w_uv = p f − (1−p) d (Bayes) or f − d (worst
+   case), the best DAG is the subset recursion
+   D(S) = max_{v∈S} [D(S∖v) + Σ_{u∈S∖v} max(0, w_uv)]. Anchors can reverse
+   the best direction, so choose them in the same search.
+2. **Self-pricing edges need no iteration.** Charge each false edge its
+   delay in the design being priced, d_e(x, w), and minimize that loss
+   jointly. The full candidate graph K wins iff J(K) ≤ J(H) for every
+   feasible H.
+3. **Families, members and plans.** Registry entries get family ids and
+   member references (F, m); selecting a family, a member, and both at once
+   are distinct output constructors. Count decisions by the choice sites
+   the learner must resolve in the authored task, not by clicks. A plan is
+   a registered composite production (typed ports, ordered production
+   references, wiring, guards, scopes); choosing it is one decision, and its
+   key is its canonical definition.
+4. **Tool dates and the DAG are chosen together.** Enumerate (graph,
+   anchors, unlock dates) jointly and evaluate each on its own reachable
+   states. Alternating the two optimizations reaches only a coordinatewise
+   optimum, which can be arbitrarily bad.
+5. **Realizing a derivation as an item needs a concrete domain.** Declare
+   the configurations, a replay test and the deployed checker; run the
+   breadth-first queue on each candidate realization; accept one whose
+   first goal has the intended trace within budget. For a route to be
+   *forced* for any solver, require c_match ≤ b < c_other. A sufficient
+   construction: path-shaped gadgets with private state and a single
+   control token, composed in trace order (budget 2d + 1). No general
+   algorithm decides realizability.
+6. **Derive the generator from the registry.** One nonterminal per type;
+   for each production p with inputs s₁…s_k and output s, a constructor
+   D_s → p(D_{s₁}, …, D_{s_k}); hypothesis leaves for givens; emit each
+   production's events and its children's traces in port order. Its
+   vocabulary is exactly the union of the registered emissions; compare a
+   hand grammar by the two set differences of keys.
+7. **Legality is a grammar filter.** Orient the justification graph from a
+   result to what its justification needs. Proving r forbids citing any u
+   with u ⇝* r. Specialize each sort by r, drop constructors citing a
+   forbidden result, trim; cost O(R + J + g). A subproof with its own
+   obligation adds its own forbidden set.
+8. **A tied item certifies only what every route shares.** A pass shows
+   the atoms common to all admitted successful routes, or the disjunction
+   "some route's atoms are known". To gate one rule a, a separating budget
+   must exist: c_a ≤ b < c_0; equal-length routes cannot be separated by a
+   move cap. Price dropping, keeping as a disjunction, and forcing as
+   alternative designs. Scope steps (assume the negation, discharge) take a
+   polymorphic proposition, so they are one key across sorts; a step that
+   derives a contradiction from two specific predicates keys on those
+   predicates.
+9. **Items that accept any valid answer.** Keep a trace per method and gate
+   the disjunction; use a single trace as a certificate only when the
+   format, palette or budget forces it; use the common atoms for necessity
+   claims. Knowing a learner's method has a value priced by a regret table,
+   with no universal bound.
 
 ## 8. The theorems and conjectures that would settle the process
 
