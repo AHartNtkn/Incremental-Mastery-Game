@@ -476,3 +476,24 @@ build rules; details in
 - **Done means the governing procedure produced the work** and the work has
   been checked against the governing documents, not only that its own
   checks pass.
+
+## 2026-11-25: Skills come only from procedure P; problems are hands-on tasks
+
+Restored from the first version of the entry above (commit ced61d9), whose
+specific rules were dropped when it was generalized. Anthony approved
+restoring them on 2026-11-25 (audit, `docs/audit-research-vs-workflow.md`).
+
+- **Skills** come only from running procedure P (note 15 §7.3, with the
+  order of work in §7.16) on stored worked solutions of sampled problems:
+  never from topic lists, standards, headings or names (note 15 §§7.1–7.2;
+  note 18 Q7(d) proves that a proposer answering only naming queries
+  cannot tell a block from its refinement). Enforced by
+  `procedure/check.py` (see `procedure/README.md`): a build whose units do
+  not trace to P's records fails.
+- **Problems** the game poses are hands-on tasks in the game's interfaces,
+  not textbook exercises with an answer field. Source exercises only
+  estimate the target distribution (note 15 §7.2). How a sampled problem
+  becomes such a task is open problem 38 and is not settled by this entry.
+- **Passing checks is not success** unless the procedure they check was
+  actually run: certification against a hand-written unit list certifies
+  the list, nothing more.
