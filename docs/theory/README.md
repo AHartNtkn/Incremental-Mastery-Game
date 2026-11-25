@@ -1,0 +1,96 @@
+# Theory notes: index
+
+Every note in this folder, what it governs, and where it stands. Keep this
+current: a new note gets a row in the commit that adds it, and a row's
+status changes in the commit that changes it.
+
+**Status**
+
+- **Open:** a question with no answer yet. Do not settle it by invention
+  (see [`CLAUDE.md`](../../CLAUDE.md), "How to settle an open question").
+- **Answered:** a resolution exists. Rules taken from it are binding only
+  where they were carried into note 15 §7, `procedure/` or
+  [`decisions.md`](../decisions.md); the "Carried into" column says where.
+- **Applied:** answered and built into the code or the checks.
+- **Reference:** a formulation, summary or record. Read it for context.
+- **Superseded:** kept for the record; follow the pointer.
+
+The rulebook for building skill DAGs is **note 15 §7**, which collects the
+rules from notes 16–40. Read §7 itself, not the notes one by one: §7.17
+resolves conflicts between its earlier and later sections, and earlier
+text is struck where it was overridden. What the research established but
+the workflow does not yet enforce is in
+[`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
+
+Next free number: **45**.
+
+## Skill structure and the DAG (governs content builds)
+
+| Note | Kind | Status | Governs / carried into |
+|---|---|---|---|
+| [15](15-skill-structure-formulation.md) | Formulation and procedure | **Binding (§7)** | What the skills are and how to find them. §7.3 procedure P; §7.16 order of work and worked-solution rules; §7.17 conflict resolutions. §§0–6 and 8 are background; §9 is a to-do list partly struck. |
+| [16](16-open-problem-skill-structure.md) | Question | Answered by 17, 18 | — |
+| [17](17-skill-structure-resolution.md) | Answer | Answered; mostly unused | Data identification (§7.5), which under the fixed-DAG decision can only evaluate after release. Q3 (optimal tests and banks) never applied: see 42. |
+| [18](18-skill-atoms-and-granularity.md) | Answer | Answered | §7.6, §7.8. Q7(d) is the proof that named concepts cannot recover atoms (behind rule 4 of `CLAUDE.md`). |
+| [19](19-open-problem-construction-ambiguity.md) | Question | Answered by 20 | — |
+| [20](20-construction-ambiguity-resolution.md) | Answer | Answered; R4–R6 not applied | §7.8. R4 (base by expected cost) needs learner data: see 43. |
+| [21](21-trial-run-euclid-book-one.md) | Trial run as a question | Answered by 22 | — |
+| [22](22-euclid-book-one-resolution.md) | Answer | Answered | §7.9. Its in-game experiments have no plan. |
+| [24](24-open-problem-procedure-inputs.md) | Question | Answered by 26 | — |
+| [26](26-procedure-inputs-resolution.md) | Answer | Partly applied | §7.10. Item 3 (keys) applied; items 2 (width cap) and 4 (tool unlock) never set. |
+| [27](27-open-problem-gates-generators-ties.md) | Question | Answered by 28 | — |
+| [28](28-gates-generators-ties-resolution.md) | Answer | Partly applied | §7.11. G6–G7 (derived grammar) applied for Book I. |
+| [29](29-open-problem-scale-delays-decisions.md) | Question | Answered by 31 | — |
+| [30](30-open-problem-rigid-realization.md) | Question | Answered by 32 | — |
+| [31](31-scale-delays-decisions-resolution.md) | Answer | Answered | §7.12 (pricing, decisions). |
+| [32](32-rigid-realization-resolution.md) | Answer | Answered | §7.12 (forcing with coupled givens, free readings). |
+| [33](33-open-problem-content-blind-pricing.md) | Question | Answered by 34, 35 | — |
+| [34](34-content-blind-pricing-resolution.md) | Answer | Applied (K1) | §7.14. K1 lesson availability is a gate; K2–K3 review pricing not recorded by any build. |
+| [35](35-containment-gate-resolution.md) | Answer | Applied | §7.14 (gates from the registry). |
+| [36](36-open-problem-certifying-route-sets.md) | Question | Answered by 37 | — |
+| [37](37-certifying-route-sets-resolution.md) | Answer | Applied | §7.15 item 12; gate G7 and brainstorm 08 §4.1. |
+| [38](38-open-problem-hands-on-tasks.md) | Question | **Open** | Sampled problem to hands-on task. Blocks the grade 4 bank. |
+| [39](39-sampling-the-domain-resolution.md) | Claude's research | Applied | Sampling the domain (S1–S5); `procedure/` step 1 artefacts; `content/grade4/DOMAIN.md`. |
+| [40](40-worked-solution-rules-review.md) | Claude's review | Applied | §7.16 rules 8–13; `procedure/check.py`, gate G10. |
+| [43](43-open-problem-declaring-the-base.md) | Question | **Open** | What is base, without learner data. |
+
+## Interfaces
+
+| Note | Kind | Status | Governs / carried into |
+|---|---|---|---|
+| [23](23-open-problem-interface-composition.md) | Question | Answered by 25 | — |
+| [25](25-interface-composition-resolution.md) | Answer | Adopted, mostly not built | Decision 2026-11-24 "Rules for composed skill tests". C1 logging partly enforced (G9); C2–C7 not built (audit gap 7). |
+
+## Scheduler and memory (governs `game/src/core/`)
+
+| Note | Kind | Status | Governs / carried into |
+|---|---|---|---|
+| [01](01-formulation.md) | Formulation | Reference | The model the scheduler is derived from. |
+| [02](02-open-problem-index-coverage.md) | Question | Answered by 03 | — |
+| [03](03-index-coverage-resolution.md) | Answer | Applied | Scheduler design constraints. |
+| [04](04-open-problem-approximability.md) | Question | Answered by 05 | — |
+| [05](05-approximability-resolution.md) | Answer | Applied | Scheduler design constraints. |
+| [06](06-open-problem-realistic-laws.md) | Question | Answered by 08 | — |
+| [07](07-learned-models.md) | Note | Reference | Learned memory models as a possible later layer; not adopted. |
+| [08](08-realistic-laws-resolution.md) | Answer | Applied | Scheduler design constraints (summarized in 09). |
+| [09](09-status-after-three-rounds.md) | Summary | Reference | What notes 02–08 settled. |
+| [10](10-simulation-results.md) | Simulation | Applied | Decision "The scheduler is derived": rollout planner over capped component FSRS. Its open items are 41 and real-learner validation. |
+| [41](41-open-problem-value-of-a-learned-unit.md) | Question | **Open** | Long-run value of a learned unit; replaces the 0.45 readiness cutoff. |
+| [42](42-open-problem-pass-rules.md) | Question | **Open** | Lesson pass rule, items per review. |
+| [44](44-open-problem-standard-durations.md) | Question | **Open** | Standard task durations (harvest and planner budgets). |
+
+## Economy (governs `game/src/core/economy.ts`)
+
+| Note | Kind | Status | Governs / carried into |
+|---|---|---|---|
+| [11](11-open-problem-economy-pacing.md) | Question | Answered by 12, 13 | — |
+| [12](12-economy-pacing-resolution.md) | Answer | Applied | Decisions on income and completion. |
+| [13](13-performance-currencies-harvest.md) | Answer | Applied | Study-funded capped harvest. |
+| [14](14-economy-status.md) | Summary | Reference | What 11–13 settled. Its ungameable-pacing question stays unposed until a playtest shows the refund design does not feel right. |
+
+## Other files
+
+- [`certificates/`](certificates/): computer-checked certificates cited by
+  the scheduler and Book I notes.
+- [`fsrs_average_diagnostic.py`](fsrs_average_diagnostic.py): a diagnostic
+  script for the FSRS results.

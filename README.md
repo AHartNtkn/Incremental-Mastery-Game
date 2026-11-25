@@ -8,35 +8,48 @@ The idea in one line: **the outer loop is a shallow, compulsive incremental
 economy; the inner loop is mastery learning; and the inner loop is the main
 thing that sets how fast the outer number grows.**
 
+**Working in this repo?** Start with [`CLAUDE.md`](CLAUDE.md): the binding
+rules, and which documents govern which task.
+
 ## Layout
+
+### What governs the work
 
 | Path | What it holds |
 | --- | --- |
-| [`docs/principles.md`](docs/principles.md) | Anthony's founding motivations and design principles. The "why". |
-| [`docs/brainstorm/04-problems-and-topics.md`](docs/brainstorm/04-problems-and-topics.md) | Round 5: where problems come from, problems with extra prerequisites, topic breakdown and testing. |
-| [`docs/brainstorm/05-wonder-capstone-problems.md`](docs/brainstorm/05-wonder-capstone-problems.md) | Round 6: what the wonder's capstone problems look like (staged design brief, worked 4th-grade clock tower), and what that means for regular problems. |
-| [`docs/brainstorm/06-declarative-dragging-for-skill-tests.md`](docs/brainstorm/06-declarative-dragging-for-skill-tests.md) | Round 7: declarative dragging (Dragology) as one way to build skill-test interfaces, in geometry and beyond. |
-| [`docs/brainstorm/07-composing-skill-interfaces.md`](docs/brainstorm/07-composing-skill-interfaces.md) | Round 8: interfaces perform no skill steps; one interface per skill, sub-skills embedded as holes. [`theory/23`](docs/theory/23-open-problem-interface-composition.md) is the matching research ask. |
-| [`docs/brainstorm/08-building-teaching-interfaces.md`](docs/brainstorm/08-building-teaching-interfaces.md) | Round 9: how the real teaching interfaces are organized (engine, domain kit, one module per skill), how routes and the DAG are derived from running them, and the quality gates. |
-| [`prototypes/dragging/`](prototypes/dragging/) | Five working drag-based skill-test prototypes for brainstorm 06. |
-| [`docs/decisions.md`](docs/decisions.md) | Everything agreed so far, with reasons. Start here for the current design. |
-| [`docs/audit-research-vs-workflow.md`](docs/audit-research-vs-workflow.md) | Audit (2026-11-25): which research results are enforced by gates, code, procedure or decisions, and which are not. |
-| [`docs/theory/`](docs/theory/) | Derivation of the mastery scheduler and the economy pacing (formal model, research rounds, simulation results). `09` and `14` are the status summaries. |
-| [`docs/theory/15-skill-structure-formulation.md`](docs/theory/15-skill-structure-formulation.md) | What the skills are and at what grain, what makes a breakdown or a test problem objectively good; [`16`](docs/theory/16-open-problem-skill-structure.md) is the matching research ask, answered in [`17`](docs/theory/17-skill-structure-resolution.md) and [`18`](docs/theory/18-skill-atoms-and-granularity.md); [`19`](docs/theory/19-open-problem-construction-ambiguity.md) asks about choices in constructing the graph, answered in [`20`](docs/theory/20-construction-ambiguity-resolution.md); [`21`](docs/theory/21-trial-run-euclid-book-one.md) is a trial run of the procedure on a real subject, answered in [`22`](docs/theory/22-euclid-book-one-resolution.md); the general rules are in `15` §7.9; [`24`](docs/theory/24-open-problem-procedure-inputs.md) asks how to choose the inputs to those rules, answered in [`26`](docs/theory/26-procedure-inputs-resolution.md) (`15` §7.10); [`27`](docs/theory/27-open-problem-gates-generators-ties.md) asks about candidate gates, generators and ties between routes, answered in [`28`](docs/theory/28-gates-generators-ties-resolution.md) (`15` §7.11); [`29`](docs/theory/29-open-problem-scale-delays-decisions.md) asks about scale, delay pricing and where decisions come from; [`30`](docs/theory/30-open-problem-rigid-realization.md) asks how to realize composites when givens are coupled, and which displayed relations count as given; both answered in [`31`](docs/theory/31-scale-delays-decisions-resolution.md) and [`32`](docs/theory/32-rigid-realization-resolution.md) (`15` §7.12); [`33`](docs/theory/33-open-problem-content-blind-pricing.md) asks what containment in execution (`15` §7.13, the edge rule) still leaves open, answered in [`34`](docs/theory/34-content-blind-pricing-resolution.md) and [`35`](docs/theory/35-containment-gate-resolution.md) (`15` §7.14). [`34`](docs/theory/34-content-blind-pricing-resolution.md) checks lesson availability on the containment DAG and prices embedded review. [`35`](docs/theory/35-containment-gate-resolution.md) answers question 33 on canonical gates, alternative methods and shared steps. [`36`](docs/theory/36-open-problem-certifying-route-sets.md) asks how to certify the route set of a long gate item when exhaustive search is infeasible. Open asks without answers yet: [`38`](docs/theory/38-open-problem-hands-on-tasks.md) (sampled problems to hands-on tasks), [`41`](docs/theory/41-open-problem-value-of-a-learned-unit.md) (long-run value of a learned unit and which lessons to offer), [`42`](docs/theory/42-open-problem-pass-rules.md) (lesson and review pass rules), [`43`](docs/theory/43-open-problem-declaring-the-base.md) (declaring the base without learner data), [`44`](docs/theory/44-open-problem-standard-durations.md) (standard task durations from content). [`content/euclid-book1/`](content/euclid-book1/) is the Book I DAG in progress. |
-| [`game/`](game/) | The playable dev prototype: town, harvest economy, day planner, lessons and reviews on the interfaces engine, reading a DAG from `content/grade4/dag.json` when one exists (the 4th-grade DAG was deleted on 2026-11-25 to be rebuilt from scratch; until then the game runs its built-in stub). |
-| [`procedure/`](procedure/) | Procedure P made binding: the artefacts every subject must store (domain, worked solutions, split, anchors) and the check every DAG build and the interface gates run first. |
-| [`interfaces/`](interfaces/) | The teaching-interface engine, subject kits, skill modules and the gate suite of brainstorm 08. |
-| [`sim/`](sim/) | Simulators behind the theory notes, with raw results. |
-| [`docs/mastery-model.md`](docs/mastery-model.md) | Round-1 summary of the inner loop's data concepts (graph, frontier, reviews). Its Math Academy rules are superseded. |
+| [`CLAUDE.md`](CLAUDE.md) | The binding rules, the task-to-governing-documents map, the order of work, and the current status. |
+| [`docs/decisions.md`](docs/decisions.md) | Everything agreed, with dates and reasons. Struck text is superseded. |
+| [`docs/theory/`](docs/theory/) | Research notes. [`README.md`](docs/theory/README.md) indexes every note with its status and what it governs. Note 15 §7 is the rulebook for building skill DAGs. |
+| [`procedure/`](procedure/) | Procedure P made binding: the artefacts every subject must store and the check every DAG build and the interface gates run first. |
+| [`docs/audit-research-vs-workflow.md`](docs/audit-research-vs-workflow.md) | Which research results are enforced by gates, code, procedure or decisions, and which are not yet. |
+| [`docs/principles.md`](docs/principles.md) | Anthony's founding motivations and design principles. |
+| [`docs/vision/`](docs/vision/) | Anthony's own words on the game and on gameplay, verbatim, and the writing-style references for player-facing text. |
+
+### What is built
+
+| Path | What it holds |
+| --- | --- |
+| [`content/grade4/`](content/grade4/) | The 4th-grade restart: the domain plan (`DOMAIN.md`). The bank waits on open problem 38. |
+| [`content/euclid-book1/`](content/euclid-book1/) | Book I DAG work, **blocked**: not produced by procedure P; must be rebuilt under note 15 §7.16. Subject content: Anthony does not read it. |
+| [`interfaces/`](interfaces/) | The teaching-interface engine, subject kits, skill modules and the gate suite (gates P, G1–G10). |
+| [`game/`](game/) | The playable dev prototype: town, harvest economy, day planner, lessons and reviews on the interfaces engine. Runs a built-in stub until a DAG produced by P exists. |
+| [`sim/`](sim/) | Simulators behind the scheduler and economy notes, with raw results. |
+| [`prototypes/dragging/`](prototypes/dragging/) | Five early drag-based skill-test sketches for brainstorm 06. Not the real interfaces. |
+
+### Exploration and records (not binding)
+
+| Path | What it holds |
+| --- | --- |
+| [`docs/brainstorm/`](docs/brainstorm/) | Open-ended design rounds 01–09. Nothing here is decided unless `decisions.md` or note 15 adopts it. Brainstorm 08 (§§2–5) is used as procedure for interfaces, as amended by its banner and note 15 §7.16. |
+| [`docs/reviews/`](docs/reviews/) | Independent reviews (the Book I review is beside its content). |
+| [`docs/prototype-blockers.md`](docs/prototype-blockers.md) | Historical: the decisions that blocked the first prototype. All are settled except where problems come from (open problem 38). |
+| [`docs/mastery-model.md`](docs/mastery-model.md) | Round-1 summary of the inner loop's data concepts. Its Math Academy rules are superseded. |
 | [`docs/mastery-engine-sourcing.md`](docs/mastery-engine-sourcing.md) | Historical: what Math Academy publishes about its engine. |
-| [`docs/brainstorm/`](docs/brainstorm/) | Open-ended design exploration, one file per round. Nothing in here is decided. |
-| [`docs/brainstorm/01-what-the-player-sees.md`](docs/brainstorm/01-what-the-player-sees.md) | Round 1: six player-facing concepts and the questions they share. |
-| [`docs/brainstorm/02-town-builder-and-research.md`](docs/brainstorm/02-town-builder-and-research.md) | Round 2: Anthony's town builder and research-bar ideas, with follow-up. |
-| [`docs/prototype-blockers.md`](docs/prototype-blockers.md) | The decisions still blocking a playable prototype, with recommendations. |
-| [`docs/decisions.md`](docs/decisions.md) | Things we have actually agreed on. Empty until we agree on something. |
 
 ## Status
 
-Design and theory phase. The scheduler and the economy's core rules are
-settled (see `docs/decisions.md`). A dev prototype runs in `game/` on the
-4th-grade DAG, with placeholder problems until its interfaces land.
+The scheduler and the economy's core rules are settled and built in
+`game/`. Skill content is being rebuilt under procedure P: the 4th-grade
+DAG was deleted on 2026-11-25 and restarts from its domain sample; Book I
+is blocked until rebuilt. Open research problems: notes 38, 41, 42, 43, 44
+(see the [theory index](docs/theory/README.md)).

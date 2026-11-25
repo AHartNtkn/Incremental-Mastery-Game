@@ -31,6 +31,15 @@ refund design proves not to feel right in play, and there has been no
 playtest yet. Note 13's finding that no aligned income law exists under
 log-growth is not reopened: the rate was then decided with that known.
 
+Repo reorganized (2026-11-25, later): a root `CLAUDE.md` holds the
+binding rules and maps each kind of task to its governing documents;
+`docs/theory/README.md` indexes every note with its status and what it
+governs. The "smaller" contradictions below are fixed (the "Prototype
+scope" line is struck, `README.md` has one row for `decisions.md`,
+`game/README.md` points at `schema.ts`). The project folder's stale
+copies are marked as snapshots by `/mnt/project-files/README.md`; the
+repo is canonical.
+
 Still open: gaps 7 and 8 and the tables below, except where a row names
 one of the changes above.
 

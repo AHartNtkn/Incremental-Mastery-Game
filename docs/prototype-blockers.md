@@ -1,5 +1,10 @@
 # What still blocks a playable prototype
 
+> **Historical (2026-11-25).** Every blocker below is settled in
+> [`decisions.md`](decisions.md) except where problems come from, which is
+> open problem [38](theory/38-open-problem-hands-on-tasks.md). Follow the
+> decisions, not the recommendations here.
+
 Written 2026-11-24, after reading everything in `docs/`. **Update:** 1, 2
 and 5 are settled (decisions.md, "Prototype scope"): 4th-grade math first,
 the player picks among ready topics, browser prototype. 3 and 4 are settled
