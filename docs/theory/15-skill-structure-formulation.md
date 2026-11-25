@@ -1617,6 +1617,15 @@ The rule:
 4. **Lessons may supply work.** Partly worked examples and single-step
    practice are lesson formats. They change what a lesson costs, never the
    edges.
+5. **Only containment edges (decision 2026-11-25).** There is no other
+   kind of edge. If B seems to need A without any route of B's gate
+   executing A (B's explanation would make no sense without A), the trace
+   is missing a step. Find the unrecorded step and add it if the gate
+   grades it. A choice among options with foils grades the applicability
+   check of each option, positive for the chosen one and negative for the
+   rest, so those checks belong on the trace. If no graded step exists,
+   the edge is not real, or the lesson leans on something its problem
+   does not need, and the lesson should change.
 
 ### 7.14 Choosing the gates, and what a gate certifies
 

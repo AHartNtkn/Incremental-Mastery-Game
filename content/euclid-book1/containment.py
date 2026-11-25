@@ -4,9 +4,11 @@ Gates are whole problems with no supplied work. The gate bank is the
 authored problems plus one dedicated gate for each execute/infer production
 (§7.14 item 1: generate gates from the registry; a dedicated gate poses the
 production's inputs as marked or drawn givens and asks for its output).
-Declared: choice, recognition and scope steps have no standalone whole task
-in the drag interface, so they stay local work of the gates that execute
-them. inf.contra is only meaningful inside an indirect-proof scope: local.
+Declared: recognition steps (other than reading marks, which is base) have
+a standalone whole task: find, among foils, the parts that match a rule's
+data, or judge whether it applies (decision 2026-11-24: choices include
+wrong options where recognising is a skill). Choice and scope steps have
+none, so they stay local work of the gates that execute them. inf.contra is only meaningful inside an indirect-proof scope: local.
 
 An occurrence on a route is a call of node H only if it fulfils H's whole
 contract (§7.14 item 3): a step with a dedicated gate, or a tool whose
@@ -20,10 +22,11 @@ REG, BASE, P, expand = T["REGISTRY"], T["BASE"], T["PROBLEMS"], T["expand"]
 PROVIDES = {"tool.equilateral": "equilateral-on-segment", "tool.cut": "copy-segment-to-point",
             "tool.bisect_angle": "bisect-angle"}
 LOCAL_ONLY = {"inf.contra"}
-dedicated = {p for p, t in REG.items() if t["role"] in ("execute", "infer") and p not in PROVIDES and p not in LOCAL_ONLY}
+dedicated = {p for p, t in REG.items() if t["role"] in ("execute", "infer", "recognize") and p not in BASE
+             and p not in PROVIDES and p not in LOCAL_ONLY}
 single = {}                                            # authored problem that already is a dedicated gate
 for q, s in P.items():
-    rs = [set(r) - BASE for r in s["routes"].values()]
+    rs = [set(r) - BASE for r in s["routes"].values() if not set(r) & set(s.get("gate_mask", []))]
     if len(rs) == 1 and len(rs[0]) == 1 and next(iter(rs[0])) in dedicated: single[next(iter(rs[0]))] = q
 def node(x):
     if x in PROVIDES: return PROVIDES[x]
@@ -33,7 +36,8 @@ nodes = sorted(set(P) | {node(x) for x in dedicated})
 
 def calls(route, q):
     return {node(x) for x in route if node(x) and node(x) != q}
-routes = {q: [list(r) for r in s["routes"].values()] for q, s in P.items()}
+routes = {q: [list(r) for r in s["routes"].values() if not set(r) & set(s.get("gate_mask", []))] for q, s in P.items()}
+masked = {q: s["gate_mask"] for q, s in P.items() if s.get("gate_mask")}
 for x in dedicated:
     if node(x) not in P: routes[node(x)] = [[x]]
 need = {q: [calls(r, q) for r in rs] for q, rs in routes.items()}
@@ -84,14 +88,15 @@ out = ["# The DAG from containment in execution (note 15 §7.13-7.14)", "", "Gen
        f" does not certify: {len(old - edges) if old else 'n/a'}.",
        "Lesson availability (some route doable at the node's predecessors): "
        + (", ".join(f"`{q}` fails" for q in unavailable) or "every node passes") + ".", "",
-       "Local work (choice, recognition and scope steps, never edges), occurrences across authored problems: "
+       "Gate palette masks: " + (", ".join(f"`{q}` masks {', '.join(m)}" for q, m in masked.items()) or "none") + ".", "",
+       "Local work (choice and scope steps, never edges), occurrences across authored problems: "
        + ", ".join(f"`{x}` {c}" for x, c in local.most_common()) + ".", "", "## Levels", ""]
 for k in sorted(levels):
     out.append(f"{k}. " + ", ".join(f"`{n}`" for n in sorted(levels[k])))
 out += ["", "## Covering edges", ""] + [f"- `{a}` → `{b}`" for a, b in red]
 out += ["", "## Called on only some routes (not edges)", ""]
 for q in P:
-    extra = set().union(*need[q]) - common[q]
+    extra = set().union(*[calls(list(r), q) for r in P[q]["routes"].values()]) - common[q]
     if extra: out.append(f"- `{q}`: " + ", ".join(f"`{x}`" for x in sorted(extra)))
 (HERE / "containment_report.md").write_text("\n".join(out) + "\n")
 print("\n".join(out[:12]))

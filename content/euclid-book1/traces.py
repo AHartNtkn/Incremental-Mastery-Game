@@ -99,10 +99,17 @@ PROBLEMS = {
   "sss-angle":      {"kind": "use", "routes": {"direct": ["rec.mark", "inf.sss_ang"]}},
   "sas-in-clutter": {"kind": "use", "distraction": "high", "routes": {"direct": ["rec.mark", "ch.sas", "rec.sas", "inf.sas_ang"]}},
   "which-congruence": {"kind": "use", "routes": {
-      "sas": ["rec.mark", "ch.sas", "inf.sas_ang"],
-      "sss": ["rec.mark", "ch.sss", "inf.sss_ang"]}},
+      # Scored claim: the choice of test (decision 2026-11-25: only containment edges; an apparent
+      # familiarity edge means a missing graded step). Choosing correctly between SAS and SSS grades
+      # the applicability check of both options, positive for the chosen one and negative for the other.
+      "sas": ["rec.mark", "rec.sas", "rec.sss", "ch.sas"],
+      "sss": ["rec.mark", "rec.sss", "rec.sas", "ch.sss"]}},
   "vertical-angles": {"kind": "use", "routes": {"direct": ["inf.straight", "inf.straight", "inf.sub_sum"]}},
-  "isosceles-base-angles": {"kind": "rider", "routes": {
+  # Gate realization (note 15 §7.14 item 4): with both routes admitted the gate opens before either is
+  # doable. An item-local palette mask (§7.12 item 7) removes the cut-off tool, leaving the
+  # self-congruence route; the extension route stays recorded as practice. A move cap below the
+  # inline length of the cut-off excludes rebuilding it from circles.
+  "isosceles-base-angles": {"kind": "rider", "gate_mask": ["tool.cut"], "routes": {
       "self-congruence": ["rec.mark", "ch.sas", "rec.self", "inf.sas_ang"],
       "extension": ["ch.extend_pairs", "op.extend", "op.extend", "tool.cut", "op.join", "op.join",
                     "rec.sas", "inf.sas_side", "inf.sas_ang", "inf.sub_seg", "rec.sas", "inf.sas_ang", "inf.sub_ang"]}},

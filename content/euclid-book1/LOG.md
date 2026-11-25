@@ -441,3 +441,25 @@ Recognition and choice steps (`rec.sas` 6 occurrences, `ch.sas` 6,
 `rec.alt` 5) are the largest local work. Whether the interface can pose
 "find the triangles that match SAS" as a scored whole task decides
 whether they become nodes with edges; it is a declaration, not settled.
+
+## 34. Only containment edges: the congruence-test choice, recognition gates, a masked gate
+
+Decision 2026-11-25: only containment edges exist. An apparent familiarity
+edge means a graded step is missing from the trace.
+
+- **Choosing the congruence test.** Choosing SAS correctly among
+  {SAS, SSS} grades both applicability checks, SAS positive and SSS
+  negative, so both are now on each route, and the gate's scored claim is
+  the choice. Applying the chosen test is a separate skill.
+- **Recognition steps are nodes.** Menus include wrong options, so
+  recognising whether a rule's data are present is graded and gets a
+  dedicated gate. Only choice and scope steps remain local work.
+- **Isosceles base angles.** With recognition gates, the self-congruence
+  and extension routes share only SAS, and lesson availability failed:
+  neither route was doable when the gate opened. The gate now masks the
+  cut-off tool (an item-local palette mask, §7.12 item 7), which leaves
+  the self-congruence route. The extension route stays as practice.
+
+Result: 52 nodes, 63 covering edges, longest chain 4, width 34, and every
+lesson passes availability. 22 edges from the old host merge are not
+certified.

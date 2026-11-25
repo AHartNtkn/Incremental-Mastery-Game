@@ -406,3 +406,16 @@ build rules; details in
   the 2026-11-24 rule that supplied work appears only in lessons. With
   those formats every step can be practised alone, so the requirement
   order was empty, and the edge decision fell back on a uniform prior.
+
+## 2026-11-25: Only containment edges exist
+
+- **Rule (Anthony):** the DAG has containment edges only. An apparent need
+  for any other kind of edge (for example "B's explanation makes no sense
+  without A") signals a trace deficiency: find the unrecorded step (for
+  example "rule out the other test") and add it to the trace, but only if
+  the gate actually grades it. If no graded step exists, the edge is not
+  real, or the lesson leans on something the problem doesn't need.
+- **Recognition is a skill with its own gate (Claude, following
+  brainstorm 07 and Anthony's early rule):** menus offer wrong options, so
+  recognising whether a move applies is graded. Recognition steps get
+  dedicated gates and edges like any other step.
