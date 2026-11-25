@@ -183,9 +183,12 @@
     },
     {
      "id": "s17",
-     "rule": "copy",
+     "rule": "pv.all_zero",
      "inputs": [
-      "step:s13#0"
+      "step:s13#0",
+      "step:s14#0",
+      "step:s15#0",
+      "step:s16#0"
      ],
      "result": 0,
      "reason": "every digit in the ones is 0: write 0"

@@ -288,18 +288,22 @@
     },
     {
      "id": "s23",
-     "rule": "copy",
+     "rule": "pv.all_zero",
      "inputs": [
-      "step:s20#0"
+      "step:s20#0",
+      "step:s21#0",
+      "step:s22#0"
      ],
      "result": 0,
      "reason": "every digit in the ones is 0: write 0"
     },
     {
      "id": "s24",
-     "rule": "copy",
+     "rule": "pv.all_zero",
      "inputs": [
-      "step:s20#1"
+      "step:s20#1",
+      "step:s21#1",
+      "step:s22#1"
      ],
      "result": 0,
      "reason": "every digit in the tens is 0: write 0"

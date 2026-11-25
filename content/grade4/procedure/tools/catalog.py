@@ -373,6 +373,10 @@ class OrderWhole:
     @staticmethod
     def solve(t, method="line up"):
         xs = [t.g(k) for k in "abcd"]
+        t.step("ord.meth_insert" if method == "insert" else "ord.meth_line_up", xs,
+               "insert them one by one" if method == "insert" else "line them up",
+               (["line them up", "insert them one by one"], "either works: lining up compares a place at a time, inserting a number at a time"),
+               result="insert them one by one" if method == "insert" else "line them up")
         if method == "insert":
             placed = insert_all(t, xs, lambda x, y: compare_big(t, x, y, "the new number", "a placed number"), lambda x: f"{x.value:,}")
         else:
@@ -671,8 +675,8 @@ class FracFromWhole:
 
     def solve(t):
         left = t.step("frac.whole_as", [t.g("d")], f"one whole is {t.givens['d']}/{t.givens['d']}")
-        for x in items(t, "nums"):
-            left = sub_any(t, left, x, "the parts left", "the parts taken away")
+        ks = items(t, "nums")
+        left = missing_part_of(t, left, ks, "the parts taken away") if len(ks) > 1 else sub_any(t, left, ks[0], "the parts left", "the parts taken away")
         return ans(t, [left, t.g("d")], f"{left.value}/{t.givens['d']} is left")
 
 
@@ -889,9 +893,16 @@ class SumTimes:
     def solve(t):
         d = t.givens["d"]
         o, xs = setup(t, t.g("story")[0], show=" + ".join(f"{n}/{d}" for n in t.givens["nums"]) + f": parts of size 1/{d}")
-        s = add_many(t, xs, "the parts")
-        o, ys = setup(t, t.g("story")[1], extra=[s], show=f"{t.givens['days']} × {s.value}/{d}")
-        n = multiply(t, ys[0], ys[1], "the days", "the parts in one day")
+        ms = ["add them, then multiply", "multiply each, then add"]
+        m = t.pick("sum_times", ms, "the total")
+        t.step("meth.sum_first" if m == ms[0] else "meth.times_each", [t.g("days"), *xs], m,
+               (ms, "either works: the same number of days times each run"), result=m)
+        if m == ms[1]:
+            n = add_many(t, [multiply(t, t.g("days"), x, "the days", "the parts in one run") for x in xs], "the parts")
+        else:
+            s = add_many(t, xs, "the parts")
+            o, ys = setup(t, t.g("story")[1], extra=[s], show=f"{t.givens['days']} × {s.value}/{d}")
+            n = multiply(t, ys[0], ys[1], "the days", "the parts in one day")
         w, rem = make_wholes(t, n, t.g("d"))
         return mixed_answer(t, w, rem, t.g("d"))
 
@@ -1408,7 +1419,7 @@ class AngleMissing:
         o, xs = setup(t, t.g("story")[0])
 
         if len(xs) > 2:
-            return ans(t, [missing_part_of(t, Ref(xs[0].ref.rsplit("#", 1)[0], [x.value for x in xs]), xs[0], xs[1:])])
+            return ans(t, [missing_part_of(t, xs[0], xs[1:])])
         return ans(t, [unknown(t, o.value, xs, lambda w, k: sub_any(t, w, k, "the whole", "the known part"))])
 
 
@@ -1659,7 +1670,7 @@ class EstimateLeft:
     def solve(t):
         rs = [round_to(t, t.g(k), t.g("unit"), "the number of pages") for k in ("goal", "done1", "done2")]
         o, xs = setup(t, t.g("story")[0], extra=rs)
-        return ans(t, [missing_part_of(t, Ref(xs[0].ref.rsplit("#", 1)[0], [x.value for x in xs]), xs[0], xs[1:], "the pages read")])
+        return ans(t, [missing_part_of(t, xs[0], xs[1:], "the pages read")])
 
 
 # ============================================================ number names, scales, cards
@@ -1726,7 +1737,7 @@ class ScaleRead:
         per = quotient(t, t.g("label"), k, "the label")
         lv = t.step("cnt.level", [t.g("scale")], "count the intervals up to the level")
         if lv.value == 1:      # one interval up: the level is one interval's worth (a count of 1 is not multiplied)
-            return ans(t, [per], f"the level is 1 interval up: {per.value:,}")
+            return ans(t, [t.step("scale.one_interval", [lv, per], f"the level is 1 interval up: one interval's worth, {per.value:,}")])
         return ans(t, [multiply(t, lv, per, "the intervals", "the amount in each")])
 
 

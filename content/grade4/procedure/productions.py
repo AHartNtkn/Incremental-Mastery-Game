@@ -280,6 +280,10 @@ PRODUCTIONS = {
     # numbers whose nonzero digits are in different places, added by writing each digit in its place
     "pv.combine": dict(role="execute", arity=None, run=lambda v: sum(v),
                        in_bounds=lambda v: len(v) >= 2 and _int(*v) and all(x >= 0 for x in v) and sum(v) <= 9_999_999 and _disjoint(v)),
+    # a column whose digits are all 0, with nothing carried in: 0 (inputs: its digits)
+    "pv.all_zero": dict(role="infer", arity=None, run=lambda v: 0, in_bounds=lambda v: len(v) >= 2 and all(x == 0 for x in v)),
+    # a level one interval up a scale is one interval's worth (inputs: the level count, 1, and the interval's worth)
+    "scale.one_interval": dict(role="infer", arity=2, run=lambda v: v[1], in_bounds=lambda v: v[0] == 1 and _int(v[1])),
     "pv.half_unit": dict(role="execute", arity=1, run=lambda v: v[0] // 2, in_bounds=lambda v: _pow10(v[0])),
     "pv.units_in": dict(role="execute", arity=2, run=lambda v: v[0] // v[1],
                         in_bounds=lambda v: _pow10(v[0]) and _pow10(v[1]) and v[0] > v[1]),
@@ -438,7 +442,7 @@ PRODUCTIONS = {
     "frac.meth_numerators": dict(role="choose", arity=4, picks="compare the sizes of the parts", in_bounds=lambda v: _int(*v),
                                  check=lambda v, r: r == "compare the sizes of the parts" and _numerators_apply(*v)),
     # the same number of parts (inputs: the two denominators): the fewer the parts in a whole, the larger each
-    "frac.via_numerators": dict(role="infer", arity=2, run=lambda v: _rel(v[1], v[0]), in_bounds=lambda v: _int(*v) and min(v) >= 1),
+    "frac.via_numerators": dict(role="infer", arity=4, run=lambda v: _rel(v[3], v[1]), in_bounds=lambda v: _int(*v) and min(v) >= 1 and v[0] == v[2]),
     "frac.meth_common": dict(role="choose", arity=4, picks="use a common denominator", in_bounds=lambda v: _int(*v),
                              check=lambda v, r: r == "use a common denominator"),
 
@@ -529,10 +533,10 @@ PRODUCTIONS["meth.add_sides"] = dict(role="choose", arity=1, picks="add the four
 PRODUCTIONS["meth.double_sum"] = dict(role="choose", arity=1, picks="double a length plus a width", in_bounds=_PERIM,
                                       check=lambda v, r: r == "double a length plus a width")
 # a whole less several known parts (input: the relation's known quantities, the whole first)
-_SEVERAL = lambda v: isinstance(v[0], list) and len(v[0]) >= 3 and _int(*v[0])
-PRODUCTIONS["meth.subtract_each"] = dict(role="choose", arity=1, picks="take each away in turn", in_bounds=_SEVERAL,
+_SEVERAL = lambda v: len(v) >= 3 and _int(*v)
+PRODUCTIONS["meth.subtract_each"] = dict(role="choose", arity=None, picks="take each away in turn", in_bounds=_SEVERAL,
                                          check=lambda v, r: r == "take each away in turn")
-PRODUCTIONS["meth.add_known_first"] = dict(role="choose", arity=1, picks="add the known parts first", in_bounds=_SEVERAL,
+PRODUCTIONS["meth.add_known_first"] = dict(role="choose", arity=None, picks="add the known parts first", in_bounds=_SEVERAL,
                                            check=lambda v, r: r == "add the known parts first")
 # equal groups of two kinds with the same count (n at p1 and n at p2; inputs: the three clauses): multiply
 # each and add, or add the prices and multiply once (4.OA.3, the distributive property; LOG item 52)
@@ -543,6 +547,17 @@ PRODUCTIONS["meth.combine_first"] = dict(role="choose", arity=3, picks="add the 
                                          check=lambda v, r: r == "add the prices, then multiply once" and _same_count(v))
 PRODUCTIONS["rel.same_count"] = dict(role="recognize", arity=3, in_bounds=_TWO,
                                      check=lambda v, r: _same_count(v) and r == [v[0]["asks"][0]["q"][0], v[0]["asks"][0]["q"][1], v[1]["asks"][0]["q"][1]])
+# the same number of times several amounts (inputs: the count and the amounts): add the amounts and
+# multiply once, or multiply each and add (the distributive property; LOG item 54)
+PRODUCTIONS["meth.sum_first"] = dict(role="choose", arity=None, picks="add them, then multiply", in_bounds=_SEVERAL,
+                                     check=lambda v, r: r == "add them, then multiply")
+PRODUCTIONS["meth.times_each"] = dict(role="choose", arity=None, picks="multiply each, then add", in_bounds=_SEVERAL,
+                                      check=lambda v, r: r == "multiply each, then add")
+# the order of several numbers (inputs: the numbers): line them up by place, or insert them one by one
+PRODUCTIONS["ord.meth_line_up"] = dict(role="choose", arity=None, picks="line them up", in_bounds=lambda v: len(v) >= 2 and _int(*v),
+                                       check=lambda v, r: r == "line them up")
+PRODUCTIONS["ord.meth_insert"] = dict(role="choose", arity=None, picks="insert them one by one", in_bounds=lambda v: len(v) >= 2 and _int(*v),
+                                      check=lambda v, r: r == "insert them one by one")
 PRODUCTIONS["geo.rect_sides"] = dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and _part(v[0]), check=_rect_sides)
 
 BASE = {"copy", "ans.state"}

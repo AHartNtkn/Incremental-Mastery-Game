@@ -260,12 +260,14 @@ def count_places(t, n, what):
 
 
 # ------------------------------------------------------------------ addition and subtraction (4.NBT.4)
-def _bring_down(t, cell, place, zero=False, many=False):
+def _bring_down(t, cell, place, zero=False, many=False, cells=None):
     """A digit written into the answer row unchanged: there is nothing (or 0) to add to it or take
     from it. Every addition and subtraction writes its answer in a new row, so the digit is always
     written (LOG item 31)."""
     if many and cell.value == 0:
-        return t.step("copy", [cell], f"every digit in the {place} is 0: write 0")
+        if cells:
+            return t.step("pv.all_zero", cells, f"every digit in the {place} is 0: write 0")
+        return t.step("copy", [cell], f"the only digit in the {place} is 0: write 0")
     if many:
         return t.step("copy", [cell], f"the only digit other than 0 in the {place} is {cell.value}: bring it down")
     return t.step("copy", [cell], f"{'0' if zero else 'nothing'} in the other number's {place}: bring the {cell.value} down")
@@ -310,7 +312,7 @@ def column_add_many(t, nums, names):
             s_ = _plus(t, s_, carry, f"and the {carry.value} carried into the {place}: {s_.value} + {carry.value}")
             added = True
         if not added:
-            out.append(_bring_down(t, s_ or ds[0], place, len(ds) >= 2, len(C) > 2))
+            out.append(_bring_down(t, s_ or ds[0], place, len(ds) >= 2, len(C) > 2, ds if len(ds) >= 2 and not live else None))
             carry = None
             continue
         if s_.value >= 10:
@@ -715,7 +717,7 @@ def frac_compare(t, a_n, a_d, c_n, c_d):
     ms = ["use a common denominator"] + (["compare each with one half"] if P._half_settles(*vals) else []) \
         + (["compare the sizes of the parts"] if P._numerators_apply(*vals) else [])
     opts = (ms, "a common denominator always works; one half settles it when the fractions fall on different sides of "
-                "one half or both are one half; with the same numerators, or numerators made the same, the sizes of the parts settle it")
+                "one half, or one or both are exactly one half; with the same numerators, or numerators made the same, the sizes of the parts settle it")
     if len(ms) > 1:
         m = t.pick("frac_compare", ms, "comparing")
         if m == "compare the sizes of the parts":
@@ -728,7 +730,7 @@ def frac_compare(t, a_n, a_d, c_n, c_d):
                     a_n, a_d = multiply(t, a_n, k, "the numerator", "the scale"), multiply(t, a_d, k, "the denominator", "the scale")
                 else:
                     c_n, c_d = multiply(t, c_n, k, "the numerator", "the scale"), multiply(t, c_d, k, "the denominator", "the scale")
-            return t.step("frac.via_numerators", [a_d, c_d], (f"the same number of parts, and both in {parts_name(a_d.value)}: the parts are the same size, so the fractions are equal"
+            return t.step("frac.via_numerators", [a_n, a_d, c_n, c_d], (f"the same number of parts, and both in {parts_name(a_d.value)}: the parts are the same size, so the fractions are equal"
                           if a_d.value == c_d.value else
                           f"the same number of parts: {parts_name(a_d.value)} are "
                           f"{'larger' if a_d.value < c_d.value else 'smaller'} than {parts_name(c_d.value)}, so {a_n.value}/{a_d.value} is "
@@ -795,12 +797,12 @@ def make_wholes(t, n, d):
     return divide(t, n, d, "the parts")
 
 
-def missing_part_of(t, rel, w, ks, what="the known parts"):
+def missing_part_of(t, w, ks, what="the known parts"):
     """A whole less several known parts (review 6 M-3): take each away in turn, or add the known parts
     first and take their sum away; either always works (LOG item 52)."""
     ms = ["take each away in turn", "add the known parts first"]
     m = t.pick("missing_part", ms, "the known parts")
-    t.step("meth.subtract_each" if m == ms[0] else "meth.add_known_first", [rel], m,
+    t.step("meth.subtract_each" if m == ms[0] else "meth.add_known_first", [w, *ks], m,
            (ms, "either works: taking the parts away one by one or together leaves the same"), result=m)
     if m == ms[0]:
         return sub_many(t, w, ks, what)

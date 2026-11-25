@@ -421,3 +421,25 @@ severe findings and three medium ones.
     record; `mul_area_model`'s model shows how the factors split, and
     its parts are the partial products the trace computes; a common
     denominator need not be the least (4.NF.2).
+
+## Trace rework after review 7 (P step 2)
+
+Review 7 ([reviews/trace-review-7.md](reviews/trace-review-7.md)) found
+one severe and one medium finding.
+
+54. **Every choice of method is a step, in every family** (extends item
+    50). `order_whole` chooses lining up or inserting (`ord.meth_line_up`,
+    `ord.meth_insert`). Item 52's two methods for a whole less several
+    known parts apply to `frac_from_whole` as well. The same number of
+    times several amounts (`sum_times`): add them and multiply once, or
+    multiply each and add (`meth.sum_first`, `meth.times_each`).
+55. **The facts that license a result are its inputs.** The part-size
+    comparison takes both numerators and both denominators
+    (`frac.via_numerators`, which requires the numerators equal); a level
+    one interval up takes the level count and the interval's worth
+    (`scale.one_interval`); a column whose digits are all 0 takes them
+    all (`pv.all_zero`). The one-half method's feature names the case
+    where one fraction is exactly one half. **Kept:** comparing a found
+    relation with the one asked about stays keyed by the relation sought
+    (§7.15 item 10); doubling a sum reads each digit of the one row twice,
+    which is sound and is what adding a number to itself records.

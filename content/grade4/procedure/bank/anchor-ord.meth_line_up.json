@@ -1,0 +1,38 @@
+{
+ "id": "anchor-ord.meth_line_up",
+ "family": "step:ord.meth_line_up",
+ "numbers": "written (the inputs of MCAS-2026-29 step s1)",
+ "params": {},
+ "givens": {
+  "in0": 785262,
+  "in1": 695262,
+  "in2": 791262,
+  "in3": 785342
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ord.meth_line_up",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2",
+      "given:in3"
+     ],
+     "result": "line them up",
+     "reason": "order 785,262, 695,262, 791,262, 785,342: line them up by place",
+     "kind": "decision",
+     "options": [
+      "line them up",
+      "insert them one by one"
+     ],
+     "feature": "either works: lining up compares a place at a time, inserting a number at a time"
+    }
+   ]
+  }
+ ]
+}

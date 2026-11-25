@@ -1,0 +1,29 @@
+{
+ "id": "anchor-cnt.level",
+ "family": "step:cnt.level",
+ "numbers": "written (the inputs of MCAS-2025-14a step s3)",
+ "params": {},
+ "givens": {
+  "in0": {
+   "intervals": 2,
+   "level": 1
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.level",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": 1,
+     "reason": "count the intervals up to the level"
+    }
+   ]
+  }
+ ]
+}

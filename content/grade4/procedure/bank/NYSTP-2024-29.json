@@ -126,9 +126,11 @@
     },
     {
      "id": "s11",
-     "rule": "copy",
+     "rule": "pv.all_zero",
      "inputs": [
-      "step:s8#0"
+      "step:s8#0",
+      "step:s9#0",
+      "step:s10#0"
      ],
      "result": 0,
      "reason": "every digit in the ones is 0: write 0"
