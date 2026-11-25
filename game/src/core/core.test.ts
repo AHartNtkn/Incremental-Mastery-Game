@@ -82,7 +82,8 @@ describe("planner", () => {
 
   it("records the multi-node and single-unit guarantees in the saved day event", () => {
     const town = advance(newGame("stub"), nodes, model);
-    expect(town.events.at(-1)?.note).toContain(`gain loss ≤ ${nodes.length} nodes, equal-gain bias loss has no finite general bound`);
+    expect(town.day?.lessonSlots).toBe(1);
+    expect(town.events.at(-1)?.note).toMatch(/gain loss ≤ 0 nodes, bias loss ≤ 2\^188 node-days/);
     const one = [{ ...nodes[0], components: [], prereqs: [] }];
     const start = advance(newGame("single"), one, new Model(one));
     expect(start.day?.lessonSlots).toBe(1);

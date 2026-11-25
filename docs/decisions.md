@@ -633,3 +633,9 @@ and proofs](theory/48-bias-terminal-value-resolution.md)
   question with a finite payoff (knowledge held τ days after stopping,
   worst case over every τ). Problem 48's Q2 was ill-posed because its
   payoff was infinite (question standard Q13).
+
+## 2026-11-25: Course guarantees at and below the hold budget
+
+- **At the hold budget**, a stationary optimizer has finite total ceiling deficit. The computed upper-to-lower ratios exceed ten on S1, H1 and H2. The planner keeps its provisional discount for scoring. It constrains the daily action to acquire one lesson, train all units with spaced reviews, and cover them daily once capped. Under repeated daily play at the stated budget this attains the ceiling gain. The day event bounds its bias loss in node-days.
+- **Below the hold budget**, when every lesson fits, the planner uses a cyclic basket of maximal reviews with a rest day between baskets during maintenance. Both the real first action and its rollout continuation observe the schedule. The gain-loss bounds on L1, L2 and L3 are 0.05, 0.20 and 0.15 nodes. A gain-optimal policy exists from empty. The finite-maximum-bias condition in Q2(b) is still open.
+- **For quitting in regime H**, use the finite retention payoff and minimax relative regret across all allowed courses, horizons and start states. Its value is one for every positive hazard in the three ranges, for every delay-blind policy. Choose the full-gain continuation among the ties. From empty its C2 gains on S1, H1 and H2 are 0.999985, 6.999772 and 19.996804 nodes, with certified total deficits below $10^{13.12147}$, $10^{86.48342}$ and $10^{237.32713}$ node-days. These are conservative bounds on continuing play. The class supremum permits starts unreachable from empty and courses of unbounded finite size. [Derivations and numerical certificate](theory/49-planner-certificates-and-quitting-resolution.md)

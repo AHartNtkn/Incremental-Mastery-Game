@@ -17,8 +17,8 @@
 // equals the 180-day evaluation length of note 10. Note 46 makes the
 // objective gain, then bias (Blackwell), so δ is only a computational device;
 // note 48's resolution rules out an all-state safe discount. The day log
-// records the separate gain and bias guarantees. Whether δ can be removed
-// is open problem 49 (docs/theory/49-open-problem-planner-certificates-and-quitting.md).
+// records the course guarantees of note 49. Its hold-regime endpoint
+// ratios exceed ten, so the rollout scores retain the provisional discount.
 
 import { RHO, S0, S_MAX, recall, sLapse, sSuccess } from "./memory";
 import { frontier, nodeLearned, readiness, type Model, type SimState } from "./planner";

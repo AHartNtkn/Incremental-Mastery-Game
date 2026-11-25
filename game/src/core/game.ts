@@ -5,6 +5,7 @@ import { S0, observe, unitRecall, type Memory } from "./memory";
 import { capacity, priceAt, rateOf, ripen, TUNING, type Purse } from "./economy";
 import { Model, SimState, frontier, offerNodes, planDay } from "./planner";
 import { chooseReviewTree, minutePrice, type ReviewTree } from "./review";
+import { courseSchedule } from "./course-schedule";
 import type { Node } from "../content/schema";
 
 export const DAY_MS = 86_400_000;
@@ -90,11 +91,14 @@ export function advance(g: GameState, nodes: Node[], model: Model): GameState {
 function sizeReviews(model: Model, st: SimState, nodes: Node[], reviews: number[], lessonMinutes: number, budget: number): { kept: string[]; trees: Record<string, ReviewTree> } {
   const lambda = minutePrice(model, st, budget);
   let left = budget - lessonMinutes;
+  const protectBasket = courseSchedule(model, budget).regime !== "outside";
+  let reserved = protectBasket ? reviews.reduce((sum, i) => sum + model.reviewMin[i], 0) : 0;
   const kept: string[] = [], trees: Record<string, ReviewTree> = {};
   for (const i of reviews) {
     const itemMin = model.reviewMin[i];
+    if (protectBasket) reserved -= itemMin;
     if (itemMin > left) continue;
-    const tree = chooseReviewTree(model, st, i, Math.floor(left / itemMin), lambda);
+    const tree = chooseReviewTree(model, st, i, Math.max(1, Math.floor((left - reserved) / itemMin)), lambda);
     kept.push(nodes[i].id);
     trees[nodes[i].id] = tree;
     left -= tree.cap * itemMin;
@@ -119,7 +123,8 @@ function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameS
     lessonSlots: plan.actions.filter((a) => a.kind === "lesson").length,
     lessons: plan.actions.filter((a) => a.kind === "lesson").map((a) => nodes[a.node].id),
   };
-  const bias = plan.biasLossLog2Upper === undefined ? "equal-gain bias loss has no finite general bound"
+  const bias = plan.biasLossLog2Upper === undefined
+    ? (courseSchedule(model, budget).regime === "rotate" ? "equal-gain bias loss uncertified" : "equal-gain bias loss has no finite general bound")
     : plan.biasLossLog2Upper === -Infinity ? "bias loss 0 node-days" : `bias loss ≤ 2^${plan.biasLossLog2Upper} node-days`;
   const note = `plan ${plan.candidate}: ${day.reviews.length} reviews, ${day.lessonSlots} lessons, budget ${budget.toFixed(0)} min. `
     + `Daily model at this budget: gain loss ≤ ${plan.gainLossUpper} nodes, ${bias}.`;

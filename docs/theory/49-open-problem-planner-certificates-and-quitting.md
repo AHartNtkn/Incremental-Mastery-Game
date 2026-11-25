@@ -1,5 +1,7 @@
 # Open problem 49: what the course planner can certify, and whether quitting matters
 
+**Partially answered.** Q1 has finite bounds, Q2(a) meets the one-node target on all three benchmarks, and Q3 has a full-class minimax value of one. Q2(b) has gain attainment from empty. Finiteness and attainment of the maximum bias at that gain remain open. [Research note and proofs](49-planner-certificates-and-quitting-resolution.md)
+
 2026-11-25. Procedure only (decision 2026-11-24): no subject content, no
 learner data or experiments. Written to the question standard (decision
 2026-11-25; [Q1–Q13](../reviews/research-question-quality.md#the-standard-for-future-open-problems)).

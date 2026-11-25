@@ -97,22 +97,7 @@ These fill gaps no decision covers yet. None is settled design.
    the freed resources covers exactly a second building (theory/13). A new
    town starts with a full storehouse.
 4. **A full storehouse pauses ripening** rather than discarding the harvest.
-5. **The planner** is the simulator's rollout planner (H = 10 days, 8
-   rollouts, the same candidate plans) **without the LP candidate**, which
-   needs an LP solver in the browser. *Derived since 2026-11-25:* rollouts
-   score discounted daily integrals and end with the terminal value
-   V = (L + U) / 2 of theory/41 §3 (`src/core/value.ts`), and the lessons
-   offered are the best lesson scores of theory/41 §5, one more than the lessons left (theory/47),
-   replacing the readiness cutoff of 0.45 (which survives only inside the
-   Math Academy-style continuation policy the rollouts follow). The
-   discount δ = 1/180 per day is a declared convention: its mean horizon is
-   the 180-day evaluation length of theory/10. **δ is provisional**: no
-   result fixes it. Note 46 makes the objective gain, then bias, so δ is
-   only a computational device. The two-root counterexample rules out a safe
-   all-state threshold. On a single root with one unit the planner uses a
-   gain-optimal continuation directly. The saved day event gives the model
-   gain and bias guarantees at its budget. [Proofs](../docs/theory/48-bias-terminal-value-resolution.md).
-   Whether δ can be removed is open problem 49 ([ask](../docs/theory/49-open-problem-planner-certificates-and-quitting.md)).
+5. **The planner** evaluates at most seven candidates with ten-day, eight-sample rollouts. It scores discounted daily integrals with the terminal value from theory/41 §3. The lesson offer uses theory/41 §5 and theory/47. The discount δ = 1/180 remains provisional. When every lesson fits, each candidate first action and each continuation day must satisfy the course guarantee. Above the hold budget the rule acquires the course, trains every unit to cap and keeps it fresh. Below it the rule acquires the course, then cycles through affordable baskets with a rest day between them. The saved day event states the model gain and bias guarantees at that fixed budget. At budgets outside those regimes the multi-node planner uses its Math Academy-style continuation. The isolated unit uses the certified rule of theory/48. [Course guarantees](../docs/theory/49-planner-certificates-and-quitting-resolution.md) · [Singleton proof](../docs/theory/48-bias-terminal-value-resolution.md)
 6. **The research bar** fills over the unit's interval (full at the 90%
    recall target) and shows full whenever the planner has scheduled that
    building's research, which can be earlier.

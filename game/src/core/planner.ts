@@ -1,8 +1,7 @@
 // The day planner: receding-horizon rollouts over the component memory model
 // (decisions.md 2026-11-24), ported from sim/mastery_sim.py `policy_rollout`.
-// The base policy inside rollouts is the Math Academy-style rule (`policy_ma`),
-// as in the simulator; its 0.45 readiness cutoff is part of that declared
-// continuation policy only. Rollouts end with the terminal value of note 41
+// Affordable courses follow the certified acquisition and review rules of
+// theory/49. Other budgets use the simulator’s Math Academy-style continuation. Rollouts end with the terminal value of note 41
 // (value.ts), and the lessons offered to the player are chosen by note 41 §5. One difference, noted in game/README.md: the LP
 // candidate plan (theory/08) is left out, because it needs an LP solver in the
 // browser; every other candidate is the simulator's.
@@ -11,6 +10,8 @@ import { RHO, S0, S_MAX, recall, sLapse, sSuccess } from "./memory";
 import type { Memory } from "./memory";
 import type { Node } from "../content/schema";
 import { BETA, lowerValue, offerLessons, rDay, upperValue } from "./value";
+import { courseActions, courseSchedule } from "./course-schedule";
+import { holdContinuationLossLog2 } from "./hold-certificate";
 
 export type Action = { kind: "review" | "lesson"; node: number };
 
@@ -214,7 +215,8 @@ export function mulberry32(seed: number): () => number {
 /** Score a candidate first day: discounted daily integrals over H days, then the
  *  terminal value V = (L + U) / 2 of note 41 §3 (replacing the passive 30-day tail
  *  that assumed nothing more is done; note 10 round 3). */
-function evaluate(m: Model, st: SimState, first: Action[], budget: number, H: number, rollouts: number, seed: number): number {
+function evaluate(m: Model, st: SimState, first: Action[], budget: number, H: number, rollouts: number, seed: number,
+                  continueDay: (state: SimState) => Action[]): number {
   let tot = 0;
   for (let k = 0; k < rollouts; k++) {
     const rng = mulberry32(seed * 1000 + k); // common random numbers across candidates
@@ -224,7 +226,7 @@ function evaluate(m: Model, st: SimState, first: Action[], budget: number, H: nu
     let disc = BETA;
     for (let h = 1; h < H; h++) {
       v += disc * rDay(m, sim);
-      applyDay(m, sim, policyMa(m, sim, budget), rng);
+      applyDay(m, sim, continueDay(sim), rng);
       disc *= BETA;
     }
     const basket = maReviews(m, sim, budget)[0].map((a) => a.node);
@@ -275,6 +277,10 @@ function planSingleUnit(m: Model, st: SimState, budget: number): Plan {
 /** Plan one day with `budget` minutes. `st.t` should be the start of the day. */
 export function planDay(m: Model, st: SimState, budget: number, seed: number, H = 10, rollouts = 8): Plan {
   if (m.N === 1 && m.K[0].length === 1 && m.PRE[0].length === 0) return planSingleUnit(m, st, budget);
+  const schedule = courseSchedule(m, budget);
+  const continueDay = schedule.regime !== "outside"
+    ? (state: SimState) => courseActions(m, state, schedule)
+    : (state: SimState) => policyMa(m, state, budget);
   const cands: Record<string, Action[]> = {
     ma: policyMa(m, st, budget),
     ma_lessons_first: policyMa(m, st, budget, { lessonsFirst: true }),
@@ -290,6 +296,30 @@ export function planDay(m: Model, st: SimState, budget: number, seed: number, H 
     if (pre.reduce((a, p) => a + m.reviewMin[p], 0) + m.lessonMin[i] <= budget)
       cands.prep_bundle = [...pre.map((p): Action => ({ kind: "review", node: p })), { kind: "lesson", node: i }];
   }
+  if (schedule.regime !== "outside") {
+    const required = continueDay(st);
+    for (const [name, proposed] of Object.entries(cands)) {
+      if (fr.length) {
+        // All offered alternatives must fit, including an adversarial pick.
+        cands[name] = [proposed.find(a => a.kind === "lesson") ?? required[0]];
+      } else if (!required.length) {
+        cands[name] = [];
+      } else {
+        const batch = [...required];
+        const included = new Set(batch.map(a => a.node));
+        let left = budget - batch.reduce((sum, a) => sum + m.reviewMin[a.node], 0);
+        for (const a of proposed) {
+          if (!included.has(a.node) && m.reviewMin[a.node] <= left) {
+            batch.push(a);
+            included.add(a.node);
+            left -= m.reviewMin[a.node];
+          }
+        }
+        cands[name] = batch;
+      }
+    }
+    cands.maintenance = required;
+  }
   // An idle empty day earns zero and returns to the identical state.
   // It strictly delays any positive discounted acquisition value (note 48).
   const canBegin = !st.learned.some(Boolean) && Object.values(cands).some(plan => plan.some(a => a.kind === "lesson"));
@@ -301,14 +331,16 @@ export function planDay(m: Model, st: SimState, budget: number, seed: number, H 
     const key = plan.map((a) => `${a.kind}${a.node}`).sort().join(",");
     if (seen.has(key)) continue;
     seen.add(key);
-    const v = evaluate(m, st, plan, budget, H, rollouts, seed);
+    const v = evaluate(m, st, plan, budget, H, rollouts, seed, continueDay);
     values[name] = v;
     if (v > bv) {
       best = name;
       bv = v;
     }
   }
-  return { actions: cands[best], candidate: best, candidates: values, gainLossUpper: m.N };
+  return { actions: cands[best], candidate: best, candidates: values,
+    gainLossUpper: schedule.regime === "hold" ? 0 : schedule.regime === "rotate" ? schedule.gainLossUpper : m.N,
+    biasLossLog2Upper: schedule.regime === "hold" ? holdContinuationLossLog2(m, st) : undefined };
 }
 
 /** The k frontier lessons to offer today, given the day's reviews: the k best

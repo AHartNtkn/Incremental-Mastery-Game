@@ -148,7 +148,7 @@ finite.~~ *(2026-11-25, [note 49](49-open-problem-planner-certificates-and-quitt
 B_hold, the review time of every maximal node. This form is the
 objective at those budgets. Below B_hold every policy has infinite deficit, so the form
 ranks nothing there, and the bias must be taken relative to the optimal
-gain. Whether that bias is finite is note 49 Q2(b).
+gain. A gain-optimal policy exists from empty in regime L. Whether it attains a finite maximum bias is still open. [Proofs for problem 49](49-planner-certificates-and-quitting-resolution.md)
 
 ## 6. Limits of this derivation
 
@@ -171,9 +171,7 @@ gain. Whether that bias is finite is note 49 Q2(b).
   discounted planner is acceptable only as an approximation of the bias
   criterion, with a stated bound on its loss against it. δ = 1/180 stays
   provisional for the multi-node planner. The resolution of 48 Q1(d)
-  rules out a positive all-state safe rate. Whether δ can be removed
-  is [open problem 49](49-open-problem-planner-certificates-and-quitting.md)
-  Q1 (budgets at or above B_hold) and Q2 (below).
+  rules out a positive all-state safe rate. In regime H the continuing-player rule attains full gain with finite deficit. It also attains the class-wide minimax quit loss of one, a score shared by every delay-blind policy. In regime L the planner has certified gain gaps on all three benchmarks. [Problem 49 results](49-planner-certificates-and-quitting-resolution.md)
 - **Simulation reports** state the knowledge held at the end of the run
   (a proxy for gain) together with the total node-days of knowledge over
   the run (a proxy for bias), and not only a 180-day mean.
