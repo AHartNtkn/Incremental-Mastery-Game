@@ -1,5 +1,11 @@
 # Open problem 42: when a lesson is passed and how many items a review needs
 
+The [resolution and proofs](42-pass-rules-resolution.md) give a first-use
+target, capped lesson rules with uniform error bounds, and the optimal
+review stopping tree for a declared scheduling decision. They also show
+when a bank cannot certify its target and why commit counts alone cannot
+determine review length.
+
 2026-11-25. Procedure only (decision 2026-11-24): no subject content, no
 learner data or experiments. Raised by
 [brainstorm 04](../brainstorm/04-problems-and-topics.md) §5 ("that rule is
