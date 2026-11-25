@@ -8,6 +8,7 @@ import { ANGLE_SKILLS } from "./skills/angles";
 import { PARALLEL_SKILLS } from "./skills/parallels";
 import { TRIANGLE_SKILLS } from "./skills/triangles";
 import { INEQUALITY_SKILLS } from "./skills/inequalities";
+import { CONGRUENCE_SKILLS } from "./skills/congruence";
 
-export const SKILLS = [RADII, TRANS, SUB, EQUILATERAL_TOOL, JUDGE_NOT_RADII, ...ANGLE_SKILLS, ...PARALLEL_SKILLS, ...TRIANGLE_SKILLS, ...INEQUALITY_SKILLS];
+export const SKILLS = [RADII, TRANS, SUB, EQUILATERAL_TOOL, JUDGE_NOT_RADII, ...ANGLE_SKILLS, ...PARALLEL_SKILLS, ...TRIANGLE_SKILLS, ...INEQUALITY_SKILLS, ...CONGRUENCE_SKILLS];
 export const catalog = new Catalog<EState>(BASE_MODULES, SKILLS, audit);

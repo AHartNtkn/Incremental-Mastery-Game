@@ -724,6 +724,40 @@
    "status": "certified"
   }
  },
+ "gate:choose[inf.sub_sum]": {
+  "item": "choose-sub-sum-gate",
+  "claim": "choose[inf.sub_sum|inf.straight,inf.sub_sum]",
+  "palette": [
+   "inf.straight",
+   "inf.sub_sum"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 38,
+  "routes": {
+   "r1": [
+    "choose[inf.sub_sum|inf.straight,inf.sub_sum]",
+    "inf.sub_sum"
+   ]
+  },
+  "witnesses": [
+   [
+    "∠ABD = ∠CBE by equals from equal sums from f1, f2"
+   ]
+  ],
+  "forced": [
+   "choose[inf.sub_sum|inf.straight,inf.sub_sum]",
+   "inf.sub_sum"
+  ],
+  "possible": [
+   "choose[inf.sub_sum|inf.straight,inf.sub_sum]",
+   "inf.sub_sum"
+  ],
+  "certificate": {
+   "status": "certified"
+  }
+ },
  "gate:inf.par_alt": {
   "item": "par-alt-gate",
   "claim": "inf.par_alt",
@@ -1404,6 +1438,221 @@
    "dMinus": null,
    "forced": true
   },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "sas-third-side": {
+  "item": "sas-third-side",
+  "claim": "inf.sas_side",
+  "palette": [
+   "inf.sas_side"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 53,
+  "routes": {
+   "r1": [
+    "inf.sas_side"
+   ]
+  },
+  "witnesses": [
+   [
+    "BC = EF by SAS: the third sides from f1, f2, f3"
+   ]
+  ],
+  "forced": [
+   "inf.sas_side"
+  ],
+  "possible": [
+   "inf.sas_side"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "sas-angle": {
+  "item": "sas-angle",
+  "claim": "inf.sas_ang",
+  "palette": [
+   "inf.sas_ang"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 54,
+  "routes": {
+   "r1": [
+    "inf.sas_ang"
+   ]
+  },
+  "witnesses": [
+   [
+    "∠ACB = ∠DFE by SAS: the remaining angles from f1, f2, f3"
+   ]
+  ],
+  "forced": [
+   "inf.sas_ang"
+  ],
+  "possible": [
+   "inf.sas_ang"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "sss-angle": {
+  "item": "sss-angle",
+  "claim": "inf.sss_ang",
+  "palette": [
+   "inf.sss_ang"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 55,
+  "routes": {
+   "r1": [
+    "inf.sss_ang"
+   ]
+  },
+  "witnesses": [
+   [
+    "∠ABC = ∠DEF by SSS: the angles from f1, f2, f3"
+   ]
+  ],
+  "forced": [
+   "inf.sss_ang"
+  ],
+  "possible": [
+   "inf.sss_ang"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "greater-side-greater-angle": {
+  "item": "greater-side-greater-angle",
+  "claim": "inf.side_ang_gt",
+  "palette": [
+   "inf.side_ang_gt"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 14,
+  "routes": {
+   "r1": [
+    "inf.side_ang_gt"
+   ]
+  },
+  "witnesses": [
+   [
+    "∠ABC > ∠ACB by the greater side has the greater angle from f1"
+   ]
+  ],
+  "forced": [
+   "inf.side_ang_gt"
+  ],
+  "possible": [
+   "inf.side_ang_gt"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "greater-angle-greater-side": {
+  "item": "greater-angle-greater-side",
+  "claim": "inf.ang_side_gt",
+  "palette": [
+   "inf.ang_side_gt"
+  ],
+  "cap": 1,
+  "exhausted": true,
+  "depthCompleted": 1,
+  "states": 14,
+  "routes": {
+   "r1": [
+    "inf.ang_side_gt"
+   ]
+  },
+  "witnesses": [
+   [
+    "AC > AB by the greater angle has the greater side from f1"
+   ]
+  ],
+  "forced": [
+   "inf.ang_side_gt"
+  ],
+  "possible": [
+   "inf.ang_side_gt"
+  ],
+  "twoDistance": {
+   "dPlus": 1,
+   "dMinus": null,
+   "forced": true
+  },
+  "certificate": {
+   "status": "certified"
+  }
+ },
+ "vertical-angles": {
+  "item": "vertical-angles",
+  "claim": "vertical-angles",
+  "palette": [
+   "inf.straight",
+   "inf.sub_sum"
+  ],
+  "cap": 3,
+  "exhausted": true,
+  "depthCompleted": 3,
+  "states": 12781,
+  "routes": {
+   "r1": [
+    "inf.straight",
+    "inf.straight",
+    "choose[inf.sub_sum|inf.straight,inf.sub_sum]",
+    "inf.sub_sum"
+   ]
+  },
+  "witnesses": [
+   [
+    "∠CBE + ∠ABE = two right angles by angles on a straight line from C, B, A, E",
+    "∠ABE + ∠ABD = two right angles by angles on a straight line from E, B, D, A",
+    "∠CBE = ∠ABD by equals from equal sums from f1, f2"
+   ]
+  ],
+  "forced": [
+   "choose[inf.sub_sum|inf.straight,inf.sub_sum]",
+   "inf.straight",
+   "inf.sub_sum"
+  ],
+  "possible": [
+   "choose[inf.sub_sum|inf.straight,inf.sub_sum]",
+   "inf.straight",
+   "inf.sub_sum"
+  ],
   "certificate": {
    "status": "certified"
   }

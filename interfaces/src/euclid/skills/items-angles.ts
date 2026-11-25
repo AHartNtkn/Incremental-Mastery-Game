@@ -88,4 +88,16 @@ export const equalSuppRightGate: Item<EState> = {
     "The two angles at B are equal and together make two right angles, so each is one right angle."))],
 };
 
-export const ANGLE_GATES = [straightGate, subSumGate, sumAngGate, rightEqGate, equalSuppRightGate];
+/** The pick of equals-from-equal-sums on the menu where it is posed (vertical angles): the straight-line
+ *  card has bindings too, and it cannot give the equality asked for. */
+export const chooseSubSumGate: Item<EState> = {
+  ...subSumGate,
+  id: "choose-sub-sum-gate", node: "gate:choose[inf.sub_sum]", claim: "choose[inf.sub_sum|inf.straight,inf.sub_sum]",
+  prompt: "Two statements about the angles at B are given. Show that the angles ABD and CBE are equal, with its reason.",
+  goalNamed: "a choice gate: the goal is known and the question is which rule gives it (note 15 §7.15 item 5)",
+  palette: ["inf.straight", "inf.sub_sum"],
+  script: [step(mv("infer.sub_sum", "f1", "f2", "ABD", "CBE"), true, g("Pick the rule that gives the equality.", undefined,
+    "The two sums share CBD, so taking it away leaves ABD equal to CBE. A straight line gives a sum, not an equality."))],
+};
+
+export const ANGLE_GATES = [straightGate, subSumGate, sumAngGate, rightEqGate, equalSuppRightGate, chooseSubSumGate];

@@ -11,7 +11,8 @@ const collinear = (s: EState, a: string, c: string, d: string) => {
   const [A, C, D] = [a, c, d].map((x) => pt(s, x));
   return Math.abs((C.x - A.x) * (D.y - A.y) - (C.y - A.y) * (D.x - A.x)) < 1e-6 * Math.hypot(C.x - A.x, C.y - A.y) ** 2;
 };
-const drawn = (s: EState, p: string, q: string) => s.objs.some((o) => o.kind === "seg" && seg(o.a, o.b) === seg(p, q));
+// a drawn segment joins them, or both lie on one drawn line (BD as part of a line DE through B)
+const drawn = (s: EState, p: string, q: string) => s.objs.some((o) => o.kind === "seg" && (seg(o.a, o.b) === seg(p, q) || (onObj(s, p, o.id) && onObj(s, q, o.id))));
 /** Angles with a vertex among the points and both ends among the others (the conclusion's offered parts). */
 const anglesAmong = (pts: string[]) => {
   const u = [...new Set(pts)];

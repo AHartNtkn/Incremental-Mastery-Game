@@ -74,7 +74,7 @@ export const congAreaDef: InferenceDef = {
   },
   deps: (_s, p) => p.map((f) => `fact:${f}`),
 };
-function sasMatch(s: EState, [s1, s2, a]: string[]): [string[], string[]] | null {
+export function sasMatch(s: EState, [s1, s2, a]: string[]): [string[], string[]] | null {
   const A = fact(s, a)!.s, S1 = fact(s, s1)!.s, S2 = fact(s, s2)!.s;
   for (const [u, v] of [[A[0], A[1]], [A[1], A[0]]]) {
     const [x, P, z] = angPts(u), [y, Q, w] = angPts(v);
