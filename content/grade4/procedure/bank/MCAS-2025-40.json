@@ -4,7 +4,8 @@
  "numbers": "generated from the description",
  "params": {},
  "givens": {
-  "deg": 269
+  "deg": 269,
+  "turn": "circle"
  },
  "traces": [
   {
@@ -12,15 +13,25 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "ang.circle_fraction",
+     "rule": "ang.full_turn",
      "inputs": [
-      "given:deg"
+      "given:turn"
+     ],
+     "result": 360,
+     "reason": "a full turn is 360 one-degree turns"
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "given:deg",
+      "step:s1"
      ],
      "result": [
       269,
       360
      ],
-     "reason": "a full turn is 360 one-degree turns"
+     "reason": "269 of the 360 one-degree turns: 269/360"
     }
    ]
   }

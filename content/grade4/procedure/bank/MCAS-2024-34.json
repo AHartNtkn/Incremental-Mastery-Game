@@ -1,6 +1,6 @@
 {
  "id": "MCAS-2024-34",
- "family": "mixed_add",
+ "family": "mixed_add_sub",
  "numbers": "generated from the description",
  "params": {},
  "givens": {
@@ -8,6 +8,8 @@
   "n1": 1,
   "w2": 8,
   "n2": 2,
+  "w3": 5,
+  "n3": 4,
   "d": 6
  },
  "traces": [
@@ -16,23 +18,23 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "add.w100",
+     "rule": "add.fact",
      "inputs": [
       "given:w1",
       "given:w2"
      ],
      "result": 14,
-     "reason": "add the wholes"
+     "reason": "6 + 8"
     },
     {
      "id": "s2",
-     "rule": "add.w100",
+     "rule": "add.fact",
      "inputs": [
       "given:n1",
       "given:n2"
      ],
      "result": 3,
-     "reason": "add the parts"
+     "reason": "1 + 2"
     },
     {
      "id": "s3",
@@ -42,7 +44,7 @@
       "given:d"
      ],
      "result": "keep the fraction",
-     "reason": "3 parts are less than a whole",
+     "reason": "3 parts are less than a whole: keep them as a fraction",
      "kind": "decision",
      "options": [
       "make a whole",
@@ -52,18 +54,73 @@
     },
     {
      "id": "s4",
-     "rule": "ans.state",
+     "rule": "mix.decide_trade",
      "inputs": [
-      "step:s1",
+      "step:s2",
+      "given:n3"
+     ],
+     "result": "trade a whole",
+     "reason": "3 parts are fewer than 4: trade one whole for parts",
+     "kind": "decision",
+     "options": [
+      "trade a whole",
+      "subtract as is"
+     ],
+     "feature": "the first fraction's parts are fewer than the second's"
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": 13,
+     "reason": "one whole fewer: 14 − 1"
+    },
+    {
+     "id": "s6",
+     "rule": "add.fact",
+     "inputs": [
       "step:s2",
       "given:d"
      ],
+     "result": 9,
+     "reason": "3 + 6"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s5",
+      "given:w3"
+     ],
+     "result": 8,
+     "reason": "13 − 5"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s6",
+      "given:n3"
+     ],
+     "result": 5,
+     "reason": "9 − 4"
+    },
+    {
+     "id": "s9",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s7",
+      "step:s8",
+      "given:d"
+     ],
      "result": [
-      14,
-      3,
+      8,
+      5,
       6
      ],
-     "reason": "14 3/6"
+     "reason": "8 5/6"
     }
    ]
   }

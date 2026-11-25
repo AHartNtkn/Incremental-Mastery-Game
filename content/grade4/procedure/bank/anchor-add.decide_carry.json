@@ -1,0 +1,40 @@
+{
+ "id": "anchor-add.decide_carry",
+ "family": "step:add.decide_carry",
+ "numbers": "written (the inputs of MCAS-2024-33 step s6)",
+ "params": {},
+ "givens": {
+  "in0": 10
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "carry",
+     "reason": "10 is 10 or more: carry a ten to the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "carry",
+     "reason": "write the answer"
+    }
+   ]
+  }
+ ]
+}

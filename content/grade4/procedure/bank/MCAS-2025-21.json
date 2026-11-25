@@ -14,35 +14,96 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "div.w100",
+     "rule": "div.fact",
      "inputs": [
       "given:D",
       "given:a_d"
      ],
      "result": 10,
-     "reason": "100 ÷ 10: each part splits into 10"
+     "reason": "100 ÷ 10: 10 × 10 = 100"
     },
     {
      "id": "s2",
-     "rule": "pv.times10",
+     "rule": "pv.split",
      "inputs": [
-      "given:a_n"
+      "step:s1"
      ],
-     "result": 30,
-     "reason": "each tenth is ten hundredths: 3 × 10"
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write the scale, 10, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
+     "rule": "pv.decide_term",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": "write a term",
+     "reason": "1 in the tens: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 10,
+     "reason": "1 tens is 10"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": "no term",
+     "reason": "0 ones: nothing to write for this place",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#1",
+      "given:a_n"
+     ],
+     "result": 3,
+     "reason": "10 × 3: first 1 × 3"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 30,
+     "reason": "1 × 3 = 3, and these are tens: 10 × 3 = 30"
+    },
+    {
+     "id": "s8",
      "rule": "ans.state",
      "inputs": [
-      "step:s2",
+      "step:s7",
       "given:D"
      ],
      "result": [
       30,
       100
      ],
-     "reason": "30/100"
+     "reason": "each part split into 10: 30/100"
     }
    ]
   }

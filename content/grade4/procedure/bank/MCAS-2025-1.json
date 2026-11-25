@@ -22,13 +22,14 @@
       "given:c_d"
      ],
      "result": "use the product of the denominators",
-     "reason": "neither 4 nor 3 is a multiple of the other, so use 4 × 3",
+     "reason": "neither 4 nor 3 is a multiple of the other: use 4 × 3",
      "kind": "decision",
      "options": [
+      "already the same",
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "one denominator is a multiple of the other"
+     "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
      "id": "s2",
@@ -68,7 +69,7 @@
       "step:s4"
      ],
      "result": ">",
-     "reason": "same size parts, so compare how many: 6 and 4"
+     "reason": "same-size parts, so compare how many: 6 and 4"
     },
     {
      "id": "s6",
@@ -79,6 +80,15 @@
      ],
      "result": true,
      "reason": "the statement says >; the fractions say >"
+    },
+    {
+     "id": "s7",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": true,
+     "reason": "write the answer"
     }
    ]
   }

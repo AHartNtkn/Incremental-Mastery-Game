@@ -14,23 +14,32 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "pv.units_value",
-     "inputs": [
-      "given:count",
-      "given:from_unit"
-     ],
-     "result": 1000,
-     "reason": "1 groups of 1,000 is 1,000"
-    },
-    {
-     "id": "s2",
      "rule": "pv.units_in",
      "inputs": [
-      "step:s1",
+      "given:from_unit",
       "given:to_unit"
      ],
      "result": 10,
-     "reason": "how many 100s make 1,000"
+     "reason": "one 1,000 is 10 100s"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:count",
+      "step:s1"
+     ],
+     "result": 10,
+     "reason": "1 of them is 1 × 10 = 10 100s"
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 10,
+     "reason": "write the answer"
     }
    ]
   }

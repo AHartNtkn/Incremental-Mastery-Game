@@ -1,7 +1,7 @@
 {
  "id": "anchor-fac.decide_try",
  "family": "step:fac.decide_try",
- "numbers": "written (inputs of MCAS-2024-30 step s3)",
+ "numbers": "written (the inputs of MCAS-2024-12c step s24)",
  "params": {},
  "givens": {
   "in0": 2,
@@ -19,13 +19,22 @@
       "given:in1"
      ],
      "result": "try it",
-     "reason": "2 × 2 is not more than 18, so 2 could still start a new pair",
+     "reason": "2 is not more than 18: a new pair is possible",
      "kind": "decision",
      "options": [
       "try it",
       "stop"
      ],
-     "feature": "the number tried, times itself, is not more than the number"
+     "feature": "the number tried is not more than its quotient"
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "try it",
+     "reason": "write the answer"
     }
    ]
   }

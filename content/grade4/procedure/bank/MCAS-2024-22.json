@@ -14,13 +14,13 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "div.w100",
+     "rule": "div.fact",
      "inputs": [
       "given:D",
       "given:a_d"
      ],
      "result": 4,
-     "reason": "20 ÷ 5: each part splits into 4"
+     "reason": "20 ÷ 5: 5 × 4 = 20"
     },
     {
      "id": "s2",
@@ -30,7 +30,7 @@
       "step:s1"
      ],
      "result": 12,
-     "reason": "so 3 parts become 3 × 4"
+     "reason": "3 × 4"
     },
     {
      "id": "s3",
@@ -43,7 +43,7 @@
       12,
       20
      ],
-     "reason": "12/20"
+     "reason": "each part split into 4: 12/20"
     }
    ]
   }

@@ -1,0 +1,45 @@
+{
+ "id": "anchor-op.how_many_groups",
+ "family": "step:op.how_many_groups",
+ "numbers": "written (the inputs of MCAS-2025-29b step s1)",
+ "params": {},
+ "givens": {
+  "in0": {
+   "text": "They are put in groups of the same size. How many groups?",
+   "situation": "how_many_groups"
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "op.how_many_groups",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "÷",
+     "reason": "the total and the price of one are known: divide",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "what the sentence asks for"
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "÷",
+     "reason": "write the answer"
+    }
+   ]
+  }
+ ]
+}

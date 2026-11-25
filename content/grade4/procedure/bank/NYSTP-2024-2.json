@@ -14,13 +14,13 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "div.w100",
+     "rule": "div.fact",
      "inputs": [
       "given:c_n",
       "given:a_n"
      ],
      "result": 3,
-     "reason": "9 ÷ 3: the top was multiplied by 3"
+     "reason": "9 ÷ 3: 3 × 3 = 9"
     },
     {
      "id": "s2",
@@ -30,7 +30,7 @@
       "step:s1"
      ],
      "result": 12,
-     "reason": "multiply the bottom by the same: 4 × 3"
+     "reason": "4 × 3"
     },
     {
      "id": "s3",
@@ -43,7 +43,7 @@
       9,
       12
      ],
-     "reason": "9/12"
+     "reason": "the top was multiplied by 3, so the bottom is too: 9/12"
     }
    ]
   }

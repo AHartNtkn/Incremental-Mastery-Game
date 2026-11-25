@@ -6,7 +6,12 @@
  "givens": {
   "l": 15,
   "w": 12,
-  "quantity_p": "perimeter"
+  "story": [
+   {
+    "text": "How far is it around the rectangle?",
+    "situation": "perimeter"
+   }
+  ]
  },
  "traces": [
   {
@@ -16,10 +21,10 @@
      "id": "s1",
      "rule": "op.perimeter",
      "inputs": [
-      "given:quantity_p"
+      "given:story#0"
      ],
      "result": "+",
-     "reason": "the perimeter is the distance around: add all four sides",
+     "reason": "the perimeter is the distance around: add the four sides",
      "kind": "decision",
      "options": [
       "+",
@@ -27,37 +32,248 @@
       "×",
       "÷"
      ],
-     "feature": "the perimeter is asked for"
+     "feature": "what the sentence asks for"
     },
     {
      "id": "s2",
-     "rule": "add.w100",
+     "rule": "pv.split",
      "inputs": [
-      "given:l",
-      "given:w"
+      "given:l"
      ],
-     "result": 27,
-     "reason": "15 + 12"
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write the total so far, 15, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
-     "rule": "add.w100",
+     "rule": "pv.split",
      "inputs": [
-      "step:s2",
-      "given:l"
+      "given:w"
      ],
-     "result": 42,
-     "reason": "27 + 15"
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the next of the sides, 12, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
-     "rule": "add.w100",
+     "rule": "add.fact",
      "inputs": [
-      "step:s3",
-      "given:w"
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": 7,
+     "reason": "add the ones: 5 + 2"
+    },
+    {
+     "id": "s5",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s6",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s3#1"
+     ],
+     "result": 2,
+     "reason": "add the tens: 1 + 1"
+    },
+    {
+     "id": "s7",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6",
+      "step:s4"
+     ],
+     "result": 27,
+     "reason": "read the sum off the chart: 27"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s4",
+      "step:s2#0"
+     ],
+     "result": 12,
+     "reason": "add the ones: 7 + 5"
+    },
+    {
+     "id": "s10",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "carry",
+     "reason": "12 is 10 or more: carry a ten to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 2,
+     "reason": "keep the 2 in the ones"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 1,
+     "reason": "the ten of 12 goes to the tens as 1"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s6",
+      "step:s2#1"
+     ],
+     "result": 3,
+     "reason": "add the tens: 2 + 1"
+    },
+    {
+     "id": "s14",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s13",
+      "step:s12"
+     ],
+     "result": 4,
+     "reason": "and the 1 carried into the tens: 3 + 1"
+    },
+    {
+     "id": "s15",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s14",
+      "step:s11"
+     ],
+     "result": 42,
+     "reason": "read the sum off the chart: 42"
+    },
+    {
+     "id": "s17",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s11",
+      "step:s3#0"
+     ],
+     "result": 4,
+     "reason": "add the ones: 2 + 2"
+    },
+    {
+     "id": "s18",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "no carry",
+     "reason": "4 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s19",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s14",
+      "step:s3#1"
+     ],
+     "result": 5,
+     "reason": "add the tens: 4 + 1"
+    },
+    {
+     "id": "s20",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": "no carry",
+     "reason": "5 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s21",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s19",
+      "step:s17"
      ],
      "result": 54,
-     "reason": "42 + 12"
+     "reason": "read the sum off the chart: 54"
+    },
+    {
+     "id": "s22",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": 54,
+     "reason": "write the answer"
     }
    ]
   }

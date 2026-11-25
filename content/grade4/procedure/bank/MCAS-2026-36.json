@@ -5,8 +5,11 @@
  "params": {},
  "givens": {
   "x": "0.13",
-  "start": "0.1",
-  "step": 1
+  "start": "0.10",
+  "end": "0.20",
+  "line": {
+   "intervals": 10
+  }
  },
  "traces": [
   {
@@ -14,41 +17,141 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "dec.hundredths",
+     "rule": "cnt.intervals",
      "inputs": [
-      "given:x"
+      "given:line"
      ],
-     "result": 13,
-     "reason": "0.13 is how many hundredths?"
+     "result": 10,
+     "reason": "count the equal intervals between the two labels"
     },
     {
      "id": "s2",
-     "rule": "dec.hundredths",
+     "rule": "line.tick_unit",
      "inputs": [
-      "given:start"
+      "given:start",
+      "given:end",
+      "step:s1"
      ],
-     "result": 10,
-     "reason": "the line starts at 0.1"
+     "result": 100,
+     "reason": "from 0.10 to 0.20 in 10 equal steps: each tick is one hundredth"
     },
     {
      "id": "s3",
-     "rule": "sub.w100",
+     "rule": "dec.read",
      "inputs": [
-      "step:s1",
-      "step:s2"
+      "given:x"
      ],
-     "result": 3,
-     "reason": "13 − 10 hundredths past the start"
+     "result": [
+      13,
+      100
+     ],
+     "reason": "0.13: 13 hundredths"
     },
     {
      "id": "s4",
-     "rule": "div.w100",
+     "rule": "dec.read",
      "inputs": [
-      "step:s3",
-      "given:step"
+      "given:start"
+     ],
+     "result": [
+      10,
+      100
+     ],
+     "reason": "0.10: 10 hundredths"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3#0"
+     ],
+     "result": [
+      3,
+      1
+     ],
+     "reason": "write the hundredths of the number, 13, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s4#0"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write those of the start, 10, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s5#0",
+      "step:s6#0"
+     ],
+     "result": "no regroup",
+     "reason": "3 is at least 0, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s5#0",
+      "step:s6#0"
      ],
      "result": 3,
-     "reason": "each tick is 1 hundredth: tick 3"
+     "reason": "subtract the ones: 3 − 0"
+    },
+    {
+     "id": "s9",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s5#1",
+      "step:s6#1"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s10",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s5#1",
+      "step:s6#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens: 1 − 1"
+    },
+    {
+     "id": "s11",
+     "rule": "line.count_on",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": 3,
+     "reason": "count 3 ticks on from 0.10"
+    },
+    {
+     "id": "s12",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": 3,
+     "reason": "write the answer"
     }
    ]
   }

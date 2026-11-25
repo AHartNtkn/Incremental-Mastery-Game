@@ -27,7 +27,7 @@
       3,
       8
      ],
-     "reason": "write the larger number in the place-value chart, one digit per place"
+     "reason": "write the larger number, 83,600, in the place-value chart, one digit per place"
     },
     {
      "id": "s2",
@@ -41,7 +41,7 @@
       6,
       8
      ],
-     "reason": "write the number taken away in the place-value chart, one digit per place"
+     "reason": "write the number taken away, 8,650, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -61,7 +61,7 @@
     },
     {
      "id": "s4",
-     "rule": "sub.w100",
+     "rule": "sub.fact",
      "inputs": [
       "step:s1#0",
       "step:s2#0"
@@ -87,6 +87,21 @@
     },
     {
      "id": "s6",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": "take one here",
+     "reason": "the hundreds hold 6: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0"
+    },
+    {
+     "id": "s7",
      "rule": "sub.lend",
      "inputs": [
       "step:s1#2"
@@ -95,7 +110,7 @@
      "reason": "take one from the hundreds: 6 becomes 5"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "pv.add_ten",
      "inputs": [
       "step:s1#1"
@@ -104,20 +119,20 @@
      "reason": "the ten you took joins the tens: 0 becomes 10"
     },
     {
-     "id": "s8",
-     "rule": "sub.w100",
+     "id": "s9",
+     "rule": "sub.fact",
      "inputs": [
-      "step:s7",
+      "step:s8",
       "step:s2#1"
      ],
      "result": 5,
      "reason": "subtract the tens: 10 − 5"
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "sub.decide_regroup",
      "inputs": [
-      "step:s6",
+      "step:s7",
       "step:s2#2"
      ],
      "result": "regroup",
@@ -130,7 +145,22 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s10",
+     "id": "s11",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": "take one here",
+     "reason": "the thousands hold 3: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0"
+    },
+    {
+     "id": "s12",
      "rule": "sub.lend",
      "inputs": [
       "step:s1#3"
@@ -139,29 +169,29 @@
      "reason": "take one from the thousands: 3 becomes 2"
     },
     {
-     "id": "s11",
+     "id": "s13",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s6"
+      "step:s7"
      ],
      "result": 15,
      "reason": "the ten you took joins the hundreds: 5 becomes 15"
     },
     {
-     "id": "s12",
-     "rule": "sub.w100",
+     "id": "s14",
+     "rule": "sub.fact",
      "inputs": [
-      "step:s11",
+      "step:s13",
       "step:s2#2"
      ],
      "result": 9,
      "reason": "subtract the hundreds: 15 − 6"
     },
     {
-     "id": "s13",
+     "id": "s15",
      "rule": "sub.decide_regroup",
      "inputs": [
-      "step:s10",
+      "step:s12",
       "step:s2#3"
      ],
      "result": "regroup",
@@ -174,7 +204,22 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s14",
+     "id": "s16",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s1#4"
+     ],
+     "result": "take one here",
+     "reason": "the ten-thousands hold 8: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0"
+    },
+    {
+     "id": "s17",
      "rule": "sub.lend",
      "inputs": [
       "step:s1#4"
@@ -183,36 +228,45 @@
      "reason": "take one from the ten-thousands: 8 becomes 7"
     },
     {
-     "id": "s15",
+     "id": "s18",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s10"
+      "step:s12"
      ],
      "result": 12,
      "reason": "the ten you took joins the thousands: 2 becomes 12"
     },
     {
-     "id": "s16",
-     "rule": "sub.w100",
+     "id": "s19",
+     "rule": "sub.fact",
      "inputs": [
-      "step:s15",
+      "step:s18",
       "step:s2#3"
      ],
      "result": 4,
      "reason": "subtract the thousands: 12 − 8"
     },
     {
-     "id": "s17",
+     "id": "s20",
      "rule": "pv.compose",
      "inputs": [
+      "step:s17",
+      "step:s19",
       "step:s14",
-      "step:s16",
-      "step:s12",
-      "step:s8",
+      "step:s9",
       "step:s4"
      ],
      "result": 74950,
-     "reason": "read the difference off the chart"
+     "reason": "read the difference off the chart: 74950"
+    },
+    {
+     "id": "s21",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": 74950,
+     "reason": "write the answer"
     }
    ]
   }

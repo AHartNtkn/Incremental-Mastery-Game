@@ -22,13 +22,79 @@
     },
     {
      "id": "s2",
-     "rule": "add.w100",
+     "rule": "pv.split",
      "inputs": [
-      "step:s1",
+      "step:s1"
+     ],
+     "result": [
+      0,
+      4
+     ],
+     "reason": "write the hundredths from the tenths, 40, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
       "given:b"
      ],
+     "result": [
+      5
+     ],
+     "reason": "write the hundredths, 5, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": 5,
+     "reason": "add the ones: 0 + 5"
+    },
+    {
+     "id": "s5",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": "no carry",
+     "reason": "5 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s6",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 4,
+     "reason": "nothing to add in the tens: bring the 4 down"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6",
+      "step:s4"
+     ],
      "result": 45,
-     "reason": "add the hundredths: 40 + 5"
+     "reason": "read the sum off the chart: 45"
+    },
+    {
+     "id": "s8",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 45,
+     "reason": "write the answer"
     }
    ]
   }

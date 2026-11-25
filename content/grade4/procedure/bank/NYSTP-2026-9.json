@@ -26,10 +26,19 @@
       6,
       3
      ],
-     "reason": "write the first number in the place-value chart, one digit per place"
+     "reason": "write the first number, 369,254, in the place-value chart, one digit per place"
     },
     {
      "id": "s2",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": 6,
+     "reason": "count the places of the first number: 6"
+    },
+    {
+     "id": "s3",
      "rule": "pv.split",
      "inputs": [
       "given:b"
@@ -42,47 +51,135 @@
       6,
       3
      ],
-     "reason": "write the second number in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s3",
-     "rule": "cmp.digits",
-     "inputs": [
-      "step:s1#5",
-      "step:s2#5"
-     ],
-     "result": "=",
-     "reason": "compare the hundred-thousands: 3 and 3"
+     "reason": "write the second number, 368,459, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
-     "rule": "cmp.digits",
+     "rule": "pv.count_places",
      "inputs": [
-      "step:s1#4",
-      "step:s2#4"
+      "step:s3"
      ],
-     "result": "=",
-     "reason": "compare the ten-thousands: 6 and 6"
+     "result": 6,
+     "reason": "count the places of the second number: 6"
     },
     {
      "id": "s5",
      "rule": "cmp.digits",
      "inputs": [
+      "step:s2",
+      "step:s4"
+     ],
+     "result": "=",
+     "reason": "6 places and 6 places"
+    },
+    {
+     "id": "s6",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": "compare the next place",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s7",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#5",
+      "step:s3#5"
+     ],
+     "result": "=",
+     "reason": "compare the hundred-thousands: 3 and 3"
+    },
+    {
+     "id": "s8",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "compare the next place",
+     "reason": "the hundred-thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s9",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#4",
+      "step:s3#4"
+     ],
+     "result": "=",
+     "reason": "compare the ten-thousands: 6 and 6"
+    },
+    {
+     "id": "s10",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "compare the next place",
+     "reason": "the ten-thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s11",
+     "rule": "cmp.digits",
+     "inputs": [
       "step:s1#3",
-      "step:s2#3"
+      "step:s3#3"
      ],
      "result": ">",
      "reason": "compare the thousands: 9 and 8"
     },
     {
-     "id": "s6",
+     "id": "s12",
+     "rule": "cmp.decide_settled",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "settled",
+     "reason": "the thousands differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s13",
      "rule": "test.relation",
      "inputs": [
-      "step:s5",
+      "step:s11",
       "given:op"
      ],
      "result": true,
      "reason": "the statement says >; the numbers say >"
+    },
+    {
+     "id": "s14",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": true,
+     "reason": "write the answer"
     }
    ]
   }

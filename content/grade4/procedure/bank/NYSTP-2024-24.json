@@ -23,37 +23,316 @@
       "given:a_n"
      ],
      "result": 15,
-     "reason": "5 groups of 3 parts: 5 × 3"
+     "reason": "5 × 3"
     },
     {
      "id": "s2",
-     "rule": "test.equal",
+     "rule": "pv.split",
+     "inputs": [
+      "given:c_n"
+     ],
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write the parts in each, 15, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.decide_term",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": "write a term",
+     "reason": "1 in the tens: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 10,
+     "reason": "1 tens is 10"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.decide_term",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": "write a term",
+     "reason": "5 in the ones: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#1",
+      "given:m"
+     ],
+     "result": 1,
+     "reason": "10 × 1: first 1 × 1"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 10,
+     "reason": "1 × 1 = 1, and these are tens: 10 × 1 = 10"
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#0",
+      "given:m"
+     ],
+     "result": 5,
+     "reason": "5 × 1: first 5 × 1"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7",
+      "step:s8"
+     ],
+     "result": 15,
+     "reason": "10 + 5"
+    },
+    {
+     "id": "s10",
+     "rule": "frac.decide_scale_one",
      "inputs": [
       "given:a_d",
       "given:c_d"
      ],
-     "result": false,
-     "reason": "are the parts the same size?"
+     "result": "scale one fraction",
+     "reason": "20 is a multiple of 4: rewrite the fraction in 4ths as 20ths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
-     "id": "s3",
-     "rule": "test.equal",
+     "id": "s11",
+     "rule": "div.fact",
      "inputs": [
-      "step:s1",
-      "given:c_n"
+      "given:c_d",
+      "given:a_d"
      ],
-     "result": true,
-     "reason": "15 parts and 15 parts"
+     "result": 5,
+     "reason": "20 ÷ 4: 4 × 5 = 20"
     },
     {
-     "id": "s4",
-     "rule": "logic.and",
+     "id": "s12",
+     "rule": "pv.split",
      "inputs": [
-      "step:s2",
-      "step:s3"
+      "step:s1"
+     ],
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write the numerator, 15, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.decide_term",
+     "inputs": [
+      "step:s12#1"
+     ],
+     "result": "write a term",
+     "reason": "1 in the tens: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s12#1"
+     ],
+     "result": 10,
+     "reason": "1 tens is 10"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.decide_term",
+     "inputs": [
+      "step:s12#0"
+     ],
+     "result": "write a term",
+     "reason": "5 in the ones: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s16",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s12#1",
+      "step:s11"
+     ],
+     "result": 5,
+     "reason": "10 × 5: first 1 × 5"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": 50,
+     "reason": "1 × 5 = 5, and these are tens: 10 × 5 = 50"
+    },
+    {
+     "id": "s18",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s12#0",
+      "step:s11"
+     ],
+     "result": 25,
+     "reason": "5 × 5: first 5 × 5"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": [
+      0,
+      5
+     ],
+     "reason": "write the total so far, 50, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": [
+      5,
+      2
+     ],
+     "reason": "write the next of the partial products, 25, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s21",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s19#0",
+      "step:s20#0"
+     ],
+     "result": 5,
+     "reason": "add the ones: 0 + 5"
+    },
+    {
+     "id": "s22",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "no carry",
+     "reason": "5 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s23",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s19#1",
+      "step:s20#1"
+     ],
+     "result": 7,
+     "reason": "add the tens: 5 + 2"
+    },
+    {
+     "id": "s24",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s23",
+      "step:s21"
+     ],
+     "result": 75,
+     "reason": "read the sum off the chart: 75"
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s25",
+      "step:s9"
+     ],
+     "result": ">",
+     "reason": "same-size parts, so compare how many: 75 and 15"
+    },
+    {
+     "id": "s27",
+     "rule": "test.is_equal",
+     "inputs": [
+      "step:s26"
      ],
      "result": false,
-     "reason": "same size and same count"
+     "reason": "the two sides are equal only if the fractions are"
+    },
+    {
+     "id": "s28",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": false,
+     "reason": "write the answer"
     }
    ]
   }

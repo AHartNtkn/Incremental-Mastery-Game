@@ -6,7 +6,13 @@
  "givens": {
   "total": 27,
   "each": 3,
-  "relation": "how_many_groups"
+  "letter": "n",
+  "story": [
+   {
+    "text": "They are put in groups of the same size. How many groups?",
+    "situation": "how_many_groups"
+   }
+  ]
  },
  "traces": [
   {
@@ -16,7 +22,7 @@
      "id": "s1",
      "rule": "op.how_many_groups",
      "inputs": [
-      "given:relation"
+      "given:story#0"
      ],
      "result": "÷",
      "reason": "the total and the price of one are known: divide",
@@ -27,7 +33,7 @@
       "×",
       "÷"
      ],
-     "feature": "the total and the size of one group are known"
+     "feature": "what the sentence asks for"
     },
     {
      "id": "s2",
@@ -35,20 +41,21 @@
      "inputs": [
       "given:total",
       "step:s1",
-      "given:each"
+      "given:each",
+      "given:letter"
      ],
-     "result": "27 ÷ 3 = ?",
-     "reason": "write the equation with a letter for the unknown"
+     "result": "27 ÷ 3 = n",
+     "reason": "write the equation, with the letter for the unknown"
     },
     {
      "id": "s3",
-     "rule": "div.w100",
+     "rule": "div.fact",
      "inputs": [
       "given:total",
       "given:each"
      ],
      "result": 9,
-     "reason": "27 ÷ 3"
+     "reason": "27 ÷ 3: 3 × 9 = 27"
     },
     {
      "id": "s4",
@@ -58,7 +65,7 @@
       "step:s3"
      ],
      "result": [
-      "27 ÷ 3 = ?",
+      "27 ÷ 3 = n",
       9
      ],
      "reason": "the equation and the number"

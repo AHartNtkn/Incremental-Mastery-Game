@@ -7,9 +7,21 @@
   "rows": 11,
   "per_row": 12,
   "size": 9,
-  "relation1": "equal_groups_total",
-  "relation2": "how_many_groups",
-  "context": "all_must_fit"
+  "story": [
+   {
+    "text": "There are equal groups. How many in all?",
+    "situation": "equal_groups_total"
+   },
+   {
+    "text": "They are put in groups of the same size. How many groups?",
+    "situation": "how_many_groups"
+   },
+   {
+    "text": "Every one must be packed.",
+    "situation": "leftover",
+    "leftover": "must_fit"
+   }
+  ]
  },
  "traces": [
   {
@@ -19,7 +31,7 @@
      "id": "s1",
      "rule": "op.equal_groups_total",
      "inputs": [
-      "given:relation1"
+      "given:story#0"
      ],
      "result": "×",
      "reason": "equal rows, total unknown: multiply",
@@ -30,7 +42,7 @@
       "×",
       "÷"
      ],
-     "feature": "equal groups; the total is unknown"
+     "feature": "what the sentence asks for"
     },
     {
      "id": "s2",
@@ -42,10 +54,49 @@
       1,
       1
      ],
-     "reason": "write the top factor in the place-value chart, one digit per place"
+     "reason": "write the rows, 11, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
+     "rule": "pv.decide_term",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": "write a term",
+     "reason": "1 in the tens: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 10,
+     "reason": "1 tens is 10"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.decide_term",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": "write a term",
+     "reason": "1 in the ones: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s6",
      "rule": "pv.split",
      "inputs": [
       "given:per_row"
@@ -54,150 +105,337 @@
       2,
       1
      ],
-     "reason": "write the bottom factor in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s4",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s2#0",
-      "step:s3#0"
-     ],
-     "result": 2,
-     "reason": "multiply the ones by the ones digit: 1 × 2"
-    },
-    {
-     "id": "s5",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s2#1",
-      "step:s3#0"
-     ],
-     "result": 2,
-     "reason": "multiply the tens by the ones digit: 1 × 2"
-    },
-    {
-     "id": "s6",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s5",
-      "step:s4"
-     ],
-     "result": 22,
-     "reason": "read the first row off the chart"
+     "reason": "write the items in a row, 12, in the place-value chart, one digit per place"
     },
     {
      "id": "s7",
-     "rule": "mul.fact",
+     "rule": "pv.decide_term",
      "inputs": [
-      "step:s2#0",
-      "step:s3#1"
+      "step:s6#1"
      ],
-     "result": 1,
-     "reason": "multiply the ones by the tens digit: 1 × 1"
+     "result": "write a term",
+     "reason": "1 in the tens: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
     },
     {
      "id": "s8",
-     "rule": "mul.fact",
+     "rule": "pv.term_tens",
      "inputs": [
-      "step:s2#1",
-      "step:s3#1"
+      "step:s6#1"
      ],
-     "result": 1,
-     "reason": "multiply the tens by the tens digit: 1 × 1"
+     "result": 10,
+     "reason": "1 tens is 10"
     },
     {
      "id": "s9",
-     "rule": "pv.compose",
+     "rule": "pv.decide_term",
      "inputs": [
-      "step:s8",
-      "step:s7"
+      "step:s6#0"
      ],
-     "result": 11,
-     "reason": "read the second row, in tens off the chart"
+     "result": "write a term",
+     "reason": "2 in the ones: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
     },
     {
      "id": "s10",
-     "rule": "pv.times10",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s9"
+      "step:s2#1",
+      "step:s6#1"
      ],
-     "result": 110,
-     "reason": "those are tens: 11 tens is 110"
+     "result": 1,
+     "reason": "10 × 10: first 1 × 1"
     },
     {
      "id": "s11",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s6"
-     ],
-     "result": [
-      2,
-      2
-     ],
-     "reason": "write the first row in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s12",
-     "rule": "pv.split",
+     "rule": "pv.term_hundreds",
      "inputs": [
       "step:s10"
      ],
-     "result": [
-      0,
-      1,
-      1
+     "result": 100,
+     "reason": "1 × 1 = 1, and these are hundreds: 10 × 10 = 100"
+    },
+    {
+     "id": "s12",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s6#0"
      ],
-     "reason": "write the second row in the place-value chart, one digit per place"
+     "result": 2,
+     "reason": "10 × 2: first 1 × 2"
     },
     {
      "id": "s13",
-     "rule": "add.w100",
+     "rule": "pv.term_tens",
      "inputs": [
-      "step:s11#0",
-      "step:s12#0"
+      "step:s12"
      ],
-     "result": 2,
-     "reason": "add the ones: 2 + 0"
+     "result": 20,
+     "reason": "1 × 2 = 2, and these are tens: 10 × 2 = 20"
     },
     {
      "id": "s14",
-     "rule": "add.w100",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s11#1",
-      "step:s12#1"
+      "step:s2#0",
+      "step:s6#1"
      ],
-     "result": 3,
-     "reason": "add the tens: 2 + 1"
+     "result": 1,
+     "reason": "1 × 10: first 1 × 1"
     },
     {
      "id": "s15",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": 10,
+     "reason": "1 × 1 = 1, and these are tens: 1 × 10 = 10"
+    },
+    {
+     "id": "s16",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s6#0"
+     ],
+     "result": 2,
+     "reason": "1 × 2: first 1 × 2"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": [
+      0,
+      0,
+      1
+     ],
+     "reason": "write the total so far, 100, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": [
+      0,
+      2
+     ],
+     "reason": "write the next of the partial products, 20, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s19",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s17#0",
+      "step:s18#0"
+     ],
+     "result": 0,
+     "reason": "add the ones: 0 + 0"
+    },
+    {
+     "id": "s20",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": "no carry",
+     "reason": "0 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s21",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s17#1",
+      "step:s18#1"
+     ],
+     "result": 2,
+     "reason": "add the tens: 0 + 2"
+    },
+    {
+     "id": "s22",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s23",
      "rule": "copy",
      "inputs": [
-      "step:s12#2"
+      "step:s17#2"
      ],
      "result": 1,
      "reason": "nothing to add in the hundreds: bring the 1 down"
     },
     {
-     "id": "s16",
+     "id": "s24",
      "rule": "pv.compose",
      "inputs": [
-      "step:s15",
-      "step:s14",
-      "step:s13"
+      "step:s23",
+      "step:s21",
+      "step:s19"
      ],
-     "result": 132,
-     "reason": "read the product off the chart"
+     "result": 120,
+     "reason": "read the sum off the chart: 120"
     },
     {
-     "id": "s17",
+     "id": "s25",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write the next of the partial products, 10, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s26",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s19",
+      "step:s25#0"
+     ],
+     "result": 0,
+     "reason": "add the ones: 0 + 0"
+    },
+    {
+     "id": "s27",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": "no carry",
+     "reason": "0 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s28",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s21",
+      "step:s25#1"
+     ],
+     "result": 3,
+     "reason": "add the tens: 2 + 1"
+    },
+    {
+     "id": "s29",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": "no carry",
+     "reason": "3 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s23",
+      "step:s28",
+      "step:s26"
+     ],
+     "result": 130,
+     "reason": "read the sum off the chart: 130"
+    },
+    {
+     "id": "s31",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": [
+      2
+     ],
+     "reason": "write the next of the partial products, 2, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s32",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s26",
+      "step:s31#0"
+     ],
+     "result": 2,
+     "reason": "add the ones: 0 + 2"
+    },
+    {
+     "id": "s33",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s34",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s23",
+      "step:s28",
+      "step:s32"
+     ],
+     "result": 132,
+     "reason": "read the sum off the chart: 132"
+    },
+    {
+     "id": "s35",
      "rule": "op.how_many_groups",
      "inputs": [
-      "given:relation2"
+      "given:story#1"
      ],
      "result": "÷",
-     "reason": "how many groups of that size: divide",
+     "reason": "how many containers of that size: divide",
      "kind": "decision",
      "options": [
       "+",
@@ -205,182 +443,362 @@
       "×",
       "÷"
      ],
-     "feature": "the total and the size of one group are known"
+     "feature": "what the sentence asks for"
     },
     {
-     "id": "s18",
-     "rule": "pv.split",
+     "id": "s36",
+     "rule": "div.decide_zero",
      "inputs": [
-      "step:s16"
-     ],
-     "result": [
-      2,
-      3,
-      1
-     ],
-     "reason": "write the number being divided in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s19",
-     "rule": "div.decide_take_next",
-     "inputs": [
-      "step:s18#2",
+      "step:s23",
       "given:size"
      ],
-     "result": "take the next digit too",
-     "reason": "1 is less than 9, so take the next digit too",
+     "result": "zero in this place",
+     "reason": "1 hundreds is less than 9: no group of 9 hundreds",
      "kind": "decision",
      "options": [
-      "take the next digit too",
-      "divide"
+      "divide",
+      "zero in this place"
      ],
-     "feature": "the part being divided is smaller than the divisor"
+     "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s20",
-     "rule": "pv.compose",
+     "id": "s37",
+     "rule": "pv.count_units",
      "inputs": [
-      "step:s18#2",
-      "step:s18#1"
+      "step:s23",
+      "step:s28"
      ],
      "result": 13,
-     "reason": "bring the next digit in: 13"
+     "reason": "what is left has 13 tens"
     },
     {
-     "id": "s21",
+     "id": "s38",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s20",
+      "step:s37",
       "given:size"
      ],
      "result": "divide",
-     "reason": "13 is at least 9, so divide it",
+     "reason": "13 tens is at least 9: make groups of 9",
      "kind": "decision",
      "options": [
-      "take the next digit too",
-      "divide"
+      "divide",
+      "zero in this place"
      ],
-     "feature": "the part being divided is smaller than the divisor"
+     "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s22",
+     "id": "s39",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s20",
+      "step:s37",
       "given:size"
      ],
      "result": 1,
-     "reason": "how many 9s fit in 13? 1"
+     "reason": "how many 9s fit in 13? 1, so 10 in each group"
     },
     {
-     "id": "s23",
+     "id": "s40",
      "rule": "mul.fact",
      "inputs": [
-      "step:s22",
+      "step:s39",
       "given:size"
      ],
      "result": 9,
-     "reason": "1 × 9 = 9 is used up"
+     "reason": "1 × 9 = 9"
     },
     {
-     "id": "s24",
-     "rule": "sub.w100",
+     "id": "s41",
+     "rule": "pv.term_tens",
      "inputs": [
-      "step:s20",
+      "step:s40"
+     ],
+     "result": 90,
+     "reason": "9 tens are used up: 10 × 9 = 90"
+    },
+    {
+     "id": "s42",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": [
+      0,
+      9
+     ],
+     "reason": "write what is used, 90, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s43",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s32",
+      "step:s42#0"
+     ],
+     "result": "no regroup",
+     "reason": "2 is at least 0, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s44",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s32",
+      "step:s42#0"
+     ],
+     "result": 2,
+     "reason": "subtract the ones: 2 − 0"
+    },
+    {
+     "id": "s45",
+     "rule": "sub.decide_regroup",
+     "inputs": [
+      "step:s28",
+      "step:s42#1"
+     ],
+     "result": "regroup",
+     "reason": "3 is less than 9, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s46",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
       "step:s23"
      ],
-     "result": 4,
-     "reason": "what is left: 13 − 9"
+     "result": "take one here",
+     "reason": "the hundreds hold 1: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0"
     },
     {
-     "id": "s25",
-     "rule": "pv.compose",
+     "id": "s47",
+     "rule": "sub.lend",
      "inputs": [
-      "step:s24",
-      "step:s18#0"
+      "step:s23"
+     ],
+     "result": 0,
+     "reason": "take one from the hundreds: 1 becomes 0"
+    },
+    {
+     "id": "s48",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": 13,
+     "reason": "the ten you took joins the tens: 3 becomes 13"
+    },
+    {
+     "id": "s49",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s48",
+      "step:s42#1"
+     ],
+     "result": 4,
+     "reason": "subtract the tens: 13 − 9"
+    },
+    {
+     "id": "s50",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s49",
+      "step:s44"
      ],
      "result": 42,
-     "reason": "bring down the next digit: 4 and 2 make 42"
+     "reason": "what is left has 42 ones"
     },
     {
-     "id": "s26",
+     "id": "s51",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s25",
+      "step:s50",
       "given:size"
      ],
      "result": "divide",
-     "reason": "42 is at least 9, so divide it",
+     "reason": "42 ones is at least 9: make groups of 9",
      "kind": "decision",
      "options": [
-      "take the next digit too",
-      "divide"
+      "divide",
+      "zero in this place"
      ],
-     "feature": "the part being divided is smaller than the divisor"
+     "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s27",
+     "id": "s52",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s25",
+      "step:s50",
       "given:size"
      ],
      "result": 4,
-     "reason": "how many 9s fit in 42? 4"
+     "reason": "how many 9s fit in 42? 4, so 4 in each group"
     },
     {
-     "id": "s28",
+     "id": "s53",
      "rule": "mul.fact",
      "inputs": [
-      "step:s27",
+      "step:s52",
       "given:size"
      ],
      "result": 36,
-     "reason": "4 × 9 = 36 is used up"
+     "reason": "4 × 9 = 36"
     },
     {
-     "id": "s29",
-     "rule": "sub.w100",
+     "id": "s54",
+     "rule": "pv.split",
      "inputs": [
-      "step:s25",
-      "step:s28"
+      "step:s53"
+     ],
+     "result": [
+      6,
+      3
+     ],
+     "reason": "write what is used, 36, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s55",
+     "rule": "sub.decide_regroup",
+     "inputs": [
+      "step:s44",
+      "step:s54#0"
+     ],
+     "result": "regroup",
+     "reason": "2 is less than 6, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s56",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s49"
+     ],
+     "result": "take one here",
+     "reason": "the tens hold 4: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0"
+    },
+    {
+     "id": "s57",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s49"
+     ],
+     "result": 3,
+     "reason": "take one from the tens: 4 becomes 3"
+    },
+    {
+     "id": "s58",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s44"
+     ],
+     "result": 12,
+     "reason": "the ten you took joins the ones: 2 becomes 12"
+    },
+    {
+     "id": "s59",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s58",
+      "step:s54#0"
      ],
      "result": 6,
-     "reason": "what is left: 42 − 36"
+     "reason": "subtract the ones: 12 − 6"
     },
     {
-     "id": "s30",
+     "id": "s60",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s57",
+      "step:s54#1"
+     ],
+     "result": "no regroup",
+     "reason": "3 is at least 3, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s61",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s57",
+      "step:s54#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens: 3 − 3"
+    },
+    {
+     "id": "s62",
      "rule": "pv.compose",
      "inputs": [
-      "step:s22",
-      "step:s27"
+      "step:s39",
+      "step:s52"
      ],
      "result": 14,
-     "reason": "read the quotient off the chart"
+     "reason": "read the quotient: the groups from each place off the chart: 14"
     },
     {
-     "id": "s31",
+     "id": "s63",
      "rule": "rem.decide_round_up",
      "inputs": [
-      "given:context"
+      "given:story#2",
+      "step:s59"
      ],
      "result": "one more for what is left",
-     "reason": "the 6 left over still need a place",
+     "reason": "6 are left over and they must go somewhere: one more",
      "kind": "decision",
      "options": [
       "one more for what is left",
       "drop what is left"
      ],
-     "feature": "whether every item must be placed"
+     "feature": "the sentence says every item must be placed"
     },
     {
-     "id": "s32",
-     "rule": "rem.one_more",
+     "id": "s64",
+     "rule": "cnt.next",
      "inputs": [
-      "step:s30"
+      "step:s62"
      ],
      "result": 15,
-     "reason": "so one more: 14 + 1"
+     "reason": "14 + 1"
+    },
+    {
+     "id": "s65",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s64"
+     ],
+     "result": 15,
+     "reason": "write the answer"
     }
    ]
   }

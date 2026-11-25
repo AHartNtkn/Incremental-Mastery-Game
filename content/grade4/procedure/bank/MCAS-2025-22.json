@@ -6,7 +6,12 @@
  "givens": {
   "a": 736,
   "s": 1901,
-  "relation": "take_away"
+  "story": [
+   {
+    "text": "A number and a missing number add up to the total. What is the missing number?",
+    "situation": "missing_part"
+   }
+  ]
  },
  "traces": [
   {
@@ -14,12 +19,12 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "op.take_away",
+     "rule": "op.missing_part",
      "inputs": [
-      "given:relation"
+      "given:story#0"
      ],
      "result": "−",
-     "reason": "the sum minus the known part leaves the missing part",
+     "reason": "the total minus the known part leaves the missing part: subtract",
      "kind": "decision",
      "options": [
       "+",
@@ -27,7 +32,7 @@
       "×",
       "÷"
      ],
-     "feature": "a whole and one of its parts are known"
+     "feature": "what the sentence asks for"
     },
     {
      "id": "s2",
@@ -41,7 +46,7 @@
       9,
       1
      ],
-     "reason": "write the sum in the place-value chart, one digit per place"
+     "reason": "write the total, 1,901, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -54,7 +59,7 @@
       3,
       7
      ],
-     "reason": "write the known addend in the place-value chart, one digit per place"
+     "reason": "write the known addend, 736, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -74,6 +79,36 @@
     },
     {
      "id": "s5",
+     "rule": "sub.decide_look_further",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": "look further left",
+     "reason": "the tens hold 0: look further left",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": "take one here",
+     "reason": "the hundreds hold 9: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0"
+    },
+    {
+     "id": "s7",
      "rule": "sub.lend",
      "inputs": [
       "step:s2#2"
@@ -82,7 +117,7 @@
      "reason": "take one from the hundreds: 9 becomes 8"
     },
     {
-     "id": "s6",
+     "id": "s8",
      "rule": "pv.add_ten",
      "inputs": [
       "step:s2#1"
@@ -91,16 +126,16 @@
      "reason": "that one is ten tens: 0 becomes 10"
     },
     {
-     "id": "s7",
+     "id": "s9",
      "rule": "sub.lend",
      "inputs": [
-      "step:s6"
+      "step:s8"
      ],
      "result": 9,
-     "reason": "lend one of them on to the ones"
+     "reason": "lend one of them on to the ones: 10 becomes 9"
     },
     {
-     "id": "s8",
+     "id": "s10",
      "rule": "pv.add_ten",
      "inputs": [
       "step:s2#0"
@@ -109,20 +144,20 @@
      "reason": "the ten you took joins the ones: 1 becomes 11"
     },
     {
-     "id": "s9",
-     "rule": "sub.w100",
+     "id": "s11",
+     "rule": "sub.fact",
      "inputs": [
-      "step:s8",
+      "step:s10",
       "step:s3#0"
      ],
      "result": 5,
      "reason": "subtract the ones: 11 − 6"
     },
     {
-     "id": "s10",
+     "id": "s12",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s7",
+      "step:s9",
       "step:s3#1"
      ],
      "result": "no regroup",
@@ -135,20 +170,20 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s11",
-     "rule": "sub.w100",
+     "id": "s13",
+     "rule": "sub.fact",
      "inputs": [
-      "step:s7",
+      "step:s9",
       "step:s3#1"
      ],
      "result": 6,
      "reason": "subtract the tens: 9 − 3"
     },
     {
-     "id": "s12",
+     "id": "s14",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s5",
+      "step:s7",
       "step:s3#2"
      ],
      "result": "no regroup",
@@ -161,17 +196,17 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s13",
-     "rule": "sub.w100",
+     "id": "s15",
+     "rule": "sub.fact",
      "inputs": [
-      "step:s5",
+      "step:s7",
       "step:s3#2"
      ],
      "result": 1,
      "reason": "subtract the hundreds: 8 − 7"
     },
     {
-     "id": "s14",
+     "id": "s16",
      "rule": "copy",
      "inputs": [
       "step:s2#3"
@@ -180,16 +215,25 @@
      "reason": "nothing to take from the thousands: bring the 1 down"
     },
     {
-     "id": "s15",
+     "id": "s17",
      "rule": "pv.compose",
      "inputs": [
-      "step:s14",
+      "step:s16",
+      "step:s15",
       "step:s13",
-      "step:s11",
-      "step:s9"
+      "step:s11"
      ],
      "result": 1165,
-     "reason": "read the missing addend off the chart"
+     "reason": "read the missing addend off the chart: 1165"
+    },
+    {
+     "id": "s18",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": 1165,
+     "reason": "write the answer"
     }
    ]
   }

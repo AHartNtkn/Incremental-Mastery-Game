@@ -1,0 +1,34 @@
+{
+ "id": "anchor-test.is_less",
+ "family": "step:test.is_less",
+ "numbers": "written (the inputs of MCAS-2025-36 step s3)",
+ "params": {},
+ "givens": {
+  "in0": "<"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "test.is_less",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": true,
+     "reason": "is the lower number less than the middle one?"
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": true,
+     "reason": "write the answer"
+    }
+   ]
+  }
+ ]
+}

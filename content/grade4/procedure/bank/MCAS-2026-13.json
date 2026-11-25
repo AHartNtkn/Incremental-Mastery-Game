@@ -19,64 +19,154 @@
      "id": "s1",
      "rule": "unit.compare",
      "inputs": [
-      "given:units#0",
-      "given:units#1"
+      "given:units#1",
+      "given:units#0"
      ],
-     "result": "<",
-     "reason": "is a m shorter than a km?"
+     "result": ">",
+     "reason": "is a km shorter or longer than a m?"
     },
     {
      "id": "s2",
-     "rule": "unit.compare",
+     "rule": "ins.decide_here",
      "inputs": [
-      "given:units#1",
-      "given:units#2"
+      "step:s1"
      ],
-     "result": ">",
-     "reason": "is a km shorter than a mm?"
+     "result": "place it here",
+     "reason": "a km is longer than a m: it goes just after it",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s3",
      "rule": "unit.compare",
      "inputs": [
-      "given:units#0",
-      "given:units#2"
+      "given:units#2",
+      "given:units#1"
      ],
-     "result": ">",
-     "reason": "is a m shorter than a mm?"
+     "result": "<",
+     "reason": "is a mm shorter or longer than a km?"
     },
     {
      "id": "s4",
-     "rule": "unit.compare",
+     "rule": "ins.decide_lower",
      "inputs": [
-      "given:units#1",
-      "given:units#3"
+      "step:s3"
      ],
-     "result": ">",
-     "reason": "is a km shorter than a cm?"
+     "result": "go lower",
+     "reason": "a mm is shorter than a km: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s5",
      "rule": "unit.compare",
      "inputs": [
-      "given:units#0",
-      "given:units#3"
+      "given:units#2",
+      "given:units#0"
      ],
-     "result": ">",
-     "reason": "is a m shorter than a cm?"
+     "result": "<",
+     "reason": "is a mm shorter or longer than a m?"
     },
     {
      "id": "s6",
-     "rule": "unit.compare",
+     "rule": "ins.decide_lower",
      "inputs": [
-      "given:units#2",
-      "given:units#3"
+      "step:s5"
      ],
-     "result": "<",
-     "reason": "is a mm shorter than a cm?"
+     "result": "go lower",
+     "reason": "a mm is shorter than a m: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
     },
     {
      "id": "s7",
+     "rule": "unit.compare",
+     "inputs": [
+      "given:units#3",
+      "given:units#1"
+     ],
+     "result": "<",
+     "reason": "is a cm shorter or longer than a km?"
+    },
+    {
+     "id": "s8",
+     "rule": "ins.decide_lower",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "go lower",
+     "reason": "a cm is shorter than a km: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s9",
+     "rule": "unit.compare",
+     "inputs": [
+      "given:units#3",
+      "given:units#0"
+     ],
+     "result": "<",
+     "reason": "is a cm shorter or longer than a m?"
+    },
+    {
+     "id": "s10",
+     "rule": "ins.decide_lower",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "go lower",
+     "reason": "a cm is shorter than a m: look lower",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s11",
+     "rule": "unit.compare",
+     "inputs": [
+      "given:units#3",
+      "given:units#2"
+     ],
+     "result": ">",
+     "reason": "is a cm shorter or longer than a mm?"
+    },
+    {
+     "id": "s12",
+     "rule": "ins.decide_here",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "place it here",
+     "reason": "a cm is longer than a mm: it goes just after it",
+     "kind": "decision",
+     "options": [
+      "go lower",
+      "place it here"
+     ],
+     "feature": "the new one is less than the one compared"
+    },
+    {
+     "id": "s13",
      "rule": "ans.state",
      "inputs": [
       "given:units#2",

@@ -9,7 +9,12 @@
   "w2": 4,
   "n2": 1,
   "d": 4,
-  "relation": "take_away"
+  "story": [
+   {
+    "text": "One amount and a missing amount make the total. What is the missing amount?",
+    "situation": "missing_part"
+   }
+  ]
  },
  "traces": [
   {
@@ -17,12 +22,12 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "op.take_away",
+     "rule": "op.missing_part",
      "inputs": [
-      "given:relation"
+      "given:story#0"
      ],
      "result": "−",
-     "reason": "the total minus the part you have is the part missing",
+     "reason": "the total minus the part you have is the part missing: subtract",
      "kind": "decision",
      "options": [
       "+",
@@ -30,7 +35,7 @@
       "×",
       "÷"
      ],
-     "feature": "a whole and one of its parts are known"
+     "feature": "what the sentence asks for"
     },
     {
      "id": "s2",
@@ -40,63 +45,65 @@
       "given:n1"
      ],
      "result": "trade a whole",
-     "reason": "1 parts are fewer than 2, so trade a whole for parts",
+     "reason": "1 parts are fewer than 2: trade one whole for parts",
      "kind": "decision",
      "options": [
       "trade a whole",
       "subtract as is"
      ],
-     "feature": "the first fraction part is smaller than the second"
+     "feature": "the first fraction's parts are fewer than the second's"
     },
     {
      "id": "s3",
-     "rule": "mix.trade_whole",
+     "rule": "cnt.prev",
      "inputs": [
-      "given:w2",
-      "given:n2",
-      "given:d"
+      "given:w2"
      ],
-     "result": [
-      3,
-      5,
-      4
-     ],
-     "reason": "one whole is 4 parts: 4 1/4 = 3 5/4"
+     "result": 3,
+     "reason": "one whole fewer: 4 − 1"
     },
     {
      "id": "s4",
-     "rule": "sub.w100",
+     "rule": "add.fact",
      "inputs": [
-      "step:s3#0",
-      "given:w1"
+      "given:n2",
+      "given:d"
      ],
-     "result": 0,
-     "reason": "subtract the wholes"
+     "result": 5,
+     "reason": "1 + 4"
     },
     {
      "id": "s5",
-     "rule": "sub.w100",
+     "rule": "sub.fact",
      "inputs": [
-      "step:s3#1",
-      "given:n1"
+      "step:s3",
+      "given:w1"
      ],
-     "result": 3,
-     "reason": "subtract the parts"
+     "result": 0,
+     "reason": "3 − 3"
     },
     {
      "id": "s6",
-     "rule": "ans.state",
+     "rule": "sub.fact",
      "inputs": [
       "step:s4",
-      "step:s5",
+      "given:n1"
+     ],
+     "result": 3,
+     "reason": "5 − 2"
+    },
+    {
+     "id": "s7",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s6",
       "given:d"
      ],
      "result": [
-      0,
       3,
       4
      ],
-     "reason": "0 3/4"
+     "reason": "no wholes: 3/4"
     }
    ]
   }

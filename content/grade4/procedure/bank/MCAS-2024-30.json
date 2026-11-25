@@ -33,42 +33,127 @@
     },
     {
      "id": "s3",
-     "rule": "fac.decide_try",
-     "inputs": [
-      "step:s2",
-      "given:n"
-     ],
-     "result": "try it",
-     "reason": "2 × 2 is not more than 18, so 2 could still start a new pair",
-     "kind": "decision",
-     "options": [
-      "try it",
-      "stop"
-     ],
-     "feature": "the number tried, times itself, is not more than the number"
-    },
-    {
-     "id": "s4",
-     "rule": "test.divides",
-     "inputs": [
-      "given:n",
-      "step:s2"
-     ],
-     "result": true,
-     "reason": "does 2 divide 18 with nothing left?"
-    },
-    {
-     "id": "s5",
-     "rule": "div.w100",
+     "rule": "div.qdigit",
      "inputs": [
       "given:n",
       "step:s2"
      ],
      "result": 9,
-     "reason": "18 ÷ 2 = 9: 2 and 9 are a factor pair"
+     "reason": "how many 2s fit in 18? 9"
+    },
+    {
+     "id": "s4",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s3",
+      "step:s2"
+     ],
+     "result": 18,
+     "reason": "9 groups of 2 use up 18"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      8,
+      1
+     ],
+     "reason": "write what there is, 18, in the place-value chart, one digit per place"
     },
     {
      "id": "s6",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      8,
+      1
+     ],
+     "reason": "write what is used, 18, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s5#0",
+      "step:s6#0"
+     ],
+     "result": "no regroup",
+     "reason": "8 is at least 8, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s5#0",
+      "step:s6#0"
+     ],
+     "result": 0,
+     "reason": "subtract the ones: 8 − 8"
+    },
+    {
+     "id": "s9",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s5#1",
+      "step:s6#1"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s10",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s5#1",
+      "step:s6#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens: 1 − 1"
+    },
+    {
+     "id": "s11",
+     "rule": "fac.decide_try",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": "try it",
+     "reason": "2 is not more than the quotient 9, so it could start a new pair",
+     "kind": "decision",
+     "options": [
+      "try it",
+      "stop"
+     ],
+     "feature": "the number tried is not more than its quotient"
+    },
+    {
+     "id": "s12",
+     "rule": "test.zero",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": true,
+     "reason": "0 left over: so 2 × 9 = 18"
+    },
+    {
+     "id": "s13",
      "rule": "cnt.next",
      "inputs": [
       "step:s2"
@@ -77,110 +162,350 @@
      "reason": "try the next number, 3"
     },
     {
-     "id": "s7",
+     "id": "s14",
+     "rule": "div.qdigit",
+     "inputs": [
+      "given:n",
+      "step:s13"
+     ],
+     "result": 6,
+     "reason": "how many 3s fit in 18? 6"
+    },
+    {
+     "id": "s15",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s14",
+      "step:s13"
+     ],
+     "result": 18,
+     "reason": "6 groups of 3 use up 18"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": [
+      8,
+      1
+     ],
+     "reason": "write what is used, 18, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s17",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s5#0",
+      "step:s16#0"
+     ],
+     "result": "no regroup",
+     "reason": "8 is at least 8, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s18",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s5#0",
+      "step:s16#0"
+     ],
+     "result": 0,
+     "reason": "subtract the ones: 8 − 8"
+    },
+    {
+     "id": "s19",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s5#1",
+      "step:s16#1"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s20",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s5#1",
+      "step:s16#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens: 1 − 1"
+    },
+    {
+     "id": "s21",
      "rule": "fac.decide_try",
      "inputs": [
-      "step:s6",
-      "given:n"
+      "step:s13",
+      "step:s14"
      ],
      "result": "try it",
-     "reason": "3 × 3 is not more than 18, so 3 could still start a new pair",
+     "reason": "3 is not more than the quotient 6, so it could start a new pair",
      "kind": "decision",
      "options": [
       "try it",
       "stop"
      ],
-     "feature": "the number tried, times itself, is not more than the number"
+     "feature": "the number tried is not more than its quotient"
     },
     {
-     "id": "s8",
-     "rule": "test.divides",
+     "id": "s22",
+     "rule": "test.zero",
      "inputs": [
-      "given:n",
-      "step:s6"
+      "step:s18"
      ],
      "result": true,
-     "reason": "does 3 divide 18 with nothing left?"
+     "reason": "0 left over: so 3 × 6 = 18"
     },
     {
-     "id": "s9",
-     "rule": "div.w100",
-     "inputs": [
-      "given:n",
-      "step:s6"
-     ],
-     "result": 6,
-     "reason": "18 ÷ 3 = 6: 3 and 6 are a factor pair"
-    },
-    {
-     "id": "s10",
+     "id": "s23",
      "rule": "cnt.next",
      "inputs": [
-      "step:s6"
+      "step:s13"
      ],
      "result": 4,
      "reason": "try the next number, 4"
     },
     {
-     "id": "s11",
+     "id": "s24",
+     "rule": "div.qdigit",
+     "inputs": [
+      "given:n",
+      "step:s23"
+     ],
+     "result": 4,
+     "reason": "how many 4s fit in 18? 4"
+    },
+    {
+     "id": "s25",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s24",
+      "step:s23"
+     ],
+     "result": 16,
+     "reason": "4 groups of 4 use up 16"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": [
+      6,
+      1
+     ],
+     "reason": "write what is used, 16, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s27",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s5#0",
+      "step:s26#0"
+     ],
+     "result": "no regroup",
+     "reason": "8 is at least 6, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s28",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s5#0",
+      "step:s26#0"
+     ],
+     "result": 2,
+     "reason": "subtract the ones: 8 − 6"
+    },
+    {
+     "id": "s29",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s5#1",
+      "step:s26#1"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s30",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s5#1",
+      "step:s26#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens: 1 − 1"
+    },
+    {
+     "id": "s31",
      "rule": "fac.decide_try",
      "inputs": [
-      "step:s10",
-      "given:n"
+      "step:s23",
+      "step:s24"
      ],
      "result": "try it",
-     "reason": "4 × 4 is not more than 18, so 4 could still start a new pair",
+     "reason": "4 is not more than the quotient 4, so it could start a new pair",
      "kind": "decision",
      "options": [
       "try it",
       "stop"
      ],
-     "feature": "the number tried, times itself, is not more than the number"
+     "feature": "the number tried is not more than its quotient"
     },
     {
-     "id": "s12",
-     "rule": "test.divides",
+     "id": "s32",
+     "rule": "test.zero",
      "inputs": [
-      "given:n",
-      "step:s10"
+      "step:s28"
      ],
      "result": false,
-     "reason": "does 4 divide 18 with nothing left?"
+     "reason": "2 left over: not a factor"
     },
     {
-     "id": "s13",
+     "id": "s33",
      "rule": "cnt.next",
      "inputs": [
-      "step:s10"
+      "step:s23"
      ],
      "result": 5,
      "reason": "try the next number, 5"
     },
     {
-     "id": "s14",
+     "id": "s34",
+     "rule": "div.qdigit",
+     "inputs": [
+      "given:n",
+      "step:s33"
+     ],
+     "result": 3,
+     "reason": "how many 5s fit in 18? 3"
+    },
+    {
+     "id": "s35",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s34",
+      "step:s33"
+     ],
+     "result": 15,
+     "reason": "3 groups of 5 use up 15"
+    },
+    {
+     "id": "s36",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s35"
+     ],
+     "result": [
+      5,
+      1
+     ],
+     "reason": "write what is used, 15, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s37",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s5#0",
+      "step:s36#0"
+     ],
+     "result": "no regroup",
+     "reason": "8 is at least 5, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s38",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s5#0",
+      "step:s36#0"
+     ],
+     "result": 3,
+     "reason": "subtract the ones: 8 − 5"
+    },
+    {
+     "id": "s39",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s5#1",
+      "step:s36#1"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s40",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s5#1",
+      "step:s36#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens: 1 − 1"
+    },
+    {
+     "id": "s41",
      "rule": "fac.decide_stop",
      "inputs": [
-      "step:s13",
-      "given:n"
+      "step:s33",
+      "step:s34"
      ],
      "result": "stop",
-     "reason": "5 × 5 is more than 18: every pair has been found",
+     "reason": "5 is more than the quotient 3: any pair from here on was already found",
      "kind": "decision",
      "options": [
       "try it",
       "stop"
      ],
-     "feature": "the number tried, times itself, is not more than the number"
+     "feature": "the number tried is not more than its quotient"
     },
     {
-     "id": "s15",
+     "id": "s42",
      "rule": "ans.state",
      "inputs": [
       "step:s1#0",
       "step:s2",
-      "step:s6",
-      "step:s9",
-      "step:s5",
+      "step:s13",
+      "step:s14",
+      "step:s3",
       "step:s1#1"
      ],
      "result": [

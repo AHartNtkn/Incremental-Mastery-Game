@@ -1,7 +1,7 @@
 {
  "id": "anchor-mul.double",
  "family": "step:mul.double",
- "numbers": "written (inputs of NYSTP-2025-39 step s1)",
+ "numbers": "written (the inputs of NYSTP-2025-39 step s1)",
  "params": {},
  "givens": {
   "in0": 3
@@ -17,7 +17,16 @@
       "given:in0"
      ],
      "result": 6,
-     "reason": "half of the whole is half of the 5 parts; double the 3 to compare: 3 × 2"
+     "reason": "the first fraction against one half: double its 3 parts, 3 × 2"
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": 6,
+     "reason": "write the answer"
     }
    ]
   }

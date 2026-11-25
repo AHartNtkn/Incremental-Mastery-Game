@@ -1,0 +1,42 @@
+{
+ "id": "anchor-pv.place_of",
+ "family": "step:pv.place_of",
+ "numbers": "written (the inputs of MCAS-2024-38 step s2)",
+ "params": {},
+ "givens": {
+  "in0": [
+   6,
+   5,
+   1,
+   3,
+   3
+  ],
+  "in1": 6
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.place_of",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": 0,
+     "reason": "find the 6 in the first number"
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": 0,
+     "reason": "write the answer"
+    }
+   ]
+  }
+ ]
+}

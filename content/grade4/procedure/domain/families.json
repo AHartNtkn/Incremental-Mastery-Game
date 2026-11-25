@@ -54,7 +54,7 @@
   "givens": [
    "a",
    "s",
-   "relation"
+   "story"
   ],
   "requested": "the missing addend: a + ? = s",
   "params": {
@@ -70,7 +70,12 @@
    }
   },
   "fixed": {
-   "relation": "take_away"
+   "story": [
+    {
+     "text": "A number and a missing number add up to the total. What is the missing number?",
+     "situation": "missing_part"
+    }
+   ]
   },
   "checker": "missing_addend",
   "method": null
@@ -110,13 +115,13 @@
   "params": {
    "a": {
     "range": [
-     10,
+     11,
      99
     ]
    },
    "b": {
     "range": [
-     10,
+     11,
      99
     ]
    }
@@ -131,7 +136,7 @@
    "a",
    "b"
   ],
-  "requested": "the product a × b, from the four parts of an area model",
+  "requested": "the product a × b, from the parts of an area model",
   "params": {
    "a": {
     "range": [
@@ -234,14 +239,71 @@
   "method": null
  },
  {
+  "id": "div_exact",
+  "givens": [
+   "a",
+   "b"
+  ],
+  "requested": "the quotient a ÷ b (it divides exactly)",
+  "params": {
+   "a_digits": {
+    "range": [
+     3,
+     5
+    ]
+   },
+   "b": {
+    "range": [
+     2,
+     9
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "quotient",
+  "method": null
+ },
+ {
+  "id": "div_word",
+  "givens": [
+   "a",
+   "b",
+   "story"
+  ],
+  "requested": "a story: a items shared equally among b; how many each",
+  "params": {
+   "a": {
+    "range": [
+     100,
+     999
+    ]
+   },
+   "b": {
+    "range": [
+     2,
+     9
+    ]
+   }
+  },
+  "fixed": {
+   "story": [
+    {
+     "text": "The items are shared equally. How many does each get?",
+     "situation": "share_equally"
+    }
+   ]
+  },
+  "checker": "quotient",
+  "method": null
+ },
+ {
   "id": "div_in_context",
   "givens": [
    "a",
    "b",
-   "context",
-   "relation"
+   "story"
   ],
-  "requested": "how many groups, when the leftover must or cannot make its own group",
+  "requested": "how many groups, with what is left over treated as the story says",
   "params": {
    "a": {
     "range": [
@@ -255,16 +317,14 @@
      9
     ]
    },
-   "context": {
+   "leftover": {
     "values": [
-     "all_must_fit",
-     "whole_groups_only"
+     "must_fit",
+     "drop"
     ]
    }
   },
-  "fixed": {
-   "relation": "how_many_groups"
-  },
+  "fixed": {},
   "checker": "remainder_in_context",
   "method": null
  },
@@ -360,8 +420,7 @@
    "op": {
     "values": [
      "<",
-     ">",
-     "="
+     ">"
     ]
    }
   },
@@ -387,7 +446,7 @@
   },
   "fixed": {},
   "checker": "ascending",
-  "method": null
+  "method": "Insert each number in turn, comparing it with those already placed from the greatest down."
  },
  {
   "id": "forms_compare",
@@ -478,13 +537,11 @@
    "count": {
     "values": [
      1,
-     10,
-     100
+     10
     ]
    },
    "from_unit": {
     "values": [
-     1,
      10,
      100,
      1000
@@ -492,7 +549,6 @@
    },
    "to_unit": {
     "values": [
-     10,
      100,
      1000
     ]
@@ -520,20 +576,25 @@
    },
    "u1": {
     "values": [
-     1000,
-     10000
+     1000
     ]
    },
    "c2": {
-    "range": [
+    "values": [
      10,
-     99
+     20,
+     30,
+     40,
+     50,
+     60,
+     70,
+     80,
+     90
     ]
    },
    "u2": {
     "values": [
-     10,
-     100
+     10
     ]
    }
   },
@@ -551,7 +612,7 @@
    "n": {
     "range": [
      2,
-     100
+     60
     ]
    }
   },
@@ -576,7 +637,7 @@
    "k": {
     "range": [
      2,
-     12
+     9
     ]
    }
   },
@@ -597,19 +658,19 @@
    "m": {
     "range": [
      2,
-     12
+     9
     ]
    },
    "of": {
     "range": [
      2,
-     9
+     4
     ]
    },
    "b": {
     "range": [
      12,
-     100
+     60
     ]
    },
    "factor": {
@@ -624,6 +685,38 @@
   "method": null
  },
  {
+  "id": "multiple_with_factor_test",
+  "givens": [
+   "m",
+   "of",
+   "k"
+  ],
+  "requested": "whether m is a multiple of `of` and has k as a factor",
+  "params": {
+   "m": {
+    "range": [
+     16,
+     56
+    ]
+   },
+   "of": {
+    "range": [
+     4,
+     8
+    ]
+   },
+   "k": {
+    "range": [
+     3,
+     7
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "multiple_with_factor",
+  "method": null
+ },
+ {
   "id": "prime_test",
   "givens": [
    "n"
@@ -633,7 +726,7 @@
    "n": {
     "range": [
      2,
-     100
+     60
     ]
    }
   },
@@ -657,9 +750,7 @@
      4,
      5,
      6,
-     8,
-     10,
-     12
+     10
     ]
    },
    "D": {
@@ -687,14 +778,14 @@
   "params": {
    "a_d": {
     "range": [
-     2,
-     9
+     3,
+     6
     ]
    },
    "c_n": {
     "range": [
      2,
-     27
+     15
     ]
    }
   },
@@ -742,13 +833,13 @@
    "a_d": {
     "range": [
      2,
-     12
+     9
     ]
    },
    "c_d": {
     "range": [
      2,
-     12
+     9
     ]
    }
   },
@@ -782,8 +873,7 @@
    "op": {
     "values": [
      "<",
-     ">",
-     "="
+     ">"
     ]
    }
   },
@@ -803,13 +893,13 @@
   "params": {
    "a_d": {
     "range": [
-     2,
+     3,
      12
     ]
    },
    "c_d": {
     "range": [
-     2,
+     3,
      12
     ]
    }
@@ -821,20 +911,28 @@
  {
   "id": "between_test",
   "givens": [
-   "lo_w",
-   "lo_n",
-   "m_w",
-   "m_n",
-   "hi_w",
-   "hi_n",
-   "d"
+   "lo",
+   "mid",
+   "hi"
   ],
-  "requested": "whether the middle mixed number is between the other two",
+  "requested": "whether the middle mixed number is between the other two (each [whole, numerator, denominator])",
   "params": {
    "d": {
-    "range": [
+    "values": [
      2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     10,
      12
+    ]
+   },
+   "w": {
+    "range": [
+     1,
+     6
     ]
    }
   },
@@ -858,7 +956,7 @@
    },
    "d": {
     "range": [
-     2,
+     3,
      12
     ]
    }
@@ -878,7 +976,7 @@
   "params": {
    "d": {
     "range": [
-     2,
+     3,
      12
     ]
    }
@@ -903,7 +1001,7 @@
    },
    "d": {
     "range": [
-     2,
+     4,
      12
     ]
    }
@@ -929,8 +1027,8 @@
    },
    "d": {
     "range": [
-     2,
-     12
+     3,
+     10
     ]
    }
   },
@@ -939,20 +1037,22 @@
   "method": null
  },
  {
-  "id": "mixed_add",
+  "id": "mixed_add_sub",
   "givens": [
    "w1",
    "n1",
    "w2",
    "n2",
+   "w3",
+   "n3",
    "d"
   ],
-  "requested": "w1 n1/d + w2 n2/d as a mixed number",
+  "requested": "w1 n1/d + w2 n2/d − w3 n3/d as a mixed number",
   "params": {
    "d": {
     "range": [
-     2,
-     12
+     3,
+     10
     ]
    },
    "w": {
@@ -963,7 +1063,7 @@
    }
   },
   "fixed": {},
-  "checker": "mixed_sum",
+  "checker": "mixed_add_sub",
   "method": null
  },
  {
@@ -979,8 +1079,8 @@
   "params": {
    "d": {
     "range": [
-     2,
-     12
+     3,
+     10
     ]
    },
    "w": {
@@ -1002,19 +1102,24 @@
    "w2",
    "n2",
    "d",
-   "relation"
+   "story"
   ],
   "requested": "the number to add to w1 n1/d to make w2 n2/d",
   "params": {
    "d": {
     "range": [
-     2,
-     12
+     3,
+     10
     ]
    }
   },
   "fixed": {
-   "relation": "take_away"
+   "story": [
+    {
+     "text": "One amount and a missing amount make the total. What is the missing amount?",
+     "situation": "missing_part"
+    }
+   ]
   },
   "checker": "mixed_missing",
   "method": null
@@ -1022,10 +1127,9 @@
  {
   "id": "mixed_from_model",
   "givens": [
-   "shaded",
-   "parts"
+   "shapes"
   ],
-  "requested": "the mixed number shown by equal shapes, each cut into `parts` equal parts",
+  "requested": "the mixed number shown by equal shapes, each cut into the same number of equal parts",
   "params": {
    "shapes": {
     "range": [
@@ -1035,7 +1139,7 @@
    },
    "parts": {
     "range": [
-     2,
+     3,
      12
     ]
    }
@@ -1087,7 +1191,7 @@
    },
    "a_d": {
     "range": [
-     2,
+     3,
      9
     ]
    }
@@ -1111,13 +1215,13 @@
    "k": {
     "range": [
      2,
-     9
+     30
     ]
    },
    "a_d": {
     "range": [
-     2,
-     12
+     3,
+     20
     ]
    },
    "m": {
@@ -1132,10 +1236,35 @@
   "method": null
  },
  {
+  "id": "more_than_one",
+  "givens": [
+   "k",
+   "a_n",
+   "a_d"
+  ],
+  "requested": "whether k × a_n/a_d is more than 1",
+  "params": {
+   "k": {
+    "range": [
+     2,
+     9
+    ]
+   },
+   "a_d": {
+    "range": [
+     2,
+     10
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "more_than_one",
+  "method": null
+ },
+ {
   "id": "model_product",
   "givens": [
-   "shaded",
-   "parts"
+   "shapes"
   ],
   "requested": "the product shown by equal shapes with the same fraction shaded",
   "params": {
@@ -1147,8 +1276,8 @@
    },
    "parts": {
     "range": [
-     2,
-     12
+     3,
+     8
     ]
    }
   },
@@ -1157,12 +1286,36 @@
   "method": null
  },
  {
+  "id": "frac_from_model",
+  "givens": [
+   "shapes"
+  ],
+  "requested": "the fraction shown by equal shapes, each cut into the same number of parts, as one fraction",
+  "params": {
+   "shapes": {
+    "range": [
+     2,
+     4
+    ]
+   },
+   "parts": {
+    "range": [
+     3,
+     8
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "model_sum",
+  "method": null
+ },
+ {
   "id": "sum_times",
   "givens": [
    "nums",
    "d",
    "days",
-   "relation"
+   "story"
   ],
   "requested": "days × (the sum of nums/d), as a mixed number",
   "params": {
@@ -1174,21 +1327,58 @@
    },
    "d": {
     "range": [
-     2,
-     12
+     4,
+     8
     ]
    },
    "days": {
     "range": [
      2,
-     7
+     6
     ]
    }
   },
   "fixed": {
-   "relation": "equal_groups_total"
+   "story": [
+    {
+     "text": "The distances in one day are added.",
+     "situation": "join"
+    },
+    {
+     "text": "The same is done every day. How far in all?",
+     "situation": "equal_groups_total"
+    }
+   ]
   },
   "checker": "sum_times",
+  "method": null
+ },
+ {
+  "id": "mixed_sum_test",
+  "givens": [
+   "wholes",
+   "nums",
+   "d",
+   "t_w",
+   "t_n"
+  ],
+  "requested": "whether wholes + the sum of nums/d equals t_w t_n/d",
+  "params": {
+   "d": {
+    "range": [
+     3,
+     8
+    ]
+   },
+   "terms": {
+    "range": [
+     2,
+     6
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "mixed_sum_test",
   "method": null
  },
  {
@@ -1208,7 +1398,7 @@
    "b": {
     "range": [
      1,
-     99
+     9
     ]
    }
   },
@@ -1220,7 +1410,8 @@
   "id": "th_missing",
   "givens": [
    "b",
-   "t"
+   "t",
+   "story"
   ],
   "requested": "the tenths that make ?/10 + b/100 = t/100",
   "params": {
@@ -1237,7 +1428,14 @@
     ]
    }
   },
-  "fixed": {},
+  "fixed": {
+   "story": [
+    {
+     "text": "Some tenths and some hundredths make the total. How many tenths?",
+     "situation": "missing_part"
+    }
+   ]
+  },
   "checker": "th_missing_tenths",
   "method": null
  },
@@ -1331,19 +1529,112 @@
   "givens": [
    "x",
    "start",
-   "step"
+   "end",
+   "line"
   ],
-  "requested": "the tick of a number line (from start, one tick per `step` hundredths) where x lies",
+  "requested": "the tick of a number line from start to end, cut into equal intervals, where x lies",
   "params": {
-   "step": {
+   "intervals": {
     "values": [
-     1,
      10
+    ]
+   },
+   "span": {
+    "values": [
+     "0 to 1",
+     "one tenth"
     ]
    }
   },
   "fixed": {},
   "checker": "tick",
+  "method": null
+ },
+ {
+  "id": "frac_plot",
+  "givens": [
+   "n",
+   "d",
+   "line"
+  ],
+  "requested": "the tick (counting from 0, with the line's ticks per whole) where n/d lies",
+  "params": {
+   "d": {
+    "values": [
+     2,
+     3,
+     4,
+     6
+    ]
+   },
+   "intervals": {
+    "values": [
+     2,
+     3,
+     4,
+     6,
+     8,
+     12
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "plot_tick",
+  "method": null
+ },
+ {
+  "id": "dec_between",
+  "givens": [
+   "x",
+   "y"
+  ],
+  "requested": "a decimal between x and y",
+  "params": {
+   "places": {
+    "values": [
+     1,
+     2
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "dec_between",
+  "method": null
+ },
+ {
+  "id": "dec_less",
+  "givens": [
+   "x"
+  ],
+  "requested": "a decimal less than x (and more than 0)",
+  "params": {
+   "x": {
+    "range": [
+     2,
+     99
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "dec_less",
+  "method": null
+ },
+ {
+  "id": "dec_closest",
+  "givens": [
+   "x",
+   "cands"
+  ],
+  "requested": "which of the candidate decimals is closest to x",
+  "params": {
+   "cands": {
+    "values": [
+     3
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "dec_closest",
   "method": null
  },
  {
@@ -1376,824 +1667,13 @@
   "method": null
  },
  {
-  "id": "order_units",
-  "givens": [
-   "units"
-  ],
-  "requested": "metric length units from smallest to largest",
-  "params": {
-   "units": {
-    "values": [
-     [
-      "km",
-      "m",
-      "cm",
-      "mm"
-     ]
-    ]
-   }
-  },
-  "fixed": {},
-  "checker": "units_ascending",
-  "method": null
- },
- {
-  "id": "rect_area",
-  "givens": [
-   "l",
-   "w",
-   "quantity"
-  ],
-  "requested": "the area of an l by w rectangle, in square units",
-  "params": {
-   "l": {
-    "range": [
-     2,
-     30
-    ]
-   },
-   "w": {
-    "range": [
-     2,
-     9
-    ]
-   }
-  },
-  "fixed": {
-   "quantity": "area"
-  },
-  "checker": "area",
-  "method": null
- },
- {
-  "id": "rect_perimeter",
-  "givens": [
-   "l",
-   "w",
-   "quantity_p"
-  ],
-  "requested": "the perimeter of an l by w rectangle",
-  "params": {
-   "l": {
-    "range": [
-     2,
-     50
-    ]
-   },
-   "w": {
-    "range": [
-     2,
-     50
-    ]
-   }
-  },
-  "fixed": {
-   "quantity_p": "perimeter"
-  },
-  "checker": "perimeter",
-  "method": null
- },
- {
-  "id": "side_from_area",
-  "givens": [
-   "A",
-   "l",
-   "relation"
-  ],
-  "requested": "the width of a rectangle with area A and length l",
-  "params": {
-   "A": {
-    "range": [
-     4,
-     100
-    ]
-   },
-   "l": {
-    "range": [
-     2,
-     10
-    ]
-   }
-  },
-  "fixed": {
-   "relation": "how_many_groups"
-  },
-  "checker": "side_from_area",
-  "method": null
- },
- {
-  "id": "square_side",
-  "givens": [
-   "P",
-   "relation",
-   "shape"
-  ],
-  "requested": "the side of a square with perimeter P",
-  "params": {
-   "P": {
-    "range": [
-     8,
-     400
-    ]
-   }
-  },
-  "fixed": {
-   "relation": "share_equally",
-   "shape": "square"
-  },
-  "checker": "square_side",
-  "method": null
- },
- {
-  "id": "area_perimeter",
-  "givens": [
-   "l",
-   "w",
-   "quantity",
-   "quantity_p"
-  ],
-  "requested": "the area and the perimeter of an l by w rectangle",
-  "params": {
-   "l": {
-    "range": [
-     2,
-     12
-    ]
-   },
-   "w": {
-    "range": [
-     2,
-     9
-    ]
-   }
-  },
-  "fixed": {
-   "quantity": "area",
-   "quantity_p": "perimeter"
-  },
-  "checker": "area_perimeter",
-  "method": null
- },
- {
-  "id": "larger_perimeter",
-  "givens": [
-   "A1",
-   "s1",
-   "A2",
-   "s2",
-   "relation_A1",
-   "relation_A2",
-   "quantity_p"
-  ],
-  "requested": "the perimeters of two rectangles given their areas and one side each, and which is larger",
-  "params": {
-   "A": {
-    "range": [
-     4,
-     81
-    ]
-   },
-   "s": {
-    "range": [
-     2,
-     9
-    ]
-   }
-  },
-  "fixed": {
-   "relation_A1": "how_many_groups",
-   "relation_A2": "how_many_groups",
-   "quantity_p": "perimeter"
-  },
-  "checker": "larger_perimeter",
-  "method": null
- },
- {
-  "id": "angle_missing",
-  "givens": [
-   "whole",
-   "known",
-   "relation"
-  ],
-  "requested": "the unknown part of an angle made of known parts",
-  "params": {
-   "whole": {
-    "range": [
-     90,
-     360
-    ]
-   },
-   "parts": {
-    "range": [
-     1,
-     2
-    ]
-   }
-  },
-  "fixed": {
-   "relation": "take_away"
-  },
-  "checker": "angle_missing",
-  "method": null
- },
- {
-  "id": "angle_sum",
-  "givens": [
-   "parts",
-   "relation"
-  ],
-  "requested": "the measure of an angle made of the given parts",
-  "params": {
-   "parts": {
-    "range": [
-     2,
-     3
-    ]
-   }
-  },
-  "fixed": {
-   "relation": "join"
-  },
-  "checker": "angle_sum",
-  "method": null
- },
- {
-  "id": "angle_measure",
-  "givens": [
-   "base",
-   "ray"
-  ],
-  "requested": "the measure of an angle on a protractor (one ray on 0 of a scale, the other where it crosses)",
-  "params": {
-   "base": {
-    "values": [
-     0,
-     180
-    ]
-   },
-   "ray": {
-    "range": [
-     0,
-     180
-    ]
-   }
-  },
-  "fixed": {},
-  "checker": "angle_measure",
-  "method": null
- },
- {
-  "id": "circle_fraction",
-  "givens": [
-   "deg"
-  ],
-  "requested": "the fraction of a full turn that an angle of deg degrees turns through",
-  "params": {
-   "deg": {
-    "range": [
-     1,
-     359
-    ]
-   }
-  },
-  "fixed": {},
-  "checker": "circle_fraction",
-  "method": null
- },
- {
-  "id": "turn_degrees",
-  "givens": [
-   "n",
-   "d"
-  ],
-  "requested": "the degrees in n/d of a full turn",
-  "params": {
-   "d": {
-    "values": [
-     2,
-     3,
-     4,
-     6,
-     8,
-     12
-    ]
-   }
-  },
-  "fixed": {},
-  "checker": "turn_degrees",
-  "method": null
- },
- {
-  "id": "count_degrees",
-  "givens": [
-   "n"
-  ],
-  "requested": "the measure of an angle that turns through n one-degree angles",
-  "params": {
-   "n": {
-    "range": [
-     1,
-     360
-    ]
-   }
-  },
-  "fixed": {},
-  "checker": "count_degrees",
-  "method": null
- },
- {
-  "id": "straight_test",
-  "givens": [
-   "dir1",
-   "dir2"
-  ],
-  "requested": "whether the angle between two rays (directions in degrees) is a straight angle",
-  "params": {
-   "dir": {
-    "range": [
-     0,
-     359
-    ]
-   }
-  },
-  "fixed": {},
-  "checker": "straight_test",
-  "method": null
- },
- {
-  "id": "name_figure",
-  "givens": [
-   "rays",
-   "common_endpoint"
-  ],
-  "requested": "the name of a figure made of rays",
-  "params": {
-   "rays": {
-    "values": [
-     2
-    ]
-   }
-  },
-  "fixed": {},
-  "checker": "figure_name",
-  "method": null
- },
- {
-  "id": "mul_then_div",
-  "givens": [
-   "a",
-   "b",
-   "c",
-   "relation1",
-   "relation2"
-  ],
-  "requested": "(a × b) ÷ c: groups of equal size, then shared equally",
-  "params": {
-   "a": {
-    "range": [
-     2,
-     12
-    ]
-   },
-   "b": {
-    "range": [
-     2,
-     99
-    ]
-   },
-   "c": {
-    "range": [
-     2,
-     9
-    ]
-   }
-  },
-  "fixed": {
-   "relation1": "equal_groups_total",
-   "relation2": "share_equally"
-  },
-  "checker": "chain_mul_div",
-  "method": null
- },
- {
-  "id": "mul_then_add",
-  "givens": [
-   "n",
-   "p1",
-   "p2",
-   "relation_p1",
-   "relation_p2",
-   "relation_total"
-  ],
-  "requested": "the total cost: n items at p1 each and n at p2 each",
-  "params": {
-   "n": {
-    "range": [
-     2,
-     99
-    ]
-   },
-   "p1": {
-    "range": [
-     1,
-     9
-    ]
-   },
-   "p2": {
-    "range": [
-     1,
-     9
-    ]
-   }
-  },
-  "fixed": {
-   "relation_p1": "equal_groups_total",
-   "relation_p2": "equal_groups_total",
-   "relation_total": "join"
-  },
-  "checker": "chain_mul_add",
-  "method": null
- },
- {
-  "id": "mul_then_group",
-  "givens": [
-   "rows",
-   "per_row",
-   "size",
-   "context",
-   "relation1",
-   "relation2"
-  ],
-  "requested": "how many containers of `size` hold rows × per_row items (every item packed)",
-  "params": {
-   "rows": {
-    "range": [
-     2,
-     12
-    ]
-   },
-   "per_row": {
-    "range": [
-     2,
-     12
-    ]
-   },
-   "size": {
-    "range": [
-     2,
-     9
-    ]
-   }
-  },
-  "fixed": {
-   "relation1": "equal_groups_total",
-   "relation2": "how_many_groups",
-   "context": "all_must_fit"
-  },
-  "checker": "chain_mul_group",
-  "method": null
- },
- {
-  "id": "sub_then_div",
-  "givens": [
-   "total",
-   "used",
-   "size",
-   "context",
-   "relation1",
-   "relation2"
-  ],
-  "requested": "(total − used) ÷ size, the leftover read from the story",
-  "params": {
-   "total": {
-    "range": [
-     100,
-     999
-    ]
-   },
-   "size": {
-    "range": [
-     2,
-     9
-    ]
-   },
-   "context": {
-    "values": [
-     "all_must_fit",
-     "whole_groups_only"
-    ]
-   }
-  },
-  "fixed": {
-   "relation1": "take_away",
-   "relation2": "how_many_groups"
-  },
-  "checker": "chain_sub_div",
-  "method": null
- },
- {
-  "id": "equation_div",
-  "givens": [
-   "total",
-   "each",
-   "relation"
-  ],
-  "requested": "an equation for the number of items bought, and its solution",
-  "params": {
-   "total": {
-    "range": [
-     6,
-     81
-    ]
-   },
-   "each": {
-    "range": [
-     2,
-     9
-    ]
-   }
-  },
-  "fixed": {
-   "relation": "how_many_groups"
-  },
-  "checker": "equation_and_answer",
-  "method": null
- },
- {
-  "id": "div_exact",
-  "givens": [
-   "a",
-   "b"
-  ],
-  "requested": "the quotient a ÷ b (it divides exactly)",
-  "params": {
-   "a_digits": {
-    "range": [
-     3,
-     5
-    ]
-   },
-   "b": {
-    "range": [
-     2,
-     9
-    ]
-   }
-  },
-  "fixed": {},
-  "checker": "quotient",
-  "method": null
- },
- {
-  "id": "div_word",
-  "givens": [
-   "a",
-   "b",
-   "relation"
-  ],
-  "requested": "a story: a items shared equally among b; how many each",
-  "params": {
-   "a": {
-    "range": [
-     100,
-     999
-    ]
-   },
-   "b": {
-    "range": [
-     2,
-     9
-    ]
-   }
-  },
-  "fixed": {
-   "relation": "share_equally"
-  },
-  "checker": "quotient",
-  "method": null
- },
- {
-  "id": "from_words",
-  "givens": [
-   "words",
-   "thousand"
-  ],
-  "requested": "the number named by `words`, in standard form",
-  "params": {
-   "n": {
-    "range": [
-     1000,
-     999999
-    ]
-   }
-  },
-  "fixed": {
-   "thousand": 1000
-  },
-  "checker": "from_words",
-  "method": null
- },
- {
-  "id": "words_compare_test",
-  "givens": [
-   "words",
-   "op",
-   "b",
-   "thousand"
-  ],
-  "requested": "whether the statement (number named by words) op b is true",
-  "params": {
-   "n": {
-    "range": [
-     1000,
-     99999
-    ]
-   },
-   "op": {
-    "values": [
-     "<",
-     ">"
-    ]
-   }
-  },
-  "fixed": {
-   "thousand": 1000
-  },
-  "checker": "words_relation_test",
-  "method": null
- },
- {
-  "id": "expanded_words_test",
-  "givens": [
-   "coefs",
-   "units",
-   "words",
-   "thousand"
-  ],
-  "requested": "whether the expanded form (coefs[i] × units[i], summed) names the same number as `words`",
-  "params": {
-   "n": {
-    "range": [
-     1000,
-     99999
-    ]
-   }
-  },
-  "fixed": {
-   "thousand": 1000
-  },
-  "checker": "expanded_words_test",
-  "method": null
- },
- {
-  "id": "other_rectangle",
-  "givens": [
-   "A",
-   "l"
-  ],
-  "requested": "the side lengths of a different rectangle with the same area A as an l by A/l rectangle",
-  "params": {
-   "A": {
-    "range": [
-     4,
-     100
-    ]
-   },
-   "l": {
-    "range": [
-     2,
-     10
-    ]
-   }
-  },
-  "fixed": {},
-  "checker": "other_rectangle",
-  "method": null
- },
- {
-  "id": "dec_between",
-  "givens": [
-   "x",
-   "y",
-   "hundred"
-  ],
-  "requested": "a decimal between x and y",
-  "params": {
-   "places": {
-    "values": [
-     1,
-     2
-    ]
-   }
-  },
-  "fixed": {
-   "hundred": 100
-  },
-  "checker": "dec_between",
-  "method": null
- },
- {
-  "id": "dec_less",
-  "givens": [
-   "x",
-   "hundred"
-  ],
-  "requested": "a decimal less than x (and more than 0)",
-  "params": {
-   "x": {
-    "range": [
-     2,
-     99
-    ]
-   }
-  },
-  "fixed": {
-   "hundred": 100
-  },
-  "checker": "dec_less",
-  "method": null
- },
- {
-  "id": "dec_closest",
-  "givens": [
-   "x",
-   "cands"
-  ],
-  "requested": "which of the candidate decimals is closest to x",
-  "params": {
-   "cands": {
-    "values": [
-     3
-    ]
-   }
-  },
-  "fixed": {},
-  "checker": "dec_closest",
-  "method": null
- },
- {
-  "id": "estimate_total",
-  "givens": [
-   "nums",
-   "unit",
-   "relation"
-  ],
-  "requested": "about how many in all, rounding each number to the unit first",
-  "params": {
-   "terms": {
-    "range": [
-     2,
-     3
-    ]
-   },
-   "unit": {
-    "values": [
-     10,
-     100
-    ]
-   }
-  },
-  "fixed": {
-   "relation": "join"
-  },
-  "checker": "estimate_total",
-  "method": null
- },
- {
-  "id": "scale_read",
-  "givens": [
-   "marks",
-   "per_mark"
-  ],
-  "requested": "the amount shown on a measuring scale: `marks` marks of `per_mark` each",
-  "params": {
-   "marks": {
-    "range": [
-     1,
-     9
-    ]
-   },
-   "per_mark": {
-    "values": [
-     1,
-     2,
-     5,
-     10
-    ]
-   }
-  },
-  "fixed": {},
-  "checker": "scale_read",
-  "method": null
- },
- {
   "id": "convert_compound",
   "givens": [
    "q",
    "from",
    "to",
    "extra",
-   "relation"
+   "story"
   ],
   "requested": "q `from` and `extra` `to`, all in `to`",
   "params": {
@@ -2211,7 +1691,12 @@
    }
   },
   "fixed": {
-   "relation": "join"
+   "story": [
+    {
+     "text": "The hours and the extra minutes together: how many minutes?",
+     "situation": "join"
+    }
+   ]
   },
   "checker": "converted",
   "method": null
@@ -2247,6 +1732,817 @@
   "method": null
  },
  {
+  "id": "order_units",
+  "givens": [
+   "units"
+  ],
+  "requested": "metric length units from smallest to largest",
+  "params": {
+   "units": {
+    "values": [
+     [
+      "km",
+      "m",
+      "cm",
+      "mm"
+     ]
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "units_ascending",
+  "method": null
+ },
+ {
+  "id": "rect_area",
+  "givens": [
+   "l",
+   "w",
+   "story"
+  ],
+  "requested": "the area of an l by w rectangle, in square units",
+  "params": {
+   "l": {
+    "range": [
+     2,
+     12
+    ]
+   },
+   "w": {
+    "range": [
+     2,
+     9
+    ]
+   }
+  },
+  "fixed": {
+   "story": [
+    {
+     "text": "How many square units cover the rectangle?",
+     "situation": "area"
+    }
+   ]
+  },
+  "checker": "area",
+  "method": null
+ },
+ {
+  "id": "rect_perimeter",
+  "givens": [
+   "l",
+   "w",
+   "story"
+  ],
+  "requested": "the perimeter of an l by w rectangle",
+  "params": {
+   "l": {
+    "range": [
+     3,
+     25
+    ]
+   },
+   "w": {
+    "range": [
+     2,
+     20
+    ]
+   }
+  },
+  "fixed": {
+   "story": [
+    {
+     "text": "How far is it around the rectangle?",
+     "situation": "perimeter"
+    }
+   ]
+  },
+  "checker": "perimeter",
+  "method": null
+ },
+ {
+  "id": "area_perimeter",
+  "givens": [
+   "l",
+   "w",
+   "story"
+  ],
+  "requested": "the area and the perimeter of an l by w rectangle",
+  "params": {
+   "l": {
+    "range": [
+     3,
+     12
+    ]
+   },
+   "w": {
+    "range": [
+     2,
+     9
+    ]
+   }
+  },
+  "fixed": {
+   "story": [
+    {
+     "text": "How many square units cover the rectangle?",
+     "situation": "area"
+    },
+    {
+     "text": "How far is it around the rectangle?",
+     "situation": "perimeter"
+    }
+   ]
+  },
+  "checker": "area_perimeter",
+  "method": null
+ },
+ {
+  "id": "side_from_area",
+  "givens": [
+   "A",
+   "l",
+   "story"
+  ],
+  "requested": "the width of a rectangle with area A and length l",
+  "params": {
+   "A": {
+    "range": [
+     4,
+     100
+    ]
+   },
+   "l": {
+    "range": [
+     2,
+     10
+    ]
+   }
+  },
+  "fixed": {
+   "story": [
+    {
+     "text": "The area and one side are known. How long is the other side?",
+     "situation": "missing_factor"
+    }
+   ]
+  },
+  "checker": "side_from_area",
+  "method": null
+ },
+ {
+  "id": "square_side",
+  "givens": [
+   "P",
+   "shape",
+   "story"
+  ],
+  "requested": "the side of a square with perimeter P",
+  "params": {
+   "P": {
+    "range": [
+     12,
+     240
+    ]
+   }
+  },
+  "fixed": {
+   "shape": "square",
+   "story": [
+    {
+     "text": "The distance around is shared equally by the sides. How long is one side?",
+     "situation": "share_equally"
+    }
+   ]
+  },
+  "checker": "square_side",
+  "method": null
+ },
+ {
+  "id": "larger_perimeter",
+  "givens": [
+   "A1",
+   "s1",
+   "A2",
+   "s2",
+   "story"
+  ],
+  "requested": "the perimeters of two rectangles given their areas and one side each, and which is larger",
+  "params": {
+   "A": {
+    "range": [
+     4,
+     81
+    ]
+   },
+   "s": {
+    "range": [
+     2,
+     9
+    ]
+   }
+  },
+  "fixed": {
+   "story": [
+    {
+     "text": "The area and one side are known. How long is the other side?",
+     "situation": "missing_factor"
+    },
+    {
+     "text": "How far is it around the rectangle?",
+     "situation": "perimeter"
+    }
+   ]
+  },
+  "checker": "larger_perimeter",
+  "method": null
+ },
+ {
+  "id": "other_rectangle",
+  "givens": [
+   "A",
+   "l"
+  ],
+  "requested": "the side lengths of a different rectangle with the same area A as an l by A/l rectangle",
+  "params": {
+   "A": {
+    "range": [
+     4,
+     90
+    ]
+   },
+   "l": {
+    "range": [
+     2,
+     9
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "other_rectangle",
+  "method": "One right answer: the k by A ÷ k rectangle, found by trying sides 1, 2, … in turn as in a factor search;\nit is different when k is neither side of the given rectangle."
+ },
+ {
+  "id": "angle_missing",
+  "givens": [
+   "whole",
+   "known",
+   "story"
+  ],
+  "requested": "the unknown part of an angle made of known parts",
+  "params": {
+   "whole": {
+    "values": [
+     90,
+     120,
+     135,
+     180,
+     360
+    ]
+   },
+   "parts": {
+    "range": [
+     1,
+     2
+    ]
+   }
+  },
+  "fixed": {
+   "story": [
+    {
+     "text": "The angle is made of parts; one part is not known. How big is it?",
+     "situation": "missing_part"
+    }
+   ]
+  },
+  "checker": "angle_missing",
+  "method": null
+ },
+ {
+  "id": "angle_sum",
+  "givens": [
+   "parts",
+   "story"
+  ],
+  "requested": "the measure of an angle made of the given parts",
+  "params": {
+   "parts": {
+    "range": [
+     2,
+     3
+    ]
+   }
+  },
+  "fixed": {
+   "story": [
+    {
+     "text": "The angle is made of these parts. How big is the whole angle?",
+     "situation": "join"
+    }
+   ]
+  },
+  "checker": "angle_sum",
+  "method": null
+ },
+ {
+  "id": "angle_measure",
+  "givens": [
+   "base",
+   "ray"
+  ],
+  "requested": "the measure of an angle on a protractor: the base ray points right or left, the other ray crosses the two scales at `ray`",
+  "params": {
+   "base": {
+    "values": [
+     "right",
+     "left"
+    ]
+   },
+   "ray": {
+    "range": [
+     0,
+     180
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "angle_measure",
+  "method": null
+ },
+ {
+  "id": "circle_fraction",
+  "givens": [
+   "deg",
+   "turn"
+  ],
+  "requested": "the fraction of a full turn that an angle of deg degrees turns through",
+  "params": {
+   "deg": {
+    "range": [
+     1,
+     359
+    ]
+   }
+  },
+  "fixed": {
+   "turn": "circle"
+  },
+  "checker": "circle_fraction",
+  "method": null
+ },
+ {
+  "id": "turn_degrees",
+  "givens": [
+   "n",
+   "d",
+   "turn"
+  ],
+  "requested": "the degrees in n/d of a full turn",
+  "params": {
+   "d": {
+    "values": [
+     2,
+     3,
+     4,
+     6,
+     8
+    ]
+   }
+  },
+  "fixed": {
+   "turn": "circle"
+  },
+  "checker": "turn_degrees",
+  "method": null
+ },
+ {
+  "id": "count_degrees",
+  "givens": [
+   "n"
+  ],
+  "requested": "the measure of an angle that turns through n one-degree angles",
+  "params": {
+   "n": {
+    "range": [
+     10,
+     180
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "count_degrees",
+  "method": null
+ },
+ {
+  "id": "straight_test",
+  "givens": [
+   "figure"
+  ],
+  "requested": "whether the angle between two rays (their directions in degrees) is a straight angle",
+  "params": {
+   "dir": {
+    "range": [
+     0,
+     359
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "straight_test",
+  "method": null
+ },
+ {
+  "id": "name_figure",
+  "givens": [
+   "figure"
+  ],
+  "requested": "the name of a figure made of rays",
+  "params": {
+   "rays": {
+    "values": [
+     2
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "figure_name",
+  "method": null
+ },
+ {
+  "id": "mul_then_div",
+  "givens": [
+   "a",
+   "b",
+   "c",
+   "story"
+  ],
+  "requested": "(a × b) ÷ c: groups of equal size, then shared equally",
+  "params": {
+   "a": {
+    "range": [
+     2,
+     9
+    ]
+   },
+   "b": {
+    "range": [
+     6,
+     24
+    ]
+   },
+   "c": {
+    "range": [
+     2,
+     9
+    ]
+   }
+  },
+  "fixed": {
+   "story": [
+    {
+     "text": "There are equal groups. How many in all?",
+     "situation": "equal_groups_total"
+    },
+    {
+     "text": "They are shared equally. How many in each share?",
+     "situation": "share_equally"
+    }
+   ]
+  },
+  "checker": "chain_mul_div",
+  "method": null
+ },
+ {
+  "id": "mul_then_add",
+  "givens": [
+   "n",
+   "p1",
+   "p2",
+   "story"
+  ],
+  "requested": "the total cost: n items at p1 each and n at p2 each",
+  "params": {
+   "n": {
+    "range": [
+     12,
+     90
+    ]
+   },
+   "p1": {
+    "range": [
+     2,
+     9
+    ]
+   },
+   "p2": {
+    "range": [
+     2,
+     9
+    ]
+   }
+  },
+  "fixed": {
+   "story": [
+    {
+     "text": "There are equal groups. How many in all?",
+     "situation": "equal_groups_total"
+    },
+    {
+     "text": "There are equal groups. How many in all?",
+     "situation": "equal_groups_total"
+    },
+    {
+     "text": "The amounts together: how much in all?",
+     "situation": "join"
+    }
+   ]
+  },
+  "checker": "chain_mul_add",
+  "method": null
+ },
+ {
+  "id": "mul_then_group",
+  "givens": [
+   "rows",
+   "per_row",
+   "size",
+   "story"
+  ],
+  "requested": "how many containers of `size` hold rows × per_row items (every item packed)",
+  "params": {
+   "rows": {
+    "range": [
+     6,
+     12
+    ]
+   },
+   "per_row": {
+    "range": [
+     6,
+     12
+    ]
+   },
+   "size": {
+    "range": [
+     4,
+     9
+    ]
+   }
+  },
+  "fixed": {
+   "story": [
+    {
+     "text": "There are equal groups. How many in all?",
+     "situation": "equal_groups_total"
+    },
+    {
+     "text": "They are put in groups of the same size. How many groups?",
+     "situation": "how_many_groups"
+    },
+    {
+     "text": "Every one must be packed.",
+     "situation": "leftover",
+     "leftover": "must_fit"
+    }
+   ]
+  },
+  "checker": "chain_mul_group",
+  "method": null
+ },
+ {
+  "id": "sub_then_div",
+  "givens": [
+   "total",
+   "used",
+   "size",
+   "story"
+  ],
+  "requested": "(total − used) ÷ size, with what is left over treated as the story says",
+  "params": {
+   "total": {
+    "range": [
+     200,
+     999
+    ]
+   },
+   "used": {
+    "range": [
+     20,
+     150
+    ]
+   },
+   "size": {
+    "range": [
+     3,
+     9
+    ]
+   },
+   "leftover": {
+    "values": [
+     "must_fit",
+     "drop"
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "chain_sub_div",
+  "method": null
+ },
+ {
+  "id": "equation_div",
+  "givens": [
+   "total",
+   "each",
+   "letter",
+   "story"
+  ],
+  "requested": "an equation for the number of items bought, with a letter for the unknown, and its solution",
+  "params": {
+   "total": {
+    "range": [
+     4,
+     81
+    ]
+   },
+   "each": {
+    "range": [
+     2,
+     9
+    ]
+   }
+  },
+  "fixed": {
+   "story": [
+    {
+     "text": "They are put in groups of the same size. How many groups?",
+     "situation": "how_many_groups"
+    }
+   ]
+  },
+  "checker": "equation_and_answer",
+  "method": null
+ },
+ {
+  "id": "estimate_total",
+  "givens": [
+   "nums",
+   "unit",
+   "story"
+  ],
+  "requested": "about how many in all, rounding each number to the unit first",
+  "params": {
+   "terms": {
+    "range": [
+     2,
+     3
+    ]
+   },
+   "unit": {
+    "values": [
+     100
+    ]
+   }
+  },
+  "fixed": {
+   "story": [
+    {
+     "text": "The amounts together: how much in all?",
+     "situation": "join"
+    }
+   ]
+  },
+  "checker": "estimate_total",
+  "method": null
+ },
+ {
+  "id": "estimate_left",
+  "givens": [
+   "goal",
+   "done1",
+   "done2",
+   "unit",
+   "story"
+  ],
+  "requested": "about how many are left of goal after done1 and then done2, rounding each to the unit first",
+  "params": {
+   "goal": {
+    "range": [
+     300,
+     999
+    ]
+   },
+   "unit": {
+    "values": [
+     10
+    ]
+   }
+  },
+  "fixed": {
+   "story": [
+    {
+     "text": "Some are used or taken away. How many are left?",
+     "situation": "take_away"
+    }
+   ]
+  },
+  "checker": "estimate_left",
+  "method": null
+ },
+ {
+  "id": "from_words",
+  "givens": [
+   "words"
+  ],
+  "requested": "the number named by `words`, in standard form",
+  "params": {
+   "n": {
+    "range": [
+     1000,
+     99999
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "from_words",
+  "method": null
+ },
+ {
+  "id": "words_compare_test",
+  "givens": [
+   "words",
+   "op",
+   "b"
+  ],
+  "requested": "whether the statement (number named by words) op b is true",
+  "params": {
+   "n": {
+    "range": [
+     10000,
+     99999
+    ]
+   },
+   "op": {
+    "values": [
+     "<",
+     ">"
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "words_relation_test",
+  "method": null
+ },
+ {
+  "id": "expanded_words_test",
+  "givens": [
+   "coefs",
+   "units",
+   "words"
+  ],
+  "requested": "whether the expanded form (coefs[i] × units[i], summed) names the same number as `words`",
+  "params": {
+   "n": {
+    "range": [
+     10000,
+     99999
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "expanded_words_test",
+  "method": null
+ },
+ {
+  "id": "scale_read",
+  "givens": [
+   "scale",
+   "label"
+  ],
+  "requested": "the amount a measuring scale shows: its top mark is labelled `label`, the marks below it cut it into equal intervals",
+  "params": {
+   "intervals": {
+    "values": [
+     2,
+     4,
+     5,
+     10
+    ]
+   },
+   "per_mark": {
+    "values": [
+     1,
+     2,
+     5,
+     10,
+     50,
+     100
+    ]
+   }
+  },
+  "fixed": {},
+  "checker": "scale_read",
+  "method": null
+ },
+ {
   "id": "round_cards",
   "givens": [
    "cards",
@@ -2277,174 +2573,7 @@
   },
   "fixed": {},
   "checker": "rounds_to_with_cards",
-  "method": null
- },
- {
-  "id": "frac_plot",
-  "givens": [
-   "n",
-   "d",
-   "tpw"
-  ],
-  "requested": "the tick (counting from 0, `tpw` ticks per whole) where n/d lies",
-  "params": {
-   "d": {
-    "values": [
-     2,
-     3,
-     4,
-     6,
-     8
-    ]
-   },
-   "tpw": {
-    "values": [
-     2,
-     3,
-     4,
-     6,
-     8,
-     12
-    ]
-   }
-  },
-  "fixed": {},
-  "checker": "plot_tick",
-  "method": null
- },
- {
-  "id": "mixed_sum_test",
-  "givens": [
-   "wholes",
-   "nums",
-   "d",
-   "t_w",
-   "t_n"
-  ],
-  "requested": "whether wholes + the sum of nums/d equals t_w t_n/d",
-  "params": {
-   "d": {
-    "range": [
-     2,
-     12
-    ]
-   },
-   "terms": {
-    "range": [
-     2,
-     6
-    ]
-   }
-  },
-  "fixed": {},
-  "checker": "mixed_sum_test",
-  "method": null
- },
- {
-  "id": "more_than_one",
-  "givens": [
-   "k",
-   "a_n",
-   "a_d"
-  ],
-  "requested": "whether k × a_n/a_d is more than 1",
-  "params": {
-   "k": {
-    "range": [
-     2,
-     9
-    ]
-   },
-   "a_d": {
-    "range": [
-     2,
-     12
-    ]
-   }
-  },
-  "fixed": {},
-  "checker": "more_than_one",
-  "method": null
- },
- {
-  "id": "multiple_with_factor_test",
-  "givens": [
-   "m",
-   "of",
-   "k"
-  ],
-  "requested": "whether m is a multiple of `of` and has k as a factor",
-  "params": {
-   "m": {
-    "range": [
-     2,
-     100
-    ]
-   },
-   "of": {
-    "range": [
-     2,
-     12
-    ]
-   },
-   "k": {
-    "range": [
-     2,
-     12
-    ]
-   }
-  },
-  "fixed": {},
-  "checker": "multiple_with_factor",
-  "method": null
- },
- {
-  "id": "sub_two",
-  "givens": [
-   "goal",
-   "done1",
-   "done2",
-   "relation"
-  ],
-  "requested": "how many are left of goal after done1 and then done2",
-  "params": {
-   "goal": {
-    "range": [
-     100,
-     9999
-    ]
-   }
-  },
-  "fixed": {
-   "relation": "take_away"
-  },
-  "checker": "two_differences",
-  "method": null
- },
- {
-  "id": "frac_from_model",
-  "givens": [
-   "shaded",
-   "parts"
-  ],
-  "requested": "the fraction shown by equal shapes, each cut into `parts` parts, as one fraction",
-  "params": {
-   "shapes": {
-    "range": [
-     2,
-     4
-    ]
-   },
-   "parts": {
-    "range": [
-     2,
-     12
-    ]
-   }
-  },
-  "fixed": {},
-  "checker": "model_sum",
-  "method": null
+  "method": "The numbers that round to target lie from target − unit/2 to target + unit/2 − 1. Place cards from the\nhighest place, each time a card that still lets the number land in that range: the largest such card for the\ngreatest number, the smallest for the least, any for a number (one trace per number it can be). Each card tried\nis checked: with it in place, can the cards left still make a number in the range?"
  },
  {
   "id": "div_place_test",
@@ -2467,15 +2596,15 @@
   "method": null
  },
  {
-  "id": "step:unit.factor",
+  "id": "step:frac.decide_scale_both",
   "givens": [
    "in0",
    "in1"
   ],
-  "requested": "the result of one step of unit.factor",
+  "requested": "the result of one step of frac.decide_scale_both",
   "params": {},
   "fixed": {},
-  "checker": "step:unit.factor",
+  "checker": "step:frac.decide_scale_both",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2488,6 +2617,92 @@
   "params": {},
   "fixed": {},
   "checker": "step:ang.decide_inner",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.split",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of pv.split",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.split",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.place_of",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of pv.place_of",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.place_of",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:dec.read",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of dec.read",
+  "params": {},
+  "fixed": {},
+  "checker": "step:dec.read",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:name.periods",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of name.periods",
+  "params": {},
+  "fixed": {},
+  "checker": "step:name.periods",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:rnd.decide_down",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of rnd.decide_down",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rnd.decide_down",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:cnt.intervals",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of cnt.intervals",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cnt.intervals",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:div.decide_divide",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of div.decide_divide",
+  "params": {},
+  "fixed": {},
+  "checker": "step:div.decide_divide",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2505,14 +2720,14 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:pv.ones",
+  "id": "step:op.how_many_groups",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of pv.ones",
+  "requested": "the result of one step of op.how_many_groups",
   "params": {},
   "fixed": {},
-  "checker": "step:pv.ones",
+  "checker": "step:op.how_many_groups",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2529,64 +2744,98 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:rnd.decide_down",
+  "id": "step:mul.double",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of rnd.decide_down",
+  "requested": "the result of one step of mul.double",
   "params": {},
   "fixed": {},
-  "checker": "step:rnd.decide_down",
+  "checker": "step:mul.double",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:mix.decide_trade",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of mix.decide_trade",
-  "params": {},
-  "fixed": {},
-  "checker": "step:mix.decide_trade",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:pv.units_value",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of pv.units_value",
-  "params": {},
-  "fixed": {},
-  "checker": "step:pv.units_value",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:name.periods",
+  "id": "step:cnt.parts",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of name.periods",
+  "requested": "the result of one step of cnt.parts",
   "params": {},
   "fixed": {},
-  "checker": "step:name.periods",
+  "checker": "step:cnt.parts",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:rem.decide_round_up",
+  "id": "step:add.decide_carry",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of rem.decide_round_up",
+  "requested": "the result of one step of add.decide_carry",
   "params": {},
   "fixed": {},
-  "checker": "step:rem.decide_round_up",
+  "checker": "step:add.decide_carry",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.ones",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of pv.ones",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.ones",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:cmp.decide_settled",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of cmp.decide_settled",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cmp.decide_settled",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:test.is_less",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of test.is_less",
+  "params": {},
+  "fixed": {},
+  "checker": "step:test.is_less",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.count_places",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of pv.count_places",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.count_places",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:ins.decide_lower",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of ins.decide_lower",
+  "params": {},
+  "fixed": {},
+  "checker": "step:ins.decide_lower",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2604,6 +2853,18 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
+  "id": "step:sub.decide_lend_here",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of sub.decide_lend_here",
+  "params": {},
+  "fixed": {},
+  "checker": "step:sub.decide_lend_here",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
   "id": "step:sub.lend",
   "givens": [
    "in0"
@@ -2616,66 +2877,29 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:rnd.lowest",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of rnd.lowest",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rnd.lowest",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:rnd.highest",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of rnd.highest",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rnd.highest",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:mul.double",
+  "id": "step:pv.half_unit",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of mul.double",
+  "requested": "the result of one step of pv.half_unit",
   "params": {},
   "fixed": {},
-  "checker": "step:mul.double",
+  "checker": "step:pv.half_unit",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:frac.decide_vs_half_more",
+  "id": "step:card.fits",
   "givens": [
    "in0",
-   "in1"
+   "in1",
+   "in2",
+   "in3"
   ],
-  "requested": "the result of one step of frac.decide_vs_half_more",
+  "requested": "the result of one step of card.fits",
   "params": {},
   "fixed": {},
-  "checker": "step:frac.decide_vs_half_more",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:frac.decide_vs_half_less",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of frac.decide_vs_half_less",
-  "params": {},
-  "fixed": {},
-  "checker": "step:frac.decide_vs_half_less",
+  "checker": "step:card.fits",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  }

@@ -20,24 +20,17 @@
       "given:a_n"
      ],
      "result": 6,
-     "reason": "half of the whole is half of the 5 parts; double the 3 to compare: 3 × 2"
+     "reason": "the first fraction against one half: double its 3 parts, 3 × 2"
     },
     {
      "id": "s2",
-     "rule": "frac.decide_vs_half_more",
+     "rule": "cmp.whole",
      "inputs": [
       "step:s1",
       "given:a_d"
      ],
      "result": ">",
-     "reason": "the first fraction is more than one half (6 > 5)",
-     "kind": "decision",
-     "options": [
-      ">",
-      "<",
-      "="
-     ],
-     "feature": "whether twice the numerator is more or less than the denominator"
+     "reason": "6 against the 5 parts of the whole: the first fraction is more than one half"
     },
     {
      "id": "s3",
@@ -46,24 +39,17 @@
       "given:c_n"
      ],
      "result": 8,
-     "reason": "half of the whole is half of the 10 parts; double the 4 to compare: 4 × 2"
+     "reason": "the second fraction against one half: double its 4 parts, 4 × 2"
     },
     {
      "id": "s4",
-     "rule": "frac.decide_vs_half_less",
+     "rule": "cmp.whole",
      "inputs": [
       "step:s3",
       "given:c_d"
      ],
      "result": "<",
-     "reason": "the second fraction is less than one half (8 < 10)",
-     "kind": "decision",
-     "options": [
-      ">",
-      "<",
-      "="
-     ],
-     "feature": "whether twice the numerator is more or less than the denominator"
+     "reason": "8 against the 10 parts of the whole: the second fraction is less than one half"
     },
     {
      "id": "s5",
@@ -74,6 +60,15 @@
      ],
      "result": ">",
      "reason": "one is above one half and the other below, so that settles it"
+    },
+    {
+     "id": "s6",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": ">",
+     "reason": "write the answer"
     }
    ]
   }

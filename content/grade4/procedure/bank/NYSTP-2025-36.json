@@ -4,8 +4,10 @@
  "numbers": "released",
  "params": {},
  "givens": {
-  "rays": 2,
-  "common_endpoint": true
+  "figure": {
+   "rays": 2,
+   "common_endpoint": true
+  }
  },
  "traces": [
   {
@@ -15,11 +17,19 @@
      "id": "s1",
      "rule": "geo.name_angle",
      "inputs": [
-      "given:rays",
-      "given:common_endpoint"
+      "given:figure"
      ],
      "result": "angle",
      "reason": "two rays from one shared endpoint make an angle"
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "angle",
+     "reason": "write the answer"
     }
    ]
   }

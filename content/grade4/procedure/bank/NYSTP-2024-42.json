@@ -14,22 +14,50 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "cmp.whole",
+     "rule": "mul.fact",
      "inputs": [
       "given:k",
+      "given:a_n"
+     ],
+     "result": 5,
+     "reason": "5 × 1"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.whole_as",
+     "inputs": [
       "given:a_d"
+     ],
+     "result": 2,
+     "reason": "one whole is 2/2"
+    },
+    {
+     "id": "s3",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s1",
+      "step:s2"
      ],
      "result": ">",
      "reason": "5 parts against the 2 parts in one whole"
     },
     {
-     "id": "s2",
+     "id": "s4",
      "rule": "test.is_greater",
      "inputs": [
-      "step:s1"
+      "step:s3"
      ],
      "result": true,
-     "reason": "more parts than a whole holds means more than 1"
+     "reason": "more parts than one whole holds means more than 1"
+    },
+    {
+     "id": "s5",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": true,
+     "reason": "write the answer"
     }
    ]
   }

@@ -23,7 +23,7 @@
       5,
       4
      ],
-     "reason": "write the number being divided in the place-value chart, one digit per place"
+     "reason": "write the number being divided, 4,523, in the place-value chart, one digit per place"
     },
     {
      "id": "s2",
@@ -33,13 +33,13 @@
       "given:b"
      ],
      "result": "divide",
-     "reason": "4 is at least 4, so divide it",
+     "reason": "4 thousands is at least 4: make groups of 4",
      "kind": "decision",
      "options": [
-      "take the next digit too",
-      "divide"
+      "divide",
+      "zero in this place"
      ],
-     "feature": "the part being divided is smaller than the divisor"
+     "feature": "the number of these units is less than the divisor"
     },
     {
      "id": "s3",
@@ -49,7 +49,7 @@
       "given:b"
      ],
      "result": 1,
-     "reason": "how many 4s fit in 4? 1"
+     "reason": "how many 4s fit in 4? 1, so 1,000 in each group"
     },
     {
      "id": "s4",
@@ -59,194 +59,467 @@
       "given:b"
      ],
      "result": 4,
-     "reason": "1 × 4 = 4 is used up"
+     "reason": "1 × 4 = 4"
     },
     {
      "id": "s5",
-     "rule": "sub.w100",
+     "rule": "pv.term_thousands",
      "inputs": [
-      "step:s1#3",
       "step:s4"
      ],
-     "result": 0,
-     "reason": "what is left: 4 − 4"
+     "result": 4000,
+     "reason": "4 thousands are used up: 1,000 × 4 = 4,000"
     },
     {
      "id": "s6",
-     "rule": "pv.compose",
+     "rule": "pv.split",
      "inputs": [
-      "step:s5",
-      "step:s1#2"
+      "step:s5"
      ],
-     "result": 5,
-     "reason": "bring down the next digit: 0 and 5 make 5"
+     "result": [
+      0,
+      0,
+      0,
+      4
+     ],
+     "reason": "write what is used, 4,000, in the place-value chart, one digit per place"
     },
     {
      "id": "s7",
-     "rule": "div.decide_divide",
+     "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s6",
-      "given:b"
+      "step:s1#0",
+      "step:s6#0"
      ],
-     "result": "divide",
-     "reason": "5 is at least 4, so divide it",
+     "result": "no regroup",
+     "reason": "3 is at least 0, so subtract the ones as they are",
      "kind": "decision",
      "options": [
-      "take the next digit too",
-      "divide"
+      "regroup",
+      "no regroup"
      ],
-     "feature": "the part being divided is smaller than the divisor"
+     "feature": "the top digit is smaller than the digit taken away"
     },
     {
      "id": "s8",
-     "rule": "div.qdigit",
+     "rule": "sub.fact",
      "inputs": [
-      "step:s6",
-      "given:b"
+      "step:s1#0",
+      "step:s6#0"
      ],
-     "result": 1,
-     "reason": "how many 4s fit in 5? 1"
+     "result": 3,
+     "reason": "subtract the ones: 3 − 0"
     },
     {
      "id": "s9",
-     "rule": "mul.fact",
+     "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s8",
-      "given:b"
+      "step:s1#1",
+      "step:s6#1"
      ],
-     "result": 4,
-     "reason": "1 × 4 = 4 is used up"
+     "result": "no regroup",
+     "reason": "2 is at least 0, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
     },
     {
      "id": "s10",
-     "rule": "sub.w100",
+     "rule": "sub.fact",
      "inputs": [
-      "step:s6",
-      "step:s9"
+      "step:s1#1",
+      "step:s6#1"
      ],
-     "result": 1,
-     "reason": "what is left: 5 − 4"
+     "result": 2,
+     "reason": "subtract the tens: 2 − 0"
     },
     {
      "id": "s11",
-     "rule": "pv.compose",
+     "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s10",
-      "step:s1#1"
+      "step:s1#2",
+      "step:s6#2"
      ],
-     "result": 12,
-     "reason": "bring down the next digit: 1 and 2 make 12"
+     "result": "no regroup",
+     "reason": "5 is at least 0, so subtract the hundreds as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
     },
     {
      "id": "s12",
-     "rule": "div.decide_divide",
+     "rule": "sub.fact",
      "inputs": [
-      "step:s11",
-      "given:b"
+      "step:s1#2",
+      "step:s6#2"
      ],
-     "result": "divide",
-     "reason": "12 is at least 4, so divide it",
-     "kind": "decision",
-     "options": [
-      "take the next digit too",
-      "divide"
-     ],
-     "feature": "the part being divided is smaller than the divisor"
+     "result": 5,
+     "reason": "subtract the hundreds: 5 − 0"
     },
     {
      "id": "s13",
-     "rule": "div.qdigit",
+     "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s11",
-      "given:b"
+      "step:s1#3",
+      "step:s6#3"
      ],
-     "result": 3,
-     "reason": "how many 4s fit in 12? 3"
+     "result": "no regroup",
+     "reason": "4 is at least 4, so subtract the thousands as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
     },
     {
      "id": "s14",
-     "rule": "mul.fact",
+     "rule": "sub.fact",
      "inputs": [
-      "step:s13",
-      "given:b"
+      "step:s1#3",
+      "step:s6#3"
      ],
-     "result": 12,
-     "reason": "3 × 4 = 12 is used up"
+     "result": 0,
+     "reason": "subtract the thousands: 4 − 4"
     },
     {
      "id": "s15",
-     "rule": "sub.w100",
+     "rule": "div.decide_divide",
      "inputs": [
-      "step:s11",
-      "step:s14"
+      "step:s12",
+      "given:b"
      ],
-     "result": 0,
-     "reason": "what is left: 12 − 12"
+     "result": "divide",
+     "reason": "5 hundreds is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
     },
     {
      "id": "s16",
-     "rule": "pv.compose",
+     "rule": "div.qdigit",
      "inputs": [
-      "step:s15",
-      "step:s1#0"
+      "step:s12",
+      "given:b"
      ],
-     "result": 3,
-     "reason": "bring down the next digit: 0 and 3 make 3"
+     "result": 1,
+     "reason": "how many 4s fit in 5? 1, so 100 in each group"
     },
     {
      "id": "s17",
-     "rule": "div.qdigit",
+     "rule": "mul.fact",
      "inputs": [
       "step:s16",
       "given:b"
      ],
-     "result": 0,
-     "reason": "how many 4s fit in 3? 0"
+     "result": 4,
+     "reason": "1 × 4 = 4"
     },
     {
      "id": "s18",
-     "rule": "mul.fact",
+     "rule": "pv.term_hundreds",
      "inputs": [
-      "step:s17",
-      "given:b"
+      "step:s17"
      ],
-     "result": 0,
-     "reason": "0 × 4 = 0 is used up"
+     "result": 400,
+     "reason": "4 hundreds are used up: 100 × 4 = 400"
     },
     {
      "id": "s19",
-     "rule": "sub.w100",
+     "rule": "pv.split",
      "inputs": [
-      "step:s16",
       "step:s18"
      ],
-     "result": 3,
-     "reason": "what is left: 3 − 0"
+     "result": [
+      0,
+      0,
+      4
+     ],
+     "reason": "write what is used, 400, in the place-value chart, one digit per place"
     },
     {
      "id": "s20",
-     "rule": "pv.compose",
+     "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s3",
       "step:s8",
-      "step:s13",
-      "step:s17"
+      "step:s19#0"
      ],
-     "result": 1130,
-     "reason": "read the quotient off the chart"
+     "result": "no regroup",
+     "reason": "3 is at least 0, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
     },
     {
      "id": "s21",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s8",
+      "step:s19#0"
+     ],
+     "result": 3,
+     "reason": "subtract the ones: 3 − 0"
+    },
+    {
+     "id": "s22",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s10",
+      "step:s19#1"
+     ],
+     "result": "no regroup",
+     "reason": "2 is at least 0, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s23",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s10",
+      "step:s19#1"
+     ],
+     "result": 2,
+     "reason": "subtract the tens: 2 − 0"
+    },
+    {
+     "id": "s24",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s12",
+      "step:s19#2"
+     ],
+     "result": "no regroup",
+     "reason": "5 is at least 4, so subtract the hundreds as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s25",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s12",
+      "step:s19#2"
+     ],
+     "result": 1,
+     "reason": "subtract the hundreds: 5 − 4"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s25",
+      "step:s23"
+     ],
+     "result": 12,
+     "reason": "what is left has 12 tens"
+    },
+    {
+     "id": "s27",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s26",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "12 tens is at least 4: make groups of 4",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s28",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s26",
+      "given:b"
+     ],
+     "result": 3,
+     "reason": "how many 4s fit in 12? 3, so 30 in each group"
+    },
+    {
+     "id": "s29",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s28",
+      "given:b"
+     ],
+     "result": 12,
+     "reason": "3 × 4 = 12"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s29"
+     ],
+     "result": 120,
+     "reason": "12 tens are used up: 30 × 4 = 120"
+    },
+    {
+     "id": "s31",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s30"
+     ],
+     "result": [
+      0,
+      2,
+      1
+     ],
+     "reason": "write what is used, 120, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s32",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s21",
+      "step:s31#0"
+     ],
+     "result": "no regroup",
+     "reason": "3 is at least 0, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s33",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s21",
+      "step:s31#0"
+     ],
+     "result": 3,
+     "reason": "subtract the ones: 3 − 0"
+    },
+    {
+     "id": "s34",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s23",
+      "step:s31#1"
+     ],
+     "result": "no regroup",
+     "reason": "2 is at least 2, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s35",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s23",
+      "step:s31#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens: 2 − 2"
+    },
+    {
+     "id": "s36",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s25",
+      "step:s31#2"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the hundreds as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s37",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s25",
+      "step:s31#2"
+     ],
+     "result": 0,
+     "reason": "subtract the hundreds: 1 − 1"
+    },
+    {
+     "id": "s38",
+     "rule": "div.decide_zero",
+     "inputs": [
+      "step:s33",
+      "given:b"
+     ],
+     "result": "zero in this place",
+     "reason": "3 ones is less than 4: no group of 4 ones",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s39",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s33",
+      "given:b"
+     ],
+     "result": 0,
+     "reason": "so 0 in the ones of the quotient"
+    },
+    {
+     "id": "s40",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s3",
+      "step:s16",
+      "step:s28",
+      "step:s39"
+     ],
+     "result": 1130,
+     "reason": "read the quotient: the groups from each place off the chart: 1130"
+    },
+    {
+     "id": "s41",
      "rule": "ans.state",
      "inputs": [
-      "step:s20",
-      "step:s19"
+      "step:s40",
+      "step:s33"
      ],
      "result": [
       1130,
       3
      ],
-     "reason": "4523 ÷ 4 is 1130 with 3 left over"
+     "reason": "4,523 ÷ 4 is 1,130 with 3 left over"
     }
    ]
   }

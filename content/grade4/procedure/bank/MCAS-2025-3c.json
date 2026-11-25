@@ -19,13 +19,13 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "add.w100",
+     "rule": "add.fact",
      "inputs": [
       "given:nums#0",
       "given:nums#1"
      ],
      "result": 6,
-     "reason": "same-size parts: add the counts, 4 + 2"
+     "reason": "4 + 2"
     },
     {
      "id": "s2",
@@ -35,7 +35,16 @@
       "given:t_n"
      ],
      "result": true,
-     "reason": "6 parts compared with 6 parts"
+     "reason": "6 parts and 6 parts"
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": true,
+     "reason": "write the answer"
     }
    ]
   }

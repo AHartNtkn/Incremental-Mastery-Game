@@ -14,41 +14,73 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "dec.hundredths",
+     "rule": "dec.read",
      "inputs": [
       "given:x"
      ],
-     "result": 29,
-     "reason": "0.29 is how many hundredths?"
+     "result": [
+      29,
+      100
+     ],
+     "reason": "0.29: 29 hundredths"
     },
     {
      "id": "s2",
-     "rule": "dec.hundredths",
+     "rule": "dec.read",
      "inputs": [
       "given:y"
      ],
-     "result": 43,
-     "reason": "0.43 is how many hundredths?"
+     "result": [
+      43,
+      100
+     ],
+     "reason": "0.43: 43 hundredths"
     },
     {
      "id": "s3",
-     "rule": "cmp.whole",
+     "rule": "frac.decide_same",
      "inputs": [
-      "step:s1",
-      "step:s2"
+      "step:s1#1",
+      "step:s2#1"
      ],
-     "result": "<",
-     "reason": "compare 29 and 43 hundredths"
+     "result": "already the same",
+     "reason": "both are 100ths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
      "id": "s4",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s1#0",
+      "step:s2#0"
+     ],
+     "result": "<",
+     "reason": "same-size parts, so compare how many: 29 and 43"
+    },
+    {
+     "id": "s5",
      "rule": "test.relation",
      "inputs": [
-      "step:s3",
+      "step:s4",
       "given:op"
      ],
      "result": true,
      "reason": "the statement says <; the decimals say <"
+    },
+    {
+     "id": "s6",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": true,
+     "reason": "write the answer"
     }
    ]
   }

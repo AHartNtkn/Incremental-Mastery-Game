@@ -5,7 +5,13 @@
  "params": {},
  "givens": {
   "b": 5,
-  "t": 65
+  "t": 65,
+  "story": [
+   {
+    "text": "Some tenths and some hundredths make the total. How many tenths?",
+    "situation": "missing_part"
+   }
+  ]
  },
  "traces": [
   {
@@ -13,22 +19,106 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "sub.w100",
+     "rule": "op.missing_part",
      "inputs": [
-      "given:t",
-      "given:b"
+      "given:story#0"
      ],
-     "result": 60,
-     "reason": "take the 5 hundredths away: 65 − 5"
+     "result": "−",
+     "reason": "the total minus the known hundredths is the missing part: subtract",
+     "kind": "decision",
+     "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+     ],
+     "feature": "what the sentence asks for"
     },
     {
      "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:t"
+     ],
+     "result": [
+      5,
+      6
+     ],
+     "reason": "write the total hundredths, 65, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:b"
+     ],
+     "result": [
+      5
+     ],
+     "reason": "write the hundredths given, 5, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": "no regroup",
+     "reason": "5 is at least 5, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s5",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": 0,
+     "reason": "subtract the ones: 5 − 5"
+    },
+    {
+     "id": "s6",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 6,
+     "reason": "nothing to take from the tens: bring the 6 down"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6",
+      "step:s5"
+     ],
+     "result": 60,
+     "reason": "read the difference off the chart: 60"
+    },
+    {
+     "id": "s8",
      "rule": "pv.div10",
      "inputs": [
-      "step:s1"
+      "step:s7"
      ],
      "result": 6,
      "reason": "60 hundredths is 6 tenths"
+    },
+    {
+     "id": "s9",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": 6,
+     "reason": "write the answer"
     }
    ]
   }

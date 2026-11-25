@@ -10,7 +10,7 @@ Find the sum a + b. Givens: a, b. Checker: `sum`. Items: MCAS-2024-33, MCAS-2026
 Find the difference a − b. Givens: a, b. Checker: `difference`. Items: MCAS-2024-16, MCAS-2025-12, MCAS-2026-27.
 
 ## add_missing
-Find the missing addend: a + ? = s. Givens: a, s, relation (fixed by the family: relation = take_away). Checker: `missing_addend`. Items: MCAS-2025-22.
+Find the missing addend: a + ? = s. Givens: a, s, story (fixed by the family: story = [{'text': 'A number and a missing number add up to the total. What is the missing number?', 'situation': 'missing_part'}]). Checker: `missing_addend`. Items: MCAS-2025-22.
 
 ## mul_1digit
 Find the product a × b. Givens: a, b. Checker: `product`. Items: NYSTP-2024-29, NYSTP-2025-5, NYSTP-2026-25.
@@ -19,7 +19,7 @@ Find the product a × b. Givens: a, b. Checker: `product`. Items: NYSTP-2024-29,
 Find the product a × b. Givens: a, b. Checker: `product`. Items: MCAS-2025-25, NYSTP-2025-32, NYSTP-2026-4.
 
 ## mul_area_model
-Find the product a × b, from the four parts of an area model. Givens: a, b. Checker: `product`. Items: NYSTP-2024-34.
+Find the product a × b, from the parts of an area model. Givens: a, b. Checker: `product`. Items: NYSTP-2024-34.
 
 ## mul_tens_by_ones
 Find one part of an area model: a multiple of ten times a one-digit number. Givens: x, y. Checker: `partial_product`. Items: NYSTP-2026-32.
@@ -30,8 +30,14 @@ Find whether a × b = c. Givens: a, b, c. Checker: `product_test`. Items: MCAS-2
 ## div_1digit
 Find the quotient and remainder of a ÷ b. Givens: a, b. Checker: `quotient_remainder`. Items: MCAS-2024-3, MCAS-2026-17, NYSTP-2025-28, NYSTP-2026-13, NYSTP-2026-29.
 
+## div_exact
+Find the quotient a ÷ b (it divides exactly). Givens: a, b. Checker: `quotient`. Items: MCAS-2024-36, MCAS-2025-18, NYSTP-2024-16, NYSTP-2025-34, NYSTP-2026-35.
+
+## div_word
+Find a story: a items shared equally among b; how many each. Givens: a, b, story (fixed by the family: story = [{'text': 'The items are shared equally. How many does each get?', 'situation': 'share_equally'}]). Checker: `quotient`. Items: MCAS-2026-30.
+
 ## div_in_context
-Find how many groups, when the leftover must or cannot make its own group. Givens: a, b, context, relation (fixed by the family: relation = how_many_groups). Checker: `remainder_in_context`. Items: NYSTP-2024-39.
+Find how many groups, with what is left over treated as the story says. Givens: a, b, story. Checker: `remainder_in_context`. Items: NYSTP-2024-39.
 
 ## round
 Find n rounded to the nearest unit. Givens: n, unit. Checker: `rounded`. Items: MCAS-2025-6.
@@ -72,6 +78,9 @@ Find whether k is a factor of n. Givens: n, k. Checker: `factor_test`. Items: MC
 ## multiple_factor_test
 Find whether m is a multiple of `of` and is (or is not) a factor of b. Givens: m, of, b, factor. Checker: `multiple_factor_test`. Items: NYSTP-2026-6.
 
+## multiple_with_factor_test
+Find whether m is a multiple of `of` and has k as a factor. Givens: m, of, k. Checker: `multiple_with_factor`. Items: NYSTP-2025-29.
+
 ## prime_test
 Find whether n is prime. Givens: n. Checker: `prime_test`. Items: MCAS-2025-2, MCAS-2026-37.
 
@@ -94,7 +103,7 @@ Find whether a_n/a_d op c_n/c_d is true. Givens: a_n, a_d, op, c_n, c_d. Checker
 Find the relation between two fractions, found by comparing each with 1/2. Givens: a_n, a_d, c_n, c_d. Checker: `frac_relation`. Items: NYSTP-2025-39.
 
 ## between_test
-Find whether the middle mixed number is between the other two. Givens: lo_w, lo_n, m_w, m_n, hi_w, hi_n, d. Checker: `between_test`. Items: MCAS-2025-36.
+Find whether the middle mixed number is between the other two (each [whole, numerator, denominator]). Givens: lo, mid, hi. Checker: `between_test`. Items: MCAS-2025-36.
 
 ## frac_add_like
 Find the sum of fractions with the same denominator d. Givens: nums, d. Checker: `like_sum`. Items: MCAS-2025-3a, MCAS-2025-39.
@@ -108,17 +117,17 @@ Find what is left of one whole after taking away nums/d. Givens: nums, d. Checke
 ## frac_sum_test
 Find whether the sum of nums/d equals t_n/d. Givens: nums, d, t_n. Checker: `sum_test`. Items: MCAS-2025-3c, NYSTP-2025-13.
 
-## mixed_add
-Find w1 n1/d + w2 n2/d as a mixed number. Givens: w1, n1, w2, n2, d. Checker: `mixed_sum`. Items: MCAS-2024-34.
+## mixed_add_sub
+Find w1 n1/d + w2 n2/d − w3 n3/d as a mixed number. Givens: w1, n1, w2, n2, w3, n3, d. Checker: `mixed_add_sub`. Items: MCAS-2024-34.
 
 ## mixed_sub
 Find w1 n1/d − w2 n2/d as a mixed number. Givens: w1, n1, w2, n2, d. Checker: `mixed_difference`. Items: MCAS-2025-3d, MCAS-2026-18, MCAS-2026-38, NYSTP-2024-22, NYSTP-2026-26.
 
 ## mixed_missing
-Find the number to add to w1 n1/d to make w2 n2/d. Givens: w1, n1, w2, n2, d, relation (fixed by the family: relation = take_away). Checker: `mixed_missing`. Items: NYSTP-2025-27.
+Find the number to add to w1 n1/d to make w2 n2/d. Givens: w1, n1, w2, n2, d, story (fixed by the family: story = [{'text': 'One amount and a missing amount make the total. What is the missing amount?', 'situation': 'missing_part'}]). Checker: `mixed_missing`. Items: NYSTP-2025-27.
 
 ## mixed_from_model
-Find the mixed number shown by equal shapes, each cut into `parts` equal parts. Givens: shaded, parts. Checker: `mixed_from_model`. Items: NYSTP-2026-37.
+Find the mixed number shown by equal shapes, each cut into the same number of equal parts. Givens: shapes. Checker: `mixed_from_model`. Items: NYSTP-2026-37.
 
 ## whole_times
 Find k × a_n/a_d as a fraction. Givens: k, a_n, a_d. Checker: `whole_times`. Items: MCAS-2024-11, NYSTP-2024-15.
@@ -129,17 +138,26 @@ Find k × a_n/a_d as a mixed number. Givens: k, a_n, a_d. Checker: `whole_times_
 ## whole_times_test
 Find whether k × a_n/a_d equals m × c_n/c_d. Givens: k, a_n, a_d, m, c_n, c_d. Checker: `whole_times_test`. Items: MCAS-2024-39, MCAS-2026-8, NYSTP-2024-24, NYSTP-2025-2, NYSTP-2025-18, NYSTP-2026-21.
 
+## more_than_one
+Find whether k × a_n/a_d is more than 1. Givens: k, a_n, a_d. Checker: `more_than_one`. Items: NYSTP-2024-42.
+
 ## model_product
-Find the product shown by equal shapes with the same fraction shaded. Givens: shaded, parts. Checker: `model_product`. Items: MCAS-2025-30, NYSTP-2026-24.
+Find the product shown by equal shapes with the same fraction shaded. Givens: shapes. Checker: `model_product`. Items: MCAS-2025-30, NYSTP-2026-24.
+
+## frac_from_model
+Find the fraction shown by equal shapes, each cut into the same number of parts, as one fraction. Givens: shapes. Checker: `model_sum`. Items: NYSTP-2026-30.
 
 ## sum_times
-Find days × (the sum of nums/d), as a mixed number. Givens: nums, d, days, relation (fixed by the family: relation = equal_groups_total). Checker: `sum_times`. Items: NYSTP-2025-44.
+Find days × (the sum of nums/d), as a mixed number. Givens: nums, d, days, story (fixed by the family: story = [{'text': 'The distances in one day are added.', 'situation': 'join'}, {'text': 'The same is done every day. How far in all?', 'situation': 'equal_groups_total'}]). Checker: `sum_times`. Items: NYSTP-2025-44.
+
+## mixed_sum_test
+Find whether wholes + the sum of nums/d equals t_w t_n/d. Givens: wholes, nums, d, t_w, t_n. Checker: `mixed_sum_test`. Items: MCAS-2026-4, NYSTP-2024-35.
 
 ## th_sum
 Find a/10 + b/100 as a number of hundredths. Givens: a, b. Checker: `th_sum`. Items: MCAS-2025-28, MCAS-2026-3.
 
 ## th_missing
-Find the tenths that make ?/10 + b/100 = t/100. Givens: b, t. Checker: `th_missing_tenths`. Items: MCAS-2024-5, MCAS-2026-19.
+Find the tenths that make ?/10 + b/100 = t/100. Givens: b, t, story (fixed by the family: story = [{'text': 'Some tenths and some hundredths make the total. How many tenths?', 'situation': 'missing_part'}]). Checker: `th_missing_tenths`. Items: MCAS-2024-5, MCAS-2026-19.
 
 ## decimal_write
 Find n/d written as a decimal. Givens: n, d. Checker: `decimal`. Items: MCAS-2024-1.
@@ -154,130 +172,112 @@ Find the relation between the decimals x and y. Givens: x, y. Checker: `dec_rela
 Find whether the statement x op y is true. Givens: x, op, y. Checker: `dec_relation_test`. Items: MCAS-2025-26, MCAS-2026-11.
 
 ## dec_plot
-Find the tick of a number line (from start, one tick per `step` hundredths) where x lies. Givens: x, start, step. Checker: `tick`. Items: MCAS-2024-29, MCAS-2026-36.
+Find the tick of a number line from start to end, cut into equal intervals, where x lies. Givens: x, start, end, line. Checker: `tick`. Items: MCAS-2024-29, MCAS-2026-36.
+
+## frac_plot
+Find the tick (counting from 0, with the line's ticks per whole) where n/d lies. Givens: n, d, line. Checker: `plot_tick`. Items: MCAS-2026-6.
+
+## dec_between
+Find a decimal between x and y. Givens: x, y. Checker: `dec_between`. Items: MCAS-2024-28b.
+
+## dec_less
+Find a decimal less than x (and more than 0). Givens: x. Checker: `dec_less`. Items: MCAS-2025-13.
+
+## dec_closest
+Find which of the candidate decimals is closest to x. Givens: x, cands. Checker: `dec_closest`. Items: MCAS-2024-28c.
 
 ## convert
 Find q in the unit `from`, expressed in the smaller unit `to`. Givens: q, from, to. Checker: `converted`. Items: MCAS-2024-18, MCAS-2025-14b.
+
+## convert_compound
+Find q `from` and `extra` `to`, all in `to`. Givens: q, from, to, extra, story (fixed by the family: story = [{'text': 'The hours and the extra minutes together: how many minutes?', 'situation': 'join'}]). Checker: `converted`. Items: MCAS-2025-14c.
+
+## between_units
+Find a mass in grams more than `low` grams and less than q kilograms. Givens: q, low, from, to (fixed by the family: from = kg, to = g). Checker: `between_units`. Items: MCAS-2025-14d.
 
 ## order_units
 Find metric length units from smallest to largest. Givens: units. Checker: `units_ascending`. Items: MCAS-2026-13.
 
 ## rect_area
-Find the area of an l by w rectangle, in square units. Givens: l, w, quantity (fixed by the family: quantity = area). Checker: `area`. Items: MCAS-2026-21.
+Find the area of an l by w rectangle, in square units. Givens: l, w, story (fixed by the family: story = [{'text': 'How many square units cover the rectangle?', 'situation': 'area'}]). Checker: `area`. Items: MCAS-2026-21.
 
 ## rect_perimeter
-Find the perimeter of an l by w rectangle. Givens: l, w, quantity_p (fixed by the family: quantity_p = perimeter). Checker: `perimeter`. Items: MCAS-2025-4.
-
-## side_from_area
-Find the width of a rectangle with area A and length l. Givens: A, l, relation (fixed by the family: relation = how_many_groups). Checker: `side_from_area`. Items: MCAS-2024-12b, NYSTP-2025-22.
-
-## square_side
-Find the side of a square with perimeter P. Givens: P, relation, shape (fixed by the family: relation = share_equally, shape = square). Checker: `square_side`. Items: NYSTP-2024-30.
+Find the perimeter of an l by w rectangle. Givens: l, w, story (fixed by the family: story = [{'text': 'How far is it around the rectangle?', 'situation': 'perimeter'}]). Checker: `perimeter`. Items: MCAS-2025-4.
 
 ## area_perimeter
-Find the area and the perimeter of an l by w rectangle. Givens: l, w, quantity, quantity_p (fixed by the family: quantity = area, quantity_p = perimeter). Checker: `area_perimeter`. Items: MCAS-2024-12a.
+Find the area and the perimeter of an l by w rectangle. Givens: l, w, story (fixed by the family: story = [{'text': 'How many square units cover the rectangle?', 'situation': 'area'}, {'text': 'How far is it around the rectangle?', 'situation': 'perimeter'}]). Checker: `area_perimeter`. Items: MCAS-2024-12a.
+
+## side_from_area
+Find the width of a rectangle with area A and length l. Givens: A, l, story (fixed by the family: story = [{'text': 'The area and one side are known. How long is the other side?', 'situation': 'missing_factor'}]). Checker: `side_from_area`. Items: MCAS-2024-12b, NYSTP-2025-22.
+
+## square_side
+Find the side of a square with perimeter P. Givens: P, shape, story (fixed by the family: shape = square, story = [{'text': 'The distance around is shared equally by the sides. How long is one side?', 'situation': 'share_equally'}]). Checker: `square_side`. Items: NYSTP-2024-30.
 
 ## larger_perimeter
-Find the perimeters of two rectangles given their areas and one side each, and which is larger. Givens: A1, s1, A2, s2, relation_A1, relation_A2, quantity_p (fixed by the family: relation_A1 = how_many_groups, relation_A2 = how_many_groups, quantity_p = perimeter). Checker: `larger_perimeter`. Items: NYSTP-2026-44.
+Find the perimeters of two rectangles given their areas and one side each, and which is larger. Givens: A1, s1, A2, s2, story (fixed by the family: story = [{'text': 'The area and one side are known. How long is the other side?', 'situation': 'missing_factor'}, {'text': 'How far is it around the rectangle?', 'situation': 'perimeter'}]). Checker: `larger_perimeter`. Items: NYSTP-2026-44.
+
+## other_rectangle
+Find the side lengths of a different rectangle with the same area A as an l by A/l rectangle. Givens: A, l. Checker: `other_rectangle`. Items: MCAS-2024-12c.
 
 ## angle_missing
-Find the unknown part of an angle made of known parts. Givens: whole, known, relation (fixed by the family: relation = take_away). Checker: `angle_missing`. Items: MCAS-2024-4, MCAS-2025-23, NYSTP-2024-7, NYSTP-2025-43.
+Find the unknown part of an angle made of known parts. Givens: whole, known, story (fixed by the family: story = [{'text': 'The angle is made of parts; one part is not known. How big is it?', 'situation': 'missing_part'}]). Checker: `angle_missing`. Items: MCAS-2024-4, MCAS-2025-23, NYSTP-2024-7, NYSTP-2025-43.
 
 ## angle_sum
-Find the measure of an angle made of the given parts. Givens: parts, relation (fixed by the family: relation = join). Checker: `angle_sum`. Items: MCAS-2026-7.
+Find the measure of an angle made of the given parts. Givens: parts, story (fixed by the family: story = [{'text': 'The angle is made of these parts. How big is the whole angle?', 'situation': 'join'}]). Checker: `angle_sum`. Items: MCAS-2026-7.
 
 ## angle_measure
-Find the measure of an angle on a protractor (one ray on 0 of a scale, the other where it crosses). Givens: base, ray. Checker: `angle_measure`. Items: MCAS-2024-26, MCAS-2025-15, MCAS-2026-15, NYSTP-2024-36, NYSTP-2026-38.
+Find the measure of an angle on a protractor: the base ray points right or left, the other ray crosses the two scales at `ray`. Givens: base, ray. Checker: `angle_measure`. Items: MCAS-2024-26, MCAS-2025-15, MCAS-2026-15, NYSTP-2024-36, NYSTP-2026-38.
 
 ## circle_fraction
-Find the fraction of a full turn that an angle of deg degrees turns through. Givens: deg. Checker: `circle_fraction`. Items: MCAS-2025-40, NYSTP-2026-18.
+Find the fraction of a full turn that an angle of deg degrees turns through. Givens: deg, turn (fixed by the family: turn = circle). Checker: `circle_fraction`. Items: MCAS-2025-40, NYSTP-2026-18.
 
 ## turn_degrees
-Find the degrees in n/d of a full turn. Givens: n, d. Checker: `turn_degrees`. Items: MCAS-2025-9.
+Find the degrees in n/d of a full turn. Givens: n, d, turn (fixed by the family: turn = circle). Checker: `turn_degrees`. Items: MCAS-2025-9.
 
 ## count_degrees
 Find the measure of an angle that turns through n one-degree angles. Givens: n. Checker: `count_degrees`. Items: MCAS-2026-22.
 
 ## straight_test
-Find whether the angle between two rays (directions in degrees) is a straight angle. Givens: dir1, dir2. Checker: `straight_test`. Items: MCAS-2024-20.
+Find whether the angle between two rays (their directions in degrees) is a straight angle. Givens: figure. Checker: `straight_test`. Items: MCAS-2024-20.
 
 ## name_figure
-Find the name of a figure made of rays. Givens: rays, common_endpoint. Checker: `figure_name`. Items: NYSTP-2025-36.
+Find the name of a figure made of rays. Givens: figure. Checker: `figure_name`. Items: NYSTP-2025-36.
 
 ## mul_then_div
-Find (a × b) ÷ c: groups of equal size, then shared equally. Givens: a, b, c, relation1, relation2 (fixed by the family: relation1 = equal_groups_total, relation2 = share_equally). Checker: `chain_mul_div`. Items: MCAS-2024-32, NYSTP-2025-17.
+Find (a × b) ÷ c: groups of equal size, then shared equally. Givens: a, b, c, story (fixed by the family: story = [{'text': 'There are equal groups. How many in all?', 'situation': 'equal_groups_total'}, {'text': 'They are shared equally. How many in each share?', 'situation': 'share_equally'}]). Checker: `chain_mul_div`. Items: MCAS-2024-32, NYSTP-2025-17.
 
 ## mul_then_add
-Find the total cost: n items at p1 each and n at p2 each. Givens: n, p1, p2, relation_p1, relation_p2, relation_total (fixed by the family: relation_p1 = equal_groups_total, relation_p2 = equal_groups_total, relation_total = join). Checker: `chain_mul_add`. Items: MCAS-2025-29a, MCAS-2026-32, NYSTP-2024-32.
+Find the total cost: n items at p1 each and n at p2 each. Givens: n, p1, p2, story (fixed by the family: story = [{'text': 'There are equal groups. How many in all?', 'situation': 'equal_groups_total'}, {'text': 'There are equal groups. How many in all?', 'situation': 'equal_groups_total'}, {'text': 'The amounts together: how much in all?', 'situation': 'join'}]). Checker: `chain_mul_add`. Items: MCAS-2025-29a, MCAS-2026-32, NYSTP-2024-32.
 
 ## mul_then_group
-Find how many containers of `size` hold rows × per_row items (every item packed). Givens: rows, per_row, size, context, relation1, relation2 (fixed by the family: relation1 = equal_groups_total, relation2 = how_many_groups, context = all_must_fit). Checker: `chain_mul_group`. Items: NYSTP-2024-44.
+Find how many containers of `size` hold rows × per_row items (every item packed). Givens: rows, per_row, size, story (fixed by the family: story = [{'text': 'There are equal groups. How many in all?', 'situation': 'equal_groups_total'}, {'text': 'They are put in groups of the same size. How many groups?', 'situation': 'how_many_groups'}, {'text': 'Every one must be packed.', 'situation': 'leftover', 'leftover': 'must_fit'}]). Checker: `chain_mul_group`. Items: NYSTP-2024-44.
 
 ## sub_then_div
-Find (total − used) ÷ size, the leftover read from the story. Givens: total, used, size, context, relation1, relation2 (fixed by the family: relation1 = take_away, relation2 = how_many_groups). Checker: `chain_sub_div`. Items: MCAS-2026-25.
+Find (total − used) ÷ size, with what is left over treated as the story says. Givens: total, used, size, story. Checker: `chain_sub_div`. Items: MCAS-2026-25.
 
 ## equation_div
-Find an equation for the number of items bought, and its solution. Givens: total, each, relation (fixed by the family: relation = how_many_groups). Checker: `equation_and_answer`. Items: MCAS-2025-29b, NYSTP-2026-41.
-
-## div_exact
-Find the quotient a ÷ b (it divides exactly). Givens: a, b. Checker: `quotient`. Items: MCAS-2024-36, MCAS-2025-18, NYSTP-2024-16, NYSTP-2025-34, NYSTP-2026-35.
-
-## div_word
-Find a story: a items shared equally among b; how many each. Givens: a, b, relation (fixed by the family: relation = share_equally). Checker: `quotient`. Items: MCAS-2026-30.
-
-## from_words
-Find the number named by `words`, in standard form. Givens: words, thousand (fixed by the family: thousand = 1000). Checker: `from_words`. Items: MCAS-2024-7a.
-
-## words_compare_test
-Find whether the statement (number named by words) op b is true. Givens: words, op, b, thousand (fixed by the family: thousand = 1000). Checker: `words_relation_test`. Items: MCAS-2025-7b.
-
-## expanded_words_test
-Find whether the expanded form (coefs[i] × units[i], summed) names the same number as `words`. Givens: coefs, units, words, thousand (fixed by the family: thousand = 1000). Checker: `expanded_words_test`. Items: MCAS-2025-7a.
-
-## other_rectangle
-Find the side lengths of a different rectangle with the same area A as an l by A/l rectangle. Givens: A, l. Checker: `other_rectangle`. Items: MCAS-2024-12c.
-
-## dec_between
-Find a decimal between x and y. Givens: x, y, hundred (fixed by the family: hundred = 100). Checker: `dec_between`. Items: MCAS-2024-28b.
-
-## dec_less
-Find a decimal less than x (and more than 0). Givens: x, hundred (fixed by the family: hundred = 100). Checker: `dec_less`. Items: MCAS-2025-13.
-
-## dec_closest
-Find which of the candidate decimals is closest to x. Givens: x, cands. Checker: `dec_closest`. Items: MCAS-2024-28c.
+Find an equation for the number of items bought, with a letter for the unknown, and its solution. Givens: total, each, letter, story (fixed by the family: story = [{'text': 'They are put in groups of the same size. How many groups?', 'situation': 'how_many_groups'}]). Checker: `equation_and_answer`. Items: MCAS-2025-29b, NYSTP-2026-41.
 
 ## estimate_total
-Find about how many in all, rounding each number to the unit first. Givens: nums, unit, relation (fixed by the family: relation = join). Checker: `estimate_total`. Items: MCAS-2024-40.
+Find about how many in all, rounding each number to the unit first. Givens: nums, unit, story (fixed by the family: story = [{'text': 'The amounts together: how much in all?', 'situation': 'join'}]). Checker: `estimate_total`. Items: MCAS-2024-40.
+
+## estimate_left
+Find about how many are left of goal after done1 and then done2, rounding each to the unit first. Givens: goal, done1, done2, unit, story (fixed by the family: story = [{'text': 'Some are used or taken away. How many are left?', 'situation': 'take_away'}]). Checker: `estimate_left`. Items: NYSTP-2026-19.
+
+## from_words
+Find the number named by `words`, in standard form. Givens: words. Checker: `from_words`. Items: MCAS-2024-7a.
+
+## words_compare_test
+Find whether the statement (number named by words) op b is true. Givens: words, op, b. Checker: `words_relation_test`. Items: MCAS-2025-7b.
+
+## expanded_words_test
+Find whether the expanded form (coefs[i] × units[i], summed) names the same number as `words`. Givens: coefs, units, words. Checker: `expanded_words_test`. Items: MCAS-2025-7a.
 
 ## scale_read
-Find the amount shown on a measuring scale: `marks` marks of `per_mark` each. Givens: marks, per_mark. Checker: `scale_read`. Items: MCAS-2025-14a.
-
-## convert_compound
-Find q `from` and `extra` `to`, all in `to`. Givens: q, from, to, extra, relation (fixed by the family: relation = join). Checker: `converted`. Items: MCAS-2025-14c.
-
-## between_units
-Find a mass in grams more than `low` grams and less than q kilograms. Givens: q, low, from, to (fixed by the family: from = kg, to = g). Checker: `between_units`. Items: MCAS-2025-14d.
+Find the amount a measuring scale shows: its top mark is labelled `label`, the marks below it cut it into equal intervals. Givens: scale, label. Checker: `scale_read`. Items: MCAS-2025-14a.
 
 ## round_cards
 Find the (greatest, least or any) number made of all the cards that rounds to target at the nearest unit. Givens: cards, target, unit, want. Checker: `rounds_to_with_cards`. Items: MCAS-2026-12a, MCAS-2026-12b, MCAS-2026-12c, MCAS-2026-12d.
-
-## frac_plot
-Find the tick (counting from 0, `tpw` ticks per whole) where n/d lies. Givens: n, d, tpw. Checker: `plot_tick`. Items: MCAS-2026-6.
-
-## mixed_sum_test
-Find whether wholes + the sum of nums/d equals t_w t_n/d. Givens: wholes, nums, d, t_w, t_n. Checker: `mixed_sum_test`. Items: MCAS-2026-4, NYSTP-2024-35.
-
-## more_than_one
-Find whether k × a_n/a_d is more than 1. Givens: k, a_n, a_d. Checker: `more_than_one`. Items: NYSTP-2024-42.
-
-## multiple_with_factor_test
-Find whether m is a multiple of `of` and has k as a factor. Givens: m, of, k. Checker: `multiple_with_factor`. Items: NYSTP-2025-29.
-
-## sub_two
-Find how many are left of goal after done1 and then done2. Givens: goal, done1, done2, relation (fixed by the family: relation = take_away). Checker: `two_differences`. Items: NYSTP-2026-19.
-
-## frac_from_model
-Find the fraction shown by equal shapes, each cut into `parts` parts, as one fraction. Givens: shaded, parts. Checker: `model_sum`. Items: NYSTP-2026-30.
 
 ## div_place_test
 Find whether a ÷ b = c, where a and b have the same digits and a has more zeros. Givens: a, b, c. Checker: `place_quotient_test`. Items: MCAS-2025-27.

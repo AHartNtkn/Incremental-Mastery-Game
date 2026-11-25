@@ -23,53 +23,53 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "add.w100",
+     "rule": "add.fact",
      "inputs": [
       "given:nums#0",
       "given:nums#1"
      ],
      "result": 12,
-     "reason": "same-size parts: add the counts, 6 + 6"
+     "reason": "6 + 6"
     },
     {
      "id": "s2",
-     "rule": "add.w100",
+     "rule": "add.fact",
      "inputs": [
       "step:s1",
       "given:nums#2"
      ],
      "result": 13,
-     "reason": "same-size parts: add the counts, 12 + 1"
+     "reason": "12 + 1"
     },
     {
      "id": "s3",
-     "rule": "add.w100",
+     "rule": "add.fact",
      "inputs": [
       "step:s2",
       "given:nums#3"
      ],
      "result": 14,
-     "reason": "same-size parts: add the counts, 13 + 1"
+     "reason": "13 + 1"
     },
     {
      "id": "s4",
-     "rule": "add.w100",
+     "rule": "add.fact",
      "inputs": [
       "step:s3",
       "given:nums#4"
      ],
      "result": 15,
-     "reason": "same-size parts: add the counts, 14 + 1"
+     "reason": "14 + 1"
     },
     {
      "id": "s5",
-     "rule": "add.w100",
+     "rule": "add.fact",
      "inputs": [
       "step:s4",
       "given:nums#5"
      ],
      "result": 16,
-     "reason": "same-size parts: add the counts, 15 + 1"
+     "reason": "15 + 1"
     },
     {
      "id": "s6",
@@ -79,17 +79,17 @@
       "given:d"
      ],
      "result": 12,
-     "reason": "2 wholes are 2 × 6 parts"
+     "reason": "2 × 6"
     },
     {
      "id": "s7",
-     "rule": "add.w100",
+     "rule": "add.fact",
      "inputs": [
       "step:s6",
       "given:t_n"
      ],
      "result": 16,
-     "reason": "with the 4 parts: 12 + 4"
+     "reason": "12 + 4"
     },
     {
      "id": "s8",
@@ -100,6 +100,15 @@
      ],
      "result": true,
      "reason": "16 parts and 16 parts"
+    },
+    {
+     "id": "s9",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": true,
+     "reason": "write the answer"
     }
    ]
   }

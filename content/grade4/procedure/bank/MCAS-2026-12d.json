@@ -20,89 +20,754 @@
  },
  "traces": [
   {
-   "method": "taught",
+   "method": "taught: 9674",
    "steps": [
     {
      "id": "s1",
-     "rule": "rnd.lowest",
+     "rule": "pv.half_unit",
      "inputs": [
-      "given:target",
       "given:unit"
      ],
-     "result": 9650,
-     "reason": "the least number that rounds to 9,700"
+     "result": 50,
+     "reason": "half of 100 is 50"
     },
     {
      "id": "s2",
-     "rule": "rnd.highest",
+     "rule": "pv.split",
      "inputs": [
-      "given:target",
-      "given:unit"
+      "given:target"
      ],
-     "result": 9749,
-     "reason": "the greatest number that rounds to 9,700"
+     "result": [
+      0,
+      0,
+      7,
+      9
+     ],
+     "reason": "write the target, 9,700, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
-     "rule": "card.least",
+     "rule": "pv.split",
      "inputs": [
-      "given:cards",
-      "step:s1",
-      "step:s2"
+      "step:s1"
      ],
-     "result": 9,
-     "reason": "the smallest card left for the thousands that still lets the number land from 9,650 to 9,749"
+     "result": [
+      0,
+      5
+     ],
+     "reason": "write half the unit, 50, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
-     "rule": "card.least",
+     "rule": "sub.decide_no_regroup",
      "inputs": [
-      "given:cards",
-      "step:s3",
-      "step:s1",
-      "step:s2"
+      "step:s2#0",
+      "step:s3#0"
      ],
-     "result": 6,
-     "reason": "the smallest card left for the hundreds that still lets the number land from 9,650 to 9,749"
+     "result": "no regroup",
+     "reason": "0 is at least 0, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
     },
     {
      "id": "s5",
-     "rule": "card.least",
+     "rule": "sub.fact",
      "inputs": [
-      "given:cards",
-      "step:s3",
-      "step:s4",
-      "step:s1",
-      "step:s2"
+      "step:s2#0",
+      "step:s3#0"
      ],
-     "result": 7,
-     "reason": "the smallest card left for the tens that still lets the number land from 9,650 to 9,749"
+     "result": 0,
+     "reason": "subtract the ones: 0 − 0"
     },
     {
      "id": "s6",
-     "rule": "card.least",
+     "rule": "sub.decide_regroup",
      "inputs": [
-      "given:cards",
-      "step:s3",
-      "step:s4",
-      "step:s5",
-      "step:s1",
-      "step:s2"
+      "step:s2#1",
+      "step:s3#1"
      ],
-     "result": 4,
-     "reason": "the smallest card left for the ones that still lets the number land from 9,650 to 9,749"
+     "result": "regroup",
+     "reason": "0 is less than 5, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
     },
     {
      "id": "s7",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": "take one here",
+     "reason": "the hundreds hold 7: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 6,
+     "reason": "take one from the hundreds: 7 becomes 6"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the tens: 0 becomes 10"
+    },
+    {
+     "id": "s10",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s9",
+      "step:s3#1"
+     ],
+     "result": 5,
+     "reason": "subtract the tens: 10 − 5"
+    },
+    {
+     "id": "s11",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#3"
+     ],
+     "result": 9,
+     "reason": "nothing to take from the thousands: bring the 9 down"
+    },
+    {
+     "id": "s12",
      "rule": "pv.compose",
      "inputs": [
-      "step:s3",
-      "step:s4",
-      "step:s5",
-      "step:s6"
+      "step:s11",
+      "step:s8",
+      "step:s10",
+      "step:s5"
+     ],
+     "result": 9650,
+     "reason": "read the difference off the chart: 9650"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": 0,
+     "reason": "add the ones: 0 + 0"
+    },
+    {
+     "id": "s14",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "no carry",
+     "reason": "0 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s15",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s3#1"
+     ],
+     "result": 5,
+     "reason": "add the tens: 0 + 5"
+    },
+    {
+     "id": "s16",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "no carry",
+     "reason": "5 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s17",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 7,
+     "reason": "nothing to add in the hundreds: bring the 7 down"
+    },
+    {
+     "id": "s18",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#3"
+     ],
+     "result": 9,
+     "reason": "nothing to add in the thousands: bring the 9 down"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s18",
+      "step:s17",
+      "step:s15",
+      "step:s13"
+     ],
+     "result": 9750,
+     "reason": "read the sum off the chart: 9750"
+    },
+    {
+     "id": "s20",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": 9749,
+     "reason": "9,750 already rounds up to the next 100; the largest that rounds to 9,700 is 9,749"
+    },
+    {
+     "id": "s21",
+     "rule": "card.fits",
+     "inputs": [
+      "given:cards",
+      "given:cards#0",
+      "step:s12",
+      "step:s20"
+     ],
+     "result": true,
+     "reason": "9 in the thousands: can the cards left still make a number from 9,650 to 9,749?"
+    },
+    {
+     "id": "s22",
+     "rule": "card.decide_take",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "take this card",
+     "reason": "yes: 9 goes in the thousands",
+     "kind": "decision",
+     "options": [
+      "take this card",
+      "try the next card"
+     ],
+     "feature": "with this card here, the cards left can still make a number in the range"
+    },
+    {
+     "id": "s23",
+     "rule": "copy",
+     "inputs": [
+      "given:cards#0"
+     ],
+     "result": 9,
+     "reason": "put the 9 in the thousands"
+    },
+    {
+     "id": "s24",
+     "rule": "card.fits",
+     "inputs": [
+      "given:cards",
+      "step:s23",
+      "given:cards#2",
+      "step:s12",
+      "step:s20"
+     ],
+     "result": true,
+     "reason": "6 in the hundreds: can the cards left still make a number from 9,650 to 9,749?"
+    },
+    {
+     "id": "s25",
+     "rule": "card.decide_take",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": "take this card",
+     "reason": "yes: 6 goes in the hundreds",
+     "kind": "decision",
+     "options": [
+      "take this card",
+      "try the next card"
+     ],
+     "feature": "with this card here, the cards left can still make a number in the range"
+    },
+    {
+     "id": "s26",
+     "rule": "copy",
+     "inputs": [
+      "given:cards#2"
+     ],
+     "result": 6,
+     "reason": "put the 6 in the hundreds"
+    },
+    {
+     "id": "s27",
+     "rule": "card.fits",
+     "inputs": [
+      "given:cards",
+      "step:s23",
+      "step:s26",
+      "given:cards#1",
+      "step:s12",
+      "step:s20"
+     ],
+     "result": true,
+     "reason": "7 in the tens: can the cards left still make a number from 9,650 to 9,749?"
+    },
+    {
+     "id": "s28",
+     "rule": "card.decide_take",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": "take this card",
+     "reason": "yes: 7 goes in the tens",
+     "kind": "decision",
+     "options": [
+      "take this card",
+      "try the next card"
+     ],
+     "feature": "with this card here, the cards left can still make a number in the range"
+    },
+    {
+     "id": "s29",
+     "rule": "copy",
+     "inputs": [
+      "given:cards#1"
+     ],
+     "result": 7,
+     "reason": "put the 7 in the tens"
+    },
+    {
+     "id": "s30",
+     "rule": "copy",
+     "inputs": [
+      "given:cards#3"
+     ],
+     "result": 4,
+     "reason": "the last card, 4, goes in the ones"
+    },
+    {
+     "id": "s31",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s23",
+      "step:s26",
+      "step:s29",
+      "step:s30"
      ],
      "result": 9674,
-     "reason": "read the number off the chart"
+     "reason": "read the number off the chart: 9674"
+    },
+    {
+     "id": "s32",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": 9674,
+     "reason": "write the answer"
+    }
+   ]
+  },
+  {
+   "method": "taught: 9746",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.half_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 50,
+     "reason": "half of 100 is 50"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:target"
+     ],
+     "result": [
+      0,
+      0,
+      7,
+      9
+     ],
+     "reason": "write the target, 9,700, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": [
+      0,
+      5
+     ],
+     "reason": "write half the unit, 50, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": "no regroup",
+     "reason": "0 is at least 0, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s5",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": 0,
+     "reason": "subtract the ones: 0 − 0"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.decide_regroup",
+     "inputs": [
+      "step:s2#1",
+      "step:s3#1"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 5, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": "take one here",
+     "reason": "the hundreds hold 7: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 6,
+     "reason": "take one from the hundreds: 7 becomes 6"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the tens: 0 becomes 10"
+    },
+    {
+     "id": "s10",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s9",
+      "step:s3#1"
+     ],
+     "result": 5,
+     "reason": "subtract the tens: 10 − 5"
+    },
+    {
+     "id": "s11",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#3"
+     ],
+     "result": 9,
+     "reason": "nothing to take from the thousands: bring the 9 down"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s11",
+      "step:s8",
+      "step:s10",
+      "step:s5"
+     ],
+     "result": 9650,
+     "reason": "read the difference off the chart: 9650"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": 0,
+     "reason": "add the ones: 0 + 0"
+    },
+    {
+     "id": "s14",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "no carry",
+     "reason": "0 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s15",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2#1",
+      "step:s3#1"
+     ],
+     "result": 5,
+     "reason": "add the tens: 0 + 5"
+    },
+    {
+     "id": "s16",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "no carry",
+     "reason": "5 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s17",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 7,
+     "reason": "nothing to add in the hundreds: bring the 7 down"
+    },
+    {
+     "id": "s18",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#3"
+     ],
+     "result": 9,
+     "reason": "nothing to add in the thousands: bring the 9 down"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s18",
+      "step:s17",
+      "step:s15",
+      "step:s13"
+     ],
+     "result": 9750,
+     "reason": "read the sum off the chart: 9750"
+    },
+    {
+     "id": "s20",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": 9749,
+     "reason": "9,750 already rounds up to the next 100; the largest that rounds to 9,700 is 9,749"
+    },
+    {
+     "id": "s21",
+     "rule": "card.fits",
+     "inputs": [
+      "given:cards",
+      "given:cards#0",
+      "step:s12",
+      "step:s20"
+     ],
+     "result": true,
+     "reason": "9 in the thousands: can the cards left still make a number from 9,650 to 9,749?"
+    },
+    {
+     "id": "s22",
+     "rule": "card.decide_take",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "take this card",
+     "reason": "yes: 9 goes in the thousands",
+     "kind": "decision",
+     "options": [
+      "take this card",
+      "try the next card"
+     ],
+     "feature": "with this card here, the cards left can still make a number in the range"
+    },
+    {
+     "id": "s23",
+     "rule": "copy",
+     "inputs": [
+      "given:cards#0"
+     ],
+     "result": 9,
+     "reason": "put the 9 in the thousands"
+    },
+    {
+     "id": "s24",
+     "rule": "card.fits",
+     "inputs": [
+      "given:cards",
+      "step:s23",
+      "given:cards#1",
+      "step:s12",
+      "step:s20"
+     ],
+     "result": true,
+     "reason": "7 in the hundreds: can the cards left still make a number from 9,650 to 9,749?"
+    },
+    {
+     "id": "s25",
+     "rule": "card.decide_take",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": "take this card",
+     "reason": "yes: 7 goes in the hundreds",
+     "kind": "decision",
+     "options": [
+      "take this card",
+      "try the next card"
+     ],
+     "feature": "with this card here, the cards left can still make a number in the range"
+    },
+    {
+     "id": "s26",
+     "rule": "copy",
+     "inputs": [
+      "given:cards#1"
+     ],
+     "result": 7,
+     "reason": "put the 7 in the hundreds"
+    },
+    {
+     "id": "s27",
+     "rule": "card.fits",
+     "inputs": [
+      "given:cards",
+      "step:s23",
+      "step:s26",
+      "given:cards#3",
+      "step:s12",
+      "step:s20"
+     ],
+     "result": true,
+     "reason": "4 in the tens: can the cards left still make a number from 9,650 to 9,749?"
+    },
+    {
+     "id": "s28",
+     "rule": "card.decide_take",
+     "inputs": [
+      "step:s27"
+     ],
+     "result": "take this card",
+     "reason": "yes: 4 goes in the tens",
+     "kind": "decision",
+     "options": [
+      "take this card",
+      "try the next card"
+     ],
+     "feature": "with this card here, the cards left can still make a number in the range"
+    },
+    {
+     "id": "s29",
+     "rule": "copy",
+     "inputs": [
+      "given:cards#3"
+     ],
+     "result": 4,
+     "reason": "put the 4 in the tens"
+    },
+    {
+     "id": "s30",
+     "rule": "copy",
+     "inputs": [
+      "given:cards#2"
+     ],
+     "result": 6,
+     "reason": "the last card, 6, goes in the ones"
+    },
+    {
+     "id": "s31",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s23",
+      "step:s26",
+      "step:s29",
+      "step:s30"
+     ],
+     "result": 9746,
+     "reason": "read the number off the chart: 9746"
+    },
+    {
+     "id": "s32",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s31"
+     ],
+     "result": 9746,
+     "reason": "write the answer"
     }
    ]
   }

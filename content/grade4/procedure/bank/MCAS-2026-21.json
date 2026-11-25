@@ -6,7 +6,12 @@
  "givens": {
   "l": 4,
   "w": 9,
-  "quantity": "area"
+  "story": [
+   {
+    "text": "How many square units cover the rectangle?",
+    "situation": "area"
+   }
+  ]
  },
  "traces": [
   {
@@ -16,7 +21,7 @@
      "id": "s1",
      "rule": "op.area",
      "inputs": [
-      "given:quantity"
+      "given:story#0"
      ],
      "result": "×",
      "reason": "the area of a rectangle is rows of unit squares: length × width",
@@ -27,7 +32,7 @@
       "×",
       "÷"
      ],
-     "feature": "the area of a rectangle is asked for"
+     "feature": "what the sentence asks for"
     },
     {
      "id": "s2",
@@ -38,6 +43,15 @@
      ],
      "result": 36,
      "reason": "4 × 9"
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 36,
+     "reason": "write the answer"
     }
    ]
   }

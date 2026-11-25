@@ -14,23 +14,32 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "pv.units_value",
+     "rule": "pv.units_in",
      "inputs": [
-      "given:count",
+      "given:to_unit",
       "given:from_unit"
      ],
-     "result": 100,
-     "reason": "10 groups of 10 is 100"
+     "result": 10,
+     "reason": "10 10s make one 100"
     },
     {
      "id": "s2",
-     "rule": "pv.units_in",
+     "rule": "div.fact",
      "inputs": [
-      "step:s1",
-      "given:to_unit"
+      "given:count",
+      "step:s1"
      ],
      "result": 1,
-     "reason": "how many 100s make 100"
+     "reason": "10 ÷ 10: 10 × 1 = 10"
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 1,
+     "reason": "write the answer"
     }
    ]
   }

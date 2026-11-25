@@ -1,10 +1,10 @@
 {
  "id": "anchor-ang.decide_inner",
  "family": "step:ang.decide_inner",
- "numbers": "written (inputs of MCAS-2024-26 step s1)",
+ "numbers": "written (the inputs of MCAS-2024-26 step s1)",
  "params": {},
  "givens": {
-  "in0": 0
+  "in0": "right"
  },
  "traces": [
   {
@@ -17,13 +17,22 @@
       "given:in0"
      ],
      "result": "inner scale",
-     "reason": "the ray along the base line passes through 0 on the inner scale",
+     "reason": "the base ray points right, where the inner scale reads 0",
      "kind": "decision",
      "options": [
       "inner scale",
       "outer scale"
      ],
-     "feature": "which scale reads 0 where the first ray lies"
+     "feature": "which scale reads 0 where the base ray lies"
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "inner scale",
+     "reason": "write the answer"
     }
    ]
   }

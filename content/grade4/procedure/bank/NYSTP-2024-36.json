@@ -4,8 +4,11 @@
  "numbers": "generated from the description",
  "params": {},
  "givens": {
-  "base": 0,
-  "ray": 90
+  "base": "left",
+  "ray": [
+   65,
+   115
+  ]
  },
  "traces": [
   {
@@ -13,28 +16,37 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "ang.decide_inner",
+     "rule": "ang.decide_outer",
      "inputs": [
       "given:base"
      ],
-     "result": "inner scale",
-     "reason": "the ray along the base line passes through 0 on the inner scale",
+     "result": "outer scale",
+     "reason": "the base ray points left, where the outer scale reads 0",
      "kind": "decision",
      "options": [
       "inner scale",
       "outer scale"
      ],
-     "feature": "which scale reads 0 where the first ray lies"
+     "feature": "which scale reads 0 where the base ray lies"
     },
     {
      "id": "s2",
-     "rule": "ang.read_scale",
+     "rule": "ang.read",
      "inputs": [
       "given:ray",
       "step:s1"
      ],
-     "result": 90,
+     "result": 115,
      "reason": "read that scale where the other ray crosses it"
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 115,
+     "reason": "write the answer"
     }
    ]
   }

@@ -26,10 +26,29 @@
       7,
       2
      ],
-     "reason": "write the first number in the place-value chart, one digit per place"
+     "reason": "write the first number, 27,325, in the place-value chart, one digit per place"
     },
     {
      "id": "s2",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s1",
+      "given:digit"
+     ],
+     "result": 3,
+     "reason": "find the 7 in the first number"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term_thousands",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": 7000,
+     "reason": "the 7 is in the thousands: it is worth 7,000"
+    },
+    {
+     "id": "s4",
      "rule": "pv.split",
      "inputs": [
       "given:b"
@@ -41,45 +60,55 @@
       4,
       7
      ],
-     "reason": "write the second number in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s3",
-     "rule": "pv.term_thousands",
-     "inputs": [
-      "step:s1#3"
-     ],
-     "result": 7000,
-     "reason": "the 7 in the first number is in the thousands: worth 7000"
-    },
-    {
-     "id": "s4",
-     "rule": "pv.term_ten_thousands",
-     "inputs": [
-      "step:s2#4"
-     ],
-     "result": 70000,
-     "reason": "the 7 in the second number is in the ten-thousands: worth 70000"
+     "reason": "write the second number, 74,538, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
-     "rule": "pv.place_ratio",
+     "rule": "pv.place_of",
      "inputs": [
       "step:s4",
-      "step:s3"
+      "given:digit"
      ],
-     "result": 10,
-     "reason": "70000 is 10 times 7000: each place is ten times the one to its right"
+     "result": 4,
+     "reason": "find the 7 in the second number"
     },
     {
      "id": "s6",
+     "rule": "pv.term_ten_thousands",
+     "inputs": [
+      "step:s4#4"
+     ],
+     "result": 70000,
+     "reason": "the 7 is in the ten-thousands: it is worth 70,000"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.place_ratio",
+     "inputs": [
+      "step:s6",
+      "step:s3"
+     ],
+     "result": 10,
+     "reason": "70,000 is 10 times 7,000: each place is ten times the one to its right"
+    },
+    {
+     "id": "s8",
      "rule": "test.equal",
      "inputs": [
-      "step:s5",
+      "step:s7",
       "given:ratio"
      ],
      "result": true,
-     "reason": "the statement says 10 times; it is 10 times"
+     "reason": "it is 10 times; the statement says 10 times"
+    },
+    {
+     "id": "s9",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": true,
+     "reason": "write the answer"
     }
    ]
   }

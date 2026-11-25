@@ -8,7 +8,12 @@
   "known": [
    70
   ],
-  "relation": "take_away"
+  "story": [
+   {
+    "text": "The angle is made of parts; one part is not known. How big is it?",
+    "situation": "missing_part"
+   }
+  ]
  },
  "traces": [
   {
@@ -16,9 +21,9 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "op.take_away",
+     "rule": "op.missing_part",
      "inputs": [
-      "given:relation"
+      "given:story#0"
      ],
      "result": "−",
      "reason": "the parts add up to the whole angle, so take the known parts away",
@@ -29,7 +34,7 @@
       "×",
       "÷"
      ],
-     "feature": "a whole and some of its parts are known"
+     "feature": "what the sentence asks for"
     },
     {
      "id": "s2",
@@ -42,7 +47,7 @@
       8,
       1
      ],
-     "reason": "write the larger number in the place-value chart, one digit per place"
+     "reason": "write the degrees left, 180, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -54,7 +59,7 @@
       0,
       7
      ],
-     "reason": "write the number taken away in the place-value chart, one digit per place"
+     "reason": "write a known part, 70, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -74,7 +79,7 @@
     },
     {
      "id": "s5",
-     "rule": "sub.w100",
+     "rule": "sub.fact",
      "inputs": [
       "step:s2#0",
       "step:s3#0"
@@ -100,7 +105,7 @@
     },
     {
      "id": "s7",
-     "rule": "sub.w100",
+     "rule": "sub.fact",
      "inputs": [
       "step:s2#1",
       "step:s3#1"
@@ -126,7 +131,16 @@
       "step:s5"
      ],
      "result": 110,
-     "reason": "read the difference off the chart"
+     "reason": "read the difference off the chart: 110"
+    },
+    {
+     "id": "s10",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 110,
+     "reason": "write the answer"
     }
    ]
   }

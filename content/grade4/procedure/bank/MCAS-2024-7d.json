@@ -27,7 +27,7 @@
       7,
       9
      ],
-     "reason": "write the number in the place-value chart, one digit per place"
+     "reason": "write the number, 9,719, in the place-value chart, one digit per place"
     },
     {
      "id": "s2",
@@ -36,7 +36,7 @@
       "step:s1#1"
      ],
      "result": "round down",
-     "reason": "the digit after the hundreds is 1, less than 5, so round down",
+     "reason": "the digit after the hundreds is 1, less than 5: round down, the hundreds stay",
      "kind": "decision",
      "options": [
       "round up",
@@ -46,23 +46,70 @@
     },
     {
      "id": "s3",
-     "rule": "rnd.down",
+     "rule": "pv.zero_out",
      "inputs": [
-      "given:n",
-      "given:unit"
+      "step:s1#0"
      ],
-     "result": 9700,
-     "reason": "keep the hundreds as it is and put zeros after it"
+     "result": 0,
+     "reason": "0 in the ones"
     },
     {
      "id": "s4",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens"
+    },
+    {
+     "id": "s5",
+     "rule": "copy",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": 7,
+     "reason": "the hundreds stay 7"
+    },
+    {
+     "id": "s6",
+     "rule": "copy",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": 9,
+     "reason": "the thousands stay 9"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6",
+      "step:s5",
+      "step:s4",
+      "step:s3"
+     ],
+     "result": 9700,
+     "reason": "read the rounded number off the chart: 9700"
+    },
+    {
+     "id": "s8",
      "rule": "test.equal",
      "inputs": [
-      "step:s3",
+      "step:s7",
       "given:target"
      ],
      "result": false,
-     "reason": "compare 9700 with 9600"
+     "reason": "it rounds to 9,700; the statement says 9,600"
+    },
+    {
+     "id": "s9",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": false,
+     "reason": "write the answer"
     }
    ]
   }

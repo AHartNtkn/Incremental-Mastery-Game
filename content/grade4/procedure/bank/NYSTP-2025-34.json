@@ -22,33 +22,33 @@
       7,
       5
      ],
-     "reason": "write the number being divided in the place-value chart, one digit per place"
+     "reason": "write the number being divided, 570, in the place-value chart, one digit per place"
     },
     {
      "id": "s2",
-     "rule": "div.decide_take_next",
+     "rule": "div.decide_zero",
      "inputs": [
       "step:s1#2",
       "given:b"
      ],
-     "result": "take the next digit too",
-     "reason": "5 is less than 6, so take the next digit too",
+     "result": "zero in this place",
+     "reason": "5 hundreds is less than 6: no group of 6 hundreds",
      "kind": "decision",
      "options": [
-      "take the next digit too",
-      "divide"
+      "divide",
+      "zero in this place"
      ],
-     "feature": "the part being divided is smaller than the divisor"
+     "feature": "the number of these units is less than the divisor"
     },
     {
      "id": "s3",
-     "rule": "pv.compose",
+     "rule": "pv.count_units",
      "inputs": [
       "step:s1#2",
       "step:s1#1"
      ],
      "result": 57,
-     "reason": "bring the next digit in: 57"
+     "reason": "what is left has 57 tens"
     },
     {
      "id": "s4",
@@ -58,13 +58,13 @@
       "given:b"
      ],
      "result": "divide",
-     "reason": "57 is at least 6, so divide it",
+     "reason": "57 tens is at least 6: make groups of 6",
      "kind": "decision",
      "options": [
-      "take the next digit too",
-      "divide"
+      "divide",
+      "zero in this place"
      ],
-     "feature": "the part being divided is smaller than the divisor"
+     "feature": "the number of these units is less than the divisor"
     },
     {
      "id": "s5",
@@ -74,7 +74,7 @@
       "given:b"
      ],
      "result": 9,
-     "reason": "how many 6s fit in 57? 9"
+     "reason": "how many 6s fit in 57? 9, so 90 in each group"
     },
     {
      "id": "s6",
@@ -84,83 +84,236 @@
       "given:b"
      ],
      "result": 54,
-     "reason": "9 × 6 = 54 is used up"
+     "reason": "9 × 6 = 54"
     },
     {
      "id": "s7",
-     "rule": "sub.w100",
+     "rule": "pv.term_tens",
      "inputs": [
-      "step:s3",
       "step:s6"
      ],
-     "result": 3,
-     "reason": "what is left: 57 − 54"
+     "result": 540,
+     "reason": "54 tens are used up: 90 × 6 = 540"
     },
     {
      "id": "s8",
-     "rule": "pv.compose",
+     "rule": "pv.split",
      "inputs": [
-      "step:s7",
-      "step:s1#0"
+      "step:s7"
      ],
-     "result": 30,
-     "reason": "bring down the next digit: 3 and 0 make 30"
+     "result": [
+      0,
+      4,
+      5
+     ],
+     "reason": "write what is used, 540, in the place-value chart, one digit per place"
     },
     {
      "id": "s9",
-     "rule": "div.decide_divide",
+     "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s8",
-      "given:b"
+      "step:s1#0",
+      "step:s8#0"
      ],
-     "result": "divide",
-     "reason": "30 is at least 6, so divide it",
+     "result": "no regroup",
+     "reason": "0 is at least 0, so subtract the ones as they are",
      "kind": "decision",
      "options": [
-      "take the next digit too",
-      "divide"
+      "regroup",
+      "no regroup"
      ],
-     "feature": "the part being divided is smaller than the divisor"
+     "feature": "the top digit is smaller than the digit taken away"
     },
     {
      "id": "s10",
-     "rule": "div.qdigit",
+     "rule": "sub.fact",
      "inputs": [
-      "step:s8",
-      "given:b"
+      "step:s1#0",
+      "step:s8#0"
      ],
-     "result": 5,
-     "reason": "how many 6s fit in 30? 5"
+     "result": 0,
+     "reason": "subtract the ones: 0 − 0"
     },
     {
      "id": "s11",
-     "rule": "mul.fact",
+     "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s10",
-      "given:b"
+      "step:s1#1",
+      "step:s8#1"
      ],
-     "result": 30,
-     "reason": "5 × 6 = 30 is used up"
+     "result": "no regroup",
+     "reason": "7 is at least 4, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
     },
     {
      "id": "s12",
-     "rule": "sub.w100",
+     "rule": "sub.fact",
      "inputs": [
-      "step:s8",
-      "step:s11"
+      "step:s1#1",
+      "step:s8#1"
      ],
-     "result": 0,
-     "reason": "what is left: 30 − 30"
+     "result": 3,
+     "reason": "subtract the tens: 7 − 4"
     },
     {
      "id": "s13",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s1#2",
+      "step:s8#2"
+     ],
+     "result": "no regroup",
+     "reason": "5 is at least 5, so subtract the hundreds as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s14",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s1#2",
+      "step:s8#2"
+     ],
+     "result": 0,
+     "reason": "subtract the hundreds: 5 − 5"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s12",
+      "step:s10"
+     ],
+     "result": 30,
+     "reason": "what is left has 30 ones"
+    },
+    {
+     "id": "s16",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s15",
+      "given:b"
+     ],
+     "result": "divide",
+     "reason": "30 ones is at least 6: make groups of 6",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s17",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s15",
+      "given:b"
+     ],
+     "result": 5,
+     "reason": "how many 6s fit in 30? 5, so 5 in each group"
+    },
+    {
+     "id": "s18",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s17",
+      "given:b"
+     ],
+     "result": 30,
+     "reason": "5 × 6 = 30"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": [
+      0,
+      3
+     ],
+     "reason": "write what is used, 30, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s20",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s10",
+      "step:s19#0"
+     ],
+     "result": "no regroup",
+     "reason": "0 is at least 0, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s21",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s10",
+      "step:s19#0"
+     ],
+     "result": 0,
+     "reason": "subtract the ones: 0 − 0"
+    },
+    {
+     "id": "s22",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s12",
+      "step:s19#1"
+     ],
+     "result": "no regroup",
+     "reason": "3 is at least 3, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s23",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s12",
+      "step:s19#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens: 3 − 3"
+    },
+    {
+     "id": "s24",
      "rule": "pv.compose",
      "inputs": [
       "step:s5",
-      "step:s10"
+      "step:s17"
      ],
      "result": 95,
-     "reason": "read the quotient off the chart"
+     "reason": "read the quotient: the groups from each place off the chart: 95"
+    },
+    {
+     "id": "s25",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": 95,
+     "reason": "nothing is left over: 95"
     }
    ]
   }

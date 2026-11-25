@@ -6,7 +6,12 @@
  "givens": {
   "A": 49,
   "l": 7,
-  "relation": "how_many_groups"
+  "story": [
+   {
+    "text": "The area and one side are known. How long is the other side?",
+    "situation": "missing_factor"
+   }
+  ]
  },
  "traces": [
   {
@@ -14,9 +19,9 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "op.how_many_groups",
+     "rule": "op.missing_factor",
      "inputs": [
-      "given:relation"
+      "given:story#0"
      ],
      "result": "÷",
      "reason": "area is length × width, so the width is area ÷ length",
@@ -27,17 +32,26 @@
       "×",
       "÷"
      ],
-     "feature": "the area and one side are known"
+     "feature": "what the sentence asks for"
     },
     {
      "id": "s2",
-     "rule": "div.w100",
+     "rule": "div.fact",
      "inputs": [
       "given:A",
       "given:l"
      ],
      "result": 7,
-     "reason": "49 ÷ 7"
+     "reason": "49 ÷ 7: 7 × 7 = 49"
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": 7,
+     "reason": "write the answer"
     }
    ]
   }

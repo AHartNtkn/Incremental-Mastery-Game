@@ -6,8 +6,16 @@
  "givens": {
   "l": 8,
   "w": 6,
-  "quantity": "area",
-  "quantity_p": "perimeter"
+  "story": [
+   {
+    "text": "How many square units cover the rectangle?",
+    "situation": "area"
+   },
+   {
+    "text": "How far is it around the rectangle?",
+    "situation": "perimeter"
+   }
+  ]
  },
  "traces": [
   {
@@ -17,7 +25,7 @@
      "id": "s1",
      "rule": "op.area",
      "inputs": [
-      "given:quantity"
+      "given:story#0"
      ],
      "result": "×",
      "reason": "the area of a rectangle is rows of unit squares: length × width",
@@ -28,7 +36,7 @@
       "×",
       "÷"
      ],
-     "feature": "the area of a rectangle is asked for"
+     "feature": "what the sentence asks for"
     },
     {
      "id": "s2",
@@ -44,10 +52,10 @@
      "id": "s3",
      "rule": "op.perimeter",
      "inputs": [
-      "given:quantity_p"
+      "given:story#1"
      ],
      "result": "+",
-     "reason": "the perimeter is the distance around: add all four sides",
+     "reason": "the perimeter is the distance around: add the four sides",
      "kind": "decision",
      "options": [
       "+",
@@ -55,11 +63,11 @@
       "×",
       "÷"
      ],
-     "feature": "the perimeter is asked for"
+     "feature": "what the sentence asks for"
     },
     {
      "id": "s4",
-     "rule": "add.w100",
+     "rule": "add.fact",
      "inputs": [
       "given:l",
       "given:w"
@@ -69,36 +77,163 @@
     },
     {
      "id": "s5",
-     "rule": "add.w100",
+     "rule": "pv.split",
      "inputs": [
-      "step:s4",
-      "given:l"
+      "step:s4"
      ],
-     "result": 22,
-     "reason": "14 + 8"
+     "result": [
+      4,
+      1
+     ],
+     "reason": "write the total so far, 14, in the place-value chart, one digit per place"
     },
     {
      "id": "s6",
-     "rule": "add.w100",
+     "rule": "pv.split",
      "inputs": [
-      "step:s5",
-      "given:w"
+      "given:l"
      ],
-     "result": 28,
-     "reason": "22 + 6"
+     "result": [
+      8
+     ],
+     "reason": "write the next of the sides, 8, in the place-value chart, one digit per place"
     },
     {
      "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5#0",
+      "step:s6#0"
+     ],
+     "result": 12,
+     "reason": "add the ones: 4 + 8"
+    },
+    {
+     "id": "s8",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": "carry",
+     "reason": "12 is 10 or more: carry a ten to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 2,
+     "reason": "keep the 2 in the ones"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 1,
+     "reason": "the ten of 12 goes to the tens as 1"
+    },
+    {
+     "id": "s11",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5#1",
+      "step:s10"
+     ],
+     "result": 2,
+     "reason": "and the 1 carried into the tens: 1 + 1"
+    },
+    {
+     "id": "s12",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s11",
+      "step:s9"
+     ],
+     "result": 22,
+     "reason": "read the sum off the chart: 22"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.split",
+     "inputs": [
+      "given:w"
+     ],
+     "result": [
+      6
+     ],
+     "reason": "write the next of the sides, 6, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s15",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9",
+      "step:s14#0"
+     ],
+     "result": 8,
+     "reason": "add the ones: 2 + 6"
+    },
+    {
+     "id": "s16",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": "no carry",
+     "reason": "8 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s11",
+      "step:s15"
+     ],
+     "result": 28,
+     "reason": "read the sum off the chart: 28"
+    },
+    {
+     "id": "s18",
      "rule": "ans.state",
      "inputs": [
       "step:s2",
-      "step:s6"
+      "step:s17"
      ],
      "result": [
       48,
       28
      ],
-     "reason": "area and perimeter"
+     "reason": "the area and the perimeter"
     }
    ]
   }

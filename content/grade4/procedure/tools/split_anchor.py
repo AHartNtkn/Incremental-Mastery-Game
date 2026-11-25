@@ -75,7 +75,7 @@ def main():
         k = min(open_, key=lambda k: (len([r for r in sets[k] if r not in placed]), list(R).index(k)))
         a = [r for r in sets[k] if r not in placed][0]
         st = next(s for s in R[k] if s["rule"] == a)
-        q = single_step(k[0], st, bank)
+        q = single_step(k, st, bank)
         written.append(q)
         order.append(a)
         placed.add(a)
@@ -93,12 +93,12 @@ def main():
     print(f"{len(sigma)} atoms, {len(order) - len(written)} anchored by sampled problems, {len(written)} anchors written")
 
 
-def single_step(qid, st, bank):
+def single_step(key, st, bank):
+    qid, method = key
     q = next(b for b in bank if b["id"] == qid)
-    env = {}
     givens = {}
-    # resolve the step's inputs to values on that trace
-    res = {s["id"]: s["result"] for s in q["traces"][0]["steps"]}
+    # resolve the step's inputs to values on the trace it comes from
+    res = {s["id"]: s["result"] for s in next(t for t in q["traces"] if t["method"] == method)["steps"]}
     for i, ref in enumerate(st["inputs"]):
         ref, _, comp = ref.partition("#")
         kind, _, name = ref.partition(":")
@@ -109,8 +109,9 @@ def single_step(qid, st, bank):
     step = {k: v for k, v in st.items()}
     step["id"] = "s1"
     step["inputs"] = [f"given:in{i}" for i in range(len(st["inputs"]))]
-    return {"id": f"anchor-{st['rule']}", "family": f"step:{st['rule']}", "numbers": f"written (inputs of {qid} step {st['id']})",
-            "params": {}, "givens": givens, "traces": [{"method": "taught", "steps": [step]}]}
+    done = {"id": "s2", "rule": "ans.state", "inputs": ["step:s1"], "result": st["result"], "reason": "write the answer"}
+    return {"id": f"anchor-{st['rule']}", "family": f"step:{st['rule']}", "numbers": f"written (the inputs of {qid} step {st['id']})",
+            "params": {}, "givens": givens, "traces": [{"method": "taught", "steps": [step, done]}]}
 
 
 if __name__ == "__main__":

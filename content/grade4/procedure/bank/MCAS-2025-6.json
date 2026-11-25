@@ -25,7 +25,7 @@
       3,
       2
      ],
-     "reason": "write the number in the place-value chart, one digit per place"
+     "reason": "write the number, 231,198, in the place-value chart, one digit per place"
     },
     {
      "id": "s2",
@@ -34,7 +34,7 @@
       "step:s1#2"
      ],
      "result": "round down",
-     "reason": "the digit after the thousands is 1, less than 5, so round down",
+     "reason": "the digit after the thousands is 1, less than 5: round down, the thousands stay",
      "kind": "decision",
      "options": [
       "round up",
@@ -44,13 +44,80 @@
     },
     {
      "id": "s3",
-     "rule": "rnd.down",
+     "rule": "pv.zero_out",
      "inputs": [
-      "given:n",
-      "given:unit"
+      "step:s1#0"
+     ],
+     "result": 0,
+     "reason": "0 in the ones"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": 0,
+     "reason": "0 in the hundreds"
+    },
+    {
+     "id": "s6",
+     "rule": "copy",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": 1,
+     "reason": "the thousands stay 1"
+    },
+    {
+     "id": "s7",
+     "rule": "copy",
+     "inputs": [
+      "step:s1#4"
+     ],
+     "result": 3,
+     "reason": "the ten-thousands stay 3"
+    },
+    {
+     "id": "s8",
+     "rule": "copy",
+     "inputs": [
+      "step:s1#5"
+     ],
+     "result": 2,
+     "reason": "the hundred-thousands stay 2"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s8",
+      "step:s7",
+      "step:s6",
+      "step:s5",
+      "step:s4",
+      "step:s3"
      ],
      "result": 231000,
-     "reason": "keep the thousands as it is and put zeros after it"
+     "reason": "read the rounded number off the chart: 231000"
+    },
+    {
+     "id": "s10",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 231000,
+     "reason": "write the answer"
     }
    ]
   }

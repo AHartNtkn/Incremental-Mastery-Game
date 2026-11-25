@@ -4,13 +4,24 @@
  "numbers": "released",
  "params": {},
  "givens": {
-  "shaded": [
-   8,
-   8,
-   8,
-   3
-  ],
-  "parts": 8
+  "shapes": [
+   [
+    8,
+    8
+   ],
+   [
+    8,
+    8
+   ],
+   [
+    8,
+    8
+   ],
+   [
+    8,
+    3
+   ]
+  ]
  },
  "traces": [
   {
@@ -18,46 +29,218 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "add.w100",
+     "rule": "cnt.parts",
      "inputs": [
-      "given:shaded#0",
-      "given:shaded#1"
+      "given:shapes#0"
      ],
-     "result": 16,
-     "reason": "same-size parts: add the counts, 8 + 8"
+     "result": 8,
+     "reason": "count the equal parts of one shape: that is the denominator"
     },
     {
      "id": "s2",
-     "rule": "add.w100",
+     "rule": "cnt.shaded",
      "inputs": [
-      "step:s1",
-      "given:shaded#2"
+      "given:shapes#0"
      ],
-     "result": 24,
-     "reason": "same-size parts: add the counts, 16 + 8"
+     "result": 8,
+     "reason": "count the shaded parts of shape 1"
     },
     {
      "id": "s3",
-     "rule": "add.w100",
+     "rule": "cnt.shaded",
      "inputs": [
-      "step:s2",
-      "given:shaded#3"
+      "given:shapes#1"
      ],
-     "result": 27,
-     "reason": "same-size parts: add the counts, 24 + 3"
+     "result": 8,
+     "reason": "count the shaded parts of shape 2"
     },
     {
      "id": "s4",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:shapes#2"
+     ],
+     "result": 8,
+     "reason": "count the shaded parts of shape 3"
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:shapes#3"
+     ],
+     "result": 3,
+     "reason": "count the shaded parts of shape 4"
+    },
+    {
+     "id": "s6",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": 16,
+     "reason": "8 + 8"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      6,
+      1
+     ],
+     "reason": "write the total so far, 16, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      8
+     ],
+     "reason": "write the next of the shaded parts, 8, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s9",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7#0",
+      "step:s8#0"
+     ],
+     "result": 14,
+     "reason": "add the ones: 6 + 8"
+    },
+    {
+     "id": "s10",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": "carry",
+     "reason": "14 is 10 or more: carry a ten to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 4,
+     "reason": "keep the 4 in the ones"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 1,
+     "reason": "the ten of 14 goes to the tens as 1"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7#1",
+      "step:s12"
+     ],
+     "result": 2,
+     "reason": "and the 1 carried into the tens: 1 + 1"
+    },
+    {
+     "id": "s14",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s13",
+      "step:s11"
+     ],
+     "result": 24,
+     "reason": "read the sum off the chart: 24"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": [
+      3
+     ],
+     "reason": "write the next of the shaded parts, 3, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s17",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s11",
+      "step:s16#0"
+     ],
+     "result": 7,
+     "reason": "add the ones: 4 + 3"
+    },
+    {
+     "id": "s18",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s13",
+      "step:s17"
+     ],
+     "result": 27,
+     "reason": "read the sum off the chart: 27"
+    },
+    {
+     "id": "s20",
      "rule": "ans.state",
      "inputs": [
-      "step:s3",
-      "given:parts"
+      "step:s19",
+      "step:s1"
      ],
      "result": [
       27,
       8
      ],
-     "reason": "27/8"
+     "reason": "27 parts of size 1/8: 27/8"
     }
    ]
   }

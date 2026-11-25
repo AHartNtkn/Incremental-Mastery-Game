@@ -14,22 +14,60 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "dec.hundredths",
+     "rule": "dec.read",
      "inputs": [
       "given:x"
      ],
-     "result": 37,
-     "reason": "0.37 is how many hundredths?"
+     "result": [
+      37,
+      100
+     ],
+     "reason": "0.37: 37 hundredths"
     },
     {
      "id": "s2",
-     "rule": "test.equal",
+     "rule": "frac.decide_same",
      "inputs": [
-      "step:s1",
+      "step:s1#1",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "both are 100ths of the same whole: the parts are already the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s3",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s1#0",
       "given:n"
      ],
+     "result": ">",
+     "reason": "same-size parts, so compare how many: 37 and 36"
+    },
+    {
+     "id": "s4",
+     "rule": "test.is_equal",
+     "inputs": [
+      "step:s3"
+     ],
      "result": false,
-     "reason": "37 hundredths and 36 hundredths"
+     "reason": "equal only if they are the same number of same-size parts"
+    },
+    {
+     "id": "s5",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": false,
+     "reason": "write the answer"
     }
    ]
   }

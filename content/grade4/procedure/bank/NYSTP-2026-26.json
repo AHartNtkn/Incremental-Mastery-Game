@@ -22,55 +22,59 @@
       "given:n2"
      ],
      "result": "trade a whole",
-     "reason": "3 parts are fewer than 7, so trade a whole for parts",
+     "reason": "3 parts are fewer than 7: trade one whole for parts",
      "kind": "decision",
      "options": [
       "trade a whole",
       "subtract as is"
      ],
-     "feature": "the first fraction part is smaller than the second"
+     "feature": "the first fraction's parts are fewer than the second's"
     },
     {
      "id": "s2",
-     "rule": "mix.trade_whole",
+     "rule": "cnt.prev",
      "inputs": [
-      "given:w1",
-      "given:n1",
-      "given:d"
+      "given:w1"
      ],
-     "result": [
-      7,
-      13,
-      10
-     ],
-     "reason": "one whole is 10 parts: 8 3/10 = 7 13/10"
+     "result": 7,
+     "reason": "one whole fewer: 8 − 1"
     },
     {
      "id": "s3",
-     "rule": "sub.w100",
+     "rule": "add.fact",
      "inputs": [
-      "step:s2#0",
-      "given:w2"
+      "given:n1",
+      "given:d"
      ],
-     "result": 4,
-     "reason": "subtract the wholes"
+     "result": 13,
+     "reason": "3 + 10"
     },
     {
      "id": "s4",
-     "rule": "sub.w100",
+     "rule": "sub.fact",
      "inputs": [
-      "step:s2#1",
-      "given:n2"
+      "step:s2",
+      "given:w2"
      ],
-     "result": 6,
-     "reason": "subtract the parts"
+     "result": 4,
+     "reason": "7 − 3"
     },
     {
      "id": "s5",
-     "rule": "ans.state",
+     "rule": "sub.fact",
      "inputs": [
       "step:s3",
+      "given:n2"
+     ],
+     "result": 6,
+     "reason": "13 − 7"
+    },
+    {
+     "id": "s6",
+     "rule": "ans.state",
+     "inputs": [
       "step:s4",
+      "step:s5",
       "given:d"
      ],
      "result": [

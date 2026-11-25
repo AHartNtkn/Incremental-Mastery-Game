@@ -4,12 +4,20 @@
  "numbers": "released",
  "params": {},
  "givens": {
-  "shaded": [
-   12,
-   12,
-   5
-  ],
-  "parts": 12
+  "shapes": [
+   [
+    12,
+    12
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    12,
+    5
+   ]
+  ]
  },
  "traces": [
   {
@@ -17,52 +25,106 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "test.equal",
+     "rule": "cnt.parts",
      "inputs": [
-      "given:shaded#0",
-      "given:parts"
+      "given:shapes#0"
      ],
-     "result": true,
-     "reason": "shape 1: 12 of 12 parts shaded, a whole"
+     "result": 12,
+     "reason": "shape 1: count its equal parts"
     },
     {
      "id": "s2",
-     "rule": "test.equal",
+     "rule": "cnt.shaded",
      "inputs": [
-      "given:shaded#1",
-      "given:parts"
+      "given:shapes#0"
      ],
-     "result": true,
-     "reason": "shape 2: 12 of 12 parts shaded, a whole"
+     "result": 12,
+     "reason": "shape 1: count the shaded parts"
     },
     {
      "id": "s3",
      "rule": "test.equal",
      "inputs": [
-      "given:shaded#2",
-      "given:parts"
+      "step:s2",
+      "step:s1"
      ],
-     "result": false,
-     "reason": "shape 3: 5 of 12 parts shaded"
+     "result": true,
+     "reason": "shape 1: 12 of 12 shaded, a whole"
     },
     {
      "id": "s4",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:shapes#1"
+     ],
+     "result": 12,
+     "reason": "shape 2: count its equal parts"
+    },
+    {
+     "id": "s5",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:shapes#1"
+     ],
+     "result": 12,
+     "reason": "shape 2: count the shaded parts"
+    },
+    {
+     "id": "s6",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s5",
+      "step:s4"
+     ],
+     "result": true,
+     "reason": "shape 2: 12 of 12 shaded, a whole"
+    },
+    {
+     "id": "s7",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:shapes#2"
+     ],
+     "result": 12,
+     "reason": "shape 3: count its equal parts"
+    },
+    {
+     "id": "s8",
+     "rule": "cnt.shaded",
+     "inputs": [
+      "given:shapes#2"
+     ],
+     "result": 5,
+     "reason": "shape 3: count the shaded parts"
+    },
+    {
+     "id": "s9",
+     "rule": "test.equal",
+     "inputs": [
+      "step:s8",
+      "step:s7"
+     ],
+     "result": false,
+     "reason": "shape 3: 5 of 12 shaded, not a whole"
+    },
+    {
+     "id": "s10",
      "rule": "cnt.true",
      "inputs": [
-      "step:s1",
-      "step:s2",
-      "step:s3"
+      "step:s3",
+      "step:s6",
+      "step:s9"
      ],
      "result": 2,
      "reason": "count the whole shapes"
     },
     {
-     "id": "s5",
+     "id": "s11",
      "rule": "ans.state",
      "inputs": [
-      "step:s4",
-      "given:shaded#2",
-      "given:parts"
+      "step:s10",
+      "step:s8",
+      "step:s7"
      ],
      "result": [
       2,

@@ -22,13 +22,14 @@
       "given:c_d"
      ],
      "result": "use the product of the denominators",
-     "reason": "neither 5 nor 9 is a multiple of the other, so use 5 × 9",
+     "reason": "neither 5 nor 9 is a multiple of the other: use 5 × 9",
      "kind": "decision",
      "options": [
+      "already the same",
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "one denominator is a multiple of the other"
+     "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
      "id": "s2",
@@ -68,7 +69,7 @@
       "step:s4"
      ],
      "result": ">",
-     "reason": "same size parts, so compare how many: 36 and 25"
+     "reason": "same-size parts, so compare how many: 36 and 25"
     },
     {
      "id": "s6",
@@ -79,6 +80,15 @@
      ],
      "result": false,
      "reason": "the statement says <; the fractions say >"
+    },
+    {
+     "id": "s7",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": false,
+     "reason": "write the answer"
     }
    ]
   }

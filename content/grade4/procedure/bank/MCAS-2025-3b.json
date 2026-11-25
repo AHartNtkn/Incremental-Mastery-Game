@@ -20,31 +20,28 @@
      "inputs": [
       "given:d"
      ],
-     "result": [
-      8,
-      8
-     ],
+     "result": 8,
      "reason": "one whole is 8/8"
     },
     {
      "id": "s2",
-     "rule": "sub.w100",
+     "rule": "sub.fact",
      "inputs": [
-      "step:s1#0",
+      "step:s1",
       "given:nums#0"
      ],
      "result": 3,
-     "reason": "take away 5 parts"
+     "reason": "8 − 5"
     },
     {
      "id": "s3",
-     "rule": "sub.w100",
+     "rule": "sub.fact",
      "inputs": [
       "step:s2",
       "given:nums#1"
      ],
      "result": 2,
-     "reason": "take away 1 parts"
+     "reason": "3 − 1"
     },
     {
      "id": "s4",

@@ -28,7 +28,7 @@
       3,
       2
      ],
-     "reason": "write the number in the place-value chart, one digit per place"
+     "reason": "write the number, 23,400, in the place-value chart, one digit per place"
     },
     {
      "id": "s2",
@@ -37,7 +37,7 @@
       "step:s1#3"
      ],
      "result": "round down",
-     "reason": "the digit after the ten-thousands is 3, less than 5, so round down",
+     "reason": "the digit after the ten-thousands is 3, less than 5: round down, the ten-thousands stay",
      "kind": "decision",
      "options": [
       "round up",
@@ -47,23 +47,80 @@
     },
     {
      "id": "s3",
-     "rule": "rnd.down",
+     "rule": "pv.zero_out",
      "inputs": [
-      "given:n",
-      "given:unit"
+      "step:s1#0"
      ],
-     "result": 20000,
-     "reason": "keep the ten-thousands as it is and put zeros after it"
+     "result": 0,
+     "reason": "0 in the ones"
     },
     {
      "id": "s4",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": 0,
+     "reason": "0 in the hundreds"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": 0,
+     "reason": "0 in the thousands"
+    },
+    {
+     "id": "s7",
+     "rule": "copy",
+     "inputs": [
+      "step:s1#4"
+     ],
+     "result": 2,
+     "reason": "the ten-thousands stay 2"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s7",
+      "step:s6",
+      "step:s5",
+      "step:s4",
+      "step:s3"
+     ],
+     "result": 20000,
+     "reason": "read the rounded number off the chart: 20000"
+    },
+    {
+     "id": "s9",
      "rule": "test.equal",
      "inputs": [
-      "step:s3",
+      "step:s8",
       "given:target"
      ],
      "result": true,
-     "reason": "compare 20000 with 20000"
+     "reason": "it rounds to 20,000; the statement says 20,000"
+    },
+    {
+     "id": "s10",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": true,
+     "reason": "write the answer"
     }
    ]
   }

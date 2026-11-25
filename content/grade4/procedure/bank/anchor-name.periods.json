@@ -1,7 +1,7 @@
 {
  "id": "anchor-name.periods",
  "family": "step:name.periods",
- "numbers": "written (inputs of MCAS-2024-7a step s1)",
+ "numbers": "written (the inputs of MCAS-2024-7a step s1)",
  "params": {},
  "givens": {
   "in0": "thirty-four thousand, nine hundred forty-seven"
@@ -21,6 +21,18 @@
       "nine hundred forty-seven"
      ],
      "reason": "split the name at the word “thousand”"
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": [
+      "thirty-four",
+      "nine hundred forty-seven"
+     ],
+     "reason": "write the answer"
     }
    ]
   }

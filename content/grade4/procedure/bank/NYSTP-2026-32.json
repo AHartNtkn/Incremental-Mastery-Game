@@ -21,26 +21,74 @@
       0,
       5
      ],
-     "reason": "write the tens part in the place-value chart, one digit per place"
+     "reason": "write the first factor, 50, in the place-value chart, one digit per place"
     },
     {
      "id": "s2",
+     "rule": "pv.decide_term",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": "write a term",
+     "reason": "5 in the tens: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 50,
+     "reason": "5 tens is 50"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": "no term",
+     "reason": "0 ones: nothing to write for this place",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s5",
      "rule": "mul.fact",
      "inputs": [
       "step:s1#1",
       "given:y"
      ],
      "result": 40,
-     "reason": "5 tens × 8"
+     "reason": "50 × 8: first 5 × 8"
     },
     {
-     "id": "s3",
-     "rule": "pv.times10",
+     "id": "s6",
+     "rule": "pv.term_tens",
      "inputs": [
-      "step:s2"
+      "step:s5"
      ],
      "result": 400,
-     "reason": "they are tens: 40 tens is 400"
+     "reason": "5 × 8 = 40, and these are tens: 50 × 8 = 400"
+    },
+    {
+     "id": "s7",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 400,
+     "reason": "write the answer"
     }
    ]
   }

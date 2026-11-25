@@ -1,0 +1,40 @@
+{
+ "id": "anchor-cmp.decide_settled",
+ "family": "step:cmp.decide_settled",
+ "numbers": "written (the inputs of MCAS-2025-36 step s2)",
+ "params": {},
+ "givens": {
+  "in0": "<"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cmp.decide_settled",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "settled",
+     "reason": "the wholes differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the wholes are equal"
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "settled",
+     "reason": "write the answer"
+    }
+   ]
+  }
+ ]
+}

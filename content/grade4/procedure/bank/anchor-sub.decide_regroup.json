@@ -1,7 +1,7 @@
 {
  "id": "anchor-sub.decide_regroup",
  "family": "step:sub.decide_regroup",
- "numbers": "written (inputs of MCAS-2024-16 step s3)",
+ "numbers": "written (the inputs of MCAS-2024-16 step s3)",
  "params": {},
  "givens": {
   "in0": 6,
@@ -26,6 +26,15 @@
       "no regroup"
      ],
      "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "regroup",
+     "reason": "write the answer"
     }
    ]
   }

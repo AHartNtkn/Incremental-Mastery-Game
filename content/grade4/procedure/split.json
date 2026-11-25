@@ -1,13 +1,18 @@
 {
  "atoms": {
-  "add.w100": {
+  "add.decide_carry": {
    "steps": [
-    "add.w100"
+    "add.decide_carry"
    ]
   },
-  "ang.circle_fraction": {
+  "add.decide_no_carry": {
    "steps": [
-    "ang.circle_fraction"
+    "add.decide_no_carry"
+   ]
+  },
+  "add.fact": {
+   "steps": [
+    "add.fact"
    ]
   },
   "ang.count_degrees": {
@@ -25,29 +30,49 @@
     "ang.decide_outer"
    ]
   },
+  "ang.full_turn": {
+   "steps": [
+    "ang.full_turn"
+   ]
+  },
   "ang.is_straight": {
    "steps": [
     "ang.is_straight"
    ]
   },
-  "ang.read_scale": {
+  "ang.read": {
    "steps": [
-    "ang.read_scale"
+    "ang.read"
    ]
   },
-  "ang.turn_degrees": {
+  "card.decide_next": {
    "steps": [
-    "ang.turn_degrees"
+    "card.decide_next"
    ]
   },
-  "card.greatest": {
+  "card.decide_take": {
    "steps": [
-    "card.greatest"
+    "card.decide_take"
    ]
   },
-  "card.least": {
+  "card.fits": {
    "steps": [
-    "card.least"
+    "card.fits"
+   ]
+  },
+  "cmp.decide_keep": {
+   "steps": [
+    "cmp.decide_keep"
+   ]
+  },
+  "cmp.decide_next_place": {
+   "steps": [
+    "cmp.decide_next_place"
+   ]
+  },
+  "cmp.decide_settled": {
+   "steps": [
+    "cmp.decide_settled"
    ]
   },
   "cmp.digits": {
@@ -60,9 +85,19 @@
     "cmp.whole"
    ]
   },
+  "cnt.intervals": {
+   "steps": [
+    "cnt.intervals"
+   ]
+  },
   "cnt.items": {
    "steps": [
     "cnt.items"
+   ]
+  },
+  "cnt.level": {
+   "steps": [
+    "cnt.level"
    ]
   },
   "cnt.next": {
@@ -70,9 +105,19 @@
     "cnt.next"
    ]
   },
+  "cnt.parts": {
+   "steps": [
+    "cnt.parts"
+   ]
+  },
   "cnt.prev": {
    "steps": [
     "cnt.prev"
+   ]
+  },
+  "cnt.shaded": {
+   "steps": [
+    "cnt.shaded"
    ]
   },
   "cnt.true": {
@@ -80,9 +125,9 @@
     "cnt.true"
    ]
   },
-  "dec.hundredths": {
+  "dec.read": {
    "steps": [
-    "dec.hundredths"
+    "dec.read"
    ]
   },
   "dec.write": {
@@ -95,19 +140,19 @@
     "div.decide_divide"
    ]
   },
-  "div.decide_take_next": {
+  "div.decide_zero": {
    "steps": [
-    "div.decide_take_next"
+    "div.decide_zero"
+   ]
+  },
+  "div.fact": {
+   "steps": [
+    "div.fact"
    ]
   },
   "div.qdigit": {
    "steps": [
     "div.qdigit"
-   ]
-  },
-  "div.w100": {
-   "steps": [
-    "div.w100"
    ]
   },
   "eq.write": {
@@ -125,14 +170,14 @@
     "fac.decide_try"
    ]
   },
-  "fac.is_prime": {
-   "steps": [
-    "fac.is_prime"
-   ]
-  },
   "fac.one": {
    "steps": [
     "fac.one"
+   ]
+  },
+  "frac.decide_same": {
+   "steps": [
+    "frac.decide_same"
    ]
   },
   "frac.decide_scale_both": {
@@ -143,16 +188,6 @@
   "frac.decide_scale_one": {
    "steps": [
     "frac.decide_scale_one"
-   ]
-  },
-  "frac.decide_vs_half_less": {
-   "steps": [
-    "frac.decide_vs_half_less"
-   ]
-  },
-  "frac.decide_vs_half_more": {
-   "steps": [
-    "frac.decide_vs_half_more"
    ]
   },
   "frac.via_benchmark": {
@@ -173,6 +208,26 @@
   "geo.side_count": {
    "steps": [
     "geo.side_count"
+   ]
+  },
+  "ins.decide_here": {
+   "steps": [
+    "ins.decide_here"
+   ]
+  },
+  "ins.decide_lower": {
+   "steps": [
+    "ins.decide_lower"
+   ]
+  },
+  "line.count_on": {
+   "steps": [
+    "line.count_on"
+   ]
+  },
+  "line.tick_unit": {
+   "steps": [
+    "line.tick_unit"
    ]
   },
   "logic.and": {
@@ -198,11 +253,6 @@
   "mix.decide_trade": {
    "steps": [
     "mix.decide_trade"
-   ]
-  },
-  "mix.trade_whole": {
-   "steps": [
-    "mix.trade_whole"
    ]
   },
   "mul.double": {
@@ -245,6 +295,16 @@
     "op.join"
    ]
   },
+  "op.missing_factor": {
+   "steps": [
+    "op.missing_factor"
+   ]
+  },
+  "op.missing_part": {
+   "steps": [
+    "op.missing_part"
+   ]
+  },
   "op.perimeter": {
    "steps": [
     "op.perimeter"
@@ -265,14 +325,34 @@
     "pv.add_ten"
    ]
   },
-  "pv.combine": {
-   "steps": [
-    "pv.combine"
-   ]
-  },
   "pv.compose": {
    "steps": [
     "pv.compose"
+   ]
+  },
+  "pv.count_places": {
+   "steps": [
+    "pv.count_places"
+   ]
+  },
+  "pv.count_units": {
+   "steps": [
+    "pv.count_units"
+   ]
+  },
+  "pv.decide_no_term": {
+   "steps": [
+    "pv.decide_no_term"
+   ]
+  },
+  "pv.decide_term": {
+   "steps": [
+    "pv.decide_term"
+   ]
+  },
+  "pv.digit_up": {
+   "steps": [
+    "pv.digit_up"
    ]
   },
   "pv.div10": {
@@ -280,9 +360,19 @@
     "pv.div10"
    ]
   },
+  "pv.half_unit": {
+   "steps": [
+    "pv.half_unit"
+   ]
+  },
   "pv.ones": {
    "steps": [
     "pv.ones"
+   ]
+  },
+  "pv.place_of": {
+   "steps": [
+    "pv.place_of"
    ]
   },
   "pv.place_ratio": {
@@ -340,9 +430,9 @@
     "pv.units_in"
    ]
   },
-  "pv.units_value": {
+  "pv.zero_out": {
    "steps": [
-    "pv.units_value"
+    "pv.zero_out"
    ]
   },
   "rem.decide_drop": {
@@ -355,11 +445,6 @@
     "rem.decide_round_up"
    ]
   },
-  "rem.one_more": {
-   "steps": [
-    "rem.one_more"
-   ]
-  },
   "rnd.decide_down": {
    "steps": [
     "rnd.decide_down"
@@ -370,24 +455,14 @@
     "rnd.decide_up"
    ]
   },
-  "rnd.down": {
+  "sub.decide_lend_here": {
    "steps": [
-    "rnd.down"
+    "sub.decide_lend_here"
    ]
   },
-  "rnd.highest": {
+  "sub.decide_look_further": {
    "steps": [
-    "rnd.highest"
-   ]
-  },
-  "rnd.lowest": {
-   "steps": [
-    "rnd.lowest"
-   ]
-  },
-  "rnd.up": {
-   "steps": [
-    "rnd.up"
+    "sub.decide_look_further"
    ]
   },
   "sub.decide_no_regroup": {
@@ -400,14 +475,14 @@
     "sub.decide_regroup"
    ]
   },
+  "sub.fact": {
+   "steps": [
+    "sub.fact"
+   ]
+  },
   "sub.lend": {
    "steps": [
     "sub.lend"
-   ]
-  },
-  "sub.w100": {
-   "steps": [
-    "sub.w100"
    ]
   },
   "test.divides": {
@@ -438,6 +513,11 @@
   "test.relation": {
    "steps": [
     "test.relation"
+   ]
+  },
+  "test.zero": {
+   "steps": [
+    "test.zero"
    ]
   },
   "unit.compare": {

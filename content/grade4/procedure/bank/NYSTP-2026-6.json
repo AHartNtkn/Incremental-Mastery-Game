@@ -21,7 +21,7 @@
       "given:of"
      ],
      "result": true,
-     "reason": "is 8 a multiple of 4? does 4 divide it?"
+     "reason": "is 8 in the 4s facts? does 4 divide it with nothing left?"
     },
     {
      "id": "s2",
@@ -31,7 +31,7 @@
       "given:m"
      ],
      "result": false,
-     "reason": "is 8 a factor of 36? does it divide 36?"
+     "reason": "is 36 in the 8s facts? does 8 divide it with nothing left?"
     },
     {
      "id": "s3",
@@ -41,7 +41,16 @@
       "step:s2"
      ],
      "result": true,
-     "reason": "both conditions must hold"
+     "reason": "the statement asks for both: a multiple, and not a factor"
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": true,
+     "reason": "write the answer"
     }
    ]
   }

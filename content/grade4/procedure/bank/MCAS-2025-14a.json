@@ -4,8 +4,11 @@
  "numbers": "generated from the description",
  "params": {},
  "givens": {
-  "marks": 3,
-  "per_mark": 2
+  "scale": {
+   "intervals": 2,
+   "level": 1
+  },
+  "label": 20
  },
  "traces": [
   {
@@ -13,13 +16,110 @@
    "steps": [
     {
      "id": "s1",
+     "rule": "cnt.intervals",
+     "inputs": [
+      "given:scale"
+     ],
+     "result": 2,
+     "reason": "count the equal intervals up to the labelled mark"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "given:label",
+      "step:s1"
+     ],
+     "result": 10,
+     "reason": "20 ÷ 2: 2 × 10 = 20"
+    },
+    {
+     "id": "s3",
+     "rule": "cnt.level",
+     "inputs": [
+      "given:scale"
+     ],
+     "result": 1,
+     "reason": "count the intervals up to the level"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write the amount in each, 10, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.decide_term",
+     "inputs": [
+      "step:s4#1"
+     ],
+     "result": "write a term",
+     "reason": "1 in the tens: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s4#1"
+     ],
+     "result": 10,
+     "reason": "1 tens is 10"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s4#0"
+     ],
+     "result": "no term",
+     "reason": "0 ones: nothing to write for this place",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s8",
      "rule": "mul.fact",
      "inputs": [
-      "given:marks",
-      "given:per_mark"
+      "step:s4#1",
+      "step:s3"
      ],
-     "result": 6,
-     "reason": "3 × 2"
+     "result": 1,
+     "reason": "10 × 1: first 1 × 1"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": 10,
+     "reason": "1 × 1 = 1, and these are tens: 10 × 1 = 10"
+    },
+    {
+     "id": "s10",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 10,
+     "reason": "write the answer"
     }
    ]
   }

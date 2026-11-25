@@ -21,23 +21,24 @@
       "given:c_d"
      ],
      "result": "scale one fraction",
-     "reason": "12 is a multiple of 3, so rewrite one fraction",
+     "reason": "12 is a multiple of 3: rewrite the fraction in 3ths as 12ths",
      "kind": "decision",
      "options": [
+      "already the same",
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "one denominator is a multiple of the other"
+     "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
      "id": "s2",
-     "rule": "div.w100",
+     "rule": "div.fact",
      "inputs": [
       "given:c_d",
       "given:a_d"
      ],
      "result": 4,
-     "reason": "12 ÷ 3: each part splits into 4"
+     "reason": "12 ÷ 3: 3 × 4 = 12"
     },
     {
      "id": "s3",
@@ -57,7 +58,7 @@
       "given:c_n"
      ],
      "result": "=",
-     "reason": "same size parts, so compare how many: 8 and 8"
+     "reason": "same-size parts, so compare how many: 8 and 8"
     },
     {
      "id": "s5",
@@ -67,6 +68,15 @@
      ],
      "result": true,
      "reason": "equal fractions have the same number of same-size parts"
+    },
+    {
+     "id": "s6",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s5"
+     ],
+     "result": true,
+     "reason": "write the answer"
     }
    ]
   }

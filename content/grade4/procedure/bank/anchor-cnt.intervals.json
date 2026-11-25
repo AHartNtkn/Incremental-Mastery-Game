@@ -1,0 +1,37 @@
+{
+ "id": "anchor-cnt.intervals",
+ "family": "step:cnt.intervals",
+ "numbers": "written (the inputs of MCAS-2025-14a step s1)",
+ "params": {},
+ "givens": {
+  "in0": {
+   "intervals": 2,
+   "level": 1
+  }
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.intervals",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": 2,
+     "reason": "count the equal intervals up to the labelled mark"
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": 2,
+     "reason": "write the answer"
+    }
+   ]
+  }
+ ]
+}

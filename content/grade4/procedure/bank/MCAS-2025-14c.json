@@ -8,7 +8,12 @@
   "from": "h",
   "to": "min",
   "extra": 45,
-  "relation": "join"
+  "story": [
+   {
+    "text": "The hours and the extra minutes together: how many minutes?",
+    "situation": "join"
+   }
+  ]
  },
  "traces": [
   {
@@ -34,62 +39,71 @@
       0,
       6
      ],
-     "reason": "write the number in one unit in the place-value chart, one digit per place"
+     "reason": "write the small units in one, 60, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
-     "rule": "mul.fact",
+     "rule": "pv.decide_term",
      "inputs": [
-      "step:s2#0",
-      "given:q"
+      "step:s2#1"
      ],
-     "result": 0,
-     "reason": "multiply the ones: 0 × 3"
+     "result": "write a term",
+     "reason": "6 in the tens: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
     },
     {
      "id": "s4",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 60,
+     "reason": "6 tens is 60"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": "no term",
+     "reason": "0 ones: nothing to write for this place",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s6",
      "rule": "mul.fact",
      "inputs": [
       "step:s2#1",
       "given:q"
      ],
      "result": 18,
-     "reason": "multiply the tens: 6 × 3"
-    },
-    {
-     "id": "s5",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s4"
-     ],
-     "result": 8,
-     "reason": "write the ones digit of 18 in the tens"
-    },
-    {
-     "id": "s6",
-     "rule": "pv.tens",
-     "inputs": [
-      "step:s4"
-     ],
-     "result": 1,
-     "reason": "and its tens digit in the hundreds"
+     "reason": "60 × 3: first 6 × 3"
     },
     {
      "id": "s7",
-     "rule": "pv.compose",
+     "rule": "pv.term_tens",
      "inputs": [
-      "step:s6",
-      "step:s5",
-      "step:s3"
+      "step:s6"
      ],
      "result": 180,
-     "reason": "read the product off the chart"
+     "reason": "6 × 3 = 18, and these are tens: 60 × 3 = 180"
     },
     {
      "id": "s8",
      "rule": "op.join",
      "inputs": [
-      "given:relation"
+      "given:story#0"
      ],
      "result": "+",
      "reason": "and the extra minutes on top: add",
@@ -100,7 +114,7 @@
       "×",
       "÷"
      ],
-     "feature": "parts are known, the whole is not"
+     "feature": "what the sentence asks for"
     },
     {
      "id": "s9",
@@ -113,7 +127,7 @@
       8,
       1
      ],
-     "reason": "write the first number in the place-value chart, one digit per place"
+     "reason": "write the minutes in the hours, 180, in the place-value chart, one digit per place"
     },
     {
      "id": "s10",
@@ -125,11 +139,11 @@
       5,
       4
      ],
-     "reason": "write the second number in the place-value chart, one digit per place"
+     "reason": "write the extra minutes, 45, in the place-value chart, one digit per place"
     },
     {
      "id": "s11",
-     "rule": "add.w100",
+     "rule": "add.fact",
      "inputs": [
       "step:s9#0",
       "step:s10#0"
@@ -139,7 +153,22 @@
     },
     {
      "id": "s12",
-     "rule": "add.w100",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "no carry",
+     "reason": "5 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
      "inputs": [
       "step:s9#1",
       "step:s10#1"
@@ -148,43 +177,82 @@
      "reason": "add the tens: 8 + 4"
     },
     {
-     "id": "s13",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s12"
-     ],
-     "result": 2,
-     "reason": "12 is too big for one place: keep its ones digit in the tens"
-    },
-    {
      "id": "s14",
-     "rule": "pv.tens",
+     "rule": "add.decide_carry",
      "inputs": [
-      "step:s12"
+      "step:s13"
      ],
-     "result": 1,
-     "reason": "carry the ten of 12 to the hundreds"
+     "result": "carry",
+     "reason": "12 is 10 or more: carry a ten to the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
     },
     {
      "id": "s15",
-     "rule": "add.w100",
+     "rule": "pv.ones",
      "inputs": [
-      "step:s9#2",
-      "step:s14"
+      "step:s13"
      ],
      "result": 2,
-     "reason": "add the carried 1 to the hundreds"
+     "reason": "keep the 2 in the tens"
     },
     {
      "id": "s16",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 1,
+     "reason": "the ten of 12 goes to the hundreds as 1"
+    },
+    {
+     "id": "s17",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9#2",
+      "step:s16"
+     ],
+     "result": 2,
+     "reason": "and the 1 carried into the hundreds: 1 + 1"
+    },
+    {
+     "id": "s18",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s17"
+     ],
+     "result": "no carry",
+     "reason": "2 is less than 10: it stays in the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s19",
      "rule": "pv.compose",
      "inputs": [
+      "step:s17",
       "step:s15",
-      "step:s13",
       "step:s11"
      ],
      "result": 225,
-     "reason": "read the sum off the chart"
+     "reason": "read the sum off the chart: 225"
+    },
+    {
+     "id": "s20",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": 225,
+     "reason": "write the answer"
     }
    ]
   }

@@ -4,8 +4,8 @@
  "numbers": "generated from the description",
  "params": {},
  "givens": {
-  "a": 84221,
-  "b": 22314,
+  "a": 95221,
+  "b": 23415,
   "digit": 1,
   "ratio": 10
  },
@@ -23,54 +23,83 @@
       1,
       2,
       2,
-      4,
-      8
+      5,
+      9
      ],
-     "reason": "write the first number in the place-value chart, one digit per place"
+     "reason": "write the first number, 95,221, in the place-value chart, one digit per place"
     },
     {
      "id": "s2",
+     "rule": "pv.place_of",
+     "inputs": [
+      "step:s1",
+      "given:digit"
+     ],
+     "result": 0,
+     "reason": "find the 1 in the first number"
+    },
+    {
+     "id": "s3",
      "rule": "pv.split",
      "inputs": [
       "given:b"
      ],
      "result": [
-      4,
+      5,
       1,
+      4,
       3,
-      2,
       2
      ],
-     "reason": "write the second number in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s3",
-     "rule": "pv.term_tens",
-     "inputs": [
-      "step:s2#1"
-     ],
-     "result": 10,
-     "reason": "the 1 in the second number is in the tens: worth 10"
+     "reason": "write the second number, 23,415, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
-     "rule": "pv.place_ratio",
+     "rule": "pv.place_of",
      "inputs": [
       "step:s3",
+      "given:digit"
+     ],
+     "result": 1,
+     "reason": "find the 1 in the second number"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s3#1"
+     ],
+     "result": 10,
+     "reason": "the 1 is in the tens: it is worth 10"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.place_ratio",
+     "inputs": [
+      "step:s5",
       "step:s1#0"
      ],
      "result": 10,
      "reason": "10 is 10 times 1: each place is ten times the one to its right"
     },
     {
-     "id": "s5",
+     "id": "s7",
      "rule": "test.equal",
      "inputs": [
-      "step:s4",
+      "step:s6",
       "given:ratio"
      ],
      "result": true,
-     "reason": "the statement says 10 times; it is 10 times"
+     "reason": "it is 10 times; the statement says 10 times"
+    },
+    {
+     "id": "s8",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": true,
+     "reason": "write the answer"
     }
    ]
   }

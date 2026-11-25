@@ -7,8 +7,16 @@
   "a": 4,
   "b": 12,
   "c": 3,
-  "relation1": "equal_groups_total",
-  "relation2": "share_equally"
+  "story": [
+   {
+    "text": "There are equal groups. How many in all?",
+    "situation": "equal_groups_total"
+   },
+   {
+    "text": "They are shared equally. How many in each share?",
+    "situation": "share_equally"
+   }
+  ]
  },
  "traces": [
   {
@@ -18,7 +26,7 @@
      "id": "s1",
      "rule": "op.equal_groups_total",
      "inputs": [
-      "given:relation1"
+      "given:story#0"
      ],
      "result": "×",
      "reason": "equal groups, total unknown: multiply",
@@ -29,7 +37,7 @@
       "×",
       "÷"
      ],
-     "feature": "equal groups; the total is unknown"
+     "feature": "what the sentence asks for"
     },
     {
      "id": "s2",
@@ -41,43 +49,148 @@
       2,
       1
      ],
-     "reason": "write the second number in the place-value chart, one digit per place"
+     "reason": "write the second factor, 12, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
-     "rule": "mul.fact",
+     "rule": "pv.decide_term",
      "inputs": [
-      "step:s2#0",
-      "given:a"
+      "step:s2#1"
      ],
-     "result": 8,
-     "reason": "multiply the ones: 2 × 4"
+     "result": "write a term",
+     "reason": "1 in the tens: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
     },
     {
      "id": "s4",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 10,
+     "reason": "1 tens is 10"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.decide_term",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": "write a term",
+     "reason": "2 in the ones: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s6",
      "rule": "mul.fact",
      "inputs": [
       "step:s2#1",
       "given:a"
      ],
      "result": 4,
-     "reason": "multiply the tens: 1 × 4"
+     "reason": "10 × 4: first 1 × 4"
     },
     {
-     "id": "s5",
+     "id": "s7",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 40,
+     "reason": "1 × 4 = 4, and these are tens: 10 × 4 = 40"
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#0",
+      "given:a"
+     ],
+     "result": 8,
+     "reason": "2 × 4: first 2 × 4"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": [
+      0,
+      4
+     ],
+     "reason": "write the total so far, 40, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      8
+     ],
+     "reason": "write the next of the partial products, 8, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s11",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9#0",
+      "step:s10#0"
+     ],
+     "result": 8,
+     "reason": "add the ones: 0 + 8"
+    },
+    {
+     "id": "s12",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "no carry",
+     "reason": "8 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s13",
+     "rule": "copy",
+     "inputs": [
+      "step:s9#1"
+     ],
+     "result": 4,
+     "reason": "nothing to add in the tens: bring the 4 down"
+    },
+    {
+     "id": "s14",
      "rule": "pv.compose",
      "inputs": [
-      "step:s4",
-      "step:s3"
+      "step:s13",
+      "step:s11"
      ],
      "result": 48,
-     "reason": "read the product off the chart"
+     "reason": "read the sum off the chart: 48"
     },
     {
-     "id": "s6",
+     "id": "s15",
      "rule": "op.share_equally",
      "inputs": [
-      "given:relation2"
+      "given:story#1"
      ],
      "result": "÷",
      "reason": "shared equally: divide",
@@ -88,17 +201,245 @@
       "×",
       "÷"
      ],
-     "feature": "a total split into equal parts"
+     "feature": "what the sentence asks for"
     },
     {
-     "id": "s7",
-     "rule": "div.w100",
+     "id": "s16",
+     "rule": "div.decide_divide",
      "inputs": [
-      "step:s5",
+      "step:s13",
       "given:c"
      ],
+     "result": "divide",
+     "reason": "4 tens is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s17",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s13",
+      "given:c"
+     ],
+     "result": 1,
+     "reason": "how many 3s fit in 4? 1, so 10 in each group"
+    },
+    {
+     "id": "s18",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s17",
+      "given:c"
+     ],
+     "result": 3,
+     "reason": "1 × 3 = 3"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s18"
+     ],
+     "result": 30,
+     "reason": "3 tens are used up: 10 × 3 = 30"
+    },
+    {
+     "id": "s20",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": [
+      0,
+      3
+     ],
+     "reason": "write what is used, 30, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s21",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s11",
+      "step:s20#0"
+     ],
+     "result": "no regroup",
+     "reason": "8 is at least 0, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s22",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s11",
+      "step:s20#0"
+     ],
+     "result": 8,
+     "reason": "subtract the ones: 8 − 0"
+    },
+    {
+     "id": "s23",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s13",
+      "step:s20#1"
+     ],
+     "result": "no regroup",
+     "reason": "4 is at least 3, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s24",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s13",
+      "step:s20#1"
+     ],
+     "result": 1,
+     "reason": "subtract the tens: 4 − 3"
+    },
+    {
+     "id": "s25",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s24",
+      "step:s22"
+     ],
+     "result": 18,
+     "reason": "what is left has 18 ones"
+    },
+    {
+     "id": "s26",
+     "rule": "div.decide_divide",
+     "inputs": [
+      "step:s25",
+      "given:c"
+     ],
+     "result": "divide",
+     "reason": "18 ones is at least 3: make groups of 3",
+     "kind": "decision",
+     "options": [
+      "divide",
+      "zero in this place"
+     ],
+     "feature": "the number of these units is less than the divisor"
+    },
+    {
+     "id": "s27",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s25",
+      "given:c"
+     ],
+     "result": 6,
+     "reason": "how many 3s fit in 18? 6, so 6 in each group"
+    },
+    {
+     "id": "s28",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s27",
+      "given:c"
+     ],
+     "result": 18,
+     "reason": "6 × 3 = 18"
+    },
+    {
+     "id": "s29",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": [
+      8,
+      1
+     ],
+     "reason": "write what is used, 18, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s30",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s22",
+      "step:s29#0"
+     ],
+     "result": "no regroup",
+     "reason": "8 is at least 8, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s31",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s22",
+      "step:s29#0"
+     ],
+     "result": 0,
+     "reason": "subtract the ones: 8 − 8"
+    },
+    {
+     "id": "s32",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s24",
+      "step:s29#1"
+     ],
+     "result": "no regroup",
+     "reason": "1 is at least 1, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s33",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s24",
+      "step:s29#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens: 1 − 1"
+    },
+    {
+     "id": "s34",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s17",
+      "step:s27"
+     ],
      "result": 16,
-     "reason": "48 ÷ 3"
+     "reason": "read the quotient: the groups from each place off the chart: 16"
+    },
+    {
+     "id": "s35",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s34"
+     ],
+     "result": 16,
+     "reason": "write the answer"
     }
    ]
   }

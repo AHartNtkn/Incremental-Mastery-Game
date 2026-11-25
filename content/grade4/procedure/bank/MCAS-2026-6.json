@@ -1,12 +1,18 @@
 {
  "id": "MCAS-2026-6",
  "family": "frac_plot",
- "numbers": "released",
- "params": {},
+ "numbers": "generated from the description",
+ "params": {
+  "n": 5,
+  "d": 3,
+  "mult": 2
+ },
  "givens": {
   "n": 5,
   "d": 3,
-  "tpw": 3
+  "line": {
+   "intervals": 6
+  }
  },
  "traces": [
   {
@@ -14,12 +20,50 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "copy",
+     "rule": "cnt.intervals",
      "inputs": [
-      "given:n"
+      "given:line"
      ],
-     "result": 5,
-     "reason": "each tick is one 1/3: count 5 ticks"
+     "result": 6,
+     "reason": "count the equal intervals from 0 to 1"
+    },
+    {
+     "id": "s2",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s1",
+      "given:d"
+     ],
+     "result": 2,
+     "reason": "6 ÷ 3: 3 × 2 = 6"
+    },
+    {
+     "id": "s3",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:n",
+      "step:s2"
+     ],
+     "result": 10,
+     "reason": "5 × 2"
+    },
+    {
+     "id": "s4",
+     "rule": "line.count_on",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": 10,
+     "reason": "each 1/3 is 2 ticks: count 10 ticks from 0"
+    },
+    {
+     "id": "s5",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 10,
+     "reason": "write the answer"
     }
    ]
   }

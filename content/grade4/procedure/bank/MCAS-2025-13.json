@@ -4,8 +4,7 @@
  "numbers": "released",
  "params": {},
  "givens": {
-  "x": "0.09",
-  "hundred": 100
+  "x": "0.09"
  },
  "traces": [
   {
@@ -13,31 +12,43 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "dec.hundredths",
+     "rule": "dec.read",
      "inputs": [
       "given:x"
      ],
-     "result": 9,
-     "reason": "0.09 is how many hundredths?"
+     "result": [
+      9,
+      100
+     ],
+     "reason": "0.09: 9 hundredths"
     },
     {
      "id": "s2",
      "rule": "cnt.prev",
      "inputs": [
-      "step:s1"
+      "step:s1#0"
      ],
      "result": 8,
-     "reason": "one hundredth less than 9 is 8"
+     "reason": "one less: 8"
     },
     {
      "id": "s3",
      "rule": "dec.write",
      "inputs": [
       "step:s2",
-      "given:hundred"
+      "step:s1#1"
      ],
      "result": "0.08",
      "reason": "8 hundredths as a decimal"
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": "0.08",
+     "reason": "write the answer"
     }
    ]
   }

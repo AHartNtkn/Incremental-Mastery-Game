@@ -10,7 +10,12 @@
   "known": [
    29
   ],
-  "relation": "take_away"
+  "story": [
+   {
+    "text": "The angle is made of parts; one part is not known. How big is it?",
+    "situation": "missing_part"
+   }
+  ]
  },
  "traces": [
   {
@@ -18,9 +23,9 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "op.take_away",
+     "rule": "op.missing_part",
      "inputs": [
-      "given:relation"
+      "given:story#0"
      ],
      "result": "−",
      "reason": "the parts add up to the whole angle, so take the known parts away",
@@ -31,7 +36,7 @@
       "×",
       "÷"
      ],
-     "feature": "a whole and some of its parts are known"
+     "feature": "what the sentence asks for"
     },
     {
      "id": "s2",
@@ -44,7 +49,7 @@
       6,
       3
      ],
-     "reason": "write the larger number in the place-value chart, one digit per place"
+     "reason": "write the degrees left, 360, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
@@ -56,7 +61,7 @@
       9,
       2
      ],
-     "reason": "write the number taken away in the place-value chart, one digit per place"
+     "reason": "write a known part, 29, in the place-value chart, one digit per place"
     },
     {
      "id": "s4",
@@ -76,6 +81,21 @@
     },
     {
      "id": "s5",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": "take one here",
+     "reason": "the tens hold 6: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0"
+    },
+    {
+     "id": "s6",
      "rule": "sub.lend",
      "inputs": [
       "step:s2#1"
@@ -84,7 +104,7 @@
      "reason": "take one from the tens: 6 becomes 5"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "pv.add_ten",
      "inputs": [
       "step:s2#0"
@@ -93,20 +113,20 @@
      "reason": "the ten you took joins the ones: 0 becomes 10"
     },
     {
-     "id": "s7",
-     "rule": "sub.w100",
+     "id": "s8",
+     "rule": "sub.fact",
      "inputs": [
-      "step:s6",
+      "step:s7",
       "step:s3#0"
      ],
      "result": 1,
      "reason": "subtract the ones: 10 − 9"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s5",
+      "step:s6",
       "step:s3#1"
      ],
      "result": "no regroup",
@@ -119,17 +139,17 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s9",
-     "rule": "sub.w100",
+     "id": "s10",
+     "rule": "sub.fact",
      "inputs": [
-      "step:s5",
+      "step:s6",
       "step:s3#1"
      ],
      "result": 3,
      "reason": "subtract the tens: 5 − 2"
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "copy",
      "inputs": [
       "step:s2#2"
@@ -138,15 +158,24 @@
      "reason": "nothing to take from the hundreds: bring the 3 down"
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "pv.compose",
      "inputs": [
+      "step:s11",
       "step:s10",
-      "step:s9",
-      "step:s7"
+      "step:s8"
      ],
      "result": 331,
-     "reason": "read the difference off the chart"
+     "reason": "read the difference off the chart: 331"
+    },
+    {
+     "id": "s13",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 331,
+     "reason": "write the answer"
     }
    ]
   }

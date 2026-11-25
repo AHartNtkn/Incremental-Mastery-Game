@@ -21,13 +21,14 @@
       "given:c_d"
      ],
      "result": "use the product of the denominators",
-     "reason": "neither 10 nor 6 is a multiple of the other, so use 10 × 6",
+     "reason": "neither 10 nor 6 is a multiple of the other: use 10 × 6",
      "kind": "decision",
      "options": [
+      "already the same",
       "scale one fraction",
       "use the product of the denominators"
      ],
-     "feature": "one denominator is a multiple of the other"
+     "feature": "the denominators are equal, or one is a multiple of the other"
     },
     {
      "id": "s2",
@@ -39,40 +40,68 @@
       0,
       1
      ],
-     "reason": "write the first denominator in the place-value chart, one digit per place"
+     "reason": "write the first denominator, 10, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
-     "rule": "mul.fact",
+     "rule": "pv.decide_term",
      "inputs": [
-      "step:s2#0",
-      "given:c_d"
+      "step:s2#1"
      ],
-     "result": 0,
-     "reason": "multiply the ones: 0 × 6"
+     "result": "write a term",
+     "reason": "1 in the tens: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
     },
     {
      "id": "s4",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 10,
+     "reason": "1 tens is 10"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": "no term",
+     "reason": "0 ones: nothing to write for this place",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s6",
      "rule": "mul.fact",
      "inputs": [
       "step:s2#1",
       "given:c_d"
      ],
      "result": 6,
-     "reason": "multiply the tens: 1 × 6"
+     "reason": "10 × 6: first 1 × 6"
     },
     {
-     "id": "s5",
-     "rule": "pv.compose",
+     "id": "s7",
+     "rule": "pv.term_tens",
      "inputs": [
-      "step:s4",
-      "step:s3"
+      "step:s6"
      ],
      "result": 60,
-     "reason": "read the product off the chart"
+     "reason": "1 × 6 = 6, and these are tens: 10 × 6 = 60"
     },
     {
-     "id": "s6",
+     "id": "s8",
      "rule": "mul.fact",
      "inputs": [
       "given:a_n",
@@ -82,65 +111,90 @@
      "reason": "5 × 6"
     },
     {
-     "id": "s7",
-     "rule": "pv.split",
-     "inputs": [
-      "given:a_d"
-     ],
-     "result": [
-      0,
-      1
-     ],
-     "reason": "write the first denominator in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s8",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s7#0",
-      "given:c_n"
-     ],
-     "result": 0,
-     "reason": "multiply the ones: 0 × 3"
-    },
-    {
      "id": "s9",
-     "rule": "mul.fact",
+     "rule": "pv.decide_term",
      "inputs": [
-      "step:s7#1",
-      "given:c_n"
+      "step:s2#1"
      ],
-     "result": 3,
-     "reason": "multiply the tens: 1 × 3"
+     "result": "write a term",
+     "reason": "1 in the tens: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
     },
     {
      "id": "s10",
-     "rule": "pv.compose",
+     "rule": "pv.term_tens",
      "inputs": [
-      "step:s9",
-      "step:s8"
+      "step:s2#1"
      ],
-     "result": 30,
-     "reason": "read the product off the chart"
+     "result": 10,
+     "reason": "1 tens is 10"
     },
     {
      "id": "s11",
-     "rule": "cmp.whole",
+     "rule": "pv.decide_no_term",
      "inputs": [
-      "step:s6",
-      "step:s10"
+      "step:s2#0"
      ],
-     "result": "=",
-     "reason": "same size parts, so compare how many: 30 and 30"
+     "result": "no term",
+     "reason": "0 ones: nothing to write for this place",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
     },
     {
      "id": "s12",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#1",
+      "given:c_n"
+     ],
+     "result": 3,
+     "reason": "10 × 3: first 1 × 3"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 30,
+     "reason": "1 × 3 = 3, and these are tens: 10 × 3 = 30"
+    },
+    {
+     "id": "s14",
+     "rule": "cmp.whole",
+     "inputs": [
+      "step:s8",
+      "step:s13"
+     ],
+     "result": "=",
+     "reason": "same-size parts, so compare how many: 30 and 30"
+    },
+    {
+     "id": "s15",
      "rule": "test.is_equal",
      "inputs": [
-      "step:s11"
+      "step:s14"
      ],
      "result": true,
      "reason": "equal fractions have the same number of same-size parts"
+    },
+    {
+     "id": "s16",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": true,
+     "reason": "write the answer"
     }
    ]
   }

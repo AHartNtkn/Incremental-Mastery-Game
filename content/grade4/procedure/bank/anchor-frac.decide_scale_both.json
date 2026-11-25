@@ -1,0 +1,43 @@
+{
+ "id": "anchor-frac.decide_scale_both",
+ "family": "step:frac.decide_scale_both",
+ "numbers": "written (the inputs of MCAS-2024-25 step s1)",
+ "params": {},
+ "givens": {
+  "in0": 4,
+  "in1": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_scale_both",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 4 nor 5 is a multiple of the other: use 4 × 5",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "write the answer"
+    }
+   ]
+  }
+ ]
+}

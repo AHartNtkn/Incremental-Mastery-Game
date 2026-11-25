@@ -29,7 +29,7 @@
       1,
       8
      ],
-     "reason": "write the number in the place-value chart, one digit per place"
+     "reason": "write the number, 816,280, in the place-value chart, one digit per place"
     },
     {
      "id": "s2",
@@ -38,7 +38,7 @@
       "step:s1#4"
      ],
      "result": "round down",
-     "reason": "the digit after the hundred-thousands is 1, less than 5, so round down",
+     "reason": "the digit after the hundred-thousands is 1, less than 5: round down, the hundred-thousands stay",
      "kind": "decision",
      "options": [
       "round up",
@@ -48,23 +48,90 @@
     },
     {
      "id": "s3",
-     "rule": "rnd.down",
+     "rule": "pv.zero_out",
      "inputs": [
-      "given:n",
-      "given:unit"
+      "step:s1#0"
      ],
-     "result": 800000,
-     "reason": "keep the hundred-thousands as it is and put zeros after it"
+     "result": 0,
+     "reason": "0 in the ones"
     },
     {
      "id": "s4",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": 0,
+     "reason": "0 in the hundreds"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": 0,
+     "reason": "0 in the thousands"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s1#4"
+     ],
+     "result": 0,
+     "reason": "0 in the ten-thousands"
+    },
+    {
+     "id": "s8",
+     "rule": "copy",
+     "inputs": [
+      "step:s1#5"
+     ],
+     "result": 8,
+     "reason": "the hundred-thousands stay 8"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s8",
+      "step:s7",
+      "step:s6",
+      "step:s5",
+      "step:s4",
+      "step:s3"
+     ],
+     "result": 800000,
+     "reason": "read the rounded number off the chart: 800000"
+    },
+    {
+     "id": "s10",
      "rule": "test.equal",
      "inputs": [
-      "step:s3",
+      "step:s9",
       "given:target"
      ],
      "result": true,
-     "reason": "compare 800000 with 800000"
+     "reason": "it rounds to 800,000; the statement says 800,000"
+    },
+    {
+     "id": "s11",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": true,
+     "reason": "write the answer"
     }
    ]
   }

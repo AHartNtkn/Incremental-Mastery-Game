@@ -20,7 +20,7 @@
       "given:a_n"
      ],
      "result": 35,
-     "reason": "7 groups of 5 parts: 7 × 5"
+     "reason": "7 × 5"
     },
     {
      "id": "s2",
@@ -30,7 +30,7 @@
       "given:a_d"
      ],
      "result": 5,
-     "reason": "how many wholes (6 parts each) are in 35 parts? 5"
+     "reason": "how many 6s fit in 35? 5"
     },
     {
      "id": "s3",
@@ -40,24 +40,90 @@
       "given:a_d"
      ],
      "result": 30,
-     "reason": "5 wholes use 30 parts"
+     "reason": "5 groups of 6 use up 30"
     },
     {
      "id": "s4",
-     "rule": "sub.w100",
+     "rule": "pv.split",
      "inputs": [
-      "step:s1",
-      "step:s3"
+      "step:s1"
      ],
-     "result": 5,
-     "reason": "parts left over: 35 − 30"
+     "result": [
+      5,
+      3
+     ],
+     "reason": "write what there is, 35, in the place-value chart, one digit per place"
     },
     {
      "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      0,
+      3
+     ],
+     "reason": "write what is used, 30, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s4#0",
+      "step:s5#0"
+     ],
+     "result": "no regroup",
+     "reason": "5 is at least 0, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#0",
+      "step:s5#0"
+     ],
+     "result": 5,
+     "reason": "subtract the ones: 5 − 0"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s4#1",
+      "step:s5#1"
+     ],
+     "result": "no regroup",
+     "reason": "3 is at least 3, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s9",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s5#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens: 3 − 3"
+    },
+    {
+     "id": "s10",
      "rule": "ans.state",
      "inputs": [
       "step:s2",
-      "step:s4",
+      "step:s7",
       "given:a_d"
      ],
      "result": [
@@ -65,7 +131,7 @@
       5,
       6
      ],
-     "reason": "5 5/6"
+     "reason": "5 wholes of 6 parts and 5 parts over"
     }
    ]
   }

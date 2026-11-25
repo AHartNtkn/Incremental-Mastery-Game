@@ -1,10 +1,10 @@
 {
  "id": "anchor-pv.ones",
  "family": "step:pv.ones",
- "numbers": "written (inputs of MCAS-2024-32 step s4)",
+ "numbers": "written (the inputs of MCAS-2024-33 step s7)",
  "params": {},
  "givens": {
-  "in0": 24
+  "in0": 10
  },
  "traces": [
   {
@@ -16,8 +16,17 @@
      "inputs": [
       "given:in0"
      ],
-     "result": 4,
-     "reason": "keep the ones digit of 24 in the ones"
+     "result": 0,
+     "reason": "keep the 0 in the tens"
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": 0,
+     "reason": "write the answer"
     }
    ]
   }

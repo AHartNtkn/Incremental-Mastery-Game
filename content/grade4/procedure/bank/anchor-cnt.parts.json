@@ -1,0 +1,37 @@
+{
+ "id": "anchor-cnt.parts",
+ "family": "step:cnt.parts",
+ "numbers": "written (the inputs of NYSTP-2026-37 step s1)",
+ "params": {},
+ "givens": {
+  "in0": [
+   12,
+   12
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cnt.parts",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": 12,
+     "reason": "shape 1: count its equal parts"
+    },
+    {
+     "id": "s2",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": 12,
+     "reason": "write the answer"
+    }
+   ]
+  }
+ ]
+}

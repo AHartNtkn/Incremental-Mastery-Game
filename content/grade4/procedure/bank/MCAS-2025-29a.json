@@ -7,9 +7,20 @@
   "n": 29,
   "p1": 4,
   "p2": 2,
-  "relation_p1": "equal_groups_total",
-  "relation_p2": "equal_groups_total",
-  "relation_total": "join"
+  "story": [
+   {
+    "text": "There are equal groups. How many in all?",
+    "situation": "equal_groups_total"
+   },
+   {
+    "text": "There are equal groups. How many in all?",
+    "situation": "equal_groups_total"
+   },
+   {
+    "text": "The amounts together: how much in all?",
+    "situation": "join"
+   }
+  ]
  },
  "traces": [
   {
@@ -19,7 +30,7 @@
      "id": "s1",
      "rule": "op.equal_groups_total",
      "inputs": [
-      "given:relation_p1"
+      "given:story#0"
      ],
      "result": "×",
      "reason": "the same price for each: multiply",
@@ -30,7 +41,7 @@
       "×",
       "÷"
      ],
-     "feature": "equal groups; the total is unknown"
+     "feature": "what the sentence asks for"
     },
     {
      "id": "s2",
@@ -42,35 +53,46 @@
       9,
       2
      ],
-     "reason": "write the first number in the place-value chart, one digit per place"
+     "reason": "write the number of items, 29, in the place-value chart, one digit per place"
     },
     {
      "id": "s3",
-     "rule": "mul.fact",
+     "rule": "pv.decide_term",
      "inputs": [
-      "step:s2#0",
-      "given:p1"
+      "step:s2#1"
      ],
-     "result": 36,
-     "reason": "multiply the ones: 9 × 4"
+     "result": "write a term",
+     "reason": "2 in the tens: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
     },
     {
      "id": "s4",
-     "rule": "pv.ones",
+     "rule": "pv.term_tens",
      "inputs": [
-      "step:s3"
+      "step:s2#1"
      ],
-     "result": 6,
-     "reason": "keep the ones digit of 36 in the ones"
+     "result": 20,
+     "reason": "2 tens is 20"
     },
     {
      "id": "s5",
-     "rule": "pv.tens",
+     "rule": "pv.decide_term",
      "inputs": [
-      "step:s3"
+      "step:s2#0"
      ],
-     "result": 3,
-     "reason": "carry the 3 to the tens"
+     "result": "write a term",
+     "reason": "9 in the ones: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
     },
     {
      "id": "s6",
@@ -80,52 +102,144 @@
       "given:p1"
      ],
      "result": 8,
-     "reason": "multiply the tens: 2 × 4"
+     "reason": "20 × 4: first 2 × 4"
     },
     {
      "id": "s7",
-     "rule": "add.w100",
+     "rule": "pv.term_tens",
      "inputs": [
-      "step:s6",
-      "step:s5"
+      "step:s6"
      ],
-     "result": 11,
-     "reason": "add the 3 carried from the ones"
+     "result": 80,
+     "reason": "2 × 4 = 8, and these are tens: 20 × 4 = 80"
     },
     {
      "id": "s8",
-     "rule": "pv.ones",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s7"
+      "step:s2#0",
+      "given:p1"
      ],
-     "result": 1,
-     "reason": "write the ones digit of 11 in the tens"
+     "result": 36,
+     "reason": "9 × 4: first 9 × 4"
     },
     {
      "id": "s9",
-     "rule": "pv.tens",
+     "rule": "pv.split",
      "inputs": [
       "step:s7"
      ],
-     "result": 1,
-     "reason": "and its tens digit in the hundreds"
+     "result": [
+      0,
+      8
+     ],
+     "reason": "write the total so far, 80, in the place-value chart, one digit per place"
     },
     {
      "id": "s10",
-     "rule": "pv.compose",
+     "rule": "pv.split",
      "inputs": [
-      "step:s9",
-      "step:s8",
-      "step:s4"
+      "step:s8"
      ],
-     "result": 116,
-     "reason": "read the product off the chart"
+     "result": [
+      6,
+      3
+     ],
+     "reason": "write the next of the partial products, 36, in the place-value chart, one digit per place"
     },
     {
      "id": "s11",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9#0",
+      "step:s10#0"
+     ],
+     "result": 6,
+     "reason": "add the ones: 0 + 6"
+    },
+    {
+     "id": "s12",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": "no carry",
+     "reason": "6 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s9#1",
+      "step:s10#1"
+     ],
+     "result": 11,
+     "reason": "add the tens: 8 + 3"
+    },
+    {
+     "id": "s14",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": "carry",
+     "reason": "11 is 10 or more: carry a ten to the hundreds",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 1,
+     "reason": "keep the 1 in the tens"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": 1,
+     "reason": "the ten of 11 goes to the hundreds as 1"
+    },
+    {
+     "id": "s17",
+     "rule": "copy",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": 1,
+     "reason": "write the carried 1 in the hundreds"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s17",
+      "step:s15",
+      "step:s11"
+     ],
+     "result": 116,
+     "reason": "read the sum off the chart: 116"
+    },
+    {
+     "id": "s19",
      "rule": "op.equal_groups_total",
      "inputs": [
-      "given:relation_p2"
+      "given:story#1"
      ],
      "result": "×",
      "reason": "the same price for each: multiply",
@@ -136,83 +250,165 @@
       "×",
       "÷"
      ],
-     "feature": "equal groups; the total is unknown"
+     "feature": "what the sentence asks for"
     },
     {
-     "id": "s12",
-     "rule": "pv.split",
+     "id": "s20",
+     "rule": "pv.decide_term",
      "inputs": [
-      "given:n"
+      "step:s2#1"
      ],
-     "result": [
-      9,
-      2
+     "result": "write a term",
+     "reason": "2 in the tens: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
      ],
-     "reason": "write the first number in the place-value chart, one digit per place"
+     "feature": "the digit in this place is not 0"
     },
     {
-     "id": "s13",
+     "id": "s21",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 20,
+     "reason": "2 tens is 20"
+    },
+    {
+     "id": "s22",
+     "rule": "pv.decide_term",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": "write a term",
+     "reason": "9 in the ones: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s23",
      "rule": "mul.fact",
      "inputs": [
-      "step:s12#0",
-      "given:p2"
-     ],
-     "result": 18,
-     "reason": "multiply the ones: 9 × 2"
-    },
-    {
-     "id": "s14",
-     "rule": "pv.ones",
-     "inputs": [
-      "step:s13"
-     ],
-     "result": 8,
-     "reason": "keep the ones digit of 18 in the ones"
-    },
-    {
-     "id": "s15",
-     "rule": "pv.tens",
-     "inputs": [
-      "step:s13"
-     ],
-     "result": 1,
-     "reason": "carry the 1 to the tens"
-    },
-    {
-     "id": "s16",
-     "rule": "mul.fact",
-     "inputs": [
-      "step:s12#1",
+      "step:s2#1",
       "given:p2"
      ],
      "result": 4,
-     "reason": "multiply the tens: 2 × 2"
+     "reason": "20 × 2: first 2 × 2"
     },
     {
-     "id": "s17",
-     "rule": "add.w100",
+     "id": "s24",
+     "rule": "pv.term_tens",
      "inputs": [
-      "step:s16",
-      "step:s15"
+      "step:s23"
+     ],
+     "result": 40,
+     "reason": "2 × 2 = 4, and these are tens: 20 × 2 = 40"
+    },
+    {
+     "id": "s25",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s2#0",
+      "given:p2"
+     ],
+     "result": 18,
+     "reason": "9 × 2: first 9 × 2"
+    },
+    {
+     "id": "s26",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": [
+      0,
+      4
+     ],
+     "reason": "write the total so far, 40, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s27",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": [
+      8,
+      1
+     ],
+     "reason": "write the next of the partial products, 18, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s28",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s26#0",
+      "step:s27#0"
+     ],
+     "result": 8,
+     "reason": "add the ones: 0 + 8"
+    },
+    {
+     "id": "s29",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": "no carry",
+     "reason": "8 is less than 10: it stays in the ones",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s30",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s26#1",
+      "step:s27#1"
      ],
      "result": 5,
-     "reason": "add the 1 carried from the ones"
+     "reason": "add the tens: 4 + 1"
     },
     {
-     "id": "s18",
+     "id": "s31",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s30"
+     ],
+     "result": "no carry",
+     "reason": "5 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s32",
      "rule": "pv.compose",
      "inputs": [
-      "step:s17",
-      "step:s14"
+      "step:s30",
+      "step:s28"
      ],
      "result": 58,
-     "reason": "read the product off the chart"
+     "reason": "read the sum off the chart: 58"
     },
     {
-     "id": "s19",
+     "id": "s33",
      "rule": "op.join",
      "inputs": [
-      "given:relation_total"
+      "given:story#2"
      ],
      "result": "+",
      "reason": "both costs together: add",
@@ -223,100 +419,105 @@
       "×",
       "÷"
      ],
-     "feature": "parts are known, the whole is not"
+     "feature": "what the sentence asks for"
     },
     {
-     "id": "s20",
-     "rule": "pv.split",
+     "id": "s34",
+     "rule": "add.fact",
      "inputs": [
-      "step:s10"
-     ],
-     "result": [
-      6,
-      1,
-      1
-     ],
-     "reason": "write the first number in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s21",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s18"
-     ],
-     "result": [
-      8,
-      5
-     ],
-     "reason": "write the second number in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s22",
-     "rule": "add.w100",
-     "inputs": [
-      "step:s20#0",
-      "step:s21#0"
+      "step:s11",
+      "step:s28"
      ],
      "result": 14,
      "reason": "add the ones: 6 + 8"
     },
     {
-     "id": "s23",
+     "id": "s35",
+     "rule": "add.decide_carry",
+     "inputs": [
+      "step:s34"
+     ],
+     "result": "carry",
+     "reason": "14 is 10 or more: carry a ten to the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s36",
      "rule": "pv.ones",
      "inputs": [
-      "step:s22"
+      "step:s34"
      ],
      "result": 4,
-     "reason": "14 is too big for one place: keep its ones digit in the ones"
+     "reason": "keep the 4 in the ones"
     },
     {
-     "id": "s24",
+     "id": "s37",
      "rule": "pv.tens",
      "inputs": [
-      "step:s22"
+      "step:s34"
      ],
      "result": 1,
-     "reason": "carry the ten of 14 to the tens"
+     "reason": "the ten of 14 goes to the tens as 1"
     },
     {
-     "id": "s25",
-     "rule": "add.w100",
+     "id": "s38",
+     "rule": "add.fact",
      "inputs": [
-      "step:s20#1",
-      "step:s21#1"
+      "step:s15",
+      "step:s30"
      ],
      "result": 6,
      "reason": "add the tens: 1 + 5"
     },
     {
-     "id": "s26",
-     "rule": "add.w100",
+     "id": "s39",
+     "rule": "add.fact",
      "inputs": [
-      "step:s25",
-      "step:s24"
+      "step:s38",
+      "step:s37"
      ],
      "result": 7,
-     "reason": "add the 1 carried into the tens"
+     "reason": "and the 1 carried into the tens: 6 + 1"
     },
     {
-     "id": "s27",
-     "rule": "copy",
+     "id": "s40",
+     "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s20#2"
+      "step:s39"
      ],
-     "result": 1,
-     "reason": "nothing to add in the hundreds: bring the 1 down"
+     "result": "no carry",
+     "reason": "7 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s28",
+     "id": "s41",
      "rule": "pv.compose",
      "inputs": [
-      "step:s27",
-      "step:s26",
-      "step:s23"
+      "step:s17",
+      "step:s39",
+      "step:s36"
      ],
      "result": 174,
-     "reason": "read the sum off the chart"
+     "reason": "read the sum off the chart: 174"
+    },
+    {
+     "id": "s42",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": 174,
+     "reason": "write the answer"
     }
    ]
   }

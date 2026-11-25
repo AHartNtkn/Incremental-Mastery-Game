@@ -23,94 +23,99 @@
       6,
       4
      ],
-     "reason": "write the first number in the place-value chart, one digit per place"
+     "reason": "write the first number, 4,699, in the place-value chart, one digit per place"
     },
     {
      "id": "s2",
+     "rule": "pv.decide_term",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": "write a term",
+     "reason": "4 in the thousands: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s3",
      "rule": "pv.term_thousands",
      "inputs": [
       "step:s1#3"
      ],
      "result": 4000,
-     "reason": "4 in the thousands is worth 4000"
+     "reason": "4 thousands is 4,000"
     },
     {
-     "id": "s3",
+     "id": "s4",
+     "rule": "pv.decide_term",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": "write a term",
+     "reason": "6 in the hundreds: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s5",
      "rule": "pv.term_hundreds",
      "inputs": [
       "step:s1#2"
      ],
      "result": 600,
-     "reason": "6 in the hundreds is worth 600"
+     "reason": "6 hundreds is 600"
     },
     {
-     "id": "s4",
+     "id": "s6",
+     "rule": "pv.decide_term",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": "write a term",
+     "reason": "9 in the tens: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s7",
      "rule": "pv.term_tens",
      "inputs": [
       "step:s1#1"
      ],
      "result": 90,
-     "reason": "9 in the tens is worth 90"
-    },
-    {
-     "id": "s5",
-     "rule": "pv.split",
-     "inputs": [
-      "given:b"
-     ],
-     "result": [
-      0,
-      8,
-      7,
-      4
-     ],
-     "reason": "write the second number in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s6",
-     "rule": "pv.term_thousands",
-     "inputs": [
-      "step:s5#3"
-     ],
-     "result": 4000,
-     "reason": "4 in the thousands is worth 4000"
-    },
-    {
-     "id": "s7",
-     "rule": "pv.term_hundreds",
-     "inputs": [
-      "step:s5#2"
-     ],
-     "result": 700,
-     "reason": "7 in the hundreds is worth 700"
+     "reason": "9 tens is 90"
     },
     {
      "id": "s8",
-     "rule": "pv.term_tens",
+     "rule": "pv.decide_term",
      "inputs": [
-      "step:s5#1"
+      "step:s1#0"
      ],
-     "result": 80,
-     "reason": "8 in the tens is worth 80"
+     "result": "write a term",
+     "reason": "9 in the ones: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
     },
     {
      "id": "s9",
      "rule": "pv.split",
      "inputs": [
-      "given:a"
-     ],
-     "result": [
-      9,
-      9,
-      6,
-      4
-     ],
-     "reason": "write the first number in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s10",
-     "rule": "pv.split",
-     "inputs": [
       "given:b"
      ],
      "result": [
@@ -119,35 +124,195 @@
       7,
       4
      ],
-     "reason": "write the second number in the place-value chart, one digit per place"
+     "reason": "write the second number, 4,780, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s10",
+     "rule": "pv.decide_term",
+     "inputs": [
+      "step:s9#3"
+     ],
+     "result": "write a term",
+     "reason": "4 in the thousands: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
     },
     {
      "id": "s11",
+     "rule": "pv.term_thousands",
+     "inputs": [
+      "step:s9#3"
+     ],
+     "result": 4000,
+     "reason": "4 thousands is 4,000"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.decide_term",
+     "inputs": [
+      "step:s9#2"
+     ],
+     "result": "write a term",
+     "reason": "7 in the hundreds: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.term_hundreds",
+     "inputs": [
+      "step:s9#2"
+     ],
+     "result": 700,
+     "reason": "7 hundreds is 700"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.decide_term",
+     "inputs": [
+      "step:s9#1"
+     ],
+     "result": "write a term",
+     "reason": "8 in the tens: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s9#1"
+     ],
+     "result": 80,
+     "reason": "8 tens is 80"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s9#0"
+     ],
+     "result": "no term",
+     "reason": "0 ones: nothing to write for this place",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": 4,
+     "reason": "count the places of the first number: 4"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.count_places",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": 4,
+     "reason": "count the places of the second number: 4"
+    },
+    {
+     "id": "s19",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s9#3",
-      "step:s10#3"
+      "step:s17",
+      "step:s18"
+     ],
+     "result": "=",
+     "reason": "4 places and 4 places"
+    },
+    {
+     "id": "s20",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": "compare the next place",
+     "reason": "the same number of places: compare from the highest place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s21",
+     "rule": "cmp.digits",
+     "inputs": [
+      "step:s1#3",
+      "step:s9#3"
      ],
      "result": "=",
      "reason": "compare the thousands: 4 and 4"
     },
     {
-     "id": "s12",
+     "id": "s22",
+     "rule": "cmp.decide_next_place",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": "compare the next place",
+     "reason": "the thousands are equal: go to the next place",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s23",
      "rule": "cmp.digits",
      "inputs": [
-      "step:s9#2",
-      "step:s10#2"
+      "step:s1#2",
+      "step:s9#2"
      ],
      "result": "<",
      "reason": "compare the hundreds: 6 and 7"
     },
     {
-     "id": "s13",
+     "id": "s24",
+     "rule": "cmp.decide_settled",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": "settled",
+     "reason": "the hundreds differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "compare the next place",
+      "settled"
+     ],
+     "feature": "the digits compared so far are equal"
+    },
+    {
+     "id": "s25",
      "rule": "ans.state",
      "inputs": [
-      "step:s2",
       "step:s3",
-      "step:s4",
+      "step:s5",
+      "step:s7",
       "step:s1#0"
      ],
      "result": [
@@ -156,30 +321,30 @@
       90,
       9
      ],
-     "reason": "the first number in expanded form"
+     "reason": "the first number in expanded form, in its answer box"
     },
     {
-     "id": "s14",
+     "id": "s26",
      "rule": "ans.state",
      "inputs": [
-      "step:s6",
-      "step:s7",
-      "step:s8"
+      "step:s11",
+      "step:s13",
+      "step:s15"
      ],
      "result": [
       4000,
       700,
       80
      ],
-     "reason": "the second number in expanded form"
+     "reason": "the second number in expanded form, in its answer box"
     },
     {
-     "id": "s15",
+     "id": "s27",
      "rule": "ans.state",
      "inputs": [
-      "step:s13",
-      "step:s14",
-      "step:s12"
+      "step:s25",
+      "step:s26",
+      "step:s23"
      ],
      "result": [
       [

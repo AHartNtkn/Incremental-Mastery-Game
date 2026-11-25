@@ -24,52 +24,142 @@
       6,
       8
      ],
-     "reason": "write the number in the place-value chart, one digit per place"
+     "reason": "write the number, 860,327, in the place-value chart, one digit per place"
     },
     {
      "id": "s2",
+     "rule": "pv.decide_term",
+     "inputs": [
+      "step:s1#5"
+     ],
+     "result": "write a term",
+     "reason": "8 in the hundred-thousands: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s3",
      "rule": "pv.term_hundred_thousands",
      "inputs": [
       "step:s1#5"
      ],
      "result": 800000,
-     "reason": "8 in the hundred-thousands is worth 800000"
+     "reason": "8 hundred-thousands is 800,000"
     },
     {
-     "id": "s3",
+     "id": "s4",
+     "rule": "pv.decide_term",
+     "inputs": [
+      "step:s1#4"
+     ],
+     "result": "write a term",
+     "reason": "6 in the ten-thousands: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s5",
      "rule": "pv.term_ten_thousands",
      "inputs": [
       "step:s1#4"
      ],
      "result": 60000,
-     "reason": "6 in the ten-thousands is worth 60000"
+     "reason": "6 ten-thousands is 60,000"
     },
     {
-     "id": "s4",
+     "id": "s6",
+     "rule": "pv.decide_no_term",
+     "inputs": [
+      "step:s1#3"
+     ],
+     "result": "no term",
+     "reason": "0 thousands: nothing to write for this place",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.decide_term",
+     "inputs": [
+      "step:s1#2"
+     ],
+     "result": "write a term",
+     "reason": "3 in the hundreds: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s8",
      "rule": "pv.term_hundreds",
      "inputs": [
       "step:s1#2"
      ],
      "result": 300,
-     "reason": "3 in the hundreds is worth 300"
+     "reason": "3 hundreds is 300"
     },
     {
-     "id": "s5",
+     "id": "s9",
+     "rule": "pv.decide_term",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": "write a term",
+     "reason": "2 in the tens: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s10",
      "rule": "pv.term_tens",
      "inputs": [
       "step:s1#1"
      ],
      "result": 20,
-     "reason": "2 in the tens is worth 20"
+     "reason": "2 tens is 20"
     },
     {
-     "id": "s6",
+     "id": "s11",
+     "rule": "pv.decide_term",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": "write a term",
+     "reason": "7 in the ones: write its value",
+     "kind": "decision",
+     "options": [
+      "write a term",
+      "no term"
+     ],
+     "feature": "the digit in this place is not 0"
+    },
+    {
+     "id": "s12",
      "rule": "ans.state",
      "inputs": [
-      "step:s2",
       "step:s3",
-      "step:s4",
       "step:s5",
+      "step:s8",
+      "step:s10",
       "step:s1#0"
      ],
      "result": [
@@ -79,7 +169,7 @@
       20,
       7
      ],
-     "reason": "the expanded form is the sum of these values"
+     "reason": "the expanded form: the sum of these values"
     }
    ]
   }
