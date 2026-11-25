@@ -1,5 +1,7 @@
 # Open problem 36: certifying the route set of a long gate item
 
+[Resolution and proofs for Q1–Q4](37-certifying-route-sets-resolution.md)
+
 2026-11-25. Procedure only (decision 2026-11-24): no subject content, no
 learner data. Raised by the first interface slice built under
 [brainstorm 08](../brainstorm/08-building-teaching-interfaces.md).
