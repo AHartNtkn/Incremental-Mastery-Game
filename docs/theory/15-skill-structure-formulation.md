@@ -1755,6 +1755,12 @@ rules that close them:
     pick among any sub-menu, because the extra options only add foils.
     A choice gate realized at a smaller menu than some caller presents is
     provisional until it is rebuilt at the union.
+    A choice written by hand on a trace is keyed the same way, by the
+    option it selects, so hand and realized routes name one node. A
+    problem written only to be some unit's dedicated gate stops being a
+    node once that unit has a smaller dedicated gate, for example when its
+    realized routes turn out to grade further units that have gates of
+    their own. It stays in the bank as practice.
 11. **Decision events may depend on move order; the shelf rule stays.**
     The menu at a commit is computed from the state the player is in, so a
     choice or negative judgment can appear on some orders of the same

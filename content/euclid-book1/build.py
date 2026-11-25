@@ -10,7 +10,8 @@ HERE = pathlib.Path(__file__).parent
 T = runpy.run_path(str(HERE / "traces.py"))
 for _q in T["PROBLEMS"].values():                 # an explicit inline call counts as a use of its tool here
     for _r, _seq in _q["routes"].items(): _q["routes"][_r] = [T["CALL_TOOL"].get(x, x) for x in _seq]
-REG, BASE, P, PLANS, expand = T["REGISTRY"], T["BASE"], T["PROBLEMS"], T["PLANS"], T["expand"]
+REG, BASE, PLANS, expand = T["REGISTRY"], T["BASE"], T["PLANS"], T["expand"]
+P = {q: v for q, v in T["PROBLEMS"].items() if not v.get("practice")}
 
 def key(pid):                       # §7.10 item 3: canonical template, no caption
     t = REG[pid]

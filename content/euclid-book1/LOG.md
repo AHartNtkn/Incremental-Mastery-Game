@@ -587,3 +587,20 @@ handling changes were needed. DAG: 55 nodes (30 authored + 25 generated),
 67 covering edges, longest chain 7, width 29. Authored gates on hand routes:
 23 of 30, with 61 of 67 covering edges ending at one. Every node passes
 lesson availability and one-new-unit; no choice gate is short-menu.
+
+## 44. Authored batch B realized; choices keyed by selected rule
+
+Rebuilt on batch B (4b3485c). Seven more authored problems are realized. The
+three problems written as dedicated gates for congruence choices now also
+grade a recognition and an inference on their realized routes, so they are
+no longer single-unit. Each choice now gets a generated single-choice gate
+instead, and the three problems are kept as practice, not nodes (note 15
+§7.15 item 13, extended). Hand-route choices are keyed by the rule they
+select, so they share a node with the engine's choice tokens. That gives
+five generated choice gates awaiting realization at the four-card menu. One
+of them selects a rule that is not on that menu, so its menu has to come
+from its callers when they are realized. DAG: 57 nodes (27 authored + 30
+generated), 67 covering edges, longest chain 7, width 32. Provisional: 5 of
+30 generated gates, 7 covering edges starting at one. Authored gates on
+hand routes: 16 of 27. Every node passes lesson availability and
+one-new-unit; no choice gate is short-menu.

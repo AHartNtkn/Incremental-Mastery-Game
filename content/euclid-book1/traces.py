@@ -224,8 +224,29 @@ for _plan, _refs in PLANS.items():
 # Rule choices at a menu are emitted by the engine as choose[...] / judge-not[...] in derived routes;
 # the hand-written congruence-test choices stand in for those until their gates are realized.
 POSED_CHOICES = {"ch.sas", "ch.sss", "ch.asa"}
+# One choice node per selected option (note 15 §7.15 item 13): a hand-route choice is keyed by the rule
+# it selects, the next congruence-family inference on the route, so it matches the engine's choose[X].
+CHOICE_TARGETS = ("inf.sas_ang", "inf.sas_side", "inf.sss_ang", "inf.asa_side", "inf.cong_area")
+def _key_choices(seq):
+    out = []
+    for i, x in enumerate(seq):
+        if x in POSED_CHOICES:
+            sel = next((y for y in seq[i + 1:] if y in CHOICE_TARGETS), None)
+            assert sel, (x, seq)
+            REGISTRY.setdefault(f"choose[{sel}]", dict(REGISTRY[x], output=sel))
+            x = f"choose[{sel}]"
+        out.append(x)
+    return out
+# Authored problems superseded as dedicated gates by generated single-choice gates: practice items, not nodes.
+for _q in ("choose-sas-test", "choose-sss-test", "choose-asa-test"):
+    PROBLEMS[_q]["practice"] = True
 for _q in PROBLEMS.values():
     for _r, _seq in list(_q["routes"].items()):
         _q["routes"][_r] = [x for x in _seq if not (x.startswith("ch.") and x not in POSED_CHOICES)]
 for _t, _body in TOOL_BODIES.items():
     TOOL_BODIES[_t] = [x for x in _body if not (x.startswith("ch.") and x not in POSED_CHOICES)]
+for _q in PROBLEMS.values():
+    for _r, _seq in list(_q["routes"].items()):
+        if not _q.get("practice"): _q["routes"][_r] = _key_choices(_seq)
+for _t, _body in TOOL_BODIES.items():
+    TOOL_BODIES[_t] = _key_choices(_body)

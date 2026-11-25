@@ -21,7 +21,8 @@ Run from the repo root: python3 content/euclid-book1/containment.py
 import pathlib, runpy, collections, json
 HERE = pathlib.Path(__file__).parent
 T = runpy.run_path(str(HERE / "traces.py"))
-REG, BASE, P, menu_checks = T["REGISTRY"], T["BASE"], T["PROBLEMS"], T["with_menu_checks"]
+REG, BASE, menu_checks = T["REGISTRY"], T["BASE"], T["with_menu_checks"]
+P = {q: v for q, v in T["PROBLEMS"].items() if not v.get("practice")}   # practice items are not nodes
 PROVIDES = {"tool.equilateral": "equilateral-on-segment", "tool.cut": "cut-off-from-greater",
             "tool.bisect_angle": "bisect-angle", "tool.copy": "copy-segment-to-point",
             "tool.copy_angle": "copy-angle", "tool.parallel": "parallel-through-point",
