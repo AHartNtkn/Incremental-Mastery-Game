@@ -538,7 +538,8 @@ section uses a gate probability, a transfer kernel, a learning law or
 enters only as a fixed declared convention or as evaluation after release;
 none of it changes an edge. The edges are fixed by containment in
 execution (§7.13); the pricing rules decide only what containment leaves
-open.
+open. For the lesson availability check and the review price of feasible
+choices, see [note 34](34-content-blind-pricing-resolution.md).
 
 ### 7.1 What the theory must exclude
 

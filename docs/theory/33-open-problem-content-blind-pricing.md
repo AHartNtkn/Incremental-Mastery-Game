@@ -23,6 +23,9 @@ the edges. A trial gives 24 nodes, 24 covering edges, longest chain 4 and
 width 13. Three choices inside the containment rule still change the
 edges.
 
+The lesson availability test and the price of embedded review apply once
+the whole gates are chosen. [Note 34](34-content-blind-pricing-resolution.md)
+
 ## L1. The DAG depends on which gate problems were written
 
 Nodes are gate problem classes, and a step with no whole problem of its own
