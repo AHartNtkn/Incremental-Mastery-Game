@@ -1,0 +1,25 @@
+{
+ "conventions": {
+  "carriers": ["digit-tile", "column-slot"],
+  "readers": [],
+  "drag_templates": {"tile-to-slot": {"pick": "digit-tile", "drops": "column-slot", "snap": "nearest-slot", "effects": "tile sits in slot"}},
+  "field_templates": {"digit-field": {"language": "digits 0-9", "editor": "keypad", "parse": "integer"}},
+  "canvas": {"width": 800, "height": 600},
+  "error_model": "any digit in any reachable slot",
+  "able_law": "always a legal correct response",
+  "blind_law": "uniform on distinct semantic responses, one target per response",
+  "bounds": {"epsilon": 0.2, "N": 20}
+ },
+ "media": [],
+ "types": {
+  "base.add_digits": {"mode": "entry", "template": "digit-field", "min_evidence": 0.9},
+  "base.add3": {"mode": "entry", "template": "digit-field", "min_evidence": 0.9},
+  "u.write_ones": {"mode": "drag", "template": "tile-to-slot", "min_evidence": 0.9},
+  "u.carry": {"mode": "drag", "template": "tile-to-slot", "min_evidence": 0.5},
+  "u.compose": {"mode": "drag", "template": "tile-to-slot", "min_evidence": 0.9}
+ },
+ "families": {
+  "add2": {"layout": "addends as digit tiles in one row; empty column slots for products", "support": {"status": "certified", "method": "enumerated"}},
+  "add1": {"layout": "addends as digit tiles in one row; empty column slots for products", "support": {"status": "certified", "method": "enumerated"}}
+ }
+}

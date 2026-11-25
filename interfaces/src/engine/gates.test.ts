@@ -1,7 +1,8 @@
 // The gates must catch what they claim to catch: each test plants one violation.
 import { describe, expect, it } from "vitest";
 import { enumerateRoutes } from "./enumerate";
-import { g2ModeBlind, g3NoAutomation, g5Guide, g7Routes, g8WrongOptions } from "./gates";
+import { g11Presentation, g2ModeBlind, g3NoAutomation, g5Guide, g7Routes, g8WrongOptions, sentences } from "./gates";
+import type { Enumeration } from "./enumerate";
 import { Catalog } from "./session";
 import type { MoveSpec, SkillModule } from "./types";
 import { BASE_MODULES } from "../euclid/kit/base";
@@ -65,4 +66,27 @@ describe("gates catch planted violations", () => {
     expect(r.pass).toBe(false);
     expect(r.findings.join(" ")).toMatch(/tie/);
   }, 120_000);
+
+  describe("G11 presentation (note 15 §7.18 rule 13)", () => {
+    const withMode = (m: SkillModule<EState>, mode: "drag" | "entry"): SkillModule<EState> => ({ ...m, moves: m.moves.map((x) => ({ ...x, mode, template: mode === "drag" ? "t-drag" : "t-field" })) });
+    const skills = [RADII, TRANS, SUB, EQUILATERAL_TOOL];
+    const all = [...BASE_MODULES, ...skills];
+    const tr = { types: Object.fromEntries(all.map((m) => [m.unit, { mode: "drag" as const, template: "t-drag" }])) };
+    const none: Enumeration = { item: radiiGate.id, budget: radiiGate.budget, exhausted: true, depthCompleted: radiiGate.budget, states: 0, routes: [], forced: [], possible: [] };
+    const good = new Catalog(BASE_MODULES.map((b) => withMode(b, "drag")), skills.map((m) => withMode(m, "drag")), audit);
+    it("passes when every move declares its type's mode and template", () => {
+      expect(g11Presentation(good, radiiGate, none, tr).findings).toEqual([]);
+    });
+    it("fails a field where the translation assigns a drag", () => {
+      const bad = new Catalog(BASE_MODULES.map((b) => withMode(b, "drag")), [withMode(RADII, "entry"), ...skills.slice(1).map((m) => withMode(m, "drag"))], audit);
+      expect(g11Presentation(bad, radiiGate, none, tr).pass).toBe(false);
+    });
+    it("fails without a translation record", () => {
+      expect(g11Presentation(good, radiiGate, none, undefined).pass).toBe(false);
+    });
+    it("fails a prompt of three sentences", () => {
+      expect(sentences("Draw it. Then join them. Done.")).toBe(3);
+      expect(g11Presentation(good, { ...radiiGate, prompt: "Draw it. Then join them. Done.", promptFor: undefined }, none, tr).pass).toBe(false);
+    });
+  });
 });

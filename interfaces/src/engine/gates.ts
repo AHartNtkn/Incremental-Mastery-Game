@@ -5,7 +5,7 @@ import { annotated, scriptOf } from "./annotate";
 import { enumerateRoutes, isDecisionEvent, partialCertificate, twoDistance, type Enumeration } from "./enumerate";
 import { sameMove } from "./guide";
 import { Session, type Catalog } from "./session";
-import type { Item, Move } from "./types";
+import type { Item, Move, Translation } from "./types";
 
 export type GateResult = { gate: string; item?: string; pass: boolean; findings: string[] };
 export type Registry = { registry: Record<string, { role: string }>; base: string[]; problems: Record<string, Record<string, string[]>> };
@@ -346,4 +346,33 @@ export function isRealized(u: string, realized: Set<string>): boolean {
     const n = /^choose\[([^\]|]+)\|([^\]]*)\]$/.exec(r);
     return !!n && n[1] === m[1] && menu.every((x) => n[2].split(",").includes(x));
   });
+}
+
+/** Sentences in a player-facing string: runs ending in . ! or ? (or the end), ignoring empty runs. */
+export function sentences(text: string): number {
+  return text.split(/(?<=[.!?])\s+/).map((x) => x.trim()).filter((x) => /[\p{L}\p{N}]/u.test(x)).length;
+}
+
+/** G11: the parts of the presentation gate (note 15 §7.18 rule 13) the engine can observe.
+ *  (a) every move spec of a step type the translation records declares that type's mode and template,
+ *  and one template per type everywhere (rule 7d); (b) every commit on every admitted route is of a
+ *  type the translation assigns a mode; (c) the prompt, for every checked seed, has at most two
+ *  sentences. Carrier binding, display provenance and the rule 4 columns are not observed here. */
+export function g11Presentation<S>(cat: Catalog<S>, item: Item<S>, e: Enumeration, tr: Translation | undefined, seeds = 5): GateResult {
+  const f: string[] = [];
+  if (!tr) return ok("G11 presentation", ["no translation record (content/<subject>/procedure/translation.json, note 15 §7.18 rule 14)"], item.id);
+  const units = new Set<string>([...item.palette.map((x) => x.replace(/^-/, "")), ...cat.base.map((b) => b.unit)]);
+  for (const sp of cat.visible(item.palette)) {
+    if (!units.has(sp.unit)) continue;
+    const want = tr.types[sp.unit];
+    if (!want) { f.push(`${sp.kind}: step type ${sp.unit} has no mode in the translation record`); continue; }
+    if (sp.mode !== want.mode) f.push(`${sp.kind}: commits by ${sp.mode ?? "an undeclared gesture"}, the translation assigns ${sp.unit} ${want.mode} (§7.18 rules 8, 13)`);
+    if (sp.template !== want.template) f.push(`${sp.kind}: template ${sp.template ?? "none"}, the translation assigns ${want.template} (one template per type, §7.18 rule 7d)`);
+  }
+  for (const r of e.routes) for (const st of r.steps ?? []) if (!tr.types[st.rule]) f.push(`a commit of ${st.rule} on route (${r.moves.join("; ")}) has no assigned mode`);
+  for (let k = 0; k < seeds; k++) {
+    const p = item.promptFor ? item.promptFor(k) : item.prompt;
+    if (sentences(p) > 2) f.push(`seed ${k}: the prompt has ${sentences(p)} sentences; at most two are visible at once (§7.18 rule 13)`);
+  }
+  return ok("G11 presentation", [...new Set(f)], item.id);
 }

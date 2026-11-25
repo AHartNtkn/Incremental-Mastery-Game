@@ -17,6 +17,7 @@ Under `content/<subject>/procedure/`:
 | `bank/<problem>.json` | 2 Trace | One sampled bank problem: `id`, `family`, `params`, `givens`, and `traces`, one per admitted method (§7.16 rule 11), each a list of steps. |
 | `split.json` | 3 Split | `atoms`: each atom's step types (production ids), with a `certificate` when it merges several. |
 | `anchors.json` | 4 Anchor | `order` of the atoms and an anchor problem per atom. |
+| `translation.json` | 5 Translate | The build record of note 15 §7.18 rule 14: `conventions` (the published instrument: `carriers`, `readers`, `drag_templates`, `field_templates`, `canvas`, `error_model`, `able_law`, `blind_law`, `bounds`), `media` (declared transports, §7.18 rule 2), `types` (per step type used in the traces: `mode` drag or entry, `template`, `min_evidence` = least e = 1 − s − g over its required contexts), and `families` (per in-scope family: `layout`, and `support` with `status: "certified"`, `method` enumerated or cells, and `lost` when restricted). The entry set 𝒯 is read off `types`; it is never declared. |
 
 A trace step (§7.16 rules 1, 8–12):
 
@@ -40,22 +41,33 @@ A trace step (§7.16 rules 1, 8–12):
 
 - `python3 procedure/check.py content/<subject>`: steps 1–4 above, plus
   every unit named in the subject's `dag.json` must be an atom produced by
-  step 3. Unit ids that no stored trace uses (for example, units taken from
-  topic names) fail. Tests with planted violations:
+  step 3. Unit ids that no stored trace uses (for example, units taken
+  from topic names) fail. With `--stage translate` it also checks
+  `translation.json` (step 5): published conventions with no list of typed
+  types, media that are not choices, tests or inferences, one mode and one
+  published template per step type, positive evidence, and a layout and
+  certified parameter support for every in-scope family. It prints 𝒯.
+  Tests with planted violations:
   `python3 -m unittest discover procedure/tests`.
 - `procedure/guard.py`: every DAG builder calls `require_procedure_p(...)`
   first and refuses to run when the check fails.
-- Gate **P** and gate **G10** in `interfaces/scripts/gates.ts`. P runs the
-  check above. G10 (`interfaces/src/engine/conformance.ts`) requires each
-  item to name its bank problem (`Item.problem`) and each move spec to
-  report its result (`MoveSpec.result`). It then matches every admitted
-  route to a stored trace and every trace to a route (§7.16 rules 5, 8, 10
-  and 11).
+- Gate **P**, gate **G10** and gate **G11** in `interfaces/scripts/gates.ts`.
+  P runs the check above with `--stage translate`. G10
+  (`interfaces/src/engine/conformance.ts`) requires each item to name its
+  bank problem (`Item.problem`) and each move spec to report its result
+  (`MoveSpec.result`). It then matches every admitted route to a stored
+  trace and every trace to a route (§7.16 rules 5, 8, 10 and 11). G11
+  (`g11Presentation` in `interfaces/src/engine/gates.ts`) checks each
+  move's declared mode and template (`MoveSpec.mode`, `MoveSpec.template`)
+  against `translation.json` and the two-sentence prompt (§7.18 rule 13).
 
 ## What these checks do not establish
 
 They show that the units come from stored, step-checked worked solutions
 and that the interfaces pose exactly those solutions. They do not show that
 a trace is the one a careful teacher would write (the reviewer question of
-§7.16 rule 2 stays a human review). The additional checks for translating
-a sampled family into a hands-on item are specified in the [resolution of problem 38](../docs/theory/38-hands-on-task-resolution.md).
+§7.16 rule 2 stays a human review). For the translation they check the
+record, not the proofs behind it: the carrier bindings, display
+provenance, evidence values, gate columns (§7.18 rule 4) and parameter
+certificates must be produced by the §7.18 procedure and are listed as
+unenforced in `docs/audit-research-vs-workflow.md`.

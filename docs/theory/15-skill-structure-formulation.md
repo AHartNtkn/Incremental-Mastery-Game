@@ -642,8 +642,8 @@ answer format out of the problem).
 After the source methods are checked and their units anchored, bind the
 givens to visible objects and choose a shared gesture for each step type.
 Certify the layout, all admitted routes and the family parameter range
-before selecting gates. The construction and its feasibility conditions
-are in the [resolution of problem 38](38-hands-on-task-resolution.md).
+before selecting gates. The rules are §7.18 (from the
+[resolution of problem 38](38-hands-on-task-resolution.md)).
 
 ### 7.3 The procedure
 
@@ -1869,6 +1869,8 @@ with the unit list.
    interface lays them out (the thing worked on is the thing the step
    reasons about). A decision on the trace is posed as a commit. This
    replaces §7.15 item 8: what the interface poses follows the trace.
+   How the inputs are laid out, and which gesture or field performs each
+   step, is §7.18 (rules 7–10).
    Compact holes stay compact in the interface, but the callee's step is
    still on the trace, so the caller's reason can state it.
 5. **Trace conformance is a gate.** For each item and seed, the
@@ -1924,8 +1926,10 @@ settled six unclear points:
     interface the source of a trace.
 
 **Order of work.** Sample, then trace (rules 1–2, with the trace review),
-then split and anchor (units labelled on trace steps), then interfaces
-(rule 4), then gates including conformance (rule 5), then the DAG. A run
+then split and anchor (units labelled on trace steps), then translate the
+families into hands-on items and derive the interfaces (rule 4, §7.18),
+then gates including conformance (rule 5) and presentation (§7.18 rule
+13), then the DAG. A run
 that builds an interface before its traces pass rule 2 is not following P.
 
 ### 7.17 Three conflicts in this section, resolved (2026-11-25)
@@ -1973,6 +1977,181 @@ to match.
 
 The fourth conflict the audit listed (brainstorm 08 making the interface
 the source of the trace) is settled by §7.16 rule 13.
+
+### 7.18 From a sampled family to a hands-on item (rules from note 38)
+
+[Note 38](38-open-problem-hands-on-tasks.md) asked how a sampled problem,
+usually a short statement with an answer blank, becomes the hands-on item
+the game poses; [its resolution](38-hands-on-task-resolution.md) answers.
+This is P's *Translate* step: it runs after *Anchor* and before gates are
+selected, and it produces the interfaces of §7.16 rule 4. Cited sections
+(§1–§7 of the resolution) hold the proofs and the exact tests.
+
+1. **The input is the family, and what is preserved is fixed first.**
+   Preserve the givens, the requested result, relations a source figure
+   encodes, and the checked methods. A publisher's wording, answer blank or
+   multiple-choice format is not preserved (note 39 S5); an assessed act of
+   writing or choosing must come from the family's work. At each parameter
+   θ the translation returns (I, x, goal, ✓_G, b); ✓_G decodes the final
+   response and checks the source claim, including required scored work.
+   A family for which the construction fails has a reportable obstruction;
+   a hands-on translation is not guaranteed to exist. (Resolution intro.)
+2. **Medium steps are declared, never inferred.** A step is *medium* only
+   if its key is a declared transport between declared representations of
+   one value, copying every component unchanged, among forms declared
+   interchangeable for the source claim and all later uses. A transport
+   cannot discharge a production act, choice, applicability test or
+   assessed form. Everything else is competence; with no declarations,
+   every explicit operation is competence. Base membership never permits
+   erasing an operation; a medium step still on the game trace is
+   committed (§7.16 rule 3); free readings have no commit (§7.16 rule 9).
+   If the typing rule puts an assessed production and an incidental copy
+   under one key, refine the signature and re-run *Split*. No procedure
+   recovers the medium class from unannotated traces and checkers (§1).
+3. **Fidelity is tested at the ports.** Trace every input wire back through
+   certified transports to its given or producing occurrence, and match the
+   source and game diagrams per promised method: types, values under
+   decoding, decision options and deciding feature, assessed roles, given
+   versus requested ports, and *binding identity* (which object feeds which
+   port, including repeated uses). The answer relation must agree in both
+   directions on the declared responses. Report both the literal and the
+   transport-contracted verdict. Every promised method has an admitted
+   route; every admitted route matches a source method (§1).
+4. **Matching traces does not preserve P's output; check the output.**
+   Identical competence traces preserve the incidence table on a fixed
+   bank, but a translation can still change the selected gate, an anchor,
+   or a whole call (through one changed binding). The necessary and
+   sufficient checks are: the separation bit for every relevant pair of
+   protected keys; the anchor origins (or eligible witness sets) under the
+   actual ranking; and each gate's column
+   E_v = ∪_{compulsory j} ∩_{admitted h at j} C(h) of whole nodes executed
+   in their contracted roles. When an existing graph is translated these
+   must be equal; when P derives a new graph they come from the selected
+   build (§1).
+5. **Inverse forms.** An inverse stands in for a sampled draw only if it
+   passes rule 3, gives the same information before each required choice,
+   matches promised methods and routes in both directions, and carries the
+   sampling law through the correspondence. Showing a result and asking
+   for a preimage generally fails this. Otherwise an inverse is a distinct
+   family: it may serve as practice of a forward component only if every
+   admitted inverse route embeds the declared forward diagram (types,
+   roles, values, wires), and every extra step is isolated by P with its
+   own anchor. The bank keeps one faithful target realization per sampled
+   obligation, with its original mass; an extra form needs its own sampled
+   obligation or a required witness role and carries no source mass.
+   Adding a form can change existing edges; check the columns of rule 4
+   (§2).
+6. **Instrument conventions are published before candidates.** Declare the
+   carriers, base readers, one-drag templates (pick, drops, snap and
+   rounding, displayed effects), field templates (language, editor, parse),
+   canvas bounds, option vocabulary, error model, the able and blind
+   response laws, and any bounds ε, N, d. These contain no list of types to
+   be typed. The default laws: the able responder always gives a legal
+   correct response; the blind responder is uniform on distinct semantic
+   responses, one physical target per response (§3).
+7. **A candidate commit for a step passes four checks** (§3 tests 1–4):
+   (a) the picked and dropped carriers (or the field's bound objects) decode
+   to the step's input occurrences, and every free reader is sound:
+   O(z) = O(z′) implies v(z) = v(z′) on all legal configurations; (b) the
+   table of the player's alternatives implements exactly the registered
+   production at its key, both directions, and wrong acts set the product
+   they express; (c) everything the interface shows at initialization, on
+   hover, while snapping, on commit and on return has a declared origin in
+   public givens, literal readers, certified transports or floor effects:
+   no guard leaving only the correct target, no colouring by correctness,
+   no preview of a unit's product before commit; (d) one parametrized
+   template per step type, used in every occurrence (practice, gates,
+   holes), never switched by family.
+8. **Drag or entry is decided by evidence, and 𝒯 is an output.** At every
+   required commit context h (base and medium commits included),
+   e_h = P_able(success | h) − P_blind(success | h) = 1 − s_h − g_h under
+   the declared laws. Discard any assignment with e_h ≤ 0 at some site or
+   outside the declared bounds. Entry is faithful when the assessed act is
+   producing the written string; a numeric or lexical result alone says
+   nothing about the need to write. A scale that decodes the position the
+   player chose may express a computed value in the same production; a
+   scale that places the mark itself performs the computation. 𝒯 is the
+   set of step types the selected build assigns fields (§3).
+9. **Bounded one-drag existence.** With blind-uniform distinct
+   destinations, m = |M| reachable destinations and a of them accepted, a
+   bounded template exists iff at every required context 1 ≤ a ≤ ⌊εm⌋ and
+   m ≤ N (and e > 0 where required). Count distinct reachable states for N
+   and summed move masses for g. For a parametrized drag: the reachable
+   image covers the required outputs and μ{accepted} ≤ ε. When a carrier
+   state must mean the same response at all its uses, use one decoding
+   variable per state, jointly across contexts (§3).
+10. **Initial layout.** Place the public givens and the goal on available
+    sites, reserve empty places for products, carry the same object
+    forward (or through an audited transport). Every initially filled role
+    has a source-given origin; given relations survive where a method uses
+    them; a relation the player must establish (a role assignment, an
+    order, a configuration) starts unestablished. Check every reachable
+    display, preview and menu against the cues permitted at that stage,
+    including how the generator chooses layout, option order and geometry
+    across parameters (a layout chosen by the hidden answer leaks it). Keep
+    only layouts with an unsupplied replay of every promised method and
+    two-sided route matching. Arrangement is competence iff the registered
+    act requires establishing the relation; otherwise it is a declared
+    transport. "Some wrong arrangement is rejected" is not a valid test
+    (§4).
+11. **Selecting the build, jointly.** Families sharing a step type share its
+    template (rule 7d), so choose over joint tuples, not family by family,
+    unless the joint selection is checked directly. Feasibility first: rules
+    1–10, H1–H8 of note 38, P's anchors, compulsory gates, conformance,
+    forcing, acyclicity and lesson availability, parameter coverage (rule
+    12), and fixed columns when translating a fixed graph. Then, in order:
+    fewest additional families for declared auxiliary obligations; most
+    distinct original target types assigned a drag; fewest additional
+    types requiring fields; largest minimum of e_h over required contexts;
+    smallest maximum of medium commits on an admitted target route;
+    smallest maximum of visible sentences; smallest declared certification
+    cost (note 37 Q3). Ties: least canonical encoding of the whole tuple
+    under renaming; a perfectly symmetric orbit is returned as the orbit.
+    Report each gate's guess rate as accepted leaves over all leaves of
+    the capped play tree under the stated stopping rule (§5).
+12. **Certify the whole declared parameter set.** Sampled seeds prove
+    nothing about Θ. Enumerate a finite Θ; for an infinite Θ give finitely
+    many cells covering Θ with a bidirectional replay correspondence per
+    cell (§6 items 1–4). No total algorithm exists, so an incomplete search
+    reports the uncovered cell or unproved implication as an outstanding
+    obligation, and the family is not certified. If Θ is restricted to the
+    cases a template supports, Θ′ is a different declared scope: record the
+    lost cases and mass, condition the law, and recompute rule 4's checks
+    on the retained domain (§6).
+13. **The presentation gate.** A *statement-with-fields exercise* has its
+    needed givens only as tokens of incidental text and every required
+    commit as a result field. Every item must pass the replay predicate
+    (§7): (1) every required given and live step input has a visible,
+    model-bound carrier with an occurrence-level binding and a valid
+    reading, and removing the incidental prompt text leaves every operand
+    available; (2) at every offered commit, the step uses a field iff its
+    type is in 𝒯, otherwise the selected drag on its input carriers; the
+    product is a visible representation of what the player supplied; and
+    the combined visible display, carriers and overlays included, has at
+    most two sentences; (3) a within-cap success exists, every admitted
+    route conforms bijectively to its game method and source diagram, and
+    every promised method is witnessed. Through holes the child is checked
+    in the caller's display and state context (overlay sentences, remaining
+    cap); two screens that pass alone do not pass together automatically.
+14. **What a build records per family:** source weight and bindings,
+    checked methods, protected acts and interchangeable representations;
+    the selected template per type (hence 𝒯); input and output bindings;
+    initial layout; the certified parameter support; the replay
+    certificate, per-step evidence, per-gate guess rate, anchor origins and
+    gate columns. A witness shows realizability; a failed check names the
+    binding, display, move or route; exhaustion proves infeasibility within
+    the declared vocabulary. A translation of sampled instances never
+    authorizes a different target distribution, an unproved family, or an
+    edge inferred from two labels on one trace.
+
+What is enforced in code: `procedure/check.py --stage translate` checks the
+record of rule 14 (one mode and template per step type, positive
+evidence, certified support for every in-scope family, published
+conventions), and gate G11 in `interfaces/` checks the parts of rule 13 the
+engine can observe (mode per commit against the record, the sentence
+budget). The remaining checks (carrier binding, display provenance, the
+rule 4 columns) are listed as open in
+[`docs/audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
 ## 8. The theorems and conjectures that would settle the process
 

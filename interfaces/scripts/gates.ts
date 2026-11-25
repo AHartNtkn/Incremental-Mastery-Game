@@ -6,9 +6,9 @@ import { readFileSync, readdirSync, statSync, writeFileSync, mkdirSync } from "n
 import { execFileSync } from "node:child_process";
 import { join, relative } from "node:path";
 import { enumerateRoutes, partialCertificate, twoDistance } from "../src/engine/enumerate";
-import { g1Contract, g2ModeBlind, g3NoAutomation, g4Solvable, g5Guide, g7Routes, g8WrongOptions, g9Log, type GateResult, type Registry } from "../src/engine/gates";
+import { g1Contract, g11Presentation, g2ModeBlind, g3NoAutomation, g4Solvable, g5Guide, g7Routes, g8WrongOptions, g9Log, type GateResult, type Registry } from "../src/engine/gates";
 import { g10Conformance } from "../src/engine/conformance";
-import type { BankProblem } from "../src/engine/types";
+import type { BankProblem, Translation } from "../src/engine/types";
 import { catalog } from "../src/euclid/catalog";
 import { SLICE_ITEMS } from "../src/euclid/skills/items";
 
@@ -34,7 +34,8 @@ const results: GateResult[] = [];
 // note 15 §7.3 and §7.16; procedure/check.py). Nothing built on units that fail this is realized.
 const SUBJECT = join(ROOT, "../content/euclid-book1");
 try {
-  execFileSync("python3", [join(ROOT, "../procedure/check.py"), SUBJECT], { stdio: "pipe" });
+  // --stage translate: interfaces come after the translation of note 15 §7.18 is recorded.
+  execFileSync("python3", [join(ROOT, "../procedure/check.py"), SUBJECT, "--stage", "translate"], { stdio: "pipe" });
   results.push({ gate: "P procedure P produced the units", pass: true, findings: [] });
 } catch (e) {
   const out = String((e as { stdout?: Buffer }).stdout ?? (e as Error).message);
@@ -43,6 +44,8 @@ try {
 // G10 reads the stored worked solutions of procedure P step 2 (content/<subject>/procedure/bank).
 const BANK_DIR = join(SUBJECT, "procedure/bank");
 const bank: Record<string, BankProblem> = {};
+let translation: Translation | undefined;
+try { translation = JSON.parse(readFileSync(join(SUBJECT, "procedure/translation.json"), "utf8")); } catch { /* none: G11 fails every item */ }
 try { for (const n of readdirSync(BANK_DIR)) if (n.endsWith(".json")) { const q = JSON.parse(readFileSync(join(BANK_DIR, n), "utf8")); bank[q.id] = q; } } catch { /* no bank: G10 fails every item */ }
 results.push(g1Contract(catalog, SLICE_ITEMS, reg, PENDING_BASE));
 results.push(g2ModeBlind(catalog, SLICE_ITEMS, 20, Object.fromEntries(Object.entries(sources).filter(([p]) => /euclid\/(kit|skills)\//.test(p)))));
@@ -78,6 +81,7 @@ for (const it of SLICE_ITEMS) {
   console.error(`${it.id}: ${e.states} states, ${Date.now() - t} ms, exhausted ${e.exhausted}`);
   enumerations.set(it.id, e);
   results.push(g10Conformance(it, e, bank));
+  results.push(g11Presentation(catalog, it, e, translation));
   const claimDist = it.palette.includes(it.claim) ? twoDistance(e, (r) => r.units.includes(it.claim)) : undefined;
   const uniq = [...new Map(e.routes.map((r) => [r.units.join(" "), r])).values()];
   derived[it.node] = {

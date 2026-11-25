@@ -33,8 +33,9 @@ is a pointer to it.
 5. **Problems are hands-on tasks in the game's interfaces, not textbook
    exercises with an answer field.** Source exercises only estimate the
    target distribution (note 15 §7.2). Construct tasks using the
-   [resolution of problem 38](docs/theory/38-hands-on-task-resolution.md)
-   and the procedure in note 15 §7.
+   rules of note 15 §7.18 (from the
+   [resolution of problem 38](docs/theory/38-hands-on-task-resolution.md)).
+   Which steps are typed is decided there by evidence, never declared.
 6. **The worked solution comes first.** The stored trace (every step a
    learner takes, with inputs, rule, result and reason) is the primary
    artefact. Interfaces are derived from it, never the reverse. An
@@ -62,12 +63,12 @@ and "Superseded" banners mark what no longer applies; follow the pointer.
 
 | Task | Governing documents | Open questions you must not settle by invention |
 |---|---|---|
-| Identify a subject's skills, build its DAG | Note 15 §7 (§7.3 procedure, §7.16 order of work and rules 1–13, §§7.9–7.15 rules, §7.17 conflict resolutions); [`procedure/README.md`](procedure/README.md); notes 38 (tasks), 39 (sampling the domain), 43 (the base); decisions of 2026-11-25 | — |
+| Identify a subject's skills, build its DAG | Note 15 §7 (§7.3 procedure, §7.16 order of work and rules 1–13, §§7.9–7.15 rules, §7.17 conflict resolutions, §7.18 translation into hands-on items); [`procedure/README.md`](procedure/README.md); notes 38 (tasks), 39 (sampling the domain), 43 (the base); decisions of 2026-11-25 | — |
 | Sample the domain | Note 39 (S1–S5); note 15 §7.2; for grade 4, [`content/grade4/DOMAIN.md`](content/grade4/DOMAIN.md) | — |
 | Write worked solutions (traces) | Note 15 §7.16 rules 1–3, 8–12; `procedure/README.md` (step format) | — |
 | Choose gates, generators, pricing of open choices | Note 15 §§7.11–7.15 (notes 28, 31, 32, 34, 35, 37) | — |
 | Build a teaching interface or skill module | Note 15 §7.16 rules 4–6, 13; [brainstorm 08](docs/brainstorm/08-building-teaching-interfaces.md) §§2–5 as amended by its banner; [brainstorm 07](docs/brainstorm/07-composing-skill-interfaces.md); note 25 (adopted in decisions 2026-11-24); [`interfaces/README.md`](interfaces/README.md) | — |
-| Turn sampled problems into game tasks | Decision "problems are hands-on tasks"; [note 38](docs/theory/38-hands-on-task-resolution.md) | — |
+| Turn sampled problems into game tasks | Decision "problems are hands-on tasks"; note 15 §7.18 (rules from the [resolution of problem 38](docs/theory/38-hands-on-task-resolution.md), which holds the exact tests); `procedure/README.md` step 5 | — |
 | Scheduler, memory model, lesson offers | Notes 01, 09, 10 and the resolutions of 41 (value), 42 (pass rules) and 44 (durations); decision "The scheduler is derived"; [`game/src/core/`](game/src/core/) | — |
 | Economy and pacing | Notes 11–14; decisions on income, completion, failed lessons | Note 14's ungameable-pacing question (unposed until a playtest) |
 | What the player sees, any player-facing text | [`docs/vision/gameplay-in-anthonys-words.md`](docs/vision/gameplay-in-anthonys-words.md), [`docs/vision/writing-style-references.md`](docs/vision/writing-style-references.md), [brainstorm 09](docs/brainstorm/09-the-screen.md), [`docs/principles.md`](docs/principles.md) | — |
@@ -110,19 +111,25 @@ From note 15 §7.16. A run that skips or reorders these is not following P.
 2. **Trace** every bank problem as a stored worked solution, step-checked,
    and have the traces reviewed (would a careful teacher accept this?).
 3. **Split** and **anchor**: units are labels on trace steps.
-4. **Interfaces**, derived from the traces.
-5. **Gates**, including P and G10 trace conformance (`npm run gates` in
-   `interfaces/`).
-6. **DAG** by containment, built only by builders that call
+4. **Translate** each family into hands-on items (note 15 §7.18): publish
+   the instrument conventions, choose one mode and template per step type
+   by evidence, lay out the givens, certify the parameter range, select
+   the build jointly; record it in `procedure/translation.json`.
+5. **Interfaces**, derived from the traces and the translation.
+6. **Gates**, including P, G10 trace conformance and G11 presentation
+   (`npm run gates` in `interfaces/`).
+7. **DAG** by containment, built only by builders that call
    `procedure/guard.py` first.
 
-`python3 procedure/check.py content/<subject>` must pass before step 4.
+`python3 procedure/check.py content/<subject>` must pass before step 4,
+and `python3 procedure/check.py content/<subject> --stage translate`
+before step 5.
 
 ## Status of the work (keep this current)
 
 - **Grade 4:** the earlier DAG was deleted on 2026-11-25 for skipping
   procedure P. The restart has its domain plan (`content/grade4/DOMAIN.md`);
-  the bank is pending and follows the task construction in note 38.
+  the bank is pending; its tasks are built by note 15 §7.18.
 - **Euclid Book I:** blocked. Its traces are unit-id lists, not worked
   solutions, so its builders refuse to run and gates P and G10 fail until
   it is rebuilt under §7.16. Do not build on it.
