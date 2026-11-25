@@ -95,6 +95,10 @@ Next free number: **45**.
 
 ## Other files
 
+- [`../reviews/research-question-quality.md`](../reviews/research-question-quality.md):
+  how well-posed each open problem was, the failure patterns, and the
+  binding standard (Q1–Q12) every new open problem must meet.
+
 - [`certificates/`](certificates/): computer-checked certificates cited by
   the scheduler and Book I notes.
 - [`fsrs_average_diagnostic.py`](fsrs_average_diagnostic.py): a diagnostic

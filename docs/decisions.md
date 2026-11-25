@@ -538,3 +538,23 @@ decision requires (no new choice of Anthony's is involved).
   included; the award never depends on the player's record. Computed by
   `procedure/durations.py` from the stored traces and a declared cost box
   (no default numbers). Under the note 42 lesson profile H = U.
+
+## 2026-11-25: Open problems meet the question standard
+
+- **Rule (Claude, on Anthony's question whether the research questions are
+  well-posed enough to be useful):** every open problem written from now on
+  meets Q1–Q12 of
+  [`reviews/research-question-quality.md`](reviews/research-question-quality.md#the-standard-for-future-open-problems)
+  and ends with a recorded latitude check. When an answer is applied, every
+  parameter its rule depends on cites where its value comes from; a value
+  copied from an example in the answer is not a derivation, and an unowned
+  parameter is an open question, not a default.
+- **Why:** the review graded 19 asks. The mathematics was sound, but 13
+  left the deciding quantity (a cost ratio, a time box, a discount, a play
+  law, a menu size, or the objective itself) undeclared, delegated to the
+  researcher, or measured by a gameable proxy, and two had optimal answers
+  that violate a project requirement the ask never stated (note 11's
+  log-growth objective; note 41's menu of one). The answers were correct
+  and conditional, and the conditions were filled later by conventions
+  nobody derived.
+- **Applies with:** the procedure-only rule of 2026-11-24.

@@ -1394,7 +1394,11 @@ rules, each applied by the builder alone:
    remaining whole-graph cost, the gain over flat is
    B(G) = Σ_{e∈G} w_e − [C(G) − C(∅)]; flat is optimal iff no feasible
    nonempty G has B(G) > 0. Single-edge tests can miss a profitable group.
-   To cap how many atoms are open at once at k, the worst-case frontier is
+   *(Width cap, banner 2026-11-25: the cap below answers the conditional
+   in note 24 Q2, whose premise that a game needs unlock structure "for a
+   sense of progression" no decision or result supports. It is not a rule
+   until one does; see `docs/reviews/research-question-quality.md`,
+   pattern 4.)* To cap how many atoms are open at once at k, the worst-case frontier is
    the width (largest antichain) of the remaining order, so require width
    ≤ k and minimize cost under it; with only an equal cost per arc, the
    minimum is k chains using n − k arcs.
