@@ -8,7 +8,7 @@
   "cap": 2,
   "exhausted": true,
   "depthCompleted": 2,
-  "states": 2023,
+  "states": 49,
   "routes": {
    "r1": [
     "inf.radii"
@@ -40,7 +40,7 @@
   "cap": 2,
   "exhausted": true,
   "depthCompleted": 2,
-  "states": 4194,
+  "states": 1266,
   "routes": {
    "r1": [
     "inf.trans_seg"
@@ -83,6 +83,8 @@
     "op.join",
     "inf.radii",
     "inf.radii",
+    "choose[inf.trans_seg]",
+    "judge-not[inf.radii]",
     "inf.trans_seg"
    ]
   },
@@ -99,15 +101,19 @@
    ]
   ],
   "forced": [
+   "choose[inf.trans_seg]",
    "inf.radii",
    "inf.trans_seg",
+   "judge-not[inf.radii]",
    "op.circle",
    "op.join",
    "op.mark"
   ],
   "possible": [
+   "choose[inf.trans_seg]",
    "inf.radii",
    "inf.trans_seg",
+   "judge-not[inf.radii]",
    "op.circle",
    "op.join",
    "op.mark"

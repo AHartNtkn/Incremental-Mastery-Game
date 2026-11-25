@@ -28,6 +28,10 @@ export interface MoveSpec<S> {
   bundle?: string[];
   /** The effect kinds this move may produce (audited by G3). */
   effects: string[];
+  /** Menu this move is picked from (a shelf of cards). When the menu at the commit site has two
+   *  or more options, the commit grades a choice plus a negative judgment of each other option
+   *  (note 15 §7.15 items 5 and 10). Options are the visible specs of the menu with an offer. */
+  menu?: string;
   /** Upper bound on how many earlier commits one instance depends on (search pruning). */
   maxDeps: number;
   /** All committable instances in s, right and wrong. */
@@ -117,6 +121,8 @@ export type LogEntry = {
   dragStart?: number;
   release: number;
   offered: number; // size of the offer set at commit time
+  /** Menu options at the commit site (units), when the move is picked from a menu. */
+  menu?: UnitId[];
   guide?: { step: number; revealAt: number; directed: boolean };
 };
 

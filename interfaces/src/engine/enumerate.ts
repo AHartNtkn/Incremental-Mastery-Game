@@ -25,7 +25,7 @@ export type Enumeration = {
   possible: string[];
 };
 
-type Commit = { key: string; unit: string; desc: string; deps: number[] };
+type Commit = { key: string; unit: string; events: string[]; desc: string; deps: number[] };
 type Node<S> = { state: S; keys: string[]; commits: Commit[]; owner: Map<string, number>; used: Set<number> };
 
 export function enumerateRoutes<S>(catalog: Catalog<S>, item: Item<S>, opts: { seed?: number; stateLimit?: number; budget?: number } = {}): Enumeration {
@@ -71,11 +71,12 @@ export function enumerateRoutes<S>(catalog: Catalog<S>, item: Item<S>, opts: { s
         for (const p of sp.products(node.state, state, m)) if (!owner.has(p)) owner.set(p, idx);
         const used = new Set(node.used);
         deps.forEach((d) => used.add(d));
-        const commits = [...node.commits, { key, unit: sp.unit, desc: sp.describe(node.state, m), deps }];
+        const events = [...catalog.decisions(item.palette, sp, node.state), sp.unit];
+        const commits = [...node.commits, { key, unit: sp.unit, events, desc: sp.describe(node.state, m), deps }];
         const keySet = new Set(keys);
         if (successes.some((x) => [...x.keys].every((k) => keySet.has(k)))) continue; // superset of a success
         if (item.grade(state).ok) {
-          successes.push({ keys: keySet, route: { units: commits.map((c) => c.unit), moves: commits.map((c) => c.desc), size: commits.length } });
+          successes.push({ keys: keySet, route: { units: commits.flatMap((c) => c.events), moves: commits.map((c) => c.desc), size: commits.length } });
           continue;
         }
         const leaves = commits.length - used.size;

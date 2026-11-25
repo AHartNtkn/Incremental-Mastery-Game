@@ -49,7 +49,11 @@ function typeOk(s: EState, slots: Slot[], p: Premises): boolean {
 
 const validSeg = (s: EState, x: string) => x.length === 2 && x[0] !== x[1] && hasPt(s, x[0]) && hasPt(s, x[1]);
 
+/** Slot kinds per inference move kind, for views that build the bundle. */
+export const SLOTS: Record<string, { slots: Slot[]; caption: string }> = {};
+
 export function inferenceSpec(def: InferenceDef): MoveSpec<EState> {
+  SLOTS[def.kind] = { slots: def.slots, caption: def.caption };
   const n = def.slots.length;
   const split = (m: Move) => ({ p: m.args.slice(0, n).map(String), c: [String(m.args[n]), String(m.args[n + 1])] as [string, string] });
   const verdict = (s: EState, m: Move) => {
@@ -62,7 +66,7 @@ export function inferenceSpec(def: InferenceDef): MoveSpec<EState> {
   };
   return {
     kind: def.kind, unit: def.unit, step: "state with reason", bundle: ["choose rule card", "fill premises", "name conclusion"],
-    effects: ["statement"], maxDeps: def.slots.length,
+    effects: ["statement"], maxDeps: def.slots.length, menu: "rules",
     offers: (s) => premiseTuples(s, def.slots).flatMap((p) =>
       choose2(def.conclusionSegs(s, p).sort()).map(([a, b]) => ({ kind: def.kind, args: [...p, a, b] }))),
     accepts: (s, m) => {

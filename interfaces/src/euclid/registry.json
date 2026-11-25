@@ -12,6 +12,10 @@
    "role": "execute",
    "caption": "extend a segment"
   },
+  "op.mark": {
+   "role": "execute",
+   "caption": "mark where two curves cross"
+  },
   "tool.equilateral": {
    "role": "execute",
    "caption": "equilateral triangle on a segment"
@@ -249,14 +253,15 @@
   "op.circle",
   "op.extend",
   "op.join",
+  "op.mark",
   "rec.mark"
  ],
  "problems": {
   "equilateral-on-segment": {
    "circles": [
-    "ch.circle_locus",
     "op.circle",
     "op.circle",
+    "op.mark",
     "op.join",
     "op.join",
     "inf.radii",
@@ -281,9 +286,9 @@
    "inline": [
     "ch.transfer_len",
     "op.join",
-    "ch.circle_locus",
     "op.circle",
     "op.circle",
+    "op.mark",
     "op.join",
     "op.join",
     "inf.radii",

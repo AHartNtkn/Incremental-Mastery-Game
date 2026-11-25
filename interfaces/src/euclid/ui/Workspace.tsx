@@ -1,0 +1,237 @@
+// The Book I workspace view. Subject content: the learner does not read this.
+//
+// Drags (Dragology): compass, straightedge and extend, each from a point.
+// While a drag is held the tool draws what it would draw (tool physics);
+// nothing is marked or stated by the view. Taps: mark a crossing, fill a rule
+// card's slots, name the conclusion's segments. Every commit goes through the
+// session, which alone knows the mode; the view renders the same moves in
+// every mode and never calls an oracle.
+
+import { DraggableRenderer, translate, type Draggable } from "dragology";
+import { useEffect, useMemo, useState } from "react";
+import { Session, type Mode } from "../../engine/session";
+import type { Item, Move } from "../../engine/types";
+import { catalog } from "../catalog";
+import { SLOTS, type Slot } from "../kit/ledger";
+import { EXT_LEN, openCrossings, pt, shape, type EState } from "../kit/state";
+
+type Tool = "compass" | "straightedge" | "extend";
+type DState = { ws: EState; draft?: { kind: Tool; from: string; to: string }; pending?: Move };
+type Builder = { kind: string; slots: Slot[]; filled: string[]; concl: string[] } | { kind: "cite.equilateral"; seg?: [string, string] };
+
+const W = 640, H = 460;
+const captionOf = (unit: string) => {
+  const spec = catalog.modules.get(unit)?.moves[0];
+  return (spec && SLOTS[spec.kind]?.caption) ?? (unit === "tool.equilateral" ? "equilateral triangle on a segment" : unit);
+};
+const kindOf: Record<Tool, string> = { compass: "circle", straightedge: "join", extend: "extend" };
+
+function drawObj(ws: EState, id: string, stroke: string, dashed = false, onClick?: () => void) {
+  const o = ws.objs.find((x) => x.id === id) ?? null;
+  return o ? drawShape(ws, o.kind, o.a, o.b, `obj-${id}`, stroke, dashed, onClick) : null;
+}
+function drawShape(ws: EState, kind: "seg" | "circle" | "ext", a: string, b: string, id: string, stroke: string, dashed: boolean, onClick?: () => void) {
+  const sh = shape(ws, { id, kind, a, b });
+  const dash = dashed ? "5 4" : undefined;
+  const hit = onClick ? { onClick, style: { cursor: "pointer" } } : {};
+  if (sh.kind === "circle")
+    return (
+      <g id={id}>
+        <circle transform={translate(sh.c.x, sh.c.y)} r={sh.r} fill="none" stroke={stroke} strokeWidth={1.5} strokeDasharray={dash} />
+        {onClick && <circle id={`${id}-hit`} transform={translate(sh.c.x, sh.c.y)} r={sh.r} fill="none" stroke="transparent" strokeWidth={12} {...hit} />}
+      </g>
+    );
+  const t1 = kind === "ext" ? Math.min(EXT_LEN, 6) : 1;
+  return (
+    <g id={id}>
+      <line x1={sh.p.x} y1={sh.p.y} x2={sh.p.x + t1 * sh.d.x} y2={sh.p.y + t1 * sh.d.y} stroke={stroke} strokeWidth={2} strokeDasharray={dash} />
+      {onClick && <line id={`${id}-hit`} x1={sh.p.x} y1={sh.p.y} x2={sh.p.x + t1 * sh.d.x} y2={sh.p.y + t1 * sh.d.y} stroke="transparent" strokeWidth={12} {...hit} />}
+    </g>
+  );
+}
+
+export function Workspace({ item, mode }: { item: Item<EState>; mode: Mode }) {
+  const session = useMemo(() => new Session(catalog, item, mode, () => Date.now(), 0, 4000), [item, mode]);
+  const [, bump] = useState(0);
+  const refresh = () => bump((x) => x + 1);
+  const [tool, setTool] = useState<Tool>("compass");
+  const [builder, setBuilder] = useState<Builder | null>(null);
+  const [msg, setMsg] = useState<{ text: string; tone?: "bad" | "good" } | null>(null);
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 250);
+    return () => clearInterval(t);
+  }, []);
+  const ws = session.state;
+  const ink = "var(--ink)", accent = "var(--accent)";
+
+  const commit = (m: Move) => {
+    const r = session.commit(m);
+    if (!r.accepted) setMsg({ text: r.explanation ?? "Not accepted.", tone: "bad" });
+    else setMsg(null); // tests give no feedback on a committed move
+    setBuilder(null);
+    refresh();
+  };
+
+  const guideView = session.guide?.view(now);
+  const highlight = new Set(
+    guideView?.direction ? (item.script[guideView.step]?.move.args ?? []).map(String) : [],
+  );
+
+  const shelf = item.palette.flatMap((u) => catalog.modules.get(u)!.moves).filter((s) => SLOTS[s.kind] || s.kind === "cite.equilateral");
+
+  // --- taps ---------------------------------------------------------------
+  const tapPoint = (id: string) => {
+    if (!builder || builder.kind === "cite.equilateral") return;
+    const b = builder as Extract<Builder, { slots: Slot[] }>;
+    if (b.filled.length < b.slots.length) {
+      if (b.slots[b.filled.length] === "pt") setBuilder({ ...b, filled: [...b.filled, id] });
+    } else if (b.concl.length < 4) setBuilder({ ...b, concl: [...b.concl, id] });
+  };
+  const tapCircle = (id: string) => {
+    if (!builder || builder.kind === "cite.equilateral") return;
+    const b = builder as Extract<Builder, { slots: Slot[] }>;
+    if (b.slots[b.filled.length] === "circle") setBuilder({ ...b, filled: [...b.filled, id] });
+  };
+  const tapSeg = (a: string, c: string) => {
+    if (builder?.kind === "cite.equilateral") setBuilder({ kind: "cite.equilateral", seg: [a, c].sort() as [string, string] });
+  };
+  const tapFact = (id: string) => {
+    if (!builder || builder.kind === "cite.equilateral") return;
+    const b = builder as Extract<Builder, { slots: Slot[] }>;
+    if (b.slots[b.filled.length] === "fact") setBuilder({ ...b, filled: [...b.filled, id] });
+  };
+
+  const cite = builder?.kind === "cite.equilateral" ? (builder as { kind: "cite.equilateral"; seg?: [string, string] }) : null;
+
+  // --- drags --------------------------------------------------------------
+  const draggable: Draggable<DState> = ({ state, d, draggedId }) => {
+    const w = state.ws;
+    const targets = (from: string): DState[] =>
+      w.pts.flatMap((q) => {
+        const m: Move = { kind: kindOf[tool], args: [from, q.id] };
+        if (tool === "straightedge" && from > q.id) m.args = [q.id, from];
+        return catalog.spec(m.kind).accepts(w, m) ? [{ ws: w, draft: { kind: tool, from, to: q.id }, pending: m }] : [];
+      });
+    const draftShape = state.draft && (() => {
+      const { kind, from, to } = state.draft;
+      return kind === "compass" ? drawShape(w, "circle", from, to, "draft", accent, true) : kind === "straightedge" ? drawShape(w, "seg", from, to, "draft", accent, true) : drawShape(w, "ext", to, from, "draft", accent, true);
+    })();
+    return (
+      <g>
+        <rect width={W} height={H} fill="var(--canvas)" />
+        {w.objs.map((o) =>
+          o.kind === "circle"
+            ? drawObj(w, o.id, ink, false, builder && !cite ? () => tapCircle(o.id) : undefined)
+            : drawObj(w, o.id, ink, false, cite && o.kind === "seg" ? () => tapSeg(o.a, o.b) : undefined))}
+        {draftShape}
+        {openCrossings(w).map((c) => (
+          <circle id={`x-${c.o1}-${c.o2}-${c.idx}`} dragologyZIndex={1} transform={translate(c.xy.x, c.xy.y)} r={7} fill="transparent" stroke="var(--faint)" strokeWidth={1}
+            style={{ cursor: "pointer" }} onClick={() => commit({ kind: "mark", args: [c.o1, c.o2, c.idx] })} />
+        ))}
+        {w.pts.map((p) => (
+          <g id={`pt-${p.id}`} transform={translate(p.x, p.y)} dragologyZIndex={2} onClick={() => tapPoint(p.id)} style={{ cursor: builder ? "pointer" : "default" }}>
+            {highlight.has(p.id) && <circle r={11} fill="none" stroke={accent} strokeWidth={2} />}
+            <circle r={4.5} fill={ink} />
+            <text x={8} y={-8} fontSize={15} fill={ink} style={{ userSelect: "none" }}>{p.id}</text>
+          </g>
+        ))}
+        {!builder && w.pts.map((p) => {
+          const at = state.draft && state.draft.from === p.id ? pt(w, state.draft.to) : p;
+          const dragging = draggedId === `pen-${p.id}`;
+          return (
+            <circle id={`pen-${p.id}`} transform={translate(at.x, at.y)} r={13}
+              fill={dragging ? "var(--accent-soft)" : "transparent"} stroke={dragging ? accent : "var(--faint)"} strokeWidth={dragging ? 1.5 : 0.6}
+              style={{ cursor: "crosshair" }} dragologyZIndex={dragging ? "/1" : 3}
+              dragologyOnDrag={() => d.closest(targets(p.id)).whenFar({ ws: w }, { gap: 28 }).withFloating()} />
+          );
+        })}
+        {cite?.seg && [0, 1].map((side) => {
+          const [a, c] = cite.seg!.map((x) => pt(w, x));
+          const mx = (a.x + c.x) / 2, my = (a.y + c.y) / 2, nx = -(c.y - a.y), ny = c.x - a.x, L = Math.hypot(nx, ny);
+          const sgn = side === 0 ? -1 : 1; // side 0 is to the left of the first point → second (screen coordinates)
+          return (
+            <g id={`side-${side}`} transform={translate(mx + (sgn * 28 * nx) / L, my + (sgn * 28 * ny) / L)} style={{ cursor: "pointer" }}
+              onClick={() => commit({ kind: "cite.equilateral", args: [...cite.seg!, side] })}>
+              <circle r={10} fill="var(--accent-soft)" stroke={accent} />
+              <text x={-4} y={5} fontSize={13} fill={accent}>{side + 1}</text>
+            </g>
+          );
+        })}
+      </g>
+    );
+  };
+
+  const b = builder && builder.kind !== "cite.equilateral" ? (builder as Extract<Builder, { slots: Slot[] }>) : null;
+  const bundleReady = b && b.filled.length === b.slots.length && b.concl.length === 4;
+
+  return (
+    <div className="ws">
+      <div>
+        <p className="prompt">{item.prompt}</p>
+        <div className="row">
+          <div className="seg" role="group" aria-label="Tool">
+            {(["compass", "straightedge", "extend"] as Tool[]).map((t) => (
+              <button key={t} className={tool === t ? "on" : ""} onClick={() => { setTool(t); setBuilder(null); }}>
+                {t === "compass" ? "Compass" : t === "straightedge" ? "Straightedge" : "Extend"}
+              </button>
+            ))}
+          </div>
+          <button onClick={() => { session.undo(); setBuilder(null); refresh(); }}>Undo</button>
+          <span className="muted">moves kept: {session.kept}{Number.isFinite(item.budget) ? ` / ${item.budget}` : ""}</span>
+        </div>
+        <div className="canvas">
+          <DraggableRenderer key={`${item.id}-${mode}-${tool}-${session.kept}-${builder ? 1 : 0}`} draggable={draggable} state={{ ws }}
+            onDropState={(s) => { if (s.pending) commit(s.pending); }} width={W} height={H} />
+        </div>
+        {msg && <p className={`msg ${msg.tone ?? ""}`}>{msg.text}</p>}
+        <div className="row">
+          <button className="primary" onClick={() => {
+            const v = session.submit();
+            setMsg(v.ok ? { text: "Pass.", tone: "good" } : { text: mode === "test" ? "Not passed." : `Not yet: ${v.error}`, tone: "bad" });
+          }}>Submit</button>
+        </div>
+      </div>
+      <div className="panel">
+        {session.guide && (
+          <div className="guide">
+            {session.guide.done ? <p>Guide finished. Submit when ready.</p> : <>
+              <p>{guideView?.goal}</p>
+              {guideView?.direction && <p className="dir">{guideView.direction}</p>}
+            </>}
+          </div>
+        )}
+        <h4>Rules and tools</h4>
+        <div className="shelf">
+          {shelf.map((s) => (
+            <button key={s.kind} className={`card ${builder?.kind === s.kind ? "on" : ""}`}
+              onClick={() => setBuilder(s.kind === "cite.equilateral" ? { kind: s.kind } : { kind: s.kind, slots: SLOTS[s.kind].slots, filled: [], concl: [] })}>
+              {SLOTS[s.kind]?.caption ?? "equilateral triangle on a segment"}
+            </button>
+          ))}
+        </div>
+        {b && (
+          <div className="slots">
+            {b.slots.map((k, i) => (
+              <span key={i} className={i === b.filled.length ? "cur" : ""}>{k}: {b.filled[i] ?? "_"} </span>
+            ))}
+            <div className={b.filled.length === b.slots.length ? "cur" : ""}>
+              so {b.concl.slice(0, 2).join("") || "__"} = {b.concl.slice(2, 4).join("") || "__"}
+            </div>
+            <button disabled={!bundleReady} onClick={() => commit({ kind: b.kind, args: [...b.filled, b.concl.slice(0, 2).sort().join(""), b.concl.slice(2, 4).sort().join("")] })}>State it</button>
+            <button onClick={() => setBuilder(null)}>Cancel</button>
+          </div>
+        )}
+        {cite && <p className="slots">{cite.seg ? "Choose the side." : "Tap a drawn segment."}</p>}
+        <h4>Ledger</h4>
+        <ul className="ledger">
+          {ws.facts.map((f) => (
+            <li key={f.id} className={b?.filled.includes(f.id) ? "picked" : ""} onClick={() => tapFact(f.id)}>
+              {f.id}: {f.s[0]} = {f.s[1]} <span className="why">{f.given ? "given" : `(${captionOf(f.rule)})`}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}

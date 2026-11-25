@@ -31,14 +31,12 @@ export const radiiGate: Item<EState> = {
   id: "radii-gate", node: "gate:inf.radii", claim: "inf.radii", kind: "gate",
   prompt: "Show that AB = AE.",
   palette: ["inf.radii"], budget: 2, goalLeaves: 1,
+  // Exactly its premises, no foils: locating premises among foils is a recognition unit of its own
+  // (note 15 §7.15 item 10). Wrong options remain in the binding and the conclusion.
   givens: (seed) => {
-    const j = jitter(seed), A = { x: j(190, 20), y: j(220, 20) }, r = j(110, 15), C = { x: j(430, 20), y: j(230, 20) }, r2 = j(80, 10);
-    return givens(
-      [{ id: "A", at: A }, { id: "B", at: polar(A, r, j(10, 15)) }, { id: "C", at: C }, { id: "D", at: polar(C, r2, j(200, 15)) },
-       { id: "E", at: polar(A, r, j(120, 20)), on: ["o1"] }, { id: "F", at: polar(C, r2, j(60, 20)), on: ["o2"] },
-       { id: "G", at: polar(A, r * 0.62, j(250, 20)) }],
-      [{ kind: "circle", a: "A", b: "B" }, { kind: "circle", a: "C", b: "D" }],
-    );
+    const j = jitter(seed), A = { x: j(300, 30), y: j(230, 20) }, r = j(120, 15);
+    return givens([{ id: "A", at: A }, { id: "B", at: polar(A, r, j(10, 15)) }, { id: "E", at: polar(A, r, j(130, 25)), on: ["o1"] }],
+      [{ kind: "circle", a: "A", b: "B" }]);
   },
   grade: (s) => need(hasFact(s, "AB", "AE"), "AB = AE is not yet shown by a sound statement."),
   script: [step(mv("infer.radii", "o1", "B", "E", "AB", "AE"))],
@@ -51,10 +49,10 @@ export const transGate: Item<EState> = {
   givens: (seed) => {
     const j = jitter(seed), P = (x: number, y: number) => ({ x: j(x, 15), y: j(y, 15) });
     return givens(
-      [{ id: "A", at: P(80, 90) }, { id: "B", at: P(220, 70) }, { id: "C", at: P(300, 160) }, { id: "D", at: P(420, 120) },
-       { id: "E", at: P(90, 300) }, { id: "F", at: P(230, 330) }, { id: "G", at: P(330, 300) }, { id: "H", at: P(470, 340) }],
-      [{ kind: "seg", a: "A", b: "B" }, { kind: "seg", a: "C", b: "D" }, { kind: "seg", a: "E", b: "F" }, { kind: "seg", a: "G", b: "H" }],
-      [["AB", "CD"], ["EF", "CD"], ["GH", "AB"]],
+      [{ id: "A", at: P(90, 110) }, { id: "B", at: P(250, 90) }, { id: "C", at: P(330, 230) }, { id: "D", at: P(490, 210) },
+       { id: "E", at: P(110, 340) }, { id: "F", at: P(270, 370) }],
+      [{ kind: "seg", a: "A", b: "B" }, { kind: "seg", a: "C", b: "D" }, { kind: "seg", a: "E", b: "F" }],
+      [["AB", "CD"], ["EF", "CD"]],
     );
   },
   grade: (s) => need(hasFact(s, "AB", "EF"), "AB = EF is not yet shown by a sound statement."),

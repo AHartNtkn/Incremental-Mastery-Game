@@ -28,6 +28,16 @@ export class Catalog<S> {
     const allow = new Set(palette);
     return [...this.specs.values()].filter((s) => this.base.some((b) => b.unit === s.unit) || allow.has(s.unit));
   }
+  /** The units on a menu at state s: visible specs of that menu with at least one offer. */
+  menuAt(palette: UnitId[], menu: string, s: S): UnitId[] {
+    return [...new Set(this.visible(palette).filter((x) => x.menu === menu && x.offers(s).length > 0).map((x) => x.unit))].sort();
+  }
+  /** Decision events a commit of spec grades at s (empty if no menu or a single option). */
+  decisions(palette: UnitId[], spec: MoveSpec<S>, s: S): string[] {
+    if (!spec.menu) return [];
+    const opts = this.menuAt(palette, spec.menu, s);
+    return opts.length < 2 ? [] : [`choose[${spec.unit}]`, ...opts.filter((u) => u !== spec.unit).map((u) => `judge-not[${u}]`)];
+  }
   spec(kind: string): MoveSpec<S> {
     const s = this.specs.get(kind);
     if (!s) throw new Error(`unknown move ${kind}`);
@@ -78,6 +88,7 @@ export class Session<S> {
     const visible = this.catalog.visible(this.item.palette).includes(spec);
     if (!visible || !spec.accepts(this.state, m)) throw new Error(`move not offered: ${m.kind}(${m.args.join(",")})`);
     const verdict = spec.verdict(this.state, m);
+    const menu = spec.menu ? this.catalog.menuAt(this.item.palette, spec.menu, this.state) : undefined;
     let accepted = true;
     let explanation: string | undefined;
     let guideRec: LogEntry["guide"];
@@ -102,7 +113,7 @@ export class Session<S> {
     }
     this.log.push({
       seq: this.log.length, move: m, unit: spec.unit, step: spec.step, frame: this.frame, accepted, verdict, effects,
-      onset: this.lastOnset, dragStart: timing.dragStart, release: now, offered: this.offers().length, guide: guideRec,
+      onset: this.lastOnset, dragStart: timing.dragStart, release: now, offered: this.offers().length, menu, guide: guideRec,
     });
     if (accepted) this.lastOnset = now;
     return { accepted, verdict, explanation };
