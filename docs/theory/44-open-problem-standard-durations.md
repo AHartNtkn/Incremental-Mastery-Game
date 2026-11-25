@@ -1,5 +1,7 @@
 # Open problem 44: standard task durations from content alone
 
+[Resolution and proofs for Q1–Q4](44-standard-durations-resolution.md)
+
 2026-11-25. Procedure only (decision 2026-11-24): no subject content, no
 learner data or experiments. Raised by the audit of research against the
 workflow: the harvest credits every passed lesson and every review at its
