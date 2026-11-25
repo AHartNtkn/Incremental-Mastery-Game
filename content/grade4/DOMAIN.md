@@ -71,13 +71,14 @@ bank starts from about 150 in-scope items.
 
 ## What the bank will store (S4, S5)
 
-`content/grade4/domain/` (when P step 1 runs): `sources.csv` (one row per
-source and year), `items.csv` (source, year, item number, standard, type,
-in scope, key, publisher's percent correct where given, family id) and
-`families.md` (each family's givens, requested result, parameter ranges,
-generator constraints and checker, in our own words). Answer options and
-other scoring formats are recorded on the item row only (S5); the family
-is the problem.
+`content/grade4/procedure/domain/` (when P step 1 runs), in the layout
+`procedure/check.py` checks (see `procedure/README.md`): `sources.csv` (one
+row per source and year), `items.csv` (source, year, item number, standard,
+type, `in_scope`, key, publisher's percent correct where given, `family`)
+and `families.json` (each family's id, givens, requested result, parameter
+ranges and generator constraints, and checker, in our own words), with
+`families.md` as its prose companion. Answer options and other scoring
+formats are recorded on the item row only (S5); the family is the problem.
 
 The base (the step types a 4th grader already performs reliably, note 15
 §7.3) is a separate input, still to be declared for the restart.
