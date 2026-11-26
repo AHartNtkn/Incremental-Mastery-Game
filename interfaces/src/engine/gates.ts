@@ -69,9 +69,16 @@ const canon = (ms: Move[]) => ms.map((m) => `${m.kind}(${m.args.join(",")})`).so
 /** G2: lessons and tests offer the same moves and reach the same states. */
 export function g2ModeBlind<S>(cat: Catalog<S>, items: Item<S>[], walks = 20, moduleSources: Record<string, string> = {}): GateResult {
   const f: string[] = [];
-  // Modules must not be able to see a mode at all: no reference to one anywhere in their source (review P9).
+  // Modules must not be able to see the session mode at all: no reference to it anywhere in their source
+  // (review P9). The one other thing named `mode` is a step type's gesture (drag or entry, §7.18 rule
+  // 7d), fixed per step type by the translation record and the same in every session mode. Its two
+  // forms are removed before the test: the MoveSpec field declared as an object key (`mode:`, typed
+  // "drag" | "entry") and a read of the record's field (`types[...].mode`). Every other `mode`, the
+  // session's Mode type, a Session, and a mode's name still fail (decision "G2 looks for the session
+  // mode, not the gesture").
+  const gesture = (src: string) => src.replace(/\btypes\[[^\]]+\]\.mode\b/g, "").replace(/(^\s*|[{,]\s*)mode\s*:/gm, "$1");
   for (const [path, src] of Object.entries(moduleSources))
-    if (/\bmode\b|["'](lesson|test|guide)["']/.test(src.replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, ""))) f.push(`${path}: refers to a mode`);
+    if (/\bmode\b|\bMode\b|\bSession\b|["'](lesson|test|guide)["']/.test(gesture(src.replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "")))) f.push(`${path}: refers to a mode`);
   for (const sp of cat.specs.values()) {
     if (sp.offers.length > 1 || sp.apply.length > 2 || sp.verdict.length > 2 || sp.accepts.length > 2) f.push(`${sp.kind}: a move function takes an extra argument (mode?)`);
   }

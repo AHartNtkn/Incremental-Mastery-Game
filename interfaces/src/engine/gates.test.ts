@@ -43,6 +43,19 @@ describe("gates catch planted violations", () => {
   it("G2: a module that reads a mode from a closure", () => {
     expect(g2ModeBlind(catalog, [radiiGate], 1, { "euclid/skills/x.ts": "const offers = (s) => (currentMode === 'lesson' ? [] : all(s));" }).pass).toBe(false);
   });
+  it("G2: the gesture field is not a mode, but every way to read the session's still is", () => {
+    const g2 = (src: string) => g2ModeBlind(catalog, [radiiGate], 1, { "kits/x.ts": src }).pass;
+    // the step type's gesture, declared and read from the translation record (§7.18 rule 7d)
+    expect(g2("const sp = {\n    mode: tr.types[rule].mode,\n    template: t };")).toBe(true);
+    expect(g2("const sp = { kind, mode: \"drag\" };")).toBe(true);
+    // leaks: a mode's name, the session's type, a session, a mode read off anything else
+    expect(g2("const sp = { mode: ctx.mode };")).toBe(false);
+    expect(g2("if (s.mode) return [];")).toBe(false);
+    expect(g2("const sp = { mode: m === 'test' ? 'drag' : 'entry' };")).toBe(false);
+    expect(g2("import type { Mode } from './session';")).toBe(false);
+    expect(g2("const go = (x: Session<S>) => x.offers();")).toBe(false);
+    expect(g2("let mode = read(); const sp = { mode: mode };")).toBe(false);
+  });
   it("G3: a view that calls an oracle", () => {
     expect(g3NoAutomation(catalog, [radiiGate], { "euclid/ui/view.tsx": "const xs = mod.oracle?.(s);" }).pass).toBe(false);
   });

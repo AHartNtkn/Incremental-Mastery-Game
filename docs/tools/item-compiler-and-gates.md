@@ -60,12 +60,8 @@ measured on the same run, see the stage report):
   as offers. Fixed in §5 by a declared language size.
 - **The play tree for the guess rate** grows as 435^k. Fixed in §5 by
   counting equal subtrees once (exact, not a cutoff).
-- **G2 fails on every compiled item** (review 1 F1, open). G2 refuses any
-  module source that contains the word `mode`; `compile.ts` names the step
-  type's gesture (`MoveSpec.mode`, drag or entry, §7.18 rule 7d), which is
-  not the session mode G2 guards. Settling it changes either G2's pattern
-  or the gesture field's name in `types.ts` and G11; that change is held
-  for a decision (see §9).
+- **G2 failed on every compiled item** (review 1 F1). Fixed in §9 by the
+  decision "G2 looks for the session mode, not the gesture".
 
 ## 9. Review 1 and what changed
 
@@ -98,7 +94,10 @@ family's carriers and run on one catalog":
   F4, direction text: open. The worked example's direction is still
   `<rule> on <inputs>`; productions declare a player-facing `gesture` for
   only some rules, so no stored source covers every step yet.
-- F1, G2: open, above.
+- F1, G2: G2's source test now removes the gesture field's two forms
+  (`mode:` as a key, `types[...].mode`) and fails on every other `mode`,
+  `Mode`, `Session` or quoted mode name. gates.test.ts plants each leak.
+  Measured: 40 of 40 grade 4 items pass G2 on the merged catalog.
 - F3 (wrong acts make no product; offers name the trace step), F4
   (direction text, `args[0]` carries the result) and F5 (not yet run
   through the pipeline) are still open.

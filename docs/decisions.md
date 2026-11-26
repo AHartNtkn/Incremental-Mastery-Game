@@ -1845,3 +1845,15 @@ Residual (W9): a runner image change could break 1.10.14 the same way. That show
 **Supersedes:** `docs/decisions.md#2026-11-26. CI pins Julia 1.10.5`
 
 **Licenses:** `.github/workflows/verify.yml`
+
+## 2026-11-26. G2 looks for the session mode, not the gesture
+
+**Who:** Claude (thread: Build the item compiler and gates stages), on tool review 1 F1; Anthony cleared gate edits while the tool is incomplete (2026-11-26 15:44)
+
+**What.** G2's source test removes the two forms of the step type's gesture before it looks for a mode: the MoveSpec field declared as an object key (mode:, typed drag or entry) and a read of the translation record's field (types[...].mode). It then fails a module source on any other word mode, the session's Mode type, a Session, or a mode's name (lesson, test, guide) in quotes. compile.ts names the gesture only in those two forms.
+
+**Why.** Review 1 F1: G2 failed on every compiled item because its pattern matched the gesture field. G2 implements brainstorm 08 §2 G2 (mode blindness): a module must not be able to see whether the session is a lesson, a test or a guided walk. The gesture is fixed per step type by the translation record (§7.18 rule 7d) and is the same in every session mode, so naming it reveals nothing. The narrowed test still refuses every way a module can learn the session mode: from the session object (Session, its Mode type, or a .mode read off anything other than the record's types), or by comparing against a mode's name; a move function that takes a mode argument is caught by the arity check, and any behaviour that differs between lesson and test by the random-walk property test, both unchanged. gates.test.ts plants each leak (a mode read off a context, a bare mode variable, a mode name in a ternary inside the gesture key, the Mode type, a Session) and the two gesture forms. Measured: compile.ts passes; 40 of 40 grade 4 items pass G2 on the merged catalog with a stand-in kit.
+
+**Governs:** interfaces/src/engine/gates.ts
+
+**Licenses:** `interfaces/src/engine/gates.ts`, `interfaces/src/engine/gates.test.ts`, `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`

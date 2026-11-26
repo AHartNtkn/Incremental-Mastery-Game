@@ -221,7 +221,7 @@ describe("compiled items (note 56 §4)", () => {
   it("refuses a step type the record does not translate", () => {
     const t2: Translation = { ...tr, types: { ...tr.types } };
     delete t2.types["add.whole"];
-    expect(() => compileItem(problem, t2, kit, opts)).toThrow(/no mode and template/);
+    expect(() => compileItem(problem, t2, kit, opts)).toThrow(/no gesture and template/);
   });
 
   it("refuses a template with no wrong response (e = 0)", () => {

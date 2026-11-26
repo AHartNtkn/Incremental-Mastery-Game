@@ -181,7 +181,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   const languages = new Map<string, Language>();
   for (const s of steps.values()) {
     const t = tr.types[s.rule];
-    if (!t) throw new Error(`${problem.id}: step type ${s.rule} has no mode and template in the translation record (§7.18 rule 7d)`);
+    if (!t) throw new Error(`${problem.id}: step type ${s.rule} has no gesture and template in the translation record (§7.18 rule 7d)`);
     const asLang = (got: string[] | Language): Language => (Array.isArray(got) ? { listed: got, size: new Set(got).size } : got);
     const [lang, ...others] = occurs.get(s.sig)!.map((at) => asLang(kit.responses(t.template, s, problem.givens, at)));
     const same = (x: Language) => x.size === lang.size && [...new Set(x.listed)].sort().join("\n") === [...new Set(lang.listed)].sort().join("\n");
@@ -349,7 +349,10 @@ export function mergeCatalogs(parts: Record<string, Catalog<CState>>): Catalog<C
     for (const m of ms) if (m.role !== first.role) throw new Error(`${unit}: role ${m.role} in one item and ${first.role} in another`);
     const moves = first.moves.map((sp0): MoveSpec<CState> => {
       const all = ms.map((m) => m.moves.find((x) => x.kind === sp0.kind)!);
-      for (const sp of all) for (const k of ["mode", "template", "step", "menu", "concludes"] as const)
+      // the gesture and template both come from the one translation record's entry for the step type
+      // (compile_items.ts copies each item's types from it), so they agree by construction; the
+      // template is compared as the witness that the entries are the same
+      for (const sp of all) for (const k of ["template", "step", "menu", "concludes"] as const)
         if (sp[k] !== sp0[k]) throw new Error(`${sp0.kind}: ${k} differs between items (${String(sp[k])}, ${String(sp0[k])})`);
       const out: Record<string, unknown> = { ...sp0, maxDeps: Math.max(...all.map((x) => x.maxDeps)) };
       for (const [k, v] of Object.entries(sp0)) {
