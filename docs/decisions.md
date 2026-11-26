@@ -2544,3 +2544,15 @@ Residual (W9), added to that of "A review answers its declared question; other f
 **Governs:** interfaces/src/engine/compile.ts; interfaces/src/render/ItemView.tsx
 
 **Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/types.ts`, `interfaces/src/engine/chart.test.ts`
+
+## 2026-11-26. The interfaces stage places chart products with the subject's placing function
+
+**Who:** Claude (item-compiler builder)
+
+**What.** When a family's layout is chart, compile_items.ts calls the subject's procedure/tools/chart.py place_of on every trace of that family's problems, once, at compile time, and refuses if the module is missing. It passes the places to compileItem and stores them with the family's chart, rows and tray in items.json. The generated index.ts rebuilds each item from those stored values, so the game never runs Python.
+
+**Why.** Note 79 §1 and §2.2: the place is computed from the stored inputs, and certify counts the chart with the same function (grade 4 tools/chart.py, agreed with grade4-tools), so the compiler and certify cannot place a product differently.
+
+**Governs:** interfaces/scripts/compile_items.ts
+
+**Licenses:** `interfaces/scripts/compile_items.ts`
