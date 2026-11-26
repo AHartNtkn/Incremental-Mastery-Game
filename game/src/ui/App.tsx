@@ -163,7 +163,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       <Town
         plots={plots}
         positions={positions}
-        wonder={{ ...wonderPosition(nodes.length), open: allBuilt, show: built.length >= Math.min(3, nodes.length) }}
+        wonder={{ ...wonderPosition(nodes.length), open: allBuilt, show: built.length >= Math.min(3, nodes.length), label: `🏠 ${built.length} of ${nodes.length}` }}
         granary={{
           fill: Math.min(1, (g.purse.store + ripe) / Math.max(cap, 1)),
           label: forecast.left > 0 ? `${forecast.full ? "full in" : "done in"} ${countdown(forecast.left)}` : forecast.full ? "full" : undefined,

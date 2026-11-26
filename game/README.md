@@ -112,15 +112,18 @@ These fill gaps no decision covers yet. None is settled design.
    the planner has scheduled it today. That day comes from `researchDays`
    (`researchForecast` in `src/core/game.ts`) on a declared path: the player
    finishes each day's plan (collects the harvest, does the research, builds
-   the planner's lessons in its order) at the start of the day, and every
-   task succeeds. The next ten days (the planner's own horizon) are replayed
+   the planner's lessons in its order) at the time of day it is now, and
+   every task succeeds. The next ten days (the planner's own horizon) are replayed
    with the game's own rules; the planner's continuation (`nextReviewDays`
    in `src/core/planner.ts`) covers the days after. Each day is planned as
-   of its midnight (choice 13), so once today's planned work is done, the
-   state is fixed until midnight and tomorrow's countdown is exact. Any step
-   off the path (a miss, a skipped task, another pick, work done later in
-   the day) changes the state, and the countdown is recomputed in the
-   background, one replayed day per slice. A building with no research of
+   of its midnight and practice is stamped on the day lattice (choice 13),
+   so the memory does not depend on the hour; the hour only sets how much
+   harvest has ripened to pay for lessons. On the path, every day named up
+   to ten days ahead is the day the game plans it (`src/core/forecast.test.ts`,
+   working at 0:00, 14:00 and 23:00). Any step off the path (a miss, a
+   skipped task, another pick, work at another hour when money is short)
+   changes the state, and the countdown is recomputed in the background,
+   one replayed day per slice. A building with no research of
    its own coming shows "🔬 –".
 7. **Blame**: a passed scored problem is success on every unit of K(node);
    a failed one is failure on each unit with a wrong commit, success on
@@ -141,6 +144,12 @@ These fill gaps no decision covers yet. None is settled design.
     (theory/44), which also equals the day-budget charge H under the
     theory/42 lesson profile. The simulator's 8 + 0.5|K| and 1.5 + 0.5|K|
     remain only as the stopgap when the DAG gives none (the stub).
+11. **Guide delay** 0: every direction shows at once, in walkthroughs and
+    in "Show me how" (decision 2026-11-26, "The game's guide shows each
+    direction at once", from note 25 C6b). Fast guides are logged by the
+    engine but nothing reads them yet, so a hold would buy no information.
+    A positive delay, once something reads guide timing, shows a countdown
+    bar to the direction (`src/ui/ItemRunner.tsx`).
 12. **Review length** (theory/42 Q3, `src/core/review.ts`): each planned
     review gets the item tree with the largest value of information per
     minute. The scheduling decision it informs is the reviewed node's next
@@ -157,13 +166,10 @@ These fill gaps no decision covers yet. None is settled design.
     so they are provisional with it.
 13. **Days are planned as of their midnight**: `startDay` plans with the
     clock at the day's local midnight and seeds the planner from it, not
-    from the moment the player first opens the day. The planner's model is
-    in whole days, so this only fixes when within the day the plan is
-    taken, and it makes the plan a function of the state and the day,
-    which the research countdown replays (choice 6).
-11. **Guide delay** 0: every direction shows at once, in walkthroughs and
-    in "Show me how" (decision 2026-11-26, "The game's guide shows each
-    direction at once", from note 25 C6b). Fast guides are logged by the
-    engine but nothing reads them yet, so a hold would buy no information.
-    A positive delay, once something reads guide timing, shows a countdown
-    bar to the direction (`src/ui/ItemRunner.tsx`).
+    from the moment the player first opens the day, and practice follows
+    the model's day lattice: it is judged by the recall at the day's start
+    and stamped at the next day start, and a unit already practised today
+    is not updated again (planner.ts applyDay, sim/mastery_sim.py
+    apply_day). The plan is then a function of the state and the day, and
+    the memory does not depend on the hour the player works, which the
+    research countdown replays (choice 6).
