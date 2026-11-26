@@ -245,10 +245,14 @@ def check_kernel(commit, root=ROOT):
                 errs.append(f"kernel: {f}'s blessing '{b['because']}' is neither a decisions.md heading nor a governing "
                             f"file (a review or a theory note other than {f})")
             new = head_k.get(f, {}).get("sha256") != b["sha256"]
-            if commit and cls == "procedure" and new and b["because"] in head_dec:
-                errs.append(f"kernel: {f} is procedure; its change needs a decisions.md entry added in this commit "
-                                f"('{b['because']}' was already in {BASE})")
-            if commit and new and b["because"] in headings(dec_text) and not licenses(b["because"], f, dec_text):
+            head_text = git("show", f"{BASE}:docs/decisions.md", root=root) or ""
+            # the existing entry must license f as it stood in BASE: a Licenses line edited in this commit does not count
+            if commit and cls == "procedure" and new and b["because"] in head_dec and not licenses(b["because"], f, head_text):
+                # note 87 R3: an existing entry may bless a change that carries out its text, if it already licenses f
+                errs.append(f"kernel: {f} is procedure; its change needs a decisions.md entry added in this commit, or an "
+                            f"existing entry whose text the change carries out and whose **Licenses:** line names it "
+                            f"('{b['because']}' was already in {BASE} and does not)")
+            elif commit and new and b["because"] in headings(dec_text) and not licenses(b["because"], f, dec_text):
                 errs.append(f"kernel: {f} is blessed by '{b['because']}', whose **Licenses:** line does not name it "
                             f"(procedure/decide.py add --licenses {f})")
     for f in blessed:

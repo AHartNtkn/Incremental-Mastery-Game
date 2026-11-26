@@ -82,9 +82,23 @@ class PipelineTest(unittest.TestCase):
         p = self.t / "procedure" / "pipeline.py"
         p.write_text(p.read_text() + "\n# weakened\n")
         self.assertEqual(self.verify().returncode, 1)
+        with open(self.t / "docs" / "decisions.md", "a") as f:
+            f.write("\n## 2026-01-02. Unrelated rule\n\n**Licenses:** `procedure/verify.py`\n")
+        sh(self.t, "git", "add", "-A"); sh(self.t, "git", "-c", "user.email=a@b", "-c", "user.name=t", "commit", "-q", "-m", "2")
+        p.write_text(p.read_text() + "\n# weakened again\n")
         r = sh(self.t, sys.executable, "procedure/pipeline.py", "bless", "procedure/pipeline.py",
-               "--because", "2026-01-01. Old rule", ok=False)
-        self.assertIn("needs a decisions.md entry added in this commit", r.stderr)
+               "--because", "2026-01-02. Unrelated rule", ok=False)
+        self.assertIn("needs a decisions.md", r.stderr)
+        # a Licenses line added to an existing entry in this commit does not license the change
+        d = self.t / "docs" / "decisions.md"
+        d.write_text(d.read_text().replace("`procedure/verify.py`", "`procedure/verify.py`, `procedure/pipeline.py`"))
+        r = sh(self.t, sys.executable, "procedure/pipeline.py", "bless", "procedure/pipeline.py",
+               "--because", "2026-01-02. Unrelated rule", ok=False)
+        self.assertIn("needs a decisions.md", r.stderr)
+        d.write_text(d.read_text().replace("`procedure/verify.py`, `procedure/pipeline.py`", "`procedure/verify.py`"))
+        # note 87 R3: an existing entry that already licenses the file may bless a change carrying out its text
+        sh(self.t, sys.executable, "procedure/pipeline.py", "bless", "procedure/pipeline.py", "--because", "2026-01-01. Old rule")
+        self.assertEqual(self.verify("--commit").returncode, 0)
         with open(self.t / "docs" / "decisions.md", "a") as f:
             f.write("\n## 2026-02-02. Why the pipeline changed\n\n**Licenses:** `procedure/pipeline.py`\n")
         sh(self.t, sys.executable, "procedure/pipeline.py", "bless", "procedure/pipeline.py", "--because", "2026-02-02. Why the pipeline changed")
@@ -188,9 +202,14 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(sh(self.t, "git", "status", "--porcelain").stdout.replace("?? docs/look/\n", ""), before)
         # pipeline review 12: a write that escapes the copy (a linked folder's '..', an absolute path) is refused and undone
         (self.base / "tools" / "shot.py").write_text(f"import pathlib\npathlib.Path({str(self.base / 'src.txt')!r}).write_text('7')\n")
+        (self.base / "tools" / "shot.py").write_text((self.base / "tools" / "shot.py").read_text()
+                                                    + "import sys\npathlib.Path(sys.argv[2], 'x.png').write_bytes(b'\\x89PNG\\r\\n\\x1a\\nx')\n")
+        spec["preview"]["run"][0] = ["python3", "tools/shot.py", "{family}", "{out}"]
+        (self.base / "pipeline.json").write_text(json.dumps(spec))
         r = sh(self.t, sys.executable, "procedure/pipeline.py", "preview", "toy", "fam", ok=False)
+        self.assertEqual(r.returncode, 0, r.stderr)                   # note 87 R4: printed, not refused
         self.assertIn("the repository changed while", r.stderr)
-        self.assertEqual((self.base / "src.txt").read_text(), "7")      # pipeline review 13: listed, never undone
+        self.assertEqual((self.base / "src.txt").read_text(), "7")      # pipeline review 13: never undone
         (self.base / "src.txt").write_text("3\n")
         (self.base / "tools" / "shot.py").write_text("print('nothing')\n")
         r = sh(self.t, sys.executable, "procedure/pipeline.py", "preview", "toy", "fam", ok=False)
