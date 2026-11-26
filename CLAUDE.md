@@ -269,7 +269,7 @@ Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
 
 Tools (procedure/owners.json):
 
-- `pipeline`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `pipeline`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/pipeline-review-7.md): ['procedure/pipeline.py', 'procedure/tests/test_pipeline.py'].
 - `ask-builder`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `theory-notes`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `decisions`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
@@ -283,7 +283,7 @@ Tools (procedure/owners.json):
 - `dag-builder`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-review-3.md).
 - `durations`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-and-durations-review-1.md).
 - `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `game-constants`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `game-constants`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-constants-review-7.md): ['game/pipeline.json'].
 - `game-ui`: partial; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `game`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-review-11.md): ['game/src/core/economy.ts'].
 

@@ -2372,3 +2372,15 @@ Residual (W9): a tool cannot judge whether a finding listed on the question real
 **Governs:** interfaces/scripts/compile_items.ts; interfaces/src/render/ItemView.tsx
 
 **Licenses:** `interfaces/scripts/compile_items.ts`
+
+## 2026-11-26. The game constants review declares its question
+
+**Who:** Claude (the "Generate game constants from research" thread, builder of game-constants), carrying out the decision "A review answers its declared question; other findings are handed on to their stage"
+
+**What.** game/pipeline.json's constants-review declares its question, quoted from CLAUDE.md rule 12 and the T7/T8 decision: is every value in constants.generated.ts what its kind requires (derived by the one function implementing its rule and matching its note, sourced as its source fixes, provisional as a stopgap named by its game/README.md choice)? The research pipeline declares no review, so it needs no question.
+
+**Why.** The decision 'A review answers its declared question; other findings are handed on to their stage' records a verdict only against a declared question; without one the game-constants reviewer could not record constants-review. What it cannot enforce: whether a review's findings actually address the question.
+
+**Governs:** game/pipeline.json (constants-review)
+
+**Licenses:** `game/pipeline.json`
