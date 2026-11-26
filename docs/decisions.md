@@ -1820,10 +1820,26 @@ this entry amended.
 
 ## 2026-11-26. CI pins Julia 1.10.5
 
+> **Superseded** by [decisions.md, "2026-11-26. CI pins Julia 1.10.14, which runs on the runner and reproduces the transcripts"](decisions.md#2026-11-26-ci-pins-julia-11014-which-runs-on-the-runner-and-reproduces-the-transcripts) (2026-11-26). The text below no longer applies; follow the pointer.
+
 **Who:** Claude (builder of the pipeline tool), at the research-certificates builder's request.
 
 **What.** The verify workflow installs Julia 1.10.5, the exact patch release the research transcripts were recorded with, instead of the latest 1.10.
 
 **Why.** The transcripts print floats from sparse solves, and their last digits depend on the BLAS build and kernel. The research stages now pin the OpenBLAS threads and kernel (decision 'Julia certificate stages pin OpenBLAS threads and kernel (research-certificates review 2)'). A floating minor version could change the bundled OpenBLAS under them, so the CI rebuild would no longer match.
+
+**Licenses:** `.github/workflows/verify.yml`
+
+## 2026-11-26. CI pins Julia 1.10.14, which runs on the runner and reproduces the transcripts
+
+**Who:** Claude (builder of the pipeline tool), from CI runs 17 and 18
+
+**What.** The verify workflow installs Julia 1.10.14 instead of 1.10.5.
+
+**Why.** Measured (W1): CI run 18 (877e04d), pinned to 1.10.5, failed before any check ran. `julia --version` stopped with "libopenlibm.so: cannot enable executable stack as shared object requires: Invalid argument": the runner image refuses the executable stack that 1.10.5 ships with. CI run 17 (3089015) resolved "1.10" to 1.10.14 with the OpenBLAS thread and kernel pin. Its `verify.py --full` under VERIFY_REQUIRE_ALL=1 rebuilt every recorded stage, the three research transcripts that had differed included, with 0 errors. So 1.10.14 is a patch that both runs and reproduces. Pinning it keeps the reason of the superseded entry (a floating patch could change the bundled OpenBLAS) without the version that cannot start.
+
+Residual (W9): a runner image change could break 1.10.14 the same way. That shows as a setup failure, not a silent mismatch.
+
+**Supersedes:** `docs/decisions.md#2026-11-26. CI pins Julia 1.10.5`
 
 **Licenses:** `.github/workflows/verify.yml`
