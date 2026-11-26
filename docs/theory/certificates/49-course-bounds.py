@@ -788,6 +788,27 @@ def verify_omission_forecast():
     slope = I("0.1")
     fresh = scale*(one+one/scale).ln()
     eta = I("0.000142")
+    # X_j is the cumulative positive credit on omission ages 1 through j.
+    # At each endpoint strength, find the first positive term and sum its
+    # suffix by integrating the recall curve once over the full interval.
+    for strength, crossings in ((I(".05"), (303, 398)), (cap, (4647, 5366))):
+        c = I(9)*strength
+        first = 1
+        while True:
+            credit = fresh-eta-c*(one+one/(c+I(first))).ln()
+            if credit.lo > 0:
+                break
+            assert credit.hi <= 0
+            first += 1
+        for target, crossing in zip((300, 395), crossings):
+            for last in (crossing-1, crossing):
+                count = I(last-first+1)
+                total = count*(fresh-eta)-c*(one+count/(c+I(first))).ln()
+                if last < crossing:
+                    assert total.hi < target
+                else:
+                    assert total.lo > target and total.hi < target+1
+    assert ((I(94)-I(43))/I(94)).lo > Decimal(".5425")
     for x in (one/I(3), I(8192)/scale):
         assert (fresh-eta-(one+x).ln()/x).lo > slope.hi
     assert (lapse*((one+cap).power(I("0.3246"))-one)).lo > 23
