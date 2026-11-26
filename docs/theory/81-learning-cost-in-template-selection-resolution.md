@@ -115,9 +115,17 @@ learning term the box does not.
    time), and one unknown, the per-rule learning time for 9- to 10-year-
    olds. Its cut is derived from rule 6's time difference, (11 − n_t − r)
    inspected items times the slope per commit, against one rule's
-   learning time spread over the commits of a course. That is buildable
-   by `procedure/ask.py`. It is the next step if the project wants the
-   carry case decided on learning cost rather than commit time.
+   learning time spread over the commits of a course. I started it
+   with `procedure/ask.py` (`docs/ask-drafts/carry-learning-cost.json`).
+   It exits at A2. The operating point, the number of carrying-column
+   commits a player makes over the grade 4 course, has no source. It
+   comes from the course the planner runs on the grade 4 DAG, and the
+   DAG and durations stages have not run. Per commit, the tray build
+   inspects 6 more items in a carrying column (−1 for `pv.ones`, +7 for
+   `pv.tens`), 0.12 to 0.6 s at the declared slopes. Against one fewer
+   rule to learn, the break-even is that rule's learning time divided by
+   that loss, so the decision turns on the course's count. The ask
+   resumes at A2 once the planner can count it.
 4. **Where rule 7 does act.** Any tie the existing criteria leave between
    builds with different carrier counts, for example a tray against
    boards for types with r = 10 that share a family's tray.
