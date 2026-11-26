@@ -135,9 +135,9 @@ Next free number: **88**.
 | [13](13-performance-currencies-harvest.md) | Answer | Applied | Study-funded capped harvest. |
 | [14](14-economy-status.md) | Summary | Reference | What 11–13 settled. Its ungameable-pacing question stays unposed until a playtest shows the refund design does not feel right. |
 | [76](76-side-currency-gated-by-learning-resolution.md) | Claude's research | Applied | Interactions besides learning: a second currency gated by collected node-days. Decision 2026-11-26. |
-| [82](82-side-currency-incentives-resolution.md) | Claude's research | Applied (review 3 passed; decision 2026-11-26) | Prices, returns and unlock cadence of the second currency (coins) |
-| [84](84-coin-investment-ceiling-resolution.md) | Claude's research | In progress | Gating of coin investments against goals, opening prices and the goal ladder ratio (refines note 82) |
-| [85](85-coin-parameters-from-the-balance-objective-resolution.md) | Claude's research | In progress | Puzzle bonus form; per-building coin price schedule, knowledge thresholds of coin items, session gaps |
+| [82](82-side-currency-incentives-resolution.md) | Claude's research | Applied in part (review 3 passed); R1, R2, R4 and the coin rate superseded by note 85 | Prices, returns and unlock cadence of the second currency (coins) |
+| [84](84-coin-investment-ceiling-resolution.md) | Claude's research | Prop. 1 used by note 85; rest superseded by note 85 | Gating of coin investments against goals, opening prices and the goal ladder ratio (refines note 82) |
+| [85](85-coin-parameters-from-the-balance-objective-resolution.md) | Claude's research | Applied (review 5 passed; decision 2026-11-26) | Puzzle bonus form; per-building coin price schedule, knowledge thresholds of coin items, session gaps |
 
 ## Other files
 
