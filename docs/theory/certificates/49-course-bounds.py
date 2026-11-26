@@ -83,6 +83,30 @@ def certify(game):
     assert max(upper.values()) < Decimal("0.01")
 
 
+def verify_first_cap_probability():
+    initial = I("3.7145")
+    w, b = I("0.1367"), I("1.0461")
+    coefficient = growth * (I(11) - I("5.1618"))
+    assert (coefficient / cap.power(w)).lo > 1 and (w*b).hi < 1
+    upper = (I(0) - (cap.power(w) - initial.power(w)) / (w*coefficient*b)).exp()
+    strength, probability = initial, one
+    reviews = 0
+    while strength.lo < cap.lo:
+        assert strength.hi < cap.lo
+        probability = probability * recall(strength, one, False)
+        miss = one / (one + I(9)*strength)
+        increment = coefficient * strength.power(one-w) * ((b*miss).exp()-one)
+        successor = (strength + increment).minimum(cap)
+        assert successor.lo > strength.hi
+        strength = successor
+        reviews += 1
+    assert reviews == 2795
+    assert probability.lo > Decimal("0.63996") and upper.hi < Decimal("0.64934")
+    assert (one-upper).power(I(5)).lo > Decimal("0.00530")
+    assert (one-upper).power(I(20)).lo > Decimal("7.9e-10")
+    print("First cap before a lapse, C2: probability between", probability.lo, "and", upper.hi)
+
+
 def verify_review_order():
     # Uniform derivatives in the 301-day comparison. All endpoints round
     # outwards. No memory state or age is sampled in these checks.
@@ -551,6 +575,7 @@ def verify_hold(game):
 
 
 if __name__ == "__main__":
+    verify_first_cap_probability()
     verify_review_order()
     alternating = verify_reserved_root()
     verify_lapse_reversal_cost()
