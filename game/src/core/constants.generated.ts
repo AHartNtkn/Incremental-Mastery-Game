@@ -48,7 +48,7 @@ export const ROTATE_STABILITY_FLOOR = 0.05;
 /** provisional: PROVISIONAL (game/README.md choice 5). Discount per day, chosen so the mean horizon 1/delta equals note 10's 180-day evaluation; no result derives it (note 45 open; decision 'Lesson offers, pass rules, the base and standard durations follow notes 41–44': provisional). Source: docs/decisions.md. */
 export const DELTA = 1 / 180;
 
-/** provisional: PROVISIONAL (game/README.md choice 5). Equal discount-mass quadrature cells for the planner's discounted integrals (a computational limit of choice 5). Source: game/README.md. */
+/** provisional: PROVISIONAL (game/README.md choice 5). Midpoint-rule cells for every daily integral the planner scores: of equal discount mass in the discounted integrals below B_lesson, of equal width in the undiscounted ones of regimes L and H (a computational limit of choice 5). Source: game/README.md. */
 export const CELLS = 24;
 
 /** provisional: PROVISIONAL (game/README.md choice 5). Rollout length: 'ten-day, eight-sample rollouts'. Source: game/README.md. */
