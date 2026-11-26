@@ -5,6 +5,7 @@ Every endpoint is widened by one representable number after each operation.
 The cap, grid cell ends, FSRS parameters and comparisons are exact decimals.
 """
 
+from bisect import bisect_right
 from decimal import Decimal, ROUND_CEILING, getcontext
 from fractions import Fraction
 from math import ceil
@@ -907,6 +908,85 @@ def verify_difficulty_preparation():
     print("C2 difficulty: the two exact seed classes are disjoint; five spaced Goods reach the cap")
 
 
+def recovery_density(price, threshold, exception_cost):
+    """Construct a decreasing density paying for the largest possible Good increment."""
+    exponent, anchor = I("0.1367"), I("5.1618")
+    factor = growth*(I(11)-anchor)*I("1.0461")
+    scale = I(9)*cap
+    unfresh = one-scale*(one+one/scale).ln()
+    ends = [Decimal("0.05")]
+    slopes, areas = [], [I(0)]
+
+    while ends[-1] < cap.lo:
+        left = ends[-1]
+        boundary = threshold if left < threshold else cap.lo
+        right = min(left*Decimal("1.02"), boundary)
+        low, high = I(left), I(right)
+
+        def available(age):
+            a = I(age)
+            ratio = (I(9)*low+a)/(I(9)*low+a+one)
+            return ((a+one)*(a+one)/(I(2)*a)*ratio
+                    -(a+one)*unfresh-a*price-I(9)*high*((one+one/a)*unfresh+price))
+
+        # Age nine bounds all later ages before crediting the lapse.
+        minimum = available(9).lo
+        base_lapse = I("2.1072")*anchor.power(I("-0.0793"))*((one+high).power(I("0.3246"))-one)
+        for age in range(1, 9):
+            lapse_upper = base_lapse*(I("1.587")*I(age)/(I(9)*low+I(age))).exp()
+            charge = available(age)
+            point = max(ends[0], lapse_upper.hi)
+            if point < left:
+                j = bisect_right(ends, point)-1
+                charge += areas[-1]-areas[j]-slopes[j]*(I(point)-I(ends[j]))
+            if age == 1 and left >= threshold:
+                charge += exception_cost*(one+I(9)*low)
+            minimum = min(minimum, charge.lo)
+        assert minimum > 0, (price.lo, threshold, left, minimum)
+        density = (I(minimum)/(factor*high.power(one-exponent))).lo
+        if slopes:
+            density = min(density, slopes[-1].lo)
+        slopes.append(I(density))
+        areas.append(areas[-1]+I(density)*(high-low))
+        ends.append(right)
+    # A cap start can use the last cell; the test at the threshold can
+    # use the cell beginning there. All densities are bounded on this domain.
+    return areas[-1]
+
+
+def verify_isolated_cap_omissions(sharing):
+    price, band_price, charge = I("0.0000494"), I("0.0000634"), I("0.0000155")
+    assert recovery_density(price, cap.lo, I(0)).hi < 3
+    assert recovery_density(band_price, Decimal(3000), charge).hi < 3
+
+    scale = I(9)*cap
+    fresh = scale*(one+one/scale).ln()
+    # The consecutive-Good bounds at strengths 25 and 0.05 are
+    # verified in verify_clamp_calendars. Here the starting strength is 3000.
+    anchor, kappa = I("5.1618"), I("0.969")
+    strength, difficulty = I(3000), I(10)
+    tests = 0
+    while strength.lo < cap.lo and tests < 586:
+        miss = one/(one+I(9)*strength)
+        raw = strength+growth*(I(11)-difficulty)*strength.power(I("0.8633"))*((I("1.0461")*miss).exp()-one)
+        strength = I(min(cap.lo, raw.lo))
+        difficulty = I((anchor+kappa*(difficulty-anchor)).hi)
+        tests += 1
+    assert strength.lo == cap.lo and tests == 586
+    deficit = sharing/(one+I(2787)/(one+scale))
+    assert deficit.hi < Decimal("0.000059844")
+    assert (deficit-price).hi < Decimal("0.000010444")
+    # Pay for subcap tests, multiple omissions on the designated day,
+    # and a vacancy on either adjacent day.
+    assert (band_price/charge-I(4)-I(tests)*(one-fresh)).lo > 0
+    windows = (band_price-deficit)/charge-I(tests)*(deficit+one-fresh)
+    assert windows.lo > Decimal("0.1854")
+    assert (windows/(one+scale)).lo > Decimal("0.00000564")
+    assert (I(2)*price/(sharing+price)).lo > Decimal("0.8642")
+    print("C2 stationary alternating deficit <", deficit.hi,
+          "and isolated age-one cap tests in three full days/day >", windows.lo)
+
+
 def verify_clamp_calendars(shared_price, omission_price):
     anchor, kappa = I("5.1618"), I("0.969")
     jump, maximum = kappa*I("1.795"), I(10)-anchor
@@ -1141,6 +1221,7 @@ if __name__ == "__main__":
     verify_hold_comparison()
     verify_difficulty_preparation()
     verify_clamp_calendars(sharing, omission_price)
+    verify_isolated_cap_omissions(sharing)
     verify_reachable_lapse_reversal()
     verify_quit_witness()
     verify_game_exponent()
