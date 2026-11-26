@@ -926,3 +926,7 @@ For problem 49, Codex proved that the three- and four-root optimal review calend
 - **Why:** each change implements the named rule. The bands the review
   found are gone because no configuration lies between a relation and its
   margin.
+
+## 2026-11-26. Price lapse recovery when comparing five-root review calendars
+
+For problem 49, Codex derived bounds on both the cost of an omitted slot and the recovery deficit incurred by a positive-age test. On unrestricted C2 benchmark L1 the certified gain exceeds 4.9998589 nodes per day. A scheduler that avoids every thirteen-test calendar capable of resetting difficulty loses at least 0.00000055 nodes per day. A scheduler can still react to observed grades by changing the dates, so this gain bound alone leaves the maximum bias from empty undetermined. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#clamp-calendars) · [Certificate](theory/certificates/49-course-bounds.py)

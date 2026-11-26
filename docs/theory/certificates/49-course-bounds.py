@@ -47,6 +47,9 @@ class Interval:
     def minimum(self, other):
         return Interval(min(self.lo, other.lo), min(self.hi, other.hi))
 
+    def maximum(self, other):
+        return Interval(max(self.lo, other.lo), max(self.hi, other.hi))
+
 
 I = Interval
 one = I(1)
@@ -137,8 +140,12 @@ def verify_reserved_root():
     minimum = Decimal("Infinity")
     minimum_time_drift = Decimal("Infinity")
     share_margin = Decimal("Infinity")
-    share_knots = [(I(1), I("1.16")), (I(5), I("0.20")), (I(20), I("0.37"))]
-    share_slope, share_difficulty, share_bonus = I("0.29"), I("0.10"), I("0.001")
+    share_knots = [(I("0.25"), I("2.132")), (I(1), I("0.403")), (I(3), I("0.254")),
+                   (I(8), I("0.294")), (I(20), I("0.0565"))]
+    high_knots = [(I(150), I("0.0172")), (I(400), I("0.0318"))]
+    share_slope, share_bonus = I("0.191"), I("0.001")
+    linear_d, cubic_d = I("0.00405"), I("0.00602")
+    k3 = contraction.power(I(3))
     scale = I(9)*cap
     fresh = scale*(one+one/scale).ln()
     left = Decimal("0.05")
@@ -152,6 +159,8 @@ def verify_reserved_root():
         above_break = I(max(0, (a/breakpoint).ln().lo))
         share_distances = [(weight, I(max(0, (knot/b).ln().lo)), I(max(0, (a/knot).ln().lo)))
                            for knot, weight in share_knots]
+        high_distances = [(weight, (a/knot).ln(), (b/knot).ln().maximum(I(0)))
+                          for knot, weight in high_knots]
         block_cost = (I(2)*fresh-I(9)*a*(one+I(2)/(I(9)*a)).ln())*(one+I(9)*b)
         low_d = anchor.lo
         while low_d < 10:
@@ -165,10 +174,17 @@ def verify_reserved_root():
             d_drop = (one-contraction)*(I(low_d)-anchor)*(one+I(9)*a) - contraction*shift
             scaled_drop = I(9)*a*good_drop + again_drop + difficulty_cost*d_drop
             minimum = min(minimum, scaled_drop.lo)
-            share_drop = share_slope*(I(9)*a*log_good+log_again)+share_difficulty*d_drop
+            yl, yh = I(low_d)-anchor, I(high_d)-anchor
+            cubic_drop = (one-k3)*(one+I(9)*a)*yl*yl*yl
+            cubic_drop -= k3*shift*(I(3)*yh*yh+I(3)*shift*yh+shift*shift)
+            share_drop = share_slope*(I(9)*a*log_good+log_again)+linear_d*d_drop+cubic_d*cubic_drop
             for weight, below, above in share_distances:
                 share_drop += weight*(I(9)*a*log_good.minimum(below)
                                       +I(0).minimum(log_again+above))
+            for weight, offset, width in high_distances:
+                good = log_good.minimum((log_good+offset).maximum(I(0)))
+                again = log_again.maximum(I(0)-width)
+                share_drop += weight*(I(9)*a*good+again)
             share_margin = min(share_margin, (share_drop-block_cost).lo)
             # Lower bound on the absolute growth of strength on either branch.
             good_time = I("1.1")*a*good_increment + I(50)*log_good
@@ -178,12 +194,13 @@ def verify_reserved_root():
             low_d = high_d
         left = right
     assert minimum > 2
-    assert share_margin > Decimal("0.05")
+    assert share_margin > Decimal("0.022")
     assert minimum_time_drift > Decimal("1.05")
     miss = one / (one + I(9)*cap)
     overshoot = I(10)*growth*cap.power(I("-0.1367"))*((I("1.0461")*miss).exp()-one)
     assert (slope*(one+overshoot).ln()).hi < cap_bonus.lo
-    assert (share_slope*(one+overshoot).ln()).hi < share_bonus.lo
+    top_slope = share_slope+sum((weight for _, weight in high_knots), I(0))
+    assert (top_slope*(one+overshoot).ln()).hi < share_bonus.lo
     assert (I("1.1")*cap*overshoot + I(50)*(one+overshoot).ln()).hi < 3
     strength = I("2.1072")*((one+cap).power(I("0.3246"))-one)*(I("1.587")*miss).exp()
     assert (strength*I(10).power(I("-0.0793"))).lo > 23
@@ -192,10 +209,19 @@ def verify_reserved_root():
     missed_day = fresh-aged
     loan_cost = missed_day + miss*(log_cost+difficulty_cost*(I(10)-anchor))
     alternating = missed_day + miss*(log_cost+difficulty_cost*contraction*shift)
-    sharing = missed_day + miss*(share_slope*(cap/I(23)).ln()+share_bonus+share_difficulty*contraction*shift)
-    assert sharing.hi < Decimal("0.00008050")
-    assert (I(5)*fresh-sharing).lo > Decimal("4.9998434")
-    assert (scale*(fresh-sharing)/sharing).lo > 408000000
+    peak_high_terms = sum((weight*(cap/knot).ln() for knot, weight in high_knots), I(0))
+    assert (linear_d*(one+scale)*(one-contraction)).lo > (
+        I(3)*cubic_d*k3*shift*(shift+I(10)-anchor)).hi
+    jump = contraction*shift
+    sharing = missed_day + miss*(share_slope*(cap/I(23)).ln()+peak_high_terms+share_bonus
+                                 +linear_d*jump+cubic_d*jump.power(I(3)))
+    max_share_u = share_slope*(cap/I("0.05")).ln()+peak_high_terms+share_bonus
+    max_share_u += sum((weight*(knot/I("0.05")).ln() for knot, weight in share_knots), I(0))
+    max_share_u += linear_d*(I(10)-anchor)+cubic_d*(I(10)-anchor).power(I(3))
+    assert max_share_u.hi < 11
+    assert sharing.hi < Decimal("0.000064921")
+    assert (I(5)*fresh-sharing).lo > Decimal("4.9998589")
+    assert (scale*(fresh-sharing)/sharing).lo > 505000000
     print("C2 cost per day with only one pair slot <=", sharing.hi,
           "and scaled subcap drift margin >", share_margin)
     assert loan_cost.hi < Decimal("0.000161")
@@ -378,18 +404,18 @@ def verify_omission_price(alternating, sharing):
     assert Decimal("0.00003647") < price.lo < price.hi < base.lo
     full_fraction = I(2)*price/(sharing+price)
     sole_fraction = price/sharing
-    assert full_fraction.lo > Decimal("0.6237") and sole_fraction.lo > Decimal("0.4531")
-    assert (sharing-price).hi < Decimal("0.00004402")
-    assert (I(408000000)*fresh-I(21)).lo > 407000000
+    assert full_fraction.lo > Decimal("0.7194") and sole_fraction.lo > Decimal("0.5618")
+    assert (sharing-price).hi < Decimal("0.00002845")
+    assert (I(505000000)*fresh-I(12)).lo > 504000000
     # Four labels give the largest endpoint allowances among the residual systems.
-    horizon = I(145000000)
-    initial_deficit = I(4*21+4)
+    horizon = I(213000000)
+    initial_deficit = I(4*12+4)
     span = initial_deficit+I(4*22)+(sharing-price)*horizon
     horizon_slope = I("8.5")*span+initial_deficit+(sharing+one-fresh)*horizon
     assert horizon_slope.hi < 70000
     print("C2 residual full-slot frequency at a gain tie >", full_fraction.lo,
           "and sole-omission share for each omitted label >", sole_fraction.lo)
-    print("C2 maximum finite-horizon log-strength slope at 145 million days <", horizon_slope.hi)
+    print("C2 maximum finite-horizon log-strength slope at 213 million days <", horizon_slope.hi)
     assert (I(5)*fresh-alternating).lo > Decimal("4.9997823")
     assert (I(5)*fresh-price).hi < Decimal("4.9998875")
     # Until the sixth report the best L1 prefix attempts a new lesson daily.
@@ -415,6 +441,7 @@ def verify_omission_price(alternating, sharing):
     assert (fresh-scale*(one+one/(scale+I(6))).ln()).lo > Decimal("0.000142")
     assert (I(400)-I(82125)*I("0.000142")).lo > 388
     print("C2 critical omission credit: lower bound", price.lo, "node-days per omitted review")
+    return price
 
 
 def verify_bank_comparison():
@@ -830,7 +857,7 @@ def verify_difficulty_preparation():
     print("C2 difficulty: the two exact seed classes are disjoint; five spaced Goods reach the cap")
 
 
-def verify_clamp_calendars():
+def verify_clamp_calendars(shared_price, omission_price):
     anchor, kappa = I("5.1618"), I("0.969")
     jump, maximum = kappa*I("1.795"), I(10)-anchor
     power_sum = sum((kappa.power(I(14*j)) for j in range(10)), I(0))
@@ -838,8 +865,10 @@ def verify_clamp_calendars():
     assert (jump/(one-kappa.power(I(15)))).hi < maximum.lo
     strength, probability = cap, one
     lapse_factor = I("2.1072")*anchor.power(I("-0.0793"))*I("1.587").exp()
+    lapse_windows = {}
     for tests in range(1, 18):
         probability *= one/(one+I(9)*strength)
+        lapse_windows[tests] = probability
         strength = strength.minimum(lapse_factor*((one+strength).power(I("0.3246"))-one))
         if tests == 7:
             assert strength.hi < 12
@@ -847,22 +876,49 @@ def verify_clamp_calendars():
 
     scale = I(9)*cap
     fresh = scale*(one+one/scale).ln()
-    deficit_five = fresh-scale*(one+one/(scale+I(5))).ln()
-    deficit_block = I(5)*fresh-scale*(one+I(5)/scale).ln()
-    intercept = I(4)*deficit_five-deficit_block
-    shared_price = I("0.00008050")
-    test_rate = (deficit_five-shared_price)/intercept
-    assert test_rate.lo > Decimal("0.2355")
-    assert (test_rate*probability/I(17)).lo > Decimal("2.32e-41")
+    # Charge part of the future strength deficit to its generating test.
+    cutoff, exponent = I(800), I("0.1367")
+    alpha, price = I("0.22"), I("0.20")
+    good_cost = alpha*exponent*growth*(I(11)-anchor)*I("1.0461")
+    passive_margin = (one-cutoff/cap)*I("1.5")*scale/(scale+I(2))
+    assert passive_margin.lo > (good_cost+price).hi
+    upper_lapse = (I("2.1072")*anchor.power(I("-0.0793"))*((one+cap).power(I("0.3246"))-one)
+                   *(I("1.587")*I(10)/(I(9)*cutoff+I(10))).exp())
+    assert upper_lapse.hi < 26
+    assert (alpha*(cutoff.power(exponent)-I(26).power(exponent))).lo > price.hi
+
+    def charged_block(age):
+        days = I(age+1)
+        deficit = days*fresh-scale*(one+days/scale).ln()
+        return deficit+price*I(age)/(scale+I(age)) if age <= 10 else deficit
+
+    slope = charged_block(3)-charged_block(2)
+    intercept = I(2)*slope-charged_block(2)
+    for age in (1, *range(4, 12)):
+        assert charged_block(age).lo > (I(age)*slope-intercept).hi
+    assert (fresh-scale*(one+one/(scale+I(12))).ln()).lo > slope.hi
+    assert (fresh-scale*(one+one/(scale+I(4))).ln()).lo > slope.hi
+    assert (I(4)*slope).hi < 1
+    assert (alpha*(cutoff.power(exponent)-I("0.05").power(exponent))).hi < 1
+    test_rate = (slope-shared_price)/intercept
+    assert test_rate.lo > Decimal("0.3557")
+    assert (test_rate*probability/I(17)).lo > Decimal("3.51e-41")
     assert (I(14)*(fresh-I(108)*(one+one/I(108)).ln()-shared_price)).lo > Decimal("0.063")
+    weak_cost = I(14)*(fresh-I(108)*(one+one/I(108)).ln())
+    assert (weak_cost/intercept).lo > 703
+    assert (weak_cost/(shared_price+omission_price)).lo > 633
+    assert ((shared_price-omission_price)/weak_cost).hi < Decimal("0.000444")
     log_step = I(0)-kappa.ln()
     spacing = (maximum/(maximum-jump)).ln()/log_step
     allowance = (maximum/jump).ln()/log_step
-    for roots, gaps, rate in ((3, 6, "0.0064"), (4, 25, "0.0019")):
+    for roots, gaps, rate in ((3, 4, "0.0238"), (4, 6, "0.0121"), (5, 12, "0.0060")):
         cutoff = I(gaps)*spacing-allowance
         forcing = test_rate-I(gaps*(roots-1))/cutoff
         assert forcing.lo > Decimal(rate)
         print(f"C2 {roots}-root maximizing calendar: common-clamp-capable windows/day >", forcing.lo)
+        if roots == 5:
+            assert (forcing*intercept).lo > Decimal("5.5e-7")
+            assert (forcing*lapse_windows[gaps+1]/I(gaps+1)).lo > Decimal("9.1e-35")
     assert spacing.lo > Decimal("14.147")
     print("C2 positive-age tests/day >", test_rate.lo,
           "and 17-lapse window probability >=", probability.lo)
@@ -1004,10 +1060,10 @@ if __name__ == "__main__":
     verify_two_root_bias_range()
     verify_omission_forecast()
     verify_bank_comparison()
-    verify_omission_price(alternating, sharing)
+    omission_price = verify_omission_price(alternating, sharing)
     verify_hold_comparison()
     verify_difficulty_preparation()
-    verify_clamp_calendars()
+    verify_clamp_calendars(sharing, omission_price)
     verify_reachable_lapse_reversal()
     verify_quit_witness()
     verify_game_exponent()
