@@ -1,5 +1,8 @@
 # Which configurations a family's box may leave out as degenerate
 
+> Note 60 says what D1's "points the item names" are (E1, E2) and which of
+> D2's clauses governs (E3).
+
 2026-11-26. Claude's research. Procedure only: no subject content. It
 settles a question raised by an independent trace review. A subject's
 domain stores each sampled item as a family with a declared box of

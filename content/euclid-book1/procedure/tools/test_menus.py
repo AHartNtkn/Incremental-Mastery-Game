@@ -24,7 +24,7 @@ def problem(pid):
 
 
 def menus(q, steps, pal):
-    read = P.read_by_check(FAMS[q["family"]], q["params"], steps[-1]["result"])
+    read = P.read_by_check(FAMS[q["family"]], q["params"], steps[-1]["result"], q["givens"], steps)
     return M.menus_for_trace(steps, q["givens"], pal, read)
 
 
@@ -118,13 +118,52 @@ class Menus(unittest.TestCase):
         with self.assertRaises(AssertionError):
             P.PRODUCTIONS["fig.same_angle"]["run"]([A, B, C, pt("Z", 0, 0)])
 
-    def test_new_point_at_old_place_refused(self):
-        """A construction never makes a point where one already is (review 4 B1, O2)."""
+    def test_new_point_at_old_place_named_once(self):
+        """A construction landing on a drawn point names it once, by its own
+        name: under a new name it is refused (review 4 B1, O2; note 60)."""
         A, B, C = pt("A", 0, 0), pt("B", 1, 0), pt("C", 0, 1)
-        # the foot from C on AB is A: the construction and the step's check refuse it
+        # the foot from C on AB is A
+        at, facts = P.WANT["c.I12"]([C, A, B], "A")
+        self.assertTrue(P.PRODUCTIONS["c.I12"]["check"]([C, A, B], {"pt": "A", "at": list(at), "facts": facts}))
+        at, facts = P.WANT["c.I12"]([C, A, B], "G")
+        self.assertFalse(P.PRODUCTIONS["c.I12"]["check"]([C, A, B], {"pt": "G", "at": list(at), "facts": facts}))
+
+    def test_one_place_one_tolerance(self):
+        """One test says what one place is, in the builder and the productions (review 6 M1)."""
+        import trace as T
+        g = {"A": pt("A", 0, 0), "B": pt("B", 1, 0), "sAB": {"seg": "AB"}}
+        t = T.Trace(g)
+        with self.assertRaises(ValueError):
+            t.step("g.point", [t.g("sAB"), t.g("A"), t.g("B")], "take a point N on AB", result=pt("N", 5e-8, 0))
+        self.assertTrue(P.same_place((0, 0), (5e-8, 0)))
         with self.assertRaises(AssertionError):
-            P.WANT["c.I12"]([C, A, B], "G")
-        self.assertFalse(P.PRODUCTIONS["c.I12"]["check"]([C, A, B], {"pt": "G", "at": [0, 0], "facts": []}))
+            T.Trace({"A": pt("A", 0, 0), "Z": pt("Z", 5e-8, 0)})        # given points at one place (review 6 M3)
+
+    def test_builder_names_a_drawn_point_once(self):
+        """The search counts a tool's point at a drawn place, and the builder
+        takes it under that place's name (review 6 M2; note 60)."""
+        import trace as T
+        g = {"A": pt("A", 0, 0), "B": pt("B", 1, 0), "M": pt("M", 0.5, 0), "sAB": {"seg": "AB"}}
+        t = T.Trace(g)
+        with self.assertRaises(ValueError):
+            t.tool("c.I10", [t.g("A"), t.g("B")], "N", "bisect AB")
+        r = t.tool("c.I10", [t.g("A"), t.g("B")], "M", "bisect AB: the point of bisection is M")
+        self.assertEqual(r.value["pt"], "M")
+
+    def test_meets_at_a_drawn_point(self):
+        """Where two lines meet at a point already drawn, the recognition says so (review 6 S1)."""
+        P_, K, C, D = pt("P", 0, 0), pt("K", 1, 0), pt("C", 1, -1), pt("D", 1, 1)
+        self.assertEqual(P.PRODUCTIONS["rec.meets"]["run"]([P_, K, C, D]), "at K, between C and D")
+        self.assertIn("at K, between C and D", P.meets_options("P", "K", "C", "D"))
+        self.assertNotIn("at K, at C", P.meets_options("P", "K", "C", "D"))
+
+    def test_replay_holds_the_builders_refusals(self):
+        """The replay reports a second join of a drawn line and a dead produce (review 6 M3)."""
+        g = {"A": pt("A", 0, 0), "B": pt("B", 1, 0), "C": pt("C", 0, 1), "sAB": {"seg": "AB"}}
+        steps = [{"id": "s1", "rule": "g.join", "inputs": ["given:A", "given:B"], "result": {"seg": "AB"}}]
+        self.assertTrue(any("already drawn" in f for f in P.figure_findings(g, steps)))
+        steps = [{"id": "s1", "rule": "g.produce", "inputs": ["given:sAB", "given:A", "given:B"], "result": {"ray": ["A", "B"]}}]
+        self.assertTrue(any("beyond its end" in f for f in P.figure_findings(g, steps)))
 
     def test_same_and_equal_bases_separate(self):
         """I.39 is on one base and I.40 on two (review 4 S3)."""

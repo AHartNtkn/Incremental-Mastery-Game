@@ -39,6 +39,12 @@ class Trace:
         self.givens = givens
         self.steps = []
         self.coords = {k: tuple(v["at"]) for k, v in givens.items() if P.is_point(v)}
+        ks = sorted(self.coords)
+        for i, x in enumerate(ks):
+            for y in ks[:i]:
+                # given points at one place: the family gives the place one
+                # name (note 60 E2; trace review 6 M3)
+                assert not P.same_place(self.coords[x], self.coords[y]), f"the given points {y} and {x} are at one place"
         self.scope = scope    # inside a supposition (note 51): no numeric guard
         self.points = {k: self.g(k) for k in self.coords}   # name -> the ref that put it there
         self.segs = {v["seg"]: self.g(k) for k, v in givens.items() if isinstance(v, dict) and "seg" in v}
@@ -58,7 +64,7 @@ class Trace:
                 continue
             if kind == "seg" and P.between(m[x], at, m[y]):
                 return ref
-            if kind == "ray" and (P.on_ray(at, m[x], m[y]) or P.dist(at, m[x]) < 1e-9):
+            if kind == "ray" and (P.on_ray(at, m[x], m[y]) or P.same_place(at, m[x])):
                 return ref
         return None
 
@@ -122,12 +128,12 @@ class Trace:
             assert result in options
             st.update(kind="decision", options=list(options), feature=feature)
         if P.is_point(result):
-            # one name, one place (productions.py): a new point is never put
-            # where a point already is (trace review 5 S2)
+            # one name, one place (productions.py): a point is never put where
+            # another is; a construction landing on a drawn point names it
+            # once, by its own name (note 60)
             at = tuple(result["at"])
-            same = [k for k, c in self.coords.items() if P.dist(c, at) < 1e-9]
-            if same:
-                raise ValueError(f"{rule}: {result['pt']} would be at the place of {same[0]}")
+            if not P.named_once(result["pt"], at, self.coords):
+                raise ValueError(f"{rule}: {result['pt']} would be at the place of {P.place_of(at, self.coords) or result['pt']}")
             self.coords[result["pt"]] = at
         if rule == "g.join" and self.drawn(*(i.value["pt"] for i in inputs)):
             # a step a learner does not take (trace review 5 S1)
@@ -138,7 +144,7 @@ class Trace:
         self.steps.append(st)
         ref = Ref(f"step:{sid}", result)
         if P.is_point(result):
-            self.points[result["pt"]] = ref
+            self.points.setdefault(result["pt"], ref)
         if isinstance(result, dict) and "seg" in result:
             self.segs.setdefault(result["seg"], ref)
             self.objs.append(("seg", result["seg"][0], result["seg"][1], ref))
@@ -155,30 +161,9 @@ class Trace:
 
 
     def dead_produces(self):
-        """The produces no later step uses beyond the end produced (trace
-        review 5 S1). A line produced beyond B is used when a later step that
-        takes it puts a point beyond B, or when a straight line a later fact
-        speaks of is drawn only because of it (P.figure_findings, run as if
-        the line were not produced)."""
-        import copy
-        out = []
-        base = P.figure_findings(self.givens, self.steps)
-        for i, st in enumerate(self.steps):
-            if st["rule"] != "g.produce":
-                continue
-            a, b = st["result"]["ray"]
-            ref = f"step:{st['id']}"
-            live = any(ref in later["inputs"] and P.is_point(later["result"])
-                       and P.on_ray(tuple(later["result"]["at"]), self.coords[a], self.coords[b])
-                       and not P.between(self.coords[a], tuple(later["result"]["at"]), self.coords[b])
-                       for later in self.steps[i + 1:])
-            if not live:
-                alt = copy.deepcopy(self.steps)
-                alt[i]["result"] = {"seg": "".join(sorted(a + b))}
-                live = len(P.figure_findings(self.givens, alt)) > len(base)
-            if not live:
-                out.append(st["id"])
-        return out
+        """The produces no later step uses beyond their end (P.dead_produces,
+        which the replay runs too)."""
+        return P.dead_produces(self.givens, self.steps)
 
     def plan(self, options, chosen, feature, reason):
         """The choice of method where the admitted methods part (note 54 C4)."""

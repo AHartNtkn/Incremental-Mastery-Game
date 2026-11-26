@@ -97,10 +97,30 @@
  "traces": [
   {
    "method": "parallel_through_foot",
-   "case": "G lies on the side of C towards B",
+   "case": "the perpendicular from A falls between B and C",
    "steps": [
     {
      "id": "s1",
+     "rule": "rec.foot",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:C"
+     ],
+     "result": "between B and C",
+     "reason": "the perpendicular from A falls between B and C",
+     "kind": "decision",
+     "options": [
+      "between B and C",
+      "beyond C",
+      "beyond B",
+      "at B",
+      "at C"
+     ],
+     "feature": "where the perpendicular from A on BC will fall: between B and C, at C, or on BC produced beyond C"
+    },
+    {
+     "id": "s2",
      "rule": "c.I12",
      "inputs": [
       "given:A",
@@ -149,23 +169,6 @@
      }
     },
     {
-     "id": "s2",
-     "rule": "rec.ray",
-     "inputs": [
-      "given:C",
-      "given:B",
-      "step:s1"
-     ],
-     "result": "same",
-     "reason": "G lies on the side of C towards B",
-     "kind": "decision",
-     "options": [
-      "same",
-      "opposite"
-     ],
-     "feature": "whether the foot G lies on the side of C towards B, or on BC produced beyond C"
-    },
-    {
      "id": "s3",
      "rule": "c.I31.line",
      "inputs": [
@@ -196,7 +199,7 @@
       "given:D",
       "step:s3",
       "given:A",
-      "step:s1"
+      "step:s2"
      ],
      "result": "between D and K, between A and G",
      "reason": "the straight line DK meets AG between D and K, between A and G",
@@ -205,12 +208,24 @@
       "between D and K, between A and G",
       "between D and K, beyond G",
       "between D and K, beyond A",
+      "between D and K, at A",
+      "between D and K, at G",
       "beyond K, between A and G",
       "beyond K, beyond G",
       "beyond K, beyond A",
+      "beyond K, at A",
+      "beyond K, at G",
       "beyond D, between A and G",
       "beyond D, beyond G",
-      "beyond D, beyond A"
+      "beyond D, beyond A",
+      "beyond D, at A",
+      "beyond D, at G",
+      "at D, between A and G",
+      "at D, beyond G",
+      "at D, beyond A",
+      "at K, between A and G",
+      "at K, beyond G",
+      "at K, beyond A"
      ],
      "feature": "where the straight line DK meets the straight line AG: between D and K, beyond K or beyond D, and whether between A and G or beyond an end"
     },
@@ -231,7 +246,7 @@
      "rule": "g.join",
      "inputs": [
       "given:A",
-      "step:s1"
+      "step:s2"
      ],
      "result": {
       "seg": "AG"
@@ -247,7 +262,7 @@
       "given:D",
       "step:s3",
       "given:A",
-      "step:s1"
+      "step:s2"
      ],
      "result": {
       "pt": "H",
@@ -299,7 +314,7 @@
       "given:C",
       "given:B",
       "step:s7",
-      "step:s1",
+      "step:s2",
       "given:A"
      ],
      "result": [
@@ -342,7 +357,7 @@
      "rule": "fig.same_angle",
      "inputs": [
       "given:A",
-      "step:s1",
+      "step:s2",
       "given:B",
       "step:s7"
      ],
@@ -428,7 +443,7 @@
      "rule": "ax.trans",
      "inputs": [
       "step:s11",
-      "step:s1#0"
+      "step:s2#0"
      ],
      "result": [
       "=",
@@ -992,7 +1007,7 @@
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
-      "step:s1",
+      "step:s2",
       "given:A",
       "given:F"
      ],
@@ -1039,7 +1054,7 @@
      "rule": "ax.trans",
      "inputs": [
       "step:s25",
-      "step:s1#0"
+      "step:s2#0"
      ],
      "result": [
       "=",
@@ -1085,7 +1100,7 @@
      "inputs": [
       "given:D",
       "given:F",
-      "step:s1",
+      "step:s2",
       "given:B"
      ],
      "result": [
@@ -1280,7 +1295,7 @@
       "given:A",
       "given:F",
       "given:D",
-      "step:s1",
+      "step:s2",
       "given:F"
      ],
      "result": [
@@ -1305,7 +1320,7 @@
      "inputs": [
       "given:D",
       "step:s7",
-      "step:s1",
+      "step:s2",
       "given:F",
       "step:s8",
       "step:s31",
@@ -1404,7 +1419,7 @@
      "inputs": [
       "given:A",
       "step:s7",
-      "step:s1"
+      "step:s2"
      ],
      "result": [
       "=",

@@ -40,13 +40,37 @@ One name, one place (trace review 4 O2). No two names stand for one
 place: a construction, a mark or a point taken never makes a point where a
 point already is (the step builder refuses it too), and a production whose
 hypothesis names different points refuses the same point given twice
-(`distinct`). A case in which a construction would land on a point already
-drawn is a degenerate figure, kept out of the family's box.
+(`distinct`). One test says what "one place" is (`same_place`), for the
+productions, the step builder, the search and the replay alike. Where a
+construction lands on a point already drawn, inside the family's box, the
+method meets the case (note 59 D3, note 60): it lays its point off
+elsewhere, or the step names that point once, as its own name
+(`named_once`). A family's box leaves out only configurations where the
+item's statement no longer describes a figure (note 60 E1).
 """
 import math
 from itertools import permutations
 
 EPS = 1e-7
+
+
+def same_place(p, q):
+    """Two places are one place (one name, one place; trace review 6 M1)."""
+    return dist(p, q) < EPS
+
+
+def place_of(at, m):
+    """The name of the point of m at the place `at`, or None."""
+    return next((k for k, c in m.items() if same_place(c, at)), None)
+
+
+def named_once(name, at, m):
+    """A point named `name` at `at` keeps one name for one place among the
+    points m: it is a point of m under its own name, or a new name at a new
+    place (note 60)."""
+    if name in m:
+        return same_place(m[name], at)
+    return place_of(at, m) is None
 
 # ---------------------------------------------------------------- terms
 
@@ -376,7 +400,7 @@ def _mark_check(v, r):
             if k not in m:
                 return False
     p = xy(r)
-    if any(dist(p, q) < 1e-9 for q in m.values()):
+    if place_of(p, m) is not None:
         return False                         # one name, one place
     return (_on(_obj_pts(o1, m), p) and _on(_obj_pts(o2, m), p) and r["pt"] not in m
             and r.get("on") == [o1, o2])
@@ -390,7 +414,7 @@ def _point_on_check(v, r):
     if not v:
         return True
     m = coords(v[1:])
-    if any(dist(xy(r), q) < 1e-9 for q in m.values()):
+    if place_of(xy(r), m) is not None:
         return False                         # one name, one place
     return r["pt"] not in m and _on(_obj_pts(v[0], m), xy(r)) and r.get("on") == [v[0]]
 
@@ -1547,11 +1571,25 @@ def _ray(v):
 reg("rec.ray", "recognize", arity=3, run=_ray)
 
 
+def _place_on(at, a, b, A, B, at_a=None, at_b=None):
+    """Where the place `at`, on the straight line AB, lies: at A, at B, between
+    them, beyond B or beyond A. `at_a`, `at_b` say whether it is at A or B
+    when another test decides that better than the distance."""
+    if same_place(at, a) if at_a is None else at_a:
+        return f"at {A}"
+    if same_place(at, b) if at_b is None else at_b:
+        return f"at {B}"
+    if between(a, at, b):
+        return f"between {A} and {B}"
+    return f"beyond {B}" if on_ray(at, a, b) else f"beyond {A}"
+
+
 def _meets(v):
     """Where the straight line through P and K, drawn as far as need be, meets
-    the straight line CD: between P and K, beyond K or beyond P, and
-    between C and D, beyond D or beyond C. Inputs P, K, C, D; result e.g.
-    "beyond K, between C and D"."""
+    the straight line CD: between P and K, beyond K, beyond P, or at P or K
+    itself; and between C and D, beyond D, beyond C, or at C or D. Inputs P,
+    K, C, D; result e.g. "beyond K, between C and D". A meeting at a point
+    already drawn is that point, named once (note 59 D3, note 60)."""
     P_, K, C, D = v
     assert all(is_point(p) for p in v)
     p, k, c, d = (xy(x) for x in v)
@@ -1560,25 +1598,41 @@ def _meets(v):
     assert abs(den) > EPS, "the lines are parallel"
     s_ = cross(sub(c, p), w) / den
     at = (p[0] + s_ * u[0], p[1] + s_ * u[1])
-    assert dist(at, p) > EPS and dist(at, k) > EPS and dist(at, c) > EPS and dist(at, d) > EPS
-    # where on the line PK: the learner draws only as far as that (trace review 5 S1)
-    r1 = (f"between {P_['pt']} and {K['pt']}" if 0 < s_ < 1 else
-          f"beyond {K['pt']}" if s_ > 1 else f"beyond {P_['pt']}")
-    if between(c, at, d):
-        r2 = f"between {C['pt']} and {D['pt']}"
-    elif on_ray(at, c, d):
-        r2 = f"beyond {D['pt']}"
-    else:
-        r2 = f"beyond {C['pt']}"
-    return f"{r1}, {r2}"
+    # a meeting at an end is read from the end lying on the other line, which
+    # holds where the lines cross at a small angle (trace review 6 S1)
+    return (f"{_place_on(at, p, k, P_['pt'], K['pt'], collinear(c, d, p), collinear(c, d, k))}, "
+            f"{_place_on(at, c, d, C['pt'], D['pt'], collinear(p, k, c), collinear(p, k, d))}")
+
+
+def _places(A, B):
+    return [f"between {A} and {B}", f"beyond {B}", f"beyond {A}", f"at {A}", f"at {B}"]
 
 
 def meets_options(Pn, Kn, Cn, Dn):
-    return [f"{a}, {b}" for a in (f"between {Pn} and {Kn}", f"beyond {Kn}", f"beyond {Pn}")
-            for b in (f"between {Cn} and {Dn}", f"beyond {Dn}", f"beyond {Cn}")]
+    """Every place the meeting point can have on each line; two drawn points
+    are never one place, so it is never at an end of both."""
+    return [f"{a}, {b}" for a in _places(Pn, Kn) for b in _places(Cn, Dn)
+            if not (a.startswith("at ") and b.startswith("at ") and a != b)]
 
 
 reg("rec.meets", "recognize", arity=4, run=_meets)
+
+
+def _foot_place(v):
+    """Where the perpendicular from P on the straight line AB will fall: between
+    A and B, beyond B, beyond A, or at A or B itself (note 60: a foot at a
+    point already drawn is that point, named once). Inputs P, A, B."""
+    p, a, b = v
+    assert all(is_point(x) for x in v)
+    assert not collinear(xy(p), xy(a), xy(b)), "the point is on the line"
+    return _place_on(_foot(xy(p), xy(a), xy(b)), xy(a), xy(b), a["pt"], b["pt"])
+
+
+def foot_options(An, Bn):
+    return _places(An, Bn)
+
+
+reg("rec.foot", "recognize", arity=3, run=_foot_place)
 reg("rec.sector", "recognize", arity=None, run=_sector)
 
 
@@ -1602,12 +1656,12 @@ def _tool_point(v, r, want):
     if not (isinstance(r, dict) and "pt" in r and "at" in r and "facts" in r):
         return False
     m = coords(v)
-    if r["pt"] in m:
-        return False
     try:
-        at, facts = want(v, r["pt"])         # held: refuses an input's place too
+        at, facts = want(v, r["pt"])
     except AssertionError:
         return False
+    if not named_once(r["pt"], tuple(r["at"]), m):
+        return False                         # one name, one place (note 60)
     return dist(tuple(r["at"]), at) < 1e-6 and sorted(map(str, r["facts"])) == sorted(map(str, facts))
 
 
@@ -1633,9 +1687,8 @@ def _want_I12(v, n):
     assert not collinear(xy(p), xy(a), xy(b)), "I.12: the point is off the line"
     at = _foot(xy(p), xy(a), xy(b))
     P_, A, B = p["pt"], a["pt"], b["pt"]
-    # a foot at A or B would be a second name for it (one name, one place)
-    assert dist(at, xy(a)) > 1e-9 and dist(at, xy(b)) > 1e-9, "I.12: the foot is a point already drawn"
-    return at, [eq([ang(P_, n, A)], ["R"])]
+    # a foot at A or B is that point, named once (note 60; named_once)
+    return at, [eq([ang(P_, n, B if same_place(at, xy(a)) else A)], ["R"])]
 
 
 def _want_I31_line(v, n):
@@ -1703,7 +1756,7 @@ def _want_I11(v, n):
     assert collinear(A, B, M) and dist(A, B) > EPS, "I.11: the point is on the line"
     u = sub(B, A)
     at = (M[0] - u[1], M[1] + u[0])
-    other = a["pt"] if dist(M, A) > 1e-9 else b["pt"]
+    other = b["pt"] if same_place(M, A) else a["pt"]
     return at, [eq([ang(other, m_["pt"], n)], ["R"])]
 
 
@@ -2075,7 +2128,7 @@ def distinct(rule, v, toks):
         for k, y in pts[:j]:
             if any(i in g and k in g for g in share):
                 continue
-            assert x["pt"] != y["pt"] and dist(xy(x), xy(y)) > 1e-9, \
+            assert x["pt"] != y["pt"] and not same_place(xy(x), xy(y)), \
                 f"{rule}: one point given twice ({y['pt']}, {x['pt']})"
 
 
@@ -2104,15 +2157,14 @@ def _held(rule, fn, many=False):
 
 
 def _held_want(rule, fn):
-    """A construction held to its ports, which also never puts its new point
-    at the place of one of its inputs (one name, one place; trace review 5
-    M5), so that the search, the step builder and the replay refuse alike."""
+    """A construction held to its ports. Where its point may stand is one
+    rule, `named_once`, which the step builder, the tools' check, the replay
+    and the search apply alike (trace review 6 M2; note 60)."""
     def want(vals, name):
         out = {}
 
         def run(v):
             at, facts = out.setdefault("r", fn(v, name))
-            assert all(dist(at, xy(x)) > 1e-9 for x in v if is_point(x)), f"{rule}: the new point is at an input's place"
             return facts
         _held(rule, run)(vals)
         return out["r"]
@@ -2251,12 +2303,84 @@ def _where(kind, args, m):
         return collinear(a[1], a[2], q) and abs(dot(sub(a[0], q), sub(a[2], a[1]))) < 1e-6
     if kind == "bisectors_meet":  # on the bisectors of the angles a0 a1 a2 and a3 a4 a5
         def on_bis(x, v, z):
+            if same_place(q, v):
+                return False
             u1, u2, w = sub(x, v), sub(z, v), sub(q, v)
             c1 = dot(u1, w) / (dist(x, v) * math.hypot(*w))
             c2 = dot(u2, w) / (dist(z, v) * math.hypot(*w))
             return abs(c1 - c2) < 1e-6 and inside_angle(q, x, v, z)
         return on_bis(a[0], a[1], a[2]) and on_bis(a[3], a[4], a[5])
     raise ValueError(kind)
+
+
+def _renamed_term(t, ren):
+    if not isinstance(t, str) or ":" not in t:
+        return t
+    k, l = t.split(":")
+    l = "".join(ren.get(c, c) for c in l)
+    return {"s": lambda: seg(*l), "S": lambda: sq(*l), "a": lambda: ang(*l), "t": lambda: tri(*l)}.get(k, lambda: quad(*l) if k == "q" else t)()
+
+
+def _renamed(f, ren):
+    """A hand-written fact or goal with points renamed (note 60 E2)."""
+    if not ren:
+        return f
+    if isinstance(f, dict):
+        out = dict(f)
+        if "args" in f:
+            out["args"] = ["".join(ren.get(c, c) for c in a) for a in f["args"]]
+        if "any" in f:
+            out["any"] = [[_renamed(x, ren) for x in alt] for alt in f["any"]]
+        return out
+    if isinstance(f, list) and f and f[0] in ("=", ">"):
+        return [f[0], [_renamed_term(t, ren) for t in f[1]], [_renamed_term(t, ren) for t in f[2]]]
+    if isinstance(f, list) and f and f[0] == "par":
+        return ["par", "".join(ren.get(c, c) for c in f[1]), "".join(ren.get(c, c) for c in f[2])]
+    if isinstance(f, list) and f and f[0] in ("sq", "pg", "rh"):
+        return [f[0], "".join(ren.get(c, c) for c in f[1])]
+    if isinstance(f, list):
+        return [_renamed(x, ren) for x in f]
+    return f
+
+
+def _constructed_names(family, g, steps):
+    """The name each point the family constructs has in the trace (note 60
+    E2): its own name where a step makes it, else the one point of the figure
+    at the declared place, where the construction landed on a point already
+    drawn and the step named it once. None if some point is not where the
+    family declares it."""
+    m = coords(list(g.values()))
+    for st in steps:
+        m.update(coords([st.get("result")]))
+        if isinstance(st.get("result"), dict) and "pt" in st["result"]:
+            m[st["result"]["pt"]] = tuple(st["result"]["at"])
+    made = {st["result"]["pt"] for st in steps if isinstance(st.get("result"), dict) and "pt" in st["result"]}
+    ren = {}
+    for name, (kind, *args) in family.get("construct", {}).items():
+        if name in made:
+            if not _where(kind, [name, *args], m):
+                return None
+            continue
+        if kind == "made":
+            return None
+        at = [k for k in m if k != name and _where(kind, [k, *args], m)]
+        if len(at) != 1:
+            return None
+        ren[name] = at[0]
+    return ren, m, made
+
+
+def _given_names(family, g):
+    """The one name a family gives a place where two of its given points fall
+    together (families.json "one_name", note 60 E2): {"E": ["A", ...]} says
+    that when the given point E is at the place of A (or another listed
+    point), that place is named E and A is not given."""
+    ren = {}
+    for keep, others in family.get("one_name", {}).items():
+        gone = [o for o in others if o not in g]
+        if len(gone) == 1 and keep in g:
+            ren[gone[0]] = keep
+    return ren
 
 
 def _family_check(g, params, r, family=None, steps=None):
@@ -2269,19 +2393,16 @@ def _family_check(g, params, r, family=None, steps=None):
     are unused, inside suppositions too (§7.12 item 7, §7.16 rule 10)."""
     if family is None or steps is None or "goal" in g:
         return False
-    hyp = sorted(map(str, (norm(f) for f in _case(family.get("hyp", []), params))))
+    gren = _given_names(family, g)
+    hyp = sorted(map(str, (norm(f) for f in _renamed(_case(family.get("hyp", []), params), gren))))
     given = sorted(str(v) for v in g.values() if is_fact(v) or (isinstance(v, list) and v and is_fact(v[0])))
     if hyp != given:
         return False
-    m = coords(list(g.values()))
-    for st in steps:
-        m.update(coords([st.get("result")]))
-        if isinstance(st.get("result"), dict) and "pt" in st["result"]:
-            m[st["result"]["pt"]] = tuple(st["result"]["at"])
-    made = {st["result"]["pt"] for st in steps if isinstance(st.get("result"), dict) and "pt" in st["result"]}
-    for name, (kind, *args) in family.get("construct", {}).items():
-        if name not in made or not _where(kind, [name, *args], m):
-            return False
+    named = _constructed_names(family, g, steps)
+    if named is None:
+        return False
+    ren, m, made = named
+    ren = {**gren, **ren}
     mask = set(family.get("palette", {}).get("mask", []))
 
     def uses_masked(sts):
@@ -2289,7 +2410,7 @@ def _family_check(g, params, r, family=None, steps=None):
     if uses_masked(steps):
         return False
     have = facts_of(r)
-    goal = _case(family["goal"], params)
+    goal = _renamed(_case(family["goal"], params), ren)
     if isinstance(goal, dict) and "any" in goal:      # equivalent statements of the one result
         return bool(have) and any(all(norm(f) in have for f in alt) for alt in goal["any"])
     if isinstance(goal, dict):
@@ -2304,13 +2425,15 @@ def _family_check(g, params, r, family=None, steps=None):
     return bool(have) and all(norm(f) in have for f in goal)
 
 
-def read_by_check(family, params, r):
+def read_by_check(family, params, r, g=None, steps=None):
     """The positions, in facts_of(r), of the facts of the last result that the
     family's check reads (note 58 L1): those it matches to the declared goal
     (for equivalent alternatives, the first one it accepts); every fact when
-    the goal is a predicate on the result as a whole."""
+    the goal is a predicate on the result as a whole. With the trace's givens
+    and steps, a constructed point keeps the name the trace gives it (note 60)."""
     have = facts_of(r)
-    goal = _case(family["goal"], params)
+    ren = {**_given_names(family, g), **(_constructed_names(family, g, steps) or ({},))[0]} if steps is not None else {}
+    goal = _renamed(_case(family["goal"], params), ren)
     if isinstance(goal, dict) and "any" in goal:
         alt = next((a for a in goal["any"] if all(norm(f) in have for f in a)), None)
         assert alt is not None, "the last result does not state the goal"
@@ -2399,7 +2522,7 @@ def _covered(m, objs, x, y):
     p, q = m[x], m[y]
     u = sub(q, p)
     L2 = dot(u, u)
-    if L2 < EPS:
+    if same_place(p, q):
         return True
     par_ = lambda z: dot(sub(z, p), u) / L2
     iv = []
@@ -2421,7 +2544,7 @@ def _covered(m, objs, x, y):
     return False
 
 
-def figure_findings(givens, steps):
+def _figure_findings(givens, steps):
     """Every straight line a fact speaks of is drawn by the time the fact is
     used: a given segment, a join, or a line produced (trace review 2 S2). A
     given fact is read at the start; a step's conclusion when a later step
@@ -2436,7 +2559,7 @@ def figure_findings(givens, steps):
     ks = sorted(m)
     for i, x in enumerate(ks):
         for y in ks[:i]:
-            if dist(m[x], m[y]) < 1e-9:
+            if same_place(m[x], m[y]):
                 out.append(f"the given points {y} and {x} are at one place")
 
     def read(facts, who):
@@ -2469,10 +2592,12 @@ def figure_findings(givens, steps):
                     if not _covered(m, objs, x, y):
                         out.append(f"step {st['id']} ({st['rule']}) speaks of the triangle {a}{b}{c}, whose side {x}{y} is not drawn")
         r = st["result"]
+        if st["rule"] == "g.join" and isinstance(r, dict) and "seg" in r and _covered(m, objs, *r["seg"]):
+            # a step a learner does not take (trace review 5 S1, review 6 M3)
+            out.append(f"step {st['id']} joins {r['seg']}, which is already drawn")
         if is_point(r):
-            same = [k for k, c in m.items() if dist(c, tuple(r["at"])) < 1e-9]
-            if same:
-                out.append(f"step {st['id']} ({st['rule']}) puts {r['pt']} at the place of {same[0]}")
+            if not named_once(r["pt"], tuple(r["at"]), m):
+                out.append(f"step {st['id']} ({st['rule']}) puts {r['pt']} at the place of {place_of(tuple(r['at']), m) or r['pt']}")
             m[r["pt"]] = tuple(r["at"])
         if isinstance(r, dict) and "seg" in r:
             objs.append(("seg", r["seg"][0], r["seg"][1]))
@@ -2482,3 +2607,43 @@ def figure_findings(givens, steps):
     if steps:
         read(facts_of(steps[-1]["result"]), f"the last step {steps[-1]['id']}")
     return out
+
+
+def dead_produces(givens, steps):
+    """The produces no later step uses beyond the end produced (trace review
+    5 S1). A line produced beyond B is used when a later step that takes it
+    puts a point beyond B, or when a straight line a later fact speaks of is
+    drawn only because of it (run as if the line were not produced)."""
+    import copy
+    m = {k: tuple(v["at"]) for k, v in givens.items() if is_point(v)}
+    for st in steps:
+        if is_point(st["result"]):
+            m.setdefault(st["result"]["pt"], tuple(st["result"]["at"]))
+    out = []
+    base = _figure_findings(givens, steps)
+    for i, st in enumerate(steps):
+        if st["rule"] != "g.produce":
+            continue
+        a, b = st["result"]["ray"]
+        ref = f"step:{st['id']}"
+        live = any(ref in later["inputs"] and is_point(later["result"])
+                   and on_ray(tuple(later["result"]["at"]), m[a], m[b])
+                   and not between(m[a], tuple(later["result"]["at"]), m[b])
+                   for later in steps[i + 1:])
+        if not live:
+            alt = copy.deepcopy(steps)
+            alt[i]["result"] = {"seg": "".join(sorted(a + b))}
+            live = len(_figure_findings(givens, alt)) > len(base)
+        if not live:
+            out.append(st["id"])
+    return out
+
+
+def figure_findings(givens, steps):
+    """The replay's figure checks: the lines facts speak of are drawn, one
+    name for one place, no join of a line already drawn, and no line produced
+    that nothing uses beyond its end. The step builder refuses the same, so
+    that a stored trace and a built one are held alike (trace review 6 M3)."""
+    return _figure_findings(givens, steps) + [
+        f"step {k} produces a straight line nothing uses beyond its end" for k in dead_produces(givens, steps)]
+

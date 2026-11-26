@@ -66,7 +66,7 @@
  "traces": [
   {
    "method": "through_the_centre",
-   "case": "E off the diagonals",
+   "case": "E off the diagonals; EO meets AB beyond O, CD beyond E",
    "steps": [
     {
      "id": "s1",
@@ -162,23 +162,40 @@
     },
     {
      "id": "s5",
-     "rule": "rec.on_line",
+     "rule": "rec.meets",
      "inputs": [
       "given:E",
+      "step:s3",
       "given:A",
-      "given:B",
-      "given:C",
-      "given:D"
+      "given:B"
      ],
-     "result": "none",
-     "reason": "E lies on neither side",
+     "result": "beyond O, between A and B",
+     "reason": "the straight line EO meets AB beyond O, between A and B",
      "kind": "decision",
      "options": [
-      "AB",
-      "CD",
-      "none"
+      "between E and O, between A and B",
+      "between E and O, beyond B",
+      "between E and O, beyond A",
+      "between E and O, at A",
+      "between E and O, at B",
+      "beyond O, between A and B",
+      "beyond O, beyond B",
+      "beyond O, beyond A",
+      "beyond O, at A",
+      "beyond O, at B",
+      "beyond E, between A and B",
+      "beyond E, beyond B",
+      "beyond E, beyond A",
+      "beyond E, at A",
+      "beyond E, at B",
+      "at E, between A and B",
+      "at E, beyond B",
+      "at E, beyond A",
+      "at O, between A and B",
+      "at O, beyond B",
+      "at O, beyond A"
      ],
-     "feature": "whether E itself lies on the side AB or CD"
+     "feature": "where the straight line EO meets the straight line AB: between E and O, beyond O or beyond E, and whether between A and B or beyond an end"
     },
     {
      "id": "s6",
@@ -206,7 +223,7 @@
        "O"
       ]
      },
-     "reason": "produce EO beyond O, to meet AB"
+     "reason": "produce EO beyond O, towards AB"
     },
     {
      "id": "s8",
@@ -237,10 +254,47 @@
        }
       ]
      },
-     "reason": "mark X where the line meets AB"
+     "reason": "mark X where it meets AB"
     },
     {
      "id": "s9",
+     "rule": "rec.meets",
+     "inputs": [
+      "given:E",
+      "step:s3",
+      "given:C",
+      "given:D"
+     ],
+     "result": "beyond E, between C and D",
+     "reason": "the straight line EO meets CD beyond E, between C and D",
+     "kind": "decision",
+     "options": [
+      "between E and O, between C and D",
+      "between E and O, beyond D",
+      "between E and O, beyond C",
+      "between E and O, at C",
+      "between E and O, at D",
+      "beyond O, between C and D",
+      "beyond O, beyond D",
+      "beyond O, beyond C",
+      "beyond O, at C",
+      "beyond O, at D",
+      "beyond E, between C and D",
+      "beyond E, beyond D",
+      "beyond E, beyond C",
+      "beyond E, at C",
+      "beyond E, at D",
+      "at E, between C and D",
+      "at E, beyond D",
+      "at E, beyond C",
+      "at O, between C and D",
+      "at O, beyond D",
+      "at O, beyond C"
+     ],
+     "feature": "where the straight line EO meets the straight line CD: between E and O, beyond O or beyond E, and whether between C and D or beyond an end"
+    },
+    {
+     "id": "s10",
      "rule": "g.produce",
      "inputs": [
       "step:s6",
@@ -253,13 +307,13 @@
        "E"
       ]
      },
-     "reason": "produce OE beyond E, to meet CD"
+     "reason": "produce OE beyond E, towards CD"
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "g.mark",
      "inputs": [
-      "step:s9",
+      "step:s10",
       "given:sCD",
       "given:E",
       "step:s3",
@@ -284,10 +338,10 @@
        }
       ]
      },
-     "reason": "mark Y where the line meets CD"
+     "reason": "mark Y where it meets CD"
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "def.parallelogram",
      "inputs": [
       "given:h1"
@@ -307,14 +361,14 @@
      }
     },
     {
-     "id": "s12",
+     "id": "s13",
      "rule": "I.29.alt",
      "inputs": [
-      "step:s11",
+      "step:s12",
       "step:s8",
       "given:B",
       "given:D",
-      "step:s10",
+      "step:s11",
       "given:A",
       "given:C"
      ],
@@ -349,7 +403,7 @@
      }
     },
     {
-     "id": "s13",
+     "id": "s14",
      "rule": "fig.same_angle",
      "inputs": [
       "given:C",
@@ -390,12 +444,12 @@
      }
     },
     {
-     "id": "s14",
+     "id": "s15",
      "rule": "fig.same_angle",
      "inputs": [
       "given:A",
       "given:C",
-      "step:s10",
+      "step:s11",
       "step:s3"
      ],
      "result": [
@@ -433,11 +487,11 @@
      }
     },
     {
-     "id": "s15",
+     "id": "s16",
      "rule": "ax.trans",
      "inputs": [
-      "step:s13",
-      "step:s12"
+      "step:s14",
+      "step:s13"
      ],
      "result": [
       "=",
@@ -474,11 +528,11 @@
      }
     },
     {
-     "id": "s16",
+     "id": "s17",
      "rule": "ax.trans",
      "inputs": [
-      "step:s15",
-      "step:s14"
+      "step:s16",
+      "step:s15"
      ],
      "result": [
       "=",
@@ -515,11 +569,11 @@
      }
     },
     {
-     "id": "s17",
+     "id": "s18",
      "rule": "I.15",
      "inputs": [
       "step:s8",
-      "step:s10",
+      "step:s11",
       "given:A",
       "given:C",
       "step:s3"
@@ -559,18 +613,18 @@
      }
     },
     {
-     "id": "s18",
+     "id": "s19",
      "rule": "I.26",
      "inputs": [
-      "step:s16",
       "step:s17",
+      "step:s18",
       "step:s3#0",
       "given:A",
       "step:s3",
       "step:s8",
       "given:C",
       "step:s3",
-      "step:s10"
+      "step:s11"
      ],
      "result": [
       [
@@ -618,18 +672,18 @@
      }
     },
     {
-     "id": "s19",
+     "id": "s20",
      "rule": "I.4",
      "inputs": [
       "step:s3#0",
-      "step:s18#0",
-      "step:s17",
+      "step:s19#0",
+      "step:s18",
       "given:A",
       "step:s3",
       "step:s8",
       "given:C",
       "step:s3",
-      "step:s10"
+      "step:s11"
      ],
      "result": [
       [
@@ -682,7 +736,7 @@
      }
     },
     {
-     "id": "s20",
+     "id": "s21",
      "rule": "I.34",
      "inputs": [
       "given:h1"
@@ -758,7 +812,7 @@
      }
     },
     {
-     "id": "s21",
+     "id": "s22",
      "rule": "fig.area_split",
      "inputs": [
       "given:A",
@@ -780,13 +834,13 @@
      "reason": "XO cuts the triangle ABC into AXO and XBCO"
     },
     {
-     "id": "s22",
+     "id": "s23",
      "rule": "fig.area_split",
      "inputs": [
       "step:s8",
       "given:B",
       "given:C",
-      "step:s10",
+      "step:s11",
       "step:s3",
       "given:C"
      ],
@@ -813,11 +867,11 @@
      }
     },
     {
-     "id": "s23",
+     "id": "s24",
      "rule": "ax.subst",
      "inputs": [
-      "step:s22",
-      "step:s19#3"
+      "step:s23",
+      "step:s20#3"
      ],
      "result": [
       "=",
@@ -842,11 +896,11 @@
      }
     },
     {
-     "id": "s24",
+     "id": "s25",
      "rule": "ax.subst",
      "inputs": [
-      "step:s23",
-      "step:s21"
+      "step:s24",
+      "step:s22"
      ],
      "result": [
       "=",
@@ -870,13 +924,13 @@
      }
     },
     {
-     "id": "s25",
+     "id": "s26",
      "rule": "fig.area_split",
      "inputs": [
       "given:C",
       "given:D",
       "given:A",
-      "step:s10",
+      "step:s11",
       "step:s3"
      ],
      "result": [
@@ -902,10 +956,10 @@
      }
     },
     {
-     "id": "s26",
+     "id": "s27",
      "rule": "fig.area_split",
      "inputs": [
-      "step:s10",
+      "step:s11",
       "given:D",
       "given:A",
       "step:s8",
@@ -935,11 +989,11 @@
      }
     },
     {
-     "id": "s27",
+     "id": "s28",
      "rule": "ax.subst",
      "inputs": [
-      "step:s26",
-      "step:s19#3"
+      "step:s27",
+      "step:s20#3"
      ],
      "result": [
       "=",
@@ -964,11 +1018,11 @@
      }
     },
     {
-     "id": "s28",
+     "id": "s29",
      "rule": "ax.subst",
      "inputs": [
-      "step:s27",
-      "step:s25"
+      "step:s28",
+      "step:s26"
      ],
      "result": [
       "=",
@@ -992,11 +1046,11 @@
      }
     },
     {
-     "id": "s29",
+     "id": "s30",
      "rule": "ax.trans",
      "inputs": [
-      "step:s24",
-      "step:s20#4"
+      "step:s25",
+      "step:s21#4"
      ],
      "result": [
       "=",
@@ -1020,11 +1074,11 @@
      }
     },
     {
-     "id": "s30",
+     "id": "s31",
      "rule": "ax.trans",
      "inputs": [
-      "step:s29",
-      "step:s28"
+      "step:s30",
+      "step:s29"
      ],
      "result": [
       "=",

@@ -357,7 +357,7 @@ def main(ids=None):
         palette = palette_of(fams[q["family"]])
         fam = fams[q["family"]]
         inc = sum(menus_for_trace(t["steps"], q["givens"], palette,
-                                  P.read_by_check(fam, q["params"], t["steps"][-1]["result"]))
+                                  P.read_by_check(fam, q["params"], t["steps"][-1]["result"], q["givens"], t["steps"]))
                   for t in q["traces"])
         f.write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
         n = sum(1 for t in q["traces"] for st, _, _ in walk(t["steps"], q["givens"]) if "pick" in st)

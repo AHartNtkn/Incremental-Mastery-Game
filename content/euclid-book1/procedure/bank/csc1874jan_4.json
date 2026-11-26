@@ -57,6 +57,7 @@
  "traces": [
   {
    "method": "angle_sums",
+   "case": "the bisectors meet beyond K, beyond L",
    "steps": [
     {
      "id": "s1",
@@ -142,6 +143,43 @@
     },
     {
      "id": "s3",
+     "rule": "rec.meets",
+     "inputs": [
+      "given:A",
+      "step:s1",
+      "given:B",
+      "step:s2"
+     ],
+     "result": "beyond K, beyond L",
+     "reason": "the straight line AK meets BL beyond K, beyond L",
+     "kind": "decision",
+     "options": [
+      "between A and K, between B and L",
+      "between A and K, beyond L",
+      "between A and K, beyond B",
+      "between A and K, at B",
+      "between A and K, at L",
+      "beyond K, between B and L",
+      "beyond K, beyond L",
+      "beyond K, beyond B",
+      "beyond K, at B",
+      "beyond K, at L",
+      "beyond A, between B and L",
+      "beyond A, beyond L",
+      "beyond A, beyond B",
+      "beyond A, at B",
+      "beyond A, at L",
+      "at A, between B and L",
+      "at A, beyond L",
+      "at A, beyond B",
+      "at K, between B and L",
+      "at K, beyond L",
+      "at K, beyond B"
+     ],
+     "feature": "where the straight line AK meets the straight line BL: between A and K, beyond K or beyond A, and whether between B and L or beyond an end"
+    },
+    {
+     "id": "s4",
      "rule": "g.join",
      "inputs": [
       "given:A",
@@ -153,10 +191,10 @@
      "reason": "join AK"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "g.produce",
      "inputs": [
-      "step:s3",
+      "step:s4",
       "given:A",
       "step:s1"
      ],
@@ -166,10 +204,10 @@
        "K"
       ]
      },
-     "reason": "produce AK beyond K, to meet the other bisector"
+     "reason": "produce AK beyond K, towards BL"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "g.join",
      "inputs": [
       "given:B",
@@ -181,10 +219,10 @@
      "reason": "join BL"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "g.produce",
      "inputs": [
-      "step:s5",
+      "step:s6",
       "given:B",
       "step:s2"
      ],
@@ -194,14 +232,14 @@
        "L"
       ]
      },
-     "reason": "produce BL beyond L, to meet the other bisector"
+     "reason": "produce BL beyond L"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "g.mark",
      "inputs": [
-      "step:s4",
-      "step:s6",
+      "step:s5",
+      "step:s7",
       "given:A",
       "step:s1",
       "given:B",
@@ -231,13 +269,13 @@
      "reason": "mark O where the two bisectors meet"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s1",
       "given:A",
       "given:D",
-      "step:s7"
+      "step:s8"
      ],
      "result": [
       "=",
@@ -268,13 +306,13 @@
      }
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s1",
       "given:A",
       "given:B",
-      "step:s7"
+      "step:s8"
      ],
      "result": [
       "=",
@@ -307,11 +345,11 @@
      }
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "ax.subst",
      "inputs": [
       "step:s1#0",
-      "step:s8"
+      "step:s9"
      ],
      "result": [
       "=",
@@ -344,11 +382,11 @@
      }
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "ax.subst",
      "inputs": [
-      "step:s10",
-      "step:s9"
+      "step:s11",
+      "step:s10"
      ],
      "result": [
       "=",
@@ -381,13 +419,13 @@
      }
     },
     {
-     "id": "s12",
+     "id": "s13",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s2",
       "given:B",
       "given:A",
-      "step:s7"
+      "step:s8"
      ],
      "result": [
       "=",
@@ -420,13 +458,13 @@
      }
     },
     {
-     "id": "s13",
+     "id": "s14",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s2",
       "given:B",
       "given:C",
-      "step:s7"
+      "step:s8"
      ],
      "result": [
       "=",
@@ -459,11 +497,11 @@
      }
     },
     {
-     "id": "s14",
+     "id": "s15",
      "rule": "ax.subst",
      "inputs": [
       "step:s2#0",
-      "step:s12"
+      "step:s13"
      ],
      "result": [
       "=",
@@ -496,11 +534,11 @@
      }
     },
     {
-     "id": "s15",
+     "id": "s16",
      "rule": "ax.subst",
      "inputs": [
-      "step:s14",
-      "step:s13"
+      "step:s15",
+      "step:s14"
      ],
      "result": [
       "=",
@@ -533,13 +571,13 @@
      }
     },
     {
-     "id": "s16",
+     "id": "s17",
      "rule": "fig.ang_sum",
      "inputs": [
       "given:D",
       "given:A",
       "given:B",
-      "step:s7"
+      "step:s8"
      ],
      "result": [
       "=",
@@ -573,11 +611,11 @@
      }
     },
     {
-     "id": "s17",
+     "id": "s18",
      "rule": "ax.subst",
      "inputs": [
-      "step:s16",
-      "step:s11"
+      "step:s17",
+      "step:s12"
      ],
      "result": [
       "=",
@@ -611,13 +649,13 @@
      }
     },
     {
-     "id": "s18",
+     "id": "s19",
      "rule": "fig.ang_sum",
      "inputs": [
       "given:A",
       "given:B",
       "given:C",
-      "step:s7"
+      "step:s8"
      ],
      "result": [
       "=",
@@ -651,11 +689,11 @@
      }
     },
     {
-     "id": "s19",
+     "id": "s20",
      "rule": "ax.subst",
      "inputs": [
-      "step:s18",
-      "step:s15"
+      "step:s19",
+      "step:s16"
      ],
      "result": [
       "=",
@@ -689,7 +727,7 @@
      }
     },
     {
-     "id": "s20",
+     "id": "s21",
      "rule": "I.32.cor1",
      "inputs": [
       "given:A",
@@ -742,10 +780,10 @@
      }
     },
     {
-     "id": "s21",
+     "id": "s22",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s20"
+      "step:s21"
      ],
      "result": [
       "=",
@@ -785,11 +823,11 @@
      }
     },
     {
-     "id": "s22",
+     "id": "s23",
      "rule": "ax.subst",
      "inputs": [
-      "step:s21",
-      "step:s17"
+      "step:s22",
+      "step:s18"
      ],
      "result": [
       "=",
@@ -831,11 +869,11 @@
      }
     },
     {
-     "id": "s23",
+     "id": "s24",
      "rule": "ax.subst",
      "inputs": [
-      "step:s22",
-      "step:s19"
+      "step:s23",
+      "step:s20"
      ],
      "result": [
       "=",
@@ -878,10 +916,10 @@
      }
     },
     {
-     "id": "s24",
+     "id": "s25",
      "rule": "I.32.sum",
      "inputs": [
-      "step:s7",
+      "step:s8",
       "given:A",
       "given:B"
      ],
@@ -921,10 +959,10 @@
      }
     },
     {
-     "id": "s25",
+     "id": "s26",
      "rule": "ax.doubles",
      "inputs": [
-      "step:s24"
+      "step:s25"
      ],
      "result": [
       "=",
@@ -967,11 +1005,11 @@
      }
     },
     {
-     "id": "s26",
+     "id": "s27",
      "rule": "ax.trans",
      "inputs": [
-      "step:s23",
-      "step:s25"
+      "step:s24",
+      "step:s26"
      ],
      "result": [
       "=",
@@ -1017,10 +1055,10 @@
      }
     },
     {
-     "id": "s27",
+     "id": "s28",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s26"
+      "step:s27"
      ],
      "result": [
       "=",

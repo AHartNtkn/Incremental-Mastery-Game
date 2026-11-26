@@ -792,12 +792,13 @@ Codex located the maximum two-root bias at two fresh capped roots of anchor diff
     roles, by name or by place, unless its enunciation lets those letters
     fall together (`SHARE`). Rule implemented: §7.16 rule 12 (the check
     fails on inputs outside its ports) and the module's rule that facts
-    are never assumed from the drawing. A case where a construction would
+    are never assumed from the drawing. ~~A case where a construction would
     land on an existing point is a degenerate figure, kept out of the
     family's box by DOMAIN.md's "angles stop 1° short of a degenerate
-    figure". *(Narrowed by [note 59](theory/59-degenerate-figures-resolution.md):
-    only a collapse of the item's own figure is degenerate; a method meets
-    its own coincidences.)*
+    figure".~~ *(Superseded by [note 59](theory/59-degenerate-figures-resolution.md)
+    D3 and [note 60](theory/60-degenerate-figures-names-resolution.md): a
+    method meets its own coincidences, and a construction landing on a
+    drawn point names it once.)*
   - *Ports are held whole* (`_held`, `expand`). The count of every port is
     held against the inputs, not only typed fact ports. Rule implemented:
     note 57 R3.
@@ -829,10 +830,12 @@ For note 49, Codex bounded the cost of repeated near-threshold returns generated
   - *One name, one place, held everywhere.* The step builder
     (`tools/trace.py`) refuses any new point at the place of any drawn
     point; the replay (`figure_findings`, which `check.py` runs) reports
-    one; every construction refuses its new point at an input's place in
+    one; ~~every construction refuses its new point at an input's place in
     the one held implementation that the builder, the search and the
-    replay all call. Rule implemented: the decision after review 4 and
-    note 56 §1 (one rule, one implementation).
+    replay all call~~ *(superseded after review 6: a construction's point
+    at a drawn place is accepted under that place's name only)*. Rule
+    implemented: the decision after review 4 and note 56 §1 (one rule, one
+    implementation).
   - *No step a learner does not take.* The builder refuses a join of a
     straight line already drawn, and a solver's trace is refused when it
     produces a line that no later step uses beyond its end. Lines are
@@ -854,3 +857,37 @@ For problem 49, Codex bounded the bias difference between review outcomes by ass
 ## 2026-11-26. Test periodic review paths when joint preparation fails on L1
 
 For problem 49, Codex proved that failure of joint preparation under a five-root gain tie has a finite periodic witness on the all-Good path. If just one root on that period receives reviews at positive age, each such review occurs after more than 231 million days and the residual bias varies by more than 230 million node-days. The certificate checks the age bound and the implied change in bias between two possible lapse outcomes. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#periodic-cap-tests) · [Certificate](theory/certificates/49-course-bounds.py)
+
+## 2026-11-26: Book I's step builder after trace review 6
+
+- **Decided by:** Claude (Book I thread), applying the rules named below
+  to the findings of Book I's trace review 6
+  (`content/euclid-book1/reviews/trace-review-6.md`).
+- **What:**
+  - *One test of one place* (`productions.same_place`, `place_of`,
+    `named_once`). The productions, the step builder, the search and the
+    replay use one tolerance and one function for "the same place". A
+    construction whose point lands on a drawn point is accepted under that
+    point's own name only, and refused under any other. Rule implemented:
+    note 56 §1 and note 60.
+  - *Meetings and feet at a drawn point are recognized.* `rec.meets` now
+    also offers "at" each end of either line, and the new recognition
+    `rec.foot` says where a construction's point will fall on a line
+    (between its ends, beyond one, or at one). A meeting at a drawn point is that point.
+    Rule implemented: note 59 D3 and note 15 §7.16 rule 1 (a decision
+    records its options and the deciding feature).
+  - *The replay holds the builder's refusals* (`figure_findings`,
+    `dead_produces`). It reports a join of a line already drawn and a
+    line produced that nothing uses beyond its end; the builder calls the
+    same function, and refuses given points at one place. Rule
+    implemented: note 56 (a check stays only as a reproduction of a
+    construction).
+  - *A family's letters for one place* (`families.json` "one_name";
+    `productions._given_names`, `_constructed_names`). Where two of a
+    family's given points fall together, the family names the place once;
+    a point the family constructs is found by its declared place and
+    keeps the name the trace gave it. The check and the last step's
+    reader apply both. Rule implemented: note 60 E2.
+- **Why:** each change implements the named rule. The coincidences the
+  review found are now cases each method meets, inside the box.
+

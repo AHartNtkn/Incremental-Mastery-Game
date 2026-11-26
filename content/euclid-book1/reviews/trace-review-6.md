@@ -520,3 +520,16 @@ goal it decided:
    then restate the two families' constraints.
 5. Rerun `solve.py`, add the coincidence loci to the edge grids, and review
    again before Split.
+
+## Response (2026-11-26)
+
+| Finding | What was done |
+|---|---|
+| S1 | `isosceles_equal_to_triangle` lays K and F off the way whose point is not where DK meets AF, as `parallel_meet` does. `quad_bisectors_angle` recognizes where the bisectors meet with `rec.meets`, which now offers "at" either end of each line; where they meet at K or L, that point is the meeting point, named once, and the family's check finds O by its declared place (`_constructed_names`). The review's 16 grid failures and 6 locus draws all pass; `grid.py` gives 0 failures in 2,500 draws for each family. |
+| S2 | Both families recognize the meeting before drawing: `quad_bisectors_angle` with `rec.meets` on AK and BL, `bisect_parallelogram_from_point` with `rec.meets` on EO and each side (which also covers E on a side, "at E"; the old side recognition is gone). Each trace's `case` names the recognitions. `line_meet` is the only caller of `line_through` that chooses between a join and a produce after a recognition; `quad_bisectors_angle` and `bisect_parallelogram_from_point` no longer call it directly. |
+| M1 | One test, `same_place` (EPS), in the productions, the builder, `figure_findings` and `_covered` (a length, not a squared length). A meeting at an end is read from that end lying on the other line, which holds at small crossing angles. |
+| M2 | Settled the other way under note 60: a tool's point at a drawn place is accepted by the builder under that place's name (`named_once`), so the search, the builder and the replay accept the same bindings. Test `test_builder_names_a_drawn_point_once`. |
+| M3 | `figure_findings` now reports a join of a drawn line and a dead produce (`dead_produces`, which the builder calls too); `Trace.__init__` refuses given points at one place. Test `test_replay_holds_the_builders_refusals`. |
+| M4 | The docstring sentence is replaced by a pointer to notes 59 and 60; the sentence is struck in `decisions.md` (and the review-5 sentence on refusing an input's place). |
+| O1 | Research note 60: degenerate only where the statement no longer describes a figure (E1); letters falling together are a case of the item, named once and met by each method (E2); the margin follows the collapse (E3). `bisect_parallelogram_from_point` keeps E at a vertex (`one_name`: the place is E; case "E a vertex"). `isosceles_perpendiculars_sum` drops the 44°–46° band; at 45° the new recognition `rec.foot` sees the foot at C, the perpendicular is AC, the parallel through D meets AC at E (named once), and DE = AE by I.6. |
+| Rerun | 34 problems, 44 traces, 860 picks, every menu complete, no faults. 19 menu tests and 70 procedure tests pass; `check.py` fails only on Split and Anchor. Edge grids: iso 15,120 (45° included), bp 8,748 (vertices included), rect 3,773, ends 1,520, all pass; constrained sweeps pass except one draw outside the box (an angle of 0.2°), which fails at the reviewed commit too. |
