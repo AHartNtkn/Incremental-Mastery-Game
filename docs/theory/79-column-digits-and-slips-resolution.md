@@ -115,16 +115,16 @@ is infeasible at any rack occurrence. Under rule 7(d), a type takes it
 only if **every** occurrence of the type has a chart cell. Measured on
 the bank by the §1 computation:
 
-| Type | Occurrences with a chart cell | Template |
+| Type | Occurrences with a chart cell | tile-to-cell |
 |---|---|---|
-| `pv.tens` | 53 of 53 | tile-to-cell |
-| `pv.zero_out` | 97 of 97 | tile-to-cell |
-| `pv.all_zero` | 80 of 80 | tile-to-cell |
-| `pv.add_ten` | 62 of 62 | tile-to-cell |
-| `pv.digit_up` | 14 of 14 | tile-to-cell |
-| `pv.ones` | 53 of 54. The other is its written anchor `step:pv.ones` | tile-to-cell, if the anchor takes a one-column chart (below) |
+| `pv.tens` | 53 of 53 | feasible |
+| `pv.zero_out` | 97 of 97 | feasible |
+| `pv.all_zero` | 80 of 80 | feasible |
+| `pv.add_ten` | 62 of 62 | feasible |
+| `pv.digit_up` | 14 of 14 | feasible |
+| `pv.ones` | 53 of 54. The other is its written anchor `step:pv.ones` | feasible, if the anchor takes a one-column chart (below) |
 | `pv.bring_down` | 42 of 43. One long-division occurrence takes inputs from two numbers | open until the long-division layout gives that product a cell |
-| `add.fact`, `sub.fact`, `div.qdigit`, `sub.self`, `sub.lend` | have rack occurrences (`add.fact` 112, `sub.fact` 80, `div.qdigit` 83, `sub.self` 53, `sub.lend` 5) | note 78's type-sized board, every occurrence |
+| `add.fact`, `sub.fact`, `div.qdigit`, `sub.self`, `sub.lend` | have rack occurrences (`add.fact` 112, `sub.fact` 80, `div.qdigit` 83, `sub.self` 53, `sub.lend` 5) | infeasible; note 78's type-sized board, every occurrence |
 
 A written anchor `step:<production>` isolates one step of a chart trace,
 so its layout is that trace's chart cut to the step's column. That gives
@@ -159,8 +159,21 @@ Feasibility under rule 8's declared law is uniform over all the tray's
 tiles: 1 − 1/10 = 0.9 on a 0–9 tray (addition families) and 1 − 1/20 =
 0.95 on a 0–19 tray (subtraction families, where `pv.add_ten` gives 10
 to 19). The one-result types `pv.all_zero` and `pv.zero_out` are ranked
-under the declared law (note 78 rule 4), and on the shared tray they are
-feasible, unlike a one-detent board.
+under the declared law (note 78 rule 4). They are feasible on the shared
+tray only where the family's tray holds more than one value. Where they
+are the family's only tray type, the tray is {0} and rule 8 gives e = 0.
+
+**What rule 11 selects (correction, 2026-11-26).** The table above is
+feasibility, not rule 11's outcome. A dry run of the record by the grade
+4 thread showed the result. Where both are feasible, tile-to-cell and
+the type-sized board are both one drag and both rank e = 1 − 1/|R_T|, so
+they tie on every rule 11 criterion. The canonical tie-break then picks
+the board, and no type takes tile-to-cell. What favours the tray is the
+number of response widgets on the screen: one shared tray against a
+board per type, three to seven of them in half the chart traces (review
+3). No rule 11 criterion prices that. Until one does, rule 11 as it
+stands decides, and the chart layout and gesture rules of §2.2 hold with
+the board as the gesture. This is open in §6.
 
 ### 2.2 Cells fixed per family, and the answer digit's gesture (reviews 4 Z1, 5 AA1–AA2)
 
@@ -483,6 +496,11 @@ errs more, is a question about rule 11's order. Note 78 §6 item 3 names
 it, and nothing here changes it.
 
 ## 6. What stays open
+
+- **Response widgets per item.** Should rule 11 count the distinct
+  response carriers an item shows (one tray against a board per type),
+  and where in its order? This decides between tile-to-cell and the
+  board for the column digit types (§2.1).
 
 - **The physical-size premise of §5's bound** (is 44 CSS px on the
   game's displays at least Inkpen's 32 px?). This premise is needed only
