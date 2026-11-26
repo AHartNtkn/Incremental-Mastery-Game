@@ -830,6 +830,44 @@ def verify_difficulty_preparation():
     print("C2 difficulty: the two exact seed classes are disjoint; five spaced Goods reach the cap")
 
 
+def verify_clamp_calendars():
+    anchor, kappa = I("5.1618"), I("0.969")
+    jump, maximum = kappa*I("1.795"), I(10)-anchor
+    power_sum = sum((kappa.power(I(14*j)) for j in range(10)), I(0))
+    assert (jump*(power_sum+kappa.power(I(140)))-I("0.0008")*power_sum).lo > maximum.hi
+    assert (jump/(one-kappa.power(I(15)))).hi < maximum.lo
+    strength, probability = cap, one
+    lapse_factor = I("2.1072")*anchor.power(I("-0.0793"))*I("1.587").exp()
+    for tests in range(1, 18):
+        probability *= one/(one+I(9)*strength)
+        strength = strength.minimum(lapse_factor*((one+strength).power(I("0.3246"))-one))
+        if tests == 7:
+            assert strength.hi < 12
+    assert (probability/I(17)).lo > Decimal("9.87e-41")
+
+    scale = I(9)*cap
+    fresh = scale*(one+one/scale).ln()
+    deficit_five = fresh-scale*(one+one/(scale+I(5))).ln()
+    deficit_block = I(5)*fresh-scale*(one+I(5)/scale).ln()
+    intercept = I(4)*deficit_five-deficit_block
+    shared_price = I("0.00008050")
+    test_rate = (deficit_five-shared_price)/intercept
+    assert test_rate.lo > Decimal("0.2355")
+    assert (test_rate*probability/I(17)).lo > Decimal("2.32e-41")
+    assert (I(14)*(fresh-I(108)*(one+one/I(108)).ln()-shared_price)).lo > Decimal("0.063")
+    log_step = I(0)-kappa.ln()
+    spacing = (maximum/(maximum-jump)).ln()/log_step
+    allowance = (maximum/jump).ln()/log_step
+    for roots, gaps, rate in ((3, 6, "0.0064"), (4, 25, "0.0019")):
+        cutoff = I(gaps)*spacing-allowance
+        forcing = test_rate-I(gaps*(roots-1))/cutoff
+        assert forcing.lo > Decimal(rate)
+        print(f"C2 {roots}-root maximizing calendar: common-clamp-capable windows/day >", forcing.lo)
+    assert spacing.lo > Decimal("14.147")
+    print("C2 positive-age tests/day >", test_rate.lo,
+          "and 17-lapse window probability >=", probability.lo)
+
+
 def verify_reachable_lapse_reversal():
     anchor = I("5.1618")
     kappa = I("0.969")
@@ -969,6 +1007,7 @@ if __name__ == "__main__":
     verify_omission_price(alternating, sharing)
     verify_hold_comparison()
     verify_difficulty_preparation()
+    verify_clamp_calendars()
     verify_reachable_lapse_reversal()
     verify_quit_witness()
     verify_game_exponent()
