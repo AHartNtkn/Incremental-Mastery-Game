@@ -140,7 +140,19 @@ class PlantedViolations(unittest.TestCase):
     def test_anchor_families_name_their_problems(self):
         # Book I's split-anchor stage writes its anchor families beside the domain (audit S2)
         self._anchor_family()
+        self.edit("bank/pa.json", lambda d: d.update(written_anchor="u.carry"))
         self.assertFalse(any("names no family" in x for x in self.errs()), self.errs())
+
+    def test_anchor_family_problem_must_be_written(self):
+        # procedure-p review 3: a problem in an anchor family without the mark counted as sampled
+        self._anchor_family()
+        self.assertFails("is not marked written_anchor")
+        self.edit("bank/pa.json", lambda d: d.update(written_anchor="u.carry"))
+        self.assertFalse(any("written_anchor" in x for x in self.errs()), self.errs())
+
+    def test_written_anchor_in_domain_support_refused(self):
+        self.edit("bank/p1.json", lambda d: d.update(written_anchor="u.carry"))
+        self.assertFails("is in D's support")
 
     def test_anchor_family_cannot_shadow_the_domain(self):
         self._anchor_family("add2")

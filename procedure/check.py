@@ -121,6 +121,9 @@ class Checker:
             rows = list(csv.DictReader(fh))
         if not rows:
             self.fail("Sample: items.csv has no item rows")
+        # D's support: the families an in-scope item names. A written anchor lies outside it (§7.3 step 4)
+        self.support = {r.get("family", "") for r in rows
+                        if str(r.get("in_scope", "")).strip().lower() in ("1", "true", "yes", "y")}
         for r in rows:
             if str(r.get("in_scope", "")).strip().lower() in ("1", "true", "yes", "y"):
                 if r.get("family", "") not in fams:
@@ -129,6 +132,7 @@ class Checker:
 
     # ---- step 2: traces (§7.16 rules 1, 2, 8–12)
     ports_ok = False
+    support = frozenset()
 
     @staticmethod
     def fits(P, rule, vals):
@@ -297,6 +301,15 @@ class Checker:
             if q.get("family") not in fams:
                 self.fail(f"Trace: problem {qid} names no family of the domain (P step 1 comes first)")
                 continue
+            # a problem is a written anchor exactly when its family is outside D's support (§7.3 step 4):
+            # otherwise a written anchor would count as sampled, or a sampled problem as written
+            outside = q["family"] not in self.support
+            if outside and not q.get("written_anchor"):
+                self.fail(f"Trace: problem {qid} is in family {q['family']}, which no in-scope item names, but is not marked "
+                          f"written_anchor; only a written anchor lies outside D's support (§7.3 step 4)")
+            elif q.get("written_anchor") and not outside:
+                self.fail(f"Trace: problem {qid} is marked written_anchor but its family {q['family']} is in D's support; "
+                          f"a written anchor lies outside it (§7.3 step 4)")
             traces = q.get("traces") or []
             if not traces:
                 self.fail(f"Trace: problem {qid} has no stored worked solution (§7.16 rule 1)")

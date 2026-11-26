@@ -2124,3 +2124,18 @@ Grade 4 writes no such file and is unchanged: its check passes.
 **Governs:** §7.3 step 4; §7.16 rule 1
 
 **Licenses:** `content/euclid-book1/procedure/productions.py`
+
+## 2026-11-26. A problem is a written anchor exactly when its family is outside the domain support; the session setup is kernel
+
+**Who:** Claude, the builder of procedure-p and of the pipeline tool, applying procedure-p review 3 and pipeline review 6 F1 (docs/reviews/tools/)
+
+**What.** - `check.py` refuses a bank problem whose family no in-scope item names (outside D's support) unless the problem is marked `written_anchor`. It also refuses `written_anchor` on a problem whose family is in D's support. Each refusal has a planted test.
+- `procedure/env-setup.sh`, which installs both client-side gates, joins the kernel's procedure class.
+
+**Why.** - Note 15 §7.3 step 4 writes anchors only where no sampled problem isolates an atom, and they lie outside the support of D. Review 3 showed that after 3d1d99b, deleting the mark from a problem in an anchor family left the check passing. The problem then counted as sampled, and the "write anchors only where missing" refusal skipped it. Tying the mark to support makes the two one fact.
+- This uses support rather than membership of `anchor_families.json`. Grade 4 keeps its 78 written anchors in `domain/families.json` with no item rows. Measured on both subjects, every problem already satisfies the rule: 0 of 268 grade 4 and 0 of 158 Book I problems break it either way. So no work in flight changes.
+- Pipeline review 6 F1: the installer of both gates could be edited with no decision, because the kernel listed only `procedure/*.py`.
+
+**Governs:** procedure/check.py (bank: written anchors and D's support); procedure/kernel.json (procedure/env-setup.sh)
+
+**Licenses:** `procedure/check.py`, `procedure/tests/test_check.py`, `procedure/env-setup.sh`
