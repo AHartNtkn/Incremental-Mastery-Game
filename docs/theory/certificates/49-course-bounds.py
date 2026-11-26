@@ -218,6 +218,30 @@ def verify_omission_price(alternating):
     print("C2 critical omission credit: lower bound", price.lo, "node-days per omitted review")
 
 
+def verify_bank_comparison():
+    exponent = I("0.3246")
+    ell = I("1.587")
+
+    def elasticity(strength):
+        return exponent*strength/(one+strength)/(one-(one+strength).power(I(0)-exponent))
+
+    for j in range(200):
+        left = one+I(j)/I(25)
+        right = one+I(j+1)/I(25)
+        root = left.power(I("0.5"))
+        slope = elasticity(I(121)*right)-ell*root/((one+root)*(one+root))
+        assert slope.lo > Decimal("0.0021")
+    assert (exponent-ell*I(3)/I(16)).lo > 0
+    largest_lapse = (I("2.1072")*I("5.1618").power(I("-0.0793"))
+                     *((one+cap).power(exponent)-one)*ell.exp())
+    assert largest_lapse.hi < 121
+    assert (elasticity(I(160))-ell/I(4)).lo > 0
+    assert ((ell-I(4)*elasticity(cap)).exp()-one).hi < Decimal("0.213")
+    assert (one-I(121)/I(160)).lo > Decimal("0.213")
+    print("C2 bank comparison: all ages preserve order up to strength 121; "
+          "the first reversing lapse preserves conditional mean inverse strength")
+
+
 def verify_lapse_reversal_cost():
     ell, exponent = I("1.587"), I("0.3246")
     # G minus the one-day miss is the age-one cap reward.
@@ -419,6 +443,7 @@ if __name__ == "__main__":
     verify_review_order()
     alternating = verify_reserved_root()
     verify_lapse_reversal_cost()
+    verify_bank_comparison()
     verify_omission_price(alternating)
     verify_hold_comparison()
     verify_difficulty_preparation()
