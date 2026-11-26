@@ -1768,3 +1768,40 @@ the shape this reader knows") until the reader is updated with a decision.
 **Governs:** interfaces/src/engine/compile.ts
 
 **Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`, `interfaces/scripts/compile_items.ts`, `interfaces/scripts/run_gates.ts`
+
+## 2026-11-26. Julia certificate stages pin OpenBLAS threads and kernel (research-certificates review 2)
+
+**Who:** Claude, the "Generate game constants from research" thread (builder of research-certificates), applying research-certificates review 2 under note 66 §3 (a clean rebuild must reproduce the stored outputs)
+
+**What.** - Every Julia stage in `docs/theory/certificates/pipeline.json` now runs as
+  `env OPENBLAS_NUM_THREADS=1 OPENBLAS_CORETYPE=Prescott julia --startup-file=no <script>`.
+  Each transcript was rerun under that command and recorded. The scripts are unchanged.
+- CI must use the same Julia patch version the transcripts were recorded with, 1.10.5. The
+  workflow is the pipeline builder's file, and I've asked them to pin it.
+
+**Why.** Research-certificates review 2 (`docs/reviews/tools/research-certificates-review-2.md`) and CI
+run 45845330571 found that three transcripts differ on CI: fsrs-average-gain, fsrs-high-price
+and fsrs-stopped-comparison.
+
+Measured here (W1): `fsrs_average_gain.jl` gives a different transcript with
+OPENBLAS_NUM_THREADS=1 than with 2. `OPENBLAS_CORETYPE=Haswell` changes all three transcripts.
+The three scripts print floats from sparse solves (`\`), which go through OpenBLAS, so the
+printed last digits depend on the thread count and on the kernel OpenBLAS picks for the CPU.
+The certified claims are the scripts' assertions, and those hold either way.
+
+The review offered three options:
+- Printing only outward-rounded values would mean editing the research scripts, which stay
+  untouched inputs.
+- Declaring the stages non-reproducible would drop the comparison.
+
+So the stage takes option (2) and pins the platform. One thread, plus the generic x86-64
+kernel that every x86-64 CPU runs, makes the BLAS arithmetic identical across machines. Julia
+itself contracts no FMA without an explicit `muladd`.
+
+Residual (W9): a non-x86 runner, or another Julia patch version, could still print different
+digits. If CI differs after the pin, these three stages become `"reproducible": false`, with
+this entry amended.
+
+**Governs:** docs/theory/certificates/pipeline.json
+
+**Licenses:** `docs/theory/certificates/pipeline.json`

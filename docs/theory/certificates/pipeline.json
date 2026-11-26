@@ -1,6 +1,6 @@
 {
  "pipeline": "research",
- "about": "The research certificates (docs/audit-workflow-tools.md T7; note 66 §3). Each stage runs one certificate script from this folder and records its transcript (stdout) in runs/, with the hash of the script and of every witness file it reads. The scripts and witnesses are research inputs, written by the research commits and never by a stage; the transcripts are written only by `python3 procedure/pipeline.py run research <stage>`. A script's assertions are the certificate: a run that fails leaves the ledger unchanged. Every script here is deterministic (exact or outward-rounded arithmetic, no clock, no randomness), so every stage is reproducible and verify --full reruns it. A new certificate script gets its stage in the same commit (W4). This file is in the kernel (procedure/kernel.json, subject class).",
+ "about": "The research certificates (docs/audit-workflow-tools.md T7; note 66 §3). Each stage runs one certificate script from this folder and records its transcript (stdout) in runs/, with the hash of the script and of every witness file it reads. The scripts and witnesses are research inputs, written by the research commits and never by a stage; the transcripts are written only by `python3 procedure/pipeline.py run research <stage>`. A script's assertions are the certificate: a run that fails leaves the ledger unchanged. Every script here is deterministic (exact or outward-rounded arithmetic, no clock, no randomness), so every stage is reproducible and verify --full reruns it. A new certificate script gets its stage in the same commit (W4). This file is in the kernel (procedure/kernel.json, subject class). Julia stages pin the platform-dependent arithmetic: OpenBLAS on one thread with its generic x86-64 kernel (OPENBLAS_CORETYPE=Prescott), since three scripts print floats from sparse solves whose last digits otherwise depend on the thread count and the CPU's kernel; and Julia 1.10.5 (the version the transcripts were recorded with; CI pins the same).",
  "stages": [
   {
    "id": "49-course-bounds",
@@ -58,6 +58,9 @@
    "governs": "note 03 resolution (FSRS-4.5 infinite-horizon advantage intervals)",
    "run": [
     [
+     "env",
+     "OPENBLAS_NUM_THREADS=1",
+     "OPENBLAS_CORETYPE=Prescott",
      "julia",
      "--startup-file=no",
      "fsrs.jl"
@@ -79,6 +82,9 @@
    "governs": "note 08 resolution (FSRS average gain: average-gain lower bound on a stability grid)",
    "run": [
     [
+     "env",
+     "OPENBLAS_NUM_THREADS=1",
+     "OPENBLAS_CORETYPE=Prescott",
      "julia",
      "--startup-file=no",
      "fsrs_average_gain.jl"
@@ -100,6 +106,9 @@
    "governs": "note 08 resolution (FSRS average gain: average-gain upper bound from a potential witness)",
    "run": [
     [
+     "env",
+     "OPENBLAS_NUM_THREADS=1",
+     "OPENBLAS_CORETYPE=Prescott",
      "julia",
      "--startup-file=no",
      "fsrs_average_gain_upper.jl"
@@ -123,6 +132,9 @@
    "governs": "note 08 resolution (FSRS average gain: secant conditions at s = 50000)",
    "run": [
     [
+     "env",
+     "OPENBLAS_NUM_THREADS=1",
+     "OPENBLAS_CORETYPE=Prescott",
      "julia",
      "--startup-file=no",
      "fsrs_average_secants.jl"
@@ -147,6 +159,9 @@
    "governs": "note 08 resolution (FSRS average gain: restricted versus unrestricted gain)",
    "run": [
     [
+     "env",
+     "OPENBLAS_NUM_THREADS=1",
+     "OPENBLAS_CORETYPE=Prescott",
      "julia",
      "--startup-file=no",
      "fsrs_gain_comparison.jl"
@@ -171,6 +186,9 @@
    "governs": "note 08 resolution (FSRS average gain: limiting harvest gain at high price)",
    "run": [
     [
+     "env",
+     "OPENBLAS_NUM_THREADS=1",
+     "OPENBLAS_CORETYPE=Prescott",
      "julia",
      "--startup-file=no",
      "fsrs_high_price.jl"
@@ -194,6 +212,9 @@
    "governs": "note 08 resolution (FSRS average gain: stability band and the repair ages)",
    "run": [
     [
+     "env",
+     "OPENBLAS_NUM_THREADS=1",
+     "OPENBLAS_CORETYPE=Prescott",
      "julia",
      "--startup-file=no",
      "fsrs_stability_band.jl"
@@ -219,6 +240,9 @@
    "governs": "note 08 resolution (FSRS average gain: stopped comparison of training ages)",
    "run": [
     [
+     "env",
+     "OPENBLAS_NUM_THREADS=1",
+     "OPENBLAS_CORETYPE=Prescott",
      "julia",
      "--startup-file=no",
      "fsrs_stopped_comparison.jl"
