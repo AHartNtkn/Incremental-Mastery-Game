@@ -107,14 +107,21 @@ These fill gaps no decision covers yet. None is settled design.
    town starts with a full storehouse.
 4. **A full storehouse pauses ripening** rather than discarding the harvest.
 5. **The planner** evaluates at most seven candidates with ten-day, eight-sample rollouts. It scores discounted daily integrals with the terminal value from theory/41 §3. The lesson offer uses theory/41 §5 and theory/47. The discount δ = 1/180 remains provisional. When every lesson fits, each candidate first action and each continuation day must satisfy the course guarantee. Above the hold budget the rule acquires the course, trains every unit to cap and keeps it fresh. Below it the rule acquires the course, then cycles through affordable baskets with a rest day between them. The saved day event states the model gain and bias guarantees at that fixed budget. At budgets outside those regimes the multi-node planner uses its Math Academy-style continuation. The isolated unit uses the certified rule of theory/48. [Course guarantees](../docs/theory/49-planner-certificates-and-quitting-resolution.md) · [Singleton proof](../docs/theory/48-bias-terminal-value-resolution.md)
-6. **The research bar** fills from the unit's last practice to the first
-   midnight at or after its due time (its interval at the 90% recall
-   target), because research is planned only when a day starts, and shows
-   full whenever the planner has scheduled that building's research. Its
-   countdown is a forecast: the planner can pick a building earlier or
-   later. An exact countdown needs the core to expose the planner
-   continuation's next review day per node (reported to the coordinator,
-   2026-11-26).
+6. **The research bar** fills from the unit's last practice to the midnight
+   on which that building's research next comes, and shows full whenever
+   the planner has scheduled it today. That day comes from `researchDays`
+   (`researchForecast` in `src/core/game.ts`) on a declared path: the player
+   finishes each day's plan (collects the harvest, does the research, builds
+   the planner's lessons in its order) at the start of the day, and every
+   task succeeds. The next ten days (the planner's own horizon) are replayed
+   with the game's own rules; the planner's continuation (`nextReviewDays`
+   in `src/core/planner.ts`) covers the days after. Each day is planned as
+   of its midnight (choice 13), so once today's planned work is done, the
+   state is fixed until midnight and tomorrow's countdown is exact. Any step
+   off the path (a miss, a skipped task, another pick, work done later in
+   the day) changes the state, and the countdown is recomputed in the
+   background, one replayed day per slice. A building with no research of
+   its own coming shows "🔬 –".
 7. **Blame**: a passed scored problem is success on every unit of K(node);
    a failed one is failure on each unit with a wrong commit, success on
    units whose commits were all right, failure on the node's own unit if no
@@ -148,6 +155,12 @@ These fill gaps no decision covers yet. None is settled design.
     decision set and policy families are this implementation's choice
     within the resolution, not part of it. They are uses of the δ above,
     so they are provisional with it.
+13. **Days are planned as of their midnight**: `startDay` plans with the
+    clock at the day's local midnight and seeds the planner from it, not
+    from the moment the player first opens the day. The planner's model is
+    in whole days, so this only fixes when within the day the plan is
+    taken, and it makes the plan a function of the state and the day,
+    which the research countdown replays (choice 6).
 11. **Guide delay** 0: every direction shows at once, in walkthroughs and
     in "Show me how" (decision 2026-11-26, "The game's guide shows each
     direction at once", from note 25 C6b). Fast guides are logged by the

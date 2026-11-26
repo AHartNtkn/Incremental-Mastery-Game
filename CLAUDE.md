@@ -271,7 +271,7 @@ Tools (procedure/owners.json):
 - `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `game-constants`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `game-ui`: partial; builder assigned, reviewer none; no review recorded.
-- `game`: partial; builder none, reviewer none; no review recorded.
+- `game`: partial; builder assigned, reviewer none; no review recorded.
 
 <!-- status:end -->
 

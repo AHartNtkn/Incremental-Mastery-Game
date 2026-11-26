@@ -5,7 +5,7 @@ import { Model } from "../core/planner";
 import { capacity, collect, ripeningPerDay } from "../core/economy";
 import {
   DAY_MS, advance, buildReward, buy, canAfford, finishLesson, finishReview, lessonChoices, lessonsLeft, meanLessonMin, newGame, nowMs,
-  pendingReviews, researchDue, reviewReward, type GameState,
+  pendingReviews, researchForecast, reviewReward, type GameState,
 } from "../core/game";
 import { Town, plotPositions, wonderPosition, type Bubble, type PlotView } from "./Town";
 import { Card, coins } from "./Card";
@@ -76,6 +76,22 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const forecast = harvestForecast(g.purse, cap);
   const perHour = ripeningPerDay(g.purse, cap) / 24;
   const day = dayBar(g);
+  // When each building's research next comes (core/game.ts researchForecast): replayed one
+  // day per slice whenever the state the planner reads changes; the last answer stays up meanwhile.
+  const [nextResearch, setNextResearch] = useState<Map<string, number>>(new Map());
+  const [forecastDone, setForecastDone] = useState(false);
+  useEffect(() => {
+    const it = researchForecast(g, nodes, model);
+    let h = 0;
+    setForecastDone(false);
+    const step = () => {
+      const r = it.next();
+      if (r.done) { setNextResearch(r.value); setForecastDone(true); }
+      else h = window.setTimeout(step, 0);
+    };
+    h = window.setTimeout(step, 0);
+    return () => clearTimeout(h);
+  }, [g.mem, g.day, g.doneReviews, g.lessonsDone, g.sites, nodes, model]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const plots: PlotView[] = nodes.flatMap((n): PlotView[] => {
     const site = g.sites[n.id];
@@ -88,10 +104,11 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     }
     if (!site && !bubble) return [];
     const m = g.mem[n.unit];
-    const bar = m && !bubble ? researchBar(g, m.last, researchDue(g, n)) : undefined;
+    const next = site === "built" && !bubble ? nextResearch.get(n.id) : undefined;
+    const bar = m && next !== undefined ? researchBar(g, m.last, next) : undefined;
     return [{
       node: n, state: site === "built" ? "built" : site === "laid" ? "laid" : "plot", bubble,
-      fill: bubble ? 1 : bar?.fill ?? 0, barLabel: bar ? `${ICON.research} ${countdown(bar.left)}` : undefined,
+      fill: bubble ? 1 : bar?.fill ?? 0, barLabel: bar ? `${ICON.research} ${countdown(bar.left)}` : site === "built" && !bubble && forecastDone ? `${ICON.research} –` : undefined,
       growth: m ? Math.min(4, Math.log2(1 + m.s / 4)) : 0,
     }];
   });
@@ -129,7 +146,11 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     const n = byId.get(id)!, m = g.mem[n.unit];
     if (g.sites[id] === "built") {
       if (reviews.includes(id)) return "Research is ready.";
-      return m ? `Next research in ${countdown(researchBar(g, m.last, researchDue(g, n)).left)}, if the day has room for it.` : "";
+      const next = nextResearch.get(id);
+      if (m && next !== undefined) return `Next research in ${countdown(researchBar(g, m.last, next).left)}.`;
+      if (!forecastDone) return "";
+      const callers = nodes.filter((c) => c.id !== id && g.sites[c.id] === "built" && c.components.includes(n.unit));
+      return callers.length ? "No research planned here. The buildings that use it keep it fresh." : "No research planned here for now.";
     }
     return "Laid out. Trying again is free on a day it's offered.";
   };

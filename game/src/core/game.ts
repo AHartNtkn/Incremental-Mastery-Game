@@ -1,12 +1,12 @@
 // Game state and the rules that change it. Pure functions over plain data,
 // so the state saves as JSON and the rules can be tested without a browser.
 
-import { S0, observe, unitRecall, type Memory } from "./memory";
-import { capacity, priceAt, rateOf, ripen, TUNING, type Purse } from "./economy";
-import { Model, SimState, frontier, offerNodes, planDay } from "./planner";
+import { S0, S_MAX, observe, unitRecall, type Memory } from "./memory";
+import { capacity, collect, priceAt, rateOf, ripen, TUNING, type Purse } from "./economy";
+import { Model, SimState, frontier, nextReviewDays, offerNodes, planDay } from "./planner";
 import { chooseReviewTree, minutePrice, type ReviewTree } from "./review";
 import { courseSchedule } from "./course-schedule";
-import { RECENT_DAYS, STUB_LESSON_MIN } from "./constants.generated";
+import { PLANNER_HORIZON_DAYS, RECENT_DAYS, STUB_LESSON_MIN } from "./constants.generated";
 import type { Node } from "../content/schema";
 
 export const DAY_MS = 86_400_000;
@@ -50,6 +50,16 @@ export type GameState = {
 
 export const nowMs = (g: GameState) => Date.now() + g.offsetMs;
 export const nowDays = (g: GameState) => nowMs(g) / DAY_MS;
+
+/** Local midnight that starts the day containing `ms`, and the one after it. */
+export function dayStartMs(ms: number): number {
+  const d = new Date(ms);
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+}
+export function nextDayStartMs(ms: number): number {
+  const d = new Date(ms);
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime();
+}
 
 export function dayKey(ms: number): string {
   const d = new Date(ms);
@@ -111,7 +121,10 @@ function sizeReviews(model: Model, st: SimState, nodes: Node[], reviews: number[
 export const reviewMinutes = (g: GameState, n: Node) => (g.day?.reviewTrees?.[n.id]?.cap ?? 1) * n.reviewMin;
 
 function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameState {
-  const t = nowDays(g);
+  // The day is planned as of its start (local midnight), whenever the player
+  // first opens it: the plan is then a function of the state and the day
+  // alone, so researchDays can replay it exactly before the day comes.
+  const t = dayStartMs(nowMs(g)) / DAY_MS;
   const budget = assumedBudget(g, key);
   const price = priceAt(rateOf(g.mem), meanLessonMin(nodes));
   const st = SimState.from(model, g.mem, t);
@@ -258,7 +271,64 @@ export function reviewReward(g: GameState, n: Node): Reward {
   return rewardAfter(g, mem, reviewMinutes(g, n));
 }
 
-/** Days until a built building's research bar fills (0 when full). */
+/** Every unit of a node succeeds: the outcome on the forecast path. */
+const success = (n: Node): Outcome => ({ pass: true, units: Object.fromEntries(n.components.map((u) => [u, true])) });
+
+/** Finish what is left of today's plan on the forecast path: the player collects the
+ *  harvest, does every pending research and builds the planner's lessons in its order,
+ *  and every task succeeds. */
+function completeToday(g: GameState, nodes: Node[]): GameState {
+  const byId = new Map(nodes.map((n) => [n.id, n]));
+  let h: GameState = { ...g, purse: collect(g.purse) };
+  for (const id of pendingReviews(h)) h = finishReview(h, byId.get(id)!, success(byId.get(id)!)).g;
+  for (const id of h.day?.lessons ?? []) {
+    const n = byId.get(id);
+    if (!n || lessonsLeft(h) <= 0 || h.sites[id] === "built" || !canAfford(h, n)) continue;
+    const first = h.sites[id] !== "laid";
+    h = finishLesson(buy(h, n), n, success(n), first).g;
+  }
+  return h;
+}
+
+/**
+ * When each building's research next comes, in day starts from now (1 = the
+ * next midnight), on the forecast path: today's plan is finished with every
+ * task succeeding, and so is each later day's. The next PLANNER_HORIZON_DAYS
+ * days are replayed with the game's own rules (advance plans each day as of its
+ * midnight, so the replay is the plan the game will make on that path). Beyond
+ * them, the planner's own continuation is run (planner.ts nextReviewDays), as
+ * its rollouts assume. A building absent from the map gets no research of its
+ * own within S_MAX days: the buildings that use it keep it fresh, or nothing
+ * does. Off the path (a failure, a skipped task, another pick), the state
+ * changes and the forecast is recomputed from it. It yields before each
+ * replayed day, so a screen can run it in slices without freezing.
+ */
+export function* researchForecast(g: GameState, nodes: Node[], model: Model): Generator<undefined, Map<string, number>> {
+  const out = new Map<string, number>();
+  if (!g.day) return out;
+  let h = completeToday(g, nodes);
+  for (let d = 1; d <= PLANNER_HORIZON_DAYS; d++) {
+    yield;
+    h = advance({ ...h, offsetMs: h.offsetMs + nextDayStartMs(nowMs(h)) - nowMs(h) }, nodes, model);
+    for (const id of h.day?.reviews ?? []) if (!out.has(id)) out.set(id, d);
+    if (nodes.every((n) => h.sites[n.id] !== "built" || out.has(n.id))) return out;
+    h = completeToday(h, nodes);
+  }
+  const rest = nextReviewDays(model, SimState.from(model, h.mem, nowDays(h)), h.day?.budget ?? TUNING.standardDayMin, [], S_MAX);
+  for (const [i, d] of rest) if (!out.has(nodes[i].id)) out.set(nodes[i].id, PLANNER_HORIZON_DAYS + d);
+  return out;
+}
+
+/** researchForecast run to the end at once (a replayed day takes one planner run). */
+export function researchDays(g: GameState, nodes: Node[], model: Model): Map<string, number> {
+  const it = researchForecast(g, nodes, model);
+  for (;;) {
+    const r = it.next();
+    if (r.done) return r.value;
+  }
+}
+
+/** Days until a built building's unit reaches the recall target (0 when there). */
 export function researchDue(g: GameState, n: Node): number {
   const m = g.mem[n.unit];
   return m ? Math.max(0, m.last + m.s - nowDays(g)) : Infinity;

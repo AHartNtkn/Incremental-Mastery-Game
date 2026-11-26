@@ -279,9 +279,7 @@ function planSingleUnit(m: Model, st: SimState, budget: number): Plan {
 export function planDay(m: Model, st: SimState, budget: number, seed: number, H = PLANNER_HORIZON_DAYS, rollouts = PLANNER_ROLLOUTS): Plan {
   if (m.N === 1 && m.K[0].length === 1 && m.PRE[0].length === 0) return planSingleUnit(m, st, budget);
   const schedule = courseSchedule(m, budget);
-  const continueDay = schedule.regime !== "outside"
-    ? (state: SimState) => courseActions(m, state, schedule)
-    : (state: SimState) => policyMa(m, state, budget);
+  const continueDay = continuation(m, budget);
   const cands: Record<string, Action[]> = {
     ma: policyMa(m, st, budget),
     ma_lessons_first: policyMa(m, st, budget, { lessonsFirst: true }),
@@ -342,6 +340,34 @@ export function planDay(m: Model, st: SimState, budget: number, seed: number, H 
   return { actions: cands[best], candidate: best, candidates: values,
     gainLossUpper: schedule.regime === "hold" ? 0 : schedule.regime === "rotate" ? schedule.gainLossUpper : m.N,
     biasLossLog2Upper: schedule.regime === "hold" ? holdContinuationLossLog2(m, st) : undefined };
+}
+
+/** The policy the planner's rollouts follow after their first day: theory/49's course rule
+ *  for affordable courses, else the Math Academy-style continuation; the isolated unit
+ *  follows note 48's rule. */
+export function continuation(m: Model, budget: number): (st: SimState) => Action[] {
+  if (m.N === 1 && m.K[0].length === 1 && m.PRE[0].length === 0) return (state) => planSingleUnit(m, state, budget).actions;
+  const schedule = courseSchedule(m, budget);
+  return schedule.regime !== "outside" ? (state) => courseActions(m, state, schedule) : (state) => policyMa(m, state, budget);
+}
+
+/**
+ * The day on which the planner's continuation next reviews each learned node,
+ * counted in day starts from now (1 = the next day start), on the path where
+ * every task succeeds: today's remaining actions are applied first, then the
+ * continuation day by day, up to `horizon` days. Nodes not reviewed within the
+ * horizon are absent. A read of the planner's own rollout policy; it decides nothing.
+ */
+export function nextReviewDays(m: Model, st: SimState, budget: number, today: Action[], horizon: number): Map<number, number> {
+  const sim = st.copy(), out = new Map<number, number>(), next = continuation(m, budget);
+  const pass = () => 0;
+  applyDay(m, sim, today, pass);
+  for (let d = 1; d <= horizon && out.size < m.N; d++) {
+    const acts = next(sim);
+    for (const a of acts) if (a.kind === "review" && nodeLearned(m, sim, a.node) && !out.has(a.node)) out.set(a.node, d);
+    applyDay(m, sim, acts, pass);
+  }
+  return out;
 }
 
 /** The k frontier lessons to offer today, given the day's reviews: the k best

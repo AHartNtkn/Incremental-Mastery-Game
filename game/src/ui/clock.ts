@@ -29,14 +29,14 @@ export function dayBar(g: GameState): { fill: number; left: number } {
 }
 
 /**
- * A building's research bar. Research is planned only when a day starts, so
- * the earliest it can appear is the first midnight at or after the building's
- * due time (its interval at the recall target, core/game.ts researchDue). The
- * bar fills from the last practice to that moment.
+ * A building's research bar. Research comes only when a day starts; `day` is
+ * the day start on which the planner's continuation next researches the
+ * building (core/game.ts researchDays; 1 = the next midnight). The bar fills
+ * from the last practice to that moment.
  */
-export function researchBar(g: GameState, last: number, dueDays: number): { fill: number; left: number } {
-  const now = nowMs(g), lastMs = last * DAY_MS, dueMs = now + dueDays * DAY_MS;
-  const end = nextMidnight(Math.max(dueMs, now) - 1);
+export function researchBar(g: GameState, last: number, day: number): { fill: number; left: number } {
+  const now = nowMs(g), lastMs = last * DAY_MS;
+  const end = nextMidnight(now) + (day - 1) * DAY_MS;
   return { fill: Math.min(1, Math.max(0, (now - lastMs) / Math.max(1, end - lastMs))), left: end - now };
 }
 

@@ -66,13 +66,13 @@ leads to.
 
 | Bar | Fills to | Shows |
 |---|---|---|
-| Research, under a built building | The first midnight at or after the building's research is due: the day planner picks research only when a day starts | "🔬 1d 4:07:09" |
+| Research, under a built building | The midnight on which the planner next researches the building, replayed on the path where every task succeeds (game/README.md choice 6) | "🔬 1d 4:07:09" |
 | Harvest, in the counter and on the granary | The cap, or where ripening stops if the fields run out first | "full in 9:14:19" or "stops at 308 ◆ in 14:45:40" |
 | Day, in the counter | Local midnight, when the next day's plots and research are chosen | "☀ New day in 7:49:46" |
 
-The research countdown is a forecast. The planner decides each morning and
-can pick a building earlier or later than its due day; an exact countdown
-needs the core to expose the planner's next planned review per building.
+The research countdown is exact on the path where the player does each day's
+plan and every task succeeds. A miss or a skipped task changes what the
+planner will do, and the countdown changes with it, right away.
 
 Rewards come first: "The player *should* be told beforehand which rewards
 they will get prior to reviews, buildings, harvesting, etc." Every bubble
