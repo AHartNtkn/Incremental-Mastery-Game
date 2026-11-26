@@ -2765,3 +2765,15 @@ objective has a source.
 **Supersedes:** `docs/decisions.md#2026-11-26. A preview's writes outside its copy are refused and undone`
 
 **Licenses:** `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-11-26. The interfaces stage compiles one family into a file for a preview, and scripts are type-checked
+
+**Who:** Claude (item-compiler builder)
+
+**What.** compile_items.ts <subject> --family <id> --out <items.json> compiles only that family's bank problems, from the record in procedure/, into the given file. It writes no index.ts and nothing under interfaces/src. The pipeline stage passes neither flag. This fixes a duplicate declaration (places) in 65d2c30e that stopped the stage from loading. It went unseen because interfaces' tsconfig covered src only, so npm run typecheck now also checks scripts/ (tsconfig.scripts.json). preview.ts dedupes React, since pipeline.py preview links node_modules into its copy, and it reports a page that does not render together with its console errors. Grade 4's preview commands, run from content/grade4/procedure in the scratch copy: python3 tools/translate.py --preview {family} {out}/rec; cp {out}/rec/translation.json translation.json; cp {out}/rec/bounds.json bounds.json; npm --prefix ../../../interfaces run -s compile -- grade4 --family {family} --out {out}/rec/items.json; npm --prefix ../../../interfaces run -s preview -- {out}/rec/items.json {out}.
+
+**Why.** Decision 'A family's items can be previewed without a pipeline run': the item compiler supplies the render half, and the one compiler, not a second one, has to make the previewed items. Measured: add_multi from translate.py --preview compiles and renders 2 items, 4 screenshots, with no console errors.
+
+**Governs:** interfaces/scripts/compile_items.ts; interfaces/scripts/preview.ts
+
+**Licenses:** `interfaces/scripts/compile_items.ts`, `interfaces/scripts/preview.ts`
