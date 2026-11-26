@@ -132,7 +132,7 @@ Next free number: **83**.
 | [13](13-performance-currencies-harvest.md) | Answer | Applied | Study-funded capped harvest. |
 | [14](14-economy-status.md) | Summary | Reference | What 11–13 settled. Its ungameable-pacing question stays unposed until a playtest shows the refund design does not feel right. |
 | [76](76-side-currency-gated-by-learning-resolution.md) | Claude's research | Applied | Interactions besides learning: a second currency gated by collected node-days. Decision 2026-11-26. |
-| [82](82-side-currency-incentives-resolution.md) | Claude's research | Awaiting review | Prices, returns and unlock cadence of the second currency (coins) |
+| [82](82-side-currency-incentives-resolution.md) | Claude's research | Applied (review 3 passed; decision 2026-11-26) | Prices, returns and unlock cadence of the second currency (coins) |
 
 ## Other files
 

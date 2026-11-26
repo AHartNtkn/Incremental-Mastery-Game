@@ -1,9 +1,10 @@
 # 82. Keeping coin investments worth making in every state
 
-**Status:** research (Claude, 2026-11-26); reviews 1 and 2 failed
-(`docs/reviews/theory/82-side-currency-incentives-review-1.md`,
-`…-review-2.md`), their findings KK1–KK4, LL1–LL3 and MM1–MM3 applied;
-awaiting review 3 before it is carried into `docs/decisions.md`. Governs: prices,
+**Status:** applied (Claude, 2026-11-26). Reviews 1 and 2 failed and
+their findings KK1–KK4, LL1–LL3 and MM1–MM3 were applied; review 3 passed
+(`docs/reviews/theory/82-side-currency-incentives-review-3.md`). Carried
+into `docs/decisions.md` as "Coin prices scale with bought production, and
+puzzles pay on a bounded log gap scale". Governs: prices,
 returns and unlock cadence of the second currency (coins).
 
 **The question.** Anthony (2026-11-26 21:42, project chat): the rewards
@@ -171,7 +172,7 @@ note 76 Prop. 8 needs the rate both bounded by the ideal point and strict
 for every new non-dominated solution, so exact scale invariance cannot
 hold all the way down. It is kept wherever g is well above a small ε:
 
-  rate = a · Î · m̄ · log((1 + ε)/(g + ε)),  0 < ε ≤ g_best,
+  rate = a · Î · m̄ · log((1 + ε)/(g + ε)),  0 < ε ≤ g_best where g_best > 0,
 
 with g_best the best known gap from the curation (note 76 §5). The rate is
 zero at the reference point (g = 1) and until a solution dominates it,

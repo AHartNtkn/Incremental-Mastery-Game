@@ -2588,3 +2588,37 @@ Residual (W9), added to that of "A review answers its declared question; other f
 **Why.** Note 81 (docs/theory/81-learning-cost-in-template-selection-resolution.md): under notes 78-80 tray and board tied for pv.ones and the canonical tie-break decided it; cognitive complexity theory (Bovair, Kieras and Polson 1990) gives the direction that each distinct rule costs learning time before practice. Passed theory review 2 (docs/reviews/theory/81-learning-cost-review-2.md). Implementation: grade4-tools (rule 7 in the record's template selection).
 
 **Governs:** note 15 §7.18 rule 11; the grade 4 record's template selection
+
+## 2026-11-26. Coin prices scale with bought production, and puzzles pay on a bounded log gap scale
+
+**Who:** Claude, from Anthony's requirement (2026-11-26 project chat) that there always be an incentive to build up
+
+**What.** The coin economy follows note 82's rules R1–R4, so that below the ceiling
+every reachable state offers an investment that shortens the wait to the
+next goal by a fixed fraction θ, an affordable goal, or the last part of a
+goal where waiting is the play (property I(θ, η)):
+
+- **R1.** Every coin price is b·Î^β, with Î the high-water mark of bought
+  base production (memory excluded) and 0 ≤ β < 1.
+- **R2.** Upgrade ladders are multiplicative with constant factor k and
+  satisfy b_c/b_G ≤ θ − k^(β−1); additive upgrades are not used.
+- **R3.** A puzzle pays a·Î·m̄·log((1+ε)/(g+ε)) with g its hypervolume gap,
+  g = 1 at the reference point, and 0 < ε ≤ g_best where g_best > 0. It is
+  strict for every improvement, including beyond the curated best, and
+  bounded at the ideal point.
+- **R4.** Each goal tier is a geometric ladder whose cheapest open rung
+  costs at most h hours of income at the start of the game with full
+  memory.
+- Every investment's buy button shows the wait to its goal before and
+  after the purchase, both at the current income.
+
+β, θ, h, the ladders' ratios and the threshold spacing of note 76 are
+**playtest stopgaps**: no stated objective weighs the incentive to build
+up against time at a ceiling (note 82 Prop. 5), so their values are set
+by playtest, not derived. The ask that would derive them
+(`docs/ask-drafts/coin-incentive-strength.json`) stops at A2 until that
+objective has a source.
+
+**Why.** Note 82 shows fixed prices fail at both ends (Prop. 1), that R1–R4 meet I(θ, η) in every state below the ceiling (Props. 2–4, R2), and that the ceiling trade-off cannot be removed (Prop. 5). Independent review 3 passed.
+
+**Governs:** Prices, returns and unlock cadence of coins; note 82
