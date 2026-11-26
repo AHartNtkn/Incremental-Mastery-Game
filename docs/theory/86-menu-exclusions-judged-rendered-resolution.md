@@ -1,6 +1,6 @@
 # 86. When a look finds a wrong template: the source's assessed act, judged on rendered previews
 
-**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/86-menu-exclusions-review-1.md) (RR1–RR6) and [review 2](../reviews/theory/86-menu-exclusions-review-2.md) (SS1–SS4), awaiting review 3. Governs: what a subject does when a rendered look finds a step's selected template wrong (CLAUDE.md rule 5, note 15 §7.18 rules 1, 6, 8, 11, 14), and how a proposal that changes what a player sees is judged. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/86-menu-exclusions-review-1.md) (RR1–RR6) [review 2](../reviews/theory/86-menu-exclusions-review-2.md) (SS1–SS4) and [review 3](../reviews/theory/86-menu-exclusions-review-3.md) (TT1–TT2), awaiting review 4. Governs: what a subject does when a rendered look finds a step's selected template wrong (CLAUDE.md rule 5, note 15 §7.18 rules 1, 6, 8, 11, 14), and how a proposal that changes what a player sees is judged. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-11-26. Claude's research. Procedure only. Opened from the second
 common-sense review of the content workflow (thread "Re-inspect content
@@ -21,7 +21,10 @@ the route had no test from a stated act to the templates it allows
 after one needs previews (SS4). This version corrects §1 and §8, adds
 the test (§3.1) and works 47 + 38 through it (§6), moves acts into a
 sourced input routed through workflow-correction.md (§8), and names the
-rerun in the rule (§7).
+rerun in the rule (§7). Revision 3 (review 3, TT1–TT2) states the
+form test as language-complete against result-narrowed, so a tray over a
+cell's whole language passes a written act and a board does not, and
+says what follows when no template survives.
 
 **The questions.**
 
@@ -124,11 +127,16 @@ same build (C1).
 
 1. **Form.** Does the source assess producing the written string (a
    numeral, a spelling, an expression), or only the value?
-   - *Written string:* only templates whose editor requires the string
-     are feasible (rule 8, §3 (c,d)). A drag of any finished value is a
-     recognition response: a board detent, an option, and a tile from a
-     tray alike, since a tile is a finished digit picked from a menu.
-     The type joins 𝒯.
+   - *Written string:* a template is feasible only if its alternatives
+     at the commit are the full declared language of the written string,
+     entered per character where the string is longer (rule 8, §3 (c,d)
+     and its "Bounded numbers" test). That covers an editor, and a tray
+     over a one-character cell's whole language (rule 11 (v), note 80 §3:
+     the tray's tiles and the cell's keypad are the same ten
+     alternatives). A menu narrowed to the step's results or to other
+     finished values supplies a recognition response and is refused: a
+     board over R_T, an option list. Rule 9 still holds: one drag writes
+     one character, so a multi-character written string keeps its field.
    - *Value only, or silent on form:* every template that passes rule 7
      stays feasible, and rule 8's e and rule 11 decide.
 2. **Relation.** Does the source assess establishing a relation the step
@@ -147,6 +155,11 @@ The two parts combine: an act that is written *at a chosen place*, with
 the place in the signature, admits only an editor the player places.
 Each outcome is a function of the stated act and the registered
 signature alone.
+
+If no template survives, the family has a reportable obstruction (rule
+1), unless the vocabulary is extended by an explicit, reusable carrier or
+gesture law published under rule 6 before candidates and re-certified
+(resolution §3); a template is never invented for the case.
 
 ## 4. Result for Q2: a rule 11 criterion only from the objective
 
@@ -181,7 +194,7 @@ value and no place. Through §3.1, for each act a source might state:
 | What the source states for recording the carry | Form | Relation | Feasible templates | Where it lands |
 | --- | --- | --- | --- | --- |
 | Nothing (the grade 4 builder's reading of its sources) | silent | silent | all that pass rule 7 | The derived selection stands: (iv) puts the carry on its own board. Note 81 §4 item 3's optional ask stays the route |
-| The carry is written as a digit | written | silent | entry only; tray and board both refused | The record. `pv.tens` (and `pv.ones`, if stated alike) join 𝒯: the digits are typed into a field, as in review 2's image |
+| The carry is written as a digit | written | silent | the tray and an entry; the board (over R_T = {1, 2}) refused | The record. Rule 11's most drag types puts `pv.tens` on the tray, and `pv.ones` too if stated alike; 𝒯 does not grow. Review 2's image of a typed carry is not a build this test produces |
 | The carry is written at its place, above the next column | written | place, not in the signature | — | The trace stage (rule 2): refine `pv.tens` to produce the place, re-run *Split*; the record then admits only an editor the player places |
 | The carry is put at its place, form not assessed | value | place, not in the signature | — | The trace stage, as above; after it, the tray (the player chooses the cell) passes and the board (the step chooses it) is refused |
 
@@ -194,8 +207,9 @@ The other rows of the look go through the same test:
 | `copy` (no-carry answer digit) | brought down by a drag, a third way of writing a digit | Note 79's accepted two-gesture case; rule 7(d) leaves it no other drag |
 
 This note does not say what grade 4's sources state. That is the grade 4
-owner's reading, and the outcome may be the typed carry, which a look
-liked least. Each rerun shows its before and after previews (§7 item 3).
+owner's reading. A written carry lands on the tray, but 47 and 85 stay
+in fields under rule 9 whatever their sources state, unless trace review
+25 removes those steps. Each rerun shows its before and after previews (§7 item 3).
 
 ## 7. The rule
 
