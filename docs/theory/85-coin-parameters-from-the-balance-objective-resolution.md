@@ -13,6 +13,8 @@ derived (§1). Governs: the puzzle bonus form, the coin price schedule,
 the knowledge thresholds of coin items, and the session gaps the coin
 economy serves.
 
+> **Amended** by [note 88](88-puzzle-budget-and-monument-sizes-resolution.md) (2026-11-26): the budget F_max = κ and the equal-step split (§1) are replaced by Rule B′, the least budget that keeps every puzzle the best upgrade at a given k; k* (§2) no longer fixes k; k and the monument sizes D_j are open research there, not chosen inputs. Every number in this note (κ ≈ 3.3, r ≈ 6%, k* ≈ 1.4, ℓ_max ≈ 5–10) illustrates what a computation outputs. None is an input.
+
 **The question.** Three inputs, all 2026-11-26.
 
 1. Anthony (project chat, 22:10): each puzzle gives a bonus set by its
