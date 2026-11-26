@@ -1015,3 +1015,7 @@ For problem 49, Codex proved that every gain-optimal L1 scheduler from empty rev
 - **Why:** each change implements the named rule. The reading check (note
   62 G2), run on sweeps of every family, found the relations and bands
   these declare.
+
+## 2026-11-26. Compare the fifth root at consecutive cap losses
+
+For problem 49, Codex certified the minimum recovery time in omitted unit-days. A cap lapse needs more than 2485 such days before the unit can cap again, even with the easiest difficulty and all subsequent grades Good. The five-root comparison uses that time to cool the spare. A gain tie now requires long four-root omissions with at least twelve realized peer lapses and 79 vacant-slot days before a potentially order-reversing lapse. The arithmetic check covers the recovery bound, the two intervention prices and the resulting frequency and difficulty bounds. The maximizing law's rates and the maximum bias from empty remain open. [Proof and certificate](theory/49-planner-certificates-and-quitting-resolution.md#cap-recovery-omissions)

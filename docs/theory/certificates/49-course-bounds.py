@@ -423,6 +423,53 @@ def verify_reserved_root():
     print("C2 high-strength omission charge <", trigger.hi,
           "tail rate <", high_tail.hi, "and mean difficulty offset at cap lapses <", mean_offset.hi)
 
+    # Count omission days needed to regain the cap after any capped lapse.
+    # Compare with a root starting at 121 taking only Goods at anchor difficulty.
+    w, h = I("0.1367"), I("1.0461")
+    easy = growth*(I(11)-anchor)
+    easy_at_floor = easy/I(121).power(w)
+    largest_step = I(0)
+    for cell in range(1000):
+        left, right = I(cell)/I(1000), I(cell+1)/I(1000)
+        exponential = (h*right).exp()-one
+        step = ((one+w)*easy/I(9)*(one+easy_at_floor*exponential).power(w)
+                * (exponential/right)*(one-left))
+        largest_step = largest_step.maximum(step)
+    cost_to_cap = (cap.power(one+w)-I(121).power(one+w))/largest_step
+    assert cost_to_cap.lo > 2485
+    assert (I(2485)*I("0.00000564")).lo > Decimal("0.0140")
+    cooling_ratio = contraction.power(I(2480))
+    residual_fraction = cooling_ratio/(one-cooling_ratio)
+    assert residual_fraction.hi < Decimal("1e-33")
+    # Count missed cap losses during preparation, enrollment and bank recovery,
+    # including the first cap loss in a newly uninterrupted comparison.
+    skipped = one + (I(6)+I(2*20500)/I(2480))/(one-miss)
+    assert skipped.hi < 32
+    # A ready cap can exchange identities without carrying a difficulty charge.
+    # Its smaller cap-only potential is enrolled upon entering alternation.
+    cap_slope = I("0.00042")
+    max_derivative = linear_d+I(3)*cubic_d*maximum_offset*maximum_offset
+    assert cap_slope.hi < linear_d.lo
+    assert (cap_slope*(one-contraction)).lo > (miss*contraction*max_derivative).hi
+    reenroll_cap = cap_slope*maximum_offset
+    assert reenroll_cap.hi < Decimal("0.00204")
+    withheld = I("0.000001")*maximum_offset*(I(32)+residual_fraction*I(32))
+    assert (trigger+reenroll_cap+withheld).hi < Decimal("4.861")
+    fresh_reversal = low_cost+(reset_charge+swap_cost+I(3)*miss)/(one-miss)
+    assert (fresh_reversal+reenroll_cap+withheld).hi < Decimal("4.10")
+    cap_rate = I("0.00000564")  # isolated cap lapses, verified below
+    credit = I("0.000001")*(one-residual_fraction)
+    integrated_offset = I("4.10")*high_tail/credit
+    assert (integrated_offset/cap_rate).hi < Decimal("7.2e-29")
+    assert (integrated_offset/(cap_rate*jump*contraction.power(I(1900)))).hi < Decimal("0.004")
+    early_first = integrated_offset/(miss*cap_rate*jump*contraction.power(I(1500)))
+    assert early_first.hi < Decimal("0.000444")
+    first_tests = one+(I(3)-I("0.1854"))/cap_rate
+    first_test_offset = miss*cap_rate*shift*contraction.power(first_tests)
+    assert (credit*first_test_offset/I("4.10")).lo > Decimal("1e-6842")
+    print("C2 omitted days per cap recovery >", cost_to_cap.lo,
+          "and mean cap-lapse difficulty offset at a tie <", (integrated_offset/cap_rate).hi)
+
     outside_margin = alternating + I("0.00000009")
     assert (fresh - I(9)*I(354)*(one+one/(I(9)*I(354))).ln()).lo > outside_margin.hi
     assert (fresh - I(9)*cap*(one+one/(I(9)*cap+I(5))).ln()).lo > outside_margin.hi
@@ -618,6 +665,14 @@ def verify_omission_forecast():
     assert (remaining("200")+lapse_charge).hi < required(1).lo
     assert (I(2)*remaining("32")).hi < required(2).lo
     assert (I(3)*remaining("354")).hi < required(3).lo
+    # Forecast through the first crossing of 398 at intervention price five.
+    # Each realized grade day contributes at most one to the surprise sum.
+    surprise = I(398)/I(5)-one
+    peer_allowance = remaining("0.05")+one+I(8192)/scale
+    assert (I(3)*peer_allowance+I(11)*lapse_charge).hi < surprise.lo
+    assert (I(2)*peer_allowance+I(12)*lapse_charge).hi < surprise.lo
+    assert (I(3)*(remaining("1215")+one+I(8192)/scale)+I(14)*lapse_charge).hi < surprise.lo
+    assert surprise.lo > 78
     print("C2 omitted-root forecast: peer strength charges above",
           *(required(r).lo for r in (1, 2, 3)), "with lapse charge below", lapse_charge.hi)
 
