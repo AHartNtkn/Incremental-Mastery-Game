@@ -326,20 +326,21 @@ Applied:
   `success` in `translation.json`). The earlier wrong commit is not that
   method's step, so its failure already decides the item.
 
-**What this needs in the tools.** `game/src/core/blame.ts` already
-records success for units that were right throughout a failed gate, and
-failure on each unit that committed a wrong move. It needs to:
+**What this needs in the tools.** `game/src/core/blame.ts` reads each
+log entry's right or wrong mark. It records success for units that were
+right throughout a failed gate, and failure on each unit that committed
+a wrong move. So the grading belongs in the session log
+(`interfaces/src/engine/session.ts`), which runs the productions. After
+a wrong commit in a test, the session:
 
-- grade acts after an error on their actual inputs, not against the
-  dead method;
-- skip entries marked **unscored**.
+- marks each act right or wrong by its production's `run` on the act's
+  actual inputs, not against the dead method;
+- sets a boolean `unscored` on the entry when those inputs are outside
+  the production's bounds.
 
-The session log (`interfaces/src/engine/session.ts`) has to carry that
-one mark, a boolean `unscored` on a log entry, set when the act's inputs
-are outside its production's bounds. It also has to record each act's
-actual inputs so that blame can grade them. These are changes for their
-owners, the session tool and the game tool, and this note does not make
-them.
+`blame.ts` then only skips entries marked `unscored`. These are changes
+for their owners, the session tool and the game tool, and this note does
+not make them.
 
 The other way, letting every answer cell accept both gestures from the
 start as offers, would score a child who drops the right digit 3 as a
