@@ -24,7 +24,8 @@ Values.
 
 Base (note 43): exactly the gestures of the drag interface, Euclid's
 postulates and the marking of points: join two points, draw a circle,
-produce a straight line, mark where two drawn objects meet, take a point.
+produce a straight line, mark where two drawn objects meet, take a point,
+and state (write down a conclusion already reached).
 Every other production is taught.
 
 Figure checks. A rule whose hypotheses include where points lie (a point
@@ -406,6 +407,19 @@ def _area_split_quad(v):
     return eq([area(names_)], [area(side1), area(side2)])
 
 
+def _par_on_line(v):
+    """E on the straight line PK, which is parallel to AB: PE is parallel to AB
+    (the same straight line). Inputs: the parallel PK to AB, then P, K, E."""
+    f = one_fact(v[0])
+    p, k, e = v[1:4]
+    P_, K, E_ = names(v[1:4])
+    assert f[0] == "par" and "".join(sorted(P_ + K)) in (f[1], f[2])
+    other = f[2] if "".join(sorted(P_ + K)) == f[1] else f[1]
+    assert collinear(xy(p), xy(k), xy(e)) and dist(xy(p), xy(e)) > EPS
+    return par(P_ + E_, other)
+
+
+reg("fig.par_on_line", "recognize", arity=4, run=_par_on_line)
 reg("fig.seg_sum", "recognize", arity=3, run=_seg_sum)
 reg("fig.ang_sum", "recognize", arity=4, run=_ang_sum)
 reg("fig.same_angle", "recognize", arity=4, run=_same_angle)
@@ -473,11 +487,22 @@ def _subtract_options(v):
 
 
 def _halves(v):
-    """Axiom 7: things which are halves of the same, or of equals, are equal;
-    and of two unequal things the halves are unequal in the same order."""
+    """Axiom 7: things which are halves of the same, or of equals, are equal."""
+    return _halving(v, "=")
+
+
+def _halves_unequal(v):
+    """Of two unequal things the halves are unequal in the same order. Not an
+    axiom of Simson's list: it follows from Axiom 6 (doubles of equals are
+    equal) and the whole being greater than its part, so it is its own rule
+    (trace review 1, M1)."""
+    return _halving(v, ">")
+
+
+def _halving(v, want):
     f = one_fact(v[0])
     rel, a, b = f[0], f[1], f[2]
-    assert rel in ("=", ">") and len(a) % 2 == 0 and len(b) % 2 == 0
+    assert rel == want and len(a) % 2 == 0 and len(b) % 2 == 0
     ha, hb = a[::2], b[::2]
     assert sorted(ha + ha) == a and sorted(hb + hb) == b
     return eq(ha, hb) if rel == "=" else gt(ha, hb)
@@ -571,6 +596,7 @@ reg("ax.add", "infer", arity=2, options=_add_options, check=lambda v, r: r in _a
 reg("ax.subtract", "infer", arity=2, options=_subtract_options,
     check=lambda v, r: r in _subtract_options(v))
 reg("ax.halves", "infer", arity=1, run=_halves)
+reg("ax.halves_unequal", "infer", arity=1, run=_halves_unequal)
 reg("ax.doubles", "infer", arity=1, run=_doubles)
 reg("ax.subst", "infer", arity=2, options=_subst_options,
     check=lambda v, r: r in _subst_options(v))
@@ -636,7 +662,11 @@ def _def_rhombus_check(v, r):
 
 
 def _def_rect_check(v, r):
-    """A rectangle (oblong) is a parallelogram with all its angles right angles."""
+    """A rectangle (oblong) is a parallelogram with all its angles right angles.
+    Simson's Book II Def. 1 says "a right-angled parallelogram"; that its other
+    angles are right follows by I.29 and I.34, and a teacher of the period reads
+    the definition as granting all four (Def. 30's oblong). Recorded here as the
+    definition chosen (trace review 1, M6)."""
     f = one_fact(v[0])
     if not (f and f[0] in ("rect", "sq")):
         return False
@@ -1237,6 +1267,7 @@ def _want_I12(v, n):
     needed); the new point is its foot. The fact: the angle at the foot towards A
     is right (towards B when the foot is A)."""
     p, a, b = v
+    assert not collinear(xy(p), xy(a), xy(b)), "I.12: the point is off the line"
     at = _foot(xy(p), xy(a), xy(b))
     P_, A, B = p["pt"], a["pt"], b["pt"]
     other = A if dist(at, xy(a)) > 1e-9 else B
@@ -1265,6 +1296,15 @@ def _want_I31_line(v, n):
     u = sub(xy(b), xy(a))
     at = (p["at"][0] + u[0], p["at"][1] + u[1])
     return at, [par(p["pt"] + n, a["pt"] + b["pt"])]
+
+
+def _want_I3_produced(v, n):
+    """I.3 on a line produced (Post. 2 is its own step): inputs the ray from A
+    through B (drawn by g.produce), then A, B, C, D; from B on the ray beyond B
+    cut off BX equal to CD."""
+    r = v[0]
+    assert isinstance(r, dict) and r.get("ray") == [v[1]["pt"], v[2]["pt"]]
+    return _want_I3(v[1:5], n)
 
 
 def _want_I3(v, n, towards=False):
@@ -1330,7 +1370,7 @@ def _want_I9(v, n):
     return (A_[0] + k * w[0], A_[1] + k * w[1]), [eq([ang(B, A, n)], [ang(n, A, C)])]
 
 
-WANT = {"c.I9": _want_I9, "c.I10": _want_I10, "c.I12": _want_I12, "c.I31": _want_I31_meet, "c.I3": _want_I3,
+WANT = {"c.I9": _want_I9, "c.I10": _want_I10, "c.I12": _want_I12, "c.I31": _want_I31_meet, "c.I3": _want_I3_produced,
         "c.I3.on": _want_I3_on, "c.I11": _want_I11_meet, "c.I1": _want_I1,
         "c.I31.line": _want_I31_line}
 
@@ -1338,7 +1378,7 @@ reg("c.I9", "execute", arity=3, check=lambda v, r: _tool_point(v, r, _want_I9))
 reg("c.I10", "execute", arity=2, check=lambda v, r: _tool_point(v, r, _want_I10))
 reg("c.I12", "execute", arity=3, check=lambda v, r: _tool_point(v, r, _want_I12))
 reg("c.I31", "execute", arity=5, check=lambda v, r: _tool_point(v, r, _want_I31_meet))
-reg("c.I3", "execute", arity=4, check=lambda v, r: _tool_point(v, r, _want_I3))
+reg("c.I3", "execute", arity=5, check=lambda v, r: _tool_point(v, r, _want_I3_produced))
 reg("c.I3.on", "execute", arity=5, check=lambda v, r: _tool_point(v, r, _want_I3_on))
 reg("c.I1", "execute", arity=2, check=lambda v, r: _tool_point(v, r, _want_I1))
 reg("c.I31.line", "execute", arity=3, check=lambda v, r: _tool_point(v, r, _want_I31_line))

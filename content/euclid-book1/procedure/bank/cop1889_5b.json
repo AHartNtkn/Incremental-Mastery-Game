@@ -12,35 +12,35 @@
    "pt": "B",
    "at": [
     -0.01,
-    0.43
+    0.465
    ]
   },
   "C": {
    "pt": "C",
    "at": [
     0.89,
-    0.43
+    0.465
    ]
   },
   "Q": {
    "pt": "Q",
    "at": [
     0.44,
-    0.43
+    0.465
    ]
   },
   "R": {
    "pt": "R",
    "at": [
     0.74,
-    0.43
+    0.465
    ]
   },
   "P": {
    "pt": "P",
    "at": [
     0.44,
-    0.78
+    0.64
    ]
   },
   "sBC": {
@@ -58,7 +58,16 @@
     "R"
    ],
    [
-    "a:PQR"
+    "a:BQP"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:CQP"
    ]
   ]
  },
@@ -68,6 +77,44 @@
    "steps": [
     {
      "id": "s1",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:C",
+      "given:Q",
+      "given:P",
+      "given:R"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CQP"
+      ],
+      [
+       "a:PQR"
+      ]
+     ],
+     "reason": "R is on QC, so the angle PQR is the angle PQC"
+    },
+    {
+     "id": "s2",
+     "rule": "ax.trans",
+     "inputs": [
+      "given:h2",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:PQR"
+      ]
+     ],
+     "reason": "PQ is perpendicular to BC, so the angle PQR is a right angle"
+    },
+    {
+     "id": "s3",
      "rule": "I.17",
      "inputs": [
       "given:P",
@@ -88,11 +135,11 @@
      "reason": "the angles PQR and PRQ of the triangle PQR are together less than two right angles"
     },
     {
-     "id": "s2",
+     "id": "s4",
      "rule": "ax.subst",
      "inputs": [
-      "step:s1",
-      "given:h1"
+      "step:s3",
+      "step:s2"
      ],
      "result": [
       ">",
@@ -108,10 +155,10 @@
      "reason": "the angle PQR is a right angle"
     },
     {
-     "id": "s3",
+     "id": "s5",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s2"
+      "step:s4"
      ],
      "result": [
       ">",
@@ -125,11 +172,11 @@
      "reason": "take one right angle from both: the angle PRQ is less than a right angle"
     },
     {
-     "id": "s4",
+     "id": "s6",
      "rule": "ax.subst",
      "inputs": [
-      "step:s3",
-      "given:h1"
+      "step:s5",
+      "step:s2"
      ],
      "result": [
       ">",
@@ -143,10 +190,10 @@
      "reason": "so the angle PQR, a right angle, is greater than the angle PRQ"
     },
     {
-     "id": "s5",
+     "id": "s7",
      "rule": "I.19",
      "inputs": [
-      "step:s4"
+      "step:s6"
      ],
      "result": [
       ">",

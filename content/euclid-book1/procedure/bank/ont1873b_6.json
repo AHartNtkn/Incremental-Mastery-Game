@@ -128,40 +128,104 @@
     },
     {
      "id": "s2",
-     "rule": "c.I31",
+     "rule": "c.I31.line",
      "inputs": [
       "given:D",
       "given:B",
-      "given:C",
+      "given:C"
+     ],
+     "result": {
+      "pt": "K",
+      "at": [
+       0.113159597,
+       0.810052371
+      ],
+      "facts": [
+       [
+        "par",
+        "BC",
+        "DK"
+       ]
+      ]
+     },
+     "reason": "through D draw a straight line parallel to BC"
+    },
+    {
+     "id": "s3",
+     "rule": "g.produce",
+     "inputs": [
+      "given:D",
+      "step:s2"
+     ],
+     "result": {
+      "ray": [
+       "D",
+       "K"
+      ]
+     },
+     "reason": "draw the parallel through D towards AG"
+    },
+    {
+     "id": "s4",
+     "rule": "g.produce",
+     "inputs": [
+      "given:A",
+      "step:s1"
+     ],
+     "result": {
+      "ray": [
+       "A",
+       "G"
+      ]
+     },
+     "reason": "produce AG"
+    },
+    {
+     "id": "s5",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s3",
+      "step:s4",
+      "given:D",
+      "step:s2",
       "given:A",
       "step:s1"
      ],
      "result": {
       "pt": "H",
       "at": [
-       0.353941409895,
-       0.466180304872
-      ],
-      "facts": [
-       [
-        "par",
-        "BC",
-        "DH"
-       ]
+       0.35394141,
+       0.466180305
       ]
      },
-     "reason": "through D draw DH parallel to BC, meeting AG at H"
+     "reason": "mark H where the parallel meets AG"
     },
     {
-     "id": "s3",
-     "rule": "I.29.ext",
+     "id": "s6",
+     "rule": "fig.par_on_line",
      "inputs": [
       "step:s2#0",
+      "given:D",
       "step:s2",
+      "step:s5"
+     ],
+     "result": [
+      "par",
+      "BC",
+      "DH"
+     ],
+     "reason": "H is on the parallel through D, so DH is parallel to BC"
+    },
+    {
+     "id": "s7",
+     "rule": "I.29.ext",
+     "inputs": [
+      "step:s6",
+      "step:s5",
       "given:D",
       "given:C",
       "given:B",
-      "step:s2",
+      "step:s5",
       "step:s1",
       "given:A"
      ],
@@ -177,13 +241,13 @@
      "reason": "AG falls on the parallels DH and BC: the exterior angle AHD equals the interior opposite angle HGB"
     },
     {
-     "id": "s4",
+     "id": "s8",
      "rule": "fig.same_angle",
      "inputs": [
       "given:A",
       "step:s1",
       "given:B",
-      "step:s2"
+      "step:s5"
      ],
      "result": [
       "=",
@@ -197,11 +261,11 @@
      "reason": "H is on GA, so the angle HGB is the angle AGB"
     },
     {
-     "id": "s5",
+     "id": "s9",
      "rule": "ax.trans",
      "inputs": [
-      "step:s3",
-      "step:s4"
+      "step:s7",
+      "step:s8"
      ],
      "result": [
       "=",
@@ -215,10 +279,10 @@
      "reason": "so the angle AHD equals the angle AGB"
     },
     {
-     "id": "s6",
+     "id": "s10",
      "rule": "ax.trans",
      "inputs": [
-      "step:s5",
+      "step:s9",
       "step:s1#0"
      ],
      "result": [
@@ -233,11 +297,11 @@
      "reason": "the angle AGB is right, so the angle AHD is right"
     },
     {
-     "id": "s7",
+     "id": "s11",
      "rule": "ax.trans",
      "inputs": [
       "given:h2",
-      "step:s6"
+      "step:s10"
      ],
      "result": [
       "=",
@@ -251,12 +315,12 @@
      "reason": "both are right angles, so the angles DEA and AHD are equal"
     },
     {
-     "id": "s8",
+     "id": "s12",
      "rule": "I.29.ext",
      "inputs": [
-      "step:s2#0",
+      "step:s6",
       "given:D",
-      "step:s2",
+      "step:s5",
       "given:B",
       "given:C",
       "given:D",
@@ -275,7 +339,7 @@
      "reason": "AB falls on the parallels DH and BC: the exterior angle ADH equals the interior opposite angle DBC"
     },
     {
-     "id": "s9",
+     "id": "s13",
      "rule": "fig.same_angle",
      "inputs": [
       "given:A",
@@ -295,7 +359,7 @@
      "reason": "D is on BA, so the angle DBC is the angle ABC"
     },
     {
-     "id": "s10",
+     "id": "s14",
      "rule": "I.5",
      "inputs": [
       "given:h1"
@@ -312,7 +376,7 @@
      "reason": "CA equals CB, so the angles CAB and CBA at the base are equal"
     },
     {
-     "id": "s11",
+     "id": "s15",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
@@ -332,7 +396,7 @@
      "reason": "D is on AB, so the angle DAC is the angle BAC"
     },
     {
-     "id": "s12",
+     "id": "s16",
      "rule": "fig.same_angle",
      "inputs": [
       "given:C",
@@ -352,11 +416,11 @@
      "reason": "E is on AC, so the angle DAE is the angle DAC"
     },
     {
-     "id": "s13",
+     "id": "s17",
      "rule": "ax.trans",
      "inputs": [
-      "step:s8",
-      "step:s9"
+      "step:s12",
+      "step:s13"
      ],
      "result": [
       "=",
@@ -370,11 +434,11 @@
      "reason": "so the angle ADH equals the angle ABC"
     },
     {
-     "id": "s14",
+     "id": "s18",
      "rule": "ax.trans",
      "inputs": [
-      "step:s13",
-      "step:s10"
+      "step:s17",
+      "step:s14"
      ],
      "result": [
       "=",
@@ -388,11 +452,11 @@
      "reason": "and so equals the angle CAB"
     },
     {
-     "id": "s15",
+     "id": "s19",
      "rule": "ax.trans",
      "inputs": [
-      "step:s14",
-      "step:s11"
+      "step:s18",
+      "step:s15"
      ],
      "result": [
       "=",
@@ -406,11 +470,11 @@
      "reason": "and so equals the angle DAC"
     },
     {
-     "id": "s16",
+     "id": "s20",
      "rule": "ax.trans",
      "inputs": [
-      "step:s15",
-      "step:s12"
+      "step:s19",
+      "step:s16"
      ],
      "result": [
       "=",
@@ -424,7 +488,7 @@
      "reason": "and so equals the angle DAE"
     },
     {
-     "id": "s17",
+     "id": "s21",
      "rule": "ax.common",
      "inputs": [
       "given:A",
@@ -442,17 +506,17 @@
      "reason": "AD is common to the triangles DEA and AHD"
     },
     {
-     "id": "s18",
+     "id": "s22",
      "rule": "I.26",
      "inputs": [
-      "step:s7",
-      "step:s16",
-      "step:s17",
+      "step:s11",
+      "step:s20",
+      "step:s21",
       "given:D",
       "given:E",
       "given:A",
       "given:A",
-      "step:s2",
+      "step:s5",
       "given:D"
      ],
      "result": [
@@ -487,13 +551,13 @@
      "reason": "the triangles DEA and AHD have two angles equal and the side AD, opposite equal angles, common: DE equals AH"
     },
     {
-     "id": "s19",
+     "id": "s23",
      "rule": "fig.same_angle",
      "inputs": [
       "given:A",
       "step:s1",
       "given:F",
-      "step:s2"
+      "step:s5"
      ],
      "result": [
       "=",
@@ -507,7 +571,7 @@
      "reason": "H is on GA, so the angle HGF is the angle AGF"
     },
     {
-     "id": "s20",
+     "id": "s24",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
@@ -527,11 +591,11 @@
      "reason": "F is on GB, so the angle AGF is the angle AGB"
     },
     {
-     "id": "s21",
+     "id": "s25",
      "rule": "ax.trans",
      "inputs": [
-      "step:s19",
-      "step:s20"
+      "step:s23",
+      "step:s24"
      ],
      "result": [
       "=",
@@ -545,10 +609,10 @@
      "reason": "so the angle HGF equals the angle AGB"
     },
     {
-     "id": "s22",
+     "id": "s26",
      "rule": "ax.trans",
      "inputs": [
-      "step:s21",
+      "step:s25",
       "step:s1#0"
      ],
      "result": [
@@ -563,7 +627,7 @@
      "reason": "and is a right angle"
     },
     {
-     "id": "s23",
+     "id": "s27",
      "rule": "I.13",
      "inputs": [
       "given:D",
@@ -585,10 +649,10 @@
      "reason": "DF stands on the straight line GB: the angles DFG and DFB together equal two right angles"
     },
     {
-     "id": "s24",
+     "id": "s28",
      "rule": "ax.subst",
      "inputs": [
-      "step:s23",
+      "step:s27",
       "given:h3"
      ],
      "result": [
@@ -605,10 +669,10 @@
      "reason": "the angle DFB is a right angle"
     },
     {
-     "id": "s25",
+     "id": "s29",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s24"
+      "step:s28"
      ],
      "result": [
       "=",
@@ -622,11 +686,11 @@
      "reason": "take one right angle from both: the angle DFG is a right angle"
     },
     {
-     "id": "s26",
+     "id": "s30",
      "rule": "ax.add",
      "inputs": [
-      "step:s22",
-      "step:s25"
+      "step:s26",
+      "step:s29"
      ],
      "result": [
       "=",
@@ -642,12 +706,12 @@
      "reason": "the interior angles HGF and GFD together make two right angles"
     },
     {
-     "id": "s27",
+     "id": "s31",
      "rule": "I.28.int",
      "inputs": [
-      "step:s26",
+      "step:s30",
       "given:A",
-      "step:s2",
+      "step:s5",
       "given:F",
       "given:D",
       "step:s1",
@@ -661,15 +725,15 @@
      "reason": "so AG is parallel to FD"
     },
     {
-     "id": "s28",
+     "id": "s32",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:D",
-      "step:s2",
+      "step:s5",
       "step:s1",
       "given:F",
-      "step:s2#0",
-      "step:s27",
+      "step:s6",
+      "step:s31",
       "given:B",
       "given:C",
       "given:A"
@@ -681,10 +745,10 @@
      "reason": "DHGF has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s29",
+     "id": "s33",
      "rule": "I.34",
      "inputs": [
-      "step:s28"
+      "step:s32"
      ],
      "result": [
       [
@@ -745,11 +809,11 @@
      "reason": "the opposite sides of the parallelogram DHGF are equal"
     },
     {
-     "id": "s30",
+     "id": "s34",
      "rule": "fig.seg_sum",
      "inputs": [
       "given:A",
-      "step:s2",
+      "step:s5",
       "step:s1"
      ],
      "result": [
@@ -765,11 +829,11 @@
      "reason": "H is on AG, so AG is made up of AH and HG"
     },
     {
-     "id": "s31",
+     "id": "s35",
      "rule": "ax.subst",
      "inputs": [
-      "step:s30",
-      "step:s18#0"
+      "step:s34",
+      "step:s22#0"
      ],
      "result": [
       "=",
@@ -784,11 +848,11 @@
      "reason": "put DE for its equal AH"
     },
     {
-     "id": "s32",
+     "id": "s36",
      "rule": "ax.subst",
      "inputs": [
-      "step:s31",
-      "step:s29#0"
+      "step:s35",
+      "step:s33#0"
      ],
      "result": [
       "=",
