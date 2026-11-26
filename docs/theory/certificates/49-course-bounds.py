@@ -201,6 +201,22 @@ def verify_reserved_root():
         assert frequency_times_span.lo > Decimal(frequency_bound)
         print(f"C2 {residual}-root all-Good path: frequency above age {cutoff}"
               " times bias span >", frequency_times_span.lo)
+    # Single positive-age label on an all-Good cycle. Compare the chosen
+    # test to the feasible test one day earlier with identical peer states.
+    age_floor = I(231000000)
+    missing_reward = fresh-alternating
+    assert (scale*missing_reward/alternating).lo > age_floor.hi
+    assert (age_floor*missing_reward).lo > 230000000
+    secant_gain = I(2)*fresh-alternating-scale/(scale+age_floor)-I(4)*scale/(age_floor-one)
+    log_step = I("1.587")*scale/((scale+age_floor)*(scale+age_floor-one))
+    assert secant_gain.lo > Decimal("1.99")
+    assert (secant_gain/log_step).lo > 2_000_000_000_000
+    base_lapse = I("2.1072")*anchor.power(I("-0.0793"))*((one+cap).power(I("0.3246"))-one)
+    lower_miss = (age_floor-one)/(scale+age_floor-one)
+    assert (base_lapse*(I("1.587")*lower_miss).exp()).lo > Decimal("120.57")
+    assert (base_lapse*I("1.587").exp()).hi < Decimal("120.61")
+    print("C2 one rotating label on a deficient cycle: age >", age_floor.lo,
+          "and required post-lapse bias slope >", (secant_gain/log_step).lo)
     # A stationary maximizer avoiding this label's difficulty clamp must
     # keep it fresh for three days after two successive lapse exercises.
     clip_offset = (I(10)-anchor)/contraction-shift

@@ -850,3 +850,7 @@ For problem 49 Q2(b), Codex derived an exact comparison between the five-root ga
 ## 2026-11-26. Compare the two grades of a capped review on L1
 
 For problem 49, Codex bounded the bias difference between review outcomes by assigning the same capped test to two independent roots and continuing with the more valuable outcome. At a five-root gain tie, this gives an alternative for exact memory preparation. If the common finite-age anchor is absent from the calibrated residual set, very late tests must recur even under ordinary grades. The cutoff is 8000 days for four residual roots and 12000 for three. The certificate checks the separate frequency bounds on paths of Goods using the C2 integral and lapse recovery price. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#paired-cap-tests) · [Certificate](theory/certificates/49-course-bounds.py)
+
+## 2026-11-26. Test periodic review paths when joint preparation fails on L1
+
+For problem 49, Codex proved that failure of joint preparation under a five-root gain tie has a finite periodic witness on the all-Good path. If just one root on that period receives reviews at positive age, each such review occurs after more than 231 million days and the residual bias varies by more than 230 million node-days. The certificate checks the age bound and the implied change in bias between two possible lapse outcomes. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#periodic-cap-tests) · [Certificate](theory/certificates/49-course-bounds.py)
