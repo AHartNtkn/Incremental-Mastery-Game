@@ -375,10 +375,15 @@ class Checker:
         def write(a, row, t):
             return by_atom.get(a)   # None: the subject wrote none for a, so the construction tries the next atom
         try:
-            built = construct.anchor_order(sampled, atom_of, write, self.P)
+            written_ids = {k.split("/")[0] for k in self.written_rows}
+            inputs = construct.decision_inputs([q for i, q in self.problems.items() if i not in written_ids], self.P)
+            built = construct.anchor_order(sampled, atom_of, write, self.P, inputs=inputs)
         except ConstructionError as e:
             self.fail(str(e))
             return
+        if an.get("constant", []) != built["constant"]:
+            self.fail(f"Anchor: anchors.json 'constant' is not construct.anchor_order's (constant decisions, note 77 rule 3 "
+                      f"step 3: {built['constant'][:5]}); rebuild it")
         if an.get("order") != built["order"] or an.get("anchors") != built["anchors"]:
             diff = [a for a in built["order"] if an.get("anchors", {}).get(a) != built["anchors"][a]]
             self.fail(f"Anchor: anchors.json is not construct.anchor_order of the stored traces"

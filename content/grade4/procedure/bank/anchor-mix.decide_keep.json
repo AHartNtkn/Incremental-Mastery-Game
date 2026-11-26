@@ -1,0 +1,105 @@
+{
+ "id": "anchor-mix.decide_keep",
+ "family": "step:mix.decide_keep",
+ "numbers": "written (the inputs of GEN-mixed_sum_test-gate step s7)",
+ "params": {},
+ "givens": {
+  "in0": 2,
+  "in1": 4
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mix.decide_keep",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "keep the fraction",
+     "reason": "2 parts are fewer than the 4 in a whole: keep the fraction",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "mix.decide_keep",
+ "theta": [
+  [
+   2,
+   4
+  ],
+  [
+   6,
+   8
+  ],
+  [
+   24,
+   4
+  ],
+  [
+   3,
+   6
+  ],
+  [
+   53,
+   6
+  ],
+  [
+   15,
+   4
+  ],
+  [
+   20,
+   6
+  ],
+  [
+   6,
+   3
+  ],
+  [
+   8,
+   3
+  ],
+  [
+   16,
+   3
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   7,
+   4
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   75,
+   8
+  ],
+  [
+   46,
+   10
+  ],
+  [
+   35,
+   6
+  ]
+ ]
+}

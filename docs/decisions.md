@@ -2510,3 +2510,15 @@ Residual (W9), added to that of "A review answers its declared question; other f
 **Why.** Note 78 (docs/theory/78-gesture-time-in-template-selection-resolution.md): grade 4 put every one of 47 number-board types on a 435-cell board although 31 never exceed 20, because rule 11 ranked e computed over padding. Passed theory review 6 with V1's wording (docs/reviews/theory/78-gesture-time-review-6.md). Applying rule 5 waits on the certify stage recording results and being re-run: the certificates predate the families (rel.arrays 60 vs 50, cnt.prev 10,499 vs 9,949). Implementation: grade4-tools (certify.py, prove.py, translate.py, TRANSLATE.md §1 board convention). Residual: the hundred-chart layout's last step over a 29-wide grid is a chosen convention; slips and fit to the written form are in note 79.
 
 **Governs:** note 15 §7.18 rules 9 and 11; content/grade4/procedure/tools/certify.py, prove.py, translate.py; content/grade4/TRANSLATE.md §1
+
+## 2026-11-26. check.py reproduces note 77's decision anchors
+
+**Who:** Claude (procedure-p builder), implementing the decision 'A computed decision is one unit, keyed by its feature'
+
+**What.** The implementation of 'A computed decision is one unit, keyed by its feature' in procedure-p: construct.signature refuses a computed decision with picks and a bad declared domain (construct.decision_declarations); construct.decision_inputs computes the bank's input tuples; construct.anchor_order places a computed decision by rule 3's three steps and returns the constant ones. check.py's anchor step passes the sampled bank's decision inputs (construct.decision_inputs) to construct.anchor_order and compares anchors.json's 'constant' list (note 77 rule 3 step 3) with the constructed one, as it compares the order and the anchors. It passes no support function, so rule 3 step 1 moves on from every sampled row until a stored artefact records the restricted support a check can read.
+
+**Why.** Rule 12: the check reproduces the construction rather than restating it; without the inputs anchor_order refuses a subject with computed decisions, and without the comparison a stored 'constant' list could differ from the construction unseen.
+
+**Governs:** procedure/check.py anchors
+
+**Licenses:** `procedure/check.py`, `procedure/construct.py`, `procedure/tests/test_construct.py`

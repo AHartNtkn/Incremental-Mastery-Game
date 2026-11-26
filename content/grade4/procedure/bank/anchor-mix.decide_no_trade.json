@@ -1,0 +1,69 @@
+{
+ "id": "anchor-mix.decide_no_trade",
+ "family": "step:mix.decide_no_trade",
+ "numbers": "written (the inputs of MCAS-2025-3d step s5)",
+ "params": {},
+ "givens": {
+  "in0": 3,
+  "in1": 1
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mix.decide_no_trade",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "subtract as is",
+     "reason": "3 parts are enough to take 1 away",
+     "kind": "decision",
+     "options": [
+      "trade a whole",
+      "subtract as is"
+     ],
+     "feature": "the first fraction's parts are fewer than the second's"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "mix.decide_no_trade",
+ "theta": [
+  [
+   6,
+   6
+  ],
+  [
+   2,
+   2
+  ],
+  [
+   5,
+   5
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   2,
+   1
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   3,
+   7
+  ]
+ ]
+}
