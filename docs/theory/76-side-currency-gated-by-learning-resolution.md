@@ -323,8 +323,11 @@ contributes to the objective. That coin-side gap is unchanged by this note.
 5. **Open-ended puzzles** placed around the map, under the five conditions
    of Prop. 8: unlocked by the units their moves use, not study, bounded
    rate, best result persists, return multiplied by the recall of the nodes
-   they use. Their score-to-rate rule is a chosen input of each puzzle, and
-   the score is computed by a function, never judged by hand.
+   they use. Puzzles are hand-authored, far fewer than skills and more
+   involved than a skill's problems: like a sampled item or a taught
+   method, a puzzle (its target, its move set, its score-to-rate rule) is a
+   chosen input (rule 12). What is derived from it is still computed, never
+   typed: the units its moves use, hence when it opens, and its score.
 6. **Monuments** are bought with the second currency, open only when the
    units their problems use are learned, and hold puzzles under Prop. 8,
    not graded tasks (Prop. 9).
@@ -357,6 +360,13 @@ goal; what its puzzles look like remains the open question of brainstorm 05.
   simulator measurement (the side-optimal and the planner's choices on the
   same days), to be run when the mechanism is implemented, not a research
   question.
+- **A standard for authoring puzzles.** A puzzle is a different artefact
+  from a skill's problem: open-ended, many solutions, judged by how good a
+  solution can be rather than whether it is right. It needs its own
+  authoring standard (what makes a puzzle good, how it is checked before it
+  ships), researched and derived like the other procedures, not borrowed
+  from a convention. That is open; it is not needed until puzzles are
+  built.
 - **Cadence and prices.** How often side purchases come up, the threshold
   spacing, production rates and costs are player-experience parameters the
   learning objective does not determine. They are prototype stopgaps
