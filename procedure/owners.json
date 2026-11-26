@@ -22,10 +22,11 @@
   {"id": "book1-translate", "stages": ["euclid-book1/translate"], "files": [], "governs": "note 15 §7.18", "status": "missing", "builder": null, "reviewer": null},
   {"id": "item-compiler", "stages": ["grade4/interfaces", "euclid-book1/interfaces"],
    "files": ["interfaces/src/engine/compile.ts", "interfaces/src/engine/compile.test.ts"],
-   "governs": "note 56 §4; note 66 §6 item 1", "status": "missing", "builder": null, "reviewer": null,
+   "governs": "note 56 §4; note 66 §6 item 1", "status": "missing", "builder": "Build the item compiler and gates stages (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVCKok1AaeoPHdvFiYh9PMvj)", "reviewer": null,
    "note": "compileItem exists; the stage command that writes a subject's items from bank, translation and kit does not."},
   {"id": "gates", "files": ["interfaces/scripts/gates.ts", "interfaces/src/engine/gates.ts", "interfaces/src/engine/conformance.ts", "interfaces/src/engine/presentation.ts"],
-   "governs": "brainstorm 08 §§2-5; note 56 §2", "status": "built", "builder": null, "reviewer": null},
+   "governs": "brainstorm 08 §§2-5; note 56 §2", "status": "partial", "builder": "Build the item compiler and gates stages (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVCKok1AaeoPHdvFiYh9PMvj)", "reviewer": null,
+   "note": "Was listed as built; by W3 it is not on the path (docs/audit-workflow-tools.md item 12, T2): no compiled item goes through it and no pipeline declares a gates stage."},
   {"id": "dag-builder", "stages": ["grade4/dag", "euclid-book1/dag"], "files": [], "governs": "note 15 §7.13; procedure/guard.py; note 66 §6 item 2",
    "status": "missing", "builder": null, "reviewer": null}
  ]
