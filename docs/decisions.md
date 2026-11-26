@@ -1072,6 +1072,49 @@ For problem 49, Codex bounded the gain earned before two recently reviewed roots
     64 J5. Each states the rule above.
 - **Why:** each change implements the named rule.
 
+## 2026-11-26. Book I: trace review 10 applied
+
+- **Who:** Claude, applying note 65 to trace review 10
+  (`content/euclid-book1/reviews/trace-review-10.md`, Response).
+- **What:**
+  - *The item's readings* (`productions.item_figure`, `item_readings`;
+    `box_check` runs them for every family; `solve.ANSWER` holds the
+    construction a statement fixes, from the given figure, for the one
+    family whose answer is unique). `_bp_witness` is removed. Rule
+    implemented: note 65 K1.
+  - *No snap gated by a method* (`solve._snap_about`). Two given lines
+    within the margin of one straight line are one, whatever the method;
+    two pairs snap together; a line within the margin of two others is left
+    out. The stated-line method takes the stated line wherever it falls
+    round B. Rule implemented: note 65 K1, note 62 G4.
+  - *One move measure* (`productions.snap_move`; `solve.FIGURE` gives each
+    snapping family's given figure; the solver wrapper measures every
+    snap's move on the points, after the best similarity, at the figure's
+    scale). The foot snap's own check is removed in its favour, and
+    `_snap_iso` takes `figure_scale` of the given figure. Rule
+    implemented: note 65 K2, note 64 J4–J5.
+  - *A method's reading is the method's* (`isosceles_equal_to_triangle`
+    takes as its base the first side whose apex falls apart from the
+    opposite corner, and its box cut is withdrawn;
+    `bisect_parallelogram_from_point` takes the diagonal whose ends lie
+    farther from the line through E and the centre). Rule implemented:
+    note 64 J6, note 61 F3.
+  - *Readings by what they ask* (`collinear(..., ask=)`: a reading of
+    whether one point lies on the line of two others logs that point's
+    gap; `on_ray`, `between`, `incident` and the line tests pass it;
+    `rec.meets` logs each end's gap from the other line). Rule
+    implemented: note 64 J2.
+  - *The polygon's sides* (`exterior_angles_four_right`: every side at
+    least a fifth of the longest). Rule implemented: note 65 K4.
+  - *Family texts*: every family states the item's readings; the
+    parallelogram's, the angles-about-a-point and the perpendiculars' snap
+    texts and the isosceles answer's base choice are restated.
+  - Tests: the shadowed test is renamed `test_builder_refuses_a_given_place`
+    and its fixture states the line; `test_item_readings_are_the_items`,
+    `test_one_move_measure`, `test_point_on_line_reads_the_gap`. Each
+    states the rule above.
+- **Why:** each change implements the named rule.
+
 ## 2026-11-26. Quantify the gain from a third rotating root
 
 For problem 49, Codex used the two-root bias to price an exchange of fresh caps before a proposed omission. Counting the exercises between cap losses gives a certified three-root gain advantage above $7.9\times10^{-238}$ nodes. This supplies a finite bound from the model parameters on the three-root bias range and strengthens the necessary clustered-lapse rate for a five-root gain tie. The five-root maximum bias from empty remains open. [Proof, recursions and numerical certificate](theory/49-planner-certificates-and-quitting-resolution.md#priced-cap-loss)

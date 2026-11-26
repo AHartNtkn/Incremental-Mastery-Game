@@ -293,7 +293,7 @@ class OutsideBox(ValueError):
     the sampler draws again."""
 
 
-BOX = {"collapse": None, "lines": None}
+BOX = {"collapse": None, "lines": None, "answer": None}
 
 
 def collapse_gap(givens, points):
@@ -316,33 +316,99 @@ def collapse_gap(givens, points):
 
 def box_check(givens):
     """Leave out a configuration within the margin of a collapse the family
-    declares (families.json "collapse"; note 60 E1, note 61 F4)."""
+    declares (families.json "collapse"; note 60 E1, note 61 F4), or with one
+    of the item's readings within the margin (note 65 K1): a relation the
+    family declares has been snapped to and stated before this runs."""
     for pts_ in BOX.get("collapse") or []:
         d = collapse_gap(givens, pts_)
         if within_margin(d):
             raise OutsideBox(f"{''.join(pts_)} {d:.3f}° from one straight line, within the margin (note 61 F4)")
-    # the given figure itself is read: two given points within the margin of
-    # one place, or a given point within the margin of a given straight line
-    # it is not on, where the line is drawn, cannot be shown (note 64 J2-J4)
+    answer = BOX.get("answer")
+    for d, what in item_readings(givens, answer(givens) if answer else None):
+        if within_margin(d):
+            raise OutsideBox(f"the item's reading {what} is {d:.3f}° from its boundary, within the margin, and no declared relation holds it (note 65 K1; note 64 J3-J4)")
+
+
+def item_figure(givens, answer=None):
+    """The item's figure (note 65 K1): the given points, the given segments
+    and the straight lines the statement puts points on, with the
+    construction the statement fixes (`answer`: {"pts": {name: (x, y)},
+    "segs": [(a, b)], "lines": [names]}). Returns (places, segments, lines)."""
     m = {k: tuple(v["at"]) for k, v in givens.items() if is_point(v)}
+    segs_ = [tuple(v["seg"]) for v in givens.values() if isinstance(v, dict) and "seg" in v and all(c in m for c in v["seg"])]
+    lines = given_lines(givens)
+    if answer:
+        m.update({k: tuple(x) for k, x in answer.get("pts", {}).items()})
+        segs_ += [tuple(x) for x in answer.get("segs", [])]
+        for L in answer.get("lines", []):
+            add_line(lines, L)
+    return m, segs_, lines
+
+
+def item_readings(givens, answer=None):
+    """Every reading of the item's figure, by note 64 J2's forms, as
+    (degrees from its boundary, what it reads) (note 65 K1):
+    (a) every two points, by their distance;
+    (b) every point against every drawn segment the figure does not put it
+        on, where its foot falls within the segment, by its gap;
+    (c) every point where two drawn segments on different straight lines
+        meet, with their far ends, unless the figure puts the three on one
+        line, by the bend.
+    Fixed by the item alone: nothing a method draws enters it."""
+    m, segs_, lines = item_figure(givens, answer)
     s_ = figure_scale(givens)
+    on_one = lambda *xs: any(set(xs) <= L for L in lines)
+    out = []
     ks = sorted(m)
     for i, a in enumerate(ks):
         for b in ks[:i]:
-            if within_margin(apart_deg(m[a], m[b], s_)):
-                raise OutsideBox(f"the given points {b} and {a} are within the margin of one place (note 64 J2)")
-    for L in given_lines(givens):
-        L = sorted(c for c in L if c in m)
-        if len(L) < 2:
-            continue
-        a, b = max(((x, y) for x in L for y in L if x < y), key=lambda xy_: dist(m[xy_[0]], m[xy_[1]]))
-        u = sub(m[b], m[a])
-        for X in ks:
-            if X in L:
+            out.append((apart_deg(m[a], m[b], s_), f"{b} and {a} at one place"))
+    for X in ks:
+        for a, b in segs_:
+            if X in (a, b) or on_one(X, a, b):
                 continue
+            u = sub(m[b], m[a])
             t_ = dot(sub(m[X], m[a]), u) / dot(u, u)
-            if 0 < t_ < 1 and within_margin(off_line_deg(m[X], m[a], m[b], s_)):
-                raise OutsideBox(f"the given point {X} is within the margin of the straight line {a}{b}, which it is not on (note 64 J3-J4)")
+            if 0 < t_ < 1:
+                out.append((off_line_deg(m[X], m[a], m[b], s_), f"{X} on {a}{b}"))
+    # the arms from each point along the drawn segments through it
+    arms = {}
+    for a, b in segs_:
+        for K in ks:
+            if K in (a, b) or (on_one(K, a, b) and dot(sub(m[a], m[K]), sub(m[b], m[K])) < 0):
+                for e in (a, b):
+                    if e != K:
+                        arms.setdefault(K, set()).add((e, a + b))
+    for K, A_ in arms.items():
+        A_ = sorted(A_)
+        for i, (x, sx) in enumerate(A_):
+            for y, sy in A_[:i]:
+                if x == y or on_one(*sx, *sy) or on_one(x, K, y):
+                    continue
+                out.append((bend_deg(m[x], m[K], m[y], s_), f"{x}{K}{y} a triangle"))
+    return out
+
+
+def snap_move(before, after, s):
+    """The move of a snap (note 65 K2): the points of the item's figure
+    before and after, matched by the similarity that minimises the sum of
+    the squared distances (position, turn and scale are free), and each
+    point's remaining displacement measured by note 61 F4 at the figure's
+    scale `s`. Returns (degrees, the point that moves most)."""
+    ks = [k for k in before if k in after]
+    if not ks:
+        return 0.0, None
+    z = [complex(*before[k]) for k in ks]
+    w = [complex(*after[k]) for k in ks]
+    zc, wc = sum(z) / len(z), sum(w) / len(w)
+    den = sum(abs(x - zc) ** 2 for x in z)
+    a = sum((x - zc).conjugate() * (y - wc) for x, y in zip(z, w)) / den if den > 0 else 1
+    best = (0.0, None)
+    for k, x, y in zip(ks, z, w):
+        d = gap_deg(abs(a * (x - zc) + wc - y), s * abs(a) if a else s)
+        if d > best[0]:
+            best = (d, k)
+    return best
 
 
 def _gap_deg(gap):
@@ -394,10 +460,19 @@ def bend_deg(p, q, r, s):
     return gap_deg(best[1] * math.sin(math.radians(theta)), s)
 
 
-def collinear(p, q, r):
+def collinear(p, q, r, ask=None):
+    """p, q, r on one straight line. Where the reading asks whether one of
+    them (`ask`, its index 0-2) lies on the line of the other two, it is
+    measured by that point's gap; where it asks whether the three make a
+    triangle, by the bend (note 64 J2; trace review 10 M1)."""
     on = abs(cross(sub(q, p), sub(r, p))) < EPS * max(1.0, dist(p, q) * dist(p, r))
     if not on and READING["log"] is not None:
-        _read("off a line", bend_deg(p, q, r, READING["scale"] or 1.0), (p, q, r))
+        s_ = READING["scale"] or 1.0
+        if ask is None:
+            _read("off a line", bend_deg(p, q, r, s_), (p, q, r))
+        else:
+            x, a, b = [(p, q, r)[i] for i in (ask, (ask + 1) % 3, (ask + 2) % 3)]
+            _read("off a line", off_line_deg(x, a, b, s_), (p, q, r))
     if on and READING["log"] is not None and READING.get("known") is not None:
         # three named points on one line: an exact relation, so it must be a
         # datum, a construction's or a proved fact (note 61 F1-F2; trace
@@ -483,7 +558,7 @@ def known_on(X, A, B):
 
 def between(p, b, q):
     """b strictly between p and q on one straight line."""
-    on = collinear(p, b, q)
+    on = collinear(p, b, q, ask=1)
     if on:
         _read("order on a line", _gap_deg(min(dist(p, b), dist(q, b))), (p, b, q))
     return on and dot(sub(p, b), sub(q, b)) < -EPS
@@ -519,7 +594,7 @@ def inside_angle(y, x, v, z):
 
 def on_ray(e, v, a):
     """E on the ray from V through A (E != V)."""
-    on = collinear(v, a, e)
+    on = collinear(v, a, e, ask=2)
     if on:
         _read("side of a point", _gap_deg(dist(e, v)), (e, v, a))
     return on and dot(sub(a, v), sub(e, v)) > EPS
@@ -596,7 +671,7 @@ def lines_match(f, m, l1, l2):
         return False
 
     def on(L, pair):
-        return all(collinear(m[L[0]], m[L[1]], m[k]) for k in pair)
+        return all(collinear(m[L[0]], m[L[1]], m[k], ask=2) for k in pair)
     return (on(L1, l1) and on(L2, l2)) or (on(L1, l2) and on(L2, l1))
 
 
@@ -1396,7 +1471,7 @@ def _I30(v):
     m = coords(v)
 
     def same_line(L, M):
-        return all(collinear(m[L[0]], m[L[1]], m[k]) for k in M)
+        return all(collinear(m[L[0]], m[L[1]], m[k], ask=2) for k in M)
     for x, y in ((f[1], f[2]), (f[2], f[1])):
         for z, w in ((g[1], g[2]), (g[2], g[1])):
             if same_line(y, z) and not same_line(x, w):
@@ -1659,8 +1734,8 @@ def _I37_38(v):
     ok = False
     for base_line, top in ((l1, l2), (l2, l1)):
         if all(c in m for c in base_line + top):
-            if (collinear(m[base_line[0]], m[base_line[1]], xy(x1)) and collinear(m[base_line[0]], m[base_line[1]], xy(y1))
-                    and collinear(m[top[0]], m[top[1]], xy(v1)) and collinear(m[top[0]], m[top[1]], xy(v2))):
+            if (collinear(m[base_line[0]], m[base_line[1]], xy(x1), ask=2) and collinear(m[base_line[0]], m[base_line[1]], xy(y1), ask=2)
+                    and collinear(m[top[0]], m[top[1]], xy(v1), ask=2) and collinear(m[top[0]], m[top[1]], xy(v2), ask=2)):
                 ok = True
     assert ok
     if fb[0] == "=":
@@ -1850,7 +1925,7 @@ def incident(data, X, A, B, read=True):
     # false: the order of a meeting point), that one is measured
     log, READING["log"] = READING["log"], (READING["log"] if read else None)
     try:
-        on = collinear(xy(A), xy(B), xy(X))
+        on = collinear(xy(A), xy(B), xy(X), ask=2)
     finally:
         READING["log"] = log
     if st:
@@ -1954,8 +2029,10 @@ def _meets(v):
     s_ = cross(sub(c, p), w) / den
     at = (p[0] + s_ * u[0], p[1] + s_ * u[1])
     # a meeting at an end is read from the end lying on the other line, which
-    # holds where the lines cross at a small angle (trace review 6 S1)
-    on = lambda X, A, B: incident(data, X, A, B, read=False)
+    # holds where the lines cross at a small angle (trace review 6 S1); that
+    # reading is the end's gap from the other line (note 64 J2; trace review
+    # 10 M4)
+    on = lambda X, A, B: incident(data, X, A, B)
     return (f"{_place_on(at, p, k, P_['pt'], K['pt'], on(P_, C, D), on(K, C, D))}, "
             f"{_place_on(at, c, d, C['pt'], D['pt'], on(C, P_, K), on(D, P_, K))}")
 
@@ -2243,8 +2320,8 @@ def _I35_36(v, same):
     m = coords(v)
     b1, b2 = (n1[0], n1[1]), (n2[0], n2[1])
     t1, t2 = (n1[2], n1[3]), (n2[2], n2[3])
-    base_line = [k for k in (fp[1], fp[2]) if all(collinear(m[k[0]], m[k[1]], m[x]) for x in b1 + b2)]
-    top_line = [k for k in (fp[1], fp[2]) if all(collinear(m[k[0]], m[k[1]], m[x]) for x in t1 + t2)]
+    base_line = [k for k in (fp[1], fp[2]) if all(collinear(m[k[0]], m[k[1]], m[x], ask=2) for x in b1 + b2)]
+    top_line = [k for k in (fp[1], fp[2]) if all(collinear(m[k[0]], m[k[1]], m[x], ask=2) for x in t1 + t2)]
     assert base_line and top_line and base_line != top_line
     fb = one_fact(v[0])
     assert fb == eq([seg(*b1)], [seg(*b2)])
@@ -2637,7 +2714,7 @@ def _divides_through(have, m, fig, through):
             continue
         if not set(fig) <= set(x) | set(y):
             continue
-        if collinear(m[cut[0]], m[cut[1]], m[through]):
+        if collinear(m[cut[0]], m[cut[1]], m[through], ask=2):
             return True
     return False
 
@@ -2698,9 +2775,9 @@ def _where(kind, args, m):
     if kind == "mid":
         return dist(q, ((a[0][0] + a[1][0]) / 2, (a[0][1] + a[1][1]) / 2)) < 1e-6
     if kind == "meet":            # on the straight lines a0a1 and a2a3
-        return collinear(a[0], a[1], q) and collinear(a[2], a[3], q)
+        return collinear(a[0], a[1], q, ask=2) and collinear(a[2], a[3], q, ask=2)
     if kind == "foot":            # foot of the perpendicular from a0 on the straight line a1a2
-        return collinear(a[1], a[2], q) and abs(dot(sub(a[0], q), sub(a[2], a[1]))) < 1e-6
+        return collinear(a[1], a[2], q, ask=2) and abs(dot(sub(a[0], q), sub(a[2], a[1]))) < 1e-6
     if kind == "bisectors_meet":  # on the bisectors of the angles a0 a1 a2 and a3 a4 a5
         def on_bis(x, v, z):
             if same_place(q, v):
@@ -2932,7 +3009,7 @@ def _covered(m, objs, x, y):
     par_ = lambda z: dot(sub(z, p), u) / L2
     iv = []
     for kind, a, b in objs:
-        if a not in m or b not in m or not (collinear(p, q, m[a]) and collinear(p, q, m[b])):
+        if a not in m or b not in m or not (collinear(p, q, m[a], ask=2) and collinear(p, q, m[b], ask=2)):
             continue
         ta, tb = par_(m[a]), par_(m[b])
         if kind == "seg":
@@ -3053,14 +3130,8 @@ def figure_findings(givens, steps, family=None):
     out = _figure_findings(givens, steps) + [
         f"step {k} produces a straight line nothing uses beyond its end" for k in dead_produces(givens, steps)]
     # no reading within the margin of its boundary (note 62 G2), as the
-    # builder refuses, at the scale the family's box sets (note 63 H5)
-    old = dict(BOX)
-    if family is not None:
-        BOX.update(scale=family.get("scale"))
-    try:
-        out += reading_findings(givens, steps)
-    finally:
-        BOX.update(old)
+    # builder refuses, at the figure's scale (note 64 J5)
+    out += reading_findings(givens, steps)
     # a supposition's argument has its own figure: the builder's refusals hold
     # there too (trace review 7 M2)
     for st in steps:

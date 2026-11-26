@@ -141,11 +141,12 @@ class Menus(unittest.TestCase):
         with self.assertRaises(AssertionError):
             T.Trace({"A": pt("A", 0, 0), "Z": pt("Z", 5e-8, 0)})        # given points at one place (review 6 M3)
 
-    def test_builder_refuses_a_drawn_place(self):
-        """The builder refuses a tool's point at a drawn place, under a new name
-        or the drawn point's own (review 6 M2; note 61 F3, review 8 M3)."""
+    def test_builder_refuses_a_given_place(self):
+        """The builder refuses a tool's point at a given point's place, under a
+        new name or the given point's own (review 6 M2; note 61 F3, review 8
+        M3); the given M on AB is stated on it (trace review 10 M5)."""
         import trace as T
-        g = {"A": pt("A", 0, 0), "B": pt("B", 1, 0), "M": pt("M", 0.5, 0), "sAB": {"seg": "AB"}}
+        g = {"A": pt("A", 0, 0), "B": pt("B", 1, 0), "M": pt("M", 0.5, 0), "sAB": {"seg": "AB"}, "l1": ["line", "AMB"]}
         t = T.Trace(g)
         with self.assertRaises(ValueError):
             t.tool("c.I10", [t.g("A"), t.g("B")], "N", "bisect AB")
@@ -311,6 +312,50 @@ class Menus(unittest.TestCase):
         t = T.Trace(g)
         with self.assertRaises(ValueError):
             t.step("g.point", [t.g("sAB"), t.g("A"), t.g("B")], "take E on AB", result=pt("E", 0.5, 0))
+
+    def test_item_readings_are_the_items(self):
+        """The box reads the item's figure: two drawn lines through a point
+        within the margin of one straight line are left out unless a snap
+        has stated them, whatever a method would draw (note 65 K1; review 10
+        S1, S3)."""
+        import solve
+        p = {"k": 4, "th1": 10, "th2": 100, "th3": 189.2, "th4": 300, "turn_deg": 0}
+        for i in range(5, 23):
+            p[f"th{i}"] = 0
+        q = solve._snap_about(dict(p))
+        self.assertEqual(q["on"], ["ABF"])          # the lines at 10° and 189.2° are one
+        self.assertEqual(q["th3"], 190)
+        g = {"B": pt("B", 0, 0), "A": pt("A", 1, 0), "E": pt("E", -1, 0.01), "sBA": {"seg": "BA"}, "sBE": {"seg": "BE"}}
+        self.assertTrue(any(P.within_margin(d) for d, _ in P.item_readings(g)))
+        g["l1"] = ["line", "ABE"]
+        g["E"] = pt("E", -1, 0)
+        self.assertFalse(any(P.within_margin(d) for d, _ in P.item_readings(g)))
+
+    def test_one_move_measure(self):
+        """A snap's move is measured on the points after the best similarity,
+        whatever the relation: a whole-figure turn or scaling is no move, and
+        a right-angle snap that jumps the apex is refused (note 65 K2; review
+        10 S2)."""
+        import solve
+        a = {"A": (0, 0), "B": (1, 0), "C": (0.5, 0.5)}
+        b = {k: (2 * x - y + 3, x + 2 * y) for k, (x, y) in a.items()}
+        self.assertAlmostEqual(P.snap_move(a, b, 1.0)[0], 0.0, places=6)
+        p = {"base": 0.8, "base_angle_deg": 45.49, "AD_over_AB": 0.2, "turn_deg": 0}
+        with self.assertRaises(solve.OutsideBox):
+            solve.SOLVERS["isosceles_perpendiculars_sum"](dict(p))
+
+    def test_point_on_line_reads_the_gap(self):
+        """Whether one point lies on the line of two others is measured by
+        that point's gap, not by the bend at a short arm (note 64 J2; review
+        10 M1)."""
+        log = []
+        P.READING.update(log=log, scale=1.0)
+        try:
+            P.on_ray((2.0, 0.05), (0, 0), (0.1, 0))
+        finally:
+            P.READING.update(log=None, scale=None)
+        off = [d for k, d, _ in log if k == "off a line"]
+        self.assertAlmostEqual(off[0], math.degrees(math.asin(0.05)), places=6)
 
 
 if __name__ == "__main__":

@@ -643,3 +643,25 @@ accepts each.
    grids generated from the declarations, `bp_snapdist2.py`,
    `rectcorner9.py`, `iso_anglesnap.py`, `about_freq.py` and
    `bp_wit26.py`. Then review again before Split.
+
+## Response (2026-11-26)
+
+Research note 65 settles O1, O2 and O3 from one requirement: the box is a
+function of the item and its parameters, so adding a method cannot change
+the sampled distribution.
+
+| Finding | What was done |
+|---|---|
+| O1, S3 | Note 65 K1. The item's readings are J2's forms over the item's figure: the given points and lines, with the construction the statement fixes where every correct answer draws it. They are every two points (apart), every point against every drawn segment it is not put on, within the segment's span (gap), and every two drawn segments through a point on different lines (bend). `productions.item_readings` computes them, and `box_check` runs it for every family. The parallelogram's answer line and its meetings with the sides are `solve.ANSWER`, built from the given figure. `_bp_witness` is removed. The parallelogram now leaves out 26 of 500 draws (5.2%, against the witness's 6.6%), each on the answer line through a corner or a meeting at a corner, and none on an undrawn line or point. |
+| S1 | Note 65 K1. `_snap_about` snaps any two lines within the margin of one straight line through B, whatever the method. Two pairs snap together, and a line within the margin of two others is left out (G4). The stated-line method takes the stated line wherever it falls round B. `about_freq.py`: 691 of 1,977 built draws have two lines within the margin, and all 691 are stated. `about_snap.py`'s (10, 189.2, 300, 100) states ABF. |
+| O2, S2 | Note 65 K2. Every snap's move is measured on the points of the given figure, after the similarity that best matches before and after, by F4 at the figure's scale (`productions.snap_move`). The solver wrapper runs it for every snapping family (`solve.FIGURE`), so the right-angle snap and the foot snap follow one rule. Base angles 44.51°–45.49° over 15 base and AD/AB pairs: 1,125 kept, 360 left out, largest kept move 0.988°. |
+| O3 | Note 65 K3. A point is named on the line of two others where the item's figure puts it there (a given segment or stated line, the fixed construction, or a stated snap); the relation is then measured by the gap. A bend beside an arm that is itself within the margin is charged to that pair's distance. Otherwise a bend within the margin is a collapse. |
+| M2 | Note 65 K4. The ratio rule binds the sides of the figure the item names, so `exterior_angles_four_right` bounds every side to at least a fifth of the longest. J5's floor rests on the canvas fitting the whole figure. The polygon's exclusions fall from 9% to 0 of 500. |
+| M1 | `collinear(..., ask=)`: where a reading asks whether one point lies on the line of two others, that point's gap is logged; `on_ray`, `between`, `incident` and the line tests pass it. `test_point_on_line_reads_the_gap`. |
+| M3 | `_snap_iso` takes `figure_scale` of `_iso_figure`, the same given figure the solver builds. |
+| M4 | `rec.meets` logs each end's gap from the other line through `incident`. |
+| M5 | The first test is renamed `test_builder_refuses_a_given_place`, and its fixture states AMB. |
+| M6 | Edge grids are built from the box itself: pairs of draws, one kept and one left out, are bisected to the boundary, and the full checks run at three points just inside. This reaches every boundary the box has, declared or found by the item's readings. 788 boundaries in 18 families: 0 failures. The other 16 families have no boundary inside their ranges. |
+| M7 | Every family states the item's readings and K2's move rule. The parallelogram's, the angles-about-a-point and the perpendiculars' texts are restated. The isosceles answer's apex is the method's free choice (it is not unique), so the method takes as its base the first side whose apex falls clear of the opposite corner, and the box cut on E is withdrawn. |
+| Method choices | Under K1 a method's reading within the margin is its own failure. The parallelogram method's three such draws per 500 are removed by its free choice of diagonal: it takes the one whose ends lie farther from the line through E and the centre. |
+| Rerun | 34 problems, 860 picks, no stored trace changed; 30 menu tests and 70 procedure tests pass; `check.py` fails only on Split and Anchor. Sweeps of 500 per family (constrained generators where a family has constraints): 0 failures in 34 families. Box exclusions per 500: parallelogram 26, perpendiculars 18, intersecting lines 13, two triangles 13, rectangle 11, parallels 11, angles about a point 8, oblong 6, quadrilateral 6, least perimeter 4, no common segment 4, perpendicular shortest 3, supplemental angles 3, midpoints 2, bisected diagonals 2, all others 0. Edge grids: 788 boundaries, 0 failures. |

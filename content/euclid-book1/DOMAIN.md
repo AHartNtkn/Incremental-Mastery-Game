@@ -210,12 +210,15 @@ the one slot's weight, ½ each (H4, as amended).
   words exclude a place (`rectangle_point_squares`: P is joined to the four
   corners, and a straight line joins two different points, so P is not a
   corner). Position and scale are free, and the canvas fixes them at
-  translation. The given figure is itself read, at the margin of note 64
-  (J2–J5): a configuration where two given points are within the margin of
-  one place, or a given point is within the margin of a drawn given
-  straight line the statement does not put it on, is left out
-  (`productions.box_check`), unless a family's snap puts the point on that
-  line and states it.
+  translation. The item's figure is itself read, at the margin of note 64 (J2–J5),
+  by the readings of note 65 K1: a configuration where two of its points
+  are within the margin of one place, a point is within the margin of a
+  drawn segment the statement does not put it on, or two drawn segments
+  through a point are within the margin of one straight line, is left out
+  (`productions.box_check`, `item_readings`), unless a family's snap puts
+  the figure on that relation and states it. The item's figure is the
+  given points and lines with the construction the statement fixes, never
+  what a method draws.
 - A construction the item's hypothesis states as made ("if AD be joined",
   "perpendiculars be let fall", "the middle points are joined") is part of
   the given figure: its lines are given segments, and what the hypothesis

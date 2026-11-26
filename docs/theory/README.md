@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **65**.
+Next free number: **66**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -67,6 +67,7 @@ Next free number: **65**.
 | [62](62-which-relations-snap-resolution.md) | Claude's research | Applied | A family declares exactly the exact relations some reading depends on, found by a reading check run on every trace; a relation is measured on every point that shows it; two relations snap together only where their joint relation is within the margin, else the configuration is left out. |
 | [63](63-measuring-three-points-on-a-line-resolution.md) | Claude's research | Superseded in part | Three points on one line are measured as a point off a line the figure draws (no undrawn chord); a gap subtends asin(gap / scale); the scale is a length the box bounds; a method's free extents keep its readings out of the margin. H1, H2 and H5 are replaced by note 64. |
 | [64](64-one-measure-for-every-reading-resolution.md) | Claude's research | Applied | Each exact relation has one measure fixed by its form (a point at a point or on a line by its gap; an angle collapse by the bend read on the shorter arm), and each reading by the form of what it reads, with nothing drawn counted; a narrow reading is charged only to relations it bounds that are themselves within the margin; a snap moves in the figure and never more than the margin; the scale is the shortest given length, never under a fifth of the longest; a method's reading never cuts the box; a sweep is a test at a stated risk. |
+| [65](65-the-items-readings-and-the-snaps-move-resolution.md) | Claude's research | Applied | The box's readings are a construction over the item's figure (the given points and lines, and the construction the statement fixes), fixed before any trace, so no method's choice gates a snap or cuts the box; every snap's move is measured on the points after the best similarity, whatever the relation, and must be within the margin; a point is named on a line where the item's figure puts it there, and a bend beside an arm within the margin is charged to that pair; the ratio rule binds the sides of the figure the item names, and J5's floor rests on the canvas fitting the whole figure. |
 | [40](40-worked-solution-rules-review.md) | Claude's review | Applied | §7.16 rules 8–13; `procedure/check.py`, gate G10. |
 | [43](43-open-problem-declaring-the-base.md) | Question | Answered | Common base and placement without learner data. |
 | [43 resolution](43-declaring-the-base-resolution.md) | Answer | Applied | Note 15 §7.15 item 6 and §7.8 item 4; `procedure/check.py` (B = direct gesture primitives). Placement (Q3) not built. |
