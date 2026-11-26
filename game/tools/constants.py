@@ -294,28 +294,44 @@ def prefix_bounds(transcript):
     return dict(zip(["PREFIX_FRAME_COST", "PREFIX_MEAN_FRAMES", "PREFIX_V_FLOOR", "PREFIX_V_LESSON"], vals))
 
 
-def coin_ladder_admissible(beta, k, theta, invest_goal_ratio):
-    """Note 82 R1 and R2 (decision 'Coin prices scale with bought production, and puzzles pay on a bounded log
-    gap scale'): refuses unless 0 <= beta < 1, k^(1 - beta) > 1/theta and b_c/b_G <= theta - k^(beta - 1)."""
-    getcontext().prec = 50
-    b, kk, th, r = (Decimal(x.numerator) / Decimal(x.denominator) for x in (beta, k, theta, invest_goal_ratio))
-    if not 0 <= b < 1:
-        raise Refuse(f"note 82 R1 needs 0 <= beta < 1, got COIN_PRICE_EXPONENT = {beta}")
-    if not kk ** (1 - b) > 1 / th:
-        raise Refuse(f"note 82 R2 needs k^(1 - beta) > 1/theta: k = {k}, beta = {beta}, theta = {theta}")
-    if not r <= th - kk ** (b - 1):
-        raise Refuse(f"note 82 R2 needs b_c/b_G <= theta - k^(beta - 1) = {th - kk ** (b - 1):.6f}, got {invest_goal_ratio}")
-
-
-def coin_goal_base(hours, base, beta, s0):
-    """Note 82 R4: the cheapest rung costs h hours of income at the start of the game with full memory. One
-    opened building at production Î = base earns Î ln(1 + S0) a day and the price is b_G Î^beta, so
-    b_G = (h / 24) Î^(1 - beta) ln(1 + S0). Irrational in general: a Decimal at 50 digits."""
-    getcontext().prec = 50
-    d = lambda x: Decimal(x.numerator) / Decimal(x.denominator)
-    if not (hours > 0 and base > 0):
-        raise Refuse(f"note 82 R4 needs h > 0 and a positive base production, got {hours}, {base}")
-    return d(hours) / 24 * (d(base).ln() * (1 - d(beta))).exp() * (1 + d(s0)).ln()
+def coin_reference_schedule(days, k, return_days, lead_days):
+    """Note 85 Rule S on a toy reference path (a labelled stand-in until the planner simulator's class run
+    exists, decision 'Coin levels per building, priced on the reference path, and puzzle bonuses summed').
+    The toy: one lesson a day for `days` days, so building i is built on day i at the initial amplifier
+    m = ln(1 + S0), F = 1, no monuments. Income is u m sum_i k^(l_i - 1) over opened buildings, so the whole
+    path is exact in units of u m. Each day, after building, the reference buys the cheapest open level it can
+    afford (oldest building first on ties), repeatedly; the frontier's next level, not yet priced, is offered
+    at delta_- Y_ref(t) and that price is fixed when the reference first buys it, at t = t_l. Coins then
+    accrue for one day. Returns
+    (price coefficients in units of u m, gates in node-days, l_max): p(l) = delta_- Y_ref(t_l),
+    tau(l) = L_ref(t_l - delta_+) (0 when t_l < delta_+), L_ref(t) = sum over buildings of (t - t_i)."""
+    if not k > 1:
+        raise Refuse(f"note 85 needs a level factor k > 1, got COIN_LEVEL_FACTOR = {k}")
+    if not (days >= 1 and days.denominator == 1 and return_days > 0 and lead_days >= 0):
+        raise Refuse(f"note 85 Rule S toy needs a whole number of days >= 1 and delta_- > 0, delta_+ >= 0")
+    levels, prices, times, coins = [], [], [], Fraction(0)
+    income = lambda: sum((k ** (l - 1) for l in levels if l >= 1), Fraction(0))
+    for t in range(int(days)):
+        levels.append(0)
+        while True:
+            frontier = len(prices)
+            # an open level: the next level of any building; a level not yet priced (the frontier's next) is
+            # priced at delta_- Y_ref now, the moment the reference first reaches it
+            offers = [(prices[l] if l < frontier else return_days * income(), i) for i, l in enumerate(levels)]
+            cost, i = min(offers)
+            if cost > coins:
+                break
+            if levels[i] == frontier:
+                prices.append(cost); times.append(t)
+            coins -= cost; levels[i] += 1
+        coins += income()
+    l_max = len(prices)
+    built = lambda t: sum((t - i for i in range(int(days)) if i <= t), 0)
+    gates = [Fraction(built(t - lead_days)) if t >= lead_days else Fraction(0) for t in times]
+    p = prices[:l_max]
+    if any(b < a for a, b in zip(p, p[1:])):
+        raise Refuse(f"note 85 Rule S: prices must not decrease along the line, got {p}")
+    return p, gates, l_max
 
 
 # Upper bounds are written as the smallest double at or above the certified value, so the game never
@@ -359,13 +375,18 @@ def derive(v, kind):
     store = v["TUNING.storeBuildings"]
     put("TUNING.freedShare", 2 - store, "theory/13: a full storehouse plus the freed share covers exactly a second building", ["TUNING.storeBuildings"])
     put("TUNING.startBuildings", store, "a new town starts with a full storehouse", ["TUNING.storeBuildings"])
-    coin = ["COIN_PRICE_EXPONENT", "COIN_LADDER_FACTOR", "COIN_INCENTIVE_THETA", "COIN_INVEST_GOAL_RATIO"]
-    coin_ladder_admissible(*(v[n] for n in coin))
-    goal = coin_goal_base(v["COIN_GOAL_HOURS"], v["COIN_BASE_PRODUCTION"], v["COIN_PRICE_EXPONENT"], fsrs_initial_stability(v["W"]))
-    goal_uses = ["COIN_GOAL_HOURS", "COIN_BASE_PRODUCTION", "COIN_PRICE_EXPONENT", "W"]
-    put("COIN_GOAL_BASE", goal, "note 82 R4: b_G = (h / 24) Î^(1 - beta) ln(1 + S0), the cheapest rung at h hours of one opened building's income at the start with full memory", goal_uses)
-    put("COIN_INVEST_BASE", Decimal(v["COIN_INVEST_GOAL_RATIO"].numerator) / Decimal(v["COIN_INVEST_GOAL_RATIO"].denominator) * goal,
-        "note 82 R2: b_c = (b_c/b_G) b_G, admitted by R1 and R2 at the ladder factor and theta", goal_uses + coin)
+    coef, gates, _ = coin_reference_schedule(v["COIN_TOY_DAYS"], v["COIN_LEVEL_FACTOR"], v["COIN_RETURN_DAYS"],
+                                             v["COIN_GATE_LEAD_DAYS"])
+    getcontext().prec = 50
+    um = Decimal(v["COIN_BASE_PRODUCTION"].numerator) * (1 + dec(fsrs_initial_stability(v["W"]))).ln()
+    toy = ["COIN_TOY_DAYS", "COIN_LEVEL_FACTOR", "COIN_RETURN_DAYS", "COIN_GATE_LEAD_DAYS"]
+    put("COIN_LEVEL_PRICES", [dec(c) * um if c else Fraction(0) for c in coef],
+        "note 85 Rule S, STAND-IN on a toy reference path (one lesson a day for COIN_TOY_DAYS days, new buildings at "
+        "m = ln(1 + S0), F = 1, no monuments, cheapest affordable level first): p(l) = delta_- Y_ref(t_l), level 1 "
+        "free since Y_ref(t_1) = 0; replaced by the planner simulator's class run", toy + ["COIN_BASE_PRODUCTION", "W"])
+    put("COIN_LEVEL_GATES", gates,
+        "note 85 Rule S, STAND-IN on the same toy path: tau(l) = L_ref(t_l - delta_+) node-days (0 when "
+        "t_l < delta_+); the list's length is l_max, the toy frontier at its last day", toy)
     rules = {"PREFIX_FRAME_COST": "price per capped frame (node-days), upper bound",
              "PREFIX_MEAN_FRAMES": "mean number of frames, upper bound",
              "PREFIX_V_FLOOR": "initial potential from the floor, upper bound",
