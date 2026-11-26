@@ -908,7 +908,7 @@ def verify_difficulty_preparation():
     print("C2 difficulty: the two exact seed classes are disjoint; five spaced Goods reach the cap")
 
 
-def recovery_density(price, threshold, exception_cost):
+def recovery_potentials(price, threshold, exception_cost, ceiling, starts):
     """Construct a decreasing density paying for the largest possible Good increment."""
     exponent, anchor = I("0.1367"), I("5.1618")
     factor = growth*(I(11)-anchor)*I("1.0461")
@@ -917,9 +917,9 @@ def recovery_density(price, threshold, exception_cost):
     ends = [Decimal("0.05")]
     slopes, areas = [], [I(0)]
 
-    while ends[-1] < cap.lo:
+    while ends[-1] < ceiling:
         left = ends[-1]
-        boundary = threshold if left < threshold else cap.lo
+        boundary = min(threshold, ceiling) if left < threshold else ceiling
         right = min(left*Decimal("1.02"), boundary)
         low, high = I(left), I(right)
 
@@ -949,15 +949,20 @@ def recovery_density(price, threshold, exception_cost):
         slopes.append(I(density))
         areas.append(areas[-1]+I(density)*(high-low))
         ends.append(right)
-    # A cap start can use the last cell; the test at the threshold can
-    # use the cell beginning there. All densities are bounded on this domain.
-    return areas[-1]
+    # Integrate the piecewise-constant density from each requested start.
+    values = []
+    for start in starts:
+        j = bisect_right(ends, start)-1
+        values.append(areas[-1]-areas[j]-slopes[j]*(I(start)-I(ends[j])))
+    return values
 
 
 def verify_isolated_cap_omissions(sharing):
     price, band_price, charge = I("0.0000494"), I("0.0000634"), I("0.0000155")
-    assert recovery_density(price, cap.lo, I(0)).hi < 3
-    recovery = recovery_density(band_price, Decimal(3000), charge)
+    floor = Decimal("0.05")
+    singleton, = recovery_potentials(price, cap.lo, I(0), cap.lo, [floor])
+    assert singleton.hi < 3
+    recovery, = recovery_potentials(band_price, Decimal(3000), charge, cap.lo, [floor])
     assert (recovery+I(12)*band_price).hi < Decimal("0.961")
 
     scale = I(9)*cap
@@ -1004,6 +1009,81 @@ def verify_isolated_cap_omissions(sharing):
           "and gain-tie cross-grade premium <", grade_premium.hi)
     print("C2 stationary alternating deficit <", deficit.hi,
           "and isolated age-one cap tests in three full days/day >", windows.lo)
+    verify_strong_peer_returns(deficit, price)
+
+
+def verify_strong_peer_returns(deficit, price):
+    scale, anchor, kappa = I(9)*cap, I("5.1618"), I("0.969")
+    fresh = scale*(one+one/scale).ln()
+    miss = one/(one+scale)
+    # Only an age-one root with fresh peers can give a day near optimal gain.
+    core_deficit, time_credit = I("0.0000608"), I("0.0000006")
+    daily = deficit+time_credit
+
+    def day_deficit(strength, age):
+        c = I(9)*I(strength)
+        return fresh-c*(one+one/(c+I(age))).ln()
+
+    first_missing, age_two, age_three = [day_deficit(3650, age) for age in (1, 2, 3)]
+    assert min(age_two.lo, (I(2)*first_missing).lo) > core_deficit.hi > daily.hi
+    assert (day_deficit(1215, 0)+first_missing).lo > core_deficit.hi
+    assert day_deficit(2190, 1).lo > core_deficit.hi
+    # At age three the entire outstanding tag interval already pays its cost.
+    assert (first_missing+age_two+age_three-I(3)*daily).lo > 0
+    assert (day_deficit(1215, 0)+first_missing).lo > daily.hi
+    assert (I(2)*daily-first_missing).hi < Decimal("0.0000913")
+    upper_recovery, after_lapse, lesson_recovery = recovery_potentials(
+        I("0.0000913"), cap.lo, I(0), Decimal(1215), [Decimal("0.05"), Decimal(25), Decimal("3.7145")]
+    )
+    assert lesson_recovery.lo > Decimal("0.659")
+    assert upper_recovery.hi < Decimal("0.866") and after_lapse.lo > Decimal("0.49")
+    lapse_upper = (I("2.1072")*I("5.1618").power(I("-0.0793"))
+                   *((one+cap).power(I("0.3246"))-one)*(I("1.587")*I(2)/I(9*2190)).exp())
+    lapse_lower = lapse*((one+I(2190)).power(I("0.3246"))-one)
+    assert lapse_lower.lo > 18 and lapse_upper.hi < 25
+    immediate = (daily-first_missing)/miss-after_lapse
+    delayed = (I(2)*daily-first_missing-age_two)*(scale+I(2))/I(2)-after_lapse
+    assert delayed.hi < 0 and immediate.hi < Decimal("0.497")
+    # An unfinished interval has at most its first day's positive excess.
+    assert (upper_recovery+daily-first_missing).hi < Decimal("0.8661")
+    # Sum the available credit on subcap tests along a growing strength
+    # trajectory. Each lapse restarts the difficulty-cooling allowance.
+    def surplus_at(strength):
+        c = I(9)*I(strength)
+        return (daily-day_deficit(strength, 1)-after_lapse/(c+one)).maximum(I(0))
+    assert surplus_at(2800).hi == 0
+    growth_floor = (growth*(I(11)-anchor)*cap.power(I("-0.1367"))*I("1.0461")
+                    /(I(9)+one/I(2800)))
+    cooling = (I(10)-anchor)/((I(11)-anchor)*(one-kappa))
+    area = sum((I(5)*surplus_at(right) for right in range(2805, 3651, 5)), I(0))
+    subcap_cost = (one+cooling)*surplus_at(3650)+area/growth_floor
+    lapse_factor = one+(one-fresh)/price
+    adjusted_time = time_credit-subcap_cost*lapse_factor*deficit
+    factor = one+subcap_cost*lapse_factor
+    boundary_cost = (upper_recovery+daily-first_missing
+                     +I(5)*subcap_cost*(one+(one-fresh)*(one+I(5)/price)))
+    assert subcap_cost.hi < Decimal("0.00559")
+    assert (adjusted_time/factor).lo > Decimal("0.00000016")
+    assert (boundary_cost/factor).hi < Decimal("0.93")
+    assert (immediate/factor).hi < Decimal("0.492")
+    assert (adjusted_time/immediate).lo > Decimal("0.00000032")
+    strong_tests = I("0.00000032")/miss
+    rejected_tests = I(100)*I("0.000079")+I("2.3e-23")*I("0.000079")/(I("1e-18")*miss)
+    assert (strong_tests-rejected_tests).lo > Decimal("0.0025")
+    # At full admission the last lesson already has an outstanding
+    # recovery. A capped age-one lapse also needs one test per 1/q
+    # calendar days in expectation, even for a bounded stopping rule.
+    admission_cost = I(5)*(I(5)*fresh-deficit)-I(10)*fresh
+    lesson = I(9)*I("3.7145")
+    quick_reward = sum((I(4-a)*lesson*(one+one/(lesson+I(a))).ln() for a in range(4)), I(0))
+    admission_cost += (I(10)*fresh-quick_reward).minimum(fresh-deficit)
+    per_mark = immediate-adjusted_time/miss
+    assert per_mark.lo > 0
+    assert ((boundary_cost-lesson_recovery+I(31)*per_mark)/factor).hi < admission_cost.lo
+    print("C2 accumulated subcap credit per lapse <", subcap_cost.hi,
+          "and capped tests with strong peers: required lapse rate >", (adjusted_time/immediate).lo)
+    print("C2 high-reward morning: loss needed to recover after a short lapse >", after_lapse.lo,
+          "and excess credited per immediate lapse <", immediate.hi)
 
 
 def verify_clamp_calendars(shared_price, omission_price):

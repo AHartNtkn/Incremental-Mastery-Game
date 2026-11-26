@@ -967,3 +967,7 @@ For problem 49, Codex bounded the cost per omitted review by integrating the rec
 ## 2026-11-26. Bound stopped surplus through the first isolated capped lapse
 
 On L1, Codex bounded expected reward above optimal gain by 5.312 node-days through any bounded stop up to the first isolated capped lapse, with an additional cost proportional to elapsed time. Every gain-optimal policy from empty sees these lapses infinitely often almost surely. The first-lapse recursion tests finiteness on physical post-lapse states and gives an explicit deadline error for each bounded terminal payment. The full bias maximum still depends on behavior across repeated returns. The interval check reproduces the endpoint, time and cross-grade price bounds from the C2 recovery calculation. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#first-isolated-lapse)
+
+## 2026-11-26. Locate capped lapses with four strong peers on L1
+
+For problem 49, Codex proved that every gain-optimal L1 scheduler from empty revisits a state with one newly lapsed capped root and four peers of strength above 1215 days. The interval certificate prices the recovery of the lapsed root and sums the available reward on tests below the cap between consecutive lapses. A bounded reporting tree needs a positive-probability path to at least 32 such marks to earn positive expected excess from empty. This localizes the return calculation for maximum bias; the unrestricted limit remains open. [Proof and numerical bounds](theory/49-planner-certificates-and-quitting-resolution.md#strong-peers)
