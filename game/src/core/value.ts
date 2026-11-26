@@ -20,7 +20,10 @@
 // records the course guarantees of note 49. In regime H the rollout instead
 // sums undiscounted days (rDayFlat) and scores its leaf with note 49's prefix
 // midpoint (prefix.ts), whose ratios meet the factor-of-ten target (decision
-// 2026-11-26 "Problem 49 answered"); the discount stays only below it.
+// 2026-11-26 "Problem 49 answered"). In regime L (every lesson fits, below the
+// hold budget) the rollout sums undiscounted days and scores its leaf with the
+// basket rule's relative value (relative-value.ts, note 75). The discount stays
+// only below B_lesson.
 
 import { RHO, S0, S_MAX, recall, sLapse, sSuccess } from "./memory";
 import { frontier, nodeLearned, readiness, type Model, type SimState } from "./planner";
@@ -32,7 +35,7 @@ const B_DAY = (1 - BETA) / DELTA; // discount mass of one day
 const Z = (BETA * RHO) / (1 - BETA * (1 - RHO));
 
 /** The midpoint of cell c, in cell widths from the start (the midpoint rule). */
-const cellMid = (c: number) => c + 0.5;
+export const cellMid = (c: number) => c + 0.5;
 
 /** ∫_{t0}^{t1} e^{-δt} f(t) dt by equal discount-mass cells (midpoint rule); t1 may be Infinity. */
 export function discInt(f: (t: number) => number, t0: number, t1: number, cells = CELLS): number {
