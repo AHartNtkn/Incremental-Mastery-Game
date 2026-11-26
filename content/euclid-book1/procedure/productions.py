@@ -1316,6 +1316,62 @@ reg("c.I11", "execute", arity=5, check=lambda v, r: _tool_point(v, r, _want_I11_
 
 
 
+
+def _I33(v):
+    """I.33: straight lines joining the ends of equal and parallel straight lines
+    towards the same parts are equal and parallel. Inputs: AB = CD, AB parallel
+    to CD, then A, B, C, D with A, C at the same end (AC, BD the joining lines),
+    then any points the parallel is written with."""
+    fe, fp = one_fact(v[0]), one_fact(v[1])
+    a, b, c, d = v[2:6]
+    A, B, C, D = names(v[2:6])
+    m = coords(v)
+    assert fe == eq([seg(A, B)], [seg(C, D)])
+    assert lines_match(fp, m, (A, B), (C, D))
+    assert dot(sub(xy(b), xy(a)), sub(xy(d), xy(c))) > 0     # towards the same parts
+    return [eq([seg(A, C)], [seg(B, D)]), par(A + C, B + D)]
+
+
+def _I35_36(v):
+    """I.35/I.36: parallelograms on the same base, or on equal bases in one
+    straight line, and between the same parallels are equal. Inputs: the bases'
+    equality (the base twice for one base), the parallel, the two parallelograms,
+    then their vertices in the parallelograms' order, then any points the
+    parallel is written with. Each parallelogram's first two vertices are its base."""
+    fb, fp, p1, p2 = (one_fact(x) for x in v[:4])
+    assert p1[0] in ("pg", "sq", "rect", "rh") and p2[0] in ("pg", "sq", "rect", "rh")
+    q1, q2 = v[4:8], v[8:12]
+    n1, n2 = names(q1), names(q2)
+    assert fig_name("pg", n1) == p1[1] and fig_name("pg", n2) == p2[1]
+    m = coords(v)
+    b1, b2 = (n1[0], n1[1]), (n2[0], n2[1])
+    t1, t2 = (n1[2], n1[3]), (n2[2], n2[3])
+    base_line = [k for k in (fp[1], fp[2]) if all(collinear(m[k[0]], m[k[1]], m[x]) for x in b1 + b2)]
+    top_line = [k for k in (fp[1], fp[2]) if all(collinear(m[k[0]], m[k[1]], m[x]) for x in t1 + t2)]
+    assert fp[0] == "par" and base_line and top_line and base_line != top_line
+    if set(b1) != set(b2):
+        assert fb == eq([seg(*b1)], [seg(*b2)])
+    return eq([quad(*n1)], [quad(*n2)])
+
+
+def _sq_figure(v):
+    """The square described on a straight line is the square on it (Def. 30 with
+    I.46): the square figure ABCD is the square on its side AB. Inputs: the square,
+    then the two ends of one of its sides."""
+    f = one_fact(v[0])
+    assert f[0] == "sq"
+    X, Y = names(v[1:3])
+    nm = f[1]
+    sides = {frozenset((nm[i], nm[(i + 1) % 4])) for i in range(4)}
+    assert frozenset((X, Y)) in sides
+    return eq([quad(*nm)], [sq(X, Y)])
+
+
+reg("I.33", "infer", arity=None, run=_I33)
+reg("I.35", "infer", arity=None, run=_I35_36)
+reg("I.36", "infer", arity=None, run=_I35_36)
+reg("lem.square_figure", "infer", arity=3, run=_sq_figure)
+
 # ---- indirect proof (note 51): contradiction and the denial of unequals
 
 def _whole_part_sum(v):

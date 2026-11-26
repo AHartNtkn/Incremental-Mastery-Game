@@ -961,6 +961,128 @@ def equiangular(params):
     return g, [("after_I6", t)]
 
 
+# ---------------------------------------------------------------- square_midpoint_squares
+
+@solver("square_midpoint_squares")
+def square_midpoints(params):
+    s = params["side"]
+    A0, B0, C0, D0 = (0, 0), (s, 0), (s, s), (0, s)
+    mid = lambda p, q: ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
+    g = place([("A", A0), ("B", B0), ("C", C0), ("D", D0), ("E", mid(A0, B0)), ("F", mid(B0, C0)),
+               ("G", mid(C0, D0)), ("H", mid(D0, A0))], params["turn_deg"])
+    g.update(segs("AB", "BC", "CD", "DA", "EF", "FG", "GH", "HE"))
+    g.update(h1=["sq", P.fig_name("sq", "ABCD")],
+             h2=eq([seg("A", "E")], [seg("E", "B")]), h3=eq([seg("B", "F")], [seg("F", "C")]),
+             h4=eq([seg("C", "G")], [seg("G", "D")]), h5=eq([seg("D", "H")], [seg("H", "A")]),
+             goal=eq([P.sq("E", "F"), P.sq("F", "G"), P.sq("G", "H"), P.sq("H", "E")],
+                     [P.quad("A", "B", "C", "D"), P.quad("A", "B", "C", "D")]))
+    t, (A, B, C, D, Ee, F, G, H) = setup(g, *"ABCDEFGH")
+    sqr = t.g("h1")
+    sAE = [seg("A", "E")]
+    # the halves of the sides are all equal
+    def halves(X, M, Y, h, out, reason):
+        w = t.step("fig.seg_sum", [X, M, Y], f"{reason} lies on the side, so the side is made up of its two parts")
+        return t.step("ax.subst", [w, h], "the two parts are equal", out=out)
+    hAB = halves(A, Ee, B, t.g("h2"), seg("B", "E"), "E")
+    hBC = halves(B, F, C, t.g("h3"), seg("C", "F"), "F")
+    hDC = halves(D, G, C, t.g("h4"), seg("C", "G"), "G")
+    hAD = halves(A, H, D, t.g("h5"), seg("D", "H"), "H")
+    sAB_CD = t.step("def.square", [sqr], "the sides of a square are equal: AB equals CD", result=eq([seg("A", "B")], [seg("C", "D")]))
+    sAB_AD = t.step("def.square", [sqr], "AB equals AD", result=eq([seg("A", "B")], [seg("A", "D")]))
+    sAD_BC = t.step("def.square", [sqr], "AD equals BC", result=eq([seg("A", "D")], [seg("B", "C")]))
+    def equal_halves(h1, sides, h2, reason):
+        x = t.step("ax.trans", [h1, sides], "equal sides")
+        x = t.step("ax.trans", [x, h2], "so twice the one half equals twice the other")
+        return t.step("ax.halves", [x], reason)
+    eAE_DG = equal_halves(hAB, sAB_CD, hDC, "halves of equals are equal: AE equals DG")
+    eAE_AH = equal_halves(hAB, sAB_AD, hAD, "halves of equals are equal: AE equals AH")
+    eAH_BF = equal_halves(hAD, sAD_BC, hBC, "halves of equals are equal: AH equals BF")
+    # the lines through the midpoints
+    pAB_CD = t.step("def.parallelogram", [sqr], "the opposite sides of the square are parallel: AB is parallel to DC", result=P.par("AB", "CD"))
+    pAD_BC = t.step("def.parallelogram", [sqr], "AD is parallel to BC", result=P.par("AD", "BC"))
+    jEG = t.step("g.join", [Ee, G], "join EG")
+    jHF = t.step("g.join", [H, F], "join HF")
+    k1 = t.step("I.33", [eAE_DG, pAB_CD, A, Ee, D, G, B, C], "AE and DG are equal and parallel, so AD and EG, which join their ends, are equal and parallel")
+    pAD_EG = pick(k1, P.par("AD", "EG"))
+    k2 = t.step("I.33", [eAH_BF, pAD_BC, A, H, B, F, D, C], "AH and BF are equal and parallel, so AB and HF, which join their ends, are equal and parallel")
+    pAB_HF = pick(k2, P.par("AB", "HF"))
+    pEG_BC = t.step("I.30", [pAD_EG, pAD_BC, A, D, Ee, G, B, C], "EG and BC are both parallel to AD, so EG is parallel to BC")
+    pHF_DC = t.step("I.30", [pAB_HF, pAB_CD, A, B, H, F, C, D], "HF and DC are both parallel to AB, so HF is parallel to DC")
+    O = t.step("g.mark", [jEG, jHF, Ee, G, H, F], "mark O where EG and HF cross", result=pt("O", *_meet(t, "E", "G", "H", "F")))
+    # the four parallelograms
+    pg1 = t.step("def.parallelogram_from", [A, Ee, O, H, pAB_HF, pAD_EG, B, F, D, G], "AEOH has its opposite sides parallel, so it is a parallelogram")
+    pg2 = t.step("def.parallelogram_from", [Ee, B, F, O, pAB_HF, pEG_BC, A, H, G, C], "EBFO has its opposite sides parallel, so it is a parallelogram")
+    pg3 = t.step("def.parallelogram_from", [O, F, C, G, pHF_DC, pEG_BC, H, D, Ee, B], "OFCG has its opposite sides parallel, so it is a parallelogram")
+    pg4 = t.step("def.parallelogram_from", [H, O, G, D, pHF_DC, pAD_EG, F, C, Ee, A], "HOGD has its opposite sides parallel, so it is a parallelogram")
+    # AEOH is the square on AE
+    o34 = t.step("I.34", [pg1], "the opposite sides and angles of the parallelogram AEOH are equal")
+    rDAB = t.step("def.square", [sqr], "the angle DAB of the square is right", result=eq([ang("D", "A", "B")], ["R"]))
+    x = t.step("fig.same_angle", [B, A, D, Ee], "E is on AB, so the angle DAE is the angle DAB")
+    x = t.step("ax.trans", [rDAB, x], "so the angle DAE is a right angle")
+    y = t.step("fig.same_angle", [D, A, Ee, H], "H is on AD, so the angle HAE is the angle DAE")
+    rHAE = t.step("ax.trans", [x, y], "so the angle HAE is a right angle")
+    x = t.step("I.29.int", [pAD_EG, D, H, G, O, A, Ee], "AE falls on the parallels AD and EG: the interior angles HAE and AEO together equal two right angles")
+    x = t.step("ax.subst", [x, rHAE], "the angle HAE is a right angle", out=ang("H", "A", "E"))
+    rAEO = t.step("ax.cancel", [x], "take one right angle from both: the angle AEO is a right angle")
+    rOHA = t.step("ax.trans", [rAEO, pick(o34, eq([ang("A", "E", "O")], [ang("O", "H", "A")]))], "the opposite angle OHA equals it, so it is a right angle")
+    rEOH = t.step("ax.trans", [rHAE, pick(o34, eq([ang("H", "A", "E")], [ang("E", "O", "H")]))], "the opposite angle EOH equals HAE, so it is a right angle")
+    sq1 = t.step("def.square_from", [A, Ee, O, H, pick(o34, eq([seg("A", "E")], [seg("O", "H")])),
+                                     pick(o34, eq([seg("A", "H")], [seg("E", "O")])), eAE_AH, rHAE, rAEO, rEOH, rOHA],
+                 "AEOH has its four sides equal and its four angles right angles: it is a square")
+    fAE = t.step("lem.square_figure", [sq1, A, Ee], "so the figure AEOH is the square on AE")
+    # the four parallelograms are equal
+    q12 = t.step("I.36", [t.g("h2"), pAB_HF, pg1, pg2, A, Ee, O, H, Ee, B, F, O, H, F], "AEOH and EBFO stand on the equal bases AE, EB between the parallels AB, HF: they are equal")
+    q23 = t.step("I.36", [t.g("h3"), pEG_BC, pg2, pg3, B, F, O, Ee, F, C, G, O, Ee, G], "EBFO and OFCG stand on the equal bases BF, FC between the parallels BC, EG: they are equal")
+    q14 = t.step("I.36", [t.g("h5"), pAD_EG, pg1, pg4, H, A, Ee, O, D, H, O, G, Ee, G], "AEOH and HOGD stand on the equal bases HA, DH between the parallels AD, EG: they are equal")
+    q13 = t.step("ax.trans", [q12, q23], "both equal EBFO, so OFCG equals AEOH")
+    # the square ABCD is the four parallelograms
+    a1 = t.step("fig.area_split", [A, B, C, D, Ee, G], "EG divides ABCD into EBCG and GDAE")
+    a2 = t.step("fig.area_split", [Ee, B, C, G, F, O], "OF divides EBCG into EBFO and OFCG")
+    a3 = t.step("fig.area_split", [G, D, A, Ee, H, O], "OH divides GDAE into HOGD and AEOH")
+    x = t.step("ax.subst", [a1, a2], "put EBFO and OFCG for EBCG", out=P.quad("E", "B", "C", "G"))
+    x = t.step("ax.subst", [x, a3], "put HOGD and AEOH for GDAE", out=P.quad("G", "D", "A", "E"))
+    x = t.step("ax.subst", [x, q12], "put AEOH for its equal EBFO", out=P.quad("E", "B", "F", "O"))
+    x = t.step("ax.subst", [x, q13], "put AEOH for its equal OFCG", out=P.quad("O", "F", "C", "G"))
+    x = t.step("ax.subst", [x, q14], "put AEOH for its equal HOGD", out=P.quad("H", "O", "G", "D"))
+    for _ in range(4):
+        x = t.step("ax.subst", [x, fAE], "put the square on AE for its equal AEOH", out=P.quad("A", "E", "O", "H"))
+    whole = t.step("ax.doubles", [x], "twice the square ABCD is eight times the square on AE")
+    # each square on a side of EFGH is twice the square on AE
+    eq_AE = {}
+    eq_AE["AH"] = eAE_AH
+    eq_AE["BE"] = t.g("h2")
+    eq_AE["BF"] = t.step("ax.trans", [eAE_AH, eAH_BF], "BF equals AH, which equals AE")
+    eq_AE["CF"] = t.step("ax.trans", [eq_AE["BF"], t.g("h3")], "FC equals BF, which equals AE")
+    eq_AE["DG"] = eAE_DG
+    eq_AE["CG"] = t.step("ax.trans", [eAE_DG, t.g("h4")], "CG equals GD, which equals AE")
+    eq_AE["DH"] = t.step("ax.trans", [eAE_AH, t.g("h5")], "DH equals HA, which equals AE")
+    sqs = {k: t.step("lem.sq_of_equal", [v], f"{k[0]}{k[1]} equals AE, so the squares on them are equal") for k, v in eq_AE.items()}
+    def corner(V, X, Y, right, a, b):
+        """At the corner V, with X on one side and Y on the other, the angle XVY being right."""
+        q = t.step("I.47", [right], f"{X}{V}{Y} is right-angled at {V}: the square on {X}{Y} equals the squares on {V}{X} and {V}{Y}")
+        for k in (a, b):
+            if k is None:
+                continue
+            q = t.step("ax.subst", [q, sqs[k]], "put the square on AE for its equal", out=P.sq(*k))
+        return q
+    def right_at(X0, V, Y0, X, Y, reason0):
+        r = t.step("def.square", [sqr], reason0, result=eq([ang(X0, V, Y0)], ["R"]))
+        x = t.step("fig.same_angle", [t.g(X0), t.g(V), t.g(Y0), t.g(X)], f"{X} is on {V}{X0}, so the angle {X}{V}{Y0} is the angle {X0}{V}{Y0}")
+        r = t.step("ax.trans", [r, x], f"so the angle {X}{V}{Y0} is a right angle")
+        x = t.step("fig.same_angle", [t.g(Y0), t.g(V), t.g(X), t.g(Y)], f"{Y} is on {V}{Y0}, so the angle {X}{V}{Y} is the angle {X}{V}{Y0}")
+        return t.step("ax.trans", [r, x], f"so the angle {X}{V}{Y} is a right angle")
+    cB = corner("B", "E", "F", right_at("A", "B", "C", "E", "F", "the angle ABC of the square is right"), "BE", "BF")
+    cC = corner("C", "F", "G", right_at("B", "C", "D", "F", "G", "the angle BCD of the square is right"), "CF", "CG")
+    cD = corner("D", "G", "H", right_at("C", "D", "A", "G", "H", "the angle CDA of the square is right"), "DG", "DH")
+    cA = corner("A", "H", "E", rHAE, "AH", None)
+    x = t.step("ax.add", [cB, cC], "add: the squares on EF and FG", side=[P.sq("E", "F"), P.sq("F", "G")])
+    x = t.step("ax.add", [x, cD], "add the square on GH", side=[P.sq("E", "F"), P.sq("F", "G"), P.sq("G", "H")])
+    x = t.step("ax.add", [x, cA], "add the square on HE: the four squares are eight times the square on AE",
+               side=[P.sq("E", "F"), P.sq("F", "G"), P.sq("G", "H"), P.sq("H", "E")])
+    t.step("ax.trans", [x, whole], "both are eight times the square on AE: the squares on EF, FG, GH, HE together are twice the square ABCD")
+    return g, [("four_squares", t)]
+
+
 def main():
     dom = HERE.parent / "domain"
     fams = {f["id"]: f for f in json.loads((dom / "families.json").read_text())}
