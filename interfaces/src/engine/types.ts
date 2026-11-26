@@ -89,13 +89,21 @@ export type Translation = {
   types: Record<string, { mode: "drag" | "entry"; template: string; min_evidence?: number }>;
   /** Recorded gate columns E_v (§7.18 rule 4): node -> other whole nodes executed on every admitted route. */
   columns?: Record<string, string[]>;
-  families?: Record<string, { layout_id?: string; support?: { method?: string; thetas?: Record<string, string | number>[]; cells?: { id: string; representative: Record<string, string | number> }[] } }>;
+  families?: Record<string, { layout_id?: string; chart?: ChartLayout; rows?: Record<string, ChartCell["row"]>; tray?: unknown[]; support?: { method?: string; thetas?: Record<string, string | number>[]; cells?: { id: string; representative: Record<string, string | number> }[] } }>;
 };
 
 /** A visible object (note 15 §7.18 rules 7, 13): what the player sees, never what the model knows.
  *  `origin` says where its content comes from: `given:<name>`, `product:<product id>` (a commit's
  *  product), `floor:<kind>` (a declared floor effect), `goal`, or `prompt` (incidental text). */
-export type Carrier = { id: string; template: string; value?: string | number; origin: string };
+export type Carrier = { id: string; template: string; value?: string | number; origin: string;
+  /** The chart cell the carrier sits in (ChartLayout), or `row:<k>` for the k-th number written into
+   *  the chart; absent off a chart. */
+  at?: string };
+
+/** A chart the method writes into (theory/79 §2): drawn in full from the start, its cells fixed per
+ *  family (the maxima over the certified Θ), each the reserved place of one product. */
+export type ChartCell = { id: string; column: number; row: "working" | "carry" | "regroup" | "answer"; index: number };
+export type ChartLayout = { columns: number; given_rows: number; cells: ChartCell[] };
 
 /** A declared menu at a choice or recognition site (G8). */
 export type MenuDecl = {
@@ -164,6 +172,10 @@ export interface Item<S> {
   promptFor?(seed: number): string;
   /** Everything visible in state s (G12, G13). Computed from the state only: never from a checker. */
   display?(s: S): Carrier[];
+  /** The item's fixed layout beyond its carriers (theory/79 §2): the chart and the digit tray. */
+  layout?: { chart?: ChartLayout; tray?: string[] };
+  /** The chart cell a commit key's product goes to: public, since each cell is bound to one product. */
+  cellOf?(key: string): string | undefined;
   /** The sampled family this item realizes, and its instance at a parameter θ (G16). */
   family?: string;
   givensAt?(theta: Record<string, string | number>): S;
@@ -196,7 +208,7 @@ export type TraceStep = {
   id: string;
   rule: string;
   inputs: string[];
-  result: string | number;
+  result: unknown; // as the trace stores it: a number, a word, a list (the digits by place), …
   reason: string;
   kind?: "op" | "decision" | "call";
   options?: (string | number)[];

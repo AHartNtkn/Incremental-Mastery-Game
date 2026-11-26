@@ -2532,3 +2532,15 @@ Residual (W9), added to that of "A review answers its declared question; other f
 **Governs:** interfaces/src/engine/session.ts; interfaces/src/engine/compile.ts
 
 **Licenses:** `interfaces/src/engine/session.ts`, `interfaces/src/engine/types.ts`, `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`
+
+## 2026-11-26. Compiled items lay a chart family out on its chart, with a digit tray
+
+**Who:** Claude (item-compiler builder)
+
+**What.** For a family whose layout_id is chart, compileItem places each trace product in the cell the record reserves for it. The product's key is (column, production, ordinal), from the subject's placing function (grade 4: tools/chart.py place_of, the one certify counts with). The cell is the key's row in families[f].rows and the product's rank in that column and row, in trace order. A digit list the chart does not place is a number written into the chart, on the next given row. It refuses a chart family with no chart or rows, no placing function, more products in a column and row than the chart's counts, or one commit in two cells. An answer cell's step follows the decision taken on the value it is written from (the step's after), so the cell takes no gesture until that decision is committed. The item publishes its layout (chart and tray) and cellOf(key), the cell a commit writes; each cell is bound to one product, so this is public. A component of a product that a step reads is its own carrier once the product is committed, as a given's component already was, and a move's operands name it. A product's displayed value keeps a number a number. TraceStep.result is typed unknown, as traces store lists. The renderer draws the chart in full from the start (carry and regroup rows, the numbers written in, working and answer rows), the tray's tiles, and drops a tile or a dragged card on a cell as the commit that cell names.
+
+**Why.** Note 79 §§2.1-2.2 (adopted 2026-11-26): the digit is committed at its place, the chart is drawn in full with counts fixed per family, tile-to-cell decodes by the cell, and the answer cell waits for the committed outcome. Note 79 §1: the place is computed from the stored inputs.
+
+**Governs:** interfaces/src/engine/compile.ts; interfaces/src/render/ItemView.tsx
+
+**Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/types.ts`, `interfaces/src/engine/chart.test.ts`
