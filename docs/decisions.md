@@ -1474,3 +1474,47 @@ The kind of check (note 56 §3): this is a refusal at the point of the act, and 
 records a judgment for each entry. It does not check its own outputs.
 
 **Governs:** game/pipeline.json (literals gate); game/tools/literals.py; game/literals.allow.json
+
+## 2026-11-26. Items are compiled per bank problem; G10 matches decisions posed as commits
+
+**Who:** Claude (item compiler and gates thread), from the measurement in docs/tools/item-compiler-and-gates.md §1
+
+**What.** - **Items are compiled per bank problem.** `compileItem` keys an item by its
+  bank problem; node and claim are set later by the dag stage, which chooses
+  the gates (§7.14; note 56 §5 item 4). The interfaces stage
+  (`interfaces/scripts/compile_items.ts`) compiles every bank problem and
+  refuses, writing nothing, if any does not compile.
+- **A decision is matched as a commit.** G10 (`conformance.ts`) matches a
+  trace decision either to a commit of its rule with its result (§7.16 rule
+  4, "a decision on the trace is posed as a commit") or to a menu's decision
+  event (rule 10). The old G10 read only menu events, so every compiled item
+  with a decision failed.
+- **`after` orders, it does not consume.** The compiler offers a step only
+  after the decision it follows, but reports as consumed only the step's
+  inputs, which is what `MoveSpec.deps` means and what G10 compares (§7.16
+  rule 5). A component input (`step:s2#0`) consumes its step.
+- **Every trace step is its own commit,** a step repeated in one method
+  included (§7.16 rule 4); a route counts for every trace it realizes
+  (rule 11).
+- **Results are compared as the trace stores them** (strings and numbers as
+  themselves, other values as JSON).
+- **A field declares its language size.** A kit may return a `Language`
+  (listed responses plus the size of the whole language); each commit
+  declares its counts m and a (§7.18 rules 8–9) and the weight of each
+  offer, and G14's guess rate counts the whole capped play tree with equal
+  subtrees counted once (`Item.stateKey`), exactly (rule 11), instead of
+  stopping at a node limit.
+- **Item gates run as a stage** (`interfaces/scripts/run_gates.ts`, the
+  gates stage after interfaces): P, G1–G5, G8–G14, G16. G6, G7 and G15 read
+  the DAG and belong after the dag stage.
+
+**Why.** Measured on grade 4's stored bank (docs/tools/item-compiler-and-gates.md
+§1): 241 of 262 problems compiled and G10 passed 19 of 218 exhausted items.
+Every failure traced to the compiler or G10 misreading §7.16 rules 4, 5 and
+11 (decisions are commits; consumption is the step's inputs; one commit per
+step; a route realizes every trace it matches), not to the traces. With
+these changes 253 compile (9 wait on grade 4's record stage) and every
+exhausted item passes G10. G14 could not count a field's 10^7 responses or
+a play tree of 435^k leaves; rule 11 asks for the count, not a cutoff.
+
+**Governs:** interfaces/src/engine/compile.ts, conformance.ts, presentation.ts, types.ts; interfaces/scripts/compile_items.ts, run_gates.ts; the interfaces and gates stages

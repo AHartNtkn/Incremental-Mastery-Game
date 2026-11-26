@@ -1,0 +1,115 @@
+// The `gates` stage of a subject's pipeline (P step 6; note 15 §7.16 rule 5, §7.18 rule 13;
+// brainstorm 08 §§2-5 as amended; note 56 §2).
+//
+//   node --import tsx <repo>/interfaces/scripts/run_gates.ts <subject> [--state-limit N]
+//   (procedure/pipeline.py runs it from content/<subject>/procedure, after the interfaces stage)
+//
+// Runs every item gate on the subject's compiled items (interfaces/src/<subject>/index.ts, made by the
+// interfaces stage), against the stored worked solutions (procedure/bank), the translation record
+// (procedure/translation.json) and the registry of productions (procedure/productions.py, roles and
+// B = G through procedure/construct.py). Gates that read the DAG (G6 edges, G7 palette and realized
+// calls, G15 gate columns) are not run here: the DAG is built from these routes after this stage, and
+// those gates reproduce it in the stage after the DAG.
+//
+// Writes, and nothing else:
+//   procedure/gates/report.md    every gate, item and finding (nothing is waived silently);
+//   procedure/gates/routes.json  schema routes/1: per item, whether its route set is certified (the
+//                                search exhausted and G10 conforming) and, if so, each admitted route
+//                                as the method it realizes and its step sigs. The dag stage reads it.
+// Exits 1 if any gate fails; the files are still written so the findings can be read.
+
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { join, relative, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import type { CState } from "../src/engine/compile";
+import { g10Conformance } from "../src/engine/conformance";
+import { enumerateRoutes, type Enumeration } from "../src/engine/enumerate";
+import { g1Contract, g11Presentation, g2ModeBlind, g3NoAutomation, g4Solvable, g5Guide, g8WrongOptions, g9Log, type GateResult, type Registry } from "../src/engine/gates";
+import { g12Carriers, g13DisplayTiming, g14Counts, g16Support } from "../src/engine/presentation";
+import type { Catalog } from "../src/engine/session";
+import type { BankProblem, Item, Translation } from "../src/engine/types";
+
+const ROOT = resolve(new URL("..", import.meta.url).pathname, "..");
+const subject = process.argv[2];
+if (!subject || subject.startsWith("-")) { console.error("usage: run_gates.ts <subject> [--state-limit N]"); process.exit(2); }
+const li = process.argv.indexOf("--state-limit");
+const stateLimit = li > 0 ? Number(process.argv[li + 1]) : 1_500_000;
+const PROC = join(ROOT, "content", subject, "procedure");
+const OUT = join(PROC, "gates");
+const MOD = join(ROOT, "interfaces", "src", subject, "index.ts");
+if (!existsSync(MOD)) { console.error(`run_gates ${subject}: no compiled items (${relative(ROOT, MOD)}): run the interfaces stage first`); process.exit(1); }
+
+const { ITEMS, CATALOGS } = (await import(pathToFileURL(MOD).href)) as { ITEMS: Record<string, Item<CState>>; CATALOGS: Record<string, Catalog<CState>> };
+const compiled = JSON.parse(readFileSync(join(ROOT, "interfaces", "src", subject, "items.json"), "utf8")) as { items: Record<string, { methods: { method: string; steps: { sig: string }[] }[] }> };
+const tr: Translation | undefined = existsSync(join(PROC, "translation.json")) ? JSON.parse(readFileSync(join(PROC, "translation.json"), "utf8")) : undefined;
+const bank: Record<string, BankProblem> = {};
+for (const n of readdirSync(join(PROC, "bank"))) if (n.endsWith(".json")) { const q = JSON.parse(readFileSync(join(PROC, "bank", n), "utf8")); bank[q.id] = q; }
+// The registry G1 checks against: every production with its role, and B = G (note 43 Q1).
+const reg: Registry = { ...JSON.parse(execFileSync("python3", ["-c",
+  "import json,sys; sys.path.insert(0, sys.argv[1]); import construct as C; P = C.signature(sys.argv[2]).PRODUCTIONS; " +
+  "print(json.dumps({'registry': {k: {'role': p.get('role') or 'base'} for k, p in sorted(P.items())}, 'base': sorted(C.base_of(P))}))",
+  join(ROOT, "procedure"), PROC], { encoding: "utf8" })), problems: {} };
+// Sources a module could hide a mode or an oracle call in (G2, G3): the compiler and the subject's kit.
+const sources: Record<string, string> = {};
+for (const p of [join(ROOT, "interfaces/src/engine/compile.ts"), ...walk(join(ROOT, "interfaces/src/kits", subject))]) sources[relative(join(ROOT, "interfaces"), p)] = readFileSync(p, "utf8");
+function walk(d: string): string[] {
+  if (!existsSync(d)) return [];
+  return readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : /\.tsx?$/.test(e.name) && !e.name.endsWith(".test.ts") ? [join(d, e.name)] : []));
+}
+
+const results: GateResult[] = [];
+// P: the units come from procedure P, and the translation is recorded (procedure/check.py --stage translate).
+try {
+  execFileSync("python3", [join(ROOT, "procedure/check.py"), join(ROOT, "content", subject), "--stage", "translate"], { stdio: "pipe" });
+  results.push({ gate: "P procedure P produced the units", pass: true, findings: [] });
+} catch (e) {
+  const out = String((e as { stdout?: Buffer }).stdout ?? (e as Error).message);
+  results.push({ gate: "P procedure P produced the units", pass: false, findings: out.split("\n").filter((l) => l.startsWith("  - ")).map((l) => l.slice(4)) });
+}
+
+const routes: Record<string, unknown> = {};
+const ids = Object.keys(ITEMS).sort();
+for (const [k, id] of ids.entries()) {
+  const it = ITEMS[id], cat = CATALOGS[id];
+  const t0 = Date.now();
+  let e: Enumeration;
+  try { e = enumerateRoutes(cat, it, { stateLimit }); } catch (x) {
+    results.push({ gate: "route search", item: id, pass: false, findings: [(x as Error).message] });
+    routes[id] = { certified: false, reason: (x as Error).message };
+    continue;
+  }
+  const g10 = g10Conformance(it, e, bank);
+  const itemResults = [
+    g1Contract(cat, [it], reg, []), g2ModeBlind(cat, [it], 20, sources), g3NoAutomation(cat, [it], sources), g4Solvable(cat, it), g5Guide(cat, it),
+    g8WrongOptions(cat, it), g9Log(cat, [it]), g10, g11Presentation(cat, it, e, tr),
+    g12Carriers(cat, it, e, bank, tr), g13DisplayTiming(cat, it, e), g14Counts(cat, it, e, tr), g16Support(cat, it, tr),
+  ].map((r) => ({ ...r, item: id }));
+  results.push(...itemResults);
+  const methods = compiled.items[id].methods.map((m) => ({ method: m.method, sigs: m.steps.map((s) => s.sig).sort() }));
+  routes[id] = e.exhausted && g10.pass
+    ? { certified: true, depth: e.depthCompleted, states: e.states, routes: e.routes.map((r) => {
+        const sigs = (r.moveList ?? []).map((m) => String(m.args[0])).sort();
+        return { methods: methods.filter((m) => m.sigs.join("\n") === sigs.join("\n")).map((m) => m.method), sigs, rules: [...new Set(r.steps?.map((s) => s.rule))].sort() };
+      }) }
+    : { certified: false, depth: e.depthCompleted, states: e.states, reason: e.exhausted ? "G10 fails" : `search stopped at depth ${e.depthCompleted} of ${e.budget}` };
+  console.error(`[${k + 1}/${ids.length}] ${id}: ${e.states} states, exhausted ${e.exhausted}, ${itemResults.filter((r) => !r.pass).length} gates fail, ${Date.now() - t0} ms`);
+}
+
+mkdirSync(OUT, { recursive: true });
+writeFileSync(join(OUT, "routes.json"), `{"schema": "routes/1", "subject": ${JSON.stringify(subject)}, "items": {\n${Object.entries(routes).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n}}\n`);
+const byGate = new Map<string, { pass: number; fail: number }>();
+for (const r of results) { const g = byGate.get(r.gate) ?? { pass: 0, fail: 0 }; r.pass ? g.pass++ : g.fail++; byGate.set(r.gate, g); }
+const esc = (s: string) => s.replace(/\|/g, "\\|").replace(/\n/g, " ");
+writeFileSync(join(OUT, "report.md"), [
+  `# Gate report: ${subject}`, "",
+  "Generated by `interfaces/scripts/run_gates.ts` (the gates stage). Do not edit.", "",
+  `${ids.length} compiled items; ${Object.values(routes).filter((r) => (r as { certified: boolean }).certified).length} with certified route sets.`, "",
+  "| Gate | Pass | Fail |", "|---|---|---|",
+  ...[...byGate].map(([g, c]) => `| ${g} | ${c.pass} | ${c.fail} |`), "",
+  "## Failures", "",
+  "| Gate | Item | Findings |", "|---|---|---|",
+  ...results.filter((r) => !r.pass).map((r) => `| ${r.gate} | ${r.item ?? "all"} | ${esc(r.findings.slice(0, 6).join("; "))}${r.findings.length > 6 ? ` (+${r.findings.length - 6} more)` : ""} |`),
+].join("\n") + "\n");
+for (const [g, c] of byGate) console.log(`${c.fail ? "FAIL" : "PASS"}  ${g}: ${c.pass} pass, ${c.fail} fail`);
+process.exit(results.every((r) => r.pass) ? 0 : 1);

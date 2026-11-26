@@ -6,6 +6,7 @@ import { compileItem, linearExtensions, type TemplateKit } from "./compile";
 import { g10Conformance } from "./conformance";
 import { enumerateRoutes } from "./enumerate";
 import { g11Presentation } from "./gates";
+import { contextCounts, itemGuessRate } from "./presentation";
 import type { BankProblem, Translation } from "./types";
 
 // 27 + 45, two admitted methods: column addition with a carry decision, and add tens then ones.
@@ -37,7 +38,7 @@ const kit: TemplateKit = {
     return Array.from({ length: 100 }, (_, i) => JSON.stringify(i));
   },
 };
-const opts = { node: "n.add2", claim: "add.ones", prompt: "Add 27 and 45.", base: new Set<string>() };
+const opts = { prompt: "Add 27 and 45.", base: new Set<string>() };
 
 describe("compiled items (note 56 §4)", () => {
   const { catalog, item, methods } = compileItem(problem, tr, kit, opts);
@@ -80,6 +81,42 @@ describe("compiled items (note 56 §4)", () => {
     const c = compileItem(opOnly, tr, kit, opts);
     const e = enumerateRoutes(c.catalog, c.item);
     expect(g10Conformance(c.item, e, { q1: opOnly }).pass).toBe(true);
+  });
+
+  it("passes G10 with decisions posed as commits and a step that follows a decision (after)", () => {
+    const e = enumerateRoutes(catalog, item);
+    expect(g10Conformance(item, e, { q1: problem }).pass).toBe(true);
+    const p2: BankProblem = { ...problem, id: "q2", traces: [{ method: "columns", steps: [
+      { id: "s1", rule: "add.ones", inputs: ["given:a#1", "given:b#1"], result: 12, reason: "add the ones" },
+      { id: "s2", rule: "add.decide_carry", kind: "decision", inputs: ["step:s1"], result: "carry", options: ["carry", "no carry"], feature: "f", reason: "12 is 10 or more" },
+      { id: "s3", rule: "add.tens", inputs: ["given:a#0", "given:b#0"], result: 60, reason: "the tens", after: ["step:s2"] },
+      { id: "s4", rule: "write.two", inputs: ["step:s3", "step:s1"], result: 72, reason: "write it" },
+    ] }] };
+    const c = compileItem(p2, tr, kit, opts);
+    expect(g10Conformance(c.item, enumerateRoutes(c.catalog, c.item), { q2: p2 }).pass).toBe(true);
+  });
+
+  it("gives a step repeated in one method its own commit", () => {
+    const p3: BankProblem = { ...problem, id: "q3", traces: [{ method: "m", steps: [
+      { id: "s1", rule: "add.ones", inputs: ["given:a#1", "given:b#1"], result: 12, reason: "add the ones" },
+      { id: "s2", rule: "add.ones", inputs: ["given:a#1", "given:b#1"], result: 12, reason: "again, for the check" },
+      { id: "s3", rule: "add.whole", inputs: ["step:s1", "step:s2"], result: 24, reason: "both" },
+    ] }] };
+    const c = compileItem(p3, tr, kit, opts);
+    expect(new Set(c.methods[0].steps.map((s) => s.sig)).size).toBe(3);
+    expect(g10Conformance(c.item, enumerateRoutes(c.catalog, c.item), { q3: p3 }).pass).toBe(true);
+  });
+
+  it("counts a field's declared language exactly (m, a, guess rate) without listing it", () => {
+    const field: TemplateKit = { responses: (_t, step) => ({ listed: [step.result, JSON.stringify("x")], size: 1000 }) };
+    const one: BankProblem = { ...problem, id: "q4", traces: [{ method: "m", steps: [problem.traces[1].steps[0]] }] };
+    const c = compileItem(one, tr, field, opts);
+    const sp = c.catalog.spec("add.tens"), s0 = c.item.givens(0);
+    expect(contextCounts(sp, s0, sp.offers(s0)[0])).toEqual({ m: 1000, a: 1 });
+    // one commit, a stop at every node: leaves = 1 + 1000, accepted = 1
+    expect(itemGuessRate(c.catalog, c.item)!.g).toBeCloseTo(1 / 1001, 12);
+    // a typed value the kit did not list is a wrong response of the field, not an illegal move
+    expect(sp.accepts(s0, { kind: "add.tens", args: [sp.offers(s0)[0].args[0], JSON.stringify(55)] })).toBe(true);
   });
 
   it("accepts only the step's result; a wrong response makes no product", () => {

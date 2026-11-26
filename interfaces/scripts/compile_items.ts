@@ -1,0 +1,126 @@
+// The `interfaces` stage of a subject's pipeline (P step 5; note 56 §4; note 66 §6 item 1).
+//
+//   node --import tsx <repo>/interfaces/scripts/compile_items.ts <subject>
+//   (procedure/pipeline.py runs it from content/<subject>/procedure)
+//
+// Reads the subject's stored worked solutions (procedure/bank/*.json), its translation record
+// (procedure/translation.json, §7.18 rule 14), its family declarations (procedure/domain/families.json,
+// the goal sentence of each family: its `requested` result, §7.18 rules 1 and 10), the base B = G
+// (procedure/construct.py base_of over productions.py, note 43 Q1) and the subject's template kit
+// (interfaces/src/kits/<subject>/index.ts, a chosen input written by the subject's thread: each
+// published template's language at a step). It calls compileItem, the one function that builds an
+// item, on every bank problem.
+//
+// Writes, and nothing else:
+//   interfaces/src/<subject>/items.json   the compiled record (schema compiled-items/1): per item its
+//                                         problem, prompt, base, the translation rows it uses, and per
+//                                         method the compiled steps with their mode, template and
+//                                         counts; read by the gates and the dag and durations stages;
+//   interfaces/src/<subject>/index.ts     the game's module: ITEMS and CATALOGS, made by compileItem at
+//                                         load from items.json and the kit (no item is written by hand).
+//
+// It refuses, writing nothing, if any problem does not compile: a refusal is a finding about the
+// inputs (the trace, the record, the kit), fixed there (note 56 §6).
+
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { compileItem, type TemplateKit } from "../src/engine/compile";
+import { sentences } from "../src/engine/gates";
+import type { BankProblem, Role, Translation } from "../src/engine/types";
+
+const ROOT = resolve(new URL("..", import.meta.url).pathname, "..");
+const subject = process.argv[2];
+if (!subject) { console.error("usage: compile_items.ts <subject>"); process.exit(2); }
+const PROC = join(ROOT, "content", subject, "procedure");
+const OUT = join(ROOT, "interfaces", "src", subject);
+const KIT = join(ROOT, "interfaces", "src", "kits", subject, "index.ts");
+const refuse = (msg: string): never => { console.error(`compile_items ${subject}: ${msg}`); process.exit(1); };
+
+if (!existsSync(join(PROC, "translation.json"))) refuse("no translation record (procedure/translation.json): run the translate stages first (§7.18 rule 14)");
+if (!existsSync(KIT)) refuse(`no template kit at ${KIT.slice(ROOT.length + 1)}: the subject's thread writes it (each published template's responses at a step, resolution of problem 38 §3)`);
+const tr: Translation = JSON.parse(readFileSync(join(PROC, "translation.json"), "utf8"));
+const families: { id: string; requested?: string }[] = JSON.parse(readFileSync(join(PROC, "domain", "families.json"), "utf8"));
+const goal = new Map(families.map((f) => [f.id, f.requested]));
+// B = G and each production's registered role, from productions.py through procedure/construct.py
+const sig: { base: string[]; roles: Record<string, Role> } = JSON.parse(execFileSync("python3", ["-c",
+  "import json,sys; sys.path.insert(0, sys.argv[1]); import construct as C; P = C.signature(sys.argv[2]).PRODUCTIONS; " +
+  "print(json.dumps({'base': sorted(C.base_of(P)), 'roles': {k: p.get('role') for k, p in sorted(P.items()) if p.get('role')}}))",
+  join(ROOT, "procedure"), PROC], { encoding: "utf8" }));
+const base = sig.base;
+const kit: TemplateKit = (await import(pathToFileURL(KIT).href)).KIT;
+if (!kit?.responses) refuse(`${KIT.slice(ROOT.length + 1)} exports no KIT with responses()`);
+
+const bank: BankProblem[] = readdirSync(join(PROC, "bank")).filter((n) => n.endsWith(".json")).sort()
+  .map((n) => JSON.parse(readFileSync(join(PROC, "bank", n), "utf8")));
+
+const refusals: string[] = [];
+const items: Record<string, unknown> = {};
+for (const q of bank) {
+  const req = goal.get(q.family);
+  if (!req) { refusals.push(`${q.id}: family ${q.family} declares no requested result in domain/families.json (§7.18 rule 1)`); continue; }
+  const prompt = req; // the family's declared goal, verbatim: rewording it would be text with no source
+  let c;
+  try { c = compileItem(q, tr, kit, { prompt, base: new Set(base), roles: sig.roles }); } catch (e) { refusals.push((e as Error).message); continue; }
+  const rules = [...new Set(c.methods.flatMap((m) => m.steps.map((s) => s.rule)))].sort();
+  const lang = (sp: string, rule: string) => {
+    const spec = c.catalog.spec(rule);
+    const st = c.methods.flatMap((m) => m.steps).find((s) => s.sig === sp)!;
+    return spec.counts!(c.item.givens(0), { kind: rule, args: [sp, st.result] });
+  };
+  items[q.id] = {
+    problem: q,
+    family: q.family,
+    layout_id: (tr.families?.[q.family] as { layout_id?: string } | undefined)?.layout_id ?? null,
+    prompt,
+    prompt_sentences: sentences(prompt),
+    base: base.filter((b) => rules.includes(b)),
+    roles: Object.fromEntries(rules.filter((r) => sig.roles[r]).map((r) => [r, sig.roles[r]])),
+    types: Object.fromEntries(rules.map((r) => [r, tr.types[r]])),
+    budget: c.item.budget,
+    goal_leaves: c.item.goalLeaves,
+    // what the session enforces (interfaces/src/engine/session.ts): the cap counts kept commits and is
+    // checked at submit; a commit refused in a lesson is not kept and is not capped
+    cap: { kept: c.item.budget, refused_in_lesson: null },
+    // the text a refused commit shows: in a lesson only (a test keeps the commit and shows nothing)
+    feedback: { lesson: "not the step's result", test: null },
+    methods: c.methods.map((m) => ({
+      method: m.method,
+      steps: m.steps.map((s) => {
+        const t = tr.types[s.rule];
+        const { m: size, a } = lang(s.sig, s.rule);
+        return { sig: s.sig, rule: s.rule, kind: s.kind, inputs: s.inputs, deps: s.deps, after: s.after, result: s.result,
+          options: s.options?.length ?? null, mode: t.mode, template: t.template, responses: size, accepted: a, reason: s.reason };
+      }),
+    })),
+    script: c.item.script.map((x) => ({ goal: x.goal, direction: x.direction })),
+  };
+}
+if (refusals.length) {
+  console.error(`compile_items ${subject}: ${refusals.length} of ${bank.length} problems do not compile; nothing written. Fix the inputs (note 56 §6):`);
+  for (const r of refusals) console.error(`  - ${r}`);
+  process.exit(1);
+}
+
+mkdirSync(OUT, { recursive: true });
+// one item per line: compact, and a change to one item is a one-line diff
+writeFileSync(join(OUT, "items.json"), `{"schema": "compiled-items/1", "subject": ${JSON.stringify(subject)}, "items": {\n${Object.entries(items).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n}}\n`);
+writeFileSync(join(OUT, "index.ts"), `// Generated by interfaces/scripts/compile_items.ts (the ${subject} pipeline's interfaces stage). Do not edit.
+// Every item is made by compileItem (interfaces/src/engine/compile.ts) from items.json and the kit.
+import { compileItem, type CState } from "../engine/compile";
+import type { Catalog } from "../engine/session";
+import type { Item, Role } from "../engine/types";
+import { KIT } from "../kits/${subject}/index";
+import data from "./items.json";
+
+type Rec = { problem: Parameters<typeof compileItem>[0]; prompt: string; base: string[]; roles: Record<string, Role>; types: Parameters<typeof compileItem>[1]["types"] };
+export const ITEMS: Record<string, Item<CState>> = {};
+export const CATALOGS: Record<string, Catalog<CState>> = {};
+for (const [id, r] of Object.entries(data.items as unknown as Record<string, Rec>)) {
+  const c = compileItem(r.problem, { types: r.types }, KIT, { prompt: r.prompt, base: new Set(r.base), roles: r.roles });
+  ITEMS[id] = c.item;
+  CATALOGS[id] = c.catalog;
+}
+`);
+console.log(`compile_items ${subject}: ${bank.length} items compiled into interfaces/src/${subject}/`);

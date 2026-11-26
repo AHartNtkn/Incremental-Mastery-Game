@@ -172,6 +172,7 @@ export function g13DisplayTiming<S>(cat: Catalog<S>, item: Item<S>, e: Enumerati
 
 /** Per-context counts at one commit: distinct reachable responses m, accepted a (default laws, §7.18 rules 6, 9). */
 export function contextCounts<S>(sp: MoveSpec<S>, s: S, m: Move): { m: number; a: number } {
+  if (sp.counts) return sp.counts(s, m); // a declared language too large to list (a field)
   const ops = sp.operands ? sp.operands(s, m).join("|") : undefined;
   const alts = sp.offers(s).filter((x) => ops === undefined || sp.operands!(s, x).join("|") === ops);
   const resp = new Map<string, boolean>();
@@ -184,19 +185,33 @@ export function contextCounts<S>(sp: MoveSpec<S>, s: S, m: Move): { m: number; a
 }
 
 /** Whole-item guess rate under uniform complete play: accepted leaves / all leaves of the capped play
- *  tree, an optional stop at every node encoded as a move to a leaf (§7.18 rule 11). */
+ *  tree, an optional stop at every node encoded as a move to a leaf (§7.18 rule 11). Each offer counts
+ *  as the number of distinct responses it stands for (MoveSpec.weight). Where the item gives a state
+ *  key, equal subtrees are counted once, so the count is exact on trees too large to walk; nodeLimit
+ *  then bounds the distinct (state, depth) pairs visited. */
 export function itemGuessRate<S>(cat: Catalog<S>, item: Item<S>, nodeLimit = 2_000_000): { g: number; leaves: number; accepted: number } | null {
   const specs = cat.visible(item.palette);
-  let nodes = 0, leaves = 0, accepted = 0;
-  const go = (s: S, depth: number): boolean => {
-    if (++nodes > nodeLimit) return false;
-    leaves++; if (item.grade(s).ok) accepted++; // stop here
-    if (depth === item.budget) return true;
-    for (const sp of specs) for (const m of sp.offers(s)) if (!go(sp.apply(s, m).state, depth + 1)) return false;
-    return true;
+  let nodes = 0;
+  const memo = new Map<string, [bigint, bigint]>();
+  const go = (s: S, depth: number): [bigint, bigint] | null => {
+    const key = item.stateKey ? `${depth}\u0000${item.stateKey(s)}` : undefined;
+    if (key !== undefined && memo.has(key)) return memo.get(key)!;
+    if (++nodes > nodeLimit) return null;
+    let leaves = 1n, accepted = item.grade(s).ok ? 1n : 0n; // stop here
+    if (depth < item.budget) for (const sp of specs) for (const m of sp.offers(s)) {
+      const sub = go(sp.apply(s, m).state, depth + 1);
+      if (!sub) return null;
+      const w = BigInt(sp.weight?.(s, m) ?? 1);
+      leaves += w * sub[0]; accepted += w * sub[1];
+    }
+    if (key !== undefined) memo.set(key, [leaves, accepted]);
+    return [leaves, accepted];
   };
-  if (!go(item.givens(0), 0)) return null;
-  return { g: accepted / leaves, leaves, accepted };
+  const r = go(item.givens(0), 0);
+  if (!r) return null;
+  const [leaves, accepted] = r;
+  const SCALE = 10n ** 18n;
+  return { g: Number((accepted * SCALE) / leaves) / 1e18, leaves: Number(leaves), accepted: Number(accepted) };
 }
 
 /** G14: per-commit evidence and the item's guess rate (§7.18 rules 8, 9, 11). */

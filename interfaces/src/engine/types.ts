@@ -73,6 +73,13 @@ export interface MoveSpec<S> {
   productCarrier?(before: S, after: S, m: Move): string;
   /** The published template (procedure/translation.json conventions) this move instantiates. */
   template?: string;
+  /** Distinct responses m and accepted a at this commit's context, from the template's declared
+   *  language (§7.18 rules 8-9), where the language is too large for `offers` to list (a field).
+   *  When absent, G14 counts the offers. */
+  counts?(s: S, m: Move): { m: number; a: number };
+  /** How many distinct responses this offer stands for in the play tree (§7.18 rule 11); default 1.
+   *  A listed wrong response of a field stands for itself and the unlisted wrong ones. */
+  weight?(s: S, m: Move): number;
 }
 
 /** The translation record of note 15 §7.18 rule 14 (content/<subject>/procedure/translation.json),
@@ -160,6 +167,10 @@ export interface Item<S> {
   /** The sampled family this item realizes, and its instance at a parameter θ (G16). */
   family?: string;
   givensAt?(theta: Record<string, string | number>): S;
+  /** A key such that two states with equal keys have the same offers, effects and grade from here on
+   *  (the play tree below them is the same). Lets the guess rate of §7.18 rule 11 be counted exactly
+   *  over a play tree too large to walk. */
+  stateKey?(s: S): string;
   /** The bank problem whose stored worked solutions this item poses (content/<subject>/procedure/bank,
    *  note 15 §7.16). G10 fails an item without one. */
   problem?: string;
