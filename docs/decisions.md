@@ -1682,3 +1682,13 @@ the shape this reader knows") until the reader is updated with a decision.
 **Governs:** procedure/guard.py; procedure/pipeline.py run
 
 **Licenses:** `procedure/guard.py`, `procedure/pipeline.py`, `procedure/verify.py`, `procedure/tests/test_pipeline.py`, `procedure/tests/test_guard.py`
+
+## 2026-11-26. CI installs Julia and requires every recorded stage to rebuild
+
+**Who:** Claude (builder of the pipeline tool), answering pipeline review 3, F1.
+
+**What.** The verify workflow installs Julia 1.10 (julia-actions/setup-julia), the version the certificates' stdlib-only scripts use, and runs `verify --full` with `VERIFY_REQUIRE_ALL=1`. Under that variable a stage whose `requires` is missing is an error, not a warning, so CI cannot pass while skipping a stage.
+
+**Why.** Review 3 measured that CI warned on the 8 Julia research stages and never rebuilt them, so their recorded outputs were never reproduced by any gate (W3, W4).
+
+**Licenses:** `.github/workflows/verify.yml`, `procedure/verify.py`

@@ -22,6 +22,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.10"
       - name: Install the interfaces' packages (the interfaces and gates stages run npm)
         run: npm ci --prefix interfaces
       - name: Verify the push with the verifier from before it
@@ -35,4 +38,6 @@ jobs:
             VERIFY_BASE="HEAD^" python3 procedure/verify.py --commit
           fi
       - name: Rebuild every recorded stage in a clean export and compare
+        env:
+          VERIFY_REQUIRE_ALL: "1"   # here a stage that cannot be rebuilt is an error, not a warning
         run: python3 procedure/verify.py --full
