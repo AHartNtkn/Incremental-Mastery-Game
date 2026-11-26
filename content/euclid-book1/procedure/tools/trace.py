@@ -46,6 +46,15 @@ class Trace:
                 # name (note 60 E2; trace review 6 M3)
                 assert not P.same_place(self.coords[x], self.coords[y]), f"the given points {y} and {x} are at one place"
         self.scope = scope    # inside a supposition (note 51): no numeric guard
+        # the points the statement puts on one straight line, stated as given
+        # facts in the order they lie (note 61 F2; trace review 9 S6)
+        if not scope:
+            have = {"".join(sorted(v[1])) for v in givens.values() if P.is_fact(v) and v[0] == "line"}
+            for x in P.BOX.get("lines") or []:
+                if all(c in self.coords for c in x) and len(set(x)) == len(x) and "".join(sorted(x)) not in have:
+                    givens[f"l{len(have) + 1}"] = ["line", P.order_on_line(x, self.coords)]
+                    have.add("".join(sorted(x)))
+        self.lines = P.given_lines(givens)
         if not scope:
             P.box_check(givens)
         self.scale = P.figure_scale(givens)
@@ -104,15 +113,14 @@ class Trace:
         # the readings the production makes are held to the margin (note 62
         # G2); a supposition's figure is not drawn to scale (note 51)
         P.READING.update(scale=self.scale, log=None if self.scope else [],
-                         lines=[(self.coords[o[1]], self.coords[o[2]]) for o in self.objs])
+                         known=None if self.scope else (dict(self.coords), self.lines))
         try:
             result = self._run(rule, prod, vals, result, out, side)
         finally:
-            log, P.READING["log"], P.READING["lines"] = P.READING["log"], None, None
-        near = [(f"{k} {d:.3f}°", at) for k, d, at in (log or []) if P.within_margin(d)]
-        if near and all(P.collapse_reading(at, self.coords, [k for k, v in self.givens.items() if P.is_point(v)]) for _, at in near):
-            raise P.OutsideBox(f"{rule}: reads {near[0][0]} from a collapse the box leaves out (note 63 H4)")
-        near = [x for x, _ in near]
+            log, P.READING["log"], P.READING["known"] = P.READING["log"], None, None
+        # a reading within the margin is the method's failure: the box is
+        # never cut for it (note 64 J6)
+        near = [f"{k} {d:.3f}°" for k, d, at in (log or []) if P.within_margin(d)]
         if near:
             raise ValueError(f"{rule}: reads {near[0]} from its boundary, within the margin")
         return self._record(rule, inputs, vals, result, reason, decision, free)
@@ -165,6 +173,8 @@ class Trace:
             if not numeric(f, self.coords):
                 raise ValueError(f"step {sid} ({rule}) states {f}, false in the figure")
         self.steps.append(st)
+        for L in P.step_lines(rule, vals, result):
+            P.add_line(self.lines, L)
         ref = Ref(f"step:{sid}", result)
         if P.is_point(result):
             self.points.setdefault(result["pt"], ref)

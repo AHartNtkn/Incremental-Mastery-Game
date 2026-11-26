@@ -777,3 +777,28 @@ instance is a correct proof, and the teacher accepts each.
    sweeps with the reading check at the corrected scale, `bp_snapdist2.py`,
    `rectcorner9.py`, `iso_scale.py`, `collread.py` and the edge grids, and
    review again before Split.
+
+## Response (2026-11-26)
+
+Research note 64 settles S2, S3, S4, S5, O1, O2 and O3 from one requirement:
+a relation's measure comes from its own form and points, never from what a
+method draws.
+
+| Finding | What was done |
+|---|---|
+| S1 | Note 64 J4. `_frame_snap` measures each relation by its own form (the point's gap from the line, at the figure's scale) and moves the point to the foot of its perpendicular in the figure. A move larger than the margin is not a snap. `bp_snapdist2.py` (20,000 draws): 2,395 snapped, 0 moved more than 1°. The thin-parallelogram case of `bp_frame.py` is no longer snapped (E is 3.06° off AC). |
+| S2 | Note 64 J1–J3. Each relation and each reading is measured by its form (`apart_deg`, `off_line_deg`, `bend_deg`), with nothing drawn. A narrow reading is charged only to the relations it bounds that are themselves within the margin. Where a reading of points the statement fixes is within the margin and no relation it bounds is, the figure cannot be shown and the box leaves it out (J4). The review-8 attribution rule is withdrawn. `bp_attr.py`'s 26° case is now left out by J4, not snapped. `rectcorner9.py`: 17,500 draws, 0 failures. `rect_band.py`: no snap beyond the gap. |
+| S3 | Note 64 J1. Three points on one line are measured by the bend at the middle point, read on the shorter arm. The middle point's gap from the chord is never a measure, whatever is drawn. `rhombus_chord.py`: angle A from 178.0° to 179.0° is kept and solved. `bp_half.py`: E 1.8°–3° off AC is no longer snapped; where the points the statement fixes are read within the margin, the configuration is left out by J4. `collapse_reading` is removed. |
+| S4 | Note 64 J5. The scale is the shortest given length, never less than a fifth of the longest. `figure_scale` and `scale_of` compute it, and the families' "scale" lists are removed. The given figure is read at that scale: two given points within the margin of one place, or a given point within the margin of a drawn given line it is not on, is left out (`box_check`; DOMAIN.md). In the perpendiculars' family that leaves out 6% of box draws, all at small base angles where the perpendiculars cannot be told apart. |
+| S5 | Note 64 J6. `no_common_segment` takes E off AC at right angles, as far from B as the scale and clear of BD and of every drawn point. The cut and its box text are withdrawn, and the free text reads "any point E off the straight line AC". |
+| S6 | Note 61 F2. The statement's incidences are a family's hyp "lines" (by case where the figure's case decides them), stated as givens in the order they lie. The trace keeps the straight lines it knows: given, stated, and each construction's. `collinear` refuses three named points on one line that no known line holds, in the trace, the replay and the menus. `test_incidence_needs_a_datum`. |
+| M1 | Banners on notes 52, 59, 61, 62 and 63. `_I13` and `line_fact` docstrings restated. |
+| M2 | The rectangle's and the parallelogram's snap texts are restated in note 64's measure, naming every reading. The rectangle now snaps to the diagonals too: P on a diagonal makes two of PA, PB, PC, PD one straight line, a relation the given figure is read by (G1). |
+| M3 | Note 64 J2. `side` reads a point against a line, so it measures the point's gap; `collinear` reads three points, so it measures the bend. These are two forms, each with one function. |
+| M4 | `_I32_cor1` reads each corner's turn with `side`. `_meets` logs the angle between the two lines. A point's place on a circle is a construction's own check, not a reading. |
+| M5 | One rule: a recognition opens a case split wherever the learner finds the case from the figure or the data (the diagonal, the centre, the secant's side). Where the statement's own names settle it (the vertex, which has the point's one name), no recognition opens it. Recorded in the decision. |
+| M6 | The options are the production's own set of places, the same for every item; "at K" is a wrong answer a learner may give, so it stays as a rival (note 57). |
+| O1 | Note 64 J7. A sweep is a test at a stated risk: 500 draws per family miss a band of 1% of the box with probability under 1%. Every co-exact reading goes through a logged predicate (M4), and menus hold rivals to the same checks. |
+| O2 | Note 64 J1 and J5. F4 governs: a bend is read on its shorter arm. With the scale never below a fifth of the longest given length, an angle between given lengths at the scale reads as itself. |
+| O3 | Note 64 J6. The declared relations and the box are relations among the given points and the points the statement fixes. A method's own reading within the margin is the method's failure, fixed by its free choices, and never cuts the box. `_snap_about` snaps the statement's relation (two given lines in one straight line) whatever the method. |
+| Rerun | 34 problems, 860 picks; 26 menu tests and 70 procedure tests pass; `check.py` fails only on Split and Anchor. Box sweeps of 500 per family: every failure breaks a stated constraint (the same draws as review 9's). Constrained sweeps of 500 in ten families: 0 failures. Edge grids iso 15,120, bp 8,748, rect 3,773: 0 failures; ends 1,520: 2, both with a ratio of 8, outside the box. `rectcorner9.py`, `bp_snapdist2.py`, `rhombus_chord.py`, `perps_EC.py`, `aap_line.py`, `s3a.py`: as above. |

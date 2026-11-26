@@ -73,11 +73,13 @@ def solver(fid):
                 params.update(SNAP[fid](dict(params)))
             # the collapses the box leaves out with their margin, tested where
             # the given figure is made (Trace)
-            P.BOX.update(collapse=FAMILIES.get(fid, {}).get("collapse"), scale=FAMILIES.get(fid, {}).get("scale"))
+            hyp = FAMILIES.get(fid, {}).get("hyp")
+            P.BOX.update(collapse=FAMILIES.get(fid, {}).get("collapse"),
+                         lines=P._case(hyp.get("lines", []), params) if isinstance(hyp, dict) else None)
             try:
                 g, traces = f(params)
             finally:
-                P.BOX.update(collapse=None, scale=None)
+                P.BOX.update(collapse=None, lines=None)
             for m, t in traces:
                 dead = t.dead_produces()
                 if dead:
@@ -120,65 +122,56 @@ def _on(u, v, x, y, e="E"):
     return x + e + y if 0 < s_ < 1 else (e + x + y if s_ < 0 else x + y + e)
 
 
-def _relation_gap(p, x, y, drawn, scale):
-    """The point p on the straight line xy, measured as the reading check
-    measures it (note 63 H1): from the drawn straight lines `drawn`."""
-    old = dict(P.READING)
-    P.READING["lines"] = drawn
-    try:
-        return _gap_deg(P._three_gap(p, x, y), scale)
-    finally:
-        P.READING.update(old)
+def _frame_snap(params, frame, lines, scale_at, witness=None, crossing_ok=True, e="E"):
+    """Snap the point E = frame(u, v) onto the straight lines of the frame it
+    is within the margin of, each measured by note 64 J1 (E's gap from the
+    line, at the figure's scale `scale_at(u, v)`, J5). E moves in the figure
+    to the foot of its perpendicular on the line (J4). Within the margin of
+    two lines that cross, E moves to where they meet only if that move is
+    itself within the margin (note 62 G4); otherwise, or where the meeting
+    is degenerate (`crossing_ok` false), the box leaves the configuration
+    out. `witness(u, v)` lists the readings of points the statement fixes,
+    as (degrees, the line whose relation the reading bounds); one within the
+    margin whose line E is not on cannot be shown, and the box leaves the
+    configuration out (J3, J4). Writes the stated straight lines to "on"."""
+    o = frame(0, 0)
+    e1, e2 = [(frame(*c)[0] - o[0], frame(*c)[1] - o[1]) for c in ((1, 0), (0, 1))]
+    det0 = e1[0] * e2[1] - e1[1] * e2[0]
 
+    def back(q):
+        x, y = q[0] - o[0], q[1] - o[1]
+        return (x * e2[1] - y * e2[0]) / det0, (e1[0] * y - e1[1] * x) / det0
 
-def _frame_snap(params, frame, lines, scale0, witness=None, crossing_ok=True, e="E", drawn=()):
-    """Snap the point E = A + u*AB + v*AD onto the straight lines of the frame
-    it is within the margin of (note 61 F4), measured on E and on every
-    point the trace reads the relation through (`witness`, note 62 G3). Onto
-    one line E moves to the nearest place of it in the frame's coordinates.
-    Within the margin of two lines that cross, E moves to where they meet
-    only if that place is itself within the margin (note 62 G4); otherwise,
-    or where the meeting is degenerate (`crossing_ok` false), the box leaves
-    the configuration out. Writes the stated straight lines to "on".
-    `drawn`: the given straight lines, as pairs of letters ("E" the point),
-    which the measure reads (note 63 H1)."""
-    for _ in range(3):
-        u, v = params["u"], params["v"]
-        p = frame(u, v)
-        at = {k: frame(*c) for k, c in _CORNERS.items()}
-        at[e] = p
-        lines_drawn = [(at[a], at[b]) for a, b in drawn]
-        # the figure's scale: the shortest of the frame's sides, the lengths
-        # the box bounds (note 63 H5)
-        scale = scale0
-        hit = []
-        for name, a, b, c in lines:
-            d = _relation_gap(p, at[name[0]], at[name[1]], lines_drawn, scale)
-            if witness is not None:
-                d = min(d, witness(u, v, name))
-            if P.within_margin(d):
-                hit.append((d, (a, b, c)))
-        if not hit:
-            break
-        hit.sort()
-        (a1, b1, c1) = hit[0][1]
-        cross = [h for _, h in hit[1:] if abs(a1 * h[1] - h[0] * b1) > 1e-12]
-        if not cross:
-            k = (a1 * u + b1 * v - c1) / (a1 * a1 + b1 * b1)
-            nu, nv = u - k * a1, v - k * b1
-        else:
-            (a2, b2, c2) = cross[0]
-            det = a1 * b2 - a2 * b1
-            nu, nv = (c1 * b2 - c2 * b1) / det, (a1 * c2 - a2 * c1) / det
-            q = frame(nu, nv)
-            if not crossing_ok or not P.within_margin(_gap_deg(math.dist(p, q), scale)):
-                raise OutsideBox(f"E is within the margin of two straight lines, and {'their meeting is degenerate' if not crossing_ok else 'not of where they meet'} (note 62 G4)")
-        nu, nv = round(nu, 12), round(nv, 12)
-        if (nu, nv) == (u, v):
-            break
-        params["u"], params["v"] = nu, nv
+    def foot(q, name):
+        x, y = frame(*_CORNERS[name[0]]), frame(*_CORNERS[name[1]])
+        return P._foot(q, x, y)
+
     u, v = params["u"], params["v"]
-    on = [_on(u, v, *name, e=e) for name, a, b, c in lines if abs(a * u + b * v - c) < 1e-9]
+    p = frame(u, v)
+    scale = scale_at(u, v)
+    hit = sorted((P.off_line_deg(p, frame(*_CORNERS[n[0]]), frame(*_CORNERS[n[1]]), scale), (n, a, b, c))
+                 for n, a, b, c in lines)
+    hit = [h for d, h in hit if P.within_margin(d)]
+    if hit:
+        n1, a1, b1, c1 = hit[0]
+        cross = [h for h in hit[1:] if abs(a1 * h[2] - h[1] * b1) > 1e-12]
+        if not cross:
+            q = foot(p, n1)
+        else:
+            n2, a2, b2, c2 = cross[0]
+            det = a1 * b2 - a2 * b1
+            q = frame((c1 * b2 - c2 * b1) / det, (a1 * c2 - a2 * c1) / det)
+            ok = crossing_ok(n1, n2) if callable(crossing_ok) else crossing_ok
+            if not ok or not P.within_margin(P.apart_deg(p, q, scale)):
+                raise OutsideBox(f"{e} is within the margin of two straight lines, and {'their meeting is degenerate' if not ok else 'not of where they meet'} (note 62 G4)")
+        u, v = (round(x, 12) for x in back(q))
+        params["u"], params["v"] = u, v
+    on = [n for n, a, b, c in lines if abs(a * u + b * v - c) < 1e-9]
+    if witness is not None:
+        for d, n in witness(u, v):
+            if P.within_margin(d) and n not in on:
+                raise OutsideBox(f"a reading of the points the statement fixes is {d:.3f}° from its boundary, which {e} is not within the margin of (note 64 J3, J4)")
+    on = [_on(u, v, *n, e=e) for n in on]
     if on and (u, v) not in _CORNERS.values():
         params["on"] = on
     else:
@@ -189,65 +182,57 @@ def _frame_snap(params, frame, lines, scale0, witness=None, crossing_ok=True, e=
 def _snap_rect(p):
     w, h = p["width"], p["height"]
     frame = lambda u, v: (u * w, v * h)
-    scale = min(w, h)
 
-    def witness(u, v, name):
-        # the foot G of the perpendicular from P on the side's line, which the
-        # trace draws and reads with P and an end of the side (note 62 G3)
-        q, x, y = frame(u, v), frame(*_CORNERS[name[0]]), frame(*_CORNERS[name[1]])
-        g_ = P._foot(q, x, y)
-        if P.same_place(g_, q):
-            return 0.0
-        # with each end of the side. The right triangle P, G, end is narrow by
-        # its shorter leg; it shows P off the side only when that leg is PG.
-        # When G is nearer the end than P is to G, it shows G at the end (P on
-        # the side through that end), which that side's own measure takes.
-        ends = [c for c in (x, y) if math.dist(c, g_) >= math.dist(q, g_)]
-        return min([_relation_gap(q, g_, c, [(q, g_), (q, x), (q, y), (x, y)], scale) for c in ends] or [180.0])
-    # a corner is degenerate: P at a corner is left out with its margin
-    return _frame_snap(p, frame, _SIDES, scale, witness=witness, crossing_ok=False, e="P",
-                       drawn=["AB", "BC", "CD", "DA", "PA", "PB", "PC", "PD"])
+    def scale_at(u, v):
+        q = frame(u, v)
+        return P.scale_of([w, h] + [math.dist(q, frame(*c)) for c in _CORNERS.values()])
+    # P on the straight line of a side or of a diagonal is on it (the item
+    # joins P to the corners, so PA and PC, or PB and PD, may be one straight
+    # line, note 62 G1). A corner is degenerate: P at a corner is left out
+    # with its margin; the diagonals meet at the centre, a case of the item
+    return _frame_snap(p, frame, _SIDES + _DIAGONALS, scale_at,
+                       crossing_ok=lambda n1, n2: {n1, n2} == {"AC", "BD"}, e="P")
 
 
 def _bp_witness(ab, ad, th):
-    """The points the trace reads E on a diagonal through: where EO meets the
-    sides, against the ends of that diagonal (note 62 G3)."""
+    """The readings of the points the statement fixes: the centre O, and where
+    the line EO that the item asks for meets the sides, against the ends of
+    the diagonal whose relation each bounds (note 64 J3)."""
     B0, D0 = (ab, 0), (ad * math.cos(th), ad * math.sin(th))
     frame = lambda u, v: (u * B0[0] + v * D0[0], u * B0[1] + v * D0[1])
     O = frame(0.5, 0.5)
-    scale = min(ab, ad)
+    scale_at = lambda u, v: P.scale_of([ab, ad])
 
-    def w(u, v, name):
-        if name not in ("AC", "BD"):
-            return 180.0
+    def w(u, v):
         e = frame(u, v)
+        scale = scale_at(u, v)
+        out = []
         if P.same_place(e, O):
-            return 0.0
-        # E, O and an end of the diagonal, as the reading of where OE falls
-        # measures them (note 63 H1: no line through two of them need be drawn)
-        out = min(_gap_deg(P._three_gap(e, O, frame(*_CORNERS[end])), scale) for end in name)
-        for side in ("AB", "DC", "AD", "BC"):
-            x, y = frame(*_CORNERS[side[0]]), frame(*_CORNERS[side[1]])
-            hit, _ = _line_meet(e, O, x, y)
-            if hit is None:
-                continue
+            return out
+        for name in ("AC", "BD"):
             for end in name:
-                if end in side:
-                    out = min(out, _gap_deg(math.dist(hit, frame(*_CORNERS[end])), scale))
-                    # and against the other straight lines through that end
-                    # (the other side, the diagonal), as the readings of the
-                    # parts cut off measure it
+                c = frame(*_CORNERS[end])
+                out.append((P.bend_deg(e, O, c, scale), name))
+                for side in ("AB", "DC", "AD", "BC"):
+                    if end not in side:
+                        continue
+                    x, y = frame(*_CORNERS[side[0]]), frame(*_CORNERS[side[1]])
+                    meet, _ = _line_meet(e, O, x, y)
+                    if meet is None:
+                        continue
+                    out.append((P.apart_deg(meet, c, scale), name))
+                    # against the other straight lines through that end
                     for other in ("AB", "DC", "AD", "BC", name):
                         if end in other and other != side:
-                            out = min(out, _gap_deg(_line_gap(hit, frame(*_CORNERS[other[0]]), frame(*_CORNERS[other[1]])), scale))
+                            out.append((P.off_line_deg(meet, frame(*_CORNERS[other[0]]), frame(*_CORNERS[other[1]]), scale), name))
         return out
-    return frame, w
+    return frame, w, scale_at
 
 
 def _snap_bp(p):
     ab, ad, th = p["AB"], p["AD"], math.radians(p["angle_A_deg"])
-    frame, w = _bp_witness(ab, ad, th)
-    return _frame_snap(p, frame, _SIDES + _DIAGONALS, min(ab, ad), witness=w, drawn=["AB", "BC", "CD", "DA"])
+    frame, w, scale_at = _bp_witness(ab, ad, th)
+    return _frame_snap(p, frame, _SIDES + _DIAGONALS, scale_at, witness=w)
 
 
 def _iso_points(params):
@@ -264,14 +249,19 @@ def _snap_iso(p):
         p["base_angle_deg"] = 45
     # a foot of a perpendicular from D within the margin of C is at C (trace
     # review 8 S1): DC is then at right angles to AC (or BC), so that
-    # AD/AB = (1 + tan²θ)/2 (or (1 - tan²θ)/2); measured against the
-    # figure's shortest given length, which DE, DF, AB and the sides bound
+    # AD/AB = (1 + tan²θ)/2 (or (1 - tan²θ)/2); measured at the figure's
+    # scale (note 64 J5), and moved in the figure by no more than the margin
+    # (J4)
     m = _iso_points(p)
-    scale = min(math.dist(m["A"], m["B"]), math.dist(m["D"], m["E"]), math.dist(m["D"], m["F"]),
-                max(math.dist(m["A"], m["E"]), math.dist(m["A"], m["C"])), max(math.dist(m["B"], m["F"]), math.dist(m["B"], m["C"])))
+    seg = lambda X, Y: math.dist(m[X], m[Y])
+    scale = P.scale_of([seg("A", "B"), seg("D", "E"), seg("D", "F"),
+                        max(seg("A", "E"), seg("A", "C")), max(seg("B", "F"), seg("B", "C"))])
     t2 = math.tan(math.radians(p["base_angle_deg"])) ** 2
     for foot, r in (("E", (1 + t2) / 2), ("F", (1 - t2) / 2)):
-        if P.within_margin(_gap_deg(math.dist(m[foot], m["C"]), scale)):
+        if P.within_margin(P.apart_deg(m[foot], m["C"], scale)):
+            m2 = _iso_points(dict(p, AD_over_AB=r))
+            if not all(P.within_margin(P.apart_deg(m[k], m2[k], scale)) for k in "DEF"):
+                raise OutsideBox(f"the foot {foot} is within the margin of C, and the move onto C is not (note 64 J4)")
             p["AD_over_AB"] = r
     return p
 
@@ -2356,22 +2346,22 @@ def no_common_segment(params):
     t = Trace(g)
     A, B, C, D = (t.g(x) for x in "ABCD")
     b = t.coords["B"]
-    e = (a + math.pi) / 2                       # between BD and BA
     u = (t.coords["C"][0] - b[0], t.coords["C"][1] - b[1])
     r = math.atan2(u[1], u[0])
-    # E is taken on the bisector of the angle DBA, far enough from B to be
-    # more than the margin from both lines (note 63 H4): the gap R sin(w/2)
-    # against the figure's scale
-    w = math.pi - a
-    R = max(0.2, 1.5 * t.scale * math.tan(math.radians(P.MARGIN_DEG)) / math.sin(w / 2))
-    # A and D are read against the line BE at the angle w/2 at best, whatever
-    # E is taken: where that is within the margin, no free choice keeps the
-    # method's readings readable, and the band is the item's (note 63 H4)
-    if any(P.within_margin(_gap_deg(math.sin(w / 2) * math.dist(b, t.coords[x]), t.scale)) for x in "AD"):
-        raise OutsideBox("the angle DBA leaves no place for E out of the margin of BA and BD (note 63 H4)")
+    # E is any point off the straight line AC: the argument reads "BD inside
+    # the angle EBC" only in the supposition's figure, where ABD is one
+    # straight line. The method takes E at right angles to AC, as far from B
+    # as the figure's scale, so that no reading is within the margin (note 61
+    # F3, note 64 J6)
+    # apart from every drawn point (one name, one place) and off the line BD
+    # (note 61 F3), turning from the right angle where it must
+    at = next(q for w in (90, 60, 120) for k in (1, 1.5)
+              for q in [(b[0] + k * t.scale * math.cos(r + math.radians(w)), b[1] + k * t.scale * math.sin(r + math.radians(w)))]
+              if all(_apart(t, q, c) for c in t.coords.values())
+              and not P.within_margin(P.off_line_deg(q, b, t.coords["D"], t.scale)))
     E = t.step("g.point", [], "take a point E",
-               result=pt("E", b[0] + R * math.cos(r + e), b[1] + R * math.sin(r + e)),
-               free="any point E for which BD lies inside the angle EBC: the same argument")
+               result=pt("E", *at),
+               free="any point E off the straight line AC: the same argument")
     t.step("g.join", [B, E], "join BE")
     s0 = t.step("I.13", [E, B, A, C], "EB stands on the straight line AC: the angles EBA and EBC together equal two right angles")
     sup = P.line_fact("A", "B", "D")

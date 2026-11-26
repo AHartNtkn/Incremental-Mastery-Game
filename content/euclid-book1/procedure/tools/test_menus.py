@@ -200,7 +200,7 @@ class Menus(unittest.TestCase):
     def test_builder_refuses_a_drawn_line(self):
         """Joining a straight line already drawn is a step a learner does not take (review 5 S1)."""
         import trace as T
-        g = {"A": pt("A", 0, 0), "B": pt("B", 1, 0), "C": pt("C", 2, 0), "sAC": {"seg": "AC"}}
+        g = {"A": pt("A", 0, 0), "B": pt("B", 1, 0), "C": pt("C", 2, 0), "sAC": {"seg": "AC"}, "l1": ["line", "ABC"]}
         t = T.Trace(g)
         with self.assertRaises(ValueError):
             t.step("g.join", [t.g("A"), t.g("B")], "join AB")
@@ -238,6 +238,47 @@ class Menus(unittest.TestCase):
         p = solve._snap_iso(dict(iso, base_angle_deg=30, AD_over_AB=2 / 3 + 0.001))
         self.assertAlmostEqual(p["AD_over_AB"], (1 + math.tan(math.radians(30)) ** 2) / 2, places=12)
 
+    def test_one_measure_per_form(self):
+        """Three points on one line are measured by the bend at the middle
+        point, read on the shorter arm; a right triangle with a short leg is
+        near its two near points, not near a line (note 64 J1-J2)."""
+        d = math.radians(1)
+        A, B, C = (-1, 0), (0, 0), (math.cos(d), math.sin(d))
+        self.assertAlmostEqual(P.bend_deg(A, B, C, 1.0), 1.0, places=6)
+        self.assertAlmostEqual(P.bend_deg(B, C, A, 1.0), 1.0, places=6)   # whatever the order
+        # the legs 1 and 0.01: the measure is the short leg's gap
+        self.assertAlmostEqual(P.bend_deg((0, 1), (0, 0), (0.01, 0), 1.0), math.degrees(math.asin(0.01)), places=6)
+
+    def test_snap_moves_in_the_figure(self):
+        """A snap moves the point to the foot of its perpendicular, never far
+        along the line in a skewed frame (note 64 J4; review 9 S1)."""
+        import solve
+        p = {"AB": 0.218737, "AD": 0.454008, "angle_A_deg": 3.439218, "turn_deg": 0, "u": 0.656962, "v": 1.973132}
+        th = math.radians(p["angle_A_deg"])
+        frame = lambda u, v: (u * p["AB"] + v * p["AD"] * math.cos(th), v * p["AD"] * math.sin(th))
+        e0 = frame(p["u"], p["v"])
+        try:
+            q = solve._snap_bp(dict(p))
+        except solve.OutsideBox:
+            return
+        s_ = P.scale_of([p["AB"], p["AD"]])
+        self.assertTrue(P.within_margin(P.apart_deg(e0, frame(q["u"], q["v"]), s_)))
+
+    def test_incidence_needs_a_datum(self):
+        """A given point on a given line is a stated datum; without it the
+        step that reads the incidence is refused (note 61 F2; review 9 S6)."""
+        import solve, json
+        f = solve.FAMILIES["midpoints_line_parallel"]
+        saved = f["hyp"]["lines"]
+        spec = json.loads((HERE / "bank_params.json").read_text())["ont1873a_8"]
+        try:
+            f["hyp"]["lines"] = []
+            with self.assertRaises(ValueError):
+                solve.SOLVERS["midpoints_line_parallel"](dict(spec["params"]))
+        finally:
+            f["hyp"]["lines"] = saved
+        solve.SOLVERS["midpoints_line_parallel"](dict(spec["params"]))
+
     def test_two_relations_snap_only_to_a_near_meeting(self):
         """Within the margin of two lines whose meeting is farther than the
         margin, or is degenerate, the configuration is outside the box (note 62
@@ -245,9 +286,11 @@ class Menus(unittest.TestCase):
         import solve
         with self.assertRaises(solve.OutsideBox):
             solve._snap_bp({"AB": 0.4, "AD": 0.4, "angle_A_deg": 3, "u": 0.6, "v": 0.1})
-        t1 = math.tan(math.radians(1))
+        # the scale is a fifth of the longest given length, PD (note 64 J5):
+        # P is 0.4·k·tan 1° from both lines through B, within the margin
+        t1, k = math.tan(math.radians(1)), 0.25
         with self.assertRaises(solve.OutsideBox):
-            solve._snap_rect({"width": 0.4, "height": 0.4, "u": 1 + 0.99 * t1, "v": -0.99 * t1})
+            solve._snap_rect({"width": 0.4, "height": 0.4, "u": 1 + k * t1, "v": -k * t1})
 
     def test_every_hypothesis_used_with_the_right_angle(self):
         """Each case of the perpendiculars' family uses every hypothesis, the
@@ -264,7 +307,7 @@ class Menus(unittest.TestCase):
         """Only a construction names a drawn point once; a mark or a point taken
         under a drawn point's name is refused (review 7 M1)."""
         import trace as T
-        g = {"A": pt("A", 0, 0), "B": pt("B", 1, 0), "E": pt("E", 0.5, 0), "sAB": {"seg": "AB"}}
+        g = {"A": pt("A", 0, 0), "B": pt("B", 1, 0), "E": pt("E", 0.5, 0), "sAB": {"seg": "AB"}, "l1": ["line", "AEB"]}
         t = T.Trace(g)
         with self.assertRaises(ValueError):
             t.step("g.point", [t.g("sAB"), t.g("A"), t.g("B")], "take E on AB", result=pt("E", 0.5, 0))

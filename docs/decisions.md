@@ -993,10 +993,11 @@ For problem 49, Codex proved that every gain-optimal L1 scheduler from empty rev
     the configuration out. Rule implemented: note 62 G4.
   - *Witnesses* (`solve._bp_witness`, the perpendiculars' snap, the
     scalene margin measured on E). A relation is measured on every point
-    a reading shows it through. A narrow triangle of three drawn points
+    a reading shows it through. ~~A narrow triangle of three drawn points
     shows the relation whose gap is its shortest side, so a reading counts
     for a relation only when that relation's gap is the side that makes it
-    narrow. Rule implemented: note 62 G3.
+    narrow.~~ Withdrawn: see "Book I: trace review 9 applied" (note 64
+    J2–J3). Rule implemented: note 62 G3.
   - *Collapses* (families.json "collapse", `productions.collapse_gap`,
     `box_check`, `collapse_reading`). A family names the points whose
     falling on one line is its degenerate collapse; the box leaves out its
@@ -1023,3 +1024,50 @@ For problem 49, Codex certified the minimum recovery time in omitted unit-days. 
 ## 2026-11-26. Count recent simultaneous caps in the low-budget bias comparison
 
 For problem 49, Codex bounded the gain earned before two recently reviewed roots reach maximum stability together. The certificate charges each omitted review against the strength gained on success and the cost of recovery after a lapse. On L1 every gain-optimal schedule from empty has a fresh cap alongside a fresh or age-one cap on more than 0.29% of mornings in lower limiting expectation. The same stopping bound locates near-maximal bias states on the three- and four-root residual courses. [Proof and numerical certificate](theory/49-planner-certificates-and-quitting-resolution.md#recent-cap-pair)
+
+## 2026-11-26. Book I: trace review 9 applied
+
+- **Who:** Claude, applying note 64 to trace review 9
+  (`content/euclid-book1/reviews/trace-review-9.md`, Response).
+- **What:**
+  - *One measure per form* (`productions.apart_deg`, `off_line_deg`,
+    `bend_deg`; `collinear`, `side`, `collapse_gap`). Three points on one
+    line are measured by the bend at the middle point, read on the shorter
+    arm; a point on a line by its gap; two points by their distance. Nothing
+    drawn enters a measure, so the drawn-line bookkeeping and
+    `collapse_reading` are removed. The narrow-triangle rule of the review-8
+    entry is withdrawn: note 64 J2–J3 replace it. Rule implemented: note 64
+    J1–J3.
+  - *Snaps* (`solve._frame_snap`, `_snap_iso`). A relation is measured by
+    its own form, the point moves to the foot of its perpendicular in the
+    figure, and a move over the margin, or a reading of points the statement
+    fixes within the margin of a relation the figure is not near, leaves the
+    configuration out. Rule implemented: note 64 J3–J4.
+  - *Scale* (`figure_scale`, `scale_of`; families.json "scale" removed).
+    Rule implemented: note 64 J5.
+  - *No cut for a method* (`Trace.step`: every reading within the margin
+    is refused; `no_common_segment` takes E off AC at right angles, and its
+    box cut is withdrawn). Rule implemented: note 64 J6.
+  - *The statement's incidences* (families.json hyp "lines";
+    `Trace.__init__` states them as givens; `productions.given_lines`,
+    `step_lines`, `add_line`; `collinear` refuses three named points on one
+    line that no given, stated or constructed straight line holds;
+    `incident` accepts a constructed line; `_family_check` compares
+    straight lines by their points, their order being co-exact). Rule
+    implemented: note 61 F1–F2.
+  - *Menus* (`menus.search`): a rival is held to the trace's own checks, the
+    reading check and the incidence check included. `ax.subst` refuses a
+    positional fact. Rule implemented: note 62 G2, note 64 J6, note 57 R2.
+  - *Unlogged readings* (`_I32_cor1` reads each corner's turn by `side`;
+    `_meets` logs the angle between the two lines). A point's place on a
+    circle is a construction's own check, not a reading. Rule implemented:
+    note 64 J2.
+  - *Recognitions settled by data*: a recognition opens a case split
+    wherever the learner finds the case from the figure or the data (the
+    diagonal, the centre, the secant's side). Where the statement's own
+    names settle it (the vertex, which has the point's one name), none
+    opens it. Rule implemented: §7.12 item 3, note 60 E2.
+  - Tests: `test_one_measure_per_form`, `test_snap_moves_in_the_figure`,
+    `test_incidence_needs_a_datum`; the corner test uses the scale of note
+    64 J5. Each states the rule above.
+- **Why:** each change implements the named rule.

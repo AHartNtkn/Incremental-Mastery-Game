@@ -72,10 +72,13 @@ measure uses the relation's own points and nothing drawn:
   - It is measured by the bend at the middle point, which is the vertex of
     the triangle's largest angle. The bend θ is two right angles less
     that angle.
-  - The bend is read on the shorter arm a: the measure is the lesser of θ
-    and asin(a·sin θ / s).
+  - The bend is read on the shorter arm a: the measure is F4's measure of
+    the gap that arm's end makes with the line of the other arm,
+    asin(a·sin θ / s).
   - At arms as long as the scale, a straight angle bent by δ measures δ,
-    the domain's own margin.
+    the domain's own margin. The given angles keep the domain's 1° bound in
+    each box as well; this measure is what a reading of the three points,
+    and a collapse, use.
 - **Lengths and angles:** F4's other bullets stand.
 
 The relation's measure is the one a family declares, the one the box's
@@ -162,7 +165,10 @@ claim that a sweep finds every undeclared boundary is withdrawn.
     from the chord is half the bend, so using that gap would halve the
     domain's margin (note 63, *The conflict*). Reading the bend on the
     shorter arm keeps F4's reason: a bend seen only on a short arm shows
-    no more than that arm's end-gap.
+    no more than that arm's end-gap. A reading of three points asks
+    whether they lie on one line, not how large the bend is, so a long arm
+    shows a small bend by its end-gap, as F4 measures any point off a
+    line.
 - **J2** takes the same forms for readings, so a reading and the relation
   it bounds agree wherever their forms agree.
 - **J3** follows from J1. A reading can be narrow because the relation it

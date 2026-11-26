@@ -122,7 +122,7 @@
   "constraints": [
    "simple_quadrilateral(A,B,C,D)",
    "every angle of the figure at least 1° (DOMAIN.md: angles stop 1° short of a degenerate figure; trace review 2 S5), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
-   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 61 F4's measure, read as note 63 H1–H3: the least gap of one of the points from a given straight line through two others, against the figure's shortest given length (productions.collapse_gap). It replaces the angle stated above wherever the two differ (trace review 8 M1)"
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ"
   ],
   "fixed": {},
   "checker": "family",
@@ -188,7 +188,7 @@
   },
   "constraints": [
    "|angle_A_deg - 90| >= 1: Simson's rhombus is not right-angled, so the square is left out with the 1° margin (note 61 F4)",
-   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 61 F4's measure, read as note 63 H1–H3: the least gap of one of the points from a given straight line through two others, against the figure's shortest given length (productions.collapse_gap). It replaces the angle stated above wherever the two differ (trace review 8 M1)"
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ"
   ],
   "fixed": {},
   "checker": "family",
@@ -278,28 +278,43 @@
   "checker": "family",
   "method": null,
   "hyp": {
-   "by": "mirror",
-   "cases": {
-    "false": [
-     [
-      "sq",
-      "ABCD"
+   "base": {
+    "by": "mirror",
+    "cases": {
+     "false": [
+      [
+       "sq",
+       "ABCD"
+      ],
+      [
+       "line",
+       "DCF"
+      ]
      ],
-     [
-      "line",
-      "DCF"
+     "true": [
+      [
+       "sq",
+       "ABCD"
+      ],
+      [
+       "line",
+       "BCF"
+      ]
      ]
-    ],
-    "true": [
-     [
-      "sq",
-      "ABCD"
+    }
+   },
+   "lines": {
+    "by": "mirror",
+    "cases": {
+     "false": [
+      "BEC",
+      "AEF"
      ],
-     [
-      "line",
-      "BCF"
+     "true": [
+      "DEC",
+      "AEF"
      ]
-    ]
+    }
    }
   },
   "goal": [
@@ -381,7 +396,7 @@
   "constraints": [
    "convex(A,B,C,D): restricted from 'convex or re-entrant'. At a re-entrant C or D, 'half the sum of the angles C and D' names an angle of two right angles or more, which Book I does not have (Defs. 10-12), so the item's words apply only to convex figures (trace review 1, B3).",
    "every angle of the figure at least 1° (DOMAIN.md: angles stop 1° short of a degenerate figure; trace review 2 S5), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
-   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 61 F4's measure, read as note 63 H1–H3: the least gap of one of the points from a given straight line through two others, against the figure's shortest given length (productions.collapse_gap). It replaces the angle stated above wherever the two differ (trace review 8 M1)"
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ"
   ],
   "fixed": {},
   "checker": "family",
@@ -471,8 +486,8 @@
   "constraints": [
    "P = A + u*AB + v*AD in the rectangle's own frame: inside, outside or on a side (u, v in [-1, 2] reach one rectangle-width beyond every side)",
    "P is not a corner, nor within the margin of one: the item joins P to the four corners, and a straight line joins two different points (Post. 1); at a corner one of PA, PB, PC, PD is no line (trace review 1, B3). The corner is degenerate, so P within the margin of both straight lines through a corner is left out, never snapped (note 62 G4; solve.py OutsideBox)",
-   "snap: P within the 1° margin of the straight line of a side is on it, by note 61 F4's measure as note 63 reads it (from the given straight lines, against the shorter side). The line is stated with the problem (parameter \"on\", e.g. \"APB\"; note 61 F2). solve.py SNAP",
-   "scale: note 61 F4's shortest given length is the shorter side of the rectangle, a length the box bounds; PA, PB, PC, PD are not, since the box lets P come near a corner (note 63 H5)"
+   "snap: P within the 1° margin of the straight line of a side or of a diagonal is on it (the item joins P to the corners, so two of PA, PB, PC, PD may be one straight line; note 62 G1), measured by note 64 J1 (P's gap from the line at the figure's scale, J5) and moved in the figure to the foot of its perpendicular (J4). Within the margin of both diagonals P moves to the centre where that move is within the margin (note 62 G4). The line is stated with the problem (parameter \"on\", e.g. \"APB\"; note 61 F2). solve.py SNAP",
+   "collapse: the item draws the triangles PAB, PBC, PCD and PDA. P within the 1° margin of one straight line with two corners is left out, unless the snap has put P on that line, where the statement states it (note 60 E1, note 64 J1: the bend at the middle point, read on the shorter arm, at the figure's scale; productions.collapse_gap)"
   ],
   "fixed": {},
   "checker": "family",
@@ -513,9 +528,27 @@
    "mask": []
   },
   "reading": "rectangle: a right-angled parallelogram (Book II Def. 1), DOMAIN.md Editions",
-  "scale": [
-   "AB",
-   "BC"
+  "collapse": [
+   [
+    "P",
+    "A",
+    "B"
+   ],
+   [
+    "P",
+    "B",
+    "C"
+   ],
+   [
+    "P",
+    "C",
+    "D"
+   ],
+   [
+    "P",
+    "D",
+    "A"
+   ]
   ]
  },
  {
@@ -565,8 +598,8 @@
    "P = A + u*AB + v*AD in the rectangle's own frame: inside, outside or on a side (u, v in [-1, 2] reach one rectangle-width beyond every side)",
    "P is not a corner, nor within the margin of one: the item joins P to the four corners, and a straight line joins two different points (Post. 1); at a corner one of PA, PB, PC, PD is no line (trace review 1, B3). The corner is degenerate, so P within the margin of both straight lines through a corner is left out, never snapped (note 62 G4; solve.py OutsideBox)",
    "width != height, with the margin: an oblong has not all its sides equal, so the square is left out with its margin. Note 61 F4 measures two unequal lengths by the difference of the base angles of the triangle they make: here 2·|atan(height/width) − 45°| ≥ 1° (trace review 8 M1)",
-   "snap: P within the 1° margin of the straight line of a side is on it, by note 61 F4's measure as note 63 reads it (from the given straight lines, against the shorter side). The line is stated with the problem (parameter \"on\", e.g. \"APB\"; note 61 F2). solve.py SNAP",
-   "scale: note 61 F4's shortest given length is the shorter side of the rectangle, a length the box bounds; PA, PB, PC, PD are not, since the box lets P come near a corner (note 63 H5)"
+   "snap: P within the 1° margin of the straight line of a side or of a diagonal is on it (the item joins P to the corners, so two of PA, PB, PC, PD may be one straight line; note 62 G1), measured by note 64 J1 (P's gap from the line at the figure's scale, J5) and moved in the figure to the foot of its perpendicular (J4). Within the margin of both diagonals P moves to the centre where that move is within the margin (note 62 G4). The line is stated with the problem (parameter \"on\", e.g. \"APB\"; note 61 F2). solve.py SNAP",
+   "collapse: the item draws the triangles PAB, PBC, PCD and PDA. P within the 1° margin of one straight line with two corners is left out, unless the snap has put P on that line, where the statement states it (note 60 E1, note 64 J1: the bend at the middle point, read on the shorter arm, at the figure's scale; productions.collapse_gap)"
   ],
   "fixed": {},
   "checker": "family",
@@ -630,9 +663,27 @@
    "mask": []
   },
   "reading": "rectangle: an oblong, all its angles right angles but not all its sides equal (Book I Def.), DOMAIN.md Editions",
-  "scale": [
-   "AB",
-   "BC"
+  "collapse": [
+   [
+    "P",
+    "A",
+    "B"
+   ],
+   [
+    "P",
+    "B",
+    "C"
+   ],
+   [
+    "P",
+    "C",
+    "D"
+   ],
+   [
+    "P",
+    "D",
+    "A"
+   ]
   ]
  },
  {
@@ -856,26 +907,32 @@
   "fixed": {},
   "checker": "family",
   "method": null,
-  "hyp": [
-   [
-    "=",
+  "hyp": {
+   "base": [
     [
-     "s:AD"
+     "=",
+     [
+      "s:AD"
+     ],
+     [
+      "s:BD"
+     ]
     ],
     [
-     "s:BD"
+     "=",
+     [
+      "s:AE"
+     ],
+     [
+      "s:CE"
+     ]
     ]
    ],
-   [
-    "=",
-    [
-     "s:AE"
-    ],
-    [
-     "s:CE"
-    ]
+   "lines": [
+    "ADB",
+    "AEC"
    ]
-  ],
+  },
   "goal": [
    [
     "par",
@@ -930,15 +987,55 @@
    "AD_over_AB in [1/5, 4/5]: D strictly inside the base, AD and DB each at least 1/5 of it (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
    "base_angle_deg <= 84.26: CA/AB = 1/(2 cos base_angle) stays at most 5 (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 4 B1)",
    "snap: a base angle within 1/2° of 45° is 45° (the angle C within the 1° margin of a right angle; note 61 F4). There the angle ACB is right, a datum of the problem (hyp, note 61 F2), and the foot of the perpendicular from A is C, named once (note 60 E2)",
-   "snap: a foot E or F within the 1° margin of C (note 61 F4, measured against the figure's shortest given length) is at C: AD/AB = (1 + tan²θ)/2 for E, (1 − tan²θ)/2 for F. The statement still describes its figure there (note 60 E1), so it is a case of the item; that place has one name, C (one_name; note 60 E2), and the given right angle DEA (or DFB) is then the angle DCA (DCB), the datum (note 61 F2; trace review 8 S1)"
+   "snap: a foot E or F within the 1° margin of C (note 61 F4 on the distance, at the figure's scale, note 64 J5; where the move onto C, measured in the figure, exceeds the margin, the box leaves the configuration out, J4) is at C: AD/AB = (1 + tan²θ)/2 for E, (1 − tan²θ)/2 for F. The statement still describes its figure there (note 60 E1), so it is a case of the item; that place has one name, C (one_name; note 60 E2), and the given right angle DEA (or DFB) is then the angle DCA (DCB), the datum (note 61 F2; trace review 8 S1)"
   ],
   "fixed": {},
   "checker": "family",
   "method": null,
   "hyp": {
-   "by": "base_angle_deg",
-   "cases": {
-    "45": [
+   "base": {
+    "by": "base_angle_deg",
+    "cases": {
+     "45": [
+      [
+       "=",
+       [
+        "s:AC"
+       ],
+       [
+        "s:BC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "R"
+       ],
+       [
+        "a:AED"
+       ]
+      ],
+      [
+       "=",
+       [
+        "R"
+       ],
+       [
+        "a:BFD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ACB"
+       ],
+       [
+        "R"
+       ]
+      ]
+     ]
+    },
+    "else": [
      [
       "=",
       [
@@ -965,46 +1062,13 @@
       [
        "a:BFD"
       ]
-     ],
-     [
-      "=",
-      [
-       "a:ACB"
-      ],
-      [
-       "R"
-      ]
      ]
     ]
    },
-   "else": [
-    [
-     "=",
-     [
-      "s:AC"
-     ],
-     [
-      "s:BC"
-     ]
-    ],
-    [
-     "=",
-     [
-      "R"
-     ],
-     [
-      "a:AED"
-     ]
-    ],
-    [
-     "=",
-     [
-      "R"
-     ],
-     [
-      "a:BFD"
-     ]
-    ]
+   "lines": [
+    "ADB",
+    "AEC",
+    "BFC"
    ]
   },
   "goal": [
@@ -1090,8 +1154,8 @@
   "constraints": [
    "E = A + u*AB + v*AD in the parallelogram's own frame: inside, outside, on a side, on a diagonal or at a vertex (u, v in [-1, 2]). At a vertex the item's statement still describes its figure, so the box keeps it; that place has one name, E, and the vertex's own letter is not given (one_name; note 60 E1-E2, which settles trace review 6 O1)",
    "when E is the centre, every straight line through it is an answer; the item's 'a given point' includes it",
-   "snap: E within the 1° margin of the straight line of a side or of a diagonal is on it. The margin is note 61 F4's measure as note 63 reads it, taken on E and on every point the trace reads the relation through: X and Y, where EO meets the sides, against the ends of the diagonal (note 62 G3). Within the margin of two such lines, E moves to where they meet (a vertex or the centre) only if that place is itself within the margin; otherwise the box leaves the configuration out (note 62 G4). The lines E is then on are stated with the problem (parameter \"on\", e.g. \"AEC\": A, E, C in one straight line; note 61 F2). solve.py SNAP",
-   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 61 F4's measure, read as note 63 H1–H3: the least gap of one of the points from a given straight line through two others, against the figure's shortest given length (productions.collapse_gap). It replaces the angle stated above wherever the two differ (trace review 8 M1)"
+   "snap: E within the 1° margin of the straight line of a side or of a diagonal is on it, measured by note 64 J1 (E's gap from the line at the figure's scale, J5) and moved in the figure to the foot of its perpendicular (J4). Within the margin of two such lines, E moves to where they meet (a vertex or the centre) only if that move is itself within the margin; otherwise the box leaves the configuration out (note 62 G4). The readings of the points the statement fixes (the centre O, and where the line EO meets the sides, against the ends of each diagonal) are measured by J2; one within the margin while E is not within the margin of the diagonal it bounds cannot be shown, and the box leaves the configuration out (note 64 J3, J4). The lines E is then on are stated with the problem (parameter \"on\", e.g. \"AEC\"; note 61 F2). solve.py SNAP",
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ"
   ],
   "fixed": {},
   "checker": "family",
@@ -1388,22 +1452,28 @@
   "fixed": {},
   "checker": "family",
   "method": null,
-  "hyp": [
-   [
-    "=",
+  "hyp": {
+   "base": [
     [
-     "s:AD"
+     "=",
+     [
+      "s:AD"
+     ],
+     [
+      "s:BD"
+     ]
     ],
     [
-     "s:BD"
+     "par",
+     "BC",
+     "DE"
     ]
    ],
-   [
-    "par",
-    "BC",
-    "DE"
+   "lines": [
+    "ADB",
+    "AEC"
    ]
-  ],
+  },
   "goal": [
    [
     "=",
@@ -1539,7 +1609,7 @@
    "P and Q on the same side of their lines",
    "C is not on the line AP (else CQ falls on AP and there are not two lines)",
    "AC between AB/5 and 5*AB (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
-   "C on the straight line AB or AP is left out with its margin: the lines AB and CD, or AP and CQ, which the statement requires to differ, fall into one there (note 60 E1). The margin is note 61 F4's measure as note 63 reads it (\"collapse\"; productions.collapse_gap), which replaces the angles CAB and CAP measured at A (trace review 8 M1)"
+   "C on the straight line AB or AP is left out with its margin: the lines AB and CD, or AP and CQ, which the statement requires to differ, fall into one there (note 60 E1). The margin is note 64 J1 (\"collapse\"; productions.collapse_gap), which replaces the angles CAB and CAP measured at A wherever the two differ"
   ],
   "fixed": {
    "Ax": 0.5,
@@ -1707,7 +1777,7 @@
    }
   },
   "constraints": [
-   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 61 F4's measure, read as note 63 H1–H3: the least gap of one of the points from a given straight line through two others, against the figure's shortest given length (productions.collapse_gap). It replaces the angle stated above wherever the two differ (trace review 8 M1)"
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ"
   ],
   "fixed": {},
   "checker": "family",
@@ -1825,26 +1895,32 @@
   "fixed": {},
   "checker": "family",
   "method": null,
-  "hyp": [
-   [
-    "=",
+  "hyp": {
+   "base": [
     [
-     "R"
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:BQP"
+     ]
     ],
     [
-     "a:BQP"
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:CQP"
+     ]
     ]
    ],
-   [
-    "=",
-    [
-     "R"
-    ],
-    [
-     "a:CQP"
-    ]
+   "lines": [
+    "BQC",
+    "BRC"
    ]
-  ],
+  },
   "goal": [
    [
     ">",
@@ -2038,31 +2114,37 @@
    }
   },
   "constraints": [
-   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 61 F4's measure, read as note 63 H1–H3: the least gap of one of the points from a given straight line through two others, against the figure's shortest given length (productions.collapse_gap). It replaces the angle stated above wherever the two differ (trace review 8 M1)"
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ"
   ],
   "fixed": {},
   "checker": "family",
   "method": null,
-  "hyp": [
-   [
-    "=",
+  "hyp": {
+   "base": [
     [
-     "s:AO"
+     "=",
+     [
+      "s:AO"
+     ],
+     [
+      "s:CO"
+     ]
     ],
     [
-     "s:CO"
+     "=",
+     [
+      "s:BO"
+     ],
+     [
+      "s:DO"
+     ]
     ]
    ],
-   [
-    "=",
-    [
-     "s:BO"
-    ],
-    [
-     "s:DO"
-    ]
+   "lines": [
+    "AOC",
+    "BOD"
    ]
-  ],
+  },
   "goal": [
    [
     "pg",
@@ -2115,48 +2197,56 @@
   "fixed": {},
   "checker": "family",
   "method": null,
-  "hyp": [
-   [
-    "sq",
-    "ABCD"
-   ],
-   [
-    "=",
+  "hyp": {
+   "base": [
     [
-     "s:AE"
+     "sq",
+     "ABCD"
     ],
     [
-     "s:BE"
-    ]
-   ],
-   [
-    "=",
-    [
-     "s:BF"
+     "=",
+     [
+      "s:AE"
+     ],
+     [
+      "s:BE"
+     ]
     ],
     [
-     "s:CF"
-    ]
-   ],
-   [
-    "=",
-    [
-     "s:CG"
+     "=",
+     [
+      "s:BF"
+     ],
+     [
+      "s:CF"
+     ]
     ],
     [
-     "s:DG"
-    ]
-   ],
-   [
-    "=",
-    [
-     "s:AH"
+     "=",
+     [
+      "s:CG"
+     ],
+     [
+      "s:DG"
+     ]
     ],
     [
-     "s:DH"
+     "=",
+     [
+      "s:AH"
+     ],
+     [
+      "s:DH"
+     ]
     ]
+   ],
+   "lines": [
+    "AEB",
+    "BFC",
+    "CGD",
+    "DHA"
    ]
-  ],
+  },
   "goal": [
    [
     "=",
@@ -2439,7 +2529,12 @@
   "fixed": {},
   "checker": "family",
   "method": null,
-  "hyp": [],
+  "hyp": {
+   "base": [],
+   "lines": [
+    "CBD"
+   ]
+  },
   "goal": {
    "pred": "angles_in_turn",
    "args": [
@@ -2510,12 +2605,18 @@
    }
   },
   "constraints": [
-   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 61 F4's measure, read as note 63 H1–H3: the least gap of one of the points from a given straight line through two others, against the figure's shortest given length (productions.collapse_gap). It replaces the angle stated above wherever the two differ (trace review 8 M1)"
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ"
   ],
   "fixed": {},
   "checker": "family",
   "method": null,
-  "hyp": [],
+  "hyp": {
+   "base": [],
+   "lines": [
+    "AEB",
+    "CED"
+   ]
+  },
   "goal": [
    [
     "=",
@@ -2728,7 +2829,7 @@
   "constraints": [
    "only th1..thk are read; taken in order round B, each angle between one line and the next is between 1 and 179 degrees (the box rule of DOMAIN.md; an angle is less than two right angles)",
    "k is bounded by the letters of the figure: one capital per line, B, C, D and R being taken; the wording allows any number",
-   "snap: where the part produced of every line falls within the 1° margin of another line (note 61 F4, as note 63 H3 measures it), the first line and the line nearest its part produced are one straight line: that line moves onto it, and the problem states it (parameter \"on\", e.g. \"ABH\"; note 61 F2; solve.py SNAP). Otherwise the method produces a line whose part produced falls clear of the others (note 63 H4)"
+   "snap: where the part produced of every line falls within the 1° margin of another line (note 64 J1, the gap at the figure's scale), the first line and the line nearest its part produced are one straight line: that line moves onto it, and the problem states it (parameter \"on\", e.g. \"ABH\"; note 61 F2; solve.py SNAP). Otherwise the method produces a line whose part produced falls clear of the others (note 63 H4)"
   ],
   "fixed": {},
   "checker": "family",
@@ -2934,7 +3035,7 @@
   "constraints": [
    "only the first n corners are read; taken in order they make a figure with no re-entrant angle, every interior angle between 1 and 179 degrees (the box rule of DOMAIN.md)",
    "n is bounded by the letters of the figure: a corner and a point on each produced side, two capitals per side, R left out; the wording allows any number of sides",
-   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 61 F4's measure, read as note 63 H1–H3: the least gap of one of the points from a given straight line through two others, against the figure's shortest given length (productions.collapse_gap). It replaces the angle stated above wherever the two differ (trace review 8 M1)"
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ"
   ],
   "fixed": {},
   "checker": "family",
@@ -3007,12 +3108,17 @@
    }
   },
   "constraints": [
-   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 61 F4's measure, read as note 63 H1–H3: the least gap of one of the points from a given straight line through two others, against the figure's shortest given length (productions.collapse_gap). It replaces the angle stated above wherever the two differ (trace review 8 M1)"
+   "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ"
   ],
   "fixed": {},
   "checker": "family",
   "method": null,
-  "hyp": [],
+  "hyp": {
+   "base": [],
+   "lines": [
+    "DBC"
+   ]
+  },
   "goal": [
    [
     "=",
@@ -3146,26 +3252,31 @@
   "fixed": {},
   "checker": "family",
   "method": null,
-  "hyp": [
-   [
-    "=",
+  "hyp": {
+   "base": [
     [
-     "a:ABE"
+     "=",
+     [
+      "a:ABE"
+     ],
+     [
+      "a:CBE"
+     ]
     ],
     [
-     "a:CBE"
+     "=",
+     [
+      "a:ABF"
+     ],
+     [
+      "a:DBF"
+     ]
     ]
    ],
-   [
-    "=",
-    [
-     "a:ABF"
-    ],
-    [
-     "a:DBF"
-    ]
+   "lines": [
+    "DBC"
    ]
-  ],
+  },
   "goal": [
    [
     "=",
@@ -3219,26 +3330,31 @@
   "fixed": {},
   "checker": "family",
   "method": null,
-  "hyp": [
-   [
-    "=",
+  "hyp": {
+   "base": [
     [
-     "R"
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:CBE"
+     ]
     ],
     [
-     "a:CBE"
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:DBE"
+     ]
     ]
    ],
-   [
-    "=",
-    [
-     "R"
-    ],
-    [
-     "a:DBE"
-    ]
+   "lines": [
+    "CBD"
    ]
-  ],
+  },
   "hyp_note": "BE perpendicular to CD (Def. 10): both adjacent angles at B are right",
   "goal": [
    [
@@ -3296,13 +3412,17 @@
    }
   },
   "constraints": [
-   "angle_deg is the angle CBD; D is on one side of AC (the other side is the same figure turned over)",
-   "the method takes E inside the angle DBA; where that angle is so narrow that A or D is read within the 1° margin of BE wherever E is taken (on the bisector, the best place), no free choice keeps the readings out of the margin, and the box leaves the configuration out (note 63 H4; solve.py OutsideBox). With BD at most BA this is the angle DBA under 2°"
+   "angle_deg is the angle CBD; D is on one side of AC (the other side is the same figure turned over)"
   ],
   "fixed": {},
   "checker": "family",
   "method": null,
-  "hyp": [],
+  "hyp": {
+   "base": [],
+   "lines": [
+    "ABC"
+   ]
+  },
   "goal": [
    [
     "not",
