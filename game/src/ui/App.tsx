@@ -132,7 +132,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
         title: n.title,
         text: wait === 0 ? "Collect the timber at the timber yard to pay for it."
           : Number.isFinite(wait) ? `The woodland will grow enough in ${countdown(wait)}. Then collect it at the timber yard.`
-          : `It needs ${timber(price - g.purse.store - ripe)} more than the woodland will grow. Research and building plant more.`,
+          : `It needs ${timber(price - forecast.end)} more than the woodland will grow. Research and building plant more.`,
       });
     }
     const first = g.sites[id] !== "laid";
