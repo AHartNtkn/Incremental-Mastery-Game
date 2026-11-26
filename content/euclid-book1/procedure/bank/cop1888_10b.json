@@ -61,9 +61,6 @@
   "sEC": {
    "seg": "CE"
   },
-  "sAD": {
-   "seg": "AD"
-  },
   "h1": [
    "=",
    [
@@ -84,6 +81,18 @@
    "steps": [
     {
      "id": "s1",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "given:D"
+     ],
+     "result": {
+      "seg": "AD"
+     },
+     "reason": "join AD"
+    },
+    {
+     "id": "s2",
      "rule": "I.32.sum",
      "inputs": [
       "given:A",
@@ -105,7 +114,7 @@
      "reason": "the three angles of the triangle ABD together equal two right angles"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "fig.ang_sum",
      "inputs": [
       "given:A",
@@ -126,7 +135,7 @@
      "reason": "BC lies inside the angle ABD, so that angle is made up of ABC and CBD"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "def.square",
      "inputs": [
       "given:h2"
@@ -143,11 +152,11 @@
      "reason": "CBD is an angle of the square on BC, so it is a right angle"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "ax.subst",
      "inputs": [
-      "step:s2",
-      "step:s3"
+      "step:s3",
+      "step:s4"
      ],
      "result": [
       "=",
@@ -162,11 +171,11 @@
      "reason": "so the angle ABD is the angle ABC and a right angle"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "ax.subst",
      "inputs": [
-      "step:s1",
-      "step:s4"
+      "step:s2",
+      "step:s5"
      ],
      "result": [
       "=",
@@ -184,7 +193,7 @@
      "reason": "put this for the angle ABD in the triangle ABD"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "I.32.sum",
      "inputs": [
       "given:A",
@@ -206,10 +215,10 @@
      "reason": "the three angles of the triangle ABC together equal two right angles"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "ax.subst",
      "inputs": [
-      "step:s6",
+      "step:s7",
       "given:h1"
      ],
      "result": [
@@ -227,11 +236,11 @@
      "reason": "the angle BAC is a right angle"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "ax.trans",
      "inputs": [
-      "step:s5",
-      "step:s7"
+      "step:s6",
+      "step:s8"
      ],
      "result": [
       "=",
@@ -250,10 +259,10 @@
      "reason": "both equal two right angles"
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s8"
+      "step:s9"
      ],
      "result": [
       "=",

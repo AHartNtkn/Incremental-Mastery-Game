@@ -286,7 +286,8 @@ def _on(obj, p):
 
 
 def _mark_check(v, r):
-    """Mark a point where two drawn objects meet (the player taps it)."""
+    """Mark a point where two drawn objects meet (the player taps it). The
+    point records the two objects it was marked on ("on")."""
     if not (is_point(r) and len(v) >= 2):
         return False
     m = coords(v[2:])
@@ -296,17 +297,19 @@ def _mark_check(v, r):
             if k not in m:
                 return False
     p = xy(r)
-    return _on(_obj_pts(o1, m), p) and _on(_obj_pts(o2, m), p) and r["pt"] not in m
+    return (_on(_obj_pts(o1, m), p) and _on(_obj_pts(o2, m), p) and r["pt"] not in m
+            and r.get("on") == [o1, o2])
 
 
 def _point_on_check(v, r):
-    """Take any point on a drawn object (or anywhere, with no object)."""
+    """Take any point on a drawn object (or anywhere, with no object). A point
+    taken on an object records it ("on")."""
     if not is_point(r):
         return False
     if not v:
         return True
     m = coords(v[1:])
-    return r["pt"] not in m and _on(_obj_pts(v[0], m), xy(r))
+    return r["pt"] not in m and _on(_obj_pts(v[0], m), xy(r)) and r.get("on") == [v[0]]
 
 
 reg("g.join", "execute", arity=2, run=_join, gesture="join")
@@ -609,10 +612,12 @@ reg("ax.subtract_unequal", "infer", arity=2, run=_ineq_sub)
 
 def _circle_radii(v):
     """Def. 15: straight lines from the centre to the circumference are equal.
-    Inputs: the circle, then the centre, the point it was drawn through, and a point on it."""
+    Inputs: the circle, then the centre, the point it was drawn through, and a
+    point marked or taken on that circle (one whose "on" names it: a point that
+    only measures the right distance is not on the circle by any step)."""
     c_obj, c, p, q = v
     assert c_obj.get("circle") == [c["pt"], p["pt"]]
-    assert abs(dist(xy(c), xy(q)) - dist(xy(c), xy(p))) < 1e-6 and q["pt"] != p["pt"]
+    assert c_obj in q.get("on", []) and q["pt"] != p["pt"]
     return eq([seg(c["pt"], p["pt"])], [seg(c["pt"], q["pt"])])
 
 
@@ -1050,15 +1055,62 @@ def _sq_of_equal(v):
     return eq(["S:" + letters(x)], ["S:" + letters(y)])
 
 
-reg("I.4", "infer", arity=3, run=_I4)
-reg("I.5", "infer", arity=1, run=_I5)
-reg("I.6", "infer", arity=1, run=_I6)
-reg("I.8", "infer", arity=3, run=_I8)
+def _terms(result):
+    out = []
+    for f in (result if isinstance(result[0], list) else [result]):
+        for side in f[1:]:
+            out += [t for t in side if ":" in t]
+    return out
+
+
+def _tri_by_tri(result):
+    """The triangles a result names as figures (I.4)."""
+    return [letters(t) for t in _terms(result) if t.startswith("t:")]
+
+
+def _tri_by_angle(result):
+    """One triangle per angle of the result (I.8: the angles at the vertices)."""
+    return [letters(t) for t in _terms(result) if t.startswith("a:")]
+
+
+def _tri_one(result):
+    """One triangle: every point the result names (I.5, I.6, I.18, I.19, I.47, I.48)."""
+    pts = sorted({c for t in _terms(result) for c in letters(t)})
+    assert len(pts) == 3, pts
+    return ["".join(pts)]
+
+
+def with_triangles(fn, nfacts, ntri, tris_of):
+    """A proposition whose hypothesis is "a triangle": after its facts it takes
+    the vertices of each triangle it speaks of, which must be those letters
+    and not in one straight line (the figure check of the module docstring)."""
+    def run(v):
+        facts, pts = v[:nfacts], v[nfacts:]
+        assert len(pts) == 3 * ntri and all(is_point(p) for p in pts)
+        r = fn(facts)
+        want = sorted("".join(sorted(t)) for t in tris_of(r))
+        got = sorted("".join(sorted(p["pt"] for p in pts[3 * i:3 * i + 3])) for i in range(ntri))
+        assert want == got, (want, got)
+        for i in range(ntri):
+            assert triangle(*(xy(p) for p in pts[3 * i:3 * i + 3])), "not a triangle"
+        return r
+    return run
+
+
+def _treg(pid, fn, nfacts, ntri, tris_of):
+    reg(pid, "infer", arity=nfacts + 3 * ntri, run=with_triangles(fn, nfacts, ntri, tris_of),
+        triangles=(nfacts, lambda facts: tris_of(fn(facts))))
+
+
+_treg("I.4", _I4, 3, 2, _tri_by_tri)
+_treg("I.5", _I5, 1, 1, _tri_one)
+_treg("I.6", _I6, 1, 1, _tri_one)
+_treg("I.8", _I8, 3, 2, _tri_by_angle)
 reg("I.13", "infer", arity=4, run=_I13)
 reg("I.15", "infer", arity=5, run=_I15)
 reg("I.16", "infer", arity=4, run=_I16)
-reg("I.18", "infer", arity=1, run=_I18)
-reg("I.19", "infer", arity=1, run=_I19)
+_treg("I.18", _I18, 1, 1, _tri_one)
+_treg("I.19", _I19, 1, 1, _tri_one)
 reg("I.20", "infer", arity=3, run=_I20)
 reg("I.26", "infer", arity=9, run=_I26)
 reg("I.27", "infer", arity=7, run=_I27)
@@ -1069,8 +1121,8 @@ reg("I.29.int", "infer", arity=None, run=_I29_int)
 reg("I.32.ext", "infer", arity=4, run=_I32_ext)
 reg("I.32.sum", "infer", arity=3, run=_I32_sum)
 reg("I.34", "infer", arity=1, run=_I34)
-reg("I.47", "infer", arity=1, run=_I47)
-reg("I.48", "infer", arity=1, run=_I48)
+_treg("I.47", _I47, 1, 1, _tri_one)
+_treg("I.48", _I48, 1, 1, _tri_one)
 reg("lem.equal_squares", "infer", arity=1, run=_equal_squares)
 reg("lem.sq_of_equal", "infer", arity=1, run=_sq_of_equal)
 
@@ -1232,6 +1284,36 @@ reg("ax.common", "infer", arity=None, run=_common)
 reg("ax.cancel", "infer", arity=1, run=_cancel)
 reg("def.right", "infer", arity=5, run=_def_right)
 reg("g.state", "execute", arity=None, run=_state, gesture="state")
+
+
+# ---- recognitions: classifying the given figure (note 15 §7.12 item 3)
+
+def _between(v):
+    """Of three straight lines from one point V, the one that lies inside the
+    angle made by the other two. Inputs V, X, Y, Z; result the line, e.g. "VY"."""
+    V, X, Y, Z = v
+    assert all(is_point(p) for p in v)
+    m = {p["pt"]: tuple(p["at"]) for p in v}
+    o = V["pt"]
+    for a, b, c in ((X, Y, Z), (Y, X, Z), (Z, X, Y)):
+        if inside_angle(m[a["pt"]], m[b["pt"]], m[o], m[c["pt"]]):
+            return o + a["pt"]
+    raise AssertionError("no line lies between the other two")
+
+
+def _on_line(v):
+    """Which of the listed straight lines a point X lies on. Inputs X, then
+    the two ends of each line; result the line, e.g. "AB", the lines joined
+    by "+" when X is on several, or "none"."""
+    X, *ends = v
+    assert is_point(X) and ends and len(ends) % 2 == 0 and all(is_point(p) for p in ends)
+    on = [a["pt"] + b["pt"] for a, b in zip(ends[::2], ends[1::2])
+          if collinear(tuple(a["at"]), tuple(b["at"]), tuple(X["at"]))]
+    return "+".join(on) if on else "none"
+
+
+reg("rec.between", "recognize", arity=4, run=_between)
+reg("rec.on_line", "recognize", arity=None, run=_on_line)
 
 
 # ---- constructions of Book I used as tools (each one step: the figure it adds

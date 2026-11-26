@@ -7,6 +7,19 @@ rule that gives it.
 One bank problem per sampled item part in the support of D (DOMAIN.md), on
 a figure drawn from its family's declared parameters. Each admitted method
 is its own trace (§7.16 rule 11).
+
+Palette and decisions (§7.16 rule 10, §7.12 item 3). Every bank item is
+posed under the full palette of the productions in productions.py, with no
+mask: the target is to use Book I's results on new riders (DOMAIN.md), so
+nothing is withheld. Under that palette the learner's open choices are of
+two kinds. Where the figure itself settles which argument applies (where a
+point or a line falls), the learner must classify the figure among
+candidates: that is a recognition, stored as a `decision` step with its
+options and the deciding feature (`rec.*` productions). Where the choice is
+among equivalent witnesses (which letter to give a point, which of two
+marked meetings to name first), it is a free pick and no decision (§7.12 item 3).
+A choice between different arguments is a choice of method: each admitted
+method has its own trace.
 """
 import json
 import math
@@ -271,12 +284,15 @@ def right_cut_off(params):
     ab, bc, turn = params["AB"], params["BC"], params["turn_deg"]
     ac = math.hypot(ab, bc)
     d = (bc * ab / ac, ab - ab * ab / ac)
-    g = place([("B", (0, 0)), ("A", (0, ab)), ("C", (bc, 0)), ("D", d)], turn)
-    g.update(segs("AB", "BC", "AC", "BD"))
-    g.update(h1=eq([ang("A", "B", "C")], ["R"]), h2=eq([seg("A", "D")], [seg("A", "B")]),
+    g = place([("B", (0, 0)), ("A", (0, ab)), ("C", (bc, 0))], turn)
+    g.update(segs("AB", "BC", "AC"))
+    # the item instructs the cut-off, so it presupposes AC greater than AB
+    g.update(h1=eq([ang("A", "B", "C")], ["R"]), h2=gt([seg("A", "C")], [seg("A", "B")]),
              goal=eq([ang("B", "A", "C")], [ang("C", "B", "D"), ang("C", "B", "D")]))
-    t, (A, B, C, D) = setup(g, "A", "B", "C", "D")
-    s1 = t.step("I.5", [t.g("h2")], "AD equals AB, so the angles ADB and ABD at the base BD are equal")
+    t, (A, B, C) = setup(g, "A", "B", "C")
+    D = t.tool("c.I3.on", [C, A, A, B, t.g("h2")], "D", "from AC, the greater, cut off AD equal to AB")
+    t.step("g.join", [B, D], "join BD")
+    s1 = t.step("I.5", [D], "AD equals AB, so the angles ADB and ABD at the base BD are equal")
     s2 = t.step("I.32.sum", [A, B, D], "the three angles of the triangle ABD together equal two right angles")
     s3 = t.step("ax.subst", [s2, s1], "put the angle ABD for its equal ADB",
                 result=eq(["R", "R"], [ang("A", "B", "D"), ang("A", "B", "D"), ang("B", "A", "D")]))
@@ -373,10 +389,11 @@ def square_hyp(params):
     D = (B[0] + n[0], B[1] + n[1])
     Ee = (C[0] + n[0], C[1] + n[1])
     g = place([("A", A), ("B", B), ("C", C), ("D", D), ("E", Ee)], turn, 0.6)
-    g.update(segs("AB", "AC", "BC", "BD", "DE", "EC", "AD"))
+    g.update(segs("AB", "AC", "BC", "BD", "DE", "EC"))
     g.update(h1=eq([ang("B", "A", "C")], ["R"]), h2=["sq", P.fig_name("sq", "BDEC")],
              goal=eq([ang("B", "A", "D"), ang("B", "D", "A")], [ang("B", "C", "A")]))
     t, (Aa, Bb, Cc, Dd) = setup(g, "A", "B", "C", "D")
+    t.step("g.join", [Aa, Dd], "join AD")
     s1 = t.step("I.32.sum", [Aa, Bb, Dd], "the three angles of the triangle ABD together equal two right angles")
     s2 = t.step("fig.ang_sum", [Aa, Bb, Dd, Cc], "BC lies inside the angle ABD, so that angle is made up of ABC and CBD")
     s3 = t.step("def.square", [t.g("h2")], "CBD is an angle of the square on BC, so it is a right angle", result=eq([ang("C", "B", "D")], ["R"]))
@@ -737,7 +754,11 @@ def rectangle_point(params):
     R = {"A": A, "B": B, "C": C, "D": D, "P": Pp}
     m = t.coords
     rect = t.g("h1")
-    on = lambda X, Y: P.collinear(m[X], m[Y], m["P"])
+    lines = ["AB", "BC", "CD", "DA"]
+    where = t.step("rec.on_line", [Pp] + [R[k] for l in lines for k in l],
+                   "see whether P lies on the straight line of a side",
+                   decision=(lines + ["none"], "whether P lies on the straight line of a side, and which")).value
+    on = lambda X, Y: where == X + Y
     # P on the straight line of a side XY (W, Z the other corners, XYZW in order)
     for X, Y, Z, W in (("A", "B", "C", "D"), ("B", "C", "D", "A"), ("C", "D", "A", "B"), ("D", "A", "B", "C")):
         if on(X, Y):
@@ -831,8 +852,10 @@ def bisect_parallelogram(params):
     t, (A, B, C, D, Ee) = setup(g, "A", "B", "C", "D", "E")
     pts = {"A": A, "B": B, "C": C, "D": D}
     # E on a diagonal (the centre included): that diagonal is the line (I.34)
+    where = t.step("rec.on_line", [Ee, A, C, B, D], "see whether E lies on a diagonal",
+                   decision=(["AC", "BD", "AC+BD", "none"], "whether E lies on a diagonal, and which")).value
     for X, Z in (("A", "C"), ("B", "D")):
-        if P.collinear(m[X], m[Z], m["E"]):
+        if X + Z in where.split("+"):
             t.step("g.join", [pts[X], pts[Z]], f"join the diagonal {X}{Z}")
             if min(P.dist(m["E"], m[X]), P.dist(m["E"], m[Z])) > 1e-9:   # at a corner, E is an end of the diagonal
                 order = sorted((X, "E", Z), key=lambda k: P.dot(P.sub(m[k], m[X]), P.sub(m[Z], m[X])))
@@ -912,14 +935,16 @@ def parallels_inclinations(params):
                 f"{a_}{c_} falls on the parallels {a_}{b_} and {c_}{d_}: the interior angles {b_}{a_}{c_} and {a_}{c_}{d_} together equal two right angles")
     hh = t.g("h2")
     mm = {k: tuple(g[k]["at"]) for k in "ABCDPQ"}
-    if P.inside_angle(mm[p_], mm[b_], mm[a_], mm[c_]):
+    mid = t.step("rec.between", [A, B, Pp, C], f"see which of {a_}{b_}, {a_}{p_} and {a_}{c_} lies between the other two",
+                 decision=([a_ + b_, a_ + p_, a_ + c_], f"which of the three straight lines from {a_} lies inside the angle of the other two")).value
+    if mid == a_ + p_:
         s2 = t.step("fig.ang_sum", [B, A, C, Pp], f"{a_}{p_} lies inside the angle {b_}{a_}{c_}, so that angle is made up of {b_}{a_}{p_} and {p_}{a_}{c_}")
         s3 = t.step("fig.ang_sum", [A, C, Q, D], f"{c_}{d_} lies inside the angle {a_}{c_}{q_}, so that angle is made up of {a_}{c_}{d_} and {d_}{c_}{q_}")
         s4 = t.step("ax.subst", [s1, s2], f"write the angle {b_}{a_}{c_} as its two parts", out=ang(b_, a_, c_))
         s5 = t.step("ax.subst", [s4, hh], f"put the angle {d_}{c_}{q_} for its equal {b_}{a_}{p_}", out=ang(b_, a_, p_))
         s6 = t.step("ax.subst", [s5, s3], f"{a_}{c_}{d_} and {d_}{c_}{q_} together make the angle {a_}{c_}{q_}", out=ang(a_, c_, d_))
         how = "joining_line_outside"
-    elif P.inside_angle(mm[b_], mm[p_], mm[a_], mm[c_]):
+    elif mid == a_ + b_:
         s2 = t.step("fig.ang_sum", [Pp, A, C, B], f"{a_}{b_} lies inside the angle {p_}{a_}{c_}, so that angle is made up of {p_}{a_}{b_} and {b_}{a_}{c_}")
         s3 = t.step("fig.ang_sum", [A, C, D, Q], f"{c_}{q_} lies inside the angle {a_}{c_}{d_}, so that angle is made up of {a_}{c_}{q_} and {q_}{c_}{d_}")
         s4 = t.step("ax.subst", [s1, s3], f"write the angle {a_}{c_}{d_} as its two parts", out=ang(a_, c_, d_))

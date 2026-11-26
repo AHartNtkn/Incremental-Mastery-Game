@@ -122,6 +122,25 @@
     },
     {
      "id": "s3",
+     "rule": "rec.between",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:P",
+      "given:C"
+     ],
+     "result": "AB",
+     "reason": "see which of AB, AP and AC lies between the other two",
+     "kind": "decision",
+     "options": [
+      "AB",
+      "AP",
+      "AC"
+     ],
+     "feature": "which of the three straight lines from A lies inside the angle of the other two"
+    },
+    {
+     "id": "s4",
      "rule": "fig.ang_sum",
      "inputs": [
       "given:P",
@@ -142,7 +161,7 @@
      "reason": "AB lies inside the angle PAC, so that angle is made up of PAB and BAC"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "fig.ang_sum",
      "inputs": [
       "given:A",
@@ -163,11 +182,11 @@
      "reason": "CQ lies inside the angle ACD, so that angle is made up of ACQ and QCD"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "ax.subst",
      "inputs": [
       "step:s2",
-      "step:s4"
+      "step:s5"
      ],
      "result": [
       "=",
@@ -184,10 +203,10 @@
      "reason": "write the angle ACD as its two parts"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "ax.subst",
      "inputs": [
-      "step:s5",
+      "step:s6",
       "given:h2"
      ],
      "result": [
@@ -205,11 +224,11 @@
      "reason": "put the angle BAP for its equal DCQ"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "ax.subst",
      "inputs": [
-      "step:s6",
-      "step:s3"
+      "step:s7",
+      "step:s4"
      ],
      "result": [
       "=",
@@ -225,10 +244,10 @@
      "reason": "PAB and BAC together make the angle PAC"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "I.28.int",
      "inputs": [
-      "step:s7",
+      "step:s8",
       "given:A",
       "given:P",
       "given:C",

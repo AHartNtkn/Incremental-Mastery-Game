@@ -40,6 +40,7 @@ class Trace:
         self.steps = []
         self.coords = {k: tuple(v["at"]) for k, v in givens.items() if P.is_point(v)}
         self.scope = scope    # inside a supposition (note 51): no numeric guard
+        self.points = {k: self.g(k) for k in self.coords}   # name -> the ref that put it there
 
     def g(self, name):
         return Ref(f"{'fig' if self.scope else 'given'}:{name}", self.givens[name])
@@ -62,7 +63,14 @@ class Trace:
 
     def step(self, rule, inputs, reason, result=None, decision=None, out=None, side=None):
         prod = P.PRODUCTIONS[rule]
+        if "triangles" in prod and len(inputs) == prod["triangles"][0]:
+            # a proposition about a triangle: its vertices follow the facts
+            tris = prod["triangles"][1]([i.value for i in inputs])
+            inputs = list(inputs) + [self.points[c] for tr in tris for c in tr]
         vals = [i.value for i in inputs]
+        if rule in ("g.mark", "g.point") and P.is_point(result) and vals and "on" not in result:
+            # the objects the point is marked or taken on
+            result = dict(result, on=vals[:2] if rule == "g.mark" else vals[:1])
         if prod.get("arity") is not None and prod["arity"] != len(vals):
             raise ValueError(f"{rule}: {len(vals)} inputs, arity {prod['arity']}")
         if "run" in prod:
@@ -93,7 +101,10 @@ class Trace:
             if not numeric(f, self.coords):
                 raise ValueError(f"step {sid} ({rule}) states {f}, false in the figure")
         self.steps.append(st)
-        return Ref(f"step:{sid}", result)
+        ref = Ref(f"step:{sid}", result)
+        if P.is_point(result):
+            self.points[result["pt"]] = ref
+        return ref
 
 
     def tool(self, rule, inputs, name, reason):
