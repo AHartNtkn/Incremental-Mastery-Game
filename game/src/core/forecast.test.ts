@@ -29,10 +29,10 @@ for (const hour of [0, 14, 23]) it(`names the day the game then plans, working a
       }
     }
     g = { ...g, purse: collect(g.purse) };
-    for (const id of pendingReviews(g)) g = finishReview(g, byId.get(id)!, ok(id)).g;
+    for (const id of pendingReviews(g)) g = finishReview(g, byId.get(id)!, ok(id), nodes).g;
     for (const id of g.day!.lessons) {
       if (lessonsLeft(g) <= 0 || g.sites[id] === "built" || !canAfford(g, byId.get(id)!)) continue;
-      g = finishLesson(buy(g, byId.get(id)!), byId.get(id)!, ok(id), g.sites[id] !== "laid").g;
+      g = finishLesson(buy(g, byId.get(id)!), byId.get(id)!, ok(id), g.sites[id] !== "laid", nodes).g;
     }
     for (const [id, d] of researchDays(g, nodes, model)) if (d <= PLANNER_HORIZON_DAYS && g.sites[id] === "built") open.push({ id, due: day + d });
     g = advance(at(g, 1), nodes, model);

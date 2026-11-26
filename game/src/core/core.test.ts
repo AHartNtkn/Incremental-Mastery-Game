@@ -102,7 +102,7 @@ describe("a few days of play", () => {
         const r = pendingReviews(g)[0];
         if (r) {
           const n = byId.get(r)!;
-          g = finishReview(g, n, { pass: true, units: Object.fromEntries(n.components.map((u) => [u, true])) }).g;
+          g = finishReview(g, n, { pass: true, units: Object.fromEntries(n.components.map((u) => [u, true])) }, nodes).g;
           reviews++;
           continue;
         }
@@ -112,7 +112,7 @@ describe("a few days of play", () => {
           const n = byId.get(c)!;
           if (g.purse.store < g.day!.price && g.sites[c] !== "laid") break;
           g = buy(g, n);
-          g = finishLesson(g, n, { pass: true, units: Object.fromEntries(n.components.map((u) => [u, true])) }, true).g;
+          g = finishLesson(g, n, { pass: true, units: Object.fromEntries(n.components.map((u) => [u, true])) }, true, nodes).g;
           built++;
           continue;
         }

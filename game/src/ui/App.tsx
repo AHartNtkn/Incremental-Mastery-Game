@@ -4,11 +4,13 @@ import { normalize } from "../content/schema";
 import { Model } from "../core/planner";
 import { capacity, collect, ripeningPerDay } from "../core/economy";
 import {
-  DAY_MS, advance, buildReward, buy, canAfford, finishLesson, finishReview, lessonChoices, lessonsLeft, meanLessonMin, newGame, nowMs,
+  DAY_MS, advance, buildReward, buy, buyCoins, canAfford, finishLesson, finishReview, lessonChoices, lessonsLeft, meanLessonMin, newGame, nowMs,
   pendingReviews, researchForecast, reviewReward, type GameState,
 } from "../core/game";
 import { Town, plotPositions, wonderPosition, type Bubble, type PlotView } from "./Town";
 import { Card, inspiration } from "./Card";
+import { BuildingCoins, CoinHud, coins, flourishOf } from "./CoinShop";
+import type { CoinItem } from "../core/coins";
 import { countdown, dayBar, inflowForecast, researchBar, untilRipe } from "./clock";
 
 const saveKey = (pkg: ContentPackage) => `mastery-town:${pkg.dag.subject}`;
@@ -96,11 +98,11 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const plots: PlotView[] = nodes.flatMap((n): PlotView[] => {
     const site = g.sites[n.id];
     let bubble: Bubble | undefined;
-    if (site === "built" && reviews.includes(n.id)) bubble = { kind: "research", label: `${ICON.research} ${ICON.incoming} +${inspiration(reviewReward(g, n).inspiration)}` };
+    if (site === "built" && reviews.includes(n.id)) bubble = { kind: "research", label: `${ICON.research} ${ICON.incoming} +${inspiration(reviewReward(g, n, nodes).inspiration)}` };
     else if (site !== "built" && choices.includes(n.id)) {
       // The bubble is the whole offer: what it costs and what it pays. Tapping it builds.
       // ⏳ marks inspiration that comes in over the day, not into the purse at once (principle 13).
-      const pays = `${ICON.incoming} +${inspiration(buildReward(g, n).inspiration)}`;
+      const pays = `${ICON.incoming} +${inspiration(buildReward(g, n, nodes).inspiration)}`;
       bubble = site === "laid" ? { kind: "build", label: `${ICON.build} free → ${pays}` } : { kind: "build", label: `${ICON.build} ${inspiration(price)} → ${pays}`, dim: !canAfford(g, n) };
     }
     if (!site && !bubble) return [];
@@ -111,6 +113,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       node: n, state: site === "built" ? "built" : site === "laid" ? "laid" : "plot", bubble,
       fill: bubble ? 1 : bar?.fill ?? 0, barLabel: bar ? `${ICON.research} ${countdown(bar.left)}` : site === "built" && !bubble && forecastDone ? `${ICON.research} –` : undefined,
       growth: m ? Math.min(4, Math.log2(1 + m.s / 4)) : 0,
+      flourishes: Array.from({ length: g.coins.flourish[n.id] ?? 0 }, (_, k) => flourishOf(k + 1).icon),
     }];
   });
 
@@ -138,6 +141,11 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   };
 
   const card = open && byId.get(open.id);
+
+  const buyCoin = (item: CoinItem) => {
+    setG((x) => buyCoins(x, nodes, item));
+    setGain({ text: item.kind === "flourish" ? flourishOf(item.level).icon : item.kind === "open" ? "🏭" : "🏭 ×2", k: Date.now() });
+  };
 
   const peekText = (id: string) => {
     const n = byId.get(id)!, m = g.mem[n.unit];
@@ -188,12 +196,16 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           <span className="rate">{`${ICON.day} New day in ${countdown(day.left)}`}</span>
         </div>
         {choices.length > left && <div className="rate">{`${ICON.build} Build ${left} of these ${choices.length} today.`}</div>}
+        <CoinHud g={g} nodes={nodes} onBuy={buyCoin} />
         {gain && <div key={gain.k} className="gain">{gain.text}</div>}
       </div>
       {peek && byId.get(peek.id) && (
         <div className="peek" role="status">
           <b>{byId.get(peek.id)!.title}</b>
           <span>{peekText(peek.id)}</span>
+          {g.sites[peek.id] === "built" && (
+            <BuildingCoins g={g} nodes={nodes} n={byId.get(peek.id)!} researchAdds={reviewReward(g, byId.get(peek.id)!, nodes).coinsPerDay} onBuy={buyCoin} />
+          )}
         </div>
       )}
       {note && (
@@ -213,11 +225,11 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           missedText={missedText}
           onScored={(out) => {
             if (open.kind === "build" && !Array.isArray(out)) {
-              const res = finishLesson(g, card, out, open.first);
+              const res = finishLesson(g, card, out, open.first, nodes);
               setG(res.g);
               flash(res.earned, res.freed);
             } else {
-              const res = finishReview(g, card, out);
+              const res = finishReview(g, card, out, nodes);
               setG(res.g);
               if ((Array.isArray(out) ? out : [out]).every((o) => o.pass)) flash(res.earned);
             }
