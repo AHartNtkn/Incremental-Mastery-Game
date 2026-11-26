@@ -39,8 +39,34 @@ class Trace:
         self.givens = givens
         self.steps = []
         self.coords = {k: tuple(v["at"]) for k, v in givens.items() if P.is_point(v)}
+        ks = sorted(self.coords)
+        for i, x in enumerate(ks):
+            for y in ks[:i]:
+                # given points at one place: the family gives the place one
+                # name (note 60 E2; trace review 6 M3)
+                assert not P.same_place(self.coords[x], self.coords[y]), f"the given points {y} and {x} are at one place"
         self.scope = scope    # inside a supposition (note 51): no numeric guard
         self.points = {k: self.g(k) for k in self.coords}   # name -> the ref that put it there
+        self.segs = {v["seg"]: self.g(k) for k, v in givens.items() if isinstance(v, dict) and "seg" in v}
+        # the straight lines drawn so far: (kind, a, b, the ref that drew it)
+        self.objs = [("seg", v["seg"][0], v["seg"][1], self.g(k)) for k, v in givens.items()
+                     if isinstance(v, dict) and "seg" in v]
+
+    def drawn(self, a, b):
+        """Whether the segment ab lies within the straight lines drawn so far."""
+        return P._covered(self.coords, [o[:3] for o in self.objs], a, b)
+
+    def on_drawn(self, a, b, at):
+        """A drawn straight line of the line ab that the place `at` lies on, or None."""
+        m = self.coords
+        for kind, x, y, ref in self.objs:
+            if not (P.collinear(m[a], m[b], m[x]) and P.collinear(m[a], m[b], m[y])):
+                continue
+            if kind == "seg" and P.between(m[x], at, m[y]):
+                return ref
+            if kind == "ray" and (P.on_ray(at, m[x], m[y]) or P.same_place(at, m[x])):
+                return ref
+        return None
 
     def g(self, name):
         return Ref(f"{'fig' if self.scope else 'given'}:{name}", self.givens[name])
@@ -67,6 +93,10 @@ class Trace:
             # a proposition about a triangle: its vertices follow the facts
             tris = prod["triangles"][1]([i.value for i in inputs])
             inputs = list(inputs) + [self.points[c] for tr in tris for c in tr]
+        if "extras" in prod:
+            # the points the parallels are written with (P.extra_names)
+            k = prod["extras"]
+            inputs = list(inputs[:k]) + [self.points[n] for n in P.extra_names([i.value for i in inputs[:k]], k)]
         vals = [i.value for i in inputs]
         if rule in ("g.mark", "g.point") and P.is_point(result) and vals and "on" not in result:
             # the objects the point is marked or taken on
@@ -98,25 +128,57 @@ class Trace:
             assert result in options
             st.update(kind="decision", options=list(options), feature=feature)
         if P.is_point(result):
-            self.coords[result["pt"]] = tuple(result["at"])
+            # one name, one place (productions.py): a point is never put where
+            # another is; a construction landing on a drawn point names it
+            # once, by its own name (note 60)
+            at = tuple(result["at"])
+            ok = P.named_once(result["pt"], at, self.coords) if rule in P.WANT else \
+                result["pt"] not in self.coords and P.place_of(at, self.coords) is None
+            if not ok:
+                raise ValueError(f"{rule}: {result['pt']} would be at the place of {P.place_of(at, self.coords) or result['pt']}")
+            self.coords[result["pt"]] = at
+        if rule == "g.join" and self.drawn(*(i.value["pt"] for i in inputs)):
+            # a step a learner does not take (trace review 5 S1)
+            raise ValueError(f"g.join: {inputs[0].value['pt']}{inputs[1].value['pt']} is already drawn")
         for f in ([] if self.scope else P.facts_of(result)):
             if not numeric(f, self.coords):
                 raise ValueError(f"step {sid} ({rule}) states {f}, false in the figure")
         self.steps.append(st)
         ref = Ref(f"step:{sid}", result)
         if P.is_point(result):
-            self.points[result["pt"]] = ref
+            self.points.setdefault(result["pt"], ref)
+        if isinstance(result, dict) and "seg" in result:
+            self.segs.setdefault(result["seg"], ref)
+            self.objs.append(("seg", result["seg"][0], result["seg"][1], ref))
+        if isinstance(result, dict) and "ray" in result:
+            self.objs.append(("ray", result["ray"][0], result["ray"][1], ref))
         return ref
 
+    def produce(self, a, b, reason, free=None):
+        """Post. 2 on the finite straight line AB, joined first (Post. 1) if it is
+        not drawn yet."""
+        name = "".join(sorted(a.value["pt"] + b.value["pt"]))
+        seg = self.segs.get(name) or self.step("g.join", [a, b], f"join {a.value['pt']}{b.value['pt']}")
+        return self.step("g.produce", [seg, a, b], reason, free=free)
+
+
+    def dead_produces(self):
+        """The produces no later step uses beyond their end (P.dead_produces,
+        which the replay runs too)."""
+        return P.dead_produces(self.givens, self.steps)
 
     def plan(self, options, chosen, feature, reason):
         """The choice of method where the admitted methods part (note 54 C4)."""
         return self.step("plan", [], reason, result=chosen, decision=(options, feature))
 
-    def tool(self, rule, inputs, name, reason, free=None):
-        """A construction of Book I used as a tool: the new point and its facts."""
+    def tool(self, rule, inputs, name, reason, free=None, at=None):
+        """A construction of Book I used as a tool: the new point and its facts.
+        A construction whose point only names its line (P.FREE_ON) takes the
+        point at `at` when given (note 61 F3)."""
         vals = [i.value for i in inputs]
-        at, facts = P.WANT[rule](vals, name)
+        at0, facts = P.WANT[rule](vals, name)
+        assert at is None or rule in P.FREE_ON, f"{rule}: its point is fixed"
+        at = at0 if at is None else at
         res = {"pt": name, "at": [round(at[0], 12), round(at[1], 12)], "facts": facts}
         return self.step(rule, inputs, reason, result=res, free=free)
 
@@ -153,21 +215,46 @@ def value(m, t):
     raise ValueError(t)
 
 
+# Given points are stored rounded to 1e-9 in each coordinate, so each is off
+# its exact place by at most E; a constructed point carries that error as its
+# construction magnifies it. The guard bounds the error rounding puts into each
+# term of a fact, allows a hundred times the sum for the magnification (the
+# boxes keep angles at 1° or more and ratios within 1/5 to 5), and never less
+# than 1e-6. A true fact then passes however short its lines (trace review 4
+# B1), and a wrongly written rule, which is off by a whole angle or length, is
+# still caught.
+E = 2 ** 0.5 * 5e-10
+
+
+def rounding_error(m, t):
+    """A bound on the error that rounding the points puts into the term t."""
+    if t == "R":
+        return 0.0
+    k, l = t.split(":")
+    if k == "s":
+        return 2 * E
+    if k == "S":
+        return 2 * E * 2 * (value(m, "s:" + l) + 2 * E)
+    if k == "a":
+        a, v, b = P.letters(t)
+        return (2 * E) / max(P.dist(m[a], m[v]), 1e-12) + (2 * E) / max(P.dist(m[b], m[v]), 1e-12)
+    if k in ("t", "q"):
+        # each vertex moves by E: the area changes by at most E times the perimeter
+        return E * sum(P.dist(m[l[i]], m[l[(i + 1) % len(l)]]) for i in range(len(l))) + len(l) * E * E
+    raise ValueError(t)
+
+
 def numeric(f, m):
     try:
         if f[0] in ("=", ">"):
             a = sum(value(m, t) for t in f[1])
             b = sum(value(m, t) for t in f[2])
-            # points are stored to 1e-9, so an angle between short lines carries an
-            # error of about 1e-9 over their length: scale the tolerance by it
-            short = min([P.dist(m[l[i]], m[l[i + 1]]) for t in f[1] + f[2] if ":" in t
-                         for l in [P.letters(t)] for i in range(len(l) - 1)] or [1.0])
-            tol = 1e-6 * max(1.0, 1e-3 / max(short, 1e-12))
+            tol = 1e-6 + 100 * sum(rounding_error(m, t) for t in f[1] + f[2])
             return abs(a - b) < tol if f[0] == "=" else a > b + 1e-9
         if f[0] == "par":
             (a, b), (c, d) = f[1], f[2]
             return abs(P.cross(P.sub(m[b], m[a]), P.sub(m[d], m[c]))) < 1e-6
-        if f[0] in ("sq", "pg", "rect", "rh"):
+        if f[0] in ("sq", "pg", "rh"):
             return True
     except KeyError:
         return True   # a point not yet in the figure: checked when it is

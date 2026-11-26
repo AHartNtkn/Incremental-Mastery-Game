@@ -1,0 +1,250 @@
+"""Tests of the menu search (note 54 C1-C3, note 57 R1-R3, note 58) and of
+the productions' contracts it relies on (trace review 4).
+
+    python3 -m unittest content/euclid-book1/procedure/tools/test_menus.py
+"""
+import copy
+import json
+import pathlib
+import sys
+import unittest
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import menus as M  # noqa: E402
+
+P = M.P
+BANK = HERE.parent / "bank"
+FAMS = {f["id"]: f for f in json.loads((HERE.parent / "domain" / "families.json").read_text())}
+
+
+def problem(pid):
+    q = json.loads((BANK / f"{pid}.json").read_text())
+    return q, M.palette_of(FAMS[q["family"]])
+
+
+def menus(q, steps, pal):
+    read = P.read_by_check(FAMS[q["family"]], q["params"], steps[-1]["result"], q["givens"], steps)
+    return M.menus_for_trace(steps, q["givens"], pal, read)
+
+
+def pt(n, x, y):
+    return {"pt": n, "at": [x, y]}
+
+
+def first(steps, rule):
+    return next(st for st in steps if st["rule"] == rule)
+
+
+class Menus(unittest.TestCase):
+    def test_listed_results_are_rivals(self):
+        """A production whose results are listed, not run (ax.subst), is found."""
+        q, pal = problem("cop1888_10b")
+        steps = copy.deepcopy(q["traces"][0]["steps"])
+        menus(q, steps, pal)
+        st = next(s for s in steps if s["rule"] == "I.32.sum" and s["id"] != steps[0]["id"])
+        self.assertIn("ax.subst", st["pick"]["menu"])
+        self.assertNotIn("complete", st["pick"])
+
+    def test_scoped_step_ids(self):
+        """A supposition's step ids do not take the outer trace's uses."""
+        q, pal = problem("cop1889_2")
+        steps = copy.deepcopy(q["traces"][0]["steps"])
+        menus(q, steps, pal)
+        sup = next(s for s in steps if s.get("kind") == "suppose")
+        i4 = first(sup["expansion"], "I.4")
+        self.assertEqual(i4["pick"]["goal"], "=:t")
+
+    def test_unsearchable_is_incomplete(self):
+        """A palette production the search cannot evaluate marks the menu incomplete."""
+        q, pal = problem("cop1888_10b")
+        P.PRODUCTIONS["test.opaque"] = {"role": "infer", "check": lambda v, r: True}
+        try:
+            steps = copy.deepcopy(q["traces"][0]["steps"])
+            menus(q, steps, pal | {"test.opaque"})
+            self.assertIs(steps[0]["pick"]["complete"], False)
+        finally:
+            del P.PRODUCTIONS["test.opaque"]
+
+    def test_declared_kinds_held(self):
+        """A run that concludes a kind its production does not declare is refused."""
+        prod = P.PRODUCTIONS["I.32.sum"]
+        saved = prod["concludes"]
+        prod["concludes"] = frozenset({"par"})
+        try:
+            pts = [{"pt": n, "at": xy} for n, xy in (("A", (0, 0)), ("B", (1, 0)), ("C", (0, 1)))]
+            with self.assertRaises(P.ContractError):
+                prod["run"](pts)
+        finally:
+            prod["concludes"] = saved
+
+    def test_typed_port_refuses(self):
+        """A fact of another kind at a typed port is refused."""
+        with self.assertRaises(AssertionError):
+            P.PRODUCTIONS["I.34"]["run"]([P.eq([P.seg("A", "B")], [P.seg("C", "D")])])
+
+    def test_faulted_is_incomplete(self):
+        """A production that fails other than by refusing marks the menu incomplete (review 4 M2)."""
+        q, pal = problem("cop1888_10b")
+        P.PRODUCTIONS["test.faulty"] = {"role": "infer", "run": lambda v: {}["x"],
+                                        "ports": [["pt"]], "concludes": None}
+        try:
+            steps = copy.deepcopy(q["traces"][0]["steps"])
+            menus(q, steps, pal | {"test.faulty"})
+            self.assertIs(steps[0]["pick"]["complete"], False)
+        finally:
+            del P.PRODUCTIONS["test.faulty"]
+
+    def test_last_goal_is_what_the_check_reads(self):
+        """The last step's goal is the kinds the family's check reads (note 58)."""
+        q, pal = problem("ont1875_6")
+        for tr in q["traces"]:
+            last = tr["steps"][-1]
+            self.assertEqual(last["pick"]["goal"], "=:s")
+
+    def test_repeated_point_refused(self):
+        """A transversal proposition refuses a line named by one point twice (review 4 S1)."""
+        A, B, C, X = pt("A", 0, 0), pt("B", 1, 0), pt("C", 0, 1), pt("X", 1, 1)
+        E, F = pt("E", 0.5, 0), pt("F", 0.2, 0.4)          # F off CX
+        with self.assertRaises(AssertionError):
+            P.PRODUCTIONS["I.29.alt"]["run"]([P.par("AB", "CX"), A, B, C, C, E, F, X])
+
+    def test_one_point_two_roles_refused(self):
+        """A production whose enunciation names different points refuses one point
+        twice, by name or by place (review 4 S2, O2)."""
+        A, B, C = pt("A", 0, 0), pt("B", 1, 0), pt("C", 0, 1)
+        with self.assertRaises(AssertionError):
+            P.PRODUCTIONS["fig.same_angle"]["run"]([A, B, C, A])
+        with self.assertRaises(AssertionError):
+            P.PRODUCTIONS["fig.same_angle"]["run"]([A, B, C, pt("Z", 0, 0)])
+
+    def test_new_point_at_old_place_named_once(self):
+        """A construction landing on a drawn point names it once, by its own
+        name: under a new name it is refused (review 4 B1, O2; note 60)."""
+        A, B, C = pt("A", 0, 0), pt("B", 1, 0), pt("C", 0, 1)
+        # the foot from C on AB is A
+        at, facts = P.WANT["c.I12"]([C, A, B], "A")
+        self.assertTrue(P.PRODUCTIONS["c.I12"]["check"]([C, A, B], {"pt": "A", "at": list(at), "facts": facts}))
+        at, facts = P.WANT["c.I12"]([C, A, B], "G")
+        self.assertFalse(P.PRODUCTIONS["c.I12"]["check"]([C, A, B], {"pt": "G", "at": list(at), "facts": facts}))
+
+    def test_one_place_one_tolerance(self):
+        """One test says what one place is, in the builder and the productions (review 6 M1)."""
+        import trace as T
+        g = {"A": pt("A", 0, 0), "B": pt("B", 1, 0), "sAB": {"seg": "AB"}}
+        t = T.Trace(g)
+        with self.assertRaises(ValueError):
+            t.step("g.point", [t.g("sAB"), t.g("A"), t.g("B")], "take a point N on AB", result=pt("N", 5e-8, 0))
+        self.assertTrue(P.same_place((0, 0), (5e-8, 0)))
+        with self.assertRaises(AssertionError):
+            T.Trace({"A": pt("A", 0, 0), "Z": pt("Z", 5e-8, 0)})        # given points at one place (review 6 M3)
+
+    def test_builder_names_a_drawn_point_once(self):
+        """The search counts a tool's point at a drawn place, and the builder
+        takes it under that place's name (review 6 M2; note 60)."""
+        import trace as T
+        g = {"A": pt("A", 0, 0), "B": pt("B", 1, 0), "M": pt("M", 0.5, 0), "sAB": {"seg": "AB"}}
+        t = T.Trace(g)
+        with self.assertRaises(ValueError):
+            t.tool("c.I10", [t.g("A"), t.g("B")], "N", "bisect AB")
+        r = t.tool("c.I10", [t.g("A"), t.g("B")], "M", "bisect AB: the point of bisection is M")
+        self.assertEqual(r.value["pt"], "M")
+
+    def test_meets_at_a_drawn_point(self):
+        """Where two lines meet at a point already drawn, the recognition says so (review 6 S1)."""
+        P_, K, C, D = pt("P", 0, 0), pt("K", 1, 0), pt("C", 1, -1), pt("D", 1, 1)
+        self.assertEqual(P.PRODUCTIONS["rec.meets"]["run"]([P_, K, C, D]), "at K, between C and D")
+        self.assertIn("at K, between C and D", P.meets_options("P", "K", "C", "D"))
+        self.assertNotIn("at K, at C", P.meets_options("P", "K", "C", "D"))
+
+    def test_replay_holds_the_builders_refusals(self):
+        """The replay reports a second join of a drawn line and a dead produce (review 6 M3)."""
+        g = {"A": pt("A", 0, 0), "B": pt("B", 1, 0), "C": pt("C", 0, 1), "sAB": {"seg": "AB"}}
+        steps = [{"id": "s1", "rule": "g.join", "inputs": ["given:A", "given:B"], "result": {"seg": "AB"}}]
+        self.assertTrue(any("already drawn" in f for f in P.figure_findings(g, steps)))
+        steps = [{"id": "s1", "rule": "g.produce", "inputs": ["given:sAB", "given:A", "given:B"], "result": {"ray": ["A", "B"]}}]
+        self.assertTrue(any("beyond its end" in f for f in P.figure_findings(g, steps)))
+
+    def test_same_and_equal_bases_separate(self):
+        """I.39 is on one base and I.40 on two (review 4 S3)."""
+        A, B, C, D = pt("A", 0, 0), pt("B", 1, 0), pt("C", 0.2, 1), pt("D", 0.6, 1)
+        f = P.eq([P.tri("A", "B", "C")], [P.tri("A", "B", "D")])
+        self.assertEqual(P.PRODUCTIONS["I.39"]["run"]([f, f, A, B, A, B, C, D]), P.par("CD", "AB"))
+        with self.assertRaises(AssertionError):
+            P.PRODUCTIONS["I.40"]["run"]([f, f, A, B, A, B, C, D])
+
+    def test_port_count_held(self):
+        """A production refuses inputs whose count its ports do not take (review 4 M1)."""
+        pts = [pt(n, x, y) for n, (x, y) in zip("ABCDE", ((0, 0), (2, 0), (3, 1), (1, 2), (-1, 1)))]
+        with self.assertRaises(AssertionError):
+            P.PRODUCTIONS["fig.area_split"]["run"](pts + [pts[0], pts[2]])
+
+    def test_builder_refuses_a_drawn_place(self):
+        """The step builder refuses a new point at the place of any drawn point,
+        an input of the step or not (review 5 S2)."""
+        import trace as T
+        g = {"A": pt("A", 0, 0), "B": pt("B", 1, 0), "sAB": {"seg": "AB"}}
+        t = T.Trace(g)
+        t.tool("c.I10", [t.g("A"), t.g("B")], "M", "bisect AB at M")
+        with self.assertRaises(ValueError):
+            t.tool("c.I10", [t.g("A"), t.g("B")], "N", "bisect AB again")
+        with self.assertRaises(ValueError):
+            t.step("g.point", [t.g("sAB"), t.g("A"), t.g("B")], "take a point N on AB", result=pt("N", 0.5, 0))
+
+    def test_builder_refuses_a_drawn_line(self):
+        """Joining a straight line already drawn is a step a learner does not take (review 5 S1)."""
+        import trace as T
+        g = {"A": pt("A", 0, 0), "B": pt("B", 1, 0), "C": pt("C", 2, 0), "sAC": {"seg": "AC"}}
+        t = T.Trace(g)
+        with self.assertRaises(ValueError):
+            t.step("g.join", [t.g("A"), t.g("B")], "join AB")
+
+    def test_I11_at_an_end(self):
+        """I.11 at an end of its straight line (as in I.46) is a binding (review 5 S3)."""
+        A, B = pt("A", 0, 0), pt("B", 1, 0)
+        at, facts = P.WANT["c.I11"]([A, A, B], "X")
+        self.assertTrue(P.PRODUCTIONS["c.I11"]["check"]([A, A, B], {"pt": "X", "at": list(at), "facts": facts}))
+
+    def test_free_point_on_its_line(self):
+        """A construction whose point only names its line accepts any place on
+        that line, and only there (note 61 F3)."""
+        B, A, C = pt("B", 1, 0), pt("A", 0, 0), pt("C", 0, 1)
+        at, facts = P.WANT["c.I9"]([B, A, C], "K")
+        far = [3 * at[0], 3 * at[1]]
+        self.assertTrue(P.PRODUCTIONS["c.I9"]["check"]([B, A, C], {"pt": "K", "at": far, "facts": facts}))
+        self.assertFalse(P.PRODUCTIONS["c.I9"]["check"]([B, A, C], {"pt": "K", "at": [-at[0], -at[1]], "facts": facts}))
+        self.assertFalse(P.PRODUCTIONS["c.I9"]["check"]([B, A, C], {"pt": "K", "at": [at[0], at[1] + 0.1], "facts": facts}))
+
+    def test_snaps_to_exact_relations(self):
+        """A figure within the angle margin of an exact relation is on it (note 61 F4)."""
+        import solve
+        self.assertEqual(solve._snap_iso({"base_angle_deg": 45.3})["base_angle_deg"], 45)
+        self.assertEqual(solve._snap_iso({"base_angle_deg": 45.6})["base_angle_deg"], 45.6)
+        p = solve._snap_bp({"AB": 0.4, "AD": 0.3, "angle_A_deg": 70, "u": 0.004, "v": 0.003})
+        self.assertEqual((p["u"], p["v"]), (0.0, 0.0))
+        p = solve._snap_bp({"AB": 0.4, "AD": 0.3, "angle_A_deg": 70, "u": 0.5, "v": 0.502})
+        self.assertEqual((p["u"], p["v"]), (0.5, 0.5))
+
+    def test_every_hypothesis_used_with_the_right_angle(self):
+        """Each case of the perpendiculars' family uses every hypothesis, the
+        stated right angle included: nothing is read off the figure (review 7 S2)."""
+        import solve
+        for th in (30, 45, 60):
+            g, out = solve.SOLVERS["isosceles_perpendiculars_sum"]({"base": 0.5, "base_angle_deg": th, "AD_over_AB": 0.3, "turn_deg": 20})
+            used = {str(i).split("#")[0] for _, t in out for st in t.steps for i in st["inputs"]}
+            for k in g:
+                if k.startswith("h"):
+                    self.assertIn(f"given:{k}", used, (th, k))
+
+    def test_mark_never_names_a_drawn_point(self):
+        """Only a construction names a drawn point once; a mark or a point taken
+        under a drawn point's name is refused (review 7 M1)."""
+        import trace as T
+        g = {"A": pt("A", 0, 0), "B": pt("B", 1, 0), "E": pt("E", 0.5, 0), "sAB": {"seg": "AB"}}
+        t = T.Trace(g)
+        with self.assertRaises(ValueError):
+            t.step("g.point", [t.g("sAB"), t.g("A"), t.g("B")], "take E on AB", result=pt("E", 0.5, 0))
+
+
+if __name__ == "__main__":
+    unittest.main()

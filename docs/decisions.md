@@ -763,3 +763,174 @@ For note 49's physical recurrence calculation, the numerical certificate multipl
   route. Six bank problems changed (note 56 §5 item 8; grade 4 LOG item 85).
 - **Why:** a stored method no item can pose leaves rule 11 unsatisfiable
   and makes units of steps no route exercises.
+
+## 2026-11-26. Price a common lapse by the stability actually lost
+
+For the five-root gain comparison, the certificate integrates the recall advantage over the days before the review and bounds the negative derivative of log lapse strength at that review. Taking their ratio on outward-rounded cells gives the reward available per expected unit of reversed log strength. This is the quantity the calibrated continuation spends when its simulated strength is corrected. [Derivation](theory/49-planner-certificates-and-quitting-resolution.md#cap-exchange-tail) · [Certificate](theory/certificates/49-course-bounds.py)
+
+## 2026-11-26. Check the five-root gain comparison against observed grades
+
+For note 49, Codex used the C2 probabilities of the grades actually observed to bound the cost a controller could foresee while a root went unreviewed. The numerical certificate also checks how much a matched review contracts an initial strength difference. In the two-root residual problem it combines that contraction with the recall lost while the single slot keeps serving one root. It verifies the resulting 7129 node-day threshold for the range of the bias and the 175 node-day bound at a capped state. [Derivation](theory/49-planner-certificates-and-quitting-resolution.md#cap-exchange-tail) · [Certificate](theory/certificates/49-course-bounds.py)
+
+## 2026-11-26. Require at least three rotating roots in the five-root gain comparison
+
+Codex proved that two fully learned roots sharing one slot have a bias range below 1120 node-days. The certificate tracks the probability of each successful review as the roots reach the stability cap, then bounds the cost of matching the ages and the bias error from the remaining difficulty differences. Combined with the gain comparison in note 49, this rules out a maximizing five-root stationary component with only two rotating roots. The remaining comparisons must allow three or more roots to rotate. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#two-root-bias-range) · [Certificate](theory/certificates/49-course-bounds.py)
+
+## 2026-11-26. Use the one-slot pair bias to price joint reviews
+
+Codex located the maximum two-root bias at two fresh capped roots of anchor difficulty. The certificate bounds the expected deficit of reaching the age-zero, age-one pair and the effect of its residual difficulty, giving a bias range below 50 node-days. Charging a simultaneous review against this one-slot value proves that every pair must share review dates at positive lower expected frequency on L1. The certificate also checks the maximum surplus over a run of such reviews on three roots. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#two-root-review-price) · [Numerical certificate](theory/certificates/49-course-bounds.py)
+
+## 2026-11-26: Book I's step builder and menu search after trace review 4
+
+- **Decided by:** Claude (Book I thread), applying the rules named below
+  to the findings of Book I's trace review 4
+  (`content/euclid-book1/reviews/trace-review-4.md`).
+- **What:**
+  - *One name, one place* (`productions.py`, module docstring). The
+    constructions, marks and points taken refuse to make a point where a
+    point already is. Every production refuses one point given in two
+    roles, by name or by place, unless its enunciation lets those letters
+    fall together (`SHARE`). Rule implemented: §7.16 rule 12 (the check
+    fails on inputs outside its ports) and the module's rule that facts
+    are never assumed from the drawing. ~~A case where a construction would
+    land on an existing point is a degenerate figure, kept out of the
+    family's box by DOMAIN.md's "angles stop 1° short of a degenerate
+    figure".~~ *(Superseded by [note 59](theory/59-degenerate-figures-resolution.md)
+    D3 and [note 60](theory/60-degenerate-figures-names-resolution.md): a
+    method meets its own coincidences, and a construction landing on a
+    drawn point names it once.)*
+  - *Ports are held whole* (`_held`, `expand`). The count of every port is
+    held against the inputs, not only typed fact ports. Rule implemented:
+    note 57 R3.
+  - *The numeric guard allows exactly the rounding error*
+    (`tools/trace.py`, `numeric`). Its tolerance is the bound on the error
+    that rounding the stored points puts into each term of a fact, so a
+    true fact never fails, however short its lines. Rule implemented: the
+    guard is an independent oracle (note 56) that must not refuse a true
+    step; it had refused true steps at the 1° end of a declared box.
+  - *A fault is not a refusal* (`tools/menus.py`, `search`). A production
+    refuses a binding only by an AssertionError; any other exception makes
+    the menu incomplete. Rule implemented: note 57 R2.
+  - *The last step's goal is what the check reads* (`tools/menus.py`,
+    `productions.read_by_check`). Rule implemented: note 58 L1.
+- **Why:** each change implements the named rule. None was made to let a
+  stored trace pass: every refusal they produced was fixed in the inputs
+  (a solver's step or a family's box).
+
+## 2026-11-26. Distinguish the raw cap crossing from a confirmed common cap
+
+For note 49, Codex bounded the cost of repeated near-threshold returns generated by a finite list of review histories after cooling at the cap. The proof uses the ratio of the two difficulty offsets during shared practice and counts the possible lapse before observing a proposed cap return. The numerical certificate evaluates the FSRS update before clipping. It verifies that a first Good after any lapse stays below the cap, and brackets a departure difficulty where two Goods just reach it. These margins determine which histories can require a private repair in the comparison. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#cap-threshold-difficulty) · [Certificate](theory/certificates/49-course-bounds.py)
+
+## 2026-11-26: Book I's step builder after trace review 5
+
+- **Decided by:** Claude (Book I thread), applying the rules named below
+  to the findings of Book I's trace review 5
+  (`content/euclid-book1/reviews/trace-review-5.md`).
+- **What:**
+  - *One name, one place, held everywhere.* The step builder
+    (`tools/trace.py`) refuses any new point at the place of any drawn
+    point; the replay (`figure_findings`, which `check.py` runs) reports
+    one; ~~every construction refuses its new point at an input's place in
+    the one held implementation that the builder, the search and the
+    replay all call~~ *(superseded after review 6: a construction's point
+    at a drawn place is accepted under that place's name only)*. Rule
+    implemented: the decision after review 4 and note 56 §1 (one rule, one
+    implementation).
+  - *No step a learner does not take.* The builder refuses a join of a
+    straight line already drawn, and a solver's trace is refused when it
+    produces a line that no later step uses beyond its end. Lines are
+    drawn only as far as a meeting point needs, after a recognition of
+    where it lies. Rule implemented: note 15 §7.16 rule 1.
+  - *Degenerate figures* are those of the item, never of a method (note
+    59).
+- **Why:** each change implements the named rule; every refusal it
+  produced was fixed in the solvers' steps or the families' boxes.
+
+## 2026-11-26. Test the five-root gain by returning to capped roots
+
+For problem 49 Q2(b), Codex derived an exact comparison between the five-root gain and the gain from reserving daily reviews for capped roots. If they tie, some residual starts admit no gain from any finite-mean excursion that restores the caps, after accounting for the residual bias at return. If the five-root gain is higher, that improvement is unbounded from every residual start. The arithmetic certificate prices the extra review capacity and the recovery of capped roots using the C2 update. The comparison still requires identifying which case holds on L1. [Proof and empty-start consequence](theory/49-planner-certificates-and-quitting-resolution.md#capped-excursions) · [Certificate](theory/certificates/49-course-bounds.py)
+
+## 2026-11-26. Compare the two grades of a capped review on L1
+
+For problem 49, Codex bounded the bias difference between review outcomes by assigning the same capped test to two independent roots and continuing with the more valuable outcome. At a five-root gain tie, this gives an alternative for exact memory preparation. If the common finite-age anchor is absent from the calibrated residual set, very late tests must recur even under ordinary grades. The cutoff is 8000 days for four residual roots and 12000 for three. The certificate checks the separate frequency bounds on paths of Goods using the C2 integral and lapse recovery price. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#paired-cap-tests) · [Certificate](theory/certificates/49-course-bounds.py)
+
+## 2026-11-26. Test periodic review paths when joint preparation fails on L1
+
+For problem 49, Codex proved that failure of joint preparation under a five-root gain tie has a finite periodic witness on the all-Good path. If just one root on that period receives reviews at positive age, each such review occurs after more than 231 million days and the residual bias varies by more than 230 million node-days. The certificate checks the age bound and the implied change in bias between two possible lapse outcomes. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#periodic-cap-tests) · [Certificate](theory/certificates/49-course-bounds.py)
+
+## 2026-11-26: Book I's step builder after trace review 6
+
+- **Decided by:** Claude (Book I thread), applying the rules named below
+  to the findings of Book I's trace review 6
+  (`content/euclid-book1/reviews/trace-review-6.md`).
+- **What:**
+  - *One test of one place* (`productions.same_place`, `place_of`,
+    `named_once`). The productions, the step builder, the search and the
+    replay use one tolerance and one function for "the same place". A
+    construction whose point lands on a drawn point is accepted under that
+    point's own name only, and refused under any other. Rule implemented:
+    note 56 §1 and note 60.
+  - *Meetings and feet at a drawn point are recognized.* `rec.meets` now
+    also offers "at" each end of either line, and the new recognition
+    `rec.foot` says where a construction's point will fall on a line
+    (between its ends, beyond one, or at one). A meeting at a drawn point is that point.
+    Rule implemented: note 59 D3 and note 15 §7.16 rule 1 (a decision
+    records its options and the deciding feature).
+  - *The replay holds the builder's refusals* (`figure_findings`,
+    `dead_produces`). It reports a join of a line already drawn and a
+    line produced that nothing uses beyond its end; the builder calls the
+    same function, and refuses given points at one place. Rule
+    implemented: note 56 (a check stays only as a reproduction of a
+    construction).
+  - *A family's letters for one place* (`families.json` "one_name";
+    `productions._given_names`, `_constructed_names`). Where two of a
+    family's given points fall together, the family names the place once;
+    a point the family constructs is found by its declared place and
+    keeps the name the trace gave it. The check and the last step's
+    reader apply both. Rule implemented: note 60 E2.
+- **Why:** each change implements the named rule. The coincidences the
+  review found are now cases each method meets, inside the box.
+
+
+## 2026-11-26. Price a shared pair of review slots on L1
+
+For problem 49, Codex bounded the expected cost of keeping two roots when their joint allocation changes between one and two slots. Each one-slot day costs at most 0.00008050 node-days after accounting for recovery. The C2 five-root gain exceeds 4.9998434 nodes. A tie with the residual three- or four-root schedule requires every maximizing residual law to fill its slots on more than 62.37% of days. The five-root bias maximum from empty remains open. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#shared-review-slots) · [Certificate](theory/certificates/49-course-bounds.py)
+
+## 2026-11-26. Distinguish a possible difficulty reset from one the scheduler actually reaches
+
+For problem 49, Codex proved that the three- and four-root optimal review calendars both contain finite windows that would reset a tagged difficulty under successive lapses. The scheduler can change the calendar after seeing a grade. On the actual stochastic process a rotating label either resets or repeatedly holds a root of stability below 12 fresh for fourteen days. Under strict five-root gain separation, every calibrated policy returns in uniformly bounded mean time to one of those weak-root runs or to a finite set of exact memory states. Whether the reachable continuations attain the greatest bias remains open. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#clamp-calendars) · [Certificate](theory/certificates/49-course-bounds.py)
+
+## 2026-11-26: Book I's step builder after trace review 7
+
+- **Decided by:** Claude (Book I thread), applying the rules named below
+  to the findings of Book I's trace review 7
+  (`content/euclid-book1/reviews/trace-review-7.md`).
+- **What:**
+  - *Free points on a construction's line* (`productions.FREE_ON`,
+    `free_place_ok`; `Trace.tool(at=)`; `solve.free_point`). A
+    construction whose point only names the line it makes accepts that
+    point anywhere on the line, and the solvers take it away from the
+    figure and from the points they will mark. Rule implemented: note 61
+    F3.
+  - *Snapping* (`solve.SNAP`, applied where a solver is registered, and
+    each family's constraints). A configuration within the angle margin
+    of an exact relation among the givens is on it, and the relation is a
+    stated datum, with case-dependent hypotheses where it adds one
+    (`_case` with "else"). A degenerate set is left out with its margin.
+    Rule implemented: note 61 F2, F4.
+  - *Only a construction names a drawn point once.* A mark or a point
+    taken is refused at any drawn place, in the builder and the replay.
+    Rule implemented: note 60 and the decision after review 6.
+  - *The replay checks inside suppositions* the refusals the builder makes
+    there (`_builder_refusals`). Rule implemented: note 56.
+- **Why:** each change implements the named rule. The bands the review
+  found are gone because no configuration lies between a relation and its
+  margin.
+
+## 2026-11-26. Price lapse recovery when comparing five-root review calendars
+
+For problem 49, Codex derived bounds on both the cost of an omitted slot and the recovery deficit incurred by a positive-age test. On unrestricted C2 benchmark L1 the certified gain exceeds 4.9998589 nodes per day. A scheduler that avoids every thirteen-test calendar capable of resetting difficulty loses at least 0.00000055 nodes per day. A scheduler can still react to observed grades by changing the dates, so this gain bound alone leaves the maximum bias from empty undetermined. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#clamp-calendars) · [Certificate](theory/certificates/49-course-bounds.py)
+
+## 2026-11-26. Charge a finite prefix against its best continuation on the same reporting clock
+
+For problem 49, Codex proved that a finite bias supremum on L1 or L2 permits a policy that preserves the entire supremum through every finite prefix. The boundary value is evaluated on the distribution of the endpoint states because all branches contribute to the same reporting date. Attainment still requires the terminal average in (PL) to vanish. On L1 a day spent reviewing the sole fresh first root has a certified cost above 4.01452 node-days whenever the supremum is finite. Whether a gain-optimal policy attains a finite maximum bias from empty on L1 is still open. [Proof and interval check](theory/49-planner-certificates-and-quitting-resolution.md#prefix-bias)

@@ -137,7 +137,14 @@
       ]
      },
      "reason": "through P draw a straight line parallel to AD",
-     "free": "the parallel to either pair of sides: to AD (meeting AB and DC) or to AB (meeting AD and BC)"
+     "free": "the parallel to either pair of sides: to AD (meeting AB and DC) or to AB (meeting AD and BC)",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "c.I31.line",
+       "def.parallelogram"
+      ]
+     }
     },
     {
      "id": "s3",
@@ -148,23 +155,51 @@
       "given:A",
       "given:B"
      ],
-     "result": "away from K, between A and B",
-     "reason": "the straight line PK meets AB away from K from P, between A and B",
+     "result": "beyond P, between A and B",
+     "reason": "the straight line PK meets AB beyond P, between A and B",
      "kind": "decision",
      "options": [
-      "towards K, between A and B",
-      "towards K, beyond B",
-      "towards K, beyond A",
-      "away from K, between A and B",
-      "away from K, beyond B",
-      "away from K, beyond A"
+      "between P and K, between A and B",
+      "between P and K, beyond B",
+      "between P and K, beyond A",
+      "between P and K, at A",
+      "between P and K, at B",
+      "beyond K, between A and B",
+      "beyond K, beyond B",
+      "beyond K, beyond A",
+      "beyond K, at A",
+      "beyond K, at B",
+      "beyond P, between A and B",
+      "beyond P, beyond B",
+      "beyond P, beyond A",
+      "beyond P, at A",
+      "beyond P, at B",
+      "at P, between A and B",
+      "at P, beyond B",
+      "at P, beyond A",
+      "at K, between A and B",
+      "at K, beyond B",
+      "at K, beyond A"
      ],
-     "feature": "where the straight line PK meets the straight line AB: on which side of P, and whether between A and B or beyond an end"
+     "feature": "where the straight line PK meets the straight line AB: between P and K, beyond K, beyond P or at either, and between A and B, beyond either end or at either"
     },
     {
      "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "step:s2",
+      "given:P"
+     ],
+     "result": {
+      "seg": "KP"
+     },
+     "reason": "join KP"
+    },
+    {
+     "id": "s5",
      "rule": "g.produce",
      "inputs": [
+      "step:s4",
       "step:s2",
       "given:P"
      ],
@@ -174,13 +209,13 @@
        "P"
       ]
      },
-     "reason": "draw the straight line through P towards AB"
+     "reason": "produce KP beyond P, towards AB"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "g.mark",
      "inputs": [
-      "step:s4",
+      "step:s5",
       "given:sAB",
       "given:P",
       "step:s2",
@@ -208,13 +243,13 @@
      "reason": "mark E where it meets AB"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "fig.par_on_line",
      "inputs": [
       "step:s2#0",
       "given:P",
       "step:s2",
-      "step:s5"
+      "step:s6"
      ],
      "result": [
       "par",
@@ -226,12 +261,13 @@
       "goal": "par",
       "menu": [
        "c.I31.line",
+       "def.parallelogram",
        "fig.par_on_line"
       ]
      }
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "rec.meets",
      "inputs": [
       "given:P",
@@ -239,39 +275,39 @@
       "given:D",
       "given:C"
      ],
-     "result": "towards K, between D and C",
-     "reason": "the straight line PK meets DC towards K from P, between D and C",
+     "result": "between P and K, between D and C",
+     "reason": "the straight line PK meets DC between P and K, between D and C",
      "kind": "decision",
      "options": [
-      "towards K, between D and C",
-      "towards K, beyond C",
-      "towards K, beyond D",
-      "away from K, between D and C",
-      "away from K, beyond C",
-      "away from K, beyond D"
+      "between P and K, between D and C",
+      "between P and K, beyond C",
+      "between P and K, beyond D",
+      "between P and K, at D",
+      "between P and K, at C",
+      "beyond K, between D and C",
+      "beyond K, beyond C",
+      "beyond K, beyond D",
+      "beyond K, at D",
+      "beyond K, at C",
+      "beyond P, between D and C",
+      "beyond P, beyond C",
+      "beyond P, beyond D",
+      "beyond P, at D",
+      "beyond P, at C",
+      "at P, between D and C",
+      "at P, beyond C",
+      "at P, beyond D",
+      "at K, between D and C",
+      "at K, beyond C",
+      "at K, beyond D"
      ],
-     "feature": "where the straight line PK meets the straight line DC: on which side of P, and whether between D and C or beyond an end"
-    },
-    {
-     "id": "s8",
-     "rule": "g.produce",
-     "inputs": [
-      "given:P",
-      "step:s2"
-     ],
-     "result": {
-      "ray": [
-       "P",
-       "K"
-      ]
-     },
-     "reason": "draw the straight line through P towards DC"
+     "feature": "where the straight line PK meets the straight line DC: between P and K, beyond K, beyond P or at either, and between D and C, beyond either end or at either"
     },
     {
      "id": "s9",
      "rule": "g.mark",
      "inputs": [
-      "step:s8",
+      "step:s4",
       "given:sCD",
       "given:P",
       "step:s2",
@@ -286,10 +322,7 @@
       ],
       "on": [
        {
-        "ray": [
-         "P",
-         "K"
-        ]
+        "seg": "KP"
        },
        {
         "seg": "CD"
@@ -317,6 +350,7 @@
       "goal": "par",
       "menu": [
        "c.I31.line",
+       "def.parallelogram",
        "fig.par_on_line"
       ]
      }
@@ -399,6 +433,7 @@
        "I.32.ext",
        "I.32.sum",
        "I.34",
+       "ax.add",
        "ax.common",
        "ax.doubles",
        "c.I11",
@@ -440,9 +475,11 @@
        "I.32.ext",
        "I.32.sum",
        "I.34",
+       "ax.add",
        "ax.common",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "c.I11",
        "c.I12",
        "c.I9",
@@ -479,9 +516,12 @@
        "I.32.ext",
        "I.32.sum",
        "I.34",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -493,29 +533,12 @@
     },
     {
      "id": "s16",
-     "rule": "rec.ray",
-     "inputs": [
-      "given:A",
-      "given:B",
-      "step:s5"
-     ],
-     "result": "same",
-     "reason": "E lies on the straight line AB: on the ray AB, or beyond A",
-     "kind": "decision",
-     "options": [
-      "same",
-      "opposite"
-     ],
-     "feature": "whether E lies on the ray from A through B or on the ray opposite"
-    },
-    {
-     "id": "s17",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
       "given:A",
       "given:D",
-      "step:s5"
+      "step:s6"
      ],
      "result": [
       "=",
@@ -539,9 +562,12 @@
        "I.32.ext",
        "I.32.sum",
        "I.34",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -552,11 +578,11 @@
      }
     },
     {
-     "id": "s18",
+     "id": "s17",
      "rule": "ax.trans",
      "inputs": [
       "given:h_A",
-      "step:s17"
+      "step:s16"
      ],
      "result": [
       "=",
@@ -580,9 +606,12 @@
        "I.32.ext",
        "I.32.sum",
        "I.34",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -593,16 +622,16 @@
      }
     },
     {
-     "id": "s19",
+     "id": "s18",
      "rule": "I.29.int",
      "inputs": [
-      "step:s6",
+      "step:s7",
       "given:A",
       "given:D",
-      "step:s5",
+      "step:s6",
       "step:s9",
       "given:A",
-      "step:s5",
+      "step:s6",
       "given:P"
      ],
      "result": [
@@ -629,9 +658,12 @@
        "I.32.ext",
        "I.32.sum",
        "I.34",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -642,11 +674,11 @@
      }
     },
     {
-     "id": "s20",
+     "id": "s19",
      "rule": "ax.subst",
      "inputs": [
-      "step:s19",
-      "step:s18"
+      "step:s18",
+      "step:s17"
      ],
      "result": [
       "=",
@@ -672,10 +704,12 @@
        "I.32.ext",
        "I.32.sum",
        "I.34",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -686,10 +720,10 @@
      }
     },
     {
-     "id": "s21",
+     "id": "s20",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s20"
+      "step:s19"
      ],
      "result": [
       "=",
@@ -713,9 +747,12 @@
        "I.32.ext",
        "I.32.sum",
        "I.34",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -726,28 +763,11 @@
      }
     },
     {
-     "id": "s22",
-     "rule": "rec.ray",
-     "inputs": [
-      "step:s5",
-      "step:s9",
-      "given:P"
-     ],
-     "result": "same",
-     "reason": "P lies on the straight line EG: on the ray EG, or beyond E",
-     "kind": "decision",
-     "options": [
-      "same",
-      "opposite"
-     ],
-     "feature": "whether P lies on the ray from E through G or on the ray opposite"
-    },
-    {
-     "id": "s23",
+     "id": "s21",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s9",
-      "step:s5",
+      "step:s6",
       "given:A",
       "given:P"
      ],
@@ -773,9 +793,12 @@
        "I.32.ext",
        "I.32.sum",
        "I.34",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -786,11 +809,11 @@
      }
     },
     {
-     "id": "s24",
+     "id": "s22",
      "rule": "ax.trans",
      "inputs": [
-      "step:s21",
-      "step:s23"
+      "step:s20",
+      "step:s21"
      ],
      "result": [
       "=",
@@ -814,9 +837,12 @@
        "I.32.ext",
        "I.32.sum",
        "I.34",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -827,28 +853,11 @@
      }
     },
     {
-     "id": "s25",
-     "rule": "rec.ray",
-     "inputs": [
-      "step:s5",
-      "given:A",
-      "given:B"
-     ],
-     "result": "opposite",
-     "reason": "B lies on the straight line EA: on the ray EA, or beyond E",
-     "kind": "decision",
-     "options": [
-      "same",
-      "opposite"
-     ],
-     "feature": "whether B lies on the ray from E through A or on the ray opposite"
-    },
-    {
-     "id": "s26",
+     "id": "s23",
      "rule": "I.13",
      "inputs": [
       "given:P",
-      "step:s5",
+      "step:s6",
       "given:A",
       "given:B"
      ],
@@ -876,9 +885,12 @@
        "I.32.ext",
        "I.32.sum",
        "I.34",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -889,11 +901,11 @@
      }
     },
     {
-     "id": "s27",
+     "id": "s24",
      "rule": "ax.subst",
      "inputs": [
-      "step:s26",
-      "step:s24"
+      "step:s23",
+      "step:s22"
      ],
      "result": [
       "=",
@@ -919,10 +931,12 @@
        "I.32.ext",
        "I.32.sum",
        "I.34",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -933,10 +947,10 @@
      }
     },
     {
-     "id": "s28",
+     "id": "s25",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s27"
+      "step:s24"
      ],
      "result": [
       "=",
@@ -960,9 +974,12 @@
        "I.32.ext",
        "I.32.sum",
        "I.34",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -973,24 +990,7 @@
      }
     },
     {
-     "id": "s29",
-     "rule": "rec.ray",
-     "inputs": [
-      "given:D",
-      "given:C",
-      "step:s9"
-     ],
-     "result": "same",
-     "reason": "G lies on the straight line DC: on the ray DC, or beyond D",
-     "kind": "decision",
-     "options": [
-      "same",
-      "opposite"
-     ],
-     "feature": "whether G lies on the ray from D through C or on the ray opposite"
-    },
-    {
-     "id": "s30",
+     "id": "s26",
      "rule": "fig.same_angle",
      "inputs": [
       "given:C",
@@ -1020,9 +1020,12 @@
        "I.32.ext",
        "I.32.sum",
        "I.34",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1033,11 +1036,11 @@
      }
     },
     {
-     "id": "s31",
+     "id": "s27",
      "rule": "ax.trans",
      "inputs": [
       "step:s15",
-      "step:s30"
+      "step:s26"
      ],
      "result": [
       "=",
@@ -1061,9 +1064,12 @@
        "I.32.ext",
        "I.32.sum",
        "I.34",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1074,14 +1080,14 @@
      }
     },
     {
-     "id": "s32",
+     "id": "s28",
      "rule": "I.29.int",
      "inputs": [
       "step:s10",
       "given:D",
       "given:A",
       "step:s9",
-      "step:s5",
+      "step:s6",
       "given:D",
       "step:s9",
       "given:P"
@@ -1110,9 +1116,12 @@
        "I.32.ext",
        "I.32.sum",
        "I.34",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1123,11 +1132,11 @@
      }
     },
     {
-     "id": "s33",
+     "id": "s29",
      "rule": "ax.subst",
      "inputs": [
-      "step:s32",
-      "step:s31"
+      "step:s28",
+      "step:s27"
      ],
      "result": [
       "=",
@@ -1153,10 +1162,12 @@
        "I.32.ext",
        "I.32.sum",
        "I.34",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1167,10 +1178,10 @@
      }
     },
     {
-     "id": "s34",
+     "id": "s30",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s33"
+      "step:s29"
      ],
      "result": [
       "=",
@@ -1194,9 +1205,12 @@
        "I.32.ext",
        "I.32.sum",
        "I.34",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1207,27 +1221,10 @@
      }
     },
     {
-     "id": "s35",
-     "rule": "rec.ray",
-     "inputs": [
-      "step:s9",
-      "step:s5",
-      "given:P"
-     ],
-     "result": "same",
-     "reason": "P lies on the straight line GE: on the ray GE, or beyond G",
-     "kind": "decision",
-     "options": [
-      "same",
-      "opposite"
-     ],
-     "feature": "whether P lies on the ray from G through E or on the ray opposite"
-    },
-    {
-     "id": "s36",
+     "id": "s31",
      "rule": "fig.same_angle",
      "inputs": [
-      "step:s5",
+      "step:s6",
       "step:s9",
       "given:D",
       "given:P"
@@ -1254,9 +1251,12 @@
        "I.32.ext",
        "I.32.sum",
        "I.34",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1267,11 +1267,11 @@
      }
     },
     {
-     "id": "s37",
+     "id": "s32",
      "rule": "ax.trans",
      "inputs": [
-      "step:s34",
-      "step:s36"
+      "step:s30",
+      "step:s31"
      ],
      "result": [
       "=",
@@ -1295,9 +1295,12 @@
        "I.32.ext",
        "I.32.sum",
        "I.34",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1308,24 +1311,7 @@
      }
     },
     {
-     "id": "s38",
-     "rule": "rec.ray",
-     "inputs": [
-      "step:s9",
-      "given:D",
-      "given:C"
-     ],
-     "result": "opposite",
-     "reason": "C lies on the straight line GD: on the ray GD, or beyond G",
-     "kind": "decision",
-     "options": [
-      "same",
-      "opposite"
-     ],
-     "feature": "whether C lies on the ray from G through D or on the ray opposite"
-    },
-    {
-     "id": "s39",
+     "id": "s33",
      "rule": "I.13",
      "inputs": [
       "given:P",
@@ -1357,9 +1343,12 @@
        "I.32.ext",
        "I.32.sum",
        "I.34",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1370,11 +1359,11 @@
      }
     },
     {
-     "id": "s40",
+     "id": "s34",
      "rule": "ax.subst",
      "inputs": [
-      "step:s39",
-      "step:s37"
+      "step:s33",
+      "step:s32"
      ],
      "result": [
       "=",
@@ -1400,10 +1389,12 @@
        "I.32.ext",
        "I.32.sum",
        "I.34",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1414,10 +1405,10 @@
      }
     },
     {
-     "id": "s41",
+     "id": "s35",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s40"
+      "step:s34"
      ],
      "result": [
       "=",
@@ -1441,9 +1432,12 @@
        "I.32.ext",
        "I.32.sum",
        "I.34",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1454,15 +1448,15 @@
      }
     },
     {
-     "id": "s42",
+     "id": "s36",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:A",
-      "step:s5",
+      "step:s6",
       "step:s9",
       "given:D",
       "step:s11",
-      "step:s6",
+      "step:s7",
       "given:B",
       "given:C",
       "given:P"
@@ -1474,10 +1468,10 @@
      "reason": "AEGD has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s43",
+     "id": "s37",
      "rule": "I.34",
      "inputs": [
-      "step:s42"
+      "step:s36"
      ],
      "result": [
       [
@@ -1549,14 +1543,14 @@
      }
     },
     {
-     "id": "s44",
+     "id": "s38",
      "rule": "I.30",
      "inputs": [
-      "step:s6",
+      "step:s7",
       "step:s12",
       "given:A",
       "given:D",
-      "step:s5",
+      "step:s6",
       "given:P",
       "given:B",
       "given:C"
@@ -1574,20 +1568,21 @@
        "I.30",
        "I.33",
        "c.I31.line",
+       "def.parallelogram",
        "fig.par_on_line"
       ]
      }
     },
     {
-     "id": "s45",
+     "id": "s39",
      "rule": "def.parallelogram_from",
      "inputs": [
-      "step:s5",
+      "step:s6",
       "given:B",
       "given:C",
       "step:s9",
       "step:s11",
-      "step:s44",
+      "step:s38",
       "given:A",
       "given:D",
       "given:P"
@@ -1599,10 +1594,10 @@
      "reason": "EBCG has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s46",
+     "id": "s40",
      "rule": "I.34",
      "inputs": [
-      "step:s45"
+      "step:s39"
      ],
      "result": [
       [
@@ -1667,7 +1662,9 @@
        "I.33",
        "I.34",
        "I.4",
+       "ax.add",
        "ax.common",
+       "ax.doubles",
        "c.I1",
        "c.I10",
        "c.I3",
@@ -1676,12 +1673,12 @@
      }
     },
     {
-     "id": "s47",
+     "id": "s41",
      "rule": "I.47",
      "inputs": [
-      "step:s24",
+      "step:s22",
       "given:A",
-      "step:s5",
+      "step:s6",
       "given:P"
      ],
      "result": [
@@ -1704,12 +1701,12 @@
      }
     },
     {
-     "id": "s48",
+     "id": "s42",
      "rule": "I.47",
      "inputs": [
-      "step:s28",
+      "step:s25",
       "given:B",
-      "step:s5",
+      "step:s6",
       "given:P"
      ],
      "result": [
@@ -1727,15 +1724,17 @@
       "goal": "=:S",
       "menu": [
        "I.47",
+       "ax.add",
+       "ax.doubles",
        "lem.sq_of_equal"
       ]
      }
     },
     {
-     "id": "s49",
+     "id": "s43",
      "rule": "I.47",
      "inputs": [
-      "step:s41",
+      "step:s35",
       "given:C",
       "step:s9",
       "given:P"
@@ -1755,15 +1754,17 @@
       "goal": "=:S",
       "menu": [
        "I.47",
+       "ax.add",
+       "ax.doubles",
        "lem.sq_of_equal"
       ]
      }
     },
     {
-     "id": "s50",
+     "id": "s44",
      "rule": "I.47",
      "inputs": [
-      "step:s37",
+      "step:s32",
       "given:D",
       "step:s9",
       "given:P"
@@ -1783,15 +1784,17 @@
       "goal": "=:S",
       "menu": [
        "I.47",
+       "ax.add",
+       "ax.doubles",
        "lem.sq_of_equal"
       ]
      }
     },
     {
-     "id": "s51",
+     "id": "s45",
      "rule": "lem.sq_of_equal",
      "inputs": [
-      "step:s43#1"
+      "step:s37#1"
      ],
      "result": [
       "=",
@@ -1807,15 +1810,17 @@
       "goal": "=:S",
       "menu": [
        "I.47",
+       "ax.add",
+       "ax.doubles",
        "lem.sq_of_equal"
       ]
      }
     },
     {
-     "id": "s52",
+     "id": "s46",
      "rule": "lem.sq_of_equal",
      "inputs": [
-      "step:s46#1"
+      "step:s40#1"
      ],
      "result": [
       "=",
@@ -1831,16 +1836,19 @@
       "goal": "=:S",
       "menu": [
        "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
        "lem.sq_of_equal"
       ]
      }
     },
     {
-     "id": "s53",
+     "id": "s47",
      "rule": "ax.add",
      "inputs": [
-      "step:s47",
-      "step:s49"
+      "step:s41",
+      "step:s43"
      ],
      "result": [
       "=",
@@ -1861,16 +1869,18 @@
       "menu": [
        "I.47",
        "ax.add",
+       "ax.doubles",
+       "ax.subst",
        "lem.sq_of_equal"
       ]
      }
     },
     {
-     "id": "s54",
+     "id": "s48",
      "rule": "ax.subst",
      "inputs": [
-      "step:s53",
-      "step:s52"
+      "step:s47",
+      "step:s46"
      ],
      "result": [
       "=",
@@ -1890,17 +1900,20 @@
       "goal": "=:S",
       "menu": [
        "I.47",
+       "ax.add",
+       "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "lem.sq_of_equal"
       ]
      }
     },
     {
-     "id": "s55",
+     "id": "s49",
      "rule": "ax.add",
      "inputs": [
-      "step:s48",
-      "step:s50"
+      "step:s42",
+      "step:s44"
      ],
      "result": [
       "=",
@@ -1921,17 +1934,20 @@
       "menu": [
        "I.47",
        "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "lem.sq_of_equal"
       ]
      }
     },
     {
-     "id": "s56",
+     "id": "s50",
      "rule": "ax.subst",
      "inputs": [
-      "step:s55",
-      "step:s51"
+      "step:s49",
+      "step:s45"
      ],
      "result": [
       "=",
@@ -1951,18 +1967,21 @@
       "goal": "=:S",
       "menu": [
        "I.47",
+       "ax.add",
+       "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "lem.sq_of_equal"
       ]
      }
     },
     {
-     "id": "s57",
+     "id": "s51",
      "rule": "ax.trans",
      "inputs": [
-      "step:s54",
-      "step:s56"
+      "step:s48",
+      "step:s50"
      ],
      "result": [
       "=",
@@ -1980,6 +1999,10 @@
       "goal": "=:S",
       "menu": [
        "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "lem.sq_of_equal"
       ]

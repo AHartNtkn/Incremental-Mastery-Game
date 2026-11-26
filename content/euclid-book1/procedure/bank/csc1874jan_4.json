@@ -57,6 +57,7 @@
  "traces": [
   {
    "method": "angle_sums",
+   "case": "the bisectors meet beyond K, beyond L",
    "steps": [
     {
      "id": "s1",
@@ -91,6 +92,7 @@
        "I.32.cor1",
        "I.32.sum",
        "ax.common",
+       "c.I11",
        "c.I12",
        "c.I9",
        "fig.ang_sum"
@@ -129,8 +131,10 @@
       "menu": [
        "I.32.cor1",
        "I.32.sum",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "c.I11",
        "c.I12",
        "c.I9",
        "fig.ang_sum"
@@ -139,8 +143,58 @@
     },
     {
      "id": "s3",
+     "rule": "rec.meets",
+     "inputs": [
+      "given:A",
+      "step:s1",
+      "given:B",
+      "step:s2"
+     ],
+     "result": "beyond K, beyond L",
+     "reason": "the straight line AK meets BL beyond K, beyond L",
+     "kind": "decision",
+     "options": [
+      "between A and K, between B and L",
+      "between A and K, beyond L",
+      "between A and K, beyond B",
+      "between A and K, at B",
+      "between A and K, at L",
+      "beyond K, between B and L",
+      "beyond K, beyond L",
+      "beyond K, beyond B",
+      "beyond K, at B",
+      "beyond K, at L",
+      "beyond A, between B and L",
+      "beyond A, beyond L",
+      "beyond A, beyond B",
+      "beyond A, at B",
+      "beyond A, at L",
+      "at A, between B and L",
+      "at A, beyond L",
+      "at A, beyond B",
+      "at K, between B and L",
+      "at K, beyond L",
+      "at K, beyond B"
+     ],
+     "feature": "where the straight line AK meets the straight line BL: between A and K, beyond K, beyond A or at either, and between B and L, beyond either end or at either"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "AK"
+     },
+     "reason": "join AK"
+    },
+    {
+     "id": "s5",
      "rule": "g.produce",
      "inputs": [
+      "step:s4",
       "given:A",
       "step:s1"
      ],
@@ -150,12 +204,25 @@
        "K"
       ]
      },
-     "reason": "draw the bisector from A and produce it"
+     "reason": "produce AK beyond K, towards BL"
     },
     {
-     "id": "s4",
+     "id": "s6",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "step:s2"
+     ],
+     "result": {
+      "seg": "BL"
+     },
+     "reason": "join BL"
+    },
+    {
+     "id": "s7",
      "rule": "g.produce",
      "inputs": [
+      "step:s6",
       "given:B",
       "step:s2"
      ],
@@ -165,14 +232,14 @@
        "L"
       ]
      },
-     "reason": "draw the bisector from B and produce it"
+     "reason": "produce BL beyond L"
     },
     {
-     "id": "s5",
+     "id": "s8",
      "rule": "g.mark",
      "inputs": [
-      "step:s3",
-      "step:s4",
+      "step:s5",
+      "step:s7",
       "given:A",
       "step:s1",
       "given:B",
@@ -202,13 +269,13 @@
      "reason": "mark O where the two bisectors meet"
     },
     {
-     "id": "s6",
+     "id": "s9",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s1",
       "given:A",
       "given:D",
-      "step:s5"
+      "step:s8"
      ],
      "result": [
       "=",
@@ -227,6 +294,7 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.common",
        "ax.doubles",
        "c.I11",
@@ -238,13 +306,13 @@
      }
     },
     {
-     "id": "s7",
+     "id": "s10",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s1",
       "given:A",
       "given:B",
-      "step:s5"
+      "step:s8"
      ],
      "result": [
       "=",
@@ -263,8 +331,10 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -275,11 +345,11 @@
      }
     },
     {
-     "id": "s8",
+     "id": "s11",
      "rule": "ax.subst",
      "inputs": [
       "step:s1#0",
-      "step:s6"
+      "step:s9"
      ],
      "result": [
       "=",
@@ -298,6 +368,7 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.common",
        "ax.doubles",
        "ax.subst",
@@ -311,11 +382,11 @@
      }
     },
     {
-     "id": "s9",
+     "id": "s12",
      "rule": "ax.subst",
      "inputs": [
-      "step:s8",
-      "step:s7"
+      "step:s11",
+      "step:s10"
      ],
      "result": [
       "=",
@@ -334,6 +405,7 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.common",
        "ax.doubles",
        "ax.subst",
@@ -347,13 +419,13 @@
      }
     },
     {
-     "id": "s10",
+     "id": "s13",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s2",
       "given:B",
       "given:A",
-      "step:s5"
+      "step:s8"
      ],
      "result": [
       "=",
@@ -372,8 +444,10 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -384,13 +458,13 @@
      }
     },
     {
-     "id": "s11",
+     "id": "s14",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s2",
       "given:B",
       "given:C",
-      "step:s5"
+      "step:s8"
      ],
      "result": [
       "=",
@@ -409,8 +483,10 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -421,11 +497,11 @@
      }
     },
     {
-     "id": "s12",
+     "id": "s15",
      "rule": "ax.subst",
      "inputs": [
       "step:s2#0",
-      "step:s10"
+      "step:s13"
      ],
      "result": [
       "=",
@@ -444,6 +520,7 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.common",
        "ax.doubles",
        "ax.subst",
@@ -457,11 +534,11 @@
      }
     },
     {
-     "id": "s13",
+     "id": "s16",
      "rule": "ax.subst",
      "inputs": [
-      "step:s12",
-      "step:s11"
+      "step:s15",
+      "step:s14"
      ],
      "result": [
       "=",
@@ -480,6 +557,7 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.common",
        "ax.doubles",
        "ax.subst",
@@ -493,13 +571,13 @@
      }
     },
     {
-     "id": "s14",
+     "id": "s17",
      "rule": "fig.ang_sum",
      "inputs": [
       "given:D",
       "given:A",
       "given:B",
-      "step:s5"
+      "step:s8"
      ],
      "result": [
       "=",
@@ -519,8 +597,10 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -531,11 +611,11 @@
      }
     },
     {
-     "id": "s15",
+     "id": "s18",
      "rule": "ax.subst",
      "inputs": [
-      "step:s14",
-      "step:s9"
+      "step:s17",
+      "step:s12"
      ],
      "result": [
       "=",
@@ -555,6 +635,7 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.common",
        "ax.doubles",
        "ax.subst",
@@ -568,13 +649,13 @@
      }
     },
     {
-     "id": "s16",
+     "id": "s19",
      "rule": "fig.ang_sum",
      "inputs": [
       "given:A",
       "given:B",
       "given:C",
-      "step:s5"
+      "step:s8"
      ],
      "result": [
       "=",
@@ -594,8 +675,10 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -606,11 +689,11 @@
      }
     },
     {
-     "id": "s17",
+     "id": "s20",
      "rule": "ax.subst",
      "inputs": [
-      "step:s16",
-      "step:s13"
+      "step:s19",
+      "step:s16"
      ],
      "result": [
       "=",
@@ -630,6 +713,7 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.common",
        "ax.doubles",
        "ax.subst",
@@ -643,7 +727,7 @@
      }
     },
     {
-     "id": "s18",
+     "id": "s21",
      "rule": "I.32.cor1",
      "inputs": [
       "given:A",
@@ -682,8 +766,10 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -694,10 +780,10 @@
      }
     },
     {
-     "id": "s19",
+     "id": "s22",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s18"
+      "step:s21"
      ],
      "result": [
       "=",
@@ -722,9 +808,11 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -735,11 +823,11 @@
      }
     },
     {
-     "id": "s20",
+     "id": "s23",
      "rule": "ax.subst",
      "inputs": [
-      "step:s19",
-      "step:s15"
+      "step:s22",
+      "step:s18"
      ],
      "result": [
       "=",
@@ -765,10 +853,12 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -779,11 +869,11 @@
      }
     },
     {
-     "id": "s21",
+     "id": "s24",
      "rule": "ax.subst",
      "inputs": [
-      "step:s20",
-      "step:s17"
+      "step:s23",
+      "step:s20"
      ],
      "result": [
       "=",
@@ -810,10 +900,12 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -824,10 +916,10 @@
      }
     },
     {
-     "id": "s22",
+     "id": "s25",
      "rule": "I.32.sum",
      "inputs": [
-      "step:s5",
+      "step:s8",
       "given:A",
       "given:B"
      ],
@@ -851,9 +943,12 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -864,10 +959,10 @@
      }
     },
     {
-     "id": "s23",
+     "id": "s26",
      "rule": "ax.doubles",
      "inputs": [
-      "step:s22"
+      "step:s25"
      ],
      "result": [
       "=",
@@ -894,9 +989,12 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -907,11 +1005,11 @@
      }
     },
     {
-     "id": "s24",
+     "id": "s27",
      "rule": "ax.trans",
      "inputs": [
-      "step:s21",
-      "step:s23"
+      "step:s24",
+      "step:s26"
      ],
      "result": [
       "=",
@@ -940,10 +1038,13 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.halves",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -954,10 +1055,10 @@
      }
     },
     {
-     "id": "s25",
+     "id": "s28",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s24"
+      "step:s27"
      ],
      "result": [
       "=",
@@ -978,10 +1079,13 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.halves",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",

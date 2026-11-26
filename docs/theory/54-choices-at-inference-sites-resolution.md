@@ -24,7 +24,9 @@ choice do not fit it.
 recognition, or taught construction) step whose menu has at least two
 options carries `pick: {goal, menu}`. `goal` is the kind of statement the
 step concludes, written by the subject's own kind function (relation and
-magnitude types). `menu` lists the production ids in the declared palette
+magnitude types). (Clarified by [note 58](58-goal-of-the-last-step-resolution.md):
+the kinds of what the step's readers read, and for the last step what the
+item's check reads.) `menu` lists the production ids in the declared palette
 that have a binding on what the learner has at that point and conclude a
 statement of that kind; the step's own rule is in it. A step without a
 rival has no `pick` (§7.15 item 13, last paragraph). The step is still

@@ -58,6 +58,20 @@
    "steps": [
     {
      "id": "s1",
+     "rule": "plan",
+     "inputs": [],
+     "result": "interior_angles",
+     "reason": "use the interior angles on one side of a side",
+     "kind": "decision",
+     "options": [
+      "interior_angles",
+      "exterior_angle",
+      "diagonal"
+     ],
+     "feature": "interior_angles: a side falls on two sides making the interior angles on one side two right angles (I.28); exterior_angle: a side produced makes an exterior angle equal to the interior opposite angle (I.28); diagonal: a diagonal makes alternate angles equal (I.4, I.27)"
+    },
+    {
+     "id": "s2",
      "rule": "def.square",
      "inputs": [
       "given:h1"
@@ -78,36 +92,7 @@
        "I.32.cor1",
        "I.32.sum",
        "ax.common",
-       "c.I12",
-       "c.I9",
-       "def.square",
-       "fig.ang_sum"
-      ]
-     }
-    },
-    {
-     "id": "s2",
-     "rule": "def.square",
-     "inputs": [
-      "given:h1"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:ABC"
-      ]
-     ],
-     "reason": "ABC is right",
-     "pick": {
-      "goal": "=:a",
-      "menu": [
-       "I.32.cor1",
-       "I.32.sum",
-       "ax.common",
-       "ax.doubles",
+       "c.I11",
        "c.I12",
        "c.I9",
        "def.square",
@@ -127,18 +112,19 @@
        "R"
       ],
       [
-       "a:BCD"
+       "a:ABC"
       ]
      ],
-     "reason": "BCD is right",
+     "reason": "a square has all its angles right angles: ABC is right",
      "pick": {
       "goal": "=:a",
       "menu": [
        "I.32.cor1",
        "I.32.sum",
+       "ax.add",
        "ax.common",
        "ax.doubles",
-       "ax.trans",
+       "c.I11",
        "c.I12",
        "c.I9",
        "def.square",
@@ -148,10 +134,44 @@
     },
     {
      "id": "s4",
+     "rule": "def.square",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BCD"
+      ]
+     ],
+     "reason": "a square has all its angles right angles: BCD is right",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s5",
      "rule": "ax.add",
      "inputs": [
-      "step:s1",
-      "step:s2"
+      "step:s2",
+      "step:s3"
      ],
      "result": [
       "=",
@@ -173,18 +193,21 @@
        "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
+       "c.I11",
        "c.I12",
        "c.I9",
+       "def.square",
        "fig.ang_sum"
       ]
      }
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "I.28.int",
      "inputs": [
-      "step:s4",
+      "step:s5",
       "given:A",
       "given:D",
       "given:B",
@@ -207,11 +230,11 @@
      }
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "ax.add",
      "inputs": [
-      "step:s2",
-      "step:s3"
+      "step:s3",
+      "step:s4"
      ],
      "result": [
       "=",
@@ -228,23 +251,29 @@
      "pick": {
       "goal": "=:a",
       "menu": [
+       "I.29.alt",
+       "I.29.int",
        "I.32.cor1",
        "I.32.sum",
        "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
+       "c.I11",
        "c.I12",
        "c.I9",
+       "def.square",
        "fig.ang_sum"
       ]
      }
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "I.28.int",
      "inputs": [
-      "step:s6",
+      "step:s7",
       "given:B",
       "given:A",
       "given:C",
@@ -267,11 +296,970 @@
      }
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "g.state",
      "inputs": [
-      "step:s7",
+      "step:s8",
+      "step:s6"
+     ],
+     "result": [
+      [
+       "par",
+       "AB",
+       "CD"
+      ],
+      [
+       "par",
+       "AD",
+       "BC"
+      ]
+     ],
+     "reason": "both pairs of opposite sides are parallel"
+    }
+   ]
+  },
+  {
+   "method": "exterior_angle",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "plan",
+     "inputs": [],
+     "result": "exterior_angle",
+     "reason": "produce a side and use the exterior angle",
+     "kind": "decision",
+     "options": [
+      "interior_angles",
+      "exterior_angle",
+      "diagonal"
+     ],
+     "feature": "interior_angles: a side falls on two sides making the interior angles on one side two right angles (I.28); exterior_angle: a side produced makes an exterior angle equal to the interior opposite angle (I.28); diagonal: a diagonal makes alternate angles equal (I.4, I.27)"
+    },
+    {
+     "id": "s2",
+     "rule": "g.produce",
+     "inputs": [
+      "given:sAB",
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "ray": [
+       "A",
+       "B"
+      ]
+     },
+     "reason": "produce AB beyond B",
+     "free": "any side produced beyond either end: the same argument with the letters moved round"
+    },
+    {
+     "id": "s3",
+     "rule": "g.point",
+     "inputs": [
+      "step:s2",
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "pt": "E",
+      "at": [
+       0.907790913,
+       0.318047887
+      ],
+      "on": [
+       {
+        "ray": [
+         "A",
+         "B"
+        ]
+       }
+      ]
+     },
+     "reason": "take a point E on AB produced"
+    },
+    {
+     "id": "s4",
+     "rule": "I.13",
+     "inputs": [
+      "given:C",
+      "given:B",
+      "given:A",
+      "step:s3"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABC",
+       "a:CBE"
+      ]
+     ],
+     "reason": "CB stands on the straight line AE: the angles ABC and CBE together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s5",
+     "rule": "def.square",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ABC"
+      ]
+     ],
+     "reason": "a square has all its angles right angles: ABC is right",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s4",
       "step:s5"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:CBE"
+      ]
+     ],
+     "reason": "the angle ABC is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s7",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:CBE"
+      ]
+     ],
+     "reason": "take one right angle from both: the angle CBE is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "def.square",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BAD"
+      ]
+     ],
+     "reason": "a square has all its angles right angles: DAB is right",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s7",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAD"
+      ],
+      [
+       "a:CBE"
+      ]
+     ],
+     "reason": "both are right angles: the exterior angle EBC equals the interior opposite angle BAD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "I.28.ext",
+     "inputs": [
+      "step:s9",
+      "given:B",
+      "given:C",
+      "given:A",
+      "given:D",
+      "given:B",
+      "given:A",
+      "step:s3"
+     ],
+     "result": [
+      "par",
+      "AD",
+      "BC"
+     ],
+     "reason": "AB produced makes the exterior angle EBC equal to the interior opposite angle BAD: BC is parallel to AD",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.ext",
+       "c.I31.line"
+      ]
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "g.produce",
+     "inputs": [
+      "given:sBC",
+      "given:B",
+      "given:C"
+     ],
+     "result": {
+      "ray": [
+       "B",
+       "C"
+      ]
+     },
+     "reason": "produce BC beyond C"
+    },
+    {
+     "id": "s12",
+     "rule": "g.point",
+     "inputs": [
+      "step:s11",
+      "given:B",
+      "given:C"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       0.681952113,
+       0.907790913
+      ],
+      "on": [
+       {
+        "ray": [
+         "B",
+         "C"
+        ]
+       }
+      ]
+     },
+     "reason": "take a point F on BC produced"
+    },
+    {
+     "id": "s13",
+     "rule": "I.13",
+     "inputs": [
+      "given:D",
+      "given:C",
+      "given:B",
+      "step:s12"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BCD",
+       "a:DCF"
+      ]
+     ],
+     "reason": "DC stands on the straight line BF: the angles BCD and DCF together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "def.square",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BCD"
+      ]
+     ],
+     "reason": "a square has all its angles right angles: BCD is right",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s13",
+      "step:s14"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:DCF"
+      ]
+     ],
+     "reason": "the angle BCD is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s15"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:DCF"
+      ]
+     ],
+     "reason": "take one right angle from both: the angle DCF is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s17",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s16",
+      "step:s5"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABC"
+      ],
+      [
+       "a:DCF"
+      ]
+     ],
+     "reason": "both are right angles: the exterior angle FCD equals the interior opposite angle CBA",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s18",
+     "rule": "I.28.ext",
+     "inputs": [
+      "step:s17",
+      "given:C",
+      "given:D",
+      "given:B",
+      "given:A",
+      "given:C",
+      "given:B",
+      "step:s12"
+     ],
+     "result": [
+      "par",
+      "AB",
+      "CD"
+     ],
+     "reason": "BC produced makes the exterior angle FCD equal to the interior opposite angle CBA: CD is parallel to BA",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.ext",
+       "c.I31.line",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s19",
+     "rule": "g.state",
+     "inputs": [
+      "step:s18",
+      "step:s10"
+     ],
+     "result": [
+      [
+       "par",
+       "AB",
+       "CD"
+      ],
+      [
+       "par",
+       "AD",
+       "BC"
+      ]
+     ],
+     "reason": "both pairs of opposite sides are parallel"
+    }
+   ]
+  },
+  {
+   "method": "diagonal",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "plan",
+     "inputs": [],
+     "result": "diagonal",
+     "reason": "join a diagonal and use the alternate angles",
+     "kind": "decision",
+     "options": [
+      "interior_angles",
+      "exterior_angle",
+      "diagonal"
+     ],
+     "feature": "interior_angles: a side falls on two sides making the interior angles on one side two right angles (I.28); exterior_angle: a side produced makes an exterior angle equal to the interior opposite angle (I.28); diagonal: a diagonal makes alternate angles equal (I.4, I.27)"
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "seg": "AC"
+     },
+     "reason": "join the diagonal AC",
+     "free": "either diagonal: AC or BD, the same argument with the letters moved round"
+    },
+    {
+     "id": "s3",
+     "rule": "def.square",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB"
+      ],
+      [
+       "s:CD"
+      ]
+     ],
+     "reason": "a square has all its sides equal: AB equals CD",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "def.rhombus",
+       "def.square"
+      ]
+     }
+    },
+    {
+     "id": "s4",
+     "rule": "def.square",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AD"
+      ],
+      [
+       "s:BC"
+      ]
+     ],
+     "reason": "BC equals DA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I1",
+       "c.I10",
+       "def.rhombus",
+       "def.square"
+      ]
+     }
+    },
+    {
+     "id": "s5",
+     "rule": "def.square",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ABC"
+      ]
+     ],
+     "reason": "a square has all its angles right angles: ABC is right",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "ax.common",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "rule": "def.square",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ADC"
+      ]
+     ],
+     "reason": "a square has all its angles right angles: CDA is right",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s7",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s5",
+      "step:s6"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABC"
+      ],
+      [
+       "a:ADC"
+      ]
+     ],
+     "reason": "both are right angles, so the angles ABC and CDA are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "I.4",
+     "inputs": [
+      "step:s3",
+      "step:s4",
+      "step:s7",
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:A",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:AC"
+       ],
+       [
+        "s:AC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ACD"
+       ],
+       [
+        "a:BAC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ACB"
+       ],
+       [
+        "a:CAD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ABC"
+       ],
+       [
+        "t:ACD"
+       ]
+      ]
+     ],
+     "reason": "AB, BC equal CD, DA and contain equal angles: the triangles ABC and CDA are equal in every respect",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "I.27",
+     "inputs": [
+      "step:s8#1",
+      "given:B",
+      "given:A",
+      "given:C",
+      "given:D",
+      "given:A",
+      "given:C"
+     ],
+     "result": [
+      "par",
+      "AB",
+      "CD"
+     ],
+     "reason": "AC falls on AB and CD making the alternate angles BAC and ACD equal: AB is parallel to CD",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.27",
+       "c.I31.line"
+      ]
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "I.27",
+     "inputs": [
+      "step:s8#2",
+      "given:B",
+      "given:C",
+      "given:A",
+      "given:D",
+      "given:C",
+      "given:A"
+     ],
+     "result": [
+      "par",
+      "AD",
+      "BC"
+     ],
+     "reason": "CA falls on CB and AD making the alternate angles BCA and CAD equal: BC is parallel to AD",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.27",
+       "I.33",
+       "c.I31.line"
+      ]
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "g.state",
+     "inputs": [
+      "step:s9",
+      "step:s10"
      ],
      "result": [
       [

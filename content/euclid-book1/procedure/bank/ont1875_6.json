@@ -75,10 +75,23 @@
  },
  "traces": [
   {
-   "method": "parallelogram",
+   "method": "parallel_through_E",
    "steps": [
     {
      "id": "s1",
+     "rule": "plan",
+     "inputs": [],
+     "result": "parallel_through_E",
+     "reason": "through E draw a parallel to AB",
+     "kind": "decision",
+     "options": [
+      "parallel_through_E",
+      "parallel_through_C"
+     ],
+     "feature": "parallel_through_E: the parallel to AB through E makes a parallelogram on DB; parallel_through_C: the parallel to AB through C meets DE produced and makes a parallelogram on DB"
+    },
+    {
+     "id": "s2",
      "rule": "c.I31.line",
      "inputs": [
       "given:E",
@@ -102,50 +115,62 @@
      "reason": "through E draw a straight line parallel to AB"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "rec.meets",
      "inputs": [
       "given:E",
-      "step:s1",
+      "step:s2",
       "given:B",
       "given:C"
      ],
-     "result": "towards K, between B and C",
-     "reason": "the straight line EK meets BC towards K from E, between B and C",
+     "result": "between E and K, between B and C",
+     "reason": "the straight line EK meets BC between E and K, between B and C",
      "kind": "decision",
      "options": [
-      "towards K, between B and C",
-      "towards K, beyond C",
-      "towards K, beyond B",
-      "away from K, between B and C",
-      "away from K, beyond C",
-      "away from K, beyond B"
+      "between E and K, between B and C",
+      "between E and K, beyond C",
+      "between E and K, beyond B",
+      "between E and K, at B",
+      "between E and K, at C",
+      "beyond K, between B and C",
+      "beyond K, beyond C",
+      "beyond K, beyond B",
+      "beyond K, at B",
+      "beyond K, at C",
+      "beyond E, between B and C",
+      "beyond E, beyond C",
+      "beyond E, beyond B",
+      "beyond E, at B",
+      "beyond E, at C",
+      "at E, between B and C",
+      "at E, beyond C",
+      "at E, beyond B",
+      "at K, between B and C",
+      "at K, beyond C",
+      "at K, beyond B"
      ],
-     "feature": "where the straight line EK meets the straight line BC: on which side of E, and whether between B and C or beyond an end"
-    },
-    {
-     "id": "s3",
-     "rule": "g.produce",
-     "inputs": [
-      "given:E",
-      "step:s1"
-     ],
-     "result": {
-      "ray": [
-       "E",
-       "K"
-      ]
-     },
-     "reason": "draw the straight line through E towards BC"
+     "feature": "where the straight line EK meets the straight line BC: between E and K, beyond K, beyond E or at either, and between B and C, beyond either end or at either"
     },
     {
      "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "given:E",
+      "step:s2"
+     ],
+     "result": {
+      "seg": "EK"
+     },
+     "reason": "join EK"
+    },
+    {
+     "id": "s5",
      "rule": "g.mark",
      "inputs": [
-      "step:s3",
+      "step:s4",
       "given:sBC",
       "given:E",
-      "step:s1",
+      "step:s2",
       "given:B",
       "given:C"
      ],
@@ -157,10 +182,7 @@
       ],
       "on": [
        {
-        "ray": [
-         "E",
-         "K"
-        ]
+        "seg": "EK"
        },
        {
         "seg": "BC"
@@ -170,13 +192,13 @@
      "reason": "mark F where it meets BC"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "fig.par_on_line",
      "inputs": [
-      "step:s1#0",
+      "step:s2#0",
       "given:E",
-      "step:s1",
-      "step:s4"
+      "step:s2",
+      "step:s5"
      ],
      "result": [
       "par",
@@ -193,14 +215,14 @@
      }
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:D",
       "given:B",
-      "step:s4",
-      "given:E",
       "step:s5",
+      "given:E",
+      "step:s6",
       "given:h2",
       "given:A",
       "given:C"
@@ -212,10 +234,10 @@
      "reason": "DBFE has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "I.34",
      "inputs": [
-      "step:s6"
+      "step:s7"
      ],
      "result": [
       [
@@ -278,20 +300,21 @@
       "goal": "=:s",
       "menu": [
        "I.34",
+       "ax.add",
        "ax.common",
+       "ax.doubles",
        "c.I1",
        "c.I10",
-       "c.I3",
        "fig.seg_sum"
       ]
      }
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "ax.trans",
      "inputs": [
       "given:h1",
-      "step:s7#0"
+      "step:s8#0"
      ],
      "result": [
       "=",
@@ -309,22 +332,24 @@
        "I.33",
        "I.34",
        "I.4",
+       "ax.add",
        "ax.common",
+       "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I1",
        "c.I10",
-       "c.I3",
        "fig.seg_sum"
       ]
      }
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "I.29.ext",
      "inputs": [
-      "step:s5",
+      "step:s6",
       "given:E",
-      "step:s4",
+      "step:s5",
       "given:A",
       "given:B",
       "given:E",
@@ -354,6 +379,7 @@
        "I.32.sum",
        "I.34",
        "I.4",
+       "ax.add",
        "ax.common",
        "ax.doubles",
        "c.I11",
@@ -365,7 +391,7 @@
      }
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
@@ -396,6 +422,7 @@
        "I.32.sum",
        "I.34",
        "I.4",
+       "ax.add",
        "ax.common",
        "ax.doubles",
        "c.I11",
@@ -407,11 +434,11 @@
      }
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "ax.trans",
      "inputs": [
-      "step:s9",
-      "step:s10"
+      "step:s10",
+      "step:s11"
      ],
      "result": [
       "=",
@@ -436,8 +463,10 @@
        "I.32.sum",
        "I.34",
        "I.4",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -448,7 +477,7 @@
      }
     },
     {
-     "id": "s12",
+     "id": "s13",
      "rule": "I.29.ext",
      "inputs": [
       "given:h2",
@@ -483,8 +512,10 @@
        "I.32.sum",
        "I.34",
        "I.4",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -495,15 +526,15 @@
      }
     },
     {
-     "id": "s13",
+     "id": "s14",
      "rule": "I.29.ext",
      "inputs": [
+      "step:s6",
       "step:s5",
-      "step:s4",
       "given:E",
       "given:B",
       "given:A",
-      "step:s4",
+      "step:s5",
       "given:B",
       "given:C"
      ],
@@ -530,8 +561,10 @@
        "I.32.sum",
        "I.34",
        "I.4",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -542,7 +575,7 @@
      }
     },
     {
-     "id": "s14",
+     "id": "s15",
      "rule": "fig.same_angle",
      "inputs": [
       "given:A",
@@ -573,8 +606,10 @@
        "I.32.sum",
        "I.34",
        "I.4",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -585,13 +620,13 @@
      }
     },
     {
-     "id": "s15",
+     "id": "s16",
      "rule": "fig.same_angle",
      "inputs": [
       "given:C",
       "given:B",
       "given:A",
-      "step:s4"
+      "step:s5"
      ],
      "result": [
       "=",
@@ -616,8 +651,10 @@
        "I.32.sum",
        "I.34",
        "I.4",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -628,11 +665,11 @@
      }
     },
     {
-     "id": "s16",
+     "id": "s17",
      "rule": "ax.trans",
      "inputs": [
-      "step:s12",
-      "step:s14"
+      "step:s13",
+      "step:s15"
      ],
      "result": [
       "=",
@@ -657,8 +694,10 @@
        "I.32.sum",
        "I.34",
        "I.4",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -669,11 +708,11 @@
      }
     },
     {
-     "id": "s17",
+     "id": "s18",
      "rule": "ax.trans",
      "inputs": [
-      "step:s16",
-      "step:s15"
+      "step:s17",
+      "step:s16"
      ],
      "result": [
       "=",
@@ -698,8 +737,10 @@
        "I.32.sum",
        "I.34",
        "I.4",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -710,11 +751,11 @@
      }
     },
     {
-     "id": "s18",
+     "id": "s19",
      "rule": "ax.trans",
      "inputs": [
-      "step:s17",
-      "step:s13"
+      "step:s18",
+      "step:s14"
      ],
      "result": [
       "=",
@@ -739,8 +780,10 @@
        "I.32.sum",
        "I.34",
        "I.4",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -751,17 +794,17 @@
      }
     },
     {
-     "id": "s19",
+     "id": "s20",
      "rule": "I.26",
      "inputs": [
-      "step:s11",
-      "step:s18",
-      "step:s8",
+      "step:s12",
+      "step:s19",
+      "step:s9",
       "given:A",
       "given:D",
       "given:E",
       "given:E",
-      "step:s4",
+      "step:s5",
       "given:C"
      ],
      "result": [
@@ -795,11 +838,948 @@
      ],
      "reason": "the triangles ADE and EFC have the angles at A and E equal, the angles at D and F equal, and the sides AD, EF, between the equal angles, equal: so AE equals EC",
      "pick": {
-      "goal": "=:a+=:s",
+      "goal": "=:s",
       "menu": [
        "I.26",
+       "I.33",
        "I.34",
-       "I.4"
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "fig.seg_sum"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "method": "parallel_through_C",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "plan",
+     "inputs": [],
+     "result": "parallel_through_C",
+     "reason": "through C draw a parallel to AB",
+     "kind": "decision",
+     "options": [
+      "parallel_through_E",
+      "parallel_through_C"
+     ],
+     "feature": "parallel_through_E: the parallel to AB through E makes a parallelogram on DB; parallel_through_C: the parallel to AB through C meets DE produced and makes a parallelogram on DB"
+    },
+    {
+     "id": "s2",
+     "rule": "c.I31.line",
+     "inputs": [
+      "given:C",
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "pt": "K",
+      "at": [
+       0.6,
+       1.45
+      ],
+      "facts": [
+       [
+        "par",
+        "AB",
+        "CK"
+       ]
+      ]
+     },
+     "reason": "through C draw a straight line parallel to AB"
+    },
+    {
+     "id": "s3",
+     "rule": "rec.meets",
+     "inputs": [
+      "given:C",
+      "step:s2",
+      "given:D",
+      "given:E"
+     ],
+     "result": "beyond C, beyond E",
+     "reason": "the straight line CK meets DE beyond C, beyond E",
+     "kind": "decision",
+     "options": [
+      "between C and K, between D and E",
+      "between C and K, beyond E",
+      "between C and K, beyond D",
+      "between C and K, at D",
+      "between C and K, at E",
+      "beyond K, between D and E",
+      "beyond K, beyond E",
+      "beyond K, beyond D",
+      "beyond K, at D",
+      "beyond K, at E",
+      "beyond C, between D and E",
+      "beyond C, beyond E",
+      "beyond C, beyond D",
+      "beyond C, at D",
+      "beyond C, at E",
+      "at C, between D and E",
+      "at C, beyond E",
+      "at C, beyond D",
+      "at K, between D and E",
+      "at K, beyond E",
+      "at K, beyond D"
+     ],
+     "feature": "where the straight line CK meets the straight line DE: between C and K, beyond K, beyond C or at either, and between D and E, beyond either end or at either"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "step:s2",
+      "given:C"
+     ],
+     "result": {
+      "seg": "CK"
+     },
+     "reason": "join KC"
+    },
+    {
+     "id": "s5",
+     "rule": "g.produce",
+     "inputs": [
+      "step:s4",
+      "step:s2",
+      "given:C"
+     ],
+     "result": {
+      "ray": [
+       "K",
+       "C"
+      ]
+     },
+     "reason": "produce KC beyond C, towards DE"
+    },
+    {
+     "id": "s6",
+     "rule": "g.produce",
+     "inputs": [
+      "given:sDE",
+      "given:D",
+      "given:E"
+     ],
+     "result": {
+      "ray": [
+       "D",
+       "E"
+      ]
+     },
+     "reason": "produce DE beyond E"
+    },
+    {
+     "id": "s7",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s5",
+      "step:s6",
+      "given:C",
+      "step:s2",
+      "given:D",
+      "given:E"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       0.975,
+       0.475
+      ],
+      "on": [
+       {
+        "ray": [
+         "K",
+         "C"
+        ]
+       },
+       {
+        "ray": [
+         "D",
+         "E"
+        ]
+       }
+      ]
+     },
+     "reason": "mark F where it meets DE"
+    },
+    {
+     "id": "s8",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "step:s2#0",
+      "given:C",
+      "step:s2",
+      "step:s7"
+     ],
+     "result": [
+      "par",
+      "AB",
+      "CF"
+     ],
+     "reason": "F is on the parallel through C, so CF is parallel to AB",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "c.I31.line",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "given:h2",
+      "given:D",
+      "given:E",
+      "step:s7"
+     ],
+     "result": [
+      "par",
+      "BC",
+      "DF"
+     ],
+     "reason": "F is on DE produced, so DF is parallel to BC",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "c.I31.line",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "given:D",
+      "given:B",
+      "given:C",
+      "step:s7",
+      "step:s8",
+      "step:s9",
+      "given:A"
+     ],
+     "result": [
+      "pg",
+      "BCFD"
+     ],
+     "reason": "DBCF has its opposite sides parallel, so it is a parallelogram"
+    },
+    {
+     "id": "s11",
+     "rule": "I.34",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:BC"
+       ],
+       [
+        "s:DF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:BD"
+       ],
+       [
+        "s:CF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:CBD"
+       ],
+       [
+        "a:CFD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BCF"
+       ],
+       [
+        "a:BDF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:BCF"
+       ],
+       [
+        "t:BDF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:BCD"
+       ],
+       [
+        "t:CDF"
+       ]
+      ]
+     ],
+     "reason": "the opposite sides of the parallelogram DBCF are equal",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.34",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "ax.trans",
+     "inputs": [
+      "given:h1",
+      "step:s11#1"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AD"
+      ],
+      [
+       "s:CF"
+      ]
+     ],
+     "reason": "AD and CF both equal DB, so AD equals CF",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.33",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "I.29.alt",
+     "inputs": [
+      "step:s8",
+      "given:B",
+      "given:D",
+      "given:C",
+      "step:s7",
+      "given:A",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ACF"
+      ],
+      [
+       "a:BAC"
+      ]
+     ],
+     "reason": "AC falls on the parallels AB and CF: the alternate angles BAC and ACF are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:B",
+      "given:A",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAC"
+      ],
+      [
+       "a:CAD"
+      ]
+     ],
+     "reason": "D is on AB, so the angle DAC is the angle BAC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:C",
+      "given:A",
+      "given:D",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CAD"
+      ],
+      [
+       "a:DAE"
+      ]
+     ],
+     "reason": "E is on AC, so the angle DAE is the angle DAC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:A",
+      "given:C",
+      "step:s7",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ACF"
+      ],
+      [
+       "a:ECF"
+      ]
+     ],
+     "reason": "E is on CA, so the angle ECF is the angle ACF",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s17",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s15",
+      "step:s14"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAC"
+      ],
+      [
+       "a:DAE"
+      ]
+     ],
+     "reason": "so the angle DAE equals the angle BAC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s18",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s17",
+      "step:s13"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ACF"
+      ],
+      [
+       "a:DAE"
+      ]
+     ],
+     "reason": "and so equals the angle ACF",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s19",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s18",
+      "step:s16"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DAE"
+      ],
+      [
+       "a:ECF"
+      ]
+     ],
+     "reason": "and so equals the angle ECF",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s20",
+     "rule": "I.29.alt",
+     "inputs": [
+      "step:s8",
+      "given:A",
+      "given:B",
+      "step:s2",
+      "given:C",
+      "given:D",
+      "step:s7"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ADF"
+      ],
+      [
+       "a:CFD"
+      ]
+     ],
+     "reason": "DF falls on the parallels AB and CF: the alternate angles ADF and DFC are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s21",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s7",
+      "given:D",
+      "given:A",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ADE"
+      ],
+      [
+       "a:ADF"
+      ]
+     ],
+     "reason": "E is on DF, so the angle ADE is the angle ADF",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s22",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:D",
+      "step:s7",
+      "given:C",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CFD"
+      ],
+      [
+       "a:CFE"
+      ]
+     ],
+     "reason": "E is on FD, so the angle EFC is the angle DFC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s23",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s21",
+      "step:s20"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ADE"
+      ],
+      [
+       "a:CFD"
+      ]
+     ],
+     "reason": "so the angle ADE equals the angle DFC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s24",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s23",
+      "step:s22"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ADE"
+      ],
+      [
+       "a:CFE"
+      ]
+     ],
+     "reason": "and so equals the angle EFC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s25",
+     "rule": "I.26",
+     "inputs": [
+      "step:s19",
+      "step:s24",
+      "step:s12",
+      "given:A",
+      "given:D",
+      "given:E",
+      "given:C",
+      "step:s7",
+      "given:E"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:DE"
+       ],
+       [
+        "s:EF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:AE"
+       ],
+       [
+        "s:CE"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:AED"
+       ],
+       [
+        "a:CEF"
+       ]
+      ]
+     ],
+     "reason": "the triangles ADE and CFE have the angles at A and C equal, the angles at D and F equal, and the sides AD, CF, between the equal angles, equal: so AE equals CE",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.33",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
       ]
      }
     }
