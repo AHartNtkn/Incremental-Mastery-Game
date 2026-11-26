@@ -26,25 +26,30 @@ copyFileSync(file, join(DIR, "items.json"));
 writeFileSync(join(DIR, "index.ts"), indexSource(data.subject));
 mkdirSync(out, { recursive: true });
 
-const server = await createServer({ root: HERE, logLevel: "error", server: { port: 0, strictPort: false } });
+// one React even when node_modules is a link (pipeline.py preview links it into a scratch copy)
+const server = await createServer({ root: HERE, logLevel: "error", server: { port: 0, strictPort: false }, resolve: { dedupe: ["react", "react-dom"] } });
 const failures: string[] = [];
 try {
   await server.listen();
   const url = server.resolvedUrls!.local[0];
   // the preinstalled Playwright (resolved from the working directory, not this package)
-  const { chromium } = createRequire(join(process.cwd(), "x.js"))("playwright") as typeof import("playwright");
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- not a dependency of this package, so untyped here
+  const { chromium } = createRequire(join(process.cwd(), "x.js"))("playwright") as { chromium: { launch(): Promise<any> } };
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 900, height: 1200 }, deviceScaleFactor: 2 });
   const errors: string[] = [];
-  page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
-  page.on("pageerror", (e) => errors.push(String(e)));
+  page.on("console", (m: { type(): string; text(): string }) => { if (m.type() === "error") errors.push(m.text()); });
+  page.on("pageerror", (e: Error) => errors.push(String(e)));
+  const ready = async (where: string) => {
+    try { await page.waitForSelector("#ready", { timeout: 60_000 }); } catch { throw new Error(`preview: ${where} did not render: ${errors.join("; ") || "no console error"}`); }
+  };
   await page.goto(`${url}preview.html`);
-  await page.waitForSelector("#ready");
+  await ready("the item list");
   const ids = await page.evaluate(() => (window as unknown as { __ITEMS__: string[] }).__ITEMS__);
   for (const id of ids) for (const at of ["start", "end"]) {
     errors.length = 0;
     await page.goto(`${url}preview.html?item=${encodeURIComponent(id)}&at=${at}`);
-    await page.waitForSelector("#ready");
+    await ready(`${id} (${at})`);
     const refused = Number(await page.getAttribute("#ready", "data-refused"));
     await page.screenshot({ path: join(out, `${id.replace(/[^\w.-]/g, "_")}-${at}.png`), fullPage: true });
     if (refused) failures.push(`${id}: the session refused ${refused} moves of the worked example`);
