@@ -181,8 +181,8 @@ before step 5.
   G10 fail. The domain is stored and its editions examined
   (`content/euclid-book1/DOMAIN.md`, note 50); 34 bank problems have
   stored, step-checked worked solutions in `content/euclid-book1/procedure/`,
-  with exact menus of rival results at every inference step (note 54)
-  (trace reviews 1 and 2 applied; review 3 next), then Split and anchor.
+  (trace reviews 1 and 2 applied; trace review 3 found the menus of
+  rival results incomplete and is being applied), then Split and anchor.
 - **Game:** runs its built-in stub until a DAG produced by P exists.
 - **Research:** resolutions for problems 38 and 41–44 are in the
   [theory index](docs/theory/README.md).
