@@ -2360,3 +2360,15 @@ Residual (W9): a tool cannot judge whether a finding listed on the question real
 **Governs:** procedure/pipeline.py (review, review-form, status); the reviews of every pipeline.json
 
 **Licenses:** `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-11-26. Compiled items carry their instrument; one renderer draws every published template
+
+**Who:** Claude (thread: Build the item compiler and gates stages), asked by a common-sense review of the real output
+
+**What.** The interfaces stage copies into items.json the record's pick and drop law for every template its items use, and the number board's detent count (conventions.laws, conventions.canvas.board_detents). It refuses if a used template has no law. The generated index.ts exports them as INSTRUMENT. interfaces/src/render/ItemView.tsx draws a compiled item from its display, those laws and the session's offers. Carriers are cards. A drag (or a tap to pick, then a tap on a target) picks a group for a law that binds ports, or one card for a law that binds one. It drops on an option chip, a board detent or an empty product place, and a field takes typed text. The commit is the offer whose step's operands are the picked carriers, with the target's response. Every template the item uses is drawn throughout, whether a step of it can be taken now or not, and nothing is coloured by correctness. The dev viewer and the game both use it.
+
+**Why.** No one could see a compiled item as a player would. The viewer listed a button per offer, and the game ran its stub (review thread, CLAUDE.md rule 3; Anthony's 'declarative dragging for the creation of intuitive visual interfaces', docs/vision). The laws are the record's data (note 69 §5), so the renderer adds no template of its own. Residual: until note 69 §4 is built, a pick that is no trace step's inputs commits nothing and says so, and gap-drop and place-drop have no renderer yet.
+
+**Governs:** interfaces/scripts/compile_items.ts; interfaces/src/render/ItemView.tsx
+
+**Licenses:** `interfaces/scripts/compile_items.ts`

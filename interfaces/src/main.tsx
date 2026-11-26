@@ -1,16 +1,17 @@
 // A viewer of compiled items (the interfaces stage's output, interfaces/src/<subject>/index.ts), for
-// checking what the compiler made by eye. It shows the item as a session holds it: the prompt, every
-// visible carrier with its template, the offers, the log and the verdicts. It renders no template's
-// gesture (that is each subject's kit), so a commit is a button per offer. Subject-free: it lists
-// whatever subjects the interfaces stage has compiled.
+// checking what the compiler made by eye. The item is drawn by the same renderer the game uses
+// (src/render/ItemView.tsx), from the record's templates and laws; below it, what the session holds
+// (every carrier with its template and origin, the log). Subject-free: it lists whatever subjects the
+// interfaces stage has compiled.
 import { StrictMode, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import type { CState } from "./engine/compile";
 import { Session, type Catalog, type Mode } from "./engine/session";
 import type { Item, Move } from "./engine/types";
+import { ItemView, type Instrument } from "./render/ItemView";
 import "./style.css";
 
-type Compiled = { ITEMS: Record<string, Item<CState>>; CATALOG: Catalog<CState> };
+type Compiled = { ITEMS: Record<string, Item<CState>>; CATALOG: Catalog<CState>; INSTRUMENT: Instrument };
 const SUBJECTS = import.meta.glob<Compiled>("./*/index.ts");
 const subjectOf = (path: string) => path.split("/")[1];
 
@@ -52,22 +53,18 @@ function Viewer({ c }: { c: Compiled }) {
       </div>
       <h2>{item.prompt}</h2>
       {guide && <p><b>{guide.goal}</b>{guide.direction ? ` ${guide.direction}` : ""}</p>}
-      <h3>On the display</h3>
-      <ul>{(item.display?.(ses.state) ?? []).map((x) => <li key={x.id}><code>{x.template}</code> {String(x.value ?? "")} <small>({x.origin})</small></li>)}</ul>
-      <h3>Offers</h3>
-      {ses.submitted ? <p>{ses.submitted.ok ? "Passed." : `Ended: ${ses.submitted.error ?? "failed"}`}</p> : [...byKind].map(([kind, ms]) => (
-        <div key={kind}>
-          <code>{kind}</code>{" "}
-          {ms.slice(0, 40).map((m, k) => <button key={k} onClick={() => commit(m)}>{String(m.args[1])}</button>)}
-          {ms.length > 40 && <small> +{ms.length - 40} more</small>}
-        </div>
-      ))}
+      <ItemView session={ses} instrument={c.INSTRUMENT} commit={commit} disabled={!!ses.submitted} />
+      {ses.submitted && <p>{ses.submitted.ok ? "Passed." : `Ended: ${ses.submitted.error ?? "failed"}`}</p>}
       {note && <p className="bad">{note}</p>}
       <div className="row">
         <button onClick={() => { ses.undo(); setN(n + 1); }} disabled={!!ses.submitted}>Undo</button>
         {mode === "test" && <button onClick={() => { ses.submit(); setN(n + 1); }} disabled={!!ses.submitted}>Submit</button>}
         <span>{grade.ok ? "A stored method is complete." : ""}</span>
       </div>
+      <details><summary>What the session holds</summary>
+        <ul>{(item.display?.(ses.state) ?? []).map((x) => <li key={x.id}><code>{x.template}</code> {String(x.value ?? "")} <small>({x.origin})</small></li>)}</ul>
+        <p>{offers.length} offers: {[...byKind].map(([k, ms]) => `${k} ×${ms.length}`).join(", ")}</p>
+      </details>
       <h3>Log</h3>
       <ol>{ses.log.map((e) => <li key={e.seq}>{e.accepted ? "kept" : "refused"} <code>{e.move.kind}</code> {String(e.move.args[1] ?? "")}</li>)}</ol>
     </>
