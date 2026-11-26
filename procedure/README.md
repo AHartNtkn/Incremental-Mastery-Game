@@ -152,7 +152,7 @@ without a covering review.
   `python3 -m unittest discover procedure/tests`.
 - `procedure/guard.py`: every DAG builder calls `require_procedure_p(...)`
   first and refuses to run when the check fails.
-- Gate **P**, gate **G10** and gate **G11** in `interfaces/scripts/gates.ts`.
+- Gate **P**, gate **G10** and gate **G11** in `interfaces/scripts/run_gates.ts` (the `gates` stage).
 - `python3 procedure/check_ask.py [draft]`: not part of P. It shows
   whether a research ask carries the trail of the construction in
   [`docs/research-asks.md`](../docs/research-asks.md): its sections in

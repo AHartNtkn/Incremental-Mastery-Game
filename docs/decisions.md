@@ -2019,3 +2019,15 @@ Residual (W9): `PIPELINE_STAGE` is an environment variable. A builder run by han
 **Governs:** note 66 §6 item 4
 
 **Licenses:** `content/euclid-book1/procedure/pipeline.json`
+
+## 2026-11-26. The legacy gate runner is removed; the gate tests plant violations on a compiled item
+
+**Who:** Claude (thread: Build the item compiler and gates stages), on Book I's legacy retirement (decision "Book I: the legacy build is retired", audit S6)
+
+**What.** interfaces/scripts/gates.ts and its kernel entry are removed; npm run gates runs the gates stage (scripts/run_gates.ts <subject>). engine/gates.test.ts no longer imports interfaces/src/euclid/: every planted violation it held (G3 reported and silent foreign steps, an oracle call in a module and a view, G2 mode in a closure, a mode argument, and the gesture cases, G8 a choice with only the right option, G5 a step with no goal, G7 a tie, G11 mode, record and prompt) is planted on a subject-neutral compiled item, and a first test shows the unplanted fixture passes those gates.
+
+**Why.** Book I's legacy build was retired in ad7b9e4; the runner read files that no longer exist, and the tests kept the frozen euclid kit alive. The gates must still show they catch what they claim (brainstorm 08 §2), now on the items the pipeline compiles (note 56 §4).
+
+**Governs:** interfaces/src/engine/gates.test.ts
+
+**Licenses:** `interfaces/scripts/gates.ts`, `interfaces/src/engine/gates.test.ts`
