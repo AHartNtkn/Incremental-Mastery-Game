@@ -1,9 +1,10 @@
 # 85. Puzzle bonuses as one multiplier, and the coin numbers from the balance objective
 
-**Status:** research (Claude, 2026-11-26). Reviews 1–4 failed
-(`docs/reviews/theory/85-coin-parameters-review-1.md` to `…-review-4.md`),
-and their findings are applied. Awaiting review 5, then
-`docs/decisions.md`. Once adopted it supersedes note 82's R1 (the
+**Status:** resolution (Claude, 2026-11-26). Reviews 1–4 failed and review 5
+passed (`docs/reviews/theory/85-coin-parameters-review-1.md` to
+`…-review-5.md`); every finding is applied. Adopted in `docs/decisions.md`
+("Coin levels per building, priced on the reference path, and puzzle
+bonuses summed"). It supersedes note 82's R1 (the
 town-wide price index), R2 and θ, R4, and the "playtest parameters" of
 §4, and note 84's I′, R5 and R6, which refine the town-wide design this
 note replaces. Note 84's Prop. 1 stands and is used in §2. Note 82's
@@ -303,13 +304,20 @@ every step (review 15, finding 1). ∎
    which is also an investment, and for every class member it is
    affordable now or by the next daily return (Prop. 5, O1). Every
    purchase the player makes builds up.
-2. At the level ceiling (every open level bought): either a monument is
-   open and unbought, so saving and every puzzle improvement shorten a
-   real wait no longer than its size (Rule M, Prop. 2); or everything
-   open is bought, which happens only to members richer than the
-   reference. Then the next item is opened by learning: the next
-   lesson's building, or the next gate on L, which reviews also move
-   (D3). Puzzle improvements meanwhile raise the rate toward it.
+2. At the level ceiling (every open level bought), one of three cases
+   (review 5, UU2):
+   - a monument is open and unbought, so saving and every puzzle
+     improvement shorten a real wait no longer than its size (Rule M,
+     Prop. 2);
+   - a gate ceiling: a level above the member's current gates exists
+     below ℓ_max, and the next gate on L opens it. Lessons and reviews
+     both move L (D3, D4);
+   - everything bought: every level up to ℓ_max on every building, and
+     every open monument. Only a lesson ends it, through the building it
+     adds or a monument whose units it completes. Reviews reopen nothing
+     here (§4, D4).
+   The last two happen only to members richer than the reference.
+   Puzzle improvements meanwhile raise the rate toward what opens next.
 
 **Rule M (monuments are priced on the reference path; review 4, TT1–TT2).**
 Monuments keep note 76's gates: one opens when the units its puzzles use
@@ -351,13 +359,14 @@ unaffordable item open at every ceiling of the richest member, through
 completion, leaves every poorer member a tail of about the difference in
 cumulative coins divided by its income. ∎
 
-**The choice: no tail.** A post-content tail fails O1 (a wait that only
-saving shortens) and O3, for every member it hits, at a point where no
-learning is left to reopen anything. That is Anthony's "busy work to do
-when the game is essentially over". A full ceiling before completion
-fails only O2, only for members richer than the reference, and every
-lesson or review that passes the next gate ends it. The tail fails more
-of the objectives, so it is the worse cost. Review 3's version of Rule M
+**The choice: no tail.** Both options fail two objectives: a full
+ceiling fails O1 and O2, a tail O1 and O3, so counting does not decide
+(review 5, UU1). Note 76 D3 and O3 do. Before completion a ceiling is
+the push to learn: the member waits for something learning will reopen,
+at a gate ceiling by a lesson or a review, at everything bought by a
+lesson. After completion a tail has nothing to learn and nothing to
+reopen. That is Anthony's "busy work to do when the game is essentially
+over", which O3 names. Review 3's version of Rule M
 (monuments priced above the richest member's surplus) is withdrawn. The
 cost kept is Prop. 5's "everything bought" column: about 39% of the
 slowest member's daily returns in the toy, 46% as a strong puzzler.
