@@ -169,10 +169,13 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
   };
   const products = display.filter((c) => c.origin.startsWith("product:") && !c.at && !isPart(c));
   const chart = item.layout?.chart;
+  // a field that writes a number into the chart, digit by place, is typed into the chart's next free row
+  const rowField = chart ? templates.find((t) => !lawOf(t)?.drop && instrument.fields?.[t]?.parse === CHART_PARSE) : undefined;
 
   const targets = templates.map((t) => {
     const law = lawOf(t);
     if (!law) return <p key={t} className="msg bad">No pick and drop law for template {t} in the record.</p>;
+    if (!law.drop && chart && instrument.fields?.[t]?.parse === CHART_PARSE) return null; // typed into the chart's own row
     if (!law.drop) {
       const parse = instrument.fields?.[t]?.parse ?? "string";
       const boxes = boxesOf(parse);
@@ -245,7 +248,12 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
           </div>
         ))}
       </div>
-      {chart && <Chart chart={chart} places={instrument.places} display={display} carrier={carrier} onCell={(el) => picked.length && drop(el, picked)} />}
+      {chart && <Chart chart={chart} places={instrument.places} write={rowField && !disabled ? {
+        value: (col) => typed[`${rowField}#${col}`] ?? "",
+        set: (col, v) => setTyped({ ...typed, [`${rowField}#${col}`]: v }),
+        enter: () => tryCommit(act(rowField, picked, fieldResponse(CHART_PARSE, Array.from({ length: PLACES }, (_, k) => typed[`${rowField}#${PLACES - 1 - k}`] ?? ""))),
+          picked.length ? "Nothing happened: no step writes those cards with that." : "Pick the number first."),
+      } : undefined} display={display} carrier={carrier} onCell={(el) => picked.length && drop(el, picked)} />}
       {chart && item.layout?.tray && templates.some((t) => lawOf(t)?.drop?.on === "chart-cell") && (
         <div className="tray" role="group" aria-label="digit tray">
           {item.layout.tray.map((v) => (
@@ -265,7 +273,8 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
 /** The chart (theory/79 §2), drawn in full from the start: one column per place, highest on the left;
  *  the carry and regroup rows above the numbers written in, the working and answer rows below. Every
  *  cell is a drop target, and none is marked by whether a step can write it now (§7.18 rule 7c). */
-function Chart({ chart, display, carrier, onCell, places }: { places?: string[]; chart: ChartLayout; display: Carrier[]; carrier: (c: Carrier) => ReactElement; onCell: (el: HTMLElement) => void }) {
+type RowWriter = { value: (col: number) => string; set: (col: number, v: string) => void; enter: () => void };
+function Chart({ chart, display, carrier, onCell, places, write }: { places?: string[]; write?: RowWriter; chart: ChartLayout; display: Carrier[]; carrier: (c: Carrier) => ReactElement; onCell: (el: HTMLElement) => void }) {
   const cols = Array.from({ length: chart.columns }, (_, k) => chart.columns - 1 - k);
   const rowsOf = (row: Exclude<ChartCell["row"], "given">) => Math.max(0, ...chart.cells.filter((c) => c.row === row).map((c) => c.index + 1));
   const at = (id: string) => display.find((c) => c.at === id);
@@ -279,8 +288,16 @@ function Chart({ chart, display, carrier, onCell, places }: { places?: string[];
       })}
     </tr>
   );
+  const free = Array.from({ length: givenRows(chart) }, (_, k) => k).find((k) => !at(`row:${k}`));
   const numberRow = (k: number) => {
     const here = at(`row:${k}`);
+    if (!here && write && k === free) return (
+      <tr key={`n${k}`} className="r-number r-write">
+        {cols.map((col) => <td key={col} className="digit"><input aria-label={`${places?.[col] ?? `place ${col + 1}`} digit`} className="cell" inputMode="numeric" maxLength={1}
+          value={write.value(col)} onChange={(e) => write.set(col, e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") write.enter(); }} /></td>)}
+        <td><button type="button" onClick={write.enter}>Enter</button></td>
+      </tr>
+    );
     let digits: unknown[] = [];
     try { digits = here ? (JSON.parse(String(here.value)) as unknown[]) : []; } catch { digits = []; }
     const part = (col: number) => here && display.find((c) => c.id === `${here.id}#${col}`);
@@ -297,6 +314,7 @@ function Chart({ chart, display, carrier, onCell, places }: { places?: string[];
   );
 }
 
+const CHART_PARSE = "digits, lowest place first";
 type Box = { label: string; numeric?: boolean; cell?: boolean; keys?: string[] };
 const PLACES = 7; // the chart's places: a number field's longest numeral (the record's field languages)
 /** The boxes a field's editor shows, by the record's parse of the field template. */

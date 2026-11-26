@@ -254,7 +254,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
         }
         if (!cell) return;
         const prev = cellOfSig.get(st.sig);
-        if (prev && prev !== cell) throw new Error(`${problem.id}: step ${st.sig} is one commit, but its traces put it in ${prev} and ${cell}`);
+        if (prev && prev !== cell && !(prev.startsWith("row:") && cell.startsWith("row:"))) throw new Error(`${problem.id}: step ${st.sig} is one commit, but its traces put it in ${prev} and ${cell}`);
         cellOfSig.set(st.sig, cell);
       });
       // an answer cell takes no gesture until the decision on the value it is written from is
@@ -350,11 +350,17 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   }));
   const stepIndex = new Map([...steps.keys()].map((k, i) => [k, i]));
   const start: CState = { item: problem.id, done: {}, alive: methods.map((m) => m.method), wrong: [] };
+  // a number written into the chart takes the next free given row, in the order the player writes them
+  const atOf = (s: CState, sig: string) => {
+    const c = cellOfSig.get(sig)!;
+    if (!c.startsWith("row:")) return c;
+    return `row:${Object.keys(s.done).filter((k) => cellOfSig.get(k)?.startsWith("row:")).indexOf(sig)}`;
+  };
   const display = (s: CState): Carrier[] => [
     ...Object.entries(problem.givens).map(([k, v]) => ({ id: `given:${k}`, template: givenTemplate.get(k)!, value: canon(v), origin: `given:${k}` })),
     ...[...components].map(([id, v]) => ({ id, template: givenTemplate.get(id.slice(6))!, value: typeof v === "number" || typeof v === "string" ? v : canon(v), origin: id })),
     ...Object.entries(s.done).flatMap(([sig, v]) => [
-      { id: `product:${sig}`, template: productTemplate.get(sig)!, value: shown(v), origin: `product:${sig}`, ...(cellOfSig.has(sig) ? { at: cellOfSig.get(sig) } : {}) },
+      { id: `product:${sig}`, template: productTemplate.get(sig)!, value: shown(v), origin: `product:${sig}`, ...(cellOfSig.has(sig) ? { at: atOf(s, sig) } : {}) },
       ...(productParts.get(sig) ?? []).map((k) => {
         const w = JSON.parse(v) as unknown, part = Array.isArray(w) ? w[k] : String(w)[k];
         return { id: `product:${sig}#${k}`, template: productTemplate.get(sig)!, value: typeof part === "number" || typeof part === "string" ? part : canon(part), origin: `product:${sig}` };
