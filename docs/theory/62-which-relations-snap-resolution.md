@@ -1,7 +1,9 @@
 # Which exact relations a family declares, and two relations at once
 
 > Note 63 says how three points on one line are measured (G3 is read
-> with its H1), and that a method's free extents keep the margin.
+> with its H1), and that a method's free extents keep the margin. Note 64
+> replaces that reading of G3 by J1–J3, and G2's claim that a sweep finds
+> every undeclared boundary by J7.
 
 2026-11-26. Claude's research. Procedure only: no subject content. It
 settles two open questions of an independent trace review on note 61.

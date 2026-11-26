@@ -1,5 +1,7 @@
 # How three points on one line are measured, and the extents a method chooses
 
+> Note 64 replaces H1–H2 (three points on one line are measured by the bend at the middle point, whatever is drawn) and H5 (the scale), and reads H4 with its J6.
+
 2026-11-26. Claude's research. Procedure only: no subject content. The
 reading check of note 62 G2, run on sweeps of Book I's boxes, refuses
 readings that the families' angle margins keep. The refusals come from

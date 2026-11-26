@@ -1,5 +1,7 @@
 # What a learner may read off a figure, and where a figure snaps
 
+> Note 63 re-reads F3 (free extents, H4) and F4 (the measure asin(gap / scale), H3); note 64 fixes F4's measure of three points on one line (J1–J2), its scale (J5) and the snap's move (J4).
+
 > Note 62 says which relations a family declares (G1–G2), how a relation
 > shown by several points is measured (G3), and what a figure within the
 > margin of two relations snaps to (G4).

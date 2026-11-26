@@ -182,7 +182,7 @@ before step 5.
   (`content/euclid-book1/DOMAIN.md`, note 50); 34 bank problems have
   stored, step-checked worked solutions in `content/euclid-book1/procedure/`,
   and complete menus of rival results at every inference step (notes 54,
-  57–63) (trace reviews 1–8 applied; review 9 next), then Split and
+  57–64) (trace reviews 1–8 applied; review 9 being applied), then Split and
   anchor.
 - **Game:** runs its built-in stub until a DAG produced by P exists.
 - **Research:** resolutions for problems 38 and 41–44 are in the
