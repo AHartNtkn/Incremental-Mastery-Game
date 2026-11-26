@@ -81,10 +81,10 @@ export const FIRST_DATES = 14;
 /** provisional: PROVISIONAL (game/README.md choice 12). Declared computational limit: at most 1,024 records per review tree. Source: game/README.md. */
 export const MAX_LEAVES = 1024;
 
-/** provisional: PROVISIONAL (game/README.md choice 5). Stability grid points per doubling from the floor to C for note 75 §5's per-unit tables (a computational limit: note 75 §5 says the grid error has no certified bound yet; measured Poisson residual at most 6e-4 on the stub). Source: docs/theory/75-planner-objective-below-hold-resolution.md. */
+/** provisional: PROVISIONAL (game/README.md choice 5). Stability grid points per doubling from the floor to C for note 75 §5's per-unit tables (a computational limit: note 75 §5 says the grid error has no certified bound yet). Source: docs/theory/75-planner-objective-below-hold-resolution.md. */
 export const LEAF_GRID_PER_DOUBLING = 8;
 
-/** provisional: PROVISIONAL (game/README.md choice 5). Truncation of note 75 §5's maintenance series at 32 basket cycles (T = 32 P days), a computational limit with no certified bound (note 75 §5); measured one-day residual about 2e-2 on the stub, halving per doubling of T. Source: docs/theory/75-planner-objective-below-hold-resolution.md. */
+/** provisional: PROVISIONAL (game/README.md choice 5). Truncation of note 75 §5's maintenance series at 32 basket cycles (T = 32 P days), a computational limit with no certified bound (note 75 §5). Source: docs/theory/75-planner-objective-below-hold-resolution.md. */
 export const LEAF_CYCLES = 32;
 
 /** provisional: PROVISIONAL (game/README.md choice 2). Display scale of the rate. Source: game/README.md. */
