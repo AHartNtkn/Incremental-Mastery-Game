@@ -1,0 +1,59 @@
+// Screenshots of compiled items, drawn by the game's renderer, for looking at a family before its
+// pipeline runs (decision "A family's items can be previewed without a pipeline run"; pipeline.py
+// preview runs this in a scratch copy of the tree).
+//
+//   node --import tsx interfaces/scripts/preview.ts <items.json> <out dir>
+//
+// <items.json> is a compiled-items file (schema compiled-items/1, as compile_items.ts writes it, for
+// any subset of a subject's problems). For each item it writes <out>/<item>-start.png (as posed) and
+// <out>/<item>-end.png (after its worked example is committed through the session). It writes the
+// items into interfaces/src/__preview__ for the page to load and removes that folder when done. It
+// fails if a page shows a console error, or if the worked example is refused anywhere.
+import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { join, resolve } from "node:path";
+import { createServer } from "vite";
+import { indexSource } from "./index_source";
+
+const [file, out] = process.argv.slice(2);
+if (!file || !out) { console.error("usage: preview.ts <items.json> <out dir>"); process.exit(2); }
+const HERE = resolve(new URL("..", import.meta.url).pathname);
+const data = JSON.parse(readFileSync(file, "utf8")) as { schema?: string; subject?: string; items?: Record<string, unknown> };
+if (data.schema !== "compiled-items/1" || !data.subject || !data.items) { console.error(`preview: ${file} is not a compiled-items/1 file`); process.exit(1); }
+const DIR = join(HERE, "src", "__preview__");
+mkdirSync(DIR, { recursive: true });
+copyFileSync(file, join(DIR, "items.json"));
+writeFileSync(join(DIR, "index.ts"), indexSource(data.subject));
+mkdirSync(out, { recursive: true });
+
+const server = await createServer({ root: HERE, logLevel: "error", server: { port: 0, strictPort: false } });
+const failures: string[] = [];
+try {
+  await server.listen();
+  const url = server.resolvedUrls!.local[0];
+  // the preinstalled Playwright (resolved from the working directory, not this package)
+  const { chromium } = createRequire(join(process.cwd(), "x.js"))("playwright") as typeof import("playwright");
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 900, height: 1200 }, deviceScaleFactor: 2 });
+  const errors: string[] = [];
+  page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+  page.on("pageerror", (e) => errors.push(String(e)));
+  await page.goto(`${url}preview.html`);
+  await page.waitForSelector("#ready");
+  const ids = await page.evaluate(() => (window as unknown as { __ITEMS__: string[] }).__ITEMS__);
+  for (const id of ids) for (const at of ["start", "end"]) {
+    errors.length = 0;
+    await page.goto(`${url}preview.html?item=${encodeURIComponent(id)}&at=${at}`);
+    await page.waitForSelector("#ready");
+    const refused = Number(await page.getAttribute("#ready", "data-refused"));
+    await page.screenshot({ path: join(out, `${id.replace(/[^\w.-]/g, "_")}-${at}.png`), fullPage: true });
+    if (refused) failures.push(`${id}: the session refused ${refused} moves of the worked example`);
+    for (const e of errors) failures.push(`${id} (${at}): ${e}`);
+  }
+  await browser.close();
+  console.log(`preview: ${ids.length} items, ${ids.length * 2} screenshots in ${out}`);
+} finally {
+  await server.close();
+  rmSync(DIR, { recursive: true, force: true });
+}
+if (failures.length) { console.error(`preview: ${failures.length} problems:\n  - ${failures.join("\n  - ")}`); process.exit(1); }

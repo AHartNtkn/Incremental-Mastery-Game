@@ -2725,3 +2725,15 @@ objective has a source.
 **Governs:** interfaces/scripts/compile_items.ts; interfaces/src/render/ItemView.tsx
 
 **Licenses:** `interfaces/scripts/compile_items.ts`
+
+## 2026-11-26. Compiled items are previewed by the game's renderer, one screenshot per item
+
+**Who:** Claude (item-compiler builder)
+
+**What.** interfaces/scripts/preview.ts <items.json> <out> takes a compiled-items/1 file (any subset of a subject's items, made by the subject's preview command). It writes it beside a generated index.ts into interfaces/src/__preview__ and serves interfaces/preview.html (src/preview.tsx) with vite. With the preinstalled Playwright it screenshots each item through ItemView twice: <item>-start.png as posed, and <item>-end.png after the first method's worked example is committed move by move through a lesson session. It removes the folder afterwards. It exits non-zero on a console error or on any refused move of the worked example. The generated index.ts text moves to scripts/index_source.ts, used by the interfaces stage and the preview alike.
+
+**Why.** Decision 'A family's items can be previewed without a pipeline run': the pipeline builder's pipeline.py preview runs a subject's declared commands in a scratch copy and collects the images. The render half belongs to item-compiler. Decision 'Reviews of what a player handles look at it rendered' needs these screenshots. One index source keeps the preview from drawing items differently from the game's module.
+
+**Governs:** interfaces/scripts/preview.ts; interfaces/scripts/index_source.ts; interfaces/scripts/compile_items.ts
+
+**Licenses:** `interfaces/scripts/compile_items.ts`, `interfaces/scripts/preview.ts`, `interfaces/scripts/index_source.ts`
