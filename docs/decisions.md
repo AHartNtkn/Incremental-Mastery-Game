@@ -2056,3 +2056,15 @@ Residual (W9):
 - Until then, and for any clone outside these environments, CI on main still catches a bad push afterwards but cannot refuse it.
 
 **Governs:** procedure/env-setup.sh; the cloud environment setup script
+
+## 2026-11-26. Book I: the frozen legacy interface code is removed
+
+**Who:** Claude, Book I thread (completes sweep S6)
+
+**What.** interfaces/src/euclid/ (the old kit, catalog, workspace, hand-written skills and slice.test.ts) is removed, and its frozen globs are dropped from procedure/coverage.json. Nothing imports it since e404064 (main.tsx is a viewer of compiled items). Rule implemented: decision 2026-11-26 'Book I: the legacy build is retired', which froze the folder until its importers were gone.
+
+**Why.** The folder was kept only while the legacy gate runner, its test and the demo imported it; all three are gone.
+
+**Governs:** audit item 14; sweep S6
+
+**Licenses:** `procedure/coverage.json`
