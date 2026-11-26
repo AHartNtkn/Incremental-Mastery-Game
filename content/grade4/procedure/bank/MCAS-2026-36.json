@@ -30,29 +30,33 @@
     },
     {
      "id": "s2",
-     "rule": "dec.in_units",
+     "rule": "dec.read",
      "inputs": [
-      "given:start",
-      "step:s1#1"
+      "given:start"
      ],
-     "result": 10,
-     "reason": "the start, 0.10, is 10 hundredths"
+     "result": [
+      10,
+      100
+     ],
+     "reason": "0.10: 10 hundredths"
     },
     {
      "id": "s3",
-     "rule": "dec.in_units",
+     "rule": "dec.read",
      "inputs": [
-      "given:end",
-      "step:s1#1"
+      "given:end"
      ],
-     "result": 20,
-     "reason": "the end, 0.20, is 20 hundredths"
+     "result": [
+      20,
+      100
+     ],
+     "reason": "0.20: 20 hundredths"
     },
     {
      "id": "s4",
      "rule": "pv.split",
      "inputs": [
-      "step:s3"
+      "step:s3#0"
      ],
      "result": [
       0,
@@ -64,7 +68,7 @@
      "id": "s5",
      "rule": "pv.split",
      "inputs": [
-      "step:s2"
+      "step:s2#0"
      ],
      "result": [
       0,
@@ -155,7 +159,7 @@
      "rule": "sub.fact",
      "inputs": [
       "step:s1#0",
-      "step:s2"
+      "step:s2#0"
      ],
      "result": 3,
      "reason": "13 − 10"

@@ -512,7 +512,7 @@ PRODUCTIONS = {
                        in_bounds=lambda v: isinstance(v[0], str) and 1 <= len(str(v[0]).partition(".")[2]) <= 2),
     # a decimal counted in tenths or hundredths: 1 is 10 tenths, 0.1 is 10 hundredths (inputs: the decimal, 10 or 100)
     "dec.in_units": dict(role="execute", arity=2, run=lambda v: _dec_units(v[0], v[1]),
-                         in_bounds=lambda v: isinstance(v[0], str) and v[1] in (10, 100) and _dec_units(v[0], v[1]) is not None and _dec_units(v[0], v[1]) <= 999),
+                         in_bounds=lambda v: isinstance(v[0], str) and v[1] in (10, 100) and _dec_read(v[0])[1] != v[1] and _dec_units(v[0], v[1]) is not None and _dec_units(v[0], v[1]) <= 999),
     "dec.write": dict(role="execute", arity=2, run=lambda v: _dec_w(v[0], v[1]),
                       in_bounds=lambda v: _int(*v) and v[1] in (10, 100) and 0 <= v[0] <= 999),
 

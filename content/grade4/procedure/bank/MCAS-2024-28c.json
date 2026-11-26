@@ -14,7 +14,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s36",
+   "answer": "step:s37",
    "steps": [
     {
      "id": "s1",
@@ -369,6 +369,18 @@
      "id": "s29",
      "rule": "pv.split",
      "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      4,
+      6
+     ],
+     "reason": "write the number, 64, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s30",
+     "rule": "pv.split",
+     "inputs": [
       "step:s26#0"
      ],
      "result": [
@@ -377,11 +389,11 @@
      "reason": "write the candidate, 1, in the place-value chart, one digit per place"
     },
     {
-     "id": "s30",
+     "id": "s31",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s5#0",
-      "step:s29#0"
+      "step:s29#0",
+      "step:s30#0"
      ],
      "result": "no regroup",
      "reason": "4 is at least 1, so subtract the ones as they are",
@@ -393,39 +405,39 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s31",
+     "id": "s32",
      "rule": "sub.fact",
      "inputs": [
-      "step:s5#0",
-      "step:s29#0"
+      "step:s29#0",
+      "step:s30#0"
      ],
      "result": 3,
      "reason": "subtract the ones digits: 4 − 1"
     },
     {
-     "id": "s32",
+     "id": "s33",
      "rule": "copy",
      "inputs": [
-      "step:s5#1"
+      "step:s29#1"
      ],
      "result": 6,
      "reason": "nothing else in the tens: bring the 6 down"
     },
     {
-     "id": "s33",
+     "id": "s34",
      "rule": "pv.compose",
      "inputs": [
-      "step:s32",
-      "step:s31"
+      "step:s33",
+      "step:s32"
      ],
      "result": 63,
      "reason": "read the difference off the chart: 63"
     },
     {
-     "id": "s34",
+     "id": "s35",
      "rule": "frac.cmp_like",
      "inputs": [
-      "step:s33",
+      "step:s34",
       "step:s1#1",
       "step:s11",
       "step:s1#1"
@@ -434,10 +446,10 @@
      "reason": "63 hundredths away, against 30 for the best so far"
     },
     {
-     "id": "s35",
+     "id": "s36",
      "rule": "cmp.decide_keep",
      "inputs": [
-      "step:s34"
+      "step:s35"
      ],
      "result": "keep the one you have",
      "reason": "0.34 is still closer",
@@ -449,7 +461,7 @@
      "feature": "the new candidate is closer than the best so far"
     },
     {
-     "id": "s36",
+     "id": "s37",
      "rule": "ans.state",
      "inputs": [
       "given:cands#0"

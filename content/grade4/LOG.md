@@ -930,3 +930,18 @@ Review: [`reviews/trace-review-20.md`](reviews/trace-review-20.md).
     is a zoomed line from one tenth to the next (L-3, L-4). **Kept:**
     a number written into its place in an insertion is a new written
     number, charted when it is next compared (L-5, judgment; item 57).
+
+## Trace rework after review 21 (P step 2)
+
+Review: [`reviews/trace-review-21.md`](reviews/trace-review-21.md). The
+review passed the bank; its Low findings were fixed before Split.
+
+80. **Rules from review 21.** *A decimal already written in the unit it
+    is counted in is read, not rescaled* (L-1): number-line labels in the
+    number's own unit use `dec.read`; `dec.in_units` is bounded to a
+    rescaling (1 is 10 tenths), so one recognition has one key (§7.15
+    items 9, 10). *A chart a subtraction regrouped is written afresh at
+    its next use* (L-2): the crossed-out digits are not reread. *Wholes
+    first is refused in `frac_sum_test`* (L-3, §7.16 rule 11): the target
+    is counted in parts, so a whole taken as 1 would be turned back into
+    parts before the test, and the route saves nothing.

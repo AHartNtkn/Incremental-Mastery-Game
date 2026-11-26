@@ -866,6 +866,9 @@ class FracSumTest:
         return {"nums": nums, "d": d, "t_n": sum(nums) + r.choice([0, 0, 1])}
 
     def solve(t):
+        """Counted in parts, both sides. Taking a whole term as 1 first (LOG item 63) is refused here: the
+        target is a fraction counted in parts, so a whole would be turned back into parts before the test
+        and the route saves nothing (review 21 L-3; LOG item 80)."""
         s = add_many(t, unit_counts(t, items(t, "nums"), t.g("d")), "the parts")
         tgt = t.step("frac.unit_count", [t.g("t_n"), t.g("d")], f"{t.givens['t_n']}/{t.givens['d']} is {t.givens['t_n']} parts of size 1/{t.givens['d']}")
         return ans(t, [t.step("test.equal", [s, tgt], f"{s.value} parts and {t.givens['t_n']} parts")])
@@ -1103,7 +1106,7 @@ class MoreThanOne:
 def same_parts(t, sh):
     """Count the equal parts of every shape: they must all be cut the same way for the parts to be one
     size (the shapes are drawn as equal wholes, a given of the picture). Returns the first count."""
-    parts = t.step("cnt.parts", [sh[0]], "count the equal parts of the first shape: that is the denominator")
+    parts = t.step("cnt.parts", [sh[0]], "count the equal parts of shape 1: that is the denominator")
     for i, x in enumerate(sh[1:], 2):
         p_ = t.step("cnt.parts", [x], f"count the equal parts of shape {i}")
         # the same recognition as everywhere else: same denominators, same-size parts (review 12 L-1)
@@ -1122,10 +1125,10 @@ class ModelProduct:
         sh = items(t, "shapes")
         cnt = t.step("cnt.items", [t.g("shapes")], "count the shapes")
         parts = same_parts(t, sh)
-        first = t.step("cnt.shaded", [sh[0]], "count the shaded parts of the first shape")
+        first = t.step("cnt.shaded", [sh[0]], "count the shaded parts of shape 1")
         for i, s in enumerate(sh[1:], 2):
             x = t.step("cnt.shaded", [s], f"count the shaded parts of shape {i}")
-            t.step("test.equal", [x, first], f"shape {i} has {x.value} shaded, the same as the first")
+            t.step("test.equal", [x, first], f"shape {i} has {x.value} shaded, the same as shape 1")
         f = of_parts(t, first, parts, f"each shape: {first.value} parts of size 1/{parts.value} is {first.value}/{parts.value}")
         return ans(t, [cnt, f], f"{cnt.value} equal groups of {first.value}/{parts.value}: {cnt.value} × {first.value}/{parts.value}")
 
@@ -1143,10 +1146,10 @@ class ModelProductTest:
         cnt = t.step("cnt.items", [t.g("shapes")], "count the shapes")
         a = t.step("test.equal", [cnt, t.g("k")], f"{cnt.value} shapes for {t.givens['k']} groups")
         parts = same_parts(t, sh)
-        first = t.step("cnt.shaded", [sh[0]], "count the shaded parts of the first shape")
+        first = t.step("cnt.shaded", [sh[0]], "count the shaded parts of shape 1")
         for i, s_ in enumerate(sh[1:], 2):
             x = t.step("cnt.shaded", [s_], f"count the shaded parts of shape {i}")
-            t.step("test.equal", [x, first], f"shape {i} has {x.value} shaded, the same as the first")
+            t.step("test.equal", [x, first], f"shape {i} has {x.value} shaded, the same as shape 1")
         b = t.step("test.equal", [first, t.g("a_n")], f"{first.value} shaded in each, against {t.givens['a_n']}")
         c = t.step("test.equal", [parts, t.g("a_d")], f"{parts.value} parts in each, against {t.givens['a_d']}")
         ab = t.step("logic.and", [a, b], "the groups and the parts shaded both match" if a.value and b.value else "not both match")
@@ -1390,8 +1393,14 @@ class DecPlot:
         xn, xd = read_dec(t, t.g("x"))
         unit = "tenths" if xd.value == 10 else "hundredths"
         zero = t.givens["start"] == "0"      # 0 is 0 of any unit: nothing to count or take away
-        s = None if zero else t.step("dec.in_units", [t.g("start"), xd], f"the start, {t.givens['start']}, is {P._dec_units(t.givens['start'], xd.value)} {unit}")
-        e = t.step("dec.in_units", [t.g("end"), xd], f"the end, {t.givens['end']}, is {P._dec_units(t.givens['end'], xd.value)} {unit}")
+        def label(key, name):
+            # a label already written in x's unit is read like x; only a rescaling (1 is 10 tenths) counts it anew (review 21 L-1)
+            g = t.g(key)
+            if P._dec_read(t.givens[key])[1] == xd.value:
+                return read_dec(t, g)[0]
+            return t.step("dec.in_units", [g, xd], f"the {name}, {t.givens[key]}, is {P._dec_units(t.givens[key], xd.value)} {unit}")
+        s = None if zero else label("start", "start")
+        e = label("end", "end")
         span = e if zero else sub_any(t, e, s, "the end", "the start")
         k = t.step("cnt.intervals", [t.g("line")], "count the equal intervals between the two labels")
         tick = rel_div(t, "share_equally", span, k, f"the {span.value} {unit} from start to end cut into {k.value} equal intervals: one interval times {k.value} makes {span.value}",

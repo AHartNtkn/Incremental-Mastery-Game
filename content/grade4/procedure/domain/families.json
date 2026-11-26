@@ -1129,7 +1129,7 @@
   },
   "fixed": {},
   "checker": "sum_test",
-  "method": null
+  "method": "Counted in parts, both sides. Taking a whole term as 1 first (LOG item 63) is refused here: the\ntarget is a fraction counted in parts, so a whole would be turned back into parts before the test\nand the route saves nothing (review 21 L-3; LOG item 80)."
  },
  {
   "id": "mixed_add_sub",
@@ -3105,6 +3105,18 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
+  "id": "step:cnt.intervals",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of cnt.intervals",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cnt.intervals",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
   "id": "step:name.periods",
   "givens": [
    "in0"
@@ -3125,18 +3137,6 @@
   "params": {},
   "fixed": {},
   "checker": "step:pv.decide_term",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:cnt.intervals",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of cnt.intervals",
-  "params": {},
-  "fixed": {},
-  "checker": "step:cnt.intervals",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },

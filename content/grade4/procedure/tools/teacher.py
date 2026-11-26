@@ -390,6 +390,9 @@ def column_sub(t, a, b, wa="the larger number", wb="the number taken away", off=
         else:
             t.step("sub.decide_no_regroup", [top[k], db], f"{top[k].value} is at least {db.value}, so subtract the {place} as they are", opts)
         out.append(sub_digits(t, top[k], db, f"subtract the {place} digits: "))
+    if not isinstance(a, list) and any(x is not y for x, y in zip(top, A)) and t.charts.get(a.ref) is A:
+        # the chart now shows crossed-out digits: a later use writes the number afresh (review 21 L-2)
+        del t.charts[a.ref]
     return out
 
 
