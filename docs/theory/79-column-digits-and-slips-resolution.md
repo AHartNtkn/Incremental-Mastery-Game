@@ -1,6 +1,6 @@
 # 79. Where a column digit is committed, and what a mis-drop costs
 
-**Status:** research (Claude, 2026-11-26); in progress. Governs: the template and layout for a step whose product the written method writes at a place (note 15 §7.18 rules 8, 10, 11); the slip term s of drag against entry. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/79-column-digits-and-slips-review-1.md) (W1–W5). The results in §§2–5 await re-review. Governs: the template and layout for a step whose product the written method writes at a place (note 15 §7.18 rules 8, 10, 11); the slip term s of drag against entry. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-11-26. Claude's research. Procedure only. Opened from note 78 §8
 (review 5 U6) so that the two questions note 78 cannot settle have an
@@ -50,83 +50,105 @@ So the common-sense failure of note 78 §6 item 4 has a precise source.
 The traces carry a place for every column digit, and both the layout
 (rule 10) and the template (rule 11) ignore it.
 
-## 2. What the texts fix
+## 2. Result: the digit is committed at its place (rule 10; review 1 W1)
 
-- **Rule 10** (note 15 §7.18): reserve empty places for products, and
-  "carry the same object forward". Here the object the trace carries
-  forward is the chart that `pv.split` wrote, and `pv.compose` reads it.
-- **Decision 2026-11-24, interfaces never perform a step.** Where a
-  digit's place is part of what the step does ("keep the 0 in the
-  tens"), an interface that takes the value on a board and puts it in
-  its column itself performs that part.
-- **Rule 8**: entry is faithful when the assessed act is producing the
-  written string. Grade 4 applies that to written forms only
-  (TRANSLATE.md §2: numeral, chart, expanded form, …), and treats a
-  column digit as a bare whole number.
-- **`slot-fill`** (TRANSLATE.md §1) already exists: pick one value
-  shown, drop it on the slot the step fills.
+Rule 10 (note 15 §7.18) requires the initial layout to reserve empty
+places for products, to "carry the same object forward", and to keep
+given relations "where a method uses them". In these families the method
+writes each number into a chart (`pv.split`), puts digits at places, and
+reads the answer "off the chart" (`pv.compose`). The chart's places are
+therefore a relation the method uses, and the chart is the object it
+carries forward. A neutral rack with "an empty, unlabelled place for
+each product" drops both.
 
-## 3. Working: a candidate rule for Q1
+So, for a step whose product has a computed place (§1), the reserved
+place of that product is that cell of the chart, and the commit is made
+there. This is **required by rule 10**, not a candidate.
 
-From §2, where a product has a computed place on a chart the trace
-carries forward, the reserved place of rule 10 is that cell of the
-chart. The commit is then made there, by one of:
+**Finding against grade 4.** Its selected layout, the neutral rack for
+all 108 families (TRANSLATE.md §5), fails rule 10 for every family whose
+traces use `pv.split` and `pv.compose`. This is a finding for the grade
+4 translation review and for grade4-tools, which builds the layout
+candidates. A chart layout has to be added to the menu for those
+families.
 
-- (a) **a drag into the place**: pick a value from a tray of the type's
-  result set R_T (note 78 §7), drop it on the cell. That is `slot-fill`
-  with the type-sized tray, one drag, ranking e = 1 − 1/|R_T|, the same
-  as note 78's board;
-- (b) **a field at the place**: one digit typed in the cell, as the
-  chart-field does for `pv.split`.
+**The template at the place.** Rule 11 ranks drags first. `slot-fill`
+(TRANSLATE.md §1: pick one value shown, drop it on the slot the step
+fills) with a tray of the type's recorded results R_T (note 78 §7.1) is a
+one-drag template whose destination is the cell. Its ranking e is
+1 − 1/|R_T| under note 78 rule 4, the same as the type-sized board. A
+field typed in the cell is the entry alternative. Where both are
+feasible, rule 11 selects the tray drop. Rule 8 and the decision of
+2026-11-24 agree: the interface puts nothing in the chart that the
+player did not commit.
 
-Rule 11 ranks drags first, so (a) would be selected wherever it is
-feasible. For a carry, the cell is the one above the next column. A
-column sum such as 15 is not a digit of the chart. It is committed on
-note 78's type-sized board, and its digits go to their places by
-`pv.ones` and `pv.tens` as the trace already says.
+## 3. Result: the place labels are part of a declared template (W2)
 
-What is not yet settled, and is the next work in this note:
+The chart-field that `pv.split` already uses shows a chart with labelled
+places. Its place structure is part of a declared field template (rule
+6; rule 7(c): every shown thing has a declared origin), not a given and
+not a reader. The place labels carry no value that any step computes, so
+they are not readers in note 43 Q1's sense. Rule 10's test ("nothing
+labelled that the player must infer") is not in play, because the player
+does not infer a digit's place (§4). The chart layout of §2 uses the same
+declared chart.
 
-1. **The layout change.** This is a "chart" layout for families whose
-   traces `pv.split` and `pv.compose`, beside the rack. It needs rule
-   10's tests (every filled place holds a given, nothing labelled that
-   the player must infer) checked against a chart whose place labels are
-   public. Whether place labels are givens or literal readers is the
-   open point.
-2. **Whether the place is part of the step.** If `pv.ones`' place is
-   fixed by its inputs, then putting the digit there is a consequence,
-   not a choice. Under rule 7(c) an interface that places it then shows
-   nothing that the player did not commit. If it is part of the step
-   (a learner can put the digit in the wrong column), the place must be
-   a destination the player chooses. That decides whether the tray drop
-   offers one cell or every cell of the row.
-3. **The construction.** The place computation in §1 is a function on
-   stored traces, so it belongs in `construct` (note 56). Which tool
-   computes it and records it on the translation record is for the
-   grade 4 thread (grade4-tools) and procedure-p, once 1 and 2 are
-   settled here.
+## 4. Result: the place is a consequence of the step (W3)
 
-## 4. Working: Q2, slips
+§7.16 makes the trace decide what the interface poses, and §7.15 item 6
+says "choosing where to apply an operation is a separate step". The
+traces have no placement step, and §1 shows the place is a function of
+the step's inputs. So the place follows from the step, and the drop
+target is the one computed cell.
 
-Slips matter for drag against entry, not for one board against another
-(every board keeps 44 px cells, note 78 §8). There are two sources on
-children's drag errors:
+If a careful teacher holds that placing the digit is work a learner can
+get wrong (misaligned columns are a known error), the remedy is a
+trace-review finding that adds a placement step to the traces. The cell
+then becomes the player's choice under the same rules. That decision
+belongs to the trace review, not to the interface or to this note.
 
-- Inkpen (2001), "Drag-and-drop versus point-and-click mouse interaction
-  styles for children", *ACM Transactions on Computer-Human
-  Interaction* 8(1): a comparison of the two styles with school-age
-  children.
-- Donker & Reitsma (2007), "Drag-and-drop errors in young children's use
-  of the mouse", *Interacting with Computers* 19(2).
+**Where the column sum goes (W5).** By hand, a child writes 5 and carries
+1 without writing 15 anywhere. The trace commits 15 because `add.fact` is
+a step, and every step is committed (§7.17 item 4). Whether `add.fact`'s
+result is a written or a mental product in a column method is a question
+for the grade 4 trace review. It is passed there, not settled here.
+Until then, `add.fact` keeps note 78's type-sized board.
 
-This note takes no number, and no direction, from either until they
-are read. Their ages, devices, target sizes and error definitions must be
-read off the papers before any value enters the durations box or s. That
-reading is the next step. If they do not give a rate for 44 px targets
-at ages 9 to 10, the residual is written as a research ask by
-`procedure/ask.py` (docs/research-asks.md).
+## 5. Slips: what they can change (W4)
 
-## 5. Status
+Rule 11 ranks "most types assigned a drag" before evidence. So a slip
+rate s can change the choice between drag and entry only by making a
+drag infeasible under rule 8, which needs e ≤ 0, that is s ≥ 1 − g.
 
-In progress. §1 is measured. §3 gives a candidate rule and its two open
-points, and §4 names the sources to read. Note 78 §8 points here.
+Inkpen, Booth & Klawe (UBC TR-96-20, the study reported in Inkpen 2001,
+*ACM TOCHI* 8(1)) tested 68 children aged 9 to 13 with source and
+target boxes of 32 or 64 px. Errors occurred on about 15% of trials,
+not all of them drop errors. Girls made significantly more drop errors
+with drag. That is far from 1 − g for any board or tray here, whose g is
+at most 1/2 (two detents). So **under the current rules no sourced slip
+rate changes which template is selected.** s changes only:
+
+- the e reported for each commit, and
+- the time cost of retries in the durations box.
+
+For those two uses, Inkpen's population fits (ages 9 to 13), though its
+targets are 32 and 64 px, not 44. Donker & Reitsma (2007, *Interacting
+with Computers* 19(2)) studied Kindergarten 2 and Grade 1 children, so
+it does not fit.
+
+Whether rule 11 *should* weigh slips, putting drag first even where it
+errs more, is a question about rule 11's order. Note 78 §6 item 3 names
+it, and nothing here changes it.
+
+## 6. What stays open
+
+- **Children's slip rates at 44 px**, for the reported e and the retry
+  time. If the full text of Inkpen (2001) does not give a drop-error rate
+  that can be bounded at 44 px, this becomes a research ask built by
+  `procedure/ask.py`.
+- **Time before practice**, which KLM does not model and rule 11 does not
+  price.
+
+Passed to others: the rack's rule-10 failure (grade 4 translation review,
+grade4-tools); whether `add.fact` is a written product in column methods,
+and whether placing a digit is a step (grade 4 trace review).

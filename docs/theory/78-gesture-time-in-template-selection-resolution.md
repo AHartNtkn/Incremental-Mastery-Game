@@ -1,6 +1,6 @@
 # 78. The time a gesture takes, in choosing drag or entry
 
-**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/78-gesture-time-review-1.md) (F1–F7), [review 2](../reviews/theory/78-gesture-time-review-2.md) (M1–M5), [review 3](../reviews/theory/78-gesture-time-review-3.md) (Q1–Q4), [review 4](../reviews/theory/78-gesture-time-review-4.md) (R1) and [review 5](../reviews/theory/78-gesture-time-review-5.md) (U1–U6). The proposed rules in §5 and §7 await re-review before they are adopted (CLAUDE.md rule 3). Governs: which step types may take a drag template, and what a number board's destinations are (note 15 §7.18 rules 8, 9 and 11; resolution of problem 38 §5); the locate term of the declared commit-time model. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** adopted rule (decision 2026-11-26 "Template selection counts only functional foils and sizes number boards to the type"), after [review 1](../reviews/theory/78-gesture-time-review-1.md) (F1–F7), [review 2](../reviews/theory/78-gesture-time-review-2.md) (M1–M5), [review 3](../reviews/theory/78-gesture-time-review-3.md) (Q1–Q4), [review 4](../reviews/theory/78-gesture-time-review-4.md) (R1) and [review 5](../reviews/theory/78-gesture-time-review-5.md) (U1–U6) and [review 6](../reviews/theory/78-gesture-time-review-6.md) (pass; V1 wording applied, V2 to grade4-tools). Rules 2, 4 and 5 amend note 15 §7.18 rules 9 and 11. Applying rule 5 waits on the certify stage recording `results` (§7.1) and being re-run. Governs: which step types may take a drag template, and what a number board's destinations are (note 15 §7.18 rules 8, 9 and 11; resolution of problem 38 §5); the locate term of the declared commit-time model.
 
 2026-11-26. Claude's research. Procedure only.
 
@@ -225,26 +225,37 @@ board that adds padding inside the span (`pv.unit_product`,
 locate time as padding outside it. Order stays searchable because the
 detents keep fixed positions, as follows.
 
-**The layout is a chosen instrument convention (rule 6).** Its reason
-is that the detent's position should be readable from the number's
-digits, the place-value decomposition the bank's traces use
-(`pv.split`). The layout is **hundred charts side by side**: the
-hundreds digit names the chart, the tens digit the row, and the ones
-digit the column. Each value of R_T sits at that position. A cell whose
-value is not in R_T is not a detent and is not drawn, and a row or chart
-with no detent is left out. So m = |R_T|. The positions are fixed per
-type, not chosen per instance, so the board leaks nothing (rule 7(c),
-rule 10).
+**The layout, mostly derived (review 6 V1).** Layouts are in the
+declared menu that rule 11 selects from (resolution of problem 38 §5).
+Three candidates fit the declared canvas (TRANSLATE.md §1: 29 columns ×
+15 rows of 44 px, one row reserved):
 
-An earlier draft used rows of ten (N = 150) and called that the
-canvas's. Both layouts fit the canvas. The hundred-chart layout is
-chosen because it gives every digit one coordinate, where rows of ten
-make the player read a two-digit row number. The capacity follows from
-the declared canvas (TRANSLATE.md §1: 29 columns × 15 rows of 44 px, one
-row reserved). Two 10 × 10 charts with a one-column gap take 21 columns,
-and a third does not fit. So a board can show the values **0 to 199**.
-This is the bound N of rule 9 for this layout, stated as a range of
-positions, not a count.
+- rows of ten, from 0 to 149;
+- **hundred charts side by side**, where the hundreds digit names the
+  chart, the tens digit the row and the ones digit the column. Two
+  10 × 10 charts with a one-column gap take 21 columns and a third does
+  not fit, so they cover 0 to 199;
+- a 29-wide grid that draws only R_T.
+
+Rule 11 itself picks the charts over rows of ten. Its "most types
+assigned a drag" counts `ang.read` and `ang.count_degrees` (up to 180),
+which only the charts can hold. Between the charts and the 29-wide grid,
+every rule 11 criterion ties for grade 4, and the selection would fall to
+the canonical-encoding tie-break. **Only that last step is chosen.** The
+charts are declared as the instrument convention (rule 6) because each
+digit of a value names one coordinate of its detent, so its position
+reads off its place-value decomposition (`pv.split`). That is a
+locate-time argument. It would be a dominance under §2 if digit-reading
+were sourced as no slower than §4's row-start search, and it is not. It
+is preferred to the tie-break because the tie-break orders encodings,
+not players.
+
+In the charts, each value of R_T sits at its position. A cell whose value
+is not in R_T is not a detent and is not drawn, and a row or chart with
+no detent is left out. So m = |R_T|. The positions are fixed per type,
+not chosen per instance, so the board leaks nothing (rule 7(c), rule
+10). The bound N of rule 9 for this layout is the range of positions,
+0 to 199, not a count.
 
 ### Proposed rule (with §5)
 

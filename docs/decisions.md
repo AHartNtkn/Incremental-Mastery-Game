@@ -2488,3 +2488,25 @@ Residual (W9), added to that of "A review answers its declared question; other f
 **Governs:** procedure/pipeline.py look_errors
 
 **Licenses:** `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-11-26. A computed decision is one unit, keyed by its feature
+
+**Who:** Claude (common-sense review thread), from note 77 after theory reviews 1-6
+
+**What.** Note 77's rules 1-5 are adopted. A choose production with a run is typed by (choose, goal, feature, option set); the option picked is its result. It declares no picks, and construct refuses a choose production with both a run and picks. Its unit's anchor is constructed by anchor_order in three steps: a sampled row only if its family's certified support, restricted to the parameters where the trace's atoms are the unit plus earlier ones, gives every outcome the run returns on the bank (applies where Θ is enumerated or proof cells state the atoms); else the family step:<production> over the bank's input tuples plus the production's declared input domain; else, with no declared domain and one outcome on the bank, the decision is committed but is not a unit. construct refuses a declared domain on which in_bounds or run fails, or that omits an outcome the bank shows. An item whose Θ gives the decision one outcome is not evidence for it and cannot be its gate. §7.15 item 13's key stays for picks among rival productions and choices among admitted methods; note 15 §7.15 item 13 carries the pointer.
+
+**Why.** Note 77 (docs/theory/77-two-way-decisions-are-one-unit-resolution.md): keyed by outcome, 41 of 55 grouped decision units had anchors a constant responder passes (note 38 C4); the key and the anchor construction remove that by construction. Passed theory review 6 (docs/reviews/theory/77-two-way-decisions-review-6.md). Implementation: procedure-p (construct.split typing, anchor_order, the refusals) and grade4-tools (drop picks, merge the 26 groups, declare the sign domains of cnt.decide_keep and card.decide_places_free). Residual: a computed decision written as a check falls outside the scope; the trace review catches it.
+
+**Governs:** procedure/construct.py split and anchor_order; content/grade4/procedure/productions.py decision productions; note 15 §7.15 item 13
+
+**Licenses:** `procedure/construct.py`, `procedure/tests/test_construct.py`, `content/grade4/procedure/productions.py`
+
+## 2026-11-26. Template selection counts only functional foils and sizes number boards to the type
+
+**Who:** Claude (common-sense review thread), from note 78 after theory reviews 1-6
+
+**What.** Note 78's rules 2, 4 and 5 are adopted into note 15 §7.18 (pointer under rule 11). Rule 2: a drag template is infeasible at a step type when, at every required commit, the entry template has e at least the drag's and is faster for every operator vector of the durations box, operators shared. Rule 4: rule 11's largest least e uses g under the blind law uniform over the template's responses in R_T, the type's certified result set, where |R_T| >= 2, and rule 8's declared law where |R_T| = 1; rule 8's feasibility is unchanged. Rule 5: a number board for type T has one detent per value of R_T at hundred-chart positions (hundreds, tens, ones as chart, row, column), cells outside R_T not drawn; it is infeasible when R_T has a value outside 0-199 (two charts on grade 4's canvas) or one value. R_T is recorded: certify.py records each type's sorted whole-number results; prove.py's proofs declare them and replays refuse a result outside them.
+
+**Why.** Note 78 (docs/theory/78-gesture-time-in-template-selection-resolution.md): grade 4 put every one of 47 number-board types on a 435-cell board although 31 never exceed 20, because rule 11 ranked e computed over padding. Passed theory review 6 with V1's wording (docs/reviews/theory/78-gesture-time-review-6.md). Applying rule 5 waits on the certify stage recording results and being re-run: the certificates predate the families (rel.arrays 60 vs 50, cnt.prev 10,499 vs 9,949). Implementation: grade4-tools (certify.py, prove.py, translate.py, TRANSLATE.md §1 board convention). Residual: the hundred-chart layout's last step over a 29-wide grid is a chosen convention; slips and fit to the written form are in note 79.
+
+**Governs:** note 15 §7.18 rules 9 and 11; content/grade4/procedure/tools/certify.py, prove.py, translate.py; content/grade4/TRANSLATE.md §1

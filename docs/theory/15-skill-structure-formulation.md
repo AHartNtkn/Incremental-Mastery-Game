@@ -1783,6 +1783,12 @@ rules that close them:
     pick among any sub-menu, because the extra options only add foils.
     A choice gate realized at a smaller menu than some caller presents is
     provisional until it is rebuilt at the union.
+    *Limited by [note 77](77-two-way-decisions-are-one-unit-resolution.md)
+    (adopted 2026-11-26): a `choose` production with a `run` (a decision
+    whose correct option is computed from its inputs) is keyed by goal,
+    feature and option set, not by the option picked, and its anchor shows
+    every outcome. This item's key stays for picks among rival productions
+    and choices among admitted methods.*
     A choice written by hand on a trace is keyed the same way, by the
     option it selects, so hand and realized routes name one node. Where
     the commit is the selected inference itself, a choice's minimal gate
@@ -2129,6 +2135,15 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
     under renaming; a perfectly symmetric orbit is returned as the orbit.
     Report each gate's guess rate as accepted leaves over all leaves of
     the capped play tree under the stated stopping rule (§5).
+    *Amended by [note 78](78-gesture-time-in-template-selection-resolution.md)
+    (adopted 2026-11-26): (i) a drag is infeasible where the entry template
+    has at least its e and is faster for every operator vector of the
+    durations box, operators shared; (ii) "largest minimum of e_h" counts
+    g under the blind law uniform over the template's responses in the
+    type's recorded result set R_T, where |R_T| ≥ 2, and under rule 8's
+    declared law where |R_T| = 1; (iii) a number board's detents are R_T
+    at hundred-chart positions (rule 9's N is the range 0–199 on grade 4's
+    canvas), infeasible outside that range or with one detent.*
 12. **Certify the whole declared parameter set.** Sampled seeds prove
     nothing about Θ. Enumerate a finite Θ; for an infinite Θ give finitely
     many cells covering Θ with a bidirectional replay correspondence per
