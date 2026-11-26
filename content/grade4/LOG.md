@@ -717,9 +717,10 @@ Review: [`reviews/trace-review-13.md`](reviews/trace-review-13.md).
     51, review 13 M-2). In `other_rectangle` the perimeter method is
     chosen once, a step only for the first rectangle (review 13 M-1); the
     given rectangle is drawn with sides that differ, since the item names
-    its rectangles by a length and a width (item 73). A new rectangle that happens to be a square is
+    its rectangles by a length and a width (item 73). ~~A new rectangle that happens to be a square is
     worked by the rectangle methods: its four sides are written
-    (`geo.rect_sides`), unlike a square given by one side (items 60, 63).
+    (`geo.rect_sides`), unlike a square given by one side (items 60, 63).~~
+    (superseded by item 78)
     A shape fully shaded is 1 whole by `frac.as_whole`, the one key for
     n/n (review 13 L-1). The refusal of the unequal-gap route rests on its
     first reason alone (item 66; review 13 L-2). Anchor reasons for
@@ -884,3 +885,30 @@ Review: [`reviews/trace-review-18.md`](reviews/trace-review-18.md).
     relation, so they are different checks of different givens (L-5,
     judgment). L-3 (adding up a mixed missing addend) is answered by
     this item: recalling each count's addition fact is now traced.
+
+## Trace rework after review 19 (P step 2)
+
+Review: [`reviews/trace-review-19.md`](reviews/trace-review-19.md).
+
+78. **Rules from review 19.** *Hundredths as tenths has its own key*
+    (S-1): "ten hundredths make a tenth" is `pv.tenths_of`, the reverse
+    of `pv.times10` ("each tenth is ten hundredths"), so each direction's
+    tenths route is a recognition of its own, as the find-scale routes
+    are (÷ and × by the scale). *No recall choice for + 0 or a number
+    from itself* (M-1): `_missing_add` leaves out k = 0 and k = total,
+    as `_missing_mul` leaves out × 1 and a number by itself (item 74).
+    *A square found as the answer of `other_rectangle`* (M-2; settles
+    items 63 and 67, superseding the item 72 sentence): a square's
+    perimeter is 4 × its side wherever a square occurs (item 63), so a
+    square answer is recognised from its four equal sides
+    (`geo.side_count` on the sides written, `rel.square_perimeter`, a
+    product); the method chosen for the comparison applies to the given
+    rectangle, which is never a square. *A whole written as parts is
+    written once per denominator* in the "turn each into parts" routes
+    and reused (L-2). **Kept:** a distance on a number line from its
+    start (MCAS-2026-36 s13) is a difference found by subtracting, not a
+    missing part (L-1, judgment): the learner takes the start away from
+    the number, as item 36 traces it. A one-digit difference is its ones
+    digit, with nothing to compose (L-3): a commit with one possible
+    response carries no evidence (item 26), so `as_number` writes no step
+    for it.
