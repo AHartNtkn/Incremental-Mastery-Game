@@ -149,7 +149,10 @@ outcome.
    declaration with any tuple on which `in_bounds` is false or `run`
    raises, and refuses one whose tuples' `run` values omit an outcome the
    bank shows. Step 2 adds the declared tuples; step 3 applies only to a
-   production with no `domain`. Grade 4 declares the sign domains of
+   production with no `domain`. (Procedure-p review 5 F1: by rule 4,
+   `construct` also refuses a declared domain that, with the bank, gives
+   the decision one outcome only, since no anchor over it can separate;
+   decision 2026-11-26 "A declared decision domain must give two outcomes".) Grade 4 declares the sign domains of
    `cnt.decide_keep` (one or two signs) and `card.decide_places_free`
    (one sign); review 5 checked by hand that their `run` gives both
    outcomes there, so both keep a separating anchor. A production whose

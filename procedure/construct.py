@@ -183,6 +183,11 @@ def decision_units(aof, P, inputs):
             if missing:
                 raise ConstructionError(f"Decision: {t}'s declared domain omits outcomes the bank shows: "
                                         f"{sorted(missing)} (note 77 rule 3)")
+        if dom and len(outcomes | {_key(prod["run"](v)) for v in dom}) < 2:
+            # rule 4: a Θ that gives the decision one outcome is not evidence for it and cannot be its gate
+            raise ConstructionError(f"Decision: {t}'s declared domain and the bank give it one outcome only, so no "
+                                    "anchor over them separates (note 77 rules 3-4); declare a domain on which its "
+                                    "run gives every option, or none")
         theta, keys = [], set()
         for v in seen + dom:
             if _key(v) not in keys:

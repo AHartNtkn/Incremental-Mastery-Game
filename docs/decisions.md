@@ -2658,3 +2658,15 @@ objective has a source.
 **Governs:** procedure/construct.py _score, joint_best
 
 **Licenses:** `procedure/construct.py`, `procedure/tests/test_construct.py`, `procedure/tests/test_check.py`
+
+## 2026-11-26. A declared decision domain must give two outcomes
+
+**Who:** Claude (procedure-p builder), from procedure-p review 5 F1
+
+**What.** construct.decision_units refuses a computed decision whose declared domain, together with the bank's input tuples, gives it fewer than two outcomes: its written anchor over that Θ would not separate. Note 77 rule 3 carries a pointer. The restricted support that would let rule 3 step 1 anchor on a sampled row is grade4-tools' to store (certify enumerates Θ); until it is stored and check.py reads it, step 1 moves on.
+
+**Why.** Review 5 F1: run always 'keep', domain ['<'], ['>'], bank ['='] gave a non-separating written anchor, against note 77 rule 4 (an item whose Θ gives the decision one outcome is not evidence for it and cannot be its gate). Grade 4's two declared domains give both outcomes, so nothing stored changes.
+
+**Governs:** procedure/construct.py decision_units; note 77 rule 3
+
+**Licenses:** `procedure/construct.py`, `procedure/tests/test_construct.py`

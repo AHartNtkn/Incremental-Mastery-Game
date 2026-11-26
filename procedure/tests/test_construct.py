@@ -113,6 +113,9 @@ class Decisions(unittest.TestCase):
         self.assertEqual(an["problems"][0]["theta"], [[12], [0], [10]])
         with self.assertRaisesRegex(ConstructionError, "omits outcomes the bank shows"):
             self.anchors(_dec(domain=[[0], [1]]), [12])
+        # procedure-p review 5 F1: a domain that with the bank still gives one outcome cannot make a separating anchor
+        with self.assertRaisesRegex(ConstructionError, "one outcome only"):
+            self.anchors(_dec(domain=[[13], [14]]), [12])
 
     def test_constant_decision_is_not_a_unit(self):
         an, asked = self.anchors(_dec(), [12, 15])   # rule 3 step 3: no domain, one outcome on the bank
