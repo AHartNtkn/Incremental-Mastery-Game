@@ -1,0 +1,398 @@
+"""The skill DAG by containment in execution (note 15 §§7.13-7.15; note 35; note 67 §3).
+
+Shared by every subject; each subject's `dag` stage runs it from its
+procedure folder:
+    python3 ../../../procedure/dag.py ../../<subject>
+It calls guard.require_procedure_p first (C11), then builds from:
+  interfaces/src/<subject>/items.json        compiled items and their wiring (compiled-items/1)
+  content/<subject>/procedure/gates/routes.json  which route sets are certified (routes/1; optional
+                                             until the gates stage runs: every node is then provisional)
+  content/<subject>/procedure/split.json     the atoms (construct.split)
+  content/<subject>/procedure/productions.py the base (construct.base_of) and roles
+  content/<subject>/procedure/durations.out.json  per-item minutes (procedure/durations.py)
+and writes content/<subject>/dag.json in schema mastery-dag/1 (game/src/content/schema.ts).
+
+The construction, by note 67's clauses:
+  C1 an item's admitted routes are its compiled methods, as step sets with wiring;
+  C2 one class per family; its gate is its least feasible realization;
+  C3 a single-step gate per atom: realized when a family's gate does exactly that step on every
+     route (base steps aside), else generated and provisional;
+  C4 a route calls node u when one of u's gate routes, base steps removed, embeds in it;
+  C5 u -> v iff u is called on every route of some gate item of v; cycles are refused; the
+     published prereqs are the transitive reduction;
+  C6 components: the union over gate items of the units on every route;
+  C7 at most one new unit on the witness route (a reproduction: C3-C4 make it hold);
+  C8 every gate item has a route doable with the predecessors' units plus the new one;
+  C9 provisional marks; C10 minutes from durations.node_minutes.
+Every refusal is collected and reported together; nothing is written on a refusal.
+"""
+import graphlib, json, pathlib, sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+import construct  # noqa: E402
+import durations  # noqa: E402
+
+SCHEMA = "mastery-dag/1"
+
+
+class DagError(Exception):
+    pass
+
+
+# ---------------------------------------------------------------- C1, C4: routes and embedding
+
+def route_of(method):
+    """[(sig, rule, kind, [input carriers], [dep sigs])] in trace order."""
+    out = []
+    for s in method["steps"]:
+        deps = list(dict.fromkeys(list(s.get("deps") or []) + list(s.get("after") or [])))
+        out.append((s["sig"], s["rule"], s.get("kind", "op"), list(s.get("inputs") or []), deps))
+    return out
+
+
+def strip_base(route, base):
+    """A provider's route with its base steps removed; their products become givens (C4)."""
+    gone = {sig for sig, rule, *_ in route if rule in base}
+    out = []
+    for sig, rule, kind, ins, deps in route:
+        if rule in base:
+            continue
+        ins = ["given:" + i.split(":", 1)[1] if i.split("#")[0].startswith("product:") and i.split("#")[0][8:] in gone else i
+               for i in ins]
+        out.append((sig, rule, kind, ins, [d for d in deps if d not in gone]))
+    return out
+
+
+def _src(carrier):
+    c = carrier.split("#")[0]
+    return c[8:] if c.startswith("product:") else None
+
+
+def embeds(small, big):
+    """True when `small` maps injectively into `big` keeping rule, kind, arity, every product wire and
+    every dependency; small's given inputs map to any carrier (C4)."""
+    if not small:
+        return False
+    if len(small) > len(big):
+        return False
+    cand = []
+    for sig, rule, kind, ins, deps in small:
+        c = [j for j, b in enumerate(big) if b[1] == rule and b[2] == kind and len(b[3]) == len(ins)]
+        if not c:
+            return False
+        cand.append(c)
+    order = sorted(range(len(small)), key=lambda i: len(cand[i]))
+    pos = {s[0]: i for i, s in enumerate(small)}
+    bsig = [b[0] for b in big]
+    img, used = {}, set()
+
+    def consistent(i, j):
+        sig, rule, kind, ins, deps = small[i]
+        b = big[j]
+        for k, c in enumerate(ins):
+            s = _src(c)
+            if s is not None and s in pos and pos[s] in img:
+                if _src(b[3][k]) != bsig[img[pos[s]]]:
+                    return False
+        for d in deps:
+            if d in pos and pos[d] in img and bsig[img[pos[d]]] not in b[4]:
+                return False
+        # steps already placed that consume this one
+        for i2, j2 in img.items():
+            s2 = small[i2]
+            for k, c in enumerate(s2[3]):
+                if _src(c) == sig and _src(big[j2][3][k]) != b[0]:
+                    return False
+            if sig in s2[4] and b[0] not in big[j2][4]:
+                return False
+        return True
+
+    def go(n):
+        if n == len(order):
+            return True
+        i = order[n]
+        for j in cand[i]:
+            if j in used or not consistent(i, j):
+                continue
+            img[i] = j
+            used.add(j)
+            if go(n + 1):
+                return True
+            del img[i]
+            used.discard(j)
+        return False
+
+    return go(0)
+
+
+# ---------------------------------------------------------------- the construction
+
+def _sccs(pred):
+    """Strongly connected components of {v: set of predecessors} (Tarjan, iterative)."""
+    index, low, on, stack, out, n = {}, {}, set(), [], [], [0]
+    for root in sorted(pred):
+        if root in index:
+            continue
+        work = [(root, iter(sorted(pred[root])))]
+        index[root] = low[root] = n[0]; n[0] += 1; stack.append(root); on.add(root)
+        while work:
+            v, it = work[-1]
+            w = next(it, None)
+            if w is None:
+                work.pop()
+                if work:
+                    low[work[-1][0]] = min(low[work[-1][0]], low[v])
+                if low[v] == index[v]:
+                    comp = set()
+                    while True:
+                        x = stack.pop(); on.discard(x); comp.add(x)
+                        if x == v:
+                            break
+                    out.append(comp)
+            elif w not in index:
+                index[w] = low[w] = n[0]; n[0] += 1; stack.append(w); on.add(w)
+                work.append((w, iter(sorted(pred.get(w, ())))))
+            elif w in on:
+                low[v] = min(low[v], index[w])
+    return out
+
+
+def _size_key(iid, it):
+    ms = it["methods"]
+    return (max(len(m["steps"]) for m in ms), sum(len(m["steps"]) for m in ms),
+            json.dumps(sorted(s["sig"] for m in ms for s in m["steps"])), iid)
+
+
+def build(items_record, split_record, P, routes_record=None, minutes=None, subject="?"):
+    """The DAG dict, or DagError listing every refusal."""
+    base = set(P.BASE)
+    aof = construct.atom_of(split_record)
+    atoms_steps = {a: blk["steps"] for a, blk in split_record["atoms"].items()}
+    items = items_record["items"]
+    certified = None if routes_record is None else {i for i, r in routes_record.get("items", {}).items() if r.get("certified")}
+    errs = []
+    routes = {i: [route_of(m) for m in it["methods"]] for i, it in items.items() if it.get("methods")}
+    for i, it in items.items():
+        for m in it.get("methods") or []:
+            for s in m["steps"]:
+                if s["rule"] not in base and s["rule"] not in aof:
+                    errs.append(f"{i}: step type {s['rule']} is neither base nor in the split (§7.3 step 3)")
+    if errs:
+        raise DagError(errs)
+    U = {i: [frozenset(aof[r] for _, r, *_ in rt if r not in base) for rt in rs] for i, rs in routes.items()}
+
+    # C2: realizations per family in L1 order, feasible (certified) ones first
+    cands = {}
+    for i, it in items.items():
+        if i in routes:
+            cands.setdefault(it["family"], []).append(i)
+    for F in cands:
+        cands[F].sort(key=lambda i: (certified is not None and i not in certified, _size_key(i, items[i])))
+    for F in sorted(cands):
+        if F in aof.values():
+            errs.append(f"family {F} has the same id as an atom; node ids would collide")
+    if errs:
+        raise DagError(errs)
+
+    # C3 (generated part): forms in which each atom occurs, over every compiled item
+    forms = {}
+    for rs in routes.values():
+        for rt in rs:
+            for _, r, kind, ins, _ in rt:
+                if r not in base:
+                    forms.setdefault(aof[r], set()).add((r, kind, len(ins)))
+
+    memo = {}
+
+    def emb(key, small, i, k):
+        m = (key, i, k)
+        if m not in memo:
+            memo[m] = embeds(small, routes[i][k])
+        return memo[m]
+
+    def attempt(choice):
+        """(dag pieces, {family: reason}) for one realization per family."""
+        nodes, bad = {}, {}
+        for F in sorted(choice):
+            i = choice[F]
+            if not any(U[i]):
+                bad[F] = f"its gate {i} has no non-base step, so it certifies nothing (§7.15 item 5)"
+                continue
+            if all(len(u) == 1 for u in U[i]) and len(set().union(*U[i])) == 1:
+                x = next(iter(U[i][0]))
+                n = nodes.setdefault(x, {"kind": "step", "unit": x, "items": [], "generated": False, "families": []})
+                n["items"].append(i)
+                n["families"].append(F)
+            else:
+                nodes[F] = {"kind": "composition", "unit": None, "items": [i], "generated": False, "families": [F]}
+        gen = {}
+        for a in sorted(set(aof.values())):
+            if a in nodes or a not in forms:
+                continue   # realized, or a unit no route uses: not a node (§7.15 item 5)
+            if len(atoms_steps[a]) != 1:
+                bad[a] = f"atom {a} merges {atoms_steps[a]} and has no realized gate; no gate is generated for a merged atom (note 67 C3)"
+                continue
+            nodes[a] = {"kind": "step", "unit": a, "items": [], "generated": True, "families": []}
+            gen[a] = [[(f"gen:{a}", r, kind, [f"given:{k}" for k in range(n)], [])] for r, kind, n in sorted(forms[a])]
+        prov = {}
+        for v, n in nodes.items():
+            if n["generated"]:
+                prov[v] = [(f"g:{v}:{k}", r) for k, r in enumerate(gen[v])]
+            else:
+                prov[v] = [(f"i:{i}:{k}", strip_base(r, base)) for i in n["items"] for k, r in enumerate(routes[i])]
+        pred = {}
+        for v, n in nodes.items():
+            ps = set()
+            for i in n["items"]:
+                per = [{u for u, prs in prov.items() if u != v and any(emb(key, p, i, k) for key, p in prs)}
+                       for k in range(len(routes[i]))]
+                ps |= set.intersection(*per)
+            pred[v] = ps
+        # Mutual containment: every route of each gate executes the other's whole contract, so passing
+        # either certifies the same calls: one certified task, one node (note 35 L1; note 67 C5).
+        for comp in _sccs(pred):
+            if len(comp) < 2:
+                continue
+            if any(nodes[v]["kind"] == "step" for v in comp):
+                raise DagError([f"containment cycle through a step node {sorted(comp)}: a construction error (§7.13 item 2)"])
+            keep = min(comp)
+            for v in sorted(comp - {keep}):
+                nodes[keep]["items"] += nodes[v]["items"]
+                nodes[keep]["families"] += nodes[v]["families"]
+                del nodes[v]
+            nodes[keep]["same_task"] = sorted(comp)
+            merged = set()
+            for v in comp:
+                merged |= pred.pop(v)
+            pred[keep] = merged - comp
+            for v in pred:
+                if pred[v] & comp:
+                    pred[v] = (pred[v] - comp) | ({keep} if v != keep else set())
+        topo = list(graphlib.TopologicalSorter({v: pred[v] for v in sorted(nodes)}).static_order())
+        closure = {}
+        for v in topo:
+            c = set()
+            for u in pred[v]:
+                c |= {u} | closure[u]
+            closure[v] = c
+        K = {v: ({nodes[v]["unit"]} if nodes[v]["generated"] else set().union(*[frozenset.intersection(*U[i]) for i in nodes[v]["items"]]))
+             for v in nodes}
+        new = {}
+        for v in topo:
+            n = nodes[v]
+            M = set().union(*[K[u] for u in closure[v]]) if closure[v] else set()
+            if n["generated"]:
+                new[v] = {n["unit"]}
+                continue
+            nv = None
+            for i in n["items"]:
+                best = min((u - M for u in U[i]), key=len)
+                nv = set(best) if nv is None else nv
+                if not any(u <= M | nv for u in U[i]):
+                    for F in n["families"]:
+                        bad[F] = f"gate {i} has no route doable with its predecessors' units plus {sorted(nv)} (§7.14 item 4)"
+            if len(nv) > 1:
+                for F in n["families"]:
+                    bad.setdefault(F, f"gate {n['items'][0]}'s lesson would introduce {len(nv)} units {sorted(nv)}, none on every "
+                                      f"route of a predecessor (§7.15 item 1; §7.13 item 2)")
+            if n["kind"] == "step" and nv != {n["unit"]}:
+                for F in n["families"]:
+                    bad.setdefault(F, f"step node {v}: new units {sorted(nv)}, not its atom")
+            new[v] = nv
+        return (nodes, gen, pred, topo, closure, K, new), bad
+
+    choice = {F: c[0] for F, c in cands.items()}
+    pos = {F: 0 for F in cands}
+    tried = {F: [] for F in cands}
+    dead = set()
+    while True:
+        try:
+            pieces, bad = attempt(choice)
+        except graphlib.CycleError as e:
+            raise DagError([f"containment cycle {e.args[1]}: the bank has a circular call, a construction error (§7.13 item 2)"])
+        if not bad:
+            break
+        other = {k: r for k, r in bad.items() if k not in cands}
+        if other:
+            raise DagError([f"{k}: {r}" for k, r in sorted(other.items())])
+        live = {F: r for F, r in bad.items() if F not in dead}
+        for F in dead:
+            if F in bad and not tried[F][-1].startswith(choice[F] + ":"):
+                tried[F].append(f"{choice[F]}: {bad[F]}")
+        if not live:
+            raise DagError([f"family {F}: no realization can ship (note 35 L1; L2 item 1; §7.14 item 4): " + " | ".join(tried[F])
+                            for F in sorted(bad)])
+        for F, r in live.items():
+            tried[F].append(f"{choice[F]}: {r}")
+            if pos[F] + 1 >= len(cands[F]):
+                dead.add(F)
+            else:
+                pos[F] += 1
+                choice[F] = cands[F][pos[F]]
+    nodes, gen, pred, topo, closure, K, new = pieces
+    reduced = {v: sorted(u for u in pred[v] if not any(u in closure[w] for w in pred[v] if w != u)) for v in nodes}
+    out_nodes, item_rows = [], {}
+    for v in topo:
+        n = nodes[v]
+        prov = n["generated"] or certified is None or any(i not in certified for i in n["items"])
+        node = {"id": v, "title": v, "newUnit": (sorted(new[v])[0] if new[v] else None), "prereqs": reduced[v],
+                "components": sorted(K[v]), "gate": list(n["items"]), "status": "provisional" if prov else "certified"}
+        if n["generated"]:
+            node["generated_gate"] = {"forms": [{"rule": r[0][1], "kind": r[0][2], "arity": len(r[0][3])} for r in gen[v]]}
+        if n["families"]:
+            node["families"] = n["families"]
+        if n.get("same_task"):
+            node["same_task"] = n["same_task"]
+        if minutes is not None and n["items"]:
+            mm = durations.node_minutes(n["items"], minutes)
+            if mm:
+                node["minutes"] = {"lesson": mm["lesson"]["tau"], "review": mm["review"]["tau"]}
+                node["budget"] = {"lesson": mm["lesson"]["H"], "review": mm["review"]["H"]}
+                node["shortest"] = {"lesson": mm["lesson"]["L"], "review": mm["review"]["L"]}
+        out_nodes.append(node)
+        for i in n["items"]:
+            item_rows[i] = {"node": v, "kind": "gate", "format": items[i].get("layout_id"), "status": node["status"]}
+    used = set().union(*K.values()) if K else set()
+    unit_rows = {a: {"title": a, "role": P.PRODUCTIONS.get(atoms_steps[a][0], {}).get("role")} for a in sorted(used)}
+    return {"schema": SCHEMA, "subject": subject,
+            "build": "procedure/dag.py (note 15 §§7.13-7.15; note 67 §3)",
+            "base": sorted(base), "units": unit_rows, "nodes": out_nodes, "items": dict(sorted(item_rows.items()))}
+
+
+def run(subject):
+    subject = pathlib.Path(subject)
+    from guard import require_procedure_p
+    require_procedure_p(subject)                                   # C11
+    name = subject.resolve().name
+    proc = subject / "procedure"
+    items_path = ROOT / "interfaces" / "src" / name / "items.json"
+    if not items_path.exists():
+        raise DagError([f"{items_path} does not exist: run the interfaces stage first (note 67 §5)"])
+    rec = json.loads(items_path.read_text())
+    if rec.get("schema") != "compiled-items/1":
+        raise DagError([f"{items_path}: schema {rec.get('schema')!r}, expected 'compiled-items/1'"])
+    routes_path = proc / "gates" / "routes.json"
+    routes_rec = json.loads(routes_path.read_text()) if routes_path.exists() else None
+    mins_path = proc / "durations.out.json"
+    mins = json.loads(mins_path.read_text()) if mins_path.exists() else None
+    P = construct.signature(proc)
+    dag = build(rec, json.loads((proc / "split.json").read_text()), P, routes_rec, mins, name)
+    (subject / "dag.json").write_text(json.dumps(dag, indent=1) + "\n")
+    return dag
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        print(__doc__)
+        sys.exit(2)
+    try:
+        d = run(sys.argv[1])
+        print(f"dag: {len(d['nodes'])} nodes, {sum(len(n['prereqs']) for n in d['nodes'])} covering edges")
+    except DagError as e:
+        errs = e.args[0]
+        print(f"dag: refused, {len(errs)} findings (note 67):", file=sys.stderr)
+        for x in errs:
+            print("  -", x, file=sys.stderr)
+        sys.exit(1)

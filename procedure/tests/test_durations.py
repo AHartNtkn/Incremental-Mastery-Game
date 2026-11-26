@@ -1,36 +1,58 @@
-"""Standard durations (note 44): award = upper envelope of payable executions; H covers every charged execution."""
-import json, pathlib, shutil, sys, tempfile, unittest
+"""Standard durations (note 44; note 67 §4): features counted from the compiled items, per-item
+envelopes, the lesson and review protocols of note 42 composed over a node's pool."""
+import pathlib, sys, unittest
 
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
-from durations import run, task_durations  # noqa: E402
+from durations import DurationsError, item_row, node_minutes, table  # noqa: E402
+
+BOX = {"commit:entry": [0.1, 0.5], "commit:drag": [0.2, 0.4], "extra_options": [0.02, 0.1], "sentences": [0.05, 0.2]}
+
+
+def it(steps, cap, script=(), feedback="Not the step's result.", prompt=1):
+    return {"methods": [{"method": "m", "steps": steps}], "commit_cap": cap, "prompt_sentences": prompt,
+            "script": list(script), "feedback": feedback}
+
+
+S1 = [{"kind": "op", "mode": "entry"}, {"kind": "decision", "mode": "drag", "options": 4}]
 
 
 class Durations(unittest.TestCase):
-    def test_fixture(self):
-        out = run(HERE / "fixture")
-        les, rev = out["lesson:compose"], out["review:compose"]
-        # items: p1 has 5 commits, p2 has 4; one sentence each
-        self.assertAlmostEqual(rev["tau"], 1.5 * (5 * 0.5 + 0.2))
-        self.assertAlmostEqual(rev["L"], 0.8 * (4 * 0.1 + 0.05))
-        self.assertAlmostEqual(les["tau"], 1.5 * (6 * 0.2 + 4 * (5 * 0.5 + 0.2)))
-        self.assertAlmostEqual(les["L"], 0.8 * (6 * 0.05 + 3 * (4 * 0.1 + 0.05)))
-        self.assertEqual(les["H"], les["tau"])
-        self.assertAlmostEqual(out["_menu_spread_all_tasks"], max(les["spread"], rev["spread"]))
+    def test_item_row(self):
+        r = item_row("q", it(S1, 3, [{"goal": "Why.", "direction": "Do."}]), BOX)
+        self.assertAlmostEqual(r["item"][0], 0.1 + 0.2 + 3 * 0.02 + 0.05)
+        dearest = 0.4 + 3 * 0.1
+        self.assertAlmostEqual(r["item"][1], 0.5 + dearest + 1 * dearest + 0.2)
+        self.assertEqual(r["example"], [0.05 * 3, 0.2 * 3])          # prompt + goal + direction
+        self.assertAlmostEqual(r["feedback"][1], 0.2 * 1 * 1)         # one refused commit, one line
 
-    def test_call_forms(self):
-        bank = {"q": {"traces": [{"steps": [{"id": "s1", "kind": "call", "expansion": [{"id": "a"}, {"id": "b", "kind": "decision", "options": [1, 2, 3]}]}]}]}}
-        box = {"commit": [1, 1], "extra_options": [1, 1], "sentences": [0, 0]}
-        d = task_durations({"kind": "review", "items": ["q"]}, bank, box, [1, 1])
-        self.assertEqual((d["L"], d["tau"]), (1, 4))  # compact: 1 commit; expanded: 2 commits + 2 extra options
-        d = task_durations({"kind": "review", "items": ["q"], "form": "compact"}, bank, box, [1, 1])
-        self.assertEqual(d["tau"], 1)
+    def test_kinds_need_a_box(self):
+        with self.assertRaises(DurationsError):
+            item_row("q", it([{"kind": "op", "mode": "voice"}], 2), BOX)
+        box = dict(BOX, **{"commit:entry:keypad": [1, 1]})
+        r = item_row("q", it([{"kind": "op", "mode": "entry", "template": "keypad"}], 1, prompt=0), box)
+        self.assertEqual(r["item"], [1, 1])                           # the template box takes precedence
+
+    def test_no_cap_refused(self):
+        with self.assertRaises(DurationsError):
+            item_row("q", it(S1, None), BOX)
+
+    def test_lesson_and_review(self):
+        tab = table({"items": {"p": it(S1, 2, prompt=0, feedback=""), "q": it(S1[:1], 1, prompt=0, feedback="")}},
+                    {"box": BOX, "speed": [1, 2]})
+        m = node_minutes(["p", "q"], tab)
+        lo, hi = 0.1, 0.5 + 0.4 + 3 * 0.1             # q shortest; p longest (cap = its two commits)
+        self.assertAlmostEqual(m["lesson"]["L"], 3 * lo)
+        self.assertAlmostEqual(m["lesson"]["tau"], 2 * 4 * hi)
+        self.assertEqual(m["lesson"]["H"], m["lesson"]["tau"])
+        self.assertAlmostEqual(m["review"]["tau"], 2 * hi)
+        self.assertIsNone(node_minutes(["p", "missing"], tab))
 
     def test_zero_time_rejected(self):
-        bank = {"q": {"traces": [{"steps": [{"id": "s1"}]}]}}
-        box = {"commit": [0, 1], "extra_options": [0, 1], "sentences": [0, 1]}
-        with self.assertRaises(ValueError):
-            task_durations({"kind": "review", "items": ["q"]}, bank, box, [1, 1])
+        tab = table({"items": {"p": it([{"kind": "op", "mode": "entry"}], 1, prompt=0)}},
+                    {"box": {"commit:entry": [0, 1], "sentences": [0, 1]}, "speed": [1, 1]})
+        with self.assertRaises(DurationsError):
+            node_minutes(["p"], tab)
 
 
 if __name__ == "__main__":

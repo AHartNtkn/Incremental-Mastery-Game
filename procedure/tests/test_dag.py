@@ -1,0 +1,93 @@
+"""The DAG by containment (note 67 §3): calls by contract, union-over-items edges, reduction,
+one new unit, availability, mutual containment as one task, provisional marks, minutes."""
+import pathlib, sys, types, unittest
+
+HERE = pathlib.Path(__file__).parent
+sys.path.insert(0, str(HERE.parent))
+import dag  # noqa: E402
+
+P = types.SimpleNamespace(BASE={"ans"}, PRODUCTIONS={"a": {"role": "execute"}, "b": {"role": "execute"}, "c": {"role": "choose"},
+                                                    "d": {"role": "execute"}, "e": {"role": "execute"}})
+SPLIT = {"atoms": {k: {"steps": [k]} for k in "abcde"}}
+
+
+def st(sig, rule, ins, kind="op", after=()):
+    return {"sig": sig, "rule": rule, "kind": kind, "inputs": ins, "deps": [i[8:] for i in ins if i.startswith("product:")],
+            "after": list(after), "options": 2 if kind == "decision" else 0, "mode": "entry", "template": "t"}
+
+
+def item(fam, *methods):
+    return {"family": fam, "layout_id": "L", "prompt_sentences": 1, "commit_cap": 10, "feedback": "No.",
+            "methods": [{"method": f"m{k}", "steps": m} for k, m in enumerate(methods)], "script": []}
+
+
+A = [st("a1", "a", ["given:x"]), st("s", "ans", ["product:a1"])]
+AB = [st("a1", "a", ["given:x"]), st("b1", "b", ["product:a1", "given:y"]), st("s", "ans", ["product:b1"])]
+ABB = [st("a1", "a", ["given:x"]), st("b1", "b", ["product:a1", "given:y"]), st("b2", "b", ["product:b1", "given:z"])]
+ABBS = ABB + [st("s", "ans", ["product:b2"])]
+# two methods, each with two steps the other lacks: no route is doable with one new unit (§7.14 item 4)
+TWO = [[st("c1", "c", ["given:x"], "decision"), st("a1", "a", ["given:x"], after=["c1"])],
+       [st("d1", "d", ["given:x"]), st("e1", "e", ["product:d1"])]]
+BA = [st("b1", "b", ["given:x", "given:y"]), st("a1", "a", ["product:b1"])]   # b feeds a: not AB's wiring
+
+
+class Embedding(unittest.TestCase):
+    def test_wiring(self):
+        r = dag.route_of
+        self.assertTrue(dag.embeds(dag.strip_base(r({"steps": AB}), P.BASE), r({"steps": ABB})))
+        self.assertFalse(dag.embeds(dag.strip_base(r({"steps": AB}), P.BASE), r({"steps": BA})))
+        self.assertTrue(dag.embeds(dag.strip_base(r({"steps": A}), P.BASE), r({"steps": BA})))  # a on a product: givens map anywhere
+
+
+class Build(unittest.TestCase):
+    def build(self, items, routes=None):
+        return dag.build({"schema": "compiled-items/1", "items": items}, SPLIT, P, routes, None, "fx")
+
+    def test_containment(self):
+        d = self.build({"pa": item("FA", A), "pab": item("FAB", AB), "pabb": item("FABB", ABB)})
+        n = {x["id"]: x for x in d["nodes"]}
+        self.assertEqual(n["a"]["gate"], ["pa"])                  # realized single-step gate (C3)
+        self.assertIn("generated_gate", n["b"])                   # generated, provisional (C3, C9)
+        self.assertEqual(n["b"]["status"], "provisional")
+        self.assertEqual(n["FAB"]["prereqs"], ["a", "b"])
+        self.assertEqual(n["FABB"]["prereqs"], ["FAB"])           # transitive reduction (C5)
+        self.assertIsNone(n["FABB"]["newUnit"])                   # composition node (C7)
+        self.assertEqual(n["FABB"]["components"], ["a", "b"])
+        self.assertNotIn("c", n)                                  # a unit no route uses is not a node
+
+    def test_least_realization_and_practice(self):
+        d = self.build({"pab": item("F", AB), "pabb": item("F", ABBS)})
+        n = {x["id"]: x for x in d["nodes"]}
+        self.assertEqual(n["F"]["gate"], ["pab"])                 # least by constructor count (C2)
+
+    def test_method_specific_steps_refused(self):
+        with self.assertRaises(dag.DagError) as e:
+            self.build({"q": item("F", *TWO)})
+        self.assertIn("no realization can ship", e.exception.args[0][0])
+
+    def test_alternative_realization(self):
+        d = self.build({"q1": item("F", *TWO), "q2": item("F", ABBS)})
+        self.assertEqual({x["id"]: x for x in d["nodes"]}["F"]["gate"], ["q2"])   # the least feasible one (L1)
+
+    def test_mutual_containment_is_one_task(self):
+        d = self.build({"p": item("F1", AB), "q": item("F2", AB)})
+        n = {x["id"]: x for x in d["nodes"]}
+        self.assertEqual(n["F1"]["same_task"], ["F1", "F2"])
+        self.assertNotIn("F2", n)
+
+    def test_certified_only_with_routes(self):
+        d = self.build({"pa": item("FA", A)}, {"items": {"pa": {"certified": True}}})
+        self.assertEqual(d["nodes"][0]["status"], "certified")
+        d = self.build({"pa": item("FA", A)})
+        self.assertEqual(d["nodes"][0]["status"], "provisional")
+
+    def test_minutes(self):
+        import durations
+        items = {"pa": item("FA", A)}
+        tab = durations.table({"items": items}, {"box": {"commit:entry": [1, 2], "sentences": [0, 0], "extra_options": [0, 0]}, "speed": [1, 1]})
+        d = dag.build({"items": items}, SPLIT, P, None, tab, "fx")
+        self.assertEqual(d["nodes"][0]["minutes"], {"lesson": 4 * 20, "review": 20})
+
+
+if __name__ == "__main__":
+    unittest.main()

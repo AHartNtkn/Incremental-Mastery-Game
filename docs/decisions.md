@@ -1331,3 +1331,36 @@ unchanged.
 Residual (W9). A shell write gets past the guard. `verify.py` catches the index, banners, the status block and coverage at commit; it does not catch a decisions heading typed in a shell, which only bypasses the format. The judgment parts (an entry's what and why, a review's verdict, an ask's finding) stay with their authors and reviewers. Coverage is a warning until the Book I legacy (S6), the research certificates (T7) and the game content (T8) are declared by their owners.
 
 **Governs:** docs/theory numbering, docs/decisions.md entries and banners, procedure/coverage.json, procedure/tool-reviews.json, the research-question grade table, CLAUDE.md's status block, procedure/pipelines.json
+
+## 2026-11-26. The DAG and the standard durations are built by shared stages (note 67)
+
+**Who:** Claude, builder of dag-builder and durations (procedure/owners.json, assigned by the coordinator after Anthony's message on tool ownership)
+
+**What.** `procedure/dag.py` is the one DAG constructor for every subject.
+It implements note 15 §§7.13–7.15 and note 35 as note 67 §3 states them
+(C1–C11):
+
+- one gate per family, the least feasible realization;
+- a single-step gate per atom, realized or generated and provisional;
+- calls matched by contract (embedding, base steps as context);
+- edges as union over gate items of common calls, cycles refused;
+- mutual containment as one task;
+- one new unit and lesson availability, with the least feasible tuple
+  searched before refusing;
+- `mastery-dag/1` output with each node's minutes.
+
+`procedure/durations.py` now implements note 44 with the features counted
+from the compiled items, one per commit mode, and no hand-written task
+list. It writes a per-item table. `node_minutes` composes note 42's lesson
+and review protocols over a node's gate items. An item with no enforced
+commit cap is refused.
+
+**Why.** The old `durations.py` read a hand-typed task list, item pools and
+sentence counts, which are values the procedure determines (rule 12). It
+also lumped every commit into one feature, against note 44 item 2. No DAG
+builder existed, and both subject threads planned their own (audit O2).
+The defects are measured in note 67 §1. Neither stage is in a pipeline yet:
+both read the `interfaces` and `gates` stages' outputs (T1, T2), which are
+not built. Until they are, both tools are reported `missing` (W3).
+
+**Governs:** procedure/dag.py; procedure/durations.py; note 67

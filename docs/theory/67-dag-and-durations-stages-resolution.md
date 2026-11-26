@@ -35,6 +35,25 @@ family whose least item is exactly that step); 129 need a generated one,
 provisional until realized (§7.15 item 7). The graph has 102 composition
 nodes and 675 containment edges, 619 after transitive reduction.
 
+`procedure/dag.py` was dry-run on the same bank, with a stand-in for the
+compiled items: the 253 problems whose step types all have a mode. It
+refuses 38 of the 189 families. Each has two or more taught methods, and
+every realization has a method with two or more steps that another method
+lacks. Those steps are not common calls (§7.13 item 2), so that method's
+lesson would introduce several units. No other realization helps (§7.14
+item 4; L2 item 1: "report that the gate cannot ship on this graph").
+
+Without those families, it builds 234 nodes:
+
+- 92 step nodes with a realized gate;
+- 84 step nodes with a generated gate;
+- 58 composition nodes.
+
+The graph is acyclic, with 478 covering edges. The 38 families are a
+content finding for the grade 4 thread. The remedies are theirs, in the
+bank: a realization with one method, method nodes with their own scored
+gates (L2 item 3), or written problems between the methods' steps.
+
 Without single-step gates, a fact retrieval such as `mul.fact` that occurs
 inside a larger problem is local work there, and 153 lessons would each
 introduce several units. That is the "leap" of Proposition 9(b), and §7.15
@@ -90,10 +109,16 @@ realization (note 35 L1; §7.14 item 1), ordered by:
 3. then the canonical encoding of the methods' signatures;
 4. then the problem id.
 
-Feasible means it compiled and, once the gates stage has run, its route set
-is certified (§7.15 item 12). The family's other items are practice for that
-node, not gates. Adding them never changes the DAG (L1, "Why further
-practice leaves the DAG fixed").
+Feasible means it compiled; once the gates stage has run, certified route
+sets (§7.15 item 12) come first. It must also pass C7 and C8 on the graph
+the other classes' choices make. That coupling is L1's "lexicographically
+least feasible tuple" in stable class order. The builder starts every class
+at its least realization. Each class that C7 or C8 refuses moves to its next
+one, and the graph is rebuilt, until nothing is refused or a refused class
+has no realization left. It then refuses the whole build, naming every such
+class with each realization's reason (L1: "return the failed target"). The
+family's other items are practice for that node, not gates. Adding them
+never changes the DAG (L1, "Why further practice leaves the DAG fixed").
 
 **C3. A single-step gate for every atom.** For atom x, a representative is a
 *realized* dedicated gate of x when, on every route, its non-base work is
@@ -130,8 +155,14 @@ Embedding composes, so a call of u carries u's own universal calls (L2:
 
 **C5. Edges.** u → v iff u is called on every route of some gate item of v
 (union over items of the common calls, §7.15 item 2; §7.13 item 2;
-§7.14 item 2). A cycle is a construction error, and the builder refuses it
-(§7.13 item 2). The published `prereqs` are the transitive reduction.
+§7.14 item 2). Two composition classes can each execute the other's whole
+contract on every route: identical step bodies with the givens wired
+differently, as in two grade 4 families that ask for a missing numerator and
+a missing denominator. Passing either then certifies exactly the same calls.
+They are one certified task, and L1 says to reuse one node for it. They
+become one node, with both gate items, listed under `same_task`. Any other
+cycle is a construction error, and the builder refuses it (§7.13 item 2).
+The published `prereqs` are the transitive reduction.
 
 **C6. Components.** K(v) is the union over v's gate items of the units on
 every route. A unit is the atom of a non-base step (`construct.atom_of`).
@@ -140,12 +171,16 @@ every route. A unit is the atom of a non-base step (`construct.atom_of`).
 predecessors. new(v) is the units on the witness route that are not in M(v).
 The witness route is the first method with the fewest such units. The build
 refuses a node with more than one (§7.15 item 1). By C3 and C4, every
-occurrence of a step in a composition node is a call of that step's node
-when the step gate is generated or matches. So a composition node has
-none (`newUnit: null`, allowed by §7.15 item 1 when its scored claim is the
-combination), and a step node has exactly its atom. The count is kept as a
-reproduction. It catches an occurrence that a realized gate's contract does
-not match: L3's "local work".
+occurrence of a step is a call of that step's node when the step gate is
+generated or matches. So a step node has exactly its atom. A one-method
+composition node has none (`newUnit: null`, allowed by §7.15 item 1 when its
+scored claim is the combination).
+
+With several methods, a step that one method has and another lacks is called
+on some routes only. It is not an edge (§7.13 item 2), so it is new work on
+its own route. The count therefore decides real cases. It also catches an
+occurrence that a realized gate's contract does not match (L3's "local
+work").
 
 **C8. Lesson availability** (§7.14 item 4; L2 item 1). Every gate item of v
 needs a route whose units lie in M(v) ∪ new(v). Otherwise the builder
