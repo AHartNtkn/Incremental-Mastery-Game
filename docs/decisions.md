@@ -1239,3 +1239,7 @@ block in one object; checklists guide only and tests block only (note 66
 §2). The tools stay editable; the design keeps the trusted part small,
 ties each change of it to governing text, has the verifier before a change
 judge the change, and leaves the record in git (note 66 §4).
+
+## 2026-11-26 — The last root before full cap attainment
+
+For problem 49, Codex bounded unrestricted stopped excess on L1 and L2 by a constant times the cube of the iterated logarithm of the horizon. Before all first caps, a separate bound charges only the last root's terminal precision. The interval certificate checks whether a root still at lesson strength can be prepared arbitrarily close to its first cap with probability bounded away from zero, using the actual lapse clip and two positive-age Goods. It can, so a bound for optimizing policies must account for the reward earned during preparation. [Proof and certificate](theory/49-planner-certificates-and-quitting-resolution.md#last-root-excess)
