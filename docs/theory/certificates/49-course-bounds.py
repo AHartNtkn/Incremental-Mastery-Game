@@ -957,7 +957,8 @@ def recovery_density(price, threshold, exception_cost):
 def verify_isolated_cap_omissions(sharing):
     price, band_price, charge = I("0.0000494"), I("0.0000634"), I("0.0000155")
     assert recovery_density(price, cap.lo, I(0)).hi < 3
-    assert recovery_density(band_price, Decimal(3000), charge).hi < 3
+    recovery = recovery_density(band_price, Decimal(3000), charge)
+    assert (recovery+I(12)*band_price).hi < Decimal("0.961")
 
     scale = I(9)*cap
     fresh = scale*(one+one/scale).ln()
@@ -983,6 +984,24 @@ def verify_isolated_cap_omissions(sharing):
     assert windows.lo > Decimal("0.1854")
     assert (windows/(one+scale)).lo > Decimal("0.00000564")
     assert (I(2)*price/(sharing+price)).lo > Decimal("0.8642")
+    miss = one/(one+scale)
+    normalization = one/charge+I(tests)
+    boundary = I(5)*(I("0.961")/charge+I(tests)*(I(2)-fresh)+I(2))/normalization
+    event_credit = one/(miss*normalization)
+    time_price = I("0.1854")/normalization
+    assert boundary.hi < Decimal("4.807") and event_credit.hi < Decimal("0.505")
+    assert time_price.lo > Decimal("0.000002847")
+    assert (boundary+event_credit).hi < Decimal("5.312")
+    lapse_rate = deficit*(one+(one-fresh)/price)
+    assert lapse_rate.hi < Decimal("0.000079")
+    isolated = windows-I(101)*lapse_rate-I("2.3e-23")*lapse_rate/(I("1e-18")*miss)
+    assert isolated.lo > Decimal("0.1773")
+    first_missing = fresh-scale*(one+one/(scale+one)).ln()
+    nominal_good = I("0.99")*(one-miss)
+    grade_premium = (first_missing/miss+(one-nominal_good)*I("1.225"))/nominal_good
+    assert grade_premium.hi < Decimal("1.024")
+    print("C2 stopped excess through first isolated cap lapse <", (boundary+event_credit).hi,
+          "and gain-tie cross-grade premium <", grade_premium.hi)
     print("C2 stationary alternating deficit <", deficit.hi,
           "and isolated age-one cap tests in three full days/day >", windows.lo)
 
