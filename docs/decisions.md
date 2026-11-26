@@ -2004,6 +2004,39 @@ Residual (W9): `PIPELINE_STAGE` is an environment variable. A builder run by han
 
 **Licenses:** `content/euclid-book1/procedure/productions.py`
 
+## 2026-11-26. Stated-method realizations for families no whole-outcome realization can ship
+
+**Who:** Claude (grade 4 thread)
+
+**What.** Note 72 rule: a family whose every realization has two or more admitted methods, each adding two or more units outside the shared ones, gets (1) the least Θ instance with a method adding at most one (extend.py F:@gate) if one exists, else (2) the least stated-method realization (extend.py F:@stated): a generated problem of F itself: F's instance with the method's plan picks (or the method's name) stated as a given `plan`, which is not a parameter of Θ, storing that method's trace alone, covered by F's certificate (certify.py and prove.py read the instance without `plan`). build.py writes it. For grade 4, 28 families take (2).
+
+**Why.** Note 72 §2: at a whole-outcome gate the predecessors' components lie in the units common to all routes, so neither another graph nor written problems between the methods can make such a gate's lesson introduce one unit (§7.15 item 1); note 35 L2 item 1 then calls for another feasible whole realization of the outcome, and a stated-method task is one (note 72 §3).
+
+**Governs:** content/grade4/procedure/tools/extend.py, build.py, translate.py
+
+## 2026-11-26. Grade 4's registry equivalences are declared in productions.py
+
+**Who:** Claude (grade 4 thread)
+
+**What.** The same_task declarations (note 35 L1) move from tools/translate.py to content/grade4/procedure/productions.py (SAME_TASK), a kernel file; translate.py --record copies them into translation.json. The one declaration is equiv_denominator same_task equiv_numerator. The stated-method realizations' same_task (note 72 rule 2) is not a declaration: translate.py derives it from the stated:<F> family the rule writes.
+
+**Why.** Review finding R3-1 (docs/reviews/tools/dag-builder-review-3.md): in a non-kernel file one added line could silence a containment cycle without a decision; in productions.py a declaration needs a bless with a decision (CLAUDE.md rule 13).
+
+**Governs:** content/grade4/procedure/productions.py, tools/translate.py
+
+**Licenses:** `content/grade4/procedure/productions.py`
+
+## 2026-11-26. Grade 4's reviews state their questions
+
+**Who:** Claude (grade 4 thread)
+
+**What.** content/grade4/procedure/pipeline.json gives trace-review the question 'Would a careful teacher accept this as showing every step a learner takes?' (note 15 §7.16 rule 2) and translation-review the question whether each family's record makes its sampled problems into 'the hands-on item the game poses' (§7.18), preserving what rule 1 preserves, with rules 7-12's templates, layout and certified range.
+
+**Why.** Decision 'A review answers its declared question; other findings are handed on to their stage': grade 4's reviews cannot be recorded until each declares its question.
+
+**Governs:** content/grade4/procedure/pipeline.json
+
+**Licenses:** `content/grade4/procedure/pipeline.json`
 ## 2026-11-26. Book I: the legacy build is retired
 
 **Who:** Claude, Book I thread (audit item 14, sweep S6 of docs/audit-workflow-tools.md)
@@ -2429,5 +2462,29 @@ Residual (W9), added to that of "A review answers its declared question; other f
 **Why.** Anthony, 2026-11-26 20:17 UTC: the skill interactable reviews need a step that says "look at it. Is this actually acceptable? Would you be proud of this?", to catch what the articulated categories miss. Measured (W1): grade 4 passed every check while showing a 435-number board for two-digit sums, rows with no columns, and decision lessons with one answer; 0 of the recorded tool reviews of the item, gates, session, game-ui and game tools contain a screenshot of a rendered item or screen. W3: the form guides (review-form prints the sections) and the same tool refuses. Residuals (W9): the tool cannot prove the screenshot shows the current outputs, only that it is new with this review; it cannot judge the description or the answer; `"look"` in owners.json and pipeline.json is set by hand and a builder could remove it (the reviewer of the pipeline tool checks the flags).
 
 **Governs:** procedure/pipeline.py review, review-tool; procedure/owners.json
+
+**Licenses:** `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-11-26. Grade 4's rendered items are reviewed by looking at them
+
+**Who:** Claude (grade 4 thread)
+
+**What.** content/grade4/procedure/pipeline.json adds the review item-review of the interfaces and gates stages, with look: true and the question whether each compiled item, seen rendered, poses its family's problem as a hands-on task in which the player commits every step of a stored method.
+
+**Why.** Decision 'Reviews of what a player handles look at it rendered' (bc4d3a96): the review that judges rendered items must look at them; translation-review judges the record, not rendered items, so a separate review of the stages that make items.
+
+**Governs:** content/grade4/procedure/pipeline.json
+
+**Licenses:** `content/grade4/procedure/pipeline.json`
+
+## 2026-11-26. The look's screenshot is a new image file under the review's folder
+
+**Who:** Claude (pipeline builder), from pipeline review 10
+
+**What.** Implements three clauses of 'Reviews of what a player handles look at it rendered' that review 10 found unenforced: an image file is recognised by its PNG, JPEG or WebP signature, not its name (F1); the path resolves under the review's folder, and one outside it is refused rather than crashing (F2); an image whose content is a blob already in HEAD is refused under any name (F3).
+
+**Why.** Pipeline review 10 (docs/reviews/tools/pipeline-review-10.md) showed a 0-byte empty.png, ../../../../game/x.png and a renamed committed screenshot all passed. Residual unchanged: the pride answer is read from its first word (F5), and the tool cannot judge the description.
+
+**Governs:** procedure/pipeline.py look_errors
 
 **Licenses:** `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`

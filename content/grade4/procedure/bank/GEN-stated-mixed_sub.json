@@ -1,0 +1,134 @@
+{
+ "id": "GEN-stated-mixed_sub",
+ "family": "mixed_sub",
+ "numbers": "generated as a stated-method realization of mixed_sub (note 72 rule 2)",
+ "params": {},
+ "givens": {
+  "w1": 5,
+  "n1": 5,
+  "w2": 2,
+  "n2": 5,
+  "d": 9,
+  "plan": [
+   "wholes and parts separately"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "mix.meth_wholes",
+     "inputs": [
+      "given:w1",
+      "given:n1",
+      "given:w2",
+      "given:n2",
+      "given:d"
+     ],
+     "result": "wholes and parts separately",
+     "reason": "wholes and parts separately",
+     "kind": "decision",
+     "options": [
+      "wholes and parts separately",
+      "turn each into parts"
+     ],
+     "feature": "either works: add or subtract the wholes and the parts, or turn each mixed number into parts first"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:d",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "all are in ninths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:n1",
+      "given:d"
+     ],
+     "result": 5,
+     "reason": "5/9 is 5 parts of size 1/9",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:n2",
+      "given:d"
+     ],
+     "result": 5,
+     "reason": "5/9 is 5 parts of size 1/9"
+    },
+    {
+     "id": "s5",
+     "rule": "mix.decide_no_trade",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": "subtract as is",
+     "reason": "5 parts are enough to take 5 away",
+     "kind": "decision",
+     "options": [
+      "trade a whole",
+      "subtract as is"
+     ],
+     "feature": "the first fraction's parts are fewer than the second's"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.fact",
+     "inputs": [
+      "given:w1",
+      "given:w2"
+     ],
+     "result": 3,
+     "reason": "5 − 2",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": 0,
+     "reason": "5 − 5: nothing is left"
+    },
+    {
+     "id": "s8",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": 3,
+     "reason": "3 wholes and no parts over: 3"
+    }
+   ]
+  }
+ ]
+}

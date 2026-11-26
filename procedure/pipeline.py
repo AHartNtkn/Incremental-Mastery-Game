@@ -254,7 +254,7 @@ def review_form_errors(subject, rv, text, verdict, stage_ids):
 # catches what fits none of them. A review entry (pipeline.json) or tool (owners.json) asks for it with
 # "look": true.
 SEC_SAW, SEC_PROUD = "## What I saw", "## Would I be proud of it?"
-IMAGE_EXT = (".png", ".jpg", ".jpeg", ".webp")
+IMAGE_MAGIC = (b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff", b"RIFF")
 LOOK_FORM = f"""{SEC_SAW}
 
 ![<what this is: item, mode, state>](<screenshot committed with this review, e.g. img/<name>.png>)
@@ -279,13 +279,23 @@ def look_errors(text, verdict, review_file):
     if not imgs:
         errs.append(f"'{SEC_SAW}' holds no rendered image (![...](path)): a look is of the thing rendered, not of its code")
     looked = {}
+    here = (ROOT / review_file).parent.resolve()
+    committed = None
     for k, (i, path) in enumerate(imgs):
-        f = (ROOT / review_file).parent / path
-        rel = V.rel(f) if f.is_file() else path
-        if not f.is_file() or f.suffix.lower() not in IMAGE_EXT:
-            errs.append(f"{path}: not an image file next to the review ({', '.join(IMAGE_EXT)})")
+        f = (here / path).resolve()
+        if here not in f.parents:  # pipeline review 10 F2: next to the review means under its folder
+            errs.append(f"{path}: not next to the review (save it under {V.rel(here)}/)")
             continue
-        if V.git("cat-file", "-e", f"HEAD:{rel}") is not None:
+        rel = V.rel(f)
+        head = f.read_bytes()[:12] if f.is_file() else b""
+        if not any(head.startswith(m) for m in IMAGE_MAGIC) or not (head[:4] != b"RIFF" or head[8:12] == b"WEBP"):
+            # pipeline review 10 F1: an image file, by its signature, not by its name
+            errs.append(f"{path}: not an image file next to the review (PNG, JPEG or WebP)")
+            continue
+        if committed is None:  # pipeline review 10 F3: the content, not the path, must be new with this review
+            tree = V.git("ls-tree", "-r", "HEAD") or ""
+            committed = {l.split()[2] for l in tree.splitlines() if l.split()[1:2] == ["blob"]}
+        if (V.git("hash-object", str(f)) or "").strip() in committed:
             errs.append(f"{path} is already committed: render what is there now and save a new image with this review")
         end = imgs[k + 1][0] if k + 1 < len(imgs) else len(saw)
         words = len(" ".join(re.sub(r"!\[[^\]]*\]\([^)]*\)", "", l) for l in saw[i:end]).split())

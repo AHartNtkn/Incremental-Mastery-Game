@@ -1,11 +1,11 @@
 {
- "id": "anchor-frac.decide_num_scale",
- "family": "step:frac.decide_num_scale",
- "numbers": "written (the inputs of MCAS-2024-25 step s6)",
+ "id": "anchor-frac.decide_num_same",
+ "family": "step:frac.decide_num_same",
+ "numbers": "written (the inputs of GEN-stated-frac_compare_model step s6)",
  "params": {},
  "givens": {
   "in0": 1,
-  "in1": 2
+  "in1": 1
  },
  "traces": [
   {
@@ -14,13 +14,13 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "frac.decide_num_scale",
+     "rule": "frac.decide_num_same",
      "inputs": [
       "given:in0",
       "given:in1"
      ],
-     "result": "scale one fraction",
-     "reason": "2 is a multiple of 1: scale the fraction with fewer parts",
+     "result": "already the same",
+     "reason": "both have 1 part: the numerators are already the same",
      "kind": "decision",
      "options": [
       "already the same",
@@ -32,5 +32,5 @@
    ]
   }
  ],
- "written_anchor": "frac.decide_num_scale"
+ "written_anchor": "frac.decide_num_same"
 }

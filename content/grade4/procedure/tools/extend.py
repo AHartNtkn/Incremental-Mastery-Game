@@ -3,6 +3,7 @@ support has a sampled problem that shows it.
 
     python3 content/grade4/procedure/tools/extend.py FAMILY:TYPE [FAMILY:TYPE ...]
     python3 content/grade4/procedure/tools/extend.py FAMILY:@gate   (a realization whose lesson adds one unit)
+    python3 content/grade4/procedure/tools/extend.py FAMILY:@stated (a stated-method realization, note 72 rule 2)
 
 Σ_D is taken over the whole support of D (§7.3), and the families' generators are D's support. A step
 type that the support uses but no item's problem shows would have no unit and no template. For each
@@ -67,6 +68,40 @@ def find_gate(fid):
     return best[1], best[2]
 
 
+def find_stated(fid):
+    """FAMILY:@stated (note 72 rule 2): the least single-method realization, in dag.py's order of
+    realizations (one method: its steps, then the steps' rules), over the first GATE_DRAWS draws from a
+    fixed seed. Returns the instance's numbers, the draw's arguments and the method's plan picks."""
+    cls = C.FAMILIES[fid]
+    r = random.Random(f"extend:{fid}:@stated")
+    kws = CE.grid(cls)
+    best = None
+    for i in range(GATE_DRAWS):
+        g = cls.draw(r, **kws[i % len(kws)])
+        if not g:
+            continue
+        for label, t in cls.solve_all(g):
+            key = (len(t.steps), json.dumps(sorted(s["rule"] for s in t.steps)))
+            if best is None or key < best[0]:
+                # the plan: the picks where more than one taught method applies (Trace.pick), or, for a family
+                # whose solve_all names its methods itself, the method's name
+                plan = [[k, o] for k, o, *_ in t.taken] or [["method", label.partition(": ")[2]]]
+                best = (key, {k: v for k, v in g.items() if k != "story" and k not in cls.fixed}, kws[i % len(kws)], plan, label)
+    return best[1], best[2], best[3], best[4]
+
+
+def _save(entry):
+    """Add one entry to domain/extend.json as soon as it is found (several runs may add at once)."""
+    import fcntl
+    with open(OUT.with_suffix(".lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        have = json.loads(OUT.read_text()) if OUT.exists() else []
+        if all((e["family"], e["type"]) != (entry["family"], entry["type"]) for e in have):
+            have.append(entry)
+            have.sort(key=lambda e: e["id"])
+            OUT.write_text(json.dumps(have, indent=1, ensure_ascii=False, default=str) + "\n")
+
+
 def main(pairs):
     have = json.loads(OUT.read_text()) if OUT.exists() else []
     known = {(e["family"], e["type"]) for e in have}
@@ -74,10 +109,14 @@ def main(pairs):
         fid, rule = p.split(":", 1)
         if (fid, rule) in known:
             continue
+        if rule == "@stated":
+            g, kw, plan, label = find_stated(fid)
+            _save({"id": f"GEN-stated-{fid}", "family": fid, "type": rule, "plan": plan, "method": label, "params": kw, "givens": g})
+            print(f"{fid}: stated method {[o for _, o in plan]} on {g}", flush=True)
+            continue
         g, kw = find_gate(fid) if rule == "@gate" else find(fid, rule)
-        have.append({"id": f"GEN-{fid}-{rule.lstrip('@')}", "family": fid, "type": rule, "params": kw, "givens": g})
-        print(f"{fid}: {rule} shown by {g}")
-    OUT.write_text(json.dumps(have, indent=1, ensure_ascii=False, default=str) + "\n")
+        _save({"id": f"GEN-{fid}-{rule.lstrip('@')}", "family": fid, "type": rule, "params": kw, "givens": g})
+        print(f"{fid}: {rule} shown by {g}", flush=True)
 
 
 if __name__ == "__main__":

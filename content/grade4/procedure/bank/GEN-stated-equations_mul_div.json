@@ -1,0 +1,138 @@
+{
+ "id": "GEN-stated-equations_mul_div",
+ "family": "equations_mul_div",
+ "numbers": "generated as a stated-method realization of equations_mul_div (note 72 rule 2)",
+ "params": {},
+ "givens": {
+  "a": 3,
+  "b": 9,
+  "c": 9,
+  "letter": "c",
+  "story": [
+   {
+    "text": "Sam buys 3 packs with 9 cards in each,",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       3,
+       9
+      ]
+     }
+    ]
+   },
+   {
+    "text": "and shares all the cards equally among 9 friends. Write an equation for the number of cards, and an equation with the letter c for the cards each friend gets.",
+    "asks": [
+     {
+      "situation": "share_equally",
+      "q": [
+       27,
+       9
+      ]
+     }
+    ]
+   }
+  ],
+  "plan": [
+   "factor × ? = total"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.equal_groups_total",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      3,
+      9
+     ],
+     "reason": "equal groups, 3 and 9, and the total is wanted: it is the product of the two"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": 27,
+     "reason": "3 × 9"
+    },
+    {
+     "id": "s3",
+     "rule": "eq.write_product",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1",
+      "step:s2"
+     ],
+     "result": "3 × 9 = 27",
+     "reason": "write the first equation, with the number of cards found"
+    },
+    {
+     "id": "s4",
+     "rule": "rel.share_equally",
+     "inputs": [
+      "given:story#1",
+      "given:story#0",
+      "step:s2"
+     ],
+     "result": [
+      27,
+      9
+     ],
+     "reason": "27 shared equally among 9: one share times 9 makes 27, so the share is the missing factor"
+    },
+    {
+     "id": "s5",
+     "rule": "eq.decide_factor",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": "factor × ? = total",
+     "reason": "write it as factor × ? = total",
+     "kind": "decision",
+     "options": [
+      "total ÷ factor",
+      "factor × ? = total"
+     ],
+     "feature": "either is a correct equation: the total divided by the known factor, or the known factor times the unknown"
+    },
+    {
+     "id": "s6",
+     "rule": "eq.write_missing_factor",
+     "inputs": [
+      "step:s4#1",
+      "given:letter",
+      "step:s4#0"
+     ],
+     "result": "9 × c = 27",
+     "reason": "write the equation, with the letter c for each friend's cards",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
+      "step:s6"
+     ],
+     "result": [
+      "3 × 9 = 27",
+      "9 × c = 27"
+     ],
+     "reason": "the two equations"
+    }
+   ]
+  }
+ ]
+}

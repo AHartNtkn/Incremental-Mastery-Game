@@ -327,16 +327,6 @@ if __name__ == "__main__" and "--record" not in sys.argv:
 
 
 # ---------------------------------------------------------------- the record (rule 14)
-# Families that are one task under another name: declared, with the reason (note 35 L1).
-SAME_TASK = {
-    "equiv_denominator": ("equiv_numerator",
-                          "a/b = c/? is a/b = ?/D read the other way: every method of each finds the factor between the "
-                          "known pair (by dividing, or by recalling the missing factor) and multiplies the other term, "
-                          "with the same step types in the same wiring, so every route of each executes the other's "
-                          "whole contract (the containment cycle dag.py reports)"),
-}
-
-
 def _js(v):
     """A value as the item compiler keys it: JSON.stringify (no spaces, unicode kept)."""
     return json.dumps(v, separators=(",", ":"), ensure_ascii=False)
@@ -536,7 +526,7 @@ def record():
                                   "its evidence and result occur at the same step of the sampled problem it was written from"},
         }
     # Registry equivalences (note 35 L1: aliases only under declared equivalences), read by procedure/dag.py
-    for fid, (canon, why) in SAME_TASK.items():
+    for fid, (canon, why) in getattr(P, "SAME_TASK", {}).items():     # declared in productions.py (kernel)
         families[fid]["same_task"] = canon
         families[fid]["why"] = why
     rules = sorted(occ)
