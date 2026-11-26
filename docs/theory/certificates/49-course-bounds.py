@@ -221,6 +221,9 @@ def verify_reserved_root():
     assert max_share_u.hi < 11
     assert sharing.hi < Decimal("0.000064921")
     assert (I(5)*fresh-sharing).lo > Decimal("4.9998589")
+    lesson_scale = I(9)*I("3.7145")
+    lesson_reward = lesson_scale*(one+one/lesson_scale).ln()
+    assert (I(5)*fresh-sharing-lesson_reward).lo > Decimal("4.01452")
     assert (scale*(fresh-sharing)/sharing).lo > 505000000
     print("C2 cost per day with only one pair slot <=", sharing.hi,
           "and scaled subcap drift margin >", share_margin)

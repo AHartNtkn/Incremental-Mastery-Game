@@ -930,3 +930,7 @@ For problem 49, Codex proved that the three- and four-root optimal review calend
 ## 2026-11-26. Price lapse recovery when comparing five-root review calendars
 
 For problem 49, Codex derived bounds on both the cost of an omitted slot and the recovery deficit incurred by a positive-age test. On unrestricted C2 benchmark L1 the certified gain exceeds 4.9998589 nodes per day. A scheduler that avoids every thirteen-test calendar capable of resetting difficulty loses at least 0.00000055 nodes per day. A scheduler can still react to observed grades by changing the dates, so this gain bound alone leaves the maximum bias from empty undetermined. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#clamp-calendars) · [Certificate](theory/certificates/49-course-bounds.py)
+
+## 2026-11-26. Charge a finite prefix against its best continuation on the same reporting clock
+
+For problem 49, Codex proved that a finite bias supremum on L1 or L2 permits a policy that preserves the entire supremum through every finite prefix. The boundary value is evaluated on the distribution of the endpoint states because all branches contribute to the same reporting date. Attainment still requires the terminal average in (PL) to vanish. On L1 a day spent reviewing the sole fresh first root has a certified cost above 4.01452 node-days whenever the supremum is finite. Whether a gain-optimal policy attains a finite maximum bias from empty on L1 is still open. [Proof and interval check](theory/49-planner-certificates-and-quitting-resolution.md#prefix-bias)
