@@ -189,6 +189,18 @@ def verify_reserved_root():
         burst_cost = passive_deficit + lapse_chance*(log_cost+difficulty_cost*contraction*shift)
         assert burst_cost.hi < Decimal(upper)
         print(f"C2 {days}-day extra-slot burst: expected cap deficit <=", burst_cost.hi)
+    recovery = log_cost + difficulty_cost*contraction*shift
+    for residual, cutoff, cost_bound, frequency_bound in (
+            (4, 8000, "0.872", "0.042"), (3, 12000, "0.730", "0.134")):
+        served = residual-1
+        reciprocal_probability = (I((served-1)*(2*cutoff+1)+cutoff)/scale).exp()
+        cost = I(served)/scale * ((reciprocal_probability-one)*I(cutoff+1)/I(2)
+                                  + I(2)*recovery*reciprocal_probability)
+        frequency_times_span = (fresh-alternating-cost)/I(served)
+        assert cost.hi < Decimal(cost_bound)
+        assert frequency_times_span.lo > Decimal(frequency_bound)
+        print(f"C2 {residual}-root all-Good path: frequency above age {cutoff}"
+              " times bias span >", frequency_times_span.lo)
     # A stationary maximizer avoiding this label's difficulty clamp must
     # keep it fresh for three days after two successive lapse exercises.
     clip_offset = (I(10)-anchor)/contraction-shift
