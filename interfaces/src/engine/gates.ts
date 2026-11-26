@@ -71,12 +71,15 @@ export function g2ModeBlind<S>(cat: Catalog<S>, items: Item<S>[], walks = 20, mo
   const f: string[] = [];
   // Modules must not be able to see the session mode at all: no reference to it anywhere in their source
   // (review P9). The one other thing named `mode` is a step type's gesture (drag or entry, §7.18 rule
-  // 7d), fixed per step type by the translation record and the same in every session mode. Its two
-  // forms are removed before the test: the MoveSpec field declared as an object key (`mode:`, typed
-  // "drag" | "entry") and a read of the record's field (`types[...].mode`). Every other `mode`, the
-  // session's Mode type, a Session, and a mode's name still fail (decision "G2 looks for the session
-  // mode, not the gesture").
-  const gesture = (src: string) => src.replace(/\btypes\[[^\]]+\]\.mode\b/g, "").replace(/(^\s*|[{,]\s*)mode\s*:/gm, "$1");
+  // 7d), fixed per step type by the translation record and the same in every session mode. Only its
+  // whole forms are removed before the test: the field set from the record (`mode: tr.types[rule].mode`)
+  // and the field set or typed as a gesture literal (`mode: "drag"`, `mode?: "drag" | "entry"`). A
+  // `mode:` key with any other value, every other `mode`, the session's Mode type, a Session, and a
+  // mode's name still fail (decisions "G2 looks for the session mode, not the gesture" and its review 3).
+  const lit = `(?:"drag"|"entry"|'drag'|'entry')`;
+  const gesture = (src: string) => src
+    .replace(/\bmode\s*:\s*tr\.types\[\s*\w+\s*\]\.mode\b/g, "")
+    .replace(new RegExp(`\\bmode\\??\\s*:\\s*${lit}(?:\\s*\\|\\s*${lit})*`, "g"), "");
   for (const [path, src] of Object.entries(moduleSources))
     if (/\bmode\b|\bMode\b|\bSession\b|["'](lesson|test|guide)["']/.test(gesture(src.replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "")))) f.push(`${path}: refers to a mode`);
   for (const sp of cat.specs.values()) {

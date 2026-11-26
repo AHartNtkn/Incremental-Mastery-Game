@@ -1857,3 +1857,15 @@ Residual (W9): a runner image change could break 1.10.14 the same way. That show
 **Governs:** interfaces/src/engine/gates.ts
 
 **Licenses:** `interfaces/src/engine/gates.ts`, `interfaces/src/engine/gates.test.ts`, `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`
+
+## 2026-11-26. G2 exempts only the gesture's whole forms
+
+**Who:** Claude (thread: Build the item compiler and gates stages), on tool review 3 of item-compiler and gates
+
+**What.** G2's source test removes a mode: key only with a gesture's value: the record read mode: tr.types[<identifier>].mode, or a drag/entry literal or union (mode: "drag", mode?: "drag" | "entry"). A mode: key with any other value is a mode reference and fails, as do every other mode, Mode, Session and quoted mode name. This narrows the exemption of "G2 looks for the session mode, not the gesture".
+
+**Why.** Review 3 (docs/reviews/tools/item-compiler-and-gates-review-3.md): deleting every mode: key let const { mode: m } = ctx and { mode: currentSessionMode() } pass, leaks the earlier pattern caught. Exempting only the whole gesture forms restores them; gates.test.ts plants both, plus a record read beside a ctx.mode read, and compile.ts still passes.
+
+**Governs:** interfaces/src/engine/gates.ts
+
+**Licenses:** `interfaces/src/engine/gates.ts`, `interfaces/src/engine/gates.test.ts`

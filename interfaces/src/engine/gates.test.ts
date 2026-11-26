@@ -55,6 +55,11 @@ describe("gates catch planted violations", () => {
     expect(g2("import type { Mode } from './session';")).toBe(false);
     expect(g2("const go = (x: Session<S>) => x.offers();")).toBe(false);
     expect(g2("let mode = read(); const sp = { mode: mode };")).toBe(false);
+    // review 3: a mode: key is exempt only with a gesture's value
+    expect(g2("const { mode: m } = ctx;")).toBe(false);
+    expect(g2("const sp = { kind: 'a', mode: currentSessionMode() };")).toBe(false);
+    expect(g2("const sp = { mode: tr.types[rule].mode, other: ctx.mode };")).toBe(false);
+    expect(g2("type G = { mode?: \"drag\" | \"entry\" };")).toBe(true);
   });
   it("G3: a view that calls an oracle", () => {
     expect(g3NoAutomation(catalog, [radiiGate], { "euclid/ui/view.tsx": "const xs = mod.oracle?.(s);" }).pass).toBe(false);
