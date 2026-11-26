@@ -760,7 +760,7 @@ def least_perimeter(params):
     methods = ["produce_AB", "produce_CB"]
     feature = ("produce_AB: AB produced beyond B gives a point E with BE equal to BC; "
                "produce_CB: CB produced beyond B gives a point E with BE equal to AB; "
-               "either way BD stands between BE and the other equal side")
+               "either way the triangle EBD is compared with the triangle on BD and the other equal side")
     out = []
     # Either equal side may be produced beyond B; the other end is then reflected in BD.
     for X, Y, name in (("A", "C", methods[0]), ("C", "A", methods[1])):
@@ -783,7 +783,8 @@ def least_perimeter(params):
             s7 = t.step("ax.trans", [s4, s6], f"so the angle EBD equals the angle B{Y}{X}")
             s8 = t.step("ax.trans", [s7, s5], f"and so the angle EBD equals the angle DB{Y}")
         else:
-            t.steps[-1]["reason"] = f"D is on the other side of {X}E from {Y}: BD lies inside the angle {X}BE"
+            # a reason states only what holds in its own case (trace review 15 F1)
+            t.steps[-1]["reason"] = f"D is on the other side of the straight line {X}E from {Y}"
             a1 = t.step("I.29.alt", [t.g("h2"), D, B, Xr, Yr, B, Xr],
                         f"BD is parallel to {X}{Y} and {X}E falls on them: the alternate angles DB{X} and B{X}{Y} are equal")
             a2 = t.step("I.13", [D, B, Ee, Xr], f"DB stands on the straight line {X}E: the angles DBE, DB{X} together equal two right angles")
