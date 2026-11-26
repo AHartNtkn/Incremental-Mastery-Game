@@ -2888,6 +2888,8 @@ objective has a source.
 
 ## 2026-11-26. Game constants: coin levels by note 85 Rule S, on a toy reference path until the simulator's class run
 
+> **Superseded** by [decisions.md, "2026-11-26. Game constants: no toy stand-ins for note 85's computed coin values"](decisions.md#2026-11-26-game-constants-no-toy-stand-ins-for-note-85s-computed-coin-values) (2026-11-26). The text below no longer applies; follow the pointer.
+
 **Who:** Claude (the "Generate game constants from research" thread, builder of game-constants), at the request of the game builder implementing note 85
 
 **What.** The coin inputs of note 82 (beta, theta, b_c/b_G, the goal ladder ratio and hours, flourish levels, threshold spacing) and its two derived bases are removed. COIN_RETURN_DAYS = 1 and COIN_GATE_LEAD_DAYS = 7 are sourced from the decision 'Coin levels per building, priced on the reference path, and puzzle bonuses summed'. COIN_LEVEL_FACTOR = 7/5 (a stand-in for k*, which needs puzzles) and COIN_TOY_DAYS = 200 are provisional under game/README.md choice 14; COIN_BASE_PRODUCTION stays. game/tools/constants.py derives COIN_LEVEL_PRICES and COIN_LEVEL_GATES by Rule S (coin_reference_schedule) on a toy reference path, labelled as a stand-in: one lesson a day, new buildings at m = ln(1 + S0), F = 1, no monuments, the cheapest affordable level bought first (oldest building on ties), the frontier's next level priced at delta_- Y_ref when the reference first buys it; tau(l) = L_ref(t_l - delta_+). The path is exact in units of u m. l_max is the toy frontier at its last day (6 at these inputs). p(1) = tau(1) = 0 come out of the rule. It refuses k <= 1 and decreasing prices.
@@ -2895,5 +2897,19 @@ objective has a source.
 **Why.** The decision says every value a rule determines is computed from the simulator's reference path, never typed, and that until that run exists the game's values are labelled stand-ins; Rule S is the rule, so the stand-ins are computed by it on a toy path rather than typed (CLAUDE.md rule 12). What it cannot enforce: that the toy resembles the class's lower envelope (it has no reviews, monuments or puzzles, and one lesson a day); the toy is replaced when the planner simulator's class run is declared as a research stage.
 
 **Governs:** game/tools/constants.py (coin_reference_schedule); game/constants.inputs.json (COIN_*)
+
+**Licenses:** `game/tools/*.py`
+
+## 2026-11-26. Game constants: no toy stand-ins for note 85's computed coin values
+
+**Who:** Claude (the "Generate game constants from research" thread, builder of game-constants), at the request of the game builder after Anthony ruled out stand-ins
+
+**What.** COIN_LEVEL_PRICES, COIN_LEVEL_GATES, COIN_LEVEL_FACTOR and COIN_TOY_DAYS and the toy reference path in game/tools/constants.py (coin_reference_schedule) are removed. Note 85's computations (Rule S, rule B, k*) move into game/src/core, fed by the reference path as data, and the game offers no level whose numbers cannot yet be computed. The stage keeps COIN_RETURN_DAYS = 1 and COIN_GATE_LEAD_DAYS = 7 (sourced delta_- and delta_+) and COIN_BASE_PRODUCTION (u, the coin unit, provisional under choice 14).
+
+**Why.** Anthony (via the game builder, 2026-11-26): values that come from a calculation are computed by that calculation, not entered as constants, so a toy stand-in typed into the constants is ruled out; this is CLAUDE.md rule 12 applied to the decision 'Coin levels per building, priced on the reference path, and puzzle bonuses summed'. What it cannot enforce: that the core computes Rule S from a declared reference path; that is the game tool's to review.
+
+**Governs:** game/tools/constants.py; game/constants.inputs.json (COIN_*)
+
+**Supersedes:** `docs/decisions.md#2026-11-26. Game constants: coin levels by note 85 Rule S, on a toy reference path until the simulator's class run`
 
 **Licenses:** `game/tools/*.py`

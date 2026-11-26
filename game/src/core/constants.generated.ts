@@ -105,14 +105,8 @@ export const STUB_REVIEW_MIN = 1.5;
 /** provisional: PROVISIONAL (game/README.md choice 10). Stopgap minutes per unit of K in both durations. Source: game/README.md. */
 export const STUB_MIN_PER_UNIT = 0.5;
 
-/** provisional: PROVISIONAL (game/README.md choice 14). u in note 85's x_i = u k^(l_i - 1) m_i: coins per day of one building at level 1 per unit of amplifier (display scale). Source: docs/theory/85-coin-parameters-from-the-balance-objective-resolution.md. */
+/** provisional: PROVISIONAL (game/README.md choice 14). u in note 85's x_i = u k^(l_i - 1) m_i, the coin unit: every Rule S price scales with it, so it sets only the display scale. Source: docs/theory/85-coin-parameters-from-the-balance-objective-resolution.md. */
 export const COIN_BASE_PRODUCTION = 240;
-
-/** provisional: PROVISIONAL (game/README.md choice 14). k, the factor each level multiplies its building's base production by; a stand-in at note 85 §2's worked case, since k* needs the puzzles' bonuses on the reference path (decision 'Coin levels per building, priced on the reference path, and puzzle bonuses summed'). Source: docs/theory/85-coin-parameters-from-the-balance-objective-resolution.md. */
-export const COIN_LEVEL_FACTOR = 1.4;
-
-/** provisional: PROVISIONAL (game/README.md choice 14). Length of the toy reference path that stands in for the planner simulator's class run in Rule S: the fastest member's one lesson a day over about 200 days (note 85 §2, 'What the schedule implies'). Source: docs/theory/85-coin-parameters-from-the-balance-objective-resolution.md. */
-export const COIN_TOY_DAYS = 200;
 
 /** derived: R(S, S) = (1 + FACT)^DECAY: the interval at this target equals the stability. From FACT, DECAY. */
 export const TARGET = 0.9;
@@ -137,12 +131,6 @@ export const ROTATE_CERTIFIED_PERIOD = 6;
 
 /** derived: note 49 rotation bound: 1 / the per-incidence bound. From ROTATE_INCIDENCE_BOUND. */
 export const ROTATE_INCIDENCE_SCALE = 100;
-
-/** provisional: PROVISIONAL (derived from provisional COIN_BASE_PRODUCTION, COIN_LEVEL_FACTOR, COIN_TOY_DAYS). note 85 Rule S, STAND-IN on a toy reference path (one lesson a day for COIN_TOY_DAYS days, new buildings at m = ln(1 + S0), F = 1, no monuments, cheapest affordable level first): p(l) = delta_- Y_ref(t_l), level 1 free since Y_ref(t_1) = 0; replaced by the planner simulator's class run. From COIN_TOY_DAYS, COIN_LEVEL_FACTOR, COIN_RETURN_DAYS, COIN_GATE_LEAD_DAYS, COIN_BASE_PRODUCTION, W. */
-export const COIN_LEVEL_PRICES = [0, 1116.4628634649885, 4168.128023602623, 15317.870486739641, 53101.951020697416, 182997.49274824956];
-
-/** provisional: PROVISIONAL (derived from provisional COIN_LEVEL_FACTOR, COIN_TOY_DAYS). note 85 Rule S, STAND-IN on the same toy path: tau(l) = L_ref(t_l - delta_+) node-days (0 when t_l < delta_+); the list's length is l_max, the toy frontier at its last day. From COIN_TOY_DAYS, COIN_LEVEL_FACTOR, COIN_RETURN_DAYS, COIN_GATE_LEAD_DAYS. */
-export const COIN_LEVEL_GATES = [0, 0, 0, 91, 990, 7260];
 
 /** derived: note 49 Q1 prefix continuation, game curve: price per capped frame (node-days), upper bound, asserted and printed by verify_prefix_table (docs/theory/certificates/runs/49-course-bounds.out). */
 export const PREFIX_FRAME_COST = 6.683586744148243e-05;
@@ -172,4 +160,4 @@ export const TUNING = {
 } as const;
 
 /** Every constant marked provisional above. */
-export const PROVISIONAL = ["CELLS", "COIN_BASE_PRODUCTION", "COIN_LEVEL_FACTOR", "COIN_LEVEL_GATES", "COIN_LEVEL_PRICES", "COIN_TOY_DAYS", "DELTA", "FIRST_DATES", "INSPIRATION_RATE_SCALE", "LAMBDA_BISECTIONS", "LEAF_CYCLES", "LEAF_GRID_PER_DOUBLING", "MAX_LEAVES", "MA_MIN_READINESS", "MA_TARGET", "MA_TARGET_HIGH", "MA_TARGET_LOW", "PLANNER_HORIZON_DAYS", "PLANNER_ROLLOUTS", "RECENT_DAYS", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "TUNING.freedShare", "TUNING.priceLessons", "TUNING.ripenDays", "TUNING.standardDayMin", "TUNING.startBuildings", "TUNING.storeBuildings"] as const;
+export const PROVISIONAL = ["CELLS", "COIN_BASE_PRODUCTION", "DELTA", "FIRST_DATES", "INSPIRATION_RATE_SCALE", "LAMBDA_BISECTIONS", "LEAF_CYCLES", "LEAF_GRID_PER_DOUBLING", "MAX_LEAVES", "MA_MIN_READINESS", "MA_TARGET", "MA_TARGET_HIGH", "MA_TARGET_LOW", "PLANNER_HORIZON_DAYS", "PLANNER_ROLLOUTS", "RECENT_DAYS", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "TUNING.freedShare", "TUNING.priceLessons", "TUNING.ripenDays", "TUNING.standardDayMin", "TUNING.startBuildings", "TUNING.storeBuildings"] as const;

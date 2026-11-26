@@ -78,19 +78,6 @@ class Derivations(unittest.TestCase):
             self.assertGreaterEqual(F(float(C.ts_upper(x))), x)
             self.assertLess(float(C.ts_upper(x)) - float(x), 1e-12 * max(1, float(x)))
 
-    def test_coin_reference_schedule(self):
-        p, g, l = C.coin_reference_schedule(F(200), F(7, 5), F(1), F(7))
-        self.assertEqual((p[0], g[0]), (0, 0))  # every opening free, its gate open: by the rule, not set
-        self.assertEqual(len(p), l)
-        self.assertEqual(len(g), l)
-        self.assertTrue(5 <= l <= 10)  # note 85 expects about 5 to 10 levels
-        self.assertTrue(all(a <= b for a, b in zip(p, p[1:])))
-        self.assertTrue(all(a <= b for a, b in zip(g, g[1:])))
-        self.assertEqual(p[1], 3)  # level 2 first bought on day 2, at one day of three open buildings
-        for bad in [(F(200), F(1), F(1), F(7)), (F(0), F(7, 5), F(1), F(7)), (F(200), F(7, 5), F(0), F(7))]:
-            with self.assertRaises(C.Refuse):
-                C.coin_reference_schedule(*bad)
-
     def test_ts_writes_exact_values(self):
         self.assertEqual(C.ts(F(1, 180)), "1 / 180")
         self.assertEqual(C.ts(F(48, 25)), "1.92")
