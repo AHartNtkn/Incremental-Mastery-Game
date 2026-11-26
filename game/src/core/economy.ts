@@ -1,5 +1,5 @@
 // The outer-loop economy (decisions.md 2026-11-24 entries):
-// - Study funds a harvest: each credited task (passed lesson, any review)
+// - Study funds timber: each credited task (passed lesson, any review)
 //   adds standard minutes × the town's rate to the fields.
 // - The rate is TIMBER_RATE_SCALE × (1 + Σ over learned units of log(1 + I), I the full interval
 //   (days) assigned at the unit's last practice). Under the model's 90% target
@@ -24,7 +24,7 @@ export { TIMBER_RATE_SCALE, TUNING };
 export const rateOf = (mem: Memory) => TIMBER_RATE_SCALE * (1 + Object.values(mem).reduce((a, m) => a + Math.log1p(m.s), 0));
 
 export type Batch = { total: number; left: number; start: number };
-/** store: coins to spend. ripe: harvest ripened and waiting to be collected. fields: still ripening. */
+/** store: timber to spend. ripe: timber ripened and waiting to be collected. fields: woodland still growing. */
 export type Purse = { store: number; ripe: number; fields: Batch[] };
 
 export const priceAt = (rate: number, lessonMin: number) => TUNING.priceLessons * lessonMin * rate;
@@ -54,10 +54,10 @@ export function ripen(p: Purse, t0: number, t1: number, cap: number): Purse {
   return { store: p.store, ripe: held - p.store, fields: fields.filter((b) => b.left > 1e-9) };
 }
 
-/** Collect the ripe harvest into the storehouse. */
+/** Collect the ripe timber into the storehouse. */
 export const collect = (p: Purse): Purse => ({ ...p, store: p.store + p.ripe, ripe: 0 });
 
-/** Coins ripening per day right now (zero while the storehouse is full). */
+/** Timber ripening per day right now (zero while the storehouse is full). */
 export const ripeningPerDay = (p: Purse, cap: number) => (p.store + p.ripe >= cap - 1e-6 ? 0 : p.fields.reduce((a, b) => a + b.total / TUNING.ripenDays, 0));
 
 export const unripe = (p: Purse) => p.fields.reduce((a, b) => a + b.left, 0);
