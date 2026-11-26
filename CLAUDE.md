@@ -148,8 +148,12 @@ is a pointer to it.
     and let old towns be erased. Content growth (new DAG nodes, items,
     buildings) keeps a town's progress because the design is data-driven:
     the save holds only progress keyed by ids and the content is read from
-    the package on load, so no code handles that case either. Keep it that
-    way: put nothing in the save that can be derived from the content.
+    the package on load, so no code handles that case either. This holds
+    only for growth that keeps every existing node id, unit id and node's
+    components: a rename or re-split of the DAG is a mechanic change and
+    needs a new town. Keep it data-driven: put nothing in the save that can
+    be derived from the content, except the current day's plan (`day`),
+    which fixes the day's work and is replanned each day.
 
 ## Find what governs your task
 
