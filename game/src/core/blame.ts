@@ -6,7 +6,13 @@
 //   every one of them was executed on the route;
 // - a failed gate observes failure on each unit that committed a wrong move,
 //   success on units whose commits were all right, and failure on the node's
-//   own unit if no unit took the blame; units with no commit are unobserved.
+//   own unit if no unit took the blame; units with no commit are unobserved;
+// - an entry the session marks `unscored` (an act after a wrong commit whose
+//   inputs fall outside its production's bounds) observes nothing. Acts after
+//   a wrong commit that are in bounds arrive already graded on their actual
+//   inputs (decision 2026-11-26 "Column digits are committed at their chart
+//   cell; acts after a wrong commit are graded on their actual inputs", note
+//   79 §2.2), so their right/wrong mark is used as it is.
 
 import type { LogEntry } from "../../../interfaces/src/engine/types";
 import type { Outcome } from "./game";
@@ -18,7 +24,8 @@ export function outcomeOf(node: Node, pass: boolean, log: LogEntry[]): Outcome {
     for (const u of node.components) units[u] = true;
     return { pass, units };
   }
-  const commits = log.filter((e) => e.accepted && e.unit !== "glue");
+  // `unscored` is set by the session tool (note 79); the cast goes once LogEntry declares it.
+  const commits = log.filter((e) => e.accepted && e.unit !== "glue" && !(e as LogEntry & { unscored?: boolean }).unscored);
   // A commit also executes the units of its compact holes (a times-table fact inside a column
   // digit): they share the commit's outcome.
   for (const e of commits)

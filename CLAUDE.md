@@ -285,7 +285,7 @@ Tools (procedure/owners.json):
 - `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `game-constants`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `game-ui`: partial; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `game`: partial; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `game`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-review-13.md): ['game/src/core/blame.test.ts', 'game/src/core/blame.ts'].
 
 <!-- status:end -->
 
