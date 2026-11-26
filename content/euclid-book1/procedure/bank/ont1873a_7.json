@@ -1,0 +1,318 @@
+{
+ "id": "ont1873a_7",
+ "family": "trapezium_midline_halves",
+ "item": "ONT-2C 1873 (a) 7",
+ "params": {
+  "AB": 0.6,
+  "CD": 0.3,
+  "height": 0.35,
+  "shift": 0.1,
+  "turn_deg": 0
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.225,
+    0.325
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.825,
+    0.325
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.625,
+    0.675
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.325,
+    0.675
+   ]
+  },
+  "sAB": {
+   "seg": "AB"
+  },
+  "sBC": {
+   "seg": "BC"
+  },
+  "sCD": {
+   "seg": "CD"
+  },
+  "sDA": {
+   "seg": "AD"
+  },
+  "h1": [
+   "par",
+   "AB",
+   "CD"
+  ],
+  "goal": [
+   "=",
+   [
+    "q:ADNM"
+   ],
+   [
+    "q:BCNM"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "equal_triangles",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I10",
+     "inputs": [
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "pt": "M",
+      "at": [
+       0.525,
+       0.325
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:AM"
+        ],
+        [
+         "s:BM"
+        ]
+       ]
+      ]
+     },
+     "reason": "bisect AB at M"
+    },
+    {
+     "id": "s2",
+     "rule": "c.I10",
+     "inputs": [
+      "given:D",
+      "given:C"
+     ],
+     "result": {
+      "pt": "N",
+      "at": [
+       0.475,
+       0.675
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:CN"
+        ],
+        [
+         "s:DN"
+        ]
+       ]
+      ]
+     },
+     "reason": "bisect DC at N"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": {
+      "seg": "MN"
+     },
+     "reason": "join MN"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "step:s1",
+      "given:D"
+     ],
+     "result": {
+      "seg": "DM"
+     },
+     "reason": "join MD, a diagonal of AMND"
+    },
+    {
+     "id": "s5",
+     "rule": "g.join",
+     "inputs": [
+      "step:s1",
+      "given:C"
+     ],
+     "result": {
+      "seg": "CM"
+     },
+     "reason": "join MC, a diagonal of MBCN"
+    },
+    {
+     "id": "s6",
+     "rule": "I.38",
+     "inputs": [
+      "step:s1#0",
+      "given:h1",
+      "given:A",
+      "step:s1",
+      "step:s1",
+      "given:B",
+      "given:D",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ADM"
+      ],
+      [
+       "t:BCM"
+      ]
+     ],
+     "reason": "AM equals MB on the straight line AB, and D, C are on its parallel: the triangles AMD and MBC are equal"
+    },
+    {
+     "id": "s7",
+     "rule": "I.38",
+     "inputs": [
+      "step:s2#0",
+      "given:h1",
+      "given:D",
+      "step:s2",
+      "step:s2",
+      "given:C",
+      "step:s1",
+      "step:s1",
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "t:CMN"
+      ],
+      [
+       "t:DMN"
+      ]
+     ],
+     "reason": "DN equals NC on the straight line DC, and M is on its parallel: the triangles DNM and NCM are equal"
+    },
+    {
+     "id": "s8",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s6",
+      "step:s7"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ADM",
+       "t:DMN"
+      ],
+      [
+       "t:BCM",
+       "t:CMN"
+      ]
+     ],
+     "reason": "add the equals: AMD and DNM together equal MBC and NCM together"
+    },
+    {
+     "id": "s9",
+     "rule": "fig.area_split",
+     "inputs": [
+      "given:A",
+      "step:s1",
+      "step:s2",
+      "given:D",
+      "step:s1",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ADNM"
+      ],
+      [
+       "t:ADM",
+       "t:DMN"
+      ]
+     ],
+     "reason": "MD divides AMND into the triangles AMD and MND"
+    },
+    {
+     "id": "s10",
+     "rule": "fig.area_split",
+     "inputs": [
+      "step:s1",
+      "given:B",
+      "given:C",
+      "step:s2",
+      "step:s1",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BCNM"
+      ],
+      [
+       "t:BCM",
+       "t:CMN"
+      ]
+     ],
+     "reason": "MC divides MBCN into the triangles MBC and MCN"
+    },
+    {
+     "id": "s11",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s8",
+      "step:s9"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ADNM"
+      ],
+      [
+       "t:BCM",
+       "t:CMN"
+      ]
+     ],
+     "reason": "AMD and MND together make AMND"
+    },
+    {
+     "id": "s12",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s11",
+      "step:s10"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ADNM"
+      ],
+      [
+       "q:BCNM"
+      ]
+     ],
+     "reason": "MBC and MCN together make MBCN: AMND equals MBCN"
+    }
+   ]
+  }
+ ]
+}
