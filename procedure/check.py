@@ -60,6 +60,8 @@ The subject supplies its productions as Python in procedure/productions.py:
          production ports=[[<sort token> per input], ...] (optionally extras=n): the sort of
          carrier each input port takes (note 69 §5; the grammar is in construct.py, 'port
          sorts'). Checked wherever declared; required for every production at --stage translate
+  procedure/anchor_families.json (optional): written single-step anchor families, each of kind
+         'anchor', read by the trace and anchor steps only (anchors are outside D's support)
   POSITIONAL_FACTS = optional set of fact kinds that state positions (note 52);
              such a fact may be an input only as a scope's supposition (arg:0) or as a
              given, a datum the problem states (note 61 F2)
@@ -263,6 +265,24 @@ class Checker:
                     self.fail(f"Trace: production '{st['rule']}' can be neither run nor checked (§7.16 rule 2)")
             res[st["id"]] = st["result"]
         return res
+
+    def with_anchor_families(self, fams):
+        """The families the trace and anchor steps read: D's families plus the written single-step anchor
+        families a subject's split-anchor stage outputs (procedure/anchor_families.json). Anchors are
+        outside D's support (§7.3 step 4), so the domain step and the translation read D's alone."""
+        p = self.proc / "anchor_families.json"
+        if not p.exists():
+            return fams
+        out = dict(fams)
+        for f in json.loads(p.read_text()):
+            fid = f.get("id")
+            if f.get("kind") != "anchor":
+                self.fail(f"Anchor: anchor_families.json family {fid} is not of kind 'anchor'; D's families live in domain/families.json")
+            elif fid in fams:
+                self.fail(f"Anchor: anchor family {fid} has the id of a domain family (§7.3 step 4: anchors are outside D's support)")
+            else:
+                out[fid] = f
+        return out
 
     def bank(self, fams, P):
         rows, rows_seq, written = {}, {}, {}
@@ -578,7 +598,7 @@ class Checker:
             self.fail(str(e))
             self.ports_ok = False
         fams = self.domain()
-        rows = self.bank(fams, P)
+        rows = self.bank(self.with_anchor_families(fams), P)
         atom_of = self.split(rows, P)
         self.anchors(rows, atom_of)
         self.dag_units(atom_of)

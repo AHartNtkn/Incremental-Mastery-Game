@@ -130,6 +130,26 @@ class PlantedViolations(unittest.TestCase):
         self.assertTrue(any("does not follow from its inputs" in x for x in e), e)
         self.assertFalse(any("names no family" in x for x in e), e)
 
+    def _anchor_family(self, fid="anchor.add", kind="anchor"):
+        (self.p / "anchor_families.json").write_text(json.dumps([
+            {"id": fid, "kind": kind, "givens": ["a1", "b1"], "requested": "one sum", "params": {}, "checker": "sum"}]))
+        q = json.loads((self.p / "bank" / "p1.json").read_text())
+        q.update(id="pa", family=fid)
+        (self.p / "bank" / "pa.json").write_text(json.dumps(q))
+
+    def test_anchor_families_name_their_problems(self):
+        # Book I's split-anchor stage writes its anchor families beside the domain (audit S2)
+        self._anchor_family()
+        self.assertFalse(any("names no family" in x for x in self.errs()), self.errs())
+
+    def test_anchor_family_cannot_shadow_the_domain(self):
+        self._anchor_family("add2")
+        self.assertFails("has the id of a domain family")
+
+    def test_anchor_family_has_kind_anchor(self):
+        self._anchor_family(kind="family")
+        self.assertFails("is not of kind 'anchor'")
+
     def test_port_sort_undeclared(self):
         self.prod_edit('"u.write_ones": [["number"]]', '"u.write_ones": [["tally"]]')
         self.assertFails("port sort 'tally' is not in SORTS")
