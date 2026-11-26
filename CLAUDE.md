@@ -255,7 +255,7 @@ Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
 
 Tools (procedure/owners.json):
 
-- `pipeline`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/pipeline-review-3.md): ['procedure/verify.py'].
+- `pipeline`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `ask-builder`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `theory-notes`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `decisions`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
@@ -268,7 +268,7 @@ Tools (procedure/owners.json):
 - `gates`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/item-compiler-and-gates-review-2.md).
 - `dag-builder`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-review-2.md).
 - `durations`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-and-durations-review-1.md).
-- `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `research-certificates`: built; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/research-certificates-review-2.md).
 - `game-constants`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `game`: partial; builder none, reviewer none; no review recorded.
 
