@@ -210,9 +210,51 @@ def verify_reserved_root():
     initial_good = recall(cap, cutoff_age+one, False)
     completion = initial_good*initial_good/(one+initial_good)
     assert initial_good.lo > Decimal("0.79") and completion.lo > Decimal("0.34")
-    assert (I(49)/completion).hi < 145
+    retry_loss = I(49)/completion
+    assert retry_loss.hi < 138
+    assert (I(47)+retry_loss).hi < 185
     print("C2 pair reset deficit <", pair_reset_loss.hi,
-          "and recovery-attempt completion probability >", completion.lo)
+          "and recovery-attempt completion probability >", completion.lo,
+          "giving expected retry cost <", retry_loss.hi)
+
+    # Pool adjacent alternating days even across changes in the virtual plan.
+    # At a retry the representative has just lapsed from C and is fresh.
+    weak_u = log_cost + difficulty_cost*(I(10)-anchor)
+    bank_u = difficulty_cost + miss*weak_u
+    external_start = I(5)+max_u+bank_u
+    retry_start = I(5)+weak_u+bank_u
+    nonfailure = (one-miss)/I(2)
+    preparation_days = I(2)+I(2)*pair_frames
+    charge = external_start+(retry_start*(one-nonfailure)+one
+                             +alternating*preparation_days)/nonfailure
+    assert initial_good.lo > Decimal("0.5")
+    assert external_start.hi < 26 and retry_start.hi < 10
+    assert charge.hi < 43
+    # A tie forces the integrated omission tail to decay through level 398.
+    trigger_cost = I(43)
+    tail_rate = alternating/trigger_cost * (one-I(398)/trigger_cost).exp()
+    assert tail_rate.hi < Decimal("0.00000000086")
+    print("C2 pooled intervention charge <", charge.hi,
+          "and total flagged reviews/day at a four/five-root tie <", tail_rate.hi)
+
+    # A swapped bank can start an externally triggered preparation at difficulty 10.
+    # Failed enrollment retries still start with the original cooled bank.
+    exchange_charge = charge + difficulty_cost*(I(10)-anchor-one)
+    reward_slope = recall(I(23), one, False)/(I(4)*(I(9)*I(121)+one))
+    difficulty_bonus = reward_slope*I("0.0793")/I(10)
+    lost_opportunities = one+(I(5)+preparation_days/I(20500))/nonfailure
+    max_bonus = I("0.000001")*(I(10)-anchor)/I(2)
+    total_charge = exchange_charge + max_bonus*lost_opportunities
+    assert difficulty_bonus.lo > Decimal("0.000001")
+    assert nonfailure.lo > Decimal("0.49") and exchange_charge.hi < Decimal("43.2")
+    assert total_charge.hi < 44
+    assert (I(2)*max_w/I("1.05")).hi < 20500
+    usable_bank = one-miss
+    reversal_charge = (I(49)+weak_u)/usable_bank + max_bonus*(one+I(8)/usable_bank)
+    assert reversal_charge.hi < 54
+    print("C2 cap exchange: reward gain per unit of difficulty advantage >",
+          difficulty_bonus.lo, "and total charges for triggers and reversing lapses <",
+          total_charge.hi, reversal_charge.hi)
 
     outside_margin = alternating + I("0.00000009")
     assert (fresh - I(9)*I(354)*(one+one/(I(9)*I(354))).ln()).lo > outside_margin.hi
@@ -246,6 +288,20 @@ def verify_omission_price(alternating):
     assert Decimal("0.00003647") < price.lo < price.hi < base.lo
     assert (I(5)*fresh-alternating).lo > Decimal("4.9997823")
     assert (I(5)*fresh-price).hi < Decimal("4.9998875")
+    # Until the sixth report the best L1 prefix attempts a new lesson daily.
+    lesson_scale = I(9)*I("3.7145")
+    lesson_days = [lesson_scale*(one+one/(lesson_scale+I(a))).ln() for a in range(5)]
+    rho = I("0.9")
+    gain_lower = I(5)*fresh-alternating
+    gain_upper = I(5)*fresh-price
+    assert (I(5)*(fresh-lesson_days[4])).hi < (rho*fresh).lo
+    assert (I(5)*rho*fresh).hi < gain_lower.lo
+    weighted = sum((I((5-a)*(6-a))*f for a, f in enumerate(lesson_days)), I(0))
+    reward = rho*weighted/I(12)
+    report_lo = (reward-I("3.5")*gain_upper).lo
+    report_hi = (reward-I("3.5")*gain_lower).hi
+    assert Decimal("-12.4700") < report_lo < report_hi < Decimal("-12.4695")
+    print("C2 L1 optimal sixth reporting payoff between", report_lo, "and", report_hi)
     for n, ceiling in ((5, "0.000212"), (4, "0.000247")):
         half_count = I(n)/I(2)
         assert ((half_count*alternating-price)/(half_count-one)).hi < Decimal(ceiling)
@@ -287,6 +343,7 @@ def verify_lapse_reversal_cost():
     aged = I(9)*cap*(one + one/(one+I(9)*cap)).ln()
     left = Decimal(100)
     minimum = Decimal("Infinity")
+    minimum_age = Decimal("Infinity")
     while left < cap.lo:
         right = min(cap.lo, left*Decimal("1.005"))
         a, b = I(left), I(right)
@@ -297,12 +354,27 @@ def verify_lapse_reversal_cost():
             discriminant = ell*(ell-I(4)*lower)
             assert discriminant.lo > 0
             ratio = I(2)*lower/(ell-I(2)*lower+discriminant.power(I("0.5")))
+            minimum_age = min(minimum_age, (I(9)*a*ratio).lo)
             assert (aged-one/(one+ratio)).lo > 0
             excess_deficit = I(9)*a*(aged*ratio-(one+ratio).ln())
             minimum = min(minimum, excess_deficit.lo)
         left = right
     assert minimum.is_finite() and minimum > 400
+    assert minimum_age.is_finite() and minimum_age > 1450
+    # At low virtual strength either the common lapse stays ordered or the
+    # recall advantage already earned covers its conditional recovery cost.
+    s, w, age = I(163), I(188), I(1450)
+    q_s = (one+s).power(exponent)-one
+    q_w = (one+w).power(exponent)-one
+    elasticity_s = exponent*s*(one+s).power(exponent-one)/q_s
+    order_margin = (q_w/q_s).ln()-ell/I(4)*(w/s).ln()
+    earned = (age*age-one)/(I(2)*age)*I(9)*(w-s)/(I(9)*s+age)
+    assert elasticity_s.lo > (ell/I(4)).hi and order_margin.lo > 0
+    assert earned.lo > 54
     print("C2 minimum deficit preceding a potentially order-reversing review >", minimum)
+    print("C2 reversing tests require age >", minimum_age,
+          "and the earned credit at strengths 163 and 188 exceeds", earned.lo,
+          "times the common-lapse probability")
 
 
 def verify_hold_comparison():

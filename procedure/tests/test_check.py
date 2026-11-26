@@ -72,6 +72,37 @@ class PlantedViolations(unittest.TestCase):
         self.edit("bank/p1.json", lambda d: self._suppose(d, result=["x"]))
         self.assertFails("not the negation of the supposed fact")
 
+    # note 52: a positional fact stands for the figure only as a scope's supposition
+    def _positional(self, d, ref):
+        d["givens"]["pos"] = ["x"]
+        self._suppose(d, last_rule="no_such_rule", inputs=[ref, ref])
+        if ref == "arg:1":
+            d["traces"][0]["steps"][0]["inputs"] = ["given:pos"]
+
+    def test_positional_fact_carried_in(self):
+        (self.p / "productions.py").write_text((self.p / "productions.py").read_text() + "\nPOSITIONAL_FACTS = {'x'}\n")
+        self.edit("bank/p1.json", lambda d: self._positional(d, "arg:1"))
+        self.assertFails("only a scope's supposition (arg:0)")
+
+    def test_positional_fact_supposed(self):
+        (self.p / "productions.py").write_text((self.p / "productions.py").read_text() + "\nPOSITIONAL_FACTS = {'x'}\n")
+        self.edit("bank/p1.json", lambda d: self._positional(d, "arg:0"))
+        self.assertFalse(any("note 52" in x for x in self.errs()))
+
+    # note 54: a pick on an inference step
+    def test_pick_without_menu(self):
+        self.edit("bank/p1.json", lambda d: d["traces"][0]["steps"][1].update(pick={"goal": "digit", "menu": ["u.write_ones"]}))
+        self.assertFails("note 54 C1")
+
+    def test_pick_incomplete(self):
+        self.edit("bank/p1.json", lambda d: d["traces"][0]["steps"][1].update(
+            pick={"goal": "digit", "menu": ["u.write_ones", "u.carry"], "complete": False}))
+        self.assertFails("note 54 C3")
+
+    def test_free_without_class(self):
+        self.edit("bank/p1.json", lambda d: d["traces"][0]["steps"][1].update(free=" "))
+        self.assertFails("§7.12 item 3")
+
     def prod_edit(self, old, new):
         f = self.p / "productions.py"
         src = f.read_text()
@@ -80,11 +111,11 @@ class PlantedViolations(unittest.TestCase):
 
     def test_base_without_gesture(self):
         self.prod_edit(', gesture="drop_sum_tile3"', "")
-        self.assertFails("names no interface gesture")
+        self.assertFails("BASE is derived from the gestures")
 
     def test_gesture_not_base(self):
         self.prod_edit('"u.carry": dict(role="execute", arity=1, run=lambda v: v[0] // 10)', '"u.carry": dict(role="execute", arity=1, run=lambda v: v[0] // 10, gesture="g")')
-        self.assertFails("but is not in BASE")
+        self.assertFails("BASE is derived from the gestures")
 
     def test_out_of_bounds_base(self):
         self.edit("bank/p1.json", lambda d: d["traces"][0]["steps"][0].update(inputs=["given:a1", "step:s9"]))
@@ -93,23 +124,23 @@ class PlantedViolations(unittest.TestCase):
     def test_unit_from_names(self):
         # a unit declared from a topic name, used by no trace
         self.edit("split.json", lambda d: d["atoms"].update({"A.place_value": {"steps": ["topic.place_value"]}}))
-        self.assertFails("which no stored trace uses")
+        self.assertFails("not construct.split")
 
     def test_step_type_without_atom(self):
-        self.edit("split.json", lambda d: d["atoms"].pop("A.carry"))
-        self.assertFails("is in no atom")
+        self.edit("split.json", lambda d: d["atoms"].pop("u.carry"))
+        self.assertFails("not construct.split")
 
     def test_merge_of_executions(self):
         def f(d):
-            d["atoms"].pop("A.carry")
-            d["atoms"]["A.ones"]["steps"].append("u.carry")
-            d["atoms"]["A.ones"]["certificate"] = "searched"
+            d["atoms"].pop("u.carry")
+            d["atoms"]["u.write_ones"]["steps"].append("u.carry")
+            d["atoms"]["u.write_ones"]["certificate"] = "searched"
         self.edit("split.json", f)
         self.assertFails("§7.15 item 9")
 
     def test_bad_anchor(self):
-        self.edit("anchors.json", lambda d: d["anchors"].update({"A.ones": "p1"}))
-        self.assertFails("is not an anchor")
+        self.edit("anchors.json", lambda d: d["anchors"].update({"u.write_ones": "p1"}))
+        self.assertFails("not construct.anchor_order")
 
     def test_dag_unit_not_an_atom(self):
         (self.tmp / "s" / "dag.json").write_text(json.dumps({"nodes": [{"id": "n", "newUnit": "geo.perim", "components": ["geo.perim"]}]}))

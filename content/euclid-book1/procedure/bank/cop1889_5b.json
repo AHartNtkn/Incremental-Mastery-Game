@@ -12,35 +12,35 @@
    "pt": "B",
    "at": [
     -0.01,
-    0.43
+    0.465
    ]
   },
   "C": {
    "pt": "C",
    "at": [
     0.89,
-    0.43
+    0.465
    ]
   },
   "Q": {
    "pt": "Q",
    "at": [
     0.44,
-    0.43
+    0.465
    ]
   },
   "R": {
    "pt": "R",
    "at": [
     0.74,
-    0.43
+    0.465
    ]
   },
   "P": {
    "pt": "P",
    "at": [
     0.44,
-    0.78
+    0.64
    ]
   },
   "sBC": {
@@ -58,16 +58,16 @@
     "R"
    ],
    [
-    "a:PQR"
+    "a:BQP"
    ]
   ],
-  "goal": [
-   ">",
+  "h2": [
+   "=",
    [
-    "s:PR"
+    "R"
    ],
    [
-    "s:PQ"
+    "a:CQP"
    ]
   ]
  },
@@ -77,6 +77,76 @@
    "steps": [
     {
      "id": "s1",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:C",
+      "given:Q",
+      "given:P",
+      "given:R"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CQP"
+      ],
+      [
+       "a:PQR"
+      ]
+     ],
+     "reason": "R is on QC, so the angle PQR is the angle PQC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "ax.trans",
+     "inputs": [
+      "given:h2",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:PQR"
+      ]
+     ],
+     "reason": "PQ is perpendicular to BC, so the angle PQR is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s3",
      "rule": "I.17",
      "inputs": [
       "given:P",
@@ -94,51 +164,81 @@
        "a:PRQ"
       ]
      ],
-     "reason": "the angles PQR and PRQ of the triangle PQR are together less than two right angles"
-    },
-    {
-     "id": "s2",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s1",
-      "given:h1"
-     ],
-     "result": [
-      ">",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "R",
-       "a:PRQ"
+     "reason": "the angles PQR and PRQ of the triangle PQR are together less than two right angles",
+     "pick": {
+      "goal": ">:a",
+      "menu": [
+       "I.16",
+       "I.17",
+       "ax.whole_part_ang"
       ]
-     ],
-     "reason": "the angle PQR is a right angle"
-    },
-    {
-     "id": "s3",
-     "rule": "ax.cancel",
-     "inputs": [
-      "step:s2"
-     ],
-     "result": [
-      ">",
-      [
-       "R"
-      ],
-      [
-       "a:PRQ"
-      ]
-     ],
-     "reason": "take one right angle from both: the angle PRQ is less than a right angle"
+     }
     },
     {
      "id": "s4",
      "rule": "ax.subst",
      "inputs": [
       "step:s3",
-      "given:h1"
+      "step:s2"
+     ],
+     "result": [
+      ">",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:PRQ"
+      ]
+     ],
+     "reason": "the angle PQR is a right angle",
+     "pick": {
+      "goal": ">:a",
+      "menu": [
+       "I.16",
+       "I.17",
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.subtract_unequal",
+       "ax.whole_part_ang"
+      ]
+     }
+    },
+    {
+     "id": "s5",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      ">",
+      [
+       "R"
+      ],
+      [
+       "a:PRQ"
+      ]
+     ],
+     "reason": "take one right angle from both: the angle PRQ is less than a right angle",
+     "pick": {
+      "goal": ">:a",
+      "menu": [
+       "I.16",
+       "I.17",
+       "ax.add_unequal",
+       "ax.cancel",
+       "ax.subtract_unequal",
+       "ax.whole_part_ang"
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s5",
+      "step:s2"
      ],
      "result": [
       ">",
@@ -149,13 +249,28 @@
        "a:PRQ"
       ]
      ],
-     "reason": "so the angle PQR, a right angle, is greater than the angle PRQ"
+     "reason": "so the angle PQR, a right angle, is greater than the angle PRQ",
+     "pick": {
+      "goal": ">:a",
+      "menu": [
+       "I.16",
+       "I.17",
+       "ax.add_unequal",
+       "ax.cancel",
+       "ax.subst",
+       "ax.subtract_unequal",
+       "ax.whole_part_ang"
+      ]
+     }
     },
     {
-     "id": "s5",
+     "id": "s7",
      "rule": "I.19",
      "inputs": [
-      "step:s4"
+      "step:s6",
+      "given:P",
+      "given:Q",
+      "given:R"
      ],
      "result": [
       ">",
@@ -166,7 +281,15 @@
        "s:PQ"
       ]
      ],
-     "reason": "the greater angle has the greater side opposite it: PR is greater than PQ"
+     "reason": "the greater angle has the greater side opposite it: PR is greater than PQ",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.19",
+       "I.20",
+       "ax.whole_part_seg"
+      ]
+     }
     }
    ]
   }

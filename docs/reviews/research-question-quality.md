@@ -250,86 +250,23 @@ standard as Q13.
 The four conflicts the audit found in note 15 are settled in §7.17 and
 §7.16 rule 13; they are not repeated here.
 
+## After problems 45, 48 and 49
+
+2026-11-26. Graded against the standard as it stood (Q1–Q13). Each failure
+below that Q1–Q13 did not catch is ruled out by a step of the
+construction in [`docs/research-asks.md`](../research-asks.md).
+
+| Note | Finding | Item |
+|---|---|---|
+| 45 | Asked for the value of δ "given that the objective is discounted", while note 46, written the same hour, was deciding whether it is. "If note 46 concludes … Q1 is moot" poses the ask conditionally on an open question. Withdrawn three minutes after it was committed. Its banner and the δ references elsewhere pointed at 48 Q1(d), a formula the project hoped for, and had to be repointed when 48's answer showed none exists. The withdrawal also edited 48's decision table after 48 was committed. | Q3, Q19, Q12 |
+| 48 | Q2 asked for the regret of a payoff that is infinite for every policy. Q1's all-state domain also made the relative value infinite (a learned singleton at a budget that maintains nothing), and its counterexamples live at very large ages. The hazard-aware objective came from Claude's own note 46 §3, unchecked. Below the hold budget every policy has infinite deficit; a few lines settle this, and 49 §2 did, but 48 asked without it. The negative row's action left the planner with "gain loss at most N nodes", true of every policy. The 1% threshold was admitted in the latitude check as "the one free number". | Q13, Q14, Q15, Q16, Q17, Q6 |
+| 49 | The best-posed ask so far: it settles what it can first (§2), finds the regime split, sources its thresholds (×10 from note 46 §4, one node from the unit value), includes operating-point benchmarks (L2) and a finiteness table. Two failures remain. Q3 takes the worst case over every course, start state and delay "so that no horizon has to be chosen"; the answer shows every delay-blind policy then has loss 100%, witnessed by an unreachable stability of 2⁻⁴⁰⁹⁶ and courses of unbounded size, so the decision fell back to choosing among ties. Q2(b) asked "exists, finite and attained" as one part; existence and finiteness were settled, attainment stayed open after about 1,350 lines, and no row maps that combination. It also kept 48's unsourced 1%. | Q16, Q18, Q6 |
+
+The construction's table "How the construction meets the history" maps each failure to its step.
+
 ## The standard for future open problems
 
-Binding from 2026-11-25 (`decisions.md`, "Open problems meet the question
-standard"; summarized in `CLAUDE.md`). An ask that fails any item is not
-ready to send.
-
-**Q1. Decision first.** Name the decision the answer will set and where it
-will land (a rule in note 15 §7, a check, a decision, a constant in code).
-For each kind of outcome (positive, negative, partial) say what the project
-will then do. If no outcome would change a decision, do not ask.
-
-**Q2. Constraints with sources.** List every hard constraint the answer
-must respect, each with its source (decision, note, vision document). Read
-`decisions.md` for every decision that touches the decision being asked
-about, including product requirements such as player choice, honesty and
-not punishing absence, and include each as a constraint or an objective
-term.
-
-**Q3. No unfounded premises.** Every premise is either supported by a
-cited decision or result, or labelled a hypothesis. A question may not be
-posed conditionally on a hypothesis; ask whether the hypothesis holds, or
-ask unconditionally.
-
-**Q4. Terms defined.** Every term is defined in the note or by a link to
-one definition. No undefined "cost", "value of choice", "fair",
-"meaningful", "natural".
-
-**Q5. One objective, ours.** State the objective (a scalar, or a
-lexicographic order) and where it comes from. If goals conflict and a
-front is wanted, also state the rule that will pick a point on it. The
-researcher does not choose the objective.
-
-**Q6. Every parameter owned.** Each parameter the answer may depend on is
-either (a) fixed in the ask, with its value and source, or (b) part of
-what the ask asks the researcher to derive. "Declared convention" is
-allowed only with the value and the reason for it written in the ask. The
-application must never have to invent a number.
-
-**Q7. Proxies guarded.** When a measurable quantity stands for a property,
-state the property and exclude degenerate attainment (for example, a
-per-instance bound as well as a frequency). Before sending, try to meet
-the metric with a useless construction; if you can, fix the metric.
-
-**Q8. Answer form.** Say what object the answer is (rule, formula,
-algorithm, bound, counterexample), what inputs it may read, and what it
-must report when it is not exact. Partial results are listed as fallbacks
-with what each one would still decide.
-
-**Q9. No latitude clauses.** Delete "an objective you state", "whichever
-is cleanest", "if you think another is more realistic". If the
-formalization itself may be wrong, ask that as its own question with a
-criterion for "wrong".
-
-**Q10. Latitude check, recorded.** Before committing, write two different
-answers that would both comply. If they would lead to different decisions,
-tighten the ask until they cannot. Record the check in a short "Latitude
-check" paragraph at the end of the note.
-
-**Q11. Consistent with earlier asks.** Use the current binding objective,
-memory model and notation, or say what changed and cite the decision that
-changed it.
-
-**Q13. Defined on the domain.** Every quantity the ask requests (a value,
-a ratio, a regret, a bound) must be finite and well defined on the whole
-stated domain. Check it on the simplest instance in the domain (one node,
-no budget, one start state) before sending, including the tails of every
-integral and sum. If it is not, restrict the domain or change the
-quantity, and say which.
-
-**Q12. Frozen once written.** No additions after the ask is committed as
-sent. A correction is a dated addendum that says which earlier answers it
-invalidates, or a new note.
-
-The procedure-only rule (2026-11-24: no subject content, no learner data
-or experiments, answers Claude can apply alone) still applies on top of
-these.
-
-**Applying an answer.** When a resolution's rule depends on a parameter,
-the application cites where the parameter's value comes from. A value
-taken from an example in the answer is not a derivation. If no source
-fixes it, it is an open question under "How to settle an open question",
-not a default. Before calling an application done, check the applied rule
-against every decision it touches.
+**Moved 2026-11-26 to [`docs/research-asks.md`](../research-asks.md),**
+where it became a construction (steps A1–A9). Q1–Q20 are kept there as
+the properties the construction guarantees. This heading stays so that links from asks 48 and 49
+resolve. Follow that file, not earlier copies of this section.

@@ -40,6 +40,7 @@ class Trace:
         self.steps = []
         self.coords = {k: tuple(v["at"]) for k, v in givens.items() if P.is_point(v)}
         self.scope = scope    # inside a supposition (note 51): no numeric guard
+        self.points = {k: self.g(k) for k in self.coords}   # name -> the ref that put it there
 
     def g(self, name):
         return Ref(f"{'fig' if self.scope else 'given'}:{name}", self.givens[name])
@@ -60,9 +61,16 @@ class Trace:
                            "result": result, "reason": reason})
         return Ref(f"step:{sid}", result)
 
-    def step(self, rule, inputs, reason, result=None, decision=None, out=None, side=None):
+    def step(self, rule, inputs, reason, result=None, decision=None, out=None, side=None, free=None):
         prod = P.PRODUCTIONS[rule]
+        if "triangles" in prod and len(inputs) == prod["triangles"][0]:
+            # a proposition about a triangle: its vertices follow the facts
+            tris = prod["triangles"][1]([i.value for i in inputs])
+            inputs = list(inputs) + [self.points[c] for tr in tris for c in tr]
         vals = [i.value for i in inputs]
+        if rule in ("g.mark", "g.point") and P.is_point(result) and vals and "on" not in result:
+            # the objects the point is marked or taken on
+            result = dict(result, on=vals[:2] if rule == "g.mark" else vals[:1])
         if prod.get("arity") is not None and prod["arity"] != len(vals):
             raise ValueError(f"{rule}: {len(vals)} inputs, arity {prod['arity']}")
         if "run" in prod:
@@ -83,6 +91,8 @@ class Trace:
             raise ValueError(f"{rule} does not accept {result} on {vals}")
         sid = f"s{len(self.steps) + 1}"
         st = {"id": sid, "rule": rule, "inputs": [i.ref for i in inputs], "result": result, "reason": reason}
+        if free is not None:
+            st["free"] = free
         if decision is not None:
             options, feature = decision
             assert result in options
@@ -93,15 +103,22 @@ class Trace:
             if not numeric(f, self.coords):
                 raise ValueError(f"step {sid} ({rule}) states {f}, false in the figure")
         self.steps.append(st)
-        return Ref(f"step:{sid}", result)
+        ref = Ref(f"step:{sid}", result)
+        if P.is_point(result):
+            self.points[result["pt"]] = ref
+        return ref
 
 
-    def tool(self, rule, inputs, name, reason):
+    def plan(self, options, chosen, feature, reason):
+        """The choice of method where the admitted methods part (note 54 C4)."""
+        return self.step("plan", [], reason, result=chosen, decision=(options, feature))
+
+    def tool(self, rule, inputs, name, reason, free=None):
         """A construction of Book I used as a tool: the new point and its facts."""
         vals = [i.value for i in inputs]
         at, facts = P.WANT[rule](vals, name)
         res = {"pt": name, "at": [round(at[0], 12), round(at[1], 12)], "facts": facts}
-        return self.step(rule, inputs, reason, result=res)
+        return self.step(rule, inputs, reason, result=res, free=free)
 
 
 # ---------------------------------------------------------------- numeric truth
@@ -141,7 +158,12 @@ def numeric(f, m):
         if f[0] in ("=", ">"):
             a = sum(value(m, t) for t in f[1])
             b = sum(value(m, t) for t in f[2])
-            return abs(a - b) < 1e-6 if f[0] == "=" else a > b + 1e-9
+            # points are stored to 1e-9, so an angle between short lines carries an
+            # error of about 1e-9 over their length: scale the tolerance by it
+            short = min([P.dist(m[l[i]], m[l[i + 1]]) for t in f[1] + f[2] if ":" in t
+                         for l in [P.letters(t)] for i in range(len(l) - 1)] or [1.0])
+            tol = 1e-6 * max(1.0, 1e-3 / max(short, 1e-12))
+            return abs(a - b) < tol if f[0] == "=" else a > b + 1e-9
         if f[0] == "par":
             (a, b), (c, d) = f[1], f[2]
             return abs(P.cross(P.sub(m[b], m[a]), P.sub(m[d], m[c]))) < 1e-6

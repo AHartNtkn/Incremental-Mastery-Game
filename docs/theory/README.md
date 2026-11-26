@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **52**.
+Next free number: **57**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -52,8 +52,13 @@ Next free number: **52**.
 | [38](38-open-problem-hands-on-tasks.md) | Question | Answered by 38 resolution | — |
 | [38 resolution](38-hands-on-task-resolution.md) | Answer | Applied | Note 15 §7.18 (P's *Translate* step; §7.16 rule 4 and order of work point to it); `procedure/` step 5 (`translation.json`, `check.py --stage translate`); gates G11–G16. What code cannot check is in the audit. |
 | [39](39-sampling-the-domain-resolution.md) | Claude's research | Applied | Sampling the domain (S1–S5); `procedure/` step 1 artefacts; `content/grade4/DOMAIN.md`. |
-| [50](50-sampling-from-historical-papers-resolution.md) | Claude's research | Applied | Sampling when the instruments are historical papers (H1–H4); `content/euclid-book1/DOMAIN.md`. |
+| [50](50-sampling-from-historical-papers-resolution.md) | Claude's research | Applied | Sampling when the instruments are historical papers (H1–H4, H4 amended after domain review 3: a closed set of editions, every reproducing part matched in each); `content/euclid-book1/DOMAIN.md`, `content/euclid-book1/procedure/domain/search/editions.py`. |
 | [51](51-indirect-proofs-in-traces-resolution.md) | Claude's research | Applied | How a worked solution that argues by contradiction is stored and checked: `kind: "suppose"` scopes in `procedure/check.py` and `procedure/README.md`. |
+| [52](52-supposing-a-position-resolution.md) | Claude's research | Applied | An indirect proof that supposes a position the figure cannot show: the supposition alone stands for the figure (`POSITIONAL_FACTS`, `procedure/check.py`). |
+| [53](53-search-cost-of-long-items-resolution.md) | Claude's research | Answered | Search cost of long items, from note 37: with moves that read only their inputs, admitted routes use only relevant moves, forcing is a closure test, and the price grows with construction moves, not inferences. Applies at the Interfaces step. The build limit and note 37 Q3 costs are still unowned; the ask waits until an item's price exceeds a limit. |
+| [54](54-choices-at-inference-sites-resolution.md) | Claude's research | Applied | How a trace records a pick at an inference site (`pick: {goal, menu}`, step type `pick:<goal>:<rule>`) and a choice of method (a plan decision); `procedure/check.py`, `procedure/README.md`. |
+| [55](55-granted-results-and-obligations-resolution.md) | Claude's research | Applied | A result an item grants by name ("having proved", "assuming") is a premise of its statement, not a §7.12 item 4 obligation; a grant covers only what it names; `families.json` (`granted`, palette masks). |
+| [56](56-correct-by-construction-resolution.md) | Claude's research | Applied | Every check of the workflow, and the construction that replaces it: `procedure/construct.py` (B, split, anchors, selection, supports), `interfaces/src/engine/compile.ts` (items compiled from traces). Which checks stay (reproduction, oracle, judgment) and why; editing a check or constructor is a decision. Rule 12 of `CLAUDE.md`. |
 | [40](40-worked-solution-rules-review.md) | Claude's review | Applied | §7.16 rules 8–13; `procedure/check.py`, gate G10. |
 | [43](43-open-problem-declaring-the-base.md) | Question | Answered | Common base and placement without learner data. |
 | [43 resolution](43-declaring-the-base-resolution.md) | Answer | Applied | Note 15 §7.15 item 6 and §7.8 item 4; `procedure/check.py` (B = direct gesture primitives). Placement (Q3) not built. |
@@ -103,9 +108,12 @@ Next free number: **52**.
 
 ## Other files
 
+- [`../research-asks.md`](../research-asks.md): how every new open
+  problem is constructed (steps A1–A9), the note's sections, and what the
+  construction guarantees.
 - [`../reviews/research-question-quality.md`](../reviews/research-question-quality.md):
-  how well-posed each open problem was, the failure patterns, and the
-  binding standard (Q1–Q12) every new open problem must meet.
+  how well-posed each open problem was (1–44, then 45, 48 and 49) and the
+  failure patterns behind the standard.
 
 - [`certificates/`](certificates/): computer-checked certificates cited by
   the scheduler and Book I notes.

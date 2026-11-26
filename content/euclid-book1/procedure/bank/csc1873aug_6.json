@@ -5,7 +5,8 @@
  "params": {
   "side": 0.4,
   "turn_deg": 0,
-  "BE_over_side": 0.6
+  "BE_over_side": 0.6,
+  "mirror": false
  },
  "givens": {
   "A": {
@@ -71,23 +72,34 @@
   "h1": [
    "sq",
    "ABCD"
-  ],
-  "goal": [
-   ">",
-   [
-    "s:AF"
-   ],
-   [
-    "s:AC"
-   ]
   ]
  },
  "traces": [
   {
    "method": "angles",
+   "case": "F on DC produced",
    "steps": [
     {
      "id": "s1",
+     "rule": "rec.on_line",
+     "inputs": [
+      "given:F",
+      "given:D",
+      "given:C",
+      "given:B",
+      "given:C"
+     ],
+     "result": "DC",
+     "reason": "F is on DC produced: the triangle to use is ADC, whose side DC is produced to F",
+     "kind": "decision",
+     "options": [
+      "DC",
+      "BC"
+     ],
+     "feature": "which side of the square, produced beyond C, the point F lies on"
+    },
+    {
+     "id": "s2",
      "rule": "g.join",
      "inputs": [
       "given:A",
@@ -99,7 +111,7 @@
      "reason": "join the diagonal AC"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "I.16",
      "inputs": [
       "given:A",
@@ -127,10 +139,18 @@
        ]
       ]
      ],
-     "reason": "DC of the triangle ADC is produced to F, so the exterior angle ACF is greater than the interior opposite angle ADC"
+     "reason": "DC of the triangle ADC is produced to F, so the exterior angle ACF is greater than the interior opposite angle ADC",
+     "pick": {
+      "goal": ">:a",
+      "menu": [
+       "I.16",
+       "I.17",
+       "ax.whole_part_ang"
+      ]
+     }
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "def.square",
      "inputs": [
       "given:h1"
@@ -144,14 +164,31 @@
        "a:ADC"
       ]
      ],
-     "reason": "ADC is an angle of the square, a right angle"
+     "reason": "ADC is an angle of the square, a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "ax.subst",
      "inputs": [
-      "step:s2#1",
-      "step:s3"
+      "step:s3#1",
+      "step:s4"
      ],
      "result": [
       ">",
@@ -162,10 +199,20 @@
        "R"
       ]
      ],
-     "reason": "so the angle ACF is greater than a right angle"
+     "reason": "so the angle ACF is greater than a right angle",
+     "pick": {
+      "goal": ">:a",
+      "menu": [
+       "I.16",
+       "I.17",
+       "ax.add_unequal",
+       "ax.subst",
+       "ax.whole_part_ang"
+      ]
+     }
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "I.17",
      "inputs": [
       "given:A",
@@ -183,10 +230,19 @@
        "a:AFC"
       ]
      ],
-     "reason": "the angles ACF and AFC of the triangle ACF are together less than two right angles"
+     "reason": "the angles ACF and AFC of the triangle ACF are together less than two right angles",
+     "pick": {
+      "goal": ">:a",
+      "menu": [
+       "I.16",
+       "I.17",
+       "ax.add_unequal",
+       "ax.whole_part_ang"
+      ]
+     }
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "ax.common",
      "inputs": [
       "given:A",
@@ -202,14 +258,31 @@
        "a:AFC"
       ]
      ],
-     "reason": "the angle AFC"
+     "reason": "the angle AFC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "ax.add_unequal",
      "inputs": [
-      "step:s4",
-      "step:s6"
+      "step:s5",
+      "step:s7"
      ],
      "result": [
       ">",
@@ -222,51 +295,84 @@
        "a:AFC"
       ]
      ],
-     "reason": "add the angle AFC to both: ACF and AFC together are greater than a right angle and AFC"
-    },
-    {
-     "id": "s8",
-     "rule": "ax.trans_unequal",
-     "inputs": [
-      "step:s5",
-      "step:s7"
-     ],
-     "result": [
-      ">",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "R",
-       "a:AFC"
+     "reason": "add the angle AFC to both: ACF and AFC together are greater than a right angle and AFC",
+     "pick": {
+      "goal": ">:a",
+      "menu": [
+       "I.16",
+       "I.17",
+       "ax.add_unequal",
+       "ax.whole_part_ang"
       ]
-     ],
-     "reason": "so two right angles are greater than a right angle and the angle AFC"
+     }
     },
     {
      "id": "s9",
-     "rule": "ax.cancel",
+     "rule": "ax.trans_unequal",
      "inputs": [
+      "step:s6",
       "step:s8"
      ],
      "result": [
       ">",
       [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:AFC"
+      ]
+     ],
+     "reason": "so two right angles are greater than a right angle and the angle AFC",
+     "pick": {
+      "goal": ">:a",
+      "menu": [
+       "I.16",
+       "I.17",
+       "ax.add_unequal",
+       "ax.cancel",
+       "ax.subtract_unequal",
+       "ax.trans_unequal",
+       "ax.whole_part_ang"
+      ]
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      ">",
+      [
        "R"
       ],
       [
        "a:AFC"
       ]
      ],
-     "reason": "take a right angle from both: the angle AFC is less than a right angle"
+     "reason": "take a right angle from both: the angle AFC is less than a right angle",
+     "pick": {
+      "goal": ">:a",
+      "menu": [
+       "I.16",
+       "I.17",
+       "ax.add_unequal",
+       "ax.cancel",
+       "ax.subtract_unequal",
+       "ax.trans_unequal",
+       "ax.whole_part_ang"
+      ]
+     }
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "ax.trans_unequal",
      "inputs": [
-      "step:s4",
-      "step:s9"
+      "step:s5",
+      "step:s10"
      ],
      "result": [
       ">",
@@ -277,13 +383,28 @@
        "a:AFC"
       ]
      ],
-     "reason": "so the angle ACF, greater than a right angle, is greater than the angle AFC"
+     "reason": "so the angle ACF, greater than a right angle, is greater than the angle AFC",
+     "pick": {
+      "goal": ">:a",
+      "menu": [
+       "I.16",
+       "I.17",
+       "ax.add_unequal",
+       "ax.cancel",
+       "ax.subtract_unequal",
+       "ax.trans_unequal",
+       "ax.whole_part_ang"
+      ]
+     }
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "I.19",
      "inputs": [
-      "step:s10"
+      "step:s11",
+      "given:A",
+      "given:C",
+      "given:F"
      ],
      "result": [
       ">",
@@ -294,7 +415,15 @@
        "s:AC"
       ]
      ],
-     "reason": "the greater angle has the greater side opposite it: AF is greater than AC"
+     "reason": "the greater angle has the greater side opposite it: AF is greater than AC",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.19",
+       "I.20",
+       "ax.whole_part_seg"
+      ]
+     }
     }
    ]
   }

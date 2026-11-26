@@ -41,13 +41,6 @@
     0.8
    ]
   },
-  "O": {
-   "pt": "O",
-   "at": [
-    0.511656885,
-    0.482373163
-   ]
-  },
   "sAB": {
    "seg": "AB"
   },
@@ -59,42 +52,7 @@
   },
   "sDA": {
    "seg": "AD"
-  },
-  "sAO": {
-   "seg": "AO"
-  },
-  "sBO": {
-   "seg": "BO"
-  },
-  "h1": [
-   "=",
-   [
-    "a:BAO"
-   ],
-   [
-    "a:DAO"
-   ]
-  ],
-  "h2": [
-   "=",
-   [
-    "a:ABO"
-   ],
-   [
-    "a:CBO"
-   ]
-  ],
-  "goal": [
-   "=",
-   [
-    "a:ADC",
-    "a:BCD"
-   ],
-   [
-    "a:AOB",
-    "a:AOB"
-   ]
-  ]
+  }
  },
  "traces": [
   {
@@ -102,149 +60,557 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "fig.ang_sum",
+     "rule": "c.I9",
      "inputs": [
       "given:D",
       "given:A",
-      "given:B",
-      "given:O"
+      "given:B"
      ],
-     "result": [
-      "=",
-      [
-       "a:BAD"
+     "result": {
+      "pt": "K",
+      "at": [
+       0.393739070672,
+       0.3903057157
       ],
-      [
-       "a:BAO",
-       "a:DAO"
+      "facts": [
+       [
+        "=",
+        [
+         "a:BAK"
+        ],
+        [
+         "a:DAK"
+        ]
+       ]
       ]
-     ],
-     "reason": "AO lies inside the angle DAB, so that angle is made up of DAO and OAB"
+     },
+     "reason": "bisect the angle DAB: AK is its bisector",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "ax.common",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
     },
     {
      "id": "s2",
-     "rule": "ax.common",
+     "rule": "c.I9",
      "inputs": [
-      "given:O",
       "given:A",
-      "given:B"
+      "given:B",
+      "given:C"
      ],
-     "result": [
-      "=",
-      [
-       "a:BAO"
+     "result": {
+      "pt": "L",
+      "at": [
+       0.635406867701,
+       0.37909435382
       ],
-      [
-       "a:BAO"
+      "facts": [
+       [
+        "=",
+        [
+         "a:ABL"
+        ],
+        [
+         "a:CBL"
+        ]
+       ]
       ]
-     ],
-     "reason": "the angle OAB"
+     },
+     "reason": "bisect the angle ABC: BL is its bisector",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
     },
     {
      "id": "s3",
-     "rule": "ax.add",
+     "rule": "g.produce",
      "inputs": [
-      "given:h1",
-      "step:s2"
+      "given:A",
+      "step:s1"
      ],
-     "result": [
-      "=",
-      [
-       "a:BAO",
-       "a:BAO"
-      ],
-      [
-       "a:BAO",
-       "a:DAO"
+     "result": {
+      "ray": [
+       "A",
+       "K"
       ]
-     ],
-     "reason": "add the angle OAB to the equal angles DAO and OAB"
+     },
+     "reason": "draw the bisector from A and produce it"
     },
     {
      "id": "s4",
-     "rule": "ax.trans",
+     "rule": "g.produce",
      "inputs": [
-      "step:s1",
-      "step:s3"
+      "given:B",
+      "step:s2"
      ],
-     "result": [
-      "=",
-      [
-       "a:BAD"
-      ],
-      [
-       "a:BAO",
-       "a:BAO"
+     "result": {
+      "ray": [
+       "B",
+       "L"
       ]
-     ],
-     "reason": "so the angle DAB is twice the angle OAB"
+     },
+     "reason": "draw the bisector from B and produce it"
     },
     {
      "id": "s5",
-     "rule": "fig.ang_sum",
+     "rule": "g.mark",
      "inputs": [
+      "step:s3",
+      "step:s4",
       "given:A",
+      "step:s1",
       "given:B",
-      "given:C",
-      "given:O"
+      "step:s2"
      ],
-     "result": [
-      "=",
-      [
-       "a:ABC"
+     "result": {
+      "pt": "O",
+      "at": [
+       0.511656885,
+       0.482373163
       ],
-      [
-       "a:ABO",
-       "a:CBO"
+      "on": [
+       {
+        "ray": [
+         "A",
+         "K"
+        ]
+       },
+       {
+        "ray": [
+         "B",
+         "L"
+        ]
+       }
       ]
-     ],
-     "reason": "BO lies inside the angle ABC, so that angle is made up of ABO and OBC"
+     },
+     "reason": "mark O where the two bisectors meet"
     },
     {
      "id": "s6",
-     "rule": "ax.common",
+     "rule": "fig.same_angle",
      "inputs": [
+      "step:s1",
       "given:A",
-      "given:B",
-      "given:O"
+      "given:D",
+      "step:s5"
      ],
      "result": [
       "=",
       [
-       "a:ABO"
+       "a:DAK"
       ],
       [
-       "a:ABO"
+       "a:DAO"
       ]
      ],
-     "reason": "the angle ABO"
+     "reason": "O is on AK, so the angle DAO is the angle DAK",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s7",
-     "rule": "ax.add",
+     "rule": "fig.same_angle",
      "inputs": [
-      "given:h2",
+      "step:s1",
+      "given:A",
+      "given:B",
+      "step:s5"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAK"
+      ],
+      [
+       "a:BAO"
+      ]
+     ],
+     "reason": "and the angle OAB is the angle KAB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s1#0",
       "step:s6"
      ],
      "result": [
       "=",
       [
-       "a:ABO",
+       "a:BAK"
+      ],
+      [
+       "a:DAO"
+      ]
+     ],
+     "reason": "put DAO for DAK",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s8",
+      "step:s7"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAO"
+      ],
+      [
+       "a:DAO"
+      ]
+     ],
+     "reason": "put OAB for KAB: the angles DAO and OAB are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s2",
+      "given:B",
+      "given:A",
+      "step:s5"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABL"
+      ],
+      [
        "a:ABO"
+      ]
+     ],
+     "reason": "O is on BL, so the angle ABO is the angle ABL",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s2",
+      "given:B",
+      "given:C",
+      "step:s5"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CBL"
+      ],
+      [
+       "a:CBO"
+      ]
+     ],
+     "reason": "and the angle OBC is the angle LBC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s2#0",
+      "step:s10"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABO"
+      ],
+      [
+       "a:CBL"
+      ]
+     ],
+     "reason": "put ABO for ABL",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s12",
+      "step:s11"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABO"
+      ],
+      [
+       "a:CBO"
+      ]
+     ],
+     "reason": "put OBC for LBC: the angles ABO and OBC are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:D",
+      "given:A",
+      "given:B",
+      "step:s5"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAD"
+      ],
+      [
+       "a:BAO",
+       "a:DAO"
+      ]
+     ],
+     "reason": "AO lies inside the angle DAB, so that angle is made up of DAO and OAB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s14",
+      "step:s9"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAD"
+      ],
+      [
+       "a:BAO",
+       "a:BAO"
+      ]
+     ],
+     "reason": "put OAB for its equal DAO: the angle DAB is twice the angle OAB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s16",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:C",
+      "step:s5"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABC"
       ],
       [
        "a:ABO",
        "a:CBO"
       ]
      ],
-     "reason": "add the angle ABO to the equal angles ABO and OBC"
+     "reason": "BO lies inside the angle ABC, so that angle is made up of ABO and OBC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s8",
-     "rule": "ax.trans",
+     "id": "s17",
+     "rule": "ax.subst",
      "inputs": [
-      "step:s5",
-      "step:s7"
+      "step:s16",
+      "step:s13"
      ],
      "result": [
       "=",
@@ -256,16 +622,82 @@
        "a:ABO"
       ]
      ],
-     "reason": "so the angle ABC is twice the angle ABO"
+     "reason": "put ABO for its equal OBC: the angle ABC is twice the angle ABO",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s9",
-     "rule": "I.32.quad",
+     "id": "s18",
+     "rule": "I.32.cor1",
      "inputs": [
       "given:A",
       "given:B",
       "given:C",
       "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "R",
+       "R",
+       "R",
+       "a:ABC",
+       "a:ADC",
+       "a:BAD",
+       "a:BCD"
+      ]
+     ],
+     "reason": "the interior angles of the four-sided figure ABCD, with four right angles, equal eight right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s19",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s18"
      ],
      "result": [
       "=",
@@ -282,14 +714,32 @@
        "a:BCD"
       ]
      ],
-     "reason": "the four angles of the four-sided figure ABCD together equal four right angles"
+     "reason": "take four right angles from both: the four angles of ABCD together equal four right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s10",
+     "id": "s20",
      "rule": "ax.subst",
      "inputs": [
-      "step:s9",
-      "step:s4"
+      "step:s19",
+      "step:s15"
      ],
      "result": [
       "=",
@@ -307,14 +757,33 @@
        "a:BCD"
       ]
      ],
-     "reason": "put twice OAB for the angle DAB"
+     "reason": "put twice OAB for the angle DAB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s11",
+     "id": "s21",
      "rule": "ax.subst",
      "inputs": [
-      "step:s10",
-      "step:s8"
+      "step:s20",
+      "step:s17"
      ],
      "result": [
       "=",
@@ -333,13 +802,32 @@
        "a:BCD"
       ]
      ],
-     "reason": "put twice ABO for the angle ABC"
+     "reason": "put twice ABO for the angle ABC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s12",
+     "id": "s22",
      "rule": "I.32.sum",
      "inputs": [
-      "given:O",
+      "step:s5",
       "given:A",
       "given:B"
      ],
@@ -355,13 +843,31 @@
        "a:BAO"
       ]
      ],
-     "reason": "the three angles of the triangle AOB together equal two right angles"
+     "reason": "the three angles of the triangle AOB together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s13",
+     "id": "s23",
      "rule": "ax.doubles",
      "inputs": [
-      "step:s12"
+      "step:s22"
      ],
      "result": [
       "=",
@@ -380,14 +886,32 @@
        "a:BAO"
       ]
      ],
-     "reason": "doubling: twice these three angles equal four right angles"
+     "reason": "doubling: twice these three angles equal four right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s14",
+     "id": "s24",
      "rule": "ax.trans",
      "inputs": [
-      "step:s11",
-      "step:s13"
+      "step:s21",
+      "step:s23"
      ],
      "result": [
       "=",
@@ -408,13 +932,32 @@
        "a:BAO"
       ]
      ],
-     "reason": "both equal four right angles"
+     "reason": "both equal four right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s15",
+     "id": "s25",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s14"
+      "step:s24"
      ],
      "result": [
       "=",
@@ -427,7 +970,26 @@
        "a:AOB"
       ]
      ],
-     "reason": "take twice OAB and twice ABO from both: twice the angle AOB equals the angles BCD and CDA together"
+     "reason": "take twice OAB and twice ABO from both: twice the angle AOB equals the angles BCD and CDA together",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     }
    ]
   }

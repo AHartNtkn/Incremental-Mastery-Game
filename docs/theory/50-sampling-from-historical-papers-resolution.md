@@ -109,10 +109,20 @@ matches in every admissible edition; one admissible edition in which it does
 not match makes it using or new, and its requested result is then the
 reading of the editions in which it does not match (when those readings
 differ, each is its own problem, and they share the part's weight equally).
-The enunciations of the text's propositions and their numbering are common
+~~The enunciations of the text's propositions and their numbering are common
 to every edition, so a match against an enunciation holds in all of them;
 only corollaries, printed proofs and pointer requests need editions
-examined. The class
+examined.~~ (Struck 2026-11-26 after domain review 3: reading the editions
+showed rewording, renumbering and omitted proofs.) The editions examined
+are the editions of the text among the documents of the stored search
+(H3), each dated by the date that search gives, so two builders examine
+the same list. Every part classed reproducing is matched against every
+admissible edition, enunciations included. A request in a paper to define
+or distinguish a term presupposes that the text uses it, so an edition
+that does not use the term is not consistent with that publisher's papers.
+When a request (or one reading of it) asks for several results, each is
+its own requested result (note 39 S4) and they share that request's
+weight equally. The class
 is recorded on the item row. The declared weights then apply per class.
 Within a class, each item keeps weight 1 (S1, S2), except that items a form
 sets as alternatives ("answer either 8 or 9") share the weight of the one

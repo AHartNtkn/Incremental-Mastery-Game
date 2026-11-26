@@ -48,37 +48,70 @@ paper. Nothing found says whether (b) is a second 1873 sitting or a
 misdated paper of another year. It falls in the same version either way
 (its rubric names the same scope), so the question does not change D.
 
-**Editions (H4, as amended).** Each publisher's text is fixed by its own
-evidence:
+**Editions (H4, as amended after domain review 3).** The editions examined
+are the editions of Book I among the documents of the stored search (H3),
+each dated by the date the search gives. `procedure/domain/search/editions.py`
+lists them and checks every reproducing part against each admissible
+edition; `search/by_hand.tsv` records every verdict read by hand, with the
+line numbers it rests on (rerun: `python3 -I editions.py <OCR folder>`).
 
-- `ONT-2C`: the papers cite "(26, I.)", "Proposition XXXII." and "the 12th
-  Axiom", the numbering of Simson's text, which the period's school
-  editions of that text (Simson, Potts, Todhunter, and Smith's Toronto
-  edition) share. The one part whose class could depend on the edition,
-  the proof of I.32 Cor. 2, is printed in all four, so it is reproducing.
-- `CSC-FA`: the papers cite nothing; their enunciations are Simson's words.
-  Every R part on them is an enunciation or definition, which reads the
-  same in every edition of Simson's text.
-- `COP-2C`: the 1888 paper asks for I.13 "and its corollaries", so the
-  College's admissible editions are those, published by the administration,
-  that print corollaries to I.13. Simson's, Todhunter's and Layng's do not,
-  so they are not admissible. Two that do were examined: Mackay (1887;
-  `b1t3elementsofeuclid00mack`) prints two corollaries with their proofs,
-  and Hall and Stevens (first edition 1888, preface dated July 1888;
-  read in the 1892 reprint `elementseuclidv01simsgoog`) prints one,
-  "angles which are complementary or supplementary to the same angle are
-  equal to one another", with no proof. Read by clause (d) in each, the
-  1888 part is reproducing in Mackay and not in Hall and Stevens, so it is
-  using or new, read as Hall and Stevens's corollary (family
-  `supplements_of_same_angle_equal`). The 1889 request to prove the I.6
-  corollary "after the manner of Euclid's sixth proposition" asks for a
-  proof neither admissible edition prints (Mackay states the corollary
-  alone; Hall and Stevens gives "Hence"), so it is using or new under
-  clause (c) (family `equiangular_is_equilateral`). Every other R part on
-  these papers is an enunciation of a proposition, a definition, or the
-  meaning of a term; enunciations and their numbering are common to every
-  edition, and meanings need no edition (H4 (b)). The COP `ref` values
-  name the clause, not an edition's numbering.
+- *Edition of the text:* a title naming Euclid that prints Book I in
+  Euclid's order with proofs (I.1 and I.47 found, numbered 47). Keys,
+  enunciation lists, rearranged texts, direct-proof texts, Books IV–XII
+  only, and Epitomes that omit proofs are not editions. 123 qualify.
+- *Admissible for a publisher:* dated no later than the paper, and
+  consistent with that publisher's papers. `ONT-2C` cites "the 12th Axiom"
+  as the parallels axiom, so editions numbering the axioms otherwise
+  (Playfair's, Law's, Pryde's) are out: 34 admissible for 1873–1874, 35 for
+  1875. `CSC-FA` asks to define a rhombus and uses the term, so editions
+  that never use it (Law Part I, Elrington) are out: 39. `COP-2C` asks for
+  I.13 "and its corollaries", so editions printing no corollary to I.13
+  are out: 20.
+
+Results:
+
+- 1,064 part–edition pairs matched by the script, 288 meaning requests
+  (H4 (b)), and 425 read by hand as matching. Rewording, OCR damage and
+  renumbering account for every pair the script missed.
+- `ONT-2C 1873 (b) 2d` asks for the proposition in which the 12th Axiom is
+  first used. Green's *Gradations* (two copies) first cites it in an added
+  lemma before I.27. Read by clause (d), that is a statement Green prints,
+  so the part is reproducing in Green too.
+- `ONT-2C 1875 5` (deduce I.32 Cor. 2) is printed with a proof in 34 of the
+  35 admissible editions; Lowres (1852) prints the corollary without
+  proof. The part is therefore using or new (family
+  `exterior_angles_four_right`).
+- `COP-2C 1888 3b` ("prove also its corollaries", read by clause (d) in
+  each of the 20 editions): Mackay (ten copies) prints two corollaries
+  with proofs and Playfair (four copies) one with its reason, so those
+  readings are reproducing. Law (1860) and Elrington (1872) print three
+  without proof; Lowres (1852) and Wallace (1855) two; Casey (1885) five.
+  The part is using or new, with three readings that share its weight
+  (⅓ each), and each corollary of a reading shares that reading's share:
+
+  | Reading | Results (family) | Weight each |
+  |---|---|---|
+  | Law, Elrington | lines on one side (`angles_on_one_side_two_right`), two lines cutting (`intersecting_lines_four_right`), lines about a point (`angles_about_point_four_right`) | 1/9 |
+  | Lowres, Wallace | lines on one side, lines about a point | 1/6 |
+  | Casey | `supplemental_angles_two_right`, `no_common_segment`, `bisector_bisects_reentrant`, `bisectors_of_supplements_right`, `half_difference_of_supplements` | 1/15 |
+
+  The earlier reading through Hall and Stevens (1888) is withdrawn: that
+  edition is not among the documents of the stored search.
+- `CSC-FA 1874-01 6` speaks of "a rectangle". The admissible editions
+  define the term two ways (`search/rectangle.tsv`): 29 in Book II Def. 1
+  as a right-angled parallelogram, three (1852, 1860, 1869) as the oblong
+  of Book I, with all its angles right angles but not all its sides
+  equal; one (1854) prints both, and in six no definition was found. The
+  two readings give different hypotheses, so each is its own problem and
+  they share the part's weight, ½ each: `rectangle_point_squares` (a
+  parallelogram with one right angle; the others by I.29) and
+  `rectangle_point_squares_oblong` (four right angles; the parallels by
+  I.28; width and height unequal).
+- `COP-2C 1889 2` asks for a proof "after the manner of" I.6, which is not
+  under clause (c) in any edition, so it stays using or new
+  (`equiangular_is_equilateral`).
+
+The `ref` column names the statement matched (for `COP-2C`, the clause).
 
 **Left out, with the reason** (one row per form in
 `procedure/domain/dropped.csv`, 99 rows, with the document, the tag as
@@ -142,7 +175,9 @@ reproducing parts, the statement matched are in `items.csv` (`class`,
 `ref`); where a part's class needed an argument beyond a match, it is in
 `class_reason`. Reproducing parts stay in `items.csv` with weight 0 and
 `in_scope = no`. Every other part has weight 1, or ½ for each of two
-alternatives, and a family.
+alternatives, and a family; a part read differently in different editions
+has one row per reading and requested result (`reading` column), sharing
+the part's weight.
 
 The source's format is not the problem (S5). Every item here is a written
 answer, so there are no options to drop. Two items on one form were set as
@@ -165,17 +200,33 @@ the one slot's weight, ½ each (H4, as amended).
   of lengths are bounded by the length boxes (sides in [0.1, 0.5] give
   ratios from 1/5 to 5); points the item calls "any" or "given" are placed
   in the figure's own frame, with a range reaching one figure-width beyond
-  every side and including its sides and vertices. Position and scale are free, and the canvas fixes them at
+  every side and including its sides and vertices, unless the item's own
+  words exclude a place (`rectangle_point_squares`: P is joined to the four
+  corners, and a straight line joins two different points, so P is not a
+  corner). Position and scale are free, and the canvas fixes them at
   translation.
+- A construction the item's hypothesis states as made ("if AD be joined",
+  "perpendiculars be let fall", "the middle points are joined") is part of
+  the given figure: its lines are given segments, and what the hypothesis
+  says of them is a given fact. A construction the item tells the learner
+  to make ("cut off AD ... and join BD", "draw a straight line"), and every
+  line the proof needs besides, is a step on the trace.
+- A result the item grants by name ("having proved this proposition",
+  "assuming Proposition XXXII") is in the family's palette and recorded as
+  `granted`; a statement it does not name, such as a corollary of the
+  granted proposition, is masked when it contains the requested result
+  ([note 55](../../docs/theory/55-granted-results-and-obligations-resolution.md)).
 - `procedure/domain/dropped.csv`: every form seen and left out, with the
   rule.
 
 ## Counts
 
-9 forms, 82 item parts under a kept tag: 57 reproducing (weight 0) and 25
-using or new, in 25 families (23 at weight 1, 2 alternatives at ½). 12
-further rows are the Ontario questions outside the Book I run
-(`tag_kept = no`).
+9 forms, 92 rows under a kept tag: 56 reproducing parts (weight 0) and 36
+rows in the support of D. Those are 24 parts at weight 1 or ½ (two
+alternatives), the 2 reading rows of `CSC-FA 1874-01 6` (½ each), and the
+10 result rows of the three readings of `COP-2C 1888 3b`, which together
+carry that part's weight 1. Total weight 25, in 34 families. 12 further rows are the Ontario questions outside the
+Book I run (`tag_kept = no`).
 
 ## Reviews
 

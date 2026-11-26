@@ -1556,7 +1556,8 @@ open; [note 28](28-gates-generators-ties-resolution.md) answers. The rules:
    to the item's goal and its premises into the item's givens (premise
    weakening, guards hold). Then forbid every citation that reaches an
    obligation in the justification graph, on every route the checker
-   accepts. For a family, check per realization, or prove no realization
+   accepts. A result the statement grants by name is a premise, not an
+   obligation ([note 55](55-granted-results-and-obligations-resolution.md)). For a family, check per realization, or prove no realization
    both matches r and cites some u ⇝* r.
 5. **A plan is keyed by its fully expanded typed body.** Splice each
    transparent tool's registered body at its call site, with fresh local

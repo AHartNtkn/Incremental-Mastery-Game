@@ -79,10 +79,6 @@
    [
     "s:DO"
    ]
-  ],
-  "goal": [
-   "pg",
-   "ABCD"
   ]
  },
  "traces": [
@@ -108,7 +104,23 @@
        "a:COD"
       ]
      ],
-     "reason": "AC and BD cut at O, so the vertical angles AOB and COD are equal"
+     "reason": "AC and BD cut at O, so the vertical angles AOB and COD are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s2",
@@ -116,7 +128,13 @@
      "inputs": [
       "given:h1",
       "given:h2",
-      "step:s1"
+      "step:s1",
+      "given:A",
+      "given:B",
+      "given:O",
+      "given:C",
+      "given:D",
+      "given:O"
      ],
      "result": [
       [
@@ -156,7 +174,25 @@
        ]
       ]
      ],
-     "reason": "the triangles AOB and COD have two sides and the included angle equal, so the angles OAB and OCD are equal"
+     "reason": "the triangles AOB and COD have two sides and the included angle equal, so the angles OAB and OCD are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s3",
@@ -176,7 +212,26 @@
        "a:BAO"
       ]
      ],
-     "reason": "O is on AC, so the angle OAB is the angle CAB"
+     "reason": "O is on AC, so the angle OAB is the angle CAB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.8",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s4",
@@ -196,7 +251,27 @@
        "a:DCO"
       ]
      ],
-     "reason": "and the angle OCD is the angle ACD"
+     "reason": "and the angle OCD is the angle ACD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.8",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s5",
@@ -214,7 +289,27 @@
        "a:DCO"
       ]
      ],
-     "reason": "so the angle CAB equals the angle OCD"
+     "reason": "so the angle CAB equals the angle OCD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.8",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s6",
@@ -232,7 +327,27 @@
        "a:BAC"
       ]
      ],
-     "reason": "and so the alternate angles CAB and ACD are equal"
+     "reason": "and so the alternate angles CAB and ACD are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.8",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s7",
@@ -251,7 +366,14 @@
       "AB",
       "CD"
      ],
-     "reason": "AC falls on AB and CD making the alternate angles equal, so AB is parallel to CD"
+     "reason": "AC falls on AB and CD making the alternate angles equal, so AB is parallel to CD",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.27",
+       "c.I31.line"
+      ]
+     }
     },
     {
      "id": "s8",
@@ -272,7 +394,27 @@
        "a:BOC"
       ]
      ],
-     "reason": "the vertical angles AOD and COB are equal"
+     "reason": "the vertical angles AOD and COB are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.8",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s9",
@@ -280,7 +422,13 @@
      "inputs": [
       "given:h1",
       "given:h2",
-      "step:s8"
+      "step:s8",
+      "given:A",
+      "given:D",
+      "given:O",
+      "given:B",
+      "given:C",
+      "given:O"
      ],
      "result": [
       [
@@ -320,7 +468,27 @@
        ]
       ]
      ],
-     "reason": "the triangles AOD and COB have two sides and the included angle equal, so the angles OAD and OCB are equal"
+     "reason": "the triangles AOD and COB have two sides and the included angle equal, so the angles OAD and OCB are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.8",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s10",
@@ -340,7 +508,27 @@
        "a:DAO"
       ]
      ],
-     "reason": "the angle OAD is the angle CAD"
+     "reason": "the angle OAD is the angle CAD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.8",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s11",
@@ -360,7 +548,27 @@
        "a:BCO"
       ]
      ],
-     "reason": "the angle OCB is the angle ACB"
+     "reason": "the angle OCB is the angle ACB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.8",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s12",
@@ -378,7 +586,27 @@
        "a:CAD"
       ]
      ],
-     "reason": "so the angle CAD equals the angle OCB"
+     "reason": "so the angle CAD equals the angle OCB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.8",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s13",
@@ -396,7 +624,27 @@
        "a:CAD"
       ]
      ],
-     "reason": "and so the alternate angles CAD and ACB are equal"
+     "reason": "and so the alternate angles CAD and ACB are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.8",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s14",
@@ -415,7 +663,14 @@
       "AD",
       "BC"
      ],
-     "reason": "AC falls on AD and CB making the alternate angles equal, so AD is parallel to BC"
+     "reason": "AC falls on AD and CB making the alternate angles equal, so AD is parallel to BC",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.27",
+       "c.I31.line"
+      ]
+     }
     },
     {
      "id": "s15",

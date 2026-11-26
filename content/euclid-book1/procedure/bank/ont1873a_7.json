@@ -54,15 +54,6 @@
    "par",
    "AB",
    "CD"
-  ],
-  "goal": [
-   "=",
-   [
-    "q:ADNM"
-   ],
-   [
-    "q:BCNM"
-   ]
   ]
  },
  "traces": [
@@ -94,7 +85,15 @@
        ]
       ]
      },
-     "reason": "bisect AB at M"
+     "reason": "bisect AB at M",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "c.I1",
+       "c.I10"
+      ]
+     }
     },
     {
      "id": "s2",
@@ -121,7 +120,16 @@
        ]
       ]
      },
-     "reason": "bisect DC at N"
+     "reason": "bisect DC at N",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "fig.seg_sum"
+      ]
+     }
     },
     {
      "id": "s3",
@@ -181,7 +189,15 @@
        "t:BCM"
       ]
      ],
-     "reason": "AM equals MB on the straight line AB, and D, C are on its parallel: the triangles AMD and MBC are equal"
+     "reason": "AM equals MB on the straight line AB, and D, C are on its parallel: the triangles AMD and MBC are equal",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "fig.area_split_tri"
+      ]
+     }
     },
     {
      "id": "s7",
@@ -207,7 +223,15 @@
        "t:DMN"
       ]
      ],
-     "reason": "DN equals NC on the straight line DC, and M is on its parallel: the triangles DNM and NCM are equal"
+     "reason": "DN equals NC on the straight line DC, and M is on its parallel: the triangles DNM and NCM are equal",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "fig.area_split_tri"
+      ]
+     }
     },
     {
      "id": "s8",
@@ -227,7 +251,15 @@
        "t:CMN"
       ]
      ],
-     "reason": "add the equals: AMD and DNM together equal MBC and NCM together"
+     "reason": "add the equals: AMD and DNM together equal MBC and NCM together",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "ax.add",
+       "fig.area_split_tri"
+      ]
+     }
     },
     {
      "id": "s9",
@@ -273,7 +305,14 @@
        "t:CMN"
       ]
      ],
-     "reason": "MC divides MBCN into the triangles MBC and MCN"
+     "reason": "MC divides MBCN into the triangles MBC and MCN",
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "ax.trans",
+       "fig.area_split"
+      ]
+     }
     },
     {
      "id": "s11",
@@ -292,7 +331,14 @@
        "t:CMN"
       ]
      ],
-     "reason": "AMD and MND together make AMND"
+     "reason": "AMD and MND together make AMND",
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "ax.subst",
+       "ax.trans"
+      ]
+     }
     },
     {
      "id": "s12",
@@ -310,7 +356,15 @@
        "q:BCNM"
       ]
      ],
-     "reason": "MBC and MCN together make MBCN: AMND equals MBCN"
+     "reason": "MBC and MCN together make MBCN: AMND equals MBCN",
+     "pick": {
+      "goal": "=:q",
+      "menu": [
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split"
+      ]
+     }
     }
    ]
   }

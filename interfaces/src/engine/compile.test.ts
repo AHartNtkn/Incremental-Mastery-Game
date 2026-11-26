@@ -1,0 +1,108 @@
+// A compiled item conforms to its traces by construction (note 56 §4): its admitted routes are
+// exactly the orders the traces allow, its modes and templates are the record's, and compilation
+// refuses inputs that cannot give a conforming item.
+import { describe, expect, it } from "vitest";
+import { compileItem, linearExtensions, type TemplateKit } from "./compile";
+import { g10Conformance } from "./conformance";
+import { enumerateRoutes } from "./enumerate";
+import { g11Presentation } from "./gates";
+import type { BankProblem, Translation } from "./types";
+
+// 27 + 45, two admitted methods: column addition with a carry decision, and add tens then ones.
+const problem: BankProblem = {
+  id: "q1", family: "add2", givens: { a: [2, 7], b: [4, 5] },
+  traces: [
+    { method: "columns", steps: [
+      { id: "s1", rule: "add.ones", inputs: ["given:a#1", "given:b#1"], result: 12, reason: "add the ones: 7 and 5" },
+      { id: "s2", rule: "add.decide_carry", kind: "decision", inputs: ["step:s1"], result: "carry", options: ["carry", "no carry"], feature: "the ones make 10 or more", reason: "12 is 10 or more" },
+      { id: "s3", rule: "add.tens_carry", inputs: ["given:a#0", "given:b#0", "step:s2"], result: 7, reason: "2 and 4 tens and the carried ten" },
+      { id: "s4", rule: "write.two", inputs: ["step:s3", "step:s1"], result: 72, reason: "7 tens and the 2 left in the ones" },
+    ] },
+    { method: "tens_first", steps: [
+      { id: "t1", rule: "add.tens", inputs: ["given:a#0", "given:b#0"], result: 60, reason: "20 and 40 make 60" },
+      { id: "t2", rule: "add.ones", inputs: ["given:a#1", "given:b#1"], result: 12, reason: "7 and 5 make 12" },
+      { id: "t3", rule: "add.whole", inputs: ["step:t1", "step:t2"], result: 72, reason: "60 and 12 make 72" },
+    ] },
+  ],
+};
+const tr: Translation = { types: {
+  "add.ones": { mode: "drag", template: "number-board" }, "add.decide_carry": { mode: "drag", template: "option-drop" },
+  "add.tens_carry": { mode: "drag", template: "number-board" }, "write.two": { mode: "entry", template: "number-field" },
+  "add.tens": { mode: "drag", template: "number-board" }, "add.whole": { mode: "entry", template: "number-field" },
+} };
+const kit: TemplateKit = {
+  responses: (template, step) => {
+    if (template === "option-drop") return step.options ?? [];
+    if (template === "number-board") return Array.from({ length: 21 }, (_, i) => JSON.stringify(i)).concat(step.result);
+    return Array.from({ length: 100 }, (_, i) => JSON.stringify(i));
+  },
+};
+const opts = { node: "n.add2", claim: "add.ones", prompt: "Add 27 and 45.", base: new Set<string>() };
+
+describe("compiled items (note 56 §4)", () => {
+  const { catalog, item, methods } = compileItem(problem, tr, kit, opts);
+
+  it("admits exactly the orders the traces allow", () => {
+    const e = enumerateRoutes(catalog, item);
+    expect(e.exhausted).toBe(true);
+    const got = new Set(e.routes.map((r) => (r.moveList ?? []).map((m) => String(m.args[0])).sort().join("|")));
+    const want = new Set(methods.map((m) => m.steps.map((s) => s.sig).sort().join("|")));
+    expect(got).toEqual(want);
+    // and every order of a method replays: the decision is a commit, made after the ones
+    const cols = linearExtensions(methods[0]);
+    expect(cols.length).toBe(1);
+    expect(linearExtensions(methods[1]).length).toBe(2);
+  });
+
+  it("takes every mode and template from the translation record", () => {
+    for (const sp of catalog.specs.values()) {
+      expect(sp.mode).toBe(tr.types[sp.unit].mode);
+      expect(sp.template).toBe(tr.types[sp.unit].template);
+    }
+    const e = enumerateRoutes(catalog, item);
+    expect(g11Presentation(catalog, item, e, tr).pass).toBe(true);
+  });
+
+  it("passes G10 on an op-only problem", () => {
+    const opOnly: BankProblem = { ...problem, traces: [problem.traces[1]] };
+    const c = compileItem(opOnly, tr, kit, opts);
+    const e = enumerateRoutes(c.catalog, c.item);
+    expect(g10Conformance(c.item, e, { q1: opOnly }).pass).toBe(true);
+  });
+
+  it("accepts only the step's result; a wrong response makes no product", () => {
+    const s0 = item.givens(0);
+    const sp = catalog.spec("add.ones");
+    const offers = sp.offers(s0);
+    expect(offers.length).toBeGreaterThan(1);
+    const wrong = offers.find((m) => m.args[1] !== JSON.stringify(12))!;
+    const after = sp.apply(s0, wrong).state;
+    expect(Object.keys(after.done)).toEqual([]);
+    expect(sp.verdict(s0, wrong).ok).toBe(false);
+  });
+
+  it("walks the trace as the worked example: goal is the reason", () => {
+    expect(item.script.map((s) => s.goal)).toEqual(problem.traces[0].steps.map((s) => s.reason));
+  });
+
+  it("refuses a step type the record does not translate", () => {
+    const t2: Translation = { types: { ...tr.types } };
+    delete t2.types["add.whole"];
+    expect(() => compileItem(problem, t2, kit, opts)).toThrow(/no mode and template/);
+  });
+
+  it("refuses a template with no wrong response (e = 0)", () => {
+    const only: TemplateKit = { responses: (_t, step) => [step.result] };
+    expect(() => compileItem(problem, tr, only, opts)).toThrow(/e = 0/);
+  });
+
+  it("refuses a method that contains another (never an irredundant route)", () => {
+    const longer = { method: "detour", steps: [...problem.traces[1].steps, { id: "t4", rule: "add.tens", inputs: ["given:b#0", "given:a#0"], result: 60, reason: "again" }] };
+    expect(() => compileItem({ ...problem, traces: [problem.traces[1], longer] }, tr, kit, opts)).toThrow(/irredundant/);
+  });
+
+  it("refuses a step kind it does not compile yet", () => {
+    const withCall: BankProblem = { ...problem, traces: [{ method: "m", steps: [{ id: "c", rule: "node u", kind: "call", node: "u", inputs: [], result: 1, reason: "use u", expansion: [] }] }] };
+    expect(() => compileItem(withCall, tr, kit, opts)).toThrow(/not compiled yet/);
+  });
+});

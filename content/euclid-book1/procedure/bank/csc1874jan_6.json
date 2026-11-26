@@ -70,32 +70,120 @@
    "seg": "DP"
   },
   "h1": [
-   "rect",
+   "pg",
    "ABCD"
   ],
-  "goal": [
+  "h_A": [
    "=",
    [
-    "S:AP",
-    "S:CP"
+    "R"
    ],
    [
-    "S:BP",
-    "S:DP"
+    "a:BAD"
    ]
   ]
  },
  "traces": [
   {
-   "method": "perpendicular_feet",
+   "method": "right_angled_triangles",
+   "case": "P off the straight lines of the sides",
    "steps": [
     {
      "id": "s1",
-     "rule": "c.I31",
+     "rule": "rec.on_line",
      "inputs": [
       "given:P",
       "given:A",
+      "given:B",
+      "given:B",
+      "given:C",
+      "given:C",
       "given:D",
+      "given:D",
+      "given:A"
+     ],
+     "result": "none",
+     "reason": "see whether P lies on the straight line of a side",
+     "kind": "decision",
+     "options": [
+      "AB",
+      "BC",
+      "CD",
+      "DA",
+      "none"
+     ],
+     "feature": "whether P lies on the straight line of a side, and which"
+    },
+    {
+     "id": "s2",
+     "rule": "c.I31.line",
+     "inputs": [
+      "given:P",
+      "given:A",
+      "given:D"
+     ],
+     "result": {
+      "pt": "K",
+      "at": [
+       0.412,
+       0.948
+      ],
+      "facts": [
+       [
+        "par",
+        "AD",
+        "KP"
+       ]
+      ]
+     },
+     "reason": "through P draw a straight line parallel to AD",
+     "free": "the parallel to either pair of sides: to AD (meeting AB and DC) or to AB (meeting AD and BC)"
+    },
+    {
+     "id": "s3",
+     "rule": "rec.meets",
+     "inputs": [
+      "given:P",
+      "step:s2",
+      "given:A",
+      "given:B"
+     ],
+     "result": "away from K, between A and B",
+     "reason": "the straight line PK meets AB away from K from P, between A and B",
+     "kind": "decision",
+     "options": [
+      "towards K, between A and B",
+      "towards K, beyond B",
+      "towards K, beyond A",
+      "away from K, between A and B",
+      "away from K, beyond B",
+      "away from K, beyond A"
+     ],
+     "feature": "where the straight line PK meets the straight line AB: on which side of P, and whether between A and B or beyond an end"
+    },
+    {
+     "id": "s4",
+     "rule": "g.produce",
+     "inputs": [
+      "step:s2",
+      "given:P"
+     ],
+     "result": {
+      "ray": [
+       "K",
+       "P"
+      ]
+     },
+     "reason": "draw the straight line through P towards AB"
+    },
+    {
+     "id": "s5",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s4",
+      "given:sAB",
+      "given:P",
+      "step:s2",
       "given:A",
       "given:B"
      ],
@@ -105,23 +193,88 @@
        0.412,
        0.288
       ],
-      "facts": [
-       [
-        "par",
-        "AD",
-        "EP"
-       ]
+      "on": [
+       {
+        "ray": [
+         "K",
+         "P"
+        ]
+       },
+       {
+        "seg": "AB"
+       }
       ]
      },
-     "reason": "through P draw a straight line parallel to AD, meeting AB at E"
+     "reason": "mark E where it meets AB"
     },
     {
-     "id": "s2",
-     "rule": "c.I31",
+     "id": "s6",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "step:s2#0",
+      "given:P",
+      "step:s2",
+      "step:s5"
+     ],
+     "result": [
+      "par",
+      "AD",
+      "EP"
+     ],
+     "reason": "E is on the parallel through P, so PE is parallel to AD",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "c.I31.line",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s7",
+     "rule": "rec.meets",
      "inputs": [
       "given:P",
-      "given:A",
+      "step:s2",
       "given:D",
+      "given:C"
+     ],
+     "result": "towards K, between D and C",
+     "reason": "the straight line PK meets DC towards K from P, between D and C",
+     "kind": "decision",
+     "options": [
+      "towards K, between D and C",
+      "towards K, beyond C",
+      "towards K, beyond D",
+      "away from K, between D and C",
+      "away from K, beyond C",
+      "away from K, beyond D"
+     ],
+     "feature": "where the straight line PK meets the straight line DC: on which side of P, and whether between D and C or beyond an end"
+    },
+    {
+     "id": "s8",
+     "rule": "g.produce",
+     "inputs": [
+      "given:P",
+      "step:s2"
+     ],
+     "result": {
+      "ray": [
+       "P",
+       "K"
+      ]
+     },
+     "reason": "draw the straight line through P towards DC"
+    },
+    {
+     "id": "s9",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s8",
+      "given:sCD",
+      "given:P",
+      "step:s2",
       "given:D",
       "given:C"
      ],
@@ -131,70 +284,45 @@
        0.412,
        0.688
       ],
-      "facts": [
-       [
-        "par",
-        "AD",
-        "GP"
-       ]
+      "on": [
+       {
+        "ray": [
+         "P",
+         "K"
+        ]
+       },
+       {
+        "seg": "CD"
+       }
       ]
      },
-     "reason": "and meeting DC at G"
+     "reason": "mark G where it meets DC"
     },
     {
-     "id": "s3",
-     "rule": "c.I31",
+     "id": "s10",
+     "rule": "fig.par_on_line",
      "inputs": [
+      "step:s2#0",
       "given:P",
-      "given:A",
-      "given:B",
-      "given:A",
-      "given:D"
+      "step:s2",
+      "step:s9"
      ],
-     "result": {
-      "pt": "H",
-      "at": [
-       0.247,
-       0.548
-      ],
-      "facts": [
-       [
-        "par",
-        "AB",
-        "HP"
-       ]
+     "result": [
+      "par",
+      "AD",
+      "GP"
+     ],
+     "reason": "G is on the parallel through P, so PG is parallel to AD",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "c.I31.line",
+       "fig.par_on_line"
       ]
-     },
-     "reason": "through P draw a straight line parallel to AB, meeting AD at H"
+     }
     },
     {
-     "id": "s4",
-     "rule": "c.I31",
-     "inputs": [
-      "given:P",
-      "given:A",
-      "given:B",
-      "given:B",
-      "given:C"
-     ],
-     "result": {
-      "pt": "F",
-      "at": [
-       0.797,
-       0.548
-      ],
-      "facts": [
-       [
-        "par",
-        "AB",
-        "FP"
-       ]
-      ]
-     },
-     "reason": "and meeting BC at F"
-    },
-    {
-     "id": "s5",
+     "id": "s11",
      "rule": "def.parallelogram",
      "inputs": [
       "given:h1"
@@ -204,10 +332,18 @@
       "AB",
       "CD"
      ],
-     "reason": "a rectangle is a parallelogram: AB is parallel to DC"
+     "reason": "ABCD is a parallelogram: AB is parallel to DC",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
     },
     {
-     "id": "s6",
+     "id": "s12",
      "rule": "def.parallelogram",
      "inputs": [
       "given:h1"
@@ -217,30 +353,109 @@
       "AD",
       "BC"
      ],
-     "reason": "and AD is parallel to BC"
+     "reason": "ABCD is a parallelogram: AD is parallel to BC",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "c.I31.line",
+       "def.parallelogram",
+       "fig.par_on_line"
+      ]
+     }
     },
     {
-     "id": "s7",
-     "rule": "def.rectangle",
+     "id": "s13",
+     "rule": "I.29.int",
      "inputs": [
-      "given:h1"
+      "step:s11",
+      "given:A",
+      "given:B",
+      "given:D",
+      "given:C",
+      "given:A",
+      "given:D"
      ],
      "result": [
       "=",
       [
+       "R",
        "R"
       ],
       [
+       "a:ADC",
        "a:BAD"
       ]
      ],
-     "reason": "the angle DAB of the rectangle is right"
+     "reason": "AD falls on the parallels AB and DC: the interior angles BAD and ADC together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s8",
-     "rule": "def.rectangle",
+     "id": "s14",
+     "rule": "ax.subst",
      "inputs": [
-      "given:h1"
+      "step:s13",
+      "given:h_A"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:ADC"
+      ]
+     ],
+     "reason": "the angle BAD is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s14"
      ],
      "result": [
       "=",
@@ -251,121 +466,56 @@
        "a:ADC"
       ]
      ],
-     "reason": "the angle CDA of the rectangle is right"
-    },
-    {
-     "id": "s9",
-     "rule": "I.30",
-     "inputs": [
-      "step:s1#0",
-      "step:s6",
-      "given:P",
-      "step:s1",
-      "given:A",
-      "given:D",
-      "given:B",
-      "given:C"
-     ],
-     "result": [
-      "par",
-      "BC",
-      "EP"
-     ],
-     "reason": "PE and BC are both parallel to AD, so PE is parallel to BC"
-    },
-    {
-     "id": "s10",
-     "rule": "I.30",
-     "inputs": [
-      "step:s4#0",
-      "step:s5",
-      "given:P",
-      "step:s4",
-      "given:A",
-      "given:B",
-      "given:C",
-      "given:D"
-     ],
-     "result": [
-      "par",
-      "CD",
-      "FP"
-     ],
-     "reason": "PF and DC are both parallel to AB, so PF is parallel to DC"
-    },
-    {
-     "id": "s11",
-     "rule": "I.30",
-     "inputs": [
-      "step:s2#0",
-      "step:s6",
-      "given:P",
-      "step:s2",
-      "given:A",
-      "given:D",
-      "given:B",
-      "given:C"
-     ],
-     "result": [
-      "par",
-      "BC",
-      "GP"
-     ],
-     "reason": "PG and BC are both parallel to AD, so PG is parallel to BC"
-    },
-    {
-     "id": "s12",
-     "rule": "I.30",
-     "inputs": [
-      "step:s3#0",
-      "step:s5",
-      "given:P",
-      "step:s3",
-      "given:A",
-      "given:B",
-      "given:C",
-      "given:D"
-     ],
-     "result": [
-      "par",
-      "CD",
-      "HP"
-     ],
-     "reason": "PH and DC are both parallel to AB, so PH is parallel to DC"
-    },
-    {
-     "id": "s13",
-     "rule": "I.29.int",
-     "inputs": [
-      "step:s1#0",
-      "given:A",
-      "given:D",
-      "step:s1",
-      "given:P",
-      "given:A",
-      "step:s1"
-     ],
-     "result": [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "a:AEP",
-       "a:DAE"
+     "reason": "take one right angle from both: the angle ADC is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
       ]
-     ],
-     "reason": "AE falls on the parallels AD and EP: the interior angles DAE and AEP together equal two right angles"
+     }
     },
     {
-     "id": "s14",
+     "id": "s16",
+     "rule": "rec.ray",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "step:s5"
+     ],
+     "result": "same",
+     "reason": "E lies on the straight line AB: on the ray AB, or beyond A",
+     "kind": "decision",
+     "options": [
+      "same",
+      "opposite"
+     ],
+     "feature": "whether E lies on the ray from A through B or on the ray opposite"
+    },
+    {
+     "id": "s17",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
       "given:A",
       "given:D",
-      "step:s1"
+      "step:s5"
      ],
      "result": [
       "=",
@@ -376,14 +526,37 @@
        "a:DAE"
       ]
      ],
-     "reason": "E is on AB, so the angle DAE is the angle DAB"
+     "reason": "E is on AB, so the angle EAD is the angle BAD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s15",
+     "id": "s18",
      "rule": "ax.trans",
      "inputs": [
-      "step:s14",
-      "step:s7"
+      "given:h_A",
+      "step:s17"
      ],
      "result": [
       "=",
@@ -394,14 +567,86 @@
        "a:DAE"
       ]
      ],
-     "reason": "so the angle DAE is a right angle"
+     "reason": "so the angle EAD is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s16",
+     "id": "s19",
+     "rule": "I.29.int",
+     "inputs": [
+      "step:s6",
+      "given:A",
+      "given:D",
+      "step:s5",
+      "step:s9",
+      "given:A",
+      "step:s5",
+      "given:P"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AEG",
+       "a:DAE"
+      ]
+     ],
+     "reason": "AE falls on the parallels AD and EG: the interior angles DAE and AEG together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s20",
      "rule": "ax.subst",
      "inputs": [
-      "step:s13",
-      "step:s15"
+      "step:s19",
+      "step:s18"
      ],
      "result": [
       "=",
@@ -411,16 +656,141 @@
       ],
       [
        "R",
-       "a:AEP"
+       "a:AEG"
       ]
      ],
-     "reason": "the angle DAE is a right angle"
+     "reason": "the angle DAE is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s17",
+     "id": "s21",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s16"
+      "step:s20"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:AEG"
+      ]
+     ],
+     "reason": "take one right angle from both: the angle AEG is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s22",
+     "rule": "rec.ray",
+     "inputs": [
+      "step:s5",
+      "step:s9",
+      "given:P"
+     ],
+     "result": "same",
+     "reason": "P lies on the straight line EG: on the ray EG, or beyond E",
+     "kind": "decision",
+     "options": [
+      "same",
+      "opposite"
+     ],
+     "feature": "whether P lies on the ray from E through G or on the ray opposite"
+    },
+    {
+     "id": "s23",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s9",
+      "step:s5",
+      "given:A",
+      "given:P"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AEG"
+      ],
+      [
+       "a:AEP"
+      ]
+     ],
+     "reason": "P is on EG, so the angle PEA is the angle GEA",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s24",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s21",
+      "step:s23"
      ],
      "result": [
       "=",
@@ -431,14 +801,54 @@
        "a:AEP"
       ]
      ],
-     "reason": "take one right angle from both: the angle AEP is a right angle"
+     "reason": "so the angle PEA is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s18",
+     "id": "s25",
+     "rule": "rec.ray",
+     "inputs": [
+      "step:s5",
+      "given:A",
+      "given:B"
+     ],
+     "result": "opposite",
+     "reason": "B lies on the straight line EA: on the ray EA, or beyond E",
+     "kind": "decision",
+     "options": [
+      "same",
+      "opposite"
+     ],
+     "feature": "whether B lies on the ray from E through A or on the ray opposite"
+    },
+    {
+     "id": "s26",
      "rule": "I.13",
      "inputs": [
       "given:P",
-      "step:s1",
+      "step:s5",
       "given:A",
       "given:B"
      ],
@@ -453,14 +863,37 @@
        "a:BEP"
       ]
      ],
-     "reason": "PE stands on the straight line AB: the angles PEA and PEB together equal two right angles"
+     "reason": "PE stands on the straight line AB: the angles PEA and PEB together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s19",
+     "id": "s27",
      "rule": "ax.subst",
      "inputs": [
-      "step:s18",
-      "step:s17"
+      "step:s26",
+      "step:s24"
      ],
      "result": [
       "=",
@@ -473,13 +906,37 @@
        "a:BEP"
       ]
      ],
-     "reason": "the angle PEA is a right angle"
+     "reason": "the angle AEP is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s20",
+     "id": "s28",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s19"
+      "step:s27"
      ],
      "result": [
       "=",
@@ -490,41 +947,56 @@
        "a:BEP"
       ]
      ],
-     "reason": "take one right angle from both: the angle PEB is a right angle"
-    },
-    {
-     "id": "s21",
-     "rule": "I.29.int",
-     "inputs": [
-      "step:s2#0",
-      "given:D",
-      "given:A",
-      "step:s2",
-      "given:P",
-      "given:D",
-      "step:s2"
-     ],
-     "result": [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "a:ADG",
-       "a:DGP"
+     "reason": "take one right angle from both: the angle BEP is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
       ]
-     ],
-     "reason": "DG falls on the parallels DA and GP: the interior angles ADG and DGP together equal two right angles"
+     }
     },
     {
-     "id": "s22",
+     "id": "s29",
+     "rule": "rec.ray",
+     "inputs": [
+      "given:D",
+      "given:C",
+      "step:s9"
+     ],
+     "result": "same",
+     "reason": "G lies on the straight line DC: on the ray DC, or beyond D",
+     "kind": "decision",
+     "options": [
+      "same",
+      "opposite"
+     ],
+     "feature": "whether G lies on the ray from D through C or on the ray opposite"
+    },
+    {
+     "id": "s30",
      "rule": "fig.same_angle",
      "inputs": [
       "given:C",
       "given:D",
       "given:A",
-      "step:s2"
+      "step:s9"
      ],
      "result": [
       "=",
@@ -535,14 +1007,37 @@
        "a:ADG"
       ]
      ],
-     "reason": "G is on DC, so the angle GDA is the angle CDA"
+     "reason": "G is on DC, so the angle GDA is the angle CDA",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s23",
+     "id": "s31",
      "rule": "ax.trans",
      "inputs": [
-      "step:s22",
-      "step:s8"
+      "step:s15",
+      "step:s30"
      ],
      "result": [
       "=",
@@ -553,14 +1048,86 @@
        "a:ADG"
       ]
      ],
-     "reason": "so the angle ADG is a right angle"
+     "reason": "so the angle GDA is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s24",
+     "id": "s32",
+     "rule": "I.29.int",
+     "inputs": [
+      "step:s10",
+      "given:D",
+      "given:A",
+      "step:s9",
+      "step:s5",
+      "given:D",
+      "step:s9",
+      "given:P"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ADG",
+       "a:DGE"
+      ]
+     ],
+     "reason": "DG falls on the parallels DA and GE: the interior angles ADG and DGE together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s33",
      "rule": "ax.subst",
      "inputs": [
-      "step:s21",
-      "step:s23"
+      "step:s32",
+      "step:s31"
      ],
      "result": [
       "=",
@@ -570,16 +1137,141 @@
       ],
       [
        "R",
-       "a:DGP"
+       "a:DGE"
       ]
      ],
-     "reason": "the angle ADG is a right angle"
+     "reason": "the angle ADG is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s25",
+     "id": "s34",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s24"
+      "step:s33"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:DGE"
+      ]
+     ],
+     "reason": "take one right angle from both: the angle DGE is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s35",
+     "rule": "rec.ray",
+     "inputs": [
+      "step:s9",
+      "step:s5",
+      "given:P"
+     ],
+     "result": "same",
+     "reason": "P lies on the straight line GE: on the ray GE, or beyond G",
+     "kind": "decision",
+     "options": [
+      "same",
+      "opposite"
+     ],
+     "feature": "whether P lies on the ray from G through E or on the ray opposite"
+    },
+    {
+     "id": "s36",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s5",
+      "step:s9",
+      "given:D",
+      "given:P"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DGE"
+      ],
+      [
+       "a:DGP"
+      ]
+     ],
+     "reason": "P is on GE, so the angle PGD is the angle EGD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s37",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s34",
+      "step:s36"
      ],
      "result": [
       "=",
@@ -590,14 +1282,54 @@
        "a:DGP"
       ]
      ],
-     "reason": "take one right angle from both: the angle DGP is a right angle"
+     "reason": "so the angle PGD is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s26",
+     "id": "s38",
+     "rule": "rec.ray",
+     "inputs": [
+      "step:s9",
+      "given:D",
+      "given:C"
+     ],
+     "result": "opposite",
+     "reason": "C lies on the straight line GD: on the ray GD, or beyond G",
+     "kind": "decision",
+     "options": [
+      "same",
+      "opposite"
+     ],
+     "feature": "whether C lies on the ray from G through D or on the ray opposite"
+    },
+    {
+     "id": "s39",
      "rule": "I.13",
      "inputs": [
       "given:P",
-      "step:s2",
+      "step:s9",
       "given:D",
       "given:C"
      ],
@@ -612,14 +1344,37 @@
        "a:DGP"
       ]
      ],
-     "reason": "PG stands on the straight line DC: the angles PGD and PGC together equal two right angles"
+     "reason": "PG stands on the straight line DC: the angles PGD and PGC together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s27",
+     "id": "s40",
      "rule": "ax.subst",
      "inputs": [
-      "step:s26",
-      "step:s25"
+      "step:s39",
+      "step:s37"
      ],
      "result": [
       "=",
@@ -632,13 +1387,37 @@
        "a:CGP"
       ]
      ],
-     "reason": "the angle PGD is a right angle"
+     "reason": "the angle DGP is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s28",
+     "id": "s41",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s27"
+      "step:s40"
      ],
      "result": [
       "=",
@@ -649,345 +1428,261 @@
        "a:CGP"
       ]
      ],
-     "reason": "take one right angle from both: the angle PGC is a right angle"
+     "reason": "take one right angle from both: the angle CGP is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s29",
+     "id": "s42",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:A",
-      "step:s1",
-      "given:P",
-      "step:s3",
-      "step:s3#0",
-      "step:s1#0",
+      "step:s5",
+      "step:s9",
+      "given:D",
+      "step:s11",
+      "step:s6",
       "given:B",
-      "given:D"
+      "given:C",
+      "given:P"
      ],
      "result": [
       "pg",
-      "AEPH"
+      "ADGE"
      ],
-     "reason": "AEPH has its opposite sides parallel, so it is a parallelogram"
+     "reason": "AEGD has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s30",
+     "id": "s43",
      "rule": "I.34",
      "inputs": [
-      "step:s29"
+      "step:s42"
      ],
      "result": [
+      [
+       "=",
+       [
+        "s:AD"
+       ],
+       [
+        "s:EG"
+       ]
+      ],
       [
        "=",
        [
         "s:AE"
        ],
        [
-        "s:HP"
+        "s:DG"
        ]
       ],
       [
        "=",
        [
-        "s:AH"
+        "a:DAE"
        ],
        [
-        "s:EP"
+        "a:DGE"
        ]
       ],
       [
        "=",
        [
-        "a:EAH"
+        "a:ADG"
        ],
        [
-        "a:EPH"
+        "a:AEG"
        ]
       ],
       [
        "=",
        [
-        "a:AEP"
+        "t:ADG"
        ],
        [
-        "a:AHP"
+        "t:AEG"
        ]
       ],
       [
        "=",
        [
-        "t:AEP"
+        "t:ADE"
        ],
        [
-        "t:AHP"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:AEH"
-       ],
-       [
-        "t:EHP"
+        "t:DEG"
        ]
       ]
      ],
-     "reason": "its opposite sides are equal"
+     "reason": "its opposite sides are equal",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.34",
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
     },
     {
-     "id": "s31",
-     "rule": "def.parallelogram_from",
+     "id": "s44",
+     "rule": "I.30",
      "inputs": [
-      "step:s1",
-      "given:B",
-      "step:s4",
-      "given:P",
-      "step:s4#0",
-      "step:s9",
+      "step:s6",
+      "step:s12",
       "given:A",
+      "given:D",
+      "step:s5",
+      "given:P",
+      "given:B",
       "given:C"
      ],
      "result": [
-      "pg",
-      "BEPF"
+      "par",
+      "BC",
+      "EP"
      ],
-     "reason": "EBFP has its opposite sides parallel, so it is a parallelogram"
+     "reason": "EG and BC are both parallel to AD, so EG is parallel to BC",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.int",
+       "I.30",
+       "I.33",
+       "c.I31.line",
+       "fig.par_on_line"
+      ]
+     }
     },
     {
-     "id": "s32",
-     "rule": "I.34",
+     "id": "s45",
+     "rule": "def.parallelogram_from",
      "inputs": [
-      "step:s31"
+      "step:s5",
+      "given:B",
+      "given:C",
+      "step:s9",
+      "step:s11",
+      "step:s44",
+      "given:A",
+      "given:D",
+      "given:P"
      ],
      "result": [
+      "pg",
+      "BCGE"
+     ],
+     "reason": "EBCG has its opposite sides parallel, so it is a parallelogram"
+    },
+    {
+     "id": "s46",
+     "rule": "I.34",
+     "inputs": [
+      "step:s45"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:BC"
+       ],
+       [
+        "s:EG"
+       ]
+      ],
       [
        "=",
        [
         "s:BE"
        ],
        [
-        "s:FP"
-       ]
-      ],
-      [
-       "=",
-       [
-        "s:BF"
-       ],
-       [
-        "s:EP"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:EBF"
-       ],
-       [
-        "a:EPF"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:BEP"
-       ],
-       [
-        "a:BFP"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:BEP"
-       ],
-       [
-        "t:BFP"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:BEF"
-       ],
-       [
-        "t:EFP"
-       ]
-      ]
-     ],
-     "reason": "its opposite sides are equal"
-    },
-    {
-     "id": "s33",
-     "rule": "def.parallelogram_from",
-     "inputs": [
-      "given:P",
-      "step:s4",
-      "given:C",
-      "step:s2",
-      "step:s10",
-      "step:s11",
-      "given:B",
-      "given:D"
-     ],
-     "result": [
-      "pg",
-      "CFPG"
-     ],
-     "reason": "PFCG has its opposite sides parallel, so it is a parallelogram"
-    },
-    {
-     "id": "s34",
-     "rule": "I.34",
-     "inputs": [
-      "step:s33"
-     ],
-     "result": [
-      [
-       "=",
-       [
-        "s:CF"
-       ],
-       [
-        "s:GP"
-       ]
-      ],
-      [
-       "=",
-       [
         "s:CG"
-       ],
-       [
-        "s:FP"
        ]
       ],
       [
        "=",
        [
-        "a:FCG"
+        "a:CBE"
        ],
        [
-        "a:FPG"
+        "a:CGE"
        ]
       ],
       [
        "=",
        [
-        "a:CFP"
+        "a:BCG"
        ],
        [
-        "a:CGP"
+        "a:BEG"
        ]
       ],
       [
        "=",
        [
-        "t:CFP"
+        "t:BCG"
        ],
        [
-        "t:CGP"
+        "t:BEG"
        ]
       ],
       [
        "=",
        [
-        "t:CFG"
+        "t:BCE"
        ],
        [
-        "t:FGP"
+        "t:CEG"
        ]
       ]
      ],
-     "reason": "its opposite sides are equal"
-    },
-    {
-     "id": "s35",
-     "rule": "def.parallelogram_from",
-     "inputs": [
-      "step:s3",
-      "given:P",
-      "step:s2",
-      "given:D",
-      "step:s12",
-      "step:s2#0",
-      "given:A",
-      "given:C"
-     ],
-     "result": [
-      "pg",
-      "DGPH"
-     ],
-     "reason": "HPGD has its opposite sides parallel, so it is a parallelogram"
-    },
-    {
-     "id": "s36",
-     "rule": "I.34",
-     "inputs": [
-      "step:s35"
-     ],
-     "result": [
-      [
-       "=",
-       [
-        "s:DG"
-       ],
-       [
-        "s:HP"
-       ]
-      ],
-      [
-       "=",
-       [
-        "s:DH"
-       ],
-       [
-        "s:GP"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:GDH"
-       ],
-       [
-        "a:GPH"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:DGP"
-       ],
-       [
-        "a:DHP"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:DGP"
-       ],
-       [
-        "t:DHP"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:DGH"
-       ],
-       [
-        "t:GHP"
-       ]
+     "reason": "its opposite sides are equal",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.33",
+       "I.34",
+       "I.4",
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
       ]
-     ],
-     "reason": "its opposite sides are equal"
+     }
     },
     {
-     "id": "s37",
+     "id": "s47",
      "rule": "I.47",
      "inputs": [
-      "step:s17"
+      "step:s24",
+      "given:A",
+      "step:s5",
+      "given:P"
      ],
      "result": [
       "=",
@@ -999,49 +1694,23 @@
        "S:AP"
       ]
      ],
-     "reason": "AEP is right-angled at E: the square on PA equals the squares on PE and EA"
-    },
-    {
-     "id": "s38",
-     "rule": "lem.sq_of_equal",
-     "inputs": [
-      "step:s30#0"
-     ],
-     "result": [
-      "=",
-      [
-       "S:AE"
-      ],
-      [
-       "S:HP"
+     "reason": "AEP is right-angled at E: the square on PA equals the squares on PE and EA",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "lem.sq_of_equal"
       ]
-     ],
-     "reason": "equal straight lines have equal squares"
+     }
     },
     {
-     "id": "s39",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s37",
-      "step:s38"
-     ],
-     "result": [
-      "=",
-      [
-       "S:AP"
-      ],
-      [
-       "S:EP",
-       "S:HP"
-      ]
-     ],
-     "reason": "put the square on its equal"
-    },
-    {
-     "id": "s40",
+     "id": "s48",
      "rule": "I.47",
      "inputs": [
-      "step:s20"
+      "step:s28",
+      "given:B",
+      "step:s5",
+      "given:P"
      ],
      "result": [
       "=",
@@ -1053,49 +1722,23 @@
        "S:BP"
       ]
      ],
-     "reason": "BEP is right-angled at E: the square on PB equals the squares on PE and EB"
-    },
-    {
-     "id": "s41",
-     "rule": "lem.sq_of_equal",
-     "inputs": [
-      "step:s32#0"
-     ],
-     "result": [
-      "=",
-      [
-       "S:BE"
-      ],
-      [
-       "S:FP"
+     "reason": "BEP is right-angled at E: the square on PB equals the squares on PE and EB",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "lem.sq_of_equal"
       ]
-     ],
-     "reason": "equal straight lines have equal squares"
+     }
     },
     {
-     "id": "s42",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s40",
-      "step:s41"
-     ],
-     "result": [
-      "=",
-      [
-       "S:BP"
-      ],
-      [
-       "S:EP",
-       "S:FP"
-      ]
-     ],
-     "reason": "put the square on its equal"
-    },
-    {
-     "id": "s43",
+     "id": "s49",
      "rule": "I.47",
      "inputs": [
-      "step:s28"
+      "step:s41",
+      "given:C",
+      "step:s9",
+      "given:P"
      ],
      "result": [
       "=",
@@ -1107,49 +1750,23 @@
        "S:CP"
       ]
      ],
-     "reason": "CGP is right-angled at G: the square on PC equals the squares on PG and GC"
-    },
-    {
-     "id": "s44",
-     "rule": "lem.sq_of_equal",
-     "inputs": [
-      "step:s34#1"
-     ],
-     "result": [
-      "=",
-      [
-       "S:CG"
-      ],
-      [
-       "S:FP"
+     "reason": "CGP is right-angled at G: the square on PC equals the squares on PG and GC",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "lem.sq_of_equal"
       ]
-     ],
-     "reason": "equal straight lines have equal squares"
+     }
     },
     {
-     "id": "s45",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s43",
-      "step:s44"
-     ],
-     "result": [
-      "=",
-      [
-       "S:CP"
-      ],
-      [
-       "S:FP",
-       "S:GP"
-      ]
-     ],
-     "reason": "put the square on its equal"
-    },
-    {
-     "id": "s46",
+     "id": "s50",
      "rule": "I.47",
      "inputs": [
-      "step:s25"
+      "step:s37",
+      "given:D",
+      "step:s9",
+      "given:P"
      ],
      "result": [
       "=",
@@ -1161,98 +1778,195 @@
        "S:DP"
       ]
      ],
-     "reason": "DGP is right-angled at G: the square on PD equals the squares on PG and GD"
-    },
-    {
-     "id": "s47",
-     "rule": "lem.sq_of_equal",
-     "inputs": [
-      "step:s36#0"
-     ],
-     "result": [
-      "=",
-      [
-       "S:DG"
-      ],
-      [
-       "S:HP"
+     "reason": "DGP is right-angled at G: the square on PD equals the squares on PG and GD",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "lem.sq_of_equal"
       ]
-     ],
-     "reason": "equal straight lines have equal squares"
-    },
-    {
-     "id": "s48",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s46",
-      "step:s47"
-     ],
-     "result": [
-      "=",
-      [
-       "S:DP"
-      ],
-      [
-       "S:GP",
-       "S:HP"
-      ]
-     ],
-     "reason": "put the square on its equal"
-    },
-    {
-     "id": "s49",
-     "rule": "ax.add",
-     "inputs": [
-      "step:s39",
-      "step:s45"
-     ],
-     "result": [
-      "=",
-      [
-       "S:AP",
-       "S:CP"
-      ],
-      [
-       "S:EP",
-       "S:FP",
-       "S:GP",
-       "S:HP"
-      ]
-     ],
-     "reason": "add: the squares on PA and PC equal the squares on PE, PH, PG and PF"
-    },
-    {
-     "id": "s50",
-     "rule": "ax.add",
-     "inputs": [
-      "step:s42",
-      "step:s48"
-     ],
-     "result": [
-      "=",
-      [
-       "S:BP",
-       "S:DP"
-      ],
-      [
-       "S:EP",
-       "S:FP",
-       "S:GP",
-       "S:HP"
-      ]
-     ],
-     "reason": "add: the squares on PB and PD equal the squares on PE, PF, PG and PH"
+     }
     },
     {
      "id": "s51",
-     "rule": "ax.trans",
+     "rule": "lem.sq_of_equal",
      "inputs": [
-      "step:s49",
+      "step:s43#1"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AE"
+      ],
+      [
+       "S:DG"
+      ]
+     ],
+     "reason": "AE equals DG, so the squares on them are equal",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s52",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "step:s46#1"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BE"
+      ],
+      [
+       "S:CG"
+      ]
+     ],
+     "reason": "EB equals GC, so the squares on them are equal",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s53",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s47",
+      "step:s49"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AE",
+       "S:CG",
+       "S:EP",
+       "S:GP"
+      ],
+      [
+       "S:AP",
+       "S:CP"
+      ]
+     ],
+     "reason": "add: the squares on PA and PC equal the squares on PE, EA, PG and GC",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s54",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s53",
+      "step:s52"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AE",
+       "S:BE",
+       "S:EP",
+       "S:GP"
+      ],
+      [
+       "S:AP",
+       "S:CP"
+      ]
+     ],
+     "reason": "put the square on EB for its equal, the square on GC",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.subst",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s55",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s48",
       "step:s50"
      ],
      "result": [
       "=",
       [
+       "S:BE",
+       "S:DG",
+       "S:EP",
+       "S:GP"
+      ],
+      [
+       "S:BP",
+       "S:DP"
+      ]
+     ],
+     "reason": "add: the squares on PB and PD equal the squares on PE, EB, PG and GD",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s56",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s55",
+      "step:s51"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AE",
+       "S:BE",
+       "S:EP",
+       "S:GP"
+      ],
+      [
+       "S:BP",
+       "S:DP"
+      ]
+     ],
+     "reason": "put the square on AE for its equal, the square on DG",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    },
+    {
+     "id": "s57",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s54",
+      "step:s56"
+     ],
+     "result": [
+      "=",
+      [
        "S:AP",
        "S:CP"
       ],
@@ -1261,7 +1975,15 @@
        "S:DP"
       ]
      ],
-     "reason": "both equal the same four squares: the squares on PA and PC together equal the squares on PB and PD"
+     "reason": "both equal the squares on PE, PG, AE and EB: the squares on PA and PC together equal the squares on PB and PD",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
     }
    ]
   }

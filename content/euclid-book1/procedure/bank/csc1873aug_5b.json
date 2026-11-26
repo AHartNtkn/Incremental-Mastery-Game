@@ -51,26 +51,6 @@
   "h1": [
    "rh",
    "ABCD"
-  ],
-  "goal": [
-   [
-    "=",
-    [
-     "a:BAD"
-    ],
-    [
-     "a:BCD"
-    ]
-   ],
-   [
-    "=",
-    [
-     "a:ABC"
-    ],
-    [
-     "a:ADC"
-    ]
-   ]
   ]
  },
  "traces": [
@@ -104,7 +84,16 @@
        "s:BC"
       ]
      ],
-     "reason": "a rhombus has all its sides equal: AB equals BC"
+     "reason": "a rhombus has all its sides equal: AB equals BC",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "def.rhombus"
+      ]
+     }
     },
     {
      "id": "s3",
@@ -121,7 +110,16 @@
        "s:CD"
       ]
      ],
-     "reason": "AD equals DC"
+     "reason": "AD equals DC",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "def.rhombus"
+      ]
+     }
     },
     {
      "id": "s4",
@@ -139,7 +137,15 @@
        "s:BD"
       ]
      ],
-     "reason": "BD is a side of both triangles"
+     "reason": "BD is a side of both triangles",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "c.I1",
+       "c.I10"
+      ]
+     }
     },
     {
      "id": "s5",
@@ -147,7 +153,13 @@
      "inputs": [
       "step:s2",
       "step:s3",
-      "step:s4"
+      "step:s4",
+      "given:B",
+      "given:A",
+      "given:D",
+      "given:B",
+      "given:C",
+      "given:D"
      ],
      "result": [
       "=",
@@ -158,7 +170,20 @@
        "a:BCD"
       ]
      ],
-     "reason": "the triangles ABD and CBD have their three sides equal, so the angles BAD and BCD are equal"
+     "reason": "the triangles ABD and CBD have their three sides equal, so the angles BAD and BCD are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "I.5",
+       "I.8",
+       "ax.common",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
     },
     {
      "id": "s6",
@@ -187,7 +212,17 @@
        "s:AD"
       ]
      ],
-     "reason": "BA equals AD"
+     "reason": "BA equals AD",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.4",
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "def.rhombus"
+      ]
+     }
     },
     {
      "id": "s8",
@@ -204,7 +239,18 @@
        "s:CD"
       ]
      ],
-     "reason": "BC equals CD"
+     "reason": "BC equals CD",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.4",
+       "ax.common",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "def.rhombus"
+      ]
+     }
     },
     {
      "id": "s9",
@@ -222,7 +268,17 @@
        "s:AC"
       ]
      ],
-     "reason": "AC is a side of both triangles"
+     "reason": "AC is a side of both triangles",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.4",
+       "ax.common",
+       "ax.trans",
+       "c.I1",
+       "c.I10"
+      ]
+     }
     },
     {
      "id": "s10",
@@ -230,7 +286,13 @@
      "inputs": [
       "step:s7",
       "step:s8",
-      "step:s9"
+      "step:s9",
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:A",
+      "given:D",
+      "given:C"
      ],
      "result": [
       "=",
@@ -241,7 +303,22 @@
        "a:ADC"
       ]
      ],
-     "reason": "the triangles BAC and DAC have their three sides equal, so the angles ABC and ADC are equal"
+     "reason": "the triangles BAC and DAC have their three sides equal, so the angles ABC and ADC are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.common",
+       "ax.doubles",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
     },
     {
      "id": "s11",

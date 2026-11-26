@@ -23,10 +23,9 @@
     0.4
    ]
   },
-  "goal": [
-   "sq",
-   "ABCD"
-  ]
+  "sAC": {
+   "seg": "AC"
+  }
  },
  "traces": [
   {
@@ -57,7 +56,15 @@
        ]
       ]
      },
-     "reason": "bisect AC at O"
+     "reason": "bisect AC at O",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "c.I1",
+       "c.I10"
+      ]
+     }
     },
     {
      "id": "s2",
@@ -93,10 +100,43 @@
        ]
       ]
      },
-     "reason": "on AC describe the equilateral triangle AFC"
+     "reason": "on AC describe the equilateral triangle AFC",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "fig.seg_sum"
+      ]
+     }
     },
     {
      "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "step:s2"
+     ],
+     "result": {
+      "seg": "AF"
+     },
+     "reason": "draw its side AF"
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "given:C",
+      "step:s2"
+     ],
+     "result": {
+      "seg": "CF"
+     },
+     "reason": "draw its side CF"
+    },
+    {
+     "id": "s5",
      "rule": "g.join",
      "inputs": [
       "step:s2",
@@ -108,7 +148,7 @@
      "reason": "join FO"
     },
     {
-     "id": "s4",
+     "id": "s6",
      "rule": "ax.trans",
      "inputs": [
       "step:s2#0",
@@ -123,10 +163,20 @@
        "s:CF"
       ]
      ],
-     "reason": "FA and FC both equal AC, so FA equals FC"
+     "reason": "FA and FC both equal AC, so FA equals FC",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "fig.seg_sum"
+      ]
+     }
     },
     {
-     "id": "s5",
+     "id": "s7",
      "rule": "ax.common",
      "inputs": [
       "step:s2",
@@ -141,15 +191,31 @@
        "s:FO"
       ]
      ],
-     "reason": "FO is common to the triangles AOF and COF"
+     "reason": "FO is common to the triangles AOF and COF",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "fig.seg_sum"
+      ]
+     }
     },
     {
-     "id": "s6",
+     "id": "s8",
      "rule": "I.8",
      "inputs": [
       "step:s1#0",
-      "step:s5",
-      "step:s4"
+      "step:s7",
+      "step:s6",
+      "given:A",
+      "step:s1",
+      "step:s2",
+      "given:C",
+      "step:s1",
+      "step:s2"
      ],
      "result": [
       "=",
@@ -160,13 +226,29 @@
        "a:COF"
       ]
      ],
-     "reason": "AO, OF equal CO, OF, and the bases FA, FC are equal: the angles AOF and COF are equal"
+     "reason": "AO, OF equal CO, OF, and the bases FA, FC are equal: the angles AOF and COF are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "I.8",
+       "ax.common",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s7",
+     "id": "s9",
      "rule": "def.right",
      "inputs": [
-      "step:s6",
+      "step:s8",
       "given:A",
       "step:s1",
       "given:C",
@@ -192,16 +274,67 @@
        ]
       ]
      ],
-     "reason": "FO stands on AC making the adjacent angles equal, so each is a right angle"
+     "reason": "FO stands on AC making the adjacent angles equal, so each is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s8",
-     "rule": "c.I3.on",
+     "id": "s10",
+     "rule": "g.circle",
      "inputs": [
-      "step:s2",
-      "step:s1",
       "step:s1",
       "given:A"
+     ],
+     "result": {
+      "circle": [
+       "O",
+       "A"
+      ]
+     },
+     "reason": "with centre O and radius OA describe a circle"
+    },
+    {
+     "id": "s11",
+     "rule": "g.produce",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": {
+      "ray": [
+       "F",
+       "O"
+      ]
+     },
+     "reason": "produce FO beyond O"
+    },
+    {
+     "id": "s12",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s10",
+      "step:s11",
+      "step:s1",
+      "given:A",
+      "step:s2",
+      "step:s1"
      ],
      "result": {
       "pt": "B",
@@ -209,28 +342,33 @@
        0.585,
        0.685
       ],
-      "facts": [
-       [
-        "=",
-        [
-         "s:AO"
-        ],
-        [
-         "s:BO"
+      "on": [
+       {
+        "circle": [
+         "O",
+         "A"
         ]
-       ]
+       },
+       {
+        "ray": [
+         "F",
+         "O"
+        ]
+       }
       ]
      },
-     "reason": "from OF cut off OB equal to OA"
+     "reason": "mark B where the circle meets OF"
     },
     {
-     "id": "s9",
-     "rule": "c.I3",
+     "id": "s13",
+     "rule": "g.mark",
      "inputs": [
+      "step:s10",
+      "step:s11",
+      "step:s1",
+      "given:A",
       "step:s2",
-      "step:s1",
-      "step:s1",
-      "given:A"
+      "step:s1"
      ],
      "result": {
       "pt": "D",
@@ -238,26 +376,95 @@
        0.435,
        0.265
       ],
-      "facts": [
-       [
-        "=",
-        [
-         "s:AO"
-        ],
-        [
-         "s:DO"
+      "on": [
+       {
+        "circle": [
+         "O",
+         "A"
         ]
-       ]
+       },
+       {
+        "ray": [
+         "F",
+         "O"
+        ]
+       }
       ]
      },
-     "reason": "produce FO beyond O and cut off OD equal to OA"
+     "reason": "mark D where the circle meets FO produced"
     },
     {
-     "id": "s10",
+     "id": "s14",
+     "rule": "def.circle",
+     "inputs": [
+      "step:s10",
+      "step:s1",
+      "given:A",
+      "step:s12"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:BO"
+      ]
+     ],
+     "reason": "OB is drawn from the centre to the circle, so it equals OA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.4",
+       "ax.common",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s15",
+     "rule": "def.circle",
+     "inputs": [
+      "step:s10",
+      "step:s1",
+      "given:A",
+      "step:s13"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:DO"
+      ]
+     ],
+     "reason": "OD is drawn from the centre to the circle, so it equals OA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.4",
+       "ax.common",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s16",
      "rule": "g.join",
      "inputs": [
       "given:A",
-      "step:s8"
+      "step:s12"
      ],
      "result": {
       "seg": "AB"
@@ -265,10 +472,10 @@
      "reason": "join AB"
     },
     {
-     "id": "s11",
+     "id": "s17",
      "rule": "g.join",
      "inputs": [
-      "step:s8",
+      "step:s12",
       "given:C"
      ],
      "result": {
@@ -277,11 +484,11 @@
      "reason": "join BC"
     },
     {
-     "id": "s12",
+     "id": "s18",
      "rule": "g.join",
      "inputs": [
       "given:C",
-      "step:s9"
+      "step:s13"
      ],
      "result": {
       "seg": "CD"
@@ -289,10 +496,10 @@
      "reason": "join CD"
     },
     {
-     "id": "s13",
+     "id": "s19",
      "rule": "g.join",
      "inputs": [
-      "step:s9",
+      "step:s13",
       "given:A"
      ],
      "result": {
@@ -301,13 +508,13 @@
      "reason": "join DA"
     },
     {
-     "id": "s14",
+     "id": "s20",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s2",
       "step:s1",
       "given:A",
-      "step:s8"
+      "step:s12"
      ],
      "result": [
       "=",
@@ -318,14 +525,36 @@
        "a:AOF"
       ]
      ],
-     "reason": "B is on OF, so the angle AOB is the angle AOF"
+     "reason": "B is on OF, so the angle AOB is the angle AOF",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s15",
+     "id": "s21",
      "rule": "ax.trans",
      "inputs": [
-      "step:s14",
-      "step:s7#0"
+      "step:s20",
+      "step:s9#0"
      ],
      "result": [
       "=",
@@ -336,16 +565,38 @@
        "a:AOB"
       ]
      ],
-     "reason": "so the angle AOB is a right angle"
+     "reason": "so the angle AOB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s16",
+     "id": "s22",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s2",
       "step:s1",
       "given:C",
-      "step:s8"
+      "step:s12"
      ],
      "result": [
       "=",
@@ -356,14 +607,36 @@
        "a:COF"
       ]
      ],
-     "reason": "B is on OF, so the angle COB is the angle COF"
+     "reason": "B is on OF, so the angle COB is the angle COF",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s17",
+     "id": "s23",
      "rule": "ax.trans",
      "inputs": [
-      "step:s16",
-      "step:s7#1"
+      "step:s22",
+      "step:s9#1"
      ],
      "result": [
       "=",
@@ -374,16 +647,38 @@
        "a:BOC"
       ]
      ],
-     "reason": "so the angle COB is a right angle"
+     "reason": "so the angle COB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s18",
+     "id": "s24",
      "rule": "I.13",
      "inputs": [
       "given:C",
       "step:s1",
-      "step:s8",
-      "step:s9"
+      "step:s12",
+      "step:s13"
      ],
      "result": [
       "=",
@@ -396,14 +691,36 @@
        "a:COD"
       ]
      ],
-     "reason": "CO stands on the straight line BD: the angles COB and COD together equal two right angles"
+     "reason": "CO stands on the straight line BD: the angles COB and COD together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s19",
+     "id": "s25",
      "rule": "ax.subst",
      "inputs": [
-      "step:s18",
-      "step:s17"
+      "step:s24",
+      "step:s23"
      ],
      "result": [
       "=",
@@ -416,13 +733,36 @@
        "a:COD"
       ]
      ],
-     "reason": "the angle COB is a right angle"
+     "reason": "the angle COB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s20",
+     "id": "s26",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s19"
+      "step:s25"
      ],
      "result": [
       "=",
@@ -433,16 +773,39 @@
        "a:COD"
       ]
      ],
-     "reason": "take one right angle from both: the angle COD is a right angle"
+     "reason": "take one right angle from both: the angle COD is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s21",
+     "id": "s27",
      "rule": "I.13",
      "inputs": [
       "given:A",
       "step:s1",
-      "step:s8",
-      "step:s9"
+      "step:s12",
+      "step:s13"
      ],
      "result": [
       "=",
@@ -455,105 +818,211 @@
        "a:AOD"
       ]
      ],
-     "reason": "AO stands on the straight line BD: the angles AOB and AOD together equal two right angles"
+     "reason": "AO stands on the straight line BD: the angles AOB and AOD together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s22",
+     "id": "s28",
      "rule": "ax.subst",
      "inputs": [
-      "step:s21",
+      "step:s27",
+      "step:s21"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:AOD"
+      ]
+     ],
+     "reason": "the angle AOB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s29",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s28"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:AOD"
+      ]
+     ],
+     "reason": "take one right angle from both: the angle AOD is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s30",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s14",
+      "step:s1#0"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BO"
+      ],
+      [
+       "s:CO"
+      ]
+     ],
+     "reason": "OB and OC both equal OA, so OB equals OC",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.4",
+       "ax.common",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s31",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s15",
+      "step:s1#0"
+     ],
+     "result": [
+      "=",
+      [
+       "s:CO"
+      ],
+      [
+       "s:DO"
+      ]
+     ],
+     "reason": "OD and OC both equal OA, so OD equals OC",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.4",
+       "ax.common",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s32",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s14",
       "step:s15"
      ],
      "result": [
       "=",
       [
-       "R",
-       "R"
-      ],
-      [
-       "R",
-       "a:AOD"
-      ]
-     ],
-     "reason": "the angle AOB is a right angle"
-    },
-    {
-     "id": "s23",
-     "rule": "ax.cancel",
-     "inputs": [
-      "step:s22"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:AOD"
-      ]
-     ],
-     "reason": "take one right angle from both: the angle AOD is a right angle"
-    },
-    {
-     "id": "s24",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s8#0",
-      "step:s1#0"
-     ],
-     "result": [
-      "=",
-      [
-       "s:BO"
-      ],
-      [
-       "s:CO"
-      ]
-     ],
-     "reason": "OB and OC both equal OA, so OB equals OC"
-    },
-    {
-     "id": "s25",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s9#0",
-      "step:s1#0"
-     ],
-     "result": [
-      "=",
-      [
-       "s:CO"
-      ],
-      [
-       "s:DO"
-      ]
-     ],
-     "reason": "OD and OC both equal OA, so OD equals OC"
-    },
-    {
-     "id": "s26",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s8#0",
-      "step:s9#0"
-     ],
-     "result": [
-      "=",
-      [
        "s:BO"
       ],
       [
        "s:DO"
       ]
      ],
-     "reason": "OB and OD both equal OA, so OB equals OD"
+     "reason": "OB and OD both equal OA, so OB equals OD",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.4",
+       "ax.common",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
     },
     {
-     "id": "s27",
+     "id": "s33",
      "rule": "ax.common",
      "inputs": [
       "step:s1",
-      "step:s8"
+      "step:s12"
      ],
      "result": [
       "=",
@@ -564,10 +1033,22 @@
        "s:BO"
       ]
      ],
-     "reason": "OB is common to the triangles AOB and COB"
+     "reason": "OB is common to the triangles AOB and COB",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.4",
+       "ax.common",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
     },
     {
-     "id": "s28",
+     "id": "s34",
      "rule": "ax.common",
      "inputs": [
       "step:s1",
@@ -582,14 +1063,26 @@
        "s:CO"
       ]
      ],
-     "reason": "OC is common to the triangles BOC and DOC"
+     "reason": "OC is common to the triangles BOC and DOC",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.4",
+       "ax.common",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
     },
     {
-     "id": "s29",
+     "id": "s35",
      "rule": "ax.common",
      "inputs": [
       "step:s1",
-      "step:s9"
+      "step:s13"
      ],
      "result": [
       "=",
@@ -600,14 +1093,26 @@
        "s:DO"
       ]
      ],
-     "reason": "OD is common to the triangles COD and AOD"
+     "reason": "OD is common to the triangles COD and AOD",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.4",
+       "ax.common",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
     },
     {
-     "id": "s30",
+     "id": "s36",
      "rule": "ax.trans",
      "inputs": [
-      "step:s15",
-      "step:s17"
+      "step:s21",
+      "step:s23"
      ],
      "result": [
       "=",
@@ -618,14 +1123,37 @@
        "a:BOC"
       ]
      ],
-     "reason": "both are right angles, so the angles AOB and COB are equal"
+     "reason": "both are right angles, so the angles AOB and COB are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s31",
+     "id": "s37",
      "rule": "ax.trans",
      "inputs": [
-      "step:s17",
-      "step:s20"
+      "step:s23",
+      "step:s26"
      ],
      "result": [
       "=",
@@ -636,14 +1164,37 @@
        "a:COD"
       ]
      ],
-     "reason": "both are right angles, so the angles BOC and DOC are equal"
+     "reason": "both are right angles, so the angles BOC and DOC are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s32",
+     "id": "s38",
      "rule": "ax.trans",
      "inputs": [
-      "step:s20",
-      "step:s23"
+      "step:s26",
+      "step:s29"
      ],
      "result": [
       "=",
@@ -654,15 +1205,44 @@
        "a:COD"
       ]
      ],
-     "reason": "both are right angles, so the angles COD and AOD are equal"
+     "reason": "both are right angles, so the angles COD and AOD are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s33",
+     "id": "s39",
      "rule": "I.4",
      "inputs": [
       "step:s1#0",
-      "step:s27",
-      "step:s30"
+      "step:s33",
+      "step:s36",
+      "given:A",
+      "step:s12",
+      "step:s1",
+      "step:s12",
+      "given:C",
+      "step:s1"
      ],
      "result": [
       [
@@ -705,12 +1285,18 @@
      "reason": "AO, OB equal CO, OB and contain equal angles: AB equals CB"
     },
     {
-     "id": "s34",
+     "id": "s40",
      "rule": "I.4",
      "inputs": [
-      "step:s26",
-      "step:s28",
-      "step:s31"
+      "step:s32",
+      "step:s34",
+      "step:s37",
+      "step:s12",
+      "given:C",
+      "step:s1",
+      "given:C",
+      "step:s13",
+      "step:s1"
      ],
      "result": [
       [
@@ -753,12 +1339,18 @@
      "reason": "BO, OC equal DO, OC and contain equal angles: BC equals DC"
     },
     {
-     "id": "s35",
+     "id": "s41",
      "rule": "I.4",
      "inputs": [
       "step:s1#0",
-      "step:s29",
-      "step:s32"
+      "step:s35",
+      "step:s38",
+      "given:A",
+      "step:s13",
+      "step:s1",
+      "given:C",
+      "step:s13",
+      "step:s1"
      ],
      "result": [
       [
@@ -801,12 +1393,12 @@
      "reason": "CO, OD equal AO, OD and contain equal angles: CD equals AD"
     },
     {
-     "id": "s36",
+     "id": "s42",
      "rule": "I.32.sum",
      "inputs": [
       "given:A",
       "step:s1",
-      "step:s8"
+      "step:s12"
      ],
      "result": [
       "=",
@@ -820,130 +1412,37 @@
        "a:BAO"
       ]
      ],
-     "reason": "the three angles of the triangle AOB together equal two right angles"
-    },
-    {
-     "id": "s37",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s36",
-      "step:s15"
-     ],
-     "result": [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "R",
-       "a:ABO",
-       "a:BAO"
+     "reason": "the three angles of the triangle AOB together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
       ]
-     ],
-     "reason": "the angle AOB is a right angle"
-    },
-    {
-     "id": "s38",
-     "rule": "ax.cancel",
-     "inputs": [
-      "step:s37"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:ABO",
-       "a:BAO"
-      ]
-     ],
-     "reason": "take one right angle from both: the angles OAB and OBA together make one right angle"
-    },
-    {
-     "id": "s39",
-     "rule": "I.5",
-     "inputs": [
-      "step:s8#0"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ABO"
-      ],
-      [
-       "a:BAO"
-      ]
-     ],
-     "reason": "OA equals OB, so the angles OAB and OBA at the base are equal"
-    },
-    {
-     "id": "s40",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s38",
-      "step:s39"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:ABO",
-       "a:ABO"
-      ]
-     ],
-     "reason": "put the angle OBA for its equal OAB"
-    },
-    {
-     "id": "s41",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s38",
-      "step:s39"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:BAO",
-       "a:BAO"
-      ]
-     ],
-     "reason": "put the angle OAB for its equal OBA"
-    },
-    {
-     "id": "s42",
-     "rule": "I.32.sum",
-     "inputs": [
-      "given:C",
-      "step:s1",
-      "step:s8"
-     ],
-     "result": [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "a:BCO",
-       "a:BOC",
-       "a:CBO"
-      ]
-     ],
-     "reason": "the three angles of the triangle COB together equal two right angles"
+     }
     },
     {
      "id": "s43",
      "rule": "ax.subst",
      "inputs": [
       "step:s42",
-      "step:s17"
+      "step:s21"
      ],
      "result": [
       "=",
@@ -953,11 +1452,35 @@
       ],
       [
        "R",
-       "a:BCO",
-       "a:CBO"
+       "a:ABO",
+       "a:BAO"
       ]
      ],
-     "reason": "the angle COB is a right angle"
+     "reason": "the angle AOB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s44",
@@ -971,28 +1494,77 @@
        "R"
       ],
       [
-       "a:BCO",
-       "a:CBO"
+       "a:ABO",
+       "a:BAO"
       ]
      ],
-     "reason": "take one right angle from both: the angles OCB and OBC together make one right angle"
+     "reason": "take one right angle from both: the angles OAB and OBA together make one right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s45",
      "rule": "I.5",
      "inputs": [
-      "step:s24"
+      "step:s14",
+      "given:A",
+      "step:s12",
+      "step:s1"
      ],
      "result": [
       "=",
       [
-       "a:BCO"
+       "a:ABO"
       ],
       [
-       "a:CBO"
+       "a:BAO"
       ]
      ],
-     "reason": "OC equals OB, so the angles OCB and OBC at the base are equal"
+     "reason": "OA equals OB, so the angles OAB and OBA at the base are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s46",
@@ -1007,11 +1579,35 @@
        "R"
       ],
       [
-       "a:CBO",
-       "a:CBO"
+       "a:ABO",
+       "a:ABO"
       ]
      ],
-     "reason": "put the angle OBC for its equal OCB"
+     "reason": "put the angle OBA for its equal OAB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s47",
@@ -1026,11 +1622,35 @@
        "R"
       ],
       [
-       "a:BCO",
-       "a:BCO"
+       "a:BAO",
+       "a:BAO"
       ]
      ],
-     "reason": "put the angle OCB for its equal OBC"
+     "reason": "put the angle OAB for its equal OBA",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s48",
@@ -1038,7 +1658,7 @@
      "inputs": [
       "given:C",
       "step:s1",
-      "step:s9"
+      "step:s12"
      ],
      "result": [
       "=",
@@ -1047,19 +1667,42 @@
        "R"
       ],
       [
-       "a:CDO",
-       "a:COD",
-       "a:DCO"
+       "a:BCO",
+       "a:BOC",
+       "a:CBO"
       ]
      ],
-     "reason": "the three angles of the triangle COD together equal two right angles"
+     "reason": "the three angles of the triangle COB together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s49",
      "rule": "ax.subst",
      "inputs": [
       "step:s48",
-      "step:s20"
+      "step:s23"
      ],
      "result": [
       "=",
@@ -1069,11 +1712,35 @@
       ],
       [
        "R",
-       "a:CDO",
-       "a:DCO"
+       "a:BCO",
+       "a:CBO"
       ]
      ],
-     "reason": "the angle COD is a right angle"
+     "reason": "the angle COB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s50",
@@ -1087,28 +1754,77 @@
        "R"
       ],
       [
-       "a:CDO",
-       "a:DCO"
+       "a:BCO",
+       "a:CBO"
       ]
      ],
-     "reason": "take one right angle from both: the angles OCD and ODC together make one right angle"
+     "reason": "take one right angle from both: the angles OCB and OBC together make one right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s51",
      "rule": "I.5",
      "inputs": [
-      "step:s25"
+      "step:s30",
+      "step:s12",
+      "given:C",
+      "step:s1"
      ],
      "result": [
       "=",
       [
-       "a:CDO"
+       "a:BCO"
       ],
       [
-       "a:DCO"
+       "a:CBO"
       ]
      ],
-     "reason": "OC equals OD, so the angles OCD and ODC at the base are equal"
+     "reason": "OC equals OB, so the angles OCB and OBC at the base are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s52",
@@ -1123,11 +1839,35 @@
        "R"
       ],
       [
-       "a:CDO",
-       "a:CDO"
+       "a:CBO",
+       "a:CBO"
       ]
      ],
-     "reason": "put the angle ODC for its equal OCD"
+     "reason": "put the angle OBC for its equal OCB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s53",
@@ -1142,19 +1882,43 @@
        "R"
       ],
       [
-       "a:DCO",
-       "a:DCO"
+       "a:BCO",
+       "a:BCO"
       ]
      ],
-     "reason": "put the angle OCD for its equal ODC"
+     "reason": "put the angle OCB for its equal OBC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s54",
      "rule": "I.32.sum",
      "inputs": [
-      "given:A",
+      "given:C",
       "step:s1",
-      "step:s9"
+      "step:s13"
      ],
      "result": [
       "=",
@@ -1163,19 +1927,42 @@
        "R"
       ],
       [
-       "a:ADO",
-       "a:AOD",
-       "a:DAO"
+       "a:CDO",
+       "a:COD",
+       "a:DCO"
       ]
      ],
-     "reason": "the three angles of the triangle AOD together equal two right angles"
+     "reason": "the three angles of the triangle COD together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s55",
      "rule": "ax.subst",
      "inputs": [
       "step:s54",
-      "step:s23"
+      "step:s26"
      ],
      "result": [
       "=",
@@ -1185,11 +1972,35 @@
       ],
       [
        "R",
-       "a:ADO",
-       "a:DAO"
+       "a:CDO",
+       "a:DCO"
       ]
      ],
-     "reason": "the angle AOD is a right angle"
+     "reason": "the angle COD is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s56",
@@ -1203,28 +2014,77 @@
        "R"
       ],
       [
-       "a:ADO",
-       "a:DAO"
+       "a:CDO",
+       "a:DCO"
       ]
      ],
-     "reason": "take one right angle from both: the angles OAD and ODA together make one right angle"
+     "reason": "take one right angle from both: the angles OCD and ODC together make one right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s57",
      "rule": "I.5",
      "inputs": [
-      "step:s9#0"
+      "step:s31",
+      "given:C",
+      "step:s13",
+      "step:s1"
      ],
      "result": [
       "=",
       [
-       "a:ADO"
+       "a:CDO"
       ],
       [
-       "a:DAO"
+       "a:DCO"
       ]
      ],
-     "reason": "OA equals OD, so the angles OAD and ODA at the base are equal"
+     "reason": "OC equals OD, so the angles OCD and ODC at the base are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s58",
@@ -1239,11 +2099,35 @@
        "R"
       ],
       [
-       "a:ADO",
-       "a:ADO"
+       "a:CDO",
+       "a:CDO"
       ]
      ],
-     "reason": "put the angle ODA for its equal OAD"
+     "reason": "put the angle ODC for its equal OCD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s59",
@@ -1258,19 +2142,303 @@
        "R"
       ],
       [
+       "a:DCO",
+       "a:DCO"
+      ]
+     ],
+     "reason": "put the angle OCD for its equal ODC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s60",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:A",
+      "step:s1",
+      "step:s13"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ADO",
+       "a:AOD",
+       "a:DAO"
+      ]
+     ],
+     "reason": "the three angles of the triangle AOD together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s61",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s60",
+      "step:s29"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:ADO",
+       "a:DAO"
+      ]
+     ],
+     "reason": "the angle AOD is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s62",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s61"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ADO",
+       "a:DAO"
+      ]
+     ],
+     "reason": "take one right angle from both: the angles OAD and ODA together make one right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s63",
+     "rule": "I.5",
+     "inputs": [
+      "step:s15",
+      "given:A",
+      "step:s13",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ADO"
+      ],
+      [
+       "a:DAO"
+      ]
+     ],
+     "reason": "OA equals OD, so the angles OAD and ODA at the base are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s64",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s62",
+      "step:s63"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ADO",
+       "a:ADO"
+      ]
+     ],
+     "reason": "put the angle ODA for its equal OAD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s65",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s62",
+      "step:s63"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
        "a:DAO",
        "a:DAO"
       ]
      ],
-     "reason": "put the angle OAD for its equal ODA"
+     "reason": "put the angle OAD for its equal ODA",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s60",
+     "id": "s66",
      "rule": "fig.ang_sum",
      "inputs": [
-      "step:s9",
+      "step:s13",
       "given:A",
-      "step:s8",
+      "step:s12",
       "step:s1"
      ],
      "result": [
@@ -1283,14 +2451,37 @@
        "a:DAO"
       ]
      ],
-     "reason": "O lies inside the angle DAB, so that angle is made up of DAO and OAB"
+     "reason": "O lies inside the angle DAB, so that angle is made up of DAO and OAB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s61",
+     "id": "s67",
      "rule": "ax.add",
      "inputs": [
-      "step:s59",
-      "step:s41"
+      "step:s65",
+      "step:s47"
      ],
      "result": [
       "=",
@@ -1305,13 +2496,37 @@
        "a:DAO"
       ]
      ],
-     "reason": "twice OAD and twice OAB together make two right angles"
+     "reason": "twice OAD and twice OAB together make two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s62",
+     "id": "s68",
      "rule": "ax.halves",
      "inputs": [
-      "step:s61"
+      "step:s67"
      ],
      "result": [
       "=",
@@ -1323,14 +2538,38 @@
        "a:DAO"
       ]
      ],
-     "reason": "halving: the angles OAD and OAB together make one right angle"
+     "reason": "halving: the angles OAD and OAB together make one right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s63",
+     "id": "s69",
      "rule": "ax.subst",
      "inputs": [
-      "step:s60",
-      "step:s62"
+      "step:s66",
+      "step:s68"
      ],
      "result": [
       "=",
@@ -1341,14 +2580,39 @@
        "a:BAD"
       ]
      ],
-     "reason": "so the angle DAB is a right angle"
+     "reason": "so the angle DAB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s64",
+     "id": "s70",
      "rule": "fig.ang_sum",
      "inputs": [
       "given:A",
-      "step:s8",
+      "step:s12",
       "given:C",
       "step:s1"
      ],
@@ -1362,14 +2626,38 @@
        "a:CBO"
       ]
      ],
-     "reason": "O lies inside the angle ABC, so that angle is made up of ABO and OBC"
+     "reason": "O lies inside the angle ABC, so that angle is made up of ABO and OBC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s65",
+     "id": "s71",
      "rule": "ax.add",
      "inputs": [
-      "step:s40",
-      "step:s46"
+      "step:s46",
+      "step:s52"
      ],
      "result": [
       "=",
@@ -1384,13 +2672,38 @@
        "a:CBO"
       ]
      ],
-     "reason": "twice OBA and twice OBC together make two right angles"
+     "reason": "twice OBA and twice OBC together make two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s66",
+     "id": "s72",
      "rule": "ax.halves",
      "inputs": [
-      "step:s65"
+      "step:s71"
      ],
      "result": [
       "=",
@@ -1402,14 +2715,38 @@
        "a:CBO"
       ]
      ],
-     "reason": "halving: the angles OBA and OBC together make one right angle"
+     "reason": "halving: the angles OBA and OBC together make one right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s67",
+     "id": "s73",
      "rule": "ax.subst",
      "inputs": [
-      "step:s64",
-      "step:s66"
+      "step:s70",
+      "step:s72"
      ],
      "result": [
       "=",
@@ -1420,15 +2757,40 @@
        "a:ABC"
       ]
      ],
-     "reason": "so the angle ABC is a right angle"
+     "reason": "so the angle ABC is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s68",
+     "id": "s74",
      "rule": "fig.ang_sum",
      "inputs": [
-      "step:s8",
+      "step:s12",
       "given:C",
-      "step:s9",
+      "step:s13",
       "step:s1"
      ],
      "result": [
@@ -1441,14 +2803,38 @@
        "a:DCO"
       ]
      ],
-     "reason": "O lies inside the angle BCD, so that angle is made up of BCO and OCD"
+     "reason": "O lies inside the angle BCD, so that angle is made up of BCO and OCD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s69",
+     "id": "s75",
      "rule": "ax.add",
      "inputs": [
-      "step:s47",
-      "step:s53"
+      "step:s53",
+      "step:s59"
      ],
      "result": [
       "=",
@@ -1463,13 +2849,38 @@
        "a:DCO"
       ]
      ],
-     "reason": "twice OCB and twice OCD together make two right angles"
+     "reason": "twice OCB and twice OCD together make two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s70",
+     "id": "s76",
      "rule": "ax.halves",
      "inputs": [
-      "step:s69"
+      "step:s75"
      ],
      "result": [
       "=",
@@ -1481,14 +2892,38 @@
        "a:DCO"
       ]
      ],
-     "reason": "halving: the angles OCB and OCD together make one right angle"
+     "reason": "halving: the angles OCB and OCD together make one right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s71",
+     "id": "s77",
      "rule": "ax.subst",
      "inputs": [
-      "step:s68",
-      "step:s70"
+      "step:s74",
+      "step:s76"
      ],
      "result": [
       "=",
@@ -1499,14 +2934,39 @@
        "a:BCD"
       ]
      ],
-     "reason": "so the angle BCD is a right angle"
+     "reason": "so the angle BCD is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s72",
+     "id": "s78",
      "rule": "fig.ang_sum",
      "inputs": [
       "given:C",
-      "step:s9",
+      "step:s13",
       "given:A",
       "step:s1"
      ],
@@ -1520,14 +2980,38 @@
        "a:CDO"
       ]
      ],
-     "reason": "O lies inside the angle CDA, so that angle is made up of CDO and ODA"
+     "reason": "O lies inside the angle CDA, so that angle is made up of CDO and ODA",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s73",
+     "id": "s79",
      "rule": "ax.add",
      "inputs": [
-      "step:s52",
-      "step:s58"
+      "step:s58",
+      "step:s64"
      ],
      "result": [
       "=",
@@ -1542,13 +3026,38 @@
        "a:CDO"
       ]
      ],
-     "reason": "twice ODC and twice ODA together make two right angles"
+     "reason": "twice ODC and twice ODA together make two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s74",
+     "id": "s80",
      "rule": "ax.halves",
      "inputs": [
-      "step:s73"
+      "step:s79"
      ],
      "result": [
       "=",
@@ -1560,14 +3069,38 @@
        "a:CDO"
       ]
      ],
-     "reason": "halving: the angles ODC and ODA together make one right angle"
+     "reason": "halving: the angles ODC and ODA together make one right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s75",
+     "id": "s81",
      "rule": "ax.subst",
      "inputs": [
-      "step:s72",
-      "step:s74"
+      "step:s78",
+      "step:s80"
      ],
      "result": [
       "=",
@@ -1578,23 +3111,48 @@
        "a:ADC"
       ]
      ],
-     "reason": "so the angle CDA is a right angle"
+     "reason": "so the angle CDA is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s76",
+     "id": "s82",
      "rule": "def.square_from",
      "inputs": [
       "given:A",
-      "step:s8",
+      "step:s12",
       "given:C",
-      "step:s9",
-      "step:s33",
-      "step:s34",
-      "step:s35",
-      "step:s63",
-      "step:s67",
-      "step:s71",
-      "step:s75"
+      "step:s13",
+      "step:s39",
+      "step:s40",
+      "step:s41",
+      "step:s69",
+      "step:s73",
+      "step:s77",
+      "step:s81"
      ],
      "result": [
       "sq",

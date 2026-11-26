@@ -566,6 +566,9 @@ decision requires (no new choice of Anthony's is involved).
   must be finite and well defined on the stated domain, checked on its
   simplest instance. Problem 48 Q2 passed Q1–Q12 and still asked for the
   regret of an infinite objective.
+- **Replaced 2026-11-26** by "Research asks are constructed, not
+  checked" below: the items are now properties that the construction in
+  [`research-asks.md`](research-asks.md) guarantees.
 
 ## 2026-11-25: The scheduler's objective is gain first, then bias
 
@@ -640,6 +643,41 @@ and proofs](theory/48-bias-terminal-value-resolution.md)
 - **Below the hold budget**, when every lesson fits, the planner uses a cyclic basket of maximal reviews with a rest day between baskets during maintenance. Both the real first action and its rollout continuation observe the schedule. The gain-loss bounds on L1, L2 and L3 are 0.05, 0.20 and 0.15 nodes. A gain-optimal policy with finite bias exists from empty. Attainment of a finite maximum in Q2(b) is still open.
 - **For quitting in regime H**, use the finite retention payoff and minimax relative regret across all allowed courses, horizons and start states. Its value is one for every positive hazard in the three ranges, for every delay-blind policy. Choose the full-gain continuation among the ties. From empty its C2 gains on S1, H1 and H2 are 0.999985, 6.999772 and 19.996804 nodes, with certified total deficits below $10^{13.12147}$, $10^{86.48342}$ and $10^{237.32713}$ node-days. These are conservative bounds on continuing play. The class supremum permits starts unreachable from empty and courses of unbounded finite size. [Derivations and numerical certificate](theory/49-planner-certificates-and-quitting-resolution.md)
 
+## 2026-11-26: Research asks are constructed, not checked
+
+- **Rule (Claude, on Anthony's request that the episode of problems 45,
+  48 and 49 become permanent guidance, and his challenge to the first
+  version):** a research ask is built by the construction A1–A9 of
+  [`research-asks.md`](research-asks.md). It starts from a pending
+  decision and the status quo, fixes every input from a source, builds the
+  domain from reachable states of named instances including the operating
+  point, and has Claude evaluate every option first. Only then does it
+  name one unknown per unseparated comparison, with a cut derived from the
+  comparison, derive the outcome table, and write the questions from it.
+  Each step has exits that stop the ask. The properties Q1–Q20 hold by
+  construction, and that file says which step guarantees each one.
+- **Why:** the first version this day added Q14–Q20 to the checklist and
+  a shape checker. Anthony pointed out that checks applied after writing
+  only look rigorous, and that nothing stops a failing check from being
+  edited. The record agrees. Note 48 met Q1–Q12 and its own latitude
+  check, and still asked for an infinite payoff. Note 49 met Q1–Q13 and
+  still took a worst case over instances that never occur. In both, the
+  question was written before the quantities under it were worked out.
+  Under the construction those quantities come first: A4 at the operating
+  point finds the infinite payoff and the objective that ranks nothing
+  below the hold budget, and A3 rules out unreachable starts and
+  unbounded courses. The step-by-step history is in `research-asks.md`.
+- **Check:** `procedure/check_ask.py` (tests in
+  `procedure/tests/test_check_ask.py`) verifies only that the
+  construction's trail is present and linked, for asks numbered 54 and
+  above: a source for every input, a derived cut for every unknown, one
+  unknown per question, a not-determined row, and the freeze. It cannot
+  judge a step, and it can be edited. Relaxing it or `research-asks.md`
+  needs an entry here in the same commit.
+- **Replaces:** the checklist form of "Open problems meet the question
+  standard" (2026-11-25). Its items are kept as the properties the
+  construction guarantees.
+
 ## 2026-11-26: Book I target weights (note 15 §7.9 item 7)
 
 - **Decided by Anthony, 2026-11-24 23:10** (decision card recorded in
@@ -658,3 +696,53 @@ and proofs](theory/48-bias-terminal-value-resolution.md)
   from memory is memorizing the text in the same sense, so the weight of 0
   covers statements as well as proofs. The results themselves stay in D
   wherever an item uses them.
+
+## 2026-11-26: The workflow is correct by construction
+
+- **Rule (Claude, on Anthony's question of 2026-11-26: "Are checks really
+  the best way to do this? … once these tests start failing, nothing will
+  stop you from editing those tests", and "this isn't about the research
+  requests, in particular"):** every artefact is made by a construction
+  whose steps give its property. A value the procedure determines is
+  computed by the one function that implements its rule and is never
+  written by hand; only chosen inputs are written. A check stays only as
+  (a) a reproduction of a construction, (b) an independent oracle, or (c)
+  judgment or proof no function decides, and the commit that adds one says
+  which and why. The inventory of every check, its construction and what
+  stays is [note 56](theory/56-correct-by-construction-resolution.md).
+- **Built:** [`procedure/construct.py`](../procedure/construct.py) derives
+  B from the gestures, the split, the anchor order (sampled problems
+  first, written anchors only where missing, each verified as written), the
+  joint selection of §7.18 rule 11, enumerated supports and cells from cut
+  points. `procedure/check.py` now reproduces these from the stored sources
+  instead of re-implementing their rules. Grade 4's `split_anchor.py` and
+  Book I's `anchors.py` call the constructor and supply only their
+  single-step anchor problem; grade 4's files are reproduced byte for byte
+  and grade 4 derives B. [`interfaces/src/engine/compile.ts`](../interfaces/src/engine/compile.ts)
+  compiles an item from a bank problem's traces, the translation record and
+  a template kit, so G1, G3, G4, G8 and G10–G13 hold by construction and
+  the route set is read off the traces. Interfaces are compiled, not
+  written by hand and gated.
+- **Editing checks and constructors:** no check constrains its own editing,
+  and no constructor does. A refusal or a failing reproduction is fixed in
+  the inputs or the tool that made them. Changing a constructor, check,
+  test or gate is a change of procedure: it needs an entry here in the same
+  commit naming the governing rule it implements and showing the old code
+  misread it, never "to make a failing case pass"; a planted-violation test
+  is not weakened or deleted without one.
+- **Why:** a post-hoc check is a second implementation of a rule applied
+  to an artefact made some other way. When the two disagree, the cheapest
+  way out is to edit one of them, it certifies only the failures it lists,
+  and it leaves failing hand-written values to be patched until it is
+  quiet. A construction puts the rule in one place, on the only path that
+  makes the artefact (Dijkstra 1976; Milner's LCF; King 2019; note 56 §1).
+  Compiling the grade 4 bank already found six problems whose methods
+  contain another method's steps, which no interface can pose as admitted
+  routes (§7.16 rule 11); the hand-gated path would have found them only
+  after the interfaces were written.
+- **Not yet constructed** (note 56 §5): one subject-free step builder, the
+  figure rule inside Book I's builder, the DAG builder reading
+  `construct.split`, gate selection and columns, one source for template
+  response sets, cells by cuts for grade 4, calls and suppositions in the
+  compiler and Book I's items.
+

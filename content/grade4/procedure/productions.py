@@ -700,7 +700,8 @@ PRODUCTIONS["geo.rect_sides"] = dict(role="recognize", arity=None, in_bounds=lam
 PRODUCTIONS["rel.arrays"] = dict(role="recognize", arity=1, in_bounds=lambda v: _part(v[0]),
                                  check=lambda v, r: any(a["situation"] == "arrays" and r == a["q"][0] for a in v[0]["asks"]))
 
-BASE = {"copy", "ans.state"}
+# B is derived, never declared: exactly the productions a gesture performs (note 43 Q1; procedure/construct.py base_of)
+BASE = {k for k, p in PRODUCTIONS.items() if p.get("gesture")}
 READERS = set()
 
 

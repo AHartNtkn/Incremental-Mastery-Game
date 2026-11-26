@@ -52,20 +52,7 @@
   },
   "sDA": {
    "seg": "AD"
-  },
-  "goal": [
-   ">",
-   [
-    "s:AB",
-    "s:AD",
-    "s:BC",
-    "s:CD"
-   ],
-   [
-    "s:AC",
-    "s:BD"
-   ]
-  ]
+  }
  },
  "traces": [
   {
@@ -133,7 +120,14 @@
        "s:AC"
       ]
      ],
-     "reason": "in the triangle ADC, AD and DC together are greater than AC"
+     "reason": "in the triangle ADC, AD and DC together are greater than AC",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "ax.add_unequal"
+      ]
+     }
     },
     {
      "id": "s5",
@@ -153,7 +147,14 @@
        "s:BD"
       ]
      ],
-     "reason": "in the triangle BAD, BA and AD together are greater than BD"
+     "reason": "in the triangle BAD, BA and AD together are greater than BD",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "ax.add_unequal"
+      ]
+     }
     },
     {
      "id": "s6",
@@ -173,7 +174,14 @@
        "s:BD"
       ]
      ],
-     "reason": "in the triangle BCD, BC and CD together are greater than BD"
+     "reason": "in the triangle BCD, BC and CD together are greater than BD",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "ax.add_unequal"
+      ]
+     }
     },
     {
      "id": "s7",
@@ -195,7 +203,14 @@
        "s:AC"
       ]
      ],
-     "reason": "adding: the four sides are together greater than twice AC"
+     "reason": "adding: the four sides are together greater than twice AC",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "ax.add_unequal"
+      ]
+     }
     },
     {
      "id": "s8",
@@ -217,7 +232,14 @@
        "s:BD"
       ]
      ],
-     "reason": "adding: the four sides are together greater than twice BD"
+     "reason": "adding: the four sides are together greater than twice BD",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "ax.add_unequal"
+      ]
+     }
     },
     {
      "id": "s9",
@@ -245,11 +267,18 @@
        "s:BD"
       ]
      ],
-     "reason": "adding: twice the four sides are greater than twice AC and BD together"
+     "reason": "adding: twice the four sides are greater than twice AC and BD together",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "ax.add_unequal"
+      ]
+     }
     },
     {
      "id": "s10",
-     "rule": "ax.halves",
+     "rule": "ax.halves_unequal",
      "inputs": [
       "step:s9"
      ],
@@ -266,7 +295,15 @@
        "s:BD"
       ]
      ],
-     "reason": "halving: the four sides are together greater than the two diagonals"
+     "reason": "halving: the four sides are together greater than the two diagonals",
+     "pick": {
+      "goal": ">:s",
+      "menu": [
+       "I.20",
+       "ax.add_unequal",
+       "ax.halves_unequal"
+      ]
+     }
     }
    ]
   }

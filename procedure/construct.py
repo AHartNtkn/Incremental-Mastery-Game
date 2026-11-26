@@ -1,0 +1,376 @@
+"""Procedure P's constructions (note 15 §7.3, §7.16, §7.17, §7.18; note 56).
+
+Subject-free. Every value procedure P determines from earlier artefacts is
+computed here, by the one function that implements its rule, and is never
+written by hand. A subject's tools call these functions to write their
+files; `procedure/check.py` calls the same functions on the stored sources
+and compares, so the check reproduces the construction instead of
+implementing the rule a second time (note 56 §2).
+
+  signature(proc)         the subject's productions, with B derived from the
+                          gestures (B = G, note 43 Q1; note 15 §7.15 item 6)
+  rows(bank, P)           each (problem, method)'s step types (Σ_D's sources)
+  split(rows, P, merges)  the atoms: one per step type, plus only the merges
+                          supplied with a stopping certificate (§7.3 step 3,
+                          §7.17 item 2)
+  anchor_order(...)       the order of the atoms and an anchor per atom,
+                          sampled problems first, written single-step anchors
+                          only where missing (§7.3 step 4)
+  joint_best(...)         the joint selection of §7.18 rule 11
+  enumerated_support(fam) every parameter θ of a finite declared set (§7.18
+                          rule 12)
+  cells_from_cuts(...)    a box partition of the declared ranges, from cut
+                          points: covering and disjoint by construction
+
+A construction refuses (ConstructionError) when its inputs cannot yield a
+valid artefact; it never writes a partial or failing one.
+"""
+import importlib.util, itertools, json, pathlib
+
+ROLES_NEVER_MERGED = {"execute", "infer", "recognize"}
+
+
+class ConstructionError(Exception):
+    pass
+
+
+# ---------------------------------------------------------------- the signature and B
+
+def base_of(productions):
+    """B = G: exactly the productions an interface gesture performs directly (note 43 Q1)."""
+    return {k for k, p in productions.items() if p.get("gesture")}
+
+
+def signature(proc):
+    """Load content/<subject>/procedure/productions.py with BASE derived from the gestures.
+
+    A subject may bind BASE = construct.base_of(PRODUCTIONS) for its own tools; any other value is
+    a second, hand-written copy of a derived set and is refused."""
+    path = pathlib.Path(proc) / "productions.py"
+    spec = importlib.util.spec_from_file_location("productions", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    derived = base_of(mod.PRODUCTIONS)
+    declared = getattr(mod, "BASE", None)
+    if declared is not None and set(declared) != derived:
+        extra, missing = sorted(set(declared) - derived), sorted(derived - set(declared))
+        raise ConstructionError(
+            f"Base: BASE is derived from the gestures (note 43 Q1), but productions.py declares a different set "
+            f"(declared without a gesture: {extra}; gestures not declared: {missing}). "
+            f"Bind BASE = {{k for k, p in PRODUCTIONS.items() if p.get('gesture')}} or delete it.")
+    mod.BASE = derived
+    for name in ("READERS", "CHECKERS"):
+        if not hasattr(mod, name):
+            setattr(mod, name, set() if name == "READERS" else {})
+    return mod
+
+
+# ---------------------------------------------------------------- Σ_D and the split (§7.3 step 3)
+
+def step_types(steps, P):
+    """The step types a trace uses: calls as their callee node, a supposition as the step of
+    supposing plus its argument's steps (note 51), base steps excluded."""
+    out = []
+    for s in steps:
+        if s.get("kind") == "suppose":
+            for t in ["suppose"] + step_types(s.get("expansion") or [], P):
+                if t not in out:
+                    out.append(t)
+        elif s.get("kind") == "call":
+            t = "node:" + s["node"]
+            if t not in out:
+                out.append(t)
+        elif s.get("rule") not in P.BASE and s.get("rule") not in out:
+            out.append(s.get("rule"))
+        if isinstance(s.get("pick"), dict):
+            # note 54 C2: a pick among rival results is its own step type, keyed by goal and option
+            t = f"pick:{s['pick'].get('goal')}:{s.get('rule')}"
+            if t not in out:
+                out.append(t)
+    return out
+
+
+def rows(bank, P):
+    """{'<problem>/<method>': [step types in order of first use]} over the given bank problems."""
+    out = {}
+    for q in bank:
+        for t in q.get("traces") or []:
+            out[f"{q['id']}/{t.get('method', '?')}"] = step_types(t.get("steps") or [], P)
+    return out
+
+
+def sigma(rws):
+    return sorted({x for ts in rws.values() for x in ts if not x.startswith("node:")})
+
+
+def split(rws, P, merges=()):
+    """The atoms. Every step type of Σ_D is its own atom, named by the step type, except the blocks
+    in `merges` ({'id', 'steps', 'certificate'}), which stand only if they meet §7.3 step 3: no
+    execution, inference or recognition (§7.17 item 2), equal supports in the bank, and a stopping
+    certificate (§7.4 (A))."""
+    sig = sigma(rws)
+    atoms, seen = {}, {}
+    for m in merges:
+        a, steps, cert = m.get("id"), list(m.get("steps") or []), str(m.get("certificate", "")).strip()
+        if len(steps) < 2:
+            raise ConstructionError(f"Split: merge {a} has fewer than two step types")
+        for s in steps:
+            if s not in sig:
+                raise ConstructionError(f"Split: merge {a} names step type {s}, which no stored trace uses")
+            if s in seen:
+                raise ConstructionError(f"Split: step type {s} is in two merges ({seen[s]}, {a})")
+            seen[s] = a
+        roles = {P.PRODUCTIONS.get(s, {}).get("role") for s in steps}
+        if roles & ROLES_NEVER_MERGED:
+            raise ConstructionError(f"Split: merge {a} merges an execution, inference or recognition (§7.15 item 9, §7.17 item 2)")
+        supports = {frozenset(r for r, ts in rws.items() if s in ts) for s in steps}
+        if len(supports) > 1:
+            raise ConstructionError(f"Split: merge {a} merges step types the bank already separates")
+        if not cert:
+            raise ConstructionError(f"Split: merge {a} has no stopping certificate (§7.4 (A); §7.17 item 2)")
+        if a in atoms or a in sig:
+            raise ConstructionError(f"Split: merge id {a} collides with another atom")
+        atoms[a] = {"steps": steps, "certificate": cert}
+    for s in sig:
+        if s not in seen:
+            atoms[s] = {"steps": [s]}
+    return {"atoms": dict(sorted(atoms.items()))}
+
+
+def atom_of(split_record):
+    return {s: a for a, blk in split_record["atoms"].items() for s in blk["steps"]}
+
+
+# ---------------------------------------------------------------- anchors (§7.3 step 4)
+
+def anchor_order(rws, aof, write, P):
+    """Order the atoms so that each has an anchor: a bank problem whose atoms are that atom plus
+    earlier ones. Sampled problems are used first: in each round, every atom that some (problem,
+    method) row isolates on top of the atoms already placed is placed, in order of first use
+    (row order, then position on the trace). When no row isolates a new atom, an anchor is written
+    where it is missing: write(atom, row, step_type) must return the id of a single-step bank
+    problem for that atom, made from the row with the fewest atoms not yet placed (ties: row
+    order), and its first such atom on the trace.
+
+    A written problem whose atoms are not that atom plus atoms already placed is refused.
+    Returns {'order': [...], 'anchors': {atom: problem id}, 'written': [atoms], 'problems': [written problems]}."""
+    keys = list(rws)
+    arows = {}
+    for k in keys:
+        seq = []
+        for t in rws[k]:
+            a = aof.get(t)
+            if a is not None and a not in seq:
+                seq.append(a)
+        arows[k] = seq
+    atoms = sorted(set(aof.values()))
+    first_use = {}
+    for i, k in enumerate(keys):
+        for j, a in enumerate(arows[k]):
+            first_use.setdefault(a, (i, j))
+    for a in atoms:
+        if a not in first_use:
+            raise ConstructionError(f"Anchor: atom {a} occurs on no trace")
+    order, anchors, written, placed, problems = [], {}, [], set(), []
+    while len(placed) < len(atoms):
+        new = {}
+        for k in keys:
+            rest = [a for a in arows[k] if a not in placed]
+            if len(rest) == 1 and rest[0] not in new:
+                new[rest[0]] = k.split("/")[0]
+        if new:
+            for a in sorted(new, key=lambda a: first_use[a]):
+                order.append(a)
+                placed.add(a)
+                anchors[a] = new[a]
+            continue
+        open_ = sorted((k for k in keys if any(a not in placed for a in arows[k])),
+                       key=lambda k: (len([a for a in arows[k] if a not in placed]), keys.index(k)))
+        for k, a in ((k, a) for k in open_ for a in arows[k] if a not in placed):
+            t = next(t for t in rws[k] if aof.get(t) == a)
+            got = write(a, k, t)
+            if got is not None:
+                bad = [b for q in [got] for tr in q.get("traces") or [] for x in step_types(tr.get("steps") or [], P)
+                       for b in [aof.get(x)] if b != a and b not in placed]
+                if bad or a not in {aof.get(x) for tr in got.get("traces") or [] for x in step_types(tr.get("steps") or [], P)}:
+                    raise ConstructionError(f"Anchor: the problem written for {a} is not an anchor of it "
+                                            f"(atoms not placed before it: {sorted(set(map(str, bad)))[:5]})")
+                anchors[a] = got["id"]
+                problems.append(got)
+                written.append(a)
+                order.append(a)
+                placed.add(a)
+                break
+        else:
+            raise ConstructionError(f"Anchor: no atom left can be anchored: no sampled problem isolates one and the subject "
+                                    f"writes no single-step problem for any of {sorted(set(atoms) - placed)[:5]}")
+    return {"order": order, "anchors": anchors, "written": written, "problems": problems}
+
+
+# ---------------------------------------------------------------- translation: joint selection (§7.18 rule 11)
+
+def _score(tys, lays):
+    """§7.18 rule 11's order on a joint build (types: rule -> candidate; layouts: family -> candidate)."""
+    if any(c.get("e", 0) <= 0 for c in tys.values()):
+        return None
+    for l in lays.values():
+        if any(tys[r]["template"] != t for r, t in (l.get("requires") or {}).items() if r in tys):
+            return None
+        if l.get("feasible") is False:
+            return None
+    drags = sum(1 for c in tys.values() if c["mode"] == "drag")
+    fields = sum(1 for c in tys.values() if c["mode"] == "entry")
+    return (sum(l.get("auxiliary_families", 0) for l in lays.values()), -drags, fields,
+            -min(c["e"] for c in tys.values()),
+            max((l.get("medium_commits", 0) for l in lays.values()), default=0),
+            max((l.get("sentences", 0) for l in lays.values()), default=0),
+            sum(l.get("cert_cost", 0) for l in lays.values()))
+
+
+def _code(tys, lays):
+    return json.dumps([{r: [c["mode"], c["template"]] for r, c in sorted(tys.items())},
+                       {f: l["id"] for f, l in sorted(lays.items())}], sort_keys=True)
+
+
+def joint_best(ct, cl, rules, fams, limit=1_000_000):
+    """The least joint build under _score, ties by _code. Returns (key, types, layouts), None when no
+    build is feasible, or "too many" when brute force is needed and exceeds the limit.
+
+    When no layout requires a template, types and layouts do not interact: the order is
+    (aux[L], drags[T], fields[T], min e[T], max commits[L], max sentences[L], cert[L], code T, code L),
+    and the least of a product of independent sets in such an order is the least T with the least L.
+    Each component is then decided exactly: per-type choices for drags and fields (every type with a
+    feasible drag takes one), the minimum e as a bottleneck (e* = the least over types of the best e
+    within the type's mode; then any candidate with e ≥ e*), per-family choices for the sums and
+    bottlenecks for the maxima in order, and per-entry least codes (the code is compared entry by entry
+    in key order, so its least is the per-entry least). procedure/tests/test_check.py checks this against
+    brute force."""
+    if not any(l.get("requires") for f in fams for l in cl[f]):
+        tys = {}
+        ok = {r: [c for c in ct[r] if c.get("e", 0) > 0] for r in rules}
+        if any(not ok[r] for r in rules):
+            return None
+        for r in rules:
+            mode = "drag" if any(c["mode"] == "drag" for c in ok[r]) else "entry"
+            ok[r] = [c for c in ok[r] if c["mode"] == mode]
+        if rules:
+            e_star = min(max(c["e"] for c in ok[r]) for r in rules)
+            for r in rules:
+                tys[r] = min((c for c in ok[r] if c["e"] >= e_star), key=lambda c: json.dumps([c["mode"], c["template"]]))
+        okl = {f: [l for l in cl[f] if l.get("feasible") is not False] for f in fams}
+        if any(not okl[f] for f in fams):
+            return None
+        for f in fams:
+            a = min(l.get("auxiliary_families", 0) for l in okl[f])
+            okl[f] = [l for l in okl[f] if l.get("auxiliary_families", 0) == a]
+        for key in ("medium_commits", "sentences"):
+            if fams:
+                bound = max(min(l.get(key, 0) for l in okl[f]) for f in fams)
+                for f in fams:
+                    okl[f] = [l for l in okl[f] if l.get(key, 0) <= bound]
+        lays = {}
+        for f in fams:
+            c = min(l.get("cert_cost", 0) for l in okl[f])
+            lays[f] = min((l for l in okl[f] if l.get("cert_cost", 0) == c), key=lambda l: json.dumps(l["id"]))
+        sc = _score(tys, lays)
+        return None if sc is None else ((sc, _code(tys, lays)), tys, lays)
+    n = 1
+    for r in rules:
+        n *= len(ct[r])
+    for f in fams:
+        n *= len(cl[f])
+    if n > limit:
+        return "too many"
+    return brute_best(ct, cl, rules, fams)
+
+
+def brute_best(ct, cl, rules, fams):
+    best = None
+    for tchoice in itertools.product(*[ct[r] for r in rules]):
+        tys = dict(zip(rules, tchoice))
+        for lchoice in itertools.product(*[cl[f] for f in fams]):
+            lays = dict(zip(fams, lchoice))
+            sc = _score(tys, lays)
+            if sc is None:
+                continue
+            key = (sc, _code(tys, lays))
+            if best is None or key[0] < best[0][0] or (key[0] == best[0][0] and key[1] < best[0][1]):
+                best = (key, tys, lays)
+    return best
+
+
+def select(candidates, rules, families):
+    """The selected build written from the candidates (§7.18 rule 11): ({rule: {mode, template,
+    min_evidence}}, {family: layout id}). Refuses when nothing is feasible or the menu is too large."""
+    ct, cl = candidates.get("types", {}), candidates.get("layouts", {})
+    missing = [r for r in rules if not ct.get(r)] + [f for f in families if not cl.get(f)]
+    if missing:
+        raise ConstructionError(f"Translate: no candidates recorded for {missing}")
+    best = joint_best(ct, cl, sorted(rules), sorted(families))
+    if best is None:
+        raise ConstructionError("Translate: no recorded joint candidate is feasible (§7.18 rule 8)")
+    if best == "too many":
+        raise ConstructionError("Translate: the joint menu is too large for brute force; give a finite representation proved equivalent (§7.18 rule 11)")
+    _, bt, bl = best
+    return ({r: {"mode": c["mode"], "template": c["template"], "min_evidence": c["e"]} for r, c in bt.items()},
+            {f: l["id"] for f, l in bl.items()})
+
+
+# ---------------------------------------------------------------- parameter supports (§7.18 rule 12)
+
+def param_domain(fam):
+    """{name: list of values, or None when unbounded}. Refuses a parameter no certificate can cover."""
+    dom = {}
+    for k, v in (fam.get("params") or {}).items():
+        if isinstance(v, dict) and "values" in v:
+            dom[k] = list(v["values"])
+        elif isinstance(v, dict) and "range" in v and len(v["range"]) == 2:
+            lo, hi = v["range"]
+            dom[k] = None if lo is None or hi is None else list(range(int(lo), int(hi) + 1))
+        else:
+            raise ConstructionError(f"Translate: family {fam.get('id')} parameter {k} is not declared as "
+                                    "{'values': [...]} or {'range': [lo, hi]}, so no certificate can cover it (§7.18 rule 12)")
+    return dom
+
+
+def enumerated_support(fam, lost=()):
+    """Every θ of the family's finite declared parameter set, less the lost ones, in a fixed order."""
+    dom = param_domain(fam)
+    names = sorted(dom)
+    if any(dom[k] is None for k in names):
+        raise ConstructionError(f"Translate: family {fam.get('id')} has an unbounded parameter; certify it by cells (§7.18 rule 12)")
+    drop = {tuple(th.get(k) for k in names) for th in lost}
+    return [dict(zip(names, t)) for t in itertools.product(*[dom[k] for k in names]) if t not in drop]
+
+
+def cells_from_cuts(fam, cuts):
+    """A partition of the declared ranges into boxes. cuts: {param: [c1 < c2 < ...]}, each cut the
+    first value of a new cell along that parameter. The boxes are the product of the intervals, so
+    they cover the declared set and are disjoint by construction; each box's representative is its
+    least corner. Every parameter must be named (an uncut one has the single interval)."""
+    dom = param_domain(fam)
+    names = sorted(dom)
+    if set(cuts) - set(names):
+        raise ConstructionError(f"Translate: cuts name parameters the family does not declare: {sorted(set(cuts) - set(names))}")
+    axes = []
+    for k in names:
+        vals = dom[k]
+        cs = list(cuts.get(k, []))
+        if cs != sorted(set(cs)):
+            raise ConstructionError(f"Translate: cuts for {k} must be strictly increasing")
+        if vals is None:
+            lo, hi = fam["params"][k]["range"]
+            pts = [lo] + cs + [None]
+            axes.append([(pts[i], (pts[i + 1] - 1) if pts[i + 1] is not None else hi) for i in range(len(pts) - 1)])
+        else:
+            ordered = sorted(vals)
+            if any(c not in ordered or c == ordered[0] for c in cs):
+                raise ConstructionError(f"Translate: cut {cs} for {k} is not an inner value of its declared set")
+            starts = [ordered[0]] + cs
+            ends = [ordered[ordered.index(c) - 1] for c in cs] + [ordered[-1]]
+            axes.append(list(zip(starts, ends)))
+    cells = []
+    for i, box in enumerate(itertools.product(*axes)):
+        b = {k: list(iv) for k, iv in zip(names, box)}
+        cells.append({"id": f"c{i + 1}", "box": b, "representative": {k: iv[0] for k, iv in b.items()}})
+    return cells

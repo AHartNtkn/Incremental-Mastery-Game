@@ -40,27 +40,7 @@
   },
   "sCA": {
    "seg": "AC"
-  },
-  "goal": [
-   [
-    "=",
-    [
-     "s:BE"
-    ],
-    [
-     "s:CE"
-    ]
-   ],
-   [
-    "=",
-    [
-     "t:ABC"
-    ],
-    [
-     "t:BCE"
-    ]
-   ]
-  ]
+  }
  },
  "traces": [
   {
@@ -91,7 +71,16 @@
        ]
       ]
      },
-     "reason": "bisect BC at D"
+     "reason": "bisect BC at D",
+     "free": "any side as the base: BC, CA or AB, the same argument with the letters exchanged",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "c.I1",
+       "c.I10"
+      ]
+     }
     },
     {
      "id": "s2",
@@ -123,7 +112,100 @@
      "inputs": [
       "step:s1",
       "given:B",
-      "given:C",
+      "given:C"
+     ],
+     "result": {
+      "pt": "K",
+      "at": [
+       0.4,
+       0.95
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "R"
+        ],
+        [
+         "a:BDK"
+        ]
+       ]
+      ]
+     },
+     "reason": "at D draw DK at right angles to BC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s4",
+     "rule": "rec.meets",
+     "inputs": [
+      "step:s1",
+      "step:s3",
+      "given:A",
+      "step:s2"
+     ],
+     "result": "towards K, between A and F",
+     "reason": "the straight line DK meets AF towards K from D, between A and F",
+     "kind": "decision",
+     "options": [
+      "towards K, between A and F",
+      "towards K, beyond F",
+      "towards K, beyond A",
+      "away from K, between A and F",
+      "away from K, beyond F",
+      "away from K, beyond A"
+     ],
+     "feature": "where the straight line DK meets the straight line AF: on which side of D, and whether between A and F or beyond an end"
+    },
+    {
+     "id": "s5",
+     "rule": "g.produce",
+     "inputs": [
+      "step:s1",
+      "step:s3"
+     ],
+     "result": {
+      "ray": [
+       "D",
+       "K"
+      ]
+     },
+     "reason": "draw the straight line through D towards AF"
+    },
+    {
+     "id": "s6",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "step:s2"
+     ],
+     "result": {
+      "seg": "AF"
+     },
+     "reason": "join AF"
+    },
+    {
+     "id": "s7",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s5",
+      "step:s6",
+      "step:s1",
+      "step:s3",
       "given:A",
       "step:s2"
      ],
@@ -133,26 +215,122 @@
        0.419,
        0.817
       ],
-      "facts": [
-       [
-        "=",
-        [
-         "R"
-        ],
-        [
-         "a:BDE"
+      "on": [
+       {
+        "ray": [
+         "D",
+         "K"
         ]
-       ]
+       },
+       {
+        "seg": "AF"
+       }
       ]
      },
-     "reason": "from D draw DE at right angles to BC, meeting AF at E"
+     "reason": "mark E where it meets AF"
     },
     {
-     "id": "s4",
+     "id": "s8",
+     "rule": "rec.ray",
+     "inputs": [
+      "step:s1",
+      "step:s3",
+      "step:s7"
+     ],
+     "result": "same",
+     "reason": "E lies on the straight line DK: on the ray DK, or beyond D",
+     "kind": "decision",
+     "options": [
+      "same",
+      "opposite"
+     ],
+     "feature": "whether E lies on the ray from D through K or on the ray opposite"
+    },
+    {
+     "id": "s9",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s3",
+      "step:s1",
+      "given:B",
+      "step:s7"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BDE"
+      ],
+      [
+       "a:BDK"
+      ]
+     ],
+     "reason": "E is on DK, so the angle EDB is the angle KDB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s3#0",
+      "step:s9"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BDE"
+      ]
+     ],
+     "reason": "so the angle EDB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s11",
      "rule": "g.join",
      "inputs": [
       "given:B",
-      "step:s3"
+      "step:s7"
      ],
      "result": {
       "seg": "BE"
@@ -160,11 +338,11 @@
      "reason": "join EB"
     },
     {
-     "id": "s5",
+     "id": "s12",
      "rule": "g.join",
      "inputs": [
       "given:C",
-      "step:s3"
+      "step:s7"
      ],
      "result": {
       "seg": "CE"
@@ -172,10 +350,10 @@
      "reason": "join EC"
     },
     {
-     "id": "s6",
+     "id": "s13",
      "rule": "I.13",
      "inputs": [
-      "step:s3",
+      "step:s7",
       "step:s1",
       "given:B",
       "given:C"
@@ -191,14 +369,35 @@
        "a:CDE"
       ]
      ],
-     "reason": "ED stands on BC: the angles EDB and EDC together equal two right angles"
+     "reason": "ED stands on BC: the angles EDB and EDC together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s7",
+     "id": "s14",
      "rule": "ax.subst",
      "inputs": [
-      "step:s6",
-      "step:s3#0"
+      "step:s13",
+      "step:s10"
      ],
      "result": [
       "=",
@@ -211,13 +410,35 @@
        "a:CDE"
       ]
      ],
-     "reason": "the angle EDB is a right angle"
+     "reason": "the angle EDB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s8",
+     "id": "s15",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s7"
+      "step:s14"
      ],
      "result": [
       "=",
@@ -228,14 +449,36 @@
        "a:CDE"
       ]
      ],
-     "reason": "take one right angle from both: the angle EDC is a right angle"
+     "reason": "take one right angle from both: the angle EDC is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s9",
+     "id": "s16",
      "rule": "ax.trans",
      "inputs": [
-      "step:s3#0",
-      "step:s8"
+      "step:s10",
+      "step:s15"
      ],
      "result": [
       "=",
@@ -246,13 +489,35 @@
        "a:CDE"
       ]
      ],
-     "reason": "both are right angles, so the angles EDB and EDC are equal"
+     "reason": "both are right angles, so the angles EDB and EDC are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s10",
+     "id": "s17",
      "rule": "ax.common",
      "inputs": [
-      "step:s3",
+      "step:s7",
       "step:s1"
      ],
      "result": [
@@ -264,15 +529,31 @@
        "s:DE"
       ]
      ],
-     "reason": "ED is common to the triangles EDB and EDC"
+     "reason": "ED is common to the triangles EDB and EDC",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
     },
     {
-     "id": "s11",
+     "id": "s18",
      "rule": "I.4",
      "inputs": [
       "step:s1#0",
-      "step:s10",
-      "step:s9"
+      "step:s17",
+      "step:s16",
+      "given:B",
+      "step:s1",
+      "step:s7",
+      "given:C",
+      "step:s1",
+      "step:s7"
      ],
      "result": [
       [
@@ -312,17 +593,28 @@
        ]
       ]
      ],
-     "reason": "BD, DE equal CD, DE and contain equal angles: EB equals EC"
+     "reason": "BD, DE equal CD, DE and contain equal angles: EB equals EC",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.4",
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
     },
     {
-     "id": "s12",
+     "id": "s19",
      "rule": "I.37",
      "inputs": [
       "step:s2#0",
       "given:B",
       "given:C",
       "given:A",
-      "step:s3",
+      "step:s7",
       "step:s2"
      ],
      "result": [
@@ -334,14 +626,22 @@
        "t:BCE"
       ]
      ],
-     "reason": "the triangles ABC and EBC are on the same base BC and between the same parallels BC and AF: they are equal"
+     "reason": "the triangles ABC and EBC are on the same base BC and between the same parallels BC and AF: they are equal",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.4",
+       "fig.area_split_tri"
+      ]
+     }
     },
     {
-     "id": "s13",
+     "id": "s20",
      "rule": "g.state",
      "inputs": [
-      "step:s11#0",
-      "step:s12"
+      "step:s18#0",
+      "step:s19"
      ],
      "result": [
       [

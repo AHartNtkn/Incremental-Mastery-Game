@@ -54,26 +54,6 @@
    [
     "a:BAC"
    ]
-  ],
-  "goal": [
-   [
-    "=",
-    [
-     "s:AB"
-    ],
-    [
-     "s:AC"
-    ]
-   ],
-   [
-    "=",
-    [
-     "s:AB"
-    ],
-    [
-     "s:BC"
-    ]
-   ]
   ]
  },
  "traces": [
@@ -127,7 +107,8 @@
         "fig:A",
         "fig:B",
         "fig:C",
-        "fig:A"
+        "fig:A",
+        "arg:0"
        ],
        "result": {
         "pt": "D",
@@ -147,7 +128,16 @@
          ]
         ]
        },
-       "reason": "from BA, the greater, cut off BD equal to CA, the less"
+       "reason": "from BA, the greater, cut off BD equal to CA, the less",
+       "pick": {
+        "goal": "=:s",
+        "menu": [
+         "ax.common",
+         "c.I1",
+         "c.I10",
+         "c.I3.on"
+        ]
+       }
       },
       {
        "id": "s2",
@@ -179,7 +169,22 @@
          "a:CBD"
         ]
        ],
-       "reason": "D is on BA, so the angle DBC is the angle ABC"
+       "reason": "D is on BA, so the angle DBC is the angle ABC",
+       "pick": {
+        "goal": "=:a",
+        "menu": [
+         "I.13",
+         "I.32.ext",
+         "I.32.sum",
+         "ax.common",
+         "ax.doubles",
+         "c.I11",
+         "c.I12",
+         "c.I9",
+         "fig.ang_sum",
+         "fig.same_angle"
+        ]
+       }
       },
       {
        "id": "s4",
@@ -197,7 +202,23 @@
          "a:CBD"
         ]
        ],
-       "reason": "and so equals the angle ACB"
+       "reason": "and so equals the angle ACB",
+       "pick": {
+        "goal": "=:a",
+        "menu": [
+         "I.13",
+         "I.32.ext",
+         "I.32.sum",
+         "ax.common",
+         "ax.doubles",
+         "ax.trans",
+         "c.I11",
+         "c.I12",
+         "c.I9",
+         "fig.ang_sum",
+         "fig.same_angle"
+        ]
+       }
       },
       {
        "id": "s5",
@@ -215,7 +236,16 @@
          "s:BC"
         ]
        ],
-       "reason": "BC is common to the triangles DBC and ACB"
+       "reason": "BC is common to the triangles DBC and ACB",
+       "pick": {
+        "goal": "=:s",
+        "menu": [
+         "ax.common",
+         "c.I1",
+         "c.I10",
+         "fig.seg_sum"
+        ]
+       }
       },
       {
        "id": "s6",
@@ -223,7 +253,13 @@
        "inputs": [
         "step:s1#0",
         "step:s5",
-        "step:s4"
+        "step:s4",
+        "fig:A",
+        "fig:B",
+        "fig:C",
+        "fig:B",
+        "fig:C",
+        "step:s1"
        ],
        "result": [
         [
@@ -284,7 +320,14 @@
          "t:BCD"
         ]
        ],
-       "reason": "D is on AB: the triangle ABC is made up of CAD and CDB"
+       "reason": "D is on AB: the triangle ABC is made up of CAD and CDB",
+       "pick": {
+        "goal": "=:t",
+        "menu": [
+         "I.4",
+         "fig.area_split_tri"
+        ]
+       }
       },
       {
        "id": "s8",
@@ -388,7 +431,8 @@
         "fig:A",
         "fig:C",
         "fig:B",
-        "fig:A"
+        "fig:A",
+        "arg:0"
        ],
        "result": {
         "pt": "D",
@@ -408,7 +452,16 @@
          ]
         ]
        },
-       "reason": "from CA, the greater, cut off CD equal to BA, the less"
+       "reason": "from CA, the greater, cut off CD equal to BA, the less",
+       "pick": {
+        "goal": "=:s",
+        "menu": [
+         "ax.common",
+         "c.I1",
+         "c.I10",
+         "c.I3.on"
+        ]
+       }
       },
       {
        "id": "s2",
@@ -440,7 +493,22 @@
          "a:BCD"
         ]
        ],
-       "reason": "D is on CA, so the angle DCB is the angle ACB"
+       "reason": "D is on CA, so the angle DCB is the angle ACB",
+       "pick": {
+        "goal": "=:a",
+        "menu": [
+         "I.13",
+         "I.32.ext",
+         "I.32.sum",
+         "ax.common",
+         "ax.doubles",
+         "c.I11",
+         "c.I12",
+         "c.I9",
+         "fig.ang_sum",
+         "fig.same_angle"
+        ]
+       }
       },
       {
        "id": "s4",
@@ -458,7 +526,23 @@
          "a:BCD"
         ]
        ],
-       "reason": "and so equals the angle ABC"
+       "reason": "and so equals the angle ABC",
+       "pick": {
+        "goal": "=:a",
+        "menu": [
+         "I.13",
+         "I.32.ext",
+         "I.32.sum",
+         "ax.common",
+         "ax.doubles",
+         "ax.trans",
+         "c.I11",
+         "c.I12",
+         "c.I9",
+         "fig.ang_sum",
+         "fig.same_angle"
+        ]
+       }
       },
       {
        "id": "s5",
@@ -476,7 +560,16 @@
          "s:BC"
         ]
        ],
-       "reason": "CB is common to the triangles DCB and ABC"
+       "reason": "CB is common to the triangles DCB and ABC",
+       "pick": {
+        "goal": "=:s",
+        "menu": [
+         "ax.common",
+         "c.I1",
+         "c.I10",
+         "fig.seg_sum"
+        ]
+       }
       },
       {
        "id": "s6",
@@ -484,7 +577,13 @@
        "inputs": [
         "step:s1#0",
         "step:s5",
-        "step:s4"
+        "step:s4",
+        "fig:A",
+        "fig:B",
+        "fig:C",
+        "fig:B",
+        "fig:C",
+        "step:s1"
        ],
        "result": [
         [
@@ -545,7 +644,14 @@
          "t:BCD"
         ]
        ],
-       "reason": "D is on AC: the triangle ACB is made up of BAD and BDC"
+       "reason": "D is on AC: the triangle ACB is made up of BAD and BDC",
+       "pick": {
+        "goal": "=:t",
+        "menu": [
+         "I.4",
+         "fig.area_split_tri"
+        ]
+       }
       },
       {
        "id": "s8",
@@ -618,7 +724,16 @@
        "s:AC"
       ]
      ],
-     "reason": "AB is neither greater nor less than AC: they are equal (the angles at B and C are equal)"
+     "reason": "AB is neither greater nor less than AC: they are equal (the angles at B and C are equal)",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "ax.not_unequal",
+       "c.I1",
+       "c.I10"
+      ]
+     }
     },
     {
      "id": "s4",
@@ -667,7 +782,8 @@
         "fig:B",
         "fig:A",
         "fig:C",
-        "fig:B"
+        "fig:B",
+        "arg:0"
        ],
        "result": {
         "pt": "D",
@@ -687,7 +803,16 @@
          ]
         ]
        },
-       "reason": "from AB, the greater, cut off AD equal to CB, the less"
+       "reason": "from AB, the greater, cut off AD equal to CB, the less",
+       "pick": {
+        "goal": "=:s",
+        "menu": [
+         "ax.common",
+         "c.I1",
+         "c.I10",
+         "c.I3.on"
+        ]
+       }
       },
       {
        "id": "s2",
@@ -719,7 +844,22 @@
          "a:CAD"
         ]
        ],
-       "reason": "D is on AB, so the angle DAC is the angle BAC"
+       "reason": "D is on AB, so the angle DAC is the angle BAC",
+       "pick": {
+        "goal": "=:a",
+        "menu": [
+         "I.13",
+         "I.32.ext",
+         "I.32.sum",
+         "ax.common",
+         "ax.doubles",
+         "c.I11",
+         "c.I12",
+         "c.I9",
+         "fig.ang_sum",
+         "fig.same_angle"
+        ]
+       }
       },
       {
        "id": "s4",
@@ -737,7 +877,23 @@
          "a:CAD"
         ]
        ],
-       "reason": "and so equals the angle BCA"
+       "reason": "and so equals the angle BCA",
+       "pick": {
+        "goal": "=:a",
+        "menu": [
+         "I.13",
+         "I.32.ext",
+         "I.32.sum",
+         "ax.common",
+         "ax.doubles",
+         "ax.trans",
+         "c.I11",
+         "c.I12",
+         "c.I9",
+         "fig.ang_sum",
+         "fig.same_angle"
+        ]
+       }
       },
       {
        "id": "s5",
@@ -755,7 +911,16 @@
          "s:AC"
         ]
        ],
-       "reason": "AC is common to the triangles DAC and BCA"
+       "reason": "AC is common to the triangles DAC and BCA",
+       "pick": {
+        "goal": "=:s",
+        "menu": [
+         "ax.common",
+         "c.I1",
+         "c.I10",
+         "fig.seg_sum"
+        ]
+       }
       },
       {
        "id": "s6",
@@ -763,7 +928,13 @@
        "inputs": [
         "step:s1#0",
         "step:s5",
-        "step:s4"
+        "step:s4",
+        "fig:A",
+        "fig:B",
+        "fig:C",
+        "fig:A",
+        "fig:C",
+        "step:s1"
        ],
        "result": [
         [
@@ -824,7 +995,14 @@
          "t:BCD"
         ]
        ],
-       "reason": "D is on BA: the triangle BAC is made up of CBD and CDA"
+       "reason": "D is on BA: the triangle BAC is made up of CBD and CDA",
+       "pick": {
+        "goal": "=:t",
+        "menu": [
+         "I.4",
+         "fig.area_split_tri"
+        ]
+       }
       },
       {
        "id": "s8",
@@ -928,7 +1106,8 @@
         "fig:B",
         "fig:C",
         "fig:A",
-        "fig:B"
+        "fig:B",
+        "arg:0"
        ],
        "result": {
         "pt": "D",
@@ -948,7 +1127,16 @@
          ]
         ]
        },
-       "reason": "from CB, the greater, cut off CD equal to AB, the less"
+       "reason": "from CB, the greater, cut off CD equal to AB, the less",
+       "pick": {
+        "goal": "=:s",
+        "menu": [
+         "ax.common",
+         "c.I1",
+         "c.I10",
+         "c.I3.on"
+        ]
+       }
       },
       {
        "id": "s2",
@@ -980,7 +1168,22 @@
          "a:ACD"
         ]
        ],
-       "reason": "D is on CB, so the angle DCA is the angle BCA"
+       "reason": "D is on CB, so the angle DCA is the angle BCA",
+       "pick": {
+        "goal": "=:a",
+        "menu": [
+         "I.13",
+         "I.32.ext",
+         "I.32.sum",
+         "ax.common",
+         "ax.doubles",
+         "c.I11",
+         "c.I12",
+         "c.I9",
+         "fig.ang_sum",
+         "fig.same_angle"
+        ]
+       }
       },
       {
        "id": "s4",
@@ -998,7 +1201,23 @@
          "a:BAC"
         ]
        ],
-       "reason": "and so equals the angle BAC"
+       "reason": "and so equals the angle BAC",
+       "pick": {
+        "goal": "=:a",
+        "menu": [
+         "I.13",
+         "I.32.ext",
+         "I.32.sum",
+         "ax.common",
+         "ax.doubles",
+         "ax.trans",
+         "c.I11",
+         "c.I12",
+         "c.I9",
+         "fig.ang_sum",
+         "fig.same_angle"
+        ]
+       }
       },
       {
        "id": "s5",
@@ -1016,7 +1235,16 @@
          "s:AC"
         ]
        ],
-       "reason": "CA is common to the triangles DCA and BAC"
+       "reason": "CA is common to the triangles DCA and BAC",
+       "pick": {
+        "goal": "=:s",
+        "menu": [
+         "ax.common",
+         "c.I1",
+         "c.I10",
+         "fig.seg_sum"
+        ]
+       }
       },
       {
        "id": "s6",
@@ -1024,7 +1252,13 @@
        "inputs": [
         "step:s1#0",
         "step:s5",
-        "step:s4"
+        "step:s4",
+        "fig:A",
+        "fig:B",
+        "fig:C",
+        "fig:A",
+        "fig:C",
+        "step:s1"
        ],
        "result": [
         [
@@ -1085,7 +1319,14 @@
          "t:ACD"
         ]
        ],
-       "reason": "D is on BC: the triangle BCA is made up of ABD and ADC"
+       "reason": "D is on BC: the triangle BCA is made up of ABD and ADC",
+       "pick": {
+        "goal": "=:t",
+        "menu": [
+         "I.4",
+         "fig.area_split_tri"
+        ]
+       }
       },
       {
        "id": "s8",
@@ -1158,7 +1399,16 @@
        "s:BC"
       ]
      ],
-     "reason": "BA is neither greater nor less than BC: they are equal (the angles at A and C are equal)"
+     "reason": "BA is neither greater nor less than BC: they are equal (the angles at A and C are equal)",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "ax.not_unequal",
+       "c.I1",
+       "c.I10"
+      ]
+     }
     },
     {
      "id": "s7",

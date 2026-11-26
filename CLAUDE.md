@@ -29,7 +29,8 @@ is a pointer to it.
    work of §7.16) run on stored, step-checked worked solutions of sampled
    problems. Never from topic lists, standards, syllabus headings, chapter
    names or your own sense of what the topics are.
-   `procedure/check.py` enforces this.
+   `procedure/construct.py` derives the units from the stored traces;
+   `procedure/check.py` reproduces that construction.
 5. **Problems are hands-on tasks in the game's interfaces, not textbook
    exercises with an answer field.** Source exercises only estimate the
    target distribution (note 15 §7.2). Construct tasks using the
@@ -54,27 +55,49 @@ is a pointer to it.
     procedure and numbers only: no Book I theorems, constructions, proof
     strategies or problem content. He does not review or playtest Book I
     content. Subject specifics live beside the content, not in `docs/`.
-11. **Open problems meet the question standard** (2026-11-25). Before an
-    ask is committed it must: name the decision it sets and what each
-    outcome (positive, negative, partial) changes; list every hard
-    constraint with its source, including every decision in
-    `decisions.md` that touches the question (player choice, honesty, no
-    punishment for absence…); rest on no unfounded premise (ask the
-    premise instead of asking conditionally on it); define every term;
-    state one objective that we choose, never the researcher; give every
-    parameter the answer may depend on a value and source in the ask, or
-    ask for its derivation (a "declared convention" with no value is not
-    allowed); guard proxy metrics against useless attainment; state the
-    answer's form and inputs; contain no latitude clauses ("an objective
-    you state", "whichever is cleanest"); stay consistent with the
-    current objective and notation; end with a recorded **latitude
-    check** (two compliant answers that would lead to different decisions
-    mean the ask is not ready); check that every quantity it requests is
-    finite on the whole stated domain, starting from its simplest instance
-    (Q13); and stay frozen once sent. When applying
-    an answer, a value taken from an example in it is not a derivation:
-    an unowned parameter is an open question. Full text and the evidence:
+11. **Research asks are constructed, not checked**
+    ([`docs/research-asks.md`](docs/research-asks.md), 2026-11-26). Build
+    an ask by steps A1–A9, each producing the artefact the next one reads,
+    and write the questions last:
+    - start from a pending decision, its options and its status quo;
+    - fix every input from a source, which stops the ask while any input
+      (objective, premise, parameter) is still open;
+    - build the domain from reachable states of named instances, including
+      the operating point where the game runs;
+    - evaluate every option yourself first, which stops the ask if the
+      objective is infinite or ties there, or if the derivation already
+      decides;
+    - name one unknown per unseparated comparison, with a cut derived from
+      that comparison;
+    - derive the outcome table, with a "not determined" row and labelled
+      no-decision rows;
+    - write each question from one unknown.
+
+    Committing sends the ask and freezes it. When an answer shows an ask
+    was ill-posed, amend the step that let it through, in the same commit
+    that grades the ask in
     [`docs/reviews/research-question-quality.md`](docs/reviews/research-question-quality.md).
+    `procedure/check_ask.py` only shows that the construction's trail is
+    present. It cannot judge the steps, and editing it to pass is a
+    decision that needs a `decisions.md` entry.
+12. **Construct, don't check** (2026-11-26,
+    [note 56](docs/theory/56-correct-by-construction-resolution.md)).
+    Make every artefact by a construction whose steps give its property:
+    a value the procedure determines (a step's result, B, the atoms, the
+    anchors, the selected template, a certificate's parameter set, an
+    item's interface) is computed by the one function that implements its
+    rule (`procedure/construct.py`, the subject step builders,
+    `interfaces/src/engine/compile.ts`) and never typed by hand; only
+    chosen inputs (sampled items, taught methods, reasons, sourced
+    conventions, proofs) are written. A construction refuses bad inputs
+    instead of writing a failing artefact. A check stays only as a
+    reproduction of a construction, an independent oracle (a family's ✓),
+    or judgment and proof that no function can decide, and the commit
+    that adds one says which and why. Checks do not constrain their own
+    editing, and neither do constructors: a refusal or failure is fixed in
+    the inputs, and changing a constructor, check, test or gate needs a
+    `decisions.md` entry naming the rule it implements, never "to make it
+    pass".
 
 ## Find what governs your task
 
@@ -84,17 +107,17 @@ and "Superseded" banners mark what no longer applies; follow the pointer.
 
 | Task | Governing documents | Open questions you must not settle by invention |
 |---|---|---|
-| Identify a subject's skills, build its DAG | Note 15 §7 (§7.3 procedure, §7.16 order of work and rules 1–13, §§7.9–7.15 rules, §7.17 conflict resolutions, §7.18 translation into hands-on items); [`procedure/README.md`](procedure/README.md); notes 38 (tasks), 39 (sampling the domain), 43 (the base); decisions of 2026-11-25 | — |
+| Identify a subject's skills, build its DAG | [Note 56](docs/theory/56-correct-by-construction-resolution.md) (constructions, `procedure/construct.py`); note 15 §7 (§7.3 procedure, §7.16 order of work and rules 1–13, §§7.9–7.15 rules, §7.17 conflict resolutions, §7.18 translation into hands-on items); [`procedure/README.md`](procedure/README.md); notes 38 (tasks), 39 (sampling the domain), 43 (the base); decisions of 2026-11-25 | — |
 | Sample the domain | Note 39 (S1–S5); note 50 (H1–H4, historical papers); note 15 §7.2; for grade 4, [`content/grade4/DOMAIN.md`](content/grade4/DOMAIN.md); for Book I, [`content/euclid-book1/DOMAIN.md`](content/euclid-book1/DOMAIN.md) | — |
 | Write worked solutions (traces) | Note 15 §7.16 rules 1–3, 8–12; `procedure/README.md` (step format) | — |
 | Choose gates, generators, pricing of open choices | Note 15 §§7.11–7.15 (notes 28, 31, 32, 34, 35, 37) | — |
-| Build a teaching interface or skill module | Note 15 §7.16 rules 4–6, 13; [brainstorm 08](docs/brainstorm/08-building-teaching-interfaces.md) §§2–5 as amended by its banner; [brainstorm 07](docs/brainstorm/07-composing-skill-interfaces.md); note 25 (adopted in decisions 2026-11-24); [`interfaces/README.md`](interfaces/README.md) | — |
+| Build a teaching interface or skill module | [Note 56](docs/theory/56-correct-by-construction-resolution.md) §4 (items are compiled, `interfaces/src/engine/compile.ts`); note 15 §7.16 rules 4–6, 13; [brainstorm 08](docs/brainstorm/08-building-teaching-interfaces.md) §§2–5 as amended by its banner; [brainstorm 07](docs/brainstorm/07-composing-skill-interfaces.md); note 25 (adopted in decisions 2026-11-24); [`interfaces/README.md`](interfaces/README.md) | — |
 | Turn sampled problems into game tasks | Decision "problems are hands-on tasks"; note 15 §7.18 (rules from the [resolution of problem 38](docs/theory/38-hands-on-task-resolution.md), which holds the exact tests); `procedure/README.md` step 5 | — |
 | Scheduler, memory model, lesson offers | Notes 01, 09, 10, 46 (objective), 47 (lesson offer) and the resolutions of 41 (value), 42 (pass rules) and 44 (durations); decision "The scheduler is derived"; [`game/src/core/`](game/src/core/) | [48](docs/theory/48-bias-terminal-value-resolution.md) governs the singleton. [49](docs/theory/49-planner-certificates-and-quitting-resolution.md) gives the high-budget continuation, low-budget maintenance rule, day-log guarantees and class-wide quitting result. The multi-node discount remains provisional. Finiteness and attainment of the maximum bias below the hold budget remain open. |
 | Economy and pacing | Notes 11–14; decisions on income, completion, failed lessons | Note 14's ungameable-pacing question (unposed until a playtest) |
 | What the player sees, any player-facing text | [`docs/vision/gameplay-in-anthonys-words.md`](docs/vision/gameplay-in-anthonys-words.md), [`docs/vision/writing-style-references.md`](docs/vision/writing-style-references.md), [brainstorm 09](docs/brainstorm/09-the-screen.md), [`docs/principles.md`](docs/principles.md) | — |
 | Game prototype code | [`game/README.md`](game/README.md) (its "choices made here" are labelled stopgaps, not derivations) plus the rows above | — |
-| Write a research ask | Decisions "Research asks are about procedure only", "Research questions go straight into the docs" and "Open problems meet the question standard"; [the question standard](docs/reviews/research-question-quality.md#the-standard-for-future-open-problems) (Q1–Q12) | — |
+| Write a research ask (an open problem for the researchers) | [`docs/research-asks.md`](docs/research-asks.md) (the construction A1–A9, the note's sections, what it guarantees); decisions "Research asks are about procedure only", "Research questions go straight into the docs" and "Research asks are constructed, not checked" | — |
 | Review someone else's work | The rows above for that work; brainstorm 08 §5 (reviewer brief) | — |
 
 The full map of theory notes, with each one's status and what it governs,
@@ -115,8 +138,8 @@ violating them.
 3. If nothing settles it, research it: write a theory note at the next
    free number that states the question, works it out from the existing
    results and literature, and gives a rule (notes 39 and 40 are examples).
-   If it needs the outside researchers, write it as an open problem in the
-   procedure-only form instead.
+   If it needs the outside researchers, write it as an open problem that
+   meets [`docs/research-asks.md`](docs/research-asks.md) instead.
 4. Add the note to `docs/theory/README.md` and, when it becomes a rule,
    carry it into note 15 §7, `procedure/`, or `docs/decisions.md`, and into
    a check where one can enforce it.
@@ -136,11 +159,13 @@ From note 15 §7.16. A run that skips or reorders these is not following P.
    the instrument conventions, choose one mode and template per step type
    by evidence, lay out the givens, certify the parameter range, select
    the build jointly; record it in `procedure/translation.json`.
-5. **Interfaces**, derived from the traces and the translation.
+5. **Interfaces**, compiled from the traces and the translation
+   (`interfaces/src/engine/compile.ts`, note 56 §4), never written by hand
+   and then gated.
 6. **Gates**, including P, G10 trace conformance and G11 presentation
    (`npm run gates` in `interfaces/`).
-7. **DAG** by containment, built only by builders that call
-   `procedure/guard.py` first.
+7. **DAG** by containment, built only by builders that take their
+   units from `construct.split` and call `procedure/guard.py` first.
 
 `python3 procedure/check.py content/<subject>` must pass before step 4,
 and `python3 procedure/check.py content/<subject> --stage translate`
@@ -153,9 +178,11 @@ before step 5.
   the bank is pending; its tasks are built by note 15 §7.18.
 - **Euclid Book I:** restarting under P. The old build is blocked (its
   traces are unit-id lists), so its builders refuse to run and gates P and
-  G10 fail. The domain is stored (`content/euclid-book1/DOMAIN.md`, note
-  50); productions and traces are in progress in
-  `content/euclid-book1/procedure/`.
+  G10 fail. The domain is stored and its editions examined
+  (`content/euclid-book1/DOMAIN.md`, note 50); 34 bank problems have
+  stored, step-checked worked solutions in `content/euclid-book1/procedure/`,
+  with exact menus of rival results at every inference step (note 54)
+  (trace reviews 1 and 2 applied; review 3 next), then Split and anchor.
 - **Game:** runs its built-in stub until a DAG produced by P exists.
 - **Research:** resolutions for problems 38 and 41–44 are in the
   [theory index](docs/theory/README.md).

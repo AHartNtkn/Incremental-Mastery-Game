@@ -94,6 +94,12 @@ proofs and certificates in notes 05, 08, 17, 18, 20 and 28 were read for
 their results, not checked line by line. Open questions are reported as
 open; none is settled here.
 
+**Since 2026-11-26** ([note 56](theory/56-correct-by-construction-resolution.md),
+decision "The workflow is correct by construction"): where this audit says
+a rule is enforced by `check.py` or a gate, read note 56 §2 for whether it
+is now a construction (the check only reproduces it), an oracle, or a
+judgment that stays a review. Its §5 lists the constructions not built yet.
+
 ## The biggest gaps
 
 1. **The skill-identification procedure is prose only, and every subject
