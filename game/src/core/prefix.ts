@@ -14,13 +14,18 @@
 //   capped-frame cost and M the mean frames. Zero at the full fresh cap.
 // - The continuation applies when the review costs of the greedy chain cover's ends
 //   fit the budget, every learned unit has a whole-number age and stability at least
-//   PREFIX_STABILITY_FLOOR. Otherwise `leafDeficit` returns undefined.
+//   PREFIX_STABILITY_FLOOR. Otherwise note 49 says "use the general finite
+//   continuation above": the leaf is scored by the midpoint of [L*, U_0], with U_0
+//   bounded outward by 2^holdContinuationLossLog2 (hold-certificate.ts: N node-days a
+//   day in place of H, dyadic stage bounds), as the note's Computation paragraph allows.
+//   L* is a lower bound for every policy and player, so it serves both continuations.
 // The certified numbers (e, M, the two potentials, the floor) come from the
 // certificate transcript through the game-constants stage.
 
 import { DECAY, FACT, RHO, S_MAX } from "./memory";
 import { PREFIX_FRAME_COST, PREFIX_MEAN_FRAMES, PREFIX_STABILITY_FLOOR, PREFIX_V_FLOOR, PREFIX_V_LESSON } from "./constants.generated";
 import { nodeLearned, type Model, type SimState } from "./planner";
+import { holdContinuationLossLog2 } from "./hold-certificate";
 
 /** G_k = ∫_0^1 R(C, t)^k dt in closed form for R(C, t) = (1 + t/a)^-b, a = C/FACT, b = -DECAY. */
 export function ceiling(k: number): number {
@@ -81,26 +86,46 @@ export function prefixState(m: Model, st: SimState): boolean {
   return m.own.every((u) => !st.learned[u] || (Number.isInteger(st.t - st.last[u]) && st.s[u] >= PREFIX_STABILITY_FLOOR));
 }
 
-/** [L*, U_pref] for the total deficit to go from st, or undefined when the continuation does not apply. */
+/** L*(x): note 49's lower bound on the total deficit to go, for every policy and player. */
+function lowerStar(m: Model, st: SimState, c: PrefixCourse): number {
+  const learned = (i: number) => nodeLearned(m, st, i);
+  const u = m.own.filter((x) => !st.learned[x]).length;
+  const depth = new Array<number>(m.N).fill(0);
+  for (const v of c.order) depth[v] = learned(v) ? 0 : 1 + Math.max(0, ...m.PRE[v].map((p) => depth[p]));
+  const L = depth.reduce((a, d, v) => a + (c.G[v] * d) / RHO, 0);
+  return Math.max(L, (c.Gmin * u * (u + 1)) / (2 * RHO * c.lessonsPerDay));
+}
+
+const freshCap = (m: Model, st: SimState) => m.own.every((x) => st.learned[x] && st.s[x] >= S_MAX && st.t === st.last[x]);
+
+/** [L*, U_pref] for the total deficit to go from st, or undefined when the prefix continuation does not apply. */
 export function deficitBounds(m: Model, st: SimState, budget: number): { lo: number; hi: number } | undefined {
   const c = prefixCourse(m, budget);
   if (!c.fits || !prefixState(m, st)) return undefined;
-  const learned = (i: number) => nodeLearned(m, st, i);
+  if (freshCap(m, st)) return { lo: 0, hi: 0 };
   const n = m.N, u = m.own.filter((x) => !st.learned[x]).length;
-  if (!u && m.own.every((x) => st.s[x] >= S_MAX && st.t === st.last[x])) return { lo: 0, hi: 0 };
-  const depth = new Array<number>(n).fill(0);
-  for (const v of c.order) depth[v] = learned(v) ? 0 : 1 + Math.max(0, ...m.PRE[v].map((p) => depth[p]));
-  const L = depth.reduce((a, d, v) => a + (c.G[v] * d) / RHO, 0);
-  const lo = Math.max(L, (c.Gmin * u * (u + 1)) / (2 * RHO * c.lessonsPerDay));
   const fromEmptyChain = c.chain && u === n;
   const A = fromEmptyChain ? n / RHO : (2 * u) / RHO + 1;
   const V = fromEmptyChain ? PREFIX_V_LESSON : PREFIX_V_FLOOR;
   const hi = n * A + c.mult.reduce((a, mi, k) => a + mi * (V + PREFIX_FRAME_COST * (k + 1) * PREFIX_MEAN_FRAMES), 0);
-  return { lo, hi };
+  return { lo: lowerStar(m, st, c), hi };
 }
 
-/** The leaf deficit to go, scored at the midpoint (note 49: error at most (U - L*)/2). */
-export function leafDeficit(m: Model, st: SimState, budget: number): number | undefined {
-  const b = deficitBounds(m, st, budget);
-  return b && (b.lo + b.hi) / 2;
+/** [L*, U_0] of the general finite continuation (regime H), with U_0 bounded outward; undefined if no lesson fits or the bound overflows. */
+export function generalBounds(m: Model, st: SimState, budget: number): { lo: number; hi: number } | undefined {
+  const c = prefixCourse(m, budget);
+  if (!c.lessonsPerDay) return undefined;
+  if (freshCap(m, st)) return { lo: 0, hi: 0 };
+  const hi = Math.exp(holdContinuationLossLog2(m, st) * Math.LN2);
+  return Number.isFinite(hi) ? { lo: lowerStar(m, st, c), hi } : undefined;
+}
+
+/**
+ * The leaf deficit to go in regime H, scored at the midpoint (note 49: error at most (U - L*)/2):
+ * the prefix continuation's bounds where it applies, else the general continuation's.
+ */
+export function leafDeficit(m: Model, st: SimState, budget: number): { value: number; prefix: boolean } | undefined {
+  const p = deficitBounds(m, st, budget);
+  const b = p ?? generalBounds(m, st, budget);
+  return b && { value: (b.lo + b.hi) / 2, prefix: !!p };
 }

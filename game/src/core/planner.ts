@@ -11,7 +11,7 @@ import { MA_MIN_READINESS, MA_TARGET, MA_TARGET_HIGH, MA_TARGET_LOW, PLANNER_HOR
 import type { Memory } from "./memory";
 import type { Node } from "../content/schema";
 import { BETA, lowerValue, offerLessons, rDay, rDayFlat, upperValue } from "./value";
-import { leafDeficit, prefixCourse, prefixState } from "./prefix";
+import { leafDeficit } from "./prefix";
 import { courseActions, courseSchedule } from "./course-schedule";
 import { holdContinuationLossLog2 } from "./hold-certificate";
 
@@ -222,12 +222,13 @@ function rolloutRng(seed: number, k: number): () => number {
 /**
  * Regime H (decision 2026-11-26 "Problem 49 answered"): undiscounted daily rewards and the
  * leaf's deficit-to-go midpoint from note 49's prefix continuation, so the score is the
- * negated expected total deficit up to a constant. Undefined if some leaf leaves the
- * continuation's hypotheses (then the day is planned with the discounted score).
+ * negated expected total deficit up to a constant. A leaf outside the prefix hypotheses
+ * uses the general continuation's midpoint (prefix.ts leafDeficit). Undefined only if
+ * some leaf's bound is not a finite number (then the day is planned with the discounted score).
  */
 function evaluateFlat(m: Model, st: SimState, first: Action[], budget: number, H: number, rollouts: number, seed: number,
-                      continueDay: (state: SimState) => Action[]): number | undefined {
-  let tot = 0;
+                      continueDay: (state: SimState) => Action[]): { value: number; prefix: boolean } | undefined {
+  let tot = 0, prefix = true;
   for (let k = 0; k < rollouts; k++) {
     const rng = rolloutRng(seed, k);
     const sim = st.copy();
@@ -239,9 +240,10 @@ function evaluateFlat(m: Model, st: SimState, first: Action[], budget: number, H
     }
     const leaf = leafDeficit(m, sim, budget);
     if (leaf === undefined) return undefined;
-    tot += v - leaf;
+    tot += v - leaf.value;
+    prefix &&= leaf.prefix;
   }
-  return tot / rollouts;
+  return { value: tot / rollouts, prefix };
 }
 
 /** Score a candidate first day: discounted daily integrals over H days, then the
@@ -276,8 +278,9 @@ export type Plan = {
   gainLossUpper: number;
   /** A finite bias-loss bound of 2^k node-days. Zero loss uses -Infinity. */
   biasLossLog2Upper?: number;
-  /** How the rollout leaves were scored: note 49's prefix midpoint, undiscounted (regime H), or the discounted note 41 midpoint. */
-  leaves?: "prefix" | "discounted";
+  /** How the rollout leaves were scored: in regime H undiscounted, every leaf by note 49's prefix midpoint ("prefix") or some by the
+   *  general continuation's ("general"); else the discounted note 41 midpoint. */
+  leaves?: "prefix" | "general" | "discounted";
 };
 
 /** Note 48, singleton fallback. A run of successful reviews doubles stability
@@ -364,18 +367,21 @@ export function planDay(m: Model, st: SimState, budget: number, seed: number, H 
     seen.add(key);
     distinct.push([name, plan]);
   }
-  // Regime H: every candidate's leaves by note 49's prefix midpoint, undiscounted; if the
-  // continuation does not apply at the root or at any leaf, all are scored the discounted way.
+  // Regime H: every candidate undiscounted, leaves by note 49's midpoints (prefix continuation where
+  // it applies, else the general one); if some bound is not finite, all are scored the discounted way.
   let values: Record<string, number> | undefined;
-  if (schedule.regime === "hold" && prefixCourse(m, budget).fits && prefixState(m, st)) {
+  let leaves: Plan["leaves"] = "discounted";
+  if (schedule.regime === "hold") {
     values = {};
+    let prefix = true;
     for (const [name, plan] of distinct) {
-      const v = evaluateFlat(m, st, plan, budget, H, rollouts, seed, continueDay);
-      if (v === undefined) { values = undefined; break; }
-      values[name] = v;
+      const r = evaluateFlat(m, st, plan, budget, H, rollouts, seed, continueDay);
+      if (r === undefined) { values = undefined; break; }
+      values[name] = r.value;
+      prefix &&= r.prefix;
     }
+    if (values) leaves = prefix ? "prefix" : "general";
   }
-  const leaves = values ? "prefix" : "discounted";
   if (!values) values = Object.fromEntries(distinct.map(([name, plan]) => [name, evaluate(m, st, plan, budget, H, rollouts, seed, continueDay)]));
   let best = "ma", bv = -Infinity;
   for (const [name] of distinct) if (values[name] > bv) { best = name; bv = values[name]; }

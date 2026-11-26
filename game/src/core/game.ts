@@ -82,6 +82,23 @@ export function nowLattice(g: GameState): number {
   return latticeDay(now) + (now - a) / (nextDayStartMs(now) - a);
 }
 
+/**
+ * Puts a saved town's practice stamps on the day lattice (README choice 13). Towns
+ * saved before it stamped practice at the moment it happened (pre-3f7c00e) or at
+ * the next local midnight as a fraction of a UTC day (3f7c00e to 8dec0ae). A local
+ * midnight becomes its lattice day; a moment within a day becomes the next day
+ * start, where the lattice stamps practice done that day. Whole-number stamps are
+ * already on the lattice, so this is idempotent.
+ */
+export function migrate(g: GameState): GameState {
+  for (const m of Object.values(g.mem)) {
+    if (Number.isInteger(m.last)) continue;
+    const ms = Math.round(m.last * DAY_MS);
+    m.last = latticeDay(ms) + (dayStartMs(ms) === ms ? 0 : 1);
+  }
+  return g;
+}
+
 export function dayKey(ms: number): string {
   const d = new Date(ms);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -163,7 +180,8 @@ function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameS
     : plan.biasLossLog2Upper === -Infinity ? "bias loss 0 node-days" : `bias loss ≤ 2^${plan.biasLossLog2Upper} node-days`;
   const note = `plan ${plan.candidate}: ${day.reviews.length} reviews, ${day.lessonSlots} lessons, budget ${budget.toFixed(0)} min. `
     + `Daily model at this budget: gain loss ≤ ${plan.gainLossUpper} nodes, ${bias}`
-    + (plan.leaves === "prefix" ? " (note 49 Q1(c) summed slack; leaves scored by the prefix midpoint, undiscounted)." : ".");
+    + (plan.leaves === "prefix" ? " (note 49 Q1(c) summed slack; leaves scored by the prefix midpoint, undiscounted)."
+      : plan.leaves === "general" ? " (note 49 Q1(c) summed slack; leaves scored by the prefix midpoint where it applies, else the general continuation's, undiscounted)." : ".");
   return { ...g, day, doneReviews: [], lessonsDone: 0, events: [...g.events, { t, kind: "day", note }] };
 }
 
