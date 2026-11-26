@@ -2,11 +2,13 @@
  "id": "MCAS-2024-29",
  "family": "dec_plot",
  "numbers": "generated from the description",
- "params": {},
+ "params": {
+  "zoom": true
+ },
  "givens": {
-  "x": "0.6",
-  "start": "0",
-  "end": "1",
+  "x": "0.56",
+  "start": "0.50",
+  "end": "0.60",
   "line": {
    "intervals": 10
   }
@@ -14,7 +16,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s6",
+   "answer": "step:s17",
    "steps": [
     {
      "id": "s1",
@@ -23,23 +25,103 @@
       "given:x"
      ],
      "result": [
-      6,
-      10
+      56,
+      100
      ],
-     "reason": "0.6: 6 tenths"
+     "reason": "0.56: 56 hundredths"
     },
     {
      "id": "s2",
      "rule": "dec.in_units",
      "inputs": [
-      "given:end",
+      "given:start",
       "step:s1#1"
      ],
-     "result": 10,
-     "reason": "the end, 1, is 10 tenths"
+     "result": 50,
+     "reason": "the start, 0.50, is 50 hundredths"
     },
     {
      "id": "s3",
+     "rule": "dec.in_units",
+     "inputs": [
+      "given:end",
+      "step:s1#1"
+     ],
+     "result": 60,
+     "reason": "the end, 0.60, is 60 hundredths"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s3"
+     ],
+     "result": [
+      0,
+      6
+     ],
+     "reason": "write the end, 60, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      0,
+      5
+     ],
+     "reason": "write the start, 50, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s4#0",
+      "step:s5#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s7",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s4#1",
+      "step:s5#1"
+     ],
+     "result": "no regroup",
+     "reason": "6 is at least 5, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s8",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s4#1",
+      "step:s5#1"
+     ],
+     "result": 1,
+     "reason": "subtract the tens digits: 6 − 5"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s8",
+      "step:s6"
+     ],
+     "result": 10,
+     "reason": "read the difference off the chart: 10"
+    },
+    {
+     "id": "s10",
      "rule": "cnt.intervals",
      "inputs": [
       "given:line"
@@ -48,37 +130,85 @@
      "reason": "count the equal intervals between the two labels"
     },
     {
-     "id": "s4",
+     "id": "s11",
      "rule": "rel.share_equally",
      "inputs": [
-      "step:s2",
-      "step:s3"
+      "step:s9",
+      "step:s10"
      ],
      "result": [
       10,
       10
      ],
-     "reason": "the 10 tenths from start to end cut into 10 equal intervals: one interval times 10 makes 10"
+     "reason": "the 10 hundredths from start to end cut into 10 equal intervals: one interval times 10 makes 10"
     },
     {
-     "id": "s5",
+     "id": "s12",
      "rule": "div.self",
      "inputs": [
-      "step:s4#0",
-      "step:s4#1"
+      "step:s11#0",
+      "step:s11#1"
      ],
      "result": 1,
      "reason": "10 ÷ 10 is 1"
     },
     {
-     "id": "s6",
-     "rule": "line.count_on",
+     "id": "s13",
+     "rule": "pv.split",
      "inputs": [
-      "step:s1#0",
-      "step:s5"
+      "step:s1#0"
+     ],
+     "result": [
+      6,
+      5
+     ],
+     "reason": "write the hundredths of the number, 56, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s13#0",
+      "step:s5#0"
      ],
      "result": 6,
-     "reason": "each tick is one of the tenths: count 6 ticks on from 0"
+     "reason": "6 and a 0 in the ones: bring the 6 down"
+    },
+    {
+     "id": "s15",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s13#1",
+      "step:s5#1"
+     ],
+     "result": "no regroup",
+     "reason": "5 is at least 5, so subtract the tens as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s16",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s13#1",
+      "step:s5#1"
+     ],
+     "result": 0,
+     "reason": "subtract the tens digits: 5 − 5: nothing is left"
+    },
+    {
+     "id": "s17",
+     "rule": "line.count_on",
+     "inputs": [
+      "step:s14",
+      "step:s12"
+     ],
+     "result": 6,
+     "reason": "each tick is one of the hundredths: count 6 ticks on from 0.50"
     }
    ]
   }

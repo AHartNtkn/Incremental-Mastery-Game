@@ -25,7 +25,7 @@ import itertools
 from teacher import (Ref, times_one, Trace, missing_part_of, choose_checked, ans, against_half, range_method, RANGE_METHODS, mix_method, MIX_METHODS, setup, unknown, make_wholes, chart, compose, as_number, term, expanded, column_add, column_sub,
                      add_any, sub_any, sub_many, add_many, multiply, divide, quotient, divides, partner, pair_decision, factor_pairs, compare_big, count_places,
                      round_to, common_scale, frac_compare, to_improper, compare_mixed, mixed_add, mixed_sub,
-                     mixed_answer, read_dec, PLACE, P, REL_WHY, unit_counts, of_parts, read_rel, TERM, missing_part_fact)
+                     mixed_answer, read_dec, PLACE, P, REL_WHY, unit_counts, of_parts, read_rel, TERM, missing_part_fact, whole_as)
 
 FAMILIES = {}
 
@@ -1223,7 +1223,7 @@ class MixedSumTest:
         us = unit_counts(t, items(t, "nums") + ([t.g("t_n")] if t.givens["t_n"] else []), d)
         nums, t_n = us[:len(t.givens["nums"])], (us[-1] if t.givens["t_n"] else t.g("t_n"))
         if m == MIX_METHODS[1]:
-            parts = [t.step("frac.whole_as", [d], f"a whole is {t.givens['d']}/{t.givens['d']}") for _ in range(t.givens["wholes"])]
+            parts = [whole_as(t, d) for _ in range(t.givens["wholes"])]
             s = add_many(t, parts + nums, "the parts")
             tgt = to_improper(t, t.g("t_w"), t_n, d) if t.givens["t_w"] else t_n
             return ans(t, [t.step("test.equal", [s, tgt], f"{s.value} parts and {tgt.value} parts")])
@@ -1377,8 +1377,9 @@ class DecCompareTest:
 @family("dec_plot", ["x", "start", "end", "line"], "the tick of a number line from start to end, cut into equal intervals, where x lies",
         {"intervals": {"values": [10]}, "span": {"values": ["0 to 1", "one tenth"]}}, "tick")
 class DecPlot:
-    def draw(r):
-        if r.random() < 0.5:
+    def draw(r, zoom=None):
+        """zoom: a line from one tenth to the next, cut into hundredths (MCAS-2024-29's description; review 20 L-4)."""
+        if not zoom and (zoom is False or r.random() < 0.5):
             return {"x": f"0.{r.randint(1, 9)}", "start": "0", "end": "1", "line": {"intervals": 10}}
         lo = r.randint(1, 8)
         return {"x": f"0.{lo}{r.randint(1, 9)}", "start": f"0.{lo}0", "end": f"0.{lo + 1}0", "line": {"intervals": 10}}
@@ -1613,7 +1614,7 @@ def perim_of(t, l, w, m, what, choose=True):
     m: the method, chosen once for both rectangles, so the choice is a step only the first time (review 13 M-1)."""
     sides = t.step("geo.rect_sides", [l, w], f"{what} has two sides of {l.value} and two of {w.value}", result=[l.value, w.value, l.value, w.value])
     if choose:
-        t.step(PERIM_METH[m], [sides], m, (PERIM, "each works: the four sides are two lengths and two widths, for both rectangles"), result=m)
+        t.step(PERIM_METH[m], [sides], m, (PERIM, "each works for a rectangle: its four sides are two lengths and two widths"), result=m)
     return perim_by(t, [sides[k] for k in range(4)], m)
 
 
@@ -1819,8 +1820,9 @@ class OtherRectangle:
         p1 = perim_of(t, l, w, m, "the first rectangle")
         if K.value == mate.value:
             # a square found as the answer: its perimeter is 4 × the side, as for every square (LOG items 63, 78)
-            sides = t.step("geo.rect_sides", [K, mate], f"the new rectangle has four sides of {K.value}: a square", result=[K.value] * 4)
-            four = t.step("geo.side_count", [sides], f"a square has 4 equal sides")
+            # its length and width are equal, so it is a square (its own recognition; review 20 S-1), and a square has 4 sides
+            sq = t.step("geo.is_square", [K, mate], f"the new rectangle is {K.value} by {mate.value}: length and width are equal, so it is a square")
+            four = t.step("geo.side_count", [sq], "a square has 4 equal sides")
             _, ys = read_rel(t, "square_perimeter", [four, K], f"a square has 4 equal sides of {K.value}: the distance around is 4 times the side")
             p2 = multiply(t, ys[0], ys[1], "the sides", "the side")
         else:
@@ -1974,9 +1976,11 @@ class AngleSum:
 @family("angle_measure", ["base", "ray"], "the measure of an angle on a protractor: the base ray points right or left, the other ray crosses the two scales at `ray`",
         {"base": {"values": ["right", "left"]}, "ray": {"range": [0, 180]}}, "angle_measure")
 class AngleMeasure:
-    def draw(r):
+    def draw(r, obtuse=None):
         a = 5 * r.randint(2, 34)
-        return {"base": r.choice(["right", "left"]), "ray": [a, 180 - a]}
+        g = {"base": r.choice(["right", "left"]), "ray": [a, 180 - a]}
+        read = a if g["base"] == "right" else 180 - a
+        return g if obtuse is None or (read > 90) == obtuse else None
 
     def solve(t):
         opts = (["inner scale", "outer scale"], "which scale reads 0 where the base ray lies")

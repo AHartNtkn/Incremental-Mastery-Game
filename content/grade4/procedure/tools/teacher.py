@@ -875,12 +875,17 @@ def frac_compare(t, a_n, a_d, c_n, c_d):
     return t.step("frac.cmp_like", [n1, D, n2, D], f"both in {parts_name(D.value)}: compare how many, {n1.value} and {n2.value}")
 
 
+def whole_as(t, d):
+    """A whole written as parts, once per denominator in a trace, then reused (LOG item 78; review 20 L-2)."""
+    wholes = t.__dict__.setdefault("wholes_as", {})
+    if d.ref not in wholes:
+        wholes[d.ref] = t.step("frac.whole_as", [d], f"a whole is {d.value}/{d.value}")
+    return wholes[d.ref]
+
+
 def to_improper(t, w, n, d):
     """Each whole is written as parts (`frac.whole_as`; LOG item 51), then w of them (review 13 M-2)."""
-    wholes = t.__dict__.setdefault("wholes_as", {})
-    if d.ref not in wholes:      # written once per denominator, then reused (review 19 L-2)
-        wholes[d.ref] = t.step("frac.whole_as", [d], f"a whole is {d.value}/{d.value}")
-    one = wholes[d.ref]
+    one = whole_as(t, d)
     a = one if w.value == 1 else multiply(t, w, one, "the wholes", "the parts in one whole")
     return add_any(t, a, n, "the parts in the wholes", "the extra parts")
 

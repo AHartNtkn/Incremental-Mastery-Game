@@ -545,8 +545,10 @@ PRODUCTIONS = {
                            in_bounds=lambda v: isinstance(v[0], dict)),
     # the sides of a shape: from its name, or from its four sides written out when they are all equal (a square
     # found as a rectangle, LOG item 78)
-    "geo.side_count": dict(role="recognize", arity=1, run=lambda v: len(v[0]) if isinstance(v[0], list) else {"triangle": 3, "square": 4, "rectangle": 4}.get(v[0]),
-                           in_bounds=lambda v: v[0] in ("triangle", "square", "rectangle") or isinstance(v[0], list) and len(v[0]) == 4 and len(set(v[0])) == 1),
+    "geo.side_count": dict(role="recognize", arity=1, run=lambda v: {"triangle": 3, "square": 4, "rectangle": 4}.get(v[0]),
+                           in_bounds=lambda v: v[0] in ("triangle", "square", "rectangle")),
+    # a rectangle whose length and width are equal is a square (inputs: its length and width; LOG item 79)
+    "geo.is_square": dict(role="recognize", arity=2, run=lambda v: "square", in_bounds=lambda v: _int(*v) and v[0] == v[1] >= 1),
     # ten hundredths make a tenth (4.NF.5 in reverse; LOG item 78): a count of hundredths, a multiple of ten, as tenths
     "pv.tenths_of": dict(role="execute", arity=1, run=lambda v: v[0] // 10, in_bounds=lambda v: _int(v[0]) and v[0] % 10 == 0 and 0 < v[0] <= 990),
 

@@ -900,8 +900,9 @@ Review: [`reviews/trace-review-19.md`](reviews/trace-review-19.md).
     *A square found as the answer of `other_rectangle`* (M-2; settles
     items 63 and 67, superseding the item 72 sentence): a square's
     perimeter is 4 × its side wherever a square occurs (item 63), so a
-    square answer is recognised from its four equal sides
-    (`geo.side_count` on the sides written, `rel.square_perimeter`, a
+    square answer is recognised ~~from its four equal sides
+    (`geo.side_count` on the sides written,~~ (item 79: by
+    `geo.is_square`, then `geo.side_count`) `rel.square_perimeter`, a
     product); the method chosen for the comparison applies to the given
     rectangle, which is never a square. *A whole written as parts is
     written once per denominator* in the "turn each into parts" routes
@@ -912,3 +913,20 @@ Review: [`reviews/trace-review-19.md`](reviews/trace-review-19.md).
     digit, with nothing to compose (L-3): a commit with one possible
     response carries no evidence (item 26), so `as_number` writes no step
     for it.
+
+## Trace rework after review 20 (P step 2)
+
+Review: [`reviews/trace-review-20.md`](reviews/trace-review-20.md).
+
+79. **Rules from review 20.** *A rectangle found to be a square is its own
+    recognition* (S-1): `geo.is_square` takes the length and width and,
+    when they are equal, names the shape a square; `geo.side_count` stays
+    the recall of a named shape's sides ("a square has 4 sides") and takes
+    that name, as it does where an item names a square. The perimeter
+    method's feature says it works for a rectangle, not "for both" (L-1).
+    A whole written as parts is one helper (`whole_as`), once per
+    denominator, in `mixed_sum_test` too (L-2). Instances follow their
+    item descriptions: NYSTP-2026-38 reads an obtuse angle, MCAS-2024-29
+    is a zoomed line from one tenth to the next (L-3, L-4). **Kept:**
+    a number written into its place in an insertion is a new written
+    number, charted when it is next compared (L-5, judgment; item 57).
