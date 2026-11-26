@@ -2646,3 +2646,15 @@ objective has a source.
 **Governs:** content/grade4/procedure/tools/certify.py, prove.py, translate.py, chart.py; content/grade4/TRANSLATE.md §§1, 2, 4, 5; content/grade4/proofs
 
 **Licenses:** `content/grade4/procedure/pipeline.json`
+
+## 2026-11-26. Joint selection: feasibility on the declared law, and the fewest carriers last
+
+**Who:** Claude (procedure-p builder), implementing notes 78 and 81 in construct.joint_best at the grade 4 builder's request
+
+**What.** construct's joint selection (§7.18 rule 11) implements two adopted rules. Note 78 ('rule 8's feasibility is unchanged'): a type candidate is feasible by e_declared, rule 8's value on the declared law, where recorded; e (rule 4, the R_T law) stays the ranking value, the mode choice and e*. Note 81 rule 7: the last criterion before the canonical code is the least C, the distinct response carriers of the build; each type candidate names its 'carrier' (a string, or null for a drop onto the item's own objects, which note 81 §3 counts as no interface rule), and a candidate without the key is refused. C is not per type, so the fast path solves it exactly over the subsets of carriers two or more types could share, and returns 'too many' past 2^20 of them.
+
+**Why.** Measured: grade 4's cnt.choose ranks at e 0 but has e_declared 0.999956, and joint_best found no feasible build, against rule 8. Rule 7 needs construct to count carriers across the build, which the per-type fast path could not. The fast path equals brute force on 5,400 random menus with shared, exclusive and null carriers (test_check JointSelection). Residual: the carrier names are the subject's interface data; construct counts them but cannot see whether two names are one carrier.
+
+**Governs:** procedure/construct.py _score, joint_best
+
+**Licenses:** `procedure/construct.py`, `procedure/tests/test_construct.py`, `procedure/tests/test_check.py`
