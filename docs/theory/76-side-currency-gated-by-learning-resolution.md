@@ -208,6 +208,39 @@ currency rate. It keeps D1–D5 if and only if:
    more.
 4. *Its rate depends on the best result, which persists.* This is D2: the
    puzzle is never worse for being played after the day's tasks.
+
+*Several metrics per puzzle* (Anthony, 2026-11-26: moves, distinct moves,
+or whatever the domain's puzzle API exposes). Let each solution be a point
+in metric space and let the rate be a function H of the set of all the
+player's solutions to that puzzle. Conditions 3 and 4 become:
+
+- *Monotone under adding a solution:* H(S ∪ {x}) ≥ H(S). Then no new
+  solution undoes earlier progress, and fixating on one metric is always
+  safe.
+- *Strict for every new non-dominated solution:* if x is better than every
+  solution in S on some combination (not dominated), H(S ∪ {x}) > H(S).
+  Otherwise a real improvement can earn nothing.
+- *Bounded:* each metric has a best possible value, so H is at most its
+  value at the ideal point.
+
+The convex hull Anthony names is monotone and bounded but not strict: a
+non-dominated solution lying inside the hull's lower boundary adds no area,
+so a genuine trade-off point would pay nothing. The hypervolume of the
+region the solutions dominate, measured from a fixed reference point (the
+worst value counted on each metric) to the ideal point, has all three
+properties. Among unary set indicators it is the one known to be strictly
+monotone under Pareto dominance (Zitzler, Thiele, Laumanns, Fonseca and da
+Fonseca, "Performance assessment of multiobjective optimizers", IEEE TEC
+7(2), 2003). So the rate is a bounded increasing function of the
+hypervolume; the metrics, the reference point and the ideal point are the
+puzzle's chosen inputs, and the hypervolume is computed, never typed.
+
+*Where solutions land* (a hint that a better solution exists) may only show
+real solutions. A distribution of invented players' results is the faked
+ranking principle 2 excludes. Real sources are the solutions found while
+the puzzle set was chosen (see the authoring item of §5), shown for what
+they are, or other players' solutions once there are other players.
+Showing them changes no payoff, so it touches none of D1–D5.
 5. *Learning raises its return.* Its rate is multiplied by the current
    recall of the nodes whose units it uses (Prop. 7), and its upgrade
    levels are gated by L. Then the day's reviews make the puzzle pay more,
@@ -325,9 +358,11 @@ contributes to the objective. That coin-side gap is unchanged by this note.
    rate, best result persists, return multiplied by the recall of the nodes
    they use. Puzzles are hand-authored, far fewer than skills and more
    involved than a skill's problems: like a sampled item or a taught
-   method, a puzzle (its target, its move set, its score-to-rate rule) is a
-   chosen input (rule 12). What is derived from it is still computed, never
-   typed: the units its moves use, hence when it opens, and its score.
+   method, a puzzle (its target, its move set, its metrics with reference
+   and ideal points, its rate curve) is a chosen input (rule 12). What is
+   derived from it is still computed, never typed: the units its moves use,
+   hence when it opens, each solution's metrics, and the hypervolume of all
+   the player's solutions, which sets the rate.
 6. **Monuments** are bought with the second currency, open only when the
    units their problems use are learned, and hold puzzles under Prop. 8,
    not graded tasks (Prop. 9).
