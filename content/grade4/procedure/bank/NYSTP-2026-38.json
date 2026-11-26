@@ -6,10 +6,10 @@
   "obtuse": true
  },
  "givens": {
-  "base": "right",
+  "base": "left",
   "ray": [
-   100,
-   80
+   43,
+   137
   ]
  },
  "traces": [
@@ -19,12 +19,12 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "ang.decide_inner",
+     "rule": "ang.decide_outer",
      "inputs": [
       "given:base"
      ],
-     "result": "inner scale",
-     "reason": "the base ray points right, where the inner scale reads 0",
+     "result": "outer scale",
+     "reason": "the base ray points left, where the outer scale reads 0",
      "kind": "decision",
      "options": [
       "inner scale",
@@ -39,7 +39,7 @@
       "given:ray",
       "step:s1"
      ],
-     "result": 100,
+     "result": 137,
      "reason": "read that scale where the other ray crosses it"
     }
    ]

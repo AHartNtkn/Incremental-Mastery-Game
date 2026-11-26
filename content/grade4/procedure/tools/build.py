@@ -21,7 +21,7 @@ from mapping import MAP
 def families():
     out = []
     for fid, c in catalog.FAMILIES.items():
-        out.append({"id": fid, "givens": c.givens, "requested": c.requested, "params": c.params,
+        out.append({"id": fid, "givens": c.givens, "requested": c.requested, "params": c.params, "ranges": c.ranges,
                     "fixed": c.fixed, "checker": c.checker, "method": (c.solve.__doc__ or "").strip() or None})
     return out
 

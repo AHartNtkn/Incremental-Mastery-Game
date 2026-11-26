@@ -178,7 +178,7 @@ def candidates(rule, occ):
         return out
     if rule == "ans.state":                # base: the answer's parts written in the answer boxes, committed once
         out.append(("entry", "answer-field", const(10 ** DIGITS)))
-        out.append(("drag", "slot-fill", None, "the answer has two or more parts (a one-part answer has no step, LOG item 26); one drop places one"))
+        out.append(("drag", "slot-fill", None, "some answers have two or more parts, and one drop places one; one template serves every occurrence (rule 7d)"))
         return out
     if rule == "card.put":                 # drag one of the cards not in a higher place onto this place
         PLACES = ["thousands", "hundreds", "tens", "ones"]
@@ -334,7 +334,7 @@ def record():
                 if top >= BOARD:
                     rows.append({"mode": c[0], "template": c[1], "e": 0, "ineligible": f"a result in Θ, {top:,}, is beyond the board"})
                     continue
-            rows.append({"mode": c[0], "template": c[1], "e": round(e, 6)})
+            rows.append({"mode": c[0], "template": c[1], "e": math.floor(e * 1e6) / 1e6})   # never rounded up (G14)
         ct[rule] = rows
     layouts, families = {}, {}
     for fid in fams:
@@ -342,19 +342,21 @@ def record():
         story = "story" in cls.givens
         cert = certs.get(fid)
         ok = bool(cert) and cert["failures"] == 0
-        box, rep = {}, {}
-        for k, v in cls.params.items():
-            vals = list(v["values"]) if "values" in v else [v["range"][0], v["range"][1]]
-            box[k] = [min(vals), max(vals)]
-            rep[k] = vals[0]
         if cert and cert.get("method") == "proof":
-            # proofs/<family>.md over its cells; tools/prove.py replays each cell and checks the cited tables
-            cells = [{"id": c["id"], "box": c["box"], "representative": c["representative"], "proof": cert["proof"],
-                      "replays": c["replays"]} for c in cert["cells"]]
+            # proofs/<family>.md over its cells (the draw's argument combinations); tools/prove.py replays
+            # each cell and checks the tables the proof cites
+            support = {"method": "cells", "cells": [
+                {"id": c["id"], "box": {k: [v, v] for k, v in c["box"].items()}, "representative": c["box"],
+                 "instance": c["representative"], "proof": cert["proof"], "replays": c["replays"]} for c in cert["cells"]]}
         else:
-            # the whole support enumerated (tools/certify.py)
-            cells = [{"id": "all", "box": box, "representative": rep, "proof": f"procedure/certificates/{fid}.json",
-                      "instances": (cert or {}).get("instances")}]
+            # the whole support at every parameter value enumerated (tools/certify.py)
+            import certify as CE
+            support = {"method": "enumerated", "thetas": CE.grid(cls), "certificate": f"procedure/certificates/{fid}.json",
+                       "instances": (cert or {}).get("instances")}
+        if cert:
+            support["bank"] = cert.get("bank")
+        if getattr(cls, "restricted", None):
+            support.update(restricted=True, **cls.restricted)
         status = "certified" if ok else "outstanding"
         layouts[fid] = [
             {"id": "rack", "requires": {}, "medium_commits": 0, "sentences": 1, "cert_cost": (cert or {}).get("instances", 0), "auxiliary_families": 0},
@@ -365,8 +367,7 @@ def record():
                        + (", each clause of the story as a phrase-card holding its numbers as number-cards" if story else "")
                        + "; the goal as one sentence; an empty, unlabelled place for each product"),
             "layout_id": "rack",
-            "support": {"status": status, "method": "proof" if cert and cert.get("method") == "proof" else "enumeration",
-                        "cells": cells},
+            "support": {"status": status, **support},
         }
     rules = sorted(occ)
     best = chk.joint_best(ct, layouts, rules, fams)

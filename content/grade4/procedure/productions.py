@@ -183,7 +183,14 @@ def _numerators_apply(an, ad, cn, cd):
     """Comparing by the sizes of the parts applies whenever both numerators are at least 1 (creating
     common numerators, 4.NF.2: equal already, one scaled, or both scaled by the other's numerator;
     review 13 S-1), unless the fractions are the same."""
-    return an >= 1 and cn >= 1 and ad != cd     # parts already the same size: scaling numerators shortens nothing (review 14 M-2)
+    if not (an >= 1 and cn >= 1 and ad != cd):   # parts already the same size: scaling numerators shortens nothing (review 14 M-2)
+        return False
+    # one numerator a multiple of the other: the scale is found by dividing by the smaller, so it must be a
+    # divisor the learner divides by (one digit, or 10); past that the common denominator compares them
+    # (LOG item 83). Neither a multiple: both are scaled by multiplying, which has no such limit.
+    if an != cn and (an % cn == 0 or cn % an == 0):
+        return min(an, cn) <= 10
+    return True
 
 def _rel(a, b):
     return "<" if a < b else ">" if a > b else "="
@@ -355,10 +362,18 @@ PRODUCTIONS = {
                                     lambda v: v[0] in ("<", ">", "=")),
     # lining up (inputs: place counts, or the digits of one place): the rank of each, ties sharing one
     # a number written in its spot in the order (inputs: the number, then the comparisons or orderings that put it there)
-    "ord.place": dict(role="execute", arity=None, run=lambda v: v[0], in_bounds=lambda v: len(v) >= 1),
+    # inputs: the item, then its comparisons with the placed items from the greatest down; it goes just after
+    # the first one it is greater than, or first when it is less than all, so every comparison before the last
+    # is "<" (review 22 M-2)
+    "ord.place": dict(role="execute", arity=None, run=lambda v: v[0],
+                      in_bounds=lambda v: len(v) >= 2 and all(x == "<" for x in v[1:-1]) and v[-1] in ("<", ">")),
     # lining up: the number that comes next, read off the rankings (inputs: the number, then the rankings
     # that put it there; LOG item 80)
-    "ord.next": dict(role="infer", arity=None, run=lambda v: v[0], in_bounds=lambda v: len(v) >= 2),
+    # inputs: the number taken, the numbers not yet taken, then the rankings that order them; the number
+    # taken is less than every other one left (review 22 M-2)
+    "ord.next": dict(role="infer", arity=None, run=lambda v: v[0],
+                     in_bounds=lambda v: len(v) >= 3 and _int(v[0]) and any(_int(x) for x in v[1:])
+                     and all(v[0] < x for x in v[1:] if _int(x))),
     "ord.by_places": dict(role="infer", arity=None, run=lambda v: _ranks(v), in_bounds=lambda v: len(v) >= 2 and all(_int(x) and 1 <= x <= 7 for x in v)),
     "ord.by_digit": dict(role="infer", arity=None, run=lambda v: _ranks(v), in_bounds=lambda v: len(v) >= 2 and _digit(*v)),
     "ord.decide_settled": _decision(lambda v: "settled" if len(set(v[0])) == len(v[0]) else "compare the next place", "settled", 1, lambda v: isinstance(v[0], list)),
@@ -376,8 +391,8 @@ PRODUCTIONS = {
     "ins.decide_here": _decision(lambda v: "place it here" if v[0] == ">" else "go lower", "place it here", 1, lambda v: v[0] in ("<", ">")),
     "ins.decide_lower": _decision(lambda v: "place it here" if v[0] == ">" else "go lower", "go lower", 1, lambda v: v[0] in ("<", ">")),
     # the distance between two numbers: which to take from which (input: the candidate's relation to the number)
-    "dist.decide_from_candidate": _decision(lambda v: "take the number from it" if v[0] == ">" else "take it from the number", "take the number from it", 1, lambda v: v[0] in ("<", ">")),
-    "dist.decide_from_number": _decision(lambda v: "take the number from it" if v[0] == ">" else "take it from the number", "take it from the number", 1, lambda v: v[0] in ("<", ">")),
+    "dist.decide_from_candidate": _decision(lambda v: "take the number from it" if v[0] == ">" else "take it from the number", "take the number from it", 1, lambda v: v[0] in ("<", "=", ">")),
+    "dist.decide_from_number": _decision(lambda v: "take the number from it" if v[0] == ">" else "take it from the number", "take it from the number", 1, lambda v: v[0] in ("<", "=", ">")),   # a candidate equal to the number is not above it: 0 away (LOG item 83)
     # two fractions with the same denominator: compare the numerators (inputs: n1, d1, n2, d2)
     "frac.cmp_like": dict(role="infer", arity=4, run=lambda v: _rel(v[0], v[2]), in_bounds=lambda v: _int(*v) and v[1] == v[3] and v[1] >= 1 and all(0 <= x <= 1000 for x in v)),
     "cmp.whole": dict(role="infer", arity=2, run=lambda v: _rel(*v), in_bounds=lambda v: _int(*v) and all(0 <= x <= 1000 for x in v)),
@@ -506,6 +521,9 @@ PRODUCTIONS = {
     "card.decide_low_binds": _decision(lambda v: "still binds" if v[0] == "=" else "no longer binds", "still binds", 1, lambda v: v[0] in ("=", ">")),
     "card.decide_low_free": _decision(lambda v: "still binds" if v[0] == "=" else "no longer binds", "no longer binds", 1, lambda v: v[0] in ("=", ">")),
     "card.decide_high_binds": _decision(lambda v: "still binds" if v[0] == "=" else "no longer binds", "still binds", 1, lambda v: v[0] in ("=", "<")),
+    # the greatest number in the range has more places than the cards fill: it limits no place (input: the
+    # count of cards against the bound's places; review 22 L-3)
+    "card.decide_places_free": _decision(lambda v: "no longer binds" if v[0] == "<" else "still binds", "no longer binds", 1, lambda v: v[0] in ("<", "=", ">")),
     "card.decide_high_free": _decision(lambda v: "still binds" if v[0] == "=" else "no longer binds", "no longer binds", 1, lambda v: v[0] in ("=", "<")),
     "frac.meth_numerators": dict(role="choose", arity=4, picks="compare the sizes of the parts", in_bounds=lambda v: _int(*v),
                                  check=lambda v, r: r == "compare the sizes of the parts" and _numerators_apply(*v)),

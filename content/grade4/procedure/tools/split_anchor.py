@@ -109,6 +109,7 @@ SAY = {
     "card.decide_too_small": lambda v, r: "the card is less than the least number's digit in this place: too small",
     "card.decide_high_binds": lambda v, r: "the card equals the greatest number's digit here: that bound still limits the next place",
     "card.decide_high_free": lambda v, r: "the card is below the greatest number's digit here: that bound no longer limits the next place",
+    "card.decide_places_free": lambda v, r: "the cards make fewer places than the greatest number in the range: that bound limits no place",
     "card.decide_low_binds": lambda v, r: "the card equals the least number's digit here: that bound still limits the next place",
     "card.decide_low_free": lambda v, r: "the card is above the least number's digit here: that bound no longer limits the next place",
     "cmp.decide_same_places": lambda v, r: "the numbers have the same number of places: line the places up",
@@ -131,7 +132,7 @@ SAY = {
                                           f"{max(v[0], v[2])} parts is a multiple of {min(v[0], v[2])}: the numbers of parts can be made the same, so compare the sizes of the parts"
                                           if max(v[0], v[2]) % min(v[0], v[2]) == 0 else
                                           f"{v[0]} and {v[2]} parts can be made the same, {v[0]} × {v[2]} each, so compare the sizes of the parts"),
-    "ord.next": lambda v, r: f"{v[0]} comes next by the rankings ({', '.join(str(x) for x in v[1:])})",
+    "ord.next": lambda v, r: f"{v[0]} comes next of those left, by the rankings ({', '.join(str(x) for x in v[1:])})",
     "ord.place": lambda v, r: f"place {v[0]} where the comparisons put it ({', '.join(str(x) for x in v[1:])})" if len(v) > 1 else f"place {v[0]}",
     "frac.meth_half": lambda v, r: f"compare {v[0]}/{v[1]} and {v[2]}/{v[3]} each with one half",
     "frac.decide_same": lambda v, r: f"both are in {teacher.parts_name(v[0])}: the parts are already the same size",

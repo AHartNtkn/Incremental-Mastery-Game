@@ -20,6 +20,7 @@
     ]
    }
   },
+  "ranges": {},
   "fixed": {},
   "checker": "sum",
   "method": null
@@ -45,6 +46,7 @@
     ]
    }
   },
+  "ranges": {},
   "fixed": {},
   "checker": "difference",
   "method": null
@@ -69,6 +71,7 @@
     ]
    }
   },
+  "ranges": {},
   "fixed": {},
   "checker": "missing_addend",
   "method": null
@@ -94,6 +97,7 @@
     ]
    }
   },
+  "ranges": {},
   "fixed": {},
   "checker": "product",
   "method": null
@@ -105,7 +109,8 @@
    "b"
   ],
   "requested": "the product a × b",
-  "params": {
+  "params": {},
+  "ranges": {
    "a": {
     "range": [
      11,
@@ -130,7 +135,8 @@
    "b"
   ],
   "requested": "the product a × b, from the parts of an area model",
-  "params": {
+  "params": {},
+  "ranges": {
    "a": {
     "range": [
      11,
@@ -155,7 +161,8 @@
    "y"
   ],
   "requested": "one part of an area model: a multiple of ten times a one-digit number",
-  "params": {
+  "params": {},
+  "ranges": {
    "x": {
     "values": [
      10,
@@ -194,7 +201,9 @@
      3,
      4
     ]
-   },
+   }
+  },
+  "ranges": {
    "b": {
     "range": [
      2,
@@ -227,6 +236,7 @@
     ]
    }
   },
+  "ranges": {},
   "fixed": {},
   "checker": "quotient_remainder",
   "method": null
@@ -252,6 +262,7 @@
     ]
    }
   },
+  "ranges": {},
   "fixed": {},
   "checker": "quotient",
   "method": null
@@ -264,7 +275,8 @@
    "story"
   ],
   "requested": "a story: a items shared equally among b; how many each",
-  "params": {
+  "params": {},
+  "ranges": {
    "a": {
     "range": [
      100,
@@ -291,6 +303,14 @@
   ],
   "requested": "how many groups, with what is left over treated as the story says",
   "params": {
+   "leftover": {
+    "values": [
+     "must_fit",
+     "drop"
+    ]
+   }
+  },
+  "ranges": {
    "a": {
     "range": [
      20,
@@ -301,12 +321,6 @@
     "range": [
      2,
      9
-    ]
-   },
-   "leftover": {
-    "values": [
-     "must_fit",
-     "drop"
     ]
    }
   },
@@ -338,6 +352,7 @@
     ]
    }
   },
+  "ranges": {},
   "fixed": {},
   "checker": "rounded",
   "method": null
@@ -366,6 +381,7 @@
     ]
    }
   },
+  "ranges": {},
   "fixed": {},
   "checker": "round_test",
   "method": null
@@ -384,6 +400,7 @@
     ]
    }
   },
+  "ranges": {},
   "fixed": {},
   "checker": "expanded",
   "method": null
@@ -402,7 +419,9 @@
      4,
      6
     ]
-   },
+   }
+  },
+  "ranges": {
    "op": {
     "values": [
      "<",
@@ -430,6 +449,7 @@
     ]
    }
   },
+  "ranges": {},
   "fixed": {},
   "checker": "ascending",
   "method": null
@@ -448,6 +468,7 @@
     ]
    }
   },
+  "ranges": {},
   "fixed": {},
   "checker": "forms_compare",
   "method": null
@@ -466,7 +487,9 @@
      4,
      5
     ]
-   },
+   }
+  },
+  "ranges": {
    "digit": {
     "range": [
      1,
@@ -493,7 +516,9 @@
      4,
      5
     ]
-   },
+   }
+  },
+  "ranges": {
    "digit": {
     "range": [
      1,
@@ -519,7 +544,8 @@
    "to_unit"
   ],
   "requested": "count from_units expressed in to_units",
-  "params": {
+  "params": {},
+  "ranges": {
    "count": {
     "values": [
      1,
@@ -553,7 +579,8 @@
    "u2"
   ],
   "requested": "the number made of c1 u1s and c2 u2s, in standard form",
-  "params": {
+  "params": {},
+  "ranges": {
    "c1": {
     "range": [
      1,
@@ -594,10 +621,11 @@
    "n"
   ],
   "requested": "all the factors of n",
-  "params": {
+  "params": {},
+  "ranges": {
    "n": {
     "range": [
-     2,
+     12,
      60
     ]
    }
@@ -613,7 +641,8 @@
    "story"
   ],
   "requested": "all the factors of n, told as a story of equal rows",
-  "params": {
+  "params": {},
+  "ranges": {
    "n": {
     "range": [
      12,
@@ -632,7 +661,8 @@
    "k"
   ],
   "requested": "whether k is a factor of n",
-  "params": {
+  "params": {},
+  "ranges": {
    "n": {
     "range": [
      10,
@@ -659,7 +689,8 @@
    "factor"
   ],
   "requested": "whether m is a multiple of `of` and is (or is not) a factor of b",
-  "params": {
+  "params": {},
+  "ranges": {
    "m": {
     "range": [
      2,
@@ -697,7 +728,8 @@
    "k"
   ],
   "requested": "whether m is a multiple of `of` and has k as a factor",
-  "params": {
+  "params": {},
+  "ranges": {
    "m": {
     "range": [
      16,
@@ -727,7 +759,8 @@
    "n"
   ],
   "requested": "whether n is prime",
-  "params": {
+  "params": {},
+  "ranges": {
    "n": {
     "range": [
      2,
@@ -747,7 +780,8 @@
    "D"
   ],
   "requested": "the fraction equal to a_n/a_d with denominator D",
-  "params": {
+  "params": {},
+  "ranges": {
    "a_d": {
     "values": [
      2,
@@ -780,7 +814,8 @@
    "c_n"
   ],
   "requested": "the denominator that makes c_n/? equal to a_n/a_d",
-  "params": {
+  "params": {},
+  "ranges": {
    "a_d": {
     "range": [
      3,
@@ -806,7 +841,8 @@
    "model"
   ],
   "requested": "how many parts of a model cut into equal parts make a_n/a_d",
-  "params": {
+  "params": {},
+  "ranges": {
    "a_d": {
     "values": [
      2,
@@ -829,7 +865,8 @@
    "model"
   ],
   "requested": "whether the shaded model shows a_n/a_d",
-  "params": {
+  "params": {},
+  "ranges": {
    "a_d": {
     "range": [
      2,
@@ -851,6 +888,14 @@
   ],
   "requested": "whether c_n/c_d equals a_n/a_d",
   "params": {
+   "over1": {
+    "values": [
+     false,
+     true
+    ]
+   }
+  },
+  "ranges": {
    "a_d": {
     "range": [
      2,
@@ -874,7 +919,8 @@
    "models"
   ],
   "requested": "the relation between the fractions shown by two models of the same size and shape",
-  "params": {
+  "params": {},
+  "ranges": {
    "parts": {
     "range": [
      2,
@@ -892,7 +938,8 @@
    "models"
   ],
   "requested": "the fractions shown by two models of the same size and shape",
-  "params": {
+  "params": {},
+  "ranges": {
    "parts": {
     "range": [
      2,
@@ -914,7 +961,8 @@
    "c_d"
   ],
   "requested": "whether a_n/a_d op c_n/c_d is true",
-  "params": {
+  "params": {},
+  "ranges": {
    "a_d": {
     "range": [
      2,
@@ -947,7 +995,8 @@
    "c_d"
   ],
   "requested": "the relation between two fractions, found by comparing each with 1/2",
-  "params": {
+  "params": {},
+  "ranges": {
    "a_d": {
     "range": [
      3,
@@ -973,7 +1022,8 @@
    "hi"
   ],
   "requested": "whether the middle mixed number is between the other two (each [whole, numerator, denominator])",
-  "params": {
+  "params": {},
+  "ranges": {
    "d": {
     "values": [
      2,
@@ -1010,7 +1060,9 @@
      2,
      4
     ]
-   },
+   }
+  },
+  "ranges": {
    "d": {
     "range": [
      3,
@@ -1028,7 +1080,8 @@
    "models"
   ],
   "requested": "the difference of two fractions with the same denominator, each shown by a shaded model (the larger first)",
-  "params": {
+  "params": {},
+  "ranges": {
    "d": {
     "range": [
      3,
@@ -1048,7 +1101,8 @@
    "story"
   ],
   "requested": "the equation, with its sum, for a story adding two fractions with the same denominator, the sum more than 1",
-  "params": {
+  "params": {},
+  "ranges": {
    "d": {
     "range": [
      3,
@@ -1068,7 +1122,8 @@
    "story"
   ],
   "requested": "what is left of one whole after taking away nums/d, told as a story",
-  "params": {
+  "params": {},
+  "ranges": {
    "d": {
     "range": [
      4,
@@ -1093,7 +1148,9 @@
      1,
      2
     ]
-   },
+   }
+  },
+  "ranges": {
    "d": {
     "range": [
      4,
@@ -1119,7 +1176,9 @@
      2,
      6
     ]
-   },
+   }
+  },
+  "ranges": {
    "d": {
     "range": [
      3,
@@ -1144,7 +1203,8 @@
    "story"
   ],
   "requested": "w1 n1/d + w2 n2/d − w3 n3/d as a mixed number, told as a story",
-  "params": {
+  "params": {},
+  "ranges": {
    "d": {
     "range": [
      3,
@@ -1172,7 +1232,8 @@
    "d"
   ],
   "requested": "w1 n1/d − w2 n2/d as a mixed number",
-  "params": {
+  "params": {},
+  "ranges": {
    "d": {
     "range": [
      3,
@@ -1201,7 +1262,8 @@
    "story"
   ],
   "requested": "the number to add to w1 n1/d to make w2 n2/d, told as a story",
-  "params": {
+  "params": {},
+  "ranges": {
    "d": {
     "range": [
      3,
@@ -1224,7 +1286,8 @@
    "story"
   ],
   "requested": "the unknown addend of w1 n1/d + ? = w2 n2/d, shown as an equation",
-  "params": {
+  "params": {},
+  "ranges": {
    "d": {
     "range": [
      2,
@@ -1244,7 +1307,8 @@
    "story"
   ],
   "requested": "the fraction that is added to n/d to make 1 whole",
-  "params": {
+  "params": {},
+  "ranges": {
    "d": {
     "range": [
      2,
@@ -1268,7 +1332,9 @@
      2,
      4
     ]
-   },
+   }
+  },
+  "ranges": {
    "parts": {
     "range": [
      3,
@@ -1288,7 +1354,8 @@
    "a_d"
   ],
   "requested": "k × a_n/a_d as a fraction",
-  "params": {
+  "params": {},
+  "ranges": {
    "k": {
     "range": [
      2,
@@ -1315,7 +1382,8 @@
    "story"
   ],
   "requested": "k equal pieces of a_n/a_d, told as a story, as a mixed number",
-  "params": {
+  "params": {},
+  "ranges": {
    "k": {
     "range": [
      2,
@@ -1342,7 +1410,8 @@
    "story"
   ],
   "requested": "k equal pieces of a_n/a_d, told as a story, as a fraction",
-  "params": {
+  "params": {},
+  "ranges": {
    "k": {
     "range": [
      2,
@@ -1371,7 +1440,8 @@
    "c_d"
   ],
   "requested": "whether k × a_n/a_d equals m × c_n/c_d",
-  "params": {
+  "params": {},
+  "ranges": {
    "k": {
     "range": [
      2,
@@ -1403,7 +1473,8 @@
    "a_d"
   ],
   "requested": "whether k × a_n/a_d is more than 1",
-  "params": {
+  "params": {},
+  "ranges": {
    "k": {
     "range": [
      2,
@@ -1428,6 +1499,14 @@
   ],
   "requested": "the product shown by equal shapes with the same fraction shaded",
   "params": {
+   "unit": {
+    "values": [
+     false,
+     true
+    ]
+   }
+  },
+  "ranges": {
    "shapes": {
     "range": [
      2,
@@ -1455,6 +1534,14 @@
   ],
   "requested": "whether the model of equal shapes shows k × a_n/a_d",
   "params": {
+   "unit": {
+    "values": [
+     false,
+     true
+    ]
+   }
+  },
+  "ranges": {
    "shapes": {
     "range": [
      2,
@@ -1478,7 +1565,8 @@
    "shapes"
   ],
   "requested": "the fraction shown by equal shapes, each cut into the same number of parts, as one fraction",
-  "params": {
+  "params": {},
+  "ranges": {
    "shapes": {
     "range": [
      2,
@@ -1505,7 +1593,8 @@
    "story"
   ],
   "requested": "days × (the sum of nums/d), as a mixed number, told as a story",
-  "params": {
+  "params": {},
+  "ranges": {
    "terms": {
     "range": [
      2,
@@ -1539,7 +1628,8 @@
    "t_n"
   ],
   "requested": "whether wholes + the sum of nums/d equals t_w t_n/d",
-  "params": {
+  "params": {},
+  "ranges": {
    "d": {
     "range": [
      3,
@@ -1566,7 +1656,8 @@
    "hundredths"
   ],
   "requested": "the expression in hundredths equal to a/10 + b/100",
-  "params": {
+  "params": {},
+  "ranges": {
    "a": {
     "range": [
      1,
@@ -1593,7 +1684,8 @@
    "models"
   ],
   "requested": "the expression in hundredths for a tenths model and a hundredths model",
-  "params": {
+  "params": {},
+  "ranges": {
    "a": {
     "range": [
      1,
@@ -1621,7 +1713,8 @@
    "hundredths"
   ],
   "requested": "the tenths that make ?/10 + b/100 = t/100",
-  "params": {
+  "params": {},
+  "ranges": {
    "b": {
     "range": [
      1,
@@ -1655,7 +1748,9 @@
      10,
      100
     ]
-   },
+   }
+  },
+  "ranges": {
    "n": {
     "range": [
      1,
@@ -1675,7 +1770,8 @@
    "d"
   ],
   "requested": "whether the decimal x equals n/d",
-  "params": {
+  "params": {},
+  "ranges": {
    "d": {
     "values": [
      10,
@@ -1694,7 +1790,8 @@
    "y"
   ],
   "requested": "the relation between the decimals x and y",
-  "params": {
+  "params": {},
+  "ranges": {
    "places": {
     "values": [
      1,
@@ -1714,7 +1811,8 @@
    "y"
   ],
   "requested": "whether the statement x op y is true",
-  "params": {
+  "params": {},
+  "ranges": {
    "op": {
     "values": [
      "<",
@@ -1736,7 +1834,8 @@
    "line"
   ],
   "requested": "the tick of a number line from start to end, cut into equal intervals, where x lies",
-  "params": {
+  "params": {},
+  "ranges": {
    "intervals": {
     "values": [
      10
@@ -1769,7 +1868,9 @@
      4,
      6
     ]
-   },
+   }
+  },
+  "ranges": {
    "intervals": {
     "values": [
      2,
@@ -1792,7 +1893,8 @@
    "y"
   ],
   "requested": "a decimal between x and y",
-  "params": {
+  "params": {},
+  "ranges": {
    "places": {
     "values": [
      1,
@@ -1810,7 +1912,8 @@
    "model"
   ],
   "requested": "a decimal less than the one a decimal model shows (and more than 0)",
-  "params": {
+  "params": {},
+  "ranges": {
    "x": {
     "range": [
      2,
@@ -1829,7 +1932,8 @@
    "cands"
   ],
   "requested": "which of the candidate decimals is closest to x",
-  "params": {
+  "params": {},
+  "ranges": {
    "cands": {
     "values": [
      3
@@ -1848,7 +1952,8 @@
    "to"
   ],
   "requested": "q in the unit `from`, expressed in the smaller unit `to`",
-  "params": {
+  "params": {},
+  "ranges": {
    "q": {
     "range": [
      2,
@@ -1879,7 +1984,8 @@
    "story"
   ],
   "requested": "q `from` and `extra` `to`, all in `to`, told as a story",
-  "params": {
+  "params": {},
+  "ranges": {
    "q": {
     "range": [
      1,
@@ -1906,7 +2012,8 @@
    "to"
   ],
   "requested": "a mass in grams more than `low` grams and less than q kilograms",
-  "params": {
+  "params": {},
+  "ranges": {
    "q": {
     "range": [
      2,
@@ -1915,8 +2022,8 @@
    },
    "low": {
     "range": [
-     1000,
-     8999
+     1500,
+     8900
     ]
    }
   },
@@ -1933,7 +2040,8 @@
    "units"
   ],
   "requested": "metric length units from smallest to largest",
-  "params": {
+  "params": {},
+  "ranges": {
    "units": {
     "values": [
      [
@@ -1958,7 +2066,8 @@
    "story"
   ],
   "requested": "the area of an l by w rectangle and the unit it is measured in",
-  "params": {
+  "params": {},
+  "ranges": {
    "l": {
     "range": [
      2,
@@ -1985,7 +2094,8 @@
    "story"
   ],
   "requested": "the perimeter of an l by w rectangle and the unit it is measured in",
-  "params": {
+  "params": {},
+  "ranges": {
    "l": {
     "range": [
      3,
@@ -2011,7 +2121,8 @@
    "story"
   ],
   "requested": "the area and the perimeter of an l by w rectangle",
-  "params": {
+  "params": {},
+  "ranges": {
    "l": {
     "range": [
      3,
@@ -2037,7 +2148,8 @@
    "story"
   ],
   "requested": "the width of a rectangle with area A and length l",
-  "params": {
+  "params": {},
+  "ranges": {
    "A": {
     "range": [
      4,
@@ -2063,7 +2175,8 @@
    "story"
   ],
   "requested": "the side of a square with perimeter P",
-  "params": {
+  "params": {},
+  "ranges": {
    "P": {
     "range": [
      12,
@@ -2087,7 +2200,8 @@
    "story"
   ],
   "requested": "the perimeters of rectangle A (its area and one side given) and square B (its area given), and which is larger",
-  "params": {
+  "params": {},
+  "ranges": {
    "A": {
     "range": [
      4,
@@ -2114,7 +2228,8 @@
    "l"
   ],
   "requested": "the side lengths of a different rectangle with the same area A as an l by A/l rectangle",
-  "params": {
+  "params": {},
+  "ranges": {
    "A": {
     "range": [
      4,
@@ -2141,6 +2256,14 @@
   ],
   "requested": "the unknown part of an angle made of known parts",
   "params": {
+   "parts": {
+    "range": [
+     1,
+     2
+    ]
+   }
+  },
+  "ranges": {
    "whole": {
     "values": [
      90,
@@ -2148,12 +2271,6 @@
      135,
      180,
      360
-    ]
-   },
-   "parts": {
-    "range": [
-     1,
-     2
     ]
    }
   },
@@ -2170,7 +2287,8 @@
    "story"
   ],
   "requested": "an equation, with a letter for the unknown part, for an angle made of a known part and an unknown part",
-  "params": {
+  "params": {},
+  "ranges": {
    "whole": {
     "values": [
      90,
@@ -2194,7 +2312,8 @@
    "story"
   ],
   "requested": "an equation for the unknown part of an angle, and its measure",
-  "params": {
+  "params": {},
+  "ranges": {
    "whole": {
     "values": [
      90,
@@ -2217,7 +2336,8 @@
    "story"
   ],
   "requested": "an equation, with a symbol for the unknown, for the other part of a straight angle split by a ray",
-  "params": {
+  "params": {},
+  "ranges": {
    "known": {
     "range": [
      10,
@@ -2244,6 +2364,7 @@
     ]
    }
   },
+  "ranges": {},
   "fixed": {},
   "checker": "angle_sum",
   "method": null
@@ -2255,7 +2376,8 @@
    "ray"
   ],
   "requested": "the measure of an angle on a protractor: the base ray points right or left, the other ray crosses the two scales at `ray`",
-  "params": {
+  "params": {},
+  "ranges": {
    "base": {
     "values": [
      "right",
@@ -2280,7 +2402,8 @@
    "turn"
   ],
   "requested": "the fraction of a full turn that an angle of deg degrees turns through",
-  "params": {
+  "params": {},
+  "ranges": {
    "deg": {
     "range": [
      1,
@@ -2302,7 +2425,8 @@
    "turn"
   ],
   "requested": "the degrees in n/d of a full turn",
-  "params": {
+  "params": {},
+  "ranges": {
    "d": {
     "values": [
      2,
@@ -2325,7 +2449,8 @@
    "n"
   ],
   "requested": "the measure of an angle that turns through n one-degree angles",
-  "params": {
+  "params": {},
+  "ranges": {
    "n": {
     "range": [
      10,
@@ -2343,7 +2468,8 @@
    "figure"
   ],
   "requested": "whether the angle between two rays (their directions in degrees) is a straight angle",
-  "params": {
+  "params": {},
+  "ranges": {
    "dir": {
     "range": [
      0,
@@ -2361,7 +2487,8 @@
    "figure"
   ],
   "requested": "the name of a figure made of rays",
-  "params": {
+  "params": {},
+  "ranges": {
    "rays": {
     "values": [
      2
@@ -2381,7 +2508,8 @@
    "story"
   ],
   "requested": "(a × b) ÷ c: groups of equal size, then shared equally",
-  "params": {
+  "params": {},
+  "ranges": {
    "a": {
     "range": [
      2,
@@ -2415,7 +2543,8 @@
    "story"
   ],
   "requested": "two equations for (a × b) ÷ c: the product found, then the share with a letter",
-  "params": {
+  "params": {},
+  "ranges": {
    "a": {
     "range": [
      2,
@@ -2448,7 +2577,8 @@
    "story"
   ],
   "requested": "the total cost: n items at p1 each and n at p2 each",
-  "params": {
+  "params": {},
+  "ranges": {
    "n": {
     "range": [
      12,
@@ -2481,7 +2611,8 @@
    "story"
   ],
   "requested": "how many containers of `size` hold rows × per_row items (every item packed)",
-  "params": {
+  "params": {},
+  "ranges": {
    "rows": {
     "range": [
      6,
@@ -2514,7 +2645,8 @@
    "story"
   ],
   "requested": "(total − used) ÷ size, with what is left over treated as the story says",
-  "params": {
+  "params": {},
+  "ranges": {
    "total": {
     "range": [
      200,
@@ -2553,7 +2685,8 @@
    "story"
   ],
   "requested": "an equation for the number of items bought, with a letter for the unknown, and its solution",
-  "params": {
+  "params": {},
+  "ranges": {
    "total": {
     "range": [
      4,
@@ -2585,7 +2718,9 @@
      2,
      3
     ]
-   },
+   }
+  },
+  "ranges": {
    "unit": {
     "values": [
      100
@@ -2606,7 +2741,8 @@
    "story"
   ],
   "requested": "which candidate is closest to what is left of goal after done1 and then done2",
-  "params": {
+  "params": {},
+  "ranges": {
    "goal": {
     "range": [
      300,
@@ -2630,6 +2766,14 @@
   ],
   "requested": "the number named by `words`, in standard form",
   "params": {
+   "digits": {
+    "range": [
+     4,
+     5
+    ]
+   }
+  },
+  "ranges": {
    "n": {
     "range": [
      1000,
@@ -2649,7 +2793,8 @@
    "b"
   ],
   "requested": "whether the statement (number named by words) op b is true",
-  "params": {
+  "params": {},
+  "ranges": {
    "n": {
     "range": [
      10000,
@@ -2675,7 +2820,8 @@
    "words"
   ],
   "requested": "whether the expanded form (coefs[i] × units[i], summed) names the same number as `words`",
-  "params": {
+  "params": {},
+  "ranges": {
    "n": {
     "range": [
      10000,
@@ -2694,7 +2840,8 @@
    "label"
   ],
   "requested": "the amount a measuring scale shows: its top mark is labelled `label`, the marks below it cut it into equal intervals",
-  "params": {
+  "params": {},
+  "ranges": {
    "intervals": {
     "values": [
      2,
@@ -2728,11 +2875,6 @@
   ],
   "requested": "the (greatest, least or any) number made of all the cards that rounds to target at the nearest unit",
   "params": {
-   "cards": {
-    "values": [
-     4
-    ]
-   },
    "unit": {
     "values": [
      100,
@@ -2744,6 +2886,13 @@
      "greatest",
      "least",
      "any"
+    ]
+   }
+  },
+  "ranges": {
+   "cards": {
+    "values": [
+     4
     ]
    }
   },
@@ -2759,11 +2908,12 @@
    "c"
   ],
   "requested": "whether a ÷ b = c, where a and b have the same digits and a has more zeros",
-  "params": {
+  "params": {},
+  "ranges": {
    "a": {
     "range": [
      10,
-     900000
+     90000
     ]
    }
   },

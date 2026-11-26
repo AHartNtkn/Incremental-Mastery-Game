@@ -9,8 +9,8 @@
    "a_digits": 4
   }
  ],
- "instances": 396000,
- "choice_paths": 475200,
+ "instances": 712800,
+ "distinct": true,
  "failures": 0,
  "failed": [],
  "least_evidence": {
@@ -19,28 +19,28 @@
   "add.decide_no_carry|option-drop": 0.5,
   "add.decide_no_carry|word-field": 0.5,
   "add.fact|number-board": 0.997701,
-  "add.fact|number-field": 1.0,
+  "add.fact|number-field": 0.999999,
   "copy|slot-fill": 0.9,
   "mul.fact|number-board": 0.997701,
-  "mul.fact|number-field": 1.0,
+  "mul.fact|number-field": 0.999999,
   "mul.one|number-board": 0.997701,
-  "mul.one|number-field": 1.0,
+  "mul.one|number-field": 0.999999,
   "pv.all_zero|number-board": 0.997701,
-  "pv.all_zero|number-field": 1.0,
+  "pv.all_zero|number-field": 0.999999,
   "pv.bring_down|number-board": 0.997701,
-  "pv.bring_down|number-field": 1.0,
-  "pv.combine|number-field": 1.0,
-  "pv.compose|number-field": 1.0,
+  "pv.bring_down|number-field": 0.999999,
+  "pv.combine|number-field": 0.999999,
+  "pv.compose|number-field": 0.999999,
   "pv.ones|number-board": 0.997701,
-  "pv.ones|number-field": 1.0,
+  "pv.ones|number-field": 0.999999,
   "pv.split|chart-field": 0.9,
   "pv.tens|number-board": 0.997701,
-  "pv.tens|number-field": 1.0,
-  "pv.term_hundreds|number-field": 1.0,
-  "pv.term_tens|number-field": 1.0,
-  "pv.term_thousands|number-field": 1.0,
+  "pv.tens|number-field": 0.999999,
+  "pv.term_hundreds|number-field": 0.999999,
+  "pv.term_tens|number-field": 0.999999,
+  "pv.term_thousands|number-field": 0.999999,
   "pv.times_pow10|number-board": 0.997701,
-  "pv.times_pow10|number-field": 1.0,
+  "pv.times_pow10|number-field": 0.999999,
   "test.equal|option-drop": 0.5,
   "test.equal|word-field": 0.5
  },
@@ -60,5 +60,28 @@
   "pv.term_thousands": 81000,
   "pv.times_pow10": 9000
  },
- "seconds": 34.7
+ "bank": {
+  "problems": 3,
+  "covered": 3
+ },
+ "ranges": {
+  "declared": {
+   "b": {
+    "range": [
+     2,
+     9
+    ]
+   }
+  },
+  "found": {
+   "b": {
+    "range": [
+     2,
+     9
+    ]
+   }
+  },
+  "differ": []
+ },
+ "seconds": 61.7
 }

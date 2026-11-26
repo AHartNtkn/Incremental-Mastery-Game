@@ -965,8 +965,11 @@ recorded.
     number among those already placed (`ord.place`, chosen by
     comparisons; §7.15 items 9, 10). The last number left is not a step.
     The answer statement's gesture is writing the parts in the answer
-    boxes, one commit (the base keeps it; `ans.state` occurs only for
-    answers of two or more parts, LOG item 26).
+    boxes, one commit (the base keeps it, LOG item 26). ~~`ans.state`
+    occurs only for answers of two or more parts~~: it also occurs for a
+    one-part answer produced earlier in the trace (LOG item 26; review 22
+    L-4). Its slot-fill is ineligible because one template serves every
+    occurrence (rule 7d) and the multi-part answers need a field.
 
 82. **What the parameter certificates found** (§7.18 rule 12). The
     certificates run every family's solver over the whole support of its
@@ -1001,3 +1004,102 @@ recorded.
     (`tools/certify.py`), or by proof over cells
     ([`proofs/`](proofs/README.md), `tools/prove.py`) where the support is
     too large to enumerate.
+
+83. **Θ contains every sampled problem** (§7.18 rule 12; note 15 §7.2).
+    A family's Θ is the support of its draw over its parameters, and
+    its parameters are the draw's arguments:
+    - an argument whose default is None only pins a source's numbers
+      inside the support;
+    - any other argument is a parameter and is declared:
+      `equiv_test` over 1, `model_product(_test)` unit fractions, and
+      `from_words` 4 or 5 digits;
+    - a declared range of a given describes the givens (`ranges`), and the
+      certificate compares it with the support.
+
+    The sampled problems estimate the target distribution, so each must
+    be an instance of Θ. The certificates now check that each one is.
+    That found draws narrower than the problems they sample. Each was
+    widened to its declared range or to the sampled problem:
+
+    | Family | Change | Sampled problem it now contains |
+    |---|---|---|
+    | `angle_sum` | the whole is drawn first, then cut | a pinned 142° in three parts |
+    | `equiv_test` | denominators 2–12, not only multiples | 5/10 against 3/6 |
+    | `frac_compare_test` | denominators 2–12 | 5/12 against 4/8 |
+    | `frac_compare_half` | denominators 3–12 | 3/5 against 4/10 |
+    | `closest_left` | each part up to half the goal | 252 and 155 of 750 |
+    | angle families | a known part up to 10° short of the whole | 90° of 135° |
+    | `angle_measure` | any whole degree | 22° |
+    | decimal comparisons | a whole part from 0 to 9 | 1.32 against 1.23 |
+    | `equation_div` | the letter b, besides n | b |
+    | `equiv_numerator` | the declared denominators | 3/10 in hundredths |
+    | `equiv_test_model` | models of up to 12 parts | 2/3 on 12 parts |
+    | `frac_from_whole(_story)` | parts taken up to what leaves some of the whole | 5/8 and 1/8; 3/8 and 4/8 |
+    | `mixed_sum_test` | 2 to 6 fractions, as declared | six sixths-fractions |
+    | `mul_test` | a false statement off by 1, 10, 50 or 100 either way | a product off by 50 |
+    | `prime_test` | n from 2, as declared | 7 |
+
+    Three descriptions overstated their draws and were corrected:
+    `factors` n is 12 to 60, `div_place_test` a is at most 90,000, and
+    `between_units` low is 1,500 to 8,900.
+
+    The wider draws reached two solver gaps, fixed at their causes:
+    - *Comparing by the sizes of the parts* is offered with one numerator
+      a multiple of the other only when the scale is found by dividing by
+      at most 10. The learner divides by one digit (or 10). Past that, the
+      common denominator compares them.
+    - *The nearest option*: an option past 1,000 is compared place by
+      place (item 51 bounds one-step comparisons at 1,000). An option
+      equal to the number is not above it, so its distance is taken from
+      the number, 0.
+
+## Translation rework after review 22 (P step 4)
+
+Review: [`reviews/trace-review-22.md`](reviews/trace-review-22.md). It
+failed the translation. Each finding was fixed at its cause.
+
+84. **Response to review 22.**
+    - *H-1, H-2 (Θ omits draw arguments; sampled problems outside it).*
+      Θ is the support of the draw over its arguments, and every argument
+      is either declared or a pin (LOG item 83). Every sampled problem
+      must be an instance of Θ, and the certificates check it (TRANSLATE
+      §4). The draws that were narrower were widened (LOG item 83).
+    - *M-1 (the checker is under-tested; e ≤ 0 is not flagged).* Each
+      certified instance must have its checker refuse at least one wrong
+      answer near the right one. An e ≤ 0 is not a family failure:
+      §7.18 rule 8 discards that template for that type, and the record
+      uses the certified least, so the selection sees it. Route
+      correspondence is gates G10 and G16, not the certificate; the
+      certificate no longer claims it.
+    - *M-2 (`ord.next` check vacuous).* `ord.next` and `ord.place` now
+      check their inputs: `ord.next` that the number is below every
+      number still left, `ord.place` that the comparisons place it.
+    - *M-3 (`other_rectangle` divide route).* The routes offered are
+      exactly the routes a trace takes for the instance; with one route
+      there is no method step.
+    - *M-4 (`name.periods` gap-drop with m = 1).* Kept, and the review's
+      consequence is right: the certified least e of the gap-drop is 0,
+      so rule 8 discards it for `name.periods`, and the record shows it.
+      This is not item 81's case. Item 81 removes a step that has no
+      wrong response under any gesture. Here the step (which words make
+      the thousands period) is a real decision; only one template makes
+      it forced for two-word names. A forced template is rule 8's case.
+    - *M-5 (`prove.py` exactness and type set rest on sampling).* Each
+      proof names its step types and any witnesses; the replays must
+      reach exactly those types; a pair the proof does not bound must
+      have the same least e in every replay of a cell; every bound is at
+      least 0.5 ([`proofs/README.md`](proofs/README.md)).
+    - *L-1 (tables narrower than claimed).* The tables were widened to
+      the claims: 14,121 tuples, all accepted by the productions.
+    - *L-2 (rounding).* e is floored to six places.
+    - *L-3 (wrong feature).* The round-cards decision has its own key,
+      `card.decide_places_free`, with its feature.
+    - *L-4 (`ans.state` premise).* Corrected in item 81 and in the
+      recorded reason.
+    - *L-5 (restrictions).* A deliberate correction that loses part of a
+      source's support is recorded as `restricted`, with what is lost and
+      its mass (`mixed_sub`, `mixed_missing`, `equiv_numerator_model`).
+    - *L-6 (a half benchmark withdrawn by a production bound).* Accepted
+      as the review allows: the bound follows item 51.
+    - *L-7.* Comments, wording, the ones-place decision in place-by-place
+      comparison and the digest used for membership were fixed.

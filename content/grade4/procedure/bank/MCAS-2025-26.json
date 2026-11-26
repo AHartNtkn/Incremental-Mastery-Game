@@ -4,8 +4,8 @@
  "numbers": "generated from the description",
  "params": {},
  "givens": {
-  "x": "0.29",
-  "y": "0.43",
+  "x": "1.27",
+  "y": "1.26",
   "op": "<"
  },
  "traces": [
@@ -20,10 +20,10 @@
       "given:x"
      ],
      "result": [
-      29,
+      127,
       100
      ],
-     "reason": "0.29: 29 hundredths"
+     "reason": "1.27: 127 hundredths"
     },
     {
      "id": "s2",
@@ -32,10 +32,10 @@
       "given:y"
      ],
      "result": [
-      43,
+      126,
       100
      ],
-     "reason": "0.43: 43 hundredths"
+     "reason": "1.26: 126 hundredths"
     },
     {
      "id": "s3",
@@ -63,8 +63,8 @@
       "step:s2#0",
       "step:s2#1"
      ],
-     "result": "<",
-     "reason": "same-size parts, so compare how many: 29 and 43"
+     "result": ">",
+     "reason": "same-size parts, so compare how many: 127 and 126"
     },
     {
      "id": "s5",
@@ -73,8 +73,8 @@
       "step:s4",
       "given:op"
      ],
-     "result": true,
-     "reason": "the statement says <; the decimals say <"
+     "result": false,
+     "reason": "the statement says <; the decimals say >"
     }
    ]
   }

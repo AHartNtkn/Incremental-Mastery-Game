@@ -5,9 +5,13 @@
   {}
  ],
  "instances": 40964,
- "choice_paths": 61446,
- "failures": 0,
- "failed": [],
+ "distinct": true,
+ "failures": 1,
+ "failed": [
+  {
+   "why": "the sampled problem NYSTP-2024-35 is not an instance of \u0398: the certificate does not cover it"
+  }
+ ],
  "least_evidence": {
   "add.decide_carry|option-drop": 0.5,
   "add.decide_carry|word-field": 0.5,
@@ -85,5 +89,34 @@
   "sub.lend": 1,
   "sub.self": 0
  },
- "seconds": 5.4
+ "bank": {
+  "problems": 2,
+  "covered": 1
+ },
+ "ranges": {
+  "declared": {
+   "d": {
+    "range": [
+     3,
+     8
+    ]
+   },
+   "terms": {
+    "range": [
+     2,
+     6
+    ]
+   }
+  },
+  "found": {
+   "d": {
+    "range": [
+     3,
+     8
+    ]
+   }
+  },
+  "differ": []
+ },
+ "seconds": 5.5
 }

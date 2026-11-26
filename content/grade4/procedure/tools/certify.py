@@ -12,15 +12,19 @@ and one above every threshold in (0, 1)). For every instance it
     counts as tools/translate.py) and keeps the least evidence per step type and template, and the
     largest whole-number result per step type (the number board must reach it).
 
-An instance where the solver fails, a checker rejects, or a recorded template has e ≤ 0 is an
-outstanding obligation and the family is not certified. Families whose support is too large to
+An instance where the solver fails, a checker rejects the worked answer, or the checker accepts every
+perturbation of it (a checker that cannot tell a wrong answer) is an outstanding obligation, and the family
+is not certified. A template with e ≤ 0 at some commit is not a failure of the family: rule 8 discards that
+template for the step type, and the least e recorded here does exactly that in translation.json. Whether
+each admitted route matches a source method, both ways, is checked by replay on the built interfaces
+(gates G10 and G16), at every parameter value recorded here. Families whose support is too large to
 enumerate are certified by the symbolic proofs in content/grade4/proofs/ instead (listed in
 SYMBOLIC below); this file reports them as such and never certifies them by sampling.
 
 Run from content/grade4/procedure:
     python3 tools/certify.py [--limit N] [--no-dedupe] [family ...]   (writes certificates/<family>.json)
 """
-import collections, csv, inspect, itertools, json, multiprocessing as mp, pathlib, sys, time
+import collections, csv, hashlib, inspect, itertools, json, math, multiprocessing as mp, pathlib, sys, time
 
 HERE = pathlib.Path(__file__).resolve().parent
 PROC = HERE.parent
@@ -132,9 +136,13 @@ def run_instance(fid, g):
         return False, f"solver: {type(e).__name__}: {e}", {}, {}
     if not traces:
         return False, "no worked solution", {}, {}
+    chk = P.CHECKERS[cls.checker]
     for tr in traces:
-        if not P.CHECKERS[cls.checker](g, {}, tr["steps"][-1]["result"]):
-            return False, f"checker rejects {tr['steps'][-1]['result']!r}", {}, {}
+        r = tr["steps"][-1]["result"]
+        if not chk(g, {}, r):
+            return False, f"checker rejects {r!r}", {}, {}
+        if all(_accepts(chk, g, w) for w in wrong(r)):
+            return False, f"the checker accepts every perturbation of {r!r}", {}, {}
     occ = TR.contexts_of([{"id": "x", "givens": g, "traces": traces}])
     least, top = {}, {}
     for rule, os_ in occ.items():
@@ -148,12 +156,68 @@ def run_instance(fid, g):
     return True, "", least, top
 
 
+def _accepts(chk, g, w):
+    try:
+        return bool(chk(g, {}, w))
+    except Exception:
+        return False
+
+
 def _work(args):
     fid, chunk = args
     out = []
     for g in chunk:
         out.append((g, run_instance(fid, g)))
     return out
+
+
+def key(g):
+    return json.dumps(g, sort_keys=True, default=str)
+
+
+def digest(g):
+    """A 128-bit digest of an instance: two instances share one with probability about 2^-128 per pair."""
+    return hashlib.blake2b(key(g).encode(), digest_size=16).digest()
+
+
+def floor6(e):
+    """e to six places, never rounded up (a record must not overstate e)."""
+    return math.floor(e * 1e6) / 1e6
+
+
+def wrong(r):
+    """Perturbations of an answer, at least one of which the checker must reject."""
+    if isinstance(r, bool):
+        return [not r]
+    if isinstance(r, int):
+        return [r + 1, r - 1]
+    if isinstance(r, str):
+        return [r + "0", "x" + r]
+    if isinstance(r, list) and r:
+        out = [r[:-1], r + [r[-1]]]
+        if len(r) > 1:
+            out.append([r[1], r[0], *r[2:]])
+        out += [[*r[:i], v, *r[i + 1:]] for i, x in enumerate(r) for v in wrong(x)[:1]]
+        return out
+    return [None]
+
+
+def bank_of(fid):
+    """The family's sampled problems: the certificate must cover each (their givens are instances of Θ)."""
+    out = {}
+    for f in sorted((PROC / "bank").glob("*.json")):
+        q = json.loads(f.read_text())
+        if q.get("family") == fid:
+            out[digest(q["givens"])] = q["id"]
+    return out
+
+
+def range_of(vals, declared):
+    """The values a given takes over Θ, in the form its declared range is written in."""
+    nums = [v for v in vals if isinstance(v, (int, float)) and not isinstance(v, bool)]
+    if "range" in declared and nums and len(nums) == len(vals):
+        return {"range": [min(nums), max(nums)]}
+    return {"values": sorted(vals, key=str)}
 
 
 def instances(cls, limit=LIMIT, dedupe=True):
@@ -167,7 +231,7 @@ def instances(cls, limit=LIMIT, dedupe=True):
             if not dedupe:
                 yield g
                 continue
-            h = hash(json.dumps(g, sort_keys=True, default=str))
+            h = digest(g)
             if h not in seen:
                 seen.add(h)
                 yield g
@@ -191,10 +255,19 @@ def certify(fid, procs=4, limit=LIMIT, dedupe=True):
         for _ in support(cls.draw, kw, limit):
             pass
     least, top, fails, n = {}, {}, [], 0
+    bank, seen_bank = bank_of(fid), set()
+    seen_vals = {k: set() for k in cls.ranges}
     with mp.Pool(procs) as pool:
         for res in pool.imap_unordered(_work, ((fid, ch) for ch in chunks(instances(cls, limit, dedupe), 2000))):
             for g, (ok, why, le, tp) in res:
                 n += 1
+                h = digest(g)
+                if h in bank:
+                    seen_bank.add(h)
+                for k in seen_vals:
+                    v = g.get(k)
+                    if isinstance(v, (int, float, str, bool)):
+                        seen_vals[k].add(v)
                 if not ok:
                     fails.append({"givens": g, "why": why})
                     continue
@@ -203,10 +276,19 @@ def certify(fid, procs=4, limit=LIMIT, dedupe=True):
                         least[k] = e
                 for k, v in tp.items():
                     top[k] = max(top.get(k, v), v)
+    for h, qid in bank.items():
+        if h not in seen_bank:
+            fails.append({"why": f"the sampled problem {qid} is not an instance of Θ: the certificate does not cover it"})
+    found = {k: range_of(v, cls.ranges[k]) for k, v in seen_vals.items() if v}
+    def norm(d):
+        return {k: (sorted(v, key=str) if k == "values" else list(v)) for k, v in d.items()}
+    off = sorted(k for k in found if norm(found[k]) != norm(cls.ranges[k]))
     rec = {"family": fid, "theta": "the draw's support over " + (", ".join(grid(cls)[0]) or "its default arguments"),
            "grid": grid(cls), "instances": n, "distinct": dedupe, "failures": len(fails), "failed": fails[:20],
-           "least_evidence": {f"{r}|{t}": round(e, 6) for (r, t), e in sorted(least.items())},
-           "largest_result": dict(sorted(top.items())), "seconds": round(time.time() - t0, 1)}
+           "least_evidence": {f"{r}|{t}": floor6(e) for (r, t), e in sorted(least.items())},
+           "largest_result": dict(sorted(top.items())),
+           "bank": {"problems": len(bank), "covered": len(seen_bank)},
+           "ranges": {"declared": cls.ranges, "found": found, "differ": off}, "seconds": round(time.time() - t0, 1)}
     OUT.mkdir(exist_ok=True)
     (OUT / f"{fid}.json").write_text(json.dumps(rec, indent=1, default=str) + "\n")
     return rec

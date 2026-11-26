@@ -55,8 +55,14 @@ Each family file:
 
 - It checks the finite tables.
 - It replays every cell. For each cell it replays the draw's least and
-  greatest instance and a fixed sample of 400 instances. A replay writes
-  and step-checks every worked solution, as `certify.py` does.
+  greatest instance, a fixed sample of 400 instances, any witnesses the
+  proof names (instances it argues reach an edge case) and the sampled
+  problems in the cell. A replay writes and step-checks every worked
+  solution, as `certify.py` does.
+- It checks that the step types the replays reach are exactly the types
+  the proof names, no more and no fewer.
+- It checks that every bound the proof states is at least 0.5, the
+  premise of the argument below.
 - It writes `procedure/certificates/<family>.json` with
   `"method": "proof"`.
 
@@ -67,7 +73,9 @@ if:
 - it goes below a bound;
 - it goes above a largest result;
 - it produces a whole-number result the proof does not bound;
-- it disagrees with a value the proof claims is fixed by the cell.
+- it disagrees with a value the proof claims is fixed by the cell: a
+  pair the proof does not bound must have the same least e in every
+  replay of a cell.
 
 ## Why a lower bound suffices for the selection
 
@@ -95,7 +103,14 @@ are exact and which are bounds (`evidence_kind`).
 | order_whole | [order_whole.md](order_whole.md) | 1 |
 | digit_ratio | [digit_ratio.md](digit_ratio.md) | 2: four or five digits |
 | digit_ratio_test | [digit_ratio_test.md](digit_ratio_test.md) | 2: four or five digits |
+| dec_closest | [dec_closest.md](dec_closest.md) | 1 |
+| closest_left | [closest_left.md](closest_left.md) | 1 |
 
 The other families with supports beyond 2,000,000 paths are enumerated
-with a larger limit: add_missing, between_test, closest_left,
-compare_whole_test, dec_closest, frac_sum_test and round_test.
+with a larger limit: add_missing, between_test, compare_whole_test,
+frac_sum_test and round_test.
+
+Every proof also covers the family's sampled problems. `prove.py`
+finds each problem's cell from the draw's own definition. It checks that
+the draw writes exactly the problem's givens for those numbers, including
+the story word for word, and replays the problem.

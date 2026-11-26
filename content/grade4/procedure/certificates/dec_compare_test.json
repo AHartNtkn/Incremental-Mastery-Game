@@ -5,9 +5,13 @@
   {}
  ],
  "instances": 29106,
- "choice_paths": 29205,
- "failures": 0,
- "failed": [],
+ "distinct": true,
+ "failures": 1,
+ "failed": [
+  {
+   "why": "the sampled problem MCAS-2026-11 is not an instance of \u0398: the certificate does not cover it"
+  }
+ ],
  "least_evidence": {
   "dec.read|count-unit-field": 1.0,
   "frac.cmp_like|option-drop": 0.666667,
@@ -43,6 +47,33 @@
   "pv.div10": 10,
   "pv.times10": 90,
   "pv.times_pow10": 90
+ },
+ "bank": {
+  "problems": 2,
+  "covered": 1
+ },
+ "ranges": {
+  "declared": {
+   "op": {
+    "values": [
+     "<",
+     ">",
+     "="
+    ]
+   }
+  },
+  "found": {
+   "op": {
+    "values": [
+     "<",
+     "=",
+     ">"
+    ]
+   }
+  },
+  "differ": [
+   "op"
+  ]
  },
  "seconds": 1.4
 }

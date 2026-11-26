@@ -6,7 +6,7 @@
  "givens": {
   "a_n": 1,
   "a_d": 2,
-  "D": 8
+  "D": 12
  },
  "traces": [
   {
@@ -21,7 +21,7 @@
       "given:a_d"
      ],
      "result": "÷",
-     "reason": "divide: 8 ÷ 2",
+     "reason": "divide: 12 ÷ 2",
      "kind": "decision",
      "options": [
       "÷",
@@ -36,8 +36,8 @@
       "given:D",
       "given:a_d"
      ],
-     "result": 4,
-     "reason": "8 ÷ 2: 2 × 4 = 8"
+     "result": 6,
+     "reason": "12 ÷ 2: 2 × 6 = 12"
     },
     {
      "id": "s3",
@@ -46,8 +46,8 @@
       "step:s2",
       "given:a_n"
      ],
-     "result": 4,
-     "reason": "1 × 4 is 4"
+     "result": 6,
+     "reason": "1 × 6 is 6"
     },
     {
      "id": "s4",
@@ -57,15 +57,15 @@
       "given:D"
      ],
      "result": [
-      4,
-      8
+      6,
+      12
      ],
-     "reason": "each part split into 4: 4/8"
+     "reason": "each part split into 6: 6/12"
     }
    ]
   },
   {
-   "method": "taught: the factor from 8 and 2 by ×",
+   "method": "taught: the factor from 12 and 2 by ×",
    "answer": "step:s4",
    "steps": [
     {
@@ -76,7 +76,7 @@
       "given:a_d"
      ],
      "result": "×",
-     "reason": "recall the fact: 2 × ? = 8",
+     "reason": "recall the fact: 2 × ? = 12",
      "kind": "decision",
      "options": [
       "÷",
@@ -91,8 +91,8 @@
       "given:a_d",
       "given:D"
      ],
-     "result": 4,
-     "reason": "2 × what is 8? 4"
+     "result": 6,
+     "reason": "2 × what is 12? 6"
     },
     {
      "id": "s3",
@@ -101,8 +101,8 @@
       "step:s2",
       "given:a_n"
      ],
-     "result": 4,
-     "reason": "1 × 4 is 4"
+     "result": 6,
+     "reason": "1 × 6 is 6"
     },
     {
      "id": "s4",
@@ -112,10 +112,10 @@
       "given:D"
      ],
      "result": [
-      4,
-      8
+      6,
+      12
      ],
-     "reason": "each part split into 4: 4/8"
+     "reason": "each part split into 6: 6/12"
     }
    ]
   }

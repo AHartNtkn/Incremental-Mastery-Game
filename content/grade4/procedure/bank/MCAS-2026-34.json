@@ -4,11 +4,11 @@
  "numbers": "generated from the description",
  "params": {},
  "givens": {
-  "a_n": 5,
+  "a_n": 2,
   "a_d": 6,
   "model": [
    12,
-   10
+   5
   ]
  },
  "traces": [
@@ -31,7 +31,7 @@
      "inputs": [
       "given:model"
      ],
-     "result": 10,
+     "result": 5,
      "reason": "count the shaded parts"
     },
     {
@@ -102,8 +102,8 @@
       "given:a_n",
       "step:s6"
      ],
-     "result": 10,
-     "reason": "5 × 2"
+     "result": 4,
+     "reason": "2 × 2"
     },
     {
      "id": "s8",
@@ -114,8 +114,8 @@
       "step:s2",
       "step:s1"
      ],
-     "result": "=",
-     "reason": "both in twelfths: compare how many, 10 and 10"
+     "result": "<",
+     "reason": "both in twelfths: compare how many, 4 and 5"
     },
     {
      "id": "s9",
@@ -123,8 +123,8 @@
      "inputs": [
       "step:s8"
      ],
-     "result": true,
-     "reason": "the model shows the fraction only if the relation is =: it is"
+     "result": false,
+     "reason": "the model shows the fraction only if the relation is =: it is <, so it does not"
     }
    ]
   },
@@ -147,7 +147,7 @@
      "inputs": [
       "given:model"
      ],
-     "result": 10,
+     "result": 5,
      "reason": "count the shaded parts"
     },
     {
@@ -218,8 +218,8 @@
       "given:a_n",
       "step:s6"
      ],
-     "result": 10,
-     "reason": "5 × 2"
+     "result": 4,
+     "reason": "2 × 2"
     },
     {
      "id": "s8",
@@ -230,8 +230,8 @@
       "step:s2",
       "step:s1"
      ],
-     "result": "=",
-     "reason": "both in twelfths: compare how many, 10 and 10"
+     "result": "<",
+     "reason": "both in twelfths: compare how many, 4 and 5"
     },
     {
      "id": "s9",
@@ -239,14 +239,14 @@
      "inputs": [
       "step:s8"
      ],
-     "result": true,
-     "reason": "the model shows the fraction only if the relation is =: it is"
+     "result": false,
+     "reason": "the model shows the fraction only if the relation is =: it is <, so it does not"
     }
    ]
   },
   {
    "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s10",
+   "answer": "step:s13",
    "steps": [
     {
      "id": "s1",
@@ -263,7 +263,7 @@
      "inputs": [
       "given:model"
      ],
-     "result": 10,
+     "result": 5,
      "reason": "count the shaded parts"
     },
     {
@@ -286,13 +286,13 @@
     },
     {
      "id": "s4",
-     "rule": "frac.decide_num_scale",
+     "rule": "frac.decide_num_scale_both",
      "inputs": [
       "given:a_n",
       "step:s2"
      ],
-     "result": "scale one fraction",
-     "reason": "10 is a multiple of 5: scale the fraction with fewer parts",
+     "result": "use the product of the numerators",
+     "reason": "neither 2 nor 5 is a multiple of the other: use 2 × 5",
      "kind": "decision",
      "options": [
       "already the same",
@@ -303,196 +303,95 @@
     },
     {
      "id": "s5",
-     "rule": "meth.divide",
-     "inputs": [
-      "step:s2",
-      "given:a_n"
-     ],
-     "result": "÷",
-     "reason": "divide: 10 ÷ 5",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
-    },
-    {
-     "id": "s6",
-     "rule": "div.fact",
-     "inputs": [
-      "step:s2",
-      "given:a_n"
-     ],
-     "result": 2,
-     "reason": "10 ÷ 5: 5 × 2 = 10"
-    },
-    {
-     "id": "s7",
      "rule": "mul.fact",
-     "inputs": [
-      "given:a_n",
-      "step:s6"
-     ],
-     "result": 10,
-     "reason": "5 × 2"
-    },
-    {
-     "id": "s8",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:a_d",
-      "step:s6"
-     ],
-     "result": 12,
-     "reason": "6 × 2"
-    },
-    {
-     "id": "s9",
-     "rule": "frac.via_numerators",
-     "inputs": [
-      "step:s7",
-      "step:s8",
-      "step:s2",
-      "step:s1"
-     ],
-     "result": "=",
-     "reason": "the same number of parts, and both in twelfths: the parts are the same size, so the fractions are equal"
-    },
-    {
-     "id": "s10",
-     "rule": "test.is_equal",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": true,
-     "reason": "the model shows the fraction only if the relation is =: it is"
-    }
-   ]
-  },
-  {
-   "method": "taught: comparing by compare the sizes of the parts, the factor from 10 and 5 by ×",
-   "answer": "step:s10",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "cnt.parts",
-     "inputs": [
-      "given:model"
-     ],
-     "result": 12,
-     "reason": "count the equal parts of the model"
-    },
-    {
-     "id": "s2",
-     "rule": "cnt.shaded",
-     "inputs": [
-      "given:model"
-     ],
-     "result": 10,
-     "reason": "count the shaded parts"
-    },
-    {
-     "id": "s3",
-     "rule": "frac.meth_numerators",
-     "inputs": [
-      "given:a_n",
-      "given:a_d",
-      "step:s2",
-      "step:s1"
-     ],
-     "result": "compare the sizes of the parts",
-     "reason": "the same number of parts, or made the same: compare the sizes of the parts",
-     "kind": "decision",
-     "options": [
-      "use a common denominator",
-      "compare the sizes of the parts"
-     ],
-     "feature": "a common denominator always works; one half or one whole settles it when the fractions fall on different sides of it, or both are on it; what each is short of a whole settles it when both are short by the same number of parts; with the same numerators, or numerators made the same, the sizes of the parts settle it"
-    },
-    {
-     "id": "s4",
-     "rule": "frac.decide_num_scale",
      "inputs": [
       "given:a_n",
       "step:s2"
      ],
-     "result": "scale one fraction",
-     "reason": "10 is a multiple of 5: scale the fraction with fewer parts",
-     "kind": "decision",
-     "options": [
-      "already the same",
-      "scale one fraction",
-      "use the product of the numerators"
-     ],
-     "feature": "the numerators are equal, or one is a multiple of the other"
-    },
-    {
-     "id": "s5",
-     "rule": "meth.recall_factor",
-     "inputs": [
-      "step:s2",
-      "given:a_n"
-     ],
-     "result": "×",
-     "reason": "recall the fact: 5 × ? = 10",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+     "result": 10,
+     "reason": "2 × 5"
     },
     {
      "id": "s6",
-     "rule": "mul.missing_fact",
-     "inputs": [
-      "given:a_n",
-      "step:s2"
-     ],
-     "result": 2,
-     "reason": "5 × what is 10? 2"
-    },
-    {
-     "id": "s7",
-     "rule": "mul.fact",
-     "inputs": [
-      "given:a_n",
-      "step:s6"
-     ],
-     "result": 10,
-     "reason": "5 × 2"
-    },
-    {
-     "id": "s8",
      "rule": "mul.fact",
      "inputs": [
       "given:a_d",
-      "step:s6"
+      "step:s2"
      ],
-     "result": 12,
-     "reason": "6 × 2"
+     "result": 30,
+     "reason": "6 × 5"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the denominator, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s8",
+     "rule": "mul.one",
+     "inputs": [
+      "given:a_n",
+      "step:s7#1"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2"
     },
     {
      "id": "s9",
-     "rule": "frac.via_numerators",
+     "rule": "pv.term_tens",
      "inputs": [
-      "step:s7",
-      "step:s8",
-      "step:s2",
-      "step:s1"
+      "step:s8"
      ],
-     "result": "=",
-     "reason": "the same number of parts, and both in twelfths: the parts are the same size, so the fractions are equal"
+     "result": 20,
+     "reason": "1 ten × 2 = 2 tens, which is 20"
     },
     {
      "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s7#0",
+      "given:a_n"
+     ],
+     "result": 4,
+     "reason": "2 × 2 = 4"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s9",
+      "step:s10"
+     ],
+     "result": 24,
+     "reason": "no two of them share a place: write each digit in its place, 24"
+    },
+    {
+     "id": "s12",
+     "rule": "frac.via_numerators",
+     "inputs": [
+      "step:s5",
+      "step:s6",
+      "step:s5",
+      "step:s11"
+     ],
+     "result": "<",
+     "reason": "the same number of parts: thirtieths are smaller than twenty-fourths, so 10/30 is less than 10/24"
+    },
+    {
+     "id": "s13",
      "rule": "test.is_equal",
      "inputs": [
-      "step:s9"
+      "step:s12"
      ],
-     "result": true,
-     "reason": "the model shows the fraction only if the relation is =: it is"
+     "result": false,
+     "reason": "the model shows the fraction only if the relation is =: it is <, so it does not"
     }
    ]
   }

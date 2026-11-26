@@ -4,28 +4,28 @@
  "grid": [
   {}
  ],
- "instances": 397,
- "choice_paths": 397,
+ "instances": 790,
+ "distinct": true,
  "failures": 0,
  "failed": [],
  "least_evidence": {
-  "ans.state|answer-field": 1.0,
-  "copy|slot-fill": 0.909091,
+  "ans.state|answer-field": 0.999999,
+  "copy|slot-fill": 0.90909,
   "eq.decide_addend|option-drop": 0.5,
   "eq.decide_addend|word-field": 0.5,
   "eq.decide_difference|option-drop": 0.5,
   "eq.decide_difference|word-field": 0.5,
-  "eq.write_difference|equation-field": 1.0,
-  "eq.write_missing_addend|equation-field": 1.0,
+  "eq.write_difference|equation-field": 0.999999,
+  "eq.write_missing_addend|equation-field": 0.999999,
   "pv.add_ten|number-board": 0.997701,
-  "pv.add_ten|number-field": 1.0,
+  "pv.add_ten|number-field": 0.999999,
   "pv.all_zero|number-board": 0.997701,
-  "pv.all_zero|number-field": 1.0,
+  "pv.all_zero|number-field": 0.999999,
   "pv.bring_down|number-board": 0.997701,
-  "pv.bring_down|number-field": 1.0,
-  "pv.compose|number-field": 1.0,
+  "pv.bring_down|number-field": 0.999999,
+  "pv.compose|number-field": 0.999999,
   "pv.split|chart-field": 0.99,
-  "rel.missing_part|relation-field": 1.0,
+  "rel.missing_part|relation-field": 0.999999,
   "sub.decide_lend_here|option-drop": 0.5,
   "sub.decide_lend_here|word-field": 0.5,
   "sub.decide_no_regroup|option-drop": 0.5,
@@ -33,21 +33,50 @@
   "sub.decide_regroup|option-drop": 0.5,
   "sub.decide_regroup|word-field": 0.5,
   "sub.fact|number-board": 0.997701,
-  "sub.fact|number-field": 1.0,
+  "sub.fact|number-field": 0.999999,
   "sub.lend|number-board": 0.997701,
-  "sub.lend|number-field": 1.0,
+  "sub.lend|number-field": 0.999999,
   "sub.self|number-board": 0.997701,
-  "sub.self|number-field": 1.0
+  "sub.self|number-field": 0.999999
  },
  "largest_result": {
   "copy": 3,
   "pv.add_ten": 18,
   "pv.all_zero": 0,
-  "pv.bring_down": 6,
+  "pv.bring_down": 8,
   "pv.compose": 350,
   "sub.fact": 9,
   "sub.lend": 8,
   "sub.self": 0
  },
- "seconds": 0.2
+ "bank": {
+  "problems": 1,
+  "covered": 1
+ },
+ "ranges": {
+  "declared": {
+   "whole": {
+    "values": [
+     90,
+     120,
+     135,
+     180,
+     360
+    ]
+   }
+  },
+  "found": {
+   "whole": {
+    "values": [
+     120,
+     135,
+     180,
+     360,
+     90
+    ]
+   }
+  },
+  "differ": []
+ },
+ "seconds": 0.5
 }

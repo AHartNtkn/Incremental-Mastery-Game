@@ -101,14 +101,102 @@ which number comes next with its own key, `ord.next`.
 
 A family's Θ is the support of its draw: every instance the generator can
 produce, over the values its declared parameters take where they are
-arguments of the draw. `certify.py` enumerates the support exactly. It
-runs the draw with a random source that visits every sequence of choices.
-For every instance it writes and step-checks the worked solutions, checks
-the answer, and counts the responses at every commit. A family is
-certified only when every instance passes. A family whose support is too
-large to enumerate needs a symbolic proof in `proofs/`. Sampling never
-certifies a family.
+arguments of the draw. Each certificate establishes three things over the
+whole of Θ:
+
+1. the worked solutions can be written and step-checked, and the
+   checker accepts every answer;
+2. the least e of every (step type, template) pair at every commit;
+3. the largest whole-number result of every step type (the number board
+   must reach it).
+
+The translation record takes each pair's e as the least over every
+family's certificate. It refuses the board to a type when some certified
+result is 435 or more.
+
+**By enumeration.** `certify.py` runs the draw with a random source that
+visits every sequence of choices: every value of `randint`, `choice`,
+`sample` and `shuffle`, and a value below and one above every threshold
+of `random()`. For every instance it writes the worked solutions, checks
+the answer and counts the responses at every commit. The checker must
+also refuse at least one wrong answer near the right one; a checker that
+accepts them all fails the family. Evidence is floored to six places, so
+a recorded e is never above the true one. It refuses a support
+of more than 2,000,000 choice paths per argument combination unless it is
+given a larger `--limit`.
+
+**By proof.** A support too large to enumerate is certified by a written
+proof over finitely many cells ([`proofs/`](proofs/README.md); resolution
+§6). Every step's bounds rest on finite tables of input tuples, which
+`prove.py` runs through the productions themselves. `prove.py` also
+replays each cell's least and greatest instance and a fixed sample of it.
+A replay can refute a proof but never supplies a value. Where a proof
+gives a lower bound on e rather than its exact value, the joint selection
+is unchanged. The bound is 0.5, and e\* ≤ 0.5 because every binary
+decision's best template has m = 2. The certificate marks which values
+are bounds.
+
+**The sampled problems.** The bank estimates the target distribution
+(§7.2), so every sampled problem of a family must be an instance of its
+Θ. `certify.py` checks each one by membership in the enumerated support;
+`prove.py` finds each one's cell and checks that the draw writes exactly
+its givens. A problem outside Θ fails the family. Where a draw is a
+deliberate correction that loses part of the source's support, the
+record says so (`restricted`, with what is lost and its mass). A
+declared range that describes the givens is compared with what the
+support contains, and a difference is reported.
+
+**What a certificate does not check.** That the step types of each route
+match the routes the interfaces offer is checked by gates G10 and G16,
+not here. An e of 0 for a template is not a family failure: rule 8
+discards that template for that type.
+
+**What the certificates found.** The first full run found instances
+outside the bank where a trace could not be written. Each was fixed at
+its cause (LOG item 82). Bank membership then found draws narrower than
+the problems they sample, and they were widened (LOG item 83). The
+families were certified again with the final code. Sampling
+never certifies a family.
+
+The status of every family is in `procedure/translation.json`
+(`families.<id>.support`), with its cells, representatives and proof or
+certificate file.
 
 ## 5. Layouts (rule 10)
 
-Status: pending, recorded with the certificates.
+Each family has two candidate layouts:
+
+- **The neutral rack** (resolution §4). The givens are placed in the
+  family's public order: numbers as number-cards, pictures as figures,
+  and each clause of a story as a phrase-card holding its numbers as
+  number-cards. The goal is one sentence, and every product gets an
+  empty, unlabelled place.
+- **The statement with fields.** It is infeasible for every family: its
+  givens are tokens of text and every commit is a result field, which
+  rule 13 refuses.
+
+The rack is selected for every family. It meets rule 10 as follows:
+
+- **Every initially filled place holds a given.** No slot is labelled
+  with a role the player must infer. The product places are empty and
+  unlabelled.
+- **The layout is the same for every instance of a family.** The
+  generator never chooses an arrangement, an option order or geometry by
+  the answer, so no layout choice can leak it. The order of the cards is
+  the givens' public order, which is fixed per family. Their values are
+  the instance's.
+- **A relation the player must establish starts unestablished.** This
+  covers an order, a placing of cards, a point on a line and a role
+  assignment. An order is established by ordering steps whose products
+  go in empty places. Cards are placed into empty places. A point is
+  marked on an unmarked line. A role assignment is made when a clause is
+  read as a relation.
+- **A relation that is given survives.** Figures (models, number lines,
+  scales, protractors) are given whole.
+
+The rest of rule 10 is checked on the built interfaces at step 6:
+
+- the cues at every reachable display, preview and menu (G13);
+- the binding of every operand to its carrier (G12);
+- an unsupplied replay of every promised method at every recorded
+  parameter or cell representative (G10, G16).

@@ -91,7 +91,8 @@ dispatches to, by `_add_fact` itself. A column sum s′ of 10 to 29 gives
 
 ## L3. Column subtraction
 
-**Claim.** Let a > b ≥ 1 be whole numbers of at most 6 digits.
+**Claim.** Let a > b ≥ 0 be whole numbers of at most 6 digits (b = 0
+falls under case 1 in every column).
 `column_sub(t, a, b)` then:
 
 - completes;

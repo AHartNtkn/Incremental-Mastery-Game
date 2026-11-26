@@ -1,0 +1,8856 @@
+{
+ "conventions": {
+  "carriers": [
+   "number-card",
+   "digit-cell",
+   "fraction-card",
+   "decimal-card",
+   "word-card",
+   "phrase-card",
+   "figure",
+   "option-chip",
+   "board-detent",
+   "row-gap",
+   "answer-slot"
+  ],
+  "readers": [],
+  "drag_templates": {
+   "option-drop": {
+    "pick": "the step's input carriers, as one group",
+    "drops": "one option-chip of the type's vocabulary",
+    "snap": "the chip under the pointer at release",
+    "effects": "the chip's word is written as the product"
+   },
+   "number-board": {
+    "pick": "the step's input carriers, as one group",
+    "drops": "one board-detent of the number board 0..434",
+    "snap": "the detent under the pointer at release",
+    "effects": "the detent's number is written as the product"
+   },
+   "card-drop": {
+    "pick": "one of the cards still unplaced",
+    "drops": "the place the step fills",
+    "snap": "the place under the pointer",
+    "effects": "the card sits in the place"
+   },
+   "gap-drop": {
+    "pick": "the item (or the divider) the step places",
+    "drops": "one row-gap of the row it goes into",
+    "snap": "the gap under the pointer",
+    "effects": "the item sits in the gap"
+   },
+   "place-drop": {
+    "pick": "the digit the step locates",
+    "drops": "one place label of the number's chart",
+    "snap": "the label under the pointer",
+    "effects": "the place is marked"
+   },
+   "slot-fill": {
+    "pick": "one visible value",
+    "drops": "the slot the step fills",
+    "snap": "the slot under the pointer",
+    "effects": "the value sits in the slot"
+   }
+  },
+  "field_templates": {
+   "number-field": {
+    "language": "whole numbers written with at most 7 digits",
+    "editor": "keypad 0-9, backspace, enter",
+    "parse": "integer"
+   },
+   "chart-field": {
+    "language": "one digit 0-9 in each place of the chart",
+    "editor": "keypad per cell, enter",
+    "parse": "digits, lowest place first"
+   },
+   "fraction-field": {
+    "language": "numerator over denominator, each at most 7 digits",
+    "editor": "keypad per box, enter",
+    "parse": "[n, d]"
+   },
+   "decimal-field": {
+    "language": "0 or more digits, a point, one or two digits",
+    "editor": "keypad with point, enter",
+    "parse": "decimal string"
+   },
+   "count-unit-field": {
+    "language": "a count of at most 7 digits and the unit word tenths or hundredths",
+    "editor": "keypad and two unit keys",
+    "parse": "[n, unit]"
+   },
+   "pair-field": {
+    "language": "two whole numbers of at most 7 digits",
+    "editor": "keypad per box, enter",
+    "parse": "[a, b]"
+   },
+   "equation-field": {
+    "language": "numbers, one letter and the signs + − × ÷ =",
+    "editor": "keypad with signs and letters, enter",
+    "parse": "equation string"
+   },
+   "relation-field": {
+    "language": "one relation word of the relation vocabulary and its quantities in role boxes",
+    "editor": "relation keys and keypad",
+    "parse": "the role list"
+   },
+   "answer-field": {
+    "language": "one box per part of the answer, each holding a number of at most 7 digits, a fraction, a decimal, a word of the item's vocabulary or an equation",
+    "editor": "the editors of those fields, one per box, enter",
+    "parse": "the list of parts"
+   },
+   "word-field": {
+    "language": "one word or phrase of the type's vocabulary",
+    "editor": "keys for the vocabulary's words",
+    "parse": "string"
+   }
+  },
+  "canvas": {
+   "width": 1280,
+   "height": 720,
+   "unit": "CSS px",
+   "pointer": "mouse",
+   "min_target": 44,
+   "board_detents": 435
+  },
+  "error_model": "any legal response of the template: any chip, detent, card, gap, place or slot assignment the drag can reach, any string of the field's language",
+  "able_law": "always a legal correct response",
+  "blind_law": "uniform on the distinct semantic responses the template can produce at the context, one physical target per response; a field: uniform on its bounded language",
+  "bounds": {}
+ },
+ "media": [],
+ "types": {
+  "add.decide_carry": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "add.decide_no_carry": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "add.digit_on": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "add.fact": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "add.missing_fact": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "ang.count_degrees": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "ang.decide_inner": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "ang.decide_outer": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "ang.full_turn": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "ang.is_straight": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "ang.read": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "ang.straight": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "ans.state": {
+   "mode": "entry",
+   "template": "answer-field",
+   "min_evidence": 1.0
+  },
+  "card.decide_fits_high": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "card.decide_fits_low": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "card.decide_high_binds": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "card.decide_high_free": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "card.decide_low_binds": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "card.decide_low_free": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "card.decide_too_big": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "card.decide_too_small": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "card.largest_left": {
+   "mode": "drag",
+   "template": "card-drop",
+   "min_evidence": 0.5
+  },
+  "card.put": {
+   "mode": "drag",
+   "template": "card-drop",
+   "min_evidence": 0.5
+  },
+  "card.smallest_left": {
+   "mode": "drag",
+   "template": "card-drop",
+   "min_evidence": 0.5
+  },
+  "cmp.decide_keep": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "cmp.decide_next_place": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "cmp.decide_same_places": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "cmp.decide_settled": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "cmp.decide_take": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "cmp.digits": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.666667
+  },
+  "cmp.whole": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.666667
+  },
+  "cnt.choose": {
+   "mode": "entry",
+   "template": "number-field",
+   "min_evidence": 0.999957
+  },
+  "cnt.decide_keep": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "cnt.decide_try_again": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "cnt.intervals": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "cnt.items": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "cnt.level": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "cnt.meth_choose": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "cnt.meth_next": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "cnt.next": {
+   "mode": "entry",
+   "template": "number-field",
+   "min_evidence": 1.0
+  },
+  "cnt.parts": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "cnt.prev": {
+   "mode": "entry",
+   "template": "number-field",
+   "min_evidence": 1.0
+  },
+  "cnt.shaded": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "copy": {
+   "mode": "drag",
+   "template": "slot-fill",
+   "min_evidence": 0.5
+  },
+  "dec.read": {
+   "mode": "entry",
+   "template": "count-unit-field",
+   "min_evidence": 1.0
+  },
+  "dec.read_model": {
+   "mode": "entry",
+   "template": "count-unit-field",
+   "min_evidence": 1.0
+  },
+  "dec.write": {
+   "mode": "entry",
+   "template": "decimal-field",
+   "min_evidence": 1.0
+  },
+  "dist.decide_from_candidate": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "dist.decide_from_number": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "div.decide_divide": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "div.decide_zero": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "div.fact": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "div.one": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "div.qdigit": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "div.self": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "eq.decide_addend": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "eq.decide_difference": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "eq.decide_factor": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "eq.decide_quotient": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "eq.write_difference": {
+   "mode": "entry",
+   "template": "equation-field",
+   "min_evidence": 1.0
+  },
+  "eq.write_frac_sum": {
+   "mode": "entry",
+   "template": "equation-field",
+   "min_evidence": 1.0
+  },
+  "eq.write_missing_addend": {
+   "mode": "entry",
+   "template": "equation-field",
+   "min_evidence": 1.0
+  },
+  "eq.write_missing_factor": {
+   "mode": "entry",
+   "template": "equation-field",
+   "min_evidence": 1.0
+  },
+  "eq.write_product": {
+   "mode": "entry",
+   "template": "equation-field",
+   "min_evidence": 1.0
+  },
+  "eq.write_quotient": {
+   "mode": "entry",
+   "template": "equation-field",
+   "min_evidence": 1.0
+  },
+  "fac.decide_go_on": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "fac.decide_pair": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "fac.decide_stop": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "fac.decide_try": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "fac.is_prime": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "fac.one": {
+   "mode": "entry",
+   "template": "pair-field",
+   "min_evidence": 1.0
+  },
+  "fac.pick_side": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.981609
+  },
+  "fac.recall_pair": {
+   "mode": "entry",
+   "template": "pair-field",
+   "min_evidence": 1.0
+  },
+  "frac.as_whole": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "frac.cmp_like": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.666667
+  },
+  "frac.decide_num_same": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.666667
+  },
+  "frac.decide_num_scale": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.666667
+  },
+  "frac.decide_num_scale_both": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.666667
+  },
+  "frac.decide_same": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.666667
+  },
+  "frac.decide_scale_both": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.666667
+  },
+  "frac.decide_scale_one": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.666667
+  },
+  "frac.meth_common": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "frac.meth_find_scale": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "frac.meth_gap": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.666667
+  },
+  "frac.meth_half": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "frac.meth_numerators": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "frac.meth_one": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "frac.meth_tenths": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "frac.of_parts": {
+   "mode": "entry",
+   "template": "fraction-field",
+   "min_evidence": 1.0
+  },
+  "frac.unit_count": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "frac.via_benchmark": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.666667
+  },
+  "frac.via_gap": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.666667
+  },
+  "frac.via_numerators": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.666667
+  },
+  "frac.whole_as": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "geo.is_square": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "geo.name_angle": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.8
+  },
+  "geo.rect_sides": {
+   "mode": "entry",
+   "template": "relation-field",
+   "min_evidence": 1.0
+  },
+  "geo.side_count": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "ins.decide_here": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "ins.decide_lower": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "line.count_on": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "logic.and": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "logic.and_not": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "meth.add_known_first": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "meth.add_sides": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.666667
+  },
+  "meth.combine_first": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "meth.divide": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "meth.double_sum": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.666667
+  },
+  "meth.each_then_add": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "meth.recall_factor": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "meth.recall_part": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "meth.subtract": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "meth.subtract_each": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "meth.sum_first": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "meth.times_each": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "meth.twice_each": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.666667
+  },
+  "mix.decide_keep": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "mix.decide_make_whole": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "mix.decide_no_trade": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "mix.decide_trade": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "mix.decide_wholes_differ": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "mix.decide_wholes_equal": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "mix.meth_convert": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "mix.meth_wholes": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "mul.double": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "mul.fact": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "mul.missing_fact": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "mul.one": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "mul.square_fact": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "name.periods": {
+   "mode": "entry",
+   "template": "word-field",
+   "min_evidence": 1.0
+  },
+  "name.read": {
+   "mode": "entry",
+   "template": "number-field",
+   "min_evidence": 1.0
+  },
+  "ord.by_digit": {
+   "mode": "entry",
+   "template": "number-field",
+   "min_evidence": 0.99
+  },
+  "ord.by_places": {
+   "mode": "entry",
+   "template": "number-field",
+   "min_evidence": 0.9999
+  },
+  "ord.decide_next_place": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "ord.decide_settled": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "ord.meth_insert": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "ord.meth_line_up": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "ord.next": {
+   "mode": "drag",
+   "template": "card-drop",
+   "min_evidence": 0.5
+  },
+  "ord.place": {
+   "mode": "drag",
+   "template": "gap-drop",
+   "min_evidence": 0.5
+  },
+  "pv.add_ten": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "pv.all_zero": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "pv.bring_down": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "pv.combine": {
+   "mode": "entry",
+   "template": "number-field",
+   "min_evidence": 1.0
+  },
+  "pv.compose": {
+   "mode": "entry",
+   "template": "number-field",
+   "min_evidence": 1.0
+  },
+  "pv.count_places": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "pv.count_units": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "pv.decide_no_term": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "pv.decide_term": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "pv.digit_up": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "pv.div10": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "pv.half_unit": {
+   "mode": "entry",
+   "template": "number-field",
+   "min_evidence": 1.0
+  },
+  "pv.ones": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "pv.place_of": {
+   "mode": "drag",
+   "template": "place-drop",
+   "min_evidence": 0.75
+  },
+  "pv.place_ratio": {
+   "mode": "entry",
+   "template": "number-field",
+   "min_evidence": 1.0
+  },
+  "pv.split": {
+   "mode": "entry",
+   "template": "chart-field",
+   "min_evidence": 0.9
+  },
+  "pv.tens": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "pv.tens_count": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "pv.tenths_of": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "pv.term_hundred_thousands": {
+   "mode": "entry",
+   "template": "number-field",
+   "min_evidence": 1.0
+  },
+  "pv.term_hundreds": {
+   "mode": "entry",
+   "template": "number-field",
+   "min_evidence": 1.0
+  },
+  "pv.term_ten_thousands": {
+   "mode": "entry",
+   "template": "number-field",
+   "min_evidence": 1.0
+  },
+  "pv.term_tens": {
+   "mode": "entry",
+   "template": "number-field",
+   "min_evidence": 1.0
+  },
+  "pv.term_thousands": {
+   "mode": "entry",
+   "template": "number-field",
+   "min_evidence": 1.0
+  },
+  "pv.times10": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "pv.times_pow10": {
+   "mode": "entry",
+   "template": "number-field",
+   "min_evidence": 1.0
+  },
+  "pv.unit_product": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "pv.units_in": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "pv.zero_out": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "rect.meth_divide": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "rect.meth_one": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "rect.meth_recall": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.666667
+  },
+  "rel.add_to_make": {
+   "mode": "entry",
+   "template": "relation-field",
+   "min_evidence": 1.0
+  },
+  "rel.area": {
+   "mode": "entry",
+   "template": "relation-field",
+   "min_evidence": 1.0
+  },
+  "rel.area_side": {
+   "mode": "entry",
+   "template": "relation-field",
+   "min_evidence": 1.0
+  },
+  "rel.arrays": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "rel.equal_groups_total": {
+   "mode": "entry",
+   "template": "relation-field",
+   "min_evidence": 1.0
+  },
+  "rel.equation_addend": {
+   "mode": "entry",
+   "template": "relation-field",
+   "min_evidence": 1.0
+  },
+  "rel.how_many_groups": {
+   "mode": "entry",
+   "template": "relation-field",
+   "min_evidence": 1.0
+  },
+  "rel.join": {
+   "mode": "entry",
+   "template": "relation-field",
+   "min_evidence": 1.0
+  },
+  "rel.missing_part": {
+   "mode": "entry",
+   "template": "relation-field",
+   "min_evidence": 1.0
+  },
+  "rel.perimeter": {
+   "mode": "entry",
+   "template": "relation-field",
+   "min_evidence": 1.0
+  },
+  "rel.same_count": {
+   "mode": "entry",
+   "template": "relation-field",
+   "min_evidence": 1.0
+  },
+  "rel.share_equally": {
+   "mode": "entry",
+   "template": "relation-field",
+   "min_evidence": 1.0
+  },
+  "rel.square_area": {
+   "mode": "entry",
+   "template": "relation-field",
+   "min_evidence": 1.0
+  },
+  "rel.square_perimeter": {
+   "mode": "entry",
+   "template": "relation-field",
+   "min_evidence": 1.0
+  },
+  "rel.square_side": {
+   "mode": "entry",
+   "template": "relation-field",
+   "min_evidence": 1.0
+  },
+  "rel.take_away": {
+   "mode": "entry",
+   "template": "relation-field",
+   "min_evidence": 1.0
+  },
+  "rem.decide_drop": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "rem.decide_round_up": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "rnd.decide_down": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "rnd.decide_down_half": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "rnd.decide_up": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "rnd.decide_up_half": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "rnd.meth_digit": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "rnd.meth_halfway": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "scale.one_interval": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "sub.decide_lend_here": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "sub.decide_look_further": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "sub.decide_no_regroup": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "sub.decide_regroup": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "sub.fact": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "sub.lend": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "sub.self": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
+  },
+  "test.divides": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "test.ends_0_or_5": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "test.equal": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "test.even": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "test.is_equal": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "test.is_greater": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "test.is_less": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "test.relation": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "test.zero": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "unit.area": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  },
+  "unit.compare": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.666667
+  },
+  "unit.factor": {
+   "mode": "entry",
+   "template": "number-field",
+   "min_evidence": 1.0
+  },
+  "unit.perimeter": {
+   "mode": "drag",
+   "template": "option-drop",
+   "min_evidence": 0.5
+  }
+ },
+ "families": {
+  "add_missing": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "outstanding",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "a_digits": [
+        3,
+        3
+       ],
+       "s_digits": [
+        4,
+        4
+       ]
+      },
+      "representative": {
+       "a_digits": 3,
+       "s_digits": 4
+      },
+      "proof": "procedure/certificates/add_missing.json",
+      "instances": null
+     }
+    ]
+   }
+  },
+  "add_multi": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "proof",
+    "cells": [
+     {
+      "id": "cell 1",
+      "box": {
+       "a_digits": 3,
+       "b_digits": 3
+      },
+      "representative": {
+       "a": 100,
+       "b": 100
+      },
+      "proof": "proofs/add_multi.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 2",
+      "box": {
+       "a_digits": 3,
+       "b_digits": 4
+      },
+      "representative": {
+       "a": 100,
+       "b": 1000
+      },
+      "proof": "proofs/add_multi.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 3",
+      "box": {
+       "a_digits": 3,
+       "b_digits": 5
+      },
+      "representative": {
+       "a": 100,
+       "b": 10000
+      },
+      "proof": "proofs/add_multi.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 4",
+      "box": {
+       "a_digits": 3,
+       "b_digits": 6
+      },
+      "representative": {
+       "a": 100,
+       "b": 100000
+      },
+      "proof": "proofs/add_multi.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 5",
+      "box": {
+       "a_digits": 4,
+       "b_digits": 3
+      },
+      "representative": {
+       "a": 1000,
+       "b": 100
+      },
+      "proof": "proofs/add_multi.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 6",
+      "box": {
+       "a_digits": 4,
+       "b_digits": 4
+      },
+      "representative": {
+       "a": 1000,
+       "b": 1000
+      },
+      "proof": "proofs/add_multi.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 7",
+      "box": {
+       "a_digits": 4,
+       "b_digits": 5
+      },
+      "representative": {
+       "a": 1000,
+       "b": 10000
+      },
+      "proof": "proofs/add_multi.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 8",
+      "box": {
+       "a_digits": 4,
+       "b_digits": 6
+      },
+      "representative": {
+       "a": 1000,
+       "b": 100000
+      },
+      "proof": "proofs/add_multi.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 9",
+      "box": {
+       "a_digits": 5,
+       "b_digits": 3
+      },
+      "representative": {
+       "a": 10000,
+       "b": 100
+      },
+      "proof": "proofs/add_multi.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 10",
+      "box": {
+       "a_digits": 5,
+       "b_digits": 4
+      },
+      "representative": {
+       "a": 10000,
+       "b": 1000
+      },
+      "proof": "proofs/add_multi.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 11",
+      "box": {
+       "a_digits": 5,
+       "b_digits": 5
+      },
+      "representative": {
+       "a": 10000,
+       "b": 10000
+      },
+      "proof": "proofs/add_multi.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 12",
+      "box": {
+       "a_digits": 5,
+       "b_digits": 6
+      },
+      "representative": {
+       "a": 10000,
+       "b": 100000
+      },
+      "proof": "proofs/add_multi.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 13",
+      "box": {
+       "a_digits": 6,
+       "b_digits": 3
+      },
+      "representative": {
+       "a": 100000,
+       "b": 100
+      },
+      "proof": "proofs/add_multi.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 14",
+      "box": {
+       "a_digits": 6,
+       "b_digits": 4
+      },
+      "representative": {
+       "a": 100000,
+       "b": 1000
+      },
+      "proof": "proofs/add_multi.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 15",
+      "box": {
+       "a_digits": 6,
+       "b_digits": 5
+      },
+      "representative": {
+       "a": 100000,
+       "b": 10000
+      },
+      "proof": "proofs/add_multi.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 16",
+      "box": {
+       "a_digits": 6,
+       "b_digits": 6
+      },
+      "representative": {
+       "a": 100000,
+       "b": 100000
+      },
+      "proof": "proofs/add_multi.md",
+      "replays": 402
+     }
+    ]
+   }
+  },
+  "angle_equation": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "whole": [
+        90,
+        360
+       ]
+      },
+      "representative": {
+       "whole": 90
+      },
+      "proof": "procedure/certificates/angle_equation.json",
+      "instances": 397
+     }
+    ]
+   }
+  },
+  "angle_equation_solve": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "whole": [
+        90,
+        360
+       ]
+      },
+      "representative": {
+       "whole": 90
+      },
+      "proof": "procedure/certificates/angle_equation_solve.json",
+      "instances": 397
+     }
+    ]
+   }
+  },
+  "angle_equation_straight": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "known": [
+        10,
+        170
+       ]
+      },
+      "representative": {
+       "known": 10
+      },
+      "proof": "procedure/certificates/angle_equation_straight.json",
+      "instances": 161
+     }
+    ]
+   }
+  },
+  "angle_measure": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "base": [
+        "left",
+        "right"
+       ],
+       "ray": [
+        0,
+        180
+       ]
+      },
+      "representative": {
+       "base": "right",
+       "ray": 0
+      },
+      "proof": "procedure/certificates/angle_measure.json",
+      "instances": 66
+     }
+    ]
+   }
+  },
+  "angle_missing": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "whole": [
+        90,
+        360
+       ],
+       "parts": [
+        1,
+        2
+       ]
+      },
+      "representative": {
+       "whole": 90,
+       "parts": 1
+      },
+      "proof": "procedure/certificates/angle_missing.json",
+      "instances": 18017
+     }
+    ]
+   }
+  },
+  "angle_sum": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "parts": [
+        2,
+        3
+       ]
+      },
+      "representative": {
+       "parts": 2
+      },
+      "proof": "procedure/certificates/angle_sum.json",
+      "instances": 538002
+     }
+    ]
+   }
+  },
+  "area_perimeter": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "l": [
+        3,
+        12
+       ],
+       "w": [
+        2,
+        9
+       ]
+      },
+      "representative": {
+       "l": 3,
+       "w": 2
+      },
+      "proof": "procedure/certificates/area_perimeter.json",
+      "instances": 80
+     }
+    ]
+   }
+  },
+  "between_test": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "outstanding",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "d": [
+        2,
+        12
+       ],
+       "w": [
+        1,
+        6
+       ]
+      },
+      "representative": {
+       "d": 2,
+       "w": 1
+      },
+      "proof": "procedure/certificates/between_test.json",
+      "instances": null
+     }
+    ]
+   }
+  },
+  "between_units": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "q": [
+        2,
+        9
+       ],
+       "low": [
+        1000,
+        8999
+       ]
+      },
+      "representative": {
+       "q": 2,
+       "low": 1000
+      },
+      "proof": "procedure/certificates/between_units.json",
+      "instances": 40
+     }
+    ]
+   }
+  },
+  "circle_fraction": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "deg": [
+        1,
+        359
+       ]
+      },
+      "representative": {
+       "deg": 1
+      },
+      "proof": "procedure/certificates/circle_fraction.json",
+      "instances": 359
+     }
+    ]
+   }
+  },
+  "closest_left": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "outstanding",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "goal": [
+        300,
+        999
+       ],
+       "cands": [
+        4,
+        4
+       ]
+      },
+      "representative": {
+       "goal": 300,
+       "cands": 4
+      },
+      "proof": "procedure/certificates/closest_left.json",
+      "instances": null
+     }
+    ]
+   }
+  },
+  "compare_whole_test": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "outstanding",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "digits": [
+        4,
+        6
+       ],
+       "op": [
+        "<",
+        ">"
+       ]
+      },
+      "representative": {
+       "digits": 4,
+       "op": "<"
+      },
+      "proof": "procedure/certificates/compare_whole_test.json",
+      "instances": null
+     }
+    ]
+   }
+  },
+  "convert": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "q": [
+        2,
+        9
+       ],
+       "from": [
+        "L",
+        "m"
+       ]
+      },
+      "representative": {
+       "q": 2,
+       "from": "L"
+      },
+      "proof": "procedure/certificates/convert.json",
+      "instances": 40
+     }
+    ]
+   }
+  },
+  "convert_compound": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "q": [
+        1,
+        9
+       ],
+       "extra": [
+        1,
+        59
+       ]
+      },
+      "representative": {
+       "q": 1,
+       "extra": 1
+      },
+      "proof": "procedure/certificates/convert_compound.json",
+      "instances": 531
+     }
+    ]
+   }
+  },
+  "count_degrees": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "n": [
+        10,
+        180
+       ]
+      },
+      "representative": {
+       "n": 10
+      },
+      "proof": "procedure/certificates/count_degrees.json",
+      "instances": 171
+     }
+    ]
+   }
+  },
+  "dec_between": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "places": [
+        1,
+        2
+       ]
+      },
+      "representative": {
+       "places": 1
+      },
+      "proof": "procedure/certificates/dec_between.json",
+      "instances": 4745
+     }
+    ]
+   }
+  },
+  "dec_closest": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "outstanding",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "cands": [
+        3,
+        3
+       ]
+      },
+      "representative": {
+       "cands": 3
+      },
+      "proof": "procedure/certificates/dec_closest.json",
+      "instances": null
+     }
+    ]
+   }
+  },
+  "dec_compare": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "places": [
+        1,
+        2
+       ]
+      },
+      "representative": {
+       "places": 1
+      },
+      "proof": "procedure/certificates/dec_compare.json",
+      "instances": 9702
+     }
+    ]
+   }
+  },
+  "dec_compare_test": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "op": [
+        "<",
+        ">"
+       ]
+      },
+      "representative": {
+       "op": "<"
+      },
+      "proof": "procedure/certificates/dec_compare_test.json",
+      "instances": 29106
+     }
+    ]
+   }
+  },
+  "dec_less_model": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "x": [
+        2,
+        99
+       ]
+      },
+      "representative": {
+       "x": 2
+      },
+      "proof": "procedure/certificates/dec_less_model.json",
+      "instances": 98
+     }
+    ]
+   }
+  },
+  "dec_plot": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "intervals": [
+        10,
+        10
+       ],
+       "span": [
+        "0 to 1",
+        "one tenth"
+       ]
+      },
+      "representative": {
+       "intervals": 10,
+       "span": "0 to 1"
+      },
+      "proof": "procedure/certificates/dec_plot.json",
+      "instances": 81
+     }
+    ]
+   }
+  },
+  "decimal_test": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "d": [
+        10,
+        100
+       ]
+      },
+      "representative": {
+       "d": 10
+      },
+      "proof": "procedure/certificates/decimal_test.json",
+      "instances": 216
+     }
+    ]
+   }
+  },
+  "decimal_write": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "d": [
+        10,
+        100
+       ],
+       "n": [
+        1,
+        99
+       ]
+      },
+      "representative": {
+       "d": 10,
+       "n": 1
+      },
+      "proof": "procedure/certificates/decimal_write.json",
+      "instances": 108
+     }
+    ]
+   }
+  },
+  "digit_ratio": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "proof",
+    "cells": [
+     {
+      "id": "cell 1",
+      "box": {
+       "digits": 4
+      },
+      "representative": {
+       "a": 8988,
+       "b": 9888,
+       "digit": 9
+      },
+      "proof": "proofs/digit_ratio.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 2",
+      "box": {
+       "digits": 5
+      },
+      "representative": {
+       "a": 89888,
+       "b": 98888,
+       "digit": 9
+      },
+      "proof": "proofs/digit_ratio.md",
+      "replays": 402
+     }
+    ]
+   }
+  },
+  "digit_ratio_test": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "proof",
+    "cells": [
+     {
+      "id": "cell 1",
+      "box": {
+       "digits": 4
+      },
+      "representative": {
+       "a": 8988,
+       "b": 9888,
+       "digit": 9,
+       "ratio": 100
+      },
+      "proof": "proofs/digit_ratio_test.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 2",
+      "box": {
+       "digits": 5
+      },
+      "representative": {
+       "a": 89888,
+       "b": 98888,
+       "digit": 9,
+       "ratio": 100
+      },
+      "proof": "proofs/digit_ratio_test.md",
+      "replays": 402
+     }
+    ]
+   }
+  },
+  "div_1digit": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "a_digits": [
+        3,
+        5
+       ],
+       "b": [
+        2,
+        9
+       ]
+      },
+      "representative": {
+       "a_digits": 3,
+       "b": 2
+      },
+      "proof": "procedure/certificates/div_1digit.json",
+      "instances": 799200
+     }
+    ]
+   }
+  },
+  "div_exact": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "a_digits": [
+        3,
+        5
+       ],
+       "b": [
+        2,
+        9
+       ]
+      },
+      "representative": {
+       "a_digits": 3,
+       "b": 2
+      },
+      "proof": "procedure/certificates/div_exact.json",
+      "instances": 182713
+     }
+    ]
+   }
+  },
+  "div_in_context": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "a": [
+        20,
+        999
+       ],
+       "b": [
+        2,
+        9
+       ],
+       "leftover": [
+        "drop",
+        "must_fit"
+       ]
+      },
+      "representative": {
+       "a": 20,
+       "b": 2,
+       "leftover": "must_fit"
+      },
+      "proof": "procedure/certificates/div_in_context.json",
+      "instances": 12096
+     }
+    ]
+   }
+  },
+  "div_place_test": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "a": [
+        10,
+        900000
+       ]
+      },
+      "representative": {
+       "a": 10
+      },
+      "proof": "procedure/certificates/div_place_test.json",
+      "instances": 270
+     }
+    ]
+   }
+  },
+  "div_word": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "a": [
+        100,
+        999
+       ],
+       "b": [
+        2,
+        9
+       ]
+      },
+      "representative": {
+       "a": 100,
+       "b": 2
+      },
+      "proof": "procedure/certificates/div_word.json",
+      "instances": 1645
+     }
+    ]
+   }
+  },
+  "equation_div": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "total": [
+        4,
+        81
+       ],
+       "each": [
+        2,
+        9
+       ]
+      },
+      "representative": {
+       "total": 4,
+       "each": 2
+      },
+      "proof": "procedure/certificates/equation_div.json",
+      "instances": 64
+     }
+    ]
+   }
+  },
+  "equations_mul_div": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "a": [
+        2,
+        9
+       ],
+       "b": [
+        6,
+        24
+       ],
+       "c": [
+        2,
+        9
+       ]
+      },
+      "representative": {
+       "a": 2,
+       "b": 6,
+       "c": 2
+      },
+      "proof": "procedure/certificates/equations_mul_div.json",
+      "instances": 528
+     }
+    ]
+   }
+  },
+  "equiv_denominator": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "a_d": [
+        3,
+        6
+       ],
+       "c_n": [
+        2,
+        15
+       ]
+      },
+      "representative": {
+       "a_d": 3,
+       "c_n": 2
+      },
+      "proof": "procedure/certificates/equiv_denominator.json",
+      "instances": 28
+     }
+    ]
+   }
+  },
+  "equiv_numerator": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "a_d": [
+        2,
+        10
+       ],
+       "D": [
+        6,
+        100
+       ]
+      },
+      "representative": {
+       "a_d": 2,
+       "D": 6
+      },
+      "proof": "procedure/certificates/equiv_numerator.json",
+      "instances": 45
+     }
+    ]
+   }
+  },
+  "equiv_numerator_model": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "a_d": [
+        2,
+        6
+       ]
+      },
+      "representative": {
+       "a_d": 2
+      },
+      "proof": "procedure/certificates/equiv_numerator_model.json",
+      "instances": 21
+     }
+    ]
+   }
+  },
+  "equiv_test": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "a_d": [
+        2,
+        12
+       ],
+       "c_d": [
+        2,
+        12
+       ]
+      },
+      "representative": {
+       "a_d": 2,
+       "c_d": 2
+      },
+      "proof": "procedure/certificates/equiv_test.json",
+      "instances": 60
+     }
+    ]
+   }
+  },
+  "equiv_test_model": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "a_d": [
+        2,
+        6
+       ]
+      },
+      "representative": {
+       "a_d": 2
+      },
+      "proof": "procedure/certificates/equiv_test_model.json",
+      "instances": 42
+     }
+    ]
+   }
+  },
+  "estimate_total": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "proof",
+    "cells": [
+     {
+      "id": "cell 1",
+      "box": {
+       "terms": 2
+      },
+      "representative": {
+       "nums": [
+        100,
+        100
+       ],
+       "unit": 100,
+       "story": [
+        {
+         "text": "A store sells 100 and 100 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
+         "asks": [
+          {
+           "situation": "join",
+           "q": [
+            100,
+            100
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "proof": "proofs/estimate_total.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 2",
+      "box": {
+       "terms": 3
+      },
+      "representative": {
+       "nums": [
+        100,
+        100,
+        100
+       ],
+       "unit": 100,
+       "story": [
+        {
+         "text": "A store sells 100, 100 and 100 books in three months. About how many books is that in all, if each number is rounded to the nearest hundred?",
+         "asks": [
+          {
+           "situation": "join",
+           "q": [
+            100,
+            100,
+            100
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "proof": "proofs/estimate_total.md",
+      "replays": 402
+     }
+    ]
+   }
+  },
+  "expanded": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "n_digits": [
+        4,
+        6
+       ]
+      },
+      "representative": {
+       "n_digits": 4
+      },
+      "proof": "procedure/certificates/expanded.json",
+      "instances": 999000
+     }
+    ]
+   }
+  },
+  "expanded_words_test": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "n": [
+        10000,
+        99999
+       ]
+      },
+      "representative": {
+       "n": 10000
+      },
+      "proof": "procedure/certificates/expanded_words_test.json",
+      "instances": 171000
+     }
+    ]
+   }
+  },
+  "factor_test": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "n": [
+        10,
+        99
+       ],
+       "k": [
+        2,
+        9
+       ]
+      },
+      "representative": {
+       "n": 10,
+       "k": 2
+      },
+      "proof": "procedure/certificates/factor_test.json",
+      "instances": 720
+     }
+    ]
+   }
+  },
+  "factors": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "n": [
+        2,
+        60
+       ]
+      },
+      "representative": {
+       "n": 2
+      },
+      "proof": "procedure/certificates/factors.json",
+      "instances": 49
+     }
+    ]
+   }
+  },
+  "factors_story": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "n": [
+        12,
+        60
+       ]
+      },
+      "representative": {
+       "n": 12
+      },
+      "proof": "procedure/certificates/factors_story.json",
+      "instances": 49
+     }
+    ]
+   }
+  },
+  "forms_compare": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "digits": [
+        4,
+        4
+       ]
+      },
+      "representative": {
+       "digits": 4
+      },
+      "proof": "procedure/certificates/forms_compare.json",
+      "instances": 53618
+     }
+    ]
+   }
+  },
+  "frac_add_equation": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "d": [
+        3,
+        12
+       ]
+      },
+      "representative": {
+       "d": 3
+      },
+      "proof": "procedure/certificates/frac_add_equation.json",
+      "instances": 220
+     }
+    ]
+   }
+  },
+  "frac_add_like": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "terms": [
+        2,
+        4
+       ],
+       "d": [
+        3,
+        12
+       ]
+      },
+      "representative": {
+       "terms": 2,
+       "d": 3
+      },
+      "proof": "procedure/certificates/frac_add_like.json",
+      "instances": 67413
+     }
+    ]
+   }
+  },
+  "frac_compare_half": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "a_d": [
+        3,
+        12
+       ],
+       "c_d": [
+        3,
+        12
+       ]
+      },
+      "representative": {
+       "a_d": 3,
+       "c_d": 3
+      },
+      "proof": "procedure/certificates/frac_compare_half.json",
+      "instances": 512
+     }
+    ]
+   }
+  },
+  "frac_compare_model": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "parts": [
+        2,
+        12
+       ]
+      },
+      "representative": {
+       "parts": 2
+      },
+      "proof": "procedure/certificates/frac_compare_model.json",
+      "instances": 1092
+     }
+    ]
+   }
+  },
+  "frac_compare_test": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "a_d": [
+        2,
+        12
+       ],
+       "c_d": [
+        2,
+        12
+       ],
+       "op": [
+        "<",
+        ">"
+       ]
+      },
+      "representative": {
+       "a_d": 2,
+       "c_d": 2,
+       "op": "<"
+      },
+      "proof": "procedure/certificates/frac_compare_test.json",
+      "instances": 2128
+     }
+    ]
+   }
+  },
+  "frac_from_model": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "shapes": [
+        2,
+        4
+       ],
+       "parts": [
+        3,
+        8
+       ]
+      },
+      "representative": {
+       "shapes": 2,
+       "parts": 3
+      },
+      "proof": "procedure/certificates/frac_from_model.json",
+      "instances": 81
+     }
+    ]
+   }
+  },
+  "frac_from_whole": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "terms": [
+        1,
+        2
+       ],
+       "d": [
+        4,
+        12
+       ]
+      },
+      "representative": {
+       "terms": 1,
+       "d": 4
+      },
+      "proof": "procedure/certificates/frac_from_whole.json",
+      "instances": 91
+     }
+    ]
+   }
+  },
+  "frac_from_whole_story": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "d": [
+        4,
+        12
+       ]
+      },
+      "representative": {
+       "d": 4
+      },
+      "proof": "procedure/certificates/frac_from_whole_story.json",
+      "instances": 57
+     }
+    ]
+   }
+  },
+  "frac_plot": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "d": [
+        2,
+        6
+       ],
+       "intervals": [
+        2,
+        12
+       ]
+      },
+      "representative": {
+       "d": 2,
+       "intervals": 2
+      },
+      "proof": "procedure/certificates/frac_plot.json",
+      "instances": 52
+     }
+    ]
+   }
+  },
+  "frac_sub_like": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "d": [
+        3,
+        12
+       ]
+      },
+      "representative": {
+       "d": 3
+      },
+      "proof": "procedure/certificates/frac_sub_like.json",
+      "instances": 285
+     }
+    ]
+   }
+  },
+  "frac_sum_test": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "outstanding",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "terms": [
+        2,
+        6
+       ],
+       "d": [
+        3,
+        10
+       ]
+      },
+      "representative": {
+       "terms": 2,
+       "d": 3
+      },
+      "proof": "procedure/certificates/frac_sum_test.json",
+      "instances": null
+     }
+    ]
+   }
+  },
+  "fracs_from_models": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "parts": [
+        2,
+        12
+       ]
+      },
+      "representative": {
+       "parts": 2
+      },
+      "proof": "procedure/certificates/fracs_from_models.json",
+      "instances": 1092
+     }
+    ]
+   }
+  },
+  "from_units": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "c1": [
+        1,
+        9
+       ],
+       "u1": [
+        1000,
+        1000
+       ],
+       "c2": [
+        10,
+        90
+       ],
+       "u2": [
+        10,
+        10
+       ]
+      },
+      "representative": {
+       "c1": 1,
+       "u1": 1000,
+       "c2": 10,
+       "u2": 10
+      },
+      "proof": "procedure/certificates/from_units.json",
+      "instances": 81
+     }
+    ]
+   }
+  },
+  "from_words": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "n": [
+        1000,
+        99999
+       ]
+      },
+      "representative": {
+       "n": 1000
+      },
+      "proof": "procedure/certificates/from_words.json",
+      "instances": 90000
+     }
+    ]
+   }
+  },
+  "larger_perimeter": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "A": [
+        4,
+        81
+       ],
+       "s": [
+        2,
+        9
+       ]
+      },
+      "representative": {
+       "A": 4,
+       "s": 2
+      },
+      "proof": "procedure/certificates/larger_perimeter.json",
+      "instances": 512
+     }
+    ]
+   }
+  },
+  "mixed_add_sub": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "d": [
+        3,
+        10
+       ],
+       "w": [
+        1,
+        9
+       ]
+      },
+      "representative": {
+       "d": 3,
+       "w": 1
+      },
+      "proof": "procedure/certificates/mixed_add_sub.json",
+      "instances": 1225326
+     }
+    ]
+   }
+  },
+  "mixed_from_model": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "shapes": [
+        2,
+        4
+       ],
+       "parts": [
+        3,
+        12
+       ]
+      },
+      "representative": {
+       "shapes": 2,
+       "parts": 3
+      },
+      "proof": "procedure/certificates/mixed_from_model.json",
+      "instances": 195
+     }
+    ]
+   }
+  },
+  "mixed_missing": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "d": [
+        3,
+        10
+       ]
+      },
+      "representative": {
+       "d": 3
+      },
+      "proof": "procedure/certificates/mixed_missing.json",
+      "instances": 10460
+     }
+    ]
+   }
+  },
+  "mixed_missing_eq": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "d": [
+        2,
+        12
+       ]
+      },
+      "representative": {
+       "d": 2
+      },
+      "proof": "procedure/certificates/mixed_missing_eq.json",
+      "instances": 10460
+     }
+    ]
+   }
+  },
+  "mixed_sub": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "d": [
+        3,
+        10
+       ],
+       "w": [
+        1,
+        9
+       ]
+      },
+      "representative": {
+       "d": 3,
+       "w": 1
+      },
+      "proof": "procedure/certificates/mixed_sub.json",
+      "instances": 10460
+     }
+    ]
+   }
+  },
+  "mixed_sum_test": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "d": [
+        3,
+        8
+       ],
+       "terms": [
+        2,
+        6
+       ]
+      },
+      "representative": {
+       "d": 3,
+       "terms": 2
+      },
+      "proof": "procedure/certificates/mixed_sum_test.json",
+      "instances": 40964
+     }
+    ]
+   }
+  },
+  "model_product": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "shapes": [
+        2,
+        5
+       ],
+       "parts": [
+        3,
+        8
+       ]
+      },
+      "representative": {
+       "shapes": 2,
+       "parts": 3
+      },
+      "proof": "procedure/certificates/model_product.json",
+      "instances": 81
+     }
+    ]
+   }
+  },
+  "model_product_test": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "shapes": [
+        2,
+        5
+       ],
+       "parts": [
+        3,
+        8
+       ]
+      },
+      "representative": {
+       "shapes": 2,
+       "parts": 3
+      },
+      "proof": "procedure/certificates/model_product_test.json",
+      "instances": 81
+     }
+    ]
+   }
+  },
+  "more_than_one": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "k": [
+        2,
+        9
+       ],
+       "a_d": [
+        2,
+        10
+       ]
+      },
+      "representative": {
+       "k": 2,
+       "a_d": 2
+      },
+      "proof": "procedure/certificates/more_than_one.json",
+      "instances": 360
+     }
+    ]
+   }
+  },
+  "mul_1digit": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "a_digits": [
+        3,
+        5
+       ],
+       "b": [
+        2,
+        9
+       ]
+      },
+      "representative": {
+       "a_digits": 3,
+       "b": 2
+      },
+      "proof": "procedure/certificates/mul_1digit.json",
+      "instances": 799200
+     }
+    ]
+   }
+  },
+  "mul_2by2": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "a": [
+        11,
+        99
+       ],
+       "b": [
+        11,
+        99
+       ]
+      },
+      "representative": {
+       "a": 11,
+       "b": 11
+      },
+      "proof": "procedure/certificates/mul_2by2.json",
+      "instances": 7921
+     }
+    ]
+   }
+  },
+  "mul_area_model": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "a": [
+        11,
+        99
+       ],
+       "b": [
+        11,
+        99
+       ]
+      },
+      "representative": {
+       "a": 11,
+       "b": 11
+      },
+      "proof": "procedure/certificates/mul_area_model.json",
+      "instances": 6561
+     }
+    ]
+   }
+  },
+  "mul_tens_by_ones": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "x": [
+        10,
+        90
+       ],
+       "y": [
+        1,
+        9
+       ]
+      },
+      "representative": {
+       "x": 10,
+       "y": 1
+      },
+      "proof": "procedure/certificates/mul_tens_by_ones.json",
+      "instances": 81
+     }
+    ]
+   }
+  },
+  "mul_test": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "a_digits": [
+        3,
+        4
+       ],
+       "b": [
+        2,
+        9
+       ]
+      },
+      "representative": {
+       "a_digits": 3,
+       "b": 2
+      },
+      "proof": "procedure/certificates/mul_test.json",
+      "instances": 396000
+     }
+    ]
+   }
+  },
+  "mul_then_add": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "n": [
+        12,
+        90
+       ],
+       "p1": [
+        2,
+        9
+       ],
+       "p2": [
+        2,
+        9
+       ]
+      },
+      "representative": {
+       "n": 12,
+       "p1": 2,
+       "p2": 2
+      },
+      "proof": "procedure/certificates/mul_then_add.json",
+      "instances": 4424
+     }
+    ]
+   }
+  },
+  "mul_then_div": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "a": [
+        2,
+        9
+       ],
+       "b": [
+        6,
+        24
+       ],
+       "c": [
+        2,
+        9
+       ]
+      },
+      "representative": {
+       "a": 2,
+       "b": 6,
+       "c": 2
+      },
+      "proof": "procedure/certificates/mul_then_div.json",
+      "instances": 528
+     }
+    ]
+   }
+  },
+  "mul_then_group": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "rows": [
+        6,
+        12
+       ],
+       "per_row": [
+        6,
+        12
+       ],
+       "size": [
+        4,
+        9
+       ]
+      },
+      "representative": {
+       "rows": 6,
+       "per_row": 6,
+       "size": 4
+      },
+      "proof": "procedure/certificates/mul_then_group.json",
+      "instances": 177
+     }
+    ]
+   }
+  },
+  "multiple_factor_test": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "m": [
+        2,
+        9
+       ],
+       "of": [
+        2,
+        4
+       ],
+       "b": [
+        12,
+        60
+       ],
+       "factor": [
+        false,
+        true
+       ]
+      },
+      "representative": {
+       "m": 2,
+       "of": 2,
+       "b": 12,
+       "factor": true
+      },
+      "proof": "procedure/certificates/multiple_factor_test.json",
+      "instances": 120
+     }
+    ]
+   }
+  },
+  "multiple_with_factor_test": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "m": [
+        16,
+        56
+       ],
+       "of": [
+        4,
+        8
+       ],
+       "k": [
+        3,
+        7
+       ]
+      },
+      "representative": {
+       "m": 16,
+       "of": 4,
+       "k": 3
+      },
+      "proof": "procedure/certificates/multiple_with_factor_test.json",
+      "instances": 63
+     }
+    ]
+   }
+  },
+  "name_figure": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "rays": [
+        2,
+        2
+       ]
+      },
+      "representative": {
+       "rays": 2
+      },
+      "proof": "procedure/certificates/name_figure.json",
+      "instances": 1
+     }
+    ]
+   }
+  },
+  "order_units": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "units": [
+        [
+         "km",
+         "m",
+         "cm",
+         "mm"
+        ],
+        [
+         "km",
+         "m",
+         "cm",
+         "mm"
+        ]
+       ]
+      },
+      "representative": {
+       "units": [
+        "km",
+        "m",
+        "cm",
+        "mm"
+       ]
+      },
+      "proof": "procedure/certificates/order_units.json",
+      "instances": 24
+     }
+    ]
+   }
+  },
+  "order_whole": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "proof",
+    "cells": [
+     {
+      "id": "cell 1",
+      "box": {
+       "digits": 6
+      },
+      "representative": {
+       "a": 142057,
+       "b": 136057,
+       "c": 106057,
+       "d": 136077
+      },
+      "proof": "proofs/order_whole.md",
+      "replays": 402
+     }
+    ]
+   }
+  },
+  "other_rectangle": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "A": [
+        4,
+        90
+       ],
+       "l": [
+        2,
+        9
+       ]
+      },
+      "representative": {
+       "A": 4,
+       "l": 2
+      },
+      "proof": "procedure/certificates/other_rectangle.json",
+      "instances": 56
+     }
+    ]
+   }
+  },
+  "prime_test": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "n": [
+        2,
+        60
+       ]
+      },
+      "representative": {
+       "n": 2
+      },
+      "proof": "procedure/certificates/prime_test.json",
+      "instances": 50
+     }
+    ]
+   }
+  },
+  "rect_area_units": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "l": [
+        2,
+        12
+       ],
+       "w": [
+        2,
+        9
+       ]
+      },
+      "representative": {
+       "l": 2,
+       "w": 2
+      },
+      "proof": "procedure/certificates/rect_area_units.json",
+      "instances": 352
+     }
+    ]
+   }
+  },
+  "rect_perimeter_units": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "l": [
+        3,
+        25
+       ],
+       "w": [
+        2,
+        20
+       ]
+      },
+      "representative": {
+       "l": 3,
+       "w": 2
+      },
+      "proof": "procedure/certificates/rect_perimeter_units.json",
+      "instances": 1748
+     }
+    ]
+   }
+  },
+  "regroup_units": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "count": [
+        1,
+        10
+       ],
+       "from_unit": [
+        10,
+        1000
+       ],
+       "to_unit": [
+        100,
+        1000
+       ]
+      },
+      "representative": {
+       "count": 1,
+       "from_unit": 10,
+       "to_unit": 100
+      },
+      "proof": "procedure/certificates/regroup_units.json",
+      "instances": 3
+     }
+    ]
+   }
+  },
+  "round": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "n_digits": [
+        4,
+        6
+       ],
+       "unit": [
+        10,
+        100000
+       ]
+      },
+      "representative": {
+       "n_digits": 4,
+       "unit": 10
+      },
+      "proof": "procedure/certificates/round.json",
+      "instances": 4887000
+     }
+    ]
+   }
+  },
+  "round_cards": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "cards": [
+        4,
+        4
+       ],
+       "unit": [
+        100,
+        1000
+       ],
+       "want": [
+        "any",
+        "least"
+       ]
+      },
+      "representative": {
+       "cards": 4,
+       "unit": 100,
+       "want": "greatest"
+      },
+      "proof": "procedure/certificates/round_cards.json",
+      "instances": 311040
+     }
+    ]
+   }
+  },
+  "round_test": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "outstanding",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "n_digits": [
+        4,
+        6
+       ],
+       "unit": [
+        100,
+        100000
+       ]
+      },
+      "representative": {
+       "n_digits": 4,
+       "unit": 100
+      },
+      "proof": "procedure/certificates/round_test.json",
+      "instances": null
+     }
+    ]
+   }
+  },
+  "scale_read": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "intervals": [
+        2,
+        10
+       ],
+       "per_mark": [
+        1,
+        100
+       ]
+      },
+      "representative": {
+       "intervals": 2,
+       "per_mark": 1
+      },
+      "proof": "procedure/certificates/scale_read.json",
+      "instances": 102
+     }
+    ]
+   }
+  },
+  "side_from_area": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "A": [
+        4,
+        100
+       ],
+       "l": [
+        2,
+        10
+       ]
+      },
+      "representative": {
+       "A": 4,
+       "l": 2
+      },
+      "proof": "procedure/certificates/side_from_area.json",
+      "instances": 81
+     }
+    ]
+   }
+  },
+  "square_side": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "P": [
+        12,
+        240
+       ]
+      },
+      "representative": {
+       "P": 12
+      },
+      "proof": "procedure/certificates/square_side.json",
+      "instances": 58
+     }
+    ]
+   }
+  },
+  "straight_test": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "dir": [
+        0,
+        359
+       ]
+      },
+      "representative": {
+       "dir": 0
+      },
+      "proof": "procedure/certificates/straight_test.json",
+      "instances": 72
+     }
+    ]
+   }
+  },
+  "sub_multi": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "proof",
+    "cells": [
+     {
+      "id": "cell 1",
+      "box": {
+       "a_digits": 4,
+       "b_digits": 3
+      },
+      "representative": {
+       "a": 1000,
+       "b": 100
+      },
+      "proof": "proofs/sub_multi.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 2",
+      "box": {
+       "a_digits": 4,
+       "b_digits": 4
+      },
+      "representative": {
+       "a": 4283,
+       "b": 3885
+      },
+      "proof": "proofs/sub_multi.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 3",
+      "box": {
+       "a_digits": 4,
+       "b_digits": 5
+      },
+      "representative": {
+       "a": 10000,
+       "b": 1000
+      },
+      "proof": "proofs/sub_multi.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 4",
+      "box": {
+       "a_digits": 5,
+       "b_digits": 3
+      },
+      "representative": {
+       "a": 10000,
+       "b": 100
+      },
+      "proof": "proofs/sub_multi.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 5",
+      "box": {
+       "a_digits": 5,
+       "b_digits": 4
+      },
+      "representative": {
+       "a": 10000,
+       "b": 1000
+      },
+      "proof": "proofs/sub_multi.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 6",
+      "box": {
+       "a_digits": 5,
+       "b_digits": 5
+      },
+      "representative": {
+       "a": 87295,
+       "b": 42420
+      },
+      "proof": "proofs/sub_multi.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 7",
+      "box": {
+       "a_digits": 6,
+       "b_digits": 3
+      },
+      "representative": {
+       "a": 100000,
+       "b": 100
+      },
+      "proof": "proofs/sub_multi.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 8",
+      "box": {
+       "a_digits": 6,
+       "b_digits": 4
+      },
+      "representative": {
+       "a": 100000,
+       "b": 1000
+      },
+      "proof": "proofs/sub_multi.md",
+      "replays": 402
+     },
+     {
+      "id": "cell 9",
+      "box": {
+       "a_digits": 6,
+       "b_digits": 5
+      },
+      "representative": {
+       "a": 100000,
+       "b": 10000
+      },
+      "proof": "proofs/sub_multi.md",
+      "replays": 402
+     }
+    ]
+   }
+  },
+  "sub_then_div": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "total": [
+        200,
+        999
+       ],
+       "used": [
+        20,
+        150
+       ],
+       "size": [
+        3,
+        9
+       ],
+       "leftover": [
+        "drop",
+        "must_fit"
+       ]
+      },
+      "representative": {
+       "total": 200,
+       "used": 20,
+       "size": 3,
+       "leftover": "must_fit"
+      },
+      "proof": "procedure/certificates/sub_then_div.json",
+      "instances": 1188648
+     }
+    ]
+   }
+  },
+  "sum_times": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "terms": [
+        2,
+        3
+       ],
+       "d": [
+        4,
+        8
+       ],
+       "days": [
+        2,
+        6
+       ]
+      },
+      "representative": {
+       "terms": 2,
+       "d": 4,
+       "days": 2
+      },
+      "proof": "procedure/certificates/sum_times.json",
+      "instances": 3875
+     }
+    ]
+   }
+  },
+  "th_expr": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "a": [
+        1,
+        9
+       ],
+       "b": [
+        1,
+        9
+       ]
+      },
+      "representative": {
+       "a": 1,
+       "b": 1
+      },
+      "proof": "procedure/certificates/th_expr.json",
+      "instances": 81
+     }
+    ]
+   }
+  },
+  "th_expr_model": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "a": [
+        1,
+        9
+       ],
+       "b": [
+        1,
+        9
+       ]
+      },
+      "representative": {
+       "a": 1,
+       "b": 1
+      },
+      "proof": "procedure/certificates/th_expr_model.json",
+      "instances": 891
+     }
+    ]
+   }
+  },
+  "th_missing": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "b": [
+        1,
+        9
+       ],
+       "t": [
+        11,
+        99
+       ]
+      },
+      "representative": {
+       "b": 1,
+       "t": 11
+      },
+      "proof": "procedure/certificates/th_missing.json",
+      "instances": 81
+     }
+    ]
+   }
+  },
+  "to_whole": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "d": [
+        2,
+        12
+       ]
+      },
+      "representative": {
+       "d": 2
+      },
+      "proof": "procedure/certificates/to_whole.json",
+      "instances": 66
+     }
+    ]
+   }
+  },
+  "turn_degrees": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "d": [
+        2,
+        8
+       ]
+      },
+      "representative": {
+       "d": 2
+      },
+      "proof": "procedure/certificates/turn_degrees.json",
+      "instances": 18
+     }
+    ]
+   }
+  },
+  "whole_times": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "k": [
+        2,
+        9
+       ],
+       "a_d": [
+        2,
+        12
+       ]
+      },
+      "representative": {
+       "k": 2,
+       "a_d": 2
+      },
+      "proof": "procedure/certificates/whole_times.json",
+      "instances": 504
+     }
+    ]
+   }
+  },
+  "whole_times_mixed": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "k": [
+        2,
+        9
+       ],
+       "a_d": [
+        3,
+        9
+       ]
+      },
+      "representative": {
+       "k": 2,
+       "a_d": 3
+      },
+      "proof": "procedure/certificates/whole_times_mixed.json",
+      "instances": 226
+     }
+    ]
+   }
+  },
+  "whole_times_story": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "k": [
+        2,
+        9
+       ],
+       "a_d": [
+        2,
+        12
+       ]
+      },
+      "representative": {
+       "k": 2,
+       "a_d": 2
+      },
+      "proof": "procedure/certificates/whole_times_story.json",
+      "instances": 504
+     }
+    ]
+   }
+  },
+  "whole_times_test": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "k": [
+        2,
+        30
+       ],
+       "a_d": [
+        3,
+        20
+       ],
+       "m": [
+        1,
+        81
+       ]
+      },
+      "representative": {
+       "k": 2,
+       "a_d": 3,
+       "m": 1
+      },
+      "proof": "procedure/certificates/whole_times_test.json",
+      "instances": 1984
+     }
+    ]
+   }
+  },
+  "words_compare_test": {
+   "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
+   "layout_id": "rack",
+   "support": {
+    "status": "certified",
+    "method": "enumeration",
+    "cells": [
+     {
+      "id": "all",
+      "box": {
+       "n": [
+        10000,
+        99999
+       ],
+       "op": [
+        "<",
+        ">"
+       ]
+      },
+      "representative": {
+       "n": 10000,
+       "op": "<"
+      },
+      "proof": "procedure/certificates/words_compare_test.json",
+      "instances": 1076892
+     }
+    ]
+   }
+  }
+ },
+ "candidates": {
+  "types": {
+   "add.decide_carry": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "add.decide_no_carry": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "add.digit_on": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "add.fact": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "add.missing_fact": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "ang.count_degrees": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "ang.decide_inner": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "ang.decide_outer": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "ang.full_turn": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "ang.is_straight": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "ang.read": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "ang.straight": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "ans.state": [
+    {
+     "mode": "entry",
+     "template": "answer-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "slot-fill",
+     "e": 0,
+     "ineligible": "the answer has two or more parts (a one-part answer has no step, LOG item 26); one drop places one"
+    }
+   ],
+   "card.decide_fits_high": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "card.decide_fits_low": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "card.decide_high_binds": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "card.decide_high_free": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "card.decide_low_binds": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "card.decide_low_free": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "card.decide_too_big": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "card.decide_too_small": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "card.largest_left": [
+    {
+     "mode": "drag",
+     "template": "card-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "card.put": [
+    {
+     "mode": "drag",
+     "template": "card-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "card.smallest_left": [
+    {
+     "mode": "drag",
+     "template": "card-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "cmp.decide_keep": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "cmp.decide_next_place": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "cmp.decide_same_places": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "cmp.decide_settled": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "cmp.decide_take": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "cmp.digits": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.666667
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.666667
+    }
+   ],
+   "cmp.whole": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.666667
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.666667
+    }
+   ],
+   "cnt.choose": [
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 0.999957
+    }
+   ],
+   "cnt.decide_keep": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "cnt.decide_try_again": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "cnt.intervals": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "cnt.items": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "cnt.level": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "cnt.meth_choose": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "cnt.meth_next": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "cnt.next": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "a required output, 7,901, is beyond the board's 435 detents"
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "cnt.parts": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "cnt.prev": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "a required output, 9,749, is beyond the board's 435 detents"
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "cnt.shaded": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "copy": [
+    {
+     "mode": "drag",
+     "template": "slot-fill",
+     "e": 0.5
+    }
+   ],
+   "dec.read": [
+    {
+     "mode": "entry",
+     "template": "count-unit-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "the response has two parts, a count and a unit; one drop gives one"
+    }
+   ],
+   "dec.read_model": [
+    {
+     "mode": "entry",
+     "template": "count-unit-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "the response has two parts, a count and a unit; one drop gives one"
+    }
+   ],
+   "dec.write": [
+    {
+     "mode": "entry",
+     "template": "decimal-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution §3 (c)–(d))"
+    }
+   ],
+   "dist.decide_from_candidate": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "dist.decide_from_number": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "div.decide_divide": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "div.decide_zero": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "div.fact": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "div.one": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "div.qdigit": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "div.self": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "eq.decide_addend": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "eq.decide_difference": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "eq.decide_factor": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "eq.decide_quotient": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "eq.write_difference": [
+    {
+     "mode": "entry",
+     "template": "equation-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution §3 (c)–(d))"
+    }
+   ],
+   "eq.write_frac_sum": [
+    {
+     "mode": "entry",
+     "template": "equation-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution §3 (c)–(d))"
+    }
+   ],
+   "eq.write_missing_addend": [
+    {
+     "mode": "entry",
+     "template": "equation-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution §3 (c)–(d))"
+    }
+   ],
+   "eq.write_missing_factor": [
+    {
+     "mode": "entry",
+     "template": "equation-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution §3 (c)–(d))"
+    }
+   ],
+   "eq.write_product": [
+    {
+     "mode": "entry",
+     "template": "equation-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution §3 (c)–(d))"
+    }
+   ],
+   "eq.write_quotient": [
+    {
+     "mode": "entry",
+     "template": "equation-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution §3 (c)–(d))"
+    }
+   ],
+   "fac.decide_go_on": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "fac.decide_pair": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "fac.decide_stop": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "fac.decide_try": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "fac.is_prime": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "fac.one": [
+    {
+     "mode": "entry",
+     "template": "pair-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "the response is a pair; one drop gives one value"
+    }
+   ],
+   "fac.pick_side": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.981609
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 0.999999
+    }
+   ],
+   "fac.recall_pair": [
+    {
+     "mode": "entry",
+     "template": "pair-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "the response is a pair; one drop gives one value"
+    }
+   ],
+   "frac.as_whole": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "frac.cmp_like": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.666667
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.666667
+    }
+   ],
+   "frac.decide_num_same": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.666667
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.666667
+    }
+   ],
+   "frac.decide_num_scale": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.666667
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.666667
+    }
+   ],
+   "frac.decide_num_scale_both": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.666667
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.666667
+    }
+   ],
+   "frac.decide_same": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.666667
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.666667
+    }
+   ],
+   "frac.decide_scale_both": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.666667
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.666667
+    }
+   ],
+   "frac.decide_scale_one": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.666667
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.666667
+    }
+   ],
+   "frac.meth_common": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "frac.meth_find_scale": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "frac.meth_gap": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.666667
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.666667
+    }
+   ],
+   "frac.meth_half": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "frac.meth_numerators": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "frac.meth_one": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "frac.meth_tenths": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "frac.of_parts": [
+    {
+     "mode": "entry",
+     "template": "fraction-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution §3 (c)–(d))"
+    }
+   ],
+   "frac.unit_count": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "frac.via_benchmark": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.666667
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.666667
+    }
+   ],
+   "frac.via_gap": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.666667
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.666667
+    }
+   ],
+   "frac.via_numerators": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.666667
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.666667
+    }
+   ],
+   "frac.whole_as": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "geo.is_square": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "geo.name_angle": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.8
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.8
+    }
+   ],
+   "geo.rect_sides": [
+    {
+     "mode": "entry",
+     "template": "relation-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "slot-fill",
+     "e": 0,
+     "ineligible": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ],
+   "geo.side_count": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "ins.decide_here": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "ins.decide_lower": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "line.count_on": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "logic.and": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "logic.and_not": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "meth.add_known_first": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "meth.add_sides": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.666667
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.666667
+    }
+   ],
+   "meth.combine_first": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "meth.divide": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "meth.double_sum": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.666667
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.666667
+    }
+   ],
+   "meth.each_then_add": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "meth.recall_factor": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "meth.recall_part": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "meth.subtract": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "meth.subtract_each": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "meth.sum_first": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "meth.times_each": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "meth.twice_each": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.666667
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.666667
+    }
+   ],
+   "mix.decide_keep": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "mix.decide_make_whole": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "mix.decide_no_trade": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "mix.decide_trade": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "mix.decide_wholes_differ": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "mix.decide_wholes_equal": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "mix.meth_convert": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "mix.meth_wholes": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "mul.double": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "mul.fact": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "mul.missing_fact": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "mul.one": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "mul.square_fact": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "name.periods": [
+    {
+     "mode": "drag",
+     "template": "gap-drop",
+     "e": 0.0
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 1.0
+    }
+   ],
+   "name.read": [
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution §3 (c)–(d))"
+    }
+   ],
+   "ord.by_digit": [
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 0.99
+    },
+    {
+     "mode": "drag",
+     "template": "gap-drop",
+     "e": 0,
+     "ineligible": "each item is ranked; one drop ranks one item"
+    }
+   ],
+   "ord.by_places": [
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 0.9999
+    },
+    {
+     "mode": "drag",
+     "template": "gap-drop",
+     "e": 0,
+     "ineligible": "each item is ranked; one drop ranks one item"
+    }
+   ],
+   "ord.decide_next_place": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "ord.decide_settled": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "ord.meth_insert": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "ord.meth_line_up": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "ord.next": [
+    {
+     "mode": "drag",
+     "template": "card-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "ord.place": [
+    {
+     "mode": "drag",
+     "template": "gap-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 1.0
+    }
+   ],
+   "pv.add_ten": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "pv.all_zero": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "pv.bring_down": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "pv.combine": [
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution §3 (c)–(d))"
+    }
+   ],
+   "pv.compose": [
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution §3 (c)–(d))"
+    }
+   ],
+   "pv.count_places": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "pv.count_units": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "pv.decide_no_term": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "pv.decide_term": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "pv.digit_up": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "pv.div10": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "pv.half_unit": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "a required output, 50,000, is beyond the board's 435 detents"
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "pv.ones": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "pv.place_of": [
+    {
+     "mode": "drag",
+     "template": "place-drop",
+     "e": 0.75
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.857143
+    }
+   ],
+   "pv.place_ratio": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "a required output, 1,000, is beyond the board's 435 detents"
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "pv.split": [
+    {
+     "mode": "entry",
+     "template": "chart-field",
+     "e": 0.9
+    },
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution §3 (c)–(d))"
+    }
+   ],
+   "pv.tens": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "pv.tens_count": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "pv.tenths_of": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "pv.term_hundred_thousands": [
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution §3 (c)–(d))"
+    }
+   ],
+   "pv.term_hundreds": [
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution §3 (c)–(d))"
+    }
+   ],
+   "pv.term_ten_thousands": [
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution §3 (c)–(d))"
+    }
+   ],
+   "pv.term_tens": [
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution §3 (c)–(d))"
+    }
+   ],
+   "pv.term_thousands": [
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "the assessed act is writing the form; a board of finished values gives a recognition response (resolution §3 (c)–(d))"
+    }
+   ],
+   "pv.times10": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "pv.times_pow10": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "a required output, 60,000, is beyond the board's 435 detents"
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "pv.unit_product": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "pv.units_in": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "pv.zero_out": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "rect.meth_divide": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "rect.meth_one": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "rect.meth_recall": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.666667
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.666667
+    }
+   ],
+   "rel.add_to_make": [
+    {
+     "mode": "entry",
+     "template": "relation-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "slot-fill",
+     "e": 0,
+     "ineligible": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ],
+   "rel.area": [
+    {
+     "mode": "entry",
+     "template": "relation-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "slot-fill",
+     "e": 0,
+     "ineligible": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ],
+   "rel.area_side": [
+    {
+     "mode": "entry",
+     "template": "relation-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "slot-fill",
+     "e": 0,
+     "ineligible": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ],
+   "rel.arrays": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "rel.equal_groups_total": [
+    {
+     "mode": "entry",
+     "template": "relation-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "slot-fill",
+     "e": 0,
+     "ineligible": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ],
+   "rel.equation_addend": [
+    {
+     "mode": "entry",
+     "template": "relation-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "slot-fill",
+     "e": 0,
+     "ineligible": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ],
+   "rel.how_many_groups": [
+    {
+     "mode": "entry",
+     "template": "relation-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "slot-fill",
+     "e": 0,
+     "ineligible": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ],
+   "rel.join": [
+    {
+     "mode": "entry",
+     "template": "relation-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "slot-fill",
+     "e": 0,
+     "ineligible": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ],
+   "rel.missing_part": [
+    {
+     "mode": "entry",
+     "template": "relation-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "slot-fill",
+     "e": 0,
+     "ineligible": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ],
+   "rel.perimeter": [
+    {
+     "mode": "entry",
+     "template": "relation-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "slot-fill",
+     "e": 0,
+     "ineligible": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ],
+   "rel.same_count": [
+    {
+     "mode": "entry",
+     "template": "relation-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "slot-fill",
+     "e": 0,
+     "ineligible": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ],
+   "rel.share_equally": [
+    {
+     "mode": "entry",
+     "template": "relation-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "slot-fill",
+     "e": 0,
+     "ineligible": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ],
+   "rel.square_area": [
+    {
+     "mode": "entry",
+     "template": "relation-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "slot-fill",
+     "e": 0,
+     "ineligible": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ],
+   "rel.square_perimeter": [
+    {
+     "mode": "entry",
+     "template": "relation-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "slot-fill",
+     "e": 0,
+     "ineligible": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ],
+   "rel.square_side": [
+    {
+     "mode": "entry",
+     "template": "relation-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "slot-fill",
+     "e": 0,
+     "ineligible": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ],
+   "rel.take_away": [
+    {
+     "mode": "entry",
+     "template": "relation-field",
+     "e": 1.0
+    },
+    {
+     "mode": "drag",
+     "template": "slot-fill",
+     "e": 0,
+     "ineligible": "the quantities must be put in roles and the relation named; one drag places one value"
+    }
+   ],
+   "rem.decide_drop": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "rem.decide_round_up": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "rnd.decide_down": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "rnd.decide_down_half": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "rnd.decide_up": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "rnd.decide_up_half": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "rnd.meth_digit": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "rnd.meth_halfway": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "scale.one_interval": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "sub.decide_lend_here": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "sub.decide_look_further": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "sub.decide_no_regroup": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "sub.decide_regroup": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "sub.fact": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "sub.lend": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "sub.self": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "test.divides": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "test.ends_0_or_5": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "test.equal": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "test.even": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "test.is_equal": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "test.is_greater": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "test.is_less": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "test.relation": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "test.zero": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "unit.area": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ],
+   "unit.compare": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.666667
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.666667
+    }
+   ],
+   "unit.factor": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0,
+     "ineligible": "a required output, 1,000, is beyond the board's 435 detents"
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 1.0
+    }
+   ],
+   "unit.perimeter": [
+    {
+     "mode": "drag",
+     "template": "option-drop",
+     "e": 0.5
+    },
+    {
+     "mode": "entry",
+     "template": "word-field",
+     "e": 0.5
+    }
+   ]
+  },
+  "layouts": {
+   "add_missing": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 0,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "add_multi": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 6432,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "angle_equation": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 397,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "angle_equation_solve": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 397,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "angle_equation_straight": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 161,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "angle_measure": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 66,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "angle_missing": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 18017,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "angle_sum": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 538002,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "area_perimeter": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 80,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "between_test": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 0,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "between_units": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 40,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "circle_fraction": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 359,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "closest_left": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 0,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "compare_whole_test": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 0,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "convert": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 40,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "convert_compound": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 531,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "count_degrees": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 171,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "dec_between": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 4745,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "dec_closest": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 0,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "dec_compare": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 9702,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "dec_compare_test": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 29106,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "dec_less_model": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 98,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "dec_plot": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 81,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "decimal_test": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 216,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "decimal_write": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 108,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "digit_ratio": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 804,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "digit_ratio_test": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 804,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "div_1digit": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 799200,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "div_exact": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 182713,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "div_in_context": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 12096,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "div_place_test": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 270,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "div_word": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 1645,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "equation_div": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 64,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "equations_mul_div": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 528,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "equiv_denominator": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 28,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "equiv_numerator": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 45,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "equiv_numerator_model": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 21,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "equiv_test": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 60,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "equiv_test_model": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 42,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "estimate_total": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 804,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "expanded": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 999000,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "expanded_words_test": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 171000,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "factor_test": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 720,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "factors": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 49,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "factors_story": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 49,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "forms_compare": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 53618,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "frac_add_equation": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 220,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "frac_add_like": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 67413,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "frac_compare_half": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 512,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "frac_compare_model": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 1092,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "frac_compare_test": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 2128,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "frac_from_model": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 81,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "frac_from_whole": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 91,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "frac_from_whole_story": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 57,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "frac_plot": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 52,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "frac_sub_like": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 285,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "frac_sum_test": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 0,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "fracs_from_models": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 1092,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "from_units": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 81,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "from_words": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 90000,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "larger_perimeter": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 512,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "mixed_add_sub": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 1225326,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "mixed_from_model": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 195,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "mixed_missing": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 10460,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "mixed_missing_eq": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 10460,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "mixed_sub": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 10460,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "mixed_sum_test": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 40964,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "model_product": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 81,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "model_product_test": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 81,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "more_than_one": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 360,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "mul_1digit": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 799200,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "mul_2by2": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 7921,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "mul_area_model": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 6561,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "mul_tens_by_ones": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 81,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "mul_test": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 396000,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "mul_then_add": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 4424,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "mul_then_div": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 528,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "mul_then_group": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 177,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "multiple_factor_test": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 120,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "multiple_with_factor_test": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 63,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "name_figure": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 1,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "order_units": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 24,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "order_whole": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 402,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "other_rectangle": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 56,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "prime_test": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 50,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "rect_area_units": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 352,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "rect_perimeter_units": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 1748,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "regroup_units": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 3,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "round": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 4887000,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "round_cards": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 311040,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "round_test": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 0,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "scale_read": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 102,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "side_from_area": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 81,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "square_side": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 58,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "straight_test": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 72,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "sub_multi": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 3618,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "sub_then_div": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 1188648,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "sum_times": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 3875,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "th_expr": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 81,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "th_expr_model": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 891,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "th_missing": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 81,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "to_whole": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 66,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "turn_degrees": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 18,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "whole_times": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 504,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "whole_times_mixed": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 226,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "whole_times_story": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 504,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "whole_times_test": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 1984,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ],
+   "words_compare_test": [
+    {
+     "id": "rack",
+     "requires": {},
+     "medium_commits": 0,
+     "sentences": 1,
+     "cert_cost": 1076892,
+     "auxiliary_families": 0
+    },
+    {
+     "id": "statement-with-fields",
+     "feasible": false,
+     "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"
+    }
+   ]
+  }
+ },
+ "columns": {}
+}
