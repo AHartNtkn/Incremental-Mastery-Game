@@ -26,7 +26,8 @@ FORM_REPRINT = {"CSC-FA": "arnett1874"}
 
 def main():
     data = json.loads((HERE / "forms.json").read_text())
-    fams = {f["id"] for f in json.loads((HERE / "families.json").read_text())}
+    # anchor families (P step 4) are practice problems outside the support of D: no item
+    fams = {f["id"] for f in json.loads((HERE / "families.json").read_text()) if f.get("kind") != "anchor"}
     srows, irows = [], []
     for form in data["forms"]:
         src, admin = form["source"], form["admin"]

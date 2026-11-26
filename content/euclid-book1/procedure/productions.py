@@ -1772,4 +1772,30 @@ def _family_check(g, params, r, family=None, steps=None):
     return bool(have) and all(norm(f) in have for f in goal)
 
 
-CHECKERS = {"family": _family_check}
+def _anchor_check(g, params, r, family=None, steps=None):
+    """P step 4: an anchor problem isolates one atom. Its declared rule is the
+    only non-base step (scopes included), every input of that step is a given,
+    and every given fact is an input of it (nothing else is supposed)."""
+    if family is None or steps is None:
+        return False
+    def walk(sts):
+        out = []
+        for st in sts:
+            if st.get("kind") == "suppose":
+                out.append(st)
+                out += walk(st.get("expansion") or [])
+            elif st.get("rule") not in BASE:
+                out.append(st)
+        return out
+    taught = walk(steps)
+    if len(taught) != 1 or taught[0].get("rule", taught[0].get("kind")) != family["rule"]:
+        return False
+    st = taught[0]
+    if not all(str(i).split("#")[0].startswith("given:") for i in st["inputs"]):
+        return False
+    used = {str(i).split("#")[0][len("given:"):] for i in st["inputs"]}
+    facts = {k for k, v in g.items() if is_fact(v) or (isinstance(v, list) and v and is_fact(v[0]))}
+    return facts <= used and st is steps[-1]
+
+
+CHECKERS = {"family": _family_check, "anchor": _anchor_check}
