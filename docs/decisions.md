@@ -955,3 +955,7 @@ For problem 49, Codex proved that a finite bias supremum on L1 or L2 permits a p
 - **Why:** each change implements the named rule. The check is a
   reproduction of the construction (note 56): the builder and the replay
   run the same predicates.
+
+## 2026-11-26. Price a capped lapse in the five-root gain comparison
+
+For problem 49, Codex proved that every four-root maximizer with three review slots has more than 0.00000478 capped lapses per day. If adding the fifth root and fourth slot earns exactly one additional daily cap, the mean difficulty offset at those lapses must be below $2.3\times10^{-23}$. The tail estimate charges preparation only on days a fresh cap is omitted and permits review dates to depend on the grades. The actual maximizing law's mean and the existence of a finite bias maximum from empty are still open. [Proof and interval certificate](theory/49-planner-certificates-and-quitting-resolution.md#difficulty-at-cap-lapses)
