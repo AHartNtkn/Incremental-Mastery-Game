@@ -1,0 +1,63 @@
+{
+ "id": "anchor.pick:=:Sq:lem.square_figure",
+ "family": "anchor.pick:=:Sq:lem.square_figure",
+ "item": null,
+ "anchor_of": "lem.square_figure",
+ "written_anchor": "pick:=:Sq:lem.square_figure",
+ "taken_from": "cop1889_9",
+ "params": {},
+ "givens": {
+  "h1": [
+   "sq",
+   "EFGH"
+  ],
+  "F": {
+   "pt": "F",
+   "at": [
+    0.703919252,
+    0.595089109
+   ]
+  },
+  "G": {
+   "pt": "G",
+   "at": [
+    0.404910891,
+    0.703919252
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "lem.square_figure",
+     "inputs": [
+      "given:h1",
+      "given:F",
+      "given:G"
+     ],
+     "result": [
+      "=",
+      [
+       "S:FG"
+      ],
+      [
+       "q:EFGH"
+      ]
+     ],
+     "reason": "the figure EFGH is the square on FG",
+     "pick": {
+      "goal": "=:Sq",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "lem.square_figure"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

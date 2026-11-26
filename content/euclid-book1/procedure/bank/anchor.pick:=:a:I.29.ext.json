@@ -1,0 +1,113 @@
+{
+ "id": "anchor.pick:=:a:I.29.ext",
+ "family": "anchor.pick:=:a:I.29.ext",
+ "item": null,
+ "anchor_of": "I.29.ext",
+ "written_anchor": "pick:=:a:I.29.ext",
+ "taken_from": "ont1875_6",
+ "params": {},
+ "givens": {
+  "h1": [
+   "par",
+   "AB",
+   "EF"
+  ],
+  "E": {
+   "pt": "E",
+   "at": [
+    0.625,
+    0.475
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.5,
+    0.8
+   ],
+   "on": [
+    {
+     "seg": "EK"
+    },
+    {
+     "seg": "BC"
+    }
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.4,
+    0.15
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.15,
+    0.8
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.85,
+    0.8
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.29.ext",
+     "inputs": [
+      "given:h1",
+      "given:E",
+      "given:F",
+      "given:A",
+      "given:B",
+      "given:E",
+      "given:A",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAE"
+      ],
+      [
+       "a:CEF"
+      ]
+     ],
+     "reason": "EF is parallel to AB and AC falls on them: the exterior angle CEF equals the interior opposite angle EAB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

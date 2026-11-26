@@ -1,0 +1,69 @@
+{
+ "id": "anchor.pick:=:S:ax.trans",
+ "family": "anchor.pick:=:S:ax.trans",
+ "item": null,
+ "anchor_of": "ax.trans",
+ "written_anchor": "pick:=:S:ax.trans",
+ "taken_from": "ont1873a_6",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "S:AB",
+    "S:BC"
+   ],
+   [
+    "S:AC"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "S:AC"
+   ],
+   [
+    "S:AD",
+    "S:CD"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.trans",
+     "inputs": [
+      "given:h1",
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AB",
+       "S:BC"
+      ],
+      [
+       "S:AD",
+       "S:CD"
+      ]
+     ],
+     "reason": "both equal the square on AC, so the squares on AB, BC together equal the squares on AD, DC",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

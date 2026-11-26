@@ -1,0 +1,98 @@
+{
+ "id": "anchor.pick:=:t:I.34",
+ "family": "anchor.pick:=:t:I.34",
+ "item": null,
+ "anchor_of": "I.34",
+ "written_anchor": "pick:=:t:I.34",
+ "taken_from": "ont1873b_7",
+ "params": {},
+ "givens": {
+  "h1": [
+   "pg",
+   "ABCD"
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.34",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:AB"
+       ],
+       [
+        "s:CD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:AD"
+       ],
+       [
+        "s:BC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BAD"
+       ],
+       [
+        "a:BCD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ABC"
+       ],
+       [
+        "a:ADC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ABC"
+       ],
+       [
+        "t:ACD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ABD"
+       ],
+       [
+        "t:BCD"
+       ]
+      ]
+     ],
+     "reason": "the diagonal AC bisects the parallelogram",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.34",
+       "I.37",
+       "I.4",
+       "ax.add",
+       "ax.doubles",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

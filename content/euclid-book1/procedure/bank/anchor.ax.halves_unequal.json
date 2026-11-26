@@ -1,0 +1,58 @@
+{
+ "id": "anchor.ax.halves_unequal",
+ "family": "anchor.ax.halves_unequal",
+ "item": null,
+ "anchor_of": "ax.halves_unequal",
+ "written_anchor": "ax.halves_unequal",
+ "taken_from": "csc1873may_6",
+ "params": {},
+ "givens": {
+  "h1": [
+   ">",
+   [
+    "s:AB",
+    "s:AB",
+    "s:AD",
+    "s:AD",
+    "s:BC",
+    "s:BC",
+    "s:CD",
+    "s:CD"
+   ],
+   [
+    "s:AC",
+    "s:AC",
+    "s:BD",
+    "s:BD"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.halves_unequal",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AB",
+       "s:AD",
+       "s:BC",
+       "s:CD"
+      ],
+      [
+       "s:AC",
+       "s:BD"
+      ]
+     ],
+     "reason": "halving: the four sides are together greater than the two diagonals"
+    }
+   ]
+  }
+ ]
+}

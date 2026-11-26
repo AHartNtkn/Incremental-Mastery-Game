@@ -1,0 +1,67 @@
+{
+ "id": "anchor.pick:=:t:ax.trans",
+ "family": "anchor.pick:=:t:ax.trans",
+ "item": null,
+ "anchor_of": "ax.trans",
+ "written_anchor": "pick:=:t:ax.trans",
+ "taken_from": "ont1873a_8",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "t:ADE"
+   ],
+   [
+    "t:BDE"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "t:ADE"
+   ],
+   [
+    "t:CDE"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.trans",
+     "inputs": [
+      "given:h1",
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "t:BDE"
+      ],
+      [
+       "t:CDE"
+      ]
+     ],
+     "reason": "both equal the triangle ADE, so the triangles DBE and EDC are equal",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split",
+       "fig.area_split_tri"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

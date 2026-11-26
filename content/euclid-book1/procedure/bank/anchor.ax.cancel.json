@@ -1,0 +1,46 @@
+{
+ "id": "anchor.ax.cancel",
+ "family": "anchor.ax.cancel",
+ "item": null,
+ "anchor_of": "ax.cancel",
+ "written_anchor": "ax.cancel",
+ "taken_from": "cop1888_3b_reentrant",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "a:BAE",
+    "a:CAD"
+   ],
+   [
+    "a:CAD",
+    "a:CAE"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.cancel",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAE"
+      ],
+      [
+       "a:CAE"
+      ]
+     ],
+     "reason": "take the angle DAC from both: the angle BAE equals the angle CAE, the two parts into which AE divides the re-entrant angle at A"
+    }
+   ]
+  }
+ ]
+}

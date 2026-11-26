@@ -1,0 +1,105 @@
+{
+ "id": "anchor.rec.meets",
+ "family": "anchor.rec.meets",
+ "item": null,
+ "anchor_of": "rec.meets",
+ "written_anchor": "rec.meets",
+ "taken_from": "csc1874jan_4",
+ "params": {},
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.15,
+    0.2
+   ]
+  },
+  "K": {
+   "pt": "K",
+   "at": [
+    0.685312785691,
+    0.617959593114
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "a:BAK"
+     ],
+     [
+      "a:DAK"
+     ]
+    ]
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.85,
+    0.2
+   ]
+  },
+  "L": {
+   "pt": "L",
+   "at": [
+    0.502385619665,
+    0.490110741932
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "a:ABL"
+     ],
+     [
+      "a:CBL"
+     ]
+    ]
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rec.meets",
+     "inputs": [
+      "given:A",
+      "given:K",
+      "given:B",
+      "given:L"
+     ],
+     "result": "between A and K, between B and L",
+     "reason": "the straight line AK meets BL between A and K, between B and L",
+     "kind": "decision",
+     "options": [
+      "between A and K, between B and L",
+      "between A and K, beyond L",
+      "between A and K, beyond B",
+      "between A and K, at B",
+      "between A and K, at L",
+      "beyond K, between B and L",
+      "beyond K, beyond L",
+      "beyond K, beyond B",
+      "beyond K, at B",
+      "beyond K, at L",
+      "beyond A, between B and L",
+      "beyond A, beyond L",
+      "beyond A, beyond B",
+      "beyond A, at B",
+      "beyond A, at L",
+      "at A, between B and L",
+      "at A, beyond L",
+      "at A, beyond B",
+      "at K, between B and L",
+      "at K, beyond L",
+      "at K, beyond B"
+     ],
+     "feature": "where the straight line AK meets the straight line BL: between A and K, beyond K, beyond A or at either, and between B and L, beyond either end or at either"
+    }
+   ]
+  }
+ ]
+}

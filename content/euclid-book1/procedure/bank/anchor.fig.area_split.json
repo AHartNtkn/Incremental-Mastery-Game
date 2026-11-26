@@ -1,0 +1,91 @@
+{
+ "id": "anchor.fig.area_split",
+ "family": "anchor.fig.area_split",
+ "item": null,
+ "anchor_of": "fig.area_split",
+ "written_anchor": "fig.area_split",
+ "taken_from": "ont1873a_7",
+ "params": {},
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.225,
+    0.325
+   ]
+  },
+  "M": {
+   "pt": "M",
+   "at": [
+    0.525,
+    0.325
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AM"
+     ],
+     [
+      "s:BM"
+     ]
+    ]
+   ]
+  },
+  "N": {
+   "pt": "N",
+   "at": [
+    0.475,
+    0.675
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:CN"
+     ],
+     [
+      "s:DN"
+     ]
+    ]
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.325,
+    0.675
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fig.area_split",
+     "inputs": [
+      "given:A",
+      "given:M",
+      "given:N",
+      "given:D",
+      "given:M",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ADNM"
+      ],
+      [
+       "t:ADM",
+       "t:DMN"
+      ]
+     ],
+     "reason": "MD divides AMND into the triangles AMD and MND"
+    }
+   ]
+  }
+ ]
+}

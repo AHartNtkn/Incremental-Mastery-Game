@@ -1,0 +1,56 @@
+{
+ "id": "anchor.rec.ray",
+ "family": "anchor.rec.ray",
+ "item": null,
+ "anchor_of": "rec.ray",
+ "written_anchor": "rec.ray",
+ "taken_from": "cop1889_5b",
+ "params": {},
+ "givens": {
+  "Q": {
+   "pt": "Q",
+   "at": [
+    0.44,
+    0.465
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.89,
+    0.465
+   ]
+  },
+  "R": {
+   "pt": "R",
+   "at": [
+    0.74,
+    0.465
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rec.ray",
+     "inputs": [
+      "given:Q",
+      "given:C",
+      "given:R"
+     ],
+     "result": "same",
+     "reason": "R lies on QC",
+     "kind": "decision",
+     "options": [
+      "same",
+      "opposite"
+     ],
+     "feature": "whether R lies on the ray from Q through C or on the ray through B"
+    }
+   ]
+  }
+ ]
+}

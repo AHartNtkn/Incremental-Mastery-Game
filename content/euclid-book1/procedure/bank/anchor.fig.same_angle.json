@@ -1,0 +1,77 @@
+{
+ "id": "anchor.fig.same_angle",
+ "family": "anchor.fig.same_angle",
+ "item": null,
+ "anchor_of": "fig.same_angle",
+ "written_anchor": "fig.same_angle",
+ "taken_from": "ont1874_6",
+ "params": {},
+ "givens": {
+  "D": {
+   "pt": "D",
+   "at": [
+    0.5,
+    0.5375
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.5,
+    0.8875
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.25,
+    0.2875
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.5,
+    0.2875
+   ],
+   "on": [
+    {
+     "ray": [
+      "C",
+      "D"
+     ]
+    },
+    {
+     "seg": "AB"
+    }
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:D",
+      "given:C",
+      "given:A",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ACD"
+      ],
+      [
+       "a:ACE"
+      ]
+     ],
+     "reason": "E is on CD produced, so the angle ACE is the angle ACD"
+    }
+   ]
+  }
+ ]
+}

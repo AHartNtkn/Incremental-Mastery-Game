@@ -1,0 +1,62 @@
+{
+ "id": "anchor.pick:=:s:ax.halves",
+ "family": "anchor.pick:=:s:ax.halves",
+ "item": null,
+ "anchor_of": "ax.halves",
+ "written_anchor": "pick:=:s:ax.halves",
+ "taken_from": "cop1889_9",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "s:AE",
+    "s:AE"
+   ],
+   [
+    "s:DG",
+    "s:DG"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.halves",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AE"
+      ],
+      [
+       "s:DG"
+      ]
+     ],
+     "reason": "halves of equals are equal: AE equals DG",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "def.rhombus",
+       "def.square",
+       "fig.seg_sum"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

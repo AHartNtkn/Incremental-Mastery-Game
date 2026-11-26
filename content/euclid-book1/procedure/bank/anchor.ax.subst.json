@@ -1,0 +1,56 @@
+{
+ "id": "anchor.ax.subst",
+ "family": "anchor.ax.subst",
+ "item": null,
+ "anchor_of": "ax.subst",
+ "written_anchor": "ax.subst",
+ "taken_from": "cop1888_3b_half_difference",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "a:ABC"
+   ],
+   [
+    "a:ABE",
+    "a:CBE"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:CBE"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.subst",
+     "inputs": [
+      "given:h1",
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "a:ABE"
+      ],
+      [
+       "a:ABC"
+      ]
+     ],
+     "reason": "the angle CBE is a right angle"
+    }
+   ]
+  }
+ ]
+}

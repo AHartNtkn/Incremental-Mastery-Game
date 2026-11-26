@@ -1,0 +1,98 @@
+{
+ "id": "anchor.def.right",
+ "family": "anchor.def.right",
+ "item": null,
+ "anchor_of": "def.right",
+ "written_anchor": "def.right",
+ "taken_from": "ont1874_6",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "a:AEC"
+   ],
+   [
+    "a:BEC"
+   ]
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.25,
+    0.2875
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.5,
+    0.2875
+   ],
+   "on": [
+    {
+     "ray": [
+      "C",
+      "D"
+     ]
+    },
+    {
+     "seg": "AB"
+    }
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.75,
+    0.2875
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.5,
+    0.8875
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "def.right",
+     "inputs": [
+      "given:h1",
+      "given:A",
+      "given:E",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "R"
+       ],
+       [
+        "a:AEC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "R"
+       ],
+       [
+        "a:BEC"
+       ]
+      ]
+     ],
+     "reason": "CE stands on AB making the adjacent angles equal, so each is a right angle"
+    }
+   ]
+  }
+ ]
+}

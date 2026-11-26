@@ -1,0 +1,74 @@
+{
+ "id": "anchor.pick:=:a:ax.subtract",
+ "family": "anchor.pick:=:a:ax.subtract",
+ "item": null,
+ "anchor_of": "ax.subtract",
+ "written_anchor": "pick:=:a:ax.subtract",
+ "taken_from": "ont1873a_6",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "a:ABD",
+    "a:CBD"
+   ],
+   [
+    "a:ADB",
+    "a:BDC"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "a:ABD"
+   ],
+   [
+    "a:ADB"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.subtract",
+     "inputs": [
+      "given:h1",
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BDC"
+      ],
+      [
+       "a:CBD"
+      ]
+     ],
+     "reason": "take the equal angles ABD and ADB from the equal wholes: the remainders DBC and BDC are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

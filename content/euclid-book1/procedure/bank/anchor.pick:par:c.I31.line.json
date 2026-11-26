@@ -1,0 +1,70 @@
+{
+ "id": "anchor.pick:par:c.I31.line",
+ "family": "anchor.pick:par:c.I31.line",
+ "item": null,
+ "anchor_of": "c.I31.line",
+ "written_anchor": "pick:par:c.I31.line",
+ "taken_from": "ont1873a_8",
+ "params": {},
+ "givens": {
+  "D": {
+   "pt": "D",
+   "at": [
+    0.3,
+    0.475
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.45,
+    0.15
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.85,
+    0.75
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I31.line",
+     "inputs": [
+      "given:D",
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "pt": "L",
+      "at": [
+       0.7,
+       1.075
+      ],
+      "facts": [
+       [
+        "par",
+        "AC",
+        "DL"
+       ]
+      ]
+     },
+     "reason": "through D draw a straight line parallel to AC, so that ADE and EDC lie between the same parallels",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "c.I31.line",
+       "fig.par_on_line"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

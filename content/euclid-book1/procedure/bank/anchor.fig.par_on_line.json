@@ -1,0 +1,71 @@
+{
+ "id": "anchor.fig.par_on_line",
+ "family": "anchor.fig.par_on_line",
+ "item": null,
+ "anchor_of": "fig.par_on_line",
+ "written_anchor": "fig.par_on_line",
+ "taken_from": "ont1873a_8",
+ "params": {},
+ "givens": {
+  "h1": [
+   "par",
+   "BC",
+   "DF"
+  ],
+  "D": {
+   "pt": "D",
+   "at": [
+    0.3,
+    0.475
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    1.0,
+    0.425
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:DE"
+     ],
+     [
+      "s:EF"
+     ]
+    ]
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.65,
+    0.45
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "given:h1",
+      "given:D",
+      "given:F",
+      "given:E"
+     ],
+     "result": [
+      "par",
+      "BC",
+      "DE"
+     ],
+     "reason": "E is on DF, so DE is parallel to BC"
+    }
+   ]
+  }
+ ]
+}

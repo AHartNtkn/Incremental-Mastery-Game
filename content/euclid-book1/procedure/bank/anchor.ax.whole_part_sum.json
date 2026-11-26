@@ -1,0 +1,56 @@
+{
+ "id": "anchor.ax.whole_part_sum",
+ "family": "anchor.ax.whole_part_sum",
+ "item": null,
+ "anchor_of": "ax.whole_part_sum",
+ "written_anchor": "ax.whole_part_sum",
+ "taken_from": "cop1888_3b_common_segment",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "a:CBD",
+    "a:DBE"
+   ],
+   [
+    "a:CBE"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.whole_part_sum",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      [
+       ">",
+       [
+        "a:CBE"
+       ],
+       [
+        "a:CBD"
+       ]
+      ],
+      [
+       ">",
+       [
+        "a:CBE"
+       ],
+       [
+        "a:DBE"
+       ]
+      ]
+     ],
+     "reason": "the whole angle EBC is greater than its part EBD"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "id": "anchor.pick:=:qt:ax.trans",
+ "family": "anchor.pick:=:qt:ax.trans",
+ "item": null,
+ "anchor_of": "ax.trans",
+ "written_anchor": "pick:=:qt:ax.trans",
+ "taken_from": "ont1873b_7",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "q:BCYX"
+   ],
+   [
+    "t:ABC"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "t:ABC"
+   ],
+   [
+    "t:ACD"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.trans",
+     "inputs": [
+      "given:h1",
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BCYX"
+      ],
+      [
+       "t:ACD"
+      ]
+     ],
+     "reason": "XBCY equals the triangle ABC, which is half the parallelogram",
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

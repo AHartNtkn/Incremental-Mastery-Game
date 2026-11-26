@@ -1,0 +1,103 @@
+{
+ "id": "anchor.pick:=:s:def.circle",
+ "family": "anchor.pick:=:s:def.circle",
+ "item": null,
+ "anchor_of": "def.circle",
+ "written_anchor": "pick:=:s:def.circle",
+ "taken_from": "csc1873may_5",
+ "params": {},
+ "givens": {
+  "o1": {
+   "circle": [
+    "O",
+    "A"
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.51,
+    0.475
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AO"
+     ],
+     [
+      "s:CO"
+     ]
+    ]
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.3,
+    0.55
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.585,
+    0.685
+   ],
+   "on": [
+    {
+     "circle": [
+      "O",
+      "A"
+     ]
+    },
+    {
+     "ray": [
+      "F",
+      "O"
+     ]
+    }
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "def.circle",
+     "inputs": [
+      "given:o1",
+      "given:O",
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:BO"
+      ]
+     ],
+     "reason": "OB is drawn from the centre to the circle, so it equals OA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

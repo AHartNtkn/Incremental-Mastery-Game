@@ -1,0 +1,60 @@
+{
+ "id": "anchor.c.I10",
+ "family": "anchor.c.I10",
+ "item": null,
+ "anchor_of": "c.I10",
+ "written_anchor": "c.I10",
+ "taken_from": "cop1889_7b",
+ "params": {},
+ "givens": {
+  "B": {
+   "pt": "B",
+   "at": [
+    0.15,
+    0.2
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.85,
+    0.3
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I10",
+     "inputs": [
+      "given:B",
+      "given:C"
+     ],
+     "result": {
+      "pt": "D",
+      "at": [
+       0.5,
+       0.25
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:BD"
+        ],
+        [
+         "s:CD"
+        ]
+       ]
+      ]
+     },
+     "reason": "bisect BC at D",
+     "free": "any side as the base: BC, CA or AB, the same argument with the letters exchanged"
+    }
+   ]
+  }
+ ]
+}

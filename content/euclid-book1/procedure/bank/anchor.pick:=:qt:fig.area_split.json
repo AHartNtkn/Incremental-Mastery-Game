@@ -1,0 +1,101 @@
+{
+ "id": "anchor.pick:=:qt:fig.area_split",
+ "family": "anchor.pick:=:qt:fig.area_split",
+ "item": null,
+ "anchor_of": "fig.area_split",
+ "written_anchor": "pick:=:qt:fig.area_split",
+ "taken_from": "ont1873a_7",
+ "params": {},
+ "givens": {
+  "M": {
+   "pt": "M",
+   "at": [
+    0.525,
+    0.325
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AM"
+     ],
+     [
+      "s:BM"
+     ]
+    ]
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.825,
+    0.325
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.625,
+    0.675
+   ]
+  },
+  "N": {
+   "pt": "N",
+   "at": [
+    0.475,
+    0.675
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:CN"
+     ],
+     [
+      "s:DN"
+     ]
+    ]
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fig.area_split",
+     "inputs": [
+      "given:M",
+      "given:B",
+      "given:C",
+      "given:N",
+      "given:M",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "q:BCNM"
+      ],
+      [
+       "t:BCM",
+       "t:CMN"
+      ]
+     ],
+     "reason": "MC divides MBCN into the triangles MBC and MCN",
+     "pick": {
+      "goal": "=:qt",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

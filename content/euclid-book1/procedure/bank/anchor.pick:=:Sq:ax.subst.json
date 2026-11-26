@@ -1,0 +1,70 @@
+{
+ "id": "anchor.pick:=:Sq:ax.subst",
+ "family": "anchor.pick:=:Sq:ax.subst",
+ "item": null,
+ "anchor_of": "ax.subst",
+ "written_anchor": "pick:=:Sq:ax.subst",
+ "taken_from": "cop1889_9",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "q:ABCD"
+   ],
+   [
+    "q:AEOH",
+    "q:AEOH",
+    "q:AEOH",
+    "q:AEOH"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "S:AE"
+   ],
+   [
+    "q:AEOH"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.subst",
+     "inputs": [
+      "given:h1",
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AE",
+       "q:AEOH",
+       "q:AEOH",
+       "q:AEOH"
+      ],
+      [
+       "q:ABCD"
+      ]
+     ],
+     "reason": "put the square on AE for its equal AEOH",
+     "pick": {
+      "goal": "=:Sq",
+      "menu": [
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.square_figure"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

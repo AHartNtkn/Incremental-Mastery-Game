@@ -1,0 +1,65 @@
+{
+ "id": "anchor.rec.inside",
+ "family": "anchor.rec.inside",
+ "item": null,
+ "anchor_of": "rec.inside",
+ "written_anchor": "rec.inside",
+ "taken_from": "cop1888_6ii",
+ "params": {},
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.5,
+    0.5
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.75,
+    0.5
+   ]
+  },
+  "P": {
+   "pt": "P",
+   "at": [
+    0.691511111,
+    0.660696902
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.3,
+    0.25
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rec.inside",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:P",
+      "given:C"
+     ],
+     "result": "outside",
+     "reason": "C lies outside the angle BAP and the angle opposite it",
+     "kind": "decision",
+     "options": [
+      "inside",
+      "opposite",
+      "outside"
+     ],
+     "feature": "whether C lies inside the angle BAP, inside the angle vertically opposite it, or neither"
+    }
+   ]
+  }
+ ]
+}

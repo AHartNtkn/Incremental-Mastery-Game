@@ -2007,3 +2007,15 @@ Residual (W9): `PIPELINE_STAGE` is an environment variable. A builder run by han
 **Governs:** audit item 14; sweep S6
 
 **Licenses:** `procedure/coverage.json`
+
+## 2026-11-26. Book I: anchor families are the split-anchor stage's own output
+
+**Who:** Claude, Book I thread (sweep S2 of docs/audit-workflow-tools.md)
+
+**What.** tools/anchors.py writes the anchor families to content/euclid-book1/procedure/anchor_families.json, declared as an output of the split-anchor stage, and no longer reads or writes domain/families.json, a chosen input of the sample stage. The check stage lists the file among its inputs; procedure/check.py reads it through its builder's change. The trace stage's governing notes now include 70 and 71.
+
+**Why.** A stage writes only its declared outputs (note 66 §6 item 4); the pipeline refused split-anchor while it appended to the domain's families.
+
+**Governs:** note 66 §6 item 4
+
+**Licenses:** `content/euclid-book1/procedure/pipeline.json`

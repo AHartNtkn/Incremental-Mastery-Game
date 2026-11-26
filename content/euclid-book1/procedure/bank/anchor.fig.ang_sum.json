@@ -1,0 +1,67 @@
+{
+ "id": "anchor.fig.ang_sum",
+ "family": "anchor.fig.ang_sum",
+ "item": null,
+ "anchor_of": "fig.ang_sum",
+ "written_anchor": "fig.ang_sum",
+ "taken_from": "cop1888_3b_half_difference",
+ "params": {},
+ "givens": {
+  "C": {
+   "pt": "C",
+   "at": [
+    0.174642904,
+    0.385621533
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.474642904,
+    0.385621533
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.601428383,
+    0.657513869
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.474642904,
+    0.685621533
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:C",
+      "given:B",
+      "given:A",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABC"
+      ],
+      [
+       "a:ABE",
+       "a:CBE"
+      ]
+     ],
+     "reason": "BE lies inside the angle CBA, so that angle is made up of CBE and EBA"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "id": "anchor.pick:=:s:fig.seg_sum",
+ "family": "anchor.pick:=:s:fig.seg_sum",
+ "item": null,
+ "anchor_of": "fig.seg_sum",
+ "written_anchor": "pick:=:s:fig.seg_sum",
+ "taken_from": "ont1875_7",
+ "params": {},
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.1875,
+    0.35
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.4375,
+    0.65
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.6875,
+    0.95
+   ],
+   "facts": [
+    [
+     "=",
+     [
+      "s:AB"
+     ],
+     [
+      "s:BE"
+     ]
+    ]
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fig.seg_sum",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB",
+       "s:BE"
+      ],
+      [
+       "s:AE"
+      ]
+     ],
+     "reason": "AE is made up of AB and BE",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.4",
+       "I.6",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

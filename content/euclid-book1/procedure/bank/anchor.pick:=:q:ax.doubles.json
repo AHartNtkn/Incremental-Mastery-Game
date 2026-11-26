@@ -1,0 +1,60 @@
+{
+ "id": "anchor.pick:=:q:ax.doubles",
+ "family": "anchor.pick:=:q:ax.doubles",
+ "item": null,
+ "anchor_of": "ax.doubles",
+ "written_anchor": "pick:=:q:ax.doubles",
+ "taken_from": "cop1889_9",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "q:ABCD"
+   ],
+   [
+    "q:EFGH",
+    "q:EFGH"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.doubles",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "q:ABCD",
+       "q:ABCD"
+      ],
+      [
+       "q:EFGH",
+       "q:EFGH",
+       "q:EFGH",
+       "q:EFGH"
+      ]
+     ],
+     "reason": "twice the square ABCD is four times EFGH",
+     "pick": {
+      "goal": "=:q",
+      "menu": [
+       "I.36",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "fig.area_split"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

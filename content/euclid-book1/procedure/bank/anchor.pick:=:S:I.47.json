@@ -1,0 +1,76 @@
+{
+ "id": "anchor.pick:=:S:I.47",
+ "family": "anchor.pick:=:S:I.47",
+ "item": null,
+ "anchor_of": "I.47",
+ "written_anchor": "pick:=:S:I.47",
+ "taken_from": "ont1873a_6",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:ABC"
+   ]
+  ],
+  "A": {
+   "pt": "A",
+   "at": [
+    0.297966087,
+    0.426465669
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.385025924,
+    0.713555524
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.767812397,
+    0.597475741
+   ]
+  }
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.47",
+     "inputs": [
+      "given:h1",
+      "given:A",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AB",
+       "S:BC"
+      ],
+      [
+       "S:AC"
+      ]
+     ],
+     "reason": "ABC is right-angled at B, so the square on AC equals the squares on AB and BC",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "lem.sq_of_equal"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

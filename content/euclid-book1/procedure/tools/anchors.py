@@ -18,7 +18,7 @@ the step is the whole worked solution. Supposing a scope cannot be a single
 step: the construction anchors it by a sampled problem.
 
 Writes bank/anchor.<rule>.json, the anchor families in
-domain/families.json (kind "anchor", checker "anchor"), split.json and
+anchor_families.json (kind "anchor", checker "anchor"), split.json and
 anchors.json. Rerun after any change to the bank's traces.
 """
 import json
@@ -90,7 +90,9 @@ def main():
     for f in sorted((PROC / "bank").glob("*.json")):
         q = json.loads(f.read_text())
         bank[q["id"]] = q
-    fams = [f for f in json.loads((PROC / "domain" / "families.json").read_text()) if f.get("kind") != "anchor"]
+    # the anchor families are this stage's own output, apart from the domain's
+    # chosen families (note 66 §6 item 4)
+    fams = []
     rws = construct.rows([bank[k] for k in sorted(bank)], P)
     spl = construct.split(rws, P)
 
@@ -141,7 +143,7 @@ def main():
     written = an["problems"]
     for q in written:
         (PROC / "bank" / f"{q['id']}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
-    (PROC / "domain" / "families.json").write_text(json.dumps(fams, indent=1, ensure_ascii=False) + "\n")
+    (PROC / "anchor_families.json").write_text(json.dumps(fams, indent=1, ensure_ascii=False) + "\n")
     (PROC / "split.json").write_text(json.dumps(spl, indent=1) + "\n")
     (PROC / "anchors.json").write_text(json.dumps({"order": an["order"], "anchors": an["anchors"]}, indent=1) + "\n")
     print(f"{len(spl['atoms'])} atoms; {len(an['order']) - len(written)} anchored by sampled problems; {len(written)} anchors written")

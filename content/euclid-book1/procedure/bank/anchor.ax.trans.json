@@ -1,0 +1,56 @@
+{
+ "id": "anchor.ax.trans",
+ "family": "anchor.ax.trans",
+ "item": null,
+ "anchor_of": "ax.trans",
+ "written_anchor": "ax.trans",
+ "taken_from": "cop1888_3b_bisectors",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "a:ABE",
+    "a:ABF"
+   ],
+   [
+    "a:EBF"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:ABE",
+    "a:ABF"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "ax.trans",
+     "inputs": [
+      "given:h1",
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:EBF"
+      ]
+     ],
+     "reason": "so the angle EBF is a right angle"
+    }
+   ]
+  }
+ ]
+}

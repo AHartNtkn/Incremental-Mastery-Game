@@ -1,0 +1,55 @@
+{
+ "id": "anchor.pick:=:S:lem.sq_of_equal",
+ "family": "anchor.pick:=:S:lem.sq_of_equal",
+ "item": null,
+ "anchor_of": "lem.sq_of_equal",
+ "written_anchor": "pick:=:S:lem.sq_of_equal",
+ "taken_from": "ont1873a_6",
+ "params": {},
+ "givens": {
+  "h1": [
+   "=",
+   [
+    "s:AB"
+   ],
+   [
+    "s:AD"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "one_step",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AB"
+      ],
+      [
+       "S:AD"
+      ]
+     ],
+     "reason": "AB equals AD, so the squares on them are equal",
+     "pick": {
+      "goal": "=:S",
+      "menu": [
+       "I.47",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "lem.sq_of_equal"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
