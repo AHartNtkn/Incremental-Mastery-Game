@@ -72,7 +72,8 @@ def _src(carrier):
 
 def embeds(small, big):
     """True when `small` maps injectively into `big` keeping rule, kind, arity, every product wire and
-    every dependency; small's given inputs map to any carrier (C4)."""
+    every dependency, and binding each of small's givens to one carrier of `big` across all its uses
+    (binding identity, §7.18 rule 3; note 35 L1 "wiring"; note 67 C4)."""
     if not small:
         return False
     if len(small) > len(big):
@@ -86,42 +87,56 @@ def embeds(small, big):
     order = sorted(range(len(small)), key=lambda i: len(cand[i]))
     pos = {s[0]: i for i, s in enumerate(small)}
     bsig = [b[0] for b in big]
-    img, used = {}, set()
+    img, used, bind = {}, set(), {}
 
     def consistent(i, j):
+        """None if step i cannot go to big step j; else the given bindings it adds."""
         sig, rule, kind, ins, deps = small[i]
         b = big[j]
+        new = {}
         for k, c in enumerate(ins):
             s = _src(c)
-            if s is not None and s in pos and pos[s] in img:
-                if _src(b[3][k]) != bsig[img[pos[s]]]:
-                    return False
+            if s is not None and s in pos:
+                if pos[s] in img and _src(b[3][k]) != bsig[img[pos[s]]]:
+                    return None
+            elif s is None:
+                got = bind.get(c, new.get(c))
+                if got is not None and got != b[3][k]:
+                    return None
+                new[c] = b[3][k]
         for d in deps:
             if d in pos and pos[d] in img and bsig[img[pos[d]]] not in b[4]:
-                return False
+                return None
         # steps already placed that consume this one
         for i2, j2 in img.items():
             s2 = small[i2]
             for k, c in enumerate(s2[3]):
                 if _src(c) == sig and _src(big[j2][3][k]) != b[0]:
-                    return False
+                    return None
             if sig in s2[4] and b[0] not in big[j2][4]:
-                return False
-        return True
+                return None
+        return new
 
     def go(n):
         if n == len(order):
             return True
         i = order[n]
         for j in cand[i]:
-            if j in used or not consistent(i, j):
+            if j in used:
                 continue
+            new = consistent(i, j)
+            if new is None:
+                continue
+            added = {k: v for k, v in new.items() if k not in bind}
             img[i] = j
             used.add(j)
+            bind.update(added)
             if go(n + 1):
                 return True
             del img[i]
             used.discard(j)
+            for k in added:
+                del bind[k]
         return False
 
     return go(0)
@@ -250,26 +265,14 @@ def build(items_record, split_record, P, routes_record=None, minutes=None, subje
                        for k in range(len(routes[i]))]
                 ps |= set.intersection(*per)
             pred[v] = ps
-        # Mutual containment: every route of each gate executes the other's whole contract, so passing
-        # either certifies the same calls: one certified task, one node (note 35 L1; note 67 C5).
-        for comp in _sccs(pred):
-            if len(comp) < 2:
-                continue
-            if any(nodes[v]["kind"] == "step" for v in comp):
-                raise DagError([f"containment cycle through a step node {sorted(comp)}: a construction error (§7.13 item 2)"])
-            keep = min(comp)
-            for v in sorted(comp - {keep}):
-                nodes[keep]["items"] += nodes[v]["items"]
-                nodes[keep]["families"] += nodes[v]["families"]
-                del nodes[v]
-            nodes[keep]["same_task"] = sorted(comp)
-            merged = set()
-            for v in comp:
-                merged |= pred.pop(v)
-            pred[keep] = merged - comp
-            for v in pred:
-                if pred[v] & comp:
-                    pred[v] = (pred[v] - comp) | ({keep} if v != keep else set())
+        # Any cycle of distinct nodes is a construction error (§7.13 item 2; note 35 L2). Two families that
+        # are one task are a registry equivalence the subject declares; the tool never infers it (L1).
+        cycles = [sorted(c) for c in _sccs(pred) if len(c) > 1]
+        if cycles:
+            raise DagError([f"containment cycle among {c}: every route of each gate executes the others' whole "
+                            f"contracts, so the bank has a circular call, a construction error (§7.13 item 2; note 35 L2). "
+                            f"If they are one task, that is a registry equivalence for the subject to declare (L1)."
+                            for c in cycles])
         topo = list(graphlib.TopologicalSorter({v: pred[v] for v in sorted(nodes)}).static_order())
         closure = {}
         for v in topo:
@@ -303,6 +306,31 @@ def build(items_record, split_record, P, routes_record=None, minutes=None, subje
             new[v] = nv
         return (nodes, gen, pred, topo, closure, K, new), bad
 
+    def refuted_alone(F, i):
+        """True when realization i of F fails C7 or C8 under every choice of the other families: tested with
+        the largest mastered set any choice could give, M_max = the units of every candidate gate or atom whose
+        contract embeds in every route of i. More mastered units only make C7 and C8 easier, so failing at
+        M_max is failing everywhere (note 67 C2)."""
+        if not any(U[i]):
+            return True
+        if all(len(u) == 1 for u in U[i]) and len(set().union(*U[i])) == 1:
+            return False
+        M = set()
+        for G, gs in cands.items():
+            for g in gs:
+                if G == F and g == i:
+                    continue
+                prs = [strip_base(r, base) for r in routes[g]]
+                if all(any(emb(f"i:{g}:{k}", p, i, m) for k, p in enumerate(prs)) for m in range(len(routes[i]))):
+                    M |= set(frozenset.intersection(*U[g]))
+        for a, fs in forms.items():
+            for r, kind, n in fs:
+                p = [(f"gen:{a}", r, kind, [f"given:{k}" for k in range(n)], [])]
+                if all(emb(f"g:{a}:{r}:{kind}:{n}", p, i, m) for m in range(len(routes[i]))):
+                    M.add(a)
+        nv = set(min((u - M for u in U[i]), key=len))
+        return len(nv) > 1 or not any(u <= M | nv for u in U[i])
+
     choice = {F: c[0] for F, c in cands.items()}
     pos = {F: 0 for F in cands}
     tried = {F: [] for F in cands}
@@ -322,8 +350,7 @@ def build(items_record, split_record, P, routes_record=None, minutes=None, subje
             if F in bad and not tried[F][-1].startswith(choice[F] + ":"):
                 tried[F].append(f"{choice[F]}: {bad[F]}")
         if not live:
-            raise DagError([f"family {F}: no realization can ship (note 35 L1; L2 item 1; §7.14 item 4): " + " | ".join(tried[F])
-                            for F in sorted(bad)])
+            break
         for F, r in live.items():
             tried[F].append(f"{choice[F]}: {r}")
             if pos[F] + 1 >= len(cands[F]):
@@ -331,6 +358,19 @@ def build(items_record, split_record, P, routes_record=None, minutes=None, subje
             else:
                 pos[F] += 1
                 choice[F] = cands[F][pos[F]]
+    # The search above advances refused classes one realization at a time. It returns L1's least feasible
+    # tuple, and its refusals are sound, exactly when every realization it passed over or refused is refuted
+    # alone (infeasible whatever the others choose). Otherwise the bank's choices are coupled and this search
+    # does not decide them: refuse rather than return a tuple that may not be the least (note 67 C2).
+    coupled = [(F, g) for F in sorted(cands) for g in cands[F][:pos[F] + (1 if F in dead else 0)] if not refuted_alone(F, g)]
+    if coupled:
+        raise DagError([f"family {F}: realization {g} was passed over or refused only under the other families' "
+                        f"current choices; the bank's choices are coupled, and the least feasible tuple (note 35 L1) "
+                        f"needs a search this builder does not make (note 67 C2)" for F, g in coupled])
+    if dead:
+        raise DagError([f"family {F}: no realization of it in the bank can ship (each refuted whatever the other families "
+                        f"choose; §7.15 item 1, §7.14 item 4, note 35 L2 item 1). This is a claim about the bank's compiled "
+                        f"problems, not the registry (§7.14 item 1): " + " | ".join(tried[F]) for F in sorted(dead)])
     nodes, gen, pred, topo, closure, K, new = pieces
     reduced = {v: sorted(u for u in pred[v] if not any(u in closure[w] for w in pred[v] if w != u)) for v in nodes}
     out_nodes, item_rows = [], {}
@@ -343,8 +383,6 @@ def build(items_record, split_record, P, routes_record=None, minutes=None, subje
             node["generated_gate"] = {"forms": [{"rule": r[0][1], "kind": r[0][2], "arity": len(r[0][3])} for r in gen[v]]}
         if n["families"]:
             node["families"] = n["families"]
-        if n.get("same_task"):
-            node["same_task"] = n["same_task"]
         if minutes is not None and n["items"]:
             mm = durations.node_minutes(n["items"], minutes)
             if mm:

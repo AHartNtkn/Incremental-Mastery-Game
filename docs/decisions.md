@@ -1639,3 +1639,15 @@ the shape this reader knows") until the reader is updated with a decision.
 **Governs:** procedure/kernel.json classes; game/tools/*.py
 
 **Licenses:** `game/tools/*.py`
+
+## 2026-11-26. dag.py refuses every containment cycle, binds givens by identity, and certifies its realization search (review 1 of dag-builder)
+
+**Who:** Claude, builder of dag-builder (procedure/owners.json), on review 1's findings
+
+**What.** procedure/dag.py: (F1) every cycle of distinct nodes is refused (§7.13 item 2; note 35 L2); the merge of mutually containing families is removed, since an alias needs a declared registry equivalence (L1). (F2) a call binds each provider given to one host carrier across all its uses (binding identity, §7.18 rule 3; L1 'wiring'). (F3) the realization search is certified: its result is L1's least feasible tuple only when every passed-over realization is refuted alone, tested at the largest mastered set any choice could give; otherwise it refuses as coupled. Refusals of exhausted families are worded as claims about the bank's compiled problems, not the registry (§7.14 item 1). Note 67 C2, C4, C5 and §6 amended to match.
+
+**Why.** Review 1 (docs/reviews/tools/dag-builder-and-durations-review-1.md) failed dag-builder on F1-F3 and F6: the merge reinterpreted a construction error, the call test lost binding identity, and the greedy search was claimed equal to L1's without proof.
+
+**Governs:** procedure/dag.py; note 67
+
+**Licenses:** `procedure/dag.py`, `procedure/tests/test_dag.py`
