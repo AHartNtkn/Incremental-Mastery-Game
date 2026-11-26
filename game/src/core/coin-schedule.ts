@@ -2,7 +2,7 @@
 // per building, priced on the reference path, and puzzle bonuses summed", as amended: one function per
 // rule, taking the reference path as data; Anthony, 2026-11-26 23:08: a number that comes from a
 // calculation is implemented as that calculation). Nothing here holds a coin value. Every price, gate,
-// ℓ_max and puzzle step comes out of these functions from their inputs, and where an input has no
+// ℓ_max and puzzle-step floor comes out of these functions from their inputs, and where an input has no
 // derivation yet they refuse and name it.
 //
 // Inputs, all data:
@@ -59,8 +59,9 @@ export type CoinSchedule = {
   k?: number;
   /** Rule M's price of each monument. */
   monuments: Record<string, number>;
-  /** Rule B′'s full-score step B̄_p of each puzzle. */
-  bonuses: Record<string, number>;
+  /** Rule B′'s floor on each puzzle's full-score step B̄_p: the least that keeps it the best upgrade.
+   *  How far above it B̄_p sits is not determined (note 88 §1, decision as amended). */
+  bonusFloor: Record<string, number>;
   /** The inputs that are missing, when the schedule is only the openings. */
   missing: string[];
 };
@@ -70,7 +71,7 @@ export type CoinSchedule = {
 export const openingsOnly = (missing: string[]): CoinSchedule => ({
   levels: [{ price: 0, gate: 0 }],
   monuments: {},
-  bonuses: {},
+  bonusFloor: {},
   missing,
 });
 
@@ -153,7 +154,7 @@ export function puzzleOpenings(path: ReferencePath, run: ReferenceRun): Record<s
   return out;
 }
 
-/** Note 88 Rule B′: the least B̄ with B̄_p ≥ c(t)·(1 + Σ_{q≠p open at t} B̄_q) at every return t and every p
+/** Note 88 Rule B′, the floor on the puzzle steps: the least B̄ with B̄_p ≥ c(t)·(1 + Σ_{q≠p open at t} B̄_q) at every return t and every p
  *  open at t, c(t) = (k − 1)·s_max(t), by fixed-point iteration from 0. Refuses k when no finite B̄
  *  exists, which is when c(t)·(P(t) − 1) ≥ 1 at some t. */
 export function ruleBPrime(run: ReferenceRun, opens: Record<string, number>, k: number): Record<string, number> {
@@ -185,7 +186,7 @@ export function coinSchedule(inputs: CoinInputs): CoinSchedule {
     levels: ruleS(inputs.path, run),
     k: inputs.k,
     monuments: run.monumentPrice,
-    bonuses: ruleBPrime(run, puzzleOpenings(inputs.path, run), inputs.k),
+    bonusFloor: ruleBPrime(run, puzzleOpenings(inputs.path, run), inputs.k),
     missing: [],
   };
 }

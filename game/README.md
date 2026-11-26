@@ -207,8 +207,8 @@ These fill gaps no decision covers yet. None is settled design.
       per rule in `src/core/coin-schedule.ts` takes the reference path as
       data: `referenceRun` plays the reference town's purchases (Rule S
       and Rule M), `ruleS` gives p(ℓ) = δ₋·Y_ref(t_ℓ), τ(ℓ) =
-      L_ref(t_ℓ − δ₊) and ℓ_max, and `ruleBPrime` gives note 88's puzzle
-      steps B̄_p by fixed-point iteration, refusing a k with no finite
+      L_ref(t_ℓ − δ₊) and ℓ_max, and `ruleBPrime` gives note 88's floor on
+      the puzzle steps B̄_p by fixed-point iteration, refusing a k with no finite
       budget. The file's header states how it reads the path (returns
       δ₋ apart, the mean amplifier m̄, cheapest level first, saving for
       monuments in the order they open). The inputs arrive with the
