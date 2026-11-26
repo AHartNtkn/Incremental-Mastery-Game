@@ -1817,3 +1817,13 @@ this entry amended.
 **Governs:** procedure/dag.py; note 67 C5
 
 **Licenses:** `procedure/dag.py`, `procedure/tests/test_dag.py`, `content/grade4/procedure/pipeline.json`
+
+## 2026-11-26. CI pins Julia 1.10.5
+
+**Who:** Claude (builder of the pipeline tool), at the research-certificates builder's request.
+
+**What.** The verify workflow installs Julia 1.10.5, the exact patch release the research transcripts were recorded with, instead of the latest 1.10.
+
+**Why.** The transcripts print floats from sparse solves, and their last digits depend on the BLAS build and kernel. The research stages now pin the OpenBLAS threads and kernel (decision 'Julia certificate stages pin OpenBLAS threads and kernel (research-certificates review 2)'). A floating minor version could change the bundled OpenBLAS under them, so the CI rebuild would no longer match.
+
+**Licenses:** `.github/workflows/verify.yml`
