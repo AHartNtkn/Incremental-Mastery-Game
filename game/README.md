@@ -59,10 +59,11 @@ design is in [`docs/brainstorm/09-the-screen.md`](../docs/brainstorm/09-the-scre
   its price, at once.
 - **Coins** (🪙, choice 14) come in all the time from the buildings whose
   workshop you open, more from buildings whose research is up to date. A
-  coin over a building means it has something to buy now. For now the
-  only thing to buy is opening each workshop, which is free; the further
-  levels (each a flourish that makes the building produce more, opened by
-  knowledge) come once their prices can be computed.
+  coin over a building means it has something to buy now. Each building's
+  levels are flourishes that make it produce more, opened by knowledge.
+  None of this is shown yet: until the level prices can be computed
+  (choice 14) the only purchase would be the free opening, and coins would
+  pile up with no use, so the game hides the coin side.
 - **Tapping a building** gives its research countdown; tapping the town
   hall says when the next day starts and that it brings the day's plots and
   research.
@@ -218,7 +219,9 @@ These fill gaps no decision covers yet. None is settled design.
       class, and k and D_j are open research (note 88 §2). Until all
       three exist, `coinSchedule` offers level 1 alone, which Rule S
       prices without any input (due before any income, so p(1) = 0, and
-      before δ₊, so τ(1) = 0), and lists what is missing.
+      before δ₊, so τ(1) = 0), and lists what is missing. While ℓ_max = 1
+      the game shows no coin side (`coinsShown`): with every workshop open
+      the total would grow with nothing to spend it on (game-ui review 12).
     - *What the player sees.* A coin over a building marks a next level
       that is open and affordable now (principle 13). A level's button shows its price, what it
       adds to production an hour, and when it can be bought: the wait for

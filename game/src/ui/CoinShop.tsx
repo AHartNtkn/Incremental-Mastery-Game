@@ -80,7 +80,7 @@ export function BuildingCoins({ g, nodes, n, researchAdds, onBuy }: { g: GameSta
   return (
     <div className="shop">
       {own > 0 && <span>{`🏭 +${coins(perHour(own))} an hour${researchAdds && perHour(researchAdds) >= 0.5 ? `, next research adds +${coins(perHour(researchAdds))}` : ""}`}</span>}
-      {next ? <LevelButton g={g} nodes={nodes} n={n} item={next} onBuy={onBuy} /> : maxLevel() > 1 && <span>{`All ${maxLevel()} levels built.`}</span>}
+      {next ? <LevelButton g={g} nodes={nodes} n={n} item={next} onBuy={onBuy} /> : <span>{`All ${maxLevel()} levels built.`}</span>}
     </div>
   );
 }

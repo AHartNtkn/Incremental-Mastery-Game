@@ -10,7 +10,7 @@ import {
 import { Town, plotPositions, wonderPosition, type Bubble, type PlotView } from "./Town";
 import { Card, inspiration } from "./Card";
 import { BuildingCoins, CoinHud, coins, flourishOf } from "./CoinShop";
-import { canBuy, setCoinSchedule, type CoinItem } from "../core/coins";
+import { canBuy, coinsShown, setCoinSchedule, type CoinItem } from "../core/coins";
 import { coinSchedule } from "../core/coin-schedule";
 import { countdown, dayBar, inflowForecast, researchBar, untilRipe } from "./clock";
 
@@ -117,7 +117,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       fill: bubble ? 1 : bar?.fill ?? 0, barLabel: bar ? `${ICON.research} ${countdown(bar.left)}` : site === "built" && !bubble && forecastDone ? `${ICON.research} –` : undefined,
       growth: m ? Math.min(4, Math.log2(1 + m.s / 4)) : 0,
       flourishes: Array.from({ length: g.coins.levels[n.id] ?? 0 }, (_, k) => flourishOf(k + 1).icon),
-      buyable: site === "built" && canBuy(g.coins, n.id),
+      buyable: coinsShown() && site === "built" && canBuy(g.coins, n.id),
     }];
   });
 
@@ -200,14 +200,14 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           <span className="rate">{`${ICON.day} New day in ${countdown(day.left)}`}</span>
         </div>
         {choices.length > left && <div className="rate">{`${ICON.build} Build ${left} of these ${choices.length} today.`}</div>}
-        <CoinHud g={g} nodes={nodes} />
+        {coinsShown() && <CoinHud g={g} nodes={nodes} />}
         {gain && <div key={gain.k} className="gain">{gain.text}</div>}
       </div>
       {peek && byId.get(peek.id) && (
         <div className="peek" role="status">
           <b>{byId.get(peek.id)!.title}</b>
           <span>{peekText(peek.id)}</span>
-          {g.sites[peek.id] === "built" && (
+          {g.sites[peek.id] === "built" && coinsShown() && (
             <BuildingCoins g={g} nodes={nodes} n={byId.get(peek.id)!} researchAdds={reviewReward(g, byId.get(peek.id)!, nodes).coinsPerDay} onBuy={buyCoin} />
           )}
         </div>

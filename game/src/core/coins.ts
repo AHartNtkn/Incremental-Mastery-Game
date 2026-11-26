@@ -51,6 +51,10 @@ export const currentSchedule = () => schedule;
 /** ℓ_max: the levels of every building's line. */
 export const maxLevel = () => schedule.levels.length;
 
+/** Whether coins have any use yet: a level past the opening exists to buy. Until then the game shows no
+ *  coin side at all (game-ui review 12, principle 13: a currency with nothing to spend it on is noise). */
+export const coinsShown = () => maxLevel() > 1;
+
 export const levelOf = (c: Coins, id: string) => c.levels[id] ?? 0;
 
 /** The puzzle factor F = 1 + Σ_p B_p (rule B): no puzzles exist yet. */

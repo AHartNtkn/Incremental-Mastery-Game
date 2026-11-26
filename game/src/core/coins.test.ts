@@ -4,7 +4,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { recall, S0, TARGET, type Memory } from "./memory";
 import {
-  accrue, buildingIncome, buyItem, canBuy, collectKnowledge, income, maxLevel, newCoins, price, setCoinSchedule, startKnowledge, threshold, unlocked, type Coins,
+  accrue, buildingIncome, buyItem, canBuy, coinsShown, collectKnowledge, income, maxLevel, newCoins, price, setCoinSchedule, startKnowledge, threshold, unlocked, type Coins,
 } from "./coins";
 import { coinSchedule } from "./coin-schedule";
 import { COIN_BASE_PRODUCTION } from "./constants.generated";
@@ -56,10 +56,12 @@ describe("levels (Rule S)", () => {
   it("offers only the free opening while the schedule's inputs are missing", () => {
     setCoinSchedule(coinSchedule({}));
     expect(maxLevel()).toBe(1);
+    expect(coinsShown()).toBe(false);
     expect(canBuy({ ...newCoins(0), levels: {} }, n.id)).toBe(true);
     expect(canBuy({ ...newCoins(0), levels: { [n.id]: 1 } }, n.id)).toBe(false);
     setCoinSchedule(coinSchedule({ path: { returns: Array.from({ length: MAX_LEVEL }, (_, j) => ({ mbar: 1, L: j })), buildings: [{ id: n.id, at: 0 }], monuments: [], puzzles: [] }, k: K }));
     expect(maxLevel()).toBe(MAX_LEVEL);
+    expect(coinsShown()).toBe(true);
   });
 
   it("opens every workshop free (p(1) = δ₋ · Y_ref(t₁) = 0) with no knowledge needed", () => {
