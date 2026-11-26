@@ -214,13 +214,19 @@ the one slot's weight, ½ each (H4, as amended).
   by the readings of note 65 K1: a configuration where two of its points
   are within the margin of one place, a point is within the margin of a
   drawn segment the statement does not put it on, or two drawn segments
-  through a point are within the margin of one straight line, or a figure
-  the statement speaks of by its area has no point at least the margin
-  inside every side ([note 71](../../docs/theory/71-a-figures-inside-resolution.md) N1), is left out
+  through a point are within the margin of one straight line, is left out
   (`productions.box_check`, `item_readings`), unless a family's snap puts
   the figure on that relation and states it. The item's figure is the
   given points and lines with the construction the statement fixes, never
-  what a method draws.
+  what a method draws. No other reading cuts the box: a figure's inside
+  is read only through its points ([note 73](../../docs/theory/73-readings-through-known-lines-resolution.md) P1).
+  Every bound a family states on its figure or its parameters (a ratio of
+  lengths, two angles the statement makes unequal, a convex or simple
+  figure, the angles round a point) is declared in `families.json`
+  "bounds" and applied by the box (`productions.stated_bounds`,
+  `param_bounds`); the prose constraint states its reason. The sweeps and
+  stop grids are built from the same declarations (`tools/sweep.py`, the
+  pipeline's sweep stage).
 - A construction the item's hypothesis states as made ("if AD be joined",
   "perpendiculars be let fall", "the middle points are joined") is part of
   the given figure: its lines are given segments, and what the hypothesis

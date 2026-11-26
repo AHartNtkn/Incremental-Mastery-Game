@@ -321,15 +321,22 @@ def box_check(givens):
     one of the item's readings within the margin (note 65 K1, note 70 L1): a
     relation the family declares has been snapped to and stated before this
     runs (note 70 L2)."""
+    fam = BOX.get("family") or {}
+    ren = _given_names(fam, {k for k, v in givens.items() if is_point(v)})
     for pts_ in BOX.get("collapse") or []:
+        # after the one name a place takes (note 60 E2; trace review 12 M1)
+        pts_ = [ren.get(c, c) for c in pts_]
+        assert "*" in pts_ or all(is_point(givens.get(c)) for c in pts_), f"the collapse {''.join(pts_)} names a point the figure lacks"
         d = collapse_gap(givens, pts_)
         if within_margin(d):
             raise OutsideBox(f"{''.join(pts_)} {d:.3f}° from one straight line, within the margin (note 61 F4)")
-    fam = BOX.get("family") or {}
     for poly in named_figures(givens, fam):
         r = side_ratio(givens, poly)
         if r < 0.2 - 1e-9:
             raise OutsideBox(f"the sides of {poly} have a ratio of {r:.3f}, under the domain's 1/5 (note 65 K4)")
+    for ok, what, _ in stated_bounds(givens, fam):
+        if not ok:
+            raise OutsideBox(f"{what} (the family's stated bounds; note 70 L5)")
     extra = statement_figure(givens, fam)
     answer = BOX.get("answer")
     a = answer(givens) if answer else None
@@ -337,67 +344,9 @@ def box_check(givens):
         extra["pts"].update(a.get("pts", {}))
         extra["segs"] += a.get("segs", [])
         extra["lines"] += a.get("lines", [])
-    for d, what in item_readings(givens, extra, regions=area_regions(fam)):
+    for d, what in item_readings(givens, extra):
         if within_margin(d):
             raise OutsideBox(f"the item's reading {what} is {d:.3f}° from its boundary, within the margin, and no declared relation holds it (note 65 K1; note 64 J3-J4)")
-
-
-def area_regions(family):
-    """The figures the statement speaks of by their area (note 71 N1): the
-    triangles and four-sided figures its goal compares ("t:", "q:"), the one
-    every equivalent statement of the goal names, and the figure a line is
-    asked to divide ("divides_through")."""
-    goal = family.get("goal") or []
-
-    def terms(x):
-        if isinstance(x, str):
-            return {x[2:]} if x[:2] in ("t:", "q:") else set()
-        if isinstance(x, dict):
-            return set().union(*(terms(v) for v in x.values())) if x else set()
-        if isinstance(x, list):
-            return set().union(*(terms(v) for v in x)) if x else set()
-        return set()
-    if isinstance(goal, dict) and "any" in goal:
-        alts = [terms(a) for a in goal["any"]]
-        return sorted(set.intersection(*alts)) if alts else []
-    if isinstance(goal, dict) and "pred" in goal:
-        return [goal["args"][0]] if goal["pred"] == "divides_through" else []
-    return sorted(terms(goal))
-
-
-def depth(ps):
-    """How far inside a convex figure a point can be from every side: the
-    largest r with a point at least r from each side's straight line (the
-    centre of the largest circle inside it). None where the corners, in
-    order, do not make a convex figure."""
-    n = len(ps)
-    turns = [cross(sub(ps[(i + 1) % n], ps[i]), sub(ps[(i + 2) % n], ps[(i + 1) % n])) for i in range(n)]
-    if not (all(t > 0 for t in turns) or all(t < 0 for t in turns)):
-        return None
-    sg = 1 if turns[0] > 0 else -1
-    rows = []                       # inward unit normal and offset of each side
-    for i in range(n):
-        a, b = ps[i], ps[(i + 1) % n]
-        d = sub(b, a)
-        L = math.hypot(*d)
-        nx, ny = -sg * d[1] / L, sg * d[0] / L
-        rows.append((nx, ny, nx * a[0] + ny * a[1]))
-    best = 0.0
-    for i in range(n):
-        for j in range(i):
-            for k in range(j):
-                (a1, b1, c1), (a2, b2, c2), (a3, b3, c3) = rows[i], rows[j], rows[k]
-                # n·x - r = c for the three sides
-                det = a1 * (b2 * -1 - (-1) * b3) - b1 * (a2 * -1 - (-1) * a3) + -1 * (a2 * b3 - b2 * a3)
-                if abs(det) < 1e-15:
-                    continue
-                dx = c1 * (b2 * -1 - (-1) * b3) - b1 * (c2 * -1 - (-1) * c3) + -1 * (c2 * b3 - b2 * c3)
-                dy = a1 * (c2 * -1 - (-1) * c3) - c1 * (a2 * -1 - (-1) * a3) + -1 * (a2 * c3 - c2 * a3)
-                dr = a1 * (b2 * c3 - c2 * b3) - b1 * (a2 * c3 - c2 * a3) + c1 * (a2 * b3 - b2 * a3)
-                x, y, r = dx / det, dy / det, dr / det
-                if r > best and all(nx * x + ny * y - c >= r - 1e-12 for nx, ny, c in rows):
-                    best = r
-    return best
 
 
 def named_figures(givens, family):
@@ -405,12 +354,15 @@ def named_figures(givens, family):
     strings of corners in order; "corners" is every given point, in the
     order of its letters (note 65 K4)."""
     m = {k for k, v in givens.items() if is_point(v)}
+    ren = _given_names(family, m)
     out = []
     for poly in (family.get("figure") or {}).get("named", []):
         if poly == "corners":
             poly = "".join(sorted(m))
-        if all(c in m for c in poly):
-            out.append(poly)
+        # after the one name a place takes (note 60 E2; trace review 12 M1)
+        poly = "".join(ren.get(c, c) for c in poly)
+        assert all(c in m for c in poly), f"the named figure {poly} has a corner the figure lacks"
+        out.append(poly)
     return out
 
 
@@ -451,6 +403,167 @@ def construct_point(kind, args, m):
     raise ValueError(kind)
 
 
+def stated_bounds(givens, family):
+    """Each bound the family states on its given figure (families.json
+    "bounds"; trace review 12 S3), as (holds, what it reads):
+    - {"length": L, "range": [lo, hi]}: a length;
+    - {"ratio": [L1, L2], "range": [lo, hi]}: the ratio L1/L2;
+    - {"angles": poly, "range": [lo, hi]}: every angle of the figure;
+    - {"convex": poly}, {"simple": poly}, {"round": V, "range": [lo, hi]}:
+      a figure with no re-entrant angle, one whose sides do not cross, the
+      angles between the lines from V taken in turn;
+    - {"differ": [X, Y]}: two angles the statement makes unequal, by
+      note 61 F4: their difference within the margin is the excluded
+      relation, and the box leaves it out.
+    A length is two point names ("AB", their distance) or a point and a
+    line ("D|AB", the point's gap from it); an angle is "a:XYZ" or "R". A
+    bound naming a point the figure lacks is an error, never a skip. Each
+    entry is (holds, what it reads, its measure: the length, ratio, least
+    angle between lines in turn, or difference of angles; None for a
+    convex or simple figure, whose boundary is a collapse)."""
+    m = {k: tuple(v["at"]) for k, v in givens.items() if is_point(v)}
+    # after the one name a place takes (note 60 E2; trace review 12 M1)
+    for gone, keep in _given_names(family, m).items():
+        m[gone] = m[keep]
+
+    def length(x):
+        if "|" in x:
+            p_, l_ = x.split("|")
+            return _off_line(m[l_[0]], m[l_[1]], m[p_])
+        return dist(m[x[0]], m[x[1]])
+
+    def angle(x):
+        if x == "R":
+            return 90.0
+        a, v, b = x[2:]
+        u, w = sub(m[a], m[v]), sub(m[b], m[v])
+        return math.degrees(math.acos(max(-1.0, min(1.0, dot(u, w) / (math.hypot(*u) * math.hypot(*w))))))
+    def corners(x):
+        return "".join(sorted(m)) if x == "corners" else x
+
+    def turns(poly):
+        n = len(poly)
+        return [cross(sub(m[poly[(i + 1) % n]], m[poly[i]]), sub(m[poly[(i + 2) % n]], m[poly[(i + 1) % n]])) for i in range(n)]
+    out = []
+    for b in family.get("bounds") or []:
+        if "param_ratio" in b:
+            continue                    # read on the parameters (param_bounds)
+        if "convex" in b:
+            poly = corners(b["convex"])
+            n = len(poly)
+            t_ = turns(poly)
+            # turning one way at every corner, and once round in all (a star
+            # turns the same way at every corner, but more than once round)
+            whole = sum(math.degrees(math.atan2(cross(u, w), dot(u, w))) for u, w in
+                        ((sub(m[poly[(i + 1) % n]], m[poly[i]]), sub(m[poly[(i + 2) % n]], m[poly[(i + 1) % n]])) for i in range(n)))
+            ok = (all(x > 0 for x in t_) or all(x < 0 for x in t_)) and abs(abs(whole) - 360) < 1e-6
+            out.append((ok, f"{poly} is not a figure without re-entrant angles", None))
+            continue
+        if "simple" in b:
+            poly = corners(b["simple"])
+            n = len(poly)
+            sides = [(m[poly[i]], m[poly[(i + 1) % n]]) for i in range(n)]
+            cut = any(opposite_sides(sides[i][0], sides[i][1], *sides[j]) and opposite_sides(sides[j][0], sides[j][1], *sides[i])
+                      for i in range(n) for j in range(i + 2, n) if not (i == 0 and j == n - 1))
+            out.append((not cut, f"two sides of {poly} cross", None))
+            continue
+        if "angles" in b:
+            poly = corners(b["angles"])
+            lo, hi = b["range"]
+            n = len(poly)
+            angs = [angle("a:" + poly[i - 1] + poly[i] + poly[(i + 1) % n]) for i in range(n)]
+            out.append((all(lo - 1e-9 <= x <= hi + 1e-9 for x in angs), f"an angle of {poly} outside [{lo}, {hi}]", (min(angs), max(angs))))
+            continue
+        if "round" in b:
+            v = b["round"]
+            arms = sorted((math.degrees(math.atan2(*reversed(sub(m[k], m[v])))) % 360, k) for k in m if k != v)
+            lo, hi = b["range"]
+            gaps = [((arms[(i + 1) % len(arms)][0] - arms[i][0]) % 360) for i in range(len(arms))]
+            out.append((all(lo - 1e-9 <= g_ <= hi + 1e-9 for g_ in gaps), f"an angle between lines in turn round {v} outside [{lo}, {hi}]",
+                        (min(gaps), max(gaps))))
+            continue
+        if "differ" in b:
+            d = abs(angle(b["differ"][0]) - angle(b["differ"][1]))
+            out.append((not within_margin(d), f"{b['differ'][0]} and {b['differ'][1]} {d:.3f}° apart, within the margin of equal", d))
+            continue
+        lo, hi = b["range"]
+        if "ratio" in b:
+            v_, name = length(b["ratio"][0]) / length(b["ratio"][1]), f"{b['ratio'][0]}/{b['ratio'][1]}"
+        else:
+            v_, name = length(b["length"]), b["length"]
+        ok = (lo is None or v_ >= lo - 1e-9) and (hi is None or v_ <= hi + 1e-9)
+        out.append((ok, f"{name} is {v_:.4f}, outside [{lo}, {hi}]", v_))
+    return out
+
+
+def param_bounds(params, family):
+    """The bounds the family states on its parameters, read before the figure
+    is made (a figure that cannot be made from them is no figure of the
+    family): each parameter within its declared range, and each
+    {"param_ratio": [p, q], "range": [lo, hi]} of families.json "bounds".
+    Read again after a snap, so that a snap is closed under them (note 70
+    L2; trace review 12 M2). Returns [(holds, what, value)]."""
+    out = []
+    for k, spec in (family.get("params") or {}).items():
+        if "range" in spec and k in params and isinstance(params[k], (int, float)):
+            lo, hi = spec["range"]
+            out.append((lo - 1e-9 <= params[k] <= hi + 1e-9, f"{k} is {params[k]:.5f}, outside its range [{lo}, {hi}]", params[k]))
+    for b in family.get("bounds") or []:
+        if "param_ratio" in b:
+            a, c = b["param_ratio"]
+            lo, hi = b["range"]
+            v_ = abs(params[a] / params[c])
+            out.append(((lo is None or v_ >= lo - 1e-9) and (hi is None or v_ <= hi + 1e-9), f"{a}/{c} is {v_:.4f}, outside [{lo}, {hi}]", v_))
+    return out
+
+
+def goal_lines(goal):
+    """The straight lines the conclusion names (note 70 L1; trace review 12
+    S2), as pairs of point names: the segment of each "s:"/"S:" term, the
+    arms of each "a:" term, the sides of each "t:"/"q:" term and of a "pg"
+    or "sq" figure, each line of a "par" fact. Where the goal is one of
+    several statements ("any"), the lines every one of them names; a goal
+    stated by a predicate names none. The box draws those whose points are
+    in the item's figure (`statement_figure`)."""
+    out = []
+
+    def add(a, b):
+        if a != b and (a, b) not in out and (b, a) not in out:
+            out.append((a, b))
+
+    def go(x):
+        if isinstance(x, str):
+            k, _, v = x.partition(":")
+            if k in ("s", "S") and len(v) == 2:
+                add(v[0], v[1])
+            elif k == "a" and len(v) == 3:
+                add(v[1], v[0]); add(v[1], v[2])
+            elif k in ("t", "q") and len(v) >= 3:
+                for i in range(len(v)):
+                    add(v[i], v[(i + 1) % len(v)])
+        elif isinstance(x, list):
+            if len(x) == 3 and x[0] == "par" and all(isinstance(y, str) for y in x[1:]):
+                add(*x[1]); add(*x[2])
+            elif len(x) == 2 and x[0] in ("pg", "sq") and isinstance(x[1], str):
+                v = x[1]
+                for i in range(len(v)):
+                    add(v[i], v[(i + 1) % len(v)])
+            else:
+                for y in x:
+                    go(y)
+    if isinstance(goal, dict):
+        if "any" in goal:
+            alts = []
+            for g in goal["any"]:
+                out.clear(); go(g); alts.append({frozenset(p) for p in out})
+            out.clear()
+            common = set.intersection(*alts) if alts else set()
+            return [tuple(sorted(p)) for p in sorted(common, key=sorted)]
+        return []
+    go(goal)
+    return out
+
+
 def statement_figure(givens, family):
     """The points and lines the statement fixes beyond the givens (note 70
     L1): each declared construction (families.json "construct"), the lines
@@ -489,9 +602,10 @@ def statement_figure(givens, family):
     fig = family.get("figure") or {}
     allp = {**m, **pts}
     segs_ = []
-    for x in fig.get("draws", []):
+    given = {frozenset(v["seg"]) for v in givens.values() if isinstance(v, dict) and "seg" in v}
+    for x in list(fig.get("draws", [])) + goal_lines(family.get("goal")):
         a, b = r(x[0]), r(x[1])
-        if a in allp and b in allp and a != b:
+        if a in allp and b in allp and a != b and {a, b} not in given and (a, b) not in segs_ and (b, a) not in segs_:
             segs_.append((a, b))
     s_ = figure_scale(givens)
     ext = fig.get("extents", [])
@@ -525,7 +639,7 @@ def item_figure(givens, answer=None):
     return m, segs_, lines
 
 
-def item_readings(givens, answer=None, regions=()):
+def item_readings(givens, answer=None):
     """Every reading of the item's figure, by note 64 J2's forms, as
     (degrees from its boundary, what it reads) (note 65 K1):
     (a) every two points, by their distance;
@@ -533,10 +647,9 @@ def item_readings(givens, answer=None, regions=()):
         on, where its foot falls within the segment, by its gap;
     (c) every point where two drawn segments on different straight lines
         meet, with their far ends, unless the figure puts the three on one
-        line, by the bend;
-    (d) every figure in `regions` (those the statement speaks of by their
-        area), by its depth (note 71 N1).
-    Fixed by the item alone: nothing a method draws enters it."""
+        line, by the bend.
+    No other form is read: a figure's inside is read only through its
+    points (note 73 P1, withdrawing note 71's reading (d)). Fixed by the item alone: nothing a method draws enters it."""
     m, segs_, lines = item_figure(givens, answer)
     s_ = figure_scale(givens)
     on_one = lambda *xs: any(set(xs) <= L for L in lines)
@@ -571,13 +684,6 @@ def item_readings(givens, answer=None, regions=()):
                 if x == y or on_one(*sx, *sy) or on_one(x, K, y):
                     continue
                 out.append((bend_deg(m[x], m[K], m[y], s_), f"{x}{K}{y} a triangle"))
-    # (d) every figure the statement speaks of by its area, by its depth: a
-    # point read inside it is at least the margin from each side (note 71 N1)
-    for poly in regions:
-        if all(c in m for c in poly):
-            r = depth([m[c] for c in poly])
-            if r is not None:
-                out.append((gap_deg(r, s_), f"the inside of {poly}"))
     return out
 
 
@@ -652,6 +758,37 @@ def bend_deg(p, q, r, s):
     return gap_deg(best[1] * math.sin(math.radians(theta)), s)
 
 
+def _through_known_line(trip, ask, s_):
+    """A reading of whether three points lie on one straight line, where two
+    of them lie on a straight line the trace holds that does not hold the
+    third, is the reading of whether the third lies on that line (two points
+    fix a line): charged to that relation and measured as three points on one
+    line, by the bend over the third point and the two farthest-apart points
+    the trace names on that line (note 73 P2). Every such line, and the
+    reading in its own form, are one relation, read where it shows most: the
+    largest of them. None where no line the trace holds applies."""
+    k = READING.get("known")
+    if k is None:
+        return None
+    m, lines = k
+    ns = [place_of(x, m) for x in trip]
+    if None in ns or len(set(ns)) < 3:
+        return None
+    best = None
+    for i in range(3):
+        z, a, b = ns[i], ns[(i + 1) % 3], ns[(i + 2) % 3]
+        for L in lines:
+            if a in L and b in L and z not in L:
+                on_l = [n for n in L if n in m]
+                far = max(((u, w) for u in on_l for w in on_l if u < w), key=lambda uw: dist(m[uw[0]], m[uw[1]]))
+                d = bend_deg(m[far[0]], m[far[1]], m[z], s_)
+                best = d if best is None else max(best, d)
+    if best is None:
+        return None
+    x, a, b = trip if ask is None else [trip[i] for i in (ask, (ask + 1) % 3, (ask + 2) % 3)]
+    return max(best, bend_deg(x, a, b, s_) if ask is None else off_line_deg(x, a, b, s_))
+
+
 def collinear(p, q, r, ask=None):
     """p, q, r on one straight line. Where the reading asks whether one of
     them (`ask`, its index 0-2) lies on the line of the other two, it is
@@ -660,7 +797,10 @@ def collinear(p, q, r, ask=None):
     on = abs(cross(sub(q, p), sub(r, p))) < EPS * max(1.0, dist(p, q) * dist(p, r))
     if not on and READING["log"] is not None:
         s_ = READING["scale"] or 1.0
-        if ask is None:
+        held = _through_known_line((p, q, r), ask, s_)
+        if held is not None:
+            _read("off a line", held, (p, q, r))
+        elif ask is None:
             _read("off a line", bend_deg(p, q, r, s_), (p, q, r))
         else:
             x, a, b = [(p, q, r)[i] for i in (ask, (ask + 1) % 3, (ask + 2) % 3)]
@@ -758,8 +898,11 @@ def between(p, b, q):
 
 def side(p, a, b):
     c = cross(sub(b, a), sub(p, a))
-    if abs(c) >= EPS:
-        _read("side of a line", _gap_deg(_off_line(a, b, p)), (a, b, p))
+    if abs(c) >= EPS and READING["log"] is not None:
+        # its boundary is p on the line ab, measured as that reading is
+        # (note 64 J2; note 73 P2)
+        held = _through_known_line((a, b, p), 2, READING["scale"] or 1.0)
+        _read("side of a line", _gap_deg(_off_line(a, b, p)) if held is None else held, (a, b, p))
     return 0 if abs(c) < EPS else (1 if c > 0 else -1)
 
 
@@ -1064,7 +1207,11 @@ def _area_split_quad(v):
         READING["log"] = log
     for i in range(n):
         a, b = P[i], P[(i + 1) % n]
-        _read("a cut inside the figure", _gap_deg(max(_off_line(a, b, xy(p)), _off_line(a, b, xy(q)))), (a, b, xy(p), xy(q)))
+        # each end's place off the side's line, measured as that reading is
+        # (note 73 P2)
+        held = [_through_known_line((a, b, xy(e)), 2, READING["scale"] or 1.0) for e in (p, q)]
+        _read("a cut inside the figure", max(_gap_deg(_off_line(a, b, xy(e))) if h is None else h for e, h in zip((p, q), held)),
+              (a, b, xy(p), xy(q)))
     assert inside, "the cut lies along a side"
     # walk the boundary from p to q and back
     def walk(w1, pt1, w2, pt2):
@@ -1100,7 +1247,7 @@ def _par_on_line(v):
     P_, K, E_ = names(v[1:4])
     assert f[0] == "par" and "".join(sorted(P_ + K)) in (f[1], f[2])
     other = f[2] if "".join(sorted(P_ + K)) == f[1] else f[1]
-    assert collinear(xy(p), xy(k), xy(e)) and dist(xy(p), xy(e)) > EPS
+    assert collinear(xy(p), xy(k), xy(e), ask=2) and dist(xy(p), xy(e)) > EPS
     return par(P_ + E_, other)
 
 
@@ -1622,8 +1769,8 @@ def _I26(v):
 def _on_two_lines(a, b, e, c, d, f):
     """E is on the straight line AB and F on CD, each line given by two points
     (read in that order, so that a binding that fails is refused early)."""
-    return (dist(xy(a), xy(b)) > EPS and collinear(xy(a), xy(b), xy(e))
-            and dist(xy(c), xy(d)) > EPS and collinear(xy(c), xy(d), xy(f)) and dist(xy(e), xy(f)) > EPS)
+    return (dist(xy(a), xy(b)) > EPS and collinear(xy(a), xy(b), xy(e), ask=2)
+            and dist(xy(c), xy(d)) > EPS and collinear(xy(c), xy(d), xy(f), ask=2) and dist(xy(e), xy(f)) > EPS)
 
 
 def _alt_config(a, b, c, d, e, f):
@@ -1920,7 +2067,7 @@ def _I37_38(v):
     extras(v, 8)
     m = coords(v)
     for p_ in (x2, y2):
-        assert collinear(xy(x1), xy(y1), xy(p_))
+        assert collinear(xy(x1), xy(y1), xy(p_), ask=2)
     assert fp[0] == "par"
     l1, l2 = fp[1], fp[2]
     ok = False
@@ -1968,7 +2115,7 @@ def _I39_40(v, same):
     assert ({X1, Y1} == {X2, Y2}) == same, "I.39 is on the same base, I.40 on equal bases"
     fb = one_fact(v[1])
     for p_ in (x2, y2):
-        assert collinear(xy(x1), xy(y1), xy(p_))
+        assert collinear(xy(x1), xy(y1), xy(p_), ask=2)
     assert same_side(xy(v1), xy(v2), xy(x1), xy(y1))
     assert f == eq([tri(X1, Y1, V1)], [tri(X2, Y2, V2)])
     if {X1, Y1} != {X2, Y2}:
@@ -2163,7 +2310,7 @@ def _inside(v):
     V, Y, Z, X = v
     assert all(is_point(p) for p in v)
     vv, y, z, x = (xy(p) for p in v)
-    assert triangle(y, vv, z) and not collinear(vv, y, x) and not collinear(vv, z, x)
+    assert triangle(y, vv, z) and not collinear(vv, y, x, ask=2) and not collinear(vv, z, x, ask=2)
     if inside_angle(x, y, vv, z):
         return "inside"
     if inside_angle((2 * vv[0] - x[0], 2 * vv[1] - x[1]), y, vv, z):
@@ -2181,21 +2328,29 @@ def _ray(v):
     V, A, X = v
     assert all(is_point(p) for p in v)
     vv, a, x = xy(V), xy(A), xy(X)
-    assert collinear(vv, a, x) and dist(vv, a) > EPS and dist(vv, x) > EPS
+    assert collinear(vv, a, x, ask=2) and dist(vv, a) > EPS and dist(vv, x) > EPS
     return "same" if on_ray(x, vv, a) else "opposite"
 
 
 reg("rec.ray", "recognize", arity=3, run=_ray)
 
 
-def _place_on(at, a, b, A, B, at_a=None, at_b=None):
+def _place_on(at, a, b, A, B, at_a=None, at_b=None, measured=False):
     """Where the place `at`, on the straight line AB, lies: at A, at B, between
     them, beyond B or beyond A. `at_a`, `at_b` say whether it is at A or B
-    when another test decides that better than the distance."""
+    when another test decides that better than the distance. `measured`:
+    those two tests are readings already logged, the order's boundaries, so
+    the order is not measured again by distance (note 64 J1; note 73 P3)."""
     if same_place(at, a) if at_a is None else at_a:
         return f"at {A}"
     if same_place(at, b) if at_b is None else at_b:
         return f"at {B}"
+    if measured:
+        log, READING["log"] = READING["log"], None
+        try:
+            return _place_on(at, a, b, A, B, False, False)
+        finally:
+            READING["log"] = log
     if between(a, at, b):
         return f"between {A} and {B}"
     return f"beyond {B}" if on_ray(at, a, b) else f"beyond {A}"
@@ -2225,8 +2380,8 @@ def _meets(v):
     # reading is the end's gap from the other line (note 64 J2; trace review
     # 10 M4)
     on = lambda X, A, B: incident(data, X, A, B)
-    return (f"{_place_on(at, p, k, P_['pt'], K['pt'], on(P_, C, D), on(K, C, D))}, "
-            f"{_place_on(at, c, d, C['pt'], D['pt'], on(C, P_, K), on(D, P_, K))}")
+    return (f"{_place_on(at, p, k, P_['pt'], K['pt'], on(P_, C, D), on(K, C, D), measured=True)}, "
+            f"{_place_on(at, c, d, C['pt'], D['pt'], on(C, P_, K), on(D, P_, K), measured=True)}")
 
 
 def _places(A, B):
@@ -2298,7 +2453,7 @@ def free_place_ok(rule, v, at0, at):
     start, and on the ray from the start where only that ray is made."""
     o, ray = FREE_ON[rule]
     O = xy(v[o])
-    if same_place(at, O) or not collinear(O, at0, at):
+    if same_place(at, O) or not collinear(O, at0, at, ask=2):
         return False
     return on_ray(at, O, at0) if ray else True
 
@@ -2406,7 +2561,7 @@ def _want_I11(v, n):
     is A) and the new point is right."""
     m_, a, b = v
     M, A, B = map(xy, v)
-    assert collinear(A, B, M) and dist(A, B) > EPS, "I.11: the point is on the line"
+    assert collinear(A, B, M, ask=2) and dist(A, B) > EPS, "I.11: the point is on the line"
     u = sub(B, A)
     at = (M[0] - u[1], M[1] + u[0])
     other = b["pt"] if same_place(M, A) else a["pt"]
@@ -2635,7 +2790,7 @@ DECL = {
     "ax.whole_part_sum": ([[F]], None),
     "ax.absurd": ([[F, F]], {"absurd"}),
     "ax.not_unequal": ([[F, F]], None),
-    "def.circle": ([[OB, PT, PT, PT]], {"=:s"}),
+    "def.circle": ([[OB + ":circle", PT, PT, PT]], {"=:s"}),
     "def.square": ([["fact:sq"]], {"=:s", "=:a"}),
     "def.square_from": ([_P4 + ["fact*"]], {"sq"}),
     "def.parallelogram": ([[PG]], {"par"}),
@@ -2679,7 +2834,7 @@ DECL = {
     "lem.square_figure": ([["fact:sq", PT, PT]], {"=:Sq"}),
     "g.state": ([["fact*"]], None),
     "c.I1": ([[PT, PT]], {"=:s"}),
-    "c.I3": ([[OB] + _P4], {"=:s"}),
+    "c.I3": ([[OB + ":ray"] + _P4], {"=:s"}),
     "c.I3.on": ([_P4 + ["fact:>:s"]], {"=:s"}),
     "c.I9": ([_P3], {"=:a"}),
     "c.I10": ([[PT, PT]], {"=:s"}),
@@ -2727,6 +2882,7 @@ def port_ok(tok, x):
     """Does the input x fit the port token tok (a typed fact port)? Point ports
     are held after the run (`distinct`), so that a point is read only when the
     production reads it."""
+    tok = tok.split("{")[0].rstrip("*")       # a count is the signature's, not the carrier's
     if not tok.startswith("fact:"):
         return True
     f = None if is_point(x) else one_fact(x)
@@ -2846,7 +3002,7 @@ for _r, (_ports, _kinds) in DECL.items():
 PORTS = {
     "g.join": [[PT, PT]],
     "g.circle": [[PT, PT]],
-    "g.produce": [[OB, PT, PT]],
+    "g.produce": [[OB + ":seg", PT, PT]],
     "g.mark": [[OB, OB, "pt{0,None}"]],
     "g.point": [[], [OB, "pt{0,None}"]],
     "plan": [[]],
@@ -2854,10 +3010,11 @@ PORTS = {
     "rec.side": [_P4],
     "rec.inside": [_P4],
     "rec.ray": [_P3],
-    "rec.meets": [_P4 + ["fact{0,None}"]],
-    "rec.foot": [_P3 + ["fact{0,None}"]],
-    "rec.sector": [["pt{4,None}", "fact{0,None}"]],
-    "rec.on_line": [["pt{3,None}", "fact{0,None}"]],
+    "rec.meets": [_P4 + ["fact:line{0,None}"]],
+    "rec.foot": [_P3 + ["fact:=:a{0,None}"]],
+    "rec.sector": [["pt{4,None}", "fact:line{0,None}"]],
+    # a point, then the two ends of each line (as many lines as the letters allow)
+    "rec.on_line": [[PT] + [PT, PT] * k + ["fact:line{0,None}"] for k in range(1, 13)],
 }
 for _r, _ports in PORTS.items():
     PRODUCTIONS[_r]["ports"] = _ports
@@ -2872,7 +3029,10 @@ SORTS = {
     OB: lambda x: isinstance(x, dict) and any(k in x for k in ("seg", "ray", "circle")),
     F: lambda x: bool(facts_of(x)),
 }
-REFINE = {F: lambda x: fact_kind(one_fact(x))}
+# a port's sort is the set of carriers its run accepts (trace review 12 M4):
+# a drawn object refined by its kind, a fact by its kind (a conjunction has
+# none, so a refined fact port refuses it)
+REFINE = {F: lambda x: fact_kind(one_fact(x)), OB: lambda x: next((k for k in ("seg", "ray", "circle") if k in x), None)}
 
 BASE = {k for k, p in PRODUCTIONS.items() if "gesture" in p}
 

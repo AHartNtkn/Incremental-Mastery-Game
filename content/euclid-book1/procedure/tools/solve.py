@@ -68,6 +68,10 @@ def solver(fid):
     end (trace review 5 S1; note 56: the guard runs where the trace is made)."""
     def d(f):
         def run(params):
+            fam = FAMILIES.get(fid, {})
+            for ok, what, _ in P.param_bounds(params, fam):
+                if not ok:
+                    raise OutsideBox(f"{what} (the family's stated bounds)")
             # the figure snaps to an exact relation it fails by less than the
             # margin, in place, so that the caller's check reads the same
             # parameters (note 61 F4)
@@ -80,6 +84,10 @@ def solver(fid):
                 d, k = P.snap_move(pts_(before), pts_(after), P.figure_scale(before))
                 if not P.within_margin(d):
                     raise OutsideBox(f"the snap moves {k} {d:.3f}° at the figure's scale, more than the margin (note 64 J4, note 65 K2)")
+                # a snap is closed under the stated bounds (note 70 L2)
+                for ok, what, _ in P.param_bounds(params, fam):
+                    if not ok:
+                        raise OutsideBox(f"the snap puts {what} (note 70 L2)")
             # the collapses the box leaves out with their margin, tested where
             # the given figure is made (Trace)
             hyp = FAMILIES.get(fid, {}).get("hyp")

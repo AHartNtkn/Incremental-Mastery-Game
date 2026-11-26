@@ -2150,3 +2150,25 @@ Grade 4 writes no such file and is unchanged: its check passes.
 **Why.** The decision 'The scheduler is derived' makes the planner and its memory model the authority, and that model evaluates recall at integer day starts and stamps practice at the next day start. The game stamped practice at the real hour, so the memory the planner read depended on when in the day the player worked. Review game-review-1 F1 measured the consequence: forecasts two to ten days ahead were right 8 of 48 times for a player working at 14:00, against 28 of 28 at 00:00 or 01:00. With the lattice, the reproduction test game/src/core/forecast.test.ts names the planned day for every forecast up to ten days ahead at work hours 0:00, 14:00 and 23:00.
 
 **Governs:** game/src/core/game.ts memory updates; game/README.md choices 6 and 13
+
+## 2026-11-26. Book I: trace review 12 applied
+
+**Who:** Claude, applying note 73 and notes 70, 64, 69 to trace review 12 (content/euclid-book1/reviews/trace-review-12.md, Response)
+
+**What.** - *No reading of a figure's inside* (`productions.item_readings` has readings (a)–(c); `area_regions` and `depth` are removed). Rule implemented: note 73 P1, superseding note 71.
+- *Readings through a line the trace holds* (`productions._through_known_line`, used by `collinear`, `side` and the cut-inside reading of `fig.area_split`): a reading of three points on one line, two of them on a line the trace holds, is measured as the third point on that line, by the bend over that line's farthest named points, the largest where several lines apply. Rule implemented: note 73 P2.
+- *A meeting point's order is not measured twice* (`_place_on(..., measured=True)` in `rec.meets`). Rule implemented: note 73 P3, note 64 J1.
+- *Lines the conclusion names* (`productions.goal_lines`, drawn by `statement_figure`). Rule implemented: note 70 L1 (trace review 12 S2).
+- *Stated bounds as declarations* (families.json "bounds"; `productions.stated_bounds` in `box_check`, `param_bounds` in `solve.solver`, read again after a snap): ratios, lengths, angles of a figure, convex and simple figures, angles round a point, angles the statement makes unequal, parameter ratios and every parameter range. Rule implemented: note 70 L5 and L2 (trace review 12 S3, M2).
+- *Sweeps and stop grids as a tool* (`tools/sweep.py`, the pipeline's sweep stage, writing `sweep.json`): strips built from the declared ranges, named figures and bounds; a draw is placed from the given figure the box receives, and a failure before the box is counted. Rule implemented: note 70 L5 (trace review 12 M5).
+- *One name after renaming* (`named_figures`, `stated_bounds` and the collapses read through `_given_names`; a declared figure the box cannot read is an error). Rule implemented: note 60 E2 (trace review 12 M1).
+- *Point-on-line readings name their point* (seven `collinear` calls pass `ask=`). Rule implemented: note 64 J2 (trace review 12 M3).
+- *Port sorts are what the runs take* (`REFINE` on drawn objects by kind; `g.produce`, `def.circle`, `c.I3` refined; recognitions' fact ports refined to the kinds they read; `rec.on_line` takes a point and pairs of ends). Rule implemented: note 69 §5 (trace review 12 M4).
+- *The domain's angle range* for the two bisector families (1° to 179°). Rule implemented: note 59 D3 (trace review 12 M6).
+- Tests: `test_a_reading_through_a_known_line`, `test_every_collinear_call_names_its_question`, `test_port_sorts_are_what_the_runs_take`.
+
+**Why.** Trace review 12 found a box cut with no reading of the item's figure behind it (note 71's depth), lines of the conclusion missing from the item's figure, stated constraints no code applied, and grids outside the repo. Note 73 settles the first; the rest implement notes 70, 64 and 69 as written.
+
+**Governs:** notes 60, 64, 69, 70, 73
+
+**Licenses:** `content/euclid-book1/procedure/productions.py`, `content/euclid-book1/procedure/pipeline.json`

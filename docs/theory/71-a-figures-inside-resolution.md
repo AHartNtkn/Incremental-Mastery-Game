@@ -1,5 +1,7 @@
 # 71. A figure's inside
 
+> **Superseded by [note 73](73-readings-through-known-lines-resolution.md) P1** (independent trace review 12 S1): reading (d) is withdrawn. A figure's inside is read only through its points, and its thinness is its declared collapse.
+
 **Status:** research (Claude, 2026-11-26); applied. Governs: Book I box (productions.area_regions, depth, item_readings).
 
 2026-11-26. Claude's research. Procedure only: no subject content.

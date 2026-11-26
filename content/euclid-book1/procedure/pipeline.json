@@ -10,7 +10,7 @@
   },
   {
    "id": "trace",
-   "governs": "note 15 §7.16 rules 1-3, 8-12; notes 51-65, 70, 71 (menus at inference sites: note 54)",
+   "governs": "note 15 §7.16 rules 1-3, 8-12; notes 51-65, 70, 73 (menus at inference sites: note 54)",
    "run": [
     [
      "python3",
@@ -28,6 +28,28 @@
    "outputs": [
     "bank/*.json",
     "!bank/anchor.*.json"
+   ]
+  },
+  {
+   "id": "sweep",
+   "governs": "note 70 L5 (sweeps and stop grids on every stated bound, built from the declarations); trace review 12 M5",
+   "run": [
+    [
+     "python3",
+     "tools/sweep.py"
+    ]
+   ],
+   "inputs": [
+    "domain/families.json",
+    "productions.py",
+    "tools/solve.py",
+    "tools/trace.py",
+    "tools/menus.py",
+    "tools/sweep.py",
+    "/procedure/check.py"
+   ],
+   "outputs": [
+    "sweep.json"
    ]
   },
   {

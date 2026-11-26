@@ -348,20 +348,28 @@ class Menus(unittest.TestCase):
         q = solve._snap_about(dict(p))
         self.assertEqual(solve._snap_about(dict(q)), q)
 
-    def test_a_figures_inside_is_read(self):
-        """A figure the statement speaks of by its area is read by its depth:
-        a parallelogram too thin for any point to be read inside it is left
-        out, though its corners pass the angle stop; a wider one is kept
-        (note 71 N1)."""
+    def test_a_reading_through_a_known_line(self):
+        """Whether O lies on AB, where the trace holds O on AC, is whether C
+        lies on AB: measured by the bend over A, C and B, not by O's gap
+        (note 73 P2). A parallelogram whose centre is near its long sides,
+        but whose corners pass the angle stop, is kept, and the stored
+        method passes; nothing reads its inside (note 73 P1)."""
         import solve
-        fam = FAMS["bisect_parallelogram_from_point"]
-        self.assertEqual(P.area_regions(fam), ["ABCD"])
-        self.assertAlmostEqual(P.depth([(0, 0), (2, 0), (2.1, 0.1), (0.1, 0.1)]), 0.05)
-        thin = {"AB": 0.221, "AD": 0.5204, "angle_A_deg": 1.56, "turn_deg": 270, "u": 2.0783, "v": 0.0, "on": ["ABE"]}
-        with self.assertRaises(solve.OutsideBox):
-            solve.SOLVERS["bisect_parallelogram_from_point"](dict(thin))
-        wide = dict(thin, angle_A_deg=30)
-        solve.SOLVERS["bisect_parallelogram_from_point"](dict(wide))
+        a, b, c = (0.0, 0.0), (1.0, 0.0), (2.0, 0.06)
+        o = (1.0, 0.03)
+        old = dict(P.READING)
+        try:
+            P.READING.update(scale=1.0, log=[], known=({"A": a, "B": b, "C": c, "O": o}, [{"A", "O", "C"}, {"A", "B"}]))
+            P.collinear(a, b, o, ask=2)
+            (_, d, _), = P.READING["log"]
+        finally:
+            P.READING.clear(); P.READING.update(old)
+        self.assertAlmostEqual(d, max(P.off_line_deg(o, a, b, 1.0), P.bend_deg(a, c, b, 1.0)))
+        self.assertGreater(d, P.off_line_deg(o, a, b, 1.0))
+        self.assertFalse(hasattr(P, "area_regions"))
+        for p in ({"AB": 0.221, "AD": 0.5204, "angle_A_deg": 1.56, "turn_deg": 270, "u": 1.9, "v": 0.0, "on": ["ABE"]},
+                  {"AB": 0.29263, "AD": 0.59098, "turn_deg": 173.05226, "angle_A_deg": 1.77357, "u": -0.91478, "v": 0.53699}):
+            solve.SOLVERS["bisect_parallelogram_from_point"](dict(p))
 
     def test_a_placement_is_checked_by_position(self):
         """The check places a constructed point by its distance from where
@@ -397,6 +405,40 @@ class Menus(unittest.TestCase):
             P.READING.update(log=None, scale=None)
         off = [d for k, d, _ in log if k == "off a line"]
         self.assertAlmostEqual(off[0], math.degrees(math.asin(0.05)), places=6)
+
+
+    def test_every_collinear_call_names_its_question(self):
+        """Every reading of three points on one line says which point it
+        asks about (a point on a line, by its gap), except the triangle
+        test, which asks whether the three make a triangle (by the bend)
+        (note 64 J2; trace review 12 M3)."""
+        import re
+        src = (HERE.parent / "productions.py").read_text()
+        calls = [(src.count("\n", 0, m.start()) + 1, m.group(0)) for m in re.finditer(r"(?<!def )collinear\([^\n]*", src)]
+        bare = [(n, c) for n, c in calls if "ask=" not in c]
+        self.assertEqual([c for n, c in bare], ["collinear(p, q, r)"])
+        self.assertIn("def triangle(", src.split("\n")[bare[0][0] - 4] + src.split("\n")[bare[0][0] - 3])
+
+    def test_port_sorts_are_what_the_runs_take(self):
+        """A port's sort is the set of carriers its run accepts: a drawn
+        object by its kind, a line's point and pairs of ends, a fact port by
+        the kind it reads (note 69 §5; trace review 12 M4)."""
+        sys.path.insert(0, str(HERE.parents[3] / "procedure"))
+        import construct
+        pt = lambda n: {"pt": n, "at": [0, 0]}
+        seg, ray, circ = {"seg": "AB"}, {"ray": ["A", "B"]}, {"circle": ["A", "B"]}
+        self.assertTrue(construct.fits(P, "g.produce", [seg, pt("A"), pt("B")]))
+        self.assertFalse(construct.fits(P, "g.produce", [circ, pt("A"), pt("B")]))
+        self.assertTrue(construct.fits(P, "def.circle", [circ, pt("A"), pt("B"), pt("C")]))
+        self.assertFalse(construct.fits(P, "def.circle", [ray, pt("A"), pt("B"), pt("C")]))
+        self.assertFalse(construct.fits(P, "c.I3", [seg] + [pt(c) for c in "ABCD"]))
+        line = ["line", "ABC"]
+        self.assertTrue(construct.fits(P, "rec.on_line", [pt(c) for c in "XAB"] + [line]))
+        self.assertTrue(construct.fits(P, "rec.on_line", [pt(c) for c in "XABCD"]))
+        self.assertFalse(construct.fits(P, "rec.on_line", [pt(c) for c in "XABC"]))
+        both = ["and", line, ["line", "ABD"]]
+        self.assertFalse(construct.fits(P, "rec.meets", [pt(c) for c in "PKCD"] + [both]))
+        self.assertTrue(construct.fits(P, "rec.meets", [pt(c) for c in "PKCD"] + [line]))
 
 
 if __name__ == "__main__":

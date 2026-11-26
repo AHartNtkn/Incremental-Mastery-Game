@@ -604,3 +604,18 @@ instance is a correct and complete proof, and a teacher accepts each.
 6. Rerun the trace stage through the pipeline, the sweeps at 500 per
    family, the grids, `snap_idem.py`, `ports_check.py` and `regen_cmp.py`.
    Then review again before Split.
+
+## Response
+
+Applied in the commit that adds [note 73](../../../docs/theory/73-readings-through-known-lines-resolution.md) and the decision "Book I: trace review 12 applied".
+
+- **S1, O1, O2.** Note 73 P1 withdraws reading (d) and supersedes note 71: the box is cut only by readings (a)–(c), and a figure's thinness is its declared collapse (O1); no reading depends on how the goal speaks of a figure (O2). The methods' failures in the thin band were readings of a point the method constructs on a line through a corner, against a side through that corner. Note 73 P2 measures such a reading as the relation it is, the third point on the line the trace holds, by the bend over that line's farthest named points; P3 stops `rec.meets` measuring a meeting point's order a second time. In a 1,500-draw band of thin figures (angle within 3° of 0° or 180°, every position of the given point) the stored method now passes on every draw the box keeps: 222 pass, 0 fail.
+- **S2.** `goal_lines` generates the lines the conclusion names, and `statement_figure` draws those whose points are in the item's figure. `diag_add.py 3000 6`: 0 kept draws with a corner within the margin of a named line.
+- **S3, M5.** Every stated constraint is a declaration in families.json "bounds" (ratios and lengths, a figure's angles, convex and simple figures, angles round a point, angles the statement makes unequal, parameter ratios), applied by the box (`stated_bounds`) or before the figure is made (`param_bounds`). `prose_constraints.py` and `near_iso.py`: every case breaking a stated constraint is now left out by the box. The grids are `tools/sweep.py`, a pipeline stage (`sweep.json`), built from the declarations; a draw is placed from the figure the box receives, and a failure before the box is counted. Result: 17,000 sweep draws (2,543 left out) and 251 strips (206 reached, 99,244 draws, 22,735 left out), 0 failures.
+- **M1.** Named figures, stated bounds and collapses are read after the one-name renaming; a declared figure the box cannot read is an error.
+- **M2.** Every parameter range is read again after a snap (`param_bounds`). `iso_snap_range.py 600 4`: no snapped draw is kept outside [1/5, 4/5].
+- **M3.** The seven calls pass `ask=`; a test lists every `collinear` call and its question.
+- **M4.** Drawn-object ports are refined by kind, recognitions' fact ports by the kind they read, and `rec.on_line` takes a point and pairs of ends; a test checks the cases the review found. The bank's menus are unchanged.
+- **M6.** Both bisector families take the domain's range, 1° to 179°. `bis_range.py 400 2`: the readings leave out what cannot be shown, and the rest passes.
+
+The bank regenerates through the pipeline with no change to any stored trace; split-anchor and check pass.

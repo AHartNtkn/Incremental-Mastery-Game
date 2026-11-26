@@ -244,12 +244,15 @@ def search(rule, sig, a, goal, budget):
             # cannot read as "no binding" (note 57 R2; trace review 4 M2)
             raise Faulted(f"{rule}: {type(e).__name__}: {e}") from e
 
-    obj_pos = [i for i, t in enumerate(sig) if t == "obj"]
+    # a drawn object's port may be refined by its kind (productions.REFINE)
+    obj_pos = [i for i, t in enumerate(sig) if t.split(":")[0] == "obj"]
+    kinds = [None if ":" not in sig[i] else sig[i].split(":")[1].split("|") for i in obj_pos]
+    pools = [[o for o in a["obj"] if k is None or P.REFINE["obj"](o) in k] for k in kinds]
     try:
-        for os_ in itertools.product(*[a["obj"] for _ in obj_pos]):
+        for os_ in itertools.product(*pools):
             tup = []
             for i, t in enumerate(sig):
-                if t == "obj":
+                if i in obj_pos:
                     tup.append(os_[obj_pos.index(i)])
                 elif t == "fact*":
                     tup.extend(a["fact"])
