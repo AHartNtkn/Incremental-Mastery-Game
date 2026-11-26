@@ -2634,3 +2634,15 @@ objective has a source.
 **Why.** Note 82 shows fixed prices fail at both ends (Prop. 1), that R1–R4 meet I(θ, η) in every state below the ceiling (Props. 2–4, R2), and that the ceiling trade-off cannot be removed (Prop. 5). Independent review 3 passed.
 
 **Governs:** Prices, returns and unlock cadence of coins; note 82
+
+## 2026-11-26. Grade 4's record writes the place-value chart, the tray and the bounds table
+
+**Who:** Claude (grade 4 thread, grade4-tools builder)
+
+**What.** Grade 4's tools implement notes 78-81 on their side. certify.py records each type's whole-number results (as runs), the whole-number responses of context-drawn drags, the inputs of check types and the place-value chart (tools/chart.py: each product's column from its stored inputs, its key, row and the cells per column and row over Θ). prove.py's proofs declare results and a chart, and replays refute them. translate.py --record ranks e over R_T (note 78 rule 4) and records rule 8's e as e_declared, sizes each number board to R_T at hundred-chart positions (rule 5), offers tile-to-cell on the 0-9 tray where every occurrence has a chart cell (notes 79, 80), applies note 80 rule 6 between a board and the tray, labels each candidate's response carrier for note 81 rule 7, gives chart families (and the written anchors of chart steps, cut to one column) the chart layout with the rack infeasible, refuses a selected build whose canvas lower bound exceeds the canvas (review 10 FF3), and writes the per-item bounds table to bounds.json. pipeline.json declares bounds.json as a record output and tools/chart.py as an input of types and record.
+
+**Why.** Decisions 'Template selection counts only functional foils and sizes number boards to the type', 'Column digits are committed at their chart cell; acts after a wrong commit are graded on their actual inputs', 'A chart cell's tray offers its digits, and a faster drag of equal evidence dominates' and 'Template selection breaks remaining ties by the fewest response carriers in the build' assign these to grade4-tools. The proofs' chart counts are the most their replays show, not yet argued column by column; they are flagged for the translation review.
+
+**Governs:** content/grade4/procedure/tools/certify.py, prove.py, translate.py, chart.py; content/grade4/TRANSLATE.md §§1, 2, 4, 5; content/grade4/proofs
+
+**Licenses:** `content/grade4/procedure/pipeline.json`

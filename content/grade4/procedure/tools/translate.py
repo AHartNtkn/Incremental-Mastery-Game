@@ -15,23 +15,35 @@ import collections, glob, json, math, pathlib, re, sys
 HERE = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE))
 import productions as P  # noqa: E402
+sys.path.insert(0, str(HERE / "tools"))
+import chart as CH  # noqa: E402
 
 # ---------------------------------------------------------------- the instrument (rule 6)
 CANVAS = {"width": 1280, "height": 720, "unit": "CSS px", "pointer": "mouse"}
 TARGET = 44                     # minimum hit target, CSS px (TRANSLATE.md §1)
 COLS, ROWS = CANVAS["width"] // TARGET, CANVAS["height"] // TARGET
-BOARD = COLS * (ROWS - 1)       # detents on the number board: the canvas less one row kept for the operands
+BOARD = COLS * (ROWS - 1)       # cells of the canvas less one row kept for the operands (the types stage's bound)
+CHARTS = (COLS + 1) // 11       # hundred charts side by side with a one-column gap (note 78 §7.3): 0..199
 DIGITS = 7                      # longest numeral a number field accepts (the bank's largest is 1,000,000)
 
 CONVENTIONS = {
     "carriers": ["number-card", "digit-cell", "fraction-card", "decimal-card", "word-card", "phrase-card",
-                 "figure", "option-chip", "board-detent", "row-gap", "answer-slot"],
+                 "figure", "option-chip", "board-detent", "row-gap", "answer-slot", "chart-cell", "tray-tile"],
     "readers": [],
     "drag_templates": {
         "option-drop": {"pick": "the step's input carriers, as one group", "drops": "one option-chip of the type's vocabulary",
                         "snap": "the chip under the pointer at release", "effects": "the chip's word is written as the product"},
-        "number-board": {"pick": "the step's input carriers, as one group", "drops": f"one board-detent of the number board 0..{BOARD - 1}",
-                         "snap": "the detent under the pointer at release", "effects": "the detent's number is written as the product"},
+        "number-board": {"pick": "the step's input carriers, as one group",
+                         "drops": "one board-detent of the step type's board: one detent per value of R_T, the type's certified "
+                                  "results, each showing its number at its place-value position in hundred charts side by side "
+                                  "(hundreds, tens and ones digit as chart, row and column); a cell outside R_T is not drawn "
+                                  "(note 78 rule 5)",
+                         "snap": "the detent under the pointer at release",
+                         "effects": "the detent's number is written as the product, in the product's place (its chart cell where it has one)"},
+        "tile-to-cell": {"pick": "one tray-tile of the item's tray", "drops": "the empty chart-cell reserved for the step's product",
+                         "snap": "the cell under the pointer at release",
+                         "effects": "the cell holds the tile's number; the tile stays in the tray, so a number can be used again "
+                                    "(note 79 §2.1)"},
         "card-drop": {"pick": "one of the cards still unplaced", "drops": "the place the step fills",
                       "snap": "the place under the pointer", "effects": "the card sits in the place"},
         "gap-drop": {"pick": "the item (or the divider) the step places", "drops": "one row-gap of the row it goes into",
@@ -59,10 +71,12 @@ CONVENTIONS = {
         "pick.binds": {"ports": "one visible carrier per input port of the step type, each holding a value of the port's "
                                 "declared sort (productions.py PORTS, construct.fits on the values), picked as one group",
                        "one": "one visible carrier whose value is of the sort of the step type's first port"},
-        "pick.state": {"any": "any visible carrier", "unplaced": "a carrier not yet dropped into a place of the item"},
+        "pick.state": {"any": "any visible carrier", "unplaced": "a carrier not yet dropped into a place of the item",
+                       "tray": "a tile of the item's tray (it is never used up)"},
         "drop.on": "the carrier template every drop target is",
         "drop.among": {"vocabulary": "the option-chips of the step type's vocabulary (its options)",
-                       "board": "the detents of the number board",
+                       "board": "the detents of the step type's number board",
+                       "cell-of-product": "the empty chart-cell of a product, which names the step (tools/chart.py place_of)",
                        "empty-product": "an empty product place of the item",
                        "gaps-of-row": "the row-gaps of the row the step's other ports are bound to",
                        "places-of-chart": "the place labels of the chart holding the picked digit's number"},
@@ -75,14 +89,19 @@ CONVENTIONS = {
         "gap-drop": {"pick": {"binds": "one", "state": "unplaced"}, "drop": {"on": "row-gap", "among": "gaps-of-row"}},
         "place-drop": {"pick": {"binds": "one", "state": "any"}, "drop": {"on": "digit-cell", "among": "places-of-chart"}},
         "slot-fill": {"pick": {"binds": "one", "state": "any"}, "drop": {"on": "answer-slot", "among": "empty-product"}},
+        "tile-to-cell": {"pick": {"binds": "one", "state": "tray"}, "drop": {"on": "chart-cell", "among": "cell-of-product"}},
         **{f: {"pick": {"binds": "ports", "state": "any"}, "drop": None}
            for f in ("number-field", "chart-field", "fraction-field", "decimal-field", "count-unit-field", "pair-field",
                      "equation-field", "relation-field", "answer-field", "word-field")},
     },
-    "canvas": {**CANVAS, "min_target": TARGET, "board_detents": BOARD},
+    "canvas": {**CANVAS, "min_target": TARGET, "board_positions": [0, CHARTS * 100 - 1]},
     "error_model": "any legal response of the template: any chip, detent, card, gap, place or slot assignment the drag can reach, any string of the field's language",
     "able_law": "always a legal correct response",
     "blind_law": "uniform on the distinct semantic responses the template can produce at the context, one physical target per response; a field: uniform on its bounded language",
+    # note 78 rule 4: for ranking (rule 11), a type with two or more certified whole-number results is
+    # ranked under the blind law uniform on the template's responses in R_T; rule 8's feasibility uses blind_law
+    "ranking_law": "where |R_T| >= 2: uniform on the template's responses that are in R_T, the type's certified whole-number "
+                   "results; otherwise blind_law",
     "bounds": {},
 }
 
@@ -139,6 +158,36 @@ def flat_ints(v, out):
             flat_ints(x, out)
 
 
+_SOURCE_KEY = {}
+
+
+def anchor_source_key(q):
+    """A written anchor isolates one step of a sampled trace (tools/split_anchor.py, "the inputs of <problem>
+    step <id>"). When that step has a chart cell there, its layout is that trace's chart cut to the step's
+    column (note 79 §2.1): the source's key, or None."""
+    if not q.get("written_anchor"):
+        return None
+    if q["id"] in _SOURCE_KEY:
+        return _SOURCE_KEY[q["id"]]
+    m = re.search(r"the inputs of (\S+) step (\S+?)\)?$", q.get("numbers", ""))
+    key = None
+    if m:
+        src = HERE / "bank" / f"{m.group(1)}.json"
+        if src.exists():
+            sq = json.loads(src.read_text())
+            rule = q["traces"][0]["steps"][0]["rule"]
+            for t in sq.get("traces") or []:
+                steps = []
+                walk(t["steps"], steps, sq)
+                st = [x for x, _ in steps]
+                if any(x["id"] == m.group(2) and x["rule"] == rule for x in st) and any(x["rule"] == "pv.compose" for x in st):
+                    key = CH.place_of(st).get(m.group(2))
+                    if key:
+                        break
+    _SOURCE_KEY[q["id"]] = key
+    return key
+
+
 def contexts_of(problems):
     """Every occurrence of every step type in the given problems ({id, givens, traces}), with its
     resolved inputs and what the trace has shown before it (the givens and every earlier product)."""
@@ -148,12 +197,19 @@ def contexts_of(problems):
         for ti, t in enumerate(q.get("traces") or []):
             steps = []
             walk(t["steps"], steps, q)
-            results, placed, row, taken = {}, [], 0, 0
+            results, placed, row, taken, written = {}, [], 0, 0, []
+            # the chart (note 79 §2): a trace that writes numbers into it and reads its answer off it
+            chart = any(s["rule"] == "pv.split" for s, _ in steps) and any(s["rule"] == "pv.compose" for s, _ in steps)
+            keys = CH.place_of([s for s, _ in steps]) if chart else {}
+            sk = anchor_source_key(q)
+            if sk:                       # a written anchor of a chart step: one column, the step's own cell
+                chart, keys = True, {steps[0][0]["id"]: (0, sk[1], 0)}
             shown = set()
             flat_ints(g, shown)
             for s, _ in steps:
                 ins = [resolve(r, g, results) for r in s["inputs"]]
-                ctx = {"problem": q["id"], "trace": ti, "id": s["id"], "givens": g, "inputs": ins, "placed": list(placed), "row": row, "taken": taken, "shown": set(shown)}
+                ctx = {"problem": q["id"], "trace": ti, "id": s["id"], "givens": g, "inputs": ins, "placed": list(placed), "row": row, "taken": taken, "written": list(written), "shown": set(shown),
+                       "family": q.get("family"), "chart": chart, "key": keys.get(s["id"])}
                 occ[s["rule"]].append((s, ctx))
                 results[s["id"]] = s["result"]
                 flat_ints(s["result"], shown)
@@ -163,6 +219,7 @@ def contexts_of(problems):
                     row += 1
                 if s["rule"] == "ord.next":
                     taken += 1
+                    written.append(s["result"])
     return occ
 
 
@@ -239,6 +296,12 @@ def candidates(rule, occ):
         out.append(("drag", "gap-drop", [(P._place_gap(c["inputs"])[1] + 1, 1) for _, c in occ]))
         out.append(("entry", "number-field", const(10 ** DIGITS)))      # the gap's number
         return out
+    if all(_ints(r) for r in res) and all(c["chart"] and c["key"] is not None for _, c in occ):
+        # every occurrence's product has a chart cell (rule 7(d); note 79 §2.1): drop a tile of the tray on it.
+        # Here m is the type's own results on the bank; the record sets the family's tray from R_T.
+        tray = len({r for r in res})
+        out.append(("drag", "tile-to-cell", [(max(tray, 2), sum(1 for v in set(res) if pr["check"](c["inputs"], v)) if "check" in pr else 1)
+                                              for _, c in occ]))
     if "check" in pr and all(_ints(r) for r in res):     # any of several responses is right: count them on the board
         ms = [(BOARD, sum(1 for v in range(BOARD) if pr["check"](c["inputs"], v))) for _, c in occ]
         if max(res) < BOARD:
@@ -271,6 +334,29 @@ def candidates(rule, occ):
         out.append(("drag", "gap-drop", None, "each item is ranked; one drop ranks one item"))
         return out
     raise SystemExit(f"translate: no template class for {rule} (results {res[:3]})")
+
+
+def response_values(rule, tpl, c):
+    """The whole-number responses a drag template offers at one context, for templates whose responses are
+    the context's own objects (note 78 rule 4: the ranking law is uniform over the responses in R_T), or
+    None where the template's responses are not whole numbers drawn from the context."""
+    if tpl == "card-drop" and rule in ("card.largest_left", "card.smallest_left"):
+        return {x for x in c["inputs"] if _ints(x)}
+    if tpl == "card-drop" and rule == "ord.next":
+        g = c["givens"]
+        items = [v for v in g.values() if _ints(v)] if any(_ints(v) for v in g.values()) else list(g.get("in", []))
+        left = list(items)
+        for w in c["written"]:
+            if w in left:
+                left.remove(w)
+        return {x for x in left if _ints(x)}
+    if tpl == "slot-fill" and rule == "copy":
+        return {x for x in c["shown"] if _ints(x)}
+    if tpl == "gap-drop" and rule == "ord.place":
+        return set(range(P._place_gap(c["inputs"])[1] + 1))
+    if tpl == "place-drop" and rule == "pv.place_of":
+        return set(range(len(c["inputs"][0])))
+    return None
 
 
 RELS = sorted(r for r in P.PRODUCTIONS if r.startswith("rel.")) + ["geo.rect_sides"]
@@ -360,7 +446,7 @@ def _right(rule, s, ins, v):
     return _js(v) == _js(s["result"])
 
 
-def listed(rule, tpl, s, c):
+def listed(rule, tpl, s, c, offer=None):
     """The responses an item offers at this commit: every option of a choice or a vocabulary, else the
     right response and wrong ones a player can make with the template (other cards, gaps, places or shown
     values for a drag; a neighbouring value for a field). Each wrong one is refused by the production."""
@@ -380,7 +466,10 @@ def listed(rule, tpl, s, c):
         pool = [[" ".join(words[:k]), " ".join(words[k:])] for k in range(1, len(words))]
     elif tpl == "slot-fill":
         pool = sorted((x for x in c["shown"] if _ints(x)), key=lambda x: (x != s["result"], x))
-    pool += _nudge(s["result"])
+    if offer is not None:                 # a board's detents or a tray's tiles: a wrong response is one of them
+        pool = sorted(offer, key=lambda x: (abs(x - s["result"]), x))
+    else:
+        pool += _nudge(s["result"])
     out = [_js(s["result"])]
     for w in pool:
         if _js(w) not in out and not _right(rule, s, ins, w):
@@ -389,7 +478,7 @@ def listed(rule, tpl, s, c):
     return out
 
 
-def commits(occ, types):
+def commits(occ, types, R=None, families=None):
     """[problem][trace][step id] -> {size, listed}: the template's number of distinct responses at that
     commit, as the evidence counts it (candidates), and the responses an item lists (§7.18 rules 8, 9)."""
     out = {}
@@ -402,11 +491,226 @@ def commits(occ, types):
             if not got:
                 raise SystemExit(f"translate: {c['problem']} {s['id']}: template {t['template']} has no count at {rule}")
             m, _a = got[0][2][0]
-            ls = listed(rule, t["template"], s, c)
+            offer = None
+            if t["template"] == "number-board" and R is not None:
+                offer = R[rule]                               # the detents are R_T (note 78 rule 5)
+            elif t["template"] == "tile-to-cell" and families is not None:
+                offer = families[c["family"]]["tray"]         # the family's tray (note 79 §2.1)
+            if offer is not None:
+                m = len(offer)
+            ls = listed(rule, t["template"], s, c, offer)
             if len(ls) < 2 or len(ls) > m:
                 raise SystemExit(f"translate: {c['problem']} {s['id']} ({rule}, {t['template']}): no wrong response to list, or more listed than m")
             out.setdefault(c["problem"], {}).setdefault(str(c["trace"]), {})[s["id"]] = {"size": m, "listed": ls}
     return out
+
+
+def _runs(vals):
+    out = []
+    for v in sorted(vals):
+        if out and v == out[-1][1] + 1:
+            out[-1][1] = v
+        else:
+            out.append([v, v])
+    return out
+
+
+def _accepted(rule, ins, vals):
+    """How many of vals the type accepts at the inputs ins: one (its run) or, for a check type, those its check takes."""
+    pr = P.PRODUCTIONS[rule]
+    if "check" in pr:
+        return sum(1 for v in vals if pr["check"](ins, v))
+    return 1
+
+
+TRAY = list(range(10))      # a chart cell's declared language, one digit (note 80 §3; TRANSLATE.md §1)
+
+
+def _trays(occ, R):
+    """Each chart family's tray: the chart cell's language, 0 to 9, in every family where some type can
+    take tile-to-cell (note 80 §3, decision "A chart cell's tray offers its digits, ...")."""
+    trays = {}
+    for r in occ:
+        if any(c[1] == "tile-to-cell" for c in candidates(r, occ[r]) if len(c) == 3):
+            for _, c in occ[r]:
+                trays[c["family"]] = set(TRAY)
+    return trays
+
+
+def _rows(rule, os_, certs, Rt, resp, ins, trays):
+    """The type's candidates with their evidence over every family's Θ. "e" ranks (note 78 rule 4: uniform
+    on the template's responses in R_T where |R_T| >= 2); "e_declared" is rule 8's, which decides
+    feasibility (a candidate with e_declared <= 0 is ineligible)."""
+    rows = []
+    many = Rt is not None and len(Rt) >= 2
+    for c in candidates(rule, os_):
+        tpl = c[1]
+        if len(c) == 4 or c[2] is None:
+            rows.append({"mode": c[0], "template": tpl, "e": 0, "ineligible": c[3] if len(c) == 4 else "none"})
+            continue
+        if tpl == "number-board":
+            # note 78 rule 5: one detent per value of R_T at its place-value position in two hundred charts
+            if Rt is None:
+                rows.append({"mode": c[0], "template": tpl, "e": 0, "ineligible": "the type has no certified whole-number results"})
+                continue
+            out_ = sorted(v for v in Rt if not 0 <= v < CHARTS * 100)
+            if out_:
+                rows.append({"mode": c[0], "template": tpl, "e": 0, "ineligible": f"a result in Θ, {out_[-1]:,}, is outside the board's charts 0 to {CHARTS * 100 - 1}"})
+                continue
+            if len(Rt) == 1:
+                rows.append({"mode": c[0], "template": tpl, "e": 0, "ineligible": "R_T has one value: one detent (rule 8: e = 0)"})
+                continue
+            a = max(_accepted(rule, json.loads(x), Rt) for x in ins) if ins else 1
+            e8 = rank = 1 - a / len(Rt)                 # the detents are R_T: both laws are uniform on them
+        elif tpl == "tile-to-cell":
+            fams_ = {cx["family"] for _, cx in os_}
+            if Rt is not None and not Rt <= set(TRAY):
+                # rule 7(b): where the product is not a tile, no tile is correct; rule 7(d) then refuses the type
+                rows.append({"mode": c[0], "template": tpl, "e": 0, "ineligible": f"a result in Θ, {max(Rt - set(TRAY))}, is not a tile of the tray 0 to 9"})
+                continue
+            e8 = min(1 - max(_accepted(rule, json.loads(x), trays[f]) for x in ins) / len(trays[f]) for f in fams_)
+            rank = (1 - max(_accepted(rule, json.loads(x), Rt) for x in ins) / len(Rt)) if many else e8
+        else:
+            e8 = evidence(c[2])
+            for cert in certs.values():                  # the least over every family's Θ
+                e8 = min(e8, cert["least_evidence"].get(f"{rule}|{tpl}", e8))
+            rank = e8
+            if many and tpl in ("number-field", "answer-field"):
+                rank = 1 - max(_accepted(rule, json.loads(x), Rt) for x in ins) / len(Rt)
+            elif many and f"{rule}|{tpl}" in resp:
+                # responses drawn from the context: the ranking law is the declared one exactly when every
+                # response the template offers over Θ is in R_T
+                extra = sorted(resp[f"{rule}|{tpl}"] - Rt)
+                if extra:
+                    raise SystemExit(f"translate: {rule} {tpl} offers {extra[:5]}, outside R_T: rule 4's ranking needs each context's responses")
+        e8, rank = math.floor(e8 * 1e6) / 1e6, math.floor(rank * 1e6) / 1e6    # never rounded up (G14)
+        if e8 <= 0:
+            rows.append({"mode": c[0], "template": tpl, "e": 0, "e_declared": e8, "ineligible": "e = 0 under rule 8's declared law"})
+            continue
+        rows.append({"mode": c[0], "template": tpl, "e": rank, "e_declared": e8, "carrier": _carrier(rule, tpl, os_)})
+    return rows
+
+
+def _carrier(rule, tpl, os_):
+    """The response carrier a candidate shows, for note 81 rule 7's C (decision "Template selection breaks
+    remaining ties by the fewest response carriers in the build"): each board, tray, option set and field
+    counted once in the whole build. A board is its type's; the tray is shared; an option set is its
+    options; a field is its template; a drag onto the context's own objects (cards, gaps, places, slots)
+    shows no response carrier of its own."""
+    if tpl == "number-board":
+        return f"board:{rule}"
+    if tpl == "tile-to-cell":
+        return "tray"
+    if tpl == "option-drop":
+        opts = VOCAB.get(rule) or next((s.get("options") for s, _ in os_ if s.get("options")), [])
+        return "options:" + json.dumps(sorted(map(str, opts)))
+    if tpl in CONVENTIONS["field_templates"]:
+        return f"field:{tpl}"
+    return None
+
+
+def _chart_fams():
+    """The families whose traces write numbers into the chart and read the answer off it (note 79 §2)."""
+    out = set()
+    for f in sorted(glob.glob(str(HERE / "bank" / "*.json"))):
+        q = json.load(open(f))
+        for t in q.get("traces") or []:
+            rules = {s.get("rule") for s in t["steps"]}
+            if "pv.split" in rules and "pv.compose" in rules:
+                out.add(q["family"])
+    return out
+
+
+CHART_FAMS = _chart_fams()
+ANCHOR_CHARTS = {}            # a written anchor's one-column chart (filled by record)
+
+
+def _chart_record(chart):
+    """families[f].chart and .rows from the certificate's chart (note 79 §2.2): every cell drawn at every
+    parameter, the given rows first, then per column its working, carry, regroup and answer cells. A
+    cell's index is its product's rank in its column and row, in trace order."""
+    cells = []
+    for c in range(chart["columns"]):
+        for i in range(chart["given_rows"]):
+            cells.append({"id": f"c{c}-given-{i}", "column": c, "row": "given", "index": i})
+        for row in ("working", "carry", "regroup", "answer"):
+            for i in range(chart["cells"].get(f"{c}|{row}", 0)):
+                cells.append({"id": f"c{c}-{row}-{i}", "column": c, "row": row, "index": i})
+    return {"columns": chart["columns"], "given_rows": chart["given_rows"], "cells": cells}, chart["rows"]
+
+
+def _bounds(q, fam_types, trays, R, types):
+    """The bounds table of one item (note 79 §2.2, review 9 EE1): the drag-carried values the item can
+    show (its givens' whole numbers, its tray's tiles, its boards' detents) and, per production of a drag
+    type the item's traces use, every tuple of those values within the production's bounds with its run.
+    A tuple over the pool that is not listed is outside the bounds."""
+    import itertools
+    pool = set()
+    flat_ints(q.get("givens", {}), pool)
+    pool = {v for v in pool if _ints(v)}
+    pool |= trays.get(q["family"], set())
+    for r in fam_types:
+        if types.get(r, {}).get("template") == "number-board":
+            pool |= R.get(r, set())
+    pool = sorted(pool)
+    out, skipped = {}, []
+    for r in sorted(fam_types):
+        t = types.get(r) or {}
+        pr = P.PRODUCTIONS[r]
+        if t.get("mode") != "drag" or pr.get("role") == "choose" or "in_bounds" not in pr:
+            continue
+        k = pr.get("arity")
+        if not k or len(pool) ** k > 200_000:
+            skipped.append(r)
+            continue
+        rows = []
+        for ins in itertools.product(pool, repeat=k):
+            v = list(ins)
+            try:
+                ok = bool(pr["in_bounds"](v))
+            except Exception:
+                ok = False
+            if ok:
+                rows.append([v, pr["run"](v) if "run" in pr else None])
+        out[r] = rows
+    return {"pool": pool, "productions": out, "not_tabulated": skipped}
+
+
+def _rule6(ct, occ, R, layouts, chk, fams, families):
+    """Note 80 rule 6 (decision "A chart cell's tray offers its digits, and a faster drag of equal evidence
+    dominates"), for the one pair of drags whose worst-case inspected items the note derives: a type's
+    number board against the tray. Both are one drag per commit. In family f the board build's bound
+    exceeds the tray build's by n_t + r - 11, with n_t the types the tray serves in f (this type included)
+    and r = |R_T|. Where the difference is positive in every family of the type (so at every commit), the
+    board is infeasible; where it is negative in every family, the tray is; a tie in any family leaves both.
+    n_t depends on what the other types select, so the selection is repeated until nothing changes. Every
+    other pair of drags is left to rule 11 (no worst-case count is derived for it)."""
+    while True:
+        best = chk.joint_best(ct, layouts, sorted(occ), list(fams) + sorted(f for f in families if f.startswith("step:")))
+        if not best or best == "too many":
+            return
+        _, bt, _ = best
+        tile_in = {}
+        for r, os_ in occ.items():
+            if bt[r]["template"] == "tile-to-cell":
+                for _, c in os_:
+                    tile_in.setdefault(c["family"], set()).add(r)
+        changed = False
+        for r in sorted(occ):
+            rows = {c["template"]: c for c in ct[r]}
+            b, t = rows.get("number-board"), rows.get("tile-to-cell")
+            if not b or not t or "ineligible" in b or "ineligible" in t:
+                continue
+            fams_ = {c["family"] for _, c in occ[r]}
+            diff = [len(tile_in.get(f, set()) | {r}) + len(R[r]) - 11 for f in fams_]
+            if all(d > 0 for d in diff) and t["e"] >= b["e"]:
+                b.update(e=0, ineligible=f"note 80 rule 6: the tray inspects fewer items at every commit (board minus tray {min(diff)} or more)")
+                changed = True
+            elif all(d < 0 for d in diff) and b["e"] >= t["e"]:
+                t.update(e=0, ineligible=f"note 80 rule 6: the board inspects fewer items at every commit (board minus tray {max(diff)} or less)")
+                changed = True
+        if not changed:
+            return
 
 
 def record():
@@ -428,23 +732,26 @@ def record():
         if p.exists():
             certs[fid] = json.loads(p.read_text())
     occ = contexts()
+    # R_T: each type's certified whole-number results, the union over the certificates (note 78 §7.1)
+    R = {}
+    for cert in certs.values():
+        for rule, v in (cert.get("results") or {}).items():
+            R.setdefault(rule, set()).update(x for lo, hi in v for x in range(lo, hi + 1))   # stored as runs
+    resp = {}
+    for cert in certs.values():
+        for k, v in (cert.get("responses") or {}).items():
+            resp.setdefault(k, set()).update(v)
+    chk_in = {}
+    for rule, os_ in occ.items():
+        for _, c in os_:
+            chk_in.setdefault(rule, set()).add(json.dumps(c["inputs"], sort_keys=True, default=str))
+    for cert in certs.values():
+        for rule, ins in (cert.get("check_inputs") or {}).items():
+            chk_in.setdefault(rule, set()).update(json.dumps(x, sort_keys=True, default=str) for x in ins)
+    trays = _trays(occ, R)
     ct = {}
     for rule in sorted(occ):
-        rows = []
-        for c in candidates(rule, occ[rule]):
-            if len(c) == 4 or c[2] is None:
-                rows.append({"mode": c[0], "template": c[1], "e": 0, "ineligible": c[3] if len(c) == 4 else "none"})
-                continue
-            e = evidence(c[2])
-            for cert in certs.values():                      # the least over every family's Θ
-                e = min(e, cert["least_evidence"].get(f"{rule}|{c[1]}", e))
-            if c[1] == "number-board":
-                top = max([cert["largest_result"].get(rule, -1) for cert in certs.values()] + [-1])
-                if top >= BOARD:
-                    rows.append({"mode": c[0], "template": c[1], "e": 0, "ineligible": f"a result in Θ, {top:,}, is beyond the board"})
-                    continue
-            rows.append({"mode": c[0], "template": c[1], "e": math.floor(e * 1e6) / 1e6})   # never rounded up (G14)
-        ct[rule] = rows
+        ct[rule] = _rows(rule, occ[rule], certs, R.get(rule), resp, chk_in.get(rule, set()), trays)
     layouts, families = {}, {}
     DOMAIN_FAMS = {f["id"]: f for f in json.loads((HERE / "domain" / "families.json").read_text())}
     for fid in fams:
@@ -485,10 +792,19 @@ def record():
             support.update(restricted=True, **cls.restricted)
 
         status = "certified" if ok else "outstanding"
+        charted = fid in CHART_FAMS
         layouts[fid] = [
-            {"id": "rack", "requires": {}, "medium_commits": 0, "sentences": 1, "cert_cost": (cert or {}).get("instances", 0), "auxiliary_families": 0},
+            ({"id": "rack", "requires": {}, "medium_commits": 0, "sentences": 1, "cert_cost": (cert or {}).get("instances", 0), "auxiliary_families": 0}
+             if not charted else
+             {"id": "rack", "feasible": False, "why": "the traces write the numbers into the place-value chart and read the answer off it; "
+                                                      "an unlabelled place per product drops the chart the method carries forward (rule 10; note 79 §2)"}),
             {"id": "statement-with-fields", "feasible": False, "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"},
         ]
+        if charted:
+            if not (cert or {}).get("chart"):
+                raise SystemExit(f"translate: {fid} writes a chart but its certificate records none (run the certify stage)")
+            layouts[fid].append({"id": "chart", "requires": {}, "medium_commits": 0, "sentences": 1,
+                                 "cert_cost": (cert or {}).get("instances", 0), "auxiliary_families": 0})
         families[fid] = {
             "layout": ("the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures"
                        + (", each clause of the story as a phrase-card holding its numbers as number-cards" if story else "")
@@ -511,10 +827,20 @@ def record():
     for p in sorted((HERE / "bank").glob("anchor-*.json")):
         q = json.loads(p.read_text())
         fid = q["family"]
+        sk = anchor_source_key(q)
         layouts[fid] = [
-            {"id": "rack", "requires": {}, "medium_commits": 0, "sentences": 1, "cert_cost": 1, "auxiliary_families": 0},
+            ({"id": "rack", "requires": {}, "medium_commits": 0, "sentences": 1, "cert_cost": 1, "auxiliary_families": 0} if not sk else
+             {"id": "rack", "feasible": False, "why": "the step's product has a chart cell in the trace it was written from; its layout is "
+                                                      "that chart cut to the step's column (rule 10; note 79 §2.1)"}),
             {"id": "statement-with-fields", "feasible": False, "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"},
         ]
+        if sk:
+            src = q["numbers"].split("the inputs of ", 1)[1].split(" step ", 1)[0]
+            scert = certs.get(json.loads((HERE / "bank" / f"{src}.json").read_text())["family"]) or {}
+            row = (scert.get("chart") or {}).get("rows", {}).get(CH.key_str(sk)) or CH.FIXED_ROW.get(sk[1], "working")
+            ANCHOR_CHARTS[fid] = ({"given_rows": 1, "columns": 1, "cells": {f"0|{row}": 1}, "rows": {CH.key_str((0, sk[1], 0)): row}},
+                                  {CH.key_str((0, sk[1], 0)): row})
+            layouts[fid].append({"id": "chart", "requires": {}, "medium_commits": 0, "sentences": 1, "cert_cost": 1, "auxiliary_families": 0})
         families[fid] = {
             "layout": "the givens in their public order on a neutral rack: numbers as number-cards; the goal as one sentence; "
                       "an empty, unlabelled place for the product",
@@ -530,14 +856,61 @@ def record():
         families[fid]["same_task"] = canon
         families[fid]["why"] = why
     rules = sorted(occ)
+    _rule6(ct, occ, R, layouts, chk, fams, families)
     best = chk.joint_best(ct, layouts, rules, list(fams) + sorted(f for f in families if f.startswith("step:")))
-    types = {}
+    types, bounds = {}, {}
     if best and best != "too many":
-        _, bt, _ = best
+        _, bt, bl = best
         types = {r: {"mode": bt[r]["mode"], "template": bt[r]["template"], "min_evidence": bt[r]["e"]} for r in rules}
+        # the selected layout; a chart family's cells, rows and tray (note 79 §§2.1-2.2)
+        fam_types = {}
+        for r, os_ in occ.items():
+            for _, c in os_:
+                fam_types.setdefault(c["family"], set()).add(r)
+        for f, l in bl.items():
+            families[f]["layout_id"] = l["id"]
+            if l["id"] == "chart" and f in ANCHOR_CHARTS:
+                ch, rows_ = ANCHOR_CHARTS[f]
+                families[f]["layout"] = "one column of the place-value chart: the step's input written in, and the cell of its product; the family's tray"
+                families[f]["chart"], families[f]["rows"] = _chart_record(ch)[0], rows_
+                families[f]["tray"] = TRAY if any(types[r]["template"] == "tile-to-cell" for r in fam_types.get(f, ())) else []
+            elif l["id"] == "chart":
+                families[f]["layout"] = ("the place-value chart: a column per place, the givens written in as rows, a working, carry, "
+                                         "regroup and answer cell per column as many as Θ needs, all drawn from the start; the "
+                                         "family's tray of tiles; the goal as one sentence")
+                families[f]["chart"], families[f]["rows"] = _chart_record(certs[f]["chart"])
+                families[f]["tray"] = TRAY if any(types[r]["template"] == "tile-to-cell" for r in fam_types.get(f, ())) else []
+        # what each family's selected build puts on the canvas, in 44-px cells (review 10 FF3): each board's
+        # detents, the chart's cells, the tray's tiles and the option chips of its option-drop types. The
+        # givens are not counted (no drawing convention for cards and figures), so this is a lower bound.
+        for f in families:
+            ts = fam_types.get(f, set())
+            boards = {r: len(R.get(r, ())) for r in ts if types[r]["template"] == "number-board"}
+            chips = {r: len(VOCAB.get(r) or next((x.get("options") or [] for x, _ in occ[r]), [])) for r in ts
+                     if types[r]["template"] == "option-drop"}
+            cells = len(families[f].get("chart", {}).get("cells", []))
+            need = sum(boards.values()) + cells + len(families[f].get("tray", [])) + sum(chips.values())
+            families[f]["canvas"] = {"board_detents": dict(sorted(boards.items())), "chart_cells": cells,
+                                     "tray_tiles": len(families[f].get("tray", [])), "option_chips": sum(chips.values()),
+                                     "cells_needed_lower_bound": need, "canvas_cells": COLS * ROWS,
+                                     "uncounted": "the givens' cards and figures (no drawing convention declared)"}
+        over = sorted(f for f, v in families.items() if v["canvas"]["cells_needed_lower_bound"] > COLS * ROWS)
+        if over:
+            # fitting the declared canvas is part of rule 11's feasibility (rule 10; review 10 FF3): the selected
+            # build is infeasible in these families, so the selection must search builds with the fit as a constraint
+            raise SystemExit(f"translate: the selected build does not fit the canvas in {over} "
+                             f"({[families[f]['canvas']['cells_needed_lower_bound'] for f in over]} cells of {COLS * ROWS})")
+        trays_sel = {f: set(v.get("tray", [])) for f, v in families.items()}
+        for p in sorted((HERE / "bank").glob("*.json")):
+            q = json.loads(p.read_text())
+            bounds[q["id"]] = _bounds(q, fam_types.get(q["family"], set()), trays_sel, R, types)
     rec = {"conventions": CONVENTIONS, "media": [], "types": types, "families": families,
-           "candidates": {"types": ct, "layouts": layouts}, "columns": {}, "commits": commits(occ, types)}
+           "candidates": {"types": ct, "layouts": layouts}, "columns": {}, "commits": commits(occ, types, R, families),
+           # R_T per type, as runs [[lo, hi], ...] (note 78 §7.1)
+           "results": {r: _runs(v) for r, v in sorted(R.items())}}
     (HERE / "translation.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False, default=str) + "\n")
+    # the bounds table, per item, beside the record (note 79 §2.2; read by the item compiler and the session)
+    (HERE / "bounds.json").write_text(json.dumps(bounds, separators=(",", ":")) + "\n")
     entry = sorted(r for r, t in types.items() if t["mode"] == "entry")
     print(f"{len(types)} types: {len(types) - len(entry)} drag, {len(entry)} entry; "
           f"{sum(1 for f in families.values() if f['support']['status'] == 'certified')} of {len(families)} families certified")

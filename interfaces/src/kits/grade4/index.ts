@@ -68,6 +68,7 @@ const PRODUCT: Record<string, string> = {
   "equation-field": "phrase-card",
   "word-field": "word-card",
   "answer-field": "answer-slot",
+  "tile-to-cell": "chart-cell",                                     // a tray tile dropped on its product's cell (note 79 §2.1)
 };
 
 export const KIT: TemplateKit = {
@@ -76,7 +77,9 @@ export const KIT: TemplateKit = {
     if (!c) throw new Error(`grade4 kit: the translation record has no commit ${at.problem} trace ${at.trace} ${at.id} (${step.rule}, ${template}); run the record stage`);
     return { listed: c.listed, size: c.size };
   },
-  givenCarrier(_layoutId: string, name: string, value: unknown): string {
+  givenCarrier(layoutId: string, name: string, value: unknown): string {
+    // the chart layout (note 79 §2): a number written in sits in its row, each digit on its own cell
+    if (layoutId === "chart" && /#\d+$/.test(name) && (isInt(value) || (typeof value === "string" && numeral(value)))) return "digit-cell";
     return /#\d+$/.test(name) ? componentCarrier(name, value) : carrierOf(name, value);
   },
   productCarrier(template: string, step: CompiledStep): string {

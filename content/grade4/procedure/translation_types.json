@@ -11,7 +11,9 @@
    "option-chip",
    "board-detent",
    "row-gap",
-   "answer-slot"
+   "answer-slot",
+   "chart-cell",
+   "tray-tile"
   ],
   "readers": [],
   "drag_templates": {
@@ -23,9 +25,15 @@
    },
    "number-board": {
     "pick": "the step's input carriers, as one group",
-    "drops": "one board-detent of the number board 0..434",
+    "drops": "one board-detent of the step type's board: one detent per value of R_T, the type's certified results, each showing its number at its place-value position in hundred charts side by side (hundreds, tens and ones digit as chart, row and column); a cell outside R_T is not drawn (note 78 rule 5)",
     "snap": "the detent under the pointer at release",
-    "effects": "the detent's number is written as the product"
+    "effects": "the detent's number is written as the product, in the product's place (its chart cell where it has one)"
+   },
+   "tile-to-cell": {
+    "pick": "one tray-tile of the item's tray",
+    "drops": "the empty chart-cell reserved for the step's product",
+    "snap": "the cell under the pointer at release",
+    "effects": "the cell holds the tile's number; the tile stays in the tray, so a number can be used again (note 79 \u00a72.1)"
    },
    "card-drop": {
     "pick": "one of the cards still unplaced",
@@ -111,12 +119,14 @@
    },
    "pick.state": {
     "any": "any visible carrier",
-    "unplaced": "a carrier not yet dropped into a place of the item"
+    "unplaced": "a carrier not yet dropped into a place of the item",
+    "tray": "a tile of the item's tray (it is never used up)"
    },
    "drop.on": "the carrier template every drop target is",
    "drop.among": {
     "vocabulary": "the option-chips of the step type's vocabulary (its options)",
-    "board": "the detents of the number board",
+    "board": "the detents of the step type's number board",
+    "cell-of-product": "the empty chart-cell of a product, which names the step (tools/chart.py place_of)",
     "empty-product": "an empty product place of the item",
     "gaps-of-row": "the row-gaps of the row the step's other ports are bound to",
     "places-of-chart": "the place labels of the chart holding the picked digit's number"
@@ -182,6 +192,16 @@
     "drop": {
      "on": "answer-slot",
      "among": "empty-product"
+    }
+   },
+   "tile-to-cell": {
+    "pick": {
+     "binds": "one",
+     "state": "tray"
+    },
+    "drop": {
+     "on": "chart-cell",
+     "among": "cell-of-product"
     }
    },
    "number-field": {
@@ -261,11 +281,15 @@
    "unit": "CSS px",
    "pointer": "mouse",
    "min_target": 44,
-   "board_detents": 435
+   "board_positions": [
+    0,
+    199
+   ]
   },
   "error_model": "any legal response of the template: any chip, detent, card, gap, place or slot assignment the drag can reach, any string of the field's language",
   "able_law": "always a legal correct response",
   "blind_law": "uniform on the distinct semantic responses the template can produce at the context, one physical target per response; a field: uniform on its bounded language",
+  "ranking_law": "where |R_T| >= 2: uniform on the template's responses that are in R_T, the type's certified whole-number results; otherwise blind_law",
   "bounds": {}
  },
  "types": {
@@ -2143,6 +2167,13 @@
   "pv.add_ten": [
    {
     "mode": "drag",
+    "template": "tile-to-cell",
+    "e": 0.857143,
+    "contexts": 62,
+    "least_m": 7
+   },
+   {
+    "mode": "drag",
     "template": "number-board",
     "e": 0.997701,
     "contexts": 62,
@@ -2157,6 +2188,13 @@
    }
   ],
   "pv.all_zero": [
+   {
+    "mode": "drag",
+    "template": "tile-to-cell",
+    "e": 0.5,
+    "contexts": 80,
+    "least_m": 2
+   },
    {
     "mode": "drag",
     "template": "number-board",
@@ -2269,6 +2307,13 @@
   "pv.digit_up": [
    {
     "mode": "drag",
+    "template": "tile-to-cell",
+    "e": 0.75,
+    "contexts": 14,
+    "least_m": 4
+   },
+   {
+    "mode": "drag",
     "template": "number-board",
     "e": 0.997701,
     "contexts": 14,
@@ -2314,6 +2359,13 @@
    }
   ],
   "pv.ones": [
+   {
+    "mode": "drag",
+    "template": "tile-to-cell",
+    "e": 0.857143,
+    "contexts": 54,
+    "least_m": 7
+   },
    {
     "mode": "drag",
     "template": "number-board",
@@ -2376,6 +2428,13 @@
    }
   ],
   "pv.tens": [
+   {
+    "mode": "drag",
+    "template": "tile-to-cell",
+    "e": 0.5,
+    "contexts": 53,
+    "least_m": 2
+   },
    {
     "mode": "drag",
     "template": "number-board",
@@ -2531,6 +2590,13 @@
   "pv.unit_product": [
    {
     "mode": "drag",
+    "template": "tile-to-cell",
+    "e": 0.5,
+    "contexts": 10,
+    "least_m": 2
+   },
+   {
+    "mode": "drag",
     "template": "number-board",
     "e": 0.997701,
     "contexts": 10,
@@ -2561,6 +2627,13 @@
    }
   ],
   "pv.zero_out": [
+   {
+    "mode": "drag",
+    "template": "tile-to-cell",
+    "e": 0.5,
+    "contexts": 97,
+    "least_m": 2
+   },
    {
     "mode": "drag",
     "template": "number-board",
