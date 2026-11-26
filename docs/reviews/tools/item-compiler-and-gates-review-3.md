@@ -53,3 +53,33 @@ leaks above as planted cases in `gates.test.ts`.
 - **F4, direction half:** the direction text has no stored source.
 - **F5 (W3):** neither stage has run through `pipeline.py`.
 - **Grade 4 input:** 80 families have no `layout_id` (review 2, R2-2).
+
+## Addendum: G2 re-checked at `74aa142`
+
+**Fixed.** `gesture()` now removes only two forms:
+
+- `mode: tr.types[<identifier>].mode`;
+- a `mode` key whose value is a `"drag"` or `"entry"` literal, or a
+  union of those.
+
+With a scratch script (since deleted), these now fail G2:
+
+- the destructured read `const { mode: m } = ctx`;
+- `mode: currentSessionMode()`;
+- `mode: inLesson ? 'drag' : 'entry'`.
+
+`compile.ts` and the declared gesture type pass. vitest: 55 of 55 in
+`src/engine`.
+
+**Residual (W9), unchanged by this fix.** The source test matches names.
+It does not catch:
+
+- an identifier such as `sessionMode`;
+- a computed key such as `ctx['mo' + 'de']`.
+
+The old pattern missed these as well. The arity check and the
+random-walk property test are what stand behind them.
+
+**Gates now fails on F5 alone** (W3: the stage has never run through
+`pipeline.py`). The item compiler still fails on F3, the direction half
+of F4, and F5.
