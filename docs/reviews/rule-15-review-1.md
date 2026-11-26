@@ -47,3 +47,7 @@ Whoever builds the DAG stage (`dag-builder` in owners.json) is the natural place
 ## Pending
 
 The game builder's removal of `migrate()`, the version field, its check and the migration test has not landed yet. I'll check it against the decision when it does.
+
+## Update: the removal landed (b984559)
+
+It matches the decision; see game review 6.
