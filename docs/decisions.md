@@ -2172,3 +2172,16 @@ Grade 4 writes no such file and is unchanged: its check passes.
 **Governs:** notes 60, 64, 69, 70, 73
 
 **Licenses:** `content/euclid-book1/procedure/productions.py`, `content/euclid-book1/procedure/pipeline.json`
+
+## 2026-11-26. Problem 49 is read at the game's model, and Q2(b) lands in its positive row
+
+**Who:** Claude, on Anthony's question whether anything would help the researchers still working on problem 49; Anthony chose to send it as an addendum
+
+**What.** - An addendum to [problem 49](theory/49-open-problem-planner-certificates-and-quitting.md#addendum-2026-11-26-the-model-the-game-runs-and-which-part-of-q2b-still-decides-anything) (research-asks.md A8) corrects two things. First, its outcome table is applied in the model the game runs: fixed difficulty D = 5 and the game's square-root curve (game/src/core/memory.ts), not C2's variable difficulty and rational curve. Second, Q2(b) is split into three unknowns by A5: existence, finiteness of the bias supremum, and attainment.
+- By A4, attainment separates no option once a gain-optimal policy exists and the bias supremum is finite. Either way the criterion ranks policies (note 46 R4), every finite bias below the supremum is attained, and at fixed difficulty the research note gives the bounded potential that the follow-up request for terminal values would ask for.
+- The research note (commit 082a5a6) proves existence and a finite supremum from empty on every finite regime-L course at fixed difficulty, on either curve. So Q2(b) lands in its positive row: note 46 stands in regime L, and a further request for bias terminal values there follows, built by research-asks.md A1 to A9. The row for the 2026-11-26 check of problem 49's draft that showed Q2(b) attainment as not determined no longer applies; its other rows stand.
+- δ = 1/180 stays provisional until that request is answered or Q1's row is applied. The draft's Q1 ratios now meet the factor-of-ten target (2.844, 9.227 and 5.377 under C2; 2.852, 9.240 and 5.433 on the game's curve). Applying Q1's positive row in game/src/core/value.ts is separate work.
+
+**Why.** Research-asks.md A3 requires the operating point to be the model the game runs, and A5 requires one unknown per quantity. Note 49 was written to Q1-Q13 before the construction existed, and research-asks.md already lists its bundled Q2(b) as a past failure. Sent requests change only by a dated addendum (A8), so the correction was appended there and nothing above it changed.
+
+**Governs:** docs/theory/49-open-problem-planner-certificates-and-quitting.md; docs/theory/46-the-learning-objective.md §5
