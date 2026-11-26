@@ -1776,8 +1776,10 @@ the shape this reader knows") until the reader is updated with a decision.
 **What.** - Every Julia stage in `docs/theory/certificates/pipeline.json` now runs as
   `env OPENBLAS_NUM_THREADS=1 OPENBLAS_CORETYPE=Prescott julia --startup-file=no <script>`.
   Each transcript was rerun under that command and recorded. The scripts are unchanged.
-- CI must use the same Julia patch version the transcripts were recorded with, 1.10.5. The
-  workflow is the pipeline builder's file, and I've asked them to pin it.
+- ~~CI must use the same Julia patch version the transcripts were recorded with, 1.10.5.~~
+  Measured on CI (run 17, at `3089015`): with the OpenBLAS pins, Julia 1.10.14 reproduces all
+  eight Julia transcripts recorded here under 1.10.5. CI pins 1.10.14 (decision "CI pins Julia
+  1.10.14"; 1.10.5 cannot run on the runner).
 
 **Why.** Research-certificates review 2 (`docs/reviews/tools/research-certificates-review-2.md`) and CI
 run 45845330571 found that three transcripts differ on CI: fsrs-average-gain, fsrs-high-price
