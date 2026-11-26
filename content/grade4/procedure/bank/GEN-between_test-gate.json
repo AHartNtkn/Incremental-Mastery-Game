@@ -1,0 +1,115 @@
+{
+ "id": "GEN-between_test-gate",
+ "family": "between_test",
+ "numbers": "generated as a gate realization (note 15 §7.14 items 1 and 4): a method adds at most one unit to the shared ones",
+ "params": {},
+ "givens": {
+  "lo": [
+   3,
+   4,
+   8
+  ],
+  "mid": [
+   1,
+   8,
+   10
+  ],
+  "hi": [
+   5,
+   4,
+   6
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s7",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cmp.whole",
+     "inputs": [
+      "given:lo#0",
+      "given:mid#0"
+     ],
+     "result": ">",
+     "reason": "compare the wholes: 3 and 1"
+    },
+    {
+     "id": "s2",
+     "rule": "mix.decide_wholes_differ",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "the wholes settle it",
+     "reason": "the wholes differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "the wholes settle it",
+      "compare the fractions"
+     ],
+     "feature": "the wholes are equal"
+    },
+    {
+     "id": "s3",
+     "rule": "test.is_less",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": false,
+     "reason": "is the lower number less than the middle one?",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "cmp.whole",
+     "inputs": [
+      "given:mid#0",
+      "given:hi#0"
+     ],
+     "result": "<",
+     "reason": "compare the wholes: 1 and 5"
+    },
+    {
+     "id": "s5",
+     "rule": "mix.decide_wholes_differ",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": "the wholes settle it",
+     "reason": "the wholes differ, so that settles it",
+     "kind": "decision",
+     "options": [
+      "the wholes settle it",
+      "compare the fractions"
+     ],
+     "feature": "the wholes are equal"
+    },
+    {
+     "id": "s6",
+     "rule": "test.is_less",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": true,
+     "reason": "is the middle number less than the upper one?",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "logic.and",
+     "inputs": [
+      "step:s3",
+      "step:s6"
+     ],
+     "result": false,
+     "reason": "between means both"
+    }
+   ]
+  }
+ ]
+}

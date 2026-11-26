@@ -1882,6 +1882,16 @@ Residual (W9): a runner image change could break 1.10.14 the same way. That show
 
 **Licenses:** `interfaces/scripts/run_gates.ts`
 
+## 2026-11-26. Grade 4's record covers the anchors, the per-commit responses and declared same tasks; the bank gains gate realizations
+
+**Who:** Claude (grade 4 thread)
+
+**What.** translate.py --record (1) records the written anchors (family step:<production>) with the rack layout and a support certified over their one-instance Θ; (2) writes commits[problem][trace][step id] = {size, listed}: the template's number of distinct responses at that commit as the evidence counts it, and the responses an item lists (every option of a choice or vocabulary, else the right response and a wrong one the production refuses), which the grade 4 kit returns, so the counts have one definition (note 56 §5 item 5); (3) writes the declared registry equivalence equiv_denominator same_task equiv_numerator with its reason. extend.py gains FAMILY:@gate: the least, by procedure/dag.py's order of realizations, of 200,000 seeded draws with a method adding at most one unit to the units all methods share; build.py writes it. Nine families get one: area_perimeter, between_test, dec_compare, equiv_denominator, equiv_test, frac_plot, mixed_sum_test, scale_read, sum_times.
+
+**Why.** §7.18 rules 8-10 and 14 (every compiled family needs a layout and every commit its counts; the item compiler refused 89 problems without them); note 35 L1 (aliases only under declared registry equivalences; dag.py refuses the mutual-containment cycle otherwise); note 15 §7.14 items 1 and 4 and §7.15 item 1 (the gate bank is generated from the registry, and a family whose every bank realization adds two or more units needs another realization; sampling Θ found one for these nine).
+
+**Governs:** content/grade4/procedure/tools/translate.py, extend.py, build.py; interfaces/src/kits/grade4
+
 ## 2026-11-26. Book I: trace review 11 applied
 
 **Who:** Claude, applying notes 70 and 71 to trace review 11 (content/euclid-book1/reviews/trace-review-11.md, Response)
