@@ -253,7 +253,8 @@ The four conflicts the audit found in note 15 are settled in §7.17 and
 ## After problems 45, 48 and 49
 
 2026-11-26. Graded against the standard as it stood (Q1–Q13). Each failure
-below that Q1–Q13 did not catch became an item of the standard (Q14–Q20).
+below that Q1–Q13 did not catch is ruled out by a step of the
+construction in [`docs/research-asks.md`](../research-asks.md).
 
 | Note | Finding | Item |
 |---|---|---|
@@ -261,12 +262,11 @@ below that Q1–Q13 did not catch became an item of the standard (Q14–Q20).
 | 48 | Q2 asked for the regret of a payoff that is infinite for every policy. Q1's all-state domain also made the relative value infinite (a learned singleton at a budget that maintains nothing), and its counterexamples live at very large ages. The hazard-aware objective came from Claude's own note 46 §3, unchecked. Below the hold budget every policy has infinite deficit; a few lines settle this, and 49 §2 did, but 48 asked without it. The negative row's action left the planner with "gain loss at most N nodes", true of every policy. The 1% threshold was admitted in the latitude check as "the one free number". | Q13, Q14, Q15, Q16, Q17, Q6 |
 | 49 | The best-posed ask so far: it settles what it can first (§2), finds the regime split, sources its thresholds (×10 from note 46 §4, one node from the unit value), includes operating-point benchmarks (L2) and a finiteness table. Two failures remain. Q3 takes the worst case over every course, start state and delay "so that no horizon has to be chosen"; the answer shows every delay-blind policy then has loss 100%, witnessed by an unreachable stability of 2⁻⁴⁰⁹⁶ and courses of unbounded size, so the decision fell back to choosing among ties. Q2(b) asked "exists, finite and attained" as one part; existence and finiteness were settled, attainment stayed open after about 1,350 lines, and no row maps that combination. It also kept 48's unsourced 1%. | Q16, Q18, Q6 |
 
-Each new item is in the standard with this evidence.
+The construction's table "How the construction meets the history" maps each failure to its step.
 
 ## The standard for future open problems
 
 **Moved 2026-11-26 to [`docs/research-asks.md`](../research-asks.md),**
-with Q1–Q13 under their old numbers, Q14–Q20 added from notes 45, 48 and
-49, the note layout `procedure/check_ask.py` enforces, and the rule for
-applying an answer. This heading stays so that links from asks 48 and 49
+where it became a construction (steps A1–A9). Q1–Q20 are kept there as
+the properties the construction guarantees. This heading stays so that links from asks 48 and 49
 resolve. Follow that file, not earlier copies of this section.

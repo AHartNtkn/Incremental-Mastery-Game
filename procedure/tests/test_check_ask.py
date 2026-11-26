@@ -1,96 +1,87 @@
-"""Research-ask shape check (docs/research-asks.md): sections, outcome rows, checklist, latitude, Q12 freeze."""
+"""Research-ask construction trail (docs/research-asks.md): artefacts present and linked, A8 freeze."""
 import pathlib, subprocess, sys, tempfile, unittest
 
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
 from check_ask import check_text, frozen_errors  # noqa: E402
 
-CHECKLIST = "\n".join(f"- Q{i}: met as described in the section that carries it." for i in range(1, 21))
+GOOD = """# Open problem 99: an example ask
 
-GOOD = f"""# Open problem 99: an example ask
+2026-11-26. Procedure only (decision 2026-11-24). Built by `docs/research-asks.md`.
 
-2026-11-26. Procedure only (decision 2026-11-24). Written to `docs/research-asks.md`.
+## 1. Decision record
 
-## 1. Decision this sets
+Whether the planner uses a certified leaf value or keeps the provisional discount (status quo).
 
-| Outcome | What the project does |
+## 2. Inputs
+
+| Input | Value | Source |
+|---|---|---|
+| Objective | gain, then bias | note 46 |
+| Daily budget at the operating point | 15 minutes | game/src/core/game.ts |
+
+Search terms: planner, discount, day log.
+
+## 3. Domain
+
+States reachable from empty on the stub course and on one root, the simplest instance.
+
+## 4. What Claude derived
+
+Every option has gain loss at most N nodes, the free guarantee; the options are finite and differ at the operating point.
+
+## 5. Unknowns and cuts
+
+| Unknown | Definition | Cut | Derivation of the cut |
+|---|---|---|---|
+| U1 | ratio of upper to lower leaf value at empty | 10 | note 46 §4 separates a one-year from a ten-year policy |
+
+## 6. Outcomes
+
+| Cell | Action |
 |---|---|
-| Q1 positive: a bound below the threshold of ten | the planner uses it |
-| Q1 negative: no bound below ten (no-decision outcome) | nothing changes; the log keeps the trivial bound |
+| U1 at most 10 | use the leaf value |
+| U1 above 10 | keep the discount |
+| U1 not determined | keep the discount (no-decision) |
 
-## 2. What is settled here
+## 7. Questions
 
-The trivial bound holds for every policy, by the argument given here in full.
-
-## 3. Hard constraints
-
-- C1. The objective of note 46, gain then bias, with its source.
-
-## 4. Definitions
-
-- The operating point is a course of 200 nodes at 15 minutes, from note 11.
-
-## 5. Questions
-
-**Q1. A bound.** Give a computable bound and its value on the benchmarks.
-
-## 6. What the answer must be
-
-A formula with its cost per evaluation and its error.
-
-## 7. Domain and operating point
-
-The bound is finite on the simplest instance, one node, and at the operating
-point; the domain is the states reachable from empty, and the objective
-separates the options there.
-
-## 8. Latitude check
-
-Two compliant answers differ only in their numbers against the threshold.
-
-## 9. Pre-send review
-
-A fresh reviewer tried a useless compliant answer, looked for an infinite
-quantity at the operating point, and found no premise or parameter without
-a source.
-
-## 10. Standard checklist
-
-{CHECKLIST}
+**Q1.** (U1) Give computable bounds on the reachable domain and their ratio on each instance.
 """
 
 
-class Shape(unittest.TestCase):
+class Trail(unittest.TestCase):
     def test_good(self):
         self.assertEqual(check_text(GOOD), [])
 
     def test_missing_section(self):
-        errs = check_text(GOOD.replace("## 9. Pre-send review", "## 9. Notes"))
-        self.assertTrue(any("Pre-send review" in e for e in errs))
+        errs = check_text(GOOD.replace("## 4. What Claude derived", "## 4. Notes"))
+        self.assertTrue(any("What Claude derived" in e for e in errs))
 
-    def test_question_without_outcome_rows(self):
-        text = GOOD.replace("**Q1. A bound.**", "**Q1. A bound.** More.\n\n**Q2. Another.** Ask it")
-        self.assertTrue(any("Q2 has 0 outcome" in e for e in check_text(text)))
+    def test_order(self):
+        a = "## 3. Domain\n\nStates reachable from empty on the stub course and on one root, the simplest instance.\n\n"
+        text = GOOD.replace(a, "") + "\n" + a
+        self.assertTrue(any("order" in e for e in check_text(text)))
 
-    def test_latitude_phrase(self):
-        text = GOOD.replace("Give a computable bound", "For an objective you state, give a bound")
-        self.assertTrue(any("objective you state" in e for e in check_text(text)))
+    def test_unsourced_input(self):
+        text = GOOD.replace("| Objective | gain, then bias | note 46 |", "| Tolerance | 1% | — |")
+        self.assertTrue(any("Tolerance" in e and "no source" in e for e in check_text(text)))
 
-    def test_unsourced_convention(self):
-        text = GOOD.replace("- C1. The objective", "- C0. The hazard range is a declared convention.\n\n- C1. The objective")
-        self.assertTrue(any("declared convention" in e for e in check_text(text)))
+    def test_cut_needs_derivation(self):
+        text = GOOD.replace("| 10 | note 46 §4 separates a one-year from a ten-year policy |", "| 1% | — |")
+        self.assertTrue(any("U1 needs" in e for e in check_text(text)))
 
-    def test_review_must_try_operating_point(self):
-        text = GOOD.replace("one node, and at the operating\npoint; the domain", "one node; the domain")
-        text = text.replace("separates the options there", "separates the options")
-        text = text.replace("quantity at the operating point", "quantity")
-        errs = check_text(text)
-        self.assertTrue(any("Pre-send review" in e and "operating point" in e for e in errs))
-        self.assertTrue(any("Q15" in e for e in errs))
+    def test_not_determined_row(self):
+        text = GOOD.replace("| U1 not determined | keep the discount (no-decision) |", "| other | keep the discount (no-decision) |")
+        self.assertTrue(any("U1 needs a row" in e for e in check_text(text)))
 
-    def test_checklist_line_per_item(self):
-        text = GOOD.replace("- Q17: met as described in the section that carries it.\n", "")
-        self.assertTrue(any("no line for Q17" in e for e in check_text(text)))
+    def test_question_one_unknown(self):
+        text = GOOD.replace("**Q1.** (U1)", "**Q1.** (U1, U2)")
+        self.assertTrue(any("exactly one unknown" in e for e in check_text(text)))
+
+    def test_question_without_unknown_row(self):
+        text = GOOD + "\n**Q2.** (U2) Also say whether it is attained.\n"
+        self.assertTrue(any("U2, which is not in the unknown table" in e for e in check_text(text)))
 
 
 class Frozen(unittest.TestCase):
@@ -98,24 +89,25 @@ class Frozen(unittest.TestCase):
         self.dir = pathlib.Path(tempfile.mkdtemp())
         self.note = self.dir / "99-open-problem-example.md"
         self.note.write_text(GOOD)
-        git = lambda *a: subprocess.run(["git", *a], cwd=self.dir, check=True, capture_output=True)
+        git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a],
+                                        cwd=self.dir, check=True, capture_output=True)
         git("init", "-q")
-        git("-c", "user.name=t", "-c", "user.email=t@t", "add", ".")
-        git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "send")
+        git("add", ".")
+        git("commit", "-qm", "send")
 
     def test_unchanged_and_banner(self):
         self.assertEqual(frozen_errors(self.note), [])
-        self.note.write_text(GOOD.replace("# Open problem 99: an example ask\n", "# Open problem 99: an example ask\n\n**Answered.** See the resolution.\n"))
+        self.note.write_text(GOOD.replace("an example ask\n", "an example ask\n\n**Answered.** See the resolution.\n", 1))
         self.assertEqual(frozen_errors(self.note), [])
 
     def test_edit_below_banner(self):
-        self.note.write_text(GOOD.replace("Give a computable bound", "Give a tight computable bound"))
+        self.note.write_text(GOOD.replace("Give computable bounds", "Give tight computable bounds"))
         self.assertTrue(frozen_errors(self.note))
 
-    def test_addendum_allowed(self):
+    def test_addendum_only(self):
         self.note.write_text(GOOD + "\n## Addendum 2026-11-27\n\nInvalidates no answer.\n")
         self.assertEqual(frozen_errors(self.note), [])
-        self.note.write_text(GOOD + "\n## Q3. A new question\n\nAsk more.\n")
+        self.note.write_text(GOOD + "\n## 8. More questions\n\nAsk more.\n")
         self.assertTrue(frozen_errors(self.note))
 
     def test_draft_not_frozen(self):

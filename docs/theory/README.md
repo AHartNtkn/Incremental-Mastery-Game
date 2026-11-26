@@ -105,9 +105,9 @@ Next free number: **54**.
 
 ## Other files
 
-- [`../research-asks.md`](../research-asks.md): the binding standard
-  (Q1–Q20) every new open problem must meet, the note layout
-  `procedure/check_ask.py` enforces, and the rule for applying an answer.
+- [`../research-asks.md`](../research-asks.md): how every new open
+  problem is constructed (steps A1–A9), the note's sections, and what the
+  construction guarantees.
 - [`../reviews/research-question-quality.md`](../reviews/research-question-quality.md):
   how well-posed each open problem was (1–44, then 45, 48 and 49) and the
   failure patterns behind the standard.

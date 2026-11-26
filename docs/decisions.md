@@ -566,9 +566,9 @@ decision requires (no new choice of Anthony's is involved).
   must be finite and well defined on the stated domain, checked on its
   simplest instance. Problem 48 Q2 passed Q1–Q12 and still asked for the
   regret of an infinite objective.
-- **Extended 2026-11-26:** the standard now lives in
-  [`research-asks.md`](research-asks.md) as Q1–Q20; see "Research asks
-  follow the ask standard" below.
+- **Replaced 2026-11-26** by "Research asks are constructed, not
+  checked" below: the items are now properties that the construction in
+  [`research-asks.md`](research-asks.md) guarantees.
 
 ## 2026-11-25: The scheduler's objective is gain first, then bias
 
@@ -643,43 +643,40 @@ and proofs](theory/48-bias-terminal-value-resolution.md)
 - **Below the hold budget**, when every lesson fits, the planner uses a cyclic basket of maximal reviews with a rest day between baskets during maintenance. Both the real first action and its rollout continuation observe the schedule. The gain-loss bounds on L1, L2 and L3 are 0.05, 0.20 and 0.15 nodes. A gain-optimal policy with finite bias exists from empty. Attainment of a finite maximum in Q2(b) is still open.
 - **For quitting in regime H**, use the finite retention payoff and minimax relative regret across all allowed courses, horizons and start states. Its value is one for every positive hazard in the three ranges, for every delay-blind policy. Choose the full-gain continuation among the ties. From empty its C2 gains on S1, H1 and H2 are 0.999985, 6.999772 and 19.996804 nodes, with certified total deficits below $10^{13.12147}$, $10^{86.48342}$ and $10^{237.32713}$ node-days. These are conservative bounds on continuing play. The class supremum permits starts unreachable from empty and courses of unbounded finite size. [Derivations and numerical certificate](theory/49-planner-certificates-and-quitting-resolution.md)
 
-## 2026-11-26: Research asks follow the ask standard
+## 2026-11-26: Research asks are constructed, not checked
 
 - **Rule (Claude, on Anthony's request that the episode of problems 45,
-  48 and 49 become permanent guidance for research requests):** every
-  research ask meets Q1–Q20 of [`research-asks.md`](research-asks.md),
-  which is now the one home of the standard (moved out of the
-  question-quality review, whose section points there). Q1–Q13 keep their
-  numbers. New: Q14 settle first and ask only the residue, checking
-  premises from Claude's own notes; Q15 check finiteness and that the
-  objective separates the options at the operating point; Q16 worst cases
-  only over reachable states and a bounded class of instances; Q17
-  guarantees must beat the one every policy gets free, with a sourced
-  threshold; Q18 every combination of outcomes mapped, conjuncts asked
-  separately; Q19 no ask conditional on a note in flight, clean
-  withdrawal and re-posing; Q20 an independent pre-send review recorded in
-  the note. Q6 now counts tolerances as parameters; Q10's latitude check
-  cannot excuse another item; Q12 freezes an ask at its commit. Drafts are
-  written outside `docs/theory/` and `procedure/check_ask.py` must pass
-  before the commit. When an answer shows an ask was ill-posed, the ask is
-  graded in the review and the missing item added in the same commit.
-- **Why:** the asks after the standard still failed in ways it did not
-  name. 45 was conditional on note 46, written the same hour, and was
-  withdrawn three minutes later; the withdrawal edited the already
-  committed 48. 48 met Q1–Q12 and asked for an infinite payoff, over a
-  domain of unreachable states, with a negative row that left only the
-  bound every policy has, and without the few lines that show the
-  objective ranks nothing below the hold budget (where a real course
-  runs). 49 fixed most of this but took a worst case over unbounded
-  courses and unreachable starts, so every delay-blind policy lost 100%,
-  and asked a conjunction whose partial answer no row maps. Each item's
-  evidence is in `research-asks.md`; the grading is in
-  [the review](reviews/research-question-quality.md#after-problems-45-48-and-49).
-- **Enforcement:** `procedure/check_ask.py` (tests in
-  `procedure/tests/test_check_ask.py`) checks the note's sections, outcome
-  rows, a line per item, latitude phrases, unsourced conventions, links and
-  the Q12 freeze, for asks numbered 54 and above. Shape only; the pre-send
-  review checks substance.
+  48 and 49 become permanent guidance, and his challenge to the first
+  version):** a research ask is built by the construction A1–A9 of
+  [`research-asks.md`](research-asks.md). It starts from a pending
+  decision and the status quo, fixes every input from a source, builds the
+  domain from reachable states of named instances including the operating
+  point, and has Claude evaluate every option first. Only then does it
+  name one unknown per unseparated comparison, with a cut derived from the
+  comparison, derive the outcome table, and write the questions from it.
+  Each step has exits that stop the ask. The properties Q1–Q20 hold by
+  construction, and that file says which step guarantees each one.
+- **Why:** the first version this day added Q14–Q20 to the checklist and
+  a shape checker. Anthony pointed out that checks applied after writing
+  only look rigorous, and that nothing stops a failing check from being
+  edited. The record agrees. Note 48 met Q1–Q12 and its own latitude
+  check, and still asked for an infinite payoff. Note 49 met Q1–Q13 and
+  still took a worst case over instances that never occur. In both, the
+  question was written before the quantities under it were worked out.
+  Under the construction those quantities come first: A4 at the operating
+  point finds the infinite payoff and the objective that ranks nothing
+  below the hold budget, and A3 rules out unreachable starts and
+  unbounded courses. The step-by-step history is in `research-asks.md`.
+- **Check:** `procedure/check_ask.py` (tests in
+  `procedure/tests/test_check_ask.py`) verifies only that the
+  construction's trail is present and linked, for asks numbered 54 and
+  above: a source for every input, a derived cut for every unknown, one
+  unknown per question, a not-determined row, and the freeze. It cannot
+  judge a step, and it can be edited. Relaxing it or `research-asks.md`
+  needs an entry here in the same commit.
+- **Replaces:** the checklist form of "Open problems meet the question
+  standard" (2026-11-25). Its items are kept as the properties the
+  construction guarantees.
 
 ## 2026-11-26: Book I target weights (note 15 §7.9 item 7)
 
