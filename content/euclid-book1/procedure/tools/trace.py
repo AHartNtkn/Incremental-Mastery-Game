@@ -167,16 +167,41 @@ def value(m, t):
     raise ValueError(t)
 
 
+# Given points are stored rounded to 1e-9 in each coordinate, so each is off
+# its exact place by at most E; a constructed point carries that error as its
+# construction magnifies it. The guard bounds the error rounding puts into each
+# term of a fact, allows a hundred times the sum for the magnification (the
+# boxes keep angles at 1° or more and ratios within 1/5 to 5), and never less
+# than 1e-6. A true fact then passes however short its lines (trace review 4
+# B1), and a wrongly written rule, which is off by a whole angle or length, is
+# still caught.
+E = 2 ** 0.5 * 5e-10
+
+
+def rounding_error(m, t):
+    """A bound on the error that rounding the points puts into the term t."""
+    if t == "R":
+        return 0.0
+    k, l = t.split(":")
+    if k == "s":
+        return 2 * E
+    if k == "S":
+        return 2 * E * 2 * (value(m, "s:" + l) + 2 * E)
+    if k == "a":
+        a, v, b = P.letters(t)
+        return (2 * E) / max(P.dist(m[a], m[v]), 1e-12) + (2 * E) / max(P.dist(m[b], m[v]), 1e-12)
+    if k in ("t", "q"):
+        # each vertex moves by E: the area changes by at most E times the perimeter
+        return E * sum(P.dist(m[l[i]], m[l[(i + 1) % len(l)]]) for i in range(len(l))) + len(l) * E * E
+    raise ValueError(t)
+
+
 def numeric(f, m):
     try:
         if f[0] in ("=", ">"):
             a = sum(value(m, t) for t in f[1])
             b = sum(value(m, t) for t in f[2])
-            # points are stored to 1e-9, so an angle between short lines carries an
-            # error of about 1e-9 over their length: scale the tolerance by it
-            short = min([P.dist(m[l[i]], m[l[i + 1]]) for t in f[1] + f[2] if ":" in t
-                         for l in [P.letters(t)] for i in range(len(l) - 1)] or [1.0])
-            tol = 1e-6 * max(1.0, 1e-3 / max(short, 1e-12))
+            tol = 1e-6 + 100 * sum(rounding_error(m, t) for t in f[1] + f[2])
             return abs(a - b) < tol if f[0] == "=" else a > b + 1e-9
         if f[0] == "par":
             (a, b), (c, d) = f[1], f[2]

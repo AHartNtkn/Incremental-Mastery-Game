@@ -74,8 +74,9 @@ def walk(steps, givens, res=None, args=None, fig=None, scope=0):
         if st.get("kind") == "suppose":
             CTX[id(st)] = (st["figure"], [st["supposed"]] + vals)
             yield from walk(st["expansion"], givens, {}, [st["supposed"]] + vals, st["figure"], scope=id(st))
-        else:
-            yield st, vals, scope
+        # the supposition itself is a step of its own scope: it reads its
+        # carried inputs there and states its result there (trace review 4 M3)
+        yield st, vals, scope
         res[st["id"]] = st["result"]
 
 
@@ -131,6 +132,10 @@ class WithExtras(list):
             yield list.__getitem__(self, i)
 
 
+class Faulted(BaseException):
+    """A production failed other than by refusing (an AssertionError)."""
+
+
 class Unsearchable(BaseException):
     """A production the search cannot evaluate (note 57 R2)."""
 
@@ -138,7 +143,11 @@ class Unsearchable(BaseException):
 def signatures(rule, npts):
     """The declared input signatures, with counted points expanded."""
     sigs = []
-    for sig in P.PRODUCTIONS[rule]["ports"]:
+    prod = P.PRODUCTIONS[rule]
+    for sig in prod["ports"]:
+        if "triangles" in prod:
+            # the triangles' vertices are read off the facts (try_rule)
+            sig = sig[:prod["triangles"][0]]
         alts = [[]]
         for tok in sig:
             if tok.startswith("pt{"):
@@ -194,6 +203,9 @@ def search(rule, sig, a, goal, budget):
     accessible fact (the production is monotone in it)."""
     pts = sorted(a["pt"].values(), key=lambda p: p["pt"])
     used = [0]
+    share = P.SHARE.get(rule, ())
+    if callable(share):
+        share = share(len(sig))
 
     def run(tup):
         used[0] += 1
@@ -203,15 +215,26 @@ def search(rule, sig, a, goal, budget):
             return any(goal <= kinds_of(r) for r in try_rule(rule, tup, a["pt"]))
         except NeedPoint as e:
             i = e.args[0]
-            cands = pts if sig[i] == "pt" else [f for f in a["fact"] if P.port_ok(sig[i], f)]
+            if sig[i] == "pt":
+                # a point already bound in a role that may not share with
+                # this one is refused after the run (P.distinct): skip it
+                taken = {tup[k]["pt"] for k in range(len(sig)) if k != i and sig[k] == "pt"
+                         and not isinstance(tup[k], Hole) and not any(i in g and k in g for g in share)}
+                cands = [c for c in pts if c["pt"] not in taken]
+            else:
+                cands = [f for f in a["fact"] if P.port_ok(sig[i], f)]
             for c in cands:
                 t2 = list(tup)
                 t2[i] = c
                 if run(t2):
                     return True
             return False
-        except Exception:
-            return False
+        except AssertionError:
+            return False         # the production refuses this binding
+        except Exception as e:
+            # not a refusal: a fault in the production, which the search
+            # cannot read as "no binding" (note 57 R2; trace review 4 M2)
+            raise Faulted(f"{rule}: {type(e).__name__}: {e}") from e
 
     obj_pos = [i for i, t in enumerate(sig) if t == "obj"]
     try:
@@ -235,7 +258,12 @@ def search(rule, sig, a, goal, budget):
     return False, used[0]
 
 
-def menus_for_trace(steps, givens, palette):
+FAULTS = {}
+
+
+def menus_for_trace(steps, givens, palette, read_last):
+    """Compute the pick of every taught step. read_last: the positions of the
+    facts of the last step's result that the family's check reads (note 58)."""
     flat = list(walk(steps, givens))
     used = {}                    # (scope, step id) -> the components later steps of the scope read
     for st, _, scope in flat:
@@ -263,12 +291,12 @@ def menus_for_trace(steps, givens, palette):
                 a["fact"].extend(f for f in P.facts_of(v) if f not in a["fact"])
         rule = st["rule"]
         st.pop("pick", None)
-        taught = (rule not in P.BASE and st.get("kind") != "decision"
+        taught = (rule not in P.BASE and st.get("kind") not in ("decision", "suppose")
                   and P.PRODUCTIONS[rule]["role"] in ("infer", "recognize", "execute"))
         if taught:
             r = st["result"]
             fs = P.facts_of(r)
-            u = {None} if st is last[scope] and scope == 0 else used.get((scope, st["id"]), {None})
+            u = set(read_last) if st is last[scope] and scope == 0 else used.get((scope, st["id"]), {None})
             goal = kinds_of(r) if None in u else frozenset(fact_kind(fs[k]) for k in u if k < len(fs))
             menu, incomplete = {rule}, False
             for other in sorted(palette - {rule}):
@@ -290,7 +318,9 @@ def menus_for_trace(steps, givens, palette):
                             break
                         if ok is None:
                             verdict = None
-                except Unsearchable:
+                except (Unsearchable, Faulted) as e:
+                    if isinstance(e, Faulted):
+                        FAULTS[str(e).split(":")[0]] = str(e)
                     verdict = None
                 if verdict:
                     known[(other, scope, goal)] = True
@@ -325,7 +355,10 @@ def main(ids=None):
         if (ids and q["id"] not in ids) or q["id"].startswith("anchor."):
             continue
         palette = palette_of(fams[q["family"]])
-        inc = sum(menus_for_trace(t["steps"], q["givens"], palette) for t in q["traces"])
+        fam = fams[q["family"]]
+        inc = sum(menus_for_trace(t["steps"], q["givens"], palette,
+                                  P.read_by_check(fam, q["params"], t["steps"][-1]["result"]))
+                  for t in q["traces"])
         f.write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
         n = sum(1 for t in q["traces"] for st, _, _ in walk(t["steps"], q["givens"]) if "pick" in st)
         print(f"{q['id']}: {n} picks{', %d with an incomplete menu' % inc if inc else ''}", flush=True)

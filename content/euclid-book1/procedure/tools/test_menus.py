@@ -1,4 +1,5 @@
-"""Tests of the menu search (note 54 C1-C3, note 57 R1-R3).
+"""Tests of the menu search (note 54 C1-C3, note 57 R1-R3, note 58) and of
+the productions' contracts it relies on (trace review 4).
 
     python3 -m unittest content/euclid-book1/procedure/tools/test_menus.py
 """
@@ -22,6 +23,15 @@ def problem(pid):
     return q, M.palette_of(FAMS[q["family"]])
 
 
+def menus(q, steps, pal):
+    read = P.read_by_check(FAMS[q["family"]], q["params"], steps[-1]["result"])
+    return M.menus_for_trace(steps, q["givens"], pal, read)
+
+
+def pt(n, x, y):
+    return {"pt": n, "at": [x, y]}
+
+
 def first(steps, rule):
     return next(st for st in steps if st["rule"] == rule)
 
@@ -31,7 +41,7 @@ class Menus(unittest.TestCase):
         """A production whose results are listed, not run (ax.subst), is found."""
         q, pal = problem("cop1888_10b")
         steps = copy.deepcopy(q["traces"][0]["steps"])
-        M.menus_for_trace(steps, q["givens"], pal)
+        menus(q, steps, pal)
         st = next(s for s in steps if s["rule"] == "I.32.sum" and s["id"] != steps[0]["id"])
         self.assertIn("ax.subst", st["pick"]["menu"])
         self.assertNotIn("complete", st["pick"])
@@ -40,7 +50,7 @@ class Menus(unittest.TestCase):
         """A supposition's step ids do not take the outer trace's uses."""
         q, pal = problem("cop1889_2")
         steps = copy.deepcopy(q["traces"][0]["steps"])
-        M.menus_for_trace(steps, q["givens"], pal)
+        menus(q, steps, pal)
         sup = next(s for s in steps if s.get("kind") == "suppose")
         i4 = first(sup["expansion"], "I.4")
         self.assertEqual(i4["pick"]["goal"], "=:t")
@@ -51,7 +61,7 @@ class Menus(unittest.TestCase):
         P.PRODUCTIONS["test.opaque"] = {"role": "infer", "check": lambda v, r: True}
         try:
             steps = copy.deepcopy(q["traces"][0]["steps"])
-            M.menus_for_trace(steps, q["givens"], pal | {"test.opaque"})
+            menus(q, steps, pal | {"test.opaque"})
             self.assertIs(steps[0]["pick"]["complete"], False)
         finally:
             del P.PRODUCTIONS["test.opaque"]
@@ -72,6 +82,62 @@ class Menus(unittest.TestCase):
         """A fact of another kind at a typed port is refused."""
         with self.assertRaises(AssertionError):
             P.PRODUCTIONS["I.34"]["run"]([P.eq([P.seg("A", "B")], [P.seg("C", "D")])])
+
+    def test_faulted_is_incomplete(self):
+        """A production that fails other than by refusing marks the menu incomplete (review 4 M2)."""
+        q, pal = problem("cop1888_10b")
+        P.PRODUCTIONS["test.faulty"] = {"role": "infer", "run": lambda v: {}["x"],
+                                        "ports": [["pt"]], "concludes": None}
+        try:
+            steps = copy.deepcopy(q["traces"][0]["steps"])
+            menus(q, steps, pal | {"test.faulty"})
+            self.assertIs(steps[0]["pick"]["complete"], False)
+        finally:
+            del P.PRODUCTIONS["test.faulty"]
+
+    def test_last_goal_is_what_the_check_reads(self):
+        """The last step's goal is the kinds the family's check reads (note 58)."""
+        q, pal = problem("ont1875_6")
+        for tr in q["traces"]:
+            last = tr["steps"][-1]
+            self.assertEqual(last["pick"]["goal"], "=:s")
+
+    def test_repeated_point_refused(self):
+        """A transversal proposition refuses a line named by one point twice (review 4 S1)."""
+        A, B, C, X = pt("A", 0, 0), pt("B", 1, 0), pt("C", 0, 1), pt("X", 1, 1)
+        E, F = pt("E", 0.5, 0), pt("F", 0.2, 0.4)          # F off CX
+        with self.assertRaises(AssertionError):
+            P.PRODUCTIONS["I.29.alt"]["run"]([P.par("AB", "CX"), A, B, C, C, E, F, X])
+
+    def test_one_point_two_roles_refused(self):
+        """A production whose enunciation names different points refuses one point
+        twice, by name or by place (review 4 S2, O2)."""
+        A, B, C = pt("A", 0, 0), pt("B", 1, 0), pt("C", 0, 1)
+        with self.assertRaises(AssertionError):
+            P.PRODUCTIONS["fig.same_angle"]["run"]([A, B, C, A])
+        with self.assertRaises(AssertionError):
+            P.PRODUCTIONS["fig.same_angle"]["run"]([A, B, C, pt("Z", 0, 0)])
+
+    def test_new_point_at_old_place_refused(self):
+        """A construction never makes a point where one already is (review 4 B1, O2)."""
+        A, B, C = pt("A", 0, 0), pt("B", 1, 0), pt("C", 0, 1)
+        # the foot from C on AB is A: the step's check refuses a new name there
+        self.assertEqual(P.WANT["c.I12"]([C, A, B], "G")[0], (0, 0))
+        self.assertFalse(P.PRODUCTIONS["c.I12"]["check"]([C, A, B], {"pt": "G", "at": [0, 0], "facts": []}))
+
+    def test_same_and_equal_bases_separate(self):
+        """I.39 is on one base and I.40 on two (review 4 S3)."""
+        A, B, C, D = pt("A", 0, 0), pt("B", 1, 0), pt("C", 0.2, 1), pt("D", 0.6, 1)
+        f = P.eq([P.tri("A", "B", "C")], [P.tri("A", "B", "D")])
+        self.assertEqual(P.PRODUCTIONS["I.39"]["run"]([f, f, A, B, A, B, C, D]), P.par("CD", "AB"))
+        with self.assertRaises(AssertionError):
+            P.PRODUCTIONS["I.40"]["run"]([f, f, A, B, A, B, C, D])
+
+    def test_port_count_held(self):
+        """A production refuses inputs whose count its ports do not take (review 4 M1)."""
+        pts = [pt(n, x, y) for n, (x, y) in zip("ABCDE", ((0, 0), (2, 0), (3, 1), (1, 2), (-1, 1)))]
+        with self.assertRaises(AssertionError):
+            P.PRODUCTIONS["fig.area_split"]["run"](pts + [pts[0], pts[2]])
 
 
 if __name__ == "__main__":

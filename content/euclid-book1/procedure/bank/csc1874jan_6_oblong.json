@@ -723,23 +723,6 @@
     },
     {
      "id": "s21",
-     "rule": "rec.ray",
-     "inputs": [
-      "step:s6",
-      "step:s10",
-      "given:P"
-     ],
-     "result": "same",
-     "reason": "P lies on the straight line EG: on the ray EG, or beyond E",
-     "kind": "decision",
-     "options": [
-      "same",
-      "opposite"
-     ],
-     "feature": "whether P lies on the ray from E through G or on the ray opposite"
-    },
-    {
-     "id": "s22",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s10",
@@ -784,11 +767,11 @@
      }
     },
     {
-     "id": "s23",
+     "id": "s22",
      "rule": "ax.trans",
      "inputs": [
       "step:s20",
-      "step:s22"
+      "step:s21"
      ],
      "result": [
       "=",
@@ -827,7 +810,7 @@
      }
     },
     {
-     "id": "s24",
+     "id": "s23",
      "rule": "I.13",
      "inputs": [
       "given:P",
@@ -874,11 +857,11 @@
      }
     },
     {
-     "id": "s25",
+     "id": "s24",
      "rule": "ax.subst",
      "inputs": [
-      "step:s24",
-      "step:s23"
+      "step:s23",
+      "step:s22"
      ],
      "result": [
       "=",
@@ -919,10 +902,10 @@
      }
     },
     {
-     "id": "s26",
+     "id": "s25",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s25"
+      "step:s24"
      ],
      "result": [
       "=",
@@ -961,7 +944,7 @@
      }
     },
     {
-     "id": "s27",
+     "id": "s26",
      "rule": "fig.same_angle",
      "inputs": [
       "given:C",
@@ -1006,11 +989,11 @@
      }
     },
     {
-     "id": "s28",
+     "id": "s27",
      "rule": "ax.trans",
      "inputs": [
       "given:h_D",
-      "step:s27"
+      "step:s26"
      ],
      "result": [
       "=",
@@ -1049,7 +1032,7 @@
      }
     },
     {
-     "id": "s29",
+     "id": "s28",
      "rule": "I.29.int",
      "inputs": [
       "step:s11",
@@ -1100,11 +1083,11 @@
      }
     },
     {
-     "id": "s30",
+     "id": "s29",
      "rule": "ax.subst",
      "inputs": [
-      "step:s29",
-      "step:s28"
+      "step:s28",
+      "step:s27"
      ],
      "result": [
       "=",
@@ -1145,10 +1128,10 @@
      }
     },
     {
-     "id": "s31",
+     "id": "s30",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s30"
+      "step:s29"
      ],
      "result": [
       "=",
@@ -1187,24 +1170,7 @@
      }
     },
     {
-     "id": "s32",
-     "rule": "rec.ray",
-     "inputs": [
-      "step:s10",
-      "step:s6",
-      "given:P"
-     ],
-     "result": "same",
-     "reason": "P lies on the straight line GE: on the ray GE, or beyond G",
-     "kind": "decision",
-     "options": [
-      "same",
-      "opposite"
-     ],
-     "feature": "whether P lies on the ray from G through E or on the ray opposite"
-    },
-    {
-     "id": "s33",
+     "id": "s31",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s6",
@@ -1249,11 +1215,11 @@
      }
     },
     {
-     "id": "s34",
+     "id": "s32",
      "rule": "ax.trans",
      "inputs": [
-      "step:s31",
-      "step:s33"
+      "step:s30",
+      "step:s31"
      ],
      "result": [
       "=",
@@ -1292,7 +1258,7 @@
      }
     },
     {
-     "id": "s35",
+     "id": "s33",
      "rule": "I.13",
      "inputs": [
       "given:P",
@@ -1339,11 +1305,11 @@
      }
     },
     {
-     "id": "s36",
+     "id": "s34",
      "rule": "ax.subst",
      "inputs": [
-      "step:s35",
-      "step:s34"
+      "step:s33",
+      "step:s32"
      ],
      "result": [
       "=",
@@ -1384,10 +1350,10 @@
      }
     },
     {
-     "id": "s37",
+     "id": "s35",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s36"
+      "step:s34"
      ],
      "result": [
       "=",
@@ -1426,7 +1392,7 @@
      }
     },
     {
-     "id": "s38",
+     "id": "s36",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:A",
@@ -1446,10 +1412,10 @@
      "reason": "AEGD has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s39",
+     "id": "s37",
      "rule": "I.34",
      "inputs": [
-      "step:s38"
+      "step:s36"
      ],
      "result": [
       [
@@ -1521,7 +1487,7 @@
      }
     },
     {
-     "id": "s40",
+     "id": "s38",
      "rule": "I.30",
      "inputs": [
       "step:s7",
@@ -1552,7 +1518,7 @@
      }
     },
     {
-     "id": "s41",
+     "id": "s39",
      "rule": "def.parallelogram_from",
      "inputs": [
       "step:s6",
@@ -1560,7 +1526,7 @@
       "given:C",
       "step:s10",
       "step:s13",
-      "step:s40",
+      "step:s38",
       "given:A",
       "given:D",
       "given:P"
@@ -1572,10 +1538,10 @@
      "reason": "EBCG has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s42",
+     "id": "s40",
      "rule": "I.34",
      "inputs": [
-      "step:s41"
+      "step:s39"
      ],
      "result": [
       [
@@ -1651,10 +1617,10 @@
      }
     },
     {
-     "id": "s43",
+     "id": "s41",
      "rule": "I.47",
      "inputs": [
-      "step:s23",
+      "step:s22",
       "given:A",
       "step:s6",
       "given:P"
@@ -1679,10 +1645,10 @@
      }
     },
     {
-     "id": "s44",
+     "id": "s42",
      "rule": "I.47",
      "inputs": [
-      "step:s26",
+      "step:s25",
       "given:B",
       "step:s6",
       "given:P"
@@ -1709,10 +1675,10 @@
      }
     },
     {
-     "id": "s45",
+     "id": "s43",
      "rule": "I.47",
      "inputs": [
-      "step:s37",
+      "step:s35",
       "given:C",
       "step:s10",
       "given:P"
@@ -1739,10 +1705,10 @@
      }
     },
     {
-     "id": "s46",
+     "id": "s44",
      "rule": "I.47",
      "inputs": [
-      "step:s34",
+      "step:s32",
       "given:D",
       "step:s10",
       "given:P"
@@ -1769,10 +1735,10 @@
      }
     },
     {
-     "id": "s47",
+     "id": "s45",
      "rule": "lem.sq_of_equal",
      "inputs": [
-      "step:s39#1"
+      "step:s37#1"
      ],
      "result": [
       "=",
@@ -1795,10 +1761,10 @@
      }
     },
     {
-     "id": "s48",
+     "id": "s46",
      "rule": "lem.sq_of_equal",
      "inputs": [
-      "step:s42#1"
+      "step:s40#1"
      ],
      "result": [
       "=",
@@ -1822,11 +1788,11 @@
      }
     },
     {
-     "id": "s49",
+     "id": "s47",
      "rule": "ax.add",
      "inputs": [
-      "step:s43",
-      "step:s45"
+      "step:s41",
+      "step:s43"
      ],
      "result": [
       "=",
@@ -1854,11 +1820,11 @@
      }
     },
     {
-     "id": "s50",
+     "id": "s48",
      "rule": "ax.subst",
      "inputs": [
-      "step:s49",
-      "step:s48"
+      "step:s47",
+      "step:s46"
      ],
      "result": [
       "=",
@@ -1887,11 +1853,11 @@
      }
     },
     {
-     "id": "s51",
+     "id": "s49",
      "rule": "ax.add",
      "inputs": [
-      "step:s44",
-      "step:s46"
+      "step:s42",
+      "step:s44"
      ],
      "result": [
       "=",
@@ -1921,11 +1887,11 @@
      }
     },
     {
-     "id": "s52",
+     "id": "s50",
      "rule": "ax.subst",
      "inputs": [
-      "step:s51",
-      "step:s47"
+      "step:s49",
+      "step:s45"
      ],
      "result": [
       "=",
@@ -1955,11 +1921,11 @@
      }
     },
     {
-     "id": "s53",
+     "id": "s51",
      "rule": "ax.trans",
      "inputs": [
-      "step:s50",
-      "step:s52"
+      "step:s48",
+      "step:s50"
      ],
      "result": [
       "=",

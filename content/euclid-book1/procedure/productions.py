@@ -35,6 +35,13 @@ points as inputs and checks the configuration on their coordinates. A rule
 whose hypotheses are facts checks their form. Facts are never assumed true
 because the drawing makes them look true: equalities come only from
 givens, constructions, definitions and propositions.
+
+One name, one place (trace review 4 O2). No two names stand for one
+place: a construction, a mark or a point taken never makes a point where a
+point already is (the step builder refuses it too), and a production whose
+hypothesis names different points refuses the same point given twice
+(`distinct`). A case in which a construction would land on a point already
+drawn is a degenerate figure, kept out of the family's box.
 """
 import math
 from itertools import permutations
@@ -121,11 +128,19 @@ def eq_sides(f):
     return f[1], f[2]
 
 
+def eq_sides_of(f):
+    """The two sides of f, which must be an equality (a refusal otherwise)."""
+    e = eq_sides(f)
+    assert e is not None, "not an equality"
+    return e
+
+
 def single(x):
     return x[0] if isinstance(x, list) and len(x) == 1 else None
 
 
 def letters(term):
+    assert isinstance(term, str), "not a term"     # a refusal (trace review 4 M2)
     return term.split(":", 1)[1] if ":" in term else ""
 
 
@@ -361,6 +376,8 @@ def _mark_check(v, r):
             if k not in m:
                 return False
     p = xy(r)
+    if any(dist(p, q) < 1e-9 for q in m.values()):
+        return False                         # one name, one place
     return (_on(_obj_pts(o1, m), p) and _on(_obj_pts(o2, m), p) and r["pt"] not in m
             and r.get("on") == [o1, o2])
 
@@ -373,6 +390,8 @@ def _point_on_check(v, r):
     if not v:
         return True
     m = coords(v[1:])
+    if any(dist(xy(r), q) < 1e-9 for q in m.values()):
+        return False                         # one name, one place
     return r["pt"] not in m and _on(_obj_pts(v[0], m), xy(r)) and r.get("on") == [v[0]]
 
 
@@ -509,8 +528,8 @@ reg("ax.whole_part_ang", "infer", arity=4, run=_whole_part_ang)
 def _trans(v):
     """Axiom 1: things equal to the same thing are equal to one another."""
     f, g = one_fact(v[0]), one_fact(v[1])
-    a, b = eq_sides(f)
-    c, d = eq_sides(g)
+    a, b = eq_sides_of(f)
+    c, d = eq_sides_of(g)
     for x, y in ((a, b), (b, a)):
         for z, w in ((c, d), (d, c)):
             if y == z and x != w:
@@ -530,8 +549,8 @@ def _add_options(v):
     of the second equality may be added to either side of the first, so the
     learner says which by the result written; every pairing is an option."""
     f, g = one_fact(v[0]), one_fact(v[1])
-    a, b = eq_sides(f)
-    c, d = eq_sides(g)
+    a, b = eq_sides_of(f)
+    c, d = eq_sides_of(g)
     opts = []
     for x, y in ((c, d), (d, c)):
         r = eq(a + x, b + y)
@@ -545,8 +564,8 @@ def _subtract_options(v):
     The first fact is the wholes, the second the parts taken away; every way
     of taking the parts from the wholes is an option."""
     f, g = one_fact(v[0]), one_fact(v[1])
-    a, b = eq_sides(f)
-    c, d = eq_sides(g)
+    a, b = eq_sides_of(f)
+    c, d = eq_sides_of(g)
     opts = []
     for x, y in ((c, d), (d, c)):
         try:
@@ -574,6 +593,7 @@ def _halves_unequal(v):
 
 def _halving(v, want):
     f = one_fact(v[0])
+    assert is_fact(f) and f[0] in ("=", ">") and len(f) == 3, "not an equality or an inequality"
     rel, a, b = f[0], f[1], f[2]
     assert rel == want and len(a) % 2 == 0 and len(b) % 2 == 0
     ha, hb = a[::2], b[::2]
@@ -584,7 +604,7 @@ def _halving(v, want):
 def _doubles(v):
     """Axiom 6: doubles of equals are equal."""
     f = one_fact(v[0])
-    a, b = eq_sides(f)
+    a, b = eq_sides_of(f)
     return eq(a + a, b + b)
 
 
@@ -594,7 +614,7 @@ def _subst_options(v):
     of the second fact may be the one put out, so the learner says which by the
     result written; every reading that applies is an option."""
     f, g = one_fact(v[0]), one_fact(v[1])
-    x, y = eq_sides(g)
+    x, y = eq_sides_of(g)
     opts = []
     for X, Y in ((x, y), (y, x)):
         out = []
@@ -640,7 +660,7 @@ def _ineq_trans(v):
     if g[0] == ">":
         assert f[2] == g[1]
         return gt(f[1], g[2])
-    c, d = eq_sides(g)
+    c, d = eq_sides_of(g)
     for x, y in ((c, d), (d, c)):
         if f[2] == x:
             return gt(f[1], y)
@@ -653,7 +673,7 @@ def _ineq_sub(v):
     """If equals be taken from unequals, the remainders are unequal."""
     f, g = one_fact(v[0]), one_fact(v[1])
     assert f[0] == ">"
-    c, d = eq_sides(g)
+    c, d = eq_sides_of(g)
     for x, y in ((c, d), (d, c)):
         try:
             ra, rb = _msub(f[1], x), _msub(f[2], y)
@@ -918,7 +938,7 @@ def _I18(v):
     f = one_fact(v[0])
     assert f[0] == ">"
     x, y = single(f[1]), single(f[2])
-    assert x.startswith("s:") and y.startswith("s:")
+    assert x and y and x.startswith("s:") and y.startswith("s:")
     common = set(letters(x)) & set(letters(y))
     assert len(common) == 1
     A = common.pop()
@@ -933,7 +953,7 @@ def _I19(v):
     f = one_fact(v[0])
     assert f[0] == ">"
     x, y = single(f[1]), single(f[2])
-    assert x.startswith("a:") and y.startswith("a:")
+    assert x and y and x.startswith("a:") and y.startswith("a:")
     p, B, q = letters(x)
     r, C, s = letters(y)
     assert B != C and C in (p, q) and B in (r, s)
@@ -1003,9 +1023,16 @@ def _I26(v):
     return out
 
 
+def _on_two_lines(a, b, e, c, d, f):
+    """E is on the straight line AB and F on CD, each line given by two points
+    (read in that order, so that a binding that fails is refused early)."""
+    return (dist(xy(a), xy(b)) > EPS and collinear(xy(a), xy(b), xy(e))
+            and dist(xy(c), xy(d)) > EPS and collinear(xy(c), xy(d), xy(f)) and dist(xy(e), xy(f)) > EPS)
+
+
 def _alt_config(a, b, c, d, e, f):
     """Transversal EF meets AB at E and CD at F; A and D on opposite sides of EF."""
-    return (collinear(xy(a), xy(b), xy(e)) and collinear(xy(c), xy(d), xy(f))
+    return (_on_two_lines(a, b, e, c, d, f)
             and opposite_sides(xy(a), xy(d), xy(e), xy(f)))
 
 
@@ -1016,6 +1043,7 @@ def _I27(v):
     a, b, c, d, e, ff = v[1:]
     assert f[0] == "=" and len(f[1]) == 1 and len(f[2]) == 1
     angs = {f[1][0], f[2][0]}
+    assert all(x.startswith("a:") for x in angs), "not two angles"
     # E and F are the vertices of the two angles, A and D their other ends
     named_in((e,), {letters(x)[1] for x in angs})
     named_in((ff,), {letters(x)[1] for x in angs} - {e["pt"]})
@@ -1063,7 +1091,7 @@ def _I29_int(v):
     the interior angles BEF, EFD on the same side together equal two right angles."""
     f = one_fact(v[0])
     a, b, c, d, e, ff = v[1:7]
-    assert collinear(xy(a), xy(b), xy(e)) and collinear(xy(c), xy(d), xy(ff))
+    assert _on_two_lines(a, b, e, c, d, ff)
     assert same_side(xy(b), xy(d), xy(e), xy(ff))
     A, B, C, D, Ee, F = names(v[1:7])
     extras(v, 7)
@@ -1077,7 +1105,7 @@ def _I28_int(v):
     f = one_fact(v[0])
     a, b, c, d, e, ff = v[1:]
     named_in((b, e, ff, d), fact_letters(f))
-    assert collinear(xy(a), xy(b), xy(e)) and collinear(xy(c), xy(d), xy(ff))
+    assert _on_two_lines(a, b, e, c, d, ff)
     assert same_side(xy(b), xy(d), xy(e), xy(ff))
     A, B, C, D, Ee, F = names(v[1:])
     assert f == eq([ang(B, Ee, F), ang(Ee, F, D)], ["R", "R"])
@@ -1126,9 +1154,11 @@ def _I47(v):
 def _I48(v):
     """I.48: if the square on BC equals the squares on AB, AC, the angle BAC is right."""
     f = one_fact(v[0])
-    e = eq_sides(f)
-    one = [s for s in e if len(s) == 1][0]
-    two = [s for s in e if len(s) == 2][0]
+    e = eq_sides_of(f)
+    one = [s for s in e if len(s) == 1]
+    two = [s for s in e if len(s) == 2]
+    assert one and two and all(t.startswith("S:") for t in e[0] + e[1])
+    one, two = one[0], two[0]
     B, C = letters(one[0])
     p, q = letters(two[0]), letters(two[1])
     A = (set(p) & set(q)).pop()
@@ -1246,8 +1276,11 @@ def _I29_ext(v):
     Inputs: the parallel, then A, B, C, D, E, F, G."""
     f = one_fact(v[0])
     a, b, c, d, e, ff, g = v[1:8]
-    assert collinear(xy(a), xy(b), xy(e)) and collinear(xy(c), xy(d), xy(ff))
-    assert between(xy(g), xy(e), xy(ff)) and same_side(xy(b), xy(d), xy(e), xy(ff))
+    # the transversal first (G, E, F in that order on it), then the lines
+    # through E and F: read so that a binding that fails is refused early
+    assert between(xy(g), xy(e), xy(ff))
+    assert _on_two_lines(a, b, e, c, d, ff)
+    assert same_side(xy(b), xy(d), xy(e), xy(ff))
     A, B, C, D, Ee, F, G = names(v[1:8])
     extras(v, 8)
     assert lines_match(f, coords(v), (A, B), (C, D))
@@ -1261,6 +1294,7 @@ def _I28_ext(v):
     a, b, c, d, e, ff, g = v[1:]
     assert f[0] == "=" and len(f[1]) == 1 and len(f[2]) == 1
     angs = {f[1][0], f[2][0]}
+    assert all(x.startswith("a:") for x in angs), "not two angles"
     # G, E, B name one angle of the equality and E, F, D the other, point by point
     named_in((g,), {letters(x)[0] for x in angs} | {letters(x)[2] for x in angs})
     named_in((e,), {letters(x)[1] for x in angs})
@@ -1268,7 +1302,7 @@ def _I28_ext(v):
     named_in((ff,), set("".join(letters(x) for x in angs)))
     named_in((d,), set("".join(letters(x) for x in angs)))
     assert ang(g["pt"], e["pt"], b["pt"]) in angs and ang(e["pt"], ff["pt"], d["pt"]) in angs
-    assert collinear(xy(a), xy(b), xy(e)) and collinear(xy(c), xy(d), xy(ff))
+    assert _on_two_lines(a, b, e, c, d, ff)
     assert between(xy(g), xy(e), xy(ff)) and same_side(xy(b), xy(d), xy(e), xy(ff))
     A, B, C, D, Ee, F, G = names(v[1:])
     assert f == eq([ang(G, Ee, B)], [ang(Ee, F, D)])
@@ -1315,7 +1349,7 @@ def _I37_one(v):
     return _I37_38([f, f] + list(v[1:3]) + list(v[1:3]) + list(v[3:]))
 
 
-def _I39_40(v):
+def _I39_40(v, same):
     """I.39/I.40: equal triangles on the same base (or equal bases in one straight
     line), on the same side, are between the same parallels. Inputs: the triangles'
     equality, the bases' equality for I.40 (repeat the first for one base),
@@ -1331,6 +1365,8 @@ def _I39_40(v):
     named_in((y1, v1), t1)
     named_in((x2, y2, v2), t2)
     X1, Y1, X2, Y2, V1, V2 = names(v[2:])
+    # I.39 is on one base, I.40 on two (trace review 4 S3)
+    assert ({X1, Y1} == {X2, Y2}) == same, "I.39 is on the same base, I.40 on equal bases"
     fb = one_fact(v[1])
     for p_ in (x2, y2):
         assert collinear(xy(x1), xy(y1), xy(p_))
@@ -1356,6 +1392,7 @@ def _common(v):
 def _cancel(v):
     """Axiom 3 (or its form for unequals): take what is common away from both sides."""
     f = one_fact(v[0])
+    assert is_fact(f) and f[0] in ("=", ">") and len(f) == 3, "not an equality or an inequality"
     a, b = list(f[1]), list(f[2])
     common = []
     for t in list(a):
@@ -1393,8 +1430,8 @@ reg("I.28.ext", "infer", arity=8, run=_I28_ext)
 reg("I.29.ext", "infer", arity=None, extras=8, run=_I29_ext)
 reg("I.37", "infer", arity=None, extras=5, run=_I37_one)
 reg("I.38", "infer", arity=None, extras=8, run=_I37_38)
-reg("I.39", "infer", arity=8, run=_I39_40)
-reg("I.40", "infer", arity=8, run=_I39_40)
+reg("I.39", "infer", arity=8, run=lambda v: _I39_40(v, same=True))
+reg("I.40", "infer", arity=8, run=lambda v: _I39_40(v, same=False))
 reg("ax.common", "infer", arity=None, run=_common)
 reg("ax.cancel", "infer", arity=1, run=_cancel)
 reg("def.right", "infer", arity=5, run=_def_right)
@@ -1495,14 +1532,12 @@ reg("rec.inside", "recognize", arity=4, run=_inside)
 
 def _ray(v):
     """Whether the point X, on the straight line VA, lies on the ray from V
-    through A, on the ray opposite, or at V itself. Inputs V, A, X; result
-    "same", "opposite" or "at"."""
+    through A, or on the ray opposite. Inputs V, A, X; result "same" or
+    "opposite". X is not V: two names are never one place (module docstring)."""
     V, A, X = v
     assert all(is_point(p) for p in v)
     vv, a, x = xy(V), xy(A), xy(X)
-    assert collinear(vv, a, x) and dist(vv, a) > EPS
-    if dist(vv, x) <= EPS:
-        return "at"
+    assert collinear(vv, a, x) and dist(vv, a) > EPS and dist(vv, x) > EPS
     return "same" if on_ray(x, vv, a) else "opposite"
 
 
@@ -1565,6 +1600,8 @@ def _tool_point(v, r, want):
     if r["pt"] in m:
         return False
     at, facts = want(v, r["pt"])
+    if any(dist(at, q) < 1e-9 for q in m.values()):
+        return False                         # one name, one place
     return dist(tuple(r["at"]), at) < 1e-6 and sorted(map(str, r["facts"])) == sorted(map(str, facts))
 
 
@@ -1711,7 +1748,7 @@ def _I33(v):
     return [eq([seg(A, C)], [seg(B, D)]), par(A + C, B + D)]
 
 
-def _I35_36(v):
+def _I35_36(v, same):
     """I.35/I.36: parallelograms on the same base, or on equal bases in one
     straight line, and between the same parallels are equal. Inputs: the bases'
     equality (for one base, its equality with itself), the parallel, the two parallelograms,
@@ -1721,16 +1758,38 @@ def _I35_36(v):
     # read each parallelogram, then its vertices, then the parallel, then the
     # bases' equality, so that a mismatch fails at the first input that shows it
     q1, q2 = v[4:8], v[8:12]
+
+    def adjacent(nm, x, y):
+        i = nm.index(x)
+        return y in (nm[(i + 1) % 4], nm[(i - 1) % 4])
+
+    def vertex(nm, ps, k, before):
+        """The k-th vertex of the figure nm, in order after `before` (read one
+        point at a time, so that a wrong point fails when it is read)."""
+        x = ps[k]["pt"]
+        assert x in nm and x not in before and (not before or adjacent(nm, before[-1], x))
+        return before + [x]
+    # the bases' equality first: it names both bases (one base twice for I.35)
+    fb = one_fact(v[0])
+    x, y = _match_sides(fb)
+    assert x.startswith("s:") and y.startswith("s:") and (x == y) == same
     p1 = one_fact(v[2])
     assert p1[0] == "pg"
-    named_seq(q1, set(p1[1]))
-    n1 = names(q1)
-    assert fig_name("pg", n1) == p1[1]
+    n1 = []
+    for k in range(4):
+        n1 = vertex(p1[1], q1, k, n1)
     p2 = one_fact(v[3])
     assert p2[0] == "pg"
-    named_seq(q2, set(p2[1]))
-    n2 = names(q2)
-    assert fig_name("pg", n2) == p2[1]
+    # the second base first: I.35 is on one base, I.36 on two (trace review 4
+    # S3), and the bases' equality names them
+    n2 = vertex(p2[1], q2, 0, [])
+    if same:
+        assert n2[0] in n1[:2], "I.35 is on the same base"
+    n2 = vertex(p2[1], q2, 1, n2)
+    assert (set(n1[:2]) == set(n2)) == same, "I.35 is on the same base, I.36 on equal bases"
+    assert one_fact(v[0]) == eq([seg(n1[0], n1[1])], [seg(*n2)])
+    for k in (2, 3):
+        n2 = vertex(p2[1], q2, k, n2)
     fp = one_fact(v[1])
     assert fp[0] == "par"
     want = [k for k in dict.fromkeys(fp[1] + fp[2]) if k not in n1 + n2]
@@ -1762,8 +1821,8 @@ def _sq_figure(v):
 
 
 reg("I.33", "infer", arity=None, extras=6, run=_I33)
-reg("I.35", "infer", arity=None, extras=12, run=_I35_36)
-reg("I.36", "infer", arity=None, extras=12, run=_I35_36)
+reg("I.35", "infer", arity=None, extras=12, run=lambda v: _I35_36(v, same=True))
+reg("I.36", "infer", arity=None, extras=12, run=lambda v: _I35_36(v, same=False))
 reg("lem.square_figure", "infer", arity=3, run=_sq_figure)
 
 # ---- indirect proof (note 51): contradiction and the denial of unequals
@@ -1772,7 +1831,7 @@ def _whole_part_sum(v):
     """Axiom 9, read on a sum: a whole made up of parts is greater than any one part.
     Input: the whole equal to its parts (at least two); the part named second."""
     f = one_fact(v[0])
-    a, b = eq_sides(f)
+    a, b = eq_sides_of(f)
     whole, parts = (a, b) if len(a) == 1 else (b, a)
     assert len(whole) == 1 and len(parts) >= 2
     return [gt(whole, [p]) for p in parts]
@@ -1881,7 +1940,7 @@ DECL = {
     "I.18": ([[F]], {">:a"}),
     "I.19": ([[F]], {">:s"}),
     "I.20": ([_P3], {">:s"}),
-    "I.26": ([["fact:=:a", "fact:=:a", "fact:=:s"] + _P6], {"=:s", "=:a", "=:t"}),
+    "I.26": ([["fact:=:a", "fact:=:a", "fact:=:s"] + _P6], {"=:s", "=:a"}),
     "I.27": ([["fact:=:a"] + _P6], {"par"}),
     "I.28.int": ([[F] + _P6], {"par"}),
     "I.28.ext": ([["fact:=:a"] + _P7], {"par"}),
@@ -1901,7 +1960,7 @@ DECL = {
     "I.39": ([["fact:=:t", "fact:=:t"] + _P6], {"par"}),
     "I.40": ([["fact:=:t", "fact:=:t|=:s"] + _P6], {"par"}),
     "I.47": ([[F]], {"=:S"}),
-    "I.48": ([[F]], {"=:a"}),
+    "I.48": ([["fact:=:S"]], {"=:a"}),
     "lem.equal_squares": ([[F]], {"=:s"}),
     "lem.sq_of_equal": ([[F]], {"=:S"}),
     "lem.square_figure": ([["fact:sq", PT, PT]], {"=:Sq"}),
@@ -1921,20 +1980,111 @@ class ContractError(BaseException):
     """A production concluded a kind it does not declare."""
 
 
+def expand(sig, v, extras=None):
+    """The signature sig written out for the inputs v: `pt{lo,hi}` as that many
+    points and `fact*` as every remaining input (each a fact), and after the
+    first `extras` inputs only points (the parallels' points). None when the
+    count of v does not fit sig (note 57 R3: the ports are held, counts too)."""
+    def go(i, toks):
+        if not toks:
+            if i == len(v) or (extras is not None and i == extras
+                               and all(is_point(x) for x in v[i:])):
+                return []
+            return None
+        tok, rest = toks[0], toks[1:]
+        if tok.startswith("pt{"):
+            lo, hi = tok[3:-1].split(",")
+            hi = len(v) - i if hi == "None" else int(hi)
+            for n in range(int(lo), hi + 1):
+                if i + n <= len(v):
+                    tail = go(i + n, rest)
+                    if tail is not None:
+                        return ["pt"] * n + tail
+            return None
+        if tok == "fact*":
+            return ["fact"] * (len(v) - i) if not rest else None
+        if i >= len(v):
+            return None
+        tail = go(i + 1, rest)
+        return None if tail is None else [tok] + tail
+    return go(0, list(sig))
+
+
 def port_ok(tok, x):
-    """Does the input x fit the port token tok (a typed fact port)?"""
+    """Does the input x fit the port token tok (a typed fact port)? Point ports
+    are held after the run (`distinct`), so that a point is read only when the
+    production reads it."""
     if not tok.startswith("fact:"):
         return True
     f = None if is_point(x) else one_fact(x)
     return f is not None and fact_kind(f) in tok[5:].split("|")
 
 
+# Point inputs that may be one point (one name, one place: the module
+# docstring). By default every two point inputs of a production are
+# different points, because its enunciation names them with different
+# letters. A production lists here the input positions (counted in its
+# inputs, facts included) whose letters its enunciation lets fall together.
+def _cross(xs, ys):
+    return [{x, y} for x in xs for y in ys]
+
+
+SHARE = {
+    # two triangles may have vertices in common
+    **{r: _cross((3, 4, 5), (6, 7, 8)) for r in ("I.4", "I.8", "I.26")},
+    # the straight line AB is named by any two of its points, and E is on it
+    # (so with CD and F)
+    **{r: _cross((1, 2), (5,)) + _cross((3, 4), (6,))
+       for r in ("I.27", "I.28.int", "I.28.ext", "I.29.alt", "I.29.int", "I.29.ext")},
+    # bases in one straight line may have an end in common, and the triangles
+    # a vertex
+    "I.38": _cross((2, 3), (4, 5)) + [{6, 7}],
+    # one base, or equal bases in one straight line with an end in common
+    "I.39": _cross((2, 3), (4, 5)),
+    "I.40": _cross((2, 3), (4, 5)),
+    # two parallelograms between the same parallels may have vertices in common
+    "I.35": _cross(range(4, 8), range(8, 12)),
+    "I.36": _cross(range(4, 8), range(8, 12)),
+    # I.3: the line cut off may be measured on the line it is cut from
+    "c.I3": _cross((1, 2), (3, 4)),
+    "c.I3.on": _cross((0, 1), (2, 3)),
+    # a cut's ends may be vertices of the figure
+    "fig.area_split": lambda n: _cross(range(n - 2), (n - 2, n - 1)),
+}
+
+
+def distinct(rule, v, toks):
+    """Different point inputs are different points, by name and by place,
+    except the positions SHARE[rule] lets coincide. The points are the inputs
+    at point ports (toks) and the parallels' points after them."""
+    share = SHARE.get(rule, ())
+    if callable(share):
+        share = share(len(v))
+    pts = [(i, x) for i, x in enumerate(v) if (toks[i] == "pt" if i < len(toks) else is_point(x))]
+    assert all(is_point(x) for _, x in pts), f"{rule}: a point port given something else"
+    for j, (i, x) in enumerate(pts):
+        for k, y in pts[:j]:
+            if any(i in g and k in g for g in share):
+                continue
+            assert x["pt"] != y["pt"] and dist(xy(x), xy(y)) > 1e-9, \
+                f"{rule}: one point given twice ({y['pt']}, {x['pt']})"
+
+
 def _held(rule, fn, many=False):
     def run(v):
-        ports = PRODUCTIONS[rule]["ports"]
-        assert any(all(port_ok(t, x) for t, x in zip(sig, v)) for sig in ports), \
+        prod = PRODUCTIONS[rule]
+        # a typed fact port refuses another kind before the run reads it
+        assert any(all(port_ok(t, x) for t, x in zip(sig, v)) for sig in prod["ports"]), \
             f"{rule}: an input is not of the kind its port takes"
+        # the counts and the points are held after the run, so that the run
+        # reads its inputs in its own order (fail-first) and the search binds
+        # only what it reads
         r = fn(v)
+        fits = [t for t in (expand(sig, v, prod.get("extras")) for sig in prod["ports"]) if t is not None]
+        assert fits, f"{rule}: {len(v)} inputs do not fit its ports"
+        toks = next((t for t in fits if all(port_ok(k, x) for k, x in zip(t, v))), None)
+        assert toks is not None, f"{rule}: an input is not of the kind its port takes"
+        distinct(rule, v, toks)
         for x in (r if many else [r]):
             got = kinds_of(x)
             want = PRODUCTIONS[rule]["concludes"]
@@ -1954,6 +2104,9 @@ def _held_want(rule, fn):
 
 for _r, (_ports, _kinds) in DECL.items():
     _p = PRODUCTIONS[_r]
+    if "triangles" in _p:
+        # a proposition about triangles takes their vertices after its facts
+        _ports = [sig + [PT] * (_p["arity"] - _p["triangles"][0]) for sig in _ports]
     _p["ports"], _p["concludes"] = _ports, (None if _kinds is None else frozenset(_kinds))
     if "run" in _p:
         _p["run"] = _held(_r, _p["run"])
@@ -2132,6 +2285,26 @@ def _family_check(g, params, r, family=None, steps=None):
             return _exterior_angles(have, m, given, made - set(given))
         return False
     return bool(have) and all(norm(f) in have for f in goal)
+
+
+def read_by_check(family, params, r):
+    """The positions, in facts_of(r), of the facts of the last result that the
+    family's check reads (note 58 L1): those it matches to the declared goal
+    (for equivalent alternatives, the first one it accepts); every fact when
+    the goal is a predicate on the result as a whole."""
+    have = facts_of(r)
+    goal = _case(family["goal"], params)
+    if isinstance(goal, dict) and "any" in goal:
+        alt = next((a for a in goal["any"] if all(norm(f) in have for f in a)), None)
+        assert alt is not None, "the last result does not state the goal"
+        want = [norm(f) for f in alt]
+    elif isinstance(goal, dict):
+        return list(range(len(have)))
+    else:
+        want = [norm(f) for f in goal]
+    out = [i for i, f in enumerate(have) if f in want]
+    assert out, "the last result does not state the goal"
+    return out
 
 
 def _anchor_check(g, params, r, family=None, steps=None):

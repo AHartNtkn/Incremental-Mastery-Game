@@ -177,6 +177,13 @@ def line_meet(t, Pr, K, Cr, Dr, name, side_key, rays=None):
     obj = draw_line(t, Cr, Dr, "between" if how.startswith("between") else how, side_key)
     at = _line_meet(m[Pn], m[Kn], m[Cn], m[Dn])[0]
     seen_ray(t, Pn, Kn, name, "same" if forward else "opposite")
+    # two meets on one line through P on opposite rays from P have P between
+    # them (trace review 4 S6); on the same ray their order is still unread
+    met = t.__dict__.setdefault("met", {}).setdefault((Pn, Kn), [])
+    for other, fw in met:
+        if fw != forward:
+            seen_order(t, other, Pn, name)
+    met.append((name, forward))
     if how.startswith("between"):
         seen_order(t, Cn, name, Dn)
     else:
@@ -195,7 +202,15 @@ def parallel_meet(t, Pr, Ar, Br, Cr, Dr, name, side_key, line=None, line_reason=
     Pn, An, Bn, Cn, Dn = (x.value["pt"] for x in (Pr, Ar, Br, Cr, Dr))
     if line is None:
         aux = next(c for c in "KLMNSTUVWXYZ" if c not in m)
-        K = t.tool("c.I31.line", [Pr, Ar, Br], aux, line_reason or f"through {Pn} draw a straight line parallel to {An}{Bn}", free=free)
+        # the construction lays its second point off from P in the direction of
+        # AB, or of BA when the inputs are given the other way: take the way
+        # whose point is not where the line will meet CD (one name, one place)
+        ends = [Ar, Br]
+        k0 = P.WANT["c.I31.line"]([Pr.value, Ar.value, Br.value], aux)[0]
+        hit = _line_meet(m[Pn], k0, m[Cn], m[Dn])[0]
+        if hit is not None and P.dist(hit, k0) < 1e-6:
+            ends = [Br, Ar]
+        K = t.tool("c.I31.line", [Pr, *ends], aux, line_reason or f"through {Pn} draw a straight line parallel to {An}{Bn}", free=free)
         line = {"K": K, "aux": aux, "fact": pick(K, P.par(Pn + aux, An + Bn)), "rays": {}}
     K, aux = line["K"], line["aux"]
     E = line_meet(t, Pr, K, Cr, Dr, name, side_key, rays=line["rays"])
@@ -302,7 +317,7 @@ def _parallel_bisects(g, method):
            {"parallel_through_E": "through E draw a parallel to AB",
             "parallel_through_C": "through C draw a parallel to AB"}[method])
     if method == "parallel_through_C":
-        F, fF, _ = parallel_meet(t, C, A, B, D, Ee, "F", "sDE")
+        F, fF, line = parallel_meet(t, C, A, B, D, Ee, "F", "sDE")
         pDF = t.step("fig.par_on_line", [t.g("h2"), D, Ee, F], "F is on DE produced, so DF is parallel to BC")
         pg = t.step("def.parallelogram_from", [D, B, C, F, fF, pDF, A, Ee], "DBCF has its opposite sides parallel, so it is a parallelogram")
         k = t.step("I.34", [pg], "the opposite sides of the parallelogram DBCF are equal")
@@ -314,7 +329,7 @@ def _parallel_bisects(g, method):
         a5 = t.step("ax.trans", [a3, a2], "so the angle DAE equals the angle BAC")
         a6 = t.step("ax.trans", [a5, a1], "and so equals the angle ACF")
         eA = t.step("ax.trans", [a6, a4], "and so equals the angle ECF")
-        d1 = t.step("I.29.alt", [fF, A, B, C, C, D, F], "DF falls on the parallels AB and CF: the alternate angles ADF and DFC are equal")
+        d1 = t.step("I.29.alt", [fF, A, B, line["K"], C, D, F], "DF falls on the parallels AB and CF: the alternate angles ADF and DFC are equal")
         d2 = t.step("fig.same_angle", [F, D, A, Ee], "E is on DF, so the angle ADE is the angle ADF")
         d3 = t.step("fig.same_angle", [D, F, C, Ee], "E is on FD, so the angle EFC is the angle DFC")
         d4 = t.step("ax.trans", [d2, d1], "so the angle ADE equals the angle DFC")
@@ -761,7 +776,7 @@ def square_secant(params):
     on = t.step("rec.on_line", [F, D, C, B, C], "",
                 decision=(["DC", "BC"], "which side of the square, produced beyond C, the point F lies on"))
     X = on.value[0]
-    t.steps[-1]["reason"] = f"F is on {X}C produced"
+    t.steps[-1]["reason"] = f"F is on the straight line {X}C"
     t.case = f"F on {X}C produced"
     Xr = {"B": B, "D": D}[X]
     t.step("g.join", [A, C], "join the diagonal AC")
@@ -945,8 +960,8 @@ def isosceles_perps(params):
     t, (A, B, C, D, Ee, F) = setup(g, "A", "B", "C", "D", "E", "F")
     G = t.tool("c.I12", [A, B, C], "G", "from A let fall AG perpendicular to BC", free="either extremity of the base: from A to BC, or from B to AC")
     on = t.step("rec.ray", [C, B, G], "",
-                decision=(["same", "at", "opposite"], "whether the foot G lies on the side of C towards B, at C itself, or on BC produced beyond C"))
-    t.steps[-1]["reason"] = {"same": "G lies on the side of C towards B", "at": "G falls at C",
+                decision=(["same", "opposite"], "whether the foot G lies on the side of C towards B, or on BC produced beyond C"))
+    t.steps[-1]["reason"] = {"same": "G lies on the side of C towards B",
                              "opposite": "G lies on BC produced beyond C"}[on.value]
     t.case = t.steps[-1]["reason"]
     draw_line(t, B, C, "beyond C" if on.value == "opposite" else "between", "sBC")
@@ -1449,7 +1464,19 @@ def square_midpoints(params):
              h4=eq([seg("C", "G")], [seg("G", "D")]), h5=eq([seg("D", "H")], [seg("H", "A")]),
              goal=eq([P.sq("E", "F"), P.sq("F", "G"), P.sq("G", "H"), P.sq("H", "E")],
                      [P.quad("A", "B", "C", "D"), P.quad("A", "B", "C", "D")]))
+    return g, [(m, _square_midpoints(g, m)) for m in SMS_METHODS]
+
+
+SMS_METHODS = ["four_squares", "inner_square"]
+
+
+def _square_midpoints(g, method):
     t, (A, B, C, D, Ee, F, G, H) = setup(g, *"ABCDEFGH")
+    t.plan(SMS_METHODS, method,
+           "four_squares: each square on a side of EFGH is, by I.47 at a corner of ABCD, twice the square on half a side, and ABCD is four such squares; "
+           "inner_square: EFGH is itself a square, so the four squares on its sides are four times EFGH, and EFGH is half of ABCD",
+           {"four_squares": "find each square by I.47 at a corner of the square ABCD",
+            "inner_square": "show that EFGH is a square and compare it with ABCD"}[method])
     sqr = t.g("h1")
     sAE = [seg("A", "E")]
     # the halves of the sides are all equal
@@ -1494,6 +1521,8 @@ def square_midpoints(params):
     pg2 = t.step("def.parallelogram_from", [Ee, B, F, O, pAB_HF, pEG_BC, A, H, G, C], "EBFO has its opposite sides parallel, so it is a parallelogram")
     pg3 = t.step("def.parallelogram_from", [O, F, C, G, pHF_DC, pEG_BC, H, D, Ee, B], "OFCG has its opposite sides parallel, so it is a parallelogram")
     pg4 = t.step("def.parallelogram_from", [H, O, G, D, pHF_DC, pAD_EG, F, C, Ee, A], "HOGD has its opposite sides parallel, so it is a parallelogram")
+    if method == "inner_square":
+        return _inner_square(t, locals())
     # AEOH is the square on AE
     o34 = t.step("I.34", [pg1], "the opposite sides and angles of the parallelogram AEOH are equal")
     x = t.step("fig.same_angle", [B, A, D, Ee], "E is on AB, so the angle DAE is the angle DAB")
@@ -1558,7 +1587,132 @@ def square_midpoints(params):
     x = t.step("ax.add", [x, cA], "add the square on HE: the four squares are eight times the square on AE",
                side=[P.sq("E", "F"), P.sq("F", "G"), P.sq("G", "H"), P.sq("H", "E")])
     t.step("ax.trans", [x, whole], "both are eight times the square on AE: the squares on EF, FG, GH, HE together are twice the square ABCD")
-    return g, [("four_squares", t)]
+    return t
+
+
+
+
+def _inner_square(t, v):
+    """square_midpoint_squares by EFGH as a square (trace review 4 S5)."""
+    A, B, C, D, Ee, F, G, H = (v[k] for k in ("A", "B", "C", "D", "Ee", "F", "G", "H"))
+    sqr, rA, rB, rC = v["sqr"], v["rA"], v["rB"], v["rC"]
+    eAE_AH, eAE_DG, eAH_BF = v["eAE_AH"], v["eAE_DG"], v["eAH_BF"]
+    pg = [v["pg1"], v["pg2"], v["pg3"], v["pg4"]]
+    R = {k: t.g(k) for k in "ABCDEFGH"}
+    R["O"] = v["O"]
+    # every half side equals AE
+    eq_AE = {"AH": eAE_AH, "BE": t.g("h2"), "DG": eAE_DG}
+    eq_AE["BF"] = t.step("ax.trans", [eAE_AH, eAH_BF], "BF equals AH, which equals AE")
+    eq_AE["CF"] = t.step("ax.trans", [eq_AE["BF"], t.g("h3")], "FC equals BF, which equals AE")
+    eq_AE["CG"] = t.step("ax.trans", [eAE_DG, t.g("h4")], "CG equals GD, which equals AE")
+    eq_AE["DH"] = t.step("ax.trans", [eAE_AH, t.g("h5")], "DH equals HA, which equals AE")
+
+    def both(x, y):
+        """The two half sides x, y are equal: both equal AE."""
+        x, y = "".join(sorted(x)), "".join(sorted(y))
+        if x == "AE":
+            return eq_AE[y]
+        if y == "AE":
+            return eq_AE[x]
+        return t.step("ax.trans", [eq_AE[x], eq_AE[y]], f"{x} and {y} both equal AE, so they are equal")
+
+    def right_at(X0, V, Y0, X, Y, r):
+        x = t.step("fig.same_angle", [R[X0], R[V], R[Y0], R[X]], f"{X} is on {V}{X0}, so the angle {X}{V}{Y0} is the angle {X0}{V}{Y0}")
+        r = t.step("ax.trans", [r, x], f"so the angle {X}{V}{Y0} is a right angle")
+        x = t.step("fig.same_angle", [R[Y0], R[V], R[X], R[Y]], f"{Y} is on {V}{Y0}, so the angle {X}{V}{Y} is the angle {X}{V}{Y0}")
+        return t.step("ax.trans", [r, x], f"so the angle {X}{V}{Y} is a right angle")
+    rD = t.step("def.square", [sqr], "the angle CDA of the square is right", result=eq([ang("C", "D", "A")], ["R"]))
+    # the right angles at the corners, each between two half sides
+    corner = {"A": (right_at("D", "A", "B", "H", "E", rA), "H", "E"),
+              "B": (right_at("A", "B", "C", "E", "F", rB), "E", "F"),
+              "C": (right_at("B", "C", "D", "F", "G", rC), "F", "G"),
+              "D": (right_at("C", "D", "A", "G", "H", rD), "G", "H")}
+    # the sides of EFGH are equal (I.4 on the corner triangles)
+    def side_eq(V, W):
+        (rv, x1, y1), (rw, x2, y2) = corner[V], corner[W]
+        e1 = both(V + x1, W + x2)
+        e2 = both(V + y1, W + y2)
+        ea = t.step("ax.trans", [rv, rw], f"the angles at {V} and {W} are both right, so they are equal")
+        k = t.step("I.4", [e1, e2, ea], f"the triangles {x1}{V}{y1} and {x2}{W}{y2} have two sides equal to two sides and the right angles between them equal: so {x1}{y1} equals {x2}{y2}")
+        return pick(k, eq([seg(x1, y1)], [seg(x2, y2)]))
+    eEF_FG = side_eq("B", "C")
+    eFG_GH = side_eq("C", "D")
+    eGH_HE = side_eq("D", "A")
+    # each angle at the foot of a corner triangle is half a right angle
+    def half_right(V, X, Y):
+        """In the corner triangle XVY (right at V, VX = VY): the angles VXY and VYX
+        are each half a right angle. Returns the two facts 'twice the angle is right'."""
+        r = corner[V][0]
+        e = both(V + X, V + Y)
+        b = t.step("I.5", [e], f"{V}{X} equals {V}{Y}, so the angles {V}{X}{Y} and {V}{Y}{X} at the base are equal")
+        s = t.step("I.32.sum", [R[V], R[X], R[Y]], f"the three angles of the triangle {V}{X}{Y} together equal two right angles")
+        s = t.step("ax.subst", [s, r], f"the angle at {V} is a right angle", out=ang(X, V, Y))
+        s = t.step("ax.cancel", [s], "take one right angle from both: the angles at the base together equal one right angle")
+        hx = t.step("ax.subst", [s, b], f"put the angle {V}{X}{Y} for its equal {V}{Y}{X}", out=ang(V, Y, X))
+        hy = t.step("ax.subst", [s, b], f"put the angle {V}{Y}{X} for its equal {V}{X}{Y}", out=ang(V, X, Y))
+        return {X: hx, Y: hy}
+    halves_ = {V: half_right(V, *corner[V][1:]) for V in "ABCD"}
+    # the angles of EFGH are right: at each, the two half right angles beside it
+    # make one right angle, and the three angles on the side make two
+    def inner_right(M, V1, P1, V2, P2, X, Y):
+        """At M on the side X..Y of ABCD (V1 the corner on X's side, V2 on Y's):
+        the angle P1 M P2 of EFGH is right."""
+        a = t.step("ax.add", [halves_[V1][M], halves_[V2][M]], f"add: the angles {V1}{M}{P1} and {V2}{M}{P2}, each taken twice, make two right angles",
+                   side=sorted([ang(V1, M, P1)] * 2 + [ang(V2, M, P2)] * 2))
+        a = t.step("ax.halves", [a], f"so the angles {V1}{M}{P1} and {V2}{M}{P2} together make one right angle")
+        s = t.step("I.13", [R[P1], R[M], R[V1], R[V2]], f"{P1}{M} stands on the straight line {V1}{V2}: the angles {P1}{M}{V1} and {P1}{M}{V2} together equal two right angles")
+        w = t.step("fig.ang_sum", [R[P1], R[M], R[V2], R[P2]], f"{P2} lies inside the angle {P1}{M}{V2}, so that angle is made up of {P1}{M}{P2} and {P2}{M}{V2}")
+        s = t.step("ax.subst", [s, w], f"put the angles {P1}{M}{P2} and {P2}{M}{V2} for {P1}{M}{V2}", out=ang(P1, M, V2))
+        s = t.step("ax.subst", [s, a], f"put one right angle for the angles {V1}{M}{P1} and {V2}{M}{P2}", side=["R", ang(P1, M, P2)])
+        return t.step("ax.cancel", [s], f"take one right angle from both: the angle {P1}{M}{P2} is a right angle")
+    rE = inner_right("E", "A", "H", "B", "F", "A", "B")
+    rF = inner_right("F", "B", "E", "C", "G", "B", "C")
+    rG = inner_right("G", "C", "F", "D", "H", "C", "D")
+    rH = inner_right("H", "D", "G", "A", "E", "D", "A")
+    sqE = t.step("def.square_from", [Ee, F, G, H, eEF_FG, eFG_GH, eGH_HE, rE, rF, rG, rH],
+                 "EFGH has its four sides equal and its four angles right angles: it is a square")
+    # the four squares on its sides are four times EFGH
+    figs = [t.step("lem.square_figure", [sqE, R[x], R[y]], f"the figure EFGH is the square on {x}{y}")
+            for x, y in ("EF", "FG", "GH", "HE")]
+    four = figs[0]
+    terms = [P.quad("E", "F", "G", "H")]
+    for k, (x, y) in zip(range(1, 4), ("FG", "GH", "HE")):
+        terms = terms + [P.quad("E", "F", "G", "H")]
+        four = t.step("ax.add", [four, figs[k]], f"add the square on {x}{y}", side=sorted(terms))
+    # EFGH is half of ABCD
+    o = [t.step("I.34", [x], f"the diameter of the parallelogram {n} bisects it") for x, n in zip(pg, ("AEOH", "EBFO", "OFCG", "HOGD"))]
+    a1 = t.step("fig.area_split", [Ee, F, G, H, Ee, G], "EG divides EFGH into the triangles EFG and EGH")
+    a2 = t.step("fig.area_split_tri", [F, Ee, G, R["O"]], "O is on EG, so the triangle FEG is the triangles FEO and FOG")
+    a3 = t.step("fig.area_split_tri", [H, Ee, G, R["O"]], "O is on EG, so the triangle HEG is the triangles HEO and HOG")
+    x = t.step("ax.subst", [a1, a2], "put FEO and FOG for EFG", out=P.tri("E", "F", "G"))
+    inner = t.step("ax.subst", [x, a3], "put HEO and HOG for EGH", out=P.tri("E", "G", "H"))
+    # ABCD is EFGH and the four corner triangles
+    b1 = t.step("fig.area_split", [A, B, C, D, Ee, G], "EG divides ABCD into EBCG and GDAE")
+    b2 = t.step("fig.area_split", [Ee, B, C, G, Ee, F], "EF cuts off the triangle EBF from EBCG, leaving EFCG")
+    b3 = t.step("fig.area_split", [Ee, F, C, G, F, G], "FG divides EFCG into the triangles FCG and EFG")
+    b4 = t.step("fig.area_split", [G, D, A, Ee, G, H], "GH cuts off the triangle GDH from GDAE, leaving GHAE")
+    b5 = t.step("fig.area_split", [G, H, A, Ee, H, Ee], "HE divides GHAE into the triangles HAE and EGH")
+    whole = b1
+    for b, out in ((b2, P.quad("E", "B", "C", "G")), (b3, P.quad("E", "F", "C", "G")),
+                   (b4, P.quad("G", "D", "A", "E")), (b5, P.quad("G", "H", "A", "E"))):
+        whole = t.step("ax.subst", [whole, b], "put its parts for it", out=out)
+    whole = t.step("ax.subst", [whole, a1], "put EFGH for the triangles EFG and EGH, which make it up",
+                   side=sorted([P.quad("E", "F", "G", "H")] + [P.tri(*x) for x in ("EBF", "FCG", "GDH", "AEH")]))
+    # each corner triangle equals the triangle of EFGH beside it (I.34)
+    def tri_eq(ref, x, y):
+        f = next(f for f in P.facts_of(ref.value) if sorted(f[1:]) == sorted([[P.tri(*x)], [P.tri(*y)]]))
+        return pick(ref, f)
+    for ref, inner_t, outer_t, n in ((o[1], "EFO", "EBF", "EBFO"), (o[2], "FGO", "FCG", "OFCG"),
+                                     (o[3], "GHO", "GDH", "HOGD"), (o[0], "EHO", "AEH", "AEOH")):
+        inner = t.step("ax.subst", [inner, tri_eq(ref, inner_t, outer_t)],
+                       f"the diameter bisects {n}: put {outer_t} for its equal {inner_t}", out=P.tri(*inner_t))
+    # so ABCD is EFGH twice
+    corners = [P.tri(*x) for x in ("EBF", "FCG", "GDH", "AEH")]
+    whole = t.step("ax.subst", [whole, inner], "put EFGH for the four corner triangles, which together equal it",
+                   side=[P.quad("E", "F", "G", "H")] * 2)
+    whole = t.step("ax.doubles", [whole], "twice the square ABCD is four times EFGH")
+    t.step("ax.trans", [four, whole], "both are four times EFGH: the squares on EF, FG, GH, HE together are twice the square ABCD")
+    return t
 
 
 # ---------------------------------------------------------------- corollaries read in editions that print them without proof
@@ -1812,8 +1966,6 @@ def no_common_segment(params):
                result=pt("E", b[0] + 0.2 * math.cos(r + e), b[1] + 0.2 * math.sin(r + e)),
                free="any point E for which BD lies inside the angle EBC: the same argument")
     t.step("g.join", [B, E], "join BE")
-    t.step("rec.between", [B, E, D, C], "BD lies inside the angle EBC",
-           decision=(["BE", "BD", "BC"], "which of the straight lines BE, BD, BC lies inside the angle made by the other two"))
     s0 = t.step("I.13", [E, B, A, C], "EB stands on the straight line AC: the angles EBA and EBC together equal two right angles")
     sup = P.line_fact("A", "B", "D")
     fig = {"A": pt("A", -0.4, 0), "B": pt("B", 0, 0), "C": pt("C", 0.4, 0), "D": pt("D", 0.4, 0.15), "E": pt("E", -0.1, 0.4)}

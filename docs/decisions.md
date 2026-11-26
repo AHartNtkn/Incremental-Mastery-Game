@@ -779,3 +779,37 @@ Codex proved that two fully learned roots sharing one slot have a bias range bel
 ## 2026-11-26. Use the one-slot pair bias to price joint reviews
 
 Codex located the maximum two-root bias at two fresh capped roots of anchor difficulty. The certificate bounds the expected deficit of reaching the age-zero, age-one pair and the effect of its residual difficulty, giving a bias range below 50 node-days. Charging a simultaneous review against this one-slot value proves that every pair must share review dates at positive lower expected frequency on L1. The certificate also checks the maximum surplus over a run of such reviews on three roots. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#two-root-review-price) · [Numerical certificate](theory/certificates/49-course-bounds.py)
+
+## 2026-11-26: Book I's step builder and menu search after trace review 4
+
+- **Decided by:** Claude (Book I thread), applying the rules named below
+  to the findings of Book I's trace review 4
+  (`content/euclid-book1/reviews/trace-review-4.md`).
+- **What:**
+  - *One name, one place* (`productions.py`, module docstring). The
+    constructions, marks and points taken refuse to make a point where a
+    point already is. Every production refuses one point given in two
+    roles, by name or by place, unless its enunciation lets those letters
+    fall together (`SHARE`). Rule implemented: §7.16 rule 12 (the check
+    fails on inputs outside its ports) and the module's rule that facts
+    are never assumed from the drawing. A case where a construction would
+    land on an existing point is a degenerate figure, kept out of the
+    family's box by DOMAIN.md's "angles stop 1° short of a degenerate
+    figure".
+  - *Ports are held whole* (`_held`, `expand`). The count of every port is
+    held against the inputs, not only typed fact ports. Rule implemented:
+    note 57 R3.
+  - *The numeric guard allows exactly the rounding error*
+    (`tools/trace.py`, `numeric`). Its tolerance is the bound on the error
+    that rounding the stored points puts into each term of a fact, so a
+    true fact never fails, however short its lines. Rule implemented: the
+    guard is an independent oracle (note 56) that must not refuse a true
+    step; it had refused true steps at the 1° end of a declared box.
+  - *A fault is not a refusal* (`tools/menus.py`, `search`). A production
+    refuses a binding only by an AssertionError; any other exception makes
+    the menu incomplete. Rule implemented: note 57 R2.
+  - *The last step's goal is what the check reads* (`tools/menus.py`,
+    `productions.read_by_check`). Rule implemented: note 58 L1.
+- **Why:** each change implements the named rule. None was made to let a
+  stored trace pass: every refusal they produced was fixed in the inputs
+  (a solver's step or a family's box).

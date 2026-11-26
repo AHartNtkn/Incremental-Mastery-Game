@@ -539,3 +539,33 @@ These were checked by hand and with adversarial inputs.
    decisions. **S6**: fix in `line_meet`.
 5. **M2–M5.**
 6. Rerun `solve.py`, then review again before Split.
+
+## Response (2026-11-26)
+
+| Finding | What was done |
+|---|---|
+| B1 | The tools, marks and points taken refuse to make a point at the place of an existing one, and every production refuses one point given in two roles unless its enunciation lets those letters fall together (`productions.py`: the "one name, one place" paragraph of the module docstring, `distinct`, `SHARE`). `rec.ray` has no "at" option and refuses X at V. The family's box is `base_angle_deg` in [1, 84.26] with \|θ − 45\| ≥ 1: 84.26° keeps CA/AB ≤ 5, and 45° is a degenerate figure (the foot falls at C), so the box stops 1° short of it, both by DOMAIN.md's rules. The 1° end failed the numeric guard on true steps: the guard now bounds the error rounding puts into each term (`trace.py`, `rounding_error`), with a margin for constructed points. The edge grid at every third degree of turn (1°, 2°, 43°, 44°, 46°, 47°, 84.26°; 7,560 draws) passes. |
+| O2 | Settled as recommended: no state with two names for one place. Written beside the productions (module docstring) and enforced by the constructions and `distinct`. A construction's own auxiliary point is laid off on the side where it does not meet a later point (`parallel_meet`), so the step builder never reaches the refused state in a declared box (the rectangle edge grid of 3,234 draws passes). |
+| S1 | The six transversal propositions require both lines and the transversal to be given by two different points (`_on_two_lines`, read fail-first), and `distinct` refuses a repeated point. `ont1875_6` (`parallel_through_C`) passes the line's second point K. Planted test: `test_repeated_point_refused`. |
+| S2 | `distinct` holds for every production; `SHARE` lists, production by production, the roles whose letters the enunciation lets coincide (two triangles' vertices, a line named through its meeting point, bases with a common end, a cut's end at a vertex, I.3's measured line). The search skips a point that `distinct` would refuse. Planted test: `test_one_point_two_roles_refused`. |
+| S3 | I.35 and I.39 require one base, I.36 and I.40 two. I.35/I.36 read the bases' equality first and each parallelogram's vertices one by one in order, so that the search refutes the case without a binding within its bound. Planted test: `test_same_and_equal_bases_separate`. |
+| S4 | I.18 and I.19 are masked in `equiangular_is_equilateral`, with the reason that they reach the absurdity by their own manner, not I.6's. |
+| S5 | Stored: `square_midpoint_squares` by EFGH as a square (`inner_square`, 160 steps), and both traces begin with the `plan` decision. |
+| S6 | `line_meet` records the order E–P–G when two meets on one line through P fall on opposite rays. The four recognitions are gone. |
+| M1 | Ports are held whole: the count of every port (`expand`) and the kind of every point port, after the run so that the search binds only what a run reads. Triangle propositions declare their vertices. I.26 concludes {=:s, =:a}; I.48 takes `fact:=:S`. Planted test: `test_port_count_held`. |
+| M2 | `search` reads only an AssertionError as a refusal; any other exception makes the menu incomplete (`Faulted`). The faults this exposed were fixed as refusals (`eq_sides_of`, `letters`, I.18, I.19, I.27, I.28.ext, I.48, `ax.cancel`, the halving axioms). Planted test: `test_faulted_is_incomplete`. |
+| M3 | `walk` yields the `suppose` step in its own scope after its argument, so its carried inputs count as uses and its result is accessible. |
+| M4 | The redundant `rec.between` is removed: E is chosen in its class. |
+| M5 | The reason reads "F is on the straight line DC". |
+| O1 | [Note 58](../../../docs/theory/58-goal-of-the-last-step-resolution.md): the last step's goal is the kinds of the facts the family's ✓ reads (`productions.read_by_check`). Test: `test_last_goal_is_what_the_check_reads`. |
+
+After the fixes: 34 problems, 44 traces, 862 picks, every menu complete
+and no production fault. `check.py` fails only on the missing Split and
+Anchor files; 70 procedure tests and 12 menu tests pass. Every family's box
+sweep (60 draws) fails only on draws outside its stated constraints; the
+six constrained samplers (900 draws), the box ends (80 draws a family) and
+the edge grids (7,560 + 8,748 + 3,234 draws) pass.
+
+The rules changed in the step builder and the search are recorded in
+`docs/decisions.md` (2026-11-26, "Book I's step builder and menu search
+after trace review 4").

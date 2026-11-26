@@ -846,7 +846,7 @@
    "base_angle_deg": {
     "range": [
      1,
-     89
+     84.26
     ]
    },
    "AD_over_AB": {
@@ -863,7 +863,9 @@
    }
   },
   "constraints": [
-   "AD_over_AB in [1/5, 4/5]: D strictly inside the base, AD and DB each at least 1/5 of it (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)"
+   "AD_over_AB in [1/5, 4/5]: D strictly inside the base, AD and DB each at least 1/5 of it (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
+   "base_angle_deg <= 84.26: CA/AB = 1/(2 cos base_angle) stays at most 5 (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 4 B1)",
+   "|base_angle_deg - 45| >= 1: at 45° the angle C is right and the perpendicular from A falls at C, a degenerate figure with no foot of its own (one name, one place: productions.py); the box stops 1° short of it (DOMAIN.md: angles stop 1° short of a degenerate figure; trace review 4 B1)"
   ],
   "fixed": {},
   "checker": "family",
@@ -2072,10 +2074,12 @@
   "palette": {
    "full": true,
    "mask": [
+    "I.18",
+    "I.19",
     "I.26",
     "I.6"
    ],
-   "why": "the item asks for I.6's manner (an absurdity from supposing two sides unequal); I.6 is withheld, and so is I.26, which with a triangle paired with itself answers the item by citation (trace review 3 S2; note 55 G2)"
+   "why": "the item asks for I.6's manner (an absurdity from supposing two sides unequal, reached by I.6's construction); I.6 is withheld, and so is I.26, which with a triangle paired with itself answers the item by citation (trace review 3 S2; note 55 G2); I.18 and I.19 are withheld because with them the supposition reaches its absurdity by I.18's or I.19's manner, not I.6's (trace review 4 S4; note 55 G2)"
   }
  },
  {
