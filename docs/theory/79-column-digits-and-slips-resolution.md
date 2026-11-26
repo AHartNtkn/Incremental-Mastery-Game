@@ -1,6 +1,6 @@
 # 79. Where a column digit is committed, and what a mis-drop costs
 
-**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/79-column-digits-and-slips-review-1.md) (W1–W5) and [review 2](../reviews/theory/79-column-digits-and-slips-review-2.md) (X1–X3). The results in §§2–5 await re-review. Governs: the template and layout for a step whose product the written method writes at a place (note 15 §7.18 rules 8, 10, 11); the slip term s of drag against entry. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/79-column-digits-and-slips-review-1.md) (W1–W5) and [review 2](../reviews/theory/79-column-digits-and-slips-review-2.md) (X1–X3) and [review 3](../reviews/theory/79-column-digits-and-slips-review-3.md) (Y1–Y2). The results in §§2–5 await re-review. Governs: the template and layout for a step whose product the written method writes at a place (note 15 §7.18 rules 8, 10, 11); the slip term s of drag against entry. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-11-26. Claude's research. Procedure only. Opened from note 78 §8
 (review 5 U6) so that the two questions note 78 cannot settle have an
@@ -62,8 +62,10 @@ carries forward. A neutral rack with "an empty, unlabelled place for
 each product" drops both.
 
 So, for a step whose product has a computed place (§1), the reserved
-place of that product is that cell of the chart, and the commit is made
-there. This is **required by rule 10**, not a candidate.
+place of that product is that cell of the chart, and the product ends
+up there. This is **required by rule 10**, not a candidate. Rule 10
+fixes where the product goes. The gesture that commits it is rule 11's
+choice among feasible templates, below.
 
 **Finding against grade 4.** Its selected layout, the neutral rack for
 all 108 families (TRANSLATE.md §5), fails rule 10 for every family whose
@@ -72,35 +74,95 @@ traces use `pv.split` and `pv.compose`. This is a finding for the grade
 candidates. A chart layout has to be added to the menu for those
 families.
 
-**The template at the place, for every occurrence (review 2 X3).** Rule
-7(d) allows one template per step type in every occurrence. Four of the
-ten digit types also occur outside chart traces on the bank: `add.fact`
-72 times, `sub.fact` 58, `div.qdigit` 16 and `sub.self` 13. So the
-template has to serve both kinds of occurrence.
+**The chart's cells.** Each product with a computed place gets one cell
+in its column. A product that `pv.compose` reads goes in the answer row.
+Any other product goes in a row above, stacked in trace order when one
+column holds more than one, for example a sum and then the sum with its
+carry. The rows are part of the declared chart, and stacked cells open
+in trace order. So which product a cell holds is fixed by the family's
+structure and is public. The player never infers it.
 
-`slot-fill` (TRANSLATE.md §1: pick one value shown, drop it on "the slot
-the step fills") does this with a tray of the type's recorded results
-R_T (note 78 §7.1). Its destination is the chart cell where the product
-has a computed place, and a rack place where it has none. It is one drag,
-with ranking e = 1 − 1/|R_T| under note 78 rule 4, the same as the
-type-sized board. A field typed at the slot is the entry alternative.
-Rule 11 ranks drags first, so:
+### 2.1 A new carrier and template: the digit tray (review 3 Y1)
 
-> **Every step type whose product has a computed place at any occurrence
-> takes `slot-fill` with an R_T tray, in every occurrence.** On the bank
-> that is the ten types of §1: `add.fact`, `pv.zero_out`, `pv.all_zero`,
-> `div.qdigit`, `sub.fact`, `pv.ones`, `pv.bring_down`, `sub.self`,
-> `pv.digit_up` and `pv.tens`.
+`slot-fill`, as declared, picks "one value shown", a value already on
+the canvas. A tray of value tiles is a new carrier, so rule 6 requires it
+to be declared before candidates are compared:
 
-This covers `add.fact`. Where a column sum is below 10, it is itself the
-digit (101 of its commits feed `pv.compose`), and it is dropped in its
-cell. Where it is 10 or more, it has no place and is dropped in a rack
-place, and `pv.ones` and `pv.tens` put its digits in their cells. Types
-with one recorded result (`pv.all_zero`, `pv.zero_out`, `sub.self`) have
-a one-tile tray, which rule 8 makes infeasible (e = 0), as note 78 rule 5
-does for a one-detent board. They take the field at the slot, the next
-template under rule 11. Rule 8 and the decision of 2026-11-24 agree: the
-interface puts nothing in the chart that the player did not commit.
+- **Carrier: tray tile.** A tile showing one whole number. An item has
+  **one tray**. Its tiles are the union of R_T (note 78 §7.1) over the
+  types in the family that take this template. The tiles are laid out at
+  note 78 rule 5's place-value positions. The tray is fixed per family,
+  never chosen per instance.
+- **Template: tile-to-cell.** Pick one tile and drop it on an empty chart
+  cell, with snap at release. The effect is that the cell holds the
+  tile's value. The tile stays in the tray, so a value can be used again.
+
+**Rule 7(a)–(b).** The destination cell is the reserved place of exactly
+one product occurrence, so it names the step and its inputs. The tile is
+the response. Two drops with the same (cell, tile) decode to the same
+step and response, which is 7(a). At a cell, the alternatives are the
+tray's tiles. The correct one is the production's `run` on that
+occurrence's inputs, and a wrong tile sets the wrong product it shows,
+which is 7(b). With one tray there is no choice of tray, so the screen
+poses no decision the trace lacks.
+
+This covers `pv.ones` and `pv.tens`, whose input is a sum in the column
+above. The 5 of 15 goes to the answer cell and the 1 to the next
+column's carry cell. The cell, not the pick, tells the two steps apart.
+A pick-decoded template cannot do that: dropping the 15 on "1" decodes
+to `pv.ones` and `pv.tens` alike when the sum is 11.
+
+**Where tile-to-cell is not feasible.** The template decodes only from a
+public cell. A rack place is unlabelled (rule 10 forbids labelling a role
+the player must infer), so it cannot name its product, and tile-to-cell
+is infeasible at any rack occurrence. Under rule 7(d), a type takes it
+only if **every** occurrence of the type has a chart cell. Measured on
+the bank by the §1 computation:
+
+| Type | Occurrences with a chart cell | Template |
+|---|---|---|
+| `pv.tens` | 53 of 53 | tile-to-cell |
+| `pv.zero_out` | 97 of 97 | tile-to-cell |
+| `pv.all_zero` | 80 of 80 | tile-to-cell |
+| `pv.add_ten` | 62 of 62 | tile-to-cell |
+| `pv.digit_up` | 14 of 14 | tile-to-cell |
+| `pv.ones` | 53 of 54. The other is its written anchor `step:pv.ones` | tile-to-cell, if the anchor takes a one-column chart (below) |
+| `pv.bring_down` | 42 of 43. One long-division occurrence takes inputs from two numbers | open until the long-division layout gives that product a cell |
+| `add.fact`, `sub.fact`, `div.qdigit`, `sub.self`, `sub.lend` | have rack occurrences (`add.fact` 112, `sub.fact` 80, `div.qdigit` 83, `sub.self` 53, `sub.lend` 5) | note 78's type-sized board, every occurrence |
+
+A written anchor `step:<production>` isolates one step of a chart trace,
+so its layout is that trace's chart cut to the step's column. That gives
+`pv.ones`' anchor a cell.
+
+**The board types still put their product in its cell.** For `add.fact`
+in a column, the player drags the column's two digits onto the sum on
+`add.fact`'s board. The sum then appears in its cell, the answer cell
+when it is below 10 (101 commits on the bank) and the working cell
+otherwise. This is the board's effect, not a step. §4 shows the place is
+a consequence of the step, so placing the product performs nothing the
+player must commit. The pick decodes `add.fact` uniquely, since no other
+production in these families takes two column digits.
+
+**Evidence of the shared tray.** Under note 78 rule 4, the ranking
+blind law is uniform over the template's responses in the type's R_T.
+Tray tiles outside R_T are not functional foils, so a type's ranking e
+on the shared tray is 1 − 1/|R_T|, the same as on a tray of its own.
+Feasibility under rule 8's declared law is uniform over all the tray's
+tiles: 1 − 1/10 = 0.9 on a 0–9 tray (addition families) and 1 − 1/20 =
+0.95 on a 0–19 tray (subtraction families, where `pv.add_ten` gives 10
+to 19). The one-result types `pv.all_zero` and `pv.zero_out` are ranked
+under the declared law (note 78 rule 4), and on the shared tray they are
+feasible, unlike a one-detent board.
+
+**The common-sense look, 47 + 38.** The screen holds the chart, one
+digit tray 0–9 and `add.fact`'s board 2–19. In the ones column the child
+drags 7 and 8 onto 15, and 15 appears above the column. They drag 5 from
+the tray to the ones answer cell and 1 to the tens carry cell. In the
+tens column, 4 and 3 onto 7, then 7 and the carried 1 onto 8, and 8
+appears in the tens answer cell. That makes two objects, not one per
+type. The board stays only because `add.fact` has rack occurrences. If
+the trace review finds that 15 is not a written product (§4), `add.fact`
+leaves the column and the screen keeps one tray.
 
 ## 3. Result: the place labels are part of a declared template (W2)
 
@@ -163,8 +225,8 @@ about 6.6% and 5.8% of trials.
 1. Errors do not rise as the target grows. Hourcade, Bederson, Druin &
    Guimbretière (2004), "Differences in pointing task performance
    between preschool children and adults using mice", *ACM TOCHI*
-   11(4), report children's accuracy by target size. Fitts-law work
-   generally finds the same.
+   11(4), studied preschool children and adults, so it supports this
+   qualitative premise only, not any rate for ages 9 to 10.
 2. The two target sizes had equal trials, as the design gives.
 
 Then the rate at 32 px is at most twice the pooled rate. So the drag
@@ -178,17 +240,20 @@ size, so **that premise is open**.
 - **Number board** (note 78): a missed drop lands on a neighbouring
   detent and commits a wrong number. Drop errors map to s, so s is at
   most about 13% under the bound.
-- **`slot-fill` with one destination cell** (§2): a missed drop lands on
-  nothing and is retried, so s from drops is about 0. The slip that
-  commits a wrong value is a mis-pick of a neighbouring tile, which is
-  Inkpen's pickup error, about 14 to 17% per trial on the same unit
-  assumption. That holds unless the template lets the player see the
-  picked tile and put it back before dropping. TRANSLATE.md §1 should
-  declare which, and if it allows that, s from picks is about 0 as well.
+- **Tile-to-cell** (§2.1): a missed drop lands on nothing and is
+  retried, so s from drops is about 0. The slip that commits a wrong
+  value is a mis-pick of a neighbouring tile, which is Inkpen's pickup
+  error. Pooled over both sizes it is about 14 to 17% per trial, on the
+  same unit assumption. By the same two premises, the rate at 44 px is at
+  most twice the pooled rate, **about 34%** (girls). That is the figure
+  a reported e would use. It holds unless the template lets the player
+  see the picked tile and put it back before dropping. TRANSLATE.md §1
+  should declare which, and if it allows put-back, s from picks is about
+  0 as well.
 - **Field**: s is the typing-slip rate, which this source does not
   measure.
 
-Each of these is far below 1/2. So **under the current rules no sourced
+Each of these, 34% included, is below 1/2. So **under the current rules no sourced
 slip rate changes which template is selected.** s changes only the e
 reported for each commit and the time cost of retries in the durations
 box. Donker & Reitsma (2007, *Interacting with Computers* 19(2)) studied
@@ -204,9 +269,12 @@ it, and nothing here changes it.
   game's displays at least Inkpen's 32 px?). This premise is needed only
   for the reported e and the retry time. If no source settles it, it
   becomes a research ask built by `procedure/ask.py`.
-- **Whether `slot-fill` lets the player put a picked tile back** before
+- **Whether tile-to-cell lets the player put a picked tile back** before
   dropping. TRANSLATE.md §1 declares it, and it decides which s applies
   (§5).
+- **`pv.bring_down` in long division.** One bank occurrence takes its
+  inputs from two numbers, so §1 gives it no single place. Its template
+  waits on the long-division layout giving that product a cell.
 - **Time before practice**, which KLM does not model and rule 11 does not
   price.
 
