@@ -180,6 +180,15 @@ def verify_reserved_root():
     alternating = missed_day + miss*(log_cost+difficulty_cost*contraction*shift)
     assert loan_cost.hi < Decimal("0.000161")
     assert alternating.hi < Decimal("0.000142")
+    # Whole burst, including its test day, followed by age-one cap repair.
+    scale = I(9)*cap
+    for days, upper in ((1, "0.000142"), (7, "0.001631"), (30, "0.017478")):
+        duration = I(days+1)
+        passive_deficit = duration*fresh - scale*(one+duration/scale).ln()
+        lapse_chance = I(days)/(scale+I(days))
+        burst_cost = passive_deficit + lapse_chance*(log_cost+difficulty_cost*contraction*shift)
+        assert burst_cost.hi < Decimal(upper)
+        print(f"C2 {days}-day extra-slot burst: expected cap deficit <=", burst_cost.hi)
     # A stationary maximizer avoiding this label's difficulty clamp must
     # keep it fresh for three days after two successive lapse exercises.
     clip_offset = (I(10)-anchor)/contraction-shift
@@ -208,7 +217,17 @@ def verify_reserved_root():
     max_u = slope*(cap/floor).ln() + extra_slope*(breakpoint/floor).ln() + cap_bonus
     max_u += difficulty_cost*(I(10)-anchor)
     assert (one+max_u).hi < 21
+    first_lapse = strength*anchor.power(I("-0.0793"))
+    first_good = I(25) + growth*(I(11)-anchor)*I(25).power(I("0.8633"))*((I("1.0461")).exp()-one)
+    assert first_lapse.hi < 25 and first_good.hi < 927
+    remaining_attempt_cost = (max_u + I(2)*I(29)*I(100)/(I(9)*I(99))
+                              + I(891*25+1) + I(891*927+1)/I(100)
+                              + (I(891)*cap+one)/I(9900))
+    word_cost = missed_day + miss*remaining_attempt_cost
+    assert word_cost.hi < Decimal("0.941")
+    print("C2 one capped root: expected cost of trying any specified grade word <=", word_cost.hi)
     max_w = I("1.1")*cap + I(50)*(cap/floor).ln() + I(3) + I(8)*(I(10)-anchor)
+    assert (one + I(4)*max_w/I("1.05")).hi < 17589
     cap_risk = miss*(I("1.1")*(cap-I(23)) + I(50)*(cap/I(23)).ln() + I(3) + I(8)*contraction*shift)
     cooling = 51
     assert (contraction.power(I(cooling))*(I(10)-anchor)).hi < 1
@@ -735,6 +754,12 @@ def verify_difficulty_preparation():
     k = Fraction("0.969")
     jump = k*Fraction("1.795")
     maximum = 10-Fraction("5.1618")
+    assert jump*(1+k) < maximum < jump*(1+k+k*k)
+    floor = Fraction(1, 20)
+    spaced_good = 9*floor/(900*floor+1)
+    age_one_lapse = 1/(9*Fraction(cap.lo)+1)
+    assert spaced_good == Fraction(9, 920) and age_one_lapse == Fraction(1, 32851)
+    assert age_one_lapse*spaced_good**5 > Fraction(27, 10**16)
     assert jump == Fraction(347871, 200000) and maximum/jump == Fraction(56920, 20463)
     assert k.denominator == 1000 and (maximum/jump).numerator % k.denominator != 0
     prime = 359

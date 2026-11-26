@@ -842,3 +842,7 @@ For note 49, Codex bounded the cost of repeated near-threshold returns generated
     59).
 - **Why:** each change implements the named rule; every refusal it
   produced was fixed in the solvers' steps or the families' boxes.
+
+## 2026-11-26. Test the five-root gain by returning to capped roots
+
+For problem 49 Q2(b), Codex derived an exact comparison between the five-root gain and the gain from reserving daily reviews for capped roots. If they tie, some residual starts admit no gain from any finite-mean excursion that restores the caps, after accounting for the residual bias at return. If the five-root gain is higher, that improvement is unbounded from every residual start. The arithmetic certificate prices the extra review capacity and the recovery of capped roots using the C2 update. The comparison still requires identifying which case holds on L1. [Proof and empty-start consequence](theory/49-planner-certificates-and-quitting-resolution.md#capped-excursions) · [Certificate](theory/certificates/49-course-bounds.py)
