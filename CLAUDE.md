@@ -255,10 +255,10 @@ Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
 
 Tools (procedure/owners.json):
 
-- `pipeline`: built; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/pipeline-review-1.md).
-- `ask-builder`: built; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/ask-builder-review-1.md).
-- `theory-notes`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/theory-notes-review-1.md): ['procedure/note.py'].
-- `decisions`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/decisions-review-1.md): ['procedure/decide.py', 'procedure/tests/test_decide.py'].
+- `pipeline`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `ask-builder`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `theory-notes`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `decisions`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `procedure-p`: built; builder assigned, reviewer none; no review recorded.
 - `grade4-tools`: partial; builder assigned, reviewer none; no review recorded.
 - `book1-tools`: partial; builder assigned, reviewer none; no review recorded.
@@ -269,7 +269,7 @@ Tools (procedure/owners.json):
 - `dag-builder`: missing; builder assigned, reviewer none; no review recorded.
 - `durations`: missing; builder assigned, reviewer none; no review recorded.
 - `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `game-constants`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/game-constants-review-1.md).
+- `game-constants`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `game`: partial; builder none, reviewer none; no review recorded.
 
 <!-- status:end -->
