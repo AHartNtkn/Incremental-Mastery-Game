@@ -156,6 +156,18 @@ def verify_reserved_root():
     alternating = missed_day + miss*(log_cost+difficulty_cost*contraction*shift)
     assert loan_cost.hi < Decimal("0.000161")
     assert alternating.hi < Decimal("0.000142")
+    # A stationary maximizer avoiding this label's difficulty clamp must
+    # keep it fresh for three days after two successive lapse exercises.
+    clip_offset = (I(10)-anchor)/contraction-shift
+    two_lapses = contraction*shift*(one+contraction)
+    assert (contraction*contraction*two_lapses).lo > clip_offset.hi
+    second_strength = (I("2.1072")*anchor.power(I("-0.0793"))
+                       *((one+I(121)).power(I("0.3246"))-one)*I("1.587").exp())
+    assert second_strength.hi < 34
+    weak_scale = I(9)*I(34)
+    forced_daily_loss = fresh-weak_scale*(one+one/weak_scale).ln()-alternating
+    assert forced_daily_loss.lo > Decimal("0.0014")
+    print("C2 daily loss during the three forced fresh reviews >", forced_daily_loss.lo)
     assert missed_day.lo > Decimal("0.0000304")
     assert (alternating-missed_day).hi < Decimal("0.000112")
     full_slot_rise = I(400)-I(82125)*(alternating-missed_day)-one/(I(18)*I(121))
