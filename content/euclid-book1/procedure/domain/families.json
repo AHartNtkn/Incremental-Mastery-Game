@@ -132,18 +132,11 @@
   },
   "constraints": [
    "simple_quadrilateral(A,B,C,D)",
-   "every angle of the figure at least 1° (DOMAIN.md: angles stop 1° short of a degenerate figure; trace review 2 S5), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
+   "the figure 1° short of a degenerate figure (DOMAIN.md), read as its declared collapse by note 64 J1's bend over each three of its corners (note 79 R3, withdrawing a bound on each angle; trace review 2 S5, trace review 14 S3), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
    "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
    "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "bounds": [
-   {
-    "angles": "ABCD",
-    "range": [
-     1,
-     179
-    ]
-   },
    {
     "simple": "ABCD"
    }
@@ -476,18 +469,11 @@
   },
   "constraints": [
    "convex(A,B,C,D): restricted from 'convex or re-entrant'. At a re-entrant C or D, 'half the sum of the angles C and D' names an angle of two right angles or more, which Book I does not have (Defs. 10-12), so the item's words apply only to convex figures (trace review 1, B3).",
-   "every angle of the figure at least 1° (DOMAIN.md: angles stop 1° short of a degenerate figure; trace review 2 S5), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
+   "the figure 1° short of a degenerate figure (DOMAIN.md), read as its declared collapse by note 64 J1's bend over each three of its corners (note 79 R3, withdrawing a bound on each angle; trace review 2 S5, trace review 14 S3), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
    "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
    "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "bounds": [
-   {
-    "angles": "ABCD",
-    "range": [
-     1,
-     179
-    ]
-   },
    {
     "convex": "ABCD"
    }
@@ -658,7 +644,20 @@
    "named": [
     "ABCD"
    ]
-  }
+  },
+  "relations": [
+   {
+    "on": "P",
+    "lines": [
+     "AB",
+     "BC",
+     "CD",
+     "DA",
+     "AC",
+     "BD"
+    ]
+   }
+  ]
  },
  {
   "id": "rectangle_point_squares_oblong",
@@ -807,7 +806,20 @@
    "named": [
     "ABCD"
    ]
-  }
+  },
+  "relations": [
+   {
+    "on": "P",
+    "lines": [
+     "AB",
+     "BC",
+     "CD",
+     "DA",
+     "AC",
+     "BD"
+    ]
+   }
+  ]
  },
  {
   "id": "kite_right_angles",
@@ -1094,17 +1106,8 @@
   },
   "constraints": [
    "triangle(A,B,C)",
-   "every angle of the figure at least 1° (DOMAIN.md: angles stop 1° short of a degenerate figure; trace review 2 S5), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
+   "the figure 1° short of a degenerate figure (DOMAIN.md), read as its declared collapse by note 64 J1's bend over each three of its corners (note 79 R3, withdrawing a bound on each angle; trace review 2 S5, trace review 14 S3), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
    "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
-  ],
-  "bounds": [
-   {
-    "angles": "ABC",
-    "range": [
-     1,
-     179
-    ]
-   }
   ],
   "fixed": {},
   "checker": "family",
@@ -1149,8 +1152,19 @@
   "figure": {
    "named": [
     "ABC"
+   ],
+   "on_lines": [
+    "D",
+    "E"
    ]
-  }
+  },
+  "collapse": [
+   [
+    "A",
+    "B",
+    "C"
+   ]
+  ]
  },
  {
   "id": "isosceles_perpendiculars_sum",
@@ -1348,8 +1362,30 @@
    "draws": [
     "AG",
     "BG"
+   ],
+   "on_lines": [
+    "D",
+    "E",
+    "F"
    ]
-  }
+  },
+  "relations": [
+   {
+    "right": "ACB"
+   },
+   {
+    "at": [
+     "E",
+     "C"
+    ]
+   },
+   {
+    "at": [
+     "F",
+     "C"
+    ]
+   }
+  ]
  },
  {
   "id": "bisect_parallelogram_from_point",
@@ -1450,7 +1486,20 @@
    "named": [
     "ABCD"
    ]
-  }
+  },
+  "relations": [
+   {
+    "on": "E",
+    "lines": [
+     "AB",
+     "BC",
+     "CD",
+     "DA",
+     "AC",
+     "BD"
+    ]
+   }
+  ]
  },
  {
   "id": "two_isosceles_same_base",
@@ -1746,17 +1795,8 @@
   },
   "constraints": [
    "triangle(A,B,C)",
-   "every angle of the figure at least 1° (DOMAIN.md: angles stop 1° short of a degenerate figure; trace review 2 S5), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
+   "the figure 1° short of a degenerate figure (DOMAIN.md), read as its declared collapse by note 64 J1's bend over each three of its corners (note 79 R3, withdrawing a bound on each angle; trace review 2 S5, trace review 14 S3), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
    "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
-  ],
-  "bounds": [
-   {
-    "angles": "ABC",
-    "range": [
-     1,
-     179
-    ]
-   }
   ],
   "fixed": {},
   "checker": "family",
@@ -1801,8 +1841,19 @@
   "figure": {
    "named": [
     "ABC"
+   ],
+   "on_lines": [
+    "D",
+    "E"
    ]
-  }
+  },
+  "collapse": [
+   [
+    "A",
+    "B",
+    "C"
+   ]
+  ]
  },
  {
   "id": "isosceles_least_perimeter",
@@ -2216,6 +2267,10 @@
    "named": [
     "ABC",
     "DEF"
+   ],
+   "apart": [
+    "ABC",
+    "DEF"
    ]
   }
  },
@@ -2436,18 +2491,11 @@
   "constraints": [
    "triangle(A,B,C)",
    "scalene(A,B,C), with the margin: no two angles within 1° of each other, since two equal sides (equal base angles) are not the item's scalene triangle (note 61 F4)",
-   "every angle of the figure at least 1° (DOMAIN.md: angles stop 1° short of a degenerate figure; trace review 2 S5), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
+   "the figure 1° short of a degenerate figure (DOMAIN.md), read as its declared collapse by note 64 J1's bend over each three of its corners (note 79 R3, withdrawing a bound on each angle; trace review 2 S5, trace review 14 S3), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
    "the apex E of the answer is the method's free choice, not the item's (every isosceles triangle of that area answers; note 65 K1): the method takes as its base the first of BC, CA, AB whose apex falls apart from the opposite corner (note 64 J6)",
    "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "bounds": [
-   {
-    "angles": "ABC",
-    "range": [
-     1,
-     179
-    ]
-   },
    {
     "differ": [
      "a:BAC",
@@ -2549,7 +2597,14 @@
    "named": [
     "ABC"
    ]
-  }
+  },
+  "collapse": [
+   [
+    "A",
+    "B",
+    "C"
+   ]
+  ]
  },
  {
   "id": "bisecting_diagonals_parallelogram",
@@ -3365,7 +3420,12 @@
    ],
    "words": "Having proved this proposition, prove also its corollaries (note 55 G1)"
   },
-  "figure": {}
+  "figure": {},
+  "relations": [
+   {
+    "straight": "B"
+   }
+  ]
  },
  {
   "id": "exterior_angles_four_right",
@@ -3542,20 +3602,13 @@
    }
   },
   "constraints": [
-   "only the first n corners are read; taken in order they make a figure with no re-entrant angle, every interior angle between 1 and 179 degrees (the box rule of DOMAIN.md)",
+   "only the first n corners are read; taken in order they make a figure with no re-entrant angle, 1° short of a degenerate figure (DOMAIN.md), read as its declared collapse by note 64 J1's bend over each three of its corners (note 79 R3)",
    "every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5]; note 65 K4: the ratio rule binds the sides of the figure the item names; trace review 10 M2)",
    "n is bounded by the letters of the figure: a corner and a point on each produced side, two capitals per side, R left out; the wording allows any number of sides",
    "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
    "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "bounds": [
-   {
-    "angles": "corners",
-    "range": [
-     1,
-     179
-    ]
-   },
    {
     "convex": "corners"
    }

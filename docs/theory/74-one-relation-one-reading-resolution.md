@@ -1,5 +1,7 @@
 # 74. One relation, one reading: second measures and readings through held lines
 
+> Note 79 completes Q1's list (every declared relation, snapped incidences included, read per relation; R1) and its reach (points the statement constructs on a relation's lines, and a method's readings through what the trace holds; R2), restates Q2's near-pair clause on the held line (R5), and adds strips on snapped relations to Q3 (R6).
+
 **Status:** research (Claude, 2026-11-26); applied. Governs: Book I item readings, box, recognitions and grids. Amends note 64 J1–J4 (Q1), note 65 K1(b) and K3 (Q1, Q2), and note 73 P2 (Q2).
 
 2026-11-26. Claude's research. Procedure only: no subject content.

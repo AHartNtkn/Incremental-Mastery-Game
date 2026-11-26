@@ -57,6 +57,10 @@ class Trace:
                     givens[f"l{len(have) + 1}"] = ["line", P.order_on_line(x, self.coords)]
                     have.add("".join(sorted(x)))
         self.lines = P.given_lines(givens)
+        # the declared relations and the parallels held, read with the
+        # readings (note 79 R2)
+        self.relations = [] if scope else P.relations_at(givens, P.BOX.get("family"))
+        self.pars = [x for v in givens.values() for x in P.pars_of(v)]
         if not scope:
             P.box_check(givens)
         self.scale = P.figure_scale(givens)
@@ -115,11 +119,13 @@ class Trace:
         # the readings the production makes are held to the margin (note 62
         # G2); a supposition's figure is not drawn to scale (note 51)
         P.READING.update(scale=self.scale, log=None if self.scope else [],
-                         known=None if self.scope else (dict(self.coords), self.lines))
+                         known=None if self.scope else (dict(self.coords), self.lines),
+                         relations=self.relations, pars=list(self.pars))
         try:
             result = self._run(rule, prod, vals, result, out, side)
         finally:
             log, P.READING["log"], P.READING["known"] = P.READING["log"], None, None
+            P.READING["relations"] = P.READING["pars"] = None
         # a reading within the margin is the method's failure: the box is
         # never cut for it (note 64 J6)
         near = [f"{k} {d:.3f}°" for k, d, at in (log or []) if P.within_margin(d)]
@@ -175,6 +181,7 @@ class Trace:
             if not numeric(f, self.coords):
                 raise ValueError(f"step {sid} ({rule}) states {f}, false in the figure")
         self.steps.append(st)
+        self.pars += P.pars_of(result)
         for L in P.step_lines(rule, vals, result):
             P.add_line(self.lines, L)
         ref = Ref(f"step:{sid}", result)

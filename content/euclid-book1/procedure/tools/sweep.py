@@ -10,14 +10,19 @@
   (families.json "params", "figure" "named" and "bounds"):
   - each parameter range's ends, except a full turn and the points'
     coordinates, whose ends bound nothing;
-  - the named figure's angle stops (1 and 179 degrees) and its side ratio
-    stop (1/5, note 65 K4);
+  - the named figure's angle stop, its collapse by the bend (note 79 R3),
+    and its side ratio stop (1/5, note 65 K4);
+  - each declared relation the family snaps, within the margin and just
+    outside, measured before the snap by the snap's own measure (note 79
+    R6);
   - each stated bound's ends (`productions.stated_bounds`,
     `productions.param_bounds`).
   - each declared collapse (its measure in 1° to 4°), and the least of the
     item's readings (the same).
   A strip counts only draws the rest of the box keeps; one short of N says
-  why. A draw is placed in a strip from the given figure the box receives,
+  why, from its counts (note 79 R6). Each sweep records the least ratio of
+  a reading read as a relation through constructed points to the
+  relation's own measure (note 79 R2's oracle). A draw is placed in a strip from the given figure the box receives,
   never from the method's run: the solver stops where the box is first
   applied, the strip's measure is read there, and only a draw in the strip
   is run in full. A run that fails before the box is reached is counted as
@@ -91,6 +96,7 @@ def run(fid, params):
     """'pass', ('out', the box's reason) or the first failure, as a string."""
     fam = FAMS[fid]
     params = json.loads(json.dumps(params))   # the snap moves it in place, and the checker reads it
+    P.RELATION_LOG.clear()
     try:
         g, traces = solve.SOLVERS[fid](params)
     except P.OutsideBox as e:
@@ -127,8 +133,13 @@ def given_figure(fid, params):
         fam = P.BOX.get("family") or {}
         ren = P._given_names(fam, {k for k, v in g.items() if P.is_point(v)})
         seen["collapse"] = [P.collapse_gap(g, [ren.get(c, c) for c in pts_]) for pts_ in (P.BOX.get("collapse") or [])]
+        seen["named"] = min((P.collapse_gap(g, list(poly)) for poly in P.named_figures(g, fam)), default=None)
+        P.RELATION_LOG.clear()
         rs = P.box_readings(g)
         seen["reading"] = min(d for d, _ in rs) if rs else None
+        # note 79 R2's oracle: a reading read as a relation through constructed
+        # points, against the relation's own measure
+        seen["ratio"] = min((own / rel for own, rel, _ in P.RELATION_LOG if rel > 0), default=None)
         raise AtBox()
     P.box_check = spy
     try:
@@ -169,9 +180,14 @@ def strips(fid):
         w = 3 if k.endswith("_deg") or idx else W * max(abs(lo), abs(hi))
         out += [(f"{k} low end", ("param", k), lo, lo + w), (f"{k} high end", ("param", k), hi - w, hi)]
     if (fam.get("figure") or {}).get("named"):
-        out += [("named figure's least angle", ("figure", "minang"), 1, 4),
-                ("named figure's greatest angle", ("figure", "maxang"), 176, 179),
+        # the named figure's angle stop is its collapse, by the bend (note 79 R3)
+        out += [("named figure's collapse", ("named", None), 1, 4),
                 ("named figure's side ratio", ("figure", "ratio"), 0.2, 0.2 * (1 + W))]
+    for i, rel in enumerate(fam.get("relations") or []):
+        # each declared relation the family snaps, measured before the snap by
+        # the snap's own measure: within the margin, and just outside (note 79 R6)
+        what = " ".join(f"{k} {''.join(v) if isinstance(v, list) and k != 'lines' else v}" for k, v in rel.items() if k != "lines")
+        out += [(f"relation {what}, snapped", ("relation", i), 0, 1), (f"relation {what}, outside", ("relation", i), 1, 4)]
     for i, pts_ in enumerate(fam.get("collapse") or []):
         out.append((f"collapse of {''.join(pts_)}", ("collapse", i), 1, 4))
     out.append(("least item reading", ("reading", None), 1, 4))
@@ -199,6 +215,8 @@ def measure(fid, seen, how):
         return seen["collapse"][how[1]]
     if how[0] == "reading":
         return seen["reading"]
+    if how[0] == "named":
+        return seen["named"]
     key = how[1]
     g = seen["g"]
     m = {k: tuple(v["at"]) for k, v in g.items() if P.is_point(v)}
@@ -230,6 +248,11 @@ def grid(fid, strip, n, rnd, tries):
         p = draw(fid, rnd)
         if how[0] == "param":
             p[how[1]] = rnd.uniform(lo, hi)
+        elif how[0] == "relation":
+            # before the snap, on the figure the snap reads
+            v = P.relation_measure(FAMS[fid]["relations"][how[1]], solve.FIGURE[fid](json.loads(json.dumps(p))))
+            if not (lo <= v < hi if lo == 0 else lo <= v <= hi):
+                continue
         elif how[0] == "pratio":
             # the bound's own measure (param_bounds), never a reimplementation
             one = dict(FAMS[fid], params={}, bounds=[FAMS[fid]["bounds"][how[1]]])
@@ -257,7 +280,11 @@ def grid(fid, strip, n, rnd, tries):
             kept["fail"] += 1
             fails.append({"why": r, "params": p})
     k = kept["pass"] + kept["fail"]
-    short = None if k >= n else ("no draw falls in it within the ranges" if not placed else "the box leaves out the draws in it")
+    # the reason from the counts (note 79 R6)
+    o = sum(out_.values())
+    short = (None if k >= n else "no draw falls in it within the ranges" if not placed
+             else f"the box leaves out {o} of the {placed} draws placed in it" if o
+             else "the try budget ran out, with the box keeping every draw placed in it")
     return {"family": fid, "strip": name, "lo": lo, "hi": hi, "kept": k, "placed": placed, "out": sum(out_.values()),
             "fail": kept["fail"], "tries": t, "short": short, "out_why": dict(out_.most_common()), "failures": fails[:5]}
 
@@ -268,9 +295,13 @@ def work(job):
     if kind == "sweep":
         res, out_ = collections.Counter(), collections.Counter()
         fails = []
+        ratio = None
         for _ in range(n):
             p = draw(fid, rnd)
             r = run(fid, p)
+            for own, rel, what in P.RELATION_LOG:
+                if rel > 0 and (ratio is None or own / rel < ratio[0]):
+                    ratio = (own / rel, what)
             if isinstance(r, tuple):
                 res["out"] += 1
                 out_[r[1]] += 1
@@ -279,8 +310,11 @@ def work(job):
             else:
                 res["fail"] += 1
                 fails.append({"why": r, "params": p})
-        return {"family": fid, "draws": n, "out": res["out"], "fail": res["fail"], "out_why": dict(out_.most_common()),
-                "failures": fails[:5]}
+        out = {"family": fid, "draws": n, "out": res["out"], "fail": res["fail"], "out_why": dict(out_.most_common()),
+               "failures": fails[:5]}
+        if ratio:
+            out["constructed_ratio"] = {"least": round(ratio[0], 4), "reading": ratio[1]}
+        return out
     return grid(fid, strips(fid)[arg], n, rnd, tries=200 * n)
 
 
@@ -302,7 +336,8 @@ def main():
     total = {"sweep draws": sum(r["draws"] for r in sw), "sweep out": sum(r["out"] for r in sw),
              "sweep failures": sum(r["fail"] for r in sw), "strips": len(gr),
              "strips at n": sum(1 for r in gr if not r["short"]),
-             "strips short, the box leaving out their draws": sum(1 for r in gr if r["short"] and r["placed"]),
+             "strips short, the box leaving out their draws": sum(1 for r in gr if r["short"] and r["out"]),
+             "strips short, the try budget spent": sum(1 for r in gr if r["short"] and r["placed"] and not r["out"]),
              "strips no draw reaches": sum(1 for r in gr if not r["placed"]),
              "grid draws kept": sum(r["kept"] for r in gr), "grid out": sum(r["out"] for r in gr),
              "grid failures": sum(r["fail"] for r in gr)}

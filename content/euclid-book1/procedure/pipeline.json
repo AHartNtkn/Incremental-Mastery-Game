@@ -31,28 +31,6 @@
    ]
   },
   {
-   "id": "sweep",
-   "governs": "note 70 L5 (sweeps and stop grids on every stated bound, built from the declarations); trace review 12 M5",
-   "run": [
-    [
-     "python3",
-     "tools/sweep.py"
-    ]
-   ],
-   "inputs": [
-    "domain/families.json",
-    "productions.py",
-    "tools/solve.py",
-    "tools/trace.py",
-    "tools/menus.py",
-    "tools/sweep.py",
-    "/procedure/check.py"
-   ],
-   "outputs": [
-    "sweep.json"
-   ]
-  },
-  {
    "id": "split-anchor",
    "governs": "note 15 §7.3 steps 3-4 (construct.split, construct.anchor_order)",
    "outputs": [
@@ -102,6 +80,28 @@
    "outputs": []
   },
   {
+   "id": "sweep",
+   "governs": "note 70 L5 (sweeps and stop grids on every stated bound, built from the declarations); trace review 12 M5",
+   "run": [
+    [
+     "python3",
+     "tools/sweep.py"
+    ]
+   ],
+   "inputs": [
+    "domain/families.json",
+    "productions.py",
+    "tools/solve.py",
+    "tools/trace.py",
+    "tools/menus.py",
+    "tools/sweep.py",
+    "/procedure/check.py"
+   ],
+   "outputs": [
+    "sweep.json"
+   ]
+  },
+  {
    "id": "translate",
    "governs": "note 15 §7.18; resolution of problem 38",
    "note": "No tool yet for Book I.",
@@ -133,7 +133,8 @@
    "of": [
     "trace"
    ],
-   "governs": "note 15 §7.16 rule 2; brainstorm 08 §5 (reviewer brief)"
+   "governs": "note 15 §7.16 rule 2; brainstorm 08 §5 (reviewer brief)",
+   "question": "Would a careful teacher accept this as showing every step a learner takes?"
   }
  ]
 }

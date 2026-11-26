@@ -2415,3 +2415,22 @@ Residual (W9), added to that of "A review answers its declared question; other f
 **Governs:** procedure/pipeline.py (review form)
 
 **Licenses:** `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-11-26. Book I: trace review 14's box findings applied as input to translate's certification
+
+**Who:** Claude, applying note 79 to trace review 14 (content/euclid-book1/reviews/trace-review-14.md); the trace review's declared question per the decision 'A review answers its declared question; other findings are handed on to their stage'
+
+**What.** - *Every declared relation read once* (`declared_relations`, `item_readings`, `relation_through`): snapped incidences take part in Q1 per relation; a reading of points the statement constructs on a relation's lines (families.json `figure.on_lines`), or tied to a relation through the held lines and parallels, takes the relation's measure, in the item's readings and in a method's. Rule implemented: note 79 R1-R2 (trace review 14 S1, O1).
+- *One angle stop* (families.json): the bound on each angle of a named figure is removed and each named triangle declares its collapse. Rule implemented: note 79 R3 (trace review 14 S3).
+- *No reading between unrelated figures* (`figure.apart`, DOMAIN.md). Rule implemented: note 79 R4 (trace review 14 S2).
+- *A held line fixes a line through two points apart* (`_through_known_line`). Rule implemented: note 79 R5 (trace review 14 M1).
+- *Grids* (`tools/sweep.py`): strips on each snapped relation (families.json `relations`, `relation_measure`), short strips' reasons from their counts, and R2's oracle. Rule implemented: note 79 R6 (trace review 14 M2, M3).
+- *The sweep stage moves after check* (pipeline.json), as the input to the translate stage's certification of the parameter ranges: the trace and its gates no longer wait on the box's grids.
+- *The trace review's question* (pipeline.json): "Would a careful teacher accept this as showing every step a learner takes?" (note 15 §7.16 rule 2).
+- Evidence: the bank regenerates with no stored trace changed; a full sweep at n 100 gives 3,400 sweep draws with 0 failures and 22,701 kept grid draws with 1 failure, a two-point reading note 79 leaves to the translate stage. The sweep stage is left stale until that stage's certification takes it up.
+
+**Why.** Trace review 14's findings concern the box and its grids, which the decision 'A review answers its declared question; other findings are handed on to their stage' hands on to the translate stage's certification of the parameter ranges (note 15 §7.18). The work was in flight and is kept as that stage's input.
+
+**Governs:** notes 64, 65, 74, 79; note 15 §7.16 rule 2
+
+**Licenses:** `content/euclid-book1/procedure/productions.py`, `content/euclid-book1/procedure/pipeline.json`

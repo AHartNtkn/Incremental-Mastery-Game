@@ -210,7 +210,11 @@ the one slot's weight, ½ each (H4, as amended).
   words exclude a place (`rectangle_point_squares`: P is joined to the four
   corners, and a straight line joins two different points, so P is not a
   corner). Position and scale are free, and the canvas fixes them at
-  translation. The item's figure is itself read, at the margin of note 64 (J2–J5),
+  translation. Given figures the statement does not relate (families.json
+  "figure" "apart", e.g. `sss_equal_in_every_respect`'s two triangles) are
+  laid apart by the canvas, every reading of one against the other at
+  least the margin at the figure's scale, and no reading between them is
+  the item's (note 79 R4). The item's figure is itself read, at the margin of note 64 (J2–J5),
   by the readings of note 65 K1: a configuration where two of its points
   are within the margin of one place, a point is within the margin of a
   drawn segment the statement does not put it on, or two drawn segments

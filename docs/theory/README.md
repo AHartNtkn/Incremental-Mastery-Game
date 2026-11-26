@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **79**.
+Next free number: **80**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -79,6 +79,7 @@ Next free number: **79**.
 | [73](73-readings-through-known-lines-resolution.md) | Claude's research | Applied | The box is cut only by J2's readings over the item's figure (note 71's depth reading is withdrawn); a reading of three points on one line, two of them on a line the trace holds, is the reading of the third on that line, measured by the bend over that line's farthest named points; a meeting point's order is not measured twice. |
 | [74](74-one-relation-one-reading-resolution.md) | Claude's research | Applied | A reading whose boundary is a declared relation of the same points takes that relation's measure (J4 governs the rest); a reading through a line the trace holds is the third point's gap, the line's two points read apart; a stop grid counts only kept draws and reports short strips. |
 | [77](77-two-way-decisions-are-one-unit-resolution.md) | Claude's research | Proposed rule, awaiting independent review: a decision is keyed by goal and feature, never by the option picked; §7.15 item 13 is for inference-site picks only | the unit of a decision step whose options are the outcomes of one test (note 15 §7.15 item 13, §7.9 rule 3) |
+| [79](79-declared-relations-and-one-angle-stop-resolution.md) | Claude's research | Applied | Every declared relation, snapped incidences included, is read once by its own measure, also through points the statement constructs on its lines and through what the trace holds; a named figure's angle stop is its collapse, by the bend; no reading between figures the statement does not relate; a held line fixes a line only through two points apart; grids cover snapped relations and give short strips' reasons from their counts. Input to the translate stage's certification of the parameter ranges. |
 
 ## Interfaces
 

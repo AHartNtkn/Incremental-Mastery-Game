@@ -248,7 +248,7 @@ pipeline and tool; the prose above it is kept by hand.
   (`content/euclid-book1/DOMAIN.md`, note 50); 34 bank problems have
   stored, step-checked worked solutions in `content/euclid-book1/procedure/`,
   and complete menus of rival results at every inference step (notes 54,
-  57–65) (trace reviews 1–13 applied; review 14 pending), then Split and
+  57–65) (trace reviews 1–13 applied; review 14's box findings are applied as input to the translate stage's certification, note 79; the trace review now answers only its declared question), then Split and
   anchor.
 - **Game:** runs its built-in stub until a DAG produced by P exists.
 - **Tools (note 66):** both subjects' traces have recorded provenance
@@ -262,14 +262,14 @@ pipeline and tool; the prose above it is kept by hand.
 
 Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
 
-- **euclid-book1:** · sample, ✓ trace, ✓ sweep, ✓ split-anchor, ✓ check, · translate, · interfaces, · dag. Reviews: trace-review: last verdict fail (content/euclid-book1/reviews/trace-review-14.md).
+- **euclid-book1:** · sample, ✓ trace, ✓ split-anchor, ✓ check, ✱ sweep, · translate, · interfaces, · dag. Reviews: trace-review: last verdict fail (content/euclid-book1/reviews/trace-review-14.md).
 - **game:** ✓ constants, ✓ literals. Reviews: constants-review: last verdict fail (game/reviews/constants-review-1.md).
 - **grade4:** · sample, ✓ trace, ✓ check, ✓ types, ○ certify, ○ record, ○ check-translate, ○ interfaces, ○ gates, ○ durations, ○ dag. Reviews: trace-review: none recorded; translation-review: none recorded.
 - **research:** ✓ 49-course-bounds, ✓ exponential, ✓ euclid-line-riders, ✓ fsrs, ✓ fsrs-average-gain, ✓ fsrs-average-gain-upper, ✓ fsrs-average-secants, ✓ fsrs-gain-comparison, ✓ fsrs-high-price, ✓ fsrs-stability-band, ✓ fsrs-stopped-comparison.
 
 Tools (procedure/owners.json):
 
-- `pipeline`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `pipeline`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/pipeline-review-8.md): ['procedure/pipeline.py', 'procedure/tests/test_pipeline.py'].
 - `ask-builder`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `theory-notes`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `decisions`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
