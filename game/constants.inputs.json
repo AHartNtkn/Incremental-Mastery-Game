@@ -1,40 +1,222 @@
 {
- "about": "Chosen inputs of the game's constants (docs/audit-workflow-tools.md T8; CLAUDE.md rule 12). Only values a person chooses or a document fixes are written here, each with the document it comes from. Values a rule determines are computed by game/tools/constants.py, which writes game/src/core/constants.generated.ts through `python3 procedure/pipeline.py run game constants`. 'sourced': fixed by a governing document or the model the scheduler plans over. 'provisional': a stopgap with no derivation, listed with the game/README.md 'Choices made here' item it comes from; the generated file marks it, and everything computed from it, provisional. A value is a number, a string holding an exact rational ('1/180'), or a list of numbers. A dotted name ('TUNING.ripenDays') is a field of an exported object.",
+ "about": "Chosen inputs of the game's constants (docs/audit-workflow-tools.md T8; CLAUDE.md rule 12). Only values a person chooses or a document fixes are written here, each with the document it comes from. Values a rule determines are computed by game/tools/constants.py, which writes game/src/core/constants.generated.ts through `python3 procedure/pipeline.py run game constants`. 'sourced': fixed by a governing document or the model the scheduler plans over. 'provisional': a stopgap with no derivation, listed with the game/README.md 'Choices made here' item it comes from; the generated file marks it, and everything computed from it, provisional. A sourced value whose source is code gives 'read': the module-level name the generator reads from that file (a declared input of the stage), instead of a copied 'value'. A value is a number, a string holding an exact rational ('1/180'), or a list of numbers. A dotted name ('TUNING.ripenDays') is a field of an exported object.",
  "sourced": [
-  {"name": "W", "value": [0.4872, 1.4003, 3.7145, 13.8206, 5.1618, 1.2298, 0.8975, 0.031, 1.6474, 0.1367, 1.0461, 2.1072, 0.0793, 0.3246, 1.587],
-   "source": "sim/mastery_sim.py", "why": "FSRS-4.5 default weights of the component memory model the scheduler plans over (decision 'The scheduler is derived, not copied from Math Academy'); the certificates in docs/theory/certificates/ use the same weights."},
-  {"name": "FACT", "value": "19/81", "source": "sim/mastery_sim.py", "why": "FSRS-4.5 forgetting curve R(S, t) = (1 + FACT t / S)^DECAY."},
-  {"name": "DECAY", "value": "-1/2", "source": "sim/mastery_sim.py", "why": "FSRS-4.5 forgetting curve exponent."},
-  {"name": "DIFF", "value": 5, "source": "sim/mastery_sim.py", "why": "The game's fixed FSRS difficulty (note 49 day-log bound: 'in the fixed-difficulty game the factor 11 - D = 6')."},
-  {"name": "S_MAX", "value": 3650, "source": "docs/theory/41-learned-unit-value-resolution.md", "why": "Stability cap C = 3650 days (note 41 §1; note 09 cap growth)."},
-  {"name": "RHO", "value": "9/10", "source": "docs/theory/41-learned-unit-value-resolution.md", "why": "Lesson success ceiling rho of a ready learner (note 41 equation (8); sim/mastery_sim.py RHO)."},
-  {"name": "LESSON_COST_RATIO", "value": [9, 1], "source": "docs/theory/42-pass-rules-resolution.md", "why": "Declared cost ratio C_P : C_F between a false pass and a false fail (note 42 Q1; decision 'Lesson offers, pass rules, the base and standard durations follow notes 41–44')."},
-  {"name": "LESSON_AGREEING_SCORED", "value": 2, "source": "docs/theory/42-pass-rules-resolution.md", "why": "Note 42 Q2 profile: two scored whole items, a third only if they disagree; the majority decides."},
-  {"name": "HOLD_BASE_FLOOR", "value": "1/1000", "source": "docs/theory/49-planner-certificates-and-quitting-resolution.md", "why": "Note 49 day-log bound: the doubling stages start from the floor .001."},
-  {"name": "HOLD_GROWTH_LOWER", "value": 5, "source": "docs/theory/49-planner-certificates-and-quitting-resolution.md", "why": "Note 49 day-log bound uses e^1.6474 > 5 (checked by the generator)."},
-  {"name": "HOLD_CAP_POWER_LOWER", "value": "1/4", "source": "docs/theory/49-planner-certificates-and-quitting-resolution.md", "why": "Note 49 day-log bound uses C^-0.1367 > 1/4 (checked by the generator)."},
-  {"name": "ROTATE_INCIDENCE_BOUND", "value": "1/100", "source": "docs/theory/49-planner-certificates-and-quitting-resolution.md", "why": "Note 49 rotation bound: the per-incidence gain loss is at most 1/100 for every review interval the certificate covers; the generator checks it against the game curve's certified values in the 49-course-bounds transcript."}
+  {
+   "name": "W",
+   "source": "sim/mastery_sim.py",
+   "why": "FSRS-4.5 default weights of the component memory model the scheduler plans over (decision 'The scheduler is derived, not copied from Math Academy'); the certificates in docs/theory/certificates/ use the same weights.",
+   "read": "W"
+  },
+  {
+   "name": "FACT",
+   "source": "sim/mastery_sim.py",
+   "why": "FSRS-4.5 forgetting curve R(S, t) = (1 + FACT t / S)^DECAY.",
+   "read": "FACT"
+  },
+  {
+   "name": "DECAY",
+   "source": "sim/mastery_sim.py",
+   "why": "FSRS-4.5 forgetting curve exponent.",
+   "read": "DECAY"
+  },
+  {
+   "name": "DIFF",
+   "source": "sim/mastery_sim.py",
+   "why": "The game's fixed FSRS difficulty (note 49 day-log bound: 'in the fixed-difficulty game the factor 11 - D = 6').",
+   "read": "DIFF"
+  },
+  {
+   "name": "S_MAX",
+   "source": "sim/mastery_sim.py",
+   "why": "Stability cap C = 3650 days (note 41 §1; note 09 cap growth); the certificate 49-course-bounds.py uses the same cap.",
+   "read": "S_MAX"
+  },
+  {
+   "name": "RHO",
+   "source": "sim/mastery_sim.py",
+   "why": "Lesson success ceiling rho of a ready learner (note 41 equation (8)).",
+   "read": "RHO"
+  },
+  {
+   "name": "LESSON_COST_RATIO",
+   "value": [
+    9,
+    1
+   ],
+   "source": "2026-11-25: Lesson offers, pass rules, the base and standard durations follow notes 41–44",
+   "why": "Declared cost ratio C_P : C_F between a false pass and a false fail (note 42 Q1; decision 'Lesson offers, pass rules, the base and standard durations follow notes 41–44')."
+  },
+  {
+   "name": "LESSON_AGREEING_SCORED",
+   "value": 2,
+   "source": "docs/theory/42-pass-rules-resolution.md",
+   "why": "Note 42 Q2 profile: two scored whole items, a third only if they disagree; the majority decides."
+  },
+  {
+   "name": "HOLD_BASE_FLOOR",
+   "value": "1/1000",
+   "source": "docs/theory/49-planner-certificates-and-quitting-resolution.md",
+   "why": "Note 49 day-log bound: the doubling stages start from the floor .001."
+  },
+  {
+   "name": "HOLD_GROWTH_LOWER",
+   "value": 5,
+   "source": "docs/theory/49-planner-certificates-and-quitting-resolution.md",
+   "why": "Note 49 day-log bound uses e^1.6474 > 5 (checked by the generator)."
+  },
+  {
+   "name": "HOLD_CAP_POWER_LOWER",
+   "value": "1/4",
+   "source": "docs/theory/49-planner-certificates-and-quitting-resolution.md",
+   "why": "Note 49 day-log bound uses C^-0.1367 > 1/4 (checked by the generator)."
+  },
+  {
+   "name": "ROTATE_INCIDENCE_BOUND",
+   "value": "1/100",
+   "source": "docs/theory/49-planner-certificates-and-quitting-resolution.md",
+   "why": "Note 49 rotation bound: the per-incidence gain loss is at most 1/100 for every review interval the certificate covers; the generator checks it against the game curve's certified values in the 49-course-bounds transcript."
+  }
  ],
  "provisional": [
-  {"name": "DELTA", "value": "1/180", "readme_choice": 5, "source": "docs/decisions.md", "why": "Discount per day, chosen so the mean horizon 1/delta equals note 10's 180-day evaluation; no result derives it (note 45 open; decision 'Lesson offers, pass rules, the base and standard durations follow notes 41–44': provisional)."},
-  {"name": "CELLS", "value": 24, "readme_choice": 5, "source": "game/README.md", "why": "Equal discount-mass quadrature cells for the planner's discounted integrals (a computational limit of choice 5)."},
-  {"name": "PLANNER_HORIZON_DAYS", "value": 10, "readme_choice": 5, "source": "game/README.md", "why": "Rollout length: 'ten-day, eight-sample rollouts'."},
-  {"name": "PLANNER_ROLLOUTS", "value": 8, "readme_choice": 5, "source": "game/README.md", "why": "Rollout samples per candidate."},
-  {"name": "MA_TARGET", "value": "9/10", "readme_choice": 5, "source": "game/README.md", "why": "Recall threshold of the Math Academy-style continuation and candidate policies, outside the certified regimes."},
-  {"name": "MA_TARGET_LOW", "value": "4/5", "readme_choice": 5, "source": "game/README.md", "why": "The candidate policy with a lower recall threshold."},
-  {"name": "MA_TARGET_HIGH", "value": "19/20", "readme_choice": 5, "source": "game/README.md", "why": "The candidate policy with a higher recall threshold."},
-  {"name": "MA_MIN_READINESS", "value": "9/20", "readme_choice": 5, "source": "docs/decisions.md", "why": "Readiness below which a candidate policy reviews a weak prerequisite instead of a lesson. The decision 'Lesson offers, pass rules, the base and standard durations follow notes 41–44' says no result supports this cutoff and removed it from the lesson offer; it survives only inside the candidate policies."},
-  {"name": "LAMBDA_BISECTIONS", "value": 30, "readme_choice": 12, "source": "game/README.md", "why": "Bisection steps for the minute price lambda of note 41 §2 equation (6) (a computational limit of the review-length rule)."},
-  {"name": "RECENT_DAYS", "value": 7, "readme_choice": 5, "source": "game/README.md", "why": "Days of recent study the planner averages for the day's budget ('How it plays': the study time of your recent days); prototype-blockers 3 recommends a player-set goal instead."},
-  {"name": "FIRST_DATES", "value": 14, "readme_choice": 12, "source": "game/README.md", "why": "Declared computational limit of the review-length rule: first dates up to 14 days."},
-  {"name": "MAX_LEAVES", "value": 1024, "readme_choice": 12, "source": "game/README.md", "why": "Declared computational limit: at most 1,024 records per review tree."},
-  {"name": "COINS", "value": 10, "readme_choice": 2, "source": "game/README.md", "why": "Display scale of the rate."},
-  {"name": "TUNING.ripenDays", "value": 1, "readme_choice": 4, "source": "docs/prototype-blockers.md", "why": "Ripening window, about a day ('Not blocking: tune in the prototype')."},
-  {"name": "TUNING.priceLessons", "value": 1, "readme_choice": 3, "source": "game/README.md", "why": "Price = one mean standard lesson's minutes times the rate at day start."},
-  {"name": "TUNING.standardDayMin", "value": 15, "readme_choice": 5, "source": "docs/prototype-blockers.md", "why": "The study time the planner assumes for a new player, minutes per day (blocker 3; game/README.md 'How it plays': 15 minutes at first)."},
-  {"name": "TUNING.storeBuildings", "value": "48/25", "readme_choice": 3, "source": "game/README.md", "why": "Storehouse capacity in buildings' worth at the posted price, just under two (prototype-blockers 'tune in the prototype')."},
-  {"name": "STUB_LESSON_MIN", "value": 8, "readme_choice": 10, "source": "sim/mastery_sim.py", "why": "Stopgap lesson minutes when the DAG gives none: 8 + 0.5|K| (the simulator's)."},
-  {"name": "STUB_REVIEW_MIN", "value": "3/2", "readme_choice": 10, "source": "sim/mastery_sim.py", "why": "Stopgap review minutes when the DAG gives none: 1.5 + 0.5|K|."},
-  {"name": "STUB_MIN_PER_UNIT", "value": "1/2", "readme_choice": 10, "source": "sim/mastery_sim.py", "why": "Stopgap minutes per unit of K in both durations."}
+  {
+   "name": "DELTA",
+   "value": "1/180",
+   "readme_choice": 5,
+   "source": "docs/decisions.md",
+   "why": "Discount per day, chosen so the mean horizon 1/delta equals note 10's 180-day evaluation; no result derives it (note 45 open; decision 'Lesson offers, pass rules, the base and standard durations follow notes 41–44': provisional)."
+  },
+  {
+   "name": "CELLS",
+   "value": 24,
+   "readme_choice": 5,
+   "source": "game/README.md",
+   "why": "Equal discount-mass quadrature cells for the planner's discounted integrals (a computational limit of choice 5)."
+  },
+  {
+   "name": "PLANNER_HORIZON_DAYS",
+   "value": 10,
+   "readme_choice": 5,
+   "source": "game/README.md",
+   "why": "Rollout length: 'ten-day, eight-sample rollouts'."
+  },
+  {
+   "name": "PLANNER_ROLLOUTS",
+   "value": 8,
+   "readme_choice": 5,
+   "source": "game/README.md",
+   "why": "Rollout samples per candidate."
+  },
+  {
+   "name": "MA_TARGET",
+   "value": "9/10",
+   "readme_choice": 5,
+   "source": "game/README.md",
+   "why": "Recall threshold of the Math Academy-style continuation and candidate policies, outside the certified regimes."
+  },
+  {
+   "name": "MA_TARGET_LOW",
+   "value": "4/5",
+   "readme_choice": 5,
+   "source": "game/README.md",
+   "why": "The candidate policy with a lower recall threshold."
+  },
+  {
+   "name": "MA_TARGET_HIGH",
+   "value": "19/20",
+   "readme_choice": 5,
+   "source": "game/README.md",
+   "why": "The candidate policy with a higher recall threshold."
+  },
+  {
+   "name": "MA_MIN_READINESS",
+   "value": "9/20",
+   "readme_choice": 5,
+   "source": "docs/decisions.md",
+   "why": "Readiness below which a candidate policy reviews a weak prerequisite instead of a lesson. The decision 'Lesson offers, pass rules, the base and standard durations follow notes 41–44' says no result supports this cutoff and removed it from the lesson offer; it survives only inside the candidate policies."
+  },
+  {
+   "name": "LAMBDA_BISECTIONS",
+   "value": 30,
+   "readme_choice": 12,
+   "source": "game/README.md",
+   "why": "Bisection steps for the minute price lambda of note 41 §2 equation (6) (a computational limit of the review-length rule)."
+  },
+  {
+   "name": "RECENT_DAYS",
+   "value": 7,
+   "readme_choice": 5,
+   "source": "game/README.md",
+   "why": "Days of recent study the planner averages for the day's budget ('How it plays': the study time of your recent days); prototype-blockers 3 recommends a player-set goal instead."
+  },
+  {
+   "name": "FIRST_DATES",
+   "value": 14,
+   "readme_choice": 12,
+   "source": "game/README.md",
+   "why": "Declared computational limit of the review-length rule: first dates up to 14 days."
+  },
+  {
+   "name": "MAX_LEAVES",
+   "value": 1024,
+   "readme_choice": 12,
+   "source": "game/README.md",
+   "why": "Declared computational limit: at most 1,024 records per review tree."
+  },
+  {
+   "name": "COINS",
+   "value": 10,
+   "readme_choice": 2,
+   "source": "game/README.md",
+   "why": "Display scale of the rate."
+  },
+  {
+   "name": "TUNING.ripenDays",
+   "value": 1,
+   "readme_choice": 4,
+   "source": "docs/prototype-blockers.md",
+   "why": "Ripening window, about a day ('Not blocking: tune in the prototype')."
+  },
+  {
+   "name": "TUNING.priceLessons",
+   "value": 1,
+   "readme_choice": 3,
+   "source": "game/README.md",
+   "why": "Price = one mean standard lesson's minutes times the rate at day start."
+  },
+  {
+   "name": "TUNING.standardDayMin",
+   "value": 15,
+   "readme_choice": 5,
+   "source": "docs/prototype-blockers.md",
+   "why": "The study time the planner assumes for a new player, minutes per day (blocker 3; game/README.md 'How it plays': 15 minutes at first)."
+  },
+  {
+   "name": "TUNING.storeBuildings",
+   "value": "48/25",
+   "readme_choice": 3,
+   "source": "game/README.md",
+   "why": "Storehouse capacity in buildings' worth at the posted price, just under two (prototype-blockers 'tune in the prototype')."
+  },
+  {
+   "name": "STUB_LESSON_MIN",
+   "value": 8,
+   "readme_choice": 10,
+   "source": "game/README.md",
+   "why": "Stopgap lesson minutes when the DAG gives none: 8 + 0.5|K| (the simulator's)."
+  },
+  {
+   "name": "STUB_REVIEW_MIN",
+   "value": "3/2",
+   "readme_choice": 10,
+   "source": "game/README.md",
+   "why": "Stopgap review minutes when the DAG gives none: 1.5 + 0.5|K|."
+  },
+  {
+   "name": "STUB_MIN_PER_UNIT",
+   "value": "1/2",
+   "readme_choice": 10,
+   "source": "game/README.md",
+   "why": "Stopgap minutes per unit of K in both durations."
+  }
  ]
 }

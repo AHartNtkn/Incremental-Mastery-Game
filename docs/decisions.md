@@ -1464,9 +1464,10 @@ write path per derived artefact, with its provenance in a ledger).
 The coordinator pointed out that this leaves the wrong act easy (W2, W6), and it can be
 refused. Refusing the act is preferred over relying on review.
 
-Residual (W9): the gate refuses when it runs. `verify --commit` currently reports a stale gate
-only as a warning. Refusing it at commit would need a change to the verifier, which is the
-pipeline builder's tool. Until then, review catches an unrun gate.
+Residual (W9): ~~the gate refuses when it runs; `verify --commit` reports a stale gate only as a
+warning~~. Closed by the pipeline builder in `0441fc3`: under `verify --commit` a gate whose inputs
+changed since its last run is an error, and the commit hooks run it. What remains is the allowlist itself,
+whose entries are judgments the game-constants reviewer checks.
 
 The kind of check (note 56 §3): this is a refusal at the point of the act, and the allowlist
 records a judgment for each entry. It does not check its own outputs.
@@ -1589,3 +1590,40 @@ Residual, restated in note 66 §4:
 **Governs:** the commit and push gates, kernel blessings, tool and content reviews, research asks, decisions.md entries
 
 **Licenses:** `procedure/*.py`, `procedure/hooks/*.py`, `procedure/tests/*.py`, `procedure/coverage.json`, `procedure/githooks/*`, `interfaces/scripts/*.ts`, `interfaces/src/engine/*.ts`
+
+## 2026-11-26. Game constants: values tied to the certificate they claim, sources read (review 1 fixes)
+
+**Who:** Claude, the "Generate game constants from research" thread (builder of game-constants), applying game-constants review 1 (F2, F3, F5) under CLAUDE.md rule 12 and W5
+
+**What.** The fixes for review 1 of game-constants (`docs/reviews/tools/game-constants-review-1.md`):
+
+- **F2. Values are now checked against what the certificate certifies.** `game/tools/constants.py`
+  reads `verify_game_exponent` in `docs/theory/certificates/49-course-bounds.py` (parsed, not
+  run). From it the tool takes the floor, the cap, the certificate's own stage-length rule,
+  the block length and the exponent e in the claim "product < 2^e". The stage refuses unless
+  the game's floor and cap are the same, every stage length matches, the block is the same,
+  and 2 × success bits = e. The research stage being current means that source ran and its
+  assertion held. The certificate script is left untouched. The review's experiment (floor
+  1/2000) is now refused, and that refusal is a test.
+- **F3. Sourced values are read, not copied.** W, FACT, DECAY, DIFF, S_MAX and RHO now name
+  the module-level binding they read from `sim/mastery_sim.py` (`"read"`). Only literal
+  arithmetic is evaluated. The file is a declared input of the stage, so editing it makes the
+  stage stale. The stub's minutes now cite README choice 10, and the cost ratio cites its
+  decisions heading (F5).
+- **F4.** The literals gate (entry "Core modules type no number outside the generated
+  constants") moved the 7-day window into `RECENT_DAYS`.
+- **sim/.** `procedure/coverage.json` gets a `sim/` root: scripts as code, `README.md` as a
+  document, `results/` frozen.
+- `game-constants` is `partial` until F1 lands (the constructor, gate and tests join a kernel
+  class, which is the pipeline builder's change) and the re-review passes.
+
+**Why.** Review 1 failed the tool for F1 and F2. Under F2 a derived value could leave the certificate
+that the decision named as its oracle, and nothing would notice. W5 says to fix the step that
+let this through. That step is the generator, which never compared its result with the
+certificate's claim. It now refuses instead. W9 residual: the reader knows the present shape of
+`verify_game_exponent`. If the research changes that shape, the stage refuses ("no longer has
+the shape this reader knows") until the reader is updated with a decision.
+
+**Governs:** game/tools/constants.py; game/constants.inputs.json; game/pipeline.json; procedure/coverage.json (sim/ root)
+
+**Licenses:** `game/pipeline.json`, `procedure/coverage.json`, `game/tools/*.py`

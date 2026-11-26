@@ -21,7 +21,7 @@ heading, when a provisional value names no README choice that exists, when a bou
 uses does not hold, or when the certificate a value depends on is not current in the research
 ledger. A refusal is fixed in the inputs or the research, never by editing the output.
 """
-import json, math, pathlib, re, sys
+import ast, json, math, pathlib, re, sys
 from decimal import Decimal, getcontext
 from fractions import Fraction
 
@@ -49,6 +49,50 @@ def number(v):
     return Fraction(str(v))
 
 
+def exact(node):
+    """An exact rational (or list) from a literal arithmetic expression: numbers, + - * / **, unary minus.
+    Anything else is refused, so reading a source never runs its code."""
+    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
+        return Fraction(str(node.value))
+    if isinstance(node, ast.List):
+        return [exact(e) for e in node.elts]
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):
+        v = exact(node.operand)
+        return -v if isinstance(node.op, ast.USub) else v
+    if isinstance(node, ast.BinOp):
+        a, b = exact(node.left), exact(node.right)
+        ops = {ast.Add: lambda: a + b, ast.Sub: lambda: a - b, ast.Mult: lambda: a * b, ast.Div: lambda: a / b,
+               ast.Pow: lambda: a ** b}
+        if type(node.op) in ops:
+            return ops[type(node.op)]()
+    raise Refuse(f"not a literal arithmetic expression: {ast.unparse(node)}")
+
+
+def read_module_value(path, name):
+    """The value bound to `name` at module level in a Python source (plain or tuple assignment)."""
+    tree = ast.parse((ROOT / path).read_text())
+    for node in tree.body:
+        if not isinstance(node, ast.Assign) or len(node.targets) != 1:
+            continue
+        t, v = node.targets[0], node.value
+        if isinstance(t, ast.Name) and t.id == name:
+            return exact(v)
+        if isinstance(t, ast.Tuple) and isinstance(v, ast.Tuple):
+            for ti, vi in zip(t.elts, v.elts):
+                if isinstance(ti, ast.Name) and ti.id == name:
+                    return exact(vi)
+    raise Refuse(f"{path} binds no module-level {name}")
+
+
+def source_resolves(source):
+    """A source is a '## ' heading of docs/decisions.md or a file in the repository (optionally path#anchor)."""
+    if not source:
+        return False
+    if source in V.headings((ROOT / "docs" / "decisions.md").read_text()):
+        return True
+    return (ROOT / source.split("#")[0]).is_file()
+
+
 def readme_choices():
     text = README.read_text()
     sec = text.split("## Choices made here", 1)
@@ -67,7 +111,7 @@ def load_inputs():
             name = e["name"]
             if name in vals:
                 raise Refuse(f"{name}: declared twice")
-            if not V.resolves(e.get("source", "")):
+            if not source_resolves(e.get("source", "")):
                 raise Refuse(f"{name}: source '{e.get('source')}' is neither a file in the repository nor a "
                              f"'## ' heading of docs/decisions.md")
             if not e.get("why"):
@@ -78,7 +122,15 @@ def load_inputs():
                                  f"comes from; {e.get('readme_choice')!r} is not one of {sorted(choices)}")
             elif "readme_choice" in e:
                 raise Refuse(f"{name}: a sourced value is not a README choice; move it to 'provisional'")
-            vals[name], kind[name], meta[name] = number(e["value"]), k, e
+            if "read" in e:
+                if "value" in e:
+                    raise Refuse(f"{name}: a value read from its source is not also copied here")
+                if not e["source"].endswith(".py"):
+                    raise Refuse(f"{name}: 'read' takes a Python source file, not {e['source']}")
+                value = read_module_value(e["source"], e["read"])
+            else:
+                value = number(e["value"])
+            vals[name], kind[name], meta[name] = value, k, e
     return vals, kind, meta
 
 
@@ -132,17 +184,81 @@ def hold_block(w, fact, diff, cap, floor, growth_lower, cap_power_lower):
     if w[10] < 1:
         raise Refuse(f"w10 = {w[10]} < 1: the bound drops w10 and needs it at least 1")
     k = growth_lower * (11 - diff) * cap_power_lower
-    left, block, reciprocal = floor, 0, Fraction(1)
+    left, block, reciprocal, stages = floor, 0, Fraction(1), []
     while left < cap:
         right = min(2 * left, cap)
         count = math.ceil(2 * (right + fact) / (k * fact))
         reciprocal *= (1 + fact / left) ** count    # (1 / R(left, 1))^2, the stage's worst success
         block += count
+        stages.append((right, count))
         left = right
     bits = 0
     while reciprocal >= Fraction(4) ** bits:
         bits += 1
-    return block, bits
+    return block, bits, stages
+
+
+def matches_certificate(cert, floor, cap, block, bits, stages):
+    """Refuse unless the game claims exactly what the certificate certified: same floor and cap, the
+    same length for every stage, the same block, and success bits b with 2b equal to its exponent."""
+    if cert["floor"] != floor or cert["cap"] != cap:
+        raise Refuse(f"HOLD_BASE_FLOOR {floor} and S_MAX {cap} differ from the certificate's floor {cert['floor']} "
+                     f"and cap {cert['cap']}: no certificate covers these day-log values")
+    for right, n in stages:
+        if cert["count"](right) != n:
+            raise Refuse(f"the stage ending at {right} has {n} successes here and {cert['count'](right)} in the certificate")
+    if block != cert["block"] or 2 * bits != cert["exponent"]:
+        raise Refuse(f"derived {block} reviews and {bits} success bits; the certificate certifies {cert['block']} "
+                     f"and a product below 2^{cert['exponent']}")
+
+
+CERT_SCRIPT = "docs/theory/certificates/49-course-bounds.py"
+
+
+def certified_day_log(source):
+    """What 49-course-bounds.py's verify_game_exponent certifies, read from its source (not run here):
+    the floor, the cap, the stage-length rule, the block length and the exponent e of the claim
+    product < 2^e. The research stage being current means that source ran and its assertion held."""
+    tree = ast.parse(source)
+    f = next((n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "verify_game_exponent"), None)
+    if f is None:
+        raise Refuse(f"{CERT_SCRIPT} has no verify_game_exponent: the day-log values have no certificate")
+    try:
+        start = next(n.value for n in f.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "left")
+        if not (isinstance(start, ast.Call) and getattr(start.func, "id", "") == "Fraction" and len(start.args) == 2):
+            raise TypeError("the floor is not Fraction(p, q)")
+        floor = exact(start.args[0]) / exact(start.args[1])
+        loop = next(n for n in f.body if isinstance(n, ast.While))
+        cap = exact(loop.test.comparators[0])
+        count_expr = next(n.value for n in loop.body if isinstance(n, ast.Assign) and n.targets[0].id == "count")
+        claim = next(n for n in f.body if isinstance(n, ast.Assert)).test.values
+        block = exact(claim[0].comparators[0])
+        bound = claim[1].comparators[0]
+        exponent = exact(bound.right) if exact(bound.left) == 2 else None
+    except (StopIteration, AttributeError, IndexError, TypeError) as e:
+        raise Refuse(f"{CERT_SCRIPT}: verify_game_exponent no longer has the shape this reader knows ({e!r})")
+    if exponent is None:
+        raise Refuse(f"{CERT_SCRIPT}: the product bound is not a power of two")
+    if not (isinstance(count_expr, ast.Call) and getattr(count_expr.func, "id", "") == "ceil"):
+        raise Refuse(f"{CERT_SCRIPT}: the stage length is not ceil(...)")
+    inner = count_expr.args[0]
+
+    def count(right):  # the certificate's own stage-length rule, evaluated exactly
+        expr = ast.fix_missing_locations(_substitute(inner, "right", right))
+        return math.ceil(exact(expr))
+    return {"floor": floor, "cap": cap, "count": count, "block": int(block), "exponent": int(exponent)}
+
+
+def _substitute(node, name, value):
+    """A copy of the expression with `name` replaced by the exact rational `value`."""
+    import copy
+
+    class Sub(ast.NodeTransformer):
+        def visit_Name(self, n):
+            if n.id == name:
+                return ast.BinOp(ast.Constant(value.numerator), ast.Div(), ast.Constant(value.denominator))
+            return n
+    return Sub().visit(copy.deepcopy(node))
 
 
 def rotate_certificate(transcript, bound):
@@ -182,10 +298,12 @@ def derive(v, kind):
     put("S0", fsrs_initial_stability(v["W"]), "FSRS-4.5 first-Good stability w[2]", ["W"])
     put("P_STAR", release_threshold(v["LESSON_COST_RATIO"]), "note 42 Q1: p* = C_P / (C_P + C_F)", ["LESSON_COST_RATIO"])
     put("MAX_SCORED", Fraction(max_scored(int(v["LESSON_AGREEING_SCORED"]))), "note 42 Q2: at most 2a - 1 scored items", ["LESSON_AGREEING_SCORED"])
-    block, bits = hold_block(v["W"], v["FACT"], v["DIFF"], v["S_MAX"], v["HOLD_BASE_FLOOR"],
-                             v["HOLD_GROWTH_LOWER"], v["HOLD_CAP_POWER_LOWER"])
+    block, bits, stages = hold_block(v["W"], v["FACT"], v["DIFF"], v["S_MAX"], v["HOLD_BASE_FLOOR"],
+                                     v["HOLD_GROWTH_LOWER"], v["HOLD_CAP_POWER_LOWER"])
     hold_uses = ["W", "FACT", "DIFF", "S_MAX", "HOLD_BASE_FLOOR", "HOLD_GROWTH_LOWER", "HOLD_CAP_POWER_LOWER"]
-    certificate("49-course-bounds")  # its assertions (block == 8935, product < 2^48) are the independent oracle
+    certificate("49-course-bounds")  # current: the source below ran and its assertion held
+    matches_certificate(certified_day_log((ROOT / CERT_SCRIPT).read_text()),
+                        v["HOLD_BASE_FLOOR"], v["S_MAX"], block, bits, stages)
     put("HOLD_BASE_REVIEWS", Fraction(block), "note 49 day-log bound: the doubling stages' lengths from the floor to C", hold_uses)
     put("HOLD_BASE_SUCCESS_BITS", Fraction(bits), "note 49 day-log bound: one unit's block succeeds with probability at least 2^-bits", hold_uses)
     period = rotate_certificate(certificate("49-course-bounds"), v["ROTATE_INCIDENCE_BOUND"])

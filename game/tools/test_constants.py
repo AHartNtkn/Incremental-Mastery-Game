@@ -26,7 +26,28 @@ class Derivations(unittest.TestCase):
 
     def test_note_49_day_log_bound(self):
         # note 49: 'the 22 stage lengths sum to 8935', product below 2^48, so 2^-24 per unit
-        self.assertEqual(C.hold_block(W, F(19, 81), F(5), F(3650), F(1, 1000), F(5), F(1, 4)), (8935, 24))
+        self.assertEqual(C.hold_block(W, F(19, 81), F(5), F(3650), F(1, 1000), F(5), F(1, 4))[:2], (8935, 24))
+
+    def test_day_log_values_must_be_the_certified_ones(self):
+        cert = C.certified_day_log((C.ROOT / C.CERT_SCRIPT).read_text())
+        self.assertEqual((cert["floor"], cert["cap"], cert["block"], cert["exponent"]), (F(1, 1000), 3650, 8935, 48))
+        block, bits, stages = C.hold_block(W, F(19, 81), F(5), F(3650), F(1, 1000), F(5), F(1, 4))
+        C.matches_certificate(cert, F(1, 1000), F(3650), block, bits, stages)
+        other = C.hold_block(W, F(19, 81), F(5), F(3650), F(1, 2000), F(5), F(1, 4))   # the review's experiment
+        with self.assertRaises(C.Refuse):
+            C.matches_certificate(cert, F(1, 2000), F(3650), *other)
+        with self.assertRaises(C.Refuse):
+            C.matches_certificate(cert, F(1, 1000), F(3650), block, bits - 1, stages)
+
+    def test_certificate_reader_refuses_another_shape(self):
+        with self.assertRaises(C.Refuse):
+            C.certified_day_log("def verify_game_exponent():\n    assert True\n")
+
+    def test_sourced_values_are_read_not_copied(self):
+        self.assertEqual(C.read_module_value("sim/mastery_sim.py", "FACT"), F(19, 81))
+        self.assertEqual(C.read_module_value("sim/mastery_sim.py", "W")[2], F("3.7145"))
+        with self.assertRaises(C.Refuse):
+            C.read_module_value("sim/mastery_sim.py", "NO_SUCH_NAME")
 
     def test_day_log_bound_refuses_false_bounds(self):
         with self.assertRaises(C.Refuse):

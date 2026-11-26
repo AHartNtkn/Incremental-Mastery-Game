@@ -15,13 +15,13 @@ export const DECAY = -0.5;
 /** sourced: The game's fixed FSRS difficulty (note 49 day-log bound: 'in the fixed-difficulty game the factor 11 - D = 6'). Source: sim/mastery_sim.py. */
 export const DIFF = 5;
 
-/** sourced: Stability cap C = 3650 days (note 41 §1; note 09 cap growth). Source: docs/theory/41-learned-unit-value-resolution.md. */
+/** sourced: Stability cap C = 3650 days (note 41 §1; note 09 cap growth); the certificate 49-course-bounds.py uses the same cap. Source: sim/mastery_sim.py. */
 export const S_MAX = 3650;
 
-/** sourced: Lesson success ceiling rho of a ready learner (note 41 equation (8); sim/mastery_sim.py RHO). Source: docs/theory/41-learned-unit-value-resolution.md. */
+/** sourced: Lesson success ceiling rho of a ready learner (note 41 equation (8)). Source: sim/mastery_sim.py. */
 export const RHO = 0.9;
 
-/** sourced: Declared cost ratio C_P : C_F between a false pass and a false fail (note 42 Q1; decision 'Lesson offers, pass rules, the base and standard durations follow notes 41–44'). Source: docs/theory/42-pass-rules-resolution.md. */
+/** sourced: Declared cost ratio C_P : C_F between a false pass and a false fail (note 42 Q1; decision 'Lesson offers, pass rules, the base and standard durations follow notes 41–44'). Source: 2026-11-25: Lesson offers, pass rules, the base and standard durations follow notes 41–44. */
 export const LESSON_COST_RATIO = [9, 1];
 
 /** sourced: Note 42 Q2 profile: two scored whole items, a third only if they disagree; the majority decides. Source: docs/theory/42-pass-rules-resolution.md. */
@@ -78,13 +78,13 @@ export const MAX_LEAVES = 1024;
 /** provisional: PROVISIONAL (game/README.md choice 2). Display scale of the rate. Source: game/README.md. */
 export const COINS = 10;
 
-/** provisional: PROVISIONAL (game/README.md choice 10). Stopgap lesson minutes when the DAG gives none: 8 + 0.5|K| (the simulator's). Source: sim/mastery_sim.py. */
+/** provisional: PROVISIONAL (game/README.md choice 10). Stopgap lesson minutes when the DAG gives none: 8 + 0.5|K| (the simulator's). Source: game/README.md. */
 export const STUB_LESSON_MIN = 8;
 
-/** provisional: PROVISIONAL (game/README.md choice 10). Stopgap review minutes when the DAG gives none: 1.5 + 0.5|K|. Source: sim/mastery_sim.py. */
+/** provisional: PROVISIONAL (game/README.md choice 10). Stopgap review minutes when the DAG gives none: 1.5 + 0.5|K|. Source: game/README.md. */
 export const STUB_REVIEW_MIN = 1.5;
 
-/** provisional: PROVISIONAL (game/README.md choice 10). Stopgap minutes per unit of K in both durations. Source: sim/mastery_sim.py. */
+/** provisional: PROVISIONAL (game/README.md choice 10). Stopgap minutes per unit of K in both durations. Source: game/README.md. */
 export const STUB_MIN_PER_UNIT = 0.5;
 
 /** derived: R(S, S) = (1 + FACT)^DECAY: the interval at this target equals the stability. From FACT, DECAY. */
