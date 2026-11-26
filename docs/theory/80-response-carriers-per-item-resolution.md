@@ -271,7 +271,7 @@ the family has two or more tray-feasible types, or `pv.ones` with
 `pv.tens`. This is the right route. But it is a new criterion in rule
 11 (where in the order, and how to count rules), not a reading of the
 present rules. It belongs with "time before practice" as one research
-question, and that question now has a source to work from.
+question, worked in [note 81](81-learning-cost-in-template-selection-resolution.md).
 
 **Until it settles,** the sourced rules give boards for `pv.ones` and
 `pv.tens`, by rule 11's tie-break, and that is what grade 4 builds.
