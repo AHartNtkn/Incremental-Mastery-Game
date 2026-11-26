@@ -168,7 +168,7 @@
   },
   {
    "method": "taught: mixed numbers by turn each into parts",
-   "answer": "step:s17",
+   "answer": "step:s16",
    "steps": [
     {
      "id": "s1",
@@ -257,48 +257,39 @@
     },
     {
      "id": "s8",
-     "rule": "frac.whole_as",
-     "inputs": [
-      "given:d"
-     ],
-     "result": 4,
-     "reason": "a whole is 4/4"
-    },
-    {
-     "id": "s9",
      "rule": "mul.fact",
      "inputs": [
       "given:w2",
-      "step:s8"
+      "step:s5"
      ],
      "result": 8,
      "reason": "2 × 4"
     },
     {
-     "id": "s10",
+     "id": "s9",
      "rule": "add.fact",
      "inputs": [
-      "step:s9",
+      "step:s8",
       "step:s4"
      ],
      "result": 10,
      "reason": "8 + 2"
     },
     {
-     "id": "s11",
+     "id": "s10",
      "rule": "sub.fact",
      "inputs": [
       "step:s7",
-      "step:s10"
+      "step:s9"
      ],
      "result": 7,
      "reason": "17 − 10"
     },
     {
-     "id": "s12",
+     "id": "s11",
      "rule": "mix.decide_make_whole",
      "inputs": [
-      "step:s11",
+      "step:s10",
       "given:d"
      ],
      "result": "make a whole",
@@ -311,40 +302,40 @@
      "feature": "the parts make at least one whole"
     },
     {
-     "id": "s13",
+     "id": "s12",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s11",
+      "step:s10",
       "given:d"
      ],
      "result": 1,
      "reason": "how many 4s fit in 7? 1"
     },
     {
-     "id": "s14",
+     "id": "s13",
      "rule": "mul.one",
      "inputs": [
       "given:d",
-      "step:s13"
+      "step:s12"
      ],
      "result": 4,
      "reason": "1 × 4 is 4: that is what is used"
     },
     {
-     "id": "s15",
+     "id": "s14",
      "rule": "sub.fact",
      "inputs": [
-      "step:s11",
-      "step:s14"
+      "step:s10",
+      "step:s13"
      ],
      "result": 3,
      "reason": "7 − 4"
     },
     {
-     "id": "s16",
+     "id": "s15",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s15",
+      "step:s14",
       "given:d"
      ],
      "result": [
@@ -354,11 +345,11 @@
      "reason": "the 3 parts over, of size 1/4, are 3/4"
     },
     {
-     "id": "s17",
+     "id": "s16",
      "rule": "ans.state",
      "inputs": [
-      "step:s13",
-      "step:s16"
+      "step:s12",
+      "step:s15"
      ],
      "result": [
       1,

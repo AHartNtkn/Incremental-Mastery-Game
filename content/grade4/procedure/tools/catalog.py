@@ -110,7 +110,7 @@ def hundredths_as_tenths(t, h, ten, hundred):
     t.step("frac.meth_find_scale" if m == ms[0] else "frac.meth_tenths", [h, ten, hundred], m,
            (ms, "either works when hundredths are written as tenths"), result=m)
     if m == ms[1]:
-        return t.step("pv.div10", [h], f"ten hundredths make a tenth: {h.value} hundredths = {h.value // 10} tenths")
+        return t.step("pv.tenths_of", [h], f"ten hundredths make a tenth: {h.value} hundredths = {h.value // 10} tenths")
     k = quotient(t, hundred, ten, "the hundredths in a tenth")
     return quotient(t, h, k, "the hundredths")
 
@@ -1817,7 +1817,14 @@ class OtherRectangle:
         # the item asks for a different perimeter too: both are found and compared (review 12 M-3)
         m = t.pick("perimeter/both", PERIM, "the perimeters")
         p1 = perim_of(t, l, w, m, "the first rectangle")
-        p2 = perim_of(t, K, mate, m, "the new rectangle", choose=False)
+        if K.value == mate.value:
+            # a square found as the answer: its perimeter is 4 × the side, as for every square (LOG items 63, 78)
+            sides = t.step("geo.rect_sides", [K, mate], f"the new rectangle has four sides of {K.value}: a square", result=[K.value] * 4)
+            four = t.step("geo.side_count", [sides], f"a square has 4 equal sides")
+            _, ys = read_rel(t, "square_perimeter", [four, K], f"a square has 4 equal sides of {K.value}: the distance around is 4 times the side")
+            p2 = multiply(t, ys[0], ys[1], "the sides", "the side")
+        else:
+            p2 = perim_of(t, K, mate, m, "the new rectangle", choose=False)
         t.step("test.equal", [p2, p1], f"{p2.value} around against {p1.value} around: the perimeter is different")
         return ans(t, [K, mate], f"{K.value} by {mate.value}")
 

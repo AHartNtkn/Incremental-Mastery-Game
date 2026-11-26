@@ -212,7 +212,9 @@ def _missing_mul(k, total):
     return _int(k, total) and 2 <= k <= 10 and k != total and 0 <= total <= 10 * k and total % k == 0
 
 def _missing_add(k, total):
-    return _int(k, total) and 0 <= k <= total and _add_fact(k, total - k)
+    """`k + ? = total` is a recalled fact, other than + 0 or a number from itself, which are their own keys
+    with no second method (as `_missing_mul`; LOG item 78)."""
+    return _int(k, total) and 1 <= k < total and _add_fact(k, total - k)
 
 def _methods(ask):
     """The methods that find the unknown of an ask: its operation always; for a missing factor or part,
@@ -541,8 +543,12 @@ PRODUCTIONS = {
     "ang.is_straight": dict(role="recognize", arity=1, run=lambda v: abs(v[0][0] - v[0][1]) == 180, in_bounds=lambda v: isinstance(v[0], list) and len(v[0]) == 2),
     "geo.name_angle": dict(role="recognize", arity=1, run=lambda v: "angle" if (v[0].get("rays") == 2 and v[0].get("common_endpoint")) else "not an angle",
                            in_bounds=lambda v: isinstance(v[0], dict)),
-    "geo.side_count": dict(role="recognize", arity=1, run=lambda v: {"triangle": 3, "square": 4, "rectangle": 4}.get(v[0]),
-                           in_bounds=lambda v: v[0] in ("triangle", "square", "rectangle")),
+    # the sides of a shape: from its name, or from its four sides written out when they are all equal (a square
+    # found as a rectangle, LOG item 78)
+    "geo.side_count": dict(role="recognize", arity=1, run=lambda v: len(v[0]) if isinstance(v[0], list) else {"triangle": 3, "square": 4, "rectangle": 4}.get(v[0]),
+                           in_bounds=lambda v: v[0] in ("triangle", "square", "rectangle") or isinstance(v[0], list) and len(v[0]) == 4 and len(set(v[0])) == 1),
+    # ten hundredths make a tenth (4.NF.5 in reverse; LOG item 78): a count of hundredths, a multiple of ten, as tenths
+    "pv.tenths_of": dict(role="execute", arity=1, run=lambda v: v[0] // 10, in_bounds=lambda v: _int(v[0]) and v[0] % 10 == 0 and 0 < v[0] <= 990),
 
     # ---- number names
     "name.periods": dict(role="execute", arity=1, run=lambda v: _periods(v[0]), in_bounds=lambda v: isinstance(v[0], str)),

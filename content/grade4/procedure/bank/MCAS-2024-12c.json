@@ -2362,37 +2362,39 @@
       4,
       4
      ],
-     "reason": "the new rectangle has two sides of 4 and two of 4"
+     "reason": "the new rectangle has four sides of 4: a square"
     },
     {
      "id": "s13",
-     "rule": "add.fact",
+     "rule": "geo.side_count",
      "inputs": [
-      "step:s12#0",
-      "step:s12#1"
+      "step:s12"
      ],
-     "result": 8,
-     "reason": "4 + 4"
+     "result": 4,
+     "reason": "a square has 4 equal sides"
     },
     {
      "id": "s14",
-     "rule": "add.fact",
+     "rule": "rel.square_perimeter",
      "inputs": [
       "step:s13",
-      "step:s12#2"
+      "step:s4#0"
      ],
-     "result": 12,
-     "reason": "8 + 4"
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a square has 4 equal sides of 4: the distance around is 4 times the side"
     },
     {
      "id": "s15",
-     "rule": "add.fact",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s14",
-      "step:s12#3"
+      "step:s14#0",
+      "step:s14#1"
      ],
      "result": 16,
-     "reason": "12 + 4"
+     "reason": "4 × 4"
     },
     {
      "id": "s16",
@@ -2664,37 +2666,39 @@
       4,
       4
      ],
-     "reason": "the new rectangle has two sides of 4 and two of 4"
+     "reason": "the new rectangle has four sides of 4: a square"
     },
     {
      "id": "s21",
-     "rule": "add.fact",
+     "rule": "geo.side_count",
      "inputs": [
-      "step:s20#0",
-      "step:s20#0"
+      "step:s20"
      ],
-     "result": 8,
-     "reason": "4 + 4"
+     "result": 4,
+     "reason": "a square has 4 equal sides"
     },
     {
      "id": "s22",
-     "rule": "add.fact",
+     "rule": "rel.square_perimeter",
      "inputs": [
-      "step:s20#1",
-      "step:s20#1"
+      "step:s21",
+      "step:s4#0"
      ],
-     "result": 8,
-     "reason": "4 + 4"
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a square has 4 equal sides of 4: the distance around is 4 times the side"
     },
     {
      "id": "s23",
-     "rule": "add.fact",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s21",
-      "step:s22"
+      "step:s22#0",
+      "step:s22#1"
      ],
      "result": 16,
-     "reason": "8 + 8"
+     "reason": "4 × 4"
     },
     {
      "id": "s24",
@@ -2723,7 +2727,7 @@
   },
   {
    "method": "taught: 4 by 4, a times fact: the perimeters by double a length plus a width",
-   "answer": "step:s19",
+   "answer": "step:s20",
    "steps": [
     {
      "id": "s1",
@@ -2912,40 +2916,52 @@
       4,
       4
      ],
-     "reason": "the new rectangle has two sides of 4 and two of 4"
+     "reason": "the new rectangle has four sides of 4: a square"
     },
     {
      "id": "s16",
-     "rule": "add.fact",
+     "rule": "geo.side_count",
      "inputs": [
-      "step:s15#0",
-      "step:s15#1"
+      "step:s15"
      ],
-     "result": 8,
-     "reason": "4 + 4"
+     "result": 4,
+     "reason": "a square has 4 equal sides"
     },
     {
      "id": "s17",
-     "rule": "add.fact",
+     "rule": "rel.square_perimeter",
      "inputs": [
       "step:s16",
-      "step:s16"
+      "step:s4#0"
      ],
-     "result": 16,
-     "reason": "8 + 8"
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a square has 4 equal sides of 4: the distance around is 4 times the side"
     },
     {
      "id": "s18",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s17#0",
+      "step:s17#1"
+     ],
+     "result": 16,
+     "reason": "4 × 4"
+    },
+    {
+     "id": "s19",
      "rule": "test.equal",
      "inputs": [
-      "step:s17",
+      "step:s18",
       "step:s14"
      ],
      "result": false,
      "reason": "16 around against 20 around: the perimeter is different"
     },
     {
-     "id": "s19",
+     "id": "s20",
      "rule": "ans.state",
      "inputs": [
       "step:s4#0",
@@ -3113,37 +3129,39 @@
       4,
       4
      ],
-     "reason": "the new rectangle has two sides of 4 and two of 4"
+     "reason": "the new rectangle has four sides of 4: a square"
     },
     {
      "id": "s13",
-     "rule": "add.fact",
+     "rule": "geo.side_count",
      "inputs": [
-      "step:s12#0",
-      "step:s12#1"
+      "step:s12"
      ],
-     "result": 8,
-     "reason": "4 + 4"
+     "result": 4,
+     "reason": "a square has 4 equal sides"
     },
     {
      "id": "s14",
-     "rule": "add.fact",
+     "rule": "rel.square_perimeter",
      "inputs": [
       "step:s13",
-      "step:s12#2"
+      "step:s4#0"
      ],
-     "result": 12,
-     "reason": "8 + 4"
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a square has 4 equal sides of 4: the distance around is 4 times the side"
     },
     {
      "id": "s15",
-     "rule": "add.fact",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s14",
-      "step:s12#3"
+      "step:s14#0",
+      "step:s14#1"
      ],
      "result": 16,
-     "reason": "12 + 4"
+     "reason": "4 × 4"
     },
     {
      "id": "s16",
@@ -3415,37 +3433,39 @@
       4,
       4
      ],
-     "reason": "the new rectangle has two sides of 4 and two of 4"
+     "reason": "the new rectangle has four sides of 4: a square"
     },
     {
      "id": "s21",
-     "rule": "add.fact",
+     "rule": "geo.side_count",
      "inputs": [
-      "step:s20#0",
-      "step:s20#0"
+      "step:s20"
      ],
-     "result": 8,
-     "reason": "4 + 4"
+     "result": 4,
+     "reason": "a square has 4 equal sides"
     },
     {
      "id": "s22",
-     "rule": "add.fact",
+     "rule": "rel.square_perimeter",
      "inputs": [
-      "step:s20#1",
-      "step:s20#1"
+      "step:s21",
+      "step:s4#0"
      ],
-     "result": 8,
-     "reason": "4 + 4"
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a square has 4 equal sides of 4: the distance around is 4 times the side"
     },
     {
      "id": "s23",
-     "rule": "add.fact",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s21",
-      "step:s22"
+      "step:s22#0",
+      "step:s22#1"
      ],
      "result": 16,
-     "reason": "8 + 8"
+     "reason": "4 × 4"
     },
     {
      "id": "s24",
@@ -3474,7 +3494,7 @@
   },
   {
    "method": "taught: 4 by 4, a times fact: the factor from 16 and 2 by ×, the perimeters by double a length plus a width",
-   "answer": "step:s19",
+   "answer": "step:s20",
    "steps": [
     {
      "id": "s1",
@@ -3663,40 +3683,52 @@
       4,
       4
      ],
-     "reason": "the new rectangle has two sides of 4 and two of 4"
+     "reason": "the new rectangle has four sides of 4: a square"
     },
     {
      "id": "s16",
-     "rule": "add.fact",
+     "rule": "geo.side_count",
      "inputs": [
-      "step:s15#0",
-      "step:s15#1"
+      "step:s15"
      ],
-     "result": 8,
-     "reason": "4 + 4"
+     "result": 4,
+     "reason": "a square has 4 equal sides"
     },
     {
      "id": "s17",
-     "rule": "add.fact",
+     "rule": "rel.square_perimeter",
      "inputs": [
       "step:s16",
-      "step:s16"
+      "step:s4#0"
      ],
-     "result": 16,
-     "reason": "8 + 8"
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a square has 4 equal sides of 4: the distance around is 4 times the side"
     },
     {
      "id": "s18",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s17#0",
+      "step:s17#1"
+     ],
+     "result": 16,
+     "reason": "4 × 4"
+    },
+    {
+     "id": "s19",
      "rule": "test.equal",
      "inputs": [
-      "step:s17",
+      "step:s18",
       "step:s14"
      ],
      "result": false,
      "reason": "16 around against 20 around: the perimeter is different"
     },
     {
-     "id": "s19",
+     "id": "s20",
      "rule": "ans.state",
      "inputs": [
       "step:s4#0",
@@ -3896,37 +3928,39 @@
       4,
       4
      ],
-     "reason": "the new rectangle has two sides of 4 and two of 4"
+     "reason": "the new rectangle has four sides of 4: a square"
     },
     {
      "id": "s16",
-     "rule": "add.fact",
+     "rule": "geo.side_count",
      "inputs": [
-      "step:s15#0",
-      "step:s15#1"
+      "step:s15"
      ],
-     "result": 8,
-     "reason": "4 + 4"
+     "result": 4,
+     "reason": "a square has 4 equal sides"
     },
     {
      "id": "s17",
-     "rule": "add.fact",
+     "rule": "rel.square_perimeter",
      "inputs": [
       "step:s16",
-      "step:s15#2"
+      "step:s4"
      ],
-     "result": 12,
-     "reason": "8 + 4"
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a square has 4 equal sides of 4: the distance around is 4 times the side"
     },
     {
      "id": "s18",
-     "rule": "add.fact",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s17",
-      "step:s15#3"
+      "step:s17#0",
+      "step:s17#1"
      ],
      "result": 16,
-     "reason": "12 + 4"
+     "reason": "4 × 4"
     },
     {
      "id": "s19",
@@ -4230,37 +4264,39 @@
       4,
       4
      ],
-     "reason": "the new rectangle has two sides of 4 and two of 4"
+     "reason": "the new rectangle has four sides of 4: a square"
     },
     {
      "id": "s24",
-     "rule": "add.fact",
+     "rule": "geo.side_count",
      "inputs": [
-      "step:s23#0",
-      "step:s23#0"
+      "step:s23"
      ],
-     "result": 8,
-     "reason": "4 + 4"
+     "result": 4,
+     "reason": "a square has 4 equal sides"
     },
     {
      "id": "s25",
-     "rule": "add.fact",
+     "rule": "rel.square_perimeter",
      "inputs": [
-      "step:s23#1",
-      "step:s23#1"
+      "step:s24",
+      "step:s4"
      ],
-     "result": 8,
-     "reason": "4 + 4"
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a square has 4 equal sides of 4: the distance around is 4 times the side"
     },
     {
      "id": "s26",
-     "rule": "add.fact",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s24",
-      "step:s25"
+      "step:s25#0",
+      "step:s25#1"
      ],
      "result": 16,
-     "reason": "8 + 8"
+     "reason": "4 × 4"
     },
     {
      "id": "s27",
@@ -4289,7 +4325,7 @@
   },
   {
    "method": "taught: 4 by 4, dividing by a chosen side: the perimeters by double a length plus a width",
-   "answer": "step:s22",
+   "answer": "step:s23",
    "steps": [
     {
      "id": "s1",
@@ -4510,40 +4546,52 @@
       4,
       4
      ],
-     "reason": "the new rectangle has two sides of 4 and two of 4"
+     "reason": "the new rectangle has four sides of 4: a square"
     },
     {
      "id": "s19",
-     "rule": "add.fact",
+     "rule": "geo.side_count",
      "inputs": [
-      "step:s18#0",
-      "step:s18#1"
+      "step:s18"
      ],
-     "result": 8,
-     "reason": "4 + 4"
+     "result": 4,
+     "reason": "a square has 4 equal sides"
     },
     {
      "id": "s20",
-     "rule": "add.fact",
+     "rule": "rel.square_perimeter",
      "inputs": [
       "step:s19",
-      "step:s19"
+      "step:s4"
      ],
-     "result": 16,
-     "reason": "8 + 8"
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a square has 4 equal sides of 4: the distance around is 4 times the side"
     },
     {
      "id": "s21",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s20#0",
+      "step:s20#1"
+     ],
+     "result": 16,
+     "reason": "4 × 4"
+    },
+    {
+     "id": "s22",
      "rule": "test.equal",
      "inputs": [
-      "step:s20",
+      "step:s21",
       "step:s17"
      ],
      "result": false,
      "reason": "16 around against 20 around: the perimeter is different"
     },
     {
-     "id": "s22",
+     "id": "s23",
      "rule": "ans.state",
      "inputs": [
       "step:s4",
@@ -4743,37 +4791,39 @@
       4,
       4
      ],
-     "reason": "the new rectangle has two sides of 4 and two of 4"
+     "reason": "the new rectangle has four sides of 4: a square"
     },
     {
      "id": "s16",
-     "rule": "add.fact",
+     "rule": "geo.side_count",
      "inputs": [
-      "step:s15#0",
-      "step:s15#1"
+      "step:s15"
      ],
-     "result": 8,
-     "reason": "4 + 4"
+     "result": 4,
+     "reason": "a square has 4 equal sides"
     },
     {
      "id": "s17",
-     "rule": "add.fact",
+     "rule": "rel.square_perimeter",
      "inputs": [
       "step:s16",
-      "step:s15#2"
+      "step:s4"
      ],
-     "result": 12,
-     "reason": "8 + 4"
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a square has 4 equal sides of 4: the distance around is 4 times the side"
     },
     {
      "id": "s18",
-     "rule": "add.fact",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s17",
-      "step:s15#3"
+      "step:s17#0",
+      "step:s17#1"
      ],
      "result": 16,
-     "reason": "12 + 4"
+     "reason": "4 × 4"
     },
     {
      "id": "s19",
@@ -5077,37 +5127,39 @@
       4,
       4
      ],
-     "reason": "the new rectangle has two sides of 4 and two of 4"
+     "reason": "the new rectangle has four sides of 4: a square"
     },
     {
      "id": "s24",
-     "rule": "add.fact",
+     "rule": "geo.side_count",
      "inputs": [
-      "step:s23#0",
-      "step:s23#0"
+      "step:s23"
      ],
-     "result": 8,
-     "reason": "4 + 4"
+     "result": 4,
+     "reason": "a square has 4 equal sides"
     },
     {
      "id": "s25",
-     "rule": "add.fact",
+     "rule": "rel.square_perimeter",
      "inputs": [
-      "step:s23#1",
-      "step:s23#1"
+      "step:s24",
+      "step:s4"
      ],
-     "result": 8,
-     "reason": "4 + 4"
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a square has 4 equal sides of 4: the distance around is 4 times the side"
     },
     {
      "id": "s26",
-     "rule": "add.fact",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s24",
-      "step:s25"
+      "step:s25#0",
+      "step:s25#1"
      ],
      "result": 16,
-     "reason": "8 + 8"
+     "reason": "4 × 4"
     },
     {
      "id": "s27",
@@ -5136,7 +5188,7 @@
   },
   {
    "method": "taught: 4 by 4, dividing by a chosen side: the factor from 16 and 2 by ×, the perimeters by double a length plus a width",
-   "answer": "step:s22",
+   "answer": "step:s23",
    "steps": [
     {
      "id": "s1",
@@ -5357,40 +5409,52 @@
       4,
       4
      ],
-     "reason": "the new rectangle has two sides of 4 and two of 4"
+     "reason": "the new rectangle has four sides of 4: a square"
     },
     {
      "id": "s19",
-     "rule": "add.fact",
+     "rule": "geo.side_count",
      "inputs": [
-      "step:s18#0",
-      "step:s18#1"
+      "step:s18"
      ],
-     "result": 8,
-     "reason": "4 + 4"
+     "result": 4,
+     "reason": "a square has 4 equal sides"
     },
     {
      "id": "s20",
-     "rule": "add.fact",
+     "rule": "rel.square_perimeter",
      "inputs": [
       "step:s19",
-      "step:s19"
+      "step:s4"
      ],
-     "result": 16,
-     "reason": "8 + 8"
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a square has 4 equal sides of 4: the distance around is 4 times the side"
     },
     {
      "id": "s21",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s20#0",
+      "step:s20#1"
+     ],
+     "result": 16,
+     "reason": "4 × 4"
+    },
+    {
+     "id": "s22",
      "rule": "test.equal",
      "inputs": [
-      "step:s20",
+      "step:s21",
       "step:s17"
      ],
      "result": false,
      "reason": "16 around against 20 around: the perimeter is different"
     },
     {
-     "id": "s22",
+     "id": "s23",
      "rule": "ans.state",
      "inputs": [
       "step:s4",
@@ -5624,37 +5688,39 @@
       4,
       4
      ],
-     "reason": "the new rectangle has two sides of 4 and two of 4"
+     "reason": "the new rectangle has four sides of 4: a square"
     },
     {
      "id": "s19",
-     "rule": "add.fact",
+     "rule": "geo.side_count",
      "inputs": [
-      "step:s18#0",
-      "step:s18#1"
+      "step:s18"
      ],
-     "result": 8,
-     "reason": "4 + 4"
+     "result": 4,
+     "reason": "a square has 4 equal sides"
     },
     {
      "id": "s20",
-     "rule": "add.fact",
+     "rule": "rel.square_perimeter",
      "inputs": [
       "step:s19",
-      "step:s18#2"
+      "step:s7"
      ],
-     "result": 12,
-     "reason": "8 + 4"
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a square has 4 equal sides of 4: the distance around is 4 times the side"
     },
     {
      "id": "s21",
-     "rule": "add.fact",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s20",
-      "step:s18#3"
+      "step:s20#0",
+      "step:s20#1"
      ],
      "result": 16,
-     "reason": "12 + 4"
+     "reason": "4 × 4"
     },
     {
      "id": "s22",
@@ -5992,37 +6058,39 @@
       4,
       4
      ],
-     "reason": "the new rectangle has two sides of 4 and two of 4"
+     "reason": "the new rectangle has four sides of 4: a square"
     },
     {
      "id": "s27",
-     "rule": "add.fact",
+     "rule": "geo.side_count",
      "inputs": [
-      "step:s26#0",
-      "step:s26#0"
+      "step:s26"
      ],
-     "result": 8,
-     "reason": "4 + 4"
+     "result": 4,
+     "reason": "a square has 4 equal sides"
     },
     {
      "id": "s28",
-     "rule": "add.fact",
+     "rule": "rel.square_perimeter",
      "inputs": [
-      "step:s26#1",
-      "step:s26#1"
+      "step:s27",
+      "step:s7"
      ],
-     "result": 8,
-     "reason": "4 + 4"
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a square has 4 equal sides of 4: the distance around is 4 times the side"
     },
     {
      "id": "s29",
-     "rule": "add.fact",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s27",
-      "step:s28"
+      "step:s28#0",
+      "step:s28#1"
      ],
      "result": 16,
-     "reason": "8 + 8"
+     "reason": "4 × 4"
     },
     {
      "id": "s30",
@@ -6051,7 +6119,7 @@
   },
   {
    "method": "taught: 3 leaves some over, then 4 by 4: the perimeters by double a length plus a width",
-   "answer": "step:s25",
+   "answer": "step:s26",
    "steps": [
     {
      "id": "s1",
@@ -6306,40 +6374,52 @@
       4,
       4
      ],
-     "reason": "the new rectangle has two sides of 4 and two of 4"
+     "reason": "the new rectangle has four sides of 4: a square"
     },
     {
      "id": "s22",
-     "rule": "add.fact",
+     "rule": "geo.side_count",
      "inputs": [
-      "step:s21#0",
-      "step:s21#1"
+      "step:s21"
      ],
-     "result": 8,
-     "reason": "4 + 4"
+     "result": 4,
+     "reason": "a square has 4 equal sides"
     },
     {
      "id": "s23",
-     "rule": "add.fact",
+     "rule": "rel.square_perimeter",
      "inputs": [
       "step:s22",
-      "step:s22"
+      "step:s7"
      ],
-     "result": 16,
-     "reason": "8 + 8"
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a square has 4 equal sides of 4: the distance around is 4 times the side"
     },
     {
      "id": "s24",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s23#0",
+      "step:s23#1"
+     ],
+     "result": 16,
+     "reason": "4 × 4"
+    },
+    {
+     "id": "s25",
      "rule": "test.equal",
      "inputs": [
-      "step:s23",
+      "step:s24",
       "step:s20"
      ],
      "result": false,
      "reason": "16 around against 20 around: the perimeter is different"
     },
     {
-     "id": "s25",
+     "id": "s26",
      "rule": "ans.state",
      "inputs": [
       "step:s7",
@@ -6573,37 +6653,39 @@
       4,
       4
      ],
-     "reason": "the new rectangle has two sides of 4 and two of 4"
+     "reason": "the new rectangle has four sides of 4: a square"
     },
     {
      "id": "s19",
-     "rule": "add.fact",
+     "rule": "geo.side_count",
      "inputs": [
-      "step:s18#0",
-      "step:s18#1"
+      "step:s18"
      ],
-     "result": 8,
-     "reason": "4 + 4"
+     "result": 4,
+     "reason": "a square has 4 equal sides"
     },
     {
      "id": "s20",
-     "rule": "add.fact",
+     "rule": "rel.square_perimeter",
      "inputs": [
       "step:s19",
-      "step:s18#2"
+      "step:s7"
      ],
-     "result": 12,
-     "reason": "8 + 4"
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a square has 4 equal sides of 4: the distance around is 4 times the side"
     },
     {
      "id": "s21",
-     "rule": "add.fact",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s20",
-      "step:s18#3"
+      "step:s20#0",
+      "step:s20#1"
      ],
      "result": 16,
-     "reason": "12 + 4"
+     "reason": "4 × 4"
     },
     {
      "id": "s22",
@@ -6941,37 +7023,39 @@
       4,
       4
      ],
-     "reason": "the new rectangle has two sides of 4 and two of 4"
+     "reason": "the new rectangle has four sides of 4: a square"
     },
     {
      "id": "s27",
-     "rule": "add.fact",
+     "rule": "geo.side_count",
      "inputs": [
-      "step:s26#0",
-      "step:s26#0"
+      "step:s26"
      ],
-     "result": 8,
-     "reason": "4 + 4"
+     "result": 4,
+     "reason": "a square has 4 equal sides"
     },
     {
      "id": "s28",
-     "rule": "add.fact",
+     "rule": "rel.square_perimeter",
      "inputs": [
-      "step:s26#1",
-      "step:s26#1"
+      "step:s27",
+      "step:s7"
      ],
-     "result": 8,
-     "reason": "4 + 4"
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a square has 4 equal sides of 4: the distance around is 4 times the side"
     },
     {
      "id": "s29",
-     "rule": "add.fact",
+     "rule": "mul.fact",
      "inputs": [
-      "step:s27",
-      "step:s28"
+      "step:s28#0",
+      "step:s28#1"
      ],
      "result": 16,
-     "reason": "8 + 8"
+     "reason": "4 × 4"
     },
     {
      "id": "s30",
@@ -7000,7 +7084,7 @@
   },
   {
    "method": "taught: 3 leaves some over, then 4 by 4: the factor from 16 and 2 by ×, the perimeters by double a length plus a width",
-   "answer": "step:s25",
+   "answer": "step:s26",
    "steps": [
     {
      "id": "s1",
@@ -7255,40 +7339,52 @@
       4,
       4
      ],
-     "reason": "the new rectangle has two sides of 4 and two of 4"
+     "reason": "the new rectangle has four sides of 4: a square"
     },
     {
      "id": "s22",
-     "rule": "add.fact",
+     "rule": "geo.side_count",
      "inputs": [
-      "step:s21#0",
-      "step:s21#1"
+      "step:s21"
      ],
-     "result": 8,
-     "reason": "4 + 4"
+     "result": 4,
+     "reason": "a square has 4 equal sides"
     },
     {
      "id": "s23",
-     "rule": "add.fact",
+     "rule": "rel.square_perimeter",
      "inputs": [
       "step:s22",
-      "step:s22"
+      "step:s7"
      ],
-     "result": 16,
-     "reason": "8 + 8"
+     "result": [
+      4,
+      4
+     ],
+     "reason": "a square has 4 equal sides of 4: the distance around is 4 times the side"
     },
     {
      "id": "s24",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s23#0",
+      "step:s23#1"
+     ],
+     "result": 16,
+     "reason": "4 × 4"
+    },
+    {
+     "id": "s25",
      "rule": "test.equal",
      "inputs": [
-      "step:s23",
+      "step:s24",
       "step:s20"
      ],
      "result": false,
      "reason": "16 around against 20 around: the perimeter is different"
     },
     {
-     "id": "s25",
+     "id": "s26",
      "rule": "ans.state",
      "inputs": [
       "step:s7",

@@ -273,7 +273,7 @@
   },
   {
    "method": "taught: mixed numbers by turn each into parts",
-   "answer": "step:s52",
+   "answer": "step:s50",
    "steps": [
     {
      "id": "s1",
@@ -458,28 +458,19 @@
     },
     {
      "id": "s16",
-     "rule": "frac.whole_as",
-     "inputs": [
-      "given:d"
-     ],
-     "result": 6,
-     "reason": "a whole is 6/6"
-    },
-    {
-     "id": "s17",
      "rule": "mul.fact",
      "inputs": [
       "step:s1#2",
-      "step:s16"
+      "step:s8"
      ],
      "result": 48,
      "reason": "8 × 6"
     },
     {
-     "id": "s18",
+     "id": "s17",
      "rule": "pv.split",
      "inputs": [
-      "step:s17"
+      "step:s16"
      ],
      "result": [
       8,
@@ -488,7 +479,7 @@
      "reason": "write the parts in the wholes, 48, in the place-value chart, one digit per place"
     },
     {
-     "id": "s19",
+     "id": "s18",
      "rule": "pv.split",
      "inputs": [
       "step:s6"
@@ -499,20 +490,20 @@
      "reason": "write the extra parts, 2, in the place-value chart, one digit per place"
     },
     {
-     "id": "s20",
+     "id": "s19",
      "rule": "add.fact",
      "inputs": [
-      "step:s18#0",
-      "step:s19#0"
+      "step:s17#0",
+      "step:s18#0"
      ],
      "result": 10,
      "reason": "add the ones digits: 8 + 2"
     },
     {
-     "id": "s21",
+     "id": "s20",
      "rule": "add.decide_carry",
      "inputs": [
-      "step:s20"
+      "step:s19"
      ],
      "result": "carry",
      "reason": "10 is 10 or more: carry to the tens",
@@ -524,38 +515,38 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s22",
+     "id": "s21",
      "rule": "pv.ones",
      "inputs": [
-      "step:s20"
+      "step:s19"
      ],
      "result": 0,
      "reason": "keep the 0 in the ones"
     },
     {
-     "id": "s23",
+     "id": "s22",
      "rule": "pv.tens",
      "inputs": [
-      "step:s20"
+      "step:s19"
      ],
      "result": 1,
      "reason": "the 1 ten of 10 goes to the tens as 1"
     },
     {
-     "id": "s24",
+     "id": "s23",
      "rule": "add.fact",
      "inputs": [
-      "step:s18#1",
-      "step:s23"
+      "step:s17#1",
+      "step:s22"
      ],
      "result": 5,
      "reason": "and the 1 carried into the tens: 4 + 1"
     },
     {
-     "id": "s25",
+     "id": "s24",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s24"
+      "step:s23"
      ],
      "result": "no carry",
      "reason": "5 is less than 10: it stays in the tens",
@@ -567,69 +558,60 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s26",
+     "id": "s25",
      "rule": "pv.compose",
      "inputs": [
-      "step:s24",
-      "step:s22"
+      "step:s23",
+      "step:s21"
      ],
      "result": 50,
      "reason": "read the sum off the chart: 50"
     },
     {
-     "id": "s27",
-     "rule": "frac.whole_as",
-     "inputs": [
-      "given:d"
-     ],
-     "result": 6,
-     "reason": "a whole is 6/6"
-    },
-    {
-     "id": "s28",
+     "id": "s26",
      "rule": "mul.fact",
      "inputs": [
       "step:s2#0",
-      "step:s27"
+      "step:s8"
      ],
      "result": 30,
      "reason": "5 × 6"
     },
     {
-     "id": "s29",
+     "id": "s27",
      "rule": "pv.combine",
      "inputs": [
-      "step:s28",
+      "step:s26",
       "step:s7"
      ],
      "result": 34,
      "reason": "no two of them share a place: write each digit in its place, 34"
     },
     {
-     "id": "s30",
+     "id": "s28",
      "rule": "pv.bring_down",
      "inputs": [
       "step:s12",
-      "step:s22"
+      "step:s21"
      ],
      "result": 7,
      "reason": "7 and a 0 in the ones: bring the 7 down"
     },
     {
-     "id": "s31",
+     "id": "s29",
      "rule": "add.fact",
      "inputs": [
       "step:s14",
-      "step:s24"
+      "step:s23"
      ],
      "result": 8,
      "reason": "add the tens digits: 3 + 5"
     },
     {
-     "id": "s32",
+     "id": "s30",
      "rule": "add.decide_no_carry",
      "inputs": [
-      "step:s31"
+      "step:s29"
      ],
      "result": "no carry",
      "reason": "8 is less than 10: it stays in the tens",
@@ -641,20 +623,20 @@
      "feature": "the sum in this column is 10 or more"
     },
     {
-     "id": "s33",
+     "id": "s31",
      "rule": "pv.compose",
      "inputs": [
-      "step:s31",
-      "step:s30"
+      "step:s29",
+      "step:s28"
      ],
      "result": 87,
      "reason": "read the sum off the chart: 87"
     },
     {
-     "id": "s34",
+     "id": "s32",
      "rule": "pv.split",
      "inputs": [
-      "step:s29"
+      "step:s27"
      ],
      "result": [
       4,
@@ -663,11 +645,11 @@
      "reason": "write the parts taken away, 34, in the place-value chart, one digit per place"
     },
     {
-     "id": "s35",
+     "id": "s33",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s30",
-      "step:s34#0"
+      "step:s28",
+      "step:s32#0"
      ],
      "result": "no regroup",
      "reason": "7 is at least 4, so subtract the ones as they are",
@@ -679,21 +661,21 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s36",
+     "id": "s34",
      "rule": "sub.fact",
      "inputs": [
-      "step:s30",
-      "step:s34#0"
+      "step:s28",
+      "step:s32#0"
      ],
      "result": 3,
      "reason": "subtract the ones digits: 7 − 4"
     },
     {
-     "id": "s37",
+     "id": "s35",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s31",
-      "step:s34#1"
+      "step:s29",
+      "step:s32#1"
      ],
      "result": "no regroup",
      "reason": "8 is at least 3, so subtract the tens as they are",
@@ -705,30 +687,30 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s38",
+     "id": "s36",
      "rule": "sub.fact",
      "inputs": [
-      "step:s31",
-      "step:s34#1"
+      "step:s29",
+      "step:s32#1"
      ],
      "result": 5,
      "reason": "subtract the tens digits: 8 − 3"
     },
     {
-     "id": "s39",
+     "id": "s37",
      "rule": "pv.compose",
      "inputs": [
-      "step:s38",
-      "step:s36"
+      "step:s36",
+      "step:s34"
      ],
      "result": 53,
      "reason": "read the difference off the chart: 53"
     },
     {
-     "id": "s40",
+     "id": "s38",
      "rule": "mix.decide_make_whole",
      "inputs": [
-      "step:s39",
+      "step:s37",
       "given:d"
      ],
      "result": "make a whole",
@@ -741,30 +723,30 @@
      "feature": "the parts make at least one whole"
     },
     {
-     "id": "s41",
+     "id": "s39",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s39",
+      "step:s37",
       "given:d"
      ],
      "result": 8,
      "reason": "how many 6s fit in 53? 8"
     },
     {
-     "id": "s42",
+     "id": "s40",
      "rule": "mul.fact",
      "inputs": [
-      "step:s41",
+      "step:s39",
       "given:d"
      ],
      "result": 48,
      "reason": "8 groups of 6 use up 48"
     },
     {
-     "id": "s43",
+     "id": "s41",
      "rule": "pv.split",
      "inputs": [
-      "step:s42"
+      "step:s40"
      ],
      "result": [
       8,
@@ -773,11 +755,11 @@
      "reason": "write what is used, 48, in the place-value chart, one digit per place"
     },
     {
-     "id": "s44",
+     "id": "s42",
      "rule": "sub.decide_regroup",
      "inputs": [
-      "step:s36",
-      "step:s43#0"
+      "step:s34",
+      "step:s41#0"
      ],
      "result": "regroup",
      "reason": "3 is less than 8, so take a ten from the next place",
@@ -789,10 +771,10 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s45",
+     "id": "s43",
      "rule": "sub.decide_lend_here",
      "inputs": [
-      "step:s38"
+      "step:s36"
      ],
      "result": "take one here",
      "reason": "the tens hold 5: take one here",
@@ -804,39 +786,39 @@
      "feature": "the next place holds 0"
     },
     {
-     "id": "s46",
+     "id": "s44",
      "rule": "sub.lend",
      "inputs": [
-      "step:s38"
+      "step:s36"
      ],
      "result": 4,
      "reason": "take one from the tens: 5 becomes 4"
     },
     {
-     "id": "s47",
+     "id": "s45",
      "rule": "pv.add_ten",
      "inputs": [
-      "step:s36"
+      "step:s34"
      ],
      "result": 13,
      "reason": "the ten you took joins the ones: 3 becomes 13"
     },
     {
-     "id": "s48",
+     "id": "s46",
      "rule": "sub.fact",
      "inputs": [
-      "step:s47",
-      "step:s43#0"
+      "step:s45",
+      "step:s41#0"
      ],
      "result": 5,
      "reason": "subtract the ones digits: 13 − 8"
     },
     {
-     "id": "s49",
+     "id": "s47",
      "rule": "sub.decide_no_regroup",
      "inputs": [
-      "step:s46",
-      "step:s43#1"
+      "step:s44",
+      "step:s41#1"
      ],
      "result": "no regroup",
      "reason": "4 is at least 4, so subtract the tens as they are",
@@ -848,20 +830,20 @@
      "feature": "the top digit is smaller than the digit taken away"
     },
     {
-     "id": "s50",
+     "id": "s48",
      "rule": "sub.self",
      "inputs": [
-      "step:s46",
-      "step:s43#1"
+      "step:s44",
+      "step:s41#1"
      ],
      "result": 0,
      "reason": "subtract the tens digits: 4 − 4: nothing is left"
     },
     {
-     "id": "s51",
+     "id": "s49",
      "rule": "frac.of_parts",
      "inputs": [
-      "step:s48",
+      "step:s46",
       "given:d"
      ],
      "result": [
@@ -871,11 +853,11 @@
      "reason": "the 5 parts over, of size 1/6, are 5/6"
     },
     {
-     "id": "s52",
+     "id": "s50",
      "rule": "ans.state",
      "inputs": [
-      "step:s41",
-      "step:s51"
+      "step:s39",
+      "step:s49"
      ],
      "result": [
       8,
