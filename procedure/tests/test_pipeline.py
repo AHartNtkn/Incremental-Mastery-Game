@@ -167,6 +167,28 @@ class PipelineTest(unittest.TestCase):
         self.assertIn("already committed", r.stderr)
         self.assertIn("## What I saw", sh(self.t, sys.executable, "procedure/pipeline.py", "review-form", "toy", "rev").stdout)
 
+    def test_preview_renders_in_a_copy_and_writes_nothing(self):
+        # a family's items are looked at from the current inputs, without a pipeline run or a ledger write
+        r = sh(self.t, sys.executable, "procedure/pipeline.py", "preview", "toy", "fam", ok=False)
+        self.assertIn("declares no preview", r.stderr)
+        spec = json.loads((self.base / "pipeline.json").read_text())
+        (self.base / "tools" / "shot.py").write_text(
+            "import pathlib, sys\nfam, out = sys.argv[1:]\npathlib.Path('src.txt').write_text('9')\n"
+            "pathlib.Path(out, fam + '.png').write_bytes(b'\\x89PNG\\r\\n\\x1a\\n' + fam.encode())\n")
+        spec["preview"] = {"run": [["python3", "tools/shot.py", "{family}", "{out}"]]}
+        (self.base / "pipeline.json").write_text(json.dumps(spec))
+        before = sh(self.t, "git", "status", "--porcelain").stdout
+        out = self.t / "docs" / "look"
+        r = sh(self.t, sys.executable, "procedure/pipeline.py", "preview", "toy", "fam", "--out", str(out))
+        self.assertTrue((out / "fam.png").read_bytes().endswith(b"fam"))
+        self.assertEqual(json.loads((out / "preview.json").read_text())["family"], "fam")
+        self.assertEqual((self.base / "src.txt").read_text(), "3\n")      # the tool's write stayed in the copy
+        self.assertFalse((self.base / "ledger.json").exists())
+        self.assertEqual(sh(self.t, "git", "status", "--porcelain").stdout.replace("?? docs/look/\n", ""), before)
+        (self.base / "tools" / "shot.py").write_text("print('nothing')\n")
+        r = sh(self.t, sys.executable, "procedure/pipeline.py", "preview", "toy", "fam", ok=False)
+        self.assertIn("rendered no image", r.stderr)
+
     def test_tool_review_looks_when_owners_asks(self):
         (self.t / "procedure" / "owners.json").write_text(json.dumps({"tools": [
             {"id": "ui", "files": ["content/toy/procedure/tools/make.py"], "status": "partial", "builder": "B",
