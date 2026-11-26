@@ -83,6 +83,19 @@
    "steps": [
     {
      "id": "s1",
+     "rule": "plan",
+     "inputs": [],
+     "result": "equal_triangles",
+     "reason": "use the equal triangles on the halves of the sides",
+     "kind": "decision",
+     "options": [
+      "equal_triangles",
+      "equal_and_parallel"
+     ],
+     "feature": "equal_triangles: the triangles on the halves of each side are equal (I.38), so DBE and DCE stand between the same parallels (I.39); equal_and_parallel: DE produced to twice its length makes a triangle equal to ADE (I.4), so CF is equal and parallel to DB (I.27, I.33)"
+    },
+    {
+     "id": "s2",
      "rule": "g.join",
      "inputs": [
       "given:B",
@@ -94,7 +107,7 @@
      "reason": "join BE: the triangles ADE and DBE now stand on the halves of AB"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "g.join",
      "inputs": [
       "given:C",
@@ -106,7 +119,7 @@
      "reason": "join CD: the triangles ADE and EDC now stand on the halves of AC"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "c.I31.line",
      "inputs": [
       "given:E",
@@ -130,7 +143,7 @@
      "reason": "through E draw a straight line parallel to AB, so that ADE and DBE lie between the same parallels"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "c.I31.line",
      "inputs": [
       "given:D",
@@ -161,11 +174,11 @@
      }
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "g.join",
      "inputs": [
       "given:E",
-      "step:s3"
+      "step:s4"
      ],
      "result": {
       "seg": "EK"
@@ -173,11 +186,11 @@
      "reason": "draw the parallel EK"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "g.join",
      "inputs": [
       "given:D",
-      "step:s4"
+      "step:s5"
      ],
      "result": {
       "seg": "DL"
@@ -185,18 +198,18 @@
      "reason": "draw the parallel DL"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "I.38",
      "inputs": [
       "given:h1",
-      "step:s3#0",
+      "step:s4#0",
       "given:A",
       "given:D",
       "given:D",
       "given:B",
       "given:E",
       "given:E",
-      "step:s3"
+      "step:s4"
      ],
      "result": [
       "=",
@@ -213,23 +226,24 @@
       "menu": [
        "I.37",
        "I.38",
+       "fig.area_split",
        "fig.area_split_tri"
       ]
      }
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "I.38",
      "inputs": [
       "given:h2",
-      "step:s4#0",
+      "step:s5#0",
       "given:A",
       "given:E",
       "given:E",
       "given:C",
       "given:D",
       "given:D",
-      "step:s4"
+      "step:s5"
      ],
      "result": [
       "=",
@@ -246,16 +260,19 @@
       "menu": [
        "I.37",
        "I.38",
+       "ax.add",
+       "ax.doubles",
+       "fig.area_split",
        "fig.area_split_tri"
       ]
      }
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "ax.trans",
      "inputs": [
-      "step:s7",
-      "step:s8"
+      "step:s8",
+      "step:s9"
      ],
      "result": [
       "=",
@@ -271,17 +288,22 @@
       "goal": "=:t",
       "menu": [
        "I.37",
+       "I.38",
+       "ax.add",
+       "ax.doubles",
+       "ax.subst",
        "ax.trans",
+       "fig.area_split",
        "fig.area_split_tri"
       ]
      }
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "I.39",
      "inputs": [
-      "step:s9",
-      "step:s9",
+      "step:s10",
+      "step:s10",
       "given:D",
       "given:E",
       "given:D",
@@ -299,6 +321,476 @@
       "goal": "par",
       "menu": [
        "I.39",
+       "I.40",
+       "c.I31.line",
+       "fig.par_on_line"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "method": "equal_and_parallel",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "plan",
+     "inputs": [],
+     "result": "equal_and_parallel",
+     "reason": "produce DE to twice its length and join its end to C",
+     "kind": "decision",
+     "options": [
+      "equal_triangles",
+      "equal_and_parallel"
+     ],
+     "feature": "equal_triangles: the triangles on the halves of each side are equal (I.38), so DBE and DCE stand between the same parallels (I.39); equal_and_parallel: DE produced to twice its length makes a triangle equal to ADE (I.4), so CF is equal and parallel to DB (I.27, I.33)"
+    },
+    {
+     "id": "s2",
+     "rule": "g.produce",
+     "inputs": [
+      "given:sDE",
+      "given:D",
+      "given:E"
+     ],
+     "result": {
+      "ray": [
+       "D",
+       "E"
+      ]
+     },
+     "reason": "produce DE beyond E"
+    },
+    {
+     "id": "s3",
+     "rule": "c.I3",
+     "inputs": [
+      "step:s2",
+      "given:D",
+      "given:E",
+      "given:D",
+      "given:E"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       1.0,
+       0.425
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:DE"
+        ],
+        [
+         "s:EF"
+        ]
+       ]
+      ]
+     },
+     "reason": "from DE produced cut off EF equal to DE",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "given:C",
+      "step:s3"
+     ],
+     "result": {
+      "seg": "CF"
+     },
+     "reason": "join CF"
+    },
+    {
+     "id": "s5",
+     "rule": "I.15",
+     "inputs": [
+      "given:D",
+      "step:s3",
+      "given:A",
+      "given:C",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AED"
+      ],
+      [
+       "a:CEF"
+      ]
+     ],
+     "reason": "DF and AC cut at E: the vertical angles DEA and FEC are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.common",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "rule": "I.4",
+     "inputs": [
+      "given:h2",
+      "step:s3#0",
+      "step:s5",
+      "given:A",
+      "given:D",
+      "given:E",
+      "given:C",
+      "given:E",
+      "step:s3"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:AD"
+       ],
+       [
+        "s:CF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:DAE"
+       ],
+       [
+        "a:ECF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ADE"
+       ],
+       [
+        "a:CFE"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ADE"
+       ],
+       [
+        "t:CEF"
+       ]
+      ]
+     ],
+     "reason": "AE, ED equal CE, EF and contain equal angles: the triangles AED and CEF are equal in every respect"
+    },
+    {
+     "id": "s7",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:E",
+      "given:A",
+      "given:D",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CAD"
+      ],
+      [
+       "a:DAE"
+      ]
+     ],
+     "reason": "E is on AC, so the angle DAE is the angle DAC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:E",
+      "given:C",
+      "step:s3",
+      "given:A"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ACF"
+      ],
+      [
+       "a:ECF"
+      ]
+     ],
+     "reason": "E is on CA, so the angle ECF is the angle ACF",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s7",
+      "step:s6#1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CAD"
+      ],
+      [
+       "a:ECF"
+      ]
+     ],
+     "reason": "so the angle DAC equals the angle ECF",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s9",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ACF"
+      ],
+      [
+       "a:CAD"
+      ]
+     ],
+     "reason": "and so equals the angle ACF",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.8",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s11",
+     "rule": "I.27",
+     "inputs": [
+      "step:s10",
+      "given:D",
+      "given:B",
+      "given:C",
+      "step:s3",
+      "given:A",
+      "given:C"
+     ],
+     "result": [
+      "par",
+      "BD",
+      "CF"
+     ],
+     "reason": "AC falls on AB and CF making the alternate angles DAC and ACF equal: DB is parallel to CF",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.27",
+       "c.I31.line"
+      ]
+     }
+    },
+    {
+     "id": "s12",
+     "rule": "ax.trans",
+     "inputs": [
+      "given:h1",
+      "step:s6#0"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BD"
+      ],
+      [
+       "s:CF"
+      ]
+     ],
+     "reason": "DB and CF both equal AD, so DB equals CF",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.33",
+       "I.4",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "I.33",
+     "inputs": [
+      "step:s12",
+      "step:s11",
+      "given:D",
+      "given:B",
+      "step:s3",
+      "given:C"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:BC"
+       ],
+       [
+        "s:DF"
+       ]
+      ],
+      [
+       "par",
+       "BC",
+       "DF"
+      ]
+     ],
+     "reason": "DB and FC are equal and parallel, so DF and BC, which join their ends, are equal and parallel",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.27",
+       "I.33",
+       "c.I31.line",
+       "fig.par_on_line"
+      ]
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "fig.par_on_line",
+     "inputs": [
+      "step:s13#1",
+      "given:D",
+      "step:s3",
+      "given:E"
+     ],
+     "result": [
+      "par",
+      "BC",
+      "DE"
+     ],
+     "reason": "E is on DF, so DE is parallel to BC",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.27",
+       "I.33",
        "c.I31.line",
        "fig.par_on_line"
       ]

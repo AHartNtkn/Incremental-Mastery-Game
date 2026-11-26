@@ -97,7 +97,7 @@
  "traces": [
   {
    "method": "parallel_through_foot",
-   "case": "G is between B and C",
+   "case": "G lies on the side of C towards B",
    "steps": [
     {
      "id": "s1",
@@ -135,8 +135,10 @@
        "I.32.ext",
        "I.32.sum",
        "I.5",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -155,13 +157,14 @@
       "step:s1"
      ],
      "result": "same",
-     "reason": "G is between B and C",
+     "reason": "G lies on the side of C towards B",
      "kind": "decision",
      "options": [
       "same",
+      "at",
       "opposite"
      ],
-     "feature": "whether the foot G lies on the side of C towards B, or on BC produced beyond C"
+     "feature": "whether the foot G lies on the side of C towards B, at C itself, or on BC produced beyond C"
     },
     {
      "id": "s3",
@@ -211,8 +214,21 @@
     },
     {
      "id": "s5",
+     "rule": "g.join",
+     "inputs": [
+      "given:D",
+      "step:s3"
+     ],
+     "result": {
+      "seg": "DK"
+     },
+     "reason": "join DK"
+    },
+    {
+     "id": "s6",
      "rule": "g.produce",
      "inputs": [
+      "step:s5",
       "given:D",
       "step:s3"
      ],
@@ -222,10 +238,10 @@
        "K"
       ]
      },
-     "reason": "draw the straight line through D towards AG"
+     "reason": "produce DK beyond K, towards AG"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "g.join",
      "inputs": [
       "given:A",
@@ -237,11 +253,11 @@
      "reason": "join AG"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "g.mark",
      "inputs": [
-      "step:s5",
       "step:s6",
+      "step:s7",
       "given:D",
       "step:s3",
       "given:A",
@@ -268,13 +284,13 @@
      "reason": "mark H where it meets AG"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "fig.par_on_line",
      "inputs": [
       "step:s3#0",
       "given:D",
       "step:s3",
-      "step:s7"
+      "step:s8"
      ],
      "result": [
       "par",
@@ -291,15 +307,15 @@
      }
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "I.29.ext",
      "inputs": [
+      "step:s9",
       "step:s8",
-      "step:s7",
       "given:D",
       "given:C",
       "given:B",
-      "step:s7",
+      "step:s8",
       "step:s1",
       "given:A"
      ],
@@ -325,8 +341,10 @@
        "I.32.ext",
        "I.32.sum",
        "I.5",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -337,13 +355,13 @@
      }
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "fig.same_angle",
      "inputs": [
       "given:A",
       "step:s1",
       "given:B",
-      "step:s7"
+      "step:s8"
      ],
      "result": [
       "=",
@@ -367,8 +385,10 @@
        "I.32.ext",
        "I.32.sum",
        "I.5",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -379,11 +399,11 @@
      }
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "ax.trans",
      "inputs": [
-      "step:s9",
-      "step:s10"
+      "step:s10",
+      "step:s11"
      ],
      "result": [
       "=",
@@ -407,8 +427,10 @@
        "I.32.ext",
        "I.32.sum",
        "I.5",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -419,10 +441,10 @@
      }
     },
     {
-     "id": "s12",
+     "id": "s13",
      "rule": "ax.trans",
      "inputs": [
-      "step:s11",
+      "step:s12",
       "step:s1#0"
      ],
      "result": [
@@ -447,8 +469,10 @@
        "I.32.ext",
        "I.32.sum",
        "I.5",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -459,11 +483,11 @@
      }
     },
     {
-     "id": "s13",
+     "id": "s14",
      "rule": "ax.trans",
      "inputs": [
       "given:h2",
-      "step:s12"
+      "step:s13"
      ],
      "result": [
       "=",
@@ -487,8 +511,10 @@
        "I.32.ext",
        "I.32.sum",
        "I.5",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -499,12 +525,12 @@
      }
     },
     {
-     "id": "s14",
+     "id": "s15",
      "rule": "I.29.ext",
      "inputs": [
-      "step:s8",
+      "step:s9",
       "given:D",
-      "step:s7",
+      "step:s8",
       "given:B",
       "given:C",
       "given:D",
@@ -533,8 +559,10 @@
        "I.32.ext",
        "I.32.sum",
        "I.5",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -545,7 +573,7 @@
      }
     },
     {
-     "id": "s15",
+     "id": "s16",
      "rule": "fig.same_angle",
      "inputs": [
       "given:A",
@@ -575,8 +603,10 @@
        "I.32.ext",
        "I.32.sum",
        "I.5",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -587,7 +617,7 @@
      }
     },
     {
-     "id": "s16",
+     "id": "s17",
      "rule": "I.5",
      "inputs": [
       "given:h1",
@@ -617,8 +647,10 @@
        "I.32.ext",
        "I.32.sum",
        "I.5",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -629,7 +661,7 @@
      }
     },
     {
-     "id": "s17",
+     "id": "s18",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
@@ -659,8 +691,10 @@
        "I.32.ext",
        "I.32.sum",
        "I.5",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -671,7 +705,7 @@
      }
     },
     {
-     "id": "s18",
+     "id": "s19",
      "rule": "fig.same_angle",
      "inputs": [
       "given:C",
@@ -701,8 +735,10 @@
        "I.32.ext",
        "I.32.sum",
        "I.5",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -713,11 +749,11 @@
      }
     },
     {
-     "id": "s19",
+     "id": "s20",
      "rule": "ax.trans",
      "inputs": [
-      "step:s14",
-      "step:s15"
+      "step:s15",
+      "step:s16"
      ],
      "result": [
       "=",
@@ -741,8 +777,10 @@
        "I.32.ext",
        "I.32.sum",
        "I.5",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -753,11 +791,11 @@
      }
     },
     {
-     "id": "s20",
+     "id": "s21",
      "rule": "ax.trans",
      "inputs": [
-      "step:s19",
-      "step:s16"
+      "step:s20",
+      "step:s17"
      ],
      "result": [
       "=",
@@ -781,8 +819,10 @@
        "I.32.ext",
        "I.32.sum",
        "I.5",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -793,11 +833,11 @@
      }
     },
     {
-     "id": "s21",
+     "id": "s22",
      "rule": "ax.trans",
      "inputs": [
-      "step:s20",
-      "step:s17"
+      "step:s21",
+      "step:s18"
      ],
      "result": [
       "=",
@@ -821,8 +861,10 @@
        "I.32.ext",
        "I.32.sum",
        "I.5",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -833,11 +875,11 @@
      }
     },
     {
-     "id": "s22",
+     "id": "s23",
      "rule": "ax.trans",
      "inputs": [
-      "step:s21",
-      "step:s18"
+      "step:s22",
+      "step:s19"
      ],
      "result": [
       "=",
@@ -861,8 +903,10 @@
        "I.32.ext",
        "I.32.sum",
        "I.5",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -873,7 +917,7 @@
      }
     },
     {
-     "id": "s23",
+     "id": "s24",
      "rule": "ax.common",
      "inputs": [
       "given:A",
@@ -893,7 +937,9 @@
       "goal": "=:s",
       "menu": [
        "I.6",
+       "ax.add",
        "ax.common",
+       "ax.doubles",
        "c.I1",
        "c.I10",
        "c.I3",
@@ -902,17 +948,17 @@
      }
     },
     {
-     "id": "s24",
+     "id": "s25",
      "rule": "I.26",
      "inputs": [
-      "step:s13",
-      "step:s22",
+      "step:s14",
       "step:s23",
+      "step:s24",
       "given:D",
       "given:E",
       "given:A",
       "given:A",
-      "step:s7",
+      "step:s8",
       "given:D"
      ],
      "result": [
@@ -950,7 +996,9 @@
       "menu": [
        "I.26",
        "I.6",
+       "ax.add",
        "ax.common",
+       "ax.doubles",
        "c.I1",
        "c.I10",
        "c.I3",
@@ -959,13 +1007,13 @@
      }
     },
     {
-     "id": "s25",
+     "id": "s26",
      "rule": "fig.same_angle",
      "inputs": [
       "given:A",
       "step:s1",
       "given:F",
-      "step:s7"
+      "step:s8"
      ],
      "result": [
       "=",
@@ -982,6 +1030,7 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.29.alt",
        "I.29.ext",
        "I.29.int",
@@ -991,8 +1040,10 @@
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1003,7 +1054,7 @@
      }
     },
     {
-     "id": "s26",
+     "id": "s27",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
@@ -1026,6 +1077,7 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.29.alt",
        "I.29.ext",
        "I.29.int",
@@ -1035,8 +1087,10 @@
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1047,11 +1101,11 @@
      }
     },
     {
-     "id": "s27",
+     "id": "s28",
      "rule": "ax.trans",
      "inputs": [
-      "step:s25",
-      "step:s26"
+      "step:s26",
+      "step:s27"
      ],
      "result": [
       "=",
@@ -1068,6 +1122,7 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.29.alt",
        "I.29.ext",
        "I.29.int",
@@ -1077,8 +1132,10 @@
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1089,10 +1146,10 @@
      }
     },
     {
-     "id": "s28",
+     "id": "s29",
      "rule": "ax.trans",
      "inputs": [
-      "step:s27",
+      "step:s28",
       "step:s1#0"
      ],
      "result": [
@@ -1110,6 +1167,7 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.29.alt",
        "I.29.ext",
        "I.29.int",
@@ -1119,8 +1177,10 @@
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1131,7 +1191,7 @@
      }
     },
     {
-     "id": "s29",
+     "id": "s30",
      "rule": "I.13",
      "inputs": [
       "given:D",
@@ -1156,6 +1216,7 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.29.alt",
        "I.29.ext",
        "I.29.int",
@@ -1165,8 +1226,10 @@
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1177,10 +1240,10 @@
      }
     },
     {
-     "id": "s30",
+     "id": "s31",
      "rule": "ax.subst",
      "inputs": [
-      "step:s29",
+      "step:s30",
       "given:h3"
      ],
      "result": [
@@ -1200,6 +1263,7 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.29.alt",
        "I.29.ext",
        "I.29.int",
@@ -1209,9 +1273,11 @@
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.common",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1222,10 +1288,10 @@
      }
     },
     {
-     "id": "s31",
+     "id": "s32",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s30"
+      "step:s31"
      ],
      "result": [
       "=",
@@ -1242,6 +1308,7 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.29.alt",
        "I.29.ext",
        "I.29.int",
@@ -1251,9 +1318,12 @@
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1264,11 +1334,11 @@
      }
     },
     {
-     "id": "s32",
+     "id": "s33",
      "rule": "ax.add",
      "inputs": [
-      "step:s28",
-      "step:s31"
+      "step:s29",
+      "step:s32"
      ],
      "result": [
       "=",
@@ -1287,6 +1357,7 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.29.alt",
        "I.29.ext",
        "I.29.int",
@@ -1300,6 +1371,8 @@
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1310,12 +1383,12 @@
      }
     },
     {
-     "id": "s33",
+     "id": "s34",
      "rule": "I.28.int",
      "inputs": [
-      "step:s32",
+      "step:s33",
       "given:A",
-      "step:s7",
+      "step:s8",
       "given:F",
       "given:D",
       "step:s1",
@@ -1338,15 +1411,15 @@
      }
     },
     {
-     "id": "s34",
+     "id": "s35",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:D",
-      "step:s7",
+      "step:s8",
       "step:s1",
       "given:F",
-      "step:s8",
-      "step:s33",
+      "step:s9",
+      "step:s34",
       "given:B",
       "given:C",
       "given:A"
@@ -1358,10 +1431,10 @@
      "reason": "DHGF has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s35",
+     "id": "s36",
      "rule": "I.34",
      "inputs": [
-      "step:s34"
+      "step:s35"
      ],
      "result": [
       [
@@ -1423,10 +1496,13 @@
      "pick": {
       "goal": "=:s",
       "menu": [
+       "I.26",
        "I.34",
        "I.4",
        "I.6",
+       "ax.add",
        "ax.common",
+       "ax.doubles",
        "c.I1",
        "c.I10",
        "c.I3",
@@ -1435,11 +1511,11 @@
      }
     },
     {
-     "id": "s36",
+     "id": "s37",
      "rule": "fig.seg_sum",
      "inputs": [
       "given:A",
-      "step:s7",
+      "step:s8",
       "step:s1"
      ],
      "result": [
@@ -1456,11 +1532,15 @@
      "pick": {
       "goal": "=:s",
       "menu": [
+       "I.26",
        "I.33",
        "I.34",
        "I.4",
        "I.6",
+       "ax.add",
        "ax.common",
+       "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I1",
        "c.I10",
@@ -1470,11 +1550,11 @@
      }
     },
     {
-     "id": "s37",
+     "id": "s38",
      "rule": "ax.subst",
      "inputs": [
-      "step:s36",
-      "step:s24#0"
+      "step:s37",
+      "step:s25#0"
      ],
      "result": [
       "=",
@@ -1490,11 +1570,14 @@
      "pick": {
       "goal": "=:s",
       "menu": [
+       "I.26",
        "I.33",
        "I.34",
        "I.4",
        "I.6",
+       "ax.add",
        "ax.common",
+       "ax.doubles",
        "ax.subst",
        "ax.trans",
        "c.I1",
@@ -1505,11 +1588,11 @@
      }
     },
     {
-     "id": "s38",
+     "id": "s39",
      "rule": "ax.subst",
      "inputs": [
-      "step:s37",
-      "step:s35#0"
+      "step:s38",
+      "step:s36#0"
      ],
      "result": [
       "=",
@@ -1525,11 +1608,14 @@
      "pick": {
       "goal": "=:s",
       "menu": [
+       "I.26",
        "I.33",
        "I.34",
        "I.4",
        "I.6",
+       "ax.add",
        "ax.common",
+       "ax.doubles",
        "ax.subst",
        "ax.trans",
        "c.I1",

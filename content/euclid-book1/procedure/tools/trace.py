@@ -41,6 +41,7 @@ class Trace:
         self.coords = {k: tuple(v["at"]) for k, v in givens.items() if P.is_point(v)}
         self.scope = scope    # inside a supposition (note 51): no numeric guard
         self.points = {k: self.g(k) for k in self.coords}   # name -> the ref that put it there
+        self.segs = {v["seg"]: self.g(k) for k, v in givens.items() if isinstance(v, dict) and "seg" in v}
 
     def g(self, name):
         return Ref(f"{'fig' if self.scope else 'given'}:{name}", self.givens[name])
@@ -67,6 +68,10 @@ class Trace:
             # a proposition about a triangle: its vertices follow the facts
             tris = prod["triangles"][1]([i.value for i in inputs])
             inputs = list(inputs) + [self.points[c] for tr in tris for c in tr]
+        if "extras" in prod:
+            # the points the parallels are written with (P.extra_names)
+            k = prod["extras"]
+            inputs = list(inputs[:k]) + [self.points[n] for n in P.extra_names([i.value for i in inputs[:k]], k)]
         vals = [i.value for i in inputs]
         if rule in ("g.mark", "g.point") and P.is_point(result) and vals and "on" not in result:
             # the objects the point is marked or taken on
@@ -106,7 +111,16 @@ class Trace:
         ref = Ref(f"step:{sid}", result)
         if P.is_point(result):
             self.points[result["pt"]] = ref
+        if isinstance(result, dict) and "seg" in result:
+            self.segs.setdefault(result["seg"], ref)
         return ref
+
+    def produce(self, a, b, reason, free=None):
+        """Post. 2 on the finite straight line AB, joined first (Post. 1) if it is
+        not drawn yet."""
+        name = "".join(sorted(a.value["pt"] + b.value["pt"]))
+        seg = self.segs.get(name) or self.step("g.join", [a, b], f"join {a.value['pt']}{b.value['pt']}")
+        return self.step("g.produce", [seg, a, b], reason, free=free)
 
 
     def plan(self, options, chosen, feature, reason):
@@ -167,7 +181,7 @@ def numeric(f, m):
         if f[0] == "par":
             (a, b), (c, d) = f[1], f[2]
             return abs(P.cross(P.sub(m[b], m[a]), P.sub(m[d], m[c]))) < 1e-6
-        if f[0] in ("sq", "pg", "rect", "rh"):
+        if f[0] in ("sq", "pg", "rh"):
             return True
     except KeyError:
         return True   # a point not yet in the figure: checked when it is

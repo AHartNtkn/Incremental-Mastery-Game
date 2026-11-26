@@ -107,6 +107,12 @@ Results:
   parallelogram with one right angle; the others by I.29) and
   `rectangle_point_squares_oblong` (four right angles; the parallels by
   I.28; width and height unequal).
+- Self-pairing. I.4, I.8 and I.26 are enunciated of two triangles. Of the
+  39 editions above, 35 have OCR (`search/self_pairing.tsv`); none applies
+  one of them to a single triangle paired with itself (Pappus's proof of
+  I.5). The hits for superposition and for Pappus are about two triangles.
+  So the productions refuse a triangle paired with itself (trace review 3
+  O2).
 - `COP-2C 1889 2` asks for a proof "after the manner of" I.6, which is not
   under clause (c) in any edition, so it stays using or new
   (`equiangular_is_equilateral`).

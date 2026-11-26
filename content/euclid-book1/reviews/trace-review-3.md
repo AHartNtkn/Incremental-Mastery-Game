@@ -557,3 +557,23 @@ These were checked by hand against Book I, many with adversarial inputs.
 5. **O3.** Decide the admitted methods before Split, because each one
    adds a `plan` decision.
 6. Rerun `solve.py`, then review again before Split.
+
+## Response (2026-11-26)
+
+| Finding | What was done |
+|---|---|
+| B1 | [Note 57](../../../docs/theory/57-rivals-at-inference-sites-resolution.md) settles O1 and states the search's requirements (R1–R3). Every taught production now declares its input ports (typed fact ports where it refuses other kinds) and the kinds it concludes, in `productions.py` (`DECL`), and every run is held to both (`ContractError`, which no search catches). A production with a missing declaration fails at import. `menus.py` searches the declared ports only (no signatures learnt from the bank, no `EXTRA`), runs `options` as listed results (the `def.*` checks now list theirs), fills a monotone `fact*` port with every accessible fact, supplies a parallel's extra points lazily as the step builder does (`extras=k`, `P.extra_names`), keys uses by (scope, step id), and marks a menu incomplete when a palette production cannot be evaluated. Several productions now read their inputs fail-first (I.4, I.8, I.26, I.27, I.28.ext, I.35/36, I.39/40, `c.I3.on`) so that the exact search ends within its bound. `tools/test_menus.py` plants a listed-results rival, a supposition with repeated step ids, an unsearchable production, a contract breach and a typed-port refusal. Every menu in the bank is complete. The status line is corrected. |
+| B2 | `bisect_parallelogram_from_point`: the on-diagonal case ends with `g.state` of the halving conjunct of I.34. `isosceles_perpendiculars_sum`: `rec.ray` answers "at" when the point is the vertex, and the trace takes the case "G falls at C". The sweep now takes edge draws: the 405-point grid and the base angles 1°, 44.9°, 45°, 45.1° and 89° all pass. |
+| S1 | `c.I31.line` refuses a point on the line. |
+| S2 | I.26 is masked in `equiangular_is_equilateral`, with its reason. O2 is settled below, so the self-pairing route is refused as well. |
+| S3 | A recognition's outcome is recorded (`seen_order`, `seen_ray` in `line_meet`), and `ray_side` takes a `rec.ray` only where no earlier step decided the position. |
+| M1 | `g.produce` takes the drawn straight line it produces (Post. 2); `Trace.produce` joins first (Post. 1) where the line is not drawn. No third gesture. |
+| M2 | The five reasons state only the classification. `cop1888_3b_common_segment` takes "a point E", marks it `free` with its class, and adds `rec.between` for BD inside the angle EBC. |
+| M3 | `free` on the produced line (`angles_about_point_four_right`), the first diagonal of the fan, and the side of AC for the equilateral triangle. |
+| M4 | `def.rectangle` and the `rect` kind are deleted. |
+| M5 | The two families bound their length ratios to [1/5, 5]. |
+| M6 | `figure_findings` reads the triangles a triangle proposition is given: each side must be drawn. |
+| M7 | `perpendicular_shortest` recognizes R's side (`rec.ray`) and records the case. |
+| O1 | Note 57: role does not exclude a card; the grain is note 54 C1's. |
+| O2 | `search/self_pairing.tsv`: of the 39 editions, 35 have OCR, and none pairs a triangle with itself; I.4, I.8 and I.26 now refuse it (DOMAIN.md, Editions). |
+| O3 | Stored, each with a `plan` decision on every trace: `perpendicular_shortest` by I.17, I.16 and I.32; `square_opposite_sides_parallel` by interior angles, an exterior angle and a diagonal; `midpoints_line_parallel` by I.4, I.27 and I.33; `square_on_diagonal` by I.11; `parallel_bisects_other_side` by the parallel through C. Not routes in this palette: `two_isosceles_same_base` by bisecting AB needs two perpendiculars at one point on one side to coincide, and no production concludes that; `parallel_bisects_other_side` by I.38–I.40 needs equal triangles with one vertex on bases in one line to have equal bases, which is not in Book I. Not yet stored: `square_midpoint_squares` by EFGH as a square. Rule 11's route search at G10 finds what is left, and a method added there is split before the DAG is built. |

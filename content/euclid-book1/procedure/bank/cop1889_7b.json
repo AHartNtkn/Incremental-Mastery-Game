@@ -137,6 +137,8 @@
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.29.alt",
+       "I.29.int",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
@@ -173,8 +175,21 @@
     },
     {
      "id": "s5",
+     "rule": "g.join",
+     "inputs": [
+      "step:s1",
+      "step:s3"
+     ],
+     "result": {
+      "seg": "DK"
+     },
+     "reason": "join DK"
+    },
+    {
+     "id": "s6",
      "rule": "g.produce",
      "inputs": [
+      "step:s5",
       "step:s1",
       "step:s3"
      ],
@@ -184,10 +199,10 @@
        "K"
       ]
      },
-     "reason": "draw the straight line through D towards AF"
+     "reason": "produce DK beyond K, towards AF"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "g.join",
      "inputs": [
       "given:A",
@@ -199,11 +214,11 @@
      "reason": "join AF"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "g.mark",
      "inputs": [
-      "step:s5",
       "step:s6",
+      "step:s7",
       "step:s1",
       "step:s3",
       "given:A",
@@ -230,30 +245,13 @@
      "reason": "mark E where it meets AF"
     },
     {
-     "id": "s8",
-     "rule": "rec.ray",
-     "inputs": [
-      "step:s1",
-      "step:s3",
-      "step:s7"
-     ],
-     "result": "same",
-     "reason": "E lies on the straight line DK: on the ray DK, or beyond D",
-     "kind": "decision",
-     "options": [
-      "same",
-      "opposite"
-     ],
-     "feature": "whether E lies on the ray from D through K or on the ray opposite"
-    },
-    {
      "id": "s9",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s3",
       "step:s1",
       "given:B",
-      "step:s7"
+      "step:s8"
      ],
      "result": [
       "=",
@@ -276,6 +274,7 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.common",
        "ax.doubles",
        "c.I11",
@@ -314,8 +313,10 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -330,7 +331,7 @@
      "rule": "g.join",
      "inputs": [
       "given:B",
-      "step:s7"
+      "step:s8"
      ],
      "result": {
       "seg": "BE"
@@ -342,7 +343,7 @@
      "rule": "g.join",
      "inputs": [
       "given:C",
-      "step:s7"
+      "step:s8"
      ],
      "result": {
       "seg": "CE"
@@ -353,7 +354,7 @@
      "id": "s13",
      "rule": "I.13",
      "inputs": [
-      "step:s7",
+      "step:s8",
       "step:s1",
       "given:B",
       "given:C"
@@ -381,8 +382,10 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -422,9 +425,11 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.common",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -461,9 +466,12 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -501,9 +509,12 @@
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -517,7 +528,7 @@
      "id": "s17",
      "rule": "ax.common",
      "inputs": [
-      "step:s7",
+      "step:s8",
       "step:s1"
      ],
      "result": [
@@ -533,7 +544,9 @@
      "pick": {
       "goal": "=:s",
       "menu": [
+       "ax.add",
        "ax.common",
+       "ax.doubles",
        "c.I1",
        "c.I10",
        "c.I3",
@@ -550,10 +563,10 @@
       "step:s16",
       "given:B",
       "step:s1",
-      "step:s7",
+      "step:s8",
       "given:C",
       "step:s1",
-      "step:s7"
+      "step:s8"
      ],
      "result": [
       [
@@ -598,7 +611,9 @@
       "goal": "=:s",
       "menu": [
        "I.4",
+       "ax.add",
        "ax.common",
+       "ax.doubles",
        "c.I1",
        "c.I10",
        "c.I3",
@@ -614,7 +629,7 @@
       "given:B",
       "given:C",
       "given:A",
-      "step:s7",
+      "step:s8",
       "step:s2"
      ],
      "result": [
@@ -631,7 +646,11 @@
       "goal": "=:t",
       "menu": [
        "I.37",
+       "I.38",
        "I.4",
+       "ax.add",
+       "ax.doubles",
+       "fig.area_split",
        "fig.area_split_tri"
       ]
      }

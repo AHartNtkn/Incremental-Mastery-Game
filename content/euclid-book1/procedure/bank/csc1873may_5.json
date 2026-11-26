@@ -29,7 +29,7 @@
  },
  "traces": [
   {
-   "method": "bisect_and_perpendicular",
+   "method": "I.1_and_I.8",
    "steps": [
     {
      "id": "s1",
@@ -68,6 +68,19 @@
     },
     {
      "id": "s2",
+     "rule": "plan",
+     "inputs": [],
+     "result": "I.1_and_I.8",
+     "reason": "make the right angles at O from an equilateral triangle on AC",
+     "kind": "decision",
+     "options": [
+      "I.1_and_I.8",
+      "I.11"
+     ],
+     "feature": "I.1_and_I.8: an equilateral triangle on AC and the line from its vertex to O; I.11: the perpendicular to AC at O"
+    },
+    {
+     "id": "s3",
      "rule": "c.I1",
      "inputs": [
       "given:A",
@@ -101,10 +114,13 @@
       ]
      },
      "reason": "on AC describe the equilateral triangle AFC",
+     "free": "either side of AC: the same argument",
      "pick": {
       "goal": "=:s",
       "menu": [
+       "ax.add",
        "ax.common",
+       "ax.doubles",
        "c.I1",
        "c.I10",
        "fig.seg_sum"
@@ -112,11 +128,11 @@
      }
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "g.join",
      "inputs": [
       "given:A",
-      "step:s2"
+      "step:s3"
      ],
      "result": {
       "seg": "AF"
@@ -124,11 +140,11 @@
      "reason": "draw its side AF"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "g.join",
      "inputs": [
       "given:C",
-      "step:s2"
+      "step:s3"
      ],
      "result": {
       "seg": "CF"
@@ -136,10 +152,10 @@
      "reason": "draw its side CF"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "g.join",
      "inputs": [
-      "step:s2",
+      "step:s3",
       "step:s1"
      ],
      "result": {
@@ -148,11 +164,11 @@
      "reason": "join FO"
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "ax.trans",
      "inputs": [
-      "step:s2#0",
-      "step:s2#1"
+      "step:s3#0",
+      "step:s3#1"
      ],
      "result": [
       "=",
@@ -167,7 +183,10 @@
      "pick": {
       "goal": "=:s",
       "menu": [
+       "ax.add",
        "ax.common",
+       "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I1",
        "c.I10",
@@ -176,10 +195,10 @@
      }
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "ax.common",
      "inputs": [
-      "step:s2",
+      "step:s3",
       "step:s1"
      ],
      "result": [
@@ -195,7 +214,10 @@
      "pick": {
       "goal": "=:s",
       "menu": [
+       "ax.add",
        "ax.common",
+       "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I1",
        "c.I10",
@@ -204,18 +226,18 @@
      }
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "I.8",
      "inputs": [
       "step:s1#0",
+      "step:s8",
       "step:s7",
-      "step:s6",
       "given:A",
       "step:s1",
-      "step:s2",
+      "step:s3",
       "given:C",
       "step:s1",
-      "step:s2"
+      "step:s3"
      ],
      "result": [
       "=",
@@ -231,6 +253,7 @@
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.5",
@@ -245,14 +268,14 @@
      }
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "def.right",
      "inputs": [
-      "step:s8",
+      "step:s9",
       "given:A",
       "step:s1",
       "given:C",
-      "step:s2"
+      "step:s3"
      ],
      "result": [
       [
@@ -279,11 +302,13 @@
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.common",
        "ax.doubles",
        "c.I11",
@@ -296,7 +321,7 @@
      }
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "g.circle",
      "inputs": [
       "step:s1",
@@ -311,10 +336,11 @@
      "reason": "with centre O and radius OA describe a circle"
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "g.produce",
      "inputs": [
-      "step:s2",
+      "step:s6",
+      "step:s3",
       "step:s1"
      ],
      "result": {
@@ -326,14 +352,14 @@
      "reason": "produce FO beyond O"
     },
     {
-     "id": "s12",
+     "id": "s13",
      "rule": "g.mark",
      "inputs": [
-      "step:s10",
       "step:s11",
+      "step:s12",
       "step:s1",
       "given:A",
-      "step:s2",
+      "step:s3",
       "step:s1"
      ],
      "result": {
@@ -360,14 +386,14 @@
      "reason": "mark B where the circle meets OF"
     },
     {
-     "id": "s13",
+     "id": "s14",
      "rule": "g.mark",
      "inputs": [
-      "step:s10",
       "step:s11",
+      "step:s12",
       "step:s1",
       "given:A",
-      "step:s2",
+      "step:s3",
       "step:s1"
      ],
      "result": {
@@ -394,13 +420,13 @@
      "reason": "mark D where the circle meets FO produced"
     },
     {
-     "id": "s14",
+     "id": "s15",
      "rule": "def.circle",
      "inputs": [
-      "step:s10",
+      "step:s11",
       "step:s1",
       "given:A",
-      "step:s12"
+      "step:s13"
      ],
      "result": [
       "=",
@@ -416,7 +442,10 @@
       "goal": "=:s",
       "menu": [
        "I.4",
+       "ax.add",
        "ax.common",
+       "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I1",
        "c.I10",
@@ -427,13 +456,13 @@
      }
     },
     {
-     "id": "s15",
+     "id": "s16",
      "rule": "def.circle",
      "inputs": [
-      "step:s10",
+      "step:s11",
       "step:s1",
       "given:A",
-      "step:s13"
+      "step:s14"
      ],
      "result": [
       "=",
@@ -449,7 +478,10 @@
       "goal": "=:s",
       "menu": [
        "I.4",
+       "ax.add",
        "ax.common",
+       "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I1",
        "c.I10",
@@ -460,11 +492,11 @@
      }
     },
     {
-     "id": "s16",
+     "id": "s17",
      "rule": "g.join",
      "inputs": [
       "given:A",
-      "step:s12"
+      "step:s13"
      ],
      "result": {
       "seg": "AB"
@@ -472,10 +504,10 @@
      "reason": "join AB"
     },
     {
-     "id": "s17",
+     "id": "s18",
      "rule": "g.join",
      "inputs": [
-      "step:s12",
+      "step:s13",
       "given:C"
      ],
      "result": {
@@ -484,11 +516,11 @@
      "reason": "join BC"
     },
     {
-     "id": "s18",
+     "id": "s19",
      "rule": "g.join",
      "inputs": [
       "given:C",
-      "step:s13"
+      "step:s14"
      ],
      "result": {
       "seg": "CD"
@@ -496,10 +528,10 @@
      "reason": "join CD"
     },
     {
-     "id": "s19",
+     "id": "s20",
      "rule": "g.join",
      "inputs": [
-      "step:s13",
+      "step:s14",
       "given:A"
      ],
      "result": {
@@ -508,13 +540,13 @@
      "reason": "join DA"
     },
     {
-     "id": "s20",
+     "id": "s21",
      "rule": "fig.same_angle",
      "inputs": [
-      "step:s2",
+      "step:s3",
       "step:s1",
       "given:A",
-      "step:s12"
+      "step:s13"
      ],
      "result": [
       "=",
@@ -537,8 +569,10 @@
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -550,11 +584,11 @@
      }
     },
     {
-     "id": "s21",
+     "id": "s22",
      "rule": "ax.trans",
      "inputs": [
-      "step:s20",
-      "step:s9#0"
+      "step:s21",
+      "step:s10#0"
      ],
      "result": [
       "=",
@@ -577,8 +611,10 @@
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -590,13 +626,13 @@
      }
     },
     {
-     "id": "s22",
+     "id": "s23",
      "rule": "fig.same_angle",
      "inputs": [
-      "step:s2",
+      "step:s3",
       "step:s1",
       "given:C",
-      "step:s12"
+      "step:s13"
      ],
      "result": [
       "=",
@@ -619,8 +655,10 @@
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -632,11 +670,11 @@
      }
     },
     {
-     "id": "s23",
+     "id": "s24",
      "rule": "ax.trans",
      "inputs": [
-      "step:s22",
-      "step:s9#1"
+      "step:s23",
+      "step:s10#1"
      ],
      "result": [
       "=",
@@ -659,8 +697,10 @@
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -672,13 +712,13 @@
      }
     },
     {
-     "id": "s24",
+     "id": "s25",
      "rule": "I.13",
      "inputs": [
       "given:C",
       "step:s1",
-      "step:s12",
-      "step:s13"
+      "step:s13",
+      "step:s14"
      ],
      "result": [
       "=",
@@ -703,8 +743,10 @@
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -716,11 +758,11 @@
      }
     },
     {
-     "id": "s25",
+     "id": "s26",
      "rule": "ax.subst",
      "inputs": [
-      "step:s24",
-      "step:s23"
+      "step:s25",
+      "step:s24"
      ],
      "result": [
       "=",
@@ -745,9 +787,11 @@
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.common",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -759,10 +803,10 @@
      }
     },
     {
-     "id": "s26",
+     "id": "s27",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s25"
+      "step:s26"
      ],
      "result": [
       "=",
@@ -785,9 +829,12 @@
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -799,13 +846,13 @@
      }
     },
     {
-     "id": "s27",
+     "id": "s28",
      "rule": "I.13",
      "inputs": [
       "given:A",
       "step:s1",
-      "step:s12",
-      "step:s13"
+      "step:s13",
+      "step:s14"
      ],
      "result": [
       "=",
@@ -830,9 +877,12 @@
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -844,11 +894,11 @@
      }
     },
     {
-     "id": "s28",
+     "id": "s29",
      "rule": "ax.subst",
      "inputs": [
-      "step:s27",
-      "step:s21"
+      "step:s28",
+      "step:s22"
      ],
      "result": [
       "=",
@@ -873,10 +923,12 @@
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -888,10 +940,10 @@
      }
     },
     {
-     "id": "s29",
+     "id": "s30",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s28"
+      "step:s29"
      ],
      "result": [
       "=",
@@ -914,9 +966,12 @@
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -928,10 +983,10 @@
      }
     },
     {
-     "id": "s30",
+     "id": "s31",
      "rule": "ax.trans",
      "inputs": [
-      "step:s14",
+      "step:s15",
       "step:s1#0"
      ],
      "result": [
@@ -948,7 +1003,10 @@
       "goal": "=:s",
       "menu": [
        "I.4",
+       "ax.add",
        "ax.common",
+       "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I1",
        "c.I10",
@@ -958,10 +1016,10 @@
      }
     },
     {
-     "id": "s31",
+     "id": "s32",
      "rule": "ax.trans",
      "inputs": [
-      "step:s15",
+      "step:s16",
       "step:s1#0"
      ],
      "result": [
@@ -978,7 +1036,10 @@
       "goal": "=:s",
       "menu": [
        "I.4",
+       "ax.add",
        "ax.common",
+       "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I1",
        "c.I10",
@@ -988,11 +1049,11 @@
      }
     },
     {
-     "id": "s32",
+     "id": "s33",
      "rule": "ax.trans",
      "inputs": [
-      "step:s14",
-      "step:s15"
+      "step:s15",
+      "step:s16"
      ],
      "result": [
       "=",
@@ -1008,7 +1069,10 @@
       "goal": "=:s",
       "menu": [
        "I.4",
+       "ax.add",
        "ax.common",
+       "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I1",
        "c.I10",
@@ -1018,11 +1082,11 @@
      }
     },
     {
-     "id": "s33",
+     "id": "s34",
      "rule": "ax.common",
      "inputs": [
       "step:s1",
-      "step:s12"
+      "step:s13"
      ],
      "result": [
       "=",
@@ -1038,7 +1102,10 @@
       "goal": "=:s",
       "menu": [
        "I.4",
+       "ax.add",
        "ax.common",
+       "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I1",
        "c.I10",
@@ -1048,7 +1115,7 @@
      }
     },
     {
-     "id": "s34",
+     "id": "s35",
      "rule": "ax.common",
      "inputs": [
       "step:s1",
@@ -1068,7 +1135,10 @@
       "goal": "=:s",
       "menu": [
        "I.4",
+       "ax.add",
        "ax.common",
+       "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I1",
        "c.I10",
@@ -1078,11 +1148,11 @@
      }
     },
     {
-     "id": "s35",
+     "id": "s36",
      "rule": "ax.common",
      "inputs": [
       "step:s1",
-      "step:s13"
+      "step:s14"
      ],
      "result": [
       "=",
@@ -1098,7 +1168,10 @@
       "goal": "=:s",
       "menu": [
        "I.4",
+       "ax.add",
        "ax.common",
+       "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I1",
        "c.I10",
@@ -1108,11 +1181,11 @@
      }
     },
     {
-     "id": "s36",
+     "id": "s37",
      "rule": "ax.trans",
      "inputs": [
-      "step:s21",
-      "step:s23"
+      "step:s22",
+      "step:s24"
      ],
      "result": [
       "=",
@@ -1135,9 +1208,12 @@
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1149,11 +1225,11 @@
      }
     },
     {
-     "id": "s37",
+     "id": "s38",
      "rule": "ax.trans",
      "inputs": [
-      "step:s23",
-      "step:s26"
+      "step:s24",
+      "step:s27"
      ],
      "result": [
       "=",
@@ -1176,9 +1252,12 @@
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1190,11 +1269,11 @@
      }
     },
     {
-     "id": "s38",
+     "id": "s39",
      "rule": "ax.trans",
      "inputs": [
-      "step:s26",
-      "step:s29"
+      "step:s27",
+      "step:s30"
      ],
      "result": [
       "=",
@@ -1217,9 +1296,12 @@
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1231,16 +1313,16 @@
      }
     },
     {
-     "id": "s39",
+     "id": "s40",
      "rule": "I.4",
      "inputs": [
       "step:s1#0",
-      "step:s33",
-      "step:s36",
+      "step:s34",
+      "step:s37",
       "given:A",
-      "step:s12",
+      "step:s13",
       "step:s1",
-      "step:s12",
+      "step:s13",
       "given:C",
       "step:s1"
      ],
@@ -1285,17 +1367,17 @@
      "reason": "AO, OB equal CO, OB and contain equal angles: AB equals CB"
     },
     {
-     "id": "s40",
+     "id": "s41",
      "rule": "I.4",
      "inputs": [
-      "step:s32",
-      "step:s34",
-      "step:s37",
-      "step:s12",
+      "step:s33",
+      "step:s35",
+      "step:s38",
+      "step:s13",
       "given:C",
       "step:s1",
       "given:C",
-      "step:s13",
+      "step:s14",
       "step:s1"
      ],
      "result": [
@@ -1339,17 +1421,17 @@
      "reason": "BO, OC equal DO, OC and contain equal angles: BC equals DC"
     },
     {
-     "id": "s41",
+     "id": "s42",
      "rule": "I.4",
      "inputs": [
       "step:s1#0",
-      "step:s35",
-      "step:s38",
+      "step:s36",
+      "step:s39",
       "given:A",
-      "step:s13",
+      "step:s14",
       "step:s1",
       "given:C",
-      "step:s13",
+      "step:s14",
       "step:s1"
      ],
      "result": [
@@ -1393,12 +1475,12 @@
      "reason": "CO, OD equal AO, OD and contain equal angles: CD equals AD"
     },
     {
-     "id": "s42",
+     "id": "s43",
      "rule": "I.32.sum",
      "inputs": [
       "given:A",
       "step:s1",
-      "step:s12"
+      "step:s13"
      ],
      "result": [
       "=",
@@ -1418,15 +1500,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1438,11 +1524,11 @@
      }
     },
     {
-     "id": "s43",
+     "id": "s44",
      "rule": "ax.subst",
      "inputs": [
-      "step:s42",
-      "step:s21"
+      "step:s43",
+      "step:s22"
      ],
      "result": [
       "=",
@@ -1462,16 +1548,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1483,10 +1572,10 @@
      }
     },
     {
-     "id": "s44",
+     "id": "s45",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s43"
+      "step:s44"
      ],
      "result": [
       "=",
@@ -1504,15 +1593,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1524,12 +1617,12 @@
      }
     },
     {
-     "id": "s45",
+     "id": "s46",
      "rule": "I.5",
      "inputs": [
-      "step:s14",
+      "step:s15",
       "given:A",
-      "step:s12",
+      "step:s13",
       "step:s1"
      ],
      "result": [
@@ -1547,15 +1640,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1567,11 +1664,11 @@
      }
     },
     {
-     "id": "s46",
+     "id": "s47",
      "rule": "ax.subst",
      "inputs": [
-      "step:s44",
-      "step:s45"
+      "step:s45",
+      "step:s46"
      ],
      "result": [
       "=",
@@ -1589,16 +1686,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1610,11 +1710,11 @@
      }
     },
     {
-     "id": "s47",
+     "id": "s48",
      "rule": "ax.subst",
      "inputs": [
-      "step:s44",
-      "step:s45"
+      "step:s45",
+      "step:s46"
      ],
      "result": [
       "=",
@@ -1632,16 +1732,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1653,12 +1756,12 @@
      }
     },
     {
-     "id": "s48",
+     "id": "s49",
      "rule": "I.32.sum",
      "inputs": [
       "given:C",
       "step:s1",
-      "step:s12"
+      "step:s13"
      ],
      "result": [
       "=",
@@ -1678,15 +1781,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1698,11 +1805,11 @@
      }
     },
     {
-     "id": "s49",
+     "id": "s50",
      "rule": "ax.subst",
      "inputs": [
-      "step:s48",
-      "step:s23"
+      "step:s49",
+      "step:s24"
      ],
      "result": [
       "=",
@@ -1722,16 +1829,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1743,10 +1853,10 @@
      }
     },
     {
-     "id": "s50",
+     "id": "s51",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s49"
+      "step:s50"
      ],
      "result": [
       "=",
@@ -1764,15 +1874,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1784,11 +1898,11 @@
      }
     },
     {
-     "id": "s51",
+     "id": "s52",
      "rule": "I.5",
      "inputs": [
-      "step:s30",
-      "step:s12",
+      "step:s31",
+      "step:s13",
       "given:C",
       "step:s1"
      ],
@@ -1807,15 +1921,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1827,11 +1945,11 @@
      }
     },
     {
-     "id": "s52",
+     "id": "s53",
      "rule": "ax.subst",
      "inputs": [
-      "step:s50",
-      "step:s51"
+      "step:s51",
+      "step:s52"
      ],
      "result": [
       "=",
@@ -1849,16 +1967,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1870,11 +1991,11 @@
      }
     },
     {
-     "id": "s53",
+     "id": "s54",
      "rule": "ax.subst",
      "inputs": [
-      "step:s50",
-      "step:s51"
+      "step:s51",
+      "step:s52"
      ],
      "result": [
       "=",
@@ -1892,16 +2013,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1913,12 +2037,12 @@
      }
     },
     {
-     "id": "s54",
+     "id": "s55",
      "rule": "I.32.sum",
      "inputs": [
       "given:C",
       "step:s1",
-      "step:s13"
+      "step:s14"
      ],
      "result": [
       "=",
@@ -1938,15 +2062,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -1958,11 +2086,11 @@
      }
     },
     {
-     "id": "s55",
+     "id": "s56",
      "rule": "ax.subst",
      "inputs": [
-      "step:s54",
-      "step:s26"
+      "step:s55",
+      "step:s27"
      ],
      "result": [
       "=",
@@ -1982,16 +2110,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -2003,10 +2134,10 @@
      }
     },
     {
-     "id": "s56",
+     "id": "s57",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s55"
+      "step:s56"
      ],
      "result": [
       "=",
@@ -2024,15 +2155,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -2044,12 +2179,12 @@
      }
     },
     {
-     "id": "s57",
+     "id": "s58",
      "rule": "I.5",
      "inputs": [
-      "step:s31",
+      "step:s32",
       "given:C",
-      "step:s13",
+      "step:s14",
       "step:s1"
      ],
      "result": [
@@ -2067,15 +2202,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -2087,11 +2226,11 @@
      }
     },
     {
-     "id": "s58",
+     "id": "s59",
      "rule": "ax.subst",
      "inputs": [
-      "step:s56",
-      "step:s57"
+      "step:s57",
+      "step:s58"
      ],
      "result": [
       "=",
@@ -2109,16 +2248,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -2130,11 +2272,11 @@
      }
     },
     {
-     "id": "s59",
+     "id": "s60",
      "rule": "ax.subst",
      "inputs": [
-      "step:s56",
-      "step:s57"
+      "step:s57",
+      "step:s58"
      ],
      "result": [
       "=",
@@ -2152,16 +2294,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -2173,12 +2318,12 @@
      }
     },
     {
-     "id": "s60",
+     "id": "s61",
      "rule": "I.32.sum",
      "inputs": [
       "given:A",
       "step:s1",
-      "step:s13"
+      "step:s14"
      ],
      "result": [
       "=",
@@ -2198,15 +2343,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -2218,11 +2367,11 @@
      }
     },
     {
-     "id": "s61",
+     "id": "s62",
      "rule": "ax.subst",
      "inputs": [
-      "step:s60",
-      "step:s29"
+      "step:s61",
+      "step:s30"
      ],
      "result": [
       "=",
@@ -2242,16 +2391,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -2263,10 +2415,10 @@
      }
     },
     {
-     "id": "s62",
+     "id": "s63",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s61"
+      "step:s62"
      ],
      "result": [
       "=",
@@ -2284,15 +2436,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -2304,12 +2460,12 @@
      }
     },
     {
-     "id": "s63",
+     "id": "s64",
      "rule": "I.5",
      "inputs": [
-      "step:s15",
+      "step:s16",
       "given:A",
-      "step:s13",
+      "step:s14",
       "step:s1"
      ],
      "result": [
@@ -2327,15 +2483,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -2347,11 +2507,11 @@
      }
     },
     {
-     "id": "s64",
+     "id": "s65",
      "rule": "ax.subst",
      "inputs": [
-      "step:s62",
-      "step:s63"
+      "step:s63",
+      "step:s64"
      ],
      "result": [
       "=",
@@ -2369,16 +2529,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -2390,11 +2553,11 @@
      }
     },
     {
-     "id": "s65",
+     "id": "s66",
      "rule": "ax.subst",
      "inputs": [
-      "step:s62",
-      "step:s63"
+      "step:s63",
+      "step:s64"
      ],
      "result": [
       "=",
@@ -2412,16 +2575,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -2433,12 +2599,12 @@
      }
     },
     {
-     "id": "s66",
+     "id": "s67",
      "rule": "fig.ang_sum",
      "inputs": [
-      "step:s13",
+      "step:s14",
       "given:A",
-      "step:s12",
+      "step:s13",
       "step:s1"
      ],
      "result": [
@@ -2457,15 +2623,19 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -2477,11 +2647,11 @@
      }
     },
     {
-     "id": "s67",
+     "id": "s68",
      "rule": "ax.add",
      "inputs": [
-      "step:s65",
-      "step:s47"
+      "step:s66",
+      "step:s48"
      ],
      "result": [
       "=",
@@ -2502,6 +2672,7 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
@@ -2512,6 +2683,8 @@
        "ax.cancel",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -2523,10 +2696,10 @@
      }
     },
     {
-     "id": "s68",
+     "id": "s69",
      "rule": "ax.halves",
      "inputs": [
-      "step:s67"
+      "step:s68"
      ],
      "result": [
       "=",
@@ -2544,16 +2717,20 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.halves",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -2565,11 +2742,11 @@
      }
     },
     {
-     "id": "s69",
+     "id": "s70",
      "rule": "ax.subst",
      "inputs": [
-      "step:s66",
-      "step:s68"
+      "step:s67",
+      "step:s69"
      ],
      "result": [
       "=",
@@ -2586,17 +2763,20 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.halves",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -2608,11 +2788,11 @@
      }
     },
     {
-     "id": "s70",
+     "id": "s71",
      "rule": "fig.ang_sum",
      "inputs": [
       "given:A",
-      "step:s12",
+      "step:s13",
       "given:C",
       "step:s1"
      ],
@@ -2632,16 +2812,20 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.halves",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -2653,11 +2837,11 @@
      }
     },
     {
-     "id": "s71",
+     "id": "s72",
      "rule": "ax.add",
      "inputs": [
-      "step:s46",
-      "step:s52"
+      "step:s47",
+      "step:s53"
      ],
      "result": [
       "=",
@@ -2678,6 +2862,7 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
@@ -2689,6 +2874,8 @@
        "ax.common",
        "ax.doubles",
        "ax.halves",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -2700,10 +2887,10 @@
      }
     },
     {
-     "id": "s72",
+     "id": "s73",
      "rule": "ax.halves",
      "inputs": [
-      "step:s71"
+      "step:s72"
      ],
      "result": [
       "=",
@@ -2721,16 +2908,20 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.halves",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -2742,11 +2933,11 @@
      }
     },
     {
-     "id": "s73",
+     "id": "s74",
      "rule": "ax.subst",
      "inputs": [
-      "step:s70",
-      "step:s72"
+      "step:s71",
+      "step:s73"
      ],
      "result": [
       "=",
@@ -2763,17 +2954,20 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.halves",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -2785,12 +2979,12 @@
      }
     },
     {
-     "id": "s74",
+     "id": "s75",
      "rule": "fig.ang_sum",
      "inputs": [
-      "step:s12",
-      "given:C",
       "step:s13",
+      "given:C",
+      "step:s14",
       "step:s1"
      ],
      "result": [
@@ -2809,16 +3003,20 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.halves",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -2830,11 +3028,11 @@
      }
     },
     {
-     "id": "s75",
+     "id": "s76",
      "rule": "ax.add",
      "inputs": [
-      "step:s53",
-      "step:s59"
+      "step:s54",
+      "step:s60"
      ],
      "result": [
       "=",
@@ -2855,6 +3053,7 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
@@ -2866,6 +3065,8 @@
        "ax.common",
        "ax.doubles",
        "ax.halves",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -2877,10 +3078,10 @@
      }
     },
     {
-     "id": "s76",
+     "id": "s77",
      "rule": "ax.halves",
      "inputs": [
-      "step:s75"
+      "step:s76"
      ],
      "result": [
       "=",
@@ -2898,16 +3099,20 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.halves",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -2919,11 +3124,11 @@
      }
     },
     {
-     "id": "s77",
+     "id": "s78",
      "rule": "ax.subst",
      "inputs": [
-      "step:s74",
-      "step:s76"
+      "step:s75",
+      "step:s77"
      ],
      "result": [
       "=",
@@ -2940,17 +3145,20 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.halves",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -2962,11 +3170,11 @@
      }
     },
     {
-     "id": "s78",
+     "id": "s79",
      "rule": "fig.ang_sum",
      "inputs": [
       "given:C",
-      "step:s13",
+      "step:s14",
       "given:A",
       "step:s1"
      ],
@@ -2986,16 +3194,20 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.halves",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -3007,11 +3219,11 @@
      }
     },
     {
-     "id": "s79",
+     "id": "s80",
      "rule": "ax.add",
      "inputs": [
-      "step:s58",
-      "step:s64"
+      "step:s59",
+      "step:s65"
      ],
      "result": [
       "=",
@@ -3032,6 +3244,7 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
@@ -3043,6 +3256,8 @@
        "ax.common",
        "ax.doubles",
        "ax.halves",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -3054,10 +3269,10 @@
      }
     },
     {
-     "id": "s80",
+     "id": "s81",
      "rule": "ax.halves",
      "inputs": [
-      "step:s79"
+      "step:s80"
      ],
      "result": [
       "=",
@@ -3075,16 +3290,20 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.halves",
+       "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -3096,11 +3315,11 @@
      }
     },
     {
-     "id": "s81",
+     "id": "s82",
      "rule": "ax.subst",
      "inputs": [
-      "step:s78",
-      "step:s80"
+      "step:s79",
+      "step:s81"
      ],
      "result": [
       "=",
@@ -3117,17 +3336,20 @@
       "menu": [
        "I.13",
        "I.15",
+       "I.26",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.cancel",
        "ax.common",
        "ax.doubles",
        "ax.halves",
        "ax.subst",
+       "ax.subtract",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -3139,20 +3361,3265 @@
      }
     },
     {
-     "id": "s82",
+     "id": "s83",
      "rule": "def.square_from",
      "inputs": [
       "given:A",
-      "step:s12",
-      "given:C",
       "step:s13",
-      "step:s39",
+      "given:C",
+      "step:s14",
       "step:s40",
       "step:s41",
-      "step:s69",
-      "step:s73",
-      "step:s77",
-      "step:s81"
+      "step:s42",
+      "step:s70",
+      "step:s74",
+      "step:s78",
+      "step:s82"
+     ],
+     "result": [
+      "sq",
+      "ABCD"
+     ],
+     "reason": "ABCD has its four sides equal and its four angles right angles, so it is a square on the diagonal AC"
+    }
+   ]
+  },
+  {
+   "method": "I.11",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I10",
+     "inputs": [
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "pt": "O",
+      "at": [
+       0.51,
+       0.475
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:AO"
+        ],
+        [
+         "s:CO"
+        ]
+       ]
+      ]
+     },
+     "reason": "bisect AC at O",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.common",
+       "c.I1",
+       "c.I10"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "rule": "plan",
+     "inputs": [],
+     "result": "I.11",
+     "reason": "draw the perpendicular to AC at O",
+     "kind": "decision",
+     "options": [
+      "I.1_and_I.8",
+      "I.11"
+     ],
+     "feature": "I.1_and_I.8: an equilateral triangle on AC and the line from its vertex to O; I.11: the perpendicular to AC at O"
+    },
+    {
+     "id": "s3",
+     "rule": "c.I11",
+     "inputs": [
+      "step:s1",
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       0.66,
+       0.895
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "R"
+        ],
+        [
+         "a:AOF"
+        ]
+       ]
+      ]
+     },
+     "reason": "at O draw OF at right angles to AC",
+     "free": "either side of AC: the same argument",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "ax.common",
+       "c.I11"
+      ]
+     }
+    },
+    {
+     "id": "s4",
+     "rule": "g.join",
+     "inputs": [
+      "step:s1",
+      "step:s3"
+     ],
+     "result": {
+      "seg": "FO"
+     },
+     "reason": "draw OF"
+    },
+    {
+     "id": "s5",
+     "rule": "I.13",
+     "inputs": [
+      "step:s3",
+      "step:s1",
+      "given:A",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AOF",
+       "a:COF"
+      ]
+     ],
+     "reason": "FO stands on the straight line AC: the angles AOF and COF together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s6",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s5",
+      "step:s3#0"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:COF"
+      ]
+     ],
+     "reason": "the angle AOF is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s7",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:COF"
+      ]
+     ],
+     "reason": "take one right angle from both: the angle COF is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "g.circle",
+     "inputs": [
+      "step:s1",
+      "given:A"
+     ],
+     "result": {
+      "circle": [
+       "O",
+       "A"
+      ]
+     },
+     "reason": "with centre O and radius OA describe a circle"
+    },
+    {
+     "id": "s9",
+     "rule": "g.produce",
+     "inputs": [
+      "step:s4",
+      "step:s3",
+      "step:s1"
+     ],
+     "result": {
+      "ray": [
+       "F",
+       "O"
+      ]
+     },
+     "reason": "produce FO beyond O"
+    },
+    {
+     "id": "s10",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s8",
+      "step:s9",
+      "step:s1",
+      "given:A",
+      "step:s3",
+      "step:s1"
+     ],
+     "result": {
+      "pt": "B",
+      "at": [
+       0.585,
+       0.685
+      ],
+      "on": [
+       {
+        "circle": [
+         "O",
+         "A"
+        ]
+       },
+       {
+        "ray": [
+         "F",
+         "O"
+        ]
+       }
+      ]
+     },
+     "reason": "mark B where the circle meets OF"
+    },
+    {
+     "id": "s11",
+     "rule": "g.mark",
+     "inputs": [
+      "step:s8",
+      "step:s9",
+      "step:s1",
+      "given:A",
+      "step:s3",
+      "step:s1"
+     ],
+     "result": {
+      "pt": "D",
+      "at": [
+       0.435,
+       0.265
+      ],
+      "on": [
+       {
+        "circle": [
+         "O",
+         "A"
+        ]
+       },
+       {
+        "ray": [
+         "F",
+         "O"
+        ]
+       }
+      ]
+     },
+     "reason": "mark D where the circle meets FO produced"
+    },
+    {
+     "id": "s12",
+     "rule": "def.circle",
+     "inputs": [
+      "step:s8",
+      "step:s1",
+      "given:A",
+      "step:s10"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:BO"
+      ]
+     ],
+     "reason": "OB is drawn from the centre to the circle, so it equals OA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s13",
+     "rule": "def.circle",
+     "inputs": [
+      "step:s8",
+      "step:s1",
+      "given:A",
+      "step:s11"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AO"
+      ],
+      [
+       "s:DO"
+      ]
+     ],
+     "reason": "OD is drawn from the centre to the circle, so it equals OA",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "def.circle",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s14",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "step:s10"
+     ],
+     "result": {
+      "seg": "AB"
+     },
+     "reason": "join AB"
+    },
+    {
+     "id": "s15",
+     "rule": "g.join",
+     "inputs": [
+      "step:s10",
+      "given:C"
+     ],
+     "result": {
+      "seg": "BC"
+     },
+     "reason": "join BC"
+    },
+    {
+     "id": "s16",
+     "rule": "g.join",
+     "inputs": [
+      "given:C",
+      "step:s11"
+     ],
+     "result": {
+      "seg": "CD"
+     },
+     "reason": "join CD"
+    },
+    {
+     "id": "s17",
+     "rule": "g.join",
+     "inputs": [
+      "step:s11",
+      "given:A"
+     ],
+     "result": {
+      "seg": "AD"
+     },
+     "reason": "join DA"
+    },
+    {
+     "id": "s18",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s3",
+      "step:s1",
+      "given:A",
+      "step:s10"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AOB"
+      ],
+      [
+       "a:AOF"
+      ]
+     ],
+     "reason": "B is on OF, so the angle AOB is the angle AOF",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s19",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s18",
+      "step:s3#0"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:AOB"
+      ]
+     ],
+     "reason": "so the angle AOB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s20",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s3",
+      "step:s1",
+      "given:C",
+      "step:s10"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BOC"
+      ],
+      [
+       "a:COF"
+      ]
+     ],
+     "reason": "B is on OF, so the angle COB is the angle COF",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s21",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s20",
+      "step:s7"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BOC"
+      ]
+     ],
+     "reason": "so the angle COB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s22",
+     "rule": "I.13",
+     "inputs": [
+      "given:C",
+      "step:s1",
+      "step:s10",
+      "step:s11"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BOC",
+       "a:COD"
+      ]
+     ],
+     "reason": "CO stands on the straight line BD: the angles COB and COD together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s23",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s22",
+      "step:s21"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:COD"
+      ]
+     ],
+     "reason": "the angle COB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s24",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s23"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:COD"
+      ]
+     ],
+     "reason": "take one right angle from both: the angle COD is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s25",
+     "rule": "I.13",
+     "inputs": [
+      "given:A",
+      "step:s1",
+      "step:s10",
+      "step:s11"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AOB",
+       "a:AOD"
+      ]
+     ],
+     "reason": "AO stands on the straight line BD: the angles AOB and AOD together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s26",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s25",
+      "step:s19"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:AOD"
+      ]
+     ],
+     "reason": "the angle AOB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s27",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:AOD"
+      ]
+     ],
+     "reason": "take one right angle from both: the angle AOD is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s28",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s12",
+      "step:s1#0"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BO"
+      ],
+      [
+       "s:CO"
+      ]
+     ],
+     "reason": "OB and OC both equal OA, so OB equals OC",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s29",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s13",
+      "step:s1#0"
+     ],
+     "result": [
+      "=",
+      [
+       "s:CO"
+      ],
+      [
+       "s:DO"
+      ]
+     ],
+     "reason": "OD and OC both equal OA, so OD equals OC",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s30",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s12",
+      "step:s13"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BO"
+      ],
+      [
+       "s:DO"
+      ]
+     ],
+     "reason": "OB and OD both equal OA, so OB equals OD",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s31",
+     "rule": "ax.common",
+     "inputs": [
+      "step:s1",
+      "step:s10"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BO"
+      ],
+      [
+       "s:BO"
+      ]
+     ],
+     "reason": "OB is common to the triangles AOB and COB",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s32",
+     "rule": "ax.common",
+     "inputs": [
+      "step:s1",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "s:CO"
+      ],
+      [
+       "s:CO"
+      ]
+     ],
+     "reason": "OC is common to the triangles BOC and DOC",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s33",
+     "rule": "ax.common",
+     "inputs": [
+      "step:s1",
+      "step:s11"
+     ],
+     "result": [
+      "=",
+      [
+       "s:DO"
+      ],
+      [
+       "s:DO"
+      ]
+     ],
+     "reason": "OD is common to the triangles COD and AOD",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
+    },
+    {
+     "id": "s34",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s19",
+      "step:s21"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AOB"
+      ],
+      [
+       "a:BOC"
+      ]
+     ],
+     "reason": "both are right angles, so the angles AOB and COB are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s35",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s21",
+      "step:s24"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BOC"
+      ],
+      [
+       "a:COD"
+      ]
+     ],
+     "reason": "both are right angles, so the angles BOC and DOC are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s36",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s24",
+      "step:s27"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AOD"
+      ],
+      [
+       "a:COD"
+      ]
+     ],
+     "reason": "both are right angles, so the angles COD and AOD are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s37",
+     "rule": "I.4",
+     "inputs": [
+      "step:s1#0",
+      "step:s31",
+      "step:s34",
+      "given:A",
+      "step:s10",
+      "step:s1",
+      "step:s10",
+      "given:C",
+      "step:s1"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:AB"
+       ],
+       [
+        "s:BC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BAO"
+       ],
+       [
+        "a:BCO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ABO"
+       ],
+       [
+        "a:CBO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ABO"
+       ],
+       [
+        "t:BCO"
+       ]
+      ]
+     ],
+     "reason": "AO, OB equal CO, OB and contain equal angles: AB equals CB"
+    },
+    {
+     "id": "s38",
+     "rule": "I.4",
+     "inputs": [
+      "step:s30",
+      "step:s32",
+      "step:s35",
+      "step:s10",
+      "given:C",
+      "step:s1",
+      "given:C",
+      "step:s11",
+      "step:s1"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:BC"
+       ],
+       [
+        "s:CD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:CBO"
+       ],
+       [
+        "a:CDO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BCO"
+       ],
+       [
+        "a:DCO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:BCO"
+       ],
+       [
+        "t:CDO"
+       ]
+      ]
+     ],
+     "reason": "BO, OC equal DO, OC and contain equal angles: BC equals DC"
+    },
+    {
+     "id": "s39",
+     "rule": "I.4",
+     "inputs": [
+      "step:s1#0",
+      "step:s33",
+      "step:s36",
+      "given:A",
+      "step:s11",
+      "step:s1",
+      "given:C",
+      "step:s11",
+      "step:s1"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:AD"
+       ],
+       [
+        "s:CD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:DAO"
+       ],
+       [
+        "a:DCO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ADO"
+       ],
+       [
+        "a:CDO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ADO"
+       ],
+       [
+        "t:CDO"
+       ]
+      ]
+     ],
+     "reason": "CO, OD equal AO, OD and contain equal angles: CD equals AD"
+    },
+    {
+     "id": "s40",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:A",
+      "step:s1",
+      "step:s10"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABO",
+       "a:AOB",
+       "a:BAO"
+      ]
+     ],
+     "reason": "the three angles of the triangle AOB together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s41",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s40",
+      "step:s19"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:ABO",
+       "a:BAO"
+      ]
+     ],
+     "reason": "the angle AOB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s42",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s41"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ABO",
+       "a:BAO"
+      ]
+     ],
+     "reason": "take one right angle from both: the angles OAB and OBA together make one right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s43",
+     "rule": "I.5",
+     "inputs": [
+      "step:s12",
+      "given:A",
+      "step:s10",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABO"
+      ],
+      [
+       "a:BAO"
+      ]
+     ],
+     "reason": "OA equals OB, so the angles OAB and OBA at the base are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s44",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s42",
+      "step:s43"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ABO",
+       "a:ABO"
+      ]
+     ],
+     "reason": "put the angle OBA for its equal OAB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s45",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s42",
+      "step:s43"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BAO",
+       "a:BAO"
+      ]
+     ],
+     "reason": "put the angle OAB for its equal OBA",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s46",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:C",
+      "step:s1",
+      "step:s10"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BCO",
+       "a:BOC",
+       "a:CBO"
+      ]
+     ],
+     "reason": "the three angles of the triangle COB together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s47",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s46",
+      "step:s21"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:BCO",
+       "a:CBO"
+      ]
+     ],
+     "reason": "the angle COB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s48",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s47"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BCO",
+       "a:CBO"
+      ]
+     ],
+     "reason": "take one right angle from both: the angles OCB and OBC together make one right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s49",
+     "rule": "I.5",
+     "inputs": [
+      "step:s28",
+      "step:s10",
+      "given:C",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCO"
+      ],
+      [
+       "a:CBO"
+      ]
+     ],
+     "reason": "OC equals OB, so the angles OCB and OBC at the base are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s50",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s48",
+      "step:s49"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:CBO",
+       "a:CBO"
+      ]
+     ],
+     "reason": "put the angle OBC for its equal OCB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s51",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s48",
+      "step:s49"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BCO",
+       "a:BCO"
+      ]
+     ],
+     "reason": "put the angle OCB for its equal OBC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s52",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:C",
+      "step:s1",
+      "step:s11"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:CDO",
+       "a:COD",
+       "a:DCO"
+      ]
+     ],
+     "reason": "the three angles of the triangle COD together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s53",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s52",
+      "step:s24"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:CDO",
+       "a:DCO"
+      ]
+     ],
+     "reason": "the angle COD is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s54",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s53"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:CDO",
+       "a:DCO"
+      ]
+     ],
+     "reason": "take one right angle from both: the angles OCD and ODC together make one right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s55",
+     "rule": "I.5",
+     "inputs": [
+      "step:s29",
+      "given:C",
+      "step:s11",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CDO"
+      ],
+      [
+       "a:DCO"
+      ]
+     ],
+     "reason": "OC equals OD, so the angles OCD and ODC at the base are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s56",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s54",
+      "step:s55"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:CDO",
+       "a:CDO"
+      ]
+     ],
+     "reason": "put the angle ODC for its equal OCD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s57",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s54",
+      "step:s55"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:DCO",
+       "a:DCO"
+      ]
+     ],
+     "reason": "put the angle OCD for its equal ODC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s58",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:A",
+      "step:s1",
+      "step:s11"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ADO",
+       "a:AOD",
+       "a:DAO"
+      ]
+     ],
+     "reason": "the three angles of the triangle AOD together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s59",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s58",
+      "step:s27"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:ADO",
+       "a:DAO"
+      ]
+     ],
+     "reason": "the angle AOD is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s60",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s59"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ADO",
+       "a:DAO"
+      ]
+     ],
+     "reason": "take one right angle from both: the angles OAD and ODA together make one right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s61",
+     "rule": "I.5",
+     "inputs": [
+      "step:s13",
+      "given:A",
+      "step:s11",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ADO"
+      ],
+      [
+       "a:DAO"
+      ]
+     ],
+     "reason": "OA equals OD, so the angles OAD and ODA at the base are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s62",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s60",
+      "step:s61"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ADO",
+       "a:ADO"
+      ]
+     ],
+     "reason": "put the angle ODA for its equal OAD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s63",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s60",
+      "step:s61"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:DAO",
+       "a:DAO"
+      ]
+     ],
+     "reason": "put the angle OAD for its equal ODA",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s64",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "step:s11",
+      "given:A",
+      "step:s10",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAD"
+      ],
+      [
+       "a:BAO",
+       "a:DAO"
+      ]
+     ],
+     "reason": "O lies inside the angle DAB, so that angle is made up of DAO and OAB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s65",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s63",
+      "step:s45"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BAO",
+       "a:BAO",
+       "a:DAO",
+       "a:DAO"
+      ]
+     ],
+     "reason": "twice OAD and twice OAB together make two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s66",
+     "rule": "ax.halves",
+     "inputs": [
+      "step:s65"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BAO",
+       "a:DAO"
+      ]
+     ],
+     "reason": "halving: the angles OAD and OAB together make one right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s67",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s64",
+      "step:s66"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BAD"
+      ]
+     ],
+     "reason": "so the angle DAB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s68",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:A",
+      "step:s10",
+      "given:C",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABC"
+      ],
+      [
+       "a:ABO",
+       "a:CBO"
+      ]
+     ],
+     "reason": "O lies inside the angle ABC, so that angle is made up of ABO and OBC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s69",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s44",
+      "step:s50"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABO",
+       "a:ABO",
+       "a:CBO",
+       "a:CBO"
+      ]
+     ],
+     "reason": "twice OBA and twice OBC together make two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s70",
+     "rule": "ax.halves",
+     "inputs": [
+      "step:s69"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ABO",
+       "a:CBO"
+      ]
+     ],
+     "reason": "halving: the angles OBA and OBC together make one right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s71",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s68",
+      "step:s70"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ABC"
+      ]
+     ],
+     "reason": "so the angle ABC is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s72",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "step:s10",
+      "given:C",
+      "step:s11",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCD"
+      ],
+      [
+       "a:BCO",
+       "a:DCO"
+      ]
+     ],
+     "reason": "O lies inside the angle BCD, so that angle is made up of BCO and OCD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s73",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s51",
+      "step:s57"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BCO",
+       "a:BCO",
+       "a:DCO",
+       "a:DCO"
+      ]
+     ],
+     "reason": "twice OCB and twice OCD together make two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s74",
+     "rule": "ax.halves",
+     "inputs": [
+      "step:s73"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BCO",
+       "a:DCO"
+      ]
+     ],
+     "reason": "halving: the angles OCB and OCD together make one right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s75",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s72",
+      "step:s74"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BCD"
+      ]
+     ],
+     "reason": "so the angle BCD is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s76",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:C",
+      "step:s11",
+      "given:A",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ADC"
+      ],
+      [
+       "a:ADO",
+       "a:CDO"
+      ]
+     ],
+     "reason": "O lies inside the angle CDA, so that angle is made up of CDO and ODA",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s77",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s56",
+      "step:s62"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ADO",
+       "a:ADO",
+       "a:CDO",
+       "a:CDO"
+      ]
+     ],
+     "reason": "twice ODC and twice ODA together make two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s78",
+     "rule": "ax.halves",
+     "inputs": [
+      "step:s77"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ADO",
+       "a:CDO"
+      ]
+     ],
+     "reason": "halving: the angles ODC and ODA together make one right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s79",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s76",
+      "step:s78"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ADC"
+      ]
+     ],
+     "reason": "so the angle CDA is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.26",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.halves",
+       "ax.subst",
+       "ax.subtract",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "def.right",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s80",
+     "rule": "def.square_from",
+     "inputs": [
+      "given:A",
+      "step:s10",
+      "given:C",
+      "step:s11",
+      "step:s37",
+      "step:s38",
+      "step:s39",
+      "step:s67",
+      "step:s71",
+      "step:s75",
+      "step:s79"
      ],
      "result": [
       "sq",

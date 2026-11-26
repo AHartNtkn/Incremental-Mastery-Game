@@ -58,7 +58,8 @@
        0.639729453
       ]
      },
-     "reason": "take any point E on the same side of AC as D, beyond BD from C"
+     "reason": "take a point E",
+     "free": "any point E for which BD lies inside the angle EBC: the same argument"
     },
     {
      "id": "s2",
@@ -74,6 +75,25 @@
     },
     {
      "id": "s3",
+     "rule": "rec.between",
+     "inputs": [
+      "given:B",
+      "step:s1",
+      "given:D",
+      "given:C"
+     ],
+     "result": "BD",
+     "reason": "BD lies inside the angle EBC",
+     "kind": "decision",
+     "options": [
+      "BE",
+      "BD",
+      "BC"
+     ],
+     "feature": "which of the straight lines BE, BD, BC lies inside the angle made by the other two"
+    },
+    {
+     "id": "s4",
      "rule": "I.13",
      "inputs": [
       "step:s1",
@@ -110,11 +130,11 @@
      }
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "suppose",
      "kind": "suppose",
      "inputs": [
-      "step:s3"
+      "step:s4"
      ],
      "supposed": [
       "line",
@@ -187,6 +207,7 @@
          "I.32.cor1",
          "I.32.ext",
          "I.32.sum",
+         "ax.add",
          "ax.common",
          "ax.doubles",
          "c.I11",
@@ -223,8 +244,10 @@
          "I.32.cor1",
          "I.32.ext",
          "I.32.sum",
+         "ax.add",
          "ax.common",
          "ax.doubles",
+         "ax.subst",
          "ax.trans",
          "c.I11",
          "c.I12",
@@ -257,9 +280,11 @@
          "I.32.cor1",
          "I.32.ext",
          "I.32.sum",
+         "ax.add",
          "ax.cancel",
          "ax.common",
          "ax.doubles",
+         "ax.subst",
          "ax.trans",
          "c.I11",
          "c.I12",
@@ -296,9 +321,12 @@
          "I.32.cor1",
          "I.32.ext",
          "I.32.sum",
+         "ax.add",
          "ax.cancel",
          "ax.common",
          "ax.doubles",
+         "ax.subst",
+         "ax.subtract",
          "ax.trans",
          "c.I11",
          "c.I12",

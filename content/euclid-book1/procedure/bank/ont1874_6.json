@@ -89,7 +89,7 @@
       "given:D"
      ],
      "result": "AD",
-     "reason": "D is nearer AB than C: AD lies inside the angle BAC, so CD produced beyond D meets AB",
+     "reason": "AD lies inside the angle BAC",
      "kind": "decision",
      "options": [
       "AC",
@@ -117,7 +117,9 @@
      "pick": {
       "goal": "=:s",
       "menu": [
+       "ax.add",
        "ax.common",
+       "ax.doubles",
        "c.I1",
        "c.I10"
       ]
@@ -150,13 +152,16 @@
      "pick": {
       "goal": "=:a",
       "menu": [
+       "I.32.cor1",
        "I.32.sum",
        "I.5",
        "I.8",
        "ax.common",
+       "c.I11",
        "c.I12",
        "c.I9",
-       "fig.ang_sum"
+       "fig.ang_sum",
+       "fig.same_angle"
       ]
      }
     },
@@ -164,6 +169,7 @@
      "id": "s4",
      "rule": "g.produce",
      "inputs": [
+      "given:sCD",
       "given:C",
       "given:D"
      ],
@@ -229,11 +235,13 @@
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.common",
        "ax.doubles",
        "c.I11",
@@ -267,13 +275,16 @@
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -304,13 +315,16 @@
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -341,13 +355,16 @@
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -378,7 +395,9 @@
       "goal": "=:s",
       "menu": [
        "I.4",
+       "ax.add",
        "ax.common",
+       "ax.doubles",
        "c.I1",
        "c.I10",
        "c.I3",
@@ -443,13 +462,16 @@
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
@@ -494,13 +516,17 @@
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.26",
+       "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
        "I.4",
        "I.5",
        "I.8",
+       "ax.add",
        "ax.common",
        "ax.doubles",
+       "ax.subst",
        "ax.trans",
        "c.I11",
        "c.I12",
