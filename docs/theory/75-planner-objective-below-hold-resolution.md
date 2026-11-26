@@ -1,6 +1,6 @@
 # 75. What the course planner aims for below the hold budget
 
-**Status:** research (Claude, 2026-11-26); the proposed rule awaits an independent review before it is adopted (CLAUDE.md rule 3). The rule is in §6: below the
+**Status:** research (Claude, 2026-11-26); revised for review 1 (F1–F7); the proposed rule awaits an independent re-review before it is adopted (CLAUDE.md rule 3). The rule is in §6: below the
 hold budget, the planner scores its rollouts without a discount, as the
 average-reward improvement step on the basket rule, and values each leaf
 by that rule's relative value. Governs: game/src/core/value.ts and
@@ -45,171 +45,256 @@ bound exists.
   itself with no extras. π is the continuation the rollouts follow
   (`continuation` in `planner.ts`).
 - **What is certified.** Every policy in Π_B has gain at least g\_
-  against every player. The gaps to the upper bound N are 0.05, 0.20 and
-  0.15 nodes on L1, L2 and L3 (problem 49 Q2(a)).
+  against every player, where g\_ is whichever certificate of problem 49
+  Q2(a) applies (`course-schedule.ts`):
+  - the bound with gaps of 0.05, 0.20 and 0.15 nodes to the upper bound N
+    on L1, L2 and L3 when P ≤ 6;
+  - the weaker arity-one bound when P > 6.
 - **Planner shape.** At most seven candidate first days, H-day rollouts
   with H = 10 and eight samples each (`planner.ts`; game/README choice 5,
   a stopgap).
+- **The status quo (O0) as the game runs it.** The rollouts score
+  discounted daily integrals at δ = 1/180 and end with note 41 §3's leaf
+  (L + U)/2 (`evaluate` in `planner.ts`, `value.ts`).
 
-## 2. The objective ranks the planner's class
+Review 1 of this note
+([docs/reviews/theory/75-planner-objective-below-hold-review-1.md](../reviews/theory/75-planner-objective-below-hold-review-1.md))
+found F1–F8. §§2–6 below answer F1–F7. F8 belongs to the adopting commit.
+
+## 2. The objective ranks the policies it can expand
 
 A4 of the abandoned request measured bias against g\*. That is note 49
 §4's definition, which applies to gain-optimal policies only. Blackwell's
 criterion, the one note 46 adopts, does not compare policies that way. It
 compares two policies directly: π₁ is preferred to π₂ when its discounted
-value is larger for every discount factor β close enough to 1. For
-policies whose values have the Laurent expansion
+value is larger for every discount factor β close enough to 1.
 
-    v_β(π) = g(π)/(1 − β) + h(π) + o(1)    as β → 1
+Suppose a policy's values have the Laurent expansion
 
-(Puterman 1994, §8.2, for finite models; the general-state form below
-follows from the bounded Poisson solution of §3), that comparison is
-lexicographic in (g(π), h(π)). Here h(π) is the bias relative to π's own
-gain. So the criterion ranks any two policies in Π_B:
-- the larger gain first;
-- at equal gain, the larger bias relative to that common gain.
+    v_β(π) = g(π)/(1 − β) + h(π) + o(1)    as β → 1.
 
-It does not need either policy to reach g\*. The −∞ of A4 is what
-results from centring both policies on g\* instead. It is not the order
-note 46 adopts.
+This holds in finite models by Puterman 1994 §8.2, and for the basket rule
+π it holds in the Abel sense by §3. For two such policies, the comparison
+is lexicographic in (g, h), with h each policy's bias relative to its own
+gain. At equal gain this equals the bias relative to the common gain.
+Neither policy needs to reach g\*. The −∞ of A4 comes from centring both
+policies on g\* instead, and that is not the order note 46 adopts.
 
-So below the hold budget the planner aims at the same objective. Within
-the class it is allowed, it seeks the greatest gain, and then the greatest
-bias at that gain. This adds no new criterion and no parameter. It is
-note 46's order applied to the policies the planner may run.
+**Scope (F6).** Π_B also contains history-dependent policies, the sampled
+planner among them. Their discounted values need not expand this way, and
+their averages need not converge. For those, the criterion's first level
+is read as the lower long-run average, liminf (1/T) E Σ_{t<T} r_t, which is
+how note 49 Q2(a) states gain certificates. §4 bounds the planner by that
+quantity. The bias level is defined only for policies with an expansion.
+
+So below the hold budget the planner aims at the same objective as above
+it. It seeks the greatest gain the class allows, then the greatest bias at
+that gain where bias is defined. This adds no criterion and no parameter.
+§6.1 states it as the aim. §4 proves only the gain part for the rule of
+§6.2 (F2).
 
 ## 3. The basket rule has a bounded relative value
 
 Fix a regime-L course and budget. After acquisition, π is open-loop: what
-it reviews on a day depends only on the calendar phase. Component draws
-are independent, and each unit's update depends only on its own outcome.
-So given the schedule, the units' memories are independent Markov chains.
-Each unit is reviewed at intervals of 2 to P = 2b days (b baskets), and
-its stability stays at or above the protected floor 1/20 (problem 49
-Q2(a), "A common floor").
+it reviews on a day depends only on the calendar phase φ = t mod P, with
+P = 2b and b the number of baskets. Component draws are independent
+(`applyDay` draws each unit once a day), and each unit's update depends
+only on its own outcome. So given the schedule, the units' memories are
+independent Markov chains. Every unit is reviewed at intervals of 2 to P
+days, and its stability stays at or above the protected floor 1/20
+(problem 49 Q2(a), "A common floor"). The day lattice judges a review k
+days after the last one at age k − 1, and the bounds below use age ≤ P,
+which is conservative.
+
+**The chain is periodic (F3).** The state includes φ, which advances
+deterministically mod P. So the chain under π has period P, and the
+argument runs on its **P-skeleton** started at a fixed phase.
 
 - **An atom.** Clipping at the cap C = 3650 makes "stability exactly C,
-  reviewed at a given phase" a single state. From any protected state, a
+  at a given phase and age" a single state. From any protected state, a
   fixed number m of successive positive-age Goods resets stability to C
-  (problem 49 research note, "No inactive unit…", fixed difficulty). At an
-  interval of at most P days each Good has probability at least
-  R(1/20, P) > 0.
-- **A joint atom.** Over a window of mP·b days, every unit gets m Goods
-  with probability at least R(1/20, P)^(m·n) > 0. The whole course then
-  sits at one fixed state for that phase. This holds uniformly in the
-  start. That is Doeblin's condition, so the chain under π is uniformly
-  ergodic (Meyn and Tweedie 2009, Theorem 16.0.2).
+  (problem 49 research note, "No inactive unit…", fixed difficulty).
+  After that, further Goods keep it at C.
+- **Doeblin on the skeleton (F4).** Work on the set of states reached at
+  least one full cycle after acquisition, where every age is at most P and
+  every stability is at least 1/20. The chain enters this set within P
+  days of acquisition's end and never leaves it. Take a window of mP
+  days, a multiple of P. Each unit is reviewed at least m times in it, and the course has
+  at most n·mP/2 reviews in it, since reviews are at least two days apart.
+  Every review is at an age of at most P, so it succeeds with probability
+  at least R(1/20, P). If every review in the window succeeds, every unit
+  ends at C with an age fixed by the schedule. That is one joint state.
+  So from every start at phase φ, this state is reached with probability
+  at least
+
+      κ = R(1/20, P)^(n·mP/2) > 0.
+
+  Every review must succeed, because a lapse between Goods undoes the
+  reset. κ does not depend on the start, so the skeleton satisfies
+  Doeblin's condition and **the P-skeleton is uniformly ergodic** (Meyn
+  and Tweedie 2009, Theorem 16.0.2, applied to the skeleton, which is
+  aperiodic because it has an atom it returns to with positive
+  probability in one step).
 - **Acquisition.** Acquisition ends in finite mean time under every player
   (problem 49 Q2(a), "Acquisition"), and from its end the argument above
   applies.
 
-So π has a gain g(π) that does not depend on the start, and the Poisson
-equation
+**Consequences.**
+- Under π there are periodic stationary laws μ_0, …, μ_{P−1}, with
+  μ_{φ+1} = μ_φ P_π. Each is a product over units, because the units are
+  independent.
+- The gain g(π) = (1/P) Σ_φ μ_φ(r) does not depend on the start. Here
+  r(x) = Σ_v ∫₀¹ ∏_{u∈K(v)} R_u is the day's reward.
+- The Poisson equation
 
-    h(x) = E[ r(x) − g(π) + h(X₁) | x, π ]
+      h(x) = r(x) − g(π) + E[h(X₁) | x, π]
 
-has a bounded solution h, unique up to an additive constant (Meyn and
-Tweedie 2009, ch. 17). Here r(x) is the day's reward Σ_v ∫₀¹ ∏_{u∈K(v)}
-R_u. This h is π's relative value.
+  has a bounded solution on the whole state (phase included), unique up
+  to one additive constant. Sum the skeleton's bounded solution over a
+  cycle (Meyn and Tweedie 2009, ch. 17). The discounted values then
+  expand as in §2 in the Abel sense.
+
+κ is far too small to use numerically, as §5 says. It only shows that h
+is bounded.
 
 ## 4. The improvement step and what it guarantees
 
-Let π′ choose, on each day, among candidates that include π's own first
-day, the candidate a that maximizes
+Let π′ choose each day, among candidates that include π's own first day,
+the candidate a that maximizes
 
     Q(x, a) = E[ r(x, a) − g(π) + h(X₁) | x, a ],
 
-with the expectation taken against the worst player pick, as the planner
-does now (note 47). Then follow π′ from the next state. By the choice of
-a, Q(x, π′(x)) ≥ Q(x, π(x)) = h(x) along every path. Sum over t < T and
-take expectations:
+against the worst player pick. Then define Δ_t = Q(X_t, A_t) − h(X_t),
+where A_t is π′'s choice and X_t is the state under π′ against any player.
+Telescoping the Poisson equation gives
 
-    E Σ_{t<T} r_t ≥ T·g(π) + h(x) − E h(X_T).
+    E Σ_{t<T} r_t = T·g(π) + h(x) − E h(X_T) + E Σ_{t<T} Δ_t.        (1)
 
-h is bounded, so the long-run average of π′ is at least g(π). If each
-day's score is computed only within ε, the same sum gives at least
-g(π) − ε. This is Howard's policy-improvement step for the average
-criterion (Puterman 1994, §8.6), and the proof above needs only a bounded
-h. The player matters in two places:
-- the first day's pick is scored against the worst pick;
-- the continuation's lesson order is the one π, and the rollouts, assume.
+The sign of Δ_t depends on the phase of play (F5):
 
-Against a player who picks differently later, g\_ still holds, because
-every policy in Π_B keeps that certificate.
+- **After acquisition.** The player has no choice, so Q(x, π(x)) = h(x)
+  by the Poisson equation. π′ maximizes Q over a set that contains π's
+  day, so Δ_t ≥ 0.
+- **During acquisition.** The player picks among the offered lessons, and
+  h assumes π's lesson order, so Q(x, π(x)) under the worst pick may fall
+  below h(x). Whatever the action and the pick, r ≥ 0 gives
 
-A discounted step, scored by v_δ(π) at δ = 1/180, guarantees a larger
-discounted value than π. It gives no bound on the gain against g(π),
-because a positive discount can trade gain for transient reward (the
-resolution of 48, summarized in note 46 §6). So the undiscounted step guarantees gain at least
-g(π), and in the exact case bias at equal gain. The discounted step
-guarantees neither. By note 46 §7 it is also inadmissible without a loss
-bound. This separates the two options that request A4 compared.
+      Δ_t ≥ −g(π) − osc(h) ≥ −(N + osc(h)).
 
-**Rollouts estimate Q exactly.** All candidates' rollouts last the same
-H days and follow π after the first day. By the Poisson equation,
+  The number of acquisition days has finite mean E τ_acq under π′ and
+  every player (problem 49 Q2(a), whose argument lets the scheduler and
+  the player change their choices each day).
+
+So E Σ_{t<T} Δ_t ≥ −(N + osc(h))·E τ_acq. With h bounded, (1) gives
+
+    liminf (1/T) E Σ_{t<T} r_t ≥ g(π).
+
+If each post-acquisition day's choice is within ε of the best Q in
+expectation, the bound is g(π) − ε. This is Howard's improvement step for
+the average criterion (Puterman 1994, §8.6), proved here directly from a
+bounded h.
+
+**No bias claim (F2).** Puterman §8.6 improves the bias only with a tie
+rule (keep π's action wherever it attains the maximum) and a single
+recurrent class under π′. Here π′'s extras depend on the joint state, so
+§3's independence does not carry over to π′, and its recurrence is not
+shown. This note therefore claims gain only. Greatest bias at equal gain
+remains the aim of §2, not a property of the rule.
+
+**Rollouts estimate Q.** All candidates' rollouts last the same H days and
+follow π after the first day (`continuation` = `courseActions`). By the
+Poisson equation,
 
     E[ Σ_{t<H} (r_t − g(π)) + h(X_H) ] = Q(x, a).
 
-The term H·g(π) is the same for every candidate, so the score
+The term H·g(π) is common to every candidate, so the score
+Σ_{t<H} r_t + h(X_H) ranks candidates exactly as Q does. Sampling adds
+noise, which belongs to ε.
 
-    Σ_{t<H} r_t + h(X_H)
-
-ranks candidates exactly as Q does, and g(π) is not needed. Sampling adds
-only noise, as it does now.
+**Why the discounted status quo is not admissible, and this step is
+(F7).** O0 scores discounted integrals with note 41 §3's (L + U)/2 leaf.
+That leaf is not v_δ(π), so O0 does not even guarantee a larger
+discounted value than π, and still less a gain against g(π). A positive
+discount can trade gain for transient reward (the resolution of 48,
+summarized in note 46 §6). Neither option has a certified error today,
+but the two errors differ in kind:
+- **The undiscounted step's error is numerical.** It comes from the grid,
+  the truncation and the samples, and goes to zero with computation, so
+  the exact step is the objective's own improvement step and §4's bound
+  holds in the limit.
+- **The discount's error is structural.** It does not vanish with
+  computation, and no stated bound on it exists, which is what note 46 §7
+  requires before a discount is admissible.
 
 ## 5. Computing h at a leaf
 
-**Maintenance leaves** (every node learned). The units are independent
-under π, so
+h is fixed up to **one** constant across all phases (F1). Set
+μ_0(h) = 0. The Poisson equation, averaged over μ_φ, gives the phase
+offsets
 
-    h(x) − h(y) = Σ_v Σ_{t≥0} ∫₀¹ [ ∏_{u∈K(v)} m_u(t+s | x) − ∏_{u∈K(v)} m_u(t+s | y) ] ds,
+    c_φ := μ_φ(h) = − Σ_{k<φ} ( μ_k(r) − g(π) ),    φ = 0, …, P − 1,
 
-where m_u(τ | x) is unit u's expected recall at time τ from its state in
-x, and y is any fixed reference state at the same phase. The planner needs
-h only up to a constant, so one fixed y per phase suffices. Each m_u
-comes from a one-dimensional chain: stability on [1/20, C], with reviews
-at the phase-determined dates. It can be tabulated once per course and
-budget on a stability grid, for each phase and start age. The sum
-converges because of §3's uniform ergodicity. The truncation point and
-the grid set the numerical error.
+which are consistent around the cycle because Σ_{k<P}(μ_k(r) − g(π)) = 0.
 
-**Acquisition leaves.** Extend the rollout under π until acquisition
-ends, at a time τ with finite mean, and add the maintenance value there:
+**Maintenance leaves** (every node learned, phase φ). Then
+
+    h(x) = c_φ + Σ_{t≥0} [ E_x r_t − μ_{φ+t}(r) ],
+
+where E_x r_t = Σ_v ∫₀¹ ∏_{u∈K(v)} m_u(t+s | x) ds by independence, and
+m_u(τ | x) is unit u's expected recall at time τ from its state in x. The
+series compares x with the stationary law at the same phase, so it
+converges by §3: its terms shrink geometrically on the skeleton.
+
+Each m_u, and each unit's periodic stationary mean recall, comes from a
+one-dimensional chain: stability on [1/20, C], with reviews at the
+phase-determined dates. It can be tabulated once per course and budget on
+a stability grid, for each phase and start age. μ_φ(r) is a product of
+these stationary means within each node, by independence, and g(π) is
+their phase average.
+
+**Acquisition leaves.** Extend the rollout under π until acquisition ends,
+at a time τ with finite mean, and add the maintenance value there at the
+phase of X_τ:
 
     h(x) = E[ Σ_{t<τ} (r_t − g(π)) + h(X_τ) ]
 
-(optional stopping, with h bounded and E τ < ∞). τ differs between
-rollouts, so g(π) is needed here. It is the phase-average of the per-node
-products of the units' periodic stationary mean recalls, read from the
-same tables as the limit of m_u.
+(optional stopping, with h bounded and E τ < ∞). With the offsets c_φ
+fixed above, a rollout that ends acquisition at a different phase is
+charged on the same scale. Without them, a phase-dependent constant would
+bias the ranking.
 
 **What is not yet certified.** The truncation and grid errors have no
-proved bound yet, and the Doeblin constant of §3 is far too small to give
-a usable one. So the per-day score error ε of §4 is not certified. The
-day log keeps reporting the gain bound N − g\_, and reports no bias-loss
-bound in regime L, until a certified error for ĥ exists. That is a
-computation for the builder, not a question for the objective.
+proved bound yet, and κ is too small to give a usable one. So the error ε
+of §4 is not certified. The day log keeps reporting the gain bound g\_,
+and reports no bias-loss bound in regime L, until a certified error for ĥ
+exists. That is a computation for the builder, not a question for the
+objective.
 
 ## 6. Rule
 
 Below the hold budget, when every lesson fits (regime L):
-1. **Objective.** The planner seeks the greatest gain within Π_B, then
-   the greatest bias at that gain (§2). This is note 46's criterion, with
-   no added parameter.
+1. **Aim.** The planner seeks the greatest gain within Π_B, then the
+   greatest bias at that gain where bias is defined (§2). This is note
+   46's criterion, with no added parameter. Only the gain part is
+   guaranteed by the rule below.
 2. **Scoring.** Each candidate first day is scored by H-day rollouts under
    the basket rule π, without a discount: the sum of daily rewards plus
    h(X_H), where h is π's relative value, against the worst pick on the
    first day (§4). The candidates always include π's own first day (the
    required basket, or π's lesson during acquisition), since §4's bound
    compares against it. δ is not used in regime L.
-3. **Leaf value.** Use §5. At a maintenance leaf, use the per-unit
-   independence formula. At an acquisition leaf, extend the rollout under
-   π to the end of acquisition, centre on g(π), and then apply the
-   maintenance formula.
-4. **Guarantee.** With exact scores, the planner's gain is at least g(π).
-   Whatever the scoring error, g\_ holds against every player (problem 49
-   Q2(a)). The day log changes only once a certified error bound for ĥ
-   exists (§5).
+3. **Leaf value.** Use §5, with h fixed up to one constant through the
+   phase offsets c_φ. At a maintenance leaf, use the per-unit independence
+   formula. At an acquisition leaf, extend the rollout under π to the end
+   of acquisition, centre on g(π), and then apply the maintenance formula.
+4. **Guarantee.**
+   - With exact post-acquisition scores, the planner's lower long-run
+     average is at least g(π) against every player, and at least
+     g(π) − ε with per-day error ε.
+   - Whatever the scoring error, g\_ holds against every player (problem
+     49 Q2(a)).
+   - The day log changes only once a certified error bound for ĥ exists
+     (§5).
 5. **Outside both regimes** (budgets below B_lesson), nothing here
    applies, and δ stays provisional there.
 
