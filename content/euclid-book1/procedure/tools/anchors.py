@@ -2,21 +2,20 @@
 
     python3 content/euclid-book1/procedure/tools/anchors.py
 
-Split. Every step type the bank's traces use, base excluded, is an
-execution, an inference or a recognition (or the supposing of a scope).
-Those are never merged (§7.15 item 9, §7.17 item 2): each has a separating
-problem, its own single-step problem. So every step type is its own atom
-and no merge needs a stopping certificate.
+Split and anchor are procedure/construct.py's (construct.split and
+construct.anchor_order, the one implementation of §7.3 steps 3-4 for every
+subject; note 56). Every step type is its own atom: executions, inferences
+and recognitions are never merged (§7.15 item 9, §7.17 item 2). The order
+uses sampled problems first and asks for a written anchor only where no
+sampled problem isolates an atom on top of those already placed.
 
-Anchor. An anchor of atom a is a problem whose atoms are a and atoms that
-come earlier. A problem asking for one application of a's rule on given
-premises has the atom set {a}, so it anchors a at any place in the order.
-For each atom this writes that problem, taken from the first occurrence of
-the rule in the bank (problems in id order, steps in trace order): the
+This file supplies only the written anchor (`write` below): one
+application of the rule on given premises, taken from the step's
+occurrence on the row the construction names (or, when that occurrence
+reads a supposed position, the first usable occurrence in the bank): the
 step's inputs become the givens, with the figure the step was taken in, and
 the step is the whole worked solution. Supposing a scope cannot be a single
-step (its argument has steps of its own), so it is anchored by a bank
-problem whose other atoms all come earlier, and it is placed last.
+step: the construction anchors it by a sampled problem.
 
 Writes bank/anchor.<rule>.json, the anchor families in
 domain/families.json (kind "anchor", checker "anchor"), split.json and
@@ -30,6 +29,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 PROC = HERE.parent
 sys.path.insert(0, str(HERE))
 from trace import P  # noqa: E402
+sys.path.insert(0, str(PROC.parents[2] / "procedure"))
+import construct  # noqa: E402
 
 
 def occurrences(q):
@@ -70,26 +71,40 @@ def points_in(v):
     return set()
 
 
+def _usable(vals):
+    # a supposed position is an input only inside its scope (note 52)
+    return not any(isinstance(v, list) and v and isinstance(v[0], str) and v[0] in P.POSITIONAL_FACTS for v in vals)
+
+
+def _matches(st, t):
+    if t.startswith("pick:"):
+        pk = st.get("pick")
+        return isinstance(pk, dict) and f"pick:{pk.get('goal')}:{st.get('rule')}" == t
+    return st.get("rule") == t
+
+
 def main():
+    for f in (PROC / "bank").glob("anchor.*.json"):
+        f.unlink()
     bank = {}
     for f in sorted((PROC / "bank").glob("*.json")):
         q = json.loads(f.read_text())
-        if not q["id"].startswith("anchor."):
-            bank[q["id"]] = q
+        bank[q["id"]] = q
     fams = [f for f in json.loads((PROC / "domain" / "families.json").read_text()) if f.get("kind") != "anchor"]
-    first = {}
-    for qid in sorted(bank):
+    rws = construct.rows([bank[k] for k in sorted(bank)], P)
+    spl = construct.split(rws, P)
+
+    def write(atom, row, t):
+        if t == "suppose":
+            return None     # a scope has steps of its own: no single-step anchor (note 51)
+        qid, method = row.split("/", 1)
         q = bank[qid]
-        for st, vals, fig in occurrences(q):
-            r = st["rule"]
-            if r in P.BASE or r in first:
-                continue
-            if any(isinstance(v, list) and v and isinstance(v[0], str) and v[0] in P.POSITIONAL_FACTS for v in vals):
-                continue      # a supposed position is an input only inside its scope (note 52)
-            first[r] = (qid, st, vals, fig)
-    for f in (PROC / "bank").glob("anchor.*.json"):
-        f.unlink()
-    for r, (qid, st, vals, fig) in sorted(first.items()):
+        occ = [o for o in occurrences({**q, "traces": [x for x in q["traces"] if x.get("method", "?") == method]})
+               if _matches(o[0], t) and _usable(o[1])]
+        if not occ:
+            occ = [o for k in sorted(bank) for o in occurrences(bank[k]) if _matches(o[0], t) and _usable(o[1])]
+            qid = next(k for k in sorted(bank) if any(_matches(o[0], t) and _usable(o[1]) for o in occurrences(bank[k])))
+        st, vals, fig = occ[0]
         where = {**{k: v for k, v in bank[qid]["givens"].items() if P.is_point(v)}, **(fig or {})}
         givens, refs, nf, no = {}, [], 0, 0
         for v in vals:
@@ -107,32 +122,29 @@ def main():
             for k in points_in(v):
                 if k not in givens and k in where:
                     givens[k] = where[k]
-        step = {k: st[k] for k in ("rule", "result", "reason") if k in st}
-        step = {"id": "s1", "rule": r, "inputs": refs, **{k: v for k, v in step.items() if k != "rule"}}
-        for k in ("kind", "options", "feature"):
+        step = {"id": "s1", "rule": st["rule"], "inputs": refs, **{k: st[k] for k in ("result", "reason") if k in st}}
+        for k in ("kind", "options", "feature", "pick", "free"):
             if k in st:
                 step[k] = st[k]
-        aid = f"anchor.{r}"
-        (PROC / "bank" / f"{aid}.json").write_text(json.dumps(
-            {"id": aid, "family": aid, "item": None, "anchor_of": r, "taken_from": qid, "params": {},
-             "givens": givens, "traces": [{"method": "one_step", "steps": [step]}]}, indent=1, ensure_ascii=False) + "\n")
-        fams.append({"id": aid, "kind": "anchor", "rule": r, "givens": sorted(givens),
-                     "requested": f"one application of {r} on given premises (P step 4 anchor, outside the support of D)",
+        if not t.startswith("pick:"):
+            step.pop("pick", None)   # one application of the rule on its premises: no rival to pick among
+        aid = f"anchor.{atom}"
+        problem = {"id": aid, "family": aid, "item": None, "anchor_of": st["rule"], "written_anchor": atom,
+                        "taken_from": qid, "params": {}, "givens": givens,
+                        "traces": [{"method": "one_step", "steps": [step]}]}
+        fams.append({"id": aid, "kind": "anchor", "rule": st["rule"], "givens": sorted(givens),
+                     "requested": f"one application of {st['rule']} on given premises (P step 4 anchor, outside the support of D)",
                      "params": {}, "constraints": [], "fixed": {}, "checker": "anchor"})
+        return problem
+
+    an = construct.anchor_order(rws, construct.atom_of(spl), write, P)
+    written = an["problems"]
+    for q in written:
+        (PROC / "bank" / f"{q['id']}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
     (PROC / "domain" / "families.json").write_text(json.dumps(fams, indent=1, ensure_ascii=False) + "\n")
-    rules = sorted(first)
-    atoms = {f"A:{r}": {"steps": [r]} for r in rules}
-    order = [f"A:{r}" for r in rules]
-    anchors = {f"A:{r}": f"anchor.{r}" for r in rules}
-    supposing = sorted(qid for qid, q in bank.items()
-                       if any(st.get("kind") == "suppose" for t in q["traces"] for st in t["steps"]))
-    if supposing:
-        atoms["A:suppose"] = {"steps": ["suppose"]}
-        order.append("A:suppose")
-        anchors["A:suppose"] = supposing[0]
-    (PROC / "split.json").write_text(json.dumps({"atoms": atoms}, indent=1) + "\n")
-    (PROC / "anchors.json").write_text(json.dumps({"order": order, "anchors": anchors}, indent=1) + "\n")
-    print(f"{len(atoms)} atoms; {len(rules)} single-step anchors written; supposing anchored by {supposing[:1]}")
+    (PROC / "split.json").write_text(json.dumps(spl, indent=1) + "\n")
+    (PROC / "anchors.json").write_text(json.dumps({"order": an["order"], "anchors": an["anchors"]}, indent=1) + "\n")
+    print(f"{len(spl['atoms'])} atoms; {len(an['order']) - len(written)} anchored by sampled problems; {len(written)} anchors written")
 
 
 if __name__ == "__main__":

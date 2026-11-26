@@ -64,109 +64,23 @@ Usage:  python3 procedure/check.py content/<subject> [--stage translate]
         and their gates require --stage translate.
 Exit 0 when compliant, 1 otherwise, with every failure listed.
 """
-import csv, importlib.util, inspect, itertools, json, pathlib, sys
+import csv, inspect, itertools, json, pathlib, sys
 
-ROLES_NEVER_MERGED = {"execute", "infer", "recognize"}
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import construct  # noqa: E402
+from construct import ConstructionError, ROLES_NEVER_MERGED  # noqa: E402,F401
+
 ROLES_NEVER_MEDIUM = {"choose", "recognize", "infer", "scope"}
 CONVENTIONS = ("carriers", "readers", "drag_templates", "field_templates", "canvas",
                "error_model", "able_law", "blind_law", "bounds")
 
 
 def load_productions(path):
-    spec = importlib.util.spec_from_file_location("productions", path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
+    """The subject's signature with B derived from the gestures (construct.signature)."""
+    return construct.signature(pathlib.Path(path).parent)
 
 
-def _score(tys, lays):
-    """§7.18 rule 11's order on a joint build (types: rule -> candidate; layouts: family -> candidate)."""
-    if any(c.get("e", 0) <= 0 for c in tys.values()):
-        return None
-    for l in lays.values():
-        if any(tys[r]["template"] != t for r, t in (l.get("requires") or {}).items() if r in tys):
-            return None
-        if l.get("feasible") is False:
-            return None
-    drags = sum(1 for c in tys.values() if c["mode"] == "drag")
-    fields = sum(1 for c in tys.values() if c["mode"] == "entry")
-    return (sum(l.get("auxiliary_families", 0) for l in lays.values()), -drags, fields,
-            -min(c["e"] for c in tys.values()),
-            max((l.get("medium_commits", 0) for l in lays.values()), default=0),
-            max((l.get("sentences", 0) for l in lays.values()), default=0),
-            sum(l.get("cert_cost", 0) for l in lays.values()))
-
-
-def _code(tys, lays):
-    return json.dumps([{r: [c["mode"], c["template"]] for r, c in sorted(tys.items())},
-                       {f: l["id"] for f, l in sorted(lays.items())}], sort_keys=True)
-
-
-def joint_best(ct, cl, rules, fams, limit=1_000_000):
-    """The least joint build under _score, ties by _code. Returns (key, types, layouts), None when no
-    build is feasible, or "too many" when brute force is needed and exceeds the limit.
-
-    When no layout requires a template, types and layouts do not interact: the order is
-    (aux[L], drags[T], fields[T], min e[T], max commits[L], max sentences[L], cert[L], code T, code L),
-    and the least of a product of independent sets in such an order is the least T with the least L.
-    Each component is then decided exactly: per-type choices for drags and fields (every type with a
-    feasible drag takes one), the minimum e as a bottleneck (e* = the least over types of the best e
-    within the type's mode; then any candidate with e ≥ e*), per-family choices for the sums and
-    bottlenecks for the maxima in order, and per-entry least codes (the code is compared entry by entry
-    in key order, so its least is the per-entry least). procedure/tests/test_check.py checks this against
-    brute force."""
-    if not any(l.get("requires") for f in fams for l in cl[f]):
-        tys = {}
-        ok = {r: [c for c in ct[r] if c.get("e", 0) > 0] for r in rules}
-        if any(not ok[r] for r in rules):
-            return None
-        for r in rules:
-            mode = "drag" if any(c["mode"] == "drag" for c in ok[r]) else "entry"
-            ok[r] = [c for c in ok[r] if c["mode"] == mode]
-        if rules:
-            e_star = min(max(c["e"] for c in ok[r]) for r in rules)
-            for r in rules:
-                tys[r] = min((c for c in ok[r] if c["e"] >= e_star), key=lambda c: json.dumps([c["mode"], c["template"]]))
-        okl = {f: [l for l in cl[f] if l.get("feasible") is not False] for f in fams}
-        if any(not okl[f] for f in fams):
-            return None
-        for f in fams:
-            a = min(l.get("auxiliary_families", 0) for l in okl[f])
-            okl[f] = [l for l in okl[f] if l.get("auxiliary_families", 0) == a]
-        for key in ("medium_commits", "sentences"):
-            if fams:
-                bound = max(min(l.get(key, 0) for l in okl[f]) for f in fams)
-                for f in fams:
-                    okl[f] = [l for l in okl[f] if l.get(key, 0) <= bound]
-        lays = {}
-        for f in fams:
-            c = min(l.get("cert_cost", 0) for l in okl[f])
-            lays[f] = min((l for l in okl[f] if l.get("cert_cost", 0) == c), key=lambda l: json.dumps(l["id"]))
-        sc = _score(tys, lays)
-        return None if sc is None else ((sc, _code(tys, lays)), tys, lays)
-    n = 1
-    for r in rules:
-        n *= len(ct[r])
-    for f in fams:
-        n *= len(cl[f])
-    if n > limit:
-        return "too many"
-    return brute_best(ct, cl, rules, fams)
-
-
-def brute_best(ct, cl, rules, fams):
-    best = None
-    for tchoice in itertools.product(*[ct[r] for r in rules]):
-        tys = dict(zip(rules, tchoice))
-        for lchoice in itertools.product(*[cl[f] for f in fams]):
-            lays = dict(zip(fams, lchoice))
-            sc = _score(tys, lays)
-            if sc is None:
-                continue
-            key = (sc, _code(tys, lays))
-            if best is None or key[0] < best[0][0] or (key[0] == best[0][0] and key[1] < best[0][1]):
-                best = (key, tys, lays)
-    return best
+joint_best, brute_best = construct.joint_best, construct.brute_best
 
 
 class Checker:
@@ -331,13 +245,15 @@ class Checker:
         return res
 
     def bank(self, fams, P):
-        rows = {}
+        rows, rows_seq, written = {}, {}, {}
+        self.rows_seq, self.written_rows, self.problems, self.P = rows_seq, written, {}, P
         files = sorted((self.proc / "bank").glob("*.json")) if (self.proc / "bank").exists() else []
         if not files:
             self.fail("Trace: procedure/bank/ has no problems (P step 2 reads the sampled bank)")
         for f in files:
             q = json.loads(f.read_text())
             qid = q.get("id", f.stem)
+            self.problems[qid] = q
             if q.get("family") not in fams:
                 self.fail(f"Trace: problem {qid} names no family of the domain (P step 1 comes first)")
                 continue
@@ -363,79 +279,59 @@ class Checker:
                 elif last in res and not chk(env["given"], q.get("params", {}), res[last], **(
                         {"family": fam, "steps": steps} if "family" in inspect.signature(chk).parameters else {})):
                     self.fail(f"Trace: {where} final result fails the family's checker ✓ (§7.16 rule 2)")
-                # row (problem, method): the step types it uses, calls counted as the callee node;
-                # the steps of a supposition's argument are steps the learner takes (note 51)
-                def kinds(sts):
-                    out = set()
-                    for s in sts:
-                        if s.get("kind") == "suppose":
-                            out.add("suppose")      # supposing the contrary is itself a step taken
-                            out |= kinds(s.get("expansion") or [])
-                        elif s.get("kind") == "call":
-                            out.add("node:" + s["node"])
-                        elif s.get("rule") not in P.BASE:
-                            out.add(s.get("rule"))
-                        if isinstance(s.get("pick"), dict):
-                            # note 54 C2: the choice is its own step type, keyed by goal and option
-                            out.add(f"pick:{s['pick'].get('goal')}:{s.get('rule')}")
-                    return out
-                rows[where] = kinds(steps)
+                # row (problem, method): the step types it uses (construct.step_types, the one definition)
+                rows[where] = set(construct.step_types(steps, P))
+                rows_seq[where] = construct.step_types(steps, P)
+                if q.get("written_anchor"):
+                    written[where] = q["written_anchor"]
         return rows
 
-    # ---- step 3: split, step 4: anchors
+    # ---- step 3: split, step 4: anchors. Both are constructions (construct.split, construct.anchor_order);
+    # the check reproduces them from the stored traces and compares (note 56 §2).
     def split(self, rows, P):
         p = self.proc / "split.json"
         if not p.exists():
-            self.fail("Split: procedure/split.json is missing (P step 3)")
+            self.fail("Split: procedure/split.json is missing (P step 3); write it with construct.split")
             return {}
-        atoms = json.loads(p.read_text())["atoms"]
-        sigma = set().union(*rows.values()) if rows else set()
-        sigma = {x for x in sigma if not x.startswith("node:")}
-        seen = {}
-        for a, blk in atoms.items():
-            for s in blk["steps"]:
-                if s in seen:
-                    self.fail(f"Split: step type {s} is in two atoms ({seen[s]}, {a})")
-                seen[s] = a
-                if s not in sigma:
-                    self.fail(f"Split: atom {a} names step type {s}, which no stored trace uses (units come only from traces)")
-            if len(blk["steps"]) > 1:
-                sup = {s: frozenset(r for r, ts in rows.items() if s in ts) for s in blk["steps"]}
-                if len(set(sup.values())) > 1:
-                    self.fail(f"Split: atom {a} merges step types the bank already separates")
-                if not str(blk.get("certificate", "")).strip():
-                    self.fail(f"Split: atom {a} merges {len(blk['steps'])} step types without a stopping certificate (§7.4 (A); §7.17 item 2)")
-                roles = {P.PRODUCTIONS.get(s, {}).get("role") for s in blk["steps"]}
-                if roles & ROLES_NEVER_MERGED:
-                    self.fail(f"Split: atom {a} merges an execution, inference or recognition (§7.15 item 9)")
-        for s in sorted(sigma - set(seen)):
-            self.fail(f"Split: step type {s} occurs in the traces but is in no atom")
-        return {s: a for s, a in seen.items()}
+        stored = json.loads(p.read_text())
+        merges = [{"id": a, **blk} for a, blk in stored.get("atoms", {}).items() if len(blk.get("steps", [])) > 1]
+        try:
+            built = construct.split(rows, P, merges)
+        except ConstructionError as e:
+            self.fail(str(e))
+            return {}
+        if stored != built:
+            sa, ba = set(stored.get("atoms", {})), set(built["atoms"])
+            self.fail(f"Split: split.json is not construct.split of the stored traces "
+                      f"(atoms not constructed: {sorted(sa - ba)[:5]}; constructed but missing: {sorted(ba - sa)[:5]}); rebuild it")
+        return construct.atom_of(built)
 
     def anchors(self, rows, atom_of):
         p = self.proc / "anchors.json"
         if not p.exists():
-            self.fail("Anchor: procedure/anchors.json is missing (P step 4)")
+            self.fail("Anchor: procedure/anchors.json is missing (P step 4); write it with construct.anchor_order")
             return
         an = json.loads(p.read_text())
-        order = an.get("order", [])
-        atoms = set(atom_of.values())
-        if set(order) != atoms or len(order) != len(atoms):
-            self.fail("Anchor: the order must list every atom exactly once")
-        pos = {a: i for i, a in enumerate(order)}
-        for a in order:
-            q = an.get("anchors", {}).get(a)
-            row_ids = [r for r in rows if r.split("/")[0] == q]
-            if not row_ids:
-                self.fail(f"Anchor: atom {a} has no anchor problem in the bank")
-                continue
-            ok = False
-            for r in row_ids:
-                A = {atom_of[s] for s in rows[r] if s in atom_of}
-                if a in A and all(pos.get(b, 1e9) < pos[a] for b in A - {a}):
-                    ok = True
-            if not ok:
-                self.fail(f"Anchor: {q} is not an anchor of {a} (its other atoms must all come earlier)")
+        sampled = {k: v for k, v in self.rows_seq.items() if k not in self.written_rows}
+        by_atom = {}
+        for k, a in self.written_rows.items():
+            by_atom.setdefault(a, self.problems[k.split("/")[0]])
+        def write(a, row, t):
+            return by_atom.get(a)   # None: the subject wrote none for a, so the construction tries the next atom
+        try:
+            built = construct.anchor_order(sampled, atom_of, write, self.P)
+        except ConstructionError as e:
+            self.fail(str(e))
+            return
+        if an.get("order") != built["order"] or an.get("anchors") != built["anchors"]:
+            diff = [a for a in built["order"] if an.get("anchors", {}).get(a) != built["anchors"][a]]
+            self.fail(f"Anchor: anchors.json is not construct.anchor_order of the stored traces"
+                      f"{' (order differs)' if an.get('order') != built['order'] else ''}"
+                      f"{f'; anchors differ at {diff[:5]}' if diff else ''}; rebuild it")
+        for a, q in sorted(by_atom.items()):
+            if a not in built["written"]:
+                self.fail(f"Anchor: {q['id']} is written as an anchor of {a}, but a sampled problem anchors it (§7.3 step 4: write anchors only where missing)")
+
 
     # ---- step 5: translation into hands-on items (note 15 §7.18)
     def used_rules(self):
@@ -549,34 +445,34 @@ class Checker:
             if sel_l[f] != bl[f]["id"]:
                 self.fail(f"Translate: family {f} uses layout {sel_l[f]!r}; the joint selection gives {bl[f]['id']!r} (§7.18 rule 11)")
 
-    # §7.18 rule 12: the parameter certificate covers the declared parameter set
+    # §7.18 rule 12: the parameter certificate covers the declared parameter set. An enumeration is
+    # construct.enumerated_support of the declaration; cells are construct.cells_from_cuts of recorded
+    # cuts. Each cell's proof is the one part no construction gives (note 56 §3).
     def support_certificate(self, fid, fam, sup):
         if sup.get("status") != "certified":
             return  # already reported
-        params = fam.get("params", {})
-        dom = {}
-        for k, v in params.items():
-            if isinstance(v, dict) and "values" in v:
-                dom[k] = list(v["values"])
-            elif isinstance(v, dict) and "range" in v and len(v["range"]) == 2:
-                lo, hi = v["range"]
-                dom[k] = None if lo is None or hi is None else list(range(int(lo), int(hi) + 1))
-            else:
-                self.fail(f"Translate: family {fid} parameter {k} is not declared as {{'values': [...]}} or {{'range': [lo, hi]}}, so no certificate can cover it (§7.18 rule 12)")
-                return
+        try:
+            dom = construct.param_domain({**fam, "id": fid})
+        except ConstructionError as e:
+            self.fail(str(e))
+            return
         names = sorted(dom)
+        key = lambda th: tuple(th.get(k) for k in names)
         if sup.get("method") == "enumerated":
-            if any(dom[k] is None for k in names):
-                self.fail(f"Translate: family {fid} has an unbounded parameter; enumeration cannot certify it, use cells (§7.18 rule 12)")
+            lost = sup.get("lost_thetas", [])
+            try:
+                built = construct.enumerated_support({**fam, "id": fid}, lost)
+            except ConstructionError as e:
+                self.fail(str(e))
                 return
-            full = {tuple(t) for t in itertools.product(*[dom[k] for k in names])}
-            listed = {tuple(th.get(k) for k in names) for th in sup.get("thetas", [])}
-            lost = {tuple(th.get(k) for k in names) for th in sup.get("lost_thetas", [])}
+            full = {key(t) for t in construct.enumerated_support({**fam, "id": fid})}
+            listed = {key(th) for th in sup.get("thetas", [])}
             if listed - full:
                 self.fail(f"Translate: family {fid} certifies parameters outside its declared set")
-            missing = full - listed - lost
+            missing = {key(t) for t in built} - listed
             if missing:
-                self.fail(f"Translate: family {fid} certificate misses {len(missing)} of {len(full)} parameters, e.g. {dict(zip(names, sorted(missing)[0]))} (§7.18 rule 12)")
+                self.fail(f"Translate: family {fid} certificate misses {len(missing)} of {len(full)} parameters, e.g. {dict(zip(names, sorted(missing)[0]))}; "
+                          "the thetas are construct.enumerated_support of the declaration (§7.18 rule 12)")
             if lost and (not sup.get("restricted") or not str(sup.get("lost", "")).strip() or "lost_mass" not in sup):
                 self.fail(f"Translate: family {fid} drops {len(lost)} parameters without declaring a restricted scope, the lost cases and their mass (§7.18 rule 12)")
         elif sup.get("method") == "cells":
@@ -584,36 +480,51 @@ class Checker:
             if not cells:
                 self.fail(f"Translate: family {fid} has no cells")
                 return
-            boxes = []
-            for c in cells:
-                box = {k: [float("-inf") if v[0] is None else v[0], float("inf") if v[1] is None else v[1]]
-                       for k, v in (c.get("box") or {}).items()}
-                if set(box) != set(names):
-                    self.fail(f"Translate: family {fid} cell {c.get('id')} must bound every parameter {names}")
+            if "cuts" in sup:
+                try:
+                    built = construct.cells_from_cuts({**fam, "id": fid}, sup["cuts"])
+                except ConstructionError as e:
+                    self.fail(str(e))
                     return
-                rep = c.get("representative") or {}
-                if any(not (box[k][0] <= rep.get(k, float('nan')) <= box[k][1]) for k in names):
-                    self.fail(f"Translate: family {fid} cell {c.get('id')} representative is outside its cell")
+                strip = lambda cs: [{k: c.get(k) for k in ("id", "box", "representative")} for c in cs]
+                if strip(cells) != built:
+                    self.fail(f"Translate: family {fid} cells are not construct.cells_from_cuts of its cuts; rebuild them")
+            else:
+                # residual: a hand-given partition (note 56 §3, to be replaced by cuts)
+                self._partition_check(fid, dom, names, cells, sup)
+            for c in cells:
                 proof = str(c.get("proof", "")).strip()
                 if not proof or not ((self.root / proof).exists() or (self.root.parent.parent / proof).exists()):
                     self.fail(f"Translate: family {fid} cell {c.get('id')} has no proof file of its replay correspondence (§7.18 rule 12)")
-                boxes.append(box)
-            for a, b in itertools.combinations(boxes, 2):
-                if all(a[k][0] <= b[k][1] and b[k][0] <= a[k][1] for k in names):
-                    self.fail(f"Translate: family {fid} has overlapping cells; give a partition or prove agreement on overlaps")
-                    break
-            if all(dom[k] is not None for k in names):
-                total = 1
+
+    def _partition_check(self, fid, dom, names, cells, sup):
+        boxes = []
+        for c in cells:
+            box = {k: [float("-inf") if v[0] is None else v[0], float("inf") if v[1] is None else v[1]]
+                   for k, v in (c.get("box") or {}).items()}
+            if set(box) != set(names):
+                self.fail(f"Translate: family {fid} cell {c.get('id')} must bound every parameter {names}")
+                return
+            rep = c.get("representative") or {}
+            if any(not (box[k][0] <= rep.get(k, float('nan')) <= box[k][1]) for k in names):
+                self.fail(f"Translate: family {fid} cell {c.get('id')} representative is outside its cell")
+            boxes.append(box)
+        for a, b in itertools.combinations(boxes, 2):
+            if all(a[k][0] <= b[k][1] and b[k][0] <= a[k][1] for k in names):
+                self.fail(f"Translate: family {fid} has overlapping cells; give a partition or prove agreement on overlaps")
+                break
+        if all(dom[k] is not None for k in names):
+            total = 1
+            for k in names:
+                total *= len(dom[k])
+            covered = 0
+            for b in boxes:
+                v = 1
                 for k in names:
-                    total *= len(dom[k])
-                covered = 0
-                for b in boxes:
-                    v = 1
-                    for k in names:
-                        v *= len([x for x in dom[k] if b[k][0] <= x <= b[k][1]])
-                    covered += v
-                if covered < total and not sup.get("restricted"):
-                    self.fail(f"Translate: family {fid} cells cover {covered} of {total} parameters (§7.18 rule 12)")
+                    v *= len([x for x in dom[k] if b[k][0] <= x <= b[k][1]])
+                covered += v
+            if covered < total and not sup.get("restricted"):
+                self.fail(f"Translate: family {fid} cells cover {covered} of {total} parameters (§7.18 rule 12)")
 
     def dag_units(self, atom_of):
         atoms = set(atom_of.values())
@@ -624,16 +535,6 @@ class Checker:
                     if u is not None and u not in atoms and not str(u).startswith("node:"):
                         self.fail(f"Units: {dag} node {n.get('id')} uses unit {u}, which is not an atom produced by P")
 
-    # ---- the base: exactly the direct gesture primitives (note 43 Q1)
-    def base(self, P):
-        G = {k for k, v in P.PRODUCTIONS.items() if v.get("gesture")}
-        for k in sorted(set(P.BASE) - set(P.PRODUCTIONS)):
-            self.fail(f"Base: {k} is in BASE but is not a registered production")
-        for k in sorted((set(P.BASE) & set(P.PRODUCTIONS)) - G):
-            self.fail(f"Base: {k} is declared base but names no interface gesture that performs it; only direct primitive operations are base (note 15 §7.15 item 6, note 43 Q1)")
-        for k in sorted(G - set(P.BASE)):
-            self.fail(f"Base: {k} is performed directly by gesture {P.PRODUCTIONS[k]['gesture']!r} but is not in BASE (B = G, note 43 Q1)")
-
     def run(self):
         if not self.proc.exists():
             self.fail(f"{self.proc} does not exist: these units were not produced by procedure P (decision 2026-11-25)")
@@ -642,8 +543,11 @@ class Checker:
         if not prod_py.exists():
             self.fail("procedure/productions.py is missing: no registered productions, so no step can be checked")
             return self.errors
-        P = load_productions(prod_py)
-        self.base(P)
+        try:
+            P = load_productions(prod_py)   # B is derived from the gestures here (construct.signature)
+        except ConstructionError as e:
+            self.fail(str(e))
+            return self.errors
         fams = self.domain()
         rows = self.bank(fams, P)
         atom_of = self.split(rows, P)

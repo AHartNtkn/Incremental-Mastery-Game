@@ -26,61 +26,35 @@ HERE = pathlib.Path(__file__).resolve().parent
 PROC = HERE.parent
 sys.path.insert(0, str(HERE))
 import teacher
+sys.path.insert(0, str(PROC.parents[2] / "procedure"))
+import construct  # noqa: E402
 
 P = teacher.P
 
 
-def rows(bank):
-    out = {}
-    for q in bank:
-        for t in q["traces"]:
-            out[(q["id"], t["method"])] = [s for s in t["steps"] if s["rule"] not in P.BASE]
-    return out
-
-
 def main():
+    """The split and the order are procedure/construct.py's (the one implementation of §7.3 steps 3-4);
+    this tool supplies only the subject's single-step anchor problem (single_step below)."""
     bdir = PROC / "bank"
     for f in bdir.glob("anchor-*.json"):
         f.unlink()
     fpath = PROC / "domain" / "families.json"
     fams = [f for f in json.loads(fpath.read_text()) if not f["id"].startswith("step:")]
     bank = [json.loads(f.read_text()) for f in sorted(bdir.glob("*.json"))]
-    R = rows(bank)
-    sets = {k: [] for k in R}
-    for k, steps in R.items():
-        for s in steps:
-            if s["rule"] not in sets[k]:
-                sets[k].append(s["rule"])
-    sigma = sorted({r for v in sets.values() for r in v})
-    first_use = {}
-    for k, v in sets.items():
-        for i, r in enumerate(v):
-            first_use.setdefault(r, (list(R).index(k), i))
+    R = construct.rows(bank, P)
+    spl = construct.split(R, P)
 
-    order, anchors, written = [], {}, []
-    placed = set()
-    while len(placed) < len(sigma):
-        new = {}
-        for k, v in sets.items():
-            rest = [r for r in v if r not in placed]
-            if len(rest) == 1 and rest[0] not in new:
-                new[rest[0]] = k[0]
-        if new:
-            for a in sorted(new, key=lambda a: first_use[a]):
-                order.append(a)
-                placed.add(a)
-                anchors[a] = new[a]
-            continue
-        open_ = [k for k in sets if any(r not in placed for r in sets[k])]
-        k = min(open_, key=lambda k: (len([r for r in sets[k] if r not in placed]), list(R).index(k)))
-        a = [r for r in sets[k] if r not in placed][0]
-        st = next(s for s in R[k] if s["rule"] == a)
-        q = single_step(k, st, bank)
-        written.append(q)
-        order.append(a)
-        placed.add(a)
-        anchors[a] = q["id"]
+    def write(atom, row, rule):
+        qid, method = row.split("/", 1)
+        q = next(b for b in bank if b["id"] == qid)
+        steps = next(t for t in q["traces"] if t["method"] == method)["steps"]
+        st = next(s for s in steps if s["rule"] == rule)
+        a = single_step((qid, method), st, bank)
+        a["written_anchor"] = atom
+        return a
 
+    an = construct.anchor_order(R, construct.atom_of(spl), write, P)
+    written = an["problems"]
     for q in written:
         (bdir / f"{q['id']}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
         rule = q["family"].split(":", 1)[1]
@@ -88,9 +62,9 @@ def main():
                      "params": {}, "fixed": {}, "checker": q["family"], "method": None,
                      "written": "anchor written where missing (P step 4)"})
     fpath.write_text(json.dumps(fams, indent=1, ensure_ascii=False) + "\n")
-    (PROC / "split.json").write_text(json.dumps({"atoms": {a: {"steps": [a]} for a in sigma}}, indent=1) + "\n")
-    (PROC / "anchors.json").write_text(json.dumps({"order": order, "anchors": anchors}, indent=1) + "\n")
-    print(f"{len(sigma)} atoms, {len(order) - len(written)} anchored by sampled problems, {len(written)} anchors written")
+    (PROC / "split.json").write_text(json.dumps(spl, indent=1) + "\n")
+    (PROC / "anchors.json").write_text(json.dumps({"order": an["order"], "anchors": an["anchors"]}, indent=1) + "\n")
+    print(f"{len(spl['atoms'])} atoms, {len(an['order']) - len(written)} anchored by sampled problems, {len(written)} anchors written")
 
 
 # Anchor reasons in the learner's terms, from what the anchor shows (review 3 L1, review 4): v the inputs,
