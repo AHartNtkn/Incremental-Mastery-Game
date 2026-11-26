@@ -331,9 +331,9 @@ export function reviewReward(g: GameState, n: Node, nodes: Node[]): Reward {
   return rewardAfter(g, mem, reviewMinutes(g, n), nodes);
 }
 
-/** Buy a coin item (coins.ts): production is added up to now first, on today's memory. */
+/** Buy a building's next coin level (coins.ts): production is added up to now first, on today's memory. */
 export function buyCoins(g: GameState, nodes: Node[], item: CoinItem): GameState {
-  return { ...g, coins: buyItem(accrue(g.coins, g.mem, nodes, nowLattice(g)), item) };
+  return { ...g, coins: buyItem(accrue(g.coins, g.mem, nodes, nowLattice(g)), item, (id) => g.sites[id] === "built") };
 }
 
 /** Every unit of a node succeeds: the outcome on the forecast path. */

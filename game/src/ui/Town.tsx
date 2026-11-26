@@ -21,12 +21,15 @@ export type PlotView = {
   barLabel?: string;
   /** Size step from how far its research has gone. */
   growth: number;
-  /** Icons of the flourishes bought for it, cheapest first (coins, README choice 14). */
+  /** Icons of its coin levels' flourishes, in order (note 85; README choice 14). */
   flourishes?: string[];
 };
 
 /** Where each flourish sits around a house. */
-const FLOURISH_AT = [{ x: -34, y: 16 }, { x: 34, y: 16 }, { x: -40, y: -4 }, { x: 40, y: -4 }, { x: 0, y: 36 }];
+const FLOURISH_AT = [
+  { x: -34, y: 16 }, { x: 34, y: 16 }, { x: -40, y: -4 }, { x: 40, y: -4 }, { x: -22, y: 36 }, { x: 22, y: 36 },
+  { x: -46, y: 30 }, { x: 46, y: 30 }, { x: -30, y: -24 }, { x: 30, y: -24 }, { x: -54, y: 8 }, { x: 54, y: 8 },
+];
 
 const SPACING = 74;
 const spiral = (i: number) => {

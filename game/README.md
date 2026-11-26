@@ -203,8 +203,10 @@ These fill gaps no decision covers yet. None is settled design.
     - *Stand-ins.* Rule S computes p, τ, ℓ_max and the level factor k from
       the planner simulator's reference path. Until that run exists the
       game-constants stage computes COIN_LEVEL_PRICES and
-      COIN_LEVEL_GATES from a toy reference path, and COIN_LEVEL_FACTOR is
-      a stand-in for k*. All are labelled stand-ins there. p(1) = 0 comes
+      COIN_LEVEL_GATES from a toy reference path (one lesson a day for
+      COIN_TOY_DAYS days), and COIN_LEVEL_FACTOR is a stand-in for k*.
+      COIN_LEVEL_FACTOR and COIN_TOY_DAYS are stopgaps; the prices and
+      gates are toy stand-ins, labelled as such there. p(1) = 0 comes
       from the rule itself, since the reference has no income when its
       first workshop opens.
     - *What the player sees.* A level's button shows its price, what it

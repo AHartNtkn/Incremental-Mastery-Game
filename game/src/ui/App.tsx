@@ -11,7 +11,6 @@ import { Town, plotPositions, wonderPosition, type Bubble, type PlotView } from 
 import { Card, inspiration } from "./Card";
 import { BuildingCoins, CoinHud, coins, flourishOf } from "./CoinShop";
 import type { CoinItem } from "../core/coins";
-import { COIN_LADDER_FACTOR } from "../core/constants.generated";
 import { countdown, dayBar, inflowForecast, researchBar, untilRipe } from "./clock";
 
 const saveKey = (pkg: ContentPackage) => `mastery-town:${pkg.dag.subject}`;
@@ -114,7 +113,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       node: n, state: site === "built" ? "built" : site === "laid" ? "laid" : "plot", bubble,
       fill: bubble ? 1 : bar?.fill ?? 0, barLabel: bar ? `${ICON.research} ${countdown(bar.left)}` : site === "built" && !bubble && forecastDone ? `${ICON.research} –` : undefined,
       growth: m ? Math.min(4, Math.log2(1 + m.s / 4)) : 0,
-      flourishes: Array.from({ length: g.coins.flourish[n.id] ?? 0 }, (_, k) => flourishOf(k + 1).icon),
+      flourishes: Array.from({ length: g.coins.levels[n.id] ?? 0 }, (_, k) => flourishOf(k + 1).icon),
     }];
   });
 
@@ -145,7 +144,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
 
   const buyCoin = (item: CoinItem) => {
     setG((x) => buyCoins(x, nodes, item));
-    setGain({ text: item.kind === "flourish" ? flourishOf(item.level).icon : item.kind === "open" ? "🏭" : `🏭 ×${COIN_LADDER_FACTOR}`, k: Date.now() });
+    setGain({ text: flourishOf(item.level).icon, k: Date.now() });
   };
 
   const peekText = (id: string) => {
@@ -197,7 +196,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           <span className="rate">{`${ICON.day} New day in ${countdown(day.left)}`}</span>
         </div>
         {choices.length > left && <div className="rate">{`${ICON.build} Build ${left} of these ${choices.length} today.`}</div>}
-        <CoinHud g={g} nodes={nodes} onBuy={buyCoin} />
+        <CoinHud g={g} nodes={nodes} />
         {gain && <div key={gain.k} className="gain">{gain.text}</div>}
       </div>
       {peek && byId.get(peek.id) && (
