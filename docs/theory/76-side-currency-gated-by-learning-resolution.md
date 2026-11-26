@@ -362,11 +362,19 @@ goal; what its puzzles look like remains the open question of brainstorm 05.
   question.
 - **A standard for authoring puzzles.** A puzzle is a different artefact
   from a skill's problem: open-ended, many solutions, judged by how good a
-  solution can be rather than whether it is right. It needs its own
-  authoring standard (what makes a puzzle good, how it is checked before it
-  ships), researched and derived like the other procedures, not borrowed
-  from a convention. That is open; it is not needed until puzzles are
-  built.
+  solution can be rather than whether it is right. Its standard is mainly
+  one of the *set*, not of each puzzle: two good puzzles that ask for the
+  same thought make the set worse. So the procedure is selection, not
+  design in isolation: generate many candidates from the finished kit,
+  play them, and choose the set that is collectively best (interest,
+  uniqueness, non-redundancy), as Zachtronics describe their own process
+  (Anthony, 2026-11-26). What makes a set best, and how candidates are
+  generated and judged, is open and is to be researched and derived like
+  the other procedures, not borrowed from a convention. Two constraints
+  already bind it: a candidate's move set must be the subject's compiled
+  interfaces, so the work comes **after the subject's DAG and interfaces
+  are complete** (order of work, steps 5–7); and for Book I the candidates
+  cannot be played or judged by Anthony (rule 10, decision 2026-11-25).
 - **Cadence and prices.** How often side purchases come up, the threshold
   spacing, production rates and costs are player-experience parameters the
   learning objective does not determine. They are prototype stopgaps
