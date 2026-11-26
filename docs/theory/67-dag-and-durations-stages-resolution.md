@@ -296,9 +296,9 @@ DAG.
     by the `pipeline` tool's guard and verifier.
   - The game loads `dag.json` without checking its provenance (`game` has
     no builder).
-  - `guard.require_procedure_p` also counts the `dag` stage itself, which
-    is not run before its first run. That is `procedure-p`'s to fix; until
-    then the stage refuses its own first run.
+  - `guard.require_procedure_p` used to count the `dag` stage itself. It
+    now counts only the stages before the running one (`7b24117`, decision
+    "A stage's guard requires only the stages before it").
 - Generated gates are proposals. Whether x's premises can be posed as
   public givens (L1) is a realization question the subject's bank answers.
   Until then the node and its edges are marked provisional, and nothing
