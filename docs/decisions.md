@@ -2076,6 +2076,18 @@ Grade 4 writes no such file and is unchanged: its check passes.
 
 **Licenses:** `procedure/check.py`, `procedure/tests/test_check.py`
 
+## 2026-11-26. Book I: the frozen legacy interface code is removed
+
+**Who:** Claude, Book I thread (completes sweep S6)
+
+**What.** interfaces/src/euclid/ (the old kit, catalog, workspace, hand-written skills and slice.test.ts) is removed, and its frozen globs are dropped from procedure/coverage.json. Nothing imports it since e404064 (main.tsx is a viewer of compiled items). Rule implemented: decision 2026-11-26 'Book I: the legacy build is retired', which froze the folder until its importers were gone.
+
+**Why.** The folder was kept only while the legacy gate runner, its test and the demo imported it; all three are gone.
+
+**Governs:** audit item 14; sweep S6
+
+**Licenses:** `procedure/coverage.json`
+
 ## 2026-11-26. The screen has only essential text, and every bar counts down
 
 **Who:** Anthony (2026-11-26 16:01, after playing the prototype)
