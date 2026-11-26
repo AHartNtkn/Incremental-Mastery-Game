@@ -25,7 +25,7 @@ export const rateOf = (mem: Memory) => COINS * (1 + Object.values(mem).reduce((a
 
 export type Batch = { total: number; left: number; start: number };
 /** store: coins to spend. ripe: harvest ripened and waiting to be collected. fields: still ripening. */
-export type Purse = { store: number; ripe?: number; fields: Batch[] };
+export type Purse = { store: number; ripe: number; fields: Batch[] };
 
 export const priceAt = (rate: number, lessonMin: number) => TUNING.priceLessons * lessonMin * rate;
 export const capacity = (price: number) => TUNING.storeBuildings * price;
@@ -34,7 +34,7 @@ export const capacity = (price: number) => TUNING.storeBuildings * price;
  *  Exact, event by event. */
 export function ripen(p: Purse, t0: number, t1: number, cap: number): Purse {
   const fields = p.fields.map((b) => ({ ...b }));
-  let held = p.store + (p.ripe ?? 0), t = t0;
+  let held = p.store + p.ripe, t = t0;
   const rate = (b: Batch) => b.total / TUNING.ripenDays;
   while (t < t1 - 1e-12) {
     const active = fields.filter((b) => b.left > 1e-9 && b.start <= t + 1e-12);
@@ -55,9 +55,9 @@ export function ripen(p: Purse, t0: number, t1: number, cap: number): Purse {
 }
 
 /** Collect the ripe harvest into the storehouse. */
-export const collect = (p: Purse): Purse => ({ ...p, store: p.store + (p.ripe ?? 0), ripe: 0 });
+export const collect = (p: Purse): Purse => ({ ...p, store: p.store + p.ripe, ripe: 0 });
 
 /** Coins ripening per day right now (zero while the storehouse is full). */
-export const ripeningPerDay = (p: Purse, cap: number) => (p.store + (p.ripe ?? 0) >= cap - 1e-6 ? 0 : p.fields.reduce((a, b) => a + b.total / TUNING.ripenDays, 0));
+export const ripeningPerDay = (p: Purse, cap: number) => (p.store + p.ripe >= cap - 1e-6 ? 0 : p.fields.reduce((a, b) => a + b.total / TUNING.ripenDays, 0));
 
 export const unripe = (p: Purse) => p.fields.reduce((a, b) => a + b.left, 0);

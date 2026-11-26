@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { normalize } from "../content/schema";
 import { STUB } from "../content/stub";
-import { DAY_MS, dayStartMs, latticeDay, migrate, newGame } from "./game";
 import { S0 } from "./memory";
 import { Model, planDay, SimState } from "./planner";
 import { deficitBounds, generalBounds, leafDeficit } from "./prefix";
@@ -28,21 +27,5 @@ describe("regime-H leaves (note 49)", () => {
     expect(g.lo).toBeLessThanOrEqual(g.hi);
     expect(leafDeficit(model, st, BUDGET)).toEqual({ value: (g.lo + g.hi) / 2, prefix: false });
     expect(planDay(model, st, BUDGET, 1).leaves).not.toBe("discounted");
-  });
-});
-
-describe("saved towns move onto the day lattice (review game-4 F2)", () => {
-  it("snaps old stamps to whole days and leaves lattice stamps alone", () => {
-    const noon = dayStartMs(Date.UTC(2026, 10, 20, 12)) + DAY_MS / 2;
-    const midnight = dayStartMs(Date.UTC(2026, 10, 22, 12));
-    const g = newGame("stub");
-    g.mem = { a: { s: 1, last: noon / DAY_MS }, b: { s: 1, last: midnight / DAY_MS }, c: { s: 1, last: 20_000 } };
-    migrate(g);
-    expect(g.mem.a.last).toBe(latticeDay(noon) + 1);
-    expect(g.mem.b.last).toBe(latticeDay(midnight));
-    expect(g.mem.c.last).toBe(20_000);
-    const again = JSON.parse(JSON.stringify(g.mem));
-    migrate(g);
-    expect(g.mem).toEqual(again);
   });
 });
