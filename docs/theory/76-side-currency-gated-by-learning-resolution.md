@@ -16,6 +16,16 @@ candidate direction, the same day: a secondary currency for non-learning
 upgrades where every upgrade line "bottom[s] out at some point, requiring
 learning or reviewing in order to get past that threshold."
 
+Later the same day (project chat, 19:26) he added: the second currency
+should run in real time with plain incremental upgrades, not the bubbles
+and harvest that exist only for learning's incentives; reviews should
+unlock those upgrades or make them stronger; and the main side activity
+could be open-ended optimisation puzzles in the style of Zachtronics games,
+dotted over the map and unlocked by prerequisites: a declarative-dragging
+slot whose moves are the tools being learned, solvable many ways, whose
+score sets the currency's rate. §2 (Props. 7, 8) and §4 test these against
+the same definition. Revised 2026-11-26.
+
 This note makes "dominate" a definition (§1), derives what any such
 mechanism may and may not do against the adopted economy (§2), picks the
 index that gates it (§3), and states the mechanism (§4) and what it cannot
@@ -48,8 +58,11 @@ A mechanism **keeps learning dominant** if it has all five properties:
   task already has is untouched, along every path.
 - **D2. Time separation.** No side opportunity expires, decays, or pays
   more for being taken at a particular time (no timed boosts, no limited
-  offers, no streaks). Doing a learning task first never loses a side
-  opportunity, so the two never compete for the player's time.
+  offers, no streaks), and what a side activity earns depends on the best
+  result reached, not on when it was reached. Then doing the available
+  learning tasks first never loses a side opportunity and, when learning
+  raises side returns (§4), gains one: learning first weakly dominates
+  side play first at every moment.
 - **D3. Learning-only ceiling.** Side progress Ψ(t) is bounded by a
   function Φ(L(t)) of a learning index L, every side line reaches its
   ceiling with finitely much side currency, and only learning tasks move
@@ -119,13 +132,23 @@ planner certificates of notes 48–49) holds unchanged. *Proof:* those
 quantities are functions of the learning history and the clock only, and
 D1 says Σ enters none of them. ∎
 
-**Proposition 5 (per-topic thresholds distort the lesson choice).** If an
-upgrade line's thresholds count only part of the town (one district, say),
-then among offered lessons the side currency adds value to those in that
-part beyond their learning value. Note 13's tie example (two lessons with
-identical costs and earnings, learning weights 1 and v) then has a
-side-optimal choice with learning fraction v, for any v < 1. So every line
-must be gated by the same whole-town index. ∎
+**Proposition 5 (what is tied to particular topics).** If something on the
+side is unlocked or strengthened by particular topics, then among offered
+lessons the side adds value to those topics beyond their learning value.
+Note 13's tie example (two lessons with identical costs and earnings,
+learning weights 1 and v) then has a side-optimal choice with learning
+fraction v, for any v < 1. Two consequences:
+
+- *Upgrade thresholds* have no content reason to be per topic, so they use
+  one whole-town index (§3).
+- *A puzzle* (Prop. 8) can only be played once the units its moves are
+  made of are learned, so its unlock is per topic by necessity. The lesson
+  choice is already the player's (decision 2026-11-24), and every offered
+  menu carries a recorded loss certificate against the best lesson
+  (decision 2026-11-25, notes 41 §5 and 47). A side preference among
+  offered lessons can cost at most that certified loss, the same loss the
+  game already accepts for choosing by taste. It cannot bring a lesson the
+  planner did not offer. ∎
 
 **Proposition 6 (compounding is a time preference).** If side upgrades
 raise the side income itself, a unit of side progress is worth more the
@@ -136,6 +159,62 @@ excludes from the learning objective. Because every level is gated by L
 only where the ceiling binds and vanishes from the long-run average (a
 bounded multiplier leaves the gain unchanged). It can still reweight the
 bias. This is the one residual of §5.
+
+**Proposition 7 (what may make side returns respond to reviews).** Anthony
+asks that reviews unlock side upgrades or make them more effective. Two
+signals are available per building.
+
+- *The review interval* (as the coin rate uses, g(I) = log(1 + I) over
+  stability): skipping a review never lowers it, a failed review does, and
+  at the stability cap a review's expected change is negative (note 13
+  Q5(a)). A side multiplier on it would make skipping a capped review
+  better in expectation than doing it, which breaks dominance.
+- *The node's current modelled recall* f_i(t), the scheduler's own
+  integrand: skipping lets it decay, a review restores it, failing on
+  purpose lowers the modelled recall that follows, and its time integral
+  is node i's node-days, the objective itself. A side rate proportional to
+  f_i therefore pays, over time, in proportion to what the scheduler
+  maximises.
+
+So "more effective" uses f_i, and "unlocks" uses the collected index of
+§3. On schedule f_i stays near the retention target, so the strengthening
+reads as a neglected building's production slowing gradually and a review
+bringing it back; nothing stops or breaks (D5). The strong positive
+feedback comes from unlocks and from the new puzzles lessons open. ∎
+
+**Proposition 8 (open-ended puzzles keep learning dominant under five
+conditions).** A puzzle is a declarative-dragging slot whose moves are
+skill units, with an objective score (for example, reach a target in the
+fewest moves) and many solutions; the best score so far sets a side
+currency rate. It keeps D1–D5 if and only if:
+
+1. *Its unlock is derived, not declared.* The units its moves use are read
+   from its move set by the same compiler that builds items (rule 12), and
+   it opens when all of them are learned. Then it never asks for a skill
+   the player has not been taught, and its effect on lesson choice is
+   bounded as in Prop. 5.
+2. *It is not study.* Puzzle play updates no memory, earns no harvest
+   credit, and does not count toward the planner's assumed study time.
+   Otherwise the player would schedule practice the scheduler does not
+   control (principle 8), and open-ended play, which is not graded per
+   unit, would enter an honest assessment (principle 11).
+3. *Its rate is bounded.* Each puzzle has a best possible score or a cap
+   on the rate, so optimising unlocked puzzles is finite and D3 holds:
+   once they are solved as well as the player can, only learning opens
+   more.
+4. *Its rate depends on the best result, which persists.* This is D2: the
+   puzzle is never worse for being played after the day's tasks.
+5. *Learning raises its return.* Its rate is multiplied by the current
+   recall of the nodes whose units it uses (Prop. 7), and its upgrade
+   levels are gated by L. Then the day's reviews make the puzzle pay more,
+   so doing them first is better, not merely no worse.
+
+Puzzle play takes minutes, not taps, so unlike shallow upgrades it does
+use the player's time. Conditions 4 and 5 make learning first the better
+order at every moment, and the day's tasks are few and do not expire
+within the day. What no rule can do is make a player spend time on tasks
+they choose not to do (§5). The interfaces rule holds as for items: the
+player commits every move (decision 2026-11-24). ∎
 
 ## 3. The learning index
 
@@ -197,27 +276,39 @@ contributes to the objective. That coin-side gap is unchanged by this note.
 1. **A second currency**, separate from coins, never convertible to or from
    coins, and with no effect on prices, harvest, storehouse, planner,
    research timers, task content, hints or walkthroughs (D1; Props. 1, 2, 4).
-2. **Earned often.** It is produced by the town over time into its own
-   capped store; while the store is full production pauses and nothing is
-   lost (as the granary does), and the player collects it by tapping. This
-   is what gives something to do between tasks. Its production rate is
-   itself an upgrade line.
-3. **Spent on upgrade lines** that are not learning: its own production and
-   storage, town projects and decoration, and per-building "materials"
-   upgrades (Anthony, 2026-11-23: "upgrade its materials or whatever to
-   make it more profitable"), whose effect is on the side currency or the
-   town's look, never on coins.
-4. **Every level of every line has a threshold on L**, the town's collected
-   node-days (§3), the same index for all lines (Prop. 5). Each line has
-   finitely many levels below any threshold, so every line bottoms out
+2. **Real time, its own look.** It accrues continuously from production in
+   the town and from puzzles, with no bubbles, no ripening, no granary and
+   no collection step. The harvest machinery exists for learning's
+   incentives (decision 2026-11-24) and is not needed here: what bounds side
+   progress is D3, not a cap. Keeping it visibly different from the
+   harvest separates the two currencies in the player's mind.
+3. **Shallow upgrades.** Buildings' production of the second currency, its
+   storage if any, and town decoration and materials, bought with it. Each
+   building's production is multiplied by that node's current recall f_i
+   (Prop. 7).
+4. **Open-ended puzzles** placed around the map, under the five conditions
+   of Prop. 8: unlocked by the units their moves use, not study, bounded
+   rate, best result persists, return multiplied by the recall of the nodes
+   they use. Their score-to-rate rule is a chosen input of each puzzle, and
+   the score is computed by a function, never judged by hand.
+5. **Every level of every upgrade line has a threshold on L**, the town's
+   collected node-days (§3), one index for all lines (Prop. 5). Each line
+   has finitely many levels below any threshold, so every line bottoms out
    (D3). Thresholds never move back (D5).
-5. **Nothing timed.** No boosts that run for a period, no offers that
-   expire, no streaks, nothing that decays (D2).
-6. **What the player sees** follows [principle 13](../principles.md): a
-   locked level shows how much knowledge it still needs, and each task's
-   bubble shows how much it will collect, so the player can predict what a
-   review or lesson unlocks. The wording and art are governed by the
-   vision documents and brainstorm 09, not by this note.
+6. **Nothing timed.** No boosts that run for a period, no offers that
+   expire, no streaks, nothing that decays except the recall multiplier,
+   which the next review restores (D2, D5).
+7. **What the player sees** follows [principle 13](../principles.md): a
+   locked level shows how much knowledge it still needs; a building whose
+   production a review would raise says so; a puzzle shows the rate its
+   best result earns. Wording and art are governed by the vision documents
+   and brainstorm 09.
+
+**The wonder.** Anthony prefers puzzles to the capstone wonder
+(decision 2026-11-24, "No daily goal; the wonder is the prototype's end
+goal"; brainstorm 05). Nothing here depends on the wonder, and nothing here
+needs it removed. Whether the prototype keeps the wonder as its end goal is
+that decision's question and is not settled by this note.
 
 ## 5. What this cannot enforce, and what is left
 
@@ -237,6 +328,17 @@ contributes to the objective. That coin-side gap is unchanged by this note.
 - **Honesty of the model.** L rises only through modelled recall, which
   rises only by passing tasks. Help from outside the game is outside every
   economic guarantee, as it already is for coins.
+- **Session time.** Dominance here is about returns: every side activity
+  pays more after the day's tasks than before them. A player who spends a
+  session on puzzles and skips the tasks is choosing that; no economic rule
+  can stop it without punishing play (principle 9).
+- **Practice the model does not see.** Puzzles exercise learned skills,
+  and the memory model ignores that (Prop. 8 condition 2). Its estimates
+  correct through the scheduled reviews' observed outcomes.
+- **Production ordering on a short day.** Because a building's production
+  follows its own node's recall, a player who stops early may prefer the
+  reviews of buildings with strong production over the planner's order.
+  The size of that is the same kind of simulator measurement as Prop. 6.
 - **Engagement is not dominance.** Side play may bring a player back more
   often; that is intended. It cannot make them do a task the scheduler did
   not offer (principle 8), and D1 forbids it from offering one.
