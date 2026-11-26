@@ -1,27 +1,98 @@
-import { StrictMode, useState } from "react";
+// A viewer of compiled items (the interfaces stage's output, interfaces/src/<subject>/index.ts), for
+// checking what the compiler made by eye. It shows the item as a session holds it: the prompt, every
+// visible carrier with its template, the offers, the log and the verdicts. It renders no template's
+// gesture (that is each subject's kit), so a commit is a button per offer. Subject-free: it lists
+// whatever subjects the interfaces stage has compiled.
+import { StrictMode, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
-import type { Mode } from "./engine/session";
-import { SLICE_ITEMS } from "./euclid/skills/items";
-import { Workspace } from "./euclid/ui/Workspace";
+import type { CState } from "./engine/compile";
+import { Session, type Catalog, type Mode } from "./engine/session";
+import type { Item, Move } from "./engine/types";
 import "./style.css";
 
-function App() {
-  const [i, setI] = useState(0);
-  const [mode, setMode] = useState<Mode>("guide");
+type Compiled = { ITEMS: Record<string, Item<CState>>; CATALOG: Catalog<CState> };
+const SUBJECTS = import.meta.glob<Compiled>("./*/index.ts");
+const subjectOf = (path: string) => path.split("/")[1];
+
+function Viewer({ c }: { c: Compiled }) {
+  const ids = useMemo(() => Object.keys(c.ITEMS).sort(), [c]);
+  const [id, setId] = useState(ids[0]);
+  const [mode, setMode] = useState<Mode>("lesson");
+  const [n, setN] = useState(0); // bumps a render after a commit
+  const [now, setNow] = useState(() => Date.now());
+  const item = c.ITEMS[id];
+  const ses = useMemo(() => new Session(c.CATALOG, item, mode), [c, item, mode]);
+  const [note, setNote] = useState<string>();
+  useEffect(() => { setNote(undefined); }, [ses]);
+  useEffect(() => { if (!ses.guide) return; const t = setInterval(() => setNow(Date.now()), 250); return () => clearInterval(t); }, [ses]);
+
+  const commit = (m: Move) => {
+    const r = ses.commit(m);
+    setNote(r.accepted ? undefined : r.explanation ?? r.verdict.error ?? "refused");
+    setN(n + 1);
+  };
+  const offers = ses.submitted ? [] : ses.offers();
+  const byKind = new Map<string, Move[]>();
+  for (const m of offers) byKind.set(m.kind, [...(byKind.get(m.kind) ?? []), m]);
+  const guide = ses.guide?.view(now);
+  const grade = item.grade(ses.state);
+
   return (
-    <main>
-      <header><h1>Teaching interfaces: first slice</h1></header>
+    <>
       <div className="row">
-        <select value={i} onChange={(e) => setI(Number(e.target.value))}>
-          {SLICE_ITEMS.map((it, k) => <option key={it.id} value={k}>{it.id}</option>)}
+        <select value={id} onChange={(e) => setId(e.target.value)}>
+          {ids.map((k) => <option key={k} value={k}>{k} ({c.ITEMS[k].family})</option>)}
         </select>
         <div className="seg" role="group" aria-label="Mode">
           {(["guide", "lesson", "test"] as Mode[]).map((m) => (
             <button key={m} className={m === mode ? "on" : ""} onClick={() => setMode(m)}>{m}</button>
           ))}
         </div>
+        <span>{ses.kept} of {item.budget} commits kept · {ses.refused} refused{item.refusedPerSite !== undefined ? ` · ${item.refusedPerSite + 1} tries per step` : ""}</span>
       </div>
-      <Workspace key={`${i}-${mode}`} item={SLICE_ITEMS[i]} mode={mode} />
+      <h2>{item.prompt}</h2>
+      {guide && <p><b>{guide.goal}</b>{guide.direction ? ` ${guide.direction}` : ""}</p>}
+      <h3>On the display</h3>
+      <ul>{(item.display?.(ses.state) ?? []).map((x) => <li key={x.id}><code>{x.template}</code> {String(x.value ?? "")} <small>({x.origin})</small></li>)}</ul>
+      <h3>Offers</h3>
+      {ses.submitted ? <p>{ses.submitted.ok ? "Passed." : `Ended: ${ses.submitted.error ?? "failed"}`}</p> : [...byKind].map(([kind, ms]) => (
+        <div key={kind}>
+          <code>{kind}</code>{" "}
+          {ms.slice(0, 40).map((m, k) => <button key={k} onClick={() => commit(m)}>{String(m.args[1])}</button>)}
+          {ms.length > 40 && <small> +{ms.length - 40} more</small>}
+        </div>
+      ))}
+      {note && <p className="bad">{note}</p>}
+      <div className="row">
+        <button onClick={() => { ses.undo(); setN(n + 1); }} disabled={!!ses.submitted}>Undo</button>
+        {mode === "test" && <button onClick={() => { ses.submit(); setN(n + 1); }} disabled={!!ses.submitted}>Submit</button>}
+        <span>{grade.ok ? "A stored method is complete." : ""}</span>
+      </div>
+      <h3>Log</h3>
+      <ol>{ses.log.map((e) => <li key={e.seq}>{e.accepted ? "kept" : "refused"} <code>{e.move.kind}</code> {String(e.move.args[1] ?? "")}</li>)}</ol>
+    </>
+  );
+}
+
+function App() {
+  const paths = Object.keys(SUBJECTS).sort();
+  const [path, setPath] = useState(paths[0]);
+  const [c, setC] = useState<Compiled>();
+  const [err, setErr] = useState<string>();
+  useEffect(() => { setC(undefined); if (path) SUBJECTS[path]().then(setC, (e: Error) => setErr(e.message)); }, [path]);
+  return (
+    <main>
+      <header><h1>Compiled items</h1></header>
+      {!paths.length ? <p>No subject has compiled items yet. Run its interfaces stage: <code>python3 procedure/pipeline.py run &lt;subject&gt; interfaces</code>.</p> : (
+        <>
+          <div className="row">
+            <select value={path} onChange={(e) => setPath(e.target.value)}>
+              {paths.map((p) => <option key={p} value={p}>{subjectOf(p)}</option>)}
+            </select>
+          </div>
+          {err ? <p className="bad">{err}</p> : c ? <Viewer c={c} /> : <p>Loading…</p>}
+        </>
+      )}
     </main>
   );
 }

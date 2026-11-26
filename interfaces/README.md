@@ -14,7 +14,7 @@ The engine, subject kits and skill modules described in
 npm install
 npm test             # unit tests, including tests that each gate catches a planted violation
 npm run gates -- <subject>   # the gates stage on a subject's compiled items (pipeline.py runs it); exit 1 if any fails
-npm run dev          # the drag interface
+npm run dev          # a viewer of compiled items (src/<subject>/index.ts), to check the interfaces stage by eye
 ```
 
 **Items are compiled, not hand-written** (decision 2026-11-26, note 56).
