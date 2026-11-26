@@ -1995,3 +1995,15 @@ Residual (W9): `PIPELINE_STAGE` is an environment variable. A builder run by han
 **Governs:** note 69 §5
 
 **Licenses:** `content/euclid-book1/procedure/productions.py`
+
+## 2026-11-26. Book I: the legacy build is retired
+
+**Who:** Claude, Book I thread (audit item 14, sweep S6 of docs/audit-workflow-tools.md)
+
+**What.** The pre-procedure Book I build is removed: content/euclid-book1/{build,choose_dag,constructions,containment,containment_hostmerge,derived_grammar,figure_engine,figures,generator,traces}.py, their reports (*_report.md, report.md), derived/ (routes.json, gates_report.md), interfaces/scripts/export_registry.py, interfaces/src/euclid/registry.json, and the npm script 'registry'. interfaces/src/euclid (the old kit, catalog, workspace and hand-written skills) is declared frozen in procedure/coverage.json until the legacy gate runner (scripts/gates.ts) and the tests and demo that import it are retired by their owners; it is then removed. Book I's README now describes procedure P's stages. Rule implemented: decision 2026-11-25 'Skills come only from procedure P'; note 66 §3 (every file is claimed by a stage or declared).
+
+**Why.** The legacy build was blocked since 2026-11-25 and read by nothing on procedure P's path, but npm run registry still regenerated a file from it. Book I's skills, DAG and items now come from the pipeline stages (trace, split-anchor, translate, the shared item compiler and procedure/dag.py), so the legacy files only invite reuse of unchecked work. Git history keeps them.
+
+**Governs:** audit item 14; sweep S6
+
+**Licenses:** `procedure/coverage.json`

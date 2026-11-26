@@ -9,8 +9,7 @@
     "test": "vitest run",
     "compile": "node --max-old-space-size=8000 --import tsx scripts/compile_items.ts",
     "gates": "node --max-old-space-size=8000 --import tsx scripts/gates.ts",
-    "gates:subject": "node --max-old-space-size=8000 --import tsx scripts/run_gates.ts",
-    "registry": "python3 scripts/export_registry.py > src/euclid/registry.json"
+    "gates:subject": "node --max-old-space-size=8000 --import tsx scripts/run_gates.ts"
   },
   "dependencies": { "dragology": "0.2.0", "react": "^19.2.0", "react-dom": "^19.2.0" },
   "devDependencies": { "@types/node": "^22.0.0", "@types/react": "^19.2.4", "@types/react-dom": "^19.2.3", "@vitejs/plugin-react": "^5.0.0", "tsx": "^4.19.0", "typescript": "^5.9.3", "vite": "^7.1.0", "vitest": "^3.2.0" }
