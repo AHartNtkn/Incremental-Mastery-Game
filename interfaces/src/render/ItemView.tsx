@@ -13,7 +13,7 @@
 // shows a product only once committed (§7.18 rule 7(c)).
 import { useEffect, useMemo, useRef, useState, type ReactElement } from "react";
 import type { Session } from "../engine/session";
-import type { Carrier, ChartCell, ChartLayout, Move } from "../engine/types";
+import { givenRows, type Carrier, type ChartCell, type ChartLayout, type Move } from "../engine/types";
 
 export type Law = { pick: { binds: "ports" | "one"; state: "any" | "unplaced" }; drop: null | { on: string; among: string } };
 /** `fields`: each field template's parse, from the record's conventions.field_templates. */
@@ -242,9 +242,9 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
  *  cell is a drop target, and none is marked by whether a step can write it now (§7.18 rule 7c). */
 function Chart({ chart, display, carrier, onCell }: { chart: ChartLayout; display: Carrier[]; carrier: (c: Carrier) => ReactElement; onCell: (el: HTMLElement) => void }) {
   const cols = Array.from({ length: chart.columns }, (_, k) => chart.columns - 1 - k);
-  const rowsOf = (row: ChartCell["row"]) => Math.max(0, ...chart.cells.filter((c) => c.row === row).map((c) => c.index + 1));
+  const rowsOf = (row: Exclude<ChartCell["row"], "given">) => Math.max(0, ...chart.cells.filter((c) => c.row === row).map((c) => c.index + 1));
   const at = (id: string) => display.find((c) => c.at === id);
-  const cellRow = (row: ChartCell["row"], index: number) => (
+  const cellRow = (row: Exclude<ChartCell["row"], "given">, index: number) => (
     <tr key={`${row}${index}`} className={`r-${row}`}>
       {cols.map((col) => {
         const c = chart.cells.find((x) => x.column === col && x.row === row && x.index === index);
@@ -264,7 +264,7 @@ function Chart({ chart, display, carrier, onCell }: { chart: ChartLayout; displa
   return (
     <table className="chart" aria-label="place-value chart"><tbody>
       {(["carry", "regroup"] as const).flatMap((r) => Array.from({ length: rowsOf(r) }, (_, i) => cellRow(r, i)))}
-      {Array.from({ length: chart.given_rows }, (_, k) => numberRow(k))}
+      {Array.from({ length: givenRows(chart) }, (_, k) => numberRow(k))}
       {(["working", "answer"] as const).flatMap((r) => Array.from({ length: rowsOf(r) }, (_, i) => cellRow(r, i)))}
     </tbody></table>
   );
