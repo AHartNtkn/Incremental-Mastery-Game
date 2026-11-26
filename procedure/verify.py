@@ -523,7 +523,7 @@ def run_stage(subject, stage, root):
     base = base_dir(subject, root)
     out = stdout_target(base, stage, root)
     for cmd in stage["run"]:
-        r = subprocess.run(cmd, cwd=base, capture_output=True, text=True)
+        r = subprocess.run(cmd, cwd=base, capture_output=True, text=True, env=dict(os.environ, PIPELINE_STAGE=stage["id"]))
         if r.returncode != 0:
             raise RuntimeError(f"{subject}/{stage['id']}: {' '.join(cmd)} exited {r.returncode}:\n{(r.stdout + r.stderr)[-2000:]}")
         if out is not None:

@@ -26,7 +26,7 @@ it); a stored output that differs from its stage's last run is reported by proce
 What this tool decides is only the bookkeeping. What each stage computes is the subject's tools and
 procedure/construct.py; whether a stage's result is right is the reviews and check.py.
 """
-import argparse, datetime, json, pathlib, subprocess, sys
+import argparse, datetime, json, os, pathlib, subprocess, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import verify as V  # noqa: E402  (one implementation of what a stage owns and how it is hashed)
@@ -135,7 +135,8 @@ def run(subject, target, force=False):
         print(f"{subject}/{st['id']}: running {' ; '.join(' '.join(c) for c in st['run'])}"
               + (f" > {V.rel(out)}" if out else ""), flush=True)
         for cmd in st["run"]:
-            r = subprocess.run(cmd, cwd=base, stdout=subprocess.PIPE if out else None, text=True)
+            r = subprocess.run(cmd, cwd=base, stdout=subprocess.PIPE if out else None, text=True,
+                               env=dict(os.environ, PIPELINE_STAGE=st["id"]))
             if r.returncode != 0:
                 sys.exit(f"{subject}/{st['id']}: {' '.join(cmd)} exited {r.returncode}; the ledger is unchanged")
             if out is not None:

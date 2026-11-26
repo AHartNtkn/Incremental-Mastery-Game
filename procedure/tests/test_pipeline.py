@@ -254,5 +254,14 @@ class PipelineTest(unittest.TestCase):
         self.assertIn("covers the current files", sh(t, sys.executable, "procedure/pipeline.py", "tools").stdout)
 
 
+    def test_a_stage_sees_its_own_id(self):
+        """pipeline.py run tells the commands which stage runs (PIPELINE_STAGE), so procedure/guard.py
+        requires only the stages before it (dag-builder: the dag stage refused its own run)."""
+        (self.base / "tools" / "make.py").write_text(self.base.joinpath("tools", "make.py").read_text()
+                                                    + "import os\npathlib.Path('out/stage.txt').write_text(os.environ['PIPELINE_STAGE'])\n")
+        sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
+        self.assertEqual((self.base / "out" / "stage.txt").read_text(), "make")
+
+
 if __name__ == "__main__":
     unittest.main()

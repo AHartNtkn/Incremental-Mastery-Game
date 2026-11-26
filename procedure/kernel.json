@@ -263,10 +263,10 @@
    "sha256": "3aa5c984a707cc3f6bf09ed683f839dab9156ac5f6645d558170c0fe82883137"
   },
   "procedure/guard.py": {
-   "because": "2026-11-26. Tools are the only write path (note 66)",
-   "blessed": "2026-11-26T14:04:00Z",
+   "because": "2026-11-26. A stage's guard requires only the stages before it",
+   "blessed": "2026-11-26T15:02:22Z",
    "class": "procedure",
-   "sha256": "ab7cd937a3b1944436e7334213b99d590fd3fa0f0188f9de53cafaae61742b26"
+   "sha256": "d960a156f9b6c1d2a5f2da84a02edc8aa07c42c026e049f0c2b292458ee02a58"
   },
   "procedure/hooks/git_gate.py": {
    "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
@@ -287,10 +287,10 @@
    "sha256": "c7694032b6aa43455dc984f45224ed47a6eaf7ed4d942a269a740544720f71ea"
   },
   "procedure/pipeline.py": {
-   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
-   "blessed": "2026-11-26T14:51:35Z",
+   "because": "2026-11-26. A stage's guard requires only the stages before it",
+   "blessed": "2026-11-26T15:02:22Z",
    "class": "procedure",
-   "sha256": "602f81667f2fe7ebfb973293be4693962600fbc1bd71016aa247cc5fe7aa8b38"
+   "sha256": "3ce565d49bec65cc5819a2971d7ce24310861b6a82660234a4ed512d3ae8c6f6"
   },
   "procedure/pipelines.json": {
    "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
@@ -346,6 +346,12 @@
    "class": "procedure",
    "sha256": "df24ca8f5b057bda7ead6c84beb05f7c2406edf9bcc2278c9b358996919c2ad8"
   },
+  "procedure/tests/test_guard.py": {
+   "because": "2026-11-26. A stage's guard requires only the stages before it",
+   "blessed": "2026-11-26T15:02:22Z",
+   "class": "procedure",
+   "sha256": "a7d4d785f54552eaa43802d98a1fff71f04bc47881b0973326100262c08314b3"
+  },
   "procedure/tests/test_note.py": {
    "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
    "blessed": "2026-11-26T14:33:08Z",
@@ -353,10 +359,10 @@
    "sha256": "1e834542f7a2e71935d505f51c6fcde3979e65c70d36dfeeaf3c9e05fec2d96a"
   },
   "procedure/tests/test_pipeline.py": {
-   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
-   "blessed": "2026-11-26T14:51:36Z",
+   "because": "2026-11-26. A stage's guard requires only the stages before it",
+   "blessed": "2026-11-26T15:02:22Z",
    "class": "procedure",
-   "sha256": "67b9056cd1a228c192931f52995d78ed9e0eb4952c80ef91f76c4344b122c5d2"
+   "sha256": "c5c0e747dc12c601a689c83eea159f65ecba180a6ad6417f41c32c317aa4c267"
   },
   "procedure/tests/test_protect.py": {
    "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
@@ -365,10 +371,10 @@
    "sha256": "75a7222399f0c237fb2e911577dc7b9fd2e67dc34bb494bf83a13fec09dd740b"
   },
   "procedure/verify.py": {
-   "because": "2026-11-26. A CI check verifies every push to main; licences name files",
-   "blessed": "2026-11-26T14:58:09Z",
+   "because": "2026-11-26. A stage's guard requires only the stages before it",
+   "blessed": "2026-11-26T15:02:22Z",
    "class": "procedure",
-   "sha256": "0bed79e587445bab9e55f26d9549d4c25b22f2bfcc81c9bf09f2f89d0c659754"
+   "sha256": "745c148846c5e77349b6b2973ffa9b3376d02069f32c322bf98d89b3a0263628"
   }
  }
 }

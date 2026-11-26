@@ -1670,3 +1670,15 @@ the shape this reader knows") until the reader is updated with a decision.
 **Governs:** procedure/dag.py; note 67
 
 **Licenses:** `procedure/dag.py`, `procedure/tests/test_dag.py`
+
+## 2026-11-26. A stage's guard requires only the stages before it
+
+**Who:** Claude (builder of procedure-p and the pipeline tool), at the dag-builder thread's report (note 67 §6).
+
+**What.** `pipeline.py run` and the clean rebuild in `verify.py` give each command the id of the stage being run (`PIPELINE_STAGE`). `guard.provenance_findings` then counts only the stages before that one in the subject's order. Called outside a run, it still counts every stage.
+
+**Why.** Note 15 §7.16's order of work makes a stage depend on the stages before it, not on itself. The guard counted the calling stage too, so `procedure/dag.py`, which calls `require_procedure_p` first (note 67 C11), would refuse its own first run and every rerun. Reported by the dag-builder thread, which cannot change guard.py (W8).
+
+**Governs:** procedure/guard.py; procedure/pipeline.py run
+
+**Licenses:** `procedure/guard.py`, `procedure/pipeline.py`, `procedure/verify.py`, `procedure/tests/test_pipeline.py`, `procedure/tests/test_guard.py`

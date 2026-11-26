@@ -9,7 +9,7 @@ Since note 66 it also refuses when any stage of the subject's pipeline that
 has a tool is not current in its ledger: an output edited by hand, written
 outside procedure/pipeline.py, or made from inputs that have since changed.
 """
-import pathlib, sys
+import os, pathlib, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from check import Checker  # noqa: E402
@@ -23,7 +23,12 @@ def provenance_findings(subject):
     _, spec = verify.pipeline(name)
     led = verify.ledger(name)
     out = []
-    for st in spec["stages"]:
+    stages = spec["stages"]
+    caller = os.environ.get("PIPELINE_STAGE")      # set by pipeline.py run for the stage being run
+    ids = [st["id"] for st in stages]
+    if caller in ids:                              # a stage needs the stages before it, not itself
+        stages = stages[:ids.index(caller)]
+    for st in stages:
         if st.get("run"):
             state, files = verify.stage_state(name, st, led)
             if state != "current":
