@@ -401,6 +401,36 @@ def verify_lapse_reversal_cost():
           "times the common-lapse probability")
 
 
+def verify_lapse_strength_price():
+    ell, exponent = I("1.587"), I("0.3246")
+    # Only these miss probabilities can make the raw log-lapse slope negative.
+    assert (ell*I("0.25")*I("0.75")).hi < exponent.lo
+    assert (lapse*((one+I(160)).power(exponent)-one)).lo > 7
+    cells = []
+    for j in range(250, 750):
+        q0, q1 = I(j)/I(1000), I(j+1)/I(1000)
+        peak = q1 if j < 500 else q0
+        integral = I(0)-(one-q0).ln()-q0
+        slope = ell*peak*(one-peak)
+        cells.append((q1, integral, slope))
+    left = Decimal(160)
+    minimum = Decimal("Infinity")
+    while left < cap.lo:
+        right = min(cap.lo, left*Decimal("1.005"))
+        v = I(right)
+        elasticity = exponent*v/(one+v)/(one-(one+v).power(I(0)-exponent))
+        scale = I(9)*I(left)
+        initial_day = one/(I(2)*scale)
+        for q1, integral, slope in cells:
+            negative = (slope-elasticity).hi
+            if negative > 0:
+                price = (scale*integral-initial_day)/(q1*I(negative))
+                minimum = min(minimum, price.lo)
+        left = right
+    assert minimum.is_finite() and minimum > 70300
+    print("C2 accrued reward per expected unit of reversed log strength >", minimum)
+
+
 def verify_hold_comparison():
     width = I("0.000001")
     low = cap*(I(-3)*width).exp()
@@ -579,6 +609,7 @@ if __name__ == "__main__":
     verify_review_order()
     alternating = verify_reserved_root()
     verify_lapse_reversal_cost()
+    verify_lapse_strength_price()
     verify_bank_comparison()
     verify_omission_price(alternating)
     verify_hold_comparison()

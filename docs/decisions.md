@@ -763,3 +763,7 @@ For note 49's physical recurrence calculation, the numerical certificate multipl
   route. Six bank problems changed (note 56 §5 item 8; grade 4 LOG item 85).
 - **Why:** a stored method no item can pose leaves rule 11 unsatisfiable
   and makes units of steps no route exercises.
+
+## 2026-11-26. Price a common lapse by the stability actually lost
+
+For the five-root gain comparison, the certificate integrates the recall advantage over the days before the review and bounds the negative derivative of log lapse strength at that review. Taking their ratio on outward-rounded cells gives the reward available per expected unit of reversed log strength. This is the quantity the calibrated continuation spends when its simulated strength is corrected. [Derivation](theory/49-planner-certificates-and-quitting-resolution.md#cap-exchange-tail) · [Certificate](theory/certificates/49-course-bounds.py)
