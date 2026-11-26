@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **67**.
+Next free number: **68**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -60,6 +60,7 @@ Next free number: **67**.
 | [55](55-granted-results-and-obligations-resolution.md) | Claude's research | Applied | A result an item grants by name ("having proved", "assuming") is a premise of its statement, not a §7.12 item 4 obligation; a grant covers only what it names; `families.json` (`granted`, palette masks). |
 | [56](56-correct-by-construction-resolution.md) | Claude's research | Applied | Every check of the workflow, and the construction that replaces it: `procedure/construct.py` (B, split, anchors, selection, supports), `interfaces/src/engine/compile.ts` (items compiled from traces). Which checks stay (reproduction, oracle, judgment) and why; editing a check or constructor is a decision. Rule 12 of `CLAUDE.md`. |
 | [66](66-tools-as-the-only-write-path-resolution.md) | Claude's research | Applied | Tools as the only write path: audit of rule 12; precedents that guide and block at once; `procedure/pipeline.py` (stages, ledger), `verify.py` (small checker), `kernel.json` (blessing), `hooks/protect.py` (edit guard), `ask.py` (research asks). Rule 13 of `CLAUDE.md`; decision 2026-11-26 "Tools are the only write path". |
+| [67](67-dag-and-durations-stages-resolution.md) | Claude's research | Being applied | The DAG and standard-duration stages: measured defects; C1–C11 (least realization per family, a single-step gate per atom, calls matched by contract, union-over-items edges, one-new-unit and availability as reproductions, provisional marks); durations features per commit mode, per-item table, lesson and review composition. `procedure/dag.py`, `procedure/durations.py`. |
 | [57](57-rivals-at-inference-sites-resolution.md) | Claude's research | Applied | Rivals at an inference site: any non-base palette card with a binding whose result contains a statement of the goal's kind, whatever its role; every card searched or the menu is incomplete; ports and conclusion kinds are the production's declarations. |
 | [58](58-goal-of-the-last-step-resolution.md) | Claude's research | Applied | The goal of a step is the kinds its readers read; the last step's reader is the family's check, so its goal is the kinds of the facts the check reads (clarifies note 54 C1). |
 | [59](59-degenerate-figures-resolution.md) | Claude's research | Applied | A box may leave out only configurations where the item's own figure collapses, stopping short by the domain's margins; a method meets its own coincidences and never cuts the box. |

@@ -1,0 +1,240 @@
+# 67. Building the skill graph and the standard durations as stages
+
+**Status:** resolution (Claude, 2026-11-26), written by the builder of the
+`dag-builder` and `durations` tools (`procedure/owners.json`; T3 and T4 of
+[`audit-workflow-tools.md`](../audit-workflow-tools.md) §4) under
+[`workflow-correction.md`](../workflow-correction.md) steps 1–4. It settles
+what §§7.13–7.15 of [note 15](15-skill-structure-formulation.md) and
+[note 44](44-standard-durations-resolution.md) leave to the builder, so that
+`procedure/dag.py` and `procedure/durations.py` implement written rules
+rather than choices made in code. Carried into `decisions.md` ("The DAG and
+the standard durations are built by shared stages (note 67)").
+
+## 1. Defect (W1)
+
+Measured at `7dffec7` (main, 2026-11-26 14:35 UTC).
+
+**The DAG.** Both subjects declare a `dag` stage with no tool
+(`pipeline.py status grade4`: "9. dag no tool"). No `dag.json` exists, and
+the game runs its stub. Both subject threads planned their own builder
+(audit O2); the one Book I had (`containment.py`) is blocked and read
+hand-written routes.
+
+To see what containment gives on stored work, the grade 4 bank (262
+problems, 216 atoms, no `call` steps) was run through the rules below in a
+scratch script (canonical steps as `compile.ts` makes them, routes = stored
+methods). The measurement is what the design rests on:
+
+| Gates used | Items whose lesson would introduce more than one unit (§7.15 item 1) | Cycles |
+|---|---|---|
+| Every bank problem, calls matched only against other bank problems | 153 of 262 (17 with none, 92 with one) | 12 mutual item pairs |
+| One least realization per family (§7.14 item 1), plus a single-step gate for each atom (§7.13 item 1; §7.15 items 9–10) | 0 by construction (§3, C7) | 0 |
+
+In the second row, 87 of the 216 atoms have a realized single-step gate (a
+family whose least item is exactly that step); 129 need a generated one,
+provisional until realized (§7.15 item 7). The graph has 102 composition
+nodes and 675 containment edges, 619 after transitive reduction.
+
+Without single-step gates, a fact retrieval such as `mul.fact` that occurs
+inside a larger problem is local work there, and 153 lessons would each
+introduce several units. That is the "leap" of Proposition 9(b), and §7.15
+item 1 forbids it.
+
+**The durations.** `procedure/durations.py` implements note 44, but:
+
+1. no stage runs it, and no subject has its input `durations.json`;
+2. its input lists the tasks by hand, with each lesson's item pool and the
+   sentence count of every screen. These are values the procedure
+   determines (the pool is the node's gate, set by the DAG; the sentences
+   are what the compiled item displays), so rule 12 forbids typing them;
+3. it counts one `commit` feature for every commit, where note 44 item 2
+   asks for one count per kind of commit;
+4. it assumes one execution per method. The engine does not end an item on a
+   refused commit (`session.ts` judges the move count only at finish), so
+   nothing bounds the commits in one item. Note 44 then gives no finite τ or
+   H ("unrestricted ... retries within an item ... cannot support a hard
+   wall-clock guarantee").
+
+## 2. Governing text
+
+- Nodes, gates and edges: note 15 §7.13 items 1–5, §7.14 items 1–4, §7.15
+  items 1–5, 7, 9–13; [note 35](35-containment-gate-resolution.md) L1–L3;
+  [note 37](37-certifying-route-sets-resolution.md) (route sets).
+- Base: [note 43](43-declaring-the-base-resolution.md) (B = G,
+  `construct.base_of`).
+- Durations: note 44; the lesson and review protocols of
+  [note 42](42-pass-rules-resolution.md) Q2–Q3; game README choices 9, 10
+  and 12.
+- Write paths: [note 66](66-tools-as-the-only-write-path-resolution.md);
+  [note 56](56-correct-by-construction-resolution.md).
+
+## 3. The construction of the DAG
+
+Inputs: the compiled items and their wiring (`interfaces/src/<s>/items.json`,
+schema `compiled-items/1`, from the `interfaces` stage); which route sets the
+gates certified (`procedure/gates/routes.json`, `routes/1`, from the `gates`
+stage); the split (`construct.split`); the base (`construct.base_of`); the
+per-item minutes (§4). Every value below is computed from these.
+
+**C1. Routes.** An item's admitted routes are its compiled methods. Every
+admitted order of a method executes the same steps (`linearExtensions`), and
+a compiled item emits no order-dependent event (its decisions are trace
+steps), so containment is decided on a method's step set with its wiring.
+
+**C2. One class per registered whole task.** A family is a registered whole
+task with its own checker. Its representative is its least feasible
+realization (note 35 L1; §7.14 item 1), ordered by:
+
+1. constructor count, taken as the longest method;
+2. then the total steps;
+3. then the canonical encoding of the methods' signatures;
+4. then the problem id.
+
+Feasible means it compiled and, once the gates stage has run, its route set
+is certified (§7.15 item 12). The family's other items are practice for that
+node, not gates. Adding them never changes the DAG (L1, "Why further
+practice leaves the DAG fixed").
+
+**C3. A single-step gate for every atom.** For atom x, a representative is a
+*realized* dedicated gate of x when, on every route, its non-base work is
+exactly x's steps. Base steps are the context L3 allows. One or more steps
+of x satisfy this; they may be repeated. Such a family is x's node, and its
+item is x's gate. Several families realizing x give one node with those
+items (L1: "reuse the same node for the same certified task"; §7.15 item 2:
+a gate is a set of items).
+
+An atom with no realized gate gets a *generated* one: one step of x on
+givens, with no foils (§7.15 item 10). Its routes are the distinct (kind,
+arity) forms in which x occurs. It is provisional until a bank problem
+realizes it (§7.15 item 7). Realizing it means adding a sampled or written
+single-step problem to the bank, which is the subject's input.
+
+This holds for every role: executions, inferences and recognitions by §7.15
+item 9, choice and scope steps by the role-neutral test of item 3. A merged
+atom (several step types, §7.3 step 3) gets no generated gate. If it has no
+realized one, the builder refuses.
+
+**C4. Calls are matched by contract** (§7.15 item 4; L2). A route r of a
+gate calls node u when some admitted route of one of u's gate items *embeds*
+in r. The embedding is computed after the base steps are removed from u's
+route; their products count as u's givens. It is an injective map of u's
+steps to r's steps that:
+
+- keeps the rule, the kind and the number of inputs;
+- sends every product input and every `after` dependency of u to the image
+  of its source step;
+- sends u's given inputs to any carrier.
+
+Embedding composes, so a call of u carries u's own universal calls (L2:
+"transitive by substitution").
+
+**C5. Edges.** u → v iff u is called on every route of some gate item of v
+(union over items of the common calls, §7.15 item 2; §7.13 item 2;
+§7.14 item 2). A cycle is a construction error, and the builder refuses it
+(§7.13 item 2). The published `prereqs` are the transitive reduction.
+
+**C6. Components.** K(v) is the union over v's gate items of the units on
+every route. A unit is the atom of a non-base step (`construct.atom_of`).
+
+**C7. One new unit.** Let M(v) be the union of K(u) over v's strict
+predecessors. new(v) is the units on the witness route that are not in M(v).
+The witness route is the first method with the fewest such units. The build
+refuses a node with more than one (§7.15 item 1). By C3 and C4, every
+occurrence of a step in a composition node is a call of that step's node
+when the step gate is generated or matches. So a composition node has
+none (`newUnit: null`, allowed by §7.15 item 1 when its scored claim is the
+combination), and a step node has exactly its atom. The count is kept as a
+reproduction. It catches an occurrence that a realized gate's contract does
+not match: L3's "local work".
+
+**C8. Lesson availability** (§7.14 item 4; L2 item 1). Every gate item of v
+needs a route whose units lie in M(v) ∪ new(v). Otherwise the builder
+refuses.
+
+**C9. Provisional.** A node is `provisional` when its gate is generated, or
+when one of its gate items lacks a certified route set. Otherwise it is
+`certified`. An edge is provisional when either end is.
+
+**C10. Minutes.** Each node's lesson and review pools are its gate items
+(game README choice 9, until lesson items are selected separately).
+τ, H and L come from `durations.node_minutes` on the per-item table (§4). A
+generated gate has no compiled item, so it has no minutes, and the game
+falls back to its stopgap.
+
+**C11. Guard.** `dag.py` calls `guard.require_procedure_p` first.
+
+Not derived here, and left as stated gaps:
+
+- **Topics:** the packaging of §7.3 step 6 by the lesson-grain criterion of
+  §7.6. The field is omitted; the game defaults to one topic per node.
+- **Titles:** player-facing text, governed by the vision documents. The
+  builder writes the node id.
+- **Pricing of open choices** (§7.14 item 5). The representative is the
+  least feasible one; alternatives are not priced.
+
+## 4. The durations stage
+
+**Inputs.**
+
+- `content/<s>/procedure/durations.json` holds the chosen inputs only: the
+  box (minutes per feature, `[a-, a+]`) and the speed `[σ-, σ+]` (note 44
+  item 3). It no longer lists tasks.
+- `items.json` supplies everything counted.
+
+**Features** (note 44 item 2):
+
+- `commit:<mode>`, one per mode of the translation record (§7.18 rule 7).
+  The mode is the gesture kind the instrument conventions publish, so it is
+  the finest kind of commit with a declared transport. A box finer than
+  that, per template, is a declared convention a subject may add, keyed
+  `commit:<mode>:<template>`, and it then takes precedence;
+- `extra_options`, the options at a decision minus one;
+- `sentences`, the sentence presentations displayed: the item screen's
+  `prompt_sentences`, one per non-empty goal and direction line of the
+  worked example, and one per feedback line shown.
+
+A box with no range for a feature that occurs is refused.
+
+**Per item.** Executions run from the shortest passing one (some method's
+steps, no refused commit) to the longest one the engine accepts: `commit_cap`
+commits, the extra commits at the dearest mode, with feedback after each
+refused commit where the protocol shows it. The stage writes
+`procedure/durations.out.json`: per item, the unscaled minimum at a- and
+maximum at a+, for the item alone, its worked example and its practice
+feedback. If an item has no enforced cap, the stage refuses it, as note 44's
+finiteness condition requires.
+
+**Per node**, in `durations.node_minutes`, called by `dag.py`:
+
+- **Lesson** (note 42 Q2: example, one practice item with feedback, two
+  scored items, a third on disagreement):
+  - L = σ- (min example + min practice + 2 · min item);
+  - τ = U = σ+ (max example + max practice + 3 · max item);
+  - H = U. Every failing execution is no longer than the longest passing
+    one, which also takes practice plus three items.
+- **Review:** the per-item τ and H of one whole item. The game charges a
+  review its cap times these (game README choice 12; note 42 Q3).
+
+## 5. Order of stages and what each reads
+
+`interfaces` (T1) → `gates` (T2) → `durations` (T4) → `dag` (T3). The gate
+checks that need the DAG move after `dag` and reproduce it. The compiler
+takes no node (items are keyed by problem), so nothing upstream reads the
+DAG.
+
+## 6. Residual (W9)
+
+- Matching by contract (C4) decides calls from wiring and rule names. A
+  host stretch with the right wiring but a different *meaning* (a value
+  constraint the provider's checker imposes) counts as a call. The gates'
+  forcing test (§7.12 item 6) and review catch that.
+- Generated gates are proposals. Whether x's premises can be posed as
+  public givens (L1) is a realization question the subject's bank answers.
+  Until then the node and its edges are marked provisional, and nothing
+  blocks the game from offering them.
+- The sentence count assumes one presentation per displayed line. A
+  reading-time model finer than that is a declared feature the box would
+  add.
+- Both tools are kernel files. A builder could still edit them to pass
+  (note 66 §4). The blessing and the reviewer named in `owners.json` are
+  what stand against that.
