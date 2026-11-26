@@ -27,7 +27,7 @@ function load(pkg: ContentPackage): GameState {
 }
 
 // One icon per kind of thing that can happen, used on the bubble and on the bar that leads to it.
-const ICON = { research: "🔬", build: "🔨", day: "☀" } as const;
+const ICON = { research: "🔬", build: "🔨", day: "☀", incoming: "⏳" } as const;
 
 type Open = { id: string; kind: "build" | "research"; first: boolean } | null;
 
@@ -61,7 +61,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   }, [gain]);
   // Task rewards inspire the town: they come in over the day. Finishing a construction inspires the next one at once.
   const flash = (earned: number, freed = 0) => {
-    const parts = [earned >= 0.5 ? `+${inspiration(earned)} over the day` : "", freed >= 0.5 ? `+${inspiration(freed)} now` : ""].filter(Boolean);
+    const parts = [earned >= 0.5 ? `${ICON.incoming} +${inspiration(earned)} over the day` : "", freed >= 0.5 ? `+${inspiration(freed)} now` : ""].filter(Boolean);
     if (parts.length) setGain({ text: parts.join("  "), k: Date.now() });
   };
 
@@ -96,10 +96,11 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const plots: PlotView[] = nodes.flatMap((n): PlotView[] => {
     const site = g.sites[n.id];
     let bubble: Bubble | undefined;
-    if (site === "built" && reviews.includes(n.id)) bubble = { kind: "research", label: `${ICON.research} +${inspiration(reviewReward(g, n).inspiration)}` };
+    if (site === "built" && reviews.includes(n.id)) bubble = { kind: "research", label: `${ICON.research} ${ICON.incoming} +${inspiration(reviewReward(g, n).inspiration)}` };
     else if (site !== "built" && choices.includes(n.id)) {
       // The bubble is the whole offer: what it costs and what it pays. Tapping it builds.
-      const pays = `+${inspiration(buildReward(g, n).inspiration)}`;
+      // ⏳ marks inspiration that comes in over the day, not into the purse at once (principle 13).
+      const pays = `${ICON.incoming} +${inspiration(buildReward(g, n).inspiration)}`;
       bubble = site === "laid" ? { kind: "build", label: `${ICON.build} free → ${pays}` } : { kind: "build", label: `${ICON.build} ${inspiration(price)} → ${pays}`, dim: !canAfford(g, n) };
     }
     if (!site && !bubble) return [];
@@ -179,7 +180,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
         </div>
         <div className="rate">
           {forecast.full && forecast.left === 0 ? "Full. Building makes room."
-            : forecast.left > 0 ? `+${inspiration(Math.max(1, perHour))} an hour, ${forecast.full ? `full in ${countdown(forecast.left)}` : `stops at ${inspiration(forecast.end)} in ${countdown(forecast.left)}`}`
+            : forecast.left > 0 ? `${ICON.incoming} +${inspiration(Math.max(1, perHour))} an hour, ${forecast.full ? `full in ${countdown(forecast.left)}` : `stops at ${inspiration(forecast.end)} in ${countdown(forecast.left)}`}`
             : "Nothing coming in. Building and research inspire more."}
         </div>
         <div className="daybar" title="A new day brings the day's new plots and research">

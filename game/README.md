@@ -31,7 +31,7 @@ design is in [`docs/brainstorm/09-the-screen.md`](../docs/brainstorm/09-the-scre
 
 - **Bubbles.** Research over a built building (a review), build over a plot
   (a lesson, showing its price and what it pays). Each shows what it pays
-  before you start; one tap starts it. Task rewards are inspiration (✨)
+  before you start; one tap starts it. Task rewards are inspiration (✨) marked ⏳
   that comes in over the day; the counter's button collects what has come
   in. A build bubble you can't pay for yet says, when tapped, when enough
   will have come in.
