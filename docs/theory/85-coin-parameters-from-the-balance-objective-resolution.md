@@ -1,8 +1,8 @@
 # 85. Puzzle bonuses as one multiplier, and the coin numbers from the balance objective
 
-**Status:** research (Claude, 2026-11-26). Reviews 1–3 failed
-(`docs/reviews/theory/85-coin-parameters-review-1.md` to `…-review-3.md`),
-and their findings are applied. Awaiting review 4, then
+**Status:** research (Claude, 2026-11-26). Reviews 1–4 failed
+(`docs/reviews/theory/85-coin-parameters-review-1.md` to `…-review-4.md`),
+and their findings are applied. Awaiting review 5, then
 `docs/decisions.md`. Once adopted it supersedes note 82's R1 (the
 town-wide price index), R2 and θ, R4, and the "playtest parameters" of
 §4, and note 84's I′, R5 and R6, which refine the town-wide design this
@@ -178,8 +178,8 @@ levels.
 
 **How O1 and O2 relate to note 11.** Note 11 §1.4 states blocking and
 abundance as long-run fractions over a class of players. Here levels meet
-O1 and O2 for the reference player below, and Rule M (monuments) meets
-O2 for everyone. O2 is weaker than note 11's test ("the slots and one
+O1 and O2 for the reference player below. For richer members O2 can fail
+at a full ceiling, which learning reopens (Prop. 8). O2 is weaker than note 11's test ("the slots and one
 more"), because coin purchases fill no slots: the coin analogue of money
 left over beyond every slot is money left over beyond everything for
 sale.
@@ -234,7 +234,7 @@ reference time earlier: O2 at its edge.
   priced at earlier and smaller incomes, add purchases between. Every
   other member has at least the reference's income at the same content,
   so below the level ceiling the same holds for them. At the level
-  ceiling, see the next bullet and Rule M.
+  ceiling, see Property I.
 - *O2, the reference.* Gates run δ₊ ahead of its frontier, so it has a
   week of purchases open at every return.
 - *Level ceilings for everyone else (Prop. 7).* A member richer than the
@@ -254,12 +254,13 @@ reference time earlier: O2 at its edge.
 
   So no level is buyable on about 53% of the slowest member's daily
   returns, and on 69% for that member as a strong puzzler. O1, read on
-  levels, fails on those returns. Rule M is what keeps a goal in reach
-  there. The toy is an estimate. The simulator run that Rule S needs
+  levels, fails on those returns. An open monument covers some of them
+  (Rule M). The rest are full ceilings, which learning reopens (Prop. 8).
+  The toy is an estimate. The simulator run that Rule S needs
   measures the shares member by member.
 - *O3 (review 1, NN2).* The reference buys ℓ_max at t_c, by the
-  definition of ℓ_max, and so has nothing left when the content is
-  complete. A richer member's existing lines reach ℓ_max earlier. Until
+  definition of ℓ_max, and every monument by then (Rule M), and so has
+  nothing left when the content is complete. A richer member's existing lines reach ℓ_max earlier. Until
   the content is complete, each lesson builds a new building whose whole
   line is open, with levels that are cheap because they were priced at
   earlier incomes. So a lesson always reopens the coin side, and for the
@@ -302,24 +303,65 @@ every step (review 15, finding 1). ∎
    which is also an investment, and for every class member it is
    affordable now or by the next daily return (Prop. 5, O1). Every
    purchase the player makes builds up.
-2. At the level ceiling (every open level bought): some monument is open
-   and not yet affordable (Rule M), so saving and every puzzle
-   improvement shorten a real wait (Prop. 2), and learning reopens the
-   levels (D3).
+2. At the level ceiling (every open level bought): either a monument is
+   open and unbought, so saving and every puzzle improvement shorten a
+   real wait no longer than its size (Rule M, Prop. 2); or everything
+   open is bought, which happens only to members richer than the
+   reference. Then the next item is opened by learning: the next
+   lesson's building, or the next gate on L, which reviews also move
+   (D3). Puzzle improvements meanwhile raise the rate toward it.
 
-**Rule M (a monument is always in reach; review 3, RR1).** At every
-knowledge L, the open, unbought monuments must cost more in total than
-the most any class member can have saved at L beyond what its levels
-absorb. The member that bounds this is the slowest, with every puzzle at
-the curated best. Monuments keep their own gates on L (D3). The rule
-binds monument prices and gates, which are set elsewhere: it is the
-requirement they must meet, and the simulator run of Rule S gives the
-bound. With Rule M, O2 holds for every member at every return. Late in
-the course levels pay toward a monument only far off (below), so coin
-build-up there is puzzles and saving toward monuments, and Rule M
-carries the late game (review 3, SS2). A monument left unbought when the
-content is complete is saved for, not worked through, so O3 is
-unaffected.
+**Rule M (monuments are priced on the reference path; review 4, TT1–TT2).**
+Monuments keep note 76's gates: one opens when the units its puzzles use
+are learned (note 76 §4 item 6), not on L. Its size D_j, in days of the
+reference's income when it opens at t_j, is a chosen input, like a
+puzzle (rule 12). Its price G_j = D_j · Y_ref(t_j) is computed. The
+reference path saves its income for each open monument, in the order
+they open, until it is bought, and buys levels otherwise. Rule
+S's t_ℓ and ℓ_max are computed on that path with the monuments bought,
+so levels and monuments share the reference's income. The construction
+refuses a monument whose purchase on the reference path falls after t_c.
+Then:
+
+- *O3, one standard for levels and monuments.* The reference has bought
+  every level and every monument by t_c. Every other member has at least
+  its cumulative coins at the same content (the lower envelope), faces
+  the same prices, and has every gate open no later (more L, same
+  units). So every member can have bought everything by its own
+  completion, and no member has a post-content tail. Lines past ℓ_max
+  are rejected by the same standard (Prop. 7).
+- *Monument puzzles count in rule B's P_total.* Their place in the
+  opening order is the reference's purchase time. Each member reaches
+  one between its unit opening and its purchase. For the reference that
+  is D_j days plus any queue of earlier monuments, and less for richer
+  members.
+  The simulator reports each member's delay beside Prop. 5's table.
+- *Distance.* An open monument is at most D_j days of reference income
+  away, and less for richer members. Late in the course, coin build-up is
+  puzzles and saving toward monuments (review 3, SS2).
+
+**Proposition 8 (a goal at every ceiling and no post-content tail cannot
+both hold; review 4, TT1).** Prices are the same for every member (D2,
+Prop. 1). With no tail, the reference, the member with the fewest coins
+at each content, can afford everything by completion. A member richer
+by a margin larger than the last items' prices then has everything open
+bought before its completion. That covers the slowest strong puzzler,
+up to about κ² the reference's income per lesson. Conversely, keeping an
+unaffordable item open at every ceiling of the richest member, through
+completion, leaves every poorer member a tail of about the difference in
+cumulative coins divided by its income. ∎
+
+**The choice: no tail.** A post-content tail fails O1 (a wait that only
+saving shortens) and O3, for every member it hits, at a point where no
+learning is left to reopen anything. That is Anthony's "busy work to do
+when the game is essentially over". A full ceiling before completion
+fails only O2, only for members richer than the reference, and every
+lesson or review that passes the next gate ends it. The tail fails more
+of the objectives, so it is the worse cost. Review 3's version of Rule M
+(monuments priced above the richest member's surplus) is withdrawn. The
+cost kept is Prop. 5's "everything bought" column: about 39% of the
+slowest member's daily returns in the toy, 46% as a strong puzzler.
+Monuments lower that by an amount only the simulator gives.
 
 Toward a monument, a level on building i of share s shortens the wait iff
 p < (k − 1)·s·(G − M). For a frontier level on the reference path that
@@ -363,8 +405,11 @@ binding moment is the earliest opening, when shares are large. If the
 first puzzle opens with about ten buildings, the largest holding about
 15% of production, then with r ≈ 6% the bound gives k* ≈ 1.4. If the DAG
 opens a puzzle in a town of one or two buildings, k* ≈ 1 + r/s_max comes
-out near 1.06 to 1.09, and levels barely produce. The construction
-reports that, and the fix belongs to where puzzles open, not to k. Late in the course a frontier level then pays
+out near 1.06 to 1.09, and levels barely produce. Where puzzles open is not free: it follows from the units their moves
+use (note 76 Prop. 8) and the DAG, which is fixed from content (rule 7).
+The free input is rule B's split. Within the budget κ, the construction
+can give the earliest puzzles a larger step, which raises k* (review 4,
+TT4). Without that change, the construction reports the low k*. Late in the course a frontier level then pays
 toward a monument only more than about 2.5·n days off. So, as review 2
 put it, late levels are flourishes that also produce, not investments
 toward monuments. Property I does not need them to be: below the
@@ -410,7 +455,9 @@ k* is derived, not a stopgap.
   result, and nothing is timed. Learning first never loses a side
   opportunity. Through new buildings' cheap levels it now gains one,
   since a lesson opens the next building's line.
-- **D3.** Every level has its gate τ(ℓ) on L, and monuments keep theirs.
+- **D3.** Every level has its gate τ(ℓ) on L. Monuments open by the units
+  their puzzles use (note 76 §4 item 6), so there are finitely many below
+  any content.
   Puzzles open by the units their moves use. Levels whose gate is 0 (due
   in the reference's first week) are finitely many on each building, and
   buildings come only from lessons, which is note 76 Prop. 9's
@@ -452,6 +499,8 @@ k* is derived, not a stopgap.
   has no stated bound. A bound, if one is adopted, is the input that would
   change it. The draft `docs/ask-drafts/coin-incentive-strength.json` is
   withdrawn: Rule S answers its question (β and the threshold spacing).
-- Level ceilings for slower members are forced (Prop. 7). Rule M keeps a
-  goal in reach there. It binds monument prices and gates, which are
-  set elsewhere.
+- Level ceilings for slower members are forced (Prop. 7). With no
+  post-content tail (Prop. 8), a member richer than the reference can
+  meet a full ceiling before completion. Learning ends it. Monument sizes
+  D_j are chosen inputs, and the simulator measures how much they shorten
+  these ceilings.
