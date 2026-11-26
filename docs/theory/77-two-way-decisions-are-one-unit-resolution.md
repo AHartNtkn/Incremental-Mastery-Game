@@ -1,6 +1,6 @@
 # 77. A two-way test on one feature is one unit
 
-**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/77-two-way-decisions-review-1.md) (F1–F7), [review 2](../reviews/theory/77-two-way-decisions-review-2.md) (N1–N5), [review 3](../reviews/theory/77-two-way-decisions-review-3.md) (O1) and [review 4](../reviews/theory/77-two-way-decisions-review-4.md) (S1–S3). The proposed rule in §4 awaits re-review before it is adopted (CLAUDE.md rule 3). Governs: the unit of a decision step whose correct option is a function of its inputs (note 15 §7.9 rule 3, §7.15 item 13). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/77-two-way-decisions-review-1.md) (F1–F7), [review 2](../reviews/theory/77-two-way-decisions-review-2.md) (N1–N5), [review 3](../reviews/theory/77-two-way-decisions-review-3.md) (O1), [review 4](../reviews/theory/77-two-way-decisions-review-4.md) (S1–S3) and [review 5](../reviews/theory/77-two-way-decisions-review-5.md) (T1). The proposed rule in §4 awaits re-review before it is adopted (CLAUDE.md rule 3). Governs: the unit of a decision step whose correct option is a function of its inputs (note 15 §7.9 rule 3, §7.15 item 13). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-11-26. Claude's research. Procedure only: no subject content beyond
 the grade 4 rule names used as measurements.
@@ -128,20 +128,34 @@ outcome.
       the next row (review 4 S3);
    2. where no sampled row qualifies, writes the family
       `step:<production>` whose Θ is the set of input tuples the decision
-      takes on the bank's traces, together with every input within the
-      production's bounds when those bounds are finite. That set is
+      takes on the bank's traces, together with the production's
+      **declared input domain** when it has one (below). That set is
       finite and computed from what is stored;
-   3. where the bounds are not finite and the bank shows the decision
-      with one outcome only, the decision is constant on the sampled
-      domain: it stays on the trace and is committed (rule 4), but it is
-      not a unit, as §7.15 item 13 treats a choice no admissible state
-      can give a rival. (Review 4 S1. Of the two units with one outcome
-      on the bank, `cnt.decide_keep` and `card.decide_places_free`, both
-      have finite bounds, comparison signs, so step 2 gives them every
-      outcome their `run` can return and they keep a separating anchor.
-      Step 3 is chosen over dropping finite-bounded units because there
-      the test can vary on admissible inputs, which is what C4 asks the
-      anchor to show.)
+   3. where the production declares no input domain and the bank shows the
+      decision with one outcome only, the decision is constant on the
+      sampled domain: it stays on the trace and is committed (rule 4), but
+      it is not a unit, as §7.15 item 13 treats a choice no admissible
+      state can give a rival. (Review 4 S1. Step 3 is chosen over dropping
+      units with a declared domain because there the test can vary on
+      admissible inputs, which is what C4 asks the anchor to show.)
+
+   **The declared input domain (review 5 T1).** Whether an `in_bounds`
+   predicate admits finitely many inputs is not decidable, and the port
+   declarations do not say it (grade 4's two one-outcome units declare
+   `word` and `word*`, with no `REFINE`). So the branch between steps 2
+   and 3 reads a declaration, not the predicate. A `choose` production
+   with a `run` may declare `domain`, a finite list of input tuples, as
+   data: a chosen input, like its options. `construct` refuses a
+   declaration with any tuple on which `in_bounds` is false or `run`
+   raises, and refuses one whose tuples' `run` values omit an outcome the
+   bank shows. Step 2 adds the declared tuples; step 3 applies only to a
+   production with no `domain`. Grade 4 declares the sign domains of
+   `cnt.decide_keep` (one or two signs) and `card.decide_places_free`
+   (one sign); review 5 checked by hand that their `run` gives both
+   outcomes there, so both keep a separating anchor. A production whose
+   test can vary but which declares no domain falls under step 3; that is
+   what the construction cannot enforce, and the trace review catches it
+   (§5 residual).
       This amends, for these units only, the 2026-11-26 decision that a
       written anchor has a one-instance Θ.
 
@@ -173,6 +187,9 @@ changes is what a decision production may be:
 - `construct` refuses a `choose` production that has both a `run` and a
   `picks`. This is a syntactic test and needs no enumeration of the
   bounds, several of which are unbounded (review 2 N3).
+- `construct` refuses a declared `domain` that `in_bounds` or `run`
+  fails on, or that omits an outcome the bank shows (rule 3, review 5
+  T1). This is a finite check on stored data.
 
 So one production per test is the only form that passes (W2, W6). The
 refusal is a procedure-p change through `docs/workflow-correction.md`,

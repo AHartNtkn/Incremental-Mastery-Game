@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **79**.
+Next free number: **80**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -80,7 +80,7 @@ Next free number: **79**.
 | [72](72-stated-method-gates-resolution.md) | Claude's research | In progress | the gate realization of a family whose every whole-outcome realization fails §7.15 item 1 (note 15 §7.14 item 4; note 35 L1-L2) |
 | [73](73-readings-through-known-lines-resolution.md) | Claude's research | Applied | The box is cut only by J2's readings over the item's figure (note 71's depth reading is withdrawn); a reading of three points on one line, two of them on a line the trace holds, is the reading of the third on that line, measured by the bend over that line's farthest named points; a meeting point's order is not measured twice. |
 | [74](74-one-relation-one-reading-resolution.md) | Claude's research | Applied | A reading whose boundary is a declared relation of the same points takes that relation's measure (J4 governs the rest); a reading through a line the trace holds is the third point's gap, the line's two points read apart; a stop grid counts only kept draws and reports short strips. |
-| [77](77-two-way-decisions-are-one-unit-resolution.md) | Claude's research | Proposed rule, revised after reviews 1-4, awaiting re-review: a computed decision is keyed by goal, feature and option set; anchor_order takes a sampled anchor only if its restricted certified support shows every outcome, else writes step:<production> over the bank's inputs (plus all inputs when bounds are finite); a decision with unbounded inputs and one outcome on the bank is committed but is not a unit; item 13's option key stays for inference picks and method choices | the unit of a decision step whose options are the outcomes of one test (note 15 §7.15 item 13, §7.9 rule 3) |
+| [77](77-two-way-decisions-are-one-unit-resolution.md) | Claude's research | Proposed rule, revised after reviews 1-5, awaiting re-review: a computed decision is keyed by goal, feature and option set; anchor_order takes a sampled anchor only if its restricted certified support shows every outcome, else writes step:<production> over the bank's inputs plus the production's declared input domain (refused if in_bounds or run fails on it); with no declared domain and one outcome on the bank, the decision is committed but is not a unit; item 13's option key stays for inference picks and method choices | the unit of a decision step whose options are the outcomes of one test (note 15 §7.15 item 13, §7.9 rule 3) |
 
 ## Interfaces
 
@@ -90,7 +90,8 @@ Next free number: **79**.
 | [25](25-interface-composition-resolution.md) | Answer | Adopted, mostly not built | Decision 2026-11-24 "Rules for composed skill tests". C1 logging partly enforced (G9); C2–C7 not built (audit gap 7). |
 | [68](68-lesson-refusal-bound-resolution.md) | Claude's research | Resolution: three tries per commit site | interfaces/src/engine/session.ts; items.json cap.refused_in_lesson; procedure/durations.py |
 | [69](69-compiled-offers-and-wrong-acts-resolution.md) | Claude's research | Resolution: offers from the display, wrong acts set their product (compiler pending inputs) | interfaces/src/engine/compile.ts (what a compiled item offers and what a wrong act does) |
-| [78](78-gesture-time-in-template-selection-resolution.md) | Claude's research | Proposed rules, revised after reviews 1-4, awaiting re-review: a drag is infeasible where the field has at least its e and is faster for every shared operator vector (removes no grade 4 drag); ranking e counts only functional foils (responses in the type's certified result set); a number board shows its type's range in rows of ten, N = 150, so 40 grade 4 boards are resized and 7 move to their next template; slips and fit to the written form are open | which step types may take a drag template (note 15 §7.18 rules 6, 9, 11); the instrument's commit-time model |
+| [78](78-gesture-time-in-template-selection-resolution.md) | Claude's research | Proposed rules, revised after reviews 1-5, awaiting re-review: a drag is infeasible where the field has at least its e and is faster for every shared operator vector (removes no grade 4 drag); the certificates record each type's result set R_T; ranking e counts only responses in R_T (a declared convention; rule 8's law where R_T has one value); a number board's detents are R_T at hundred-chart positions, values 0-199, so 36 grade 4 boards shrink and 11 move to their next template (provisional until R_T is recorded); slips and written-form fit are worked in note 79 | which step types may take a drag template (note 15 §7.18 rules 6, 9, 11); the instrument's commit-time model |
+| [79](79-column-digits-and-slips-resolution.md) | Claude's research | In progress: measured that grade 4's traces give every column digit a computable place on a chart while the layout has none (503 board commits of answer digits on the bank); candidate rule: drop the digit at its place from a tray of the type's results; children's drag slips to be read from Inkpen 2001 and Donker & Reitsma 2007 | the template and layout for a step whose product the written method writes at a place (note 15 §7.18 rules 8, 10, 11); the slip term s of drag against entry |
 
 ## Scheduler and memory (governs `game/src/core/`)
 

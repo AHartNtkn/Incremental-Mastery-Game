@@ -1,6 +1,6 @@
 # 78. The time a gesture takes, in choosing drag or entry
 
-**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/78-gesture-time-review-1.md) (F1–F7), [review 2](../reviews/theory/78-gesture-time-review-2.md) (M1–M5), [review 3](../reviews/theory/78-gesture-time-review-3.md) (Q1–Q4) and [review 4](../reviews/theory/78-gesture-time-review-4.md) (R1). The proposed rules in §5 and §7 awaits re-review before it is adopted (CLAUDE.md rule 3). Governs: which step types may take a drag template, and what a number board's destinations are (note 15 §7.18 rules 8, 9 and 11; resolution of problem 38 §5); the locate term of the declared commit-time model. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/78-gesture-time-review-1.md) (F1–F7), [review 2](../reviews/theory/78-gesture-time-review-2.md) (M1–M5), [review 3](../reviews/theory/78-gesture-time-review-3.md) (Q1–Q4), [review 4](../reviews/theory/78-gesture-time-review-4.md) (R1) and [review 5](../reviews/theory/78-gesture-time-review-5.md) (U1–U6). The proposed rules in §5 and §7 await re-review before they are adopted (CLAUDE.md rule 3). Governs: which step types may take a drag template, and what a number board's destinations are (note 15 §7.18 rules 8, 9 and 11; resolution of problem 38 §5); the locate term of the declared commit-time model. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-11-26. Claude's research. Procedure only.
 
@@ -26,8 +26,8 @@ ones column drags two digits onto a wall of 435 numbered cells and finds
 types never give a result above 9, 5 give only 0 or 1, 31 never exceed
 20, 40 never exceed 99, and only 7 go past 99. §§2–4 show that a time
 criterion alone (rule 2) cannot remove the board. §6 traces the board to
-four missing or undeclared criteria, and §7 settles the two this note can
-derive, which changes the grade 4 boards.
+four missing or undeclared criteria. §7 settles the two this note can
+derive, which changes the grade 4 boards, and note 79 works the other two.
 
 ## 1. What the texts already fix
 
@@ -156,84 +156,143 @@ the part that does.
 
 ## 7. What can be derived: criteria 1 and 2
 
-**Functional foils (criterion 2).** In multiple-choice research, options
-that examinees almost never choose do not function: they add nothing to
-an item's discrimination, and most items have no more than two functioning
-distractors (Haladyna & Downing 1993, "How many options is enough for a
-multiple-choice test item?", *Educational and Psychological Measurement*
-53(4); Rodriguez 2005, "Three options are optimal for multiple-choice
-items: a meta-analysis of 80 years of research", *Educational
-Measurement: Issues and Practice* 24(2)). A response the step type can
-never have as its answer is distinguishable by format alone, so it is
-such a non-functioning foil. Counting it in g overstates separation (C4).
+### 7.1 The result set R_T, recorded (review 5 U1)
 
-Let R_T be the step type's certified result set: the union over every
-family certificate of the results the type takes (rule 7(d) makes the
-template one per type, so the union is over families). For **ranking**
-in rule 11 ("largest least e"), compute g with the blind responder
-uniform over the template's responses that lie in R_T. Rule 8's
-feasibility test keeps its declared law, so no assignment that is
-feasible today becomes infeasible through this.
+Both rules below read R_T, the step type's **certified result set**: the
+whole-number results the type takes over every family's Θ. No tool
+records it today. The certificates store `largest_result`, a maximum
+only, and the earlier table here assumed every minimum was 0, which is
+false (`div.self` and `frac.as_whole` always give 1).
 
-Under that measure, a board's ranking e is the same whether it shows
-R_T's span or 435 cells, and equals the field's.
+The record is a grade4-tools change (the grade 4 thread builds
+`tools/certify.py` and `tools/prove.py`):
 
-**Destinations sized to the type (criterion 1).** With ranking e
-unchanged by cells outside R_T's span, extra cells only add locate time:
-the row-start search of §4 inspects more row starts and longer rows as m
-grows, and every serial-search slope in §4 is positive. So the padded
-board is dominated, in the sense rule 2 uses, by the board of R_T's span.
-The derived destination set is the contiguous range min R_T … max R_T.
-It is contiguous so that its order stays searchable.
+- `certify.py` enumerates Θ, so it records `results`, the sorted set of
+  each type's whole-number results, beside `largest_result`. That set is
+  exact.
+- `prove.py` declares `largest` per type in each proof. It also declares
+  the result set per type, and its replays refuse a result outside it.
+  That is a chosen input checked by replay, like `largest` now.
 
-**Layout and the cap N.** Within that range, rows of ten whose starts
-are multiples of ten let the tens digit name the row and the ones digit
-the cell. That is the place-value decomposition the bank's traces already
-use (`pv.split`), so the board performs no unit's step: the player still
-computes the result and then places it. It replaces §4's comparison with
-15 row starts by a digit read. On grade 4's declared canvas (1,280 × 720
-px, 44 px targets, one row reserved: 15 rows), rows of ten hold 150
-detents. So **N = 150** for the number board, derived from the canvas
-and the layout. A type whose range exceeds it cannot take the board.
+R_T is the union of `results` over the certificates.
+
+**Measured meanwhile (a lower bound, not R_T).** For the table below I
+took the results on the bank's traces, plus 3,000 seeded draws of each
+family whose certificate lists a board type (`certify.grid`, solved by
+the catalog's solvers). Every value seen is in R_T, but R_T may hold
+more. One finding needs the certify stage re-run anyway: `rel.arrays`
+gives 60 on the bank and in the draws, while every certificate records
+at most 50. The certificates are older than the families.
+
+### 7.2 Functional foils for ranking (criterion 2; review 5 U2, U5)
+
+A response the step type can never have as its answer is told apart by
+its format alone. This note **declares** a convention: for ranking, the
+blind responder knows the type's range R_T and guesses uniformly within
+it. The multiple-choice literature motivates this. Options few
+examinees choose add nothing to an item, and most items have no more
+than two options that work as distractors (Haladyna & Downing 1993,
+"How many options is enough for a multiple-choice test item?",
+*Educational and Psychological Measurement* 53(4); Rodriguez 2005,
+"Three options are optimal for multiple-choice items: a meta-analysis
+of 80 years of research", *Educational Measurement: Issues and Practice*
+24(2)). It does not establish the convention. Those studies define a
+non-functioning distractor empirically, by how rarely it is chosen, and
+an erring learner can produce a value outside R_T (reversing 15 into
+51). So the restriction is a choice, stated as one.
+
+**Where |R_T| = 1 the convention does not apply.** There, knowing the
+range is knowing the answer. For `ang.straight` the range {180} *is* the
+fact. A blind responder who knew it would have the skill, and every
+template's ranking e would be 0. Under rule 11's "largest least e over
+required contexts", that would give every grade 4 build a least ranking
+e of 0, and the criterion would stop separating anything. So for these
+types the ranking uses rule 8's declared law unchanged. That is today's
+rule, under which their e is positive.
+
+The steps themselves are unchanged. They stay on the trace, are
+committed, and are units as the split made them. Rule 5 below takes the
+board from them.
+
+### 7.3 Destinations sized to the type (criterion 1; review 5 U3, U4)
+
+With ranking e unchanged by responses outside R_T, every extra
+destination only adds locate time. §4's search inspects more row starts
+and longer rows as m grows, and every serial-search slope there is
+positive. So the board's **detents are R_T itself**, not its span. A
+board that adds padding inside the span (`pv.unit_product`,
+`scale.one_interval` {1, 2, 5, 10, 50, 100}, `mul.fact`) adds the same
+locate time as padding outside it. Order stays searchable because the
+detents keep fixed positions, as follows.
+
+**The layout is a chosen instrument convention (rule 6).** Its reason
+is that the detent's position should be readable from the number's
+digits, the place-value decomposition the bank's traces use
+(`pv.split`). The layout is **hundred charts side by side**: the
+hundreds digit names the chart, the tens digit the row, and the ones
+digit the column. Each value of R_T sits at that position. A cell whose
+value is not in R_T is not a detent and is not drawn, and a row or chart
+with no detent is left out. So m = |R_T|. The positions are fixed per
+type, not chosen per instance, so the board leaks nothing (rule 7(c),
+rule 10).
+
+An earlier draft used rows of ten (N = 150) and called that the
+canvas's. Both layouts fit the canvas. The hundred-chart layout is
+chosen because it gives every digit one coordinate, where rows of ten
+make the player read a two-digit row number. The capacity follows from
+the declared canvas (TRANSLATE.md §1: 29 columns × 15 rows of 44 px, one
+row reserved). Two 10 × 10 charts with a one-column gap take 21 columns,
+and a third does not fit. So a board can show the values **0 to 199**.
+This is the bound N of rule 9 for this layout, stated as a range of
+positions, not a count.
 
 ### Proposed rule (with §5)
 
-4. **Ranking evidence counts only functional foils.** Rule 11's "largest
-   least e" uses g under the blind law uniform over the template's
-   responses in R_T. Rule 8's feasibility is unchanged.
-5. **A number board shows its type's range.** A number-board template
-   for type T has detents min R_T … max R_T, in rows of ten starting at
-   multiples of ten. It is infeasible for T when that range has more than
-   N detents (N = 150 on grade 4's canvas), or when it has one detent
-   (rule 8: e = 0).
+4. **Ranking evidence counts only functional foils.** For a type with
+   |R_T| ≥ 2, rule 11's "largest least e" uses g under the blind law
+   uniform over the template's responses in R_T. For |R_T| = 1 it uses
+   rule 8's declared law. Rule 8's feasibility is unchanged. R_T is the
+   union of the certificates' recorded `results` (§7.1).
+5. **A number board shows its type's results, at their place-value
+   positions.** A number-board template for type T has one detent per
+   value of R_T, laid out in hundred charts side by side (hundreds,
+   tens and ones as chart, row and column). Cells outside R_T are not
+   drawn. It is infeasible for T when R_T has a value outside 0 to 199
+   (the declared canvas holds two charts), or has one value (rule 8:
+   e = 0).
 
-**What changes for grade 4**, computed from `largest_result` over the
-certificates (all minima are 0):
+**What changes for grade 4.** These figures come from the lower bound in
+§7.1, so they are provisional until the certify stage records `results`:
 
-| Types | Range | Board after |
-|---|---|---|
-| 3 (`pv.all_zero`, `pv.zero_out`, `sub.self`) | {0} | infeasible (one detent); next template under rule 11 |
-| 2 (`div.self`, `frac.as_whole`) | 0–1 | 2 detents |
-| 29 | up to 19 | at most 20 detents, two rows |
-| 9 | 22–100 | 23 to 101 detents, at most 11 rows |
-| 4 (`ang.read`, `ang.count_degrees`, `ang.straight`, `ang.full_turn`) | up to 170–360 | infeasible (over N); next template under rule 11 |
+| Types (sampled R_T) | Board after |
+|---|---|
+| 11 with one value: `pv.all_zero`, `pv.zero_out`, `sub.self` {0}; `div.self`, `frac.as_whole` {1}; `geo.side_count` {4}; `pv.units_in`, `dec.in_units` {10}; `pv.unit_product` {100}; `ang.straight` {180}; `ang.full_turn` {360} | infeasible (one detent); next template under rule 11 |
+| 19 with at most 10 values (column digits, facts with a small range) | at most 10 detents |
+| 8 with 11 to 20 values (`add.fact` 2–19, `sub.fact`, `add.missing_fact`, …) | 11 to 20 detents |
+| 7 with 21 to 100 values (`mul.fact` 31 values in 4–81, `mul.one`, `pv.count_units`, `frac.unit_count`, `rel.arrays`, `add.digit_on`, `line.count_on`) | one chart, only the values in R_T |
+| 2 with over 100 values (`ang.read` 10–170, `ang.count_degrees` 10–180) | two charts |
 
-So 40 types keep a board, each sized to what the step can give, and 7
-move to their next template. That three types always answer 0 is note
-77's question about constant outcomes, not this note's.
+So 36 of the 47 board types keep a board, each showing only what the
+step can give, and 11 move to their next template. Nine of the 36 have
+gaps in their span, and for those the board is smaller than the range
+(`scale.one_interval` 6 detents, not 100; `pv.tens_count` 18, not 100;
+`mul.fact` 31, not 78). Whether a type with one value in the draws has
+more in Θ (`geo.side_count` can give 3; `pv.unit_product` can give 10 or
+1,000) is settled by the recorded `results`, not here.
 
-## 8. What stays open
+## 8. What stays open, and where it is worked
 
-- **Slips (criterion 3).** Every board keeps 44 px cells, so the slip
-  rate per drop is the same across boards and does not change §7. It does
-  bear on drag against field. No source in the repo gives slip rates for
-  9- to 10-year-olds with a mouse or a keyboard, so this is open.
-- **Fit and learnability (criterion 4).** Whether a column digit should
-  be placed in its column rather than chosen on a board, and how to price
-  time before practice, are open. Neither KLM, the durations box nor rule
-  11 prices them. A research note, or an ask under `docs/research-asks.md`,
-  is the next step; this note does not settle them.
+- **Slips (criterion 3)** and **fit to the written form (criterion 4)**
+  are opened as research in [note 79](79-column-digits-and-slips-resolution.md)
+  (review 5 U6). It has already measured where the column digits come
+  from. The traces give every column digit a computable place on a
+  chart, the layout has no chart, and 503 commits on the bank put an
+  answer digit on a board instead of at its place. It also states a
+  candidate rule: drop the digit into its place, from a tray of R_T.
+  Slips do not change §7, since every board keeps 44 px cells.
+- **Time before practice**, which KLM does not model, is part of note
+  79's Q1.
 
-Residual: R_T is computed from the certificates, so a family added later
-can widen a type's range. The board is then recomputed with the record,
+Residual: R_T comes from the certificates, so a family added later can
+widen a type's results. The board is then recomputed with the record,
 like every other derived value.
