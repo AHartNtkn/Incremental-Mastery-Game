@@ -46,7 +46,7 @@ export function researchBar(g: GameState, last: number, day: number): { fill: nu
  * (core/economy.ts ripen). Exact for the fields planted so far.
  */
 export function harvestForecast(p: Purse, cap: number): { left: number; end: number; full: boolean } {
-  let held = p.store + (p.ripe ?? 0);
+  let held = p.store + p.ripe;
   if (held >= cap - 1e-6) return { left: 0, end: held, full: true };
   const fields = p.fields.filter((b) => b.left > 1e-9).map((b) => ({ rate: b.total / TUNING.ripenDays, left: b.left }));
   let t = 0;
@@ -65,7 +65,7 @@ export function harvestForecast(p: Purse, cap: number): { left: number; end: num
 
 /** Milliseconds until the ripe pile alone covers `need` more coins (Infinity if the fields won't). */
 export function untilRipe(p: Purse, cap: number, need: number): number {
-  const ripe = p.ripe ?? 0;
+  const ripe = p.ripe;
   if (ripe >= need) return 0;
   const f = harvestForecast(p, cap);
   if (f.end - p.store < need - 1e-6) return Infinity;
@@ -80,7 +80,7 @@ export function untilRipe(p: Purse, cap: number, need: number): number {
 }
 
 function ripeAfter(p: Purse, cap: number, ms: number): number {
-  let held = p.store + (p.ripe ?? 0), t = ms / DAY_MS;
+  let held = p.store + p.ripe, t = ms / DAY_MS;
   const fields = p.fields.filter((b) => b.left > 1e-9).map((b) => ({ rate: b.total / TUNING.ripenDays, left: b.left }));
   while (fields.length && t > 0 && held < cap) {
     const flow = fields.reduce((a, b) => a + b.rate, 0);

@@ -22,9 +22,9 @@ export type DayPlan = {
   lessonSlots: number;
   /** Each planned review's item tree (theory/42 Q3); its cap × item minutes is the review's
    *  standard duration and budget charge (theory/44). */
-  reviewTrees?: Record<string, ReviewTree>;
+  reviewTrees: Record<string, ReviewTree>;
   /** Nodes the planner chose for today's lessons, in its order. */
-  lessons?: string[];
+  lessons: string[];
   candidate: string;
   rounds: number;
 };
@@ -32,7 +32,6 @@ export type DayPlan = {
 export type Event = { t: number; kind: "lesson" | "review" | "freed" | "day"; node?: string; ok?: boolean; minutes?: number; earned?: number; note?: string };
 
 export type GameState = {
-  version: 1;
   content: string;
   offsetMs: number;
   mem: Memory;
@@ -82,23 +81,6 @@ export function nowLattice(g: GameState): number {
   return latticeDay(now) + (now - a) / (nextDayStartMs(now) - a);
 }
 
-/**
- * Puts a saved town's practice stamps on the day lattice (README choice 13). Towns
- * saved before it stamped practice at the moment it happened (pre-3f7c00e) or at
- * the next local midnight as a fraction of a UTC day (3f7c00e to 8dec0ae). A local
- * midnight becomes its lattice day; a moment within a day becomes the next day
- * start, where the lattice stamps practice done that day. Whole-number stamps are
- * already on the lattice, so this is idempotent.
- */
-export function migrate(g: GameState): GameState {
-  for (const m of Object.values(g.mem)) {
-    if (Number.isInteger(m.last)) continue;
-    const ms = Math.round(m.last * DAY_MS);
-    m.last = latticeDay(ms) + (dayStartMs(ms) === ms ? 0 : 1);
-  }
-  return g;
-}
-
 export function dayKey(ms: number): string {
   const d = new Date(ms);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -106,7 +88,7 @@ export function dayKey(ms: number): string {
 
 export function newGame(content: string, lessonMin = STUB_LESSON_MIN): GameState {
   const g: GameState = {
-    version: 1, content, offsetMs: 0, mem: {}, sites: {}, purse: { store: 0, fields: [] }, tick: 0,
+    content, offsetMs: 0, mem: {}, sites: {}, purse: { store: 0, ripe: 0, fields: [] }, tick: 0,
     doneReviews: [], lessonsDone: 0, minutes: {}, events: [],
   };
   g.tick = nowDays(g);
@@ -156,7 +138,7 @@ function sizeReviews(model: Model, st: SimState, nodes: Node[], reviews: number[
 }
 
 /** A review's standard duration: its tree's longest execution (theory/44: τ = U). */
-export const reviewMinutes = (g: GameState, n: Node) => (g.day?.reviewTrees?.[n.id]?.cap ?? 1) * n.reviewMin;
+export const reviewMinutes = (g: GameState, n: Node) => (g.day?.reviewTrees[n.id]?.cap ?? 1) * n.reviewMin;
 
 function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameState {
   // The day is planned as of its start (local midnight), whenever the player
@@ -199,7 +181,7 @@ export function studyMore(g: GameState, nodes: Node[], model: Model): GameState 
   const reviews = sized.kept;
   // A player asking for more with nothing planned gets a lesson if one is ready.
   if (!reviews.length && !slots && frontier(model, st).some((i) => model.lessonMin[i] <= TUNING.standardDayMin)) slots = 1;
-  const lessons = [...(g.day.lessons ?? []), ...plan.actions.filter((a) => a.kind === "lesson").map((a) => nodes[a.node].id)];
+  const lessons = [...g.day.lessons, ...plan.actions.filter((a) => a.kind === "lesson").map((a) => nodes[a.node].id)];
   return { ...g, day: { ...g.day, reviews: [...g.day.reviews, ...reviews], reviewTrees: { ...g.day.reviewTrees, ...sized.trees }, lessonSlots: g.day.lessonSlots + slots, lessons, rounds: g.day.rounds + 1 } };
 }
 

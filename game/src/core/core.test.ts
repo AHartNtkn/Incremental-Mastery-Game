@@ -18,7 +18,7 @@ describe("memory", () => {
 
 describe("harvest", () => {
   it("ripens over the window and never beyond what was funded", () => {
-    const p = ripen({ store: 0, fields: [{ total: 100, left: 100, start: 0 }] }, 0, 0.5, 1000);
+    const p = ripen({ store: 0, ripe: 0, fields: [{ total: 100, left: 100, start: 0 }] }, 0, 0.5, 1000);
     expect(p.ripe).toBeCloseTo(50);
     const q = ripen(p, 0.5, 30, 1000);
     expect(q.ripe).toBeCloseTo(100);
@@ -26,7 +26,7 @@ describe("harvest", () => {
     expect(q.fields).toHaveLength(0);
   });
   it("pauses while the storehouse is full and loses nothing", () => {
-    const p = ripen({ store: 0, fields: [{ total: 100, left: 100, start: 0 }] }, 0, 5, 40);
+    const p = ripen({ store: 0, ripe: 0, fields: [{ total: 100, left: 100, start: 0 }] }, 0, 5, 40);
     expect(p.ripe).toBeCloseTo(40);
     expect(p.fields[0].left).toBeCloseTo(60);
     const q = ripen({ ...p, ripe: 0 }, 5, 10, 1000);

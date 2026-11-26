@@ -4,7 +4,7 @@ import { normalize } from "../content/schema";
 import { Model } from "../core/planner";
 import { capacity, collect, ripeningPerDay } from "../core/economy";
 import {
-  DAY_MS, advance, buildReward, buy, canAfford, finishLesson, finishReview, lessonChoices, lessonsLeft, meanLessonMin, migrate, newGame, nowMs,
+  DAY_MS, advance, buildReward, buy, canAfford, finishLesson, finishReview, lessonChoices, lessonsLeft, meanLessonMin, newGame, nowMs,
   pendingReviews, researchForecast, reviewReward, type GameState,
 } from "../core/game";
 import { Town, plotPositions, wonderPosition, type Bubble, type PlotView } from "./Town";
@@ -18,7 +18,7 @@ function load(pkg: ContentPackage): GameState {
     const raw = localStorage.getItem(saveKey(pkg));
     if (raw) {
       const g = JSON.parse(raw) as GameState;
-      if (g.version === 1 && g.content === pkg.dag.subject) return migrate(g);
+      if (g.content === pkg.dag.subject) return g;
     }
   } catch {
     /* a fresh town */
@@ -71,7 +71,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const choices = lessonsLeft(g) > 0 ? lessonChoices(g, nodes, model) : [];
   const built = nodes.filter((n) => g.sites[n.id] === "built");
   const allBuilt = built.length === nodes.length;
-  const ripe = g.purse.ripe ?? 0;
+  const ripe = g.purse.ripe;
   const left = lessonsLeft(g);
   const forecast = harvestForecast(g.purse, cap);
   const perHour = ripeningPerDay(g.purse, cap) / 24;
@@ -254,7 +254,7 @@ function DevTools({ g, setG, pkg, lessonMin }: { g: GameState; setG: (f: (x: Gam
           a.download = `town-${new Date(nowMs(g)).toISOString().slice(0, 10)}.json`;
           a.click();
         }}>Export</button>
-        <label className="filebtn">Import<input type="file" accept="application/json" onChange={(e) => e.target.files?.[0]?.text().then((t) => setG(() => migrate(JSON.parse(t))))} /></label>
+        <label className="filebtn">Import<input type="file" accept="application/json" onChange={(e) => e.target.files?.[0]?.text().then((t) => setG(() => JSON.parse(t)))} /></label>
         <button onClick={() => { if (armed) { setG(() => newGame(pkg.dag.subject, lessonMin)); setArmed(false); } else setArmed(true); }}>{armed ? "Erase and restart" : "New town"}</button>
         <button className="ghost" onClick={() => setOpenPanel(false)}>×</button>
       </div>
