@@ -2,9 +2,10 @@
 // form worked by hand for a path simple enough to solve, or the defining inequalities checked directly.
 import { describe, expect, it } from "vitest";
 import { coinSchedule, referenceRun, ruleBPrime, ruleS, type ReferencePath, type ReferenceRun } from "./coin-schedule";
-import { COIN_BASE_PRODUCTION as u, COIN_GATE_LEAD_DAYS, COIN_RETURN_DAYS } from "./constants.generated";
+import { COIN_BASE_PRODUCTION as u, COIN_RETURN_DAYS } from "./constants.generated";
 
-const K = 1.5; // a test input, not a value of k: k is open (note 88 §2)
+const K = 1.5; // test inputs, not values of k or δ₊: both are open (note 88 §2)
+const LEAD = 7;
 const days = 20;
 const flat = (n: number) => Array.from({ length: n }, (_, j) => ({ mbar: 1, L: j * j }));
 const one: ReferencePath = { returns: flat(days), buildings: [{ id: "a", at: 0 }], monuments: [], puzzles: [] };
@@ -15,7 +16,9 @@ describe("what is missing", () => {
     expect(s.levels).toEqual([{ price: 0, gate: 0 }]);
     expect(s.missing.join(" ")).toMatch(/reference path/);
     expect(s.missing.join(" ")).toMatch(/level factor k/);
-    const m = coinSchedule({ path: { ...one, monuments: [{ id: "w", opens: 3 }] }, k: K });
+    expect(s.missing.join(" ")).toMatch(/gate lead/);
+    expect(coinSchedule({ path: one, k: K }).levels).toHaveLength(1);
+    const m = coinSchedule({ path: { ...one, monuments: [{ id: "w", opens: 3 }] }, k: K, gateLead: LEAD });
     expect(m.levels).toHaveLength(1);
     expect(m.missing.join(" ")).toMatch(/D_j of monuments w/);
   });
@@ -26,12 +29,12 @@ describe("Rule S", () => {
   // income since the last level, which is the next level's price. So level ℓ ≥ 2 is bought at return ℓ − 1
   // for δ₋ · u · k^(ℓ − 2), ℓ_max is the number of returns, and τ(ℓ) = L at t_ℓ − δ₊.
   it("prices each level at one day of the reference's income when it is due, gated a week earlier", () => {
-    const s = coinSchedule({ path: one, k: K });
+    const s = coinSchedule({ path: one, k: K, gateLead: LEAD });
     expect(s.levels).toHaveLength(days);
     s.levels.forEach((lv, i) => {
       const l = i + 1;
       expect(lv.price).toBeCloseTo(l === 1 ? 0 : COIN_RETURN_DAYS * u * K ** (l - 2), 9);
-      const t = (l - 1) * COIN_RETURN_DAYS, at = t - COIN_GATE_LEAD_DAYS;
+      const t = (l - 1) * COIN_RETURN_DAYS, at = t - LEAD;
       expect(lv.gate).toBe(at < 0 ? 0 : (at / COIN_RETURN_DAYS) ** 2);
     });
   });

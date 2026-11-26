@@ -22,6 +22,7 @@ const MAX_LEVEL = 8;
 beforeAll(() => setCoinSchedule(coinSchedule({
   path: { returns: Array.from({ length: MAX_LEVEL }, (_, j) => ({ mbar: 1, L: j })), buildings: [{ id: n.id, at: 0 }], monuments: [], puzzles: [] },
   k: K,
+  gateLead: 7,
 })));
 
 /** Midpoint rule with many cells: the oracle for an integral over [a, b]. */
@@ -59,7 +60,7 @@ describe("levels (Rule S)", () => {
     expect(coinsShown()).toBe(false);
     expect(canBuy({ ...newCoins(0), levels: {} }, n.id)).toBe(true);
     expect(canBuy({ ...newCoins(0), levels: { [n.id]: 1 } }, n.id)).toBe(false);
-    setCoinSchedule(coinSchedule({ path: { returns: Array.from({ length: MAX_LEVEL }, (_, j) => ({ mbar: 1, L: j })), buildings: [{ id: n.id, at: 0 }], monuments: [], puzzles: [] }, k: K }));
+    setCoinSchedule(coinSchedule({ path: { returns: Array.from({ length: MAX_LEVEL }, (_, j) => ({ mbar: 1, L: j })), buildings: [{ id: n.id, at: 0 }], monuments: [], puzzles: [] }, k: K, gateLead: 7 }));
     expect(maxLevel()).toBe(MAX_LEVEL);
     expect(coinsShown()).toBe(true);
   });

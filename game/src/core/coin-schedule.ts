@@ -8,8 +8,8 @@
 // Inputs, all data:
 // - the reference path: the planner simulator's pointwise lower envelope over note 11's class, with the
 //   fastest member's clock and L (note 85 §2), sampled at the reference's daily returns (every δ₋);
-// - k, the level factor, and D_j, each monument's size in days of reference income: open research in
-//   note 88 §2, so no value is typed for either.
+// - k, the level factor, D_j, each monument's size in days of reference income, and δ₊, the gate lead:
+//   open in note 88 §2, so no value is typed for any of them.
 //
 // How the reference path is read (a reading of note 85, stated here so a reviewer can check it):
 // - Return j is at time j·δ₋. `mbar` is the reference's mean amplifier m̄ over [j·δ₋, (j + 1)·δ₋)
@@ -24,7 +24,7 @@
 //   exists) and a later opening, once level 1 is priced, costs that same 0 (note 85 §3).
 // - t_c is the last return of the path. ℓ_max is the frontier then.
 
-import { COIN_BASE_PRODUCTION, COIN_GATE_LEAD_DAYS, COIN_RETURN_DAYS } from "./constants.generated";
+import { COIN_BASE_PRODUCTION, COIN_RETURN_DAYS } from "./constants.generated";
 
 /** One daily return of the reference path. */
 export type ReferenceReturn = { mbar: number; L: number };
@@ -48,6 +48,8 @@ export type CoinInputs = {
   k?: number;
   /** Each monument's size D_j in days of reference income (note 88 §2). */
   sizes?: Record<string, number>;
+  /** δ₊, how far ahead of the reference each level's knowledge gate opens, in days (note 88 §2 item 4). */
+  gateLead?: number;
 };
 
 export type Level = { price: number; gate: number };
@@ -67,7 +69,7 @@ export type CoinSchedule = {
 };
 
 /** Level 1 alone, which Rule S prices without any input: it is due before any building produces, so
- *  p(1) = δ₋ · 0, and before δ₊, so τ(1) = 0. This is what is offered while the schedule cannot run. */
+ *  p(1) = δ₋ · 0, and at t₁ = 0, before any positive δ₊, so τ(1) = 0. This is what is offered while the schedule cannot run. */
 export const openingsOnly = (missing: string[]): CoinSchedule => ({
   levels: [{ price: 0, gate: 0 }],
   monuments: {},
@@ -137,9 +139,10 @@ export function referenceRun(path: ReferencePath, k: number, sizes: Record<strin
 }
 
 /** Rule S: p(ℓ) = δ₋·Y_ref(t_ℓ), τ(ℓ) = L_ref(t_ℓ − δ₊) (0 when t_ℓ < δ₊), ℓ_max = the frontier at t_c. */
-export function ruleS(path: ReferencePath, run: ReferenceRun): Level[] {
+export function ruleS(path: ReferencePath, run: ReferenceRun, gateLead: number): Level[] {
+  if (!(gateLead > 0)) throw new Error(`the gate lead δ₊ must be positive (got ${gateLead})`);
   return run.prices.map((price, i) => {
-    const at = run.times[i] - COIN_GATE_LEAD_DAYS;
+    const at = run.times[i] - gateLead;
     if (at < 0) return { price, gate: 0 };
     let j = 0;
     while (j + 1 < path.returns.length && timeOf(j + 1) <= at) j++;
@@ -177,13 +180,14 @@ export function coinSchedule(inputs: CoinInputs): CoinSchedule {
   const missing: string[] = [];
   if (!inputs.path) missing.push("the reference path (the planner simulator's run of note 11's class over the content)");
   if (inputs.k === undefined) missing.push("the level factor k (note 88 §2)");
+  if (inputs.gateLead === undefined) missing.push("the gate lead δ₊ (note 88 §2 item 4)");
   const mons = inputs.path?.monuments ?? [];
   const unsized = mons.filter((m) => inputs.sizes?.[m.id] === undefined).map((m) => m.id);
   if (unsized.length) missing.push(`the sizes D_j of monuments ${unsized.join(", ")} (note 88 §2)`);
-  if (!inputs.path || inputs.k === undefined || unsized.length) return openingsOnly(missing);
+  if (!inputs.path || inputs.k === undefined || inputs.gateLead === undefined || unsized.length) return openingsOnly(missing);
   const run = referenceRun(inputs.path, inputs.k, inputs.sizes ?? {});
   return {
-    levels: ruleS(inputs.path, run),
+    levels: ruleS(inputs.path, run, inputs.gateLead),
     k: inputs.k,
     monuments: run.monumentPrice,
     bonusFloor: ruleBPrime(run, puzzleOpenings(inputs.path, run), inputs.k),
