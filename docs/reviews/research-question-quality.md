@@ -42,7 +42,7 @@ ask never stated.
 |---|---|---|
 | A | Well-posed, and the answer set a decision | 02, 04, 06, 33, 36, 43 |
 | B | Well-posed, but a deciding parameter or objective was left open | 23, 27, 30, 38, 41, 42, 44 |
-| C | Under-determined: compliant answers diverge, or the metric can be gamed | 11, 24, 29 |
+| C | Under-determined: compliant answers diverge, or the metric can be gamed | 11, 24, 29, 49 |
 | D | Mis-aimed: an unfounded premise, or constraints fixed after the ask made most of the answer unusable | 16, 19, 21 |
 
 ## How each pair was judged
@@ -76,6 +76,7 @@ For each ask and its answer:
 | 41 → 41 res. | B | Model, costs and memory law are fixed and the answer form is stated. Two gaps. The objective omits any value of player choice, so the optimal answer to Q3 is "offer the single best lesson" (§5: any nonempty subset of the maximizers loses nothing), which hollows out the decision that the player picks among ready lessons (pattern 3). And "either objective is acceptable if the answer says which" left the discount open; the application set δ = 1/180 per day as a convention (pattern 6). |
 | 42 → 42 res. | B | Precise, with the three candidate targets named and honesty stated. But the constant that decides the target, the ratio of a false pass's cost to a false fail's, was to be "stated as declared ratios", and none was declared. The answer says so ("the qualitative costs in the question establish neither a numerical ratio nor a tolerable test error") and uses 9 : 1 as an example. The application adopted that example as p* = 0.9 (pattern 1). |
 | 44 → 44 res. | B | Well-posed, with a declared class of time models and a fairness objective. The answer shows that content fixes how many actions a task takes but not how long a person takes, so τ needs a declared box of minutes per action. The application ships `procedure/durations.py` with "no default numbers", so standard durations still have no values (pattern 1). |
+| 49 → 49 res. | C | Q1 and Q2(a) were well-posed and set decisions: the prefix continuation meets ×10 on all three high-budget courses, and every gain gap is below one node. Three parts were not well-posed. Q3's worst case over every course, start and delay made every delay-blind policy lose 100%, so the decision fell back to choosing among ties. Q2(b) bundled existence, finiteness and attainment. And C2 took note 41's model (variable difficulty, rational curve) where the game runs fixed difficulty on its own curve, so much of the research went to difficulty dynamics that the decision does not use. A dated addendum had to apply the table at the game's model and drop attainment, which separates no option (pattern 8). Amended at A2: the model row is the model of the code where the decision lands. |
 
 ### Economy
 

@@ -106,7 +106,7 @@ These fill gaps no decision covers yet. None is settled design.
    the freed resources covers exactly a second building (theory/13). A new
    town starts with a full storehouse.
 4. **A full storehouse pauses ripening** rather than discarding the harvest.
-5. **The planner** evaluates at most seven candidates with ten-day, eight-sample rollouts. It scores discounted daily integrals with the terminal value from theory/41 §3. The lesson offer uses theory/41 §5 and theory/47. The discount δ = 1/180 remains provisional. When every lesson fits, each candidate first action and each continuation day must satisfy the course guarantee. Above the hold budget the rule acquires the course, trains every unit to cap and keeps it fresh. Below it the rule acquires the course, then cycles through affordable baskets with a rest day between them. The saved day event states the model gain and bias guarantees at that fixed budget. At budgets outside those regimes the multi-node planner uses its Math Academy-style continuation. The isolated unit uses the certified rule of theory/48. [Course guarantees](../docs/theory/49-planner-certificates-and-quitting-resolution.md) · [Singleton proof](../docs/theory/48-bias-terminal-value-resolution.md)
+5. **The planner** evaluates at most seven candidates with ten-day, eight-sample rollouts. Below the hold budget it scores discounted daily integrals with the terminal value from theory/41 §3, and the discount δ = 1/180 remains provisional. In regime H (the hold regime, where note 49's prefix continuation fits the budget and every learned unit has a whole-day age and stability at least 1/20) it sums undiscounted days and scores each rollout leaf with the midpoint of note 49's deficit bounds [L*, U_pref] (`src/core/prefix.ts`; decision 2026-11-26 "Problem 49 answered"); if any leaf leaves those hypotheses the day falls back to the discounted score, and the day log says which was used. The lesson offer uses theory/41 §5 and theory/47. When every lesson fits, each candidate first action and each continuation day must satisfy the course guarantee. Above the hold budget the rule acquires the course, trains every unit to cap and keeps it fresh. Below it the rule acquires the course, then cycles through affordable baskets with a rest day between them. The saved day event states the model gain and bias guarantees at that fixed budget. At budgets outside those regimes the multi-node planner uses its Math Academy-style continuation. The isolated unit uses the certified rule of theory/48. [Course guarantees](../docs/theory/49-planner-certificates-and-quitting-resolution.md) · [Singleton proof](../docs/theory/48-bias-terminal-value-resolution.md)
 6. **The research bar** fills from the unit's last practice to the midnight
    on which that building's research next comes, and shows full whenever
    the planner has scheduled it today. That day comes from `researchDays`
@@ -172,4 +172,7 @@ These fill gaps no decision covers yet. None is settled design.
     is not updated again (planner.ts applyDay, sim/mastery_sim.py
     apply_day). The plan is then a function of the state and the day, and
     the memory does not depend on the hour the player works, which the
-    research countdown replays (choice 6).
+    research countdown replays (choice 6). Day numbers are whole: day d is
+    the local calendar date's UTC midnight divided by a day (`latticeDay`),
+    so a learned unit's age is a whole number of days, as note 49's prefix
+    continuation requires (choice 5).

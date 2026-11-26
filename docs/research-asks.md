@@ -82,7 +82,12 @@ merely interesting is not one.
 depends on, each with its value and its source (a decision, a note's
 result, a code constant with its file):
 - the objective, which is the binding one (for the scheduler, note 46);
-- the model;
+- the model, which is the one the code where the decision lands runs
+  (for the scheduler, the game's memory law, recall curve and update
+  rules, sourced from that code). A model taken from an earlier note
+  qualifies only when it is that same model. A different model is a
+  separate row with its own source saying why the decision is applied
+  there;
 - the operating point, meaning the parameter values at which the game
   will run the decision (course size, daily budget, model constants);
 - every constraint.
@@ -275,6 +280,7 @@ earlier sections.
 | Below the minimum daily review time every policy has infinite deficit, and a real course runs there (49 §2) | A4 at the operating point (200 nodes, 15 minutes): exit one, so the objective for that regime comes first |
 | 49 Q3 took the worst case over every course, start and delay, and every policy lost 100% | A3: named instances, reachable starts, and the delay as an A2 input with a source |
 | 49 Q2(b) asked "exists, finite and attained" as one part, and its partial answer had no row | A5 makes three unknowns, and A6 gives each a "not determined" cell |
+| 49 posed its model as note 41's (variable difficulty, rational curve) while the game runs fixed difficulty on its own curve, so much of the research went to a model the decision is not applied in and an addendum had to move the table | A2: the model row is the model of the code where the decision lands, sourced from that code |
 | 24 Q2 posed a width cap on the premise that "a game needs a sense of progression" | A2: a premise without a source |
 | 41's objective had no term for player choice, so the optimum offered one lesson | A2: the recorded search finds the player-choice decision |
 | 42's cost ratio was "to be declared", and the application took the example 9 : 1 | A2 or A5: the ratio has no source, so the ask stops until it has one |

@@ -2,7 +2,7 @@
 // long until it fills and what happens then (docs/brainstorm/09-the-screen.md,
 // "Every bar counts down"). These read the core state; they change nothing.
 
-import { DAY_MS, nowMs, type GameState } from "../core/game";
+import { DAY_MS, latticeMs, nowMs, type GameState } from "../core/game";
 import { TUNING, type Purse } from "../core/economy";
 
 /** A countdown that visibly ticks: "2d 4:07:09", "4:07:09", "7:09". */
@@ -35,7 +35,7 @@ export function dayBar(g: GameState): { fill: number; left: number } {
  * from the last practice to that moment.
  */
 export function researchBar(g: GameState, last: number, day: number): { fill: number; left: number } {
-  const now = nowMs(g), lastMs = last * DAY_MS;
+  const now = nowMs(g), lastMs = latticeMs(last);
   const end = nextMidnight(now) + (day - 1) * DAY_MS;
   return { fill: Math.min(1, Math.max(0, (now - lastMs) / Math.max(1, end - lastMs))), left: end - now };
 }

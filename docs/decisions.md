@@ -1271,6 +1271,8 @@ W6). Builder and reviewer in one thread certify their own list (rule 3).
 
 ## 2026-11-26: Problem 49's draft results checked against its outcome table; nothing new applied
 
+> **Superseded** by [decisions.md, "2026-11-26. Problem 49 answered: the high-budget planner row applies, Q2(b) selects note 46, quitting stays as applied"](decisions.md#2026-11-26-problem-49-answered-the-high-budget-planner-row-applies-q2b-selects-note-46-quitting-stays-as-applied) (2026-11-26). The text below no longer applies; follow the pointer.
+
 **Who:** Claude, on Anthony's note that the researchers are still working
 and have published substantial partial results.
 
@@ -2201,6 +2203,45 @@ Grade 4 writes no such file and is unchanged: its check passes.
 **Governs:** notes 64, 65, 70, 73, 74
 
 **Licenses:** `content/euclid-book1/procedure/productions.py`, `content/euclid-book1/procedure/pipeline.json`
+
+## 2026-11-26. Problem 49 answered: the high-budget planner row applies, Q2(b) selects note 46, quitting stays as applied
+
+**Who:** Claude, on Anthony's report that the researchers' final note 49 research is posted
+
+**What.** Problem 49 is answered under its 2026-11-26 addendum, at the game's model (fixed difficulty D = 5, square-root curve). The certificate stage research/49-course-bounds was rerun and reproduces its committed transcript byte for byte. The transcript now asserts the prefix-continuation bounds on both curves. Rows of the outcome table:
+- **Q1 positive.** A stationary scheduler attains the least total deficit in regime H. Certified U/L from empty is at most 2.852 (S1), 9.240 (H1) and 5.433 (H2) on the game's curve, and 2.844, 9.227 and 5.377 under C2. The leaf bounds cost O(Σ|K(v)|) per leaf after an O(n² + Σ|K(v)|) precomputation per budget, which is within C5. **Action:** in regime H the planner scores rollout leaves with (L* + U)/2 from the prefix continuation of the research note (its §'Holding a capped prefix meets the factor-of-ten target'), with no discount there. The day log reports the Q1(c) summed slack bound as the bias-loss bound. This is applied by the game tool's builder in game/src/core/ (value.ts, planner.ts), with the certified constants (price per capped frame, mean frames, initial potentials) read from the transcript by the game-constants stage. Until both land, the game runs as before.
+- **Q2(a).** The gaps 0.05, 0.20 and 0.15 nodes are at most one node. Already applied on 2026-11-25; unchanged.
+- **Q2(b) O+.** Read under the addendum: a gain-optimal policy exists from empty, some has finite bias, and the supremum is finite on every finite regime-L course. Note 46's gain-then-bias objective stands in regime L. Attainment of the supremum stays mathematically open and decides nothing. **Action:** a further research ask for bias terminal values in regime L follows, built by research-asks.md A1 to A9. Until it is answered, δ = 1/180 stays provisional for regime L (and for budgets outside both regimes).
+- **Q3.** Class-wide minimax relative quit loss is 100% for every hazard endpoint, the halved and doubled ones included. Already applied on 2026-11-25 (the full-gain continuation among the ties); unchanged.
+Problem 49 is graded C in reviews/research-question-quality.md, and research-asks.md A2 is amended in the same commit.
+
+**Why.** research-asks.md A9: locate the answer in the outcome table and take each row's action. The rows and their parameters were fixed in the ask and its addendum, and the certificate is the independent oracle for every number used (rule 12). The game's core modules and its constants stage belong to other builders (procedure/owners.json, rule 14), so this entry fixes what they implement rather than editing their files.
+
+**Governs:** docs/theory/49-open-problem-planner-certificates-and-quitting.md; game/src/core/value.ts; game/src/core/planner.ts; game/constants.inputs.json
+
+**Supersedes:** `docs/decisions.md#2026-11-26: Problem 49's draft results checked against its outcome table; nothing new applied`
+
+## 2026-11-26. Game constants: note 49 Q1 prefix-continuation bounds read from the certificate transcript
+
+**Who:** Claude (the "Generate game constants from research" thread, builder of game-constants in procedure/owners.json), at the request of the game builder implementing the regime-H leaf rule
+
+**What.** The game-constants stage now writes the note 49 Q1 prefix-continuation constants for the game curve to game/src/core/constants.generated.ts: PREFIX_FRAME_COST (price per capped frame), PREFIX_MEAN_FRAMES (mean-frames bound), PREFIX_V_FLOOR and PREFIX_V_LESSON (initial potentials from the floor and from a lesson). They are derived by one function, prefix_bounds in game/tools/constants.py, which parses the single 'game prefix capped-frame cost' line that verify_prefix_table asserts and prints in docs/theory/certificates/runs/49-course-bounds.out, and refuses unless research/49-course-bounds is current and exactly one such line with positive values is present. Being upper bounds, they are written as the smallest double at or above the certified decimal (ts_upper), so the game never uses a number below what the certificate allows. PREFIX_STABILITY_FLOOR = 1/20 is a sourced input in game/constants.inputs.json, from note 49 'Which courses can use the continuation'. Below the hold budget nothing changes: DELTA stays provisional.
+
+**Why.** Decision 'Problem 49 answered' (5fb604a) has the game score regime-H leaves with the certified prefix midpoint (L* + U)/2, whose terms use these bounds. CLAUDE.md rule 12: a value the procedure determines is computed by the function implementing its rule, never typed; the transcript is the recorded run of the certificate that proves them (decision 'Research certificates and game constants are written by stages (T7, T8)'). What it cannot enforce: the reader knows only the current shape of the transcript line, and a change of its wording refuses rather than adapts; whether the game applies the bounds as note 49 states is the game builder's and reviewer's to check.
+
+**Governs:** game/tools/constants.py, game/constants.inputs.json, game/src/core/constants.generated.ts
+
+**Licenses:** `game/tools/*.py`
+
+## 2026-11-26. No research ask for the planner's leaf value below the hold budget: the objective ties there (A4 exit one)
+
+**Who:** Claude, building the follow-up that problem 49's O+ row called for
+
+**What.** The construction of the follow-up ask (draft docs/ask-drafts/regime-l-terminal-value.json, steps A1 to A4) stops at A4's first exit. Below the hold budget the planner's first day and its rollout continuation observe the basket rule. The leaf value therefore changes only the lesson order, which is transient, and the basket-day extras. Those change gain only inside the shared free guarantee (0.05, 0.20 and 0.15 nodes on L1, L2 and L3). Bias relative to g* is minus infinity for both options unless the planner is gain-optimal, and nothing shows it is. So no ask is sent. The pending decision becomes the objective for the planner's own policy class below the hold budget, which is Claude's research note restarted at A1. delta = 1/180 stays provisional in regime L until that note decides. This replaces the clause 'a further research ask for bias terminal values in regime L follows' in the decision 'Problem 49 answered'.
+
+**Why.** research-asks.md A4: when the objective is infinite or ties for every option at the operating point, the objective for that regime is settled first by Claude's research note, and no ask is built.
+
+**Governs:** game/src/core/value.ts (delta in regime L); docs/ask-drafts/regime-l-terminal-value.json
 
 ## 2026-11-26. A second currency for interactions besides learning, gated by knowledge held
 

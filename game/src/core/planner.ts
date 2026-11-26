@@ -10,7 +10,8 @@ import { RHO, S0, S_MAX, recall, sLapse, sSuccess } from "./memory";
 import { MA_MIN_READINESS, MA_TARGET, MA_TARGET_HIGH, MA_TARGET_LOW, PLANNER_HORIZON_DAYS, PLANNER_ROLLOUTS } from "./constants.generated";
 import type { Memory } from "./memory";
 import type { Node } from "../content/schema";
-import { BETA, lowerValue, offerLessons, rDay, upperValue } from "./value";
+import { BETA, lowerValue, offerLessons, rDay, rDayFlat, upperValue } from "./value";
+import { leafDeficit, prefixCourse, prefixState } from "./prefix";
 import { courseActions, courseSchedule } from "./course-schedule";
 import { holdContinuationLossLog2 } from "./hold-certificate";
 
@@ -213,6 +214,36 @@ export function mulberry32(seed: number): () => number {
   };
 }
 
+/** Rollout k's random stream: common random numbers across candidates. */
+function rolloutRng(seed: number, k: number): () => number {
+  return mulberry32(seed * 1000 + k);
+}
+
+/**
+ * Regime H (decision 2026-11-26 "Problem 49 answered"): undiscounted daily rewards and the
+ * leaf's deficit-to-go midpoint from note 49's prefix continuation, so the score is the
+ * negated expected total deficit up to a constant. Undefined if some leaf leaves the
+ * continuation's hypotheses (then the day is planned with the discounted score).
+ */
+function evaluateFlat(m: Model, st: SimState, first: Action[], budget: number, H: number, rollouts: number, seed: number,
+                      continueDay: (state: SimState) => Action[]): number | undefined {
+  let tot = 0;
+  for (let k = 0; k < rollouts; k++) {
+    const rng = rolloutRng(seed, k);
+    const sim = st.copy();
+    let v = rDayFlat(m, sim);
+    applyDay(m, sim, first, rng);
+    for (let h = 1; h < H; h++) {
+      v += rDayFlat(m, sim);
+      applyDay(m, sim, continueDay(sim), rng);
+    }
+    const leaf = leafDeficit(m, sim, budget);
+    if (leaf === undefined) return undefined;
+    tot += v - leaf;
+  }
+  return tot / rollouts;
+}
+
 /** Score a candidate first day: discounted daily integrals over H days, then the
  *  terminal value V = (L + U) / 2 of note 41 §3 (replacing the passive 30-day tail
  *  that assumed nothing more is done; note 10 round 3). */
@@ -220,7 +251,7 @@ function evaluate(m: Model, st: SimState, first: Action[], budget: number, H: nu
                   continueDay: (state: SimState) => Action[]): number {
   let tot = 0;
   for (let k = 0; k < rollouts; k++) {
-    const rng = mulberry32(seed * 1000 + k); // common random numbers across candidates
+    const rng = rolloutRng(seed, k);
     const sim = st.copy();
     let v = rDay(m, sim);
     applyDay(m, sim, first, rng);
@@ -245,6 +276,8 @@ export type Plan = {
   gainLossUpper: number;
   /** A finite bias-loss bound of 2^k node-days. Zero loss uses -Infinity. */
   biasLossLog2Upper?: number;
+  /** How the rollout leaves were scored: note 49's prefix midpoint, undiscounted (regime H), or the discounted note 41 midpoint. */
+  leaves?: "prefix" | "discounted";
 };
 
 /** Note 48, singleton fallback. A run of successful reviews doubles stability
@@ -323,21 +356,30 @@ export function planDay(m: Model, st: SimState, budget: number, seed: number, H 
   // It strictly delays any positive discounted acquisition value (note 48).
   const canBegin = !st.learned.some(Boolean) && Object.values(cands).some(plan => plan.some(a => a.kind === "lesson"));
   const seen = new Set<string>();
-  const values: Record<string, number> = {};
-  let best = "ma", bv = -Infinity;
+  const distinct: [string, Action[]][] = [];
   for (const [name, plan] of Object.entries(cands)) {
     if (canBegin && !plan.length) continue;
     const key = plan.map((a) => `${a.kind}${a.node}`).sort().join(",");
     if (seen.has(key)) continue;
     seen.add(key);
-    const v = evaluate(m, st, plan, budget, H, rollouts, seed, continueDay);
-    values[name] = v;
-    if (v > bv) {
-      best = name;
-      bv = v;
+    distinct.push([name, plan]);
+  }
+  // Regime H: every candidate's leaves by note 49's prefix midpoint, undiscounted; if the
+  // continuation does not apply at the root or at any leaf, all are scored the discounted way.
+  let values: Record<string, number> | undefined;
+  if (schedule.regime === "hold" && prefixCourse(m, budget).fits && prefixState(m, st)) {
+    values = {};
+    for (const [name, plan] of distinct) {
+      const v = evaluateFlat(m, st, plan, budget, H, rollouts, seed, continueDay);
+      if (v === undefined) { values = undefined; break; }
+      values[name] = v;
     }
   }
-  return { actions: cands[best], candidate: best, candidates: values,
+  const leaves = values ? "prefix" : "discounted";
+  if (!values) values = Object.fromEntries(distinct.map(([name, plan]) => [name, evaluate(m, st, plan, budget, H, rollouts, seed, continueDay)]));
+  let best = "ma", bv = -Infinity;
+  for (const [name] of distinct) if (values[name] > bv) { best = name; bv = values[name]; }
+  return { actions: cands[best], candidate: best, candidates: values, leaves,
     gainLossUpper: schedule.regime === "hold" ? 0 : schedule.regime === "rotate" ? schedule.gainLossUpper : m.N,
     biasLossLog2Upper: schedule.regime === "hold" ? holdContinuationLossLog2(m, st) : undefined };
 }

@@ -62,6 +62,22 @@ class Derivations(unittest.TestCase):
         with self.assertRaises(C.Refuse):
             C.rotate_certificate("no line\n", F(1, 100))
 
+    def test_prefix_bounds_read_the_certified_line(self):
+        line = ("game prefix capped-frame cost <= 0.0000668358674414824 mean frames <= 4359.8626 "
+                "initial potentials (floor, lesson) <= 9.7742 1.7629\n")
+        b = C.prefix_bounds("other\n" + line)
+        self.assertEqual(b["PREFIX_FRAME_COST"], F("0.0000668358674414824"))
+        self.assertEqual(b["PREFIX_MEAN_FRAMES"], F("4359.8626"))
+        self.assertEqual((b["PREFIX_V_FLOOR"], b["PREFIX_V_LESSON"]), (F("9.7742"), F("1.7629")))
+        for bad in ["", line + line, line.replace("9.7742", "-9.7742")]:
+            with self.assertRaises(C.Refuse):
+                C.prefix_bounds(bad)
+
+    def test_upper_bounds_round_up(self):
+        for x in [F(1, 3), F("0.0000668358674414824224825"), F("4359.86260572050134195933"), F(5, 2)]:
+            self.assertGreaterEqual(F(float(C.ts_upper(x))), x)
+            self.assertLess(float(C.ts_upper(x)) - float(x), 1e-12 * max(1, float(x)))
+
     def test_ts_writes_exact_values(self):
         self.assertEqual(C.ts(F(1, 180)), "1 / 180")
         self.assertEqual(C.ts(F(48, 25)), "1.92")

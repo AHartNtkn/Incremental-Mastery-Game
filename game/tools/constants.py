@@ -276,6 +276,29 @@ def rotate_certificate(transcript, bound):
     return 1 + len(values)
 
 
+PREFIX_LINE = re.compile(r"^game prefix capped-frame cost <= (\S+) mean frames <= (\S+) "
+                         r"initial potentials \(floor, lesson\) <= (\S+) (\S+)$", re.M)
+
+
+def prefix_bounds(transcript):
+    """Note 49 Q1 (decision 'Problem 49 answered'): the game curve's prefix-continuation bounds, as the
+    certificate's verify_prefix_table prints them after asserting them: the price per capped frame, the
+    mean number of frames, and the initial potentials from the floor and from a lesson. All are upper
+    bounds (outward-rounded interval ends)."""
+    found = PREFIX_LINE.findall(transcript)
+    if len(found) != 1:
+        raise Refuse("the 49-course-bounds transcript has no single 'game prefix capped-frame cost' line (note 49 Q1)")
+    vals = [Fraction(Decimal(x)) for x in found[0]]
+    if not all(x > 0 for x in vals):
+        raise Refuse(f"note 49 Q1 prefix bounds must be positive: {found[0]}")
+    return dict(zip(["PREFIX_FRAME_COST", "PREFIX_MEAN_FRAMES", "PREFIX_V_FLOOR", "PREFIX_V_LESSON"], vals))
+
+
+# Upper bounds are written as the smallest double at or above the certified value, so the game never
+# uses a number below what the certificate allows.
+UPPER = set()
+
+
 def certificate(stage):
     """A certificate's transcript, refused unless the research ledger records the stage as current."""
     base, spec = V.pipeline("research")
@@ -312,6 +335,14 @@ def derive(v, kind):
     store = v["TUNING.storeBuildings"]
     put("TUNING.freedShare", 2 - store, "theory/13: a full storehouse plus the freed share covers exactly a second building", ["TUNING.storeBuildings"])
     put("TUNING.startBuildings", store, "a new town starts with a full storehouse", ["TUNING.storeBuildings"])
+    rules = {"PREFIX_FRAME_COST": "price per capped frame (node-days), upper bound",
+             "PREFIX_MEAN_FRAMES": "mean number of frames, upper bound",
+             "PREFIX_V_FLOOR": "initial potential from the floor, upper bound",
+             "PREFIX_V_LESSON": "initial potential from a lesson, upper bound"}
+    for name, val in prefix_bounds(certificate("49-course-bounds")).items():
+        UPPER.add(name)
+        put(name, val, f"note 49 Q1 prefix continuation, game curve: {rules[name]}, asserted and printed by "
+                       f"verify_prefix_table (docs/theory/certificates/runs/49-course-bounds.out)", [])
     return out
 
 
@@ -331,6 +362,14 @@ def ts(x):
     return f"{x.numerator} / {x.denominator}"
 
 
+def ts_upper(x):
+    """The smallest double >= x, written so JavaScript reads back that double."""
+    f = float(x)
+    if Fraction(f) < x:
+        f = math.nextafter(f, math.inf)
+    return repr(f)
+
+
 def render(v, kind, meta, derived):
     entries = []  # (name, value, kind, comment)
     for name, val in v.items():
@@ -342,7 +381,7 @@ def render(v, kind, meta, derived):
     for name, (val, rule, uses) in derived.items():
         prov = sorted(u for u in uses if kind.get(u) == "provisional")
         k = "provisional" if prov else "derived"
-        c = f"{rule}. From {', '.join(uses)}."
+        c = f"{rule}. From {', '.join(uses)}." if uses else f"{rule}."
         if prov:
             c = f"PROVISIONAL (derived from provisional {', '.join(prov)}). " + c
         entries.append((name, val, k, c))
@@ -359,7 +398,7 @@ def render(v, kind, meta, derived):
             g, f = name.split(".", 1)
             groups.setdefault(g, []).append((f, val, k, c))
             continue
-        lines += [f"/** {k}: {c} */", f"export const {name} = {ts(val)};", ""]
+        lines += [f"/** {k}: {c} */", f"export const {name} = {ts_upper(val) if name in UPPER else ts(val)};", ""]
     for g, fields in groups.items():
         lines.append(f"export const {g} = {{")
         for f, val, k, c in sorted(fields):

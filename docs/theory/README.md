@@ -114,6 +114,7 @@ Next free number: **76**.
 | [48 resolution](48-bias-terminal-value-resolution.md) | Answer | Applied | No all-state discount threshold. The planner uses the certified singleton continuation and logs its C1 bounds. The quit payoff diverges. |
 | [49](49-open-problem-planner-certificates-and-quitting.md) | Question | Answered | In the game model all three high-budget deficit ratios are below ten and all three low-budget gain gaps are below one node. From empty, gain-optimal policies exist with finite bias and their bias supremum is finite, selecting O+. The class-wide worst relative quit loss is 100%. [Research note](49-planner-certificates-and-quitting-resolution.md) · [2026-11-26 addendum](49-open-problem-planner-certificates-and-quitting.md#addendum-2026-11-26-the-model-the-game-runs-and-which-part-of-q2b-still-decides-anything) |
 | [44 resolution](44-standard-durations-resolution.md) | Answer | Applied | `procedure/durations.py` (τ = U, budget charge H); decision of 2026-11-25 on notes 41–44. |
+| [75](75-planner-objective-below-hold-resolution.md) | Claude's research | In progress | game/src/core/value.ts and planner.ts rollout scoring in regime L; DELTA in regime L |
 
 ## Economy (governs `game/src/core/economy.ts`)
 
@@ -123,7 +124,6 @@ Next free number: **76**.
 | [12](12-economy-pacing-resolution.md) | Answer | Applied | Decisions on income and completion. |
 | [13](13-performance-currencies-harvest.md) | Answer | Applied | Study-funded capped harvest. |
 | [14](14-economy-status.md) | Summary | Reference | What 11–13 settled. Its ungameable-pacing question stays unposed until a playtest shows the refund design does not feel right. |
-| [75](75-side-currency-gated-by-learning-resolution.md) | Claude's research | Applied | Interactions besides learning: a second currency gated by collected node-days. Decision 2026-11-26. |
 
 ## Other files
 
