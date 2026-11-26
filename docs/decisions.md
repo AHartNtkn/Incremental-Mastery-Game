@@ -2084,3 +2084,15 @@ Grade 4 writes no such file and is unchanged: its check passes.
 **Governs:** audit item 14; sweep S6
 
 **Licenses:** `procedure/coverage.json`
+
+## 2026-11-26. Book I: an anchor problem carries its source's figure
+
+**Who:** Claude, Book I thread, after the procedure check began replaying written anchors
+
+**What.** tools/anchors.py gives each written anchor the figure its step was made on in the source trace: the straight lines and circles drawn through two of its points (a drawn line passes through the points stated or marked on it), the stated lines through them, a produced line as a segment to the farthest point it reaches, and the source's exact incidences on those lines as stated lines. A straight line the step's result speaks of and that is not drawn is joined after it, which is base. Among the occurrences of the step (the row's first, then the bank's), the first whose anchor replays cleanly through procedure/check.py is written. productions._anchor_check accepts base steps after the atom's step and does not require a stated straight line to be an input. Rule implemented: §7.16 rule 1 (what a step speaks of is on the figure), note 61 F2 (an incidence is read only from a datum), P step 4.
+
+**Why.** Once check.py replayed the 124 written anchors, it reported 484 findings: lines a step speaks of that were not drawn, and incidences with no datum. They came from anchors that kept only their step's inputs. Now 0 remain.
+
+**Governs:** §7.3 step 4; §7.16 rule 1
+
+**Licenses:** `content/euclid-book1/procedure/productions.py`

@@ -56,6 +56,15 @@
      ]
     ]
    ]
+  },
+  "d1": {
+   "seg": "BC"
+  },
+  "d2": {
+   "seg": "MN"
+  },
+  "d3": {
+   "seg": "CM"
   }
  },
  "traces": [
@@ -94,6 +103,30 @@
        "fig.area_split"
       ]
      }
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:C",
+      "given:N"
+     ],
+     "result": {
+      "seg": "CN"
+     },
+     "reason": "join CN"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "given:M"
+     ],
+     "result": {
+      "seg": "BM"
+     },
+     "reason": "join BM"
     }
    ]
   }

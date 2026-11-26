@@ -3164,7 +3164,8 @@ def read_by_check(family, params, r, g=None, steps=None):
 def _anchor_check(g, params, r, family=None, steps=None):
     """P step 4: an anchor problem isolates one atom. Its declared rule is the
     only non-base step (scopes included), every input of that step is a given,
-    and every given fact is an input of it (nothing else is supposed)."""
+    every given fact other than a stated straight line is an input of it
+    (nothing else is supposed), and only base steps follow it."""
     if family is None or steps is None:
         return False
     def walk(sts):
@@ -3183,8 +3184,13 @@ def _anchor_check(g, params, r, family=None, steps=None):
     if not all(str(i).split("#")[0].startswith("given:") for i in st["inputs"]):
         return False
     used = {str(i).split("#")[0][len("given:"):] for i in st["inputs"]}
-    facts = {k for k, v in g.items() if is_fact(v) or (isinstance(v, list) and v and is_fact(v[0]))}
-    return facts <= used and st is steps[-1]
+    # a stated straight line is where the figure's points lie, not a premise
+    # (note 61 F2): it need not be an input
+    facts = {k for k, v in g.items() if (is_fact(v) and v[0] not in POSITIONAL_FACTS)
+             or (isinstance(v, list) and v and is_fact(v[0]))}
+    # what follows the atom's step is base (the joins of what it speaks of)
+    after = steps[steps.index(st) + 1:] if st in steps else None
+    return facts <= used and after is not None and all(x.get("rule") in BASE for x in after)
 
 
 CHECKERS = {"family": _family_check, "anchor": _anchor_check}

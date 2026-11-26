@@ -56,6 +56,15 @@
     0.325,
     0.675
    ]
+  },
+  "d1": {
+   "seg": "AD"
+  },
+  "d2": {
+   "seg": "MN"
+  },
+  "d3": {
+   "seg": "DM"
   }
  },
  "traces": [
@@ -84,6 +93,30 @@
       ]
      ],
      "reason": "MD divides AMND into the triangles AMD and MND"
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:D",
+      "given:N"
+     ],
+     "result": {
+      "seg": "DN"
+     },
+     "reason": "join DN"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "given:M"
+     ],
+     "result": {
+      "seg": "AM"
+     },
+     "reason": "join AM"
     }
    ]
   }

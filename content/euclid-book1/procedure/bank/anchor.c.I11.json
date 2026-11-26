@@ -38,7 +38,14 @@
     0.85,
     0.3
    ]
-  }
+  },
+  "d1": {
+   "seg": "BC"
+  },
+  "l1": [
+   "line",
+   "BDC"
+  ]
  },
  "traces": [
   {
@@ -71,6 +78,18 @@
       ]
      },
      "reason": "at D draw DK at right angles to BC"
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:D",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "DK"
+     },
+     "reason": "join DK"
     }
    ]
   }

@@ -27,6 +27,46 @@
     0.15,
     0.8
    ]
+  },
+  "d1": {
+   "seg": "AB"
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.85,
+    0.75
+   ]
+  },
+  "d2": {
+   "seg": "AC"
+  },
+  "d3": {
+   "seg": "BE"
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.3,
+    0.475
+   ]
+  },
+  "l1": [
+   "line",
+   "ADB"
+  ],
+  "l2": [
+   "line",
+   "AEC"
+  ],
+  "d4": {
+   "seg": "BC"
+  },
+  "d5": {
+   "seg": "DE"
+  },
+  "d6": {
+   "seg": "CD"
   }
  },
  "traces": [
@@ -56,6 +96,18 @@
       ]
      },
      "reason": "through E draw a straight line parallel to AB, so that ADE and DBE lie between the same parallels"
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:E",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "EK"
+     },
+     "reason": "join EK"
     }
    ]
   }
