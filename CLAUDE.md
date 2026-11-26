@@ -255,11 +255,11 @@ Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
 
 Tools (procedure/owners.json):
 
-- `pipeline`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/pipeline-review-4.md): ['.github/workflows/verify.yml', 'procedure/githooks/post-commit', 'procedure/githooks/pre-commit'].
+- `pipeline`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `ask-builder`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `theory-notes`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `decisions`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `procedure-p`: built; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/procedure-p-review-1.md).
+- `procedure-p`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `grade4-tools`: partial; builder assigned, reviewer none; no review recorded.
 - `book1-tools`: partial; builder assigned, reviewer none; no review recorded.
 - `book1-translate`: missing; builder none, reviewer none; no review recorded.
