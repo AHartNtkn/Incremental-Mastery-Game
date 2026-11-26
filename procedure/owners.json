@@ -7,7 +7,7 @@
   {"id": "ask-builder", "files": ["procedure/ask.py", "procedure/check_ask.py", "procedure/tests/test_ask.py", "procedure/tests/test_check_ask.py"],
    "governs": "docs/research-asks.md; note 66 §5", "status": "built",
    "builder": "Build tools that make right work easy (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hV5RAX8N1Ac1sAn3GFZW2B58)", "reviewer": null},
-  {"id": "procedure-p", "files": ["procedure/construct.py", "procedure/check.py", "procedure/guard.py", "procedure/durations.py", "procedure/tests/test_check.py", "procedure/tests/test_construct.py", "procedure/tests/test_durations.py"],
+  {"id": "procedure-p", "files": ["procedure/construct.py", "procedure/check.py", "procedure/guard.py", "procedure/tests/test_check.py", "procedure/tests/test_construct.py"],
    "governs": "note 15 §7.3, §7.16, §7.18; note 56", "status": "built", "builder": null, "reviewer": null,
    "note": "Shared by both subjects; until a builder is assigned, a subject thread that needs a change asks the coordinator."},
   {"id": "grade4-tools", "stages": ["grade4/trace", "grade4/types", "grade4/certify", "grade4/record"],
@@ -27,7 +27,12 @@
   {"id": "gates", "files": ["interfaces/scripts/gates.ts", "interfaces/src/engine/gates.ts", "interfaces/src/engine/conformance.ts", "interfaces/src/engine/presentation.ts"],
    "governs": "brainstorm 08 §§2-5; note 56 §2", "status": "partial", "builder": "Build the item compiler and gates stages (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVCKok1AaeoPHdvFiYh9PMvj)", "reviewer": null,
    "note": "Was listed as built; by W3 it is not on the path (docs/audit-workflow-tools.md item 12, T2): no compiled item goes through it and no pipeline declares a gates stage."},
-  {"id": "dag-builder", "stages": ["grade4/dag", "euclid-book1/dag"], "files": [], "governs": "note 15 §7.13; procedure/guard.py; note 66 §6 item 2",
-   "status": "missing", "builder": null, "reviewer": null}
+  {"id": "dag-builder", "stages": ["grade4/dag", "euclid-book1/dag"], "files": [], "governs": "note 15 §§7.13-7.15; procedure/guard.py; note 66 §6 item 2",
+   "status": "missing", "builder": "Build the skill graph and durations stages (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hV9G4HXf4q5jxmGRiwhZGc98)", "reviewer": null,
+   "note": "Assigned by the coordinator (T3 of docs/audit-workflow-tools.md §4). One shared constructor; subject threads do not build their own."},
+  {"id": "durations", "stages": ["grade4/durations", "euclid-book1/durations"], "files": ["procedure/durations.py", "procedure/tests/test_durations.py"],
+   "governs": "note 44 resolution; decision 'Lesson offers, pass rules, the base and standard durations follow notes 41-44'", "status": "missing",
+   "builder": "Build the skill graph and durations stages (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hV9G4HXf4q5jxmGRiwhZGc98)", "reviewer": null,
+   "note": "Assigned by the coordinator (T4 of docs/audit-workflow-tools.md §4). durations.py moved here from procedure-p, which had no builder; no stage runs it yet."}
  ]
 }
