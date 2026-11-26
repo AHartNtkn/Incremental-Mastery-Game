@@ -2701,3 +2701,15 @@ objective has a source.
 **Governs:** notes 64, 65, 74, 83; note 15 §7.16 rule 2
 
 **Licenses:** `content/euclid-book1/procedure/productions.py`, `content/euclid-book1/procedure/pipeline.json`
+
+## 2026-11-26. The interfaces stage draws one number board per type over its results, and the chart's place labels
+
+**Who:** Claude (item-compiler builder)
+
+**What.** compile_items.ts no longer reads conventions.canvas.board_detents. For each number-board step type it reads that type's certified results R_T from the record's results runs and refuses a type with none, or with a value outside conventions.canvas.board_positions. It also refuses when board_positions is missing and a board is used. The instrument carries boards: {type: R_T}. The renderer draws one board per step type on the palette. Each detent is a value of R_T at its hundred-chart place (chart by hundreds, row by tens, column by ones), places outside R_T are left empty, and the drawn rows run from the first used to the last used. A drop names its step type. The chart's place labels come from the record's chart template (conventions.field_templates["chart-field"].places, lowest place first), drawn as column headings, and a chart family is refused without them.
+
+**Why.** Decision 'Template selection counts only functional foils and sizes number boards to the type' (note 78 rule 5): a type's board has one detent per value of R_T at hundred-chart positions, with cells outside R_T not drawn. Note 79 §3: the place labels are part of the declared chart template. Reported by the common-sense review thread against compile_items.ts at c7a5db4: grade 4's record now writes board_positions and no board_detents, so the stage would refuse.
+
+**Governs:** interfaces/scripts/compile_items.ts; interfaces/src/render/ItemView.tsx
+
+**Licenses:** `interfaces/scripts/compile_items.ts`

@@ -116,17 +116,34 @@ for (const q of bank) {
     script: c.item.script.map((x) => ({ goal: x.goal, direction: x.direction })),
   };
 }
-// the instrument the renderer draws (src/render/ItemView.tsx): each used template's pick and drop law
-// and the number board's detents, from the record's published conventions (§7.18 rule 6; note 69 §5)
-const conv = (tr.conventions ?? {}) as { laws?: Record<string, unknown>; canvas?: { board_detents?: number }; field_templates?: Record<string, { parse?: string }> };
-const used = [...new Set(Object.values(items).flatMap((it) => Object.values((it as { types: Record<string, { template: string }> }).types).map((t) => t.template)))].sort();
+// the instrument the renderer draws (src/render/ItemView.tsx): each used template's pick and drop law,
+// each number-board type's detents (its certified results R_T, note 78 rule 5, within the record's
+// board positions), each field's parse and the chart's place labels (note 79 §3), all from the record
+// (§7.18 rule 6; note 69 §5)
+const conv = (tr.conventions ?? {}) as { laws?: Record<string, unknown>; canvas?: { board_positions?: [number, number] }; field_templates?: Record<string, { parse?: string; places?: string[] }> };
+const results = ((tr as unknown as { results?: Record<string, [number, number][]> }).results ?? {});
+const usedTypes = new Map<string, string>(); // step type -> template, over every compiled item
+for (const it of Object.values(items) as { types: Record<string, { template: string }> }[]) for (const [r, t] of Object.entries(it.types)) usedTypes.set(r, t.template);
+const used = [...new Set(usedTypes.values())].sort();
 for (const t of used) if (!conv.laws?.[t]) refusals.push(`template ${t} has no pick and drop law in the translation record (conventions.laws; note 69 §5)`);
-if (used.some((t) => (conv.laws?.[t] as { drop?: { among?: string } } | undefined)?.drop?.among === "board") && !conv.canvas?.board_detents)
-  refusals.push("the number board is used but the record declares no conventions.canvas.board_detents");
+const boards: Record<string, number[]> = {};
+const [lo, hi] = conv.canvas?.board_positions ?? [NaN, NaN];
+if (used.some((t) => (conv.laws?.[t] as { drop?: { among?: string } } | undefined)?.drop?.among === "board") && !conv.canvas?.board_positions) refusals.push("the number board is used but the record declares no conventions.canvas.board_positions (note 78 rule 5)");
+for (const [r, t] of [...usedTypes].sort()) {
+  if ((conv.laws?.[t] as { drop?: { among?: string } } | undefined)?.drop?.among !== "board") continue;
+  if (!results[r]) { refusals.push(`number-board type ${r} has no certified results R_T in the record (results; note 78 rule 5)`); continue; }
+  const vals = results[r].flatMap(([a, b]) => Array.from({ length: b - a + 1 }, (_, i) => a + i));
+  if (!(vals.every((v) => v >= lo && v <= hi))) refusals.push(`number-board type ${r} has results outside the record's board positions ${lo}-${hi} (conventions.canvas.board_positions; note 78 rule 5)`);
+  boards[r] = vals;
+}
 for (const t of used) if ((conv.laws?.[t] as { drop?: unknown } | undefined)?.drop === null && !conv.field_templates?.[t]?.parse)
   refusals.push(`field template ${t} has no parse in the translation record (conventions.field_templates)`);
 const fields = Object.fromEntries(used.filter((t) => conv.field_templates?.[t]?.parse).map((t) => [t, { parse: conv.field_templates![t].parse! }]));
-const instrument = { laws: Object.fromEntries(used.map((t) => [t, conv.laws?.[t]])), board: conv.canvas?.board_detents ?? 0, fields };
+// the chart's place labels belong to the declared chart template (note 79 §3): the chart-field's
+const places = conv.field_templates?.["chart-field"]?.places;
+if (chartFamilies.size && Object.values(items).some((it) => (it as { layout_id: string }).layout_id === "chart") && !places?.length)
+  refusals.push("a family is laid out on the chart, but the record declares no place labels for it (conventions.field_templates[\"chart-field\"].places, lowest place first; note 79 §3)");
+const instrument = { laws: Object.fromEntries(used.map((t) => [t, conv.laws?.[t]])), boards, fields, ...(places ? { places } : {}) };
 
 if (refusals.length) {
   console.error(`compile_items ${subject}: ${refusals.length} of ${bank.length} problems do not compile; nothing written. Fix the inputs (note 56 §6):`);
@@ -161,7 +178,7 @@ for (const [id, r] of Object.entries(data.items as unknown as Record<string, Rec
 }
 /** The one catalog the game runs every item against (game/src/content/load.ts reads CATALOG). */
 export const CATALOG: Catalog<CState> = mergeCatalogs(CATALOGS);
-/** What the renderer draws each template with (src/render/ItemView.tsx): the record's laws and board. */
+/** What the renderer draws each template with (src/render/ItemView.tsx): the record's laws, boards, fields and place labels. */
 export const INSTRUMENT = data.instrument as unknown as Instrument;
 `);
 console.log(`compile_items ${subject}: ${bank.length} items compiled into interfaces/src/${subject}/`);
