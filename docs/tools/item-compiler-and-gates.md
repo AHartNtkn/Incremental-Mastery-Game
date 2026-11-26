@@ -60,6 +60,32 @@ measured on the same run, see the stage report):
   as offers. Fixed in §5 by a declared language size.
 - **The play tree for the guess rate** grows as 435^k. Fixed in §5 by
   counting equal subtrees once (exact, not a cutoff).
+- **G2 fails on every compiled item** (review 1 F1, open). G2 refuses any
+  module source that contains the word `mode`; `compile.ts` names the step
+  type's gesture (`MoveSpec.mode`, drag or entry, §7.18 rule 7d), which is
+  not the session mode G2 guards. Settling it changes either G2's pattern
+  or the gesture field's name in `types.ts` and G11; that change is held
+  for a decision (see §9).
+
+## 9. Review 1 and what changed
+
+[Review 1](../reviews/tools/item-compiler-and-gates-review-1.md) failed
+both tools. Under the decision "Compiled items lay out their givens on the
+family's carriers and run on one catalog":
+
+- F1, G12: givens, and each component of a given a step reads, sit on the
+  published carrier the kit assigns under the family's `layout_id`; results
+  on the carrier the kit assigns their commit template. The compiler
+  refuses a missing `layout_id` or an unpublished carrier. The kit now
+  declares `givenCarrier` and `productCarrier` beside `responses`.
+  Measured with a stand-in kit on grade 4's first 60 problems: 24 of 24
+  exhausted items pass G12 (0 before).
+- F2: `index.ts` exports `CATALOG` (all items, `mergeCatalogs`), and the
+  gates stage runs on it, so the gates certify the catalog the game runs.
+- F1, G2: open, above.
+- F3 (wrong acts make no product; offers name the trace step), F4
+  (direction text, `args[0]` carries the result) and F5 (not yet run
+  through the pipeline) are still open.
 
 ## 2. Governing text
 

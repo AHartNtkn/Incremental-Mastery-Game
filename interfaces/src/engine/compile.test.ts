@@ -2,11 +2,11 @@
 // exactly the orders the traces allow, its modes and templates are the record's, and compilation
 // refuses inputs that cannot give a conforming item.
 import { describe, expect, it } from "vitest";
-import { compileItem, linearExtensions, type TemplateKit } from "./compile";
+import { compileItem, linearExtensions, mergeCatalogs, type TemplateKit } from "./compile";
 import { g10Conformance } from "./conformance";
 import { enumerateRoutes } from "./enumerate";
 import { g11Presentation } from "./gates";
-import { contextCounts, itemGuessRate } from "./presentation";
+import { contextCounts, g12Carriers, itemGuessRate } from "./presentation";
 import { Session } from "./session";
 import type { BankProblem, Translation } from "./types";
 
@@ -31,13 +31,15 @@ const tr: Translation = { types: {
   "add.ones": { mode: "drag", template: "number-board" }, "add.decide_carry": { mode: "drag", template: "option-drop" },
   "add.tens_carry": { mode: "drag", template: "number-board" }, "write.two": { mode: "entry", template: "number-field" },
   "add.tens": { mode: "drag", template: "number-board" }, "add.whole": { mode: "entry", template: "number-field" },
-} };
+}, conventions: { carriers: ["number-card", "option-chip", "answer-slot"] }, families: { add2: { layout_id: "rack" } } };
 const kit: TemplateKit = {
   responses: (template, step) => {
     if (template === "option-drop") return step.options ?? [];
     if (template === "number-board") return Array.from({ length: 21 }, (_, i) => JSON.stringify(i)).concat(step.result);
     return Array.from({ length: 100 }, (_, i) => JSON.stringify(i));
   },
+  givenCarrier: () => "number-card",
+  productCarrier: (template) => (template === "option-drop" ? "option-chip" : "answer-slot"),
 };
 const opts = { prompt: "Add 27 and 45.", base: new Set<string>() };
 
@@ -109,7 +111,7 @@ describe("compiled items (note 56 §4)", () => {
   });
 
   it("counts a field's declared language exactly (m, a, guess rate) without listing it", () => {
-    const field: TemplateKit = { responses: (_t, step) => ({ listed: [step.result, JSON.stringify("x")], size: 1000 }) };
+    const field: TemplateKit = { ...kit, responses: (_t, step) => ({ listed: [step.result, JSON.stringify("x")], size: 1000 }) };
     const one: BankProblem = { ...problem, id: "q4", traces: [{ method: "m", steps: [problem.traces[1].steps[0]] }] };
     const c = compileItem(one, tr, field, opts);
     const sp = c.catalog.spec("add.tens"), s0 = c.item.givens(0);
@@ -150,14 +152,38 @@ describe("compiled items (note 56 §4)", () => {
     expect(item.script.map((s) => s.goal)).toEqual(problem.traces[0].steps.map((s) => s.reason));
   });
 
+  it("lays the givens out on the published carriers the family's layout assigns (§7.18 rule 10, G12)", () => {
+    // both numbers, and each digit a step reads on its own card
+    expect(item.display!(item.givens(0)).map((c) => `${c.id}:${c.template}=${c.value}`)).toEqual(["given:a:number-card=[2,7]", "given:b:number-card=[4,5]",
+      "given:a#1:number-card=7", "given:b#1:number-card=5", "given:a#0:number-card=2", "given:b#0:number-card=4"]);
+    expect(g12Carriers(catalog, item, enumerateRoutes(catalog, item), { q1: problem }, tr).findings).toEqual([]);
+    expect(() => compileItem(problem, tr, { ...kit, givenCarrier: () => "given" }, opts)).toThrow(/not a published carrier/);
+    expect(() => compileItem(problem, { ...tr, families: {} }, kit, opts)).toThrow(/no layout_id/);
+  });
+
+  it("runs every item on one merged catalog exactly as on its own (the game's CATALOG)", () => {
+    const p5: BankProblem = { ...problem, id: "q5", family: "add2", traces: [problem.traces[1]] };
+    const a = compileItem(problem, tr, kit, opts), b = compileItem(p5, tr, kit, opts);
+    const one = mergeCatalogs({ q1: a.catalog, q5: b.catalog });
+    for (const c of [a, b]) {
+      const own = enumerateRoutes(c.catalog, c.item), merged = enumerateRoutes(one, c.item);
+      const sigs = (e: typeof own) => e.routes.map((r) => (r.moveList ?? []).map((m) => `${m.args[0]}=${m.args[1]}`).join("|")).sort();
+      expect(sigs(merged)).toEqual(sigs(own));
+      const s0 = c.item.givens(0);
+      expect(one.visible(c.item.palette).flatMap((sp) => sp.offers(s0))).toEqual(c.catalog.visible(c.item.palette).flatMap((sp) => sp.offers(s0)));
+    }
+    // q5 has no carry decision: the merged decision kind offers nothing there
+    expect(one.spec("add.decide_carry").offers(b.item.givens(0))).toEqual([]);
+  });
+
   it("refuses a step type the record does not translate", () => {
-    const t2: Translation = { types: { ...tr.types } };
+    const t2: Translation = { ...tr, types: { ...tr.types } };
     delete t2.types["add.whole"];
     expect(() => compileItem(problem, t2, kit, opts)).toThrow(/no mode and template/);
   });
 
   it("refuses a template with no wrong response (e = 0)", () => {
-    const only: TemplateKit = { responses: (_t, step) => [step.result] };
+    const only: TemplateKit = { ...kit, responses: (_t, step) => [step.result] };
     expect(() => compileItem(problem, tr, only, opts)).toThrow(/e = 0/);
   });
 

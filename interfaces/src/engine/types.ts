@@ -89,7 +89,7 @@ export type Translation = {
   types: Record<string, { mode: "drag" | "entry"; template: string; min_evidence?: number }>;
   /** Recorded gate columns E_v (§7.18 rule 4): node -> other whole nodes executed on every admitted route. */
   columns?: Record<string, string[]>;
-  families?: Record<string, { support?: { method?: string; thetas?: Record<string, string | number>[]; cells?: { id: string; representative: Record<string, string | number> }[] } }>;
+  families?: Record<string, { layout_id?: string; support?: { method?: string; thetas?: Record<string, string | number>[]; cells?: { id: string; representative: Record<string, string | number> }[] } }>;
 };
 
 /** A visible object (note 15 §7.18 rules 7, 13): what the player sees, never what the model knows.

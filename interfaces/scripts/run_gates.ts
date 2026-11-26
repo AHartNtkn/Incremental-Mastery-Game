@@ -40,7 +40,9 @@ const OUT = join(PROC, "gates");
 const MOD = join(ROOT, "interfaces", "src", subject, "index.ts");
 if (!existsSync(MOD)) { console.error(`run_gates ${subject}: no compiled items (${relative(ROOT, MOD)}): run the interfaces stage first`); process.exit(1); }
 
-const { ITEMS, CATALOGS } = (await import(pathToFileURL(MOD).href)) as { ITEMS: Record<string, Item<CState>>; CATALOGS: Record<string, Catalog<CState>> };
+// The gates run on CATALOG, the one catalog the game runs (game/src/content/load.ts), not on the
+// per-item catalogs it is merged from: what is certified is what the player gets.
+const { ITEMS, CATALOG } = (await import(pathToFileURL(MOD).href)) as { ITEMS: Record<string, Item<CState>>; CATALOG: Catalog<CState> };
 const compiled = JSON.parse(readFileSync(join(ROOT, "interfaces", "src", subject, "items.json"), "utf8")) as { items: Record<string, { methods: { method: string; steps: { sig: string }[] }[] }> };
 const tr: Translation | undefined = existsSync(join(PROC, "translation.json")) ? JSON.parse(readFileSync(join(PROC, "translation.json"), "utf8")) : undefined;
 const bank: Record<string, BankProblem> = {};
@@ -71,7 +73,7 @@ try {
 const routes: Record<string, unknown> = {};
 const ids = Object.keys(ITEMS).sort();
 for (const [k, id] of ids.entries()) {
-  const it = ITEMS[id], cat = CATALOGS[id];
+  const it = ITEMS[id], cat = CATALOG;
   const t0 = Date.now();
   let e: Enumeration;
   try { e = enumerateRoutes(cat, it, { stateLimit }); } catch (x) {

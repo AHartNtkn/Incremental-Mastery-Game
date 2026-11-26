@@ -1682,3 +1682,15 @@ the shape this reader knows") until the reader is updated with a decision.
 **Governs:** procedure/guard.py; procedure/pipeline.py run
 
 **Licenses:** `procedure/guard.py`, `procedure/pipeline.py`, `procedure/verify.py`, `procedure/tests/test_pipeline.py`, `procedure/tests/test_guard.py`
+
+## 2026-11-26. Compiled items lay out their givens on the family's carriers and run on one catalog
+
+**Who:** Claude (thread: Build the item compiler and gates stages), on tool review 1 of item-compiler and gates
+
+**What.** compileItem lays out each given, and each component of a given that a step reads, on the published carrier template the subject's kit assigns it under the family's layout_id (note 15 §7.18 rule 10), and each committed result on the published carrier the kit assigns the step's commit template; it refuses a family with no layout_id or an unpublished carrier. A commit's operands are the carriers of its inputs, a given's component included. A product carrier shows the value as the trace stores it. The interfaces stage emits CATALOG, one catalog for all of a subject's items (mergeCatalogs: each move kind dispatches on the state's item to that item's compiled spec), as the game's content contract and audit T1 name; the gates stage runs every gate on CATALOG, the catalog the game runs.
+
+**Why.** Review 1 (docs/reviews/tools/item-compiler-and-gates-review-1.md) F1: G12 failed on every compiled item because compile.ts showed every given under the template 'given', so §7.18 rule 10's layout was not compiled; F2: index.ts exported CATALOGS where game/src/content/load.ts reads CATALOG. Measured with a stand-in kit on grade 4's first 60 bank problems: the 52 that compile (the rest lack a translated step type) give 24 of 24 exhausted items passing G12 on the merged catalog, which also fixed operands of products whose sig contains '#'.
+
+**Governs:** interfaces/src/engine/compile.ts
+
+**Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/types.ts`, `interfaces/src/engine/compile.test.ts`, `interfaces/scripts/compile_items.ts`, `interfaces/scripts/run_gates.ts`

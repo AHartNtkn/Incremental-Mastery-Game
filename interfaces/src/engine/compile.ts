@@ -58,9 +58,16 @@ export type Language = { listed: string[]; size: number; member?: (value: string
  *  either all listed or as a Language with a declared size. */
 export interface TemplateKit {
   responses(template: string, step: CompiledStep, givens: Record<string, unknown>): string[] | Language;
+  /** The published carrier template a given sits on in the family's initial layout (§7.18 rule 10,
+   *  the family's `layout_id`), e.g. a number on a number-card. The compiler refuses an unpublished one. */
+  givenCarrier(layoutId: string, name: string, value: unknown): string;
+  /** The published carrier template a committed result sits on, by the step's commit template. */
+  productCarrier(template: string, step: CompiledStep): string;
 }
 
 export type CState = {
+  /** The bank problem this state belongs to: one catalog runs every compiled item (mergeCatalogs). */
+  item: string;
   /** sig -> committed (accepted) value. Only accepted commits make products. */
   done: Record<string, string>;
   /** Methods still consistent with the accepted commits. */
@@ -70,6 +77,8 @@ export type CState = {
 };
 
 const canon = (v: unknown) => JSON.stringify(v);
+/** A committed value as its carrier shows it: the value the player supplied, as the trace stores it. */
+const shown = (v: string): string | number => { const k = resultKey(JSON.parse(v)); return typeof k === "number" ? k : String(k); };
 
 /** Resolve a trace's steps to canonical steps. Refuses calls and suppositions (not yet compiled). */
 export function compileMethod(problem: BankProblem, method: { method: string; steps: TraceStep[] }): CompiledMethod {
@@ -161,6 +170,37 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     responses.set(s.sig, rs);
     languages.set(s.sig, { ...lang, listed: rs });
   }
+  // the initial layout (§7.18 rule 10): every given on the published carrier the family's layout
+  // assigns it, every product on a published carrier; refused otherwise (G12 reproduces this)
+  const published = new Set(tr.conventions?.carriers ?? []);
+  const layoutId = tr.families?.[problem.family]?.layout_id;
+  if (!layoutId) throw new Error(`${problem.id}: family ${problem.family} has no layout_id in the translation record (§7.18 rule 10)`);
+  const givenTemplate = new Map<string, string>();
+  for (const [k, v] of Object.entries(problem.givens)) {
+    const c = kit.givenCarrier(layoutId, k, v);
+    if (!published.has(c)) throw new Error(`${problem.id}: layout ${layoutId} puts given ${k} on ${c}, which is not a published carrier (§7.18 rules 6, 10)`);
+    givenTemplate.set(k, c);
+  }
+  // a component a step reads (a digit of a number, given:a#1) is laid out on its own carrier, so the
+  // commit acts on that component and not on the whole given (§7.18 rules 7a, 10)
+  const components = new Map<string, unknown>();
+  for (const s of steps.values()) for (const i of s.inputs) {
+    const m = /^given:(.+)#(\d+)$/.exec(i);
+    if (!m || components.has(i)) continue;
+    const v = problem.givens[m[1]];
+    const part = Array.isArray(v) ? v[Number(m[2])] : typeof v === "string" || typeof v === "number" ? String(v)[Number(m[2])] : undefined;
+    if (part === undefined) throw new Error(`${problem.id}: input ${i} names no component of given ${m[1]}`);
+    const c = kit.givenCarrier(layoutId, `${m[1]}#${m[2]}`, part);
+    if (!published.has(c)) throw new Error(`${problem.id}: layout ${layoutId} puts ${i} on ${c}, which is not a published carrier (§7.18 rules 6, 10)`);
+    givenTemplate.set(`${m[1]}#${m[2]}`, c);
+    components.set(i, part);
+  }
+  const productTemplate = new Map<string, string>();
+  for (const s of steps.values()) {
+    const c = kit.productCarrier(tr.types[s.rule].template, s);
+    if (!published.has(c)) throw new Error(`${problem.id}: ${s.rule}'s result sits on ${c}, which is not a published carrier (§7.18 rule 6)`);
+    productTemplate.set(s.sig, c);
+  }
   // a typed value the kit did not list is still a response of the field's language, and wrong
   const inLanguage = (sig: string, v: string) => responses.get(sig)!.includes(v) || (languages.get(sig)!.size > responses.get(sig)!.length && (languages.get(sig)!.member?.(v) ?? true));
   // the listed wrong response that stands for the unlisted ones in the guess-rate count (rule 11)
@@ -196,7 +236,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
       const st = steps.get(String(m.args[0]))!;
       if (String(m.args[1]) !== st.result) return { state: { ...s, wrong: [...s.wrong, `${st.sig}=${m.args[1]}`] }, effects: [] };
       const alive = s.alive.filter((x) => inMethod.get(x)!.has(st.sig));
-      return { state: { done: { ...s.done, [st.sig]: st.result }, alive, wrong: s.wrong }, effects: [{ kind: "product", unit: rule }] };
+      return { state: { item: s.item, done: { ...s.done, [st.sig]: st.result }, alive, wrong: s.wrong }, effects: [{ kind: "product", unit: rule }] };
     },
     verdict: (_s, m) => (String(m.args[1]) === steps.get(String(m.args[0]))!.result ? { ok: true } : { ok: false, error: "not the step's result" }),
     deps: (_s, m) => steps.get(String(m.args[0]))!.deps,
@@ -204,7 +244,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     key: (_s, m) => `${m.args[0]}<-${m.args[1]}`,
     describe: (_s, m) => `${rule}: ${m.args[1]}`,
     result: (_b, _a, m) => resultKey(JSON.parse(String(m.args[1]))), // as the trace stores it (G10)
-    operands: (_s, m) => steps.get(String(m.args[0]))!.inputs.map((i) => i.split("#")[0]),
+    operands: (_s, m) => steps.get(String(m.args[0]))!.inputs.map((i) => (i.startsWith("given:") ? i : i.replace(/#\d+$/, ""))), // a sig may itself contain "#"
     productCarrier: (_b, _a, m) => `product:${m.args[0]}`,
   });
   const role = (rule: string): Role => (opts.base.has(rule) ? "base" : opts.roles?.[rule] ?? "execute");
@@ -228,10 +268,11 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     direction: `${st.rule} on ${st.inputs.join(", ") || "the givens"}`, // rule 6: the rule on its inputs
   }));
   const stepIndex = new Map([...steps.keys()].map((k, i) => [k, i]));
-  const start: CState = { done: {}, alive: methods.map((m) => m.method), wrong: [] };
+  const start: CState = { item: problem.id, done: {}, alive: methods.map((m) => m.method), wrong: [] };
   const display = (s: CState): Carrier[] => [
-    ...Object.entries(problem.givens).map(([k, v]) => ({ id: `given:${k}`, template: "given", value: canon(v), origin: `given:${k}` })),
-    ...Object.entries(s.done).map(([sig, v]) => ({ id: `product:${sig}`, template: tr.types[steps.get(sig)!.rule].template, value: v, origin: `product:${sig}` })),
+    ...Object.entries(problem.givens).map(([k, v]) => ({ id: `given:${k}`, template: givenTemplate.get(k)!, value: canon(v), origin: `given:${k}` })),
+    ...[...components].map(([id, v]) => ({ id, template: givenTemplate.get(id.slice(6))!, value: typeof v === "number" || typeof v === "string" ? v : canon(v), origin: id })),
+    ...Object.entries(s.done).map(([sig, v]) => ({ id: `product:${sig}`, template: productTemplate.get(sig)!, value: shown(v), origin: `product:${sig}` })),
   ];
   const item: Item<CState> = {
     id: problem.id,
@@ -267,4 +308,42 @@ export function linearExtensions(m: CompiledMethod, limit = 100_000): string[][]
   };
   go(new Set(), []);
   return out;
+}
+
+/** One catalog for every compiled item of a subject: the game runs one CATALOG (audit T1, the game's
+ *  content contract, game/src/content/load.ts). Each move kind's functions dispatch on the state's
+ *  item to that item's own compiled spec, so what a commit offers and computes is exactly what the
+ *  item's compiled catalog offers and computes; an item that has no step of a kind offers none of it.
+ *  Static fields (role, mode, template, effects) are the step type's and must agree across items. */
+export function mergeCatalogs(parts: Record<string, Catalog<CState>>): Catalog<CState> {
+  const byUnit = new Map<string, SkillModule<CState>[]>();
+  for (const cat of Object.values(parts)) for (const m of cat.modules.values()) byUnit.set(m.unit, [...(byUnit.get(m.unit) ?? []), m]);
+  const of = (s: CState | undefined, unit: string) => (s && parts[s.item]?.modules.get(unit)) || undefined;
+  const merged = [...byUnit.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([unit, ms]): SkillModule<CState> => {
+    const first = ms[0];
+    for (const m of ms) if (m.role !== first.role) throw new Error(`${unit}: role ${m.role} in one item and ${first.role} in another`);
+    const moves = first.moves.map((sp0): MoveSpec<CState> => {
+      const all = ms.map((m) => m.moves.find((x) => x.kind === sp0.kind)!);
+      for (const sp of all) for (const k of ["mode", "template", "step", "menu", "concludes"] as const)
+        if (sp[k] !== sp0[k]) throw new Error(`${sp0.kind}: ${k} differs between items (${String(sp[k])}, ${String(sp0[k])})`);
+      const out: Record<string, unknown> = { ...sp0, maxDeps: Math.max(...all.map((x) => x.maxDeps)) };
+      for (const [k, v] of Object.entries(sp0)) {
+        if (typeof v !== "function") continue;
+        const none = k === "offers" ? () => [] : k === "accepts" ? () => false : undefined;
+        out[k] = (...a: unknown[]) => {
+          const sp = of(a[0] as CState, unit)?.moves.find((x) => x.kind === sp0.kind) as unknown as Record<string, (...b: unknown[]) => unknown> | undefined;
+          if (sp) return sp[k](...a);
+          if (none) return none();
+          throw new Error(`${sp0.kind}: no such move in item ${(a[0] as CState | undefined)?.item}`);
+        };
+      }
+      return out as unknown as MoveSpec<CState>;
+    });
+    return {
+      unit, role: first.role, node: first.node, moves, annotations: first.annotations,
+      oracle: (s) => of(s, unit)?.oracle?.(s) ?? [],
+    };
+  });
+  const audit = (before: CState, after: CState) => parts[after.item]?.audit?.(before, after) ?? [];
+  return new Catalog<CState>(merged.filter((m) => m.role === "base"), merged.filter((m) => m.role !== "base"), audit);
 }
