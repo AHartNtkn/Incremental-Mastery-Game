@@ -499,9 +499,10 @@ def preview(subject, family, out=None):
 
     with '{family}' and '{out}' substituted ('{out}' is an empty folder for the images). They run in a
     scratch copy of the working tree (tracked and untracked files, node_modules linked). The real tree's
-    changed and untracked files are compared around each command, and a write there is undone and
-    refused, so nothing they write reaches the repository, a ledger or a derived file; the write path is
-    unchanged. Residual: a write inside a git-ignored path (an installed node_modules) is not seen. The images
+    changed and untracked files are compared around each command, and a change there is listed and
+    refused (never undone: it may be someone's edit made meanwhile, so a preview does not run alongside
+    edits to the same tree). Residual: a write inside a git-ignored path (an installed node_modules) is
+    not seen. The images
     are copied to `out` (default a new temporary folder) with preview.json: the subject, family, HEAD,
     whether the tree differed from HEAD, and each image's hash. Refuses when nothing was rendered."""
     import shutil, tempfile
@@ -540,10 +541,11 @@ def preview(subject, family, out=None):
             after = real_tree()
             stray = sorted(f for f in set(before) | set(after) if before.get(f) != after.get(f))
             if stray:
-                left = restore(stray, before)
-                sys.exit(f"{subject} preview {family}: {' '.join(cmd)} wrote into the repository, outside its copy: "
-                         f"{stray[:8]}. A preview writes nothing there; fix the command. "
-                         + (f"Not restored (they were already modified before): {left[:8]}" if left else "The writes were undone."))
+                # pipeline review 13: these may be the command's or anyone's edits made meanwhile, so they are
+                # listed, never undone; a preview does not run alongside edits to the same tree
+                sys.exit(f"{subject} preview {family}: the repository changed while {' '.join(cmd)} ran: {stray[:8]}. "
+                         "A preview writes nothing there. If the command wrote them, fix it and undo them; if they are "
+                         "your own edits made meanwhile, run the preview when the tree is quiet. Nothing was touched.")
             if r.returncode != 0:
                 sys.exit(f"{subject} preview {family}: {' '.join(cmd)} exited {r.returncode}; nothing was rendered")
         got = sorted(p for p in imgs.rglob("*") if p.is_file() and any(p.read_bytes()[:12].startswith(m) for m in IMAGE_MAGIC))

@@ -188,8 +188,9 @@ class PipelineTest(unittest.TestCase):
         # pipeline review 12: a write that escapes the copy (a linked folder's '..', an absolute path) is refused and undone
         (self.base / "tools" / "shot.py").write_text(f"import pathlib\npathlib.Path({str(self.base / 'src.txt')!r}).write_text('7')\n")
         r = sh(self.t, sys.executable, "procedure/pipeline.py", "preview", "toy", "fam", ok=False)
-        self.assertIn("outside its copy", r.stderr)
-        self.assertEqual((self.base / "src.txt").read_text(), "3\n")
+        self.assertIn("the repository changed while", r.stderr)
+        self.assertEqual((self.base / "src.txt").read_text(), "7")      # pipeline review 13: listed, never undone
+        (self.base / "src.txt").write_text("3\n")
         (self.base / "tools" / "shot.py").write_text("print('nothing')\n")
         r = sh(self.t, sys.executable, "procedure/pipeline.py", "preview", "toy", "fam", ok=False)
         self.assertIn("rendered no image", r.stderr)

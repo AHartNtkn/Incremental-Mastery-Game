@@ -2740,6 +2740,8 @@ objective has a source.
 
 ## 2026-11-26. A preview's writes outside its copy are refused and undone
 
+> **Superseded** by [decisions.md, "2026-11-26. A preview lists changes to the real tree and never undoes them"](decisions.md#2026-11-26-a-preview-lists-changes-to-the-real-tree-and-never-undoes-them) (2026-11-26). The text below no longer applies; follow the pointer.
+
 **Who:** Claude (pipeline builder), from pipeline review 12
 
 **What.** pipeline.py preview compares the real repository's changed and untracked files (git status) before and after each preview command; a change there is undone where git can and the preview is refused. Images whose names collide once flattened are refused, not overwritten. The no-preview message names the subject's interfaces builder.
@@ -2747,5 +2749,19 @@ objective has a source.
 **Why.** Pipeline review 12: the copy links the real node_modules, so node_modules/.. and module real paths resolve into the repository, and 'nothing it runs reaches the repository' did not hold. Residual (W9): a write inside a git-ignored path (an installed node_modules folder) is not seen.
 
 **Governs:** procedure/pipeline.py preview
+
+**Licenses:** `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-11-26. A preview lists changes to the real tree and never undoes them
+
+**Who:** Claude (pipeline builder), from pipeline review 13
+
+**What.** pipeline.py preview refuses when the real repository's changed or untracked files differ around a preview command, lists them, and touches nothing. A preview does not run alongside edits to the same tree: a change made meanwhile is reported as the command's possible write. This replaces the undo of 'A preview's writes outside its copy are refused and undone'.
+
+**Why.** Pipeline review 13: the comparison sees every change to the working tree, not only the command's, so the undo could delete a review written during a 20-minute render or revert a builder's edit, and blame the command.
+
+**Governs:** procedure/pipeline.py preview
+
+**Supersedes:** `docs/decisions.md#2026-11-26. A preview's writes outside its copy are refused and undone`
 
 **Licenses:** `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`
