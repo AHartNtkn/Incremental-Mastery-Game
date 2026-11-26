@@ -70,16 +70,26 @@ export function rDay(m: Model, st: SimState): number {
   return v;
 }
 
-/** The coming day's reward without discount: Σ over learned nodes of ∫_0^1 ∏_{u∈K} r_u(age + t) dt (midpoint rule, CELLS cells). */
+/** One node's node-days over one day, undiscounted: ∫_0^1 ∏_{u∈K} r_u(age_u + t) dt by the midpoint
+ *  rule with CELLS cells, for its units' stabilities `s` and ages `age` at the day's start. The one
+ *  implementation of the daily node integral: the planner's rDayFlat and the town's collected
+ *  node-days (coins.ts, note 76 §3) both call it. */
+export function nodeDayFlat(s: number[], age: number[], cells = CELLS): number {
+  let v = 0;
+  for (let c = 0; c < cells; c++) {
+    let p = 1;
+    for (let k = 0; k < s.length; k++) p *= recall(s[k], age[k] + cellMid(c) / cells);
+    v += p / cells;
+  }
+  return v;
+}
+
+/** The coming day's reward without discount: Σ over learned nodes of ∫_0^1 ∏_{u∈K} r_u(age + t) dt (nodeDayFlat). */
 export function rDayFlat(m: Model, st: SimState, cells = CELLS): number {
   let v = 0;
   for (let i = 0; i < m.N; i++) {
     if (!nodeLearned(m, st, i)) continue;
-    for (let c = 0; c < cells; c++) {
-      let p = 1;
-      for (const u of m.K[i]) p *= recall(st.s[u], st.t - st.last[u] + cellMid(c) / cells);
-      v += p / cells;
-    }
+    v += nodeDayFlat(m.K[i].map((u) => st.s[u]), m.K[i].map((u) => st.t - st.last[u]), cells);
   }
   return v;
 }

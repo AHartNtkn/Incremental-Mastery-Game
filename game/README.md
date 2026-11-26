@@ -31,7 +31,7 @@ design is in [`docs/brainstorm/09-the-screen.md`](../docs/brainstorm/09-the-scre
 
 - **Bubbles.** Research over a built building (a review), build over a plot
   (a lesson, showing its price and what it pays). Each shows what it pays
-  before you start; one tap starts it. Task rewards are inspiration (✨)
+  before you start; one tap starts it. Task rewards are inspiration (✨) marked ⏳
   that comes in over the day; the counter's button collects what has come
   in. A build bubble you can't pay for yet says, when tapped, when enough
   will have come in.
@@ -56,8 +56,11 @@ design is in [`docs/brainstorm/09-the-screen.md`](../docs/brainstorm/09-the-scre
   and the counter's Collect button takes it. The town holds just under two
   buildings' worth; while it is full, nothing more comes in (nothing is
   lost). Finishing a construction inspires the next one with a little of
-  its price, at once. Coins, the second currency of note 76, are not built
-  yet.
+  its price, at once.
+- **Coins** (🪙, choice 14) come in all the time from the workshops you
+  open, more from buildings whose research is up to date. They buy workshop
+  levels and flourishes on the buildings learning built. Knowledge (what
+  lessons and research add up to) opens each next level.
 - **Tapping a building** gives its research countdown; tapping the town
   hall says when the next day starts and that it brings the day's plots and
   research.
@@ -109,8 +112,8 @@ These fill gaps no decision covers yet. None is settled design.
    prices and the freed share is 0.08 = 2 − 1.92, so a full town plus
    the freed resources covers exactly a second building (theory/13). A new
    town starts full.
-4. **A full town pauses what is coming in** rather than discarding it.
-5. **The planner** evaluates at most seven candidates with ten-day, eight-sample rollouts. Below B_lesson (some lesson does not fit) it scores discounted daily integrals with the terminal value from theory/41 §3, and the discount δ = 1/180 remains provisional there only. In regime L (every lesson fits, below the hold budget) it follows note 75 §6 (decision 2026-11-26 "The planner scores rollouts without a discount below the hold budget (note 75)"): each candidate first day is scored against the worst pick from that day's lesson offer, by undiscounted rollouts under the basket rule plus the rule's relative value h at the leaf (`src/core/relative-value.ts`). h is tabulated once per course and budget: each unit's stability chain on a log grid from the protected floor 1/20 to C (LEAF_GRID_PER_DOUBLING points per doubling), its periodic stationary law by an exact linear solve, and the phase offsets c_φ; a leaf sums E_x r_t − μ_{φ+t}(r) for LEAF_CYCLES cycles, each unit exact until its first basket date. An acquisition leaf is extended under the rule to the end of acquisition, centred on g(π). π's own day wins ties. The grid and the truncation are computational limits with no certified error (note 75 §5), so the day log reports no bias-loss bound there. In regime H (the hold regime, where note 49's prefix continuation fits the budget and every learned unit has a whole-day age and stability at least 1/20) it sums undiscounted days and scores each rollout leaf with the midpoint of note 49's deficit bounds [L*, U_pref] (`src/core/prefix.ts`; decision 2026-11-26 "Problem 49 answered"); a leaf outside those hypotheses is scored, as note 49 says, by the midpoint of the general finite continuation's [L*, U_0], with U_0 bounded outward by the hold certificate's 2^k bound. Only if that bound is not a finite double does the day fall back to the discounted score. The day log says which was used. The lesson offer uses theory/41 §5 and theory/47. When every lesson fits, each candidate first action and each continuation day must satisfy the course guarantee. Above the hold budget the rule acquires the course, trains every unit to cap and keeps it fresh. Below it the rule acquires the course, then cycles through affordable baskets with a rest day between them. The saved day event states the model gain and bias guarantees at that fixed budget. At budgets outside those regimes the multi-node planner uses its Math Academy-style continuation. The isolated unit uses the certified rule of theory/48. [Course guarantees](../docs/theory/49-planner-certificates-and-quitting-resolution.md) · [Singleton proof](../docs/theory/48-bias-terminal-value-resolution.md)
+4. **A full town pauses what is coming in** rather than discarding it. What is coming in arrives over one town-wide window of about a day (TUNING.ripenDays = 1; prototype-blockers: tune in the prototype).
+5. **The planner** evaluates at most seven candidates with ten-day, eight-sample rollouts. Below B_lesson (some lesson does not fit) it scores discounted daily integrals with the terminal value from theory/41 §3, and the discount δ = 1/180 remains provisional there only. In regime L (every lesson fits, below the hold budget) it follows note 75 §6 (decision 2026-11-26 "The planner scores rollouts without a discount below the hold budget (note 75)"): each candidate first day is scored against the worst pick from that day's lesson offer, by undiscounted rollouts under the basket rule plus the rule's relative value h at the leaf (`src/core/relative-value.ts`). h is tabulated once per course and budget: each unit's stability chain on a log grid from the protected floor 1/20 to C (LEAF_GRID_PER_DOUBLING points per doubling), its periodic stationary law by an exact linear solve, and the phase offsets c_φ; a leaf sums E_x r_t − μ_{φ+t}(r) for LEAF_CYCLES cycles, each unit exact until its first basket date. An acquisition leaf is extended under the rule to the end of acquisition, centred on g(π). π's own day wins ties. The grid and the truncation are computational limits with no certified error (note 75 §5), so the day log reports no bias-loss bound there. In regime H (the hold regime, where note 49's prefix continuation fits the budget and every learned unit has a whole-day age and stability at least 1/20) it sums undiscounted days and scores each rollout leaf with the midpoint of note 49's deficit bounds [L*, U_pref] (`src/core/prefix.ts`; decision 2026-11-26 "Problem 49 answered"); a leaf outside those hypotheses is scored, as note 49 says, by the midpoint of the general finite continuation's [L*, U_0], with U_0 bounded outward by the hold certificate's 2^k bound. Only if that bound is not a finite double does the day fall back to the discounted score. The day log says which was used. The lesson offer uses theory/41 §5 and theory/47. When every lesson fits, each candidate first action and each continuation day must satisfy the course guarantee. Above the hold budget the rule acquires the course, trains every unit to cap and keeps it fresh. Below it the rule acquires the course, then cycles through affordable baskets with a rest day between them. The saved day event states the model gain and bias guarantees at that fixed budget. At budgets outside those regimes the multi-node planner uses its Math Academy-style continuation. The isolated unit uses the certified rule of theory/48. [Course guarantees](../docs/theory/49-planner-certificates-and-quitting-resolution.md) · [Singleton proof](../docs/theory/48-bias-terminal-value-resolution.md) Its stopgaps: every daily integral uses CELLS = 24 midpoint-rule cells (of equal discount mass where discounted, of equal width otherwise). The Math Academy-style continuation reviews at recall target MA_TARGET = 0.9, and its candidate policies also use 0.8 and 0.95 (MA_TARGET_LOW, MA_TARGET_HIGH) and review a weak prerequisite instead of a lesson below readiness MA_MIN_READINESS = 0.45. The day's budget is the mean study time of the last RECENT_DAYS = 7 days with any study, and at least TUNING.standardDayMin = 15 minutes (prototype-blockers 3).
 6. **The research bar** fills from the unit's last practice to the midnight
    on which that building's research next comes, and shows full whenever
    the planner has scheduled it today. That day comes from `researchDays`
@@ -162,7 +165,8 @@ These fill gaps no decision covers yet. None is settled design.
     minute price λ of note 41 eq. (6). Allowed trees: fixed length k, or
     stop at the first unsound unit with cap k, for k up to what the day's
     budget holds. Declared computational limits: first dates up to 14 days,
-    at most 1,024 records per tree. A review's standard duration and budget
+    at most 1,024 records per tree, and the minute price λ is found by
+    LAMBDA_BISECTIONS = 30 bisection steps. A review's standard duration and budget
     charge are its cap × item minutes (theory/44), and reviews are kept in
     plan order while the day's longest executions fit the budget. The
     decision set and policy families are this implementation's choice
@@ -180,3 +184,51 @@ These fill gaps no decision covers yet. None is settled design.
     the local calendar date's UTC midnight divided by a day (`latticeDay`),
     so a learned unit's age is a whole number of days, as note 49's prefix
     continuation requires (choice 5).
+14. **Coins** (notes 76 and 82; decisions "A second currency for
+    interactions besides learning, gated by knowledge held" and "Coin
+    prices scale with bought production, and puzzles pay on a bounded log
+    gap scale"). The notes leave three things open, filled here:
+    - *What production is bought.* A building produces nothing until its
+      workshop is opened with coins (note 76 Prop. 7: no upgrades, no
+      production). An opened building produces U · m per day, with m =
+      log(1 + S) · min(1, R/0.9) of the building's own unit (the unit its
+      research bar follows) and U = COIN_BASE_PRODUCTION · k^(ℓ − 1), ℓ the
+      town's workshop level. The workshop is one town-wide multiplicative
+      ladder with factor k, so every level multiplies all base production
+      exactly, the case note 82 Prop. 4 calls exact; per-building ladders
+      would act on a share that shrinks as the town grows. Opening is the
+      one purchase that adds rather than multiplies, because production
+      starts from zero.
+    - *The start.* Prices are b · Î^β with Î the base production of the
+      opened buildings (never falls, excludes memory, R1). At Î = 0 every
+      price is 0, so the town's first opening is free. That is what starts
+      coin income while puzzles wait for content. A lesson changes no price:
+      a new building adds nothing to Î until it is opened, so no learning
+      action lengthens a wait to a coin goal (note 82 Prop. 3's reason).
+    - *Goals and thresholds.* Every built building has the same
+      COIN_FLOURISH_LEVELS flourishes, one after another (equal room, note
+      76 Prop. 9). Flourish level ℓ costs COIN_GOAL_BASE · r^(ℓ − 1) · Î^β
+      (R4's geometric ladder), and COIN_GOAL_BASE is derived so that the
+      first flourish costs COIN_GOAL_HOURS of income for one opened building
+      at the initial stability with full memory (R4). Openings and workshop
+      levels cost COIN_INVEST_BASE · Î^β, within R2's bound θ − k^(β − 1) of
+      the first flourish's base. An item at step j needs the town's
+      knowledge L ≥ COIN_THRESHOLD_FIRST · q^(j − 1) (steps j ≥ 1; step 0
+      needs none): opening a building is step 0, workshop level ℓ is step
+      ℓ − 1 and flourish level ℓ is step ℓ, so each new flourish level opens
+      with a workshop level that shortens the wait for it. L is note 76 §3's
+      collected node-days: each built node's daily node recall, by the
+      planner's own undiscounted daily integral (`nodeDayFlat` in
+      `src/core/value.ts`), collected at the day stamp of a practice of any
+      of its units.
+    - *What the player sees.* An investment's button shows the wait to the
+      cheapest open flourish before and after buying it, at the current
+      income (note 82 §5a); a locked item shows how much knowledge it still
+      needs; a building shows what its next research adds to its production.
+    - *Stopgaps.* β = 1/2, k = 2, θ = 9/10 and COIN_INVEST_BASE /
+      COIN_GOAL_BASE = 1/10 are note 82's worked example; r = 2,
+      COIN_GOAL_HOURS = 2, COIN_BASE_PRODUCTION = 240 a day,
+      COIN_FLOURISH_LEVELS = 5, COIN_THRESHOLD_FIRST = 1 node-day and q = 2
+      are chosen. All are playtest parameters (note 82 §4).
+    - *Not built.* Puzzles and monuments wait for puzzle content; the
+      wonder stays as it is until then.

@@ -83,6 +83,20 @@ def main():
     ext = PROC / "domain" / "extend.json"
     for e in (json.loads(ext.read_text()) if ext.exists() else []):
         fid, g = e["family"], catalog.FAMILIES[e["family"]].finish(e["givens"])
+        if e["type"] == "@stated":
+            # a stated-method realization (note 72 rule 2): an instance of the family with its method stated as a
+            # given (plan, not a parameter of Θ), a problem of the family storing that method's trace alone
+            plan = [list(x) for x in e["plan"]]
+            traces = [{"method": "taught", "answer": t.answer[0], "steps": t.steps} for m, t in catalog.FAMILIES[fid].solve_all(g)
+                      if m == e["method"]]
+            if len(traces) != 1:
+                sys.exit(f"{e['id']}: {len(traces)} methods follow the stated plan; run tools/extend.py again")
+            q = {"id": e["id"], "family": fid,
+                 "numbers": f"generated as a stated-method realization of {fid} (note 72 rule 2)",
+                 "params": e.get("params", {}), "givens": {**g, "plan": [o for _, o in plan]}, "traces": traces}
+            (bank / f"{e['id']}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
+            n += 1
+            continue
         traces = [{"method": m, "answer": t.answer[0], "steps": t.steps} for m, t in catalog.FAMILIES[fid].solve_all(g)]
         # a gate realization (@gate) is chosen on the units of the split, which this stage writes after the
         # bank; whether its lesson adds one unit is decided again by procedure/dag.py (C7, C8)

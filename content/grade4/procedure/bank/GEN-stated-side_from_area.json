@@ -1,0 +1,75 @@
+{
+ "id": "GEN-stated-side_from_area",
+ "family": "side_from_area",
+ "numbers": "generated as a stated-method realization of side_from_area (note 72 rule 2)",
+ "params": {},
+ "givens": {
+  "A": 24,
+  "l": 3,
+  "story": [
+   {
+    "text": "A rectangle covers 24 square units and is 3 units long. How many units wide is it?",
+    "asks": [
+     {
+      "situation": "area_side",
+      "q": [
+       24,
+       3
+      ]
+     }
+    ]
+   }
+  ],
+  "plan": [
+   "÷"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.area_side",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      24,
+      3
+     ],
+     "reason": "a rectangle covers 24 square units and one side is 3: that side times the other makes the area, so the other side is the missing factor"
+    },
+    {
+     "id": "s2",
+     "rule": "meth.divide",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": "÷",
+     "reason": "divide: 24 ÷ 3",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s3",
+     "rule": "div.fact",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1"
+     ],
+     "result": 8,
+     "reason": "24 ÷ 3: 3 × 8 = 24",
+     "after": [
+      "step:s2"
+     ]
+    }
+   ]
+  }
+ ]
+}

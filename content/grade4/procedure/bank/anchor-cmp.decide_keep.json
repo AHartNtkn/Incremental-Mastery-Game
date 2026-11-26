@@ -1,0 +1,41 @@
+{
+ "id": "anchor-cmp.decide_keep",
+ "family": "step:cmp.decide_keep",
+ "numbers": "written (the inputs of MCAS-2024-28c step s25)",
+ "params": {},
+ "givens": {
+  "in0": ">"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "cmp.decide_keep",
+     "inputs": [
+      "given:in0"
+     ],
+     "result": "keep the one you have",
+     "reason": "keep the one you have: it turns on whether the new candidate is closer than the best so far (here \">\")",
+     "kind": "decision",
+     "options": [
+      "take the new one",
+      "keep the one you have"
+     ],
+     "feature": "the new candidate is closer than the best so far"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "cmp.decide_keep",
+ "theta": [
+  [
+   ">"
+  ],
+  [
+   "<"
+  ]
+ ]
+}

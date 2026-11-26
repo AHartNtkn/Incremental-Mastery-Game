@@ -368,7 +368,7 @@ class Menus(unittest.TestCase):
         # a held line through a pair within the margin of one place, and
         # nothing else, fixes no line: the reading is the pair's distance,
         # whichever point it asks about; a held line that also holds a point
-        # apart is seen, and the gap from it is read (note 79 R5)
+        # apart is seen, and the gap from it is read (note 83 R5)
         x = (0.005, 0.0)
         z = (math.cos(math.radians(20)), math.sin(math.radians(20)))
         for held, near in (([{"A", "X"}], True), ([{"A", "B", "X"}], False)):

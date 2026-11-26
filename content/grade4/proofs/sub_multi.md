@@ -34,3 +34,30 @@ and (5, 4)) agree on it, because the solver reads only a and b.
 - **`copy`**: slot-fill. a ≠ b are both shown from the start, so m ≥ 2.
   **Bound** ≥ 0.5. It copies a digit, so its result is at most 9.
 - **`ans.state`**: its result is a − b ≤ 999,998.
+
+## Results and chart
+
+**Results** (note 78 §7.1; `tools/prove.py` `results`). The replays refuse any result outside these sets.
+
+- `ans.state`: 0 to 999,998. Why: a declared superset: every value is at most the bound shown under Observations, and the type's results exceed the board's 0 to 199, so only its count enters the ranking (note 78 rule 4).
+- `copy`: 0 to 9. Why: a digit or a carry moved unchanged.
+- `pv.add_ten`: 10 to 18. Why: a digit below the one taken from it, plus ten (it is at most 8, so at most 18).
+- `pv.all_zero`: {0}. Why: a column of zeros.
+- `pv.bring_down`: 1 to 9. Why: a nonzero digit brought down.
+- `pv.compose`: 0 to 999,998. Why: a declared superset: every value is at most the bound shown under Observations, and the type's results exceed the board's 0 to 199, so only its count enters the ranking (note 78 rule 4).
+- `sub.fact`: 1 to 9. Why: a difference of the column's digits, after any regroup.
+- `sub.lend`: 0 to 9. Why: a digit less the one lent.
+- `sub.self`: {0}. Why: a digit less itself.
+
+**Chart** (note 79 §2.2; `tools/prove.py` `chart`; columns and keys by `tools/chart.py`). Up to 2 numbers are written in, over 6 columns. A key's row follows note 79's order. A key is in the answer row when `pv.compose` reads it at every occurrence. That holds for the column's last product (`pv.ones`, `pv.bring_down`, `pv.all_zero`, `copy`, and a difference with no later regroup). `pv.tens` goes to the carry row, and `pv.add_ten` and `sub.lend` go to the regroup row. Every other key goes to the working row (a sum that a carry may follow). A replay refuses a product under an unstated key, an answer-row key that `pv.compose` does not read, and a column holding more products in a row than stated.
+
+*Not yet argued.* The cell counts per column and row below are the most the cells' replays show. This proof does not derive them from the trace's shape column by column. The translation review is asked to check them.
+
+| Column | Cells per row |
+|---|---|
+| 0 | answer 1, regroup 1, working 2 |
+| 1 | answer 1, regroup 2, working 1 |
+| 2 | answer 1, regroup 2, working 1 |
+| 3 | answer 1, regroup 2, working 1 |
+| 4 | answer 1, regroup 2, working 1 |
+| 5 | answer 1, regroup 1 |

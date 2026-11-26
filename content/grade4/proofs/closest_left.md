@@ -44,9 +44,9 @@ story is told from these numbers (`tell`). **Cell**: one, Θ itself.
   - When c and x are at most 1000, it writes `cmp.whole` (bound 0..1000).
     Otherwise c = 1050, and `compare_big` (L5; 1050 ≠ x) counts four
     places against three.
-  - On ">" it writes `dist.decide_from_candidate` and `sub_any(c, x)`.
-    On "<" or "=" it writes `dist.decide_from_number` and `sub_any(x, c)`.
-    The production accepts "=", and the key agrees with its run.
+  - It writes `dist.decide_from_candidate` (one production, note 77).
+    On ">" it then writes `sub_any(c, x)`; on "<" or "=", `sub_any(x, c)`.
+    The production accepts "=", and its result is its run's option.
   - `sub_any(a, b)` with a ≥ b ≥ 0:
     - equal numbers give `sub.self`, since x ≥ 100 ≥ 1;
     - b and a − b are never a fact, because a ≥ 100 makes a − b or b
@@ -87,3 +87,32 @@ story is told from these numbers (`tell`). **Cell**: one, Θ itself.
   can have one digit, so m ≥ 10. **Bound** ≥ 0.9, attained by a one-digit
   distance.
 
+## Results and chart
+
+**Results** (note 78 §7.1; `tools/prove.py` `results`). The replays refuse any result outside these sets.
+
+- `add.fact`: 2 to 19. Why: a column sum of two nonzero digits, or a sum and its carry (L1); a column with a zero digit is `pv.bring_down` or `pv.all_zero` instead, so the least is 1 + 1.
+- `ans.state`: the multiples of 50 from 0 to 1,050. Why: a declared superset: every value is at most the bound shown under Observations, and the type's results exceed the board's 0 to 199, so only its count enters the ranking (note 78 rule 4).
+- `copy`: 0 to 9. Why: a digit or a carry moved unchanged.
+- `pv.add_ten`: 10 to 18. Why: a digit below the one taken from it, plus ten (it is at most 8, so at most 18).
+- `pv.all_zero`: {0}. Why: a column of zeros.
+- `pv.bring_down`: 1 to 9. Why: a nonzero digit brought down.
+- `pv.combine`: 0 to 899. Why: a declared superset: every value is at most the bound shown under Observations, and the type's results exceed the board's 0 to 199, so only its count enters the ranking (note 78 rule 4).
+- `pv.compose`: 0 to 999. Why: a declared superset: every value is at most the bound shown under Observations, and the type's results exceed the board's 0 to 199, so only its count enters the ranking (note 78 rule 4).
+- `pv.count_places`: 1 to 4. Why: the places of the numbers the draw makes.
+- `pv.ones`: 0 to 9. Why: the ones digit of a column sum.
+- `pv.tens`: {1}. Why: the carry of a column sum.
+- `sub.fact`: 1 to 9. Why: a difference of the column's digits, after any regroup.
+- `sub.lend`: 0 to 9. Why: a digit less the one lent.
+- `sub.self`: {0}. Why: a digit less itself.
+
+**Chart** (note 79 §2.2; `tools/prove.py` `chart`; columns and keys by `tools/chart.py`). Up to 9 numbers are written in, over 4 columns. A key's row follows note 79's order. A key is in the answer row when `pv.compose` reads it at every occurrence. That holds for the column's last product (`pv.ones`, `pv.bring_down`, `pv.all_zero`, `copy`, and a difference with no later regroup). `pv.tens` goes to the carry row, and `pv.add_ten` and `sub.lend` go to the regroup row. Every other key goes to the working row (a sum that a carry may follow). A replay refuses a product under an unstated key, an answer-row key that `pv.compose` does not read, and a column holding more products in a row than stated.
+
+*Not yet argued.* The cell counts per column and row below are the most the cells' replays show. This proof does not derive them from the trace's shape column by column. The translation review is asked to check them.
+
+| Column | Cells per row |
+|---|---|
+| 0 | answer 5, regroup 6, working 6 |
+| 1 | answer 5, carry 1, regroup 12, working 7 |
+| 2 | answer 3, carry 1, regroup 7, working 6 |
+| 3 | regroup 2 |

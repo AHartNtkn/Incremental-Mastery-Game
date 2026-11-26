@@ -102,7 +102,7 @@
    "value": 24,
    "readme_choice": 5,
    "source": "game/README.md",
-   "why": "Equal discount-mass quadrature cells for the planner's discounted integrals (a computational limit of choice 5)."
+   "why": "Midpoint-rule cells for every daily integral the planner scores: of equal discount mass in the discounted integrals below B_lesson, of equal width in the undiscounted ones of regimes L and H (a computational limit of choice 5)."
   },
   {
    "name": "PLANNER_HORIZON_DAYS",
@@ -243,6 +243,76 @@
    "readme_choice": 10,
    "source": "game/README.md",
    "why": "Stopgap minutes per unit of K in both durations."
+  },
+  {
+   "name": "COIN_PRICE_EXPONENT",
+   "value": "1/2",
+   "readme_choice": 14,
+   "source": "docs/theory/82-side-currency-incentives-resolution.md",
+   "why": "beta of note 82 R1 (every coin price is b Î^beta), the R2 example value; a playtest stopgap (decision 'Coin prices scale with bought production, and puzzles pay on a bounded log gap scale')."
+  },
+  {
+   "name": "COIN_LADDER_FACTOR",
+   "value": 2,
+   "readme_choice": 14,
+   "source": "docs/theory/82-side-currency-incentives-resolution.md",
+   "why": "k of note 82 R2, the constant factor of multiplicative upgrade ladders, the R2 example value; a playtest stopgap."
+  },
+  {
+   "name": "COIN_INCENTIVE_THETA",
+   "value": "9/10",
+   "readme_choice": 14,
+   "source": "docs/theory/82-side-currency-incentives-resolution.md",
+   "why": "theta of note 82 R2, the fraction by which an investment must shorten the wait to the next goal, the R2 example value; used only by the generator's R2 refusal; a playtest stopgap."
+  },
+  {
+   "name": "COIN_INVEST_GOAL_RATIO",
+   "value": "1/10",
+   "readme_choice": 14,
+   "source": "docs/theory/82-side-currency-incentives-resolution.md",
+   "why": "b_c/b_G of note 82 R2, the R2 example value; must satisfy b_c/b_G <= theta - k^(beta - 1) (refused otherwise)."
+  },
+  {
+   "name": "COIN_GOAL_LADDER_RATIO",
+   "value": 2,
+   "readme_choice": 14,
+   "source": "docs/theory/82-side-currency-incentives-resolution.md",
+   "why": "r of note 82 R4, the ratio of each goal tier's geometric ladder; a playtest stopgap."
+  },
+  {
+   "name": "COIN_GOAL_HOURS",
+   "value": 2,
+   "readme_choice": 14,
+   "source": "docs/theory/82-side-currency-incentives-resolution.md",
+   "why": "h of note 82 R4: the cheapest open rung costs at most h hours of income at the start with full memory; a playtest stopgap."
+  },
+  {
+   "name": "COIN_BASE_PRODUCTION",
+   "value": 240,
+   "readme_choice": 14,
+   "source": "game/README.md",
+   "why": "Coins per day of one opened building per unit of memory amplifier at workshop level 1 (display scale)."
+  },
+  {
+   "name": "COIN_FLOURISH_LEVELS",
+   "value": 5,
+   "readme_choice": 14,
+   "source": "docs/theory/76-side-currency-gated-by-learning-resolution.md",
+   "why": "Flourish levels per building, equal room per building (note 76)."
+  },
+  {
+   "name": "COIN_THRESHOLD_FIRST",
+   "value": 1,
+   "readme_choice": 14,
+   "source": "docs/theory/76-side-currency-gated-by-learning-resolution.md",
+   "why": "Node-days of knowledge L at the first threshold step (note 76 thresholds)."
+  },
+  {
+   "name": "COIN_THRESHOLD_RATIO",
+   "value": 2,
+   "readme_choice": 14,
+   "source": "docs/theory/76-side-currency-gated-by-learning-resolution.md",
+   "why": "q, the spacing ratio of note 76's thresholds; a playtest stopgap."
   }
  ]
 }

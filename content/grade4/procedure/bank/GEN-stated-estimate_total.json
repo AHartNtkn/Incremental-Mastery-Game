@@ -1,0 +1,260 @@
+{
+ "id": "GEN-stated-estimate_total",
+ "family": "estimate_total",
+ "numbers": "generated as a stated-method realization of estimate_total (note 72 rule 2)",
+ "params": {
+  "terms": 2
+ },
+ "givens": {
+  "nums": [
+   976,
+   534
+  ],
+  "unit": 100,
+  "story": [
+   {
+    "text": "A store sells 976 and 534 books in two months. About how many books is that in all, if each number is rounded to the nearest hundred?",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       1000,
+       500
+      ]
+     }
+    ]
+   }
+  ],
+  "plan": [
+   "look at the next digit",
+   "look at the next digit"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s18",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rnd.meth_digit",
+     "inputs": [
+      "given:nums#0",
+      "given:unit"
+     ],
+     "result": "look at the next digit",
+     "reason": "look at the next digit",
+     "kind": "decision",
+     "options": [
+      "look at the next digit",
+      "find the halfway number"
+     ],
+     "feature": "either works: the next digit, or where the number sits against the halfway number"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:nums#0"
+     ],
+     "result": [
+      6,
+      7,
+      9
+     ],
+     "reason": "write the number of books, 976, in the place-value chart, one digit per place",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": "round up",
+     "reason": "the digit after the hundreds is 7, 5 or more: round up",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.digit_up",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 10,
+     "reason": "one more in the hundreds: 9 becomes 10",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "pv.ones",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 0,
+     "reason": "10 hundreds: write 0 in the hundreds, the ten goes on to the thousands"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.tens",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": 1,
+     "reason": "the ten becomes 1 in the new thousands place"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": 0,
+     "reason": "0 in the ones"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s6",
+      "step:s5",
+      "step:s8",
+      "step:s7"
+     ],
+     "result": 1000,
+     "reason": "read the rounded number off the chart: 1000"
+    },
+    {
+     "id": "s10",
+     "rule": "rnd.meth_digit",
+     "inputs": [
+      "given:nums#1",
+      "given:unit"
+     ],
+     "result": "look at the next digit",
+     "reason": "look at the next digit",
+     "kind": "decision",
+     "options": [
+      "look at the next digit",
+      "find the halfway number"
+     ],
+     "feature": "either works: the next digit, or where the number sits against the halfway number"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.split",
+     "inputs": [
+      "given:nums#1"
+     ],
+     "result": [
+      4,
+      3,
+      5
+     ],
+     "reason": "write the number of books, 534, in the place-value chart, one digit per place",
+     "after": [
+      "step:s10"
+     ]
+    },
+    {
+     "id": "s12",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "step:s11#1"
+     ],
+     "result": "round down",
+     "reason": "the digit after the hundreds is 3, less than 5: round down, the hundreds stay",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s11#0"
+     ],
+     "result": 0,
+     "reason": "0 in the ones",
+     "after": [
+      "step:s12"
+     ]
+    },
+    {
+     "id": "s14",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s11#1"
+     ],
+     "result": 0,
+     "reason": "0 in the tens"
+    },
+    {
+     "id": "s15",
+     "rule": "copy",
+     "inputs": [
+      "step:s11#2"
+     ],
+     "result": 5,
+     "reason": "the hundreds stay 5"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s15",
+      "step:s14",
+      "step:s13"
+     ],
+     "result": 500,
+     "reason": "read the rounded number off the chart: 500"
+    },
+    {
+     "id": "s17",
+     "rule": "rel.join",
+     "inputs": [
+      "given:story#0",
+      "step:s9",
+      "step:s16"
+     ],
+     "result": [
+      1000,
+      500
+     ],
+     "reason": "1,000 and 500 are put together: the total is their sum"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.combine",
+     "inputs": [
+      "step:s17#0",
+      "step:s17#1"
+     ],
+     "result": 1500,
+     "reason": "no two of them share a place: write each digit in its place, 1,500"
+    }
+   ]
+  }
+ ]
+}

@@ -28,6 +28,7 @@
 
 import { resultKey } from "./conformance";
 import { Catalog } from "./session";
+import { givenRows } from "./types";
 import type { BankProblem, Carrier, Item, Move, MoveSpec, Role, ScriptStep, SkillModule, TraceStep, Translation } from "./types";
 
 /** One compiled step: a trace step with its inputs resolved to canonical, label-free ids. */
@@ -87,7 +88,7 @@ export type CState = {
 
 const canon = (v: unknown) => JSON.stringify(v);
 /** A committed value as its carrier shows it: the value the player supplied, as the trace stores it. */
-const shown = (v: string): string | number => { const k = resultKey(JSON.parse(v)); return typeof k === "number" ? k : String(k); };
+const shown = (v: string): string | number => { const w = JSON.parse(v) as unknown; return typeof w === "number" ? w : resultKey(w); };
 
 /** Resolve a trace's steps to canonical steps. Refuses calls and suppositions (not yet compiled). */
 export function compileMethod(problem: BankProblem, method: { method: string; steps: TraceStep[] }): CompiledMethod {
@@ -145,6 +146,10 @@ export type CompileOptions = {
   /** Step types that are base (B = G: derived from the gestures, procedure/construct.py base_of). */
   base: Set<string>;
   roles?: Record<string, Role>;
+  /** Where a trace step's product sits on a chart (theory/79 §1): its column, production and ordinal,
+   *  by the subject's one placing function (grade 4: tools/chart.py place_of); undefined for a step
+   *  the chart does not place. Needed by a family whose layout is "chart". */
+  place?: (at: StepAt) => [number, string, number] | undefined;
   /** A bound on all refused commits of the item; absent: only the per-site bound applies. */
   refusedCap?: number;
 };
@@ -218,9 +223,62 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     givenTemplate.set(`${m[1]}#${m[2]}`, c);
     components.set(i, part);
   }
+  // a chart family (theory/79 §2): each product goes to the cell the record reserves for it, found by
+  // its (column, production, ordinal) key's row and its rank in that column's row; a digit list the
+  // chart does not place is a number written into the chart, on the next given row
+  const fam = tr.families?.[problem.family];
+  const chart = layoutId === "chart" ? fam?.chart : undefined;
+  const cellOfSig = new Map<string, string>();
+  if (layoutId === "chart") {
+    if (!chart || !fam?.rows) throw new Error(`${problem.id}: family ${problem.family} is laid out on a chart, but the record has no chart and rows for it (theory/79 §2.2)`);
+    if (!opts.place) throw new Error(`${problem.id}: a chart layout needs the places of the trace steps (theory/79 §1)`);
+    methods.forEach((m, t) => {
+      const used = new Map<string, number>();
+      let given = 0;
+      m.steps.forEach((st, k) => {
+        const p = opts.place!({ problem: problem.id, trace: t, id: problem.traces[t].steps[k].id });
+        let cell: string | undefined;
+        if (p) {
+          const [col, prod, ord] = p, row = fam.rows![`${col}|${prod}|${ord}`];
+          if (!row) throw new Error(`${problem.id}: ${prod} #${ord} in column ${col} has no row in the record (theory/79 §2.2)`);
+          const n = used.get(`${col}|${row}`) ?? 0;
+          used.set(`${col}|${row}`, n + 1);
+          cell = chart.cells.find((c) => c.column === col && c.row === row && c.index === n)?.id;
+          if (!cell) throw new Error(`${problem.id}: column ${col} needs ${n + 1} ${row} cells, more than the chart's counts over Θ (theory/79 §2.2)`);
+        } else {
+          const v = JSON.parse(st.result);
+          if (Array.isArray(v) && v.length && v.every((d) => Number.isInteger(d) && d >= 0 && d <= 9)) {
+            if (given >= givenRows(chart)) throw new Error(`${problem.id}: more numbers are written into the chart than its ${givenRows(chart)} rows`);
+            cell = `row:${given++}`;
+          }
+        }
+        if (!cell) return;
+        const prev = cellOfSig.get(st.sig);
+        if (prev && prev !== cell) throw new Error(`${problem.id}: step ${st.sig} is one commit, but its traces put it in ${prev} and ${cell}`);
+        cellOfSig.set(st.sig, cell);
+      });
+      // an answer cell takes no gesture until the decision on the value it is written from is
+      // committed, then the committed outcome's (theory/79 §2.2, (ii)'s leak test)
+      for (const st of m.steps) {
+        const c = chart.cells.find((x) => x.id === cellOfSig.get(st.sig));
+        if (c?.row !== "answer") continue;
+        for (const d of m.steps) if (d.kind === "decision" && d.deps.some((x) => st.deps.includes(x)) && !st.deps.includes(d.sig) && !st.after.includes(d.sig)) st.after.push(d.sig);
+      }
+    });
+  }
+  // a component of a product a step reads (a digit of a number written into the chart, step:s1#0) is
+  // its own carrier once the product is committed, as a given's component is (§7.18 rules 7a, 10)
+  const productParts = new Map<string, number[]>();
+  for (const s of steps.values()) for (const i of s.inputs) {
+    const m = /^product:(.+)#(\d+)$/.exec(i);
+    if (!m || !steps.has(m[1])) continue;
+    productParts.set(m[1], [...new Set([...(productParts.get(m[1]) ?? []), Number(m[2])])].sort((x, y) => x - y));
+  }
   const productTemplate = new Map<string, string>();
   for (const s of steps.values()) {
-    const c = kit.productCarrier(tr.types[s.rule].template, s);
+    // a product the chart places in a cell sits on the cell (theory/79 §2); place_of is the authority
+    const inCell = cellOfSig.has(s.sig) && !cellOfSig.get(s.sig)!.startsWith("row:");
+    const c = inCell ? "chart-cell" : kit.productCarrier(tr.types[s.rule].template, s);
     if (!published.has(c)) throw new Error(`${problem.id}: ${s.rule}'s result sits on ${c}, which is not a published carrier (§7.18 rule 6)`);
     productTemplate.set(s.sig, c);
   }
@@ -267,7 +325,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     key: (_s, m) => `${m.args[0]}<-${m.args[1]}`,
     describe: (_s, m) => `${rule}: ${m.args[1]}`,
     result: (_b, _a, m) => resultKey(JSON.parse(String(m.args[1]))), // as the trace stores it (G10)
-    operands: (_s, m) => steps.get(S(m))!.inputs.map((i) => (i.startsWith("given:") ? i : i.replace(/#\d+$/, ""))), // a sig may itself contain "#"
+    operands: (_s, m) => steps.get(S(m))!.inputs, // a component a step reads is its own carrier (display)
     productCarrier: (_b, _a, m) => `product:${S(m)}`,
   });
   const role = (rule: string): Role => (opts.base.has(rule) ? "base" : opts.roles?.[rule] ?? "execute");
@@ -295,7 +353,13 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   const display = (s: CState): Carrier[] => [
     ...Object.entries(problem.givens).map(([k, v]) => ({ id: `given:${k}`, template: givenTemplate.get(k)!, value: canon(v), origin: `given:${k}` })),
     ...[...components].map(([id, v]) => ({ id, template: givenTemplate.get(id.slice(6))!, value: typeof v === "number" || typeof v === "string" ? v : canon(v), origin: id })),
-    ...Object.entries(s.done).map(([sig, v]) => ({ id: `product:${sig}`, template: productTemplate.get(sig)!, value: shown(v), origin: `product:${sig}` })),
+    ...Object.entries(s.done).flatMap(([sig, v]) => [
+      { id: `product:${sig}`, template: productTemplate.get(sig)!, value: shown(v), origin: `product:${sig}`, ...(cellOfSig.has(sig) ? { at: cellOfSig.get(sig) } : {}) },
+      ...(productParts.get(sig) ?? []).map((k) => {
+        const w = JSON.parse(v) as unknown, part = Array.isArray(w) ? w[k] : String(w)[k];
+        return { id: `product:${sig}#${k}`, template: productTemplate.get(sig)!, value: typeof part === "number" || typeof part === "string" ? part : canon(part), origin: `product:${sig}` };
+      }),
+    ]),
   ];
   const item: Item<CState> = {
     id: problem.id,
@@ -310,10 +374,26 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     goalLeaves: Math.max(...methods.map(leaves)),
     script: scriptOf(methods[0]),
     display,
+    ...(chart ? { layout: { chart, tray: fam?.tray?.map(canon) }, cellOf: (key: string) => { const c = cellOfSig.get(sigOfKey.get(key) ?? ""); return c?.startsWith("row:") ? undefined : c; } } : {}),
     // the future of a state depends only on the accepted commits: refused ones make no product
     refusedCap: opts.refusedCap,
     refusedPerSite: REFUSED_PER_SITE,
     site: (_s, m) => String(m.args[0]), // the trace step the commit tries
+    // the act on its actual inputs (theory/79 §2.2). While offers bind each step to its trace inputs
+    // (theory/69 §4 not yet compiled), the actual inputs are the trace step's, which are in bounds,
+    // and `run` on them is the step's result: so right is the trace verdict and nothing is unscored
+    gradeAct: (s, m) => {
+      const st = steps.get(S(m))!;
+      const inputs = st.inputs.map((i) => {
+        if (components.has(i)) return components.get(i);
+        if (i.startsWith("given:")) return problem.givens[i.slice(6)];
+        const base = i.replace(/^product:/, ""), sig = base in s.done ? base : base.replace(/#\d+$/, "");
+        const v = JSON.parse(s.done[sig]);
+        const k = Number(base.slice(sig.length + 1));
+        return sig === base ? v : Array.isArray(v) ? v[k] : String(v)[k];
+      });
+      return { inputs, right: String(m.args[1]) === st.result, unscored: false };
+    },
     stateKey: (s) => Object.keys(s.done).map((k) => stepIndex.get(k)!).sort((x, y) => x - y).join(","),
     family: problem.family,
     problem: problem.id,

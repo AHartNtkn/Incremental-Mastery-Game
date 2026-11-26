@@ -1,0 +1,90 @@
+{
+ "id": "anchor-frac.decide_num_same",
+ "family": "step:frac.decide_num_same",
+ "numbers": "written (the inputs of GEN-stated-frac_compare_model step s6)",
+ "params": {},
+ "givens": {
+  "in0": 1,
+  "in1": 1
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_num_same",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "already the same",
+     "reason": "both have 1 part: the numerators are already the same",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "the numerators are equal, or one is a multiple of the other"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "frac.decide_num_same",
+ "theta": [
+  [
+   1,
+   1
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   2,
+   2
+  ],
+  [
+   2,
+   5
+  ],
+  [
+   13,
+   15
+  ],
+  [
+   2,
+   7
+  ],
+  [
+   15,
+   15
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   2,
+   8
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   5,
+   4
+  ]
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "id": "anchor-rem.decide_drop",
+ "family": "step:rem.decide_drop",
+ "numbers": "written (the inputs of MCAS-2026-25 step s41)",
+ "params": {},
+ "givens": {
+  "in0": {
+   "text": "How many bags of 3 are needed to hold every apple that is left?",
+   "asks": [
+    {
+     "situation": "how_many_groups",
+     "q": [
+      592,
+      3
+     ],
+     "leftover": "must_fit"
+    }
+   ]
+  },
+  "in1": 1
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rem.decide_drop",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "one more for what is left",
+     "reason": "1 is left over and every one must go somewhere: one more",
+     "kind": "decision",
+     "options": [
+      "one more for what is left",
+      "drop what is left"
+     ],
+     "feature": "what the question says about every item"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "rem.decide_drop",
+ "theta": [
+  [
+   {
+    "text": "How many bags of 3 are needed to hold every apple that is left?",
+    "asks": [
+     {
+      "situation": "how_many_groups",
+      "q": [
+       592,
+       3
+      ],
+      "leftover": "must_fit"
+     }
+    ]
+   },
+   1
+  ],
+  [
+   {
+    "text": "170 eggs are packed in cartons of 9. How many cartons can be filled?",
+    "asks": [
+     {
+      "situation": "how_many_groups",
+      "q": [
+       170,
+       9
+      ],
+      "leftover": "drop"
+     }
+    ]
+   },
+   8
+  ],
+  [
+   {
+    "text": "How many trays of 9 are needed to hold every plant?",
+    "asks": [
+     {
+      "situation": "how_many_groups",
+      "q": [
+       132,
+       9
+      ],
+      "leftover": "must_fit"
+     }
+    ]
+   },
+   6
+  ]
+ ]
+}

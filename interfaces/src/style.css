@@ -148,3 +148,15 @@ main { max-width: 1040px; }
 .field input { font: inherit; font-size: 18px; padding: 6px 8px; width: 12ch; border-radius: 6px; border: 1px solid var(--faint); background: var(--panel); color: var(--ink); }
 .ghost { position: fixed; pointer-events: none; padding: 6px 10px; border-radius: 6px; background: var(--accent); color: #fff; font-size: 16px; z-index: 10; }
 .field input.cell { width: 44px; text-align: center; }
+/* the chart and digit tray (theory/79 §2) */
+.chart { border-collapse: separate; border-spacing: 4px; margin: 0 auto; }
+.chart td { width: 48px; height: 48px; text-align: center; vertical-align: middle; font-size: 22px; font-variant-numeric: tabular-nums; }
+.chart td.cell { border: 2px dashed var(--grid); border-radius: 6px; cursor: copy; }
+.chart td.cell:hover { outline: 2px solid var(--accent); }
+.chart tr.r-carry td, .chart tr.r-regroup td { height: 36px; font-size: 16px; }
+.chart tr.r-number td.digit { border-bottom: 1px solid var(--grid); }
+.chart tr.r-answer td.cell { border-style: solid; }
+.chart td .carrier { min-width: 0; width: 100%; height: 100%; padding: 0; font-size: inherit; }
+.tray { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.tile { min-width: 44px; min-height: 44px; font-size: 20px; border-radius: 6px; border: 1px solid var(--grid); background: var(--panel); cursor: grab; }
+.tile.on { outline: 2px solid var(--accent); }

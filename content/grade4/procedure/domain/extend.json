@@ -1,110 +1,5 @@
 [
  {
-  "id": "GEN-factors-test.ends_0_or_5",
-  "family": "factors",
-  "type": "test.ends_0_or_5",
-  "params": {},
-  "givens": {
-   "n": 59
-  }
- },
- {
-  "id": "GEN-factors_story-test.ends_0_or_5",
-  "family": "factors_story",
-  "type": "test.ends_0_or_5",
-  "params": {},
-  "givens": {
-   "n": 60
-  }
- },
- {
-  "id": "GEN-factor_test-test.ends_0_or_5",
-  "family": "factor_test",
-  "type": "test.ends_0_or_5",
-  "params": {},
-  "givens": {
-   "n": 89,
-   "k": 5
-  }
- },
- {
-  "id": "GEN-multiple_with_factor_test-test.ends_0_or_5",
-  "family": "multiple_with_factor_test",
-  "type": "test.ends_0_or_5",
-  "params": {},
-  "givens": {
-   "m": 56,
-   "of": 6,
-   "k": 5
-  }
- },
- {
-  "id": "GEN-prime_test-test.ends_0_or_5",
-  "family": "prime_test",
-  "type": "test.ends_0_or_5",
-  "params": {},
-  "givens": {
-   "n": 53
-  }
- },
- {
-  "id": "GEN-round_cards-card.decide_too_small",
-  "family": "round_cards",
-  "type": "card.decide_too_small",
-  "params": {
-   "unit": 100,
-   "want": "least"
-  },
-  "givens": {
-   "cards": [
-    1,
-    7,
-    9,
-    0
-   ],
-   "target": 9100,
-   "unit": 100,
-   "want": "least"
-  }
- },
- {
-  "id": "GEN-round_cards-card.decide_places_free",
-  "family": "round_cards",
-  "type": "card.decide_places_free",
-  "params": {
-   "unit": 1000,
-   "want": "greatest"
-  },
-  "givens": {
-   "cards": [
-    0,
-    5,
-    9,
-    8
-   ],
-   "target": 10000,
-   "unit": 1000,
-   "want": "greatest"
-  }
- },
- {
-  "id": "GEN-closest_left-cmp.decide_more_places",
-  "family": "closest_left",
-  "type": "cmp.decide_more_places",
-  "params": {},
-  "givens": {
-   "goal": 996,
-   "done1": 59,
-   "done2": 57,
-   "cands": [
-    900,
-    950,
-    1000,
-    1050
-   ]
-  }
- },
- {
   "id": "GEN-area_perimeter-gate",
   "family": "area_perimeter",
   "type": "@gate",
@@ -134,6 +29,23 @@
     5,
     4,
     6
+   ]
+  }
+ },
+ {
+  "id": "GEN-closest_left-cmp.decide_more_places",
+  "family": "closest_left",
+  "type": "cmp.decide_more_places",
+  "params": {},
+  "givens": {
+   "goal": 996,
+   "done1": 59,
+   "done2": 57,
+   "cands": [
+    900,
+    950,
+    1000,
+    1050
    ]
   }
  },
@@ -173,6 +85,34 @@
   }
  },
  {
+  "id": "GEN-factor_test-test.ends_0_or_5",
+  "family": "factor_test",
+  "type": "test.ends_0_or_5",
+  "params": {},
+  "givens": {
+   "n": 89,
+   "k": 5
+  }
+ },
+ {
+  "id": "GEN-factors-test.ends_0_or_5",
+  "family": "factors",
+  "type": "test.ends_0_or_5",
+  "params": {},
+  "givens": {
+   "n": 59
+  }
+ },
+ {
+  "id": "GEN-factors_story-test.ends_0_or_5",
+  "family": "factors_story",
+  "type": "test.ends_0_or_5",
+  "params": {},
+  "givens": {
+   "n": 60
+  }
+ },
+ {
   "id": "GEN-frac_plot-gate",
   "family": "frac_plot",
   "type": "@gate",
@@ -204,6 +144,66 @@
   }
  },
  {
+  "id": "GEN-multiple_with_factor_test-test.ends_0_or_5",
+  "family": "multiple_with_factor_test",
+  "type": "test.ends_0_or_5",
+  "params": {},
+  "givens": {
+   "m": 56,
+   "of": 6,
+   "k": 5
+  }
+ },
+ {
+  "id": "GEN-prime_test-test.ends_0_or_5",
+  "family": "prime_test",
+  "type": "test.ends_0_or_5",
+  "params": {},
+  "givens": {
+   "n": 53
+  }
+ },
+ {
+  "id": "GEN-round_cards-card.decide_places_free",
+  "family": "round_cards",
+  "type": "card.decide_places_free",
+  "params": {
+   "unit": 1000,
+   "want": "greatest"
+  },
+  "givens": {
+   "cards": [
+    0,
+    5,
+    9,
+    8
+   ],
+   "target": 10000,
+   "unit": 1000,
+   "want": "greatest"
+  }
+ },
+ {
+  "id": "GEN-round_cards-card.decide_too_small",
+  "family": "round_cards",
+  "type": "card.decide_fits_low",
+  "params": {
+   "unit": 100,
+   "want": "least"
+  },
+  "givens": {
+   "cards": [
+    1,
+    7,
+    9,
+    0
+   ],
+   "target": 9100,
+   "unit": 100,
+   "want": "least"
+  }
+ },
+ {
   "id": "GEN-scale_read-gate",
   "family": "scale_read",
   "type": "@gate",
@@ -214,6 +214,582 @@
     "level": 1
    },
    "label": 4
+  }
+ },
+ {
+  "id": "GEN-stated-angle_equation",
+  "family": "angle_equation",
+  "type": "@stated",
+  "plan": [
+   [
+    "equation_form#0",
+    "part + ? = whole"
+   ]
+  ],
+  "method": "taught: the equation by part + ? = whole",
+  "params": {},
+  "givens": {
+   "whole": 120,
+   "known": [
+    52
+   ],
+   "letter": "x"
+  }
+ },
+ {
+  "id": "GEN-stated-angle_equation_solve",
+  "family": "angle_equation_solve",
+  "type": "@stated",
+  "plan": [
+   [
+    "equation_form#0",
+    "part + ? = whole"
+   ]
+  ],
+  "method": "taught: the equation by part + ? = whole",
+  "params": {},
+  "givens": {
+   "whole": 90,
+   "known": [
+    70
+   ],
+   "letter": "x"
+  }
+ },
+ {
+  "id": "GEN-stated-angle_equation_straight",
+  "family": "angle_equation_straight",
+  "type": "@stated",
+  "plan": [
+   [
+    "equation_form#0",
+    "part + ? = whole"
+   ]
+  ],
+  "method": "taught: the equation by part + ? = whole",
+  "params": {},
+  "givens": {
+   "known": [
+    83
+   ],
+   "letter": "?"
+  }
+ },
+ {
+  "id": "GEN-stated-between_units",
+  "family": "between_units",
+  "type": "@stated",
+  "plan": [
+   [
+    "range#0",
+    "count one past the bound"
+   ]
+  ],
+  "method": "taught",
+  "params": {},
+  "givens": {
+   "q": 5,
+   "low": 4900
+  }
+ },
+ {
+  "id": "GEN-stated-dec_between",
+  "family": "dec_between",
+  "type": "@stated",
+  "plan": [
+   [
+    "range#0",
+    "count one past the bound"
+   ]
+  ],
+  "method": "taught",
+  "params": {},
+  "givens": {
+   "x": "0.13",
+   "y": "0.69"
+  }
+ },
+ {
+  "id": "GEN-stated-dec_less_model",
+  "family": "dec_less_model",
+  "type": "@stated",
+  "plan": [
+   [
+    "range#0",
+    "count one past the bound"
+   ]
+  ],
+  "method": "taught",
+  "params": {},
+  "givens": {
+   "model": [
+    100,
+    50
+   ]
+  }
+ },
+ {
+  "id": "GEN-stated-equation_div",
+  "family": "equation_div",
+  "type": "@stated",
+  "plan": [
+   [
+    "equation_form/step:s1#0",
+    "factor × ? = total"
+   ],
+   [
+    "given:story#0/0#0",
+    "÷"
+   ]
+  ],
+  "method": "taught: the equation by factor × ? = total",
+  "params": {},
+  "givens": {
+   "total": 15,
+   "each": 5,
+   "letter": "b"
+  }
+ },
+ {
+  "id": "GEN-stated-equations_mul_div",
+  "family": "equations_mul_div",
+  "type": "@stated",
+  "plan": [
+   [
+    "equation_form/step:s4#0",
+    "factor × ? = total"
+   ]
+  ],
+  "method": "taught: the equation by factor × ? = total",
+  "params": {},
+  "givens": {
+   "a": 3,
+   "b": 9,
+   "c": 9,
+   "letter": "c"
+  }
+ },
+ {
+  "id": "GEN-stated-equiv_numerator_model",
+  "family": "equiv_numerator_model",
+  "type": "@stated",
+  "plan": [
+   [
+    "fact/step:s1/given:a_d#0",
+    "÷"
+   ]
+  ],
+  "method": "taught",
+  "params": {},
+  "givens": {
+   "a_n": 2,
+   "a_d": 3,
+   "model": [
+    6,
+    0
+   ]
+  }
+ },
+ {
+  "id": "GEN-stated-equiv_test_model",
+  "family": "equiv_test_model",
+  "type": "@stated",
+  "plan": [
+   [
+    "frac_compare#0",
+    "compare each with one half"
+   ]
+  ],
+  "method": "taught: comparing by compare each with one half",
+  "params": {},
+  "givens": {
+   "a_n": 2,
+   "a_d": 4,
+   "model": [
+    8,
+    4
+   ]
+  }
+ },
+ {
+  "id": "GEN-stated-estimate_total",
+  "family": "estimate_total",
+  "type": "@stated",
+  "plan": [
+   [
+    "round/given:nums#0#0",
+    "look at the next digit"
+   ],
+   [
+    "round/given:nums#1#0",
+    "look at the next digit"
+   ]
+  ],
+  "method": "taught",
+  "params": {
+   "terms": 2
+  },
+  "givens": {
+   "nums": [
+    976,
+    534
+   ],
+   "unit": 100
+  }
+ },
+ {
+  "id": "GEN-stated-frac_compare_model",
+  "family": "frac_compare_model",
+  "type": "@stated",
+  "plan": [
+   [
+    "frac_compare#0",
+    "compare the sizes of the parts"
+   ]
+  ],
+  "method": "taught: comparing by compare the sizes of the parts",
+  "params": {},
+  "givens": {
+   "models": [
+    [
+     3,
+     1
+    ],
+    [
+     12,
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GEN-stated-frac_compare_test",
+  "family": "frac_compare_test",
+  "type": "@stated",
+  "plan": [
+   [
+    "frac_compare#0",
+    "compare the sizes of the parts"
+   ]
+  ],
+  "method": "taught: comparing by compare the sizes of the parts",
+  "params": {},
+  "givens": {
+   "a_n": 1,
+   "a_d": 10,
+   "c_n": 1,
+   "c_d": 7,
+   "op": ">"
+  }
+ },
+ {
+  "id": "GEN-stated-larger_perimeter",
+  "family": "larger_perimeter",
+  "type": "@stated",
+  "plan": [
+   [
+    "given:story#0/0#0",
+    "÷"
+   ],
+   [
+    "perimeter/given:story#1/0#0",
+    "double a length plus a width"
+   ]
+  ],
+  "method": "taught: the perimeter by double a length plus a width",
+  "params": {},
+  "givens": {
+   "A1": 6,
+   "s1": 3,
+   "A2": 9
+  }
+ },
+ {
+  "id": "GEN-stated-mixed_add_sub",
+  "family": "mixed_add_sub",
+  "type": "@stated",
+  "plan": [
+   [
+    "mixed#0",
+    "wholes and parts separately"
+   ]
+  ],
+  "method": "taught",
+  "params": {},
+  "givens": {
+   "w1": 5,
+   "n1": 2,
+   "w2": 1,
+   "n2": 4,
+   "w3": 2,
+   "n3": 6,
+   "d": 8
+  }
+ },
+ {
+  "id": "GEN-stated-mixed_missing",
+  "family": "mixed_missing",
+  "type": "@stated",
+  "plan": [
+   [
+    "mixed#0",
+    "wholes and parts separately"
+   ],
+   [
+    "part/step:s1#0/step:s1#2#0",
+    "+"
+   ]
+  ],
+  "method": "taught: the part from 8 and 5 by +",
+  "params": {},
+  "givens": {
+   "w1": 5,
+   "n1": 2,
+   "w2": 8,
+   "n2": 2,
+   "d": 4
+  }
+ },
+ {
+  "id": "GEN-stated-mixed_missing_eq",
+  "family": "mixed_missing_eq",
+  "type": "@stated",
+  "plan": [
+   [
+    "mixed#0",
+    "wholes and parts separately"
+   ],
+   [
+    "part/step:s1#0/step:s1#2#0",
+    "+"
+   ]
+  ],
+  "method": "taught: the part from 6 and 4 by +",
+  "params": {},
+  "givens": {
+   "w1": 4,
+   "n1": 2,
+   "w2": 6,
+   "n2": 2,
+   "d": 5
+  }
+ },
+ {
+  "id": "GEN-stated-mixed_sub",
+  "family": "mixed_sub",
+  "type": "@stated",
+  "plan": [
+   [
+    "mixed#0",
+    "wholes and parts separately"
+   ]
+  ],
+  "method": "taught",
+  "params": {},
+  "givens": {
+   "w1": 5,
+   "n1": 5,
+   "w2": 2,
+   "n2": 5,
+   "d": 9
+  }
+ },
+ {
+  "id": "GEN-stated-mul_then_add",
+  "family": "mul_then_add",
+  "type": "@stated",
+  "plan": [
+   [
+    "mul_then_add#0",
+    "add the prices, then multiply once"
+   ]
+  ],
+  "method": "taught: the total cost by add the prices, then multiply once",
+  "params": {},
+  "givens": {
+   "n": 32,
+   "p1": 7,
+   "p2": 3
+  }
+ },
+ {
+  "id": "GEN-stated-order_whole",
+  "family": "order_whole",
+  "type": "@stated",
+  "plan": [
+   [
+    "method",
+    "line up"
+   ]
+  ],
+  "method": "taught: line up",
+  "params": {
+   "digits": 6
+  },
+  "givens": {
+   "a": 761999,
+   "b": 768999,
+   "c": 762039,
+   "d": 681999
+  }
+ },
+ {
+  "id": "GEN-stated-other_rectangle",
+  "family": "other_rectangle",
+  "type": "@stated",
+  "plan": [
+   [
+    "fact/given:A/given:l#0",
+    "÷"
+   ],
+   [
+    "perimeter/both#0",
+    "double a length plus a width"
+   ]
+  ],
+  "method": "taught: 1 by the area: the perimeters by double a length plus a width",
+  "params": {},
+  "givens": {
+   "A": 8,
+   "l": 4
+  }
+ },
+ {
+  "id": "GEN-stated-round",
+  "family": "round",
+  "type": "@stated",
+  "plan": [
+   [
+    "round/given:n#0",
+    "look at the next digit"
+   ]
+  ],
+  "method": "taught",
+  "params": {
+   "n_digits": 4,
+   "unit": 10
+  },
+  "givens": {
+   "n": 4050,
+   "unit": 10
+  }
+ },
+ {
+  "id": "GEN-stated-round_test",
+  "family": "round_test",
+  "type": "@stated",
+  "plan": [
+   [
+    "round/given:n#0",
+    "look at the next digit"
+   ]
+  ],
+  "method": "taught",
+  "params": {
+   "n_digits": 4,
+   "unit": 100
+  },
+  "givens": {
+   "n": 2605,
+   "unit": 100,
+   "target": 2500
+  }
+ },
+ {
+  "id": "GEN-stated-side_from_area",
+  "family": "side_from_area",
+  "type": "@stated",
+  "plan": [
+   [
+    "given:story#0/0#0",
+    "÷"
+   ]
+  ],
+  "method": "taught",
+  "params": {},
+  "givens": {
+   "A": 24,
+   "l": 3
+  }
+ },
+ {
+  "id": "GEN-stated-th_expr",
+  "family": "th_expr",
+  "type": "@stated",
+  "plan": [
+   [
+    "tenths/given:a#0",
+    "each tenth is ten hundredths"
+   ]
+  ],
+  "method": "taught: 1 tenths as hundredths by each tenth is ten hundredths",
+  "params": {},
+  "givens": {
+   "a": 1,
+   "b": 7
+  }
+ },
+ {
+  "id": "GEN-stated-th_expr_model",
+  "family": "th_expr_model",
+  "type": "@stated",
+  "plan": [
+   [
+    "tenths/step:s1#0#0",
+    "each tenth is ten hundredths"
+   ]
+  ],
+  "method": "taught: 5 tenths as hundredths by each tenth is ten hundredths",
+  "params": {},
+  "givens": {
+   "models": [
+    [
+     10,
+     5
+    ],
+    [
+     100,
+     58
+    ]
+   ]
+  }
+ },
+ {
+  "id": "GEN-stated-th_missing",
+  "family": "th_missing",
+  "type": "@stated",
+  "plan": [
+   [
+    "given:story#0/0#0",
+    "+"
+   ],
+   [
+    "tenths/step:s4#0",
+    "each tenth is ten hundredths"
+   ]
+  ],
+  "method": "taught: the unknown from 11 and 1 by +, 10 hundredths as tenths by each tenth is ten hundredths",
+  "params": {},
+  "givens": {
+   "b": 1,
+   "t": 11
+  }
+ },
+ {
+  "id": "GEN-stated-to_whole",
+  "family": "to_whole",
+  "type": "@stated",
+  "plan": [
+   [
+    "given:story#0/0#0",
+    "+"
+   ]
+  ],
+  "method": "taught: the unknown from 9 and 7 by +",
+  "params": {},
+  "givens": {
+   "n": 7,
+   "d": 9
   }
  },
  {

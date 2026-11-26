@@ -48,7 +48,7 @@ export const ROTATE_STABILITY_FLOOR = 0.05;
 /** provisional: PROVISIONAL (game/README.md choice 5). Discount per day, chosen so the mean horizon 1/delta equals note 10's 180-day evaluation; no result derives it (note 45 open; decision 'Lesson offers, pass rules, the base and standard durations follow notes 41–44': provisional). Source: docs/decisions.md. */
 export const DELTA = 1 / 180;
 
-/** provisional: PROVISIONAL (game/README.md choice 5). Equal discount-mass quadrature cells for the planner's discounted integrals (a computational limit of choice 5). Source: game/README.md. */
+/** provisional: PROVISIONAL (game/README.md choice 5). Midpoint-rule cells for every daily integral the planner scores: of equal discount mass in the discounted integrals below B_lesson, of equal width in the undiscounted ones of regimes L and H (a computational limit of choice 5). Source: game/README.md. */
 export const CELLS = 24;
 
 /** provisional: PROVISIONAL (game/README.md choice 5). Rollout length: 'ten-day, eight-sample rollouts'. Source: game/README.md. */
@@ -99,6 +99,36 @@ export const STUB_REVIEW_MIN = 1.5;
 /** provisional: PROVISIONAL (game/README.md choice 10). Stopgap minutes per unit of K in both durations. Source: game/README.md. */
 export const STUB_MIN_PER_UNIT = 0.5;
 
+/** provisional: PROVISIONAL (game/README.md choice 14). beta of note 82 R1 (every coin price is b Î^beta), the R2 example value; a playtest stopgap (decision 'Coin prices scale with bought production, and puzzles pay on a bounded log gap scale'). Source: docs/theory/82-side-currency-incentives-resolution.md. */
+export const COIN_PRICE_EXPONENT = 0.5;
+
+/** provisional: PROVISIONAL (game/README.md choice 14). k of note 82 R2, the constant factor of multiplicative upgrade ladders, the R2 example value; a playtest stopgap. Source: docs/theory/82-side-currency-incentives-resolution.md. */
+export const COIN_LADDER_FACTOR = 2;
+
+/** provisional: PROVISIONAL (game/README.md choice 14). theta of note 82 R2, the fraction by which an investment must shorten the wait to the next goal, the R2 example value; used only by the generator's R2 refusal; a playtest stopgap. Source: docs/theory/82-side-currency-incentives-resolution.md. */
+export const COIN_INCENTIVE_THETA = 0.9;
+
+/** provisional: PROVISIONAL (game/README.md choice 14). b_c/b_G of note 82 R2, the R2 example value; must satisfy b_c/b_G <= theta - k^(beta - 1) (refused otherwise). Source: docs/theory/82-side-currency-incentives-resolution.md. */
+export const COIN_INVEST_GOAL_RATIO = 0.1;
+
+/** provisional: PROVISIONAL (game/README.md choice 14). r of note 82 R4, the ratio of each goal tier's geometric ladder; a playtest stopgap. Source: docs/theory/82-side-currency-incentives-resolution.md. */
+export const COIN_GOAL_LADDER_RATIO = 2;
+
+/** provisional: PROVISIONAL (game/README.md choice 14). h of note 82 R4: the cheapest open rung costs at most h hours of income at the start with full memory; a playtest stopgap. Source: docs/theory/82-side-currency-incentives-resolution.md. */
+export const COIN_GOAL_HOURS = 2;
+
+/** provisional: PROVISIONAL (game/README.md choice 14). Coins per day of one opened building per unit of memory amplifier at workshop level 1 (display scale). Source: game/README.md. */
+export const COIN_BASE_PRODUCTION = 240;
+
+/** provisional: PROVISIONAL (game/README.md choice 14). Flourish levels per building, equal room per building (note 76). Source: docs/theory/76-side-currency-gated-by-learning-resolution.md. */
+export const COIN_FLOURISH_LEVELS = 5;
+
+/** provisional: PROVISIONAL (game/README.md choice 14). Node-days of knowledge L at the first threshold step (note 76 thresholds). Source: docs/theory/76-side-currency-gated-by-learning-resolution.md. */
+export const COIN_THRESHOLD_FIRST = 1;
+
+/** provisional: PROVISIONAL (game/README.md choice 14). q, the spacing ratio of note 76's thresholds; a playtest stopgap. Source: docs/theory/76-side-currency-gated-by-learning-resolution.md. */
+export const COIN_THRESHOLD_RATIO = 2;
+
 /** derived: R(S, S) = (1 + FACT)^DECAY: the interval at this target equals the stability. From FACT, DECAY. */
 export const TARGET = 0.9;
 
@@ -122,6 +152,12 @@ export const ROTATE_CERTIFIED_PERIOD = 6;
 
 /** derived: note 49 rotation bound: 1 / the per-incidence bound. From ROTATE_INCIDENCE_BOUND. */
 export const ROTATE_INCIDENCE_SCALE = 100;
+
+/** provisional: PROVISIONAL (derived from provisional COIN_BASE_PRODUCTION, COIN_GOAL_HOURS, COIN_PRICE_EXPONENT). note 82 R4: b_G = (h / 24) Î^(1 - beta) ln(1 + S0), the cheapest rung at h hours of one opened building's income at the start with full memory. From COIN_GOAL_HOURS, COIN_BASE_PRODUCTION, COIN_PRICE_EXPONENT, W. */
+export const COIN_GOAL_BASE = 2.001871331879141;
+
+/** provisional: PROVISIONAL (derived from provisional COIN_BASE_PRODUCTION, COIN_GOAL_HOURS, COIN_INCENTIVE_THETA, COIN_INVEST_GOAL_RATIO, COIN_LADDER_FACTOR, COIN_PRICE_EXPONENT, COIN_PRICE_EXPONENT). note 82 R2: b_c = (b_c/b_G) b_G, admitted by R1 and R2 at the ladder factor and theta. From COIN_GOAL_HOURS, COIN_BASE_PRODUCTION, COIN_PRICE_EXPONENT, W, COIN_PRICE_EXPONENT, COIN_LADDER_FACTOR, COIN_INCENTIVE_THETA, COIN_INVEST_GOAL_RATIO. */
+export const COIN_INVEST_BASE = 0.20018713318791412;
 
 /** derived: note 49 Q1 prefix continuation, game curve: price per capped frame (node-days), upper bound, asserted and printed by verify_prefix_table (docs/theory/certificates/runs/49-course-bounds.out). */
 export const PREFIX_FRAME_COST = 6.683586744148243e-05;
@@ -151,4 +187,4 @@ export const TUNING = {
 } as const;
 
 /** Every constant marked provisional above. */
-export const PROVISIONAL = ["CELLS", "DELTA", "FIRST_DATES", "INSPIRATION_RATE_SCALE", "LAMBDA_BISECTIONS", "LEAF_CYCLES", "LEAF_GRID_PER_DOUBLING", "MAX_LEAVES", "MA_MIN_READINESS", "MA_TARGET", "MA_TARGET_HIGH", "MA_TARGET_LOW", "PLANNER_HORIZON_DAYS", "PLANNER_ROLLOUTS", "RECENT_DAYS", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "TUNING.freedShare", "TUNING.priceLessons", "TUNING.ripenDays", "TUNING.standardDayMin", "TUNING.startBuildings", "TUNING.storeBuildings"] as const;
+export const PROVISIONAL = ["CELLS", "COIN_BASE_PRODUCTION", "COIN_FLOURISH_LEVELS", "COIN_GOAL_BASE", "COIN_GOAL_HOURS", "COIN_GOAL_LADDER_RATIO", "COIN_INCENTIVE_THETA", "COIN_INVEST_BASE", "COIN_INVEST_GOAL_RATIO", "COIN_LADDER_FACTOR", "COIN_PRICE_EXPONENT", "COIN_THRESHOLD_FIRST", "COIN_THRESHOLD_RATIO", "DELTA", "FIRST_DATES", "INSPIRATION_RATE_SCALE", "LAMBDA_BISECTIONS", "LEAF_CYCLES", "LEAF_GRID_PER_DOUBLING", "MAX_LEAVES", "MA_MIN_READINESS", "MA_TARGET", "MA_TARGET_HIGH", "MA_TARGET_LOW", "PLANNER_HORIZON_DAYS", "PLANNER_ROLLOUTS", "RECENT_DAYS", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "TUNING.freedShare", "TUNING.priceLessons", "TUNING.ripenDays", "TUNING.standardDayMin", "TUNING.startBuildings", "TUNING.storeBuildings"] as const;

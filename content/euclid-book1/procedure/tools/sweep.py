@@ -10,19 +10,19 @@
   (families.json "params", "figure" "named" and "bounds"):
   - each parameter range's ends, except a full turn and the points'
     coordinates, whose ends bound nothing;
-  - the named figure's angle stop, its collapse by the bend (note 79 R3),
+  - the named figure's angle stop, its collapse by the bend (note 83 R3),
     and its side ratio stop (1/5, note 65 K4);
   - each declared relation the family snaps, within the margin and just
-    outside, measured before the snap by the snap's own measure (note 79
+    outside, measured before the snap by the snap's own measure (note 83
     R6);
   - each stated bound's ends (`productions.stated_bounds`,
     `productions.param_bounds`).
   - each declared collapse (its measure in 1° to 4°), and the least of the
     item's readings (the same).
   A strip counts only draws the rest of the box keeps; one short of N says
-  why, from its counts (note 79 R6). Each sweep records the least ratio of
+  why, from its counts (note 83 R6). Each sweep records the least ratio of
   a reading read as a relation through constructed points to the
-  relation's own measure (note 79 R2's oracle). A draw is placed in a strip from the given figure the box receives,
+  relation's own measure (note 83 R2's oracle). A draw is placed in a strip from the given figure the box receives,
   never from the method's run: the solver stops where the box is first
   applied, the strip's measure is read there, and only a draw in the strip
   is run in full. A run that fails before the box is reached is counted as
@@ -137,7 +137,7 @@ def given_figure(fid, params):
         P.RELATION_LOG.clear()
         rs = P.box_readings(g)
         seen["reading"] = min(d for d, _ in rs) if rs else None
-        # note 79 R2's oracle: a reading read as a relation through constructed
+        # note 83 R2's oracle: a reading read as a relation through constructed
         # points, against the relation's own measure
         seen["ratio"] = min((own / rel for own, rel, _ in P.RELATION_LOG if rel > 0), default=None)
         raise AtBox()
@@ -180,12 +180,12 @@ def strips(fid):
         w = 3 if k.endswith("_deg") or idx else W * max(abs(lo), abs(hi))
         out += [(f"{k} low end", ("param", k), lo, lo + w), (f"{k} high end", ("param", k), hi - w, hi)]
     if (fam.get("figure") or {}).get("named"):
-        # the named figure's angle stop is its collapse, by the bend (note 79 R3)
+        # the named figure's angle stop is its collapse, by the bend (note 83 R3)
         out += [("named figure's collapse", ("named", None), 1, 4),
                 ("named figure's side ratio", ("figure", "ratio"), 0.2, 0.2 * (1 + W))]
     for i, rel in enumerate(fam.get("relations") or []):
         # each declared relation the family snaps, measured before the snap by
-        # the snap's own measure: within the margin, and just outside (note 79 R6)
+        # the snap's own measure: within the margin, and just outside (note 83 R6)
         what = " ".join(f"{k} {''.join(v) if isinstance(v, list) and k != 'lines' else v}" for k, v in rel.items() if k != "lines")
         out += [(f"relation {what}, snapped", ("relation", i), 0, 1), (f"relation {what}, outside", ("relation", i), 1, 4)]
     for i, pts_ in enumerate(fam.get("collapse") or []):
@@ -280,7 +280,7 @@ def grid(fid, strip, n, rnd, tries):
             kept["fail"] += 1
             fails.append({"why": r, "params": p})
     k = kept["pass"] + kept["fail"]
-    # the reason from the counts (note 79 R6)
+    # the reason from the counts (note 83 R6)
     o = sum(out_.values())
     short = (None if k >= n else "no draw falls in it within the ranges" if not placed
              else f"the box leaves out {o} of the {placed} draws placed in it" if o

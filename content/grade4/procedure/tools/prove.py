@@ -28,6 +28,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(PROC))
 import catalog as C          # noqa: E402
 import certify as CE         # noqa: E402
+import chart as CH           # noqa: E402
 import productions as P      # noqa: E402
 from teacher import _add_fact as T_add_fact, disjoint as TC_disjoint   # noqa: E402
 
@@ -55,7 +56,7 @@ def _tables():
     # L1 column addition of two numbers (proofs/lemmas.md L1)
     T["L1"] = [("add.fact", [(x, y) for x in D1 for y in D1] + [(s, 1) for s in range(1, 19)]),
                ("add.decide_carry", [(s,) for s in range(10, 20)]),
-               ("add.decide_no_carry", [(s,) for s in range(1, 10)]),
+               ("add.decide_carry", [(s,) for s in range(1, 10)]),
                ("pv.ones", [(s,) for s in range(10, 20)]),
                ("pv.tens", [(s,) for s in range(10, 20)]),
                ("pv.bring_down", [(x, 0) for x in D1] + [(1, 0), (1, 0, 0)]),
@@ -69,16 +70,16 @@ def _tables():
     T["L2"] = [("add.fact", [(x, y) for x in D1 for y in D1] + f1 + f2),
                ("add.digit_on", o1 + o2),
                ("add.decide_carry", [(s_,) for s_ in range(10, 30)]),
-               ("add.decide_no_carry", [(s_,) for s_ in range(1, 10)]),
+               ("add.decide_carry", [(s_,) for s_ in range(1, 10)]),
                ("pv.ones", [(s_,) for s_ in range(10, 30)]),
                ("pv.tens", [(s_,) for s_ in range(10, 30)]),
                ("pv.bring_down", [(c, 0, 0, 0) for c in (1, 2)] + [(c, 0, 0) for c in (1, 2)] + [(c, 0) for c in (1, 2)]
                 + [(x, 0, 0) for x in D1] + [(x, 0) for x in D1]),
                ("pv.all_zero", [(0, 0), (0, 0, 0)])]
     # L3 column subtraction (proofs/lemmas.md L3)
-    T["L3"] = [("sub.decide_regroup", [(x, y) for x in D for y in D1 if x < y]),
+    T["L3"] = [("sub.decide_no_regroup", [(x, y) for x in D for y in D1 if x < y]),
                ("sub.decide_no_regroup", [(x, y) for x in D for y in D1 if x >= y]),
-               ("sub.decide_look_further", [(0,)]),
+               ("sub.decide_lend_here", [(0,)]),
                ("sub.decide_lend_here", [(x,) for x in D1]),
                ("sub.lend", [(x,) for x in D1] + [(10,)]),
                ("pv.add_ten", [(x,) for x in D]),
@@ -94,11 +95,11 @@ def _tables():
     T["L5"] = [("cmp.whole", [(x, y) for x in range(1, 8) for y in range(1, 8)]),
                ("cmp.digits", [(x, y) for x in D for y in D]),
                ("cmp.decide_more_places", [("<",), (">",)]),
-               ("cmp.decide_same_places", [("=",)]),
-               ("cmp.decide_settled", [("<",), (">",)]),
+               ("cmp.decide_more_places", [("=",)]),
+               ("cmp.decide_next_place", [("<",), (">",)]),
                ("cmp.decide_next_place", [("=",)])]
     # L6 rounding a 3-digit number to the hundred (proofs/lemmas.md L6)
-    T["L6"] = [("rnd.decide_up", [(x,) for x in range(5, 10)]),
+    T["L6"] = [("rnd.decide_down", [(x,) for x in range(5, 10)]),
                ("rnd.decide_down", [(x,) for x in range(0, 5)]),
                ("pv.digit_up", [(x,) for x in D1]),
                ("pv.ones", [(10,)]), ("pv.tens", [(10,)]),
@@ -107,19 +108,19 @@ def _tables():
                ("pv.combine", [(100 * h, 50) for h in D1]),
                ("cmp.whole", [(n, 100 * h + 50) for h in D1 for n in range(100 * h, 100 * h + 100)]),
                ("rnd.decide_down_half", [("<",)]),
-               ("rnd.decide_up_half", [("=",), (">",)]),
+               ("rnd.decide_down_half", [("=",), (">",)]),
                ("add.fact", [(h, 1) for h in D1]),
                ("pv.all_zero", [(0, 0)])]
     # L7 ordering by places and digits (proofs/lemmas.md L7)
     T["L7"] = [("ord.by_places", [tuple([6] * k) for k in (2, 3, 4)]),
                ("ord.by_digit", [t for k in (2, 3, 4) for t in itertools.product(D, repeat=k)]),
-               ("ord.decide_settled", [(list(r),) for k in (2, 3, 4) for r in itertools.permutations(range(k))]),
+               ("ord.decide_next_place", [(list(r),) for k in (2, 3, 4) for r in itertools.permutations(range(k))]),
                ("ord.decide_next_place", [(r,) for k in (2, 3, 4) for r in map(list, itertools.product(range(k), repeat=k))
                                           if len(set(r)) < k and set(r) == set(range(len(set(r))))]),
                ("ord.next", [(1, 2, [0, 1]), (1, 2, 3, [0, 1, 2]), (5, 6, 7, 8, [0, 0, 0, 0], [3, 2, 1, 0])]),
                ("ord.place", [(1, 2, "<"), (3, 2, ">"), (1, 2, 5, "<", "<"), (3, 2, 5, "<", ">"), (6, 2, 5, ">"),
                              (1, 2, 5, 7, "<", "<", "<"), (3, 2, 5, 7, "<", "<", ">"), (6, 2, 5, 7, "<", ">")]),
-               ("ins.decide_here", [(">",)]), ("ins.decide_lower", [("<",)])]
+               ("ins.decide_here", [(">",)]), ("ins.decide_here", [("<",)])]
     # L8 a digit's value and the ratio of two (proofs/lemmas.md L8)
     T["L8"] = [("pv.term_tens", [(d, 1) for d in D1]), ("pv.term_hundreds", [(d, 2) for d in D1]),
                ("pv.term_thousands", [(d, 3) for d in D1]), ("pv.term_ten_thousands", [(d, 4) for d in D1]),
@@ -127,9 +128,8 @@ def _tables():
                ("test.equal", [(10, 10), (10, 100)])]
     # L9 the nearest option (proofs/closest_left.md, proofs/dec_closest.md)
     T["L9"] = [("cmp.whole", [(0, 0), (0, 1000), (1000, 0), (1000, 1000), (950, 0), (100, 899)]),
-               ("dist.decide_from_candidate", [(">",)]),
-               ("dist.decide_from_number", [("<",), ("=",)]),
-               ("cmp.decide_take", [("<",)]), ("cmp.decide_keep", [(">",), ("=",)]),
+               ("dist.decide_from_candidate", [(">",), ("<",), ("=",)]),
+               ("cmp.decide_keep", [("<",)]), ("cmp.decide_keep", [(">",), ("=",)]),
                ("frac.cmp_like", [(a, 100, b, 100) for a in (0, 1, 98, 99) for b in (0, 1, 98, 99)]),
                ("dec.read", [(f"0.{v:02d}",) for v in range(1, 100)]),
                ("sub.self", [(x, x) for x in (1, 100, 899, 1000)]),
@@ -258,80 +258,119 @@ def _in_words_compare_test(g):
         return {}, dict(g)
 
 
+def _rng(a, b):
+    return set(range(a, b + 1))
+
+
+def _mult(k, a, b):
+    """The multiples of k from a to b."""
+    return set(range(a, b + 1, k))
+
+
 PROOFS = {
     # exact: constant on every cell (the replays must equal it); bound: the proof's lower bound
     # largest: the proof's upper bound on a whole-number result
     "add_multi": {
         "cells": lambda: _grid_cells("add_multi"),
         "member": _in_add_multi,
-        "types": ['add.decide_carry', 'add.decide_no_carry', 'add.fact', 'copy', 'pv.all_zero', 'pv.bring_down', 'pv.compose', 'pv.ones', 'pv.split', 'pv.tens'],
+        "types": ['add.decide_carry', 'add.fact', 'copy', 'pv.all_zero', 'pv.bring_down', 'pv.compose', 'pv.ones', 'pv.split', 'pv.tens'],
         "bound": {"copy|slot-fill": 0.5},
         "largest": {"add.fact": 19, "pv.ones": 9, "pv.tens": 1, "pv.bring_down": 9, "pv.all_zero": 0, "pv.compose": 1_999_998,
                     "copy": 9},
+        # note 78 §7.1: the results per type (proofs/add_multi.md, "Results and chart")
+        "results": {"add.fact": _rng(2, 19), "copy": _rng(0, 9), "pv.all_zero": {0}, "pv.bring_down": _rng(1, 9), "pv.compose": _rng(200, 1_999_998), "pv.ones": _rng(0, 9), "pv.tens": {1}},
+        # note 79 §2.2: the chart the proof states (proofs/add_multi.md, "Results and chart")
+        "chart": {"given_rows": 2, "columns": 7, "rows": {"0|add.fact|0": "working", "0|pv.all_zero|0": "answer", "0|pv.bring_down|0": "answer", "0|pv.ones|0": "answer", "1|add.fact|0": "working", "1|add.fact|1": "working", "1|pv.all_zero|0": "answer", "1|pv.bring_down|0": "answer", "1|pv.ones|0": "answer", "1|pv.tens|0": "carry", "2|add.fact|0": "working", "2|add.fact|1": "working", "2|pv.all_zero|0": "answer", "2|pv.bring_down|0": "answer", "2|pv.ones|0": "answer", "2|pv.tens|0": "carry", "3|add.fact|0": "working", "3|add.fact|1": "working", "3|copy|0": "answer", "3|pv.all_zero|0": "answer", "3|pv.bring_down|0": "answer", "3|pv.ones|0": "answer", "3|pv.tens|0": "carry", "4|add.fact|0": "working", "4|add.fact|1": "working", "4|copy|0": "answer", "4|pv.all_zero|0": "answer", "4|pv.bring_down|0": "answer", "4|pv.ones|0": "answer", "4|pv.tens|0": "carry", "5|add.fact|0": "working", "5|add.fact|1": "working", "5|copy|0": "answer", "5|pv.ones|0": "answer", "5|pv.tens|0": "carry", "6|copy|0": "answer", "6|pv.tens|0": "carry"}, "cells": {"0|answer": 1, "0|working": 1, "1|answer": 1, "1|carry": 1, "1|working": 2, "2|answer": 1, "2|carry": 1, "2|working": 2, "3|answer": 1, "3|carry": 1, "3|working": 2, "4|answer": 1, "4|carry": 1, "4|working": 2, "5|answer": 1, "5|carry": 1, "5|working": 2, "6|answer": 1, "6|carry": 1}},
     },
     "sub_multi": {
         "cells": lambda: _grid_cells("sub_multi"),
         "member": _in_sub_multi,
-        "types": ['ans.state', 'copy', 'pv.add_ten', 'pv.all_zero', 'pv.bring_down', 'pv.compose', 'pv.split', 'sub.decide_lend_here', 'sub.decide_look_further', 'sub.decide_no_regroup', 'sub.decide_regroup', 'sub.fact', 'sub.lend', 'sub.self'],
+        "types": ['ans.state', 'copy', 'pv.add_ten', 'pv.all_zero', 'pv.bring_down', 'pv.compose', 'pv.split', 'sub.decide_lend_here', 'sub.decide_no_regroup', 'sub.fact', 'sub.lend', 'sub.self'],
         "bound": {"copy|slot-fill": 0.5},
         "largest": {"sub.fact": 9, "sub.self": 0, "sub.lend": 9, "pv.add_ten": 19, "pv.bring_down": 9, "pv.all_zero": 0, "pv.compose": 999_998,
                     "copy": 9, "ans.state": 999_998},
+        # note 78 §7.1: the results per type (proofs/sub_multi.md, "Results and chart")
+        "results": {"ans.state": _rng(0, 999_998), "copy": _rng(0, 9), "pv.add_ten": _rng(10, 18), "pv.all_zero": {0}, "pv.bring_down": _rng(1, 9), "pv.compose": _rng(0, 999_998), "sub.fact": _rng(1, 9), "sub.lend": _rng(0, 9), "sub.self": {0}},
+        # note 79 §2.2: the chart the proof states (proofs/sub_multi.md, "Results and chart")
+        "chart": {"given_rows": 2, "columns": 6, "rows": {"0|ans.state|0": "working", "0|pv.add_ten|0": "regroup", "0|pv.all_zero|0": "answer", "0|pv.bring_down|0": "answer", "0|sub.fact|0": "working", "0|sub.self|0": "answer", "1|pv.add_ten|0": "regroup", "1|pv.all_zero|0": "answer", "1|pv.bring_down|0": "answer", "1|sub.fact|0": "answer", "1|sub.lend|0": "regroup", "1|sub.self|0": "working", "2|pv.add_ten|0": "regroup", "2|pv.all_zero|0": "answer", "2|pv.bring_down|0": "answer", "2|sub.fact|0": "answer", "2|sub.lend|0": "regroup", "2|sub.self|0": "working", "3|copy|0": "answer", "3|pv.add_ten|0": "regroup", "3|pv.all_zero|0": "working", "3|pv.bring_down|0": "answer", "3|sub.fact|0": "answer", "3|sub.lend|0": "regroup", "3|sub.self|0": "working", "4|copy|0": "answer", "4|pv.add_ten|0": "regroup", "4|sub.fact|0": "answer", "4|sub.lend|0": "regroup", "4|sub.self|0": "working", "5|copy|0": "answer", "5|sub.lend|0": "regroup"}, "cells": {"0|answer": 1, "0|regroup": 1, "0|working": 2, "1|answer": 1, "1|regroup": 2, "1|working": 1, "2|answer": 1, "2|regroup": 2, "2|working": 1, "3|answer": 1, "3|regroup": 2, "3|working": 1, "4|answer": 1, "4|regroup": 2, "4|working": 1, "5|answer": 1, "5|regroup": 1}},
     },
     "estimate_total": {
         "cells": lambda: _grid_cells("estimate_total"),
         "member": _in_estimate_total,
-        "types": ['add.decide_carry', 'add.decide_no_carry', 'add.digit_on', 'add.fact', 'cmp.whole', 'copy', 'pv.all_zero', 'pv.bring_down', 'pv.combine', 'pv.compose', 'pv.digit_up', 'pv.half_unit', 'pv.ones', 'pv.split', 'pv.tens', 'pv.zero_out', 'rel.join', 'rnd.decide_down', 'rnd.decide_down_half', 'rnd.decide_up', 'rnd.decide_up_half', 'rnd.meth_digit', 'rnd.meth_halfway'],
+        "types": ['add.decide_carry', 'add.digit_on', 'add.fact', 'cmp.whole', 'copy', 'pv.all_zero', 'pv.bring_down', 'pv.combine', 'pv.compose', 'pv.digit_up', 'pv.half_unit', 'pv.ones', 'pv.split', 'pv.tens', 'pv.zero_out', 'rel.join', 'rnd.decide_down', 'rnd.decide_down_half', 'rnd.meth_digit', 'rnd.meth_halfway'],
         "bound": {"copy|slot-fill": 0.5},
         "largest": {"add.fact": 19, "add.digit_on": 27, "pv.ones": 9, "pv.tens": 2, "pv.bring_down": 9, "pv.all_zero": 0,
                     "pv.digit_up": 10, "pv.zero_out": 0, "pv.half_unit": 50, "pv.combine": 3000, "pv.compose": 3000,
                     "copy": 9},
+        # note 78 §7.1: the results per type (proofs/estimate_total.md, "Results and chart")
+        "results": {"add.digit_on": _rng(20, 27), "add.fact": _rng(2, 19), "copy": _rng(0, 9), "pv.all_zero": {0}, "pv.bring_down": _rng(1, 9), "pv.combine": _mult(50, 100, 3000), "pv.compose": _mult(100, 100, 3000), "pv.digit_up": _rng(1, 10), "pv.half_unit": {50}, "pv.ones": _rng(0, 9), "pv.tens": {1, 2}, "pv.zero_out": {0}},
+        # note 79 §2.2: the chart the proof states (proofs/estimate_total.md, "Results and chart")
+        "chart": {"given_rows": 7, "columns": 4, "rows": {"0|pv.all_zero|0": "answer", "0|pv.all_zero|1": "answer", "0|pv.all_zero|2": "answer", "0|pv.all_zero|3": "answer", "0|pv.zero_out|0": "answer", "0|pv.zero_out|1": "answer", "0|pv.zero_out|2": "answer", "1|pv.all_zero|0": "answer", "1|pv.all_zero|1": "answer", "1|pv.all_zero|2": "answer", "1|pv.all_zero|3": "answer", "1|pv.zero_out|0": "answer", "1|pv.zero_out|1": "answer", "1|pv.zero_out|2": "answer", "2|add.digit_on|0": "working", "2|add.fact|0": "working", "2|add.fact|1": "working", "2|add.fact|2": "working", "2|add.fact|3": "working", "2|add.fact|4": "working", "2|copy|0": "answer", "2|copy|1": "answer", "2|copy|2": "answer", "2|pv.all_zero|0": "answer", "2|pv.bring_down|0": "answer", "2|pv.digit_up|0": "working", "2|pv.digit_up|1": "working", "2|pv.digit_up|2": "working", "2|pv.ones|0": "answer", "2|pv.ones|1": "answer", "2|pv.ones|2": "answer", "3|add.fact|0": "working", "3|add.fact|1": "answer", "3|copy|0": "answer", "3|copy|1": "answer", "3|copy|2": "answer", "3|pv.tens|0": "carry", "3|pv.tens|1": "carry", "3|pv.tens|2": "carry"}, "cells": {"0|answer": 7, "1|answer": 7, "2|answer": 7, "2|working": 5, "3|answer": 4, "3|carry": 3, "3|working": 1}},
     },
     "compare_whole_test": {
         "cells": lambda: _grid_cells("compare_whole_test"),
         "member": _in_compare_whole_test,
-        "types": ['cmp.decide_next_place', 'cmp.decide_same_places', 'cmp.decide_settled', 'cmp.digits', 'cmp.whole',
-                  'pv.count_places', 'pv.split', 'test.relation'],
+        "types": ['cmp.decide_next_place', 'cmp.decide_more_places', 'cmp.digits', 'cmp.whole', 'pv.count_places', 'pv.split', 'test.relation'],
         "bound": {},
         "largest": {"pv.count_places": 6},
+        # note 78 §7.1: the results per type (proofs/compare_whole_test.md, "Results and chart")
+        "results": {"pv.count_places": _rng(4, 6)},
+        # note 79 §2.2: the chart the proof states (proofs/compare_whole_test.md, "Results and chart")
+        "chart": {"given_rows": 2, "columns": 6, "rows": {}, "cells": {}},
     },
     "words_compare_test": {
         "cells": lambda: _grid_cells("words_compare_test"),
         "member": _in_words_compare_test,
-        "types": ['cmp.decide_next_place', 'cmp.decide_same_places', 'cmp.decide_settled', 'cmp.digits', 'cmp.whole',
-                  'name.periods', 'name.read', 'pv.combine', 'pv.count_places', 'pv.split', 'pv.term_thousands', 'test.relation'],
+        "types": ['cmp.decide_next_place', 'cmp.decide_more_places', 'cmp.digits', 'cmp.whole', 'name.periods', 'name.read', 'pv.combine', 'pv.count_places', 'pv.split', 'pv.term_thousands', 'test.relation'],
         # "ten thousand" has one gap between its words, so its gap-drop has no wrong response (e = 0, the
         # least over Θ); the second witness is the longest name
         "witnesses": [{"words": "ten thousand", "op": "<", "b": 10001}, {"words": "ninety-nine thousand, nine hundred ninety-nine", "op": ">", "b": 99998}],
         "attained": {"name.periods|gap-drop": 0.0, "name.periods|word-field": 0.5},
         "bound": {},
         "largest": {"pv.count_places": 5, "name.read": 999, "pv.term_thousands": 99_000, "pv.combine": 99_999},
+        # note 78 §7.1: the results per type (proofs/words_compare_test.md, "Results and chart")
+        "results": {"name.read": _rng(1, 999), "pv.combine": _rng(10_000, 99_999), "pv.count_places": {5}, "pv.term_thousands": _mult(1000, 10_000, 99_000)},
+        # note 79 §2.2: the chart the proof states (proofs/words_compare_test.md, "Results and chart")
+        "chart": {"given_rows": 2, "columns": 5, "rows": {}, "cells": {}},
     },
     "order_whole": {
         "cells": lambda: _grid_cells("order_whole"),
         "member": _in_order_whole,
-        "types": ['ans.state', 'cmp.decide_next_place', 'cmp.decide_same_places', 'cmp.decide_settled', 'cmp.digits', 'cmp.whole', 'ins.decide_here', 'ins.decide_lower', 'ord.by_digit', 'ord.by_places', 'ord.decide_next_place', 'ord.decide_settled', 'ord.meth_insert', 'ord.meth_line_up', 'ord.next', 'ord.place', 'pv.count_places', 'pv.split'],
+        "types": ['ans.state', 'cmp.decide_next_place', 'cmp.decide_more_places', 'cmp.digits', 'cmp.whole', 'ins.decide_here', 'ord.by_digit', 'ord.by_places', 'ord.decide_next_place', 'ord.meth_insert', 'ord.meth_line_up', 'ord.next', 'ord.place', 'pv.count_places', 'pv.split'],
         "bound": {"ord.by_digit|number-field": 0.99},
         "largest": {"pv.count_places": 6, "ord.next": 999_999, "ord.place": 3},
+        # note 78 §7.1: the results per type (proofs/order_whole.md, "Results and chart")
+        "results": {"ord.next": _rng(100_000, 999_999), "ord.place": _rng(0, 3), "pv.count_places": {6}},
+        # note 79 §2.2: the chart the proof states (proofs/order_whole.md, "Results and chart")
+        "chart": {"given_rows": 4, "columns": 6, "rows": {}, "cells": {}},
     },
     "dec_closest": {
         "cells": lambda: _grid_cells("dec_closest"),
         "member": _in_dec_closest,
-        "types": ['ans.state', 'cmp.decide_keep', 'cmp.decide_take', 'copy', 'dec.read', 'dist.decide_from_candidate', 'dist.decide_from_number', 'frac.cmp_like', 'pv.add_ten', 'pv.all_zero', 'pv.bring_down', 'pv.compose', 'pv.split', 'sub.decide_lend_here', 'sub.decide_no_regroup', 'sub.decide_regroup', 'sub.fact', 'sub.lend', 'sub.self'],
+        "types": ['ans.state', 'cmp.decide_keep', 'copy', 'dec.read', 'dist.decide_from_candidate', 'frac.cmp_like', 'pv.add_ten', 'pv.all_zero', 'pv.bring_down', 'pv.compose', 'pv.split', 'sub.decide_lend_here', 'sub.decide_no_regroup', 'sub.fact', 'sub.lend', 'sub.self'],
         "witnesses": [{"x": "0.50", "cands": ["0.10", "0.20", "0.31"]}],
         "bound": {"copy|slot-fill": 0.5, "pv.split|chart-field": 0.9},
         "largest": {"sub.fact": 18, "sub.self": 0, "sub.lend": 9, "pv.add_ten": 19, "pv.bring_down": 9, "pv.all_zero": 0,
                     "pv.compose": 98, "copy": 9},
+        # note 78 §7.1: the results per type (proofs/dec_closest.md, "Results and chart")
+        "results": {"copy": _rng(0, 9), "pv.add_ten": _rng(10, 18), "pv.all_zero": {0}, "pv.bring_down": _rng(1, 9), "pv.compose": _rng(0, 98), "sub.fact": _rng(1, 18), "sub.lend": _rng(0, 9), "sub.self": {0}},
+        # note 79 §2.2: the chart the proof states (proofs/dec_closest.md, "Results and chart")
+        "chart": {"given_rows": 6, "columns": 2, "rows": {"0|pv.add_ten|0": "regroup", "0|pv.add_ten|1": "regroup", "0|pv.add_ten|2": "regroup", "0|pv.all_zero|0": "answer", "0|pv.all_zero|1": "answer", "0|pv.bring_down|0": "working", "0|pv.bring_down|1": "working", "0|pv.bring_down|2": "working", "0|sub.fact|0": "working", "0|sub.fact|1": "working", "0|sub.fact|2": "working", "0|sub.self|0": "answer", "0|sub.self|1": "answer", "1|copy|0": "answer", "1|copy|1": "answer", "1|copy|2": "answer", "1|sub.fact|0": "answer", "1|sub.fact|1": "answer", "1|sub.fact|2": "answer", "1|sub.lend|0": "regroup", "1|sub.lend|1": "regroup", "1|sub.lend|2": "regroup", "1|sub.self|0": "working", "1|sub.self|1": "working", "1|sub.self|2": "working"}, "cells": {"0|answer": 2, "0|regroup": 3, "0|working": 3, "1|answer": 3, "1|regroup": 3, "1|working": 3}},
     },
     "closest_left": {
         "cells": lambda: _grid_cells("closest_left"),
         "member": _in_closest_left,
 
-        "types": ['add.decide_carry', 'add.decide_no_carry', 'add.fact', 'ans.state', 'cmp.decide_keep', 'cmp.decide_more_places', 'cmp.decide_take', 'cmp.whole', 'copy', 'dist.decide_from_candidate', 'dist.decide_from_number', 'meth.add_known_first', 'meth.subtract_each', 'pv.add_ten', 'pv.all_zero', 'pv.bring_down', 'pv.combine', 'pv.compose', 'pv.count_places', 'pv.ones', 'pv.split', 'pv.tens', 'rel.missing_part', 'sub.decide_lend_here', 'sub.decide_look_further', 'sub.decide_no_regroup', 'sub.decide_regroup', 'sub.fact', 'sub.lend', 'sub.self'],
+        "types": ['add.decide_carry', 'add.fact', 'ans.state', 'cmp.decide_keep', 'cmp.decide_more_places', 'cmp.whole', 'copy', 'dist.decide_from_candidate', 'meth.add_known_first', 'meth.subtract_each', 'pv.add_ten', 'pv.all_zero', 'pv.bring_down', 'pv.combine', 'pv.compose', 'pv.count_places', 'pv.ones', 'pv.split', 'pv.tens', 'rel.missing_part', 'sub.decide_lend_here', 'sub.decide_no_regroup', 'sub.fact', 'sub.lend', 'sub.self'],
         "witnesses": [{"goal": 999, "done1": 50, "done2": 50, "cands": [900, 950, 1000, 1050]}, {"goal": 500, "done1": 100, "done2": 100, "cands": [200, 250, 300, 350]}],
         "bound": {"copy|slot-fill": 0.5, "pv.split|chart-field": 0.9},
         "largest": {"add.fact": 19, "pv.ones": 9, "pv.tens": 1, "pv.bring_down": 9, "pv.all_zero": 0, "sub.fact": 9, "sub.self": 0,
                     "sub.lend": 9, "pv.add_ten": 19, "copy": 9, "pv.count_places": 4, "pv.combine": 899, "pv.compose": 999,
                     "ans.state": 1050},
+        # note 78 §7.1: the results per type (proofs/closest_left.md, "Results and chart")
+        "results": {"add.fact": _rng(2, 19), "ans.state": _mult(50, 0, 1050), "copy": _rng(0, 9), "pv.add_ten": _rng(10, 18), "pv.all_zero": {0}, "pv.bring_down": _rng(1, 9), "pv.combine": _rng(0, 899), "pv.compose": _rng(0, 999), "pv.count_places": _rng(1, 4), "pv.ones": _rng(0, 9), "pv.tens": {1}, "sub.fact": _rng(1, 9), "sub.lend": _rng(0, 9), "sub.self": {0}},
+        # note 79 §2.2: the chart the proof states (proofs/closest_left.md, "Results and chart")
+        "chart": {"given_rows": 9, "columns": 4, "rows": {"0|add.fact|0": "working", "0|pv.add_ten|0": "regroup", "0|pv.add_ten|1": "regroup", "0|pv.add_ten|2": "regroup", "0|pv.add_ten|3": "regroup", "0|pv.add_ten|4": "regroup", "0|pv.add_ten|5": "regroup", "0|pv.all_zero|0": "working", "0|pv.all_zero|1": "answer", "0|pv.all_zero|2": "answer", "0|pv.all_zero|3": "answer", "0|pv.all_zero|4": "answer", "0|pv.all_zero|5": "answer", "0|pv.bring_down|0": "working", "0|pv.bring_down|1": "working", "0|pv.bring_down|2": "working", "0|pv.bring_down|3": "working", "0|pv.bring_down|4": "working", "0|pv.ones|0": "answer", "0|sub.fact|0": "working", "0|sub.fact|1": "working", "0|sub.fact|2": "working", "0|sub.fact|3": "answer", "0|sub.fact|4": "answer", "0|sub.fact|5": "answer", "0|sub.self|0": "working", "1|add.fact|0": "working", "1|add.fact|1": "working", "1|copy|0": "answer", "1|pv.add_ten|0": "regroup", "1|pv.add_ten|1": "regroup", "1|pv.add_ten|2": "regroup", "1|pv.add_ten|3": "regroup", "1|pv.add_ten|4": "regroup", "1|pv.add_ten|5": "regroup", "1|pv.all_zero|0": "working", "1|pv.all_zero|1": "working", "1|pv.all_zero|2": "working", "1|pv.bring_down|0": "working", "1|pv.bring_down|1": "answer", "1|pv.bring_down|2": "answer", "1|pv.bring_down|3": "answer", "1|pv.ones|0": "answer", "1|pv.tens|0": "carry", "1|sub.fact|0": "working", "1|sub.fact|1": "answer", "1|sub.fact|2": "answer", "1|sub.fact|3": "answer", "1|sub.fact|4": "answer", "1|sub.fact|5": "answer", "1|sub.lend|0": "regroup", "1|sub.lend|1": "regroup", "1|sub.lend|2": "regroup", "1|sub.lend|3": "regroup", "1|sub.lend|4": "regroup", "1|sub.lend|5": "regroup", "1|sub.self|0": "working", "1|sub.self|1": "working", "1|sub.self|2": "working", "2|add.fact|0": "working", "2|add.fact|1": "answer", "2|copy|0": "working", "2|copy|1": "answer", "2|copy|2": "answer", "2|copy|3": "answer", "2|pv.add_ten|0": "regroup", "2|pv.add_ten|1": "regroup", "2|pv.tens|0": "carry", "2|sub.fact|0": "working", "2|sub.fact|1": "answer", "2|sub.fact|2": "answer", "2|sub.fact|3": "answer", "2|sub.lend|0": "regroup", "2|sub.lend|1": "regroup", "2|sub.lend|2": "regroup", "2|sub.lend|3": "regroup", "2|sub.lend|4": "regroup", "2|sub.lend|5": "regroup", "2|sub.self|0": "working", "2|sub.self|1": "working", "2|sub.self|2": "working", "2|sub.self|3": "working", "3|sub.lend|0": "regroup", "3|sub.lend|1": "regroup"}, "cells": {"0|answer": 5, "0|regroup": 6, "0|working": 6, "1|answer": 5, "1|carry": 1, "1|regroup": 12, "1|working": 7, "2|answer": 3, "2|carry": 1, "2|regroup": 7, "2|working": 6, "3|regroup": 2}},
     },
     "digit_ratio": {
         "cells": lambda: _grid_cells("digit_ratio"),
@@ -340,6 +379,10 @@ PROOFS = {
         "bound": {},
         "largest": {"pv.place_ratio": 10, "pv.place_of": 4, "pv.term_tens": 90, "pv.term_hundreds": 900,
                     "pv.term_thousands": 9000, "pv.term_ten_thousands": 90_000},
+        # note 78 §7.1: the results per type (proofs/digit_ratio.md, "Results and chart")
+        "results": {"pv.place_of": _rng(0, 4), "pv.place_ratio": {10}, "pv.term_hundreds": _mult(100, 100, 900), "pv.term_ten_thousands": _mult(10_000, 10_000, 90_000), "pv.term_tens": _mult(10, 10, 90), "pv.term_thousands": _mult(1000, 1000, 9000)},
+        # note 79 §2.2: the chart the proof states (proofs/digit_ratio.md, "Results and chart")
+        "chart": {"given_rows": 2, "columns": 5, "rows": {}, "cells": {}},
     },
     "digit_ratio_test": {
         "cells": lambda: _grid_cells("digit_ratio_test"),
@@ -348,6 +391,10 @@ PROOFS = {
         "bound": {},
         "largest": {"pv.place_ratio": 10, "pv.place_of": 4, "pv.term_tens": 90, "pv.term_hundreds": 900,
                     "pv.term_thousands": 9000, "pv.term_ten_thousands": 90_000},
+        # note 78 §7.1: the results per type (proofs/digit_ratio_test.md, "Results and chart")
+        "results": {"pv.place_of": _rng(0, 4), "pv.place_ratio": {10}, "pv.term_hundreds": _mult(100, 100, 900), "pv.term_ten_thousands": _mult(10_000, 10_000, 90_000), "pv.term_tens": _mult(10, 10, 90), "pv.term_thousands": _mult(1000, 1000, 9000)},
+        # note 79 §2.2: the chart the proof states (proofs/digit_ratio_test.md, "Results and chart")
+        "chart": {"given_rows": 2, "columns": 5, "rows": {}, "cells": {}},
     },
 }
 
@@ -377,18 +424,22 @@ def prove(fid):
         raise SystemExit(f"{fid}: no proof at {proof}")
     cls = C.FAMILIES[fid]
     cells, fails, least, top, seen, n = [], [], {}, {}, set(), 0
+    bad_results = set()
+    resp, chk_in, tally, bad_chart = {}, {}, CH.Tally(), set()
+    sc = spec.get("chart") or {"given_rows": 0, "columns": 0, "rows": {}, "cells": {}}
+    stated_rows, stated_cells = sc["rows"], sc["cells"]
     # the sampled problems and the proof's own witnesses: each must be an instance of a cell, and is replayed there
     bank, covered, placed = CE.bank_of(fid), 0, []
     for f in sorted((PROC / "bank").glob("*.json")):
         q = json.loads(f.read_text())
         if q.get("family") != fid:
             continue
-        m = spec["member"](q["givens"])
-        if not m or CE.key(cls.finish(m[1])) != CE.key(q["givens"]):
+        m = spec["member"](CE.instance(q))
+        if not m or CE.key(cls.finish(m[1])) != CE.key(CE.instance(q)):
             fails.append({"why": f"the sampled problem {q['id']} is not an instance of Θ: no cell contains it"})
             continue
         covered += 1
-        placed.append((m[0], q["givens"]))
+        placed.append((m[0], CE.instance(q)))
     for raw in spec.get("witnesses", []):
         g = cls.finish(raw)
         m = spec["member"](g)
@@ -404,15 +455,40 @@ def prove(fid):
         mine = [g for c, g in placed if c == kw]
         for g in reps + mine:
             n += 1
-            ok, why, le, tp = CE.run_instance(fid, g)
+            ok, why, le, tp, more = CE.run_instance(fid, g)
             if not ok:
                 fails.append({"cell": kw, "givens": g, "why": why})
                 continue
             for (rule, tpl), e in le.items():
                 least.setdefault(f"{rule}|{tpl}", {}).setdefault(i, set()).add(round(e, 9))
                 seen.add(rule)
+            for k, v in more["responses"].items():
+                resp.setdefault(k, set()).update(v)
+            for k, v in more["check_inputs"].items():
+                chk_in.setdefault(k, set()).update(v)
+            # note 79 §2.2: the proof states each key's row and the cells per column and row; a replay
+            # refuses a product under a key the proof does not state, or more cells than it states
+            o = more["chart"].derive()
+            if o:
+                tally.merge(more["chart"])
+                for k in o["rows"]:
+                    if k not in stated_rows:
+                        bad_chart.add(f"{k}: a product under a key the proof does not state")
+                for k in more["chart"].sets:
+                    n_ = {}
+                    for kk in k:
+                        ck = f"{kk[0]}|{stated_rows.get(CH.key_str(kk), '?')}"
+                        n_[ck] = n_.get(ck, 0) + 1
+                    for ck, v in n_.items():
+                        if v > stated_cells.get(ck, 0):
+                            bad_chart.add(f"{ck}: {v} products, more than the proof's {stated_cells.get(ck, 0)} cells")
+                if o["given_rows"] > sc["given_rows"] or o["columns"] > sc["columns"]:
+                    bad_chart.add(f"{o['given_rows']} given rows and {o['columns']} columns, beyond the proof's")
             for rule, v in tp.items():
-                top[rule] = max(top.get(rule, v), v)
+                top[rule] = max(top.get(rule, max(v)), max(v))
+                for x in v:
+                    if x not in spec.get("results", {}).get(rule, ()):
+                        bad_results.add((rule, x))
         cells.append({"id": f"cell {i + 1}", "box": kw, "representative": reps[0], "replays": len(reps) + len(mine)})
     # the step types: exactly those the proof names (a type it does not name is a gap in the proof; a type
     # it names but no replay shows has no witnessed value)
@@ -445,6 +521,19 @@ def prove(fid):
                 if len(v) > 1:
                     fails.append({"why": f"{key}: its least e differs within cell {i + 1} ({sorted(v)}), so the proof must bound it"})
             ev[key] = {"value": CE.floor6(lo), "kind": "exact"}
+    # R_T: the proof declares each type's whole-number results; a replay may only refute them (note 78 §7.1)
+    for k in sorted(tally.occ):
+        st, ks = stated_rows.get(CH.key_str(k)), CH.key_str(k)
+        if st == "answer" and tally.read[k] < tally.occ[k]:
+            bad_chart.add(f"{ks}: stated in the answer row, but a replay's pv.compose does not read it")
+        elif st is not None and st != "answer" and st != CH.FIXED_ROW.get(k[1], "working"):
+            bad_chart.add(f"{ks}: stated in the {st} row, which chart.py's rows do not give it")
+    for why in sorted(bad_chart):
+        fails.append({"why": "chart: " + why})
+    for rule, x in sorted(bad_results):
+        fails.append({"why": f"{rule}: a replay gives {x}, a result the proof does not declare"})
+    for rule in sorted(set(spec["largest"]) - set(spec.get("results", {}))):
+        fails.append({"why": f"{rule}: the proof bounds its results but does not declare them (results)"})
     for rule, v in top.items():
         b = spec["largest"].get(rule)
         if b is None:
@@ -457,6 +546,12 @@ def prove(fid):
            "least_evidence": {k: v["value"] for k, v in ev.items()},
            "evidence_kind": {k: v["kind"] for k, v in ev.items()},
            "largest_result": dict(sorted(spec["largest"].items())),
+           "results": {k: CE.runs(v) for k, v in sorted(spec.get("results", {}).items())},
+           "responses": {f"{r}|{t}": sorted(v) for (r, t), v in sorted(resp.items())},
+           "check_inputs": {k: [json.loads(x) for x in sorted(v)] for k, v in sorted(chk_in.items())},
+           # the proof's stated chart (note 79 §2.2), checked by the replays above
+           "chart": ({"given_rows": sc["given_rows"], "columns": sc["columns"], "rows": dict(sorted(sc["rows"].items())),
+                      "cells": dict(sorted(sc["cells"].items()))} if sc["rows"] or sc["given_rows"] else None),
            "seconds": round(time.time() - t0, 1)}
     OUT.mkdir(exist_ok=True)
     (OUT / f"{fid}.json").write_text(json.dumps(rec, indent=1, default=str) + "\n")

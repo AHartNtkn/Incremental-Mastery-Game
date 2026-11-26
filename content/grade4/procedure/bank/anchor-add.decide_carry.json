@@ -1,10 +1,10 @@
 {
  "id": "anchor-add.decide_carry",
  "family": "step:add.decide_carry",
- "numbers": "written (the inputs of MCAS-2024-33 step s6)",
+ "numbers": "written (the inputs of MCAS-2024-39 step s10)",
  "params": {},
  "givens": {
-  "in0": 10
+  "in0": 4
  },
  "traces": [
   {
@@ -17,8 +17,8 @@
      "inputs": [
       "given:in0"
      ],
-     "result": "carry",
-     "reason": "the column adds to 10, which is 10 or more: carry",
+     "result": "no carry",
+     "reason": "the column adds to 4, less than 10: no carry",
      "kind": "decision",
      "options": [
       "carry",
@@ -29,5 +29,55 @@
    ]
   }
  ],
- "written_anchor": "add.decide_carry"
+ "written_anchor": "add.decide_carry",
+ "theta": [
+  [
+   16
+  ],
+  [
+   11
+  ],
+  [
+   3
+  ],
+  [
+   8
+  ],
+  [
+   2
+  ],
+  [
+   14
+  ],
+  [
+   10
+  ],
+  [
+   12
+  ],
+  [
+   4
+  ],
+  [
+   7
+  ],
+  [
+   5
+  ],
+  [
+   23
+  ],
+  [
+   9
+  ],
+  [
+   6
+  ],
+  [
+   13
+  ],
+  [
+   15
+  ]
+ ]
 }

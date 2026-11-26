@@ -4,7 +4,7 @@
 >
 > Note 74 Q1 measures reading (b) at a corner of the named figure or of a declared collapse by the bend; Q2 says an incidence the trace holds names its points in K3's sense.
 >
-> Note 79 R3 withdraws K4's "Given corners" sentence that the named figure's collapses coincide with a bound on each angle: the angle stop is the collapse, by J1's bend.
+> Note 83 R3 withdraws K4's "Given corners" sentence that the named figure's collapses coincide with a bound on each angle: the angle stop is the collapse, by J1's bend.
 
 2026-11-26. Claude's research. Procedure only: no subject content. An
 independent trace review of note 64 left three questions open:

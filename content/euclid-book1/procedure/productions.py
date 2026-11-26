@@ -256,7 +256,7 @@ MARGIN_DEG = 1.0                       # DOMAIN.md's angle margin
 READING = {"scale": None, "log": None, "known": None,
            # the declared relations, as (the points read as one, its measure
            # at the given figure), and the parallels the trace holds, as
-           # pairs of two-letter lines (note 79 R2)
+           # pairs of two-letter lines (note 83 R2)
            "relations": None, "pars": None}
 
 
@@ -350,9 +350,9 @@ def box_check(givens):
 def box_readings(givens):
     """The item's readings the box reads (note 65 K1, note 70 L1): over the
     given figure with the construction the statement fixes and its unique
-    answer, each declared relation read as itself (note 74 Q1, note 79
+    answer, each declared relation read as itself (note 74 Q1, note 83
     R1-R2), and no reading between figures the statement does not relate
-    (note 79 R4)."""
+    (note 83 R4)."""
     fam = BOX.get("family") or {}
     extra = statement_figure(givens, fam)
     answer = BOX.get("answer")
@@ -367,14 +367,14 @@ def box_readings(givens):
 # readings taken as a declared relation through the points the statement
 # constructs on its lines: (the reading's own measure, the least of the
 # relation's measure and its points' distances, what), for the grid's oracle
-# (note 79 R2): where the declaration holds, the three are on one line only
+# (note 83 R2): where the declaration holds, the three are on one line only
 # at the relation or where two of them are one place
 RELATION_LOG = []
 
 
 def relation_measure(rel, givens):
     """A declared relation the family snaps (families.json "relations"), by the
-    snap's own measure, as the least over its instances, in degrees (note 79
+    snap's own measure, as the least over its instances, in degrees (note 83
     R6): "on", a point's gap from each listed line; "right", an angle's
     distance from a right angle; "at", two points' distance; "straight",
     every two lines through a point that lie on either side of it, by the
@@ -401,13 +401,13 @@ def relation_measure(rel, givens):
 
 
 def declared_relations(givens, fam):
-    """The family's declared relations of three points (note 79 R1), each as
+    """The family's declared relations of three points (note 83 R1), each as
     (its points, the points read as it, its J1 measure, what it is), read
     per relation: first each declared incidence (families.json "relations"
     "on": a point and the two named points of a line it is put on), by the
     point's gap; then each corner of the named figure with its neighbours
     and each declared collapse, by the bend, read with the points the
-    statement constructs on their lines ("figure" "on_lines", note 79 R2)."""
+    statement constructs on their lines ("figure" "on_lines", note 83 R2)."""
     given = {k for k, v in givens.items() if is_point(v)}
     ren = _given_names(fam, given)
     nm = lambda c: ren.get(c, c)
@@ -433,7 +433,7 @@ def declared_relations(givens, fam):
         if any(R == x[0] for x in out):
             continue
         # the points the statement constructs on R's own lines, held there
-        # by the figure (note 79 R2)
+        # by the figure (note 83 R2)
         rl = [L for L in lines if len(L & R) >= 2]
         with_ = {c for c in on_lines if any(c in L for L in rl)}
         a, b, c = sorted(R)
@@ -444,7 +444,7 @@ def declared_relations(givens, fam):
 
 def apart_figures(givens, fam):
     """The given figures the statement does not relate (families.json
-    "figure" "apart", note 79 R4), as the group of each point."""
+    "figure" "apart", note 83 R4), as the group of each point."""
     given = {k for k, v in givens.items() if is_point(v)}
     ren = _given_names(fam, given)
     return {ren.get(c, c): i for i, grp in enumerate((fam.get("figure") or {}).get("apart", [])) for c in grp}
@@ -753,8 +753,8 @@ def item_readings(givens, answer=None, figures=(), apart=None):
     points (note 73 P1, withdrawing note 71's reading (d)). Where a reading's
     three points are read as a declared relation in `figures` (from
     `declared_relations`), it is that relation and takes its one measure
-    (note 74 Q1, note 79 R1-R2). No reading joins points of two figures in
-    `apart` (note 79 R4). Fixed by the item alone: nothing a method draws
+    (note 74 Q1, note 83 R1-R2). No reading joins points of two figures in
+    `apart` (note 83 R4). Fixed by the item alone: nothing a method draws
     enters it."""
     m, segs_, lines = item_figure(givens, answer)
     s_ = figure_scale(givens)
@@ -774,7 +774,7 @@ def item_readings(givens, answer=None, figures=(), apart=None):
     def relation(xs):
         """The declared relation the three points are read as: an exact
         relation first, then one read through the points the statement
-        constructs on its lines and what the figure holds (note 79 R2)."""
+        constructs on its lines and what the figure holds (note 83 R2)."""
         xs = set(xs)
         for R, pts_, meas, what in figures:
             if xs == R:
@@ -865,7 +865,7 @@ def _read(kind, deg, at=()):
 
 def relation_held(names_):
     """The measure of the declared relation the named points are read as, at
-    the given figure, where they are among its points (note 79 R2: a reading
+    the given figure, where they are among its points (note 83 R2: a reading
     of a relation's points and the points the statement constructs on its
     lines is that relation); None where none applies."""
     rs = READING.get("relations") or []
@@ -875,7 +875,7 @@ def relation_held(names_):
 
 def relations_at(givens, family):
     """READING's "relations" for a given figure: each declared relation's
-    points read as one, and its measure there (note 79 R1-R2)."""
+    points read as one, and its measure there (note 83 R1-R2)."""
     if not family:
         return []
     m = {k: tuple(v["at"]) for k, v in givens.items() if is_point(v)}
@@ -944,7 +944,7 @@ def relation_through(ns, m, lines, s_):
 
 def _relation_through(ns, m, lines, s_):
     """The declared relation three named points are read as, through what the
-    figure holds (note 79 R2): the relation of exactly those points, or of
+    figure holds (note 83 R2): the relation of exactly those points, or of
     points they are on one line with exactly when it holds, by the held
     lines and the parallels in READING["pars"]; its measure, the largest
     where several apply, or None; and the least distance between two points
@@ -1021,7 +1021,7 @@ def _through_known_line(trip, ask, s_):
         for L in lines:
             if a in L and b in L and z not in L:
                 # the line is fixed to the reader by its two farthest-apart
-                # points, where they are apart (note 79 R5)
+                # points, where they are apart (note 83 R5)
                 on = [c for c in L if c in m]
                 far = max(((u, v) for u in on for v in on if u < v), key=lambda uv: dist(m[uv[0]], m[uv[1]]))
                 if within_margin(apart_deg(m[far[0]], m[far[1]], s_)):
@@ -1030,7 +1030,7 @@ def _through_known_line(trip, ask, s_):
                     d = off_line_deg(m[z], m[far[0]], m[far[1]], s_)
                 best = d if best is None else max(best, d)
                 break
-    # a declared relation the three are read as (note 79 R2)
+    # a declared relation the three are read as (note 83 R2)
     rel = relation_through(ns, m, lines, s_)
     if rel is not None:
         best = rel if best is None else max(best, rel)
@@ -1038,7 +1038,7 @@ def _through_known_line(trip, ask, s_):
         return None
     x, a, b = trip if ask is None else [trip[i] for i in (ask, (ask + 1) % 3, (ask + 2) % 3)]
     if ask is not None and within_margin(apart_deg(a, b, s_)):
-        # no gap from a line through a pair within the margin (note 79 R5)
+        # no gap from a line through a pair within the margin (note 83 R5)
         return max(best, apart_deg(a, b, s_))
     return max(best, bend_deg(x, a, b, s_) if ask is None else off_line_deg(x, a, b, s_))
 
@@ -1200,7 +1200,7 @@ def reading_findings(givens, steps, family=None):
     out = []
     old = dict(READING)
     READING["scale"] = figure_scale(givens)
-    # the declared relations, where the family is known (note 79 R2); without
+    # the declared relations, where the family is known (note 83 R2); without
     # it the replay reads each relation by its own form, never more leniently
     READING["relations"] = relations_at(givens, family)
     pars = [x for v in givens.values() for x in pars_of(v)]
@@ -2635,7 +2635,7 @@ def _meets(v):
     ang_ = math.degrees(math.asin(min(1.0, abs(den) / (math.hypot(*u) * math.hypot(*w)))))
     # a line the trace holds parallel to another meets the second line where
     # that other does: where the two lines and the second share a point, the
-    # three points are a declared relation's, read as it (note 79 R2)
+    # three points are a declared relation's, read as it (note 83 R2)
     def alike(L):
         """The line, and every line the trace holds parallel to it."""
         out = [set(L)]

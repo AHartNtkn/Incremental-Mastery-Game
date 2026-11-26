@@ -38,3 +38,17 @@ sorted list.
 - **`ans.state`**: answer-field, fixed.
 - **Largest results.** `ord.next` gives one of the numbers, at most
   999,999; its drag is the card-drop. `ord.place` gives a gap, at most 3.
+
+## Results and chart
+
+**Results** (note 78 §7.1; `tools/prove.py` `results`). The replays refuse any result outside these sets.
+
+- `ord.next`: 100,000 to 999,999. Why: a declared superset: every value is at most the bound shown under Observations, and the type's results exceed the board's 0 to 199, so only its count enters the ranking (note 78 rule 4).
+- `ord.place`: 0 to 3. Why: a gap of a row of at most three.
+- `pv.count_places`: {6}. Why: the places of the numbers the draw makes.
+
+**Chart** (note 79 §2.2; `tools/prove.py` `chart`; columns and keys by `tools/chart.py`). Up to 4 numbers are written in, over 6 columns. A key's row follows note 79's order. A key is in the answer row when `pv.compose` reads it at every occurrence. That holds for the column's last product (`pv.ones`, `pv.bring_down`, `pv.all_zero`, `copy`, and a difference with no later regroup). `pv.tens` goes to the carry row, and `pv.add_ten` and `sub.lend` go to the regroup row. Every other key goes to the working row (a sum that a carry may follow). A replay refuses a product under an unstated key, an answer-row key that `pv.compose` does not read, and a column holding more products in a row than stated.
+
+*Not yet argued.* The cell counts per column and row below are the most the cells' replays show. This proof does not derive them from the trace's shape column by column. The translation review is asked to check them.
+
+No product of this family has a column, so the chart holds only the numbers written in.

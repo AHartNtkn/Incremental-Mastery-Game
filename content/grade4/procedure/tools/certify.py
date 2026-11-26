@@ -33,6 +33,7 @@ sys.path.insert(0, str(PROC))
 import catalog as C          # noqa: E402
 import productions as P      # noqa: E402
 import translate as TR       # noqa: E402
+import chart as CH           # noqa: E402
 
 OUT = PROC / "certificates"
 LIMIT = 2_000_000            # choice paths enumerated per family before it is handed to a symbolic proof
@@ -135,39 +136,63 @@ def grid(cls):
     return [dict(zip(keys, combo)) for combo in itertools.product(*vals)] or [{}]
 
 
+def runs(vals):
+    """A set of whole numbers as its maximal runs [[lo, hi], ...], ascending: how certificates store a
+    result set, so a set like 200..1,999,998 stays one pair."""
+    out = []
+    for v in sorted(vals):
+        if out and v == out[-1][1] + 1:
+            out[-1][1] = v
+        else:
+            out.append([v, v])
+    return out
+
+
 def run_instance(fid, g):
-    """Solve, check, and count. Returns (ok, why, per-(rule, template) least e, per-rule largest int)."""
+    """Solve, check, and count. Returns (ok, why, per-(rule, template) least e, per-rule set of whole-number
+    results, more): more holds each drag template's whole-number responses (note 78 rule 4), the inputs of
+    each check type with whole-number results, and the chart tally (note 79 §2.2)."""
     cls = C.FAMILIES[fid]
     try:
         traces = [{"method": m, "steps": t.steps} for m, t in cls.solve_all(g)]
     except Exception as e:     # the worked solution cannot be written at this instance
-        return False, f"solver: {type(e).__name__}: {e}", {}, {}
+        return False, f"solver: {type(e).__name__}: {e}", {}, {}, {}
     if not traces:
-        return False, "no worked solution", {}, {}
+        return False, "no worked solution", {}, {}, {}
     chk = P.CHECKERS[cls.checker]
     for tr in traces:
         r = tr["steps"][-1]["result"]
         if not chk(g, {}, r):
-            return False, f"checker rejects {r!r}", {}, {}
+            return False, f"checker rejects {r!r}", {}, {}, {}
         if all(_accepts(chk, g, w) for w in wrong(r)):
-            return False, f"the checker accepts every perturbation of {r!r}", {}, {}
+            return False, f"the checker accepts every perturbation of {r!r}", {}, {}, {}
     occ = TR.contexts_of([{"id": "x", "givens": g, "traces": traces}])
     unsampled = sorted(set(occ) - bank_types())
     if unsampled:
         # Σ_D is taken over the whole support (§7.3): a step type the support uses must be shown by a
         # sampled problem, or it has no unit and no template. The bank is extended by the generator
         # (§7.3 step 1; tools/extend.py), never the support narrowed.
-        return False, "a step type no sampled problem shows: " + ", ".join(unsampled) + " (extend the bank: tools/extend.py)", {}, {}
-    least, top = {}, {}
+        return False, "a step type no sampled problem shows: " + ", ".join(unsampled) + " (extend the bank: tools/extend.py)", {}, {}, {}
+    least, top, resp, chk_in = {}, {}, {}, {}
     for rule, os_ in occ.items():
         for c in TR.candidates(rule, os_):
             if len(c) == 4 or c[2] is None:
                 continue
-            least[(rule, c[1])] = TR.evidence(c[2])
-        ints = [s["result"] for s, _ in os_ if TR._ints(s["result"])]
+            if c[1] != "tile-to-cell":       # its m is the family's tray, which the record sets (note 79 §2.1)
+                least[(rule, c[1])] = TR.evidence(c[2])
+            for _, ctx in os_:
+                v = TR.response_values(rule, c[1], ctx)
+                if v is not None:
+                    resp.setdefault((rule, c[1]), set()).update(v)
+        ints = {s["result"] for s, _ in os_ if TR._ints(s["result"])}
         if ints:
-            top[rule] = max(ints)
-    return True, "", least, top
+            top[rule] = ints           # the whole-number results this instance gives (note 78 §7.1: R_T)
+            if "check" in P.PRODUCTIONS[rule]:
+                chk_in[rule] = {json.dumps(ctx["inputs"], sort_keys=True, default=str) for _, ctx in os_}
+    tally = CH.Tally()
+    for tr in traces:
+        tally.add(tr["steps"])
+    return True, "", least, top, {"responses": resp, "check_inputs": chk_in, "chart": tally}
 
 
 _BANK_TYPES = None
@@ -230,13 +255,19 @@ def wrong(r):
     return [None]
 
 
+def instance(q):
+    """A bank problem's instance of Θ: its givens, less a stated method (`plan`, note 72 rule 2), which
+    restricts the admitted methods and is not a parameter of the draw."""
+    return {k: v for k, v in q["givens"].items() if k != "plan"}
+
+
 def bank_of(fid):
     """The family's sampled problems: the certificate must cover each (their givens are instances of Θ)."""
     out = {}
     for f in sorted((PROC / "bank").glob("*.json")):
         q = json.loads(f.read_text())
         if q.get("family") == fid:
-            out[digest(q["givens"])] = q["id"]
+            out[digest(instance(q))] = q["id"]
     return out
 
 
@@ -282,12 +313,13 @@ def certify(fid, procs=4, limit=LIMIT, dedupe=True):
     for kw in grid(cls):            # refuse before solving anything when the support is too large
         for _ in support(cls.draw, kw, limit):
             pass
-    least, top, fails, n = {}, {}, [], 0
+    least, top, results, fails, n = {}, {}, {}, [], 0
+    resp, chk_in, tally = {}, {}, CH.Tally()
     bank, seen_bank = bank_of(fid), set()
     seen_vals = {k: set() for k in cls.ranges}
     with mp.Pool(procs) as pool:
         for res in pool.imap_unordered(_work, ((fid, ch) for ch in chunks(instances(cls, limit, dedupe), 2000))):
-            for g, (ok, why, le, tp) in res:
+            for g, (ok, why, le, tp, more) in res:
                 n += 1
                 h = digest(g)
                 if h in bank:
@@ -303,7 +335,13 @@ def certify(fid, procs=4, limit=LIMIT, dedupe=True):
                     if e < least.get(k, 2):
                         least[k] = e
                 for k, v in tp.items():
-                    top[k] = max(top.get(k, v), v)
+                    top[k] = max(top.get(k, max(v)), max(v))
+                    results.setdefault(k, set()).update(v)
+                for k, v in more["responses"].items():
+                    resp.setdefault(k, set()).update(v)
+                for k, v in more["check_inputs"].items():
+                    chk_in.setdefault(k, set()).update(v)
+                tally.merge(more["chart"])
     for h, qid in bank.items():
         if h not in seen_bank:
             fails.append({"why": f"the sampled problem {qid} is not an instance of Θ: the certificate does not cover it"})
@@ -315,6 +353,16 @@ def certify(fid, procs=4, limit=LIMIT, dedupe=True):
            "grid": grid(cls), "instances": n, "distinct": dedupe, "failures": len(fails), "failed": fails[:20],
            "least_evidence": {f"{r}|{t}": floor6(e) for (r, t), e in sorted(least.items())},
            "largest_result": dict(sorted(top.items())),
+           # each type's whole-number results over Θ, sorted: R_T (note 78 §7.1; decision "Template selection
+           # counts only functional foils and sizes number boards to the type")
+           "results": {k: runs(v) for k, v in sorted(results.items())},
+           # each drag template's whole-number responses over Θ, and the distinct inputs of each check type
+           # with whole-number results: the record ranks e over R_T from them (note 78 rule 4)
+           "responses": {f"{r}|{t}": sorted(v) for (r, t), v in sorted(resp.items())},
+           "check_inputs": {k: [json.loads(x) for x in sorted(v)] for k, v in sorted(chk_in.items())},
+           # the place-value chart: each key's row and the cells per column and row over Θ (note 79 §2.2;
+           # decision "Column digits are committed at their chart cell; ...")
+           "chart": tally.derive(),
            "bank": {"problems": len(bank), "covered": len(seen_bank)},
            "ranges": {"declared": cls.ranges, "found": found, "differ": off}, "seconds": round(time.time() - t0, 1)}
     OUT.mkdir(exist_ok=True)

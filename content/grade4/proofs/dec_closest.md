@@ -22,9 +22,9 @@ has no arguments).
   count of at most 999. Each reads as [n, 100] with 1 ≤ n ≤ 99.
 - **`frac.cmp_like`** on (c, 100, x, 100) and on (dist, 100, best, 100):
   whole numbers 0 to 1000 with equal denominators. It is in bounds.
-- **`dist.decide_from_candidate`** on ">" and **`dist.decide_from_number`**
-  on "<". The candidates differ from x, so "=" does not occur. The key
-  agrees with the production's run.
+- **`dist.decide_from_candidate`** on ">" and on "<" (one production,
+  note 77). The candidates differ from x, so "=" does not occur. Its
+  result is its run's option.
 - **`sub_any(a, b)`** with a > b ≥ 1, both at most 99. When b and a − b
   form a fact, it writes `sub.fact`, whose bound is that same test. Its
   result a − b is then at most 18, since the fact's two numbers sum to at
@@ -60,3 +60,25 @@ has no arguments).
 - **`pv.split`**: chart-field, m = 10^(the number's digits). A distance
   can have one digit, so m ≥ 10. **Bound** ≥ 0.9, attained by a one-digit
   distance.
+
+## Results and chart
+
+**Results** (note 78 §7.1; `tools/prove.py` `results`). The replays refuse any result outside these sets.
+
+- `copy`: 0 to 9. Why: a digit or a carry moved unchanged.
+- `pv.add_ten`: 10 to 18. Why: a digit below the one taken from it, plus ten (it is at most 8, so at most 18).
+- `pv.all_zero`: {0}. Why: a column of zeros.
+- `pv.bring_down`: 1 to 9. Why: a nonzero digit brought down.
+- `pv.compose`: 0 to 98. Why: the values its step can give in this family's cells.
+- `sub.fact`: 1 to 18. Why: a difference of the column's digits, after any regroup.
+- `sub.lend`: 0 to 9. Why: a digit less the one lent.
+- `sub.self`: {0}. Why: a digit less itself.
+
+**Chart** (note 79 §2.2; `tools/prove.py` `chart`; columns and keys by `tools/chart.py`). Up to 6 numbers are written in, over 2 columns. A key's row follows note 79's order. A key is in the answer row when `pv.compose` reads it at every occurrence. That holds for the column's last product (`pv.ones`, `pv.bring_down`, `pv.all_zero`, `copy`, and a difference with no later regroup). `pv.tens` goes to the carry row, and `pv.add_ten` and `sub.lend` go to the regroup row. Every other key goes to the working row (a sum that a carry may follow). A replay refuses a product under an unstated key, an answer-row key that `pv.compose` does not read, and a column holding more products in a row than stated.
+
+*Not yet argued.* The cell counts per column and row below are the most the cells' replays show. This proof does not derive them from the trace's shape column by column. The translation review is asked to check them.
+
+| Column | Cells per row |
+|---|---|
+| 0 | answer 2, regroup 3, working 3 |
+| 1 | answer 3, regroup 3, working 3 |

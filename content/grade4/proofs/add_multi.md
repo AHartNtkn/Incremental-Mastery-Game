@@ -47,3 +47,29 @@ Every type here is listed with its templates (`tools/translate.py`,
 
 All other response counts are fixed by the rule or by the cell, so a
 cell's replays give its exact least e.
+
+## Results and chart
+
+**Results** (note 78 §7.1; `tools/prove.py` `results`). The replays refuse any result outside these sets.
+
+- `add.fact`: 2 to 19. Why: a column sum of two nonzero digits, or a sum and its carry (L1); a column with a zero digit is `pv.bring_down` or `pv.all_zero` instead, so the least is 1 + 1.
+- `copy`: 0 to 9. Why: a digit or a carry moved unchanged.
+- `pv.all_zero`: {0}. Why: a column of zeros.
+- `pv.bring_down`: 1 to 9. Why: a nonzero digit brought down.
+- `pv.compose`: 200 to 1,999,998. Why: a declared superset: every value is at most the bound shown under Observations, and the type's results exceed the board's 0 to 199, so only its count enters the ranking (note 78 rule 4).
+- `pv.ones`: 0 to 9. Why: the ones digit of a column sum.
+- `pv.tens`: {1}. Why: the carry of a column sum.
+
+**Chart** (note 79 §2.2; `tools/prove.py` `chart`; columns and keys by `tools/chart.py`). Up to 2 numbers are written in, over 7 columns. A key's row follows note 79's order. A key is in the answer row when `pv.compose` reads it at every occurrence. That holds for the column's last product (`pv.ones`, `pv.bring_down`, `pv.all_zero`, `copy`, and a difference with no later regroup). `pv.tens` goes to the carry row, and `pv.add_ten` and `sub.lend` go to the regroup row. Every other key goes to the working row (a sum that a carry may follow). A replay refuses a product under an unstated key, an answer-row key that `pv.compose` does not read, and a column holding more products in a row than stated.
+
+*Not yet argued.* The cell counts per column and row below are the most the cells' replays show. This proof does not derive them from the trace's shape column by column. The translation review is asked to check them.
+
+| Column | Cells per row |
+|---|---|
+| 0 | answer 1, working 1 |
+| 1 | answer 1, carry 1, working 2 |
+| 2 | answer 1, carry 1, working 2 |
+| 3 | answer 1, carry 1, working 2 |
+| 4 | answer 1, carry 1, working 2 |
+| 5 | answer 1, carry 1, working 2 |
+| 6 | answer 1, carry 1 |

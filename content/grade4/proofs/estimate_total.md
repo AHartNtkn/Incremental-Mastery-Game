@@ -65,3 +65,31 @@ are added (`add_many`).
 - **`copy`**: slot-fill. The givens alone show the unit 100 and the
   story's text, so m ≥ 2. **Bound** ≥ 0.5. It copies a hundreds digit
   or a carry, so its result is at most 9.
+
+## Results and chart
+
+**Results** (note 78 §7.1; `tools/prove.py` `results`). The replays refuse any result outside these sets.
+
+- `add.digit_on`: 20 to 27. Why: a digit added onto a sum of two digits.
+- `add.fact`: 2 to 19. Why: a column sum of two nonzero digits, or a sum and its carry (L1); a column with a zero digit is `pv.bring_down` or `pv.all_zero` instead, so the least is 1 + 1.
+- `copy`: 0 to 9. Why: a digit or a carry moved unchanged.
+- `pv.all_zero`: {0}. Why: a column of zeros.
+- `pv.bring_down`: 1 to 9. Why: a nonzero digit brought down.
+- `pv.combine`: the multiples of 50 from 100 to 3,000. Why: a declared superset: every value is at most the bound shown under Observations, and the type's results exceed the board's 0 to 199, so only its count enters the ranking (note 78 rule 4).
+- `pv.compose`: the multiples of 100 from 100 to 3,000. Why: a declared superset: every value is at most the bound shown under Observations, and the type's results exceed the board's 0 to 199, so only its count enters the ranking (note 78 rule 4).
+- `pv.digit_up`: 1 to 10. Why: a digit raised by one when rounding up.
+- `pv.half_unit`: {50}. Why: half of the unit rounded to.
+- `pv.ones`: 0 to 9. Why: the ones digit of a column sum.
+- `pv.tens`: 1 to 2. Why: the carry of a column sum.
+- `pv.zero_out`: {0}. Why: a place zeroed by rounding.
+
+**Chart** (note 79 §2.2; `tools/prove.py` `chart`; columns and keys by `tools/chart.py`). Up to 7 numbers are written in, over 4 columns. A key's row follows note 79's order. A key is in the answer row when `pv.compose` reads it at every occurrence. That holds for the column's last product (`pv.ones`, `pv.bring_down`, `pv.all_zero`, `copy`, and a difference with no later regroup). `pv.tens` goes to the carry row, and `pv.add_ten` and `sub.lend` go to the regroup row. Every other key goes to the working row (a sum that a carry may follow). A replay refuses a product under an unstated key, an answer-row key that `pv.compose` does not read, and a column holding more products in a row than stated.
+
+*Not yet argued.* The cell counts per column and row below are the most the cells' replays show. This proof does not derive them from the trace's shape column by column. The translation review is asked to check them.
+
+| Column | Cells per row |
+|---|---|
+| 0 | answer 7 |
+| 1 | answer 7 |
+| 2 | answer 7, working 5 |
+| 3 | answer 4, carry 3, working 1 |

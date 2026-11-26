@@ -53,17 +53,20 @@ def main():
         a["written_anchor"] = atom
         return a
 
-    an = construct.anchor_order(R, construct.atom_of(spl), write, P)
+    # note 77 rule 3: a decision's Θ is the sampled bank's input tuples plus its declared domain
+    inputs = construct.decision_inputs([q for q in bank if not q.get("written_anchor")], P)
+    an = construct.anchor_order(R, construct.atom_of(spl), write, P, inputs=inputs)
     written = an["problems"]
     for q in written:
         (bdir / f"{q['id']}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
         rule = q["family"].split(":", 1)[1]
         fams.append({"id": q["family"], "givens": list(q["givens"]), "requested": f"the result of one step of {rule}",
                      "params": {}, "fixed": {}, "checker": q["family"], "method": None,
-                     "written": "anchor written where missing (P step 4)"})
+                     "written": "anchor written where missing (P step 4)",
+                     **({"theta": q["theta"]} if "theta" in q else {})})
     fpath.write_text(json.dumps(fams, indent=1, ensure_ascii=False) + "\n")
     (PROC / "split.json").write_text(json.dumps(spl, indent=1) + "\n")
-    (PROC / "anchors.json").write_text(json.dumps({"order": an["order"], "anchors": an["anchors"]}, indent=1) + "\n")
+    (PROC / "anchors.json").write_text(json.dumps({"order": an["order"], "anchors": an["anchors"], "constant": an["constant"]}, indent=1) + "\n")
     print(f"{len(spl['atoms'])} atoms, {len(an['order']) - len(written)} anchored by sampled problems, {len(written)} anchors written")
 
 
@@ -168,6 +171,14 @@ SAY = {
     "test.is_equal": lambda v, r: f"the relation is {v[0]}: {'equal' if r else 'not equal'}",
 }
 
+# A decision is one production whatever it picks (note 77): its reason is the one written for the option
+# its result is (the table above keeps one entry per option, under the names productions.py MERGED keeps).
+_BY_OPTION = {}
+for _old, (_canon, _pick) in P.MERGED.items():
+    if _old in SAY:
+        _BY_OPTION.setdefault(_canon, {})[_pick] = SAY.pop(_old)
+# An option no entry covers takes the general reason below, like a rule not listed.
+
 
 def single_step(key, st, bank):
     qid, method = key
@@ -194,8 +205,9 @@ def single_step(key, st, bank):
     nums = set(re.findall(r"\d[\d,]*(?:\.\d+)?", json.dumps([givens, st["result"]], ensure_ascii=False).replace(",", "")))
     said = set(x.replace(",", "") for x in re.findall(r"\d[\d,]*(?:\.\d+)?", st["reason"]))
     vals = [givens[f"in{i}"] for i in range(len(st["inputs"]))]
-    if st["rule"] in SAY:
-        step["reason"] = SAY[st["rule"]](vals, st["result"])
+    say = SAY.get(st["rule"]) or _BY_OPTION.get(st["rule"], {}).get(st["result"] if isinstance(st["result"], str) else None)
+    if say:
+        step["reason"] = say(vals, st["result"])
     elif st["rule"].startswith("rel.") and st["rule"][4:] in teacher.REL_WHY:
         step["reason"] = "the clause reads: " + teacher.REL_WHY[st["rule"][4:]](st["result"])
     elif said <= nums and not re.search(r"\b(the (total|candidate|number|area|parts|sides|wholes|terms|minutes|hours|best|first|second|third|lower|middle|upper|next|base)|that|these)\b", st["reason"]):

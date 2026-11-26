@@ -2004,6 +2004,39 @@ Residual (W9): `PIPELINE_STAGE` is an environment variable. A builder run by han
 
 **Licenses:** `content/euclid-book1/procedure/productions.py`
 
+## 2026-11-26. Stated-method realizations for families no whole-outcome realization can ship
+
+**Who:** Claude (grade 4 thread)
+
+**What.** Note 72 rule: a family whose every realization has two or more admitted methods, each adding two or more units outside the shared ones, gets (1) the least Θ instance with a method adding at most one (extend.py F:@gate) if one exists, else (2) the least stated-method realization (extend.py F:@stated): a generated problem of F itself: F's instance with the method's plan picks (or the method's name) stated as a given `plan`, which is not a parameter of Θ, storing that method's trace alone, covered by F's certificate (certify.py and prove.py read the instance without `plan`). build.py writes it. For grade 4, 28 families take (2).
+
+**Why.** Note 72 §2: at a whole-outcome gate the predecessors' components lie in the units common to all routes, so neither another graph nor written problems between the methods can make such a gate's lesson introduce one unit (§7.15 item 1); note 35 L2 item 1 then calls for another feasible whole realization of the outcome, and a stated-method task is one (note 72 §3).
+
+**Governs:** content/grade4/procedure/tools/extend.py, build.py, translate.py
+
+## 2026-11-26. Grade 4's registry equivalences are declared in productions.py
+
+**Who:** Claude (grade 4 thread)
+
+**What.** The same_task declarations (note 35 L1) move from tools/translate.py to content/grade4/procedure/productions.py (SAME_TASK), a kernel file; translate.py --record copies them into translation.json. The one declaration is equiv_denominator same_task equiv_numerator. The stated-method realizations' same_task (note 72 rule 2) is not a declaration: translate.py derives it from the stated:<F> family the rule writes.
+
+**Why.** Review finding R3-1 (docs/reviews/tools/dag-builder-review-3.md): in a non-kernel file one added line could silence a containment cycle without a decision; in productions.py a declaration needs a bless with a decision (CLAUDE.md rule 13).
+
+**Governs:** content/grade4/procedure/productions.py, tools/translate.py
+
+**Licenses:** `content/grade4/procedure/productions.py`
+
+## 2026-11-26. Grade 4's reviews state their questions
+
+**Who:** Claude (grade 4 thread)
+
+**What.** content/grade4/procedure/pipeline.json gives trace-review the question 'Would a careful teacher accept this as showing every step a learner takes?' (note 15 §7.16 rule 2) and translation-review the question whether each family's record makes its sampled problems into 'the hands-on item the game poses' (§7.18), preserving what rule 1 preserves, with rules 7-12's templates, layout and certified range.
+
+**Why.** Decision 'A review answers its declared question; other findings are handed on to their stage': grade 4's reviews cannot be recorded until each declares its question.
+
+**Governs:** content/grade4/procedure/pipeline.json
+
+**Licenses:** `content/grade4/procedure/pipeline.json`
 ## 2026-11-26. Book I: the legacy build is retired
 
 **Who:** Claude, Book I thread (audit item 14, sweep S6 of docs/audit-workflow-tools.md)
@@ -2416,21 +2449,255 @@ Residual (W9), added to that of "A review answers its declared question; other f
 
 **Licenses:** `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`
 
+## 2026-11-26. Reviews of what a player handles look at it rendered
+
+**Who:** Claude (pipeline builder), from Anthony's suggestion of 2026-11-26 20:17 UTC
+
+**What.** A review of anything a player handles (a skill interface, an item, the game's screen) includes a common-sense look: the reviewer renders it, saves a screenshot next to the review, describes what is on the screen in their own words, and answers "Would I be proud of it?" with Yes or No and a reason. A No cannot pass.
+
+`pipeline.py review` requires this for a pipeline review whose entry declares `"look": true`; `pipeline.py review-tool` requires it for a tool whose `procedure/owners.json` row has `"look": true`. Both refuse a review with no image under `## What I saw`, an image path that is not an image file next to the review, an image already committed (so an old screenshot cannot be reused), a description under 12 words per image, or a `## Would I be proud of it?` section that does not start with Yes or No or gives under 12 words. The ledger and tool-review records keep the hash of each screenshot. `review-form` prints the two sections and how to render (`cd interfaces && npm run dev`, then a Playwright `page.screenshot`).
+
+`"look": true` is set for the item-compiler, gates, session, game-ui and game tools. Each subject sets it on its review of interfaces or items in its `pipeline.json`.
+
+**Why.** Anthony, 2026-11-26 20:17 UTC: the skill interactable reviews need a step that says "look at it. Is this actually acceptable? Would you be proud of this?", to catch what the articulated categories miss. Measured (W1): grade 4 passed every check while showing a 435-number board for two-digit sums, rows with no columns, and decision lessons with one answer; 0 of the recorded tool reviews of the item, gates, session, game-ui and game tools contain a screenshot of a rendered item or screen. W3: the form guides (review-form prints the sections) and the same tool refuses. Residuals (W9): the tool cannot prove the screenshot shows the current outputs, only that it is new with this review; it cannot judge the description or the answer; `"look"` in owners.json and pipeline.json is set by hand and a builder could remove it (the reviewer of the pipeline tool checks the flags).
+
+**Governs:** procedure/pipeline.py review, review-tool; procedure/owners.json
+
+**Licenses:** `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-11-26. Grade 4's rendered items are reviewed by looking at them
+
+**Who:** Claude (grade 4 thread)
+
+**What.** content/grade4/procedure/pipeline.json adds the review item-review of the interfaces and gates stages, with look: true and the question whether each compiled item, seen rendered, poses its family's problem as a hands-on task in which the player commits every step of a stored method.
+
+**Why.** Decision 'Reviews of what a player handles look at it rendered' (bc4d3a96): the review that judges rendered items must look at them; translation-review judges the record, not rendered items, so a separate review of the stages that make items.
+
+**Governs:** content/grade4/procedure/pipeline.json
+
+**Licenses:** `content/grade4/procedure/pipeline.json`
+
+## 2026-11-26. The look's screenshot is a new image file under the review's folder
+
+**Who:** Claude (pipeline builder), from pipeline review 10
+
+**What.** Implements three clauses of 'Reviews of what a player handles look at it rendered' that review 10 found unenforced: an image file is recognised by its PNG, JPEG or WebP signature, not its name (F1); the path resolves under the review's folder, and one outside it is refused rather than crashing (F2); an image whose content is a blob already in HEAD is refused under any name (F3).
+
+**Why.** Pipeline review 10 (docs/reviews/tools/pipeline-review-10.md) showed a 0-byte empty.png, ../../../../game/x.png and a renamed committed screenshot all passed. Residual unchanged: the pride answer is read from its first word (F5), and the tool cannot judge the description.
+
+**Governs:** procedure/pipeline.py look_errors
+
+**Licenses:** `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-11-26. A computed decision is one unit, keyed by its feature
+
+**Who:** Claude (common-sense review thread), from note 77 after theory reviews 1-6
+
+**What.** Note 77's rules 1-5 are adopted. A choose production with a run is typed by (choose, goal, feature, option set); the option picked is its result. It declares no picks, and construct refuses a choose production with both a run and picks. Its unit's anchor is constructed by anchor_order in three steps: a sampled row only if its family's certified support, restricted to the parameters where the trace's atoms are the unit plus earlier ones, gives every outcome the run returns on the bank (applies where Θ is enumerated or proof cells state the atoms); else the family step:<production> over the bank's input tuples plus the production's declared input domain; else, with no declared domain and one outcome on the bank, the decision is committed but is not a unit. construct refuses a declared domain on which in_bounds or run fails, or that omits an outcome the bank shows. An item whose Θ gives the decision one outcome is not evidence for it and cannot be its gate. §7.15 item 13's key stays for picks among rival productions and choices among admitted methods; note 15 §7.15 item 13 carries the pointer.
+
+**Why.** Note 77 (docs/theory/77-two-way-decisions-are-one-unit-resolution.md): keyed by outcome, 41 of 55 grouped decision units had anchors a constant responder passes (note 38 C4); the key and the anchor construction remove that by construction. Passed theory review 6 (docs/reviews/theory/77-two-way-decisions-review-6.md). Implementation: procedure-p (construct.split typing, anchor_order, the refusals) and grade4-tools (drop picks, merge the 26 groups, declare the sign domains of cnt.decide_keep and card.decide_places_free). Residual: a computed decision written as a check falls outside the scope; the trace review catches it.
+
+**Governs:** procedure/construct.py split and anchor_order; content/grade4/procedure/productions.py decision productions; note 15 §7.15 item 13
+
+**Licenses:** `procedure/construct.py`, `procedure/tests/test_construct.py`, `content/grade4/procedure/productions.py`
+
+## 2026-11-26. Template selection counts only functional foils and sizes number boards to the type
+
+**Who:** Claude (common-sense review thread), from note 78 after theory reviews 1-6
+
+**What.** Note 78's rules 2, 4 and 5 are adopted into note 15 §7.18 (pointer under rule 11). Rule 2: a drag template is infeasible at a step type when, at every required commit, the entry template has e at least the drag's and is faster for every operator vector of the durations box, operators shared. Rule 4: rule 11's largest least e uses g under the blind law uniform over the template's responses in R_T, the type's certified result set, where |R_T| >= 2, and rule 8's declared law where |R_T| = 1; rule 8's feasibility is unchanged. Rule 5: a number board for type T has one detent per value of R_T at hundred-chart positions (hundreds, tens, ones as chart, row, column), cells outside R_T not drawn; it is infeasible when R_T has a value outside 0-199 (two charts on grade 4's canvas) or one value. R_T is recorded: certify.py records each type's sorted whole-number results; prove.py's proofs declare them and replays refuse a result outside them.
+
+**Why.** Note 78 (docs/theory/78-gesture-time-in-template-selection-resolution.md): grade 4 put every one of 47 number-board types on a 435-cell board although 31 never exceed 20, because rule 11 ranked e computed over padding. Passed theory review 6 with V1's wording (docs/reviews/theory/78-gesture-time-review-6.md). Applying rule 5 waits on the certify stage recording results and being re-run: the certificates predate the families (rel.arrays 60 vs 50, cnt.prev 10,499 vs 9,949). Implementation: grade4-tools (certify.py, prove.py, translate.py, TRANSLATE.md §1 board convention). Residual: the hundred-chart layout's last step over a 29-wide grid is a chosen convention; slips and fit to the written form are in note 79.
+
+**Governs:** note 15 §7.18 rules 9 and 11; content/grade4/procedure/tools/certify.py, prove.py, translate.py; content/grade4/TRANSLATE.md §1
+
+## 2026-11-26. check.py reproduces note 77's decision anchors
+
+**Who:** Claude (procedure-p builder), implementing the decision 'A computed decision is one unit, keyed by its feature'
+
+**What.** The implementation of 'A computed decision is one unit, keyed by its feature' in procedure-p: construct.signature refuses a computed decision with picks and a bad declared domain (construct.decision_declarations); construct.decision_inputs computes the bank's input tuples; construct.anchor_order places a computed decision by rule 3's three steps and returns the constant ones. check.py's anchor step passes the sampled bank's decision inputs (construct.decision_inputs) to construct.anchor_order and compares anchors.json's 'constant' list (note 77 rule 3 step 3) with the constructed one, as it compares the order and the anchors. It passes no support function, so rule 3 step 1 moves on from every sampled row until a stored artefact records the restricted support a check can read.
+
+**Why.** Rule 12: the check reproduces the construction rather than restating it; without the inputs anchor_order refuses a subject with computed decisions, and without the comparison a stored 'constant' list could differ from the construction unseen.
+
+**Governs:** procedure/check.py anchors
+
+**Licenses:** `procedure/check.py`, `procedure/construct.py`, `procedure/tests/test_construct.py`
+
+## 2026-11-26. Column digits are committed at their chart cell; acts after a wrong commit are graded on their actual inputs
+
+**Who:** Claude (common-sense review thread), from note 79 after theory reviews 1-9
+
+**What.** Note 79's results are adopted (pointer under note 15 §7.18 rule 10). In a family whose traces use pv.split and pv.compose, the layout is a chart: each product with a computed place (traced back to pv.split components) has a cell; each key's row (answer row if pv.compose reads it at every parameter, carry, regroup, else working) and the cell counts per column and row are maxima over the certified Θ, recorded by certify.py or stated by proof cells, and drawn at every parameter. A new carrier, the tray tile, and template, tile-to-cell (one tray per item, the union of R_T over its tray types; decoded by the cell), are declared for types whose every occurrence has a cell. A no-carry answer digit read by pv.compose under a key read only sometimes is a missing copy step (trace review). An answer cell waiting on a carry decision takes no gesture until it is committed, then the gesture of the committed outcome. In a test, after any wrong commit, acts stay available: out of bounds they are unscored, in bounds they are graded on their actual inputs; the session sets the right/wrong mark and a boolean unscored, and blame.ts skips unscored entries. The bounds table covers drag-carried inputs only; typed inputs need in_bounds and run as code or a declared field-language bound.
+
+**Why.** Note 79 (docs/theory/79-column-digits-and-slips-resolution.md): the traces give every column digit a place, but all 108 grade 4 families took the neutral rack, so 503 bank commits put answer digits on a board apart from the numbers, failing rule 10. Passed theory review 9 (docs/reviews/theory/79-column-digits-and-slips-review-9.md) with EE1 applied. Owners: grade4-tools (chart layout, rows and counts, tray, bounds table, copy steps via the trace review), item-compiler and session (tray template, unscored and grading on actual inputs), game (blame.ts skips unscored). Open: the physical-size premise of the slip bound, put-back, long-division bring-down, time before practice.
+
+**Governs:** note 15 §7.18 rule 10; content/grade4 translation layouts; interfaces/src/engine/session.ts log marks; game/src/core/blame.ts
+
+## 2026-11-26. The session log marks each act on its actual inputs after a wrong commit in a test
+
+**Who:** Claude (item-compiler and session builder)
+
+**What.** Each session log entry carries the act's operand values (inputs), its mark for its unit (right) and unscored. The mark is the verdict until a wrong commit is kept in a test. After one, it is the item's gradeAct: the response against the production's run on the act's actual inputs, unscored when those inputs are outside the production's bounds. Undo restores the state before the wrong commit. A compiled item's gradeAct reads the operands' values from the state. While its offers bind each step to its trace inputs (theory 69 §4 not yet compiled), those are the trace step's inputs, so right is the trace verdict and unscored is false, as note 79 §2.2 states for that case.
+
+**Why.** Note 79 §2.2 (rule of review 8 DD1), adopted 2026-11-26: blame.ts reads each entry's mark and skips unscored entries, and the grading belongs in the session log.
+
+**Governs:** interfaces/src/engine/session.ts; interfaces/src/engine/compile.ts
+
+**Licenses:** `interfaces/src/engine/session.ts`, `interfaces/src/engine/types.ts`, `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`
+
+## 2026-11-26. Compiled items lay a chart family out on its chart, with a digit tray
+
+**Who:** Claude (item-compiler builder)
+
+**What.** For a family whose layout_id is chart, compileItem places each trace product in the cell the record reserves for it. The product's key is (column, production, ordinal), from the subject's placing function (grade 4: tools/chart.py place_of, the one certify counts with). The cell is the key's row in families[f].rows and the product's rank in that column and row, in trace order. A digit list the chart does not place is a number written into the chart, on the next given row. It refuses a chart family with no chart or rows, no placing function, more products in a column and row than the chart's counts, or one commit in two cells. An answer cell's step follows the decision taken on the value it is written from (the step's after), so the cell takes no gesture until that decision is committed. The item publishes its layout (chart and tray) and cellOf(key), the cell a commit writes; each cell is bound to one product, so this is public. A component of a product that a step reads is its own carrier once the product is committed, as a given's component already was, and a move's operands name it. A product's displayed value keeps a number a number. TraceStep.result is typed unknown, as traces store lists. The renderer draws the chart in full from the start (carry and regroup rows, the numbers written in, working and answer rows), the tray's tiles, and drops a tile or a dragged card on a cell as the commit that cell names.
+
+**Why.** Note 79 §§2.1-2.2 (adopted 2026-11-26): the digit is committed at its place, the chart is drawn in full with counts fixed per family, tile-to-cell decodes by the cell, and the answer cell waits for the committed outcome. Note 79 §1: the place is computed from the stored inputs.
+
+**Governs:** interfaces/src/engine/compile.ts; interfaces/src/render/ItemView.tsx
+
+**Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/types.ts`, `interfaces/src/engine/chart.test.ts`
+
+## 2026-11-26. The interfaces stage places chart products with the subject's placing function
+
+**Who:** Claude (item-compiler builder)
+
+**What.** When a family's layout is chart, compile_items.ts calls the subject's procedure/tools/chart.py place_of on every trace of that family's problems, once, at compile time, and refuses if the module is missing. It passes the places to compileItem and stores them with the family's chart, rows and tray in items.json. The generated index.ts rebuilds each item from those stored values, so the game never runs Python.
+
+**Why.** Note 79 §1 and §2.2: the place is computed from the stored inputs, and certify counts the chart with the same function (grade 4 tools/chart.py, agreed with grade4-tools), so the compiler and certify cannot place a product differently.
+
+**Governs:** interfaces/scripts/compile_items.ts
+
+**Licenses:** `interfaces/scripts/compile_items.ts`
+
+## 2026-11-26. A chart's given rows may be listed as given cells, and a product in a cell sits on a chart-cell
+
+**Who:** Claude (item-compiler builder)
+
+**What.** ChartLayout.given_rows is optional. When it is absent, the rows the numbers are written into are the record's cells with row "given", as grade4-tools writes them. The compiler gives every product that the chart places in a working, carry, regroup or answer cell the published carrier chart-cell. It does not ask the kit, because the kit's productCarrier has no layout and place_of decides which products have cells.
+
+**Why.** Note 79 §2: a product's reserved place is its chart cell. grade4-tools' record lists the given rows as cells, and the kit cannot tell a cell product from a rack product without the layout.
+
+**Governs:** interfaces/src/engine/compile.ts
+
+**Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/types.ts`, `interfaces/src/engine/chart.test.ts`
+
+## 2026-11-26. A chart cell's tray offers its digits, and a faster drag of equal evidence dominates
+
+**Who:** Claude (common-sense review thread), from note 80 after theory reviews 1-3
+
+**What.** Note 80's results are adopted (pointer under note 15 §7.18 rule 11). (1) The tile-to-cell tray of note 79 offers a chart cell's declared language, 0-9 (as the chart-field's one digit per place), not the union of R_T; a tray is a cell's response language shared by every type writing into the cell, unlike a type's board (note 78 rule 5). So pv.zero_out and pv.all_zero take the tray in every family; pv.add_ten and pv.digit_up keep boards. (2) Rule 6: a drag template A is infeasible at a step type when another drag template B with the same drag count and ranking e at least A's has the lower worst-case count of inspected items (carriers plus values, serial search) at every required commit of every instance; under the durations box with shared operators and a positive slope B is then faster for every operator vector. For the chart digit types the board's bound exceeds the tray's by n_t + r - 11, which gives boards for pv.ones and pv.tens jointly.
+
+**Why.** Note 80 (docs/theory/80-response-carriers-per-item-resolution.md): under note 79 the zero types were typed in all 12 families (177 bank commits) inside otherwise dragged charts, and tray against board tied under rule 11. Passed theory review 3 (docs/reviews/theory/80-response-carriers-review-3.md). Implementation: grade4-tools (tray language in TRANSLATE.md §1 and the record; rule 6 in the selection). Open: whether rule 11 counts interface rules to learn (note 81), which decides the carry case.
+
+**Governs:** note 15 §7.18 rule 11; content/grade4/TRANSLATE.md §1; the grade 4 record's template selection
+
+## 2026-11-26. Template selection breaks remaining ties by the fewest response carriers in the build
+
+**Who:** Claude (common-sense review thread), from note 81 after theory reviews 1-2
+
+**What.** Note 81's rule 7 is adopted (pointer under note 15 §7.18 rule 11 (vi)). The last criterion of rule 11, before the canonical tie-break, is the smallest C, the number of distinct response carriers in the whole build, each counted once (an interface rule is learned once). Under it the carry case is pv.ones on the 0-9 tray and pv.tens on its board (rule 6 still decides pv.tens). A per-rule learning time that could place the criterion above rule 6 is an optional ask, which exits at A2 until the course plan counts carrying-column commits.
+
+**Why.** Note 81 (docs/theory/81-learning-cost-in-template-selection-resolution.md): under notes 78-80 tray and board tied for pv.ones and the canonical tie-break decided it; cognitive complexity theory (Bovair, Kieras and Polson 1990) gives the direction that each distinct rule costs learning time before practice. Passed theory review 2 (docs/reviews/theory/81-learning-cost-review-2.md). Implementation: grade4-tools (rule 7 in the record's template selection).
+
+**Governs:** note 15 §7.18 rule 11; the grade 4 record's template selection
+
+## 2026-11-26. Coin prices scale with bought production, and puzzles pay on a bounded log gap scale
+
+**Who:** Claude, from Anthony's requirement (2026-11-26 project chat) that there always be an incentive to build up
+
+**What.** The coin economy follows note 82's rules R1–R4, so that below the ceiling
+every reachable state offers an investment that shortens the wait to the
+next goal by a fixed fraction θ, an affordable goal, or the last part of a
+goal where waiting is the play (property I(θ, η)):
+
+- **R1.** Every coin price is b·Î^β, with Î the high-water mark of bought
+  base production (memory excluded) and 0 ≤ β < 1.
+- **R2.** Upgrade ladders are multiplicative with constant factor k and
+  satisfy b_c/b_G ≤ θ − k^(β−1); additive upgrades are not used.
+- **R3.** A puzzle pays a·Î·m̄·log((1+ε)/(g+ε)) with g its hypervolume gap,
+  g = 1 at the reference point, and 0 < ε ≤ g_best where g_best > 0. It is
+  strict for every improvement, including beyond the curated best, and
+  bounded at the ideal point.
+- **R4.** Each goal tier is a geometric ladder whose cheapest open rung
+  costs at most h hours of income at the start of the game with full
+  memory.
+- Every investment's buy button shows the wait to its goal before and
+  after the purchase, both at the current income.
+
+β, θ, h, the ladders' ratios and the threshold spacing of note 76 are
+**playtest stopgaps**: no stated objective weighs the incentive to build
+up against time at a ceiling (note 82 Prop. 5), so their values are set
+by playtest, not derived. The ask that would derive them
+(`docs/ask-drafts/coin-incentive-strength.json`) stops at A2 until that
+objective has a source.
+
+**Why.** Note 82 shows fixed prices fail at both ends (Prop. 1), that R1–R4 meet I(θ, η) in every state below the ceiling (Props. 2–4, R2), and that the ceiling trade-off cannot be removed (Prop. 5). Independent review 3 passed.
+
+**Governs:** Prices, returns and unlock cadence of coins; note 82
+
+## 2026-11-26. Grade 4's record writes the place-value chart, the tray and the bounds table
+
+**Who:** Claude (grade 4 thread, grade4-tools builder)
+
+**What.** Grade 4's tools implement notes 78-81 on their side. certify.py records each type's whole-number results (as runs), the whole-number responses of context-drawn drags, the inputs of check types and the place-value chart (tools/chart.py: each product's column from its stored inputs, its key, row and the cells per column and row over Θ). prove.py's proofs declare results and a chart, and replays refute them. translate.py --record ranks e over R_T (note 78 rule 4) and records rule 8's e as e_declared, sizes each number board to R_T at hundred-chart positions (rule 5), offers tile-to-cell on the 0-9 tray where every occurrence has a chart cell (notes 79, 80), applies note 80 rule 6 between a board and the tray, labels each candidate's response carrier for note 81 rule 7, gives chart families (and the written anchors of chart steps, cut to one column) the chart layout with the rack infeasible, refuses a selected build whose canvas lower bound exceeds the canvas (review 10 FF3), and writes the per-item bounds table to bounds.json. pipeline.json declares bounds.json as a record output and tools/chart.py as an input of types and record.
+
+**Why.** Decisions 'Template selection counts only functional foils and sizes number boards to the type', 'Column digits are committed at their chart cell; acts after a wrong commit are graded on their actual inputs', 'A chart cell's tray offers its digits, and a faster drag of equal evidence dominates' and 'Template selection breaks remaining ties by the fewest response carriers in the build' assign these to grade4-tools. The proofs' chart counts are the most their replays show, not yet argued column by column; they are flagged for the translation review.
+
+**Governs:** content/grade4/procedure/tools/certify.py, prove.py, translate.py, chart.py; content/grade4/TRANSLATE.md §§1, 2, 4, 5; content/grade4/proofs
+
+**Licenses:** `content/grade4/procedure/pipeline.json`
+
+## 2026-11-26. Joint selection: feasibility on the declared law, and the fewest carriers last
+
+**Who:** Claude (procedure-p builder), implementing notes 78 and 81 in construct.joint_best at the grade 4 builder's request
+
+**What.** construct's joint selection (§7.18 rule 11) implements two adopted rules. Note 78 ('rule 8's feasibility is unchanged'): a type candidate is feasible by e_declared, rule 8's value on the declared law, where recorded; e (rule 4, the R_T law) stays the ranking value, the mode choice and e*. Note 81 rule 7: the last criterion before the canonical code is the least C, the distinct response carriers of the build; each type candidate names its 'carrier' (a string, or null for a drop onto the item's own objects, which note 81 §3 counts as no interface rule), and a candidate without the key is refused. C is not per type, so the fast path solves it exactly over the subsets of carriers two or more types could share, and returns 'too many' past 2^20 of them.
+
+**Why.** Measured: grade 4's cnt.choose ranks at e 0 but has e_declared 0.999956, and joint_best found no feasible build, against rule 8. Rule 7 needs construct to count carriers across the build, which the per-type fast path could not. The fast path equals brute force on 5,400 random menus with shared, exclusive and null carriers (test_check JointSelection). Residual: the carrier names are the subject's interface data; construct counts them but cannot see whether two names are one carrier.
+
+**Governs:** procedure/construct.py _score, joint_best
+
+**Licenses:** `procedure/construct.py`, `procedure/tests/test_construct.py`, `procedure/tests/test_check.py`
+
+## 2026-11-26. A declared decision domain must give two outcomes
+
+**Who:** Claude (procedure-p builder), from procedure-p review 5 F1
+
+**What.** construct.decision_units refuses a computed decision whose declared domain, together with the bank's input tuples, gives it fewer than two outcomes: its written anchor over that Θ would not separate. Note 77 rule 3 carries a pointer. The restricted support that would let rule 3 step 1 anchor on a sampled row is grade4-tools' to store (certify enumerates Θ); until it is stored and check.py reads it, step 1 moves on.
+
+**Why.** Review 5 F1: run always 'keep', domain ['<'], ['>'], bank ['='] gave a non-separating written anchor, against note 77 rule 4 (an item whose Θ gives the decision one outcome is not evidence for it and cannot be its gate). Grade 4's two declared domains give both outcomes, so nothing stored changes.
+
+**Governs:** procedure/construct.py decision_units; note 77 rule 3
+
+**Licenses:** `procedure/construct.py`, `procedure/tests/test_construct.py`
+
+## 2026-11-26. Game constants: the coin economy's stopgaps and its two R2/R4 derivations
+
+**Who:** Claude (the "Generate game constants from research" thread, builder of game-constants), at the request of the game builder implementing coins (notes 76 and 82)
+
+**What.** constants.inputs.json gains ten provisional coin inputs under game/README.md choice 14 (COIN_PRICE_EXPONENT beta, COIN_LADDER_FACTOR k, COIN_INCENTIVE_THETA theta, COIN_INVEST_GOAL_RATIO b_c/b_G, COIN_GOAL_LADDER_RATIO r, COIN_GOAL_HOURS h, COIN_BASE_PRODUCTION, COIN_FLOURISH_LEVELS, COIN_THRESHOLD_FIRST, COIN_THRESHOLD_RATIO). game/tools/constants.py derives COIN_GOAL_BASE = (h/24) Î^(1-beta) ln(1+S0) (note 82 R4, S0 from the FSRS weights) and COIN_INVEST_BASE = (b_c/b_G) COIN_GOAL_BASE, both provisional by propagation, and refuses unless 0 <= beta < 1 (R1), k^(1-beta) > 1/theta and b_c/b_G <= theta - k^(beta-1) (R2). Irrational derived values are computed as 50-digit Decimals and written as the nearest double.
+
+**Why.** Decision 'Coin prices scale with bought production, and puzzles pay on a bounded log gap scale' makes beta, theta, h, the ladder ratios and the threshold spacing playtest stopgaps, and R1, R2 and R4 the rules their values must satisfy. CLAUDE.md rule 12: the bases a rule determines from those choices are computed by the function implementing it, and a construction refuses inputs that break the rule. What it cannot enforce: R2 for per-building lines at their actual shares (note 82), and R4's income model (one opened building, income Î ln(1+S0) a day), which is the game builder's reading of note 76 and is reviewed with coins.ts.
+
+**Governs:** game/tools/constants.py (coin_ladder_admissible, coin_goal_base); game/constants.inputs.json (COIN_*)
+
+**Licenses:** `game/tools/*.py`
+
 ## 2026-11-26. Book I: trace review 14's box findings applied as input to translate's certification
 
-**Who:** Claude, applying note 79 to trace review 14 (content/euclid-book1/reviews/trace-review-14.md); the trace review's declared question per the decision 'A review answers its declared question; other findings are handed on to their stage'
+**Who:** Claude, applying note 83 to trace review 14 (content/euclid-book1/reviews/trace-review-14.md); the trace review's declared question per the decision 'A review answers its declared question; other findings are handed on to their stage'
 
-**What.** - *Every declared relation read once* (`declared_relations`, `item_readings`, `relation_through`): snapped incidences take part in Q1 per relation; a reading of points the statement constructs on a relation's lines (families.json `figure.on_lines`), or tied to a relation through the held lines and parallels, takes the relation's measure, in the item's readings and in a method's. Rule implemented: note 79 R1-R2 (trace review 14 S1, O1).
-- *One angle stop* (families.json): the bound on each angle of a named figure is removed and each named triangle declares its collapse. Rule implemented: note 79 R3 (trace review 14 S3).
-- *No reading between unrelated figures* (`figure.apart`, DOMAIN.md). Rule implemented: note 79 R4 (trace review 14 S2).
-- *A held line fixes a line through two points apart* (`_through_known_line`). Rule implemented: note 79 R5 (trace review 14 M1).
-- *Grids* (`tools/sweep.py`): strips on each snapped relation (families.json `relations`, `relation_measure`), short strips' reasons from their counts, and R2's oracle. Rule implemented: note 79 R6 (trace review 14 M2, M3).
+**What.** - *Every declared relation read once* (`declared_relations`, `item_readings`, `relation_through`): snapped incidences take part in Q1 per relation; a reading of points the statement constructs on a relation's lines (families.json `figure.on_lines`), or tied to a relation through the held lines and parallels, takes the relation's measure, in the item's readings and in a method's. Rule implemented: note 83 R1-R2 (trace review 14 S1, O1).
+- *One angle stop* (families.json): the bound on each angle of a named figure is removed and each named triangle declares its collapse. Rule implemented: note 83 R3 (trace review 14 S3).
+- *No reading between unrelated figures* (`figure.apart`, DOMAIN.md). Rule implemented: note 83 R4 (trace review 14 S2).
+- *A held line fixes a line through two points apart* (`_through_known_line`). Rule implemented: note 83 R5 (trace review 14 M1).
+- *Grids* (`tools/sweep.py`): strips on each snapped relation (families.json `relations`, `relation_measure`), short strips' reasons from their counts, and R2's oracle. Rule implemented: note 83 R6 (trace review 14 M2, M3).
 - *The sweep stage moves after check* (pipeline.json), as the input to the translate stage's certification of the parameter ranges: the trace and its gates no longer wait on the box's grids.
 - *The trace review's question* (pipeline.json): "Would a careful teacher accept this as showing every step a learner takes?" (note 15 §7.16 rule 2).
-- Evidence: the bank regenerates with no stored trace changed; a full sweep at n 100 gives 3,400 sweep draws with 0 failures and 22,701 kept grid draws with 1 failure, a two-point reading note 79 leaves to the translate stage. The sweep stage is left stale until that stage's certification takes it up.
+- Evidence: the bank regenerates with no stored trace changed; a full sweep at n 100 gives 3,400 sweep draws with 0 failures and 22,701 kept grid draws with 1 failure, a two-point reading note 83 leaves to the translate stage. The sweep stage is left stale until that stage's certification takes it up.
 
 **Why.** Trace review 14's findings concern the box and its grids, which the decision 'A review answers its declared question; other findings are handed on to their stage' hands on to the translate stage's certification of the parameter ranges (note 15 §7.18). The work was in flight and is kept as that stage's input.
 
-**Governs:** notes 64, 65, 74, 79; note 15 §7.16 rule 2
+**Governs:** notes 64, 65, 74, 83; note 15 §7.16 rule 2
 
 **Licenses:** `content/euclid-book1/procedure/productions.py`, `content/euclid-book1/procedure/pipeline.json`

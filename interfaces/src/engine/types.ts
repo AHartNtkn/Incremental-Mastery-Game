@@ -89,13 +89,23 @@ export type Translation = {
   types: Record<string, { mode: "drag" | "entry"; template: string; min_evidence?: number }>;
   /** Recorded gate columns E_v (§7.18 rule 4): node -> other whole nodes executed on every admitted route. */
   columns?: Record<string, string[]>;
-  families?: Record<string, { layout_id?: string; support?: { method?: string; thetas?: Record<string, string | number>[]; cells?: { id: string; representative: Record<string, string | number> }[] } }>;
+  families?: Record<string, { layout_id?: string; chart?: ChartLayout; rows?: Record<string, ChartCell["row"]>; tray?: unknown[]; support?: { method?: string; thetas?: Record<string, string | number>[]; cells?: { id: string; representative: Record<string, string | number> }[] } }>;
 };
 
 /** A visible object (note 15 §7.18 rules 7, 13): what the player sees, never what the model knows.
  *  `origin` says where its content comes from: `given:<name>`, `product:<product id>` (a commit's
  *  product), `floor:<kind>` (a declared floor effect), `goal`, or `prompt` (incidental text). */
-export type Carrier = { id: string; template: string; value?: string | number; origin: string };
+export type Carrier = { id: string; template: string; value?: string | number; origin: string;
+  /** The chart cell the carrier sits in (ChartLayout), or `row:<k>` for the k-th number written into
+   *  the chart; absent off a chart. */
+  at?: string };
+
+/** A chart the method writes into (theory/79 §2): drawn in full from the start, its cells fixed per
+ *  family (the maxima over the certified Θ), each the reserved place of one product. */
+export type ChartCell = { id: string; column: number; row: "given" | "working" | "carry" | "regroup" | "answer"; index: number };
+/** `given_rows`: the rows the numbers are written into; when absent, the given cells' rows. */
+export type ChartLayout = { columns: number; given_rows?: number; cells: ChartCell[] };
+export const givenRows = (c: ChartLayout) => c.given_rows ?? Math.max(0, ...c.cells.filter((x) => x.row === "given").map((x) => x.index + 1));
 
 /** A declared menu at a choice or recognition site (G8). */
 export type MenuDecl = {
@@ -164,6 +174,10 @@ export interface Item<S> {
   promptFor?(seed: number): string;
   /** Everything visible in state s (G12, G13). Computed from the state only: never from a checker. */
   display?(s: S): Carrier[];
+  /** The item's fixed layout beyond its carriers (theory/79 §2): the chart and the digit tray. */
+  layout?: { chart?: ChartLayout; tray?: string[] };
+  /** The chart cell a commit key's product goes to: public, since each cell is bound to one product. */
+  cellOf?(key: string): string | undefined;
   /** The sampled family this item realizes, and its instance at a parameter θ (G16). */
   family?: string;
   givensAt?(theta: Record<string, string | number>): S;
@@ -177,6 +191,11 @@ export interface Item<S> {
   /** The commit site a move tries (one trace step), for refusedPerSite; in a guided session the site
    *  is the directed step. */
   site?(s: S, m: Move): string;
+  /** The act graded on its actual inputs (theory/79 §2.2, rule of review 8 DD1): `inputs` are the
+   *  values the act's operands hold, `right` is whether the response is its production's `run` on
+   *  them, and `unscored` is set when they are outside the production's bounds. The session uses it
+   *  for every act after a wrong commit kept in a test. */
+  gradeAct?(s: S, m: Move): { inputs: unknown[]; right: boolean; unscored: boolean };
   /** A key such that two states with equal keys have the same offers, effects and grade from here on
    *  (the play tree below them is the same). Lets the guess rate of §7.18 rule 11 be counted exactly
    *  over a play tree too large to walk. */
@@ -191,7 +210,7 @@ export type TraceStep = {
   id: string;
   rule: string;
   inputs: string[];
-  result: string | number;
+  result: unknown; // as the trace stores it: a number, a word, a list (the digits by place), …
   reason: string;
   kind?: "op" | "decision" | "call";
   options?: (string | number)[];
@@ -226,6 +245,14 @@ export type LogEntry = {
   /** Units filled compactly inside this commit (MoveSpec.holes). */
   holes?: UnitId[];
   guide?: { step: number; revealAt: number; directed: boolean };
+  /** The values the act's operands held (theory/79 §2.2), when the item states them. */
+  inputs?: unknown[];
+  /** The act's mark for its unit (theory/79 §2.2): the verdict until a wrong commit is kept in a
+   *  test; after one, the act graded on its actual inputs (Item.gradeAct). Unset on glue entries. */
+  right?: boolean;
+  /** After a wrong commit kept in a test, the act's inputs are outside its production's bounds: it
+   *  carries no evidence for its unit, and blame skips it (theory/79 §2.2). */
+  unscored?: boolean;
 };
 
 export type Frame = {

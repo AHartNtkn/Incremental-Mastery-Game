@@ -17,7 +17,10 @@ implementing the rule a second time (note 56 §2).
                           §7.17 item 2)
   anchor_order(...)       the order of the atoms and an anchor per atom,
                           sampled problems first, written single-step anchors
-                          only where missing (§7.3 step 4)
+                          only where missing (§7.3 step 4); a computed
+                          decision by note 77 rule 3
+  decision_inputs(..)     the input tuples each computed decision takes on
+                          the bank (note 77)
   joint_best(...)         the joint selection of §7.18 rule 11
   enumerated_support(fam) every parameter θ of a finite declared set (§7.18
                           rule 12)
@@ -61,11 +64,137 @@ def signature(proc):
             f"Base: BASE is derived from the gestures (note 43 Q1), but productions.py declares a different set "
             f"(declared without a gesture: {extra}; gestures not declared: {missing}). "
             f"Bind BASE = {{k for k, p in PRODUCTIONS.items() if p.get('gesture')}} or delete it.")
+    decision_declarations(mod.PRODUCTIONS)
     mod.BASE = derived
     for name in ("READERS", "CHECKERS"):
         if not hasattr(mod, name):
             setattr(mod, name, set() if name == "READERS" else {})
     return mod
+
+
+# ---------------------------------------------------------------- computed decisions (note 77)
+
+def computed_decision(prod):
+    """A `choose` production with a `run`: its run computes the correct option from the inputs, so it is
+    typed by its production id (role, goal, feature, option set) and the option picked is its result
+    (note 77 rule 1). Method choices and picks among rival productions have no such run (rule 2)."""
+    return isinstance(prod, dict) and prod.get("role") == "choose" and "run" in prod
+
+
+def _key(x):
+    return json.dumps(x, sort_keys=True, ensure_ascii=False)
+
+
+def decision_declarations(productions):
+    """Refuse what note 77 §5 rules out in the declarations alone: a computed decision that also declares
+    `picks` (one production stands for the whole test, so the option is its result, not its key), a
+    `domain` on any other production, and a declared domain that is not a finite list of input tuples on
+    each of which `in_bounds` holds and `run` returns (rule 3, review 5 T1)."""
+    errs = []
+    for k, p in sorted(productions.items()):
+        if not isinstance(p, dict):
+            continue
+        if computed_decision(p) and "picks" in p:
+            errs.append(f"{k} has a run and picks: a computed decision is one production keyed by its feature, and the "
+                        "option it picks is its result (note 77 rule 1, §5); drop `picks` and merge the productions of "
+                        "the same test into one")
+        if "domain" not in p:
+            continue
+        if not computed_decision(p):
+            errs.append(f"{k} declares a domain, but only a choose production with a run takes one (note 77 rule 3)")
+            continue
+        dom = p["domain"]
+        if not isinstance(dom, (list, tuple)) or not dom or not all(isinstance(v, (list, tuple)) for v in dom):
+            errs.append(f"{k}: domain must be a non-empty list of input tuples (note 77 rule 3)")
+            continue
+        for v in dom:
+            v = list(v)
+            try:
+                ok = p["in_bounds"](v) if "in_bounds" in p else True
+            except Exception:  # a bound that raises does not admit the tuple
+                ok = False
+            if not ok:
+                errs.append(f"{k}: domain tuple {v} is outside its in_bounds (note 77 rule 3)")
+                continue
+            try:
+                p["run"](v)
+            except Exception as e:
+                errs.append(f"{k}: run fails on domain tuple {v} ({type(e).__name__}: {e}) (note 77 rule 3)")
+    if errs:
+        raise ConstructionError("Decision: " + "; ".join(errs))
+
+
+def decision_inputs(bank, P):
+    """{production: [input tuple, ...]} for every computed-decision step on the given problems' traces, in
+    bank order: the values its inputs take there (a given, an earlier step's result, '#k' a component of
+    a list). This is the Θ the bank shows (note 77 rule 3 step 2). Pass the sampled bank, not written
+    anchors. Refuses an input it cannot resolve to a stored value."""
+    out = {}
+    for q in bank:
+        for tr in q.get("traces") or []:
+            res = {}
+            for st in tr.get("steps") or []:
+                prod = P.PRODUCTIONS.get(st.get("rule"))
+                if computed_decision(prod):
+                    vals = []
+                    for ref in st.get("inputs") or []:
+                        ref, _, comp = str(ref).partition("#")
+                        kind, _, name = ref.partition(":")
+                        if kind == "given" and name in (q.get("givens") or {}):
+                            v = q["givens"][name]
+                        elif kind == "step" and name in res:
+                            v = res[name]
+                        else:
+                            raise ConstructionError(f"Decision: {q.get('id')}/{tr.get('method')} step {st.get('id')} input "
+                                                    f"{ref} is not a given or an earlier step, so its value is not stored")
+                        if comp:
+                            if not (comp.isdigit() and isinstance(v, list) and int(comp) < len(v)):
+                                raise ConstructionError(f"Decision: {q.get('id')} step {st.get('id')} input {ref}#{comp} names no component")
+                            v = v[int(comp)]
+                        vals.append(v)
+                    out.setdefault(st["rule"], []).append(vals)
+                if "id" in st:
+                    res[st["id"]] = st.get("result")
+    return out
+
+
+def decision_units(aof, P, inputs):
+    """For each atom that is one computed decision: its outcomes on the bank, its Θ for a written anchor
+    (the bank's input tuples, then the declared domain's, without repeats) and whether it is constant
+    (no declared domain and one outcome on the bank: committed on the trace but not a unit, rule 3
+    step 3). Refuses a declared domain whose outcomes omit one the bank shows (rule 3)."""
+    steps = {}
+    for t, a in aof.items():
+        steps.setdefault(a, []).append(t)
+    out = {}
+    for a, ts in steps.items():
+        if len(ts) != 1 or not computed_decision(P.PRODUCTIONS.get(ts[0])):
+            continue
+        t = ts[0]
+        prod = P.PRODUCTIONS[t]
+        if inputs is None:
+            raise ConstructionError(f"Anchor: {a} is a computed decision (note 77), so anchor_order needs the bank's "
+                                    "inputs: pass inputs=construct.decision_inputs(sampled bank, P)")
+        seen = list(inputs.get(t) or [])
+        outcomes = {_key(prod["run"](list(v))) for v in seen}
+        dom = [list(v) for v in prod.get("domain") or []]
+        if dom:
+            missing = outcomes - {_key(prod["run"](v)) for v in dom}
+            if missing:
+                raise ConstructionError(f"Decision: {t}'s declared domain omits outcomes the bank shows: "
+                                        f"{sorted(missing)} (note 77 rule 3)")
+        if dom and len(outcomes | {_key(prod["run"](v)) for v in dom}) < 2:
+            # rule 4: a Θ that gives the decision one outcome is not evidence for it and cannot be its gate
+            raise ConstructionError(f"Decision: {t}'s declared domain and the bank give it one outcome only, so no "
+                                    "anchor over them separates (note 77 rules 3-4); declare a domain on which its "
+                                    "run gives every option, or none")
+        theta, keys = [], set()
+        for v in seen + dom:
+            if _key(v) not in keys:
+                keys.add(_key(v))
+                theta.append(list(v))
+        out[a] = {"step": t, "outcomes": outcomes, "theta": theta, "constant": not dom and len(outcomes) <= 1}
+    return out
 
 
 # ---------------------------------------------------------------- port sorts (note 69 §§4-5)
@@ -267,7 +396,7 @@ def atom_of(split_record):
 
 # ---------------------------------------------------------------- anchors (§7.3 step 4)
 
-def anchor_order(rws, aof, write, P):
+def anchor_order(rws, aof, write, P, inputs=None, support=None):
     """Order the atoms so that each has an anchor: a bank problem whose atoms are that atom plus
     earlier ones. Sampled problems are used first: in each round, every atom that some (problem,
     method) row isolates on top of the atoms already placed is placed, in order of first use
@@ -277,17 +406,30 @@ def anchor_order(rws, aof, write, P):
     order), and its first such atom on the trace.
 
     A written problem whose atoms are not that atom plus atoms already placed is refused.
-    Returns {'order': [...], 'anchors': {atom: problem id}, 'written': [atoms], 'problems': [written problems]}."""
+
+    An atom that is one computed decision (note 77 rule 3; `inputs` from decision_inputs) is placed by
+    three steps. (1) A sampled row anchors it only if support(atom, row, placed) returns the outcomes the
+    row's family's certified support gives the decision, restricted to the parameters where the trace's
+    atoms are the decision plus placed ones, and those include every outcome its run returns on the bank;
+    support None, or returning None (no function computes the restriction), moves on to the next row.
+    (2) Otherwise it gets a written anchor, the family step:<production> over Θ: the bank's input tuples
+    plus the declared domain, set on the written problem as 'theta' (a different stored 'theta' is
+    refused). (3) With no declared domain and one outcome on the bank it is constant: committed on the
+    trace, not a unit, so it is neither ordered nor anchored and no row waits for it.
+    Returns {'order': [...], 'anchors': {atom: problem id}, 'written': [atoms], 'problems': [written problems],
+    'constant': [atoms]}."""
     keys = list(rws)
+    dec = decision_units(aof, P, inputs)
+    constant = sorted(a for a, d in dec.items() if d["constant"])
     arows = {}
     for k in keys:
         seq = []
         for t in rws[k]:
             a = aof.get(t)
-            if a is not None and a not in seq:
+            if a is not None and a not in seq and a not in constant:
                 seq.append(a)
         arows[k] = seq
-    atoms = sorted(set(aof.values()))
+    atoms = sorted(set(aof.values()) - set(constant))
     first_use = {}
     for i, k in enumerate(keys):
         for j, a in enumerate(arows[k]):
@@ -296,11 +438,20 @@ def anchor_order(rws, aof, write, P):
         if a not in first_use:
             raise ConstructionError(f"Anchor: atom {a} occurs on no trace")
     order, anchors, written, placed, problems = [], {}, [], set(), []
+
+    def separates(a, k):
+        """Note 77 rule 3 step 1: a sampled row anchors a decision only if its restricted support gives
+        every outcome the bank shows."""
+        if a not in dec:
+            return True
+        got = support(a, k, frozenset(placed)) if support is not None else None
+        return got is not None and dec[a]["outcomes"] <= {_key(x) for x in got}
+
     while len(placed) < len(atoms):
         new = {}
         for k in keys:
             rest = [a for a in arows[k] if a not in placed]
-            if len(rest) == 1 and rest[0] not in new:
+            if len(rest) == 1 and rest[0] not in new and separates(rest[0], k):
                 new[rest[0]] = k.split("/")[0]
         if new:
             for a in sorted(new, key=lambda a: first_use[a]):
@@ -313,6 +464,12 @@ def anchor_order(rws, aof, write, P):
         for k, a in ((k, a) for k in open_ for a in arows[k] if a not in placed):
             t = next(t for t in rws[k] if aof.get(t) == a)
             got = write(a, k, t)
+            if got is not None and a in dec:
+                # note 77 rule 3 step 2: the written decision anchor's Θ is constructed here, never typed
+                if "theta" in got and got["theta"] != dec[a]["theta"]:
+                    raise ConstructionError(f"Anchor: the problem written for {a} stores a theta that is not the bank's "
+                                            "input tuples plus the declared domain (note 77 rule 3 step 2)")
+                got["theta"] = dec[a]["theta"]
             if got is not None:
                 bad = [b for q in [got] for tr in q.get("traces") or [] for x in step_types(tr.get("steps") or [], P)
                        for b in [aof.get(x)] if b != a and b not in placed]
@@ -328,14 +485,32 @@ def anchor_order(rws, aof, write, P):
         else:
             raise ConstructionError(f"Anchor: no atom left can be anchored: no sampled problem isolates one and the subject "
                                     f"writes no single-step problem for any of {sorted(set(atoms) - placed)[:5]}")
-    return {"order": order, "anchors": anchors, "written": written, "problems": problems}
+    return {"order": order, "anchors": anchors, "written": written, "problems": problems, "constant": constant}
 
 
 # ---------------------------------------------------------------- translation: joint selection (§7.18 rule 11)
 
+def _feasible(c):
+    """Rule 8's feasibility, on the declared law (note 78: 'rule 8's feasibility is unchanged'). A
+    candidate that records `e_declared` is feasible by it; `e` is rule 4's ranking value."""
+    return c.get("e_declared", c.get("e", 0)) > 0
+
+
+def _carriers(tys):
+    """C (note 81 rule 7): the distinct response carriers of the build, each board, tray, option set and
+    field counted once however many types and families use it. Each type candidate names its carrier;
+    null names none: a drop onto the item's own objects (its cards, gaps, chart places) is a place on
+    the method's own object, the skill's knowledge and not an interface rule (note 81 §3)."""
+    miss = sorted(r for r, c in tys.items() if "carrier" not in c or c["carrier"] is not None and not str(c["carrier"]).strip())
+    if miss:
+        raise ConstructionError(f"Translate: type candidates without a 'carrier' ({miss[:5]}); rule 11's last "
+                                "criterion counts them (note 81 rule 7); null names none")
+    return len({c["carrier"] for c in tys.values()} - {None})
+
+
 def _score(tys, lays):
     """§7.18 rule 11's order on a joint build (types: rule -> candidate; layouts: family -> candidate)."""
-    if any(c.get("e", 0) <= 0 for c in tys.values()):
+    if not all(_feasible(c) for c in tys.values()):
         return None
     for l in lays.values():
         if any(tys[r]["template"] != t for r, t in (l.get("requires") or {}).items() if r in tys):
@@ -348,7 +523,45 @@ def _score(tys, lays):
             -min((c["e"] for c in tys.values()), default=0),
             max((l.get("medium_commits", 0) for l in lays.values()), default=0),
             max((l.get("sentences", 0) for l in lays.values()), default=0),
-            sum(l.get("cert_cost", 0) for l in lays.values()))
+            sum(l.get("cert_cost", 0) for l in lays.values()),
+            _carriers(tys))
+
+
+def _least_carriers(ok, rules, limit):
+    """The types of least (C, code) when each rule may take any of ok[rule] (all tied on every earlier
+    criterion), or "too many". Exact: a carrier that only one rule can take adds one to C whenever it is
+    taken; so the search is over S, the set of carriers two or more rules could share, that are used.
+    Given S, a rule takes a candidate whose carrier is in S or null if it has one, and otherwise one whose
+    carrier no other rule can take; C = |S| + the rules of the second kind. Each S that attains the least
+    C is completed with the per-rule least code, and the least code among them is taken."""
+    _carriers({r: c for r in rules for c in ok[r]})   # every candidate names its carrier
+    takers = {}
+    for r in rules:
+        for c in ok[r]:
+            if c["carrier"] is not None:
+                takers.setdefault(c["carrier"], set()).add(r)
+    shared = sorted(k for k, rs in takers.items() if len(rs) > 1)
+    if 2 ** len(shared) > limit:
+        return "too many"
+    best = None
+    for n in range(len(shared) + 1):
+        for S in itertools.combinations(shared, n):
+            S = set(S)
+            tys = {}
+            for r in rules:
+                inS = [c for c in ok[r] if c["carrier"] is None or c["carrier"] in S]   # null adds nothing
+                own = [c for c in ok[r] if c["carrier"] is not None and len(takers[c["carrier"]]) == 1]
+                pool = inS or own
+                if not pool:
+                    break
+                tys[r] = min(pool, key=lambda c: json.dumps([c["mode"], c["template"]]))
+            else:
+                if {c["carrier"] for c in tys.values()} & set(shared) != S:
+                    continue   # a carrier of S unused: a smaller S gives the same build
+                key = (_carriers(tys), json.dumps({r: [c["mode"], c["template"]] for r, c in sorted(tys.items())}, sort_keys=True))
+                if best is None or key < best[0]:
+                    best = (key, tys)
+    return best[1] if best else None
 
 
 def _code(tys, lays):
@@ -361,17 +574,19 @@ def joint_best(ct, cl, rules, fams, limit=1_000_000):
     build is feasible, or "too many" when brute force is needed and exceeds the limit.
 
     When no layout requires a template, types and layouts do not interact: the order is
-    (aux[L], drags[T], fields[T], min e[T], max commits[L], max sentences[L], cert[L], code T, code L),
-    and the least of a product of independent sets in such an order is the least T with the least L.
-    Each component is then decided exactly: per-type choices for drags and fields (every type with a
-    feasible drag takes one), the minimum e as a bottleneck (e* = the least over types of the best e
-    within the type's mode; then any candidate with e ≥ e*), per-family choices for the sums and
+    (aux[L], drags[T], fields[T], min e[T], max commits[L], max sentences[L], cert[L], C[T], code T,
+    code L), and the least of a product of independent sets in such an order is the least T with the
+    least L. Each component is then decided exactly: per-type choices for drags and fields (every type
+    with a feasible drag takes one; feasible is rule 8's, on e_declared where recorded), the minimum e
+    as a bottleneck (e* = the least over types of the best e within the type's mode; then any candidate
+    with e ≥ e*), C and the type code jointly by _least_carriers (C is not per type: a tray is one
+    carrier shared by every type that takes it, note 81), per-family choices for the sums and
     bottlenecks for the maxima in order, and per-entry least codes (the code is compared entry by entry
     in key order, so its least is the per-entry least). procedure/tests/test_check.py checks this against
     brute force."""
     if not any(l.get("requires") for f in fams for l in cl[f]):
         tys = {}
-        ok = {r: [c for c in ct[r] if c.get("e", 0) > 0] for r in rules}
+        ok = {r: [c for c in ct[r] if _feasible(c)] for r in rules}
         if any(not ok[r] for r in rules):
             return None
         for r in rules:
@@ -379,8 +594,10 @@ def joint_best(ct, cl, rules, fams, limit=1_000_000):
             ok[r] = [c for c in ok[r] if c["mode"] == mode]
         if rules:
             e_star = min(max(c["e"] for c in ok[r]) for r in rules)
-            for r in rules:
-                tys[r] = min((c for c in ok[r] if c["e"] >= e_star), key=lambda c: json.dumps([c["mode"], c["template"]]))
+            tied = {r: [c for c in ok[r] if c["e"] >= e_star] for r in rules}
+            tys = _least_carriers(tied, rules, limit)
+            if tys == "too many" or tys is None:
+                return tys
         okl = {f: [l for l in cl[f] if l.get("feasible") is not False] for f in fams}
         if any(not okl[f] for f in fams):
             return None

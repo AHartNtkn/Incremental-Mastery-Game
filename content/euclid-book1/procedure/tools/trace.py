@@ -58,7 +58,7 @@ class Trace:
                     have.add("".join(sorted(x)))
         self.lines = P.given_lines(givens)
         # the declared relations and the parallels held, read with the
-        # readings (note 79 R2)
+        # readings (note 83 R2)
         self.relations = [] if scope else P.relations_at(givens, P.BOX.get("family"))
         self.pars = [x for v in givens.values() for x in P.pars_of(v)]
         if not scope:

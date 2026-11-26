@@ -214,7 +214,7 @@ the one slot's weight, ½ each (H4, as amended).
   "figure" "apart", e.g. `sss_equal_in_every_respect`'s two triangles) are
   laid apart by the canvas, every reading of one against the other at
   least the margin at the figure's scale, and no reading between them is
-  the item's (note 79 R4). The item's figure is itself read, at the margin of note 64 (J2–J5),
+  the item's (note 83 R4). The item's figure is itself read, at the margin of note 64 (J2–J5),
   by the readings of note 65 K1: a configuration where two of its points
   are within the margin of one place, a point is within the margin of a
   drawn segment the statement does not put it on, or two drawn segments

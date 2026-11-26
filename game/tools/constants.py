@@ -294,6 +294,30 @@ def prefix_bounds(transcript):
     return dict(zip(["PREFIX_FRAME_COST", "PREFIX_MEAN_FRAMES", "PREFIX_V_FLOOR", "PREFIX_V_LESSON"], vals))
 
 
+def coin_ladder_admissible(beta, k, theta, invest_goal_ratio):
+    """Note 82 R1 and R2 (decision 'Coin prices scale with bought production, and puzzles pay on a bounded log
+    gap scale'): refuses unless 0 <= beta < 1, k^(1 - beta) > 1/theta and b_c/b_G <= theta - k^(beta - 1)."""
+    getcontext().prec = 50
+    b, kk, th, r = (Decimal(x.numerator) / Decimal(x.denominator) for x in (beta, k, theta, invest_goal_ratio))
+    if not 0 <= b < 1:
+        raise Refuse(f"note 82 R1 needs 0 <= beta < 1, got COIN_PRICE_EXPONENT = {beta}")
+    if not kk ** (1 - b) > 1 / th:
+        raise Refuse(f"note 82 R2 needs k^(1 - beta) > 1/theta: k = {k}, beta = {beta}, theta = {theta}")
+    if not r <= th - kk ** (b - 1):
+        raise Refuse(f"note 82 R2 needs b_c/b_G <= theta - k^(beta - 1) = {th - kk ** (b - 1):.6f}, got {invest_goal_ratio}")
+
+
+def coin_goal_base(hours, base, beta, s0):
+    """Note 82 R4: the cheapest rung costs h hours of income at the start of the game with full memory. One
+    opened building at production Î = base earns Î ln(1 + S0) a day and the price is b_G Î^beta, so
+    b_G = (h / 24) Î^(1 - beta) ln(1 + S0). Irrational in general: a Decimal at 50 digits."""
+    getcontext().prec = 50
+    d = lambda x: Decimal(x.numerator) / Decimal(x.denominator)
+    if not (hours > 0 and base > 0):
+        raise Refuse(f"note 82 R4 needs h > 0 and a positive base production, got {hours}, {base}")
+    return d(hours) / 24 * (d(base).ln() * (1 - d(beta))).exp() * (1 + d(s0)).ln()
+
+
 # Upper bounds are written as the smallest double at or above the certified value, so the game never
 # uses a number below what the certificate allows.
 UPPER = set()
@@ -335,6 +359,13 @@ def derive(v, kind):
     store = v["TUNING.storeBuildings"]
     put("TUNING.freedShare", 2 - store, "theory/13: a full storehouse plus the freed share covers exactly a second building", ["TUNING.storeBuildings"])
     put("TUNING.startBuildings", store, "a new town starts with a full storehouse", ["TUNING.storeBuildings"])
+    coin = ["COIN_PRICE_EXPONENT", "COIN_LADDER_FACTOR", "COIN_INCENTIVE_THETA", "COIN_INVEST_GOAL_RATIO"]
+    coin_ladder_admissible(*(v[n] for n in coin))
+    goal = coin_goal_base(v["COIN_GOAL_HOURS"], v["COIN_BASE_PRODUCTION"], v["COIN_PRICE_EXPONENT"], fsrs_initial_stability(v["W"]))
+    goal_uses = ["COIN_GOAL_HOURS", "COIN_BASE_PRODUCTION", "COIN_PRICE_EXPONENT", "W"]
+    put("COIN_GOAL_BASE", goal, "note 82 R4: b_G = (h / 24) Î^(1 - beta) ln(1 + S0), the cheapest rung at h hours of one opened building's income at the start with full memory", goal_uses)
+    put("COIN_INVEST_BASE", Decimal(v["COIN_INVEST_GOAL_RATIO"].numerator) / Decimal(v["COIN_INVEST_GOAL_RATIO"].denominator) * goal,
+        "note 82 R2: b_c = (b_c/b_G) b_G, admitted by R1 and R2 at the ladder factor and theta", goal_uses + coin)
     rules = {"PREFIX_FRAME_COST": "price per capped frame (node-days), upper bound",
              "PREFIX_MEAN_FRAMES": "mean number of frames, upper bound",
              "PREFIX_V_FLOOR": "initial potential from the floor, upper bound",
@@ -349,6 +380,8 @@ def derive(v, kind):
 # ---------------------------------------------------------------- writing
 
 def ts(x):
+    if isinstance(x, Decimal):  # an irrational derived value: the nearest double
+        return repr(float(x))
     if isinstance(x, list):
         return "[" + ", ".join(ts(y) for y in x) + "]"
     if x.denominator == 1:
