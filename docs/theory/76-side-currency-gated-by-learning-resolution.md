@@ -77,9 +77,9 @@ A mechanism **keeps learning dominant** if it has all five properties:
   more for being taken at a particular time (no timed boosts, no limited
   offers, no streaks), and what a side activity earns depends on the best
   result reached, not on when it was reached. Then doing the available
-  learning tasks first never loses a side opportunity and, when learning
-  raises side returns (§4), gains one: learning first weakly dominates
-  side play first at every moment.
+  learning tasks first never loses a side opportunity, and where a
+  threshold binds it gains one: learning first weakly dominates side play
+  first at every moment.
 - **D3. Learning-only ceiling.** Side progress Ψ(t) is bounded by a
   function Φ(L(t)) of a learning index L, every side line reaches its
   ceiling with finitely much side currency, and only learning tasks move
@@ -211,12 +211,37 @@ Worked numbers below use the game's constants (W, DIFF = 5, S_MAX = 3650).
   overdue now costs production. Nothing stops or breaks (D5): the slide
   is gradual and the review restores it.
 
-So "more effective" uses m_i, and "unlocks" uses the collected index of §3.
-The remaining gap is the cap, where any signal that follows the model
-makes a review worth little, as the scheduler's own objective does. ∎
+**Production is not tied to learning (Anthony, 2026-11-26 19:46–19:47).**
+His reason: production that follows how well something is remembered makes
+the second currency the same mechanic as timber, and for the same reason
+the second currency is not harvested, it is not tied to memory. Two
+currencies that work the same way give no separation in the player's mind,
+which was the point of having two. So none of the three multipliers is used:
+production, and a puzzle's rate, depend only on what was bought with the
+second currency and on the puzzle's solutions. Learning acts on the side
+only through *what is available*: the L thresholds on upgrade levels (§3),
+the timber-built foundations flourishes attach to (Prop. 9), and the
+puzzles that open when their units are learned (Prop. 8). This keeps the
+dominance properties:
+
+- D1–D2 are unchanged: side returns never depend on learning, so no
+  learning task can lower them and none is worth skipping for them.
+- Reviews still push the side forward, through L. Collected node-days
+  accrue in proportion to recall, so a review left overdue collects less
+  later and a review done on time keeps it accruing at full pace. That is
+  the reason to review on time the interval-only signal lacked, and it
+  comes from the scheduler's own objective (D4).
+- What is lost is the immediate pull: a review no longer makes anything
+  produce more today. The pull is felt only when a threshold binds. That
+  is the price of a side currency that is free of learning, and it is the
+  intended trade (the direction above).
+
+The analysis of the three multipliers is kept because it is why the
+interval alone could not have served, and why recall alone does not reward
+building memory. ∎
 
 **Proposition 8 (open-ended puzzles keep learning dominant under five
-conditions).** A puzzle is a declarative-dragging slot whose moves are
+conditions; four since production was untied from learning (Prop. 7)).** A puzzle is a declarative-dragging slot whose moves are
 skill units, with an objective score (for example, reach a target in the
 fewest moves) and many solutions; the best score so far sets a side
 currency rate. It keeps D1–D5 if and only if:
@@ -270,14 +295,13 @@ ranking principle 2 excludes. Real sources are the solutions found while
 the puzzle set was chosen (see the authoring item of §5), shown for what
 they are, or other players' solutions once there are other players.
 Showing them changes no payoff, so it touches none of D1–D5.
-5. *Learning raises its return.* Its rate is multiplied by the mean of
-   m_i over the nodes whose units it uses (Prop. 7), and its upgrade
-   levels are gated by L. Then the day's reviews make the puzzle pay more,
-   so doing them first is better, not merely no worse.
+5. ~~*Learning raises its return.* Its rate is multiplied by the recall
+   of the nodes whose units it uses.~~ Withdrawn under Prop. 7: a puzzle's rate depends only on its solutions. Its upgrade
+   levels are still gated by L.
 
 Puzzle play takes minutes, not taps, so unlike shallow upgrades it does
-use the player's time. Conditions 4 and 5 make learning first the better
-order at every moment, and the day's tasks are few and do not expire
+use the player's time. Condition 4 makes learning first never worse,
+the L thresholds make it better wherever they bind, and the day's tasks are few and do not expire
 within the day. What no rule can do is make a player spend time on tasks
 they choose not to do (§5). The interfaces rule holds as for items: the
 player commits every move (decision 2026-11-24). ∎
@@ -374,9 +398,9 @@ contributes to the objective. That timber-side gap is unchanged by this note.
    progress is D3, not a cap. Keeping it visibly different from the
    harvest separates the two currencies in the player's mind.
 3. **Shallow upgrades.** Buildings' production of the second currency, its
-   storage if any, and town decoration and materials, bought with it. Each
-   building's production is multiplied by m_i = g(S_i) · min(1, R_i/0.9):
-   its review interval, held while the review is not overdue (Prop. 7).
+   storage if any, and town decoration and materials, bought with it.
+   Production depends only on what was bought; it is not tied to learning
+   (Prop. 7).
 4. **Most purchases are aesthetic flourishes on timber-built foundations**
    (gardens, trees, road upgrades, building materials): each attaches to a
    building, road or plot that learning paid for, with the same room on
@@ -384,8 +408,7 @@ contributes to the objective. That timber-side gap is unchanged by this note.
    never bought with the second currency.
 5. **Open-ended puzzles** placed around the map, under the five conditions
    of Prop. 8: unlocked by the units their moves use, not study, bounded
-   rate, best result persists, return multiplied by m_i of the nodes they
-   use. Puzzles are hand-authored, far fewer than skills and more
+   rate, best result persists; its rate depends only on its solutions. Puzzles are hand-authored, far fewer than skills and more
    involved than a skill's problems: like a sampled item or a taught
    method, a puzzle (its target, its move set, its metrics with reference
    and ideal points, its rate curve) is a chosen input (rule 12). What is
@@ -400,11 +423,9 @@ contributes to the objective. That timber-side gap is unchanged by this note.
    has finitely many levels below any threshold, so every line bottoms out
    (D3). Thresholds never move back (D5).
 8. **Nothing timed.** No boosts that run for a period, no offers that
-   expire, no streaks, nothing that decays except an overdue
-   building's factor, which the review restores (D2, D5).
+   expire, no streaks, nothing that decays (D2, D5).
 9. **What the player sees** follows [principle 13](../principles.md): a
-   locked level shows how much knowledge it still needs; a building whose
-   production a review would raise says so; a puzzle shows the rate its
+   locked level shows how much knowledge it still needs; a puzzle shows the rate its
    best result earns. Wording and art are governed by the vision documents
    and brainstorm 09.
 
@@ -454,10 +475,6 @@ goal; what its puzzles look like remains the open question of brainstorm 05.
 - **Practice the model does not see.** Puzzles exercise learned skills,
   and the memory model ignores that (Prop. 8 condition 2). Its estimates
   correct through the scheduled reviews' observed outcomes.
-- **Production ordering on a short day.** Because a building's production
-  follows its own node's m_i, a player who stops early may prefer the
-  reviews of buildings with strong production over the planner's order.
-  The size of that is the same kind of simulator measurement as Prop. 6.
 - **Engagement is not dominance.** Side play may bring a player back more
   often; that is intended. It cannot make them do a task the scheduler did
   not offer (principle 8), and D1 forbids it from offering one.
