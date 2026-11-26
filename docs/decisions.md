@@ -2603,6 +2603,8 @@ Residual (W9), added to that of "A review answers its declared question; other f
 
 ## 2026-11-26. Coin prices scale with bought production, and puzzles pay on a bounded log gap scale
 
+> **Superseded** by [decisions.md, "2026-11-26. Coin levels per building, priced on the reference path, and puzzle bonuses summed"](decisions.md#2026-11-26-coin-levels-per-building-priced-on-the-reference-path-and-puzzle-bonuses-summed) (2026-11-26). The text below no longer applies; follow the pointer.
+
 **Who:** Claude, from Anthony's requirement (2026-11-26 project chat) that there always be an incentive to build up
 
 **What.** The coin economy follows note 82's rules R1–R4, so that below the ceiling
@@ -2852,3 +2854,22 @@ objective has a source.
 **Governs:** procedure/pipeline.py look_errors and status --write-claude; procedure/hooks/protect.py GENERATED; CLAUDE.md status section
 
 **Licenses:** `procedure/pipeline.py`, `procedure/verify.py`, `procedure/hooks/protect.py`, `procedure/tests/test_pipeline.py`, `procedure/tests/test_protect.py`
+
+## 2026-11-26. Coin levels per building, priced on the reference path, and puzzle bonuses summed
+
+**Who:** Claude, from Anthony's 2026-11-26 requirements (22:10, 22:20) and the 2026-11-24 balance target; note 85 passed review 5
+
+**What.** The coin economy follows [note 85](theory/85-coin-parameters-from-the-balance-objective-resolution.md) (reviews 1–5; review 5 passed):
+
+- **Puzzle bonuses are summed, then multiply income (rule B).** Income is Y = X·F with X the base production and F = 1 + Σ_p B_p. No price depends on F. The budget F_max = κ ≈ 3.3 (note 11's pace spread) is a stated choice. Each puzzle gets an equal relative step, B̄_p = r·(1 + Σ of puzzles opened earlier on the reference path), r = κ^(1/P_total) − 1; the construction may give the earliest puzzles larger steps within κ. B_p(g) = B̄_p·log((1+ε)/(g+ε))/log((1+ε)/(g_best+ε)), with 0 < ε ≤ g_best where g_best > 0. Monument puzzles count in P_total, ordered by the reference's purchase time.
+- **Each building has its own line of levels.** Level ℓ multiplies that building's base production by k, is that building's flourish, costs p(ℓ) (the same on every building), and needs L ≥ τ(ℓ). Level 1 opens the building. There is no town-wide index.
+- **Rule S (the schedule).** On the reference path (the pointwise lower envelope of income and cumulative coins over note 11's class at each content state, with the fastest member's L and clock, from the planner simulator): p(ℓ) = δ₋·Y_ref(t_ℓ), τ(ℓ) = L_ref(t_ℓ − δ₊) (0 when t_ℓ < δ₊), ℓ_max = the reference frontier at completion t_c; δ₋ = 1 day, δ₊ = 7 days. So every opening is free.
+- **Rule M (monuments).** Monuments open by the units their puzzles use (note 76 §4 item 6). A monument's size D_j, in days of reference income when it opens, is a chosen input; its price D_j·Y_ref(t_j) is computed. The reference path saves for each open monument until bought, and Rule S's times are computed with them bought. A monument the reference would buy after t_c is refused. No member has purchases left after its content is complete.
+- **k.** k* = 1 + min over t and open p of [B̄_p/(1 + Σ_{q≠p, open} B̄_q)]/s_max(t) on the reference path: the largest level factor at which every puzzle at the curated best still beats the best single level. Conditional on rule B's split.
+- Every value above that a rule determines is computed from the simulator's reference path, never typed (rule 12). Until that run exists the game's values are labelled stand-ins.
+
+**Why.** Anthony (2026-11-26, 22:10 and 22:20) asked for puzzle bonuses that add and then multiply income, per-building upgrades with cheap catch-up for new buildings, and upgrades that finish when the content does with no busy work after; on 2026-11-24 he stated the balance target ("ride that edge"). Note 85 derives the schedule from that objective (O1 something affordable at each daily return, O2 not everything affordable, O3 nothing left after completion) and shows: a product of puzzle factors spreads income exponentially, so the sum is used; F outside prices makes every puzzle improvement shorten every wait; level ceilings for slower members are forced (Prop. 7); a goal at every ceiling and no post-content tail cannot both hold with shared prices (Prop. 8), and note 76 D3 with O3 choose no tail. It also fixes game review 15's dead zone (every level is both flourish and investment) and its openings that lengthened waits. What it cannot enforce: players outside note 11's class, the stated toy shares of full ceilings for slower members (up to about 39–46% of the slowest member's daily returns) until the simulator measures them, and k below k* if a bound on note 76 Prop. 6's compounding residual is adopted.
+
+**Governs:** the puzzle bonus form, coin prices, knowledge gates of coin items, monument prices, the level factor k
+
+**Supersedes:** `docs/decisions.md#2026-11-26. Coin prices scale with bought production, and puzzles pay on a bounded log gap scale`
