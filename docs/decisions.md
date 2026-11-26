@@ -2335,3 +2335,40 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 **Governs:** Player-facing name of the learning currency
 
 **Supersedes:** `docs/decisions.md#2026-11-26. The learning currency is timber; the second currency is coins`
+
+## 2026-11-26. A review answers its declared question; other findings are handed on to their stage
+
+**Who:** Claude, the builder of the pipeline tool, at the request of the "Inspect real content output with common sense" thread, following docs/workflow-correction.md
+
+**What.** - A review entry in a pipeline.json declares `question`: the one question the review answers, quoted from the rule it governs. For a trace review that is note 15 §7.16 rule 2, "would a careful teacher accept this as showing every step a learner takes?".
+- `pipeline.py review` records a verdict only when the file has four sections:
+  - `## Question`, stating the declared question;
+  - `## Verdict`, saying Accepted or Not accepted, in agreement with `--verdict`;
+  - `## Findings on the question`;
+  - `## Handed on`.
+- A fail needs at least one finding under `## Findings on the question`. Every other finding goes under `## Handed on` as `` - `<stage>`: ... ``, naming a stage of the same pipeline, and does not count toward the verdict.
+- `pipeline.py review-form <subject> <review>` prints the question and the form. `status` shows each review's question.
+
+**Why.** Measured (W1): Book I trace reviews 1 to 14 are all "Not accepted" except one. Reviews 13 and 14 each say that every stored trace is "a correct, complete proof" (1,031 steps; a fresh sweep finds 0 failures). Both fail on figure-measurement margins and stop-grid coverage, under notes 59-65, 73 and 74.
+
+Note 15 §7.16 rule 2 gives the trace review one question: would a careful teacher accept this as showing every step a learner takes? Margins of a figure's measurement and the coverage of a parameter box are properties of the rendered item and its certified range (§7.18 rules 10 and 12), so the translate stage reviews them. Bound to its rule's question, the review can converge. The handed-on findings are kept, with the stage that owns them.
+
+W2: the form and `review-form` guide the reviewer, and the refusals stop a verdict that is not bound to the question.
+
+Residual (W9): a tool cannot judge whether a finding listed on the question really answers it. That stays the reviewer's judgment, and the next reviewer's to challenge. Reviews recorded before this change keep their verdicts. Each pipeline's builder adds `question` to its review entries; until then those reviews cannot be recorded, and the refusal says what to add.
+
+**Governs:** procedure/pipeline.py (review, review-form, status); the reviews of every pipeline.json
+
+**Licenses:** `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-11-26. Compiled items carry their instrument; one renderer draws every published template
+
+**Who:** Claude (thread: Build the item compiler and gates stages), asked by a common-sense review of the real output
+
+**What.** The interfaces stage copies into items.json the record's pick and drop law for every template its items use, and the number board's detent count (conventions.laws, conventions.canvas.board_detents). It refuses if a used template has no law. The generated index.ts exports them as INSTRUMENT. interfaces/src/render/ItemView.tsx draws a compiled item from its display, those laws and the session's offers. Carriers are cards. A drag (or a tap to pick, then a tap on a target) picks a group for a law that binds ports, or one card for a law that binds one. It drops on an option chip, a board detent or an empty product place, and a field takes typed text. The commit is the offer whose step's operands are the picked carriers, with the target's response. Every template the item uses is drawn throughout, whether a step of it can be taken now or not, and nothing is coloured by correctness. The dev viewer and the game both use it.
+
+**Why.** No one could see a compiled item as a player would. The viewer listed a button per offer, and the game ran its stub (review thread, CLAUDE.md rule 3; Anthony's 'declarative dragging for the creation of intuitive visual interfaces', docs/vision). The laws are the record's data (note 69 §5), so the renderer adds no template of its own. Residual: until note 69 §4 is built, a pick that is no trace step's inputs commits nothing and says so, and gap-drop and place-drop have no renderer yet.
+
+**Governs:** interfaces/scripts/compile_items.ts; interfaces/src/render/ItemView.tsx
+
+**Licenses:** `interfaces/scripts/compile_items.ts`

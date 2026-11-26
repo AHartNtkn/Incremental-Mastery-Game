@@ -30,7 +30,7 @@ class PipelineTest(unittest.TestCase):
         (base / "pipeline.json").write_text(json.dumps({"stages": [
             {"id": "make", "run": [["python3", "tools/make.py"]], "inputs": ["src.txt", "tools/make.py"], "outputs": ["out/*.txt"]},
             {"id": "dag", "note": "no tool", "outputs": ["dag.json"]}],
-            "reviews": [{"id": "rev", "of": ["make"]}]}))
+            "reviews": [{"id": "rev", "of": ["make"], "question": "Would a careful teacher accept this?"}]}))
         (t / "docs").mkdir()
         (t / "docs" / "decisions.md").write_text("# Decisions\n\n## 2026-01-01. Old rule\n\n"
                                                  "**Licenses:** `procedure/*.py`, `content/*/procedure/pipeline.json`\n")
@@ -91,12 +91,47 @@ class PipelineTest(unittest.TestCase):
 
     def test_review_binds_to_outputs(self):
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
-        (self.t / "docs" / "rev.md").write_text("pass")
+        (self.t / "docs" / "rev.md").write_text(self.form("Accepted."))
         sh(self.t, sys.executable, "procedure/pipeline.py", "review", "toy", "rev", "--verdict", "pass", "--file", "docs/rev.md", "--by", "R")
         self.assertNotIn("rev:", self.verify().stdout)
         (self.base / "src.txt").write_text("5\n")
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
         self.assertIn("outputs changed since the pass", self.verify().stdout)
+
+    @staticmethod
+    def form(verdict, findings="", handed=""):
+        return (f"# R\n\n## Question\n\nWould a careful teacher accept this?\n\n## Verdict\n\n{verdict}\n\n"
+                f"## Findings on the question\n\n{findings}\n\n## Handed on\n\n{handed}\n")
+
+    def record(self, text, verdict):
+        (self.t / "docs" / "rev.md").write_text(text)
+        return sh(self.t, sys.executable, "procedure/pipeline.py", "review", "toy", "rev", "--verdict", verdict,
+                  "--file", "docs/rev.md", "--by", "R", ok=False)
+
+    def test_review_answers_its_declared_question(self):
+        # a review fails only on findings that answer its question; others are handed on to a stage
+        sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
+        r = self.record(self.form("Not accepted.", handed="- `make`: a margin the rendered figure should hold"), "fail")
+        self.assertIn("a fail needs at least one finding", r.stderr)
+        r = self.record(self.form("Not accepted.", "- F1. step 3 skips a step", "- `translate`: margins"), "fail")
+        self.assertIn("names no stage of toy", r.stderr)
+        r = self.record(self.form("Accepted."), "fail")
+        self.assertIn("the file's verdict is Accepted", r.stderr)
+        r = self.record(self.form("Accepted.").replace("Would a careful teacher accept this?", "Is it good?"), "pass")
+        self.assertIn("does not state the declared question", r.stderr)
+        r = self.record(self.form("Not accepted.", "- F1. step 3 skips a step", "- `dag`: margins"), "fail")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        r = self.record(self.form("Accepted.", handed="- `dag`: margins"), "pass")
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_review_without_a_question_is_refused(self):
+        spec = json.loads((self.base / "pipeline.json").read_text())
+        spec["reviews"][0].pop("question")
+        (self.base / "pipeline.json").write_text(json.dumps(spec))
+        sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
+        r = self.record(self.form("Accepted."), "pass")
+        self.assertIn("declares no question", r.stderr)
+        self.assertIn("none declared", sh(self.t, sys.executable, "procedure/pipeline.py", "status", "toy").stdout)
 
     def git_commit(self):
         sh(self.t, "git", "add", "-A"); sh(self.t, "git", "-c", "user.email=a@b", "-c", "user.name=t", "commit", "-q", "-m", "x")
@@ -197,7 +232,7 @@ class PipelineTest(unittest.TestCase):
         (self.t / "procedure" / "owners.json").write_text(json.dumps({"tools": [
             {"id": "maker", "stages": ["toy/make"], "files": [], "status": "partial", "builder": "B", "reviewer": "R"}]}))
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
-        (self.t / "docs" / "rev.md").write_text("pass")
+        (self.t / "docs" / "rev.md").write_text(self.form("Accepted."))
         r = sh(self.t, sys.executable, "procedure/pipeline.py", "review", "toy", "rev", "--verdict", "pass",
                "--file", "docs/rev.md", "--by", "B", ok=False)
         self.assertIn("builds the reviewed stages' tool", r.stderr)
