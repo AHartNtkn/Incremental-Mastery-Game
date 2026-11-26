@@ -9,7 +9,7 @@
 
 import type { Node } from "../content/schema";
 
-export type Bubble = { kind: "build" | "research" | "harvest" | "more"; label: string; dim?: boolean };
+export type Bubble = { kind: "build" | "research" | "timber" | "more"; label: string; dim?: boolean };
 
 export type PlotView = {
   node: Node;
@@ -28,7 +28,7 @@ const spiral = (i: number) => {
   const r = SPACING * Math.sqrt(i + 3.2), a = i * 2.39996;
   return { x: r * Math.cos(a), y: r * Math.sin(a) * 0.72 };
 };
-export const HALL = { x: 0, y: 0 }, GRANARY = { x: 118, y: 30 };
+export const HALL = { x: 0, y: 0 }, YARD = { x: 118, y: 30 };
 
 export function plotPositions(nodes: Node[]): Record<string, { x: number; y: number }> {
   const byId = new Map(nodes.map((n) => [n.id, n]));
@@ -74,12 +74,12 @@ export function Town(props: {
   positions: Record<string, { x: number; y: number }>;
   wonder: { x: number; y: number; open: boolean; show: boolean; label?: string };
   hall?: Bubble;
-  granary: { fill: number; label?: string; bubble?: Bubble };
-  onBubble: (id: string | "hall" | "granary" | "wonder") => void;
+  yard: { fill: number; label?: string; bubble?: Bubble };
+  onBubble: (id: string | "hall" | "yard" | "wonder") => void;
   onBuilding: (id: string, at: { x: number; y: number }) => void;
   onGround: () => void;
 }) {
-  const pts = [HALL, GRANARY, ...props.plots.map((p) => props.positions[p.node.id]), ...(props.wonder.show ? [props.wonder] : [])];
+  const pts = [HALL, YARD, ...props.plots.map((p) => props.positions[p.node.id]), ...(props.wonder.show ? [props.wonder] : [])];
   const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
   let x0 = Math.min(...xs) - 110, x1 = Math.max(...xs) + 110, y0 = Math.min(...ys) - 120, y1 = Math.max(...ys) + 80;
   // A phone held upright gets a narrower frame, so the town isn't drawn tiny.
@@ -98,13 +98,13 @@ export function Town(props: {
         <rect x={-7} y={4} width={14} height={18} className="hall-roof" />
         {props.hall && <g transform="translate(0,-36)"><BubbleMark b={props.hall} onClick={() => props.onBubble("hall")} /></g>}
       </g>
-      <g className="granary" transform={`translate(${GRANARY.x},${GRANARY.y})`}>
+      <g className="yard" transform={`translate(${YARD.x},${YARD.y})`}>
         <ellipse cy={20} rx={30} ry={8} className="shadow" />
-        <rect x={-18} y={-18} width={36} height={38} rx={14} className="granary-wall" />
-        <rect x={-18} y={20 - 38 * props.granary.fill} width={36} height={38 * props.granary.fill} rx={4} className="granary-fill" />
-        <path d="M-22 -14 Q0 -36 22 -14 Z" className="hall-roof" />
-        {props.granary.label && <text y={38} textAnchor="middle" className="count">{props.granary.label}</text>}
-        {props.granary.bubble && <g transform="translate(0,-16)"><BubbleMark b={props.granary.bubble} onClick={() => props.onBubble("granary")} /></g>}
+        <rect x={-22} y={-14} width={44} height={34} rx={2} className="yard-wall" />
+        <rect x={-22} y={20 - 34 * props.yard.fill} width={44} height={34 * props.yard.fill} rx={2} className="yard-fill" />
+        <path d="M-26 -12 L26 -24 L26 -14 L-26 -2 Z" className="hall-roof" />
+        {props.yard.label && <text y={38} textAnchor="middle" className="count">{props.yard.label}</text>}
+        {props.yard.bubble && <g transform="translate(0,-16)"><BubbleMark b={props.yard.bubble} onClick={() => props.onBubble("yard")} /></g>}
       </g>
       {props.plots.map((p) => {
         const at = props.positions[p.node.id];

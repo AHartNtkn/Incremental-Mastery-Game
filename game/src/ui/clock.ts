@@ -41,11 +41,11 @@ export function researchBar(g: GameState, last: number, day: number): { fill: nu
 }
 
 /**
- * Where the harvest is going: each field ripens at total / ripenDays until it
+ * Where the woodland is going: each planting ripens into timber at total / ripenDays until it
  * is used up, and everything stops when store + ripe reaches the cap
- * (core/economy.ts ripen). Exact for the fields planted so far.
+ * (core/economy.ts ripen). Exact for the woodland planted so far.
  */
-export function harvestForecast(p: Purse, cap: number): { left: number; end: number; full: boolean } {
+export function woodlandForecast(p: Purse, cap: number): { left: number; end: number; full: boolean } {
   let held = p.store + p.ripe;
   if (held >= cap - 1e-6) return { left: 0, end: held, full: true };
   const fields = p.fields.filter((b) => b.left > 1e-9).map((b) => ({ rate: b.total / TUNING.ripenDays, left: b.left }));
@@ -63,11 +63,11 @@ export function harvestForecast(p: Purse, cap: number): { left: number; end: num
   return { left: t * DAY_MS, end: held, full: false };
 }
 
-/** Milliseconds until the ripe pile alone covers `need` more coins (Infinity if the fields won't). */
+/** Milliseconds until the ripe timber alone covers `need` more (Infinity if the woodland won't). */
 export function untilRipe(p: Purse, cap: number, need: number): number {
   const ripe = p.ripe;
   if (ripe >= need) return 0;
-  const f = harvestForecast(p, cap);
+  const f = woodlandForecast(p, cap);
   if (f.end - p.store < need - 1e-6) return Infinity;
   // bisection on the exact forecast: the ripe pile grows monotonically
   let lo = 0, hi = f.left;
