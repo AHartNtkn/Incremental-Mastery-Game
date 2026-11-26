@@ -263,7 +263,7 @@ pipeline and tool; the prose above it is kept by hand.
 Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
 
 - **euclid-book1:** · sample, ✓ trace, ✓ sweep, ✓ split-anchor, ✓ check, · translate, · interfaces, · dag. Reviews: trace-review: last verdict fail (content/euclid-book1/reviews/trace-review-14.md).
-- **game:** ✓ constants, ✓ literals. Reviews: constants-review: none recorded.
+- **game:** ✓ constants, ✓ literals. Reviews: constants-review: last verdict fail (game/reviews/constants-review-1.md).
 - **grade4:** · sample, ✓ trace, ✓ check, ✓ types, ○ certify, ○ record, ○ check-translate, ○ interfaces, ○ gates, ○ durations, ○ dag. Reviews: trace-review: none recorded; translation-review: none recorded.
 - **research:** ✓ 49-course-bounds, ✓ exponential, ✓ euclid-line-riders, ✓ fsrs, ✓ fsrs-average-gain, ✓ fsrs-average-gain-upper, ✓ fsrs-average-secants, ✓ fsrs-gain-comparison, ✓ fsrs-high-price, ✓ fsrs-stability-band, ✓ fsrs-stopped-comparison.
 
@@ -283,7 +283,7 @@ Tools (procedure/owners.json):
 - `dag-builder`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-review-3.md).
 - `durations`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-and-durations-review-1.md).
 - `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `game-constants`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-constants-review-7.md): ['game/constants.inputs.json', 'game/pipeline.json'].
+- `game-constants`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `game-ui`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-ui-review-8.md): ['game/src/style.css', 'game/src/ui/App.tsx', 'game/src/ui/Card.tsx'].
 - `game`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-review-11.md): ['game/src/core/constants.generated.ts', 'game/src/core/core.test.ts', 'game/src/core/economy.ts'].
 
