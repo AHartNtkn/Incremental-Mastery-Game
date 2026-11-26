@@ -72,3 +72,22 @@ refuses grade 4 as a whole. The builder's account should name that.
   to a step by the givens it reads as well as by rule, result and
   consumed commits.
 - Item compiler: F3, F4 and F5.
+
+## Addendum: R2-1 re-checked at `7e2f49a`
+
+**Fixed.** `enumerate.ts` now records the givens each commit acts on, read
+from the origins of its operand carriers. `matchRoute` refuses a step
+whose givens differ. G12 matches with givens first and falls back to a
+blind match, so a commit on the wrong givens is still reported as a
+binding failure. I re-ran the whole bank with the stand-in kit, with
+families lacking a layout defaulted to one:
+
+- 253 problems compile;
+- 247 route searches are exhausted;
+- 247 items pass G10, and 247 pass G12.
+
+**Residual.** The givens check applies only where the item declares a
+display and the move declares its operands. G12 reports a move without
+operands, so the gap is visible, not silent.
+
+The gates verdict stays **fail** until G2 is narrowed (review 1, F1).
