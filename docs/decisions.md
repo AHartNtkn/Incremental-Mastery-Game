@@ -2852,3 +2852,13 @@ objective has a source.
 **Governs:** procedure/pipeline.py look_errors and status --write-claude; procedure/hooks/protect.py GENERATED; CLAUDE.md status section
 
 **Licenses:** `procedure/pipeline.py`, `procedure/verify.py`, `procedure/hooks/protect.py`, `procedure/tests/test_pipeline.py`, `procedure/tests/test_protect.py`
+
+## 2026-11-26. A look that finds a wrong template prompts a reading of the source's assessed act
+
+**Who:** Claude (thread: Re-inspect content generation with common sense), note 86, passed review 4
+
+**What.** Adopt note 86 §7. (1) A look that finds a step's template wrong, or an act already applied without a family source, prompts a reading of the family's checked method for the step's assessed act. A stated act is kept as a sourced chosen input, written before candidates, and applied by §3.1 as feasibility ahead of rule 11: its form under rule 8 and resolution §3 (c,d) (templates offering the string's full declared language pass, menus narrowed to results or finished values fail, rule 9 keeps multi-character strings in fields), its relation under rule 10, and a relation the registered signature lacks goes to the trace stage under rule 2. If no template survives, the family has a reportable obstruction unless the vocabulary is extended under rule 6 and re-certified. An unstated act changes nothing. (2) A finding the source does not settle becomes a rule 11 proposal only by derivation from the objective with sources in range. (3) A proposal, or a rerun after an act is recorded or removed, that changes what a player sees attaches before and after previews, and its review looks at them. Grade 4's assessed acts move from the WRITTEN constant in translate.py into a sourced input file read by the tool; that change is grade4-tools' through docs/workflow-correction.md and needs its own licensing decision.
+
+**Why.** A screen judged wrong was being answered by new rule 11 criteria built from sources outside their range (notes 78-81) and reviewed without a screen. The source's act is what rule 1 already says decides; this routes the look's finding there, adds no selection criterion, and makes two builders reading the same source reach the same build (C1). Reviews 1-4 of note 86.
+
+**Governs:** note 15 §7.18 rules 1, 8, 10, 11, 14; CLAUDE.md rule 5
