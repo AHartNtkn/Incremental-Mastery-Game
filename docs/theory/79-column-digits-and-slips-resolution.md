@@ -1,6 +1,6 @@
 # 79. Where a column digit is committed, and what a mis-drop costs
 
-**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/79-column-digits-and-slips-review-1.md) (W1–W5) and [review 2](../reviews/theory/79-column-digits-and-slips-review-2.md) (X1–X3) and [review 3](../reviews/theory/79-column-digits-and-slips-review-3.md) (Y1–Y2) and [review 4](../reviews/theory/79-column-digits-and-slips-review-4.md) (Z1–Z2) and [review 5](../reviews/theory/79-column-digits-and-slips-review-5.md) (AA1–AA2). The results in §§2–5 await re-review. Governs: the template and layout for a step whose product the written method writes at a place (note 15 §7.18 rules 8, 10, 11); the slip term s of drag against entry. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/79-column-digits-and-slips-review-1.md) (W1–W5) and [review 2](../reviews/theory/79-column-digits-and-slips-review-2.md) (X1–X3) and [review 3](../reviews/theory/79-column-digits-and-slips-review-3.md) (Y1–Y2) and [review 4](../reviews/theory/79-column-digits-and-slips-review-4.md) (Z1–Z2) and [review 5](../reviews/theory/79-column-digits-and-slips-review-5.md) (AA1–AA2) and [review 6](../reviews/theory/79-column-digits-and-slips-review-6.md) (BB1–BB2). The results in §§2–5 await re-review. Governs: the template and layout for a step whose product the written method writes at a place (note 15 §7.18 rules 8, 10, 11); the slip term s of drag against entry. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-11-26. Claude's research. Procedure only. Opened from note 78 §8
 (review 5 U6) so that the two questions note 78 cannot settle have an
@@ -172,15 +172,35 @@ That breaks rule 10's leak test and undoes note 77's separation. So the
 cell structure must be a function of the public givens alone. The
 construction:
 
-- **Rows by production.** Each product with a computed place goes in a
-  row fixed by its production: a working row for the column's
-  computation (`add.fact`, `sub.fact`, `div.qdigit`, `sub.self`, …), a
-  carry row for `pv.tens`, a regroup row for `pv.add_ten` and
-  `sub.lend`, and the answer row for every product `pv.compose` reads.
+- **Rows computed over Θ (review 6 BB2).** The row of a product is a
+  construction, like the counts below. Key each product by (family,
+  column, production, its ordinal among that production's products in
+  the column, so a column sum and the sum with its carry are told
+  apart). Its row is:
+  - the **answer row** if `pv.compose` reads it at every parameter of
+    Θ where it occurs. Its place is then fixed when it is computed, and
+    rule 10 reserves that place, so the board's effect puts it in the
+    answer cell. No working cell and no `copy` is needed;
+  - the carry row for `pv.tens`, and the regroup row for `pv.add_ten`
+    and `sub.lend`;
+  - otherwise the **working row**. Only these products wait for a later
+    decision, a carry, to settle where their value goes. Only for these
+    is `copy` to the answer cell the missing step (below).
+
+  Measured on the bank, as a proxy for Θ: of the 442 chart board commits
+  that `pv.compose` reads, 374 are under keys it reads at every
+  occurrence and go straight to the answer row. 68 are under keys it
+  reads only sometimes, such as `add.fact` in `other_rectangle` and
+  `estimate_total`, or `sub.fact` in `closest_left`, and they need the
+  working cell and a `copy`. Every `sub.fact` in `sub_multi`,
+  `add_missing`, `angle_equation_solve`, `dec_closest` and `dec_plot`
+  goes to the answer row. The bank has few problems per family, so Θ
+  will move more keys to "sometimes" (`add_multi`'s column sums, for
+  one). The certify record decides.
 - **Counts computed over Θ (review 5 AA1).** For each family, the number
   of columns, and for each column and row the number of cells, is the
   **maximum over the family's certified Θ** of the products that land
-  there. Columns include the place of a final carry: 57 + 68 = 125 needs
+  there under the rows above. Columns include the place of a final carry: 57 + 68 = 125 needs
   a hundreds column that neither given has, so any family where some
   parameter makes the answer one place longer draws that column at every
   parameter. A zero column inside a borrow chain is regrouped and then
@@ -204,9 +224,10 @@ display shows an uncommitted product or decision outcome. The earlier
 many steps remain.
 
 **The answer digit of a column that does not carry (review 5 AA2).** It
-has to be committed. Rule 8 and the decision of 2026-11-24 require it,
-and today's traces commit no step for it: `pv.compose` reads
-`add.fact`'s product directly. The sources settle which step is missing.
+has to be committed, wherever the column's result is in the working row
+(above). Rule 8 and the decision of 2026-11-24 require it, and today's
+traces commit no step for it: `pv.compose` reads `add.fact`'s product
+directly. The sources settle which step is missing.
 Note 43 and §7.15 item 6 declare as base exactly the operations a
 gesture performs, and grade 4's base has `copy`, "moving a value,
 unchanged, to another place on the display", by dragging the value to
@@ -232,16 +253,39 @@ trace change for the grade 4 trace review.
 
 **(ii)'s leak test.** Before the column's carry decision is committed,
 the answer cell must not show which gesture it takes. So an answer cell
-**takes no gesture until the decision before it is committed**. Then it
-takes the gesture of the trace's next step there: tiles after "carry",
-a dragged value after "no carry". This shows nothing new, because the
-gesture follows from a decision already on the display. It is not a
-guard that leaves only the correct target (rule 7(c)). After "carry",
-every tile can be dropped. After "no carry", any visible value can be
-dragged in, not only the sum. If the player commits the wrong outcome,
-the decision's failure is recorded under the existing failed-step rule,
-and the cell then takes the gesture of the trace's correct step. That
-reveals the outcome only after it has been committed and scored.
+whose column's result is in the working row **takes no gesture until
+that decision is committed**. It then takes the gesture of the
+**committed** outcome (review 6 BB1): tiles after "carry", a dragged
+value after "no carry". The gesture follows from what is already on the
+display, so it shows nothing new. It is not a guard that leaves only the
+correct target (rule 7(c)). After "carry", every tile can be dropped.
+After "no carry", any visible value can be dragged in, not only the sum.
+
+**When the committed outcome is wrong.** In a lesson, the wrong pick is
+shown and refused (theory 69 §4), the player commits the right one, and
+the cell follows it. In a test, the wrong pick is kept, and the cell
+still follows the player's state, never the trace's. Following the trace
+would switch the gesture and tell the player mid-test that the decision
+was wrong (rule 7(c): no display by correctness). Acts in that
+erroneous context decode as follows (resolution of problem 38 §3):
+
+- **Wrong "carry"** (for example on a sum of 7). The answer cell takes
+  tiles and the next column's carry cell takes tiles. A tile in the
+  answer cell is an act of `pv.ones` on 7, outside its bounds (10 to 99).
+  It is **accepted, not refused**, and decodes to a wrong product,
+  because the production has no correct value there. A tile in the carry
+  cell is `pv.tens` on 7, decoded the same way. A refusal would itself
+  show that the input is under 10, which is the decision's answer.
+- **Wrong "no carry"** (for example on 15). The answer cell takes a
+  dragged value. Dragging 15 down is a correct `copy` act, but the
+  product it sets, 15 in a one-digit cell, differs from the trace's
+  answer digit 5, so the answer digit's step fails.
+- **The test's verdict.** An item succeeds when the checker accepts the
+  final answer and every step of one stored method is committed (the
+  family's `success` in `translation.json`). A wrong outcome is not that
+  method's step, so the decision's failure already decides the item. The later wrong
+  products add failures to their own steps' records but cannot change
+  the item's verdict, and nothing on the display marks any of them.
 
 The other way, letting every answer cell accept both gestures from the
 start as offers, would score a child who drops the right digit 3 as a
