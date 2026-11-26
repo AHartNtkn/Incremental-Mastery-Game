@@ -249,7 +249,7 @@ pipeline and tool; the prose above it is kept by hand.
 Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
 
 - **euclid-book1:** · sample, ✓ trace, ✓ split-anchor, ✓ check, · translate, · interfaces, · dag. Reviews: trace-review: last verdict fail (content/euclid-book1/reviews/trace-review-12.md).
-- **game:** ✱ constants, ✓ literals. Reviews: constants-review: none recorded.
+- **game:** ✓ constants, ✓ literals. Reviews: constants-review: none recorded.
 - **grade4:** · sample, ✓ trace, ✓ check, ✓ types, ○ certify, ○ record, ○ check-translate, ○ interfaces, ○ gates, ○ durations, ○ dag. Reviews: trace-review: none recorded; translation-review: none recorded.
 - **research:** ✓ 49-course-bounds, ✓ exponential, ✓ euclid-line-riders, ✓ fsrs, ✓ fsrs-average-gain, ✓ fsrs-average-gain-upper, ✓ fsrs-average-secants, ✓ fsrs-gain-comparison, ✓ fsrs-high-price, ✓ fsrs-stability-band, ✓ fsrs-stopped-comparison.
 
@@ -270,8 +270,8 @@ Tools (procedure/owners.json):
 - `durations`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-and-durations-review-1.md).
 - `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `game-constants`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `game-ui`: partial; builder assigned, reviewer none; no review recorded.
-- `game`: partial; builder assigned, reviewer none; no review recorded.
+- `game-ui`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/game-ui-review-1.md).
+- `game`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/game-review-1.md).
 
 <!-- status:end -->
 
