@@ -237,6 +237,25 @@ def verify_reserved_root():
     print("C2 pooled intervention charge <", charge.hi,
           "and total flagged reviews/day at a four/five-root tie <", tail_rate.hi)
 
+    # A swapped bank can start an externally triggered preparation at difficulty 10.
+    # Failed enrollment retries still start with the original cooled bank.
+    exchange_charge = charge + difficulty_cost*(I(10)-anchor-one)
+    reward_slope = recall(I(23), one, False)/(I(4)*(I(9)*I(121)+one))
+    difficulty_bonus = reward_slope*I("0.0793")/I(10)
+    lost_opportunities = one+(I(5)+preparation_days/I(20500))/nonfailure
+    max_bonus = I("0.000001")*(I(10)-anchor)/I(2)
+    total_charge = exchange_charge + max_bonus*lost_opportunities
+    assert difficulty_bonus.lo > Decimal("0.000001")
+    assert nonfailure.lo > Decimal("0.49") and exchange_charge.hi < Decimal("43.2")
+    assert total_charge.hi < 44
+    assert (I(2)*max_w/I("1.05")).hi < 20500
+    usable_bank = one-miss
+    reversal_charge = (I(49)+weak_u)/usable_bank + max_bonus*(one+I(8)/usable_bank)
+    assert reversal_charge.hi < 54
+    print("C2 cap exchange: reward gain per unit of difficulty advantage >",
+          difficulty_bonus.lo, "and total charges for triggers and reversing lapses <",
+          total_charge.hi, reversal_charge.hi)
+
     outside_margin = alternating + I("0.00000009")
     assert (fresh - I(9)*I(354)*(one+one/(I(9)*I(354))).ln()).lo > outside_margin.hi
     assert (fresh - I(9)*cap*(one+one/(I(9)*cap+I(5))).ln()).lo > outside_margin.hi
@@ -324,6 +343,7 @@ def verify_lapse_reversal_cost():
     aged = I(9)*cap*(one + one/(one+I(9)*cap)).ln()
     left = Decimal(100)
     minimum = Decimal("Infinity")
+    minimum_age = Decimal("Infinity")
     while left < cap.lo:
         right = min(cap.lo, left*Decimal("1.005"))
         a, b = I(left), I(right)
@@ -334,12 +354,27 @@ def verify_lapse_reversal_cost():
             discriminant = ell*(ell-I(4)*lower)
             assert discriminant.lo > 0
             ratio = I(2)*lower/(ell-I(2)*lower+discriminant.power(I("0.5")))
+            minimum_age = min(minimum_age, (I(9)*a*ratio).lo)
             assert (aged-one/(one+ratio)).lo > 0
             excess_deficit = I(9)*a*(aged*ratio-(one+ratio).ln())
             minimum = min(minimum, excess_deficit.lo)
         left = right
     assert minimum.is_finite() and minimum > 400
+    assert minimum_age.is_finite() and minimum_age > 1450
+    # At low virtual strength either the common lapse stays ordered or the
+    # recall advantage already earned covers its conditional recovery cost.
+    s, w, age = I(163), I(188), I(1450)
+    q_s = (one+s).power(exponent)-one
+    q_w = (one+w).power(exponent)-one
+    elasticity_s = exponent*s*(one+s).power(exponent-one)/q_s
+    order_margin = (q_w/q_s).ln()-ell/I(4)*(w/s).ln()
+    earned = (age*age-one)/(I(2)*age)*I(9)*(w-s)/(I(9)*s+age)
+    assert elasticity_s.lo > (ell/I(4)).hi and order_margin.lo > 0
+    assert earned.lo > 54
     print("C2 minimum deficit preceding a potentially order-reversing review >", minimum)
+    print("C2 reversing tests require age >", minimum_age,
+          "and the earned credit at strengths 163 and 188 exceeds", earned.lo,
+          "times the common-lapse probability")
 
 
 def verify_hold_comparison():
