@@ -1944,3 +1944,15 @@ Residual (W9):
 **Governs:** notes 64, 65, 70, 71
 
 **Licenses:** `content/euclid-book1/procedure/productions.py`
+
+## 2026-11-26. Grade 4's productions declare their port sorts
+
+**Who:** Claude (grade 4 thread)
+
+**What.** content/grade4/procedure/productions.py declares SORTS (truth, number, decimal, fraction, word, numbers, words, table, clause, figure: the shapes of values as the display carries them) and, per production, PORTS: the sorts its in_bounds admits, as its steps use them in the bank and in 300 seeded draws per family over Θ, with a variadic tail as <sort>*; the six productions no trace uses are declared from their in_bounds. Checked: every bank step and every step of a further 300 draws per family fits (construct.fits). With it, translate.py's published conventions state each template's pick and drop law as data (`laws`, read by `law_grammar`), as note 69 §5's third input requires.
+
+**Why.** Note 69 §5 and the decision 'Productions declare their port sorts as data (note 69 §5)': the item compiler computes legal bindings from the display by these sorts, and check.py --stage translate refuses a production without ports.
+
+**Governs:** content/grade4/procedure/productions.py
+
+**Licenses:** `content/grade4/procedure/productions.py`

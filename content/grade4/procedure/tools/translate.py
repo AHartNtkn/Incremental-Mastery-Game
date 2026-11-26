@@ -53,6 +53,32 @@ CONVENTIONS = {
         "answer-field": {"language": f"one box per part of the answer, each holding a number of at most {DIGITS} digits, a fraction, a decimal, a word of the item's vocabulary or an equation", "editor": "the editors of those fields, one per box, enter", "parse": "the list of parts"},
         "word-field": {"language": "one word or phrase of the type's vocabulary", "editor": "keys for the vocabulary's words", "parse": "string"},
     },
+    # The pick and drop law of each template as data (note 69 §4 rule 1, §5): a binding (the carriers a
+    # commit picks, and where it drops) is legal exactly when it satisfies the template's law.
+    "law_grammar": {
+        "pick.binds": {"ports": "one visible carrier per input port of the step type, each holding a value of the port's "
+                                "declared sort (productions.py PORTS, construct.fits on the values), picked as one group",
+                       "one": "one visible carrier whose value is of the sort of the step type's first port"},
+        "pick.state": {"any": "any visible carrier", "unplaced": "a carrier not yet dropped into a place of the item"},
+        "drop.on": "the carrier template every drop target is",
+        "drop.among": {"vocabulary": "the option-chips of the step type's vocabulary (its options)",
+                       "board": "the detents of the number board",
+                       "empty-product": "an empty product place of the item",
+                       "gaps-of-row": "the row-gaps of the row the step's other ports are bound to",
+                       "places-of-chart": "the place labels of the chart holding the picked digit's number"},
+        "field": "a field template has no drop: its pick binds the step type's ports; the response is typed",
+    },
+    "laws": {
+        "option-drop": {"pick": {"binds": "ports", "state": "any"}, "drop": {"on": "option-chip", "among": "vocabulary"}},
+        "number-board": {"pick": {"binds": "ports", "state": "any"}, "drop": {"on": "board-detent", "among": "board"}},
+        "card-drop": {"pick": {"binds": "one", "state": "unplaced"}, "drop": {"on": "answer-slot", "among": "empty-product"}},
+        "gap-drop": {"pick": {"binds": "one", "state": "unplaced"}, "drop": {"on": "row-gap", "among": "gaps-of-row"}},
+        "place-drop": {"pick": {"binds": "one", "state": "any"}, "drop": {"on": "digit-cell", "among": "places-of-chart"}},
+        "slot-fill": {"pick": {"binds": "one", "state": "any"}, "drop": {"on": "answer-slot", "among": "empty-product"}},
+        **{f: {"pick": {"binds": "ports", "state": "any"}, "drop": None}
+           for f in ("number-field", "chart-field", "fraction-field", "decimal-field", "count-unit-field", "pair-field",
+                     "equation-field", "relation-field", "answer-field", "word-field")},
+    },
     "canvas": {**CANVAS, "min_target": TARGET, "board_detents": BOARD},
     "error_model": "any legal response of the template: any chip, detent, card, gap, place or slot assignment the drag can reach, any string of the field's language",
     "able_law": "always a legal correct response",
