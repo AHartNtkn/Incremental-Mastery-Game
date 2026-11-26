@@ -210,7 +210,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           node={card}
           kind={open.kind}
           dev={dev}
-          reviewTree={g.day?.reviewTrees?.[card.id]}
+          reviewTree={g.day?.reviewTrees[card.id]}
           missedText={missedText}
           onScored={(out) => {
             if (open.kind === "build" && !Array.isArray(out)) {

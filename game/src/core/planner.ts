@@ -12,7 +12,8 @@ import type { Memory } from "./memory";
 import type { Node } from "../content/schema";
 import { BETA, lowerValue, offerLessons, rDay, rDayFlat, upperValue } from "./value";
 import { leafDeficit } from "./prefix";
-import { courseActions, courseSchedule } from "./course-schedule";
+import { courseActions, courseSchedule, type RotateSchedule } from "./course-schedule";
+import { maintenanceValue, relativeTable } from "./relative-value";
 import { holdContinuationLossLog2 } from "./hold-certificate";
 
 export type Action = { kind: "review" | "lesson"; node: number };
@@ -246,6 +247,35 @@ function evaluateFlat(m: Model, st: SimState, first: Action[], budget: number, H
   return { value: tot / rollouts, prefix };
 }
 
+/**
+ * Regime L when every lesson fits (decision 2026-11-26 "The planner scores rollouts without a
+ * discount below the hold budget (note 75)"): undiscounted daily rewards over H days under the
+ * basket rule, plus the rule's relative value h at the leaf (relative-value.ts). An acquisition
+ * leaf is extended under the rule to the end of acquisition, centred on g(π), then valued there.
+ */
+function evaluateRelative(m: Model, st: SimState, first: Action[], budget: number, H: number, rollouts: number, seed: number,
+                          continueDay: (state: SimState) => Action[], schedule: RotateSchedule): number {
+  const g = relativeTable(m, schedule, budget).g;
+  const acquired = (x: SimState) => m.own.every((u) => x.learned[u]);
+  let tot = 0;
+  for (let k = 0; k < rollouts; k++) {
+    const rng = rolloutRng(seed, k);
+    const sim = st.copy();
+    let v = rDayFlat(m, sim);
+    applyDay(m, sim, first, rng);
+    for (let h = 1; h < H; h++) {
+      v += rDayFlat(m, sim);
+      applyDay(m, sim, continueDay(sim), rng);
+    }
+    while (!acquired(sim)) {
+      v += rDayFlat(m, sim) - g;
+      applyDay(m, sim, continueDay(sim), rng);
+    }
+    tot += v + maintenanceValue(m, sim, schedule, budget);
+  }
+  return tot / rollouts;
+}
+
 /** Score a candidate first day: discounted daily integrals over H days, then the
  *  terminal value V = (L + U) / 2 of note 41 §3 (replacing the passive 30-day tail
  *  that assumed nothing more is done; note 10 round 3). */
@@ -279,8 +309,9 @@ export type Plan = {
   /** A finite bias-loss bound of 2^k node-days. Zero loss uses -Infinity. */
   biasLossLog2Upper?: number;
   /** How the rollout leaves were scored: in regime H undiscounted, every leaf by note 49's prefix midpoint ("prefix") or some by the
-   *  general continuation's ("general"); else the discounted note 41 midpoint. */
-  leaves?: "prefix" | "general" | "discounted";
+   *  general continuation's ("general"); in regime L undiscounted with the basket rule's relative value ("relative",
+   *  note 75); else the discounted note 41 midpoint. */
+  leaves?: "prefix" | "general" | "relative" | "discounted";
 };
 
 /** Note 48, singleton fallback. A run of successful reviews doubles stability
@@ -360,7 +391,10 @@ export function planDay(m: Model, st: SimState, budget: number, seed: number, H 
   const canBegin = !st.learned.some(Boolean) && Object.values(cands).some(plan => plan.some(a => a.kind === "lesson"));
   const seen = new Set<string>();
   const distinct: [string, Action[]][] = [];
-  for (const [name, plan] of Object.entries(cands)) {
+  const entries = Object.entries(cands);
+  // Regime L: π's own day first, so that a candidate with the same actions keeps its name and π wins ties (note 75 §6).
+  if (schedule.regime === "rotate") entries.sort(([a], [b]) => Number(b === "maintenance") - Number(a === "maintenance"));
+  for (const [name, plan] of entries) {
     if (canBegin && !plan.length) continue;
     const key = plan.map((a) => `${a.kind}${a.node}`).sort().join(",");
     if (seen.has(key)) continue;
@@ -371,7 +405,25 @@ export function planDay(m: Model, st: SimState, budget: number, seed: number, H 
   // it applies, else the general one); if some bound is not finite, all are scored the discounted way.
   let values: Record<string, number> | undefined;
   let leaves: Plan["leaves"] = "discounted";
-  if (schedule.regime === "hold") {
+  if (schedule.regime === "rotate") {
+    // Note 75 §6: the first day against the worst pick from today's lesson offer (lessonChoices:
+    // one more plot than the day's lessons), π's own day first so that it wins ties.
+    const scored = new Map<string, number>();
+    const score = (plan: Action[]) => {
+      const key = plan.map((a) => `${a.kind}${a.node}`).sort().join(",");
+      if (!scored.has(key)) scored.set(key, evaluateRelative(m, st, plan, budget, H, rollouts, seed, continueDay, schedule));
+      return scored.get(key)!;
+    };
+    values = {};
+    for (const [name, plan] of distinct) {
+      const lessons = plan.filter((a) => a.kind === "lesson"), reviews = plan.filter((a) => a.kind === "review");
+      const offer = lessons.length ? offerNodes(m, st, budget, reviews.map((a) => a.node), lessons.length + 1) : [];
+      values[name] = lessons.length === 1 && offer.length
+        ? Math.min(...offer.map((node) => score([...reviews, { kind: "lesson", node }])))
+        : score(plan);
+    }
+    leaves = "relative";
+  } else if (schedule.regime === "hold") {
     values = {};
     let prefix = true;
     for (const [name, plan] of distinct) {

@@ -59,7 +59,19 @@ export function courseActions(m: Model, st: SimState, schedule: Exclude<CourseSc
     if (fresh && m.own.some(u => st.s[u] < S_MAX)) return [];
     return schedule.maxima.map(node => ({ kind: "review", node }));
   }
-  const period = 2 * schedule.baskets.length;
-  const phase = ((Math.floor(st.t) % period) + period) % period;
-  return phase % 2 === 0 ? schedule.baskets[phase / 2].map(node => ({ kind: "review", node })) : [];
+  return basketAt(schedule, phaseOf(schedule, st.t)).map(node => ({ kind: "review", node }));
 }
+
+export type RotateSchedule = Extract<CourseSchedule, { regime: "rotate" }>;
+
+/** The rotation's period P: a basket day and a rest day per basket. */
+export const rotationPeriod = (schedule: RotateSchedule) => 2 * schedule.baskets.length;
+
+/** The calendar phase of day t, in [0, P). */
+export function phaseOf(schedule: RotateSchedule, t: number): number {
+  const period = rotationPeriod(schedule);
+  return ((Math.floor(t) % period) + period) % period;
+}
+
+/** The nodes reviewed on a day of the given phase: its basket on even phases, none on rest days. */
+export const basketAt = (schedule: RotateSchedule, phase: number): number[] => (phase % 2 === 0 ? schedule.baskets[phase / 2] : []);

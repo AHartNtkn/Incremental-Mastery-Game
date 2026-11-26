@@ -163,7 +163,8 @@ function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameS
   const note = `plan ${plan.candidate}: ${day.reviews.length} reviews, ${day.lessonSlots} lessons, budget ${budget.toFixed(0)} min. `
     + `Daily model at this budget: gain loss ≤ ${plan.gainLossUpper} nodes, ${bias}`
     + (plan.leaves === "prefix" ? " (note 49 Q1(c) summed slack; leaves scored by the prefix midpoint, undiscounted)."
-      : plan.leaves === "general" ? " (note 49 Q1(c) summed slack; leaves scored by the prefix midpoint where it applies, else the general continuation's, undiscounted)." : ".");
+      : plan.leaves === "general" ? " (note 49 Q1(c) summed slack; leaves scored by the prefix midpoint where it applies, else the general continuation's, undiscounted)."
+      : plan.leaves === "relative" ? " (note 75: rollouts undiscounted, leaves scored by the basket rule's relative value)." : ".");
   return { ...g, day, doneReviews: [], lessonsDone: 0, events: [...g.events, { t, kind: "day", note }] };
 }
 
