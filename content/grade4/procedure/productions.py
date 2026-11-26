@@ -9,8 +9,9 @@ each picked option is its own production; its `run` computes the option
 the feature settles, so a wrong pick fails the step check.
 
 Base (note 43): exactly the operations a gesture performs directly: moving
-a value, unchanged, to another place on the display (`copy`) and placing
-values in the answer slots (`ans.state`). Every other production, the
+a value, unchanged, to another place on the display (`copy`) and writing
+the parts of an answer in the answer boxes (`ans.state`; the gesture is a
+field, LOG item 80). Every other production, the
 number facts included, needs an instructional account.
 
 Givens that are pictures (shapes cut into parts, a scale, a number line, a
@@ -286,7 +287,7 @@ PRODUCTIONS = {
     # ---- base: gesture transports (note 43)
     "copy": dict(role="execute", arity=1, run=lambda v: v[0], gesture="drag a value to a place"),
     "ans.state": dict(role="execute", arity=None, run=lambda v: v[0] if len(v) == 1 else list(v),
-                      gesture="drag values into the answer slots"),
+                      gesture="write the answer's parts in the answer boxes"),
 
     # ---- place value
     "pv.split": dict(role="execute", arity=1, run=lambda v: _split(v[0]),
@@ -350,6 +351,9 @@ PRODUCTIONS = {
     # lining up (inputs: place counts, or the digits of one place): the rank of each, ties sharing one
     # a number written in its spot in the order (inputs: the number, then the comparisons or orderings that put it there)
     "ord.place": dict(role="execute", arity=None, run=lambda v: v[0], in_bounds=lambda v: len(v) >= 1),
+    # lining up: the number that comes next, read off the rankings (inputs: the number, then the rankings
+    # that put it there; LOG item 80)
+    "ord.next": dict(role="infer", arity=None, run=lambda v: v[0], in_bounds=lambda v: len(v) >= 2),
     "ord.by_places": dict(role="infer", arity=None, run=lambda v: _ranks(v), in_bounds=lambda v: len(v) >= 2 and all(_int(x) and 1 <= x <= 7 for x in v)),
     "ord.by_digit": dict(role="infer", arity=None, run=lambda v: _ranks(v), in_bounds=lambda v: len(v) >= 2 and _digit(*v)),
     "ord.decide_settled": _decision(lambda v: "settled" if len(set(v[0])) == len(v[0]) else "compare the next place", "settled", 1, lambda v: isinstance(v[0], list)),

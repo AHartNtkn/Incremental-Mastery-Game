@@ -17,7 +17,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s45",
+   "answer": "step:s44",
    "steps": [
     {
      "id": "s1",
@@ -535,23 +535,12 @@
     },
     {
      "id": "s44",
-     "rule": "card.put",
-     "inputs": [
-      "given:cards#3",
-      "step:s36",
-      "step:s41"
-     ],
-     "result": 5,
-     "reason": "put the 5 in the ones: the number is already inside the range, so the card fits"
-    },
-    {
-     "id": "s45",
      "rule": "pv.compose",
      "inputs": [
       "step:s34",
       "step:s40",
       "step:s43",
-      "step:s44"
+      "given:cards#3"
      ],
      "result": 3985,
      "reason": "read the number off the chart: 3985"

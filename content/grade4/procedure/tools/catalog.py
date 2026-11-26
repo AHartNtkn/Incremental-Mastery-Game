@@ -363,8 +363,9 @@ def insert_all(t, xs, compare, say):
             i -= 1
         where = "first in the row" if n == 0 else ("at the start of the row" if i == 0 else f"just after {say(placed[i - 1])}")
         # the comparisons that put it there are its inputs (review 8 L-1)
-        placed.insert(i, t.step("ord.place", [x, *seen], f"place {say(x)} {where}") if seen
-                      else t.step("copy", [x], f"place {say(x)} {where}"))
+        # the first item starts the row as it stands: any item could, so placing it has no wrong
+        # response and carries no evidence (LOG items 26, 80)
+        placed.insert(i, t.step("ord.place", [x, *seen], f"place {say(x)} {where}") if seen else x)
     return placed
 
 
@@ -387,7 +388,10 @@ def line_up(t, xs):
     out = []
     for key in sorted(groups):
         out += _order_group(t, groups[key], len(groups[key][0][1]) - 1, opts, why)
-    return [t.step("ord.place", [x, *why[x.ref]], f"write {x.value:,} {'first' if i == 0 else 'next'}") for i, x in enumerate(out)]
+    # which number comes next is read off the rankings (LOG item 80): its own key, apart from inserting
+    # a number among those placed; the last one left has no rival and is not a step (LOG item 26)
+    return [t.step("ord.next", [x, *why[x.ref]], f"{x.value:,} comes {'first' if i == 0 else 'next'}") if i < len(out) - 1 else x
+            for i, x in enumerate(out)]
 
 
 def _order_group(t, group, k, opts, why):
@@ -2414,9 +2418,10 @@ class RoundCards:
                         continue
                     lic.append(t.step("card.decide_fits_high", [rh], f"{c} is not more than {H[pk].value}", hopts))
                 # the checks here, and the decisions that freed the bounds, let the card go here (review 9 L-2)
-                d = t.step("card.put", [cref, *lic, *free], f"put the {c} in {where}" + ("" if tight_lo or tight_hi else ": the number is already inside the range, so the card fits"))
                 if k == 3:
-                    return [d]
+                    # the last card left is the only one that can go here: no rival, no step (LOG items 26, 80)
+                    return [cref]
+                d = t.step("card.put", [cref, *lic, *free], f"put the {c} in {where}" + ("" if tight_lo or tight_hi else ": the number is already inside the range, so the card fits"))
                 # does each bound still bind the places below? only while the digits so far equal its digits (LOG item 48)
                 bopts = (["still binds", "no longer binds"], "the card equals the bound's digit in this place")
                 nlo, nhi = tight_lo and rl.value == "=", tight_hi and rh.value == "="

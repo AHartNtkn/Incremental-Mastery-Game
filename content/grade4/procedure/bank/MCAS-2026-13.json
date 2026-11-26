@@ -14,32 +14,23 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s17",
+   "answer": "step:s16",
    "steps": [
     {
      "id": "s1",
-     "rule": "copy",
-     "inputs": [
-      "given:units#0"
-     ],
-     "result": "m",
-     "reason": "place a m first in the row"
-    },
-    {
-     "id": "s2",
      "rule": "unit.compare",
      "inputs": [
       "given:units#1",
-      "step:s1"
+      "given:units#0"
      ],
      "result": ">",
      "reason": "is a km shorter or longer than a m?"
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s2"
+      "step:s1"
      ],
      "result": "place it here",
      "reason": "a km is greater than a m: it goes just after it",
@@ -51,30 +42,30 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "ord.place",
      "inputs": [
       "given:units#1",
-      "step:s2"
+      "step:s1"
      ],
      "result": "km",
      "reason": "place a km just after a m"
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "unit.compare",
      "inputs": [
       "given:units#2",
-      "step:s4"
+      "step:s3"
      ],
      "result": "<",
      "reason": "is a mm shorter or longer than a km?"
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "ins.decide_lower",
      "inputs": [
-      "step:s5"
+      "step:s4"
      ],
      "result": "go lower",
      "reason": "a mm is less than a km: look lower",
@@ -86,20 +77,20 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "unit.compare",
      "inputs": [
       "given:units#2",
-      "step:s1"
+      "given:units#0"
      ],
      "result": "<",
      "reason": "is a mm shorter or longer than a m?"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "ins.decide_lower",
      "inputs": [
-      "step:s7"
+      "step:s6"
      ],
      "result": "go lower",
      "reason": "a mm is less than a m: look lower",
@@ -111,31 +102,31 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s9",
+     "id": "s8",
      "rule": "ord.place",
      "inputs": [
       "given:units#2",
-      "step:s5",
-      "step:s7"
+      "step:s4",
+      "step:s6"
      ],
      "result": "mm",
      "reason": "place a mm at the start of the row"
     },
     {
-     "id": "s10",
+     "id": "s9",
      "rule": "unit.compare",
      "inputs": [
       "given:units#3",
-      "step:s4"
+      "step:s3"
      ],
      "result": "<",
      "reason": "is a cm shorter or longer than a km?"
     },
     {
-     "id": "s11",
+     "id": "s10",
      "rule": "ins.decide_lower",
      "inputs": [
-      "step:s10"
+      "step:s9"
      ],
      "result": "go lower",
      "reason": "a cm is less than a km: look lower",
@@ -147,20 +138,20 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s12",
+     "id": "s11",
      "rule": "unit.compare",
      "inputs": [
       "given:units#3",
-      "step:s1"
+      "given:units#0"
      ],
      "result": "<",
      "reason": "is a cm shorter or longer than a m?"
     },
     {
-     "id": "s13",
+     "id": "s12",
      "rule": "ins.decide_lower",
      "inputs": [
-      "step:s12"
+      "step:s11"
      ],
      "result": "go lower",
      "reason": "a cm is less than a m: look lower",
@@ -172,20 +163,20 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s14",
+     "id": "s13",
      "rule": "unit.compare",
      "inputs": [
       "given:units#3",
-      "step:s9"
+      "step:s8"
      ],
      "result": ">",
      "reason": "is a cm shorter or longer than a mm?"
     },
     {
-     "id": "s15",
+     "id": "s14",
      "rule": "ins.decide_here",
      "inputs": [
-      "step:s14"
+      "step:s13"
      ],
      "result": "place it here",
      "reason": "a cm is greater than a mm: it goes just after it",
@@ -197,25 +188,25 @@
      "feature": "the new one is less than the one compared"
     },
     {
-     "id": "s16",
+     "id": "s15",
      "rule": "ord.place",
      "inputs": [
       "given:units#3",
-      "step:s10",
-      "step:s12",
-      "step:s14"
+      "step:s9",
+      "step:s11",
+      "step:s13"
      ],
      "result": "cm",
      "reason": "place a cm just after a mm"
     },
     {
-     "id": "s17",
+     "id": "s16",
      "rule": "ans.state",
      "inputs": [
-      "step:s9",
-      "step:s16",
-      "step:s1",
-      "step:s4"
+      "step:s8",
+      "step:s15",
+      "given:units#0",
+      "step:s3"
      ],
      "result": [
       "mm",

@@ -945,3 +945,25 @@ review passed the bank; its Low findings were fixed before Split.
     first is refused in `frac_sum_test`* (L-3, §7.16 rule 11): the target
     is counted in parts, so a whole taken as 1 would be turned back into
     parts before the test, and the route saves nothing.
+
+## Translation (P step 4): what it changed in the traces
+
+Translation counts, at every commit, the responses the player could give
+(note 15 §7.18 rule 8). A commit where every possible response is right
+carries no evidence under any template, which LOG item 26 already
+excluded for one-part answers. Three trace steps had that property; they
+are no longer steps, and each change was made before the translation was
+recorded.
+
+81. **Forced placements are not steps** (§7.18 rule 8; LOG item 26). *The
+    first item of an insertion starts the row as it stands*: any item can
+    start it, so the placing has no wrong response. *The last card of a
+    card puzzle goes in the last place with no step*: it is the only card
+    left. The checks that let it go there stay. *Lining up reads which
+    number comes next off the rankings* with its own key, `ord.next`. That
+    is an inference from the rankings, and it differs from inserting a
+    number among those already placed (`ord.place`, chosen by
+    comparisons; §7.15 items 9, 10). The last number left is not a step.
+    The answer statement's gesture is writing the parts in the answer
+    boxes, one commit (the base keeps it; `ans.state` occurs only for
+    answers of two or more parts, LOG item 26).
