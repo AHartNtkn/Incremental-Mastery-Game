@@ -86,7 +86,7 @@ monuments are for, goals bought with coins (note 76, Anthony 19:29).
 No source says what a monument's price should achieve (whose saving, for
 how long), so the vector gives no interior φ.
 
-**What would fix them.** Three objective statements, each the kind of
+**What would fix them.** Four objective statements, each the kind of
 statement Anthony's balance target already is:
 
 1. *How large "outsized" is:* what a puzzle at the curated best should be
@@ -99,6 +99,13 @@ statement Anthony's balance target already is:
 3. *What a monument's price is for:* whom it should make save, and for
    how long, in the game's measures. With it, D_j follow on the reference
    path, under Rule M's refusal.
+4. *The longest absence the coin schedule must serve (δ₊).* Note 85
+   takes δ₊ = 7 days from note 11 §1.1's calibration, "a week away",
+   which no source derives or states as a target. It sets Rule S's gate
+   lead. δ₋ = 1 day is derived: the game plans and stamps practice on
+   whole days (decision 2026-11-26 "The game stamps practice on the
+   memory model's day lattice"), so a return more often than daily finds
+   no new work, and one day is the shortest gap that changes anything.
 
 Each is an objective, not an unknown about a fixed objective, so the
 research-ask construction stops at A2 and none is sent. Until they exist
