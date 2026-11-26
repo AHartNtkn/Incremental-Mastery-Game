@@ -46,6 +46,7 @@ class Trace:
                 # name (note 60 E2; trace review 6 M3)
                 assert not P.same_place(self.coords[x], self.coords[y]), f"the given points {y} and {x} are at one place"
         self.scope = scope    # inside a supposition (note 51): no numeric guard
+        self.scale = P.figure_scale(givens)
         self.points = {k: self.g(k) for k in self.coords}   # name -> the ref that put it there
         self.segs = {v["seg"]: self.g(k) for k, v in givens.items() if isinstance(v, dict) and "seg" in v}
         # the straight lines drawn so far: (kind, a, b, the ref that drew it)
@@ -98,6 +99,20 @@ class Trace:
             k = prod["extras"]
             inputs = list(inputs[:k]) + [self.points[n] for n in P.extra_names([i.value for i in inputs[:k]], k)]
         vals = [i.value for i in inputs]
+        # the readings the production makes are held to the margin (note 62
+        # G2); a supposition's figure is not drawn to scale (note 51)
+        P.READING.update(scale=self.scale, log=None if self.scope else [],
+                         lines=[(self.coords[o[1]], self.coords[o[2]]) for o in self.objs])
+        try:
+            result = self._run(rule, prod, vals, result, out, side)
+        finally:
+            log, P.READING["log"], P.READING["lines"] = P.READING["log"], None, None
+        near = [f"{k} {d:.3f}°" for k, d in (log or []) if d < P.MARGIN_DEG]
+        if near:
+            raise ValueError(f"{rule}: reads {near[0]} from its boundary, within the margin")
+        return self._record(rule, inputs, vals, result, reason, decision, free)
+
+    def _run(self, rule, prod, vals, result, out, side):
         if rule in ("g.mark", "g.point") and P.is_point(result) and vals and "on" not in result:
             # the objects the point is marked or taken on
             result = dict(result, on=vals[:2] if rule == "g.mark" else vals[:1])
@@ -119,6 +134,9 @@ class Trace:
             result = opts[0]
         elif not prod["check"](vals, result):
             raise ValueError(f"{rule} does not accept {result} on {vals}")
+        return result
+
+    def _record(self, rule, inputs, vals, result, reason, decision, free):
         sid = f"s{len(self.steps) + 1}"
         st = {"id": sid, "rule": rule, "inputs": [i.ref for i in inputs], "result": result, "reason": reason}
         if free is not None:

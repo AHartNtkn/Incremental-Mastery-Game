@@ -249,17 +249,86 @@ def dist(p, q):
     return ((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2) ** 0.5
 
 
+# Readings (note 62 G1-G2). While a step's production runs, each co-exact
+# feature it reads off the figure is logged with its distance from the
+# boundary where the reading would change, as an angle by note 61 F4's
+# measure: a gap against the figure's shortest given length, or an angle
+# itself. The step builder and the replay refuse a reading within the margin.
+MARGIN_DEG = 1.0                       # DOMAIN.md's angle margin
+READING = {"scale": None, "log": None, "lines": None}
+
+
+def figure_scale(givens):
+    """The figure's shortest given length (note 61 F4): the shortest given
+    segment, else the least distance between two given points."""
+    m = {k: tuple(v["at"]) for k, v in givens.items() if is_point(v)}
+    segs_ = [dist(m[v["seg"][0]], m[v["seg"][1]]) for v in givens.values()
+             if isinstance(v, dict) and "seg" in v and all(c in m for c in v["seg"])]
+    if segs_:
+        return min(segs_)
+    ks = list(m)
+    return min((dist(m[a], m[b]) for i, a in enumerate(ks) for b in ks[:i]), default=1.0)
+
+
+def gap_deg(gap, scale):
+    """A gap as the angle it subtends seen from as far from it as the figure's
+    shortest given length (note 61 F4): asin(gap / scale), so that a point
+    that far along one arm of an angle is measured as the angle (note 63 H3)."""
+    return math.degrees(math.asin(min(1.0, gap / scale)))
+
+
+def _gap_deg(gap):
+    return gap_deg(gap, READING["scale"] or 1.0)
+
+
+def _read(kind, deg):
+    if READING["log"] is not None:
+        READING["log"].append((kind, deg))
+
+
+def _off_line(p, q, r):
+    """The distance of r from the straight line pq."""
+    d = dist(p, q)
+    return abs(cross(sub(q, p), sub(r, p))) / d if d > 0 else dist(p, r)
+
+
+def _on_drawn_line(p, q):
+    """Whether a straight line drawn in the figure contains p and q."""
+    for a, b in READING.get("lines") or []:
+        d = dist(a, b)
+        if d > 0 and all(abs(cross(sub(b, a), sub(x, a))) / d < EPS for x in (p, q)):
+            return True
+    return False
+
+
+def _three_gap(p, q, r):
+    """Three points' failure to lie on one line: a point's gap from a drawn
+    line through the other two, the least over such choices; all three
+    choices where none is drawn (note 63 H1)."""
+    ch = [(a, b, c) for a, b, c in ((p, q, r), (q, r, p), (r, p, q))]
+    drawn = [_off_line(a, b, c) for a, b, c in ch if _on_drawn_line(a, b)]
+    return min(drawn or [_off_line(a, b, c) for a, b, c in ch])
+
+
 def collinear(p, q, r):
-    return abs(cross(sub(q, p), sub(r, p))) < EPS * max(1.0, dist(p, q) * dist(p, r))
+    on = abs(cross(sub(q, p), sub(r, p))) < EPS * max(1.0, dist(p, q) * dist(p, r))
+    if not on and READING["log"] is not None:
+        _read("off a line", _gap_deg(_three_gap(p, q, r)))
+    return on
 
 
 def between(p, b, q):
     """b strictly between p and q on one straight line."""
-    return collinear(p, b, q) and dot(sub(p, b), sub(q, b)) < -EPS
+    on = collinear(p, b, q)
+    if on:
+        _read("order on a line", _gap_deg(min(dist(p, b), dist(q, b))))
+    return on and dot(sub(p, b), sub(q, b)) < -EPS
 
 
 def side(p, a, b):
     c = cross(sub(b, a), sub(p, a))
+    if abs(c) >= EPS:
+        _read("side of a line", _gap_deg(_off_line(a, b, p)))
     return 0 if abs(c) < EPS else (1 if c > 0 else -1)
 
 
@@ -274,6 +343,8 @@ def opposite_sides(p, q, a, b):
 
 
 def triangle(p, q, r):
+    # its boundary is the three points on one line, measured as note 61 F4
+    # measures a point off a line
     return not collinear(p, q, r)
 
 
@@ -284,7 +355,58 @@ def inside_angle(y, x, v, z):
 
 def on_ray(e, v, a):
     """E on the ray from V through A (E != V)."""
-    return collinear(v, a, e) and dot(sub(a, v), sub(e, v)) > EPS
+    on = collinear(v, a, e)
+    if on:
+        _read("side of a point", _gap_deg(dist(e, v)))
+    return on and dot(sub(a, v), sub(e, v)) > EPS
+
+
+def reading_findings(givens, steps):
+    """Run each step's production again and report every co-exact reading it
+    makes within the margin of its boundary (note 62 G2). A supposition's
+    figure cannot be drawn to scale (note 51), so its argument is not read."""
+    import copy
+    vals_of = {f"given:{k}": v for k, v in givens.items()}
+    m = {k: tuple(v["at"]) for k, v in givens.items() if is_point(v)}
+    lines = [v["seg"] for v in givens.values() if isinstance(v, dict) and "seg" in v]
+    out = []
+    old = dict(READING)
+    READING["scale"] = figure_scale(givens)
+    try:
+        for st in steps:
+            # the straight lines drawn before the step (note 63 H1)
+            READING["lines"] = [(m[a], m[b]) for a, b in lines if a in m and b in m]
+            if st.get("kind") != "suppose" and st["rule"] in PRODUCTIONS:
+                vals = []
+                for ref in st["inputs"]:
+                    ref, _, comp = str(ref).partition("#")
+                    v = vals_of.get(ref)
+                    vals.append(facts_of(v)[int(comp)] if comp else v)
+                if all(v is not None for v in vals):
+                    prod = PRODUCTIONS[st["rule"]]
+                    READING["log"] = []
+                    try:
+                        if "run" in prod:
+                            prod["run"](copy.deepcopy(vals))
+                        elif "check" in prod:
+                            prod["check"](copy.deepcopy(vals), st["result"])
+                        elif "options" in prod:
+                            prod["options"](copy.deepcopy(vals))
+                    except Exception:
+                        pass                           # the replay's other checks report it
+                    for kind, deg in READING["log"]:
+                        if deg < MARGIN_DEG:
+                            out.append(f"step {st['id']} ({st['rule']}) reads {kind} {deg:.3f}° from its boundary")
+                    READING["log"] = None
+            vals_of[f"step:{st['id']}"] = r = st["result"]
+            if st.get("kind") != "suppose":
+                if is_point(r):
+                    m[r["pt"]] = tuple(r["at"])
+                if isinstance(r, dict) and ("seg" in r or "ray" in r):
+                    lines.append(r.get("seg") or r.get("ray"))
+    finally:
+        READING.update(old)
+    return out
 
 
 def pts(vals, k):
@@ -2674,6 +2796,9 @@ def figure_findings(givens, steps):
     that a stored trace and a built one are held alike (trace review 6 M3)."""
     out = _figure_findings(givens, steps) + [
         f"step {k} produces a straight line nothing uses beyond its end" for k in dead_produces(givens, steps)]
+    # no reading within the margin of its boundary (note 62 G2), as the
+    # builder refuses
+    out += reading_findings(givens, steps)
     # a supposition's argument has its own figure: the builder's refusals hold
     # there too (trace review 7 M2)
     for st in steps:

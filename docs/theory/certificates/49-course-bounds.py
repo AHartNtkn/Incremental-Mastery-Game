@@ -375,6 +375,53 @@ def verify_reserved_root():
           difficulty_bonus.lo, "and total charges for triggers and reversing lapses <",
           total_charge.hi, reversal_charge.hi)
 
+    # In a warm two-day frame the cap-omission indicators telescope
+    # to the initial cap count, up to one endpoint per warming phase.
+    charged_omissions = I(2)+(I(2)*max_w/(I("1.05")-cap_risk)+one+I(2*cooling))/pair_success
+    reset_charge = sharing*charged_omissions
+    assert reset_charge.hi < Decimal("0.661")
+
+    def share_upper(s, offset):
+        total = share_slope*(cap/s).ln()+share_bonus+linear_d*offset+cubic_d*offset.power(I(3))
+        for knot, weight in share_knots:
+            total += weight*(knot/s).ln().maximum(I(0))
+        for knot, weight in high_knots:
+            total += weight*(cap/s.maximum(knot)).ln()
+        return total
+
+    assert (lapse*((one+I(121)).power(I("0.3246"))-one)).lo > 6
+    maximum_offset = I(10)-anchor
+    low_cost = share_upper(I(6), maximum_offset)
+    good_cost = share_upper(I(121), maximum_offset)
+    swap_cost = share_upper(I(23), contraction*(one+shift))
+    assert low_cost.hi < Decimal("2.205") and good_cost.hi < Decimal("1.48")
+    assert swap_cost.hi < Decimal("1.225")
+    ratio = I("1.2")
+    assert (I(9*121)*(ratio*(fresh-sharing)-(one+ratio).ln())-one).lo > 398
+    assert (fresh-sharing-one/(one+ratio)).lo > 0
+    oldest = ratio+I(2)/I(9*121)
+    miss_limit = oldest/(one+oldest)
+    start_charge = I(2)*miss_limit+(one-miss_limit)*good_cost+miss_limit*low_cost
+    assert low_cost.lo > good_cost.hi and start_charge.hi < Decimal("2.970")
+    trigger = start_charge+(reset_charge+swap_cost+I(3)*miss)/(one-miss)
+    assert trigger.hi < Decimal("4.86")
+    high_tail = sharing/I("4.86")*(one-I(398)/I("4.86")).exp()
+    assert high_tail.hi < Decimal("1e-40")
+    weighted_charge = (I(49)+weak_u)/usable_bank + I(2)*max_bonus*(one+I(8)/usable_bank)
+    assert weighted_charge.hi < 54
+    offset_floor = maximum_offset*contraction.power(I(20499))
+    cap_lapse_floor = I("0.00000478")
+    mean_offset = offset_floor+I(54*20500*10**6)*high_tail/cap_lapse_floor
+    assert mean_offset.hi < Decimal("2.3e-23")
+    assert (mean_offset/(jump*contraction.power(I(1500)))).hi < Decimal("0.0044")
+    mean_lower = shift*contraction.power(I(3)/cap_lapse_floor)
+    long_grid = 630000
+    cooled = maximum_offset*contraction.power(I(long_grid-1))
+    necessary_lapses = cap_lapse_floor*(mean_lower-cooled)/I(54*long_grid*10**6)
+    assert necessary_lapses.lo > Decimal("1e-8603")
+    print("C2 high-strength omission charge <", trigger.hi,
+          "tail rate <", high_tail.hi, "and mean difficulty offset at cap lapses <", mean_offset.hi)
+
     outside_margin = alternating + I("0.00000009")
     assert (fresh - I(9)*I(354)*(one+one/(I(9)*I(354))).ln()).lo > outside_margin.hi
     assert (fresh - I(9)*cap*(one+one/(I(9)*cap+I(5))).ln()).lo > outside_margin.hi
@@ -905,6 +952,33 @@ def verify_clamp_calendars(shared_price, omission_price):
     assert (alpha*(cutoff.power(exponent)-I("0.05").power(exponent))).hi < 1
     test_rate = (slope-shared_price)/intercept
     assert test_rate.lo > Decimal("0.3557")
+    # Age one and no intervening fresh Goods give a lower strength at
+    # each positive-age success. Carry point endpoints to avoid widening.
+    strength, difficulty = I("0.05"), I(10)
+    successes = 0
+    while strength.lo < cap.lo and successes < 2823:
+        miss = one/(one+I(9)*strength)
+        raw = strength+growth*(I(11)-difficulty)*strength.power(one-exponent)*((I("1.0461")*miss).exp()-one)
+        strength = I(min(cap.lo, raw.lo))
+        difficulty = I((anchor+kappa*(difficulty-anchor)).hi)
+        successes += 1
+    assert strength.lo == cap.lo and successes == 2823
+    # Converse for the feasible alternating pair: even the fastest
+    # sequence at age one, from 25 and anchor difficulty, needs 2787 Goods.
+    cap_lapse = (I("2.1072")*anchor.power(I("-0.0793"))*((one+cap).power(I("0.3246"))-one)
+                 *(I("1.587")/(one+scale)).exp())
+    assert cap_lapse.hi < 25
+    upper = I(25)
+    for _ in range(2786):
+        miss = one/(one+I(9)*upper)
+        raw = upper+growth*(I(11)-anchor)*upper.power(one-exponent)*((I("1.0461")*miss).exp()-one)
+        upper = I(raw.hi)
+    assert upper.hi < cap.lo and (maximum*kappa.power(I(2787))).hi < Decimal("3.71e-38")
+    cap_test_rate = (one-I(successes)*(one-fresh))*test_rate-I(successes)*shared_price
+    assert cap_test_rate.lo > Decimal("0.1571")
+    assert (cap_test_rate/(one+scale)).lo > Decimal("0.00000478")
+    print("C2 tests per day at the cap >", cap_test_rate.lo,
+          "and cap lapses per day >", (cap_test_rate/(one+scale)).lo)
     assert (test_rate*probability/I(17)).lo > Decimal("3.51e-41")
     assert (I(14)*(fresh-I(108)*(one+one/I(108)).ln()-shared_price)).lo > Decimal("0.063")
     weak_cost = I(14)*(fresh-I(108)*(one+one/I(108)).ln())

@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **62**.
+Next free number: **64**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -64,6 +64,8 @@ Next free number: **62**.
 | [59](59-degenerate-figures-resolution.md) | Claude's research | Applied | A box may leave out only configurations where the item's own figure collapses, stopping short by the domain's margins; a method meets its own coincidences and never cuts the box. |
 | [60](60-degenerate-figures-names-resolution.md) | Claude's research | Applied | A configuration is degenerate only where the item's statement no longer describes a figure; letters falling together are a case of the item, given one name and met by each method; the margin follows the collapse, not the parameter. |
 | [61](61-reading-and-proving-coincidences-resolution.md) | Claude's research | Applied | A step reads only co-exact features off a figure; exact relations among the givens are data the family states; a method's free choices avoid coincidences; a figure snaps to an exact relation it fails by less than the angle margin. |
+| [62](62-which-relations-snap-resolution.md) | Claude's research | Applied | A family declares exactly the exact relations some reading depends on, found by a reading check run on every trace; a relation is measured on every point that shows it; two relations snap together only where their joint relation is within the margin, else the configuration is left out. |
+| [63](63-measuring-three-points-on-a-line-resolution.md) | Claude's research | Applied | Three points on one line are measured as a point off a line the figure draws (no undrawn chord); a method's free extents keep its readings out of the margin. |
 | [40](40-worked-solution-rules-review.md) | Claude's review | Applied | §7.16 rules 8–13; `procedure/check.py`, gate G10. |
 | [43](43-open-problem-declaring-the-base.md) | Question | Answered | Common base and placement without learner data. |
 | [43 resolution](43-declaring-the-base-resolution.md) | Answer | Applied | Note 15 §7.15 item 6 and §7.8 item 4; `procedure/check.py` (B = direct gesture primitives). Placement (Q3) not built. |

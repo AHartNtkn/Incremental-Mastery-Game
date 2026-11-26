@@ -934,3 +934,28 @@ For problem 49, Codex derived bounds on both the cost of an omitted slot and the
 ## 2026-11-26. Charge a finite prefix against its best continuation on the same reporting clock
 
 For problem 49, Codex proved that a finite bias supremum on L1 or L2 permits a policy that preserves the entire supremum through every finite prefix. The boundary value is evaluated on the distribution of the endpoint states because all branches contribute to the same reporting date. Attainment still requires the terminal average in (PL) to vanish. On L1 a day spent reviewing the sole fresh first root has a certified cost above 4.01452 node-days whenever the supremum is finite. Whether a gain-optimal policy attains a finite maximum bias from empty on L1 is still open. [Proof and interval check](theory/49-planner-certificates-and-quitting-resolution.md#prefix-bias)
+
+## 2026-11-26. Book I: every reading is held to the margin (notes 62, 63)
+
+- **Who:** Claude, applying notes 62 and 63 to trace review 8
+  (`content/euclid-book1/reviews/trace-review-8.md`).
+- **What:**
+  - *The reading check* (`productions.READING`, `reading_findings`;
+    `Trace.step`; `figure_findings`). The figure predicates log every
+    co-exact reading with its distance from its boundary. The step builder
+    refuses a step whose reading lies within the margin, and the replay
+    reports the same. Rule implemented: note 62 G2.
+  - *One measure of a gap* (`productions.gap_deg`, used by the predicates,
+    the snaps and `free_point`): asin(gap / shortest given length). Three
+    points on one line are measured from the drawn lines (`_three_gap`).
+    Rule implemented: note 61 F4, note 63 H1–H3. This replaces
+    `solve._apart`'s angle seen from a drawn point (trace review 8 S3).
+  - *Free extents* (`solve.produced_point` and the points taken): at least
+    the figure's scale from where they start. Rule implemented: note 63 H4.
+- **Why:** each change implements the named rule. The check is a
+  reproduction of the construction (note 56): the builder and the replay
+  run the same predicates.
+
+## 2026-11-26. Price a capped lapse in the five-root gain comparison
+
+For problem 49, Codex proved that every four-root maximizer with three review slots has more than 0.00000478 capped lapses per day. If adding the fifth root and fourth slot earns exactly one additional daily cap, the mean difficulty offset at those lapses must be below $2.3\times10^{-23}$. The tail estimate charges preparation only on days a fresh cap is omitted and permits review dates to depend on the grades. The actual maximizing law's mean and the existence of a finite bias maximum from empty are still open. [Proof and interval certificate](theory/49-planner-certificates-and-quitting-resolution.md#difficulty-at-cap-lapses)
