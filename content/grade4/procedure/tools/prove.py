@@ -239,6 +239,24 @@ def _in_digit_ratio_test(g):
 
 
 
+def _in_compare_whole_test(g):
+    a, b = g["a"], g["b"]
+    if _nd(a) in range(4, 7) and _nd(a) == _nd(b) and a != b and g["op"] in ("<", ">"):
+        return {"digits": _nd(a)}, dict(g)
+
+
+_NAMES = None
+
+
+def _in_words_compare_test(g):
+    global _NAMES
+    if _NAMES is None:
+        _NAMES = {P._words(n): n for n in range(10_000, 100_000)}
+    n, b = _NAMES.get(g["words"]), g["b"]
+    if n is not None and _nd(b) == 5 and n != b and g["op"] in ("<", ">"):
+        return {}, dict(g)
+
+
 PROOFS = {
     # exact: constant on every cell (the replays must equal it); bound: the proof's lower bound
     # largest: the proof's upper bound on a whole-number result
@@ -266,6 +284,26 @@ PROOFS = {
         "largest": {"add.fact": 19, "add.digit_on": 27, "pv.ones": 9, "pv.tens": 2, "pv.bring_down": 9, "pv.all_zero": 0,
                     "pv.digit_up": 10, "pv.zero_out": 0, "pv.half_unit": 50, "pv.combine": 3000, "pv.compose": 3000,
                     "copy": 9},
+    },
+    "compare_whole_test": {
+        "cells": lambda: _grid_cells("compare_whole_test"),
+        "member": _in_compare_whole_test,
+        "types": ['cmp.decide_next_place', 'cmp.decide_same_places', 'cmp.decide_settled', 'cmp.digits', 'cmp.whole',
+                  'pv.count_places', 'pv.split', 'test.relation'],
+        "bound": {},
+        "largest": {"pv.count_places": 6},
+    },
+    "words_compare_test": {
+        "cells": lambda: _grid_cells("words_compare_test"),
+        "member": _in_words_compare_test,
+        "types": ['cmp.decide_next_place', 'cmp.decide_same_places', 'cmp.decide_settled', 'cmp.digits', 'cmp.whole',
+                  'name.periods', 'name.read', 'pv.combine', 'pv.count_places', 'pv.split', 'pv.term_thousands', 'test.relation'],
+        # "ten thousand" has one gap between its words, so its gap-drop has no wrong response (e = 0, the
+        # least over Θ); the second witness is the longest name
+        "witnesses": [{"words": "ten thousand", "op": "<", "b": 10001}, {"words": "ninety-nine thousand, nine hundred ninety-nine", "op": ">", "b": 99998}],
+        "attained": {"name.periods|gap-drop": 0.0},
+        "bound": {},
+        "largest": {"pv.count_places": 5, "name.read": 999, "pv.term_thousands": 99_000, "pv.combine": 99_999},
     },
     "order_whole": {
         "cells": lambda: _grid_cells("order_whole"),
@@ -384,7 +422,15 @@ def prove(fid):
     ev = {}
     for key, per in sorted(least.items()):
         lo = min(min(v) for v in per.values())
-        if key in spec["bound"]:
+        if key in spec.get("attained", {}):
+            # exact over Θ: the proof shows no instance goes below the value and names a witness that reaches it
+            b = spec["attained"][key]
+            if lo < b - 1e-9:
+                fails.append({"why": f"{key}: a replay gives e = {lo}, below the proof's least {b}"})
+            elif lo > b + 1e-9:
+                fails.append({"why": f"{key}: no replay attains the proof's least {b} (least seen {lo}); the proof needs a witness"})
+            ev[key] = {"value": CE.floor6(b), "kind": "exact: the least over Θ, attained by a witness"}
+        elif key in spec["bound"]:
             b = spec["bound"][key]
             if b < 0.5:
                 fails.append({"why": f"{key}: a bound below 0.5 does not leave the selection unchanged (proofs/README.md)"})

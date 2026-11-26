@@ -1039,12 +1039,21 @@ recorded.
     | `mixed_sum_test` | 2 to 6 fractions, as declared | six sixths-fractions |
     | `mul_test` | a false statement off by 1, 10, 50 or 100 either way | a product off by 50 |
     | `prime_test` | n from 2, as declared | 7 |
+    | `whole_times_test` | k up to 30 with k × a_n ≤ 81, as declared; a false statement may multiply the denominator too | 28 × 1/6; 5 × 3/4 against 15/20 |
+    | `compare_whole_test`, `words_compare_test` | any two different numbers of the same number of digits, the place where they first differ drawn first | 369,254 against 368,459; 13,831 against 13,084 |
 
     Three descriptions overstated their draws and were corrected:
     `factors` n is 12 to 60, `div_place_test` a is at most 90,000, and
-    `between_units` low is 1,500 to 8,900.
+    `between_units` low is 1,500 to 8,900. After the wider draws, four
+    more were set to their supports: `whole_times_test` a_d 3 to 12 and
+    m 1 to 82, `mixed_missing_eq` d 3 to 10, `multiple_factor_test` m 4
+    to 9 and b 24 to 60, and `other_rectangle` A 6 to 72.
 
-    The wider draws reached two solver gaps, fixed at their causes:
+    Those two supports are too large to enumerate and are certified by
+    proof ([`proofs/`](proofs/README.md)). A generated (not released)
+    bank problem of a widened family is drawn again from the new draw.
+
+    The wider draws reached three solver gaps, fixed at their causes:
     - *Comparing by the sizes of the parts* is offered with one numerator
       a multiple of the other only when the scale is found by dividing by
       at most 10. The learner divides by one digit (or 10). Past that, the
@@ -1053,6 +1062,10 @@ recorded.
       place (item 51 bounds one-step comparisons at 1,000). An option
       equal to the number is not above it, so its distance is taken from
       the number, 0.
+    - *Each choice of method is its own*: a trace that compares twice
+      (`between_test`) chooses a method for each comparison. The choice
+      made for the first was being forced on the second, where it need
+      not apply.
 
 ## Translation rework after review 22 (P step 4)
 

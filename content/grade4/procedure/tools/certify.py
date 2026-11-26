@@ -186,11 +186,13 @@ def floor6(e):
 
 
 def wrong(r):
-    """Perturbations of an answer, at least one of which the checker must reject."""
+    """Perturbations of an answer, at least one of which the checker must reject. A whole number is
+    moved by one either way and also far off (ten times, plus one), since an answer chosen from a range
+    has right neighbours."""
     if isinstance(r, bool):
         return [not r]
     if isinstance(r, int):
-        return [r + 1, r - 1]
+        return [r + 1, r - 1, 10 * r + 1]
     if isinstance(r, str):
         return [r + "0", "x" + r]
     if isinstance(r, list) and r:

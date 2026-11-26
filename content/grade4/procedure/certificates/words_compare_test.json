@@ -1,17 +1,27 @@
 {
  "family": "words_compare_test",
  "theta": "the draw's support over its default arguments",
- "grid": [
-  {}
- ],
- "instances": 1076892,
- "distinct": true,
- "failures": 1,
- "failed": [
+ "method": "proof",
+ "proof": "proofs/words_compare_test.md",
+ "cells": [
   {
-   "why": "the sampled problem MCAS-2025-7b is not an instance of \u0398: the certificate does not cover it"
+   "id": "cell 1",
+   "box": {},
+   "representative": {
+    "words": "ten thousand",
+    "b": 20000,
+    "op": "<"
+   },
+   "replays": 405
   }
  ],
+ "instances": 405,
+ "bank": {
+  "problems": 1,
+  "covered": 1
+ },
+ "failures": 0,
+ "failed": [],
  "least_evidence": {
   "cmp.decide_next_place|option-drop": 0.5,
   "cmp.decide_next_place|word-field": 0.5,
@@ -34,40 +44,33 @@
   "test.relation|option-drop": 0.5,
   "test.relation|word-field": 0.5
  },
+ "evidence_kind": {
+  "cmp.decide_next_place|option-drop": "exact",
+  "cmp.decide_next_place|word-field": "exact",
+  "cmp.decide_same_places|option-drop": "exact",
+  "cmp.decide_same_places|word-field": "exact",
+  "cmp.decide_settled|option-drop": "exact",
+  "cmp.decide_settled|word-field": "exact",
+  "cmp.digits|option-drop": "exact",
+  "cmp.digits|word-field": "exact",
+  "cmp.whole|option-drop": "exact",
+  "cmp.whole|word-field": "exact",
+  "name.periods|gap-drop": "exact: the least over \u0398, attained by a witness",
+  "name.periods|word-field": "exact",
+  "name.read|number-field": "exact",
+  "pv.combine|number-field": "exact",
+  "pv.count_places|number-board": "exact",
+  "pv.count_places|number-field": "exact",
+  "pv.split|chart-field": "exact",
+  "pv.term_thousands|number-field": "exact",
+  "test.relation|option-drop": "exact",
+  "test.relation|word-field": "exact"
+ },
  "largest_result": {
   "name.read": 999,
   "pv.combine": 99999,
   "pv.count_places": 5,
   "pv.term_thousands": 99000
  },
- "bank": {
-  "problems": 1,
-  "covered": 0
- },
- "ranges": {
-  "declared": {
-   "n": {
-    "range": [
-     10000,
-     99999
-    ]
-   },
-   "op": {
-    "values": [
-     "<",
-     ">"
-    ]
-   }
-  },
-  "found": {
-   "op": {
-    "values": [
-     "<",
-     ">"
-    ]
-   }
-  },
-  "differ": []
- },
- "seconds": 91.5
+ "seconds": 0.2
 }

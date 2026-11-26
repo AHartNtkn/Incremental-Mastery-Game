@@ -1,182 +1,53 @@
 {
  "family": "compare_whole_test",
  "theta": "the draw's support over digits",
- "grid": [
+ "method": "proof",
+ "proof": "proofs/compare_whole_test.md",
+ "cells": [
   {
-   "digits": 4
+   "id": "cell 1",
+   "box": {
+    "digits": 4
+   },
+   "representative": {
+    "a": 1000,
+    "op": "<",
+    "b": 2000
+   },
+   "replays": 402
   },
   {
-   "digits": 5
+   "id": "cell 2",
+   "box": {
+    "digits": 5
+   },
+   "representative": {
+    "a": 10000,
+    "op": "<",
+    "b": 20000
+   },
+   "replays": 402
   },
   {
-   "digits": 6
+   "id": "cell 3",
+   "box": {
+    "digits": 6
+   },
+   "representative": {
+    "a": 100000,
+    "op": "<",
+    "b": 200000
+   },
+   "replays": 403
   }
  ],
- "instances": 15865668,
- "distinct": true,
- "failures": 1801,
- "failed": [
-  {
-   "givens": {
-    "a": 8001,
-    "op": "<",
-    "b": -999
-   },
-   "why": "solver: ValueError: pv.split out of bounds on [-999]"
-  },
-  {
-   "givens": {
-    "a": 8001,
-    "op": ">",
-    "b": -999
-   },
-   "why": "solver: ValueError: pv.split out of bounds on [-999]"
-  },
-  {
-   "givens": {
-    "a": 8002,
-    "op": "<",
-    "b": -998
-   },
-   "why": "solver: ValueError: pv.split out of bounds on [-998]"
-  },
-  {
-   "givens": {
-    "a": 8002,
-    "op": ">",
-    "b": -998
-   },
-   "why": "solver: ValueError: pv.split out of bounds on [-998]"
-  },
-  {
-   "givens": {
-    "a": 8003,
-    "op": "<",
-    "b": -997
-   },
-   "why": "solver: ValueError: pv.split out of bounds on [-997]"
-  },
-  {
-   "givens": {
-    "a": 8003,
-    "op": ">",
-    "b": -997
-   },
-   "why": "solver: ValueError: pv.split out of bounds on [-997]"
-  },
-  {
-   "givens": {
-    "a": 8004,
-    "op": "<",
-    "b": -996
-   },
-   "why": "solver: ValueError: pv.split out of bounds on [-996]"
-  },
-  {
-   "givens": {
-    "a": 8004,
-    "op": ">",
-    "b": -996
-   },
-   "why": "solver: ValueError: pv.split out of bounds on [-996]"
-  },
-  {
-   "givens": {
-    "a": 8005,
-    "op": "<",
-    "b": -995
-   },
-   "why": "solver: ValueError: pv.split out of bounds on [-995]"
-  },
-  {
-   "givens": {
-    "a": 8005,
-    "op": ">",
-    "b": -995
-   },
-   "why": "solver: ValueError: pv.split out of bounds on [-995]"
-  },
-  {
-   "givens": {
-    "a": 8006,
-    "op": "<",
-    "b": -994
-   },
-   "why": "solver: ValueError: pv.split out of bounds on [-994]"
-  },
-  {
-   "givens": {
-    "a": 8006,
-    "op": ">",
-    "b": -994
-   },
-   "why": "solver: ValueError: pv.split out of bounds on [-994]"
-  },
-  {
-   "givens": {
-    "a": 8007,
-    "op": "<",
-    "b": -993
-   },
-   "why": "solver: ValueError: pv.split out of bounds on [-993]"
-  },
-  {
-   "givens": {
-    "a": 8007,
-    "op": ">",
-    "b": -993
-   },
-   "why": "solver: ValueError: pv.split out of bounds on [-993]"
-  },
-  {
-   "givens": {
-    "a": 8008,
-    "op": "<",
-    "b": -992
-   },
-   "why": "solver: ValueError: pv.split out of bounds on [-992]"
-  },
-  {
-   "givens": {
-    "a": 8008,
-    "op": ">",
-    "b": -992
-   },
-   "why": "solver: ValueError: pv.split out of bounds on [-992]"
-  },
-  {
-   "givens": {
-    "a": 8009,
-    "op": "<",
-    "b": -991
-   },
-   "why": "solver: ValueError: pv.split out of bounds on [-991]"
-  },
-  {
-   "givens": {
-    "a": 8009,
-    "op": ">",
-    "b": -991
-   },
-   "why": "solver: ValueError: pv.split out of bounds on [-991]"
-  },
-  {
-   "givens": {
-    "a": 8010,
-    "op": "<",
-    "b": -990
-   },
-   "why": "solver: ValueError: pv.split out of bounds on [-990]"
-  },
-  {
-   "givens": {
-    "a": 8010,
-    "op": ">",
-    "b": -990
-   },
-   "why": "solver: ValueError: pv.split out of bounds on [-990]"
-  }
- ],
+ "instances": 1207,
+ "bank": {
+  "problems": 1,
+  "covered": 1
+ },
+ "failures": 0,
+ "failed": [],
  "least_evidence": {
   "cmp.decide_next_place|option-drop": 0.5,
   "cmp.decide_next_place|word-field": 0.5,
@@ -194,31 +65,25 @@
   "test.relation|option-drop": 0.5,
   "test.relation|word-field": 0.5
  },
+ "evidence_kind": {
+  "cmp.decide_next_place|option-drop": "exact",
+  "cmp.decide_next_place|word-field": "exact",
+  "cmp.decide_same_places|option-drop": "exact",
+  "cmp.decide_same_places|word-field": "exact",
+  "cmp.decide_settled|option-drop": "exact",
+  "cmp.decide_settled|word-field": "exact",
+  "cmp.digits|option-drop": "exact",
+  "cmp.digits|word-field": "exact",
+  "cmp.whole|option-drop": "exact",
+  "cmp.whole|word-field": "exact",
+  "pv.count_places|number-board": "exact",
+  "pv.count_places|number-field": "exact",
+  "pv.split|chart-field": "exact",
+  "test.relation|option-drop": "exact",
+  "test.relation|word-field": "exact"
+ },
  "largest_result": {
   "pv.count_places": 6
  },
- "bank": {
-  "problems": 1,
-  "covered": 0
- },
- "ranges": {
-  "declared": {
-   "op": {
-    "values": [
-     "<",
-     ">"
-    ]
-   }
-  },
-  "found": {
-   "op": {
-    "values": [
-     "<",
-     ">"
-    ]
-   }
-  },
-  "differ": []
- },
- "seconds": 932.2
+ "seconds": 0.2
 }

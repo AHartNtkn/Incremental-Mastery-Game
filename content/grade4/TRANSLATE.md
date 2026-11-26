@@ -133,8 +133,9 @@ replays each cell's least and greatest instance and a fixed sample of it.
 A replay can refute a proof but never supplies a value. Where a proof
 gives a lower bound on e rather than its exact value, the joint selection
 is unchanged. The bound is 0.5, and e\* ≤ 0.5 because every binary
-decision's best template has m = 2. The certificate marks which values
-are bounds.
+decision's best template has m = 2. A proof may instead show the least e
+over Θ exactly and name a witness that attains it. The certificate marks
+which values are exact, attained or bounds.
 
 **The sampled problems.** The bank estimates the target distribution
 (§7.2), so every sampled problem of a family must be an instance of its

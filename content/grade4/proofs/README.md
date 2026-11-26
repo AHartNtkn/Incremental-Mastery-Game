@@ -48,7 +48,9 @@ Each family file:
 - **Observations** (items 2 and 3). The proof shows, for every pair, one
   of two things. Either the pair's response count is fixed by the cell,
   so the replays of the cell give its exact value. Or it gives a lower
-  bound on e that holds over Θ. In both cases it gives an upper bound on
+  bound on e that holds over Θ. Or it shows the least over Θ exactly and
+  names a witness that attains it (`attained`). In every case it gives an
+  upper bound on
   every whole-number result.
 
 `tools/prove.py` does the mechanical part of each proof:
@@ -70,7 +72,8 @@ A replay can refute a proof but never sets a value. It refutes the proof
 if:
 
 - it fails;
-- it goes below a bound;
+- it goes below a bound or a least value the proof claims;
+- no replay attains a least value the proof claims is attained;
 - it goes above a largest result;
 - it produces a whole-number result the proof does not bound;
 - it disagrees with a value the proof claims is fixed by the cell: a
@@ -105,9 +108,12 @@ are exact and which are bounds (`evidence_kind`).
 | digit_ratio_test | [digit_ratio_test.md](digit_ratio_test.md) | 2: four or five digits |
 | dec_closest | [dec_closest.md](dec_closest.md) | 1 |
 | closest_left | [closest_left.md](closest_left.md) | 1 |
+| compare_whole_test | [compare_whole_test.md](compare_whole_test.md) | 3: four, five or six digits |
+| words_compare_test | [words_compare_test.md](words_compare_test.md) | 1 |
 
 The other families with supports beyond 2,000,000 paths are enumerated
-with a larger limit: add_missing, between_test, compare_whole_test,
+with a larger limit: add_missing, between_test, dec_compare_test,
+mixed_sum_test,
 frac_sum_test and round_test.
 
 Every proof also covers the family's sampled problems. `prove.py`

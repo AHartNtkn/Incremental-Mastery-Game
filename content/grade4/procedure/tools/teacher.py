@@ -83,6 +83,9 @@ class Trace:
         """Where more than one taught method applies, the trace follows one; solve_all runs each."""
         if len(options) == 1:
             return options[0]
+        # each occurrence of a choice is its own: a trace that compares twice chooses a method for each
+        # (a forced choice for the first comparison need not be an option of the second)
+        key = f"{key}#{sum(1 for k, *_ in self.taken if k.partition('#')[0] == key)}"
         o = self.forced.get(key, options[0])
         self.taken.append((key, o, list(options), label))
         return o

@@ -75,21 +75,23 @@ def family(fid, givens, requested, params, checker, fixed=None):
     return deco
 
 
-def step_signatures(steps):
-    """Each step's canonical id: its rule, its inputs resolved to givens or to the ids of the steps that
-    made them, and its result. Two methods that take the same step share its id (as the item compiler,
-    interfaces/src/engine/compile.ts)."""
-    made, out = {}, []
+def step_signatures(steps, table=None):
+    """Each step's canonical id: its rule, its inputs resolved to givens or to the canonical ids of the
+    steps that made them, and its result. Two methods that take the same step share its id (as the item
+    compiler, interfaces/src/engine/compile.ts). Ids are interned in `table` (shared across the methods
+    compared), so an id is a number and does not grow with the depth of the trace."""
+    table = {} if table is None else table
+    made, out = {}, set()
     for s in steps:
         def res(x):
             if x.startswith("given:"):
                 return x
             sid, _, i = x[len("step:"):].partition("#")
-            return made[sid] + (f"#{i}" if i else "")
-        sig = json.dumps([s["rule"], [res(x) for x in s["inputs"]], s["result"]], sort_keys=True, default=str)
-        made[s["id"]] = sig
-        out.append(sig)
-    return set(out)
+            return [made[sid], i]
+        key = json.dumps([s["rule"], [res(x) for x in s["inputs"]], s["result"]], sort_keys=True, default=str)
+        made[s["id"]] = table.setdefault(key, len(table))
+        out.add(made[s["id"]])
+    return out
 
 
 def _admitted(solve_all):
@@ -98,7 +100,10 @@ def _admitted(solve_all):
     irredundant, so it is not a method of the problem (LOG item 85)."""
     def run(g):
         out = solve_all(g)
-        sigs = [step_signatures(t.steps) for _, t in out]
+        if len(out) < 2:
+            return out
+        table = {}
+        sigs = [step_signatures(t.steps, table) for _, t in out]
         return [m for i, m in enumerate(out)
                 if not any(j != i and len(sigs[j]) < len(sigs[i]) and sigs[j] <= sigs[i] for j in range(len(out)))]
     run.admitted = True
@@ -383,13 +388,23 @@ class Expanded:
 @family("compare_whole_test", ["a", "op", "b"], "whether the statement a op b is true", {"digits": {"range": [4, 6]}, "op": {"values": ["<", ">"]}}, "relation_test")
 class CompareWholeTest:
     def draw(r, digits=6):
-        a = ndig(r, digits)
-        b = a + r.choice([1, -1]) * r.choice([1, 10, 1000, 9000])
-        return {"a": a, "op": r.choice(["<", ">"]), "b": b} if len(str(b)) == digits else None
+        a, b = close_pair(r, digits)
+        return {"a": a, "op": r.choice(["<", ">"]), "b": b}
 
     def solve(t):
         rel = compare_big(t, t.g("a"), t.g("b"))
         return ans(t, [t.step("test.relation", [rel, t.g("op")], f"the statement says {t.givens['op']}; the numbers say {rel.value}")])
+
+
+def close_pair(r, digits):
+    """Two different numbers of `digits` digits. The place where they first differ is drawn first, so
+    numbers that share their leading digits are as likely as any (released items compare 369,254 with
+    368,459 and 13,831 with 13,084; LOG item 83). Every pair of different numbers of that many digits
+    can be drawn: it first differs at some place."""
+    a = ndig(r, digits)
+    s, p = str(a), r.randint(0, digits - 1)
+    d = r.choice([c for c in "0123456789" if c != s[p] and not (p == 0 and c == "0")])
+    return a, int(s[:p] + d + "".join(str(r.randint(0, 9)) for _ in range(digits - p - 1)))
 
 
 INSERT = (["go lower", "place it here"], "the new one is less than the one compared")
@@ -622,7 +637,7 @@ class FactorTest:
 
 
 @family("multiple_factor_test", ["m", "of", "b", "factor"], "whether m is a multiple of `of` and is (or is not) a factor of b",
-        {"m": {"range": [2, 9]}, "of": {"range": [2, 4]}, "b": {"range": [12, 60]}, "factor": {"values": [True, False]}}, "multiple_factor_test")
+        {"m": {"range": [4, 9]}, "of": {"range": [2, 4]}, "b": {"range": [24, 60]}, "factor": {"values": [True, False]}}, "multiple_factor_test")
 class MultipleFactorTest:
     def draw(r):
         return {"m": r.choice([4, 6, 8, 9]), "of": r.choice([2, 3, 4]), "b": r.choice([24, 36, 40, 48, 60]), "factor": r.choice([True, False])}
@@ -1044,7 +1059,7 @@ class MixedMissing:
 
 
 @family("mixed_missing_eq", ["w1", "n1", "w2", "n2", "d", "story"], "the unknown addend of w1 n1/d + ? = w2 n2/d, shown as an equation",
-        {"d": {"range": [2, 12]}}, "mixed_missing")
+        {"d": {"range": [3, 10]}}, "mixed_missing")
 class MixedMissingEq(MixedMissing):
     WHY = "the equation: {w1} {n1}/{d} and the unknown make {w2} {n2}/{d}, so the unknown is the missing part"
 
@@ -1154,13 +1169,19 @@ class WholeTimesStory:
 
 
 @family("whole_times_test", ["k", "a_n", "a_d", "m", "c_n", "c_d"], "whether k × a_n/a_d equals m × c_n/c_d",
-        {"k": {"range": [2, 30]}, "a_d": {"range": [3, 20]}, "m": {"range": [1, 81]}}, "whole_times_test")
+        {"k": {"range": [2, 30]}, "a_d": {"range": [3, 12]}, "m": {"range": [1, 82]}}, "whole_times_test")
 class WholeTimesTest:
     def draw(r, holds=None):
         """holds: whether the statement drawn is true (the option the key marks, LOG item 2); None: either."""
+        # k from 2 to 30 with k × a_n at most 81, as declared (a released item multiplies by 28); a false
+        # statement is off by one part, or has multiplied the denominator too where that stays within 20
+        # (a released item sets 5 × 3/4 against 15/20; LOG item 83)
         d = r.randint(3, 12)
-        k, a = r.randint(2, 9), r.randint(1, min(9, d - 1))
+        a = r.randint(1, min(9, d - 1))
+        k = r.randint(2, min(30, 81 // a))
         off = r.choice([0, 0, 1]) if holds is None else (0 if holds else 1)
+        if off and k * d <= 20 and r.random() < 0.5:
+            return {"k": k, "a_n": a, "a_d": d, "m": 1, "c_n": k * a, "c_d": k * d}
         if r.random() < 0.5:
             return {"k": k, "a_n": a, "a_d": d, "m": k * a + off, "c_n": 1, "c_d": d}
         return {"k": k, "a_n": a, "a_d": d, "m": 1, "c_n": k * a + off, "c_d": d}
@@ -1864,7 +1885,7 @@ class LargerPerimeter:
 
 
 @family("other_rectangle", ["A", "l"], "the side lengths of a different rectangle with the same area A as an l by A/l rectangle",
-        {"A": {"range": [4, 90]}, "l": {"range": [2, 9]}}, "other_rectangle")
+        {"A": {"range": [6, 72]}, "l": {"range": [2, 9]}}, "other_rectangle")
 class OtherRectangle:
     def draw(r):
         # the item's rectangles are named by a length and a width (MCAS-2024-12 description): drawn with sides that differ
@@ -2403,9 +2424,8 @@ class FromWords:
         {"n": {"range": [10000, 99999]}, "op": {"values": ["<", ">"]}}, "words_relation_test")
 class WordsCompareTest:
     def draw(r):
-        b = ndig(r, 5)
-        n = b + r.choice([1, -1]) * r.choice([7, 70, 700])
-        return {"words": P._words(n), "b": b, "op": r.choice(["<", ">"])} if len(str(n)) == 5 else None
+        n, b = close_pair(r, 5)
+        return {"words": P._words(n), "b": b, "op": r.choice(["<", ">"])}
 
     def solve(t):
         n = from_words(t, t.g("words"))
