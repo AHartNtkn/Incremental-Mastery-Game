@@ -179,6 +179,32 @@ def _gap_applies(an, ad, cn, cd):
     short by the same number of parts, of different sizes (review 12 S-1)."""
     return 1 <= an < ad and 1 <= cn < cd and ad - an == cd - cn and ad != cd
 
+def _place_gap(v):
+    """(gap, row length) for ord.place's inputs, or None when they do not place the item: the comparisons
+    run from the row's greatest down, each "<" but the last; the last is ">" (it goes just after that
+    one) or "<" with every member compared (it goes first). Where the item and the row are whole
+    numbers, each comparison must be the true one."""
+    if not v:
+        return None
+    rels = []
+    for x in reversed(v[1:]):
+        if x in ("<", ">"):
+            rels.append(x)
+        else:
+            break
+    rels.reverse()
+    row = v[1:len(v) - len(rels)]
+    if not rels or not row or len(rels) > len(row) or any(x != "<" for x in rels[:-1]):
+        return None
+    if rels[-1] == "<" and len(rels) != len(row):
+        return None
+    if _int(v[0], *row):
+        if any(_rel(v[0], row[-1 - j]) != r for j, r in enumerate(rels)):
+            return None
+    k = sum(1 for r in rels if r == "<")
+    return len(row) - k, len(row)
+
+
 def _numerators_apply(an, ad, cn, cd):
     """Comparing by the sizes of the parts applies whenever both numerators are at least 1 (creating
     common numerators, 4.NF.2: equal already, one scaled, or both scaled by the other's numerator;
@@ -365,8 +391,10 @@ PRODUCTIONS = {
     # inputs: the item, then its comparisons with the placed items from the greatest down; it goes just after
     # the first one it is greater than, or first when it is less than all, so every comparison before the last
     # is "<" (review 22 M-2)
-    "ord.place": dict(role="execute", arity=None, run=lambda v: v[0],
-                      in_bounds=lambda v: len(v) >= 2 and all(x == "<" for x in v[1:-1]) and v[-1] in ("<", ">")),
+    # inserting: the gap the item goes in, counted from the start of the row (inputs: the item, the row
+    # placed so far from least to greatest, then the comparisons with the row from its greatest down)
+    "ord.place": dict(role="execute", arity=None, run=lambda v: _place_gap(v)[0],
+                      in_bounds=lambda v: _place_gap(v) is not None),
     # lining up: the number that comes next, read off the rankings (inputs: the number, then the rankings
     # that put it there; LOG item 80)
     # inputs: the number taken, the numbers not yet taken, then the rankings that order them; the number

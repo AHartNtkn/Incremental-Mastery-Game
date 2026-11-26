@@ -107,7 +107,7 @@ SAY = {
                                           if max(v[0], v[2]) % min(v[0], v[2]) == 0 else
                                           f"{v[0]} and {v[2]} parts can be made the same, {v[0]} × {v[2]} each, so compare the sizes of the parts"),
     "ord.next": lambda v, r: f"{v[0]} comes next of those left, by the rankings ({', '.join(str(x) for x in v[1:])})",
-    "ord.place": lambda v, r: f"place {v[0]} where the comparisons put it ({', '.join(str(x) for x in v[1:])})" if len(v) > 1 else f"place {v[0]}",
+    "ord.place": lambda v, r: f"place {v[0]} in gap {r} of the row from its start, where the comparisons put it",
     "frac.meth_half": lambda v, r: f"compare {v[0]}/{v[1]} and {v[2]}/{v[3]} each with one half",
     "frac.decide_same": lambda v, r: f"both are in {teacher.parts_name(v[0])}: the parts are already the same size",
     "cmp.decide_take": lambda v, r: "the new one is closer than the best so far: take it" if v[0] == "<" else "the new one is no closer: keep the one you have",

@@ -35,6 +35,14 @@ family proofs show both. The bounds they rely on are finite tables of
 input tuples, and `tools/prove.py` runs every tuple through the
 production itself.
 
+## The item support
+
+An instance whose worked solution uses a step type no sampled problem
+shows is outside the item support Θ′ (resolution §6, "Restriction of
+Θ"). A proof that has such instances states Θ′, the step types lost and
+the lost mass under the draw, computed exactly; each replay must fall
+outside Θ′ exactly when the proof says it does.
+
 ## Format
 
 Each family file:
@@ -46,8 +54,9 @@ Each family file:
 - **Totality and correctness** (item 1). The proof is by the lemmas in
   [lemmas.md](lemmas.md) together with the family's own steps.
 - **Observations** (items 2 and 3). The proof shows, for every pair, one
-  of two things. Either the pair's response count is fixed by the cell,
-  so the replays of the cell give its exact value. Or it gives a lower
+  of these. Either the pair's response count is a function of the cell
+  alone, so the count law evaluated at the cell's representative gives
+  its exact value, and every other replay of the cell must agree. Or it gives a lower
   bound on e that holds over Θ. Or it shows the least over Θ exactly and
   names a witness that attains it (`attained`). In every case it gives an
   upper bound on

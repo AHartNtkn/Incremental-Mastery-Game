@@ -225,9 +225,9 @@
    "min_evidence": 0.5
   },
   "card.put": {
-   "mode": "drag",
-   "template": "card-drop",
-   "min_evidence": 0.5
+   "mode": "entry",
+   "template": "number-field",
+   "min_evidence": 0.999999
   },
   "card.smallest_left": {
    "mode": "drag",
@@ -328,6 +328,11 @@
    "mode": "drag",
    "template": "slot-fill",
    "min_evidence": 0.5
+  },
+  "dec.in_units": {
+   "mode": "drag",
+   "template": "number-board",
+   "min_evidence": 0.997701
   },
   "dec.read": {
    "mode": "entry",
@@ -757,7 +762,7 @@
   "name.periods": {
    "mode": "entry",
    "template": "word-field",
-   "min_evidence": 0.999999
+   "min_evidence": 0.5
   },
   "name.read": {
    "mode": "entry",
@@ -1189,8 +1194,10 @@
   "add_missing": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'missing_addend', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {
@@ -1209,8 +1216,10 @@
   "add_multi": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'sum', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "cells",
     "cuts": {
      "a_digits": [
@@ -1603,8 +1612,10 @@
   "angle_equation": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'angle_equation', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -1620,8 +1631,10 @@
   "angle_equation_solve": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'angle_equation_solve', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -1637,8 +1650,10 @@
   "angle_equation_straight": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'angle_equation_straight', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -1654,8 +1669,10 @@
   "angle_measure": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'angle_measure', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -1671,8 +1688,10 @@
   "angle_missing": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'angle_missing', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {
@@ -1693,8 +1712,10 @@
   "angle_sum": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'angle_sum', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {
@@ -1715,8 +1736,10 @@
   "area_perimeter": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'area_perimeter', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -1732,8 +1755,10 @@
   "between_test": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'between_test', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -1749,8 +1774,10 @@
   "between_units": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'between_units', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -1766,8 +1793,10 @@
   "circle_fraction": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'circle_fraction', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -1783,8 +1812,10 @@
   "closest_left": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'closest_left', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "cells",
     "cuts": {},
     "cells": [
@@ -1825,14 +1856,24 @@
     "bank": {
      "problems": 1,
      "covered": 1
-    }
+    },
+    "item_support": {
+     "lost": "instances whose worked solutions use a step type no sampled problem shows: cmp.decide_more_places",
+     "lost_mass": 6e-06,
+     "proof": "proofs/closest_left.md"
+    },
+    "restricted": true,
+    "lost": "instances whose worked solutions use a step type no sampled problem shows: cmp.decide_more_places",
+    "lost_mass": 6e-06
    }
   },
   "compare_whole_test": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'relation_test', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "cells",
     "cuts": {
      "digits": [
@@ -1908,8 +1949,10 @@
   "convert": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'converted', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -1925,8 +1968,10 @@
   "convert_compound": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'converted', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -1942,8 +1987,10 @@
   "count_degrees": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'count_degrees', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -1959,8 +2006,10 @@
   "dec_between": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'dec_between', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -1976,8 +2025,10 @@
   "dec_closest": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'dec_closest', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "cells",
     "cuts": {},
     "cells": [
@@ -2006,8 +2057,10 @@
   "dec_compare": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'dec_relation', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -2023,8 +2076,10 @@
   "dec_compare_test": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'dec_relation_test', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -2040,8 +2095,10 @@
   "dec_less_model": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'dec_less_model', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -2057,8 +2114,10 @@
   "dec_plot": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'tick', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -2074,8 +2133,10 @@
   "decimal_test": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'decimal_test', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -2091,8 +2152,10 @@
   "decimal_write": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'decimal', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {
@@ -2113,8 +2176,10 @@
   "digit_ratio": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'digit_ratio', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "cells",
     "cuts": {
      "digits": [
@@ -2170,8 +2235,10 @@
   "digit_ratio_test": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'digit_ratio_test', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "cells",
     "cuts": {
      "digits": [
@@ -2229,8 +2296,10 @@
   "div_1digit": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'quotient_remainder', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {
@@ -2341,8 +2410,10 @@
   "div_exact": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'quotient', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {
@@ -2453,8 +2524,10 @@
   "div_in_context": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'remainder_in_context', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {
@@ -2475,8 +2548,10 @@
   "div_place_test": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'place_quotient_test', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -2492,8 +2567,10 @@
   "div_word": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'quotient', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -2509,8 +2586,10 @@
   "equation_div": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'equation_and_answer', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -2526,8 +2605,10 @@
   "equations_mul_div": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'equations_mul_div', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -2543,8 +2624,10 @@
   "equiv_denominator": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'equiv_denominator', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -2560,8 +2643,10 @@
   "equiv_numerator": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'equiv_numerator', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -2577,8 +2662,10 @@
   "equiv_numerator_model": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'model_parts_for', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -2597,8 +2684,10 @@
   "equiv_test": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'equiv_test', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {
@@ -2619,8 +2708,10 @@
   "equiv_test_model": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'equiv_test_model', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -2636,8 +2727,10 @@
   "estimate_total": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'estimate_total', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "cells",
     "cuts": {
      "terms": [
@@ -2727,8 +2820,10 @@
   "expanded": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'expanded', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {
@@ -2752,8 +2847,10 @@
   "expanded_words_test": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'expanded_words_test', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -2769,8 +2866,10 @@
   "factor_test": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'factor_test', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -2780,14 +2879,61 @@
     "bank": {
      "problems": 1,
      "covered": 1
-    }
+    },
+    "item_support": {
+     "lost": "instances whose worked solutions use a step type no sampled problem shows: test.ends_0_or_5",
+     "lost_instances": 49,
+     "lost_mass": 0.068056,
+     "lost_examples": [
+      {
+       "givens": {
+        "n": 51,
+        "k": 5
+       },
+       "types": "test.ends_0_or_5"
+      },
+      {
+       "givens": {
+        "n": 52,
+        "k": 5
+       },
+       "types": "test.ends_0_or_5"
+      },
+      {
+       "givens": {
+        "n": 53,
+        "k": 5
+       },
+       "types": "test.ends_0_or_5"
+      },
+      {
+       "givens": {
+        "n": 54,
+        "k": 5
+       },
+       "types": "test.ends_0_or_5"
+      },
+      {
+       "givens": {
+        "n": 55,
+        "k": 5
+       },
+       "types": "test.ends_0_or_5"
+      }
+     ]
+    },
+    "restricted": true,
+    "lost": "instances whose worked solutions use a step type no sampled problem shows: test.ends_0_or_5",
+    "lost_mass": 0.068056
    }
   },
   "factors": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'factors', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -2797,14 +2943,56 @@
     "bank": {
      "problems": 1,
      "covered": 1
-    }
+    },
+    "item_support": {
+     "lost": "instances whose worked solutions use a step type no sampled problem shows: test.ends_0_or_5",
+     "lost_instances": 10,
+     "lost_mass": 0.204082,
+     "lost_examples": [
+      {
+       "givens": {
+        "n": 51
+       },
+       "types": "test.ends_0_or_5"
+      },
+      {
+       "givens": {
+        "n": 52
+       },
+       "types": "test.ends_0_or_5"
+      },
+      {
+       "givens": {
+        "n": 53
+       },
+       "types": "test.ends_0_or_5"
+      },
+      {
+       "givens": {
+        "n": 54
+       },
+       "types": "test.ends_0_or_5"
+      },
+      {
+       "givens": {
+        "n": 55
+       },
+       "types": "test.ends_0_or_5"
+      }
+     ]
+    },
+    "restricted": true,
+    "lost": "instances whose worked solutions use a step type no sampled problem shows: test.ends_0_or_5",
+    "lost_mass": 0.204082
    }
   },
   "factors_story": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'factors', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -2814,14 +3002,121 @@
     "bank": {
      "problems": 1,
      "covered": 1
-    }
+    },
+    "item_support": {
+     "lost": "instances whose worked solutions use a step type no sampled problem shows: test.ends_0_or_5",
+     "lost_instances": 10,
+     "lost_mass": 0.204082,
+     "lost_examples": [
+      {
+       "givens": {
+        "n": 51,
+        "story": [
+         {
+          "text": "51 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row.",
+          "asks": [
+           {
+            "situation": "arrays",
+            "q": [
+             51
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "types": "test.ends_0_or_5"
+      },
+      {
+       "givens": {
+        "n": 52,
+        "story": [
+         {
+          "text": "52 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row.",
+          "asks": [
+           {
+            "situation": "arrays",
+            "q": [
+             52
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "types": "test.ends_0_or_5"
+      },
+      {
+       "givens": {
+        "n": 53,
+        "story": [
+         {
+          "text": "53 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row.",
+          "asks": [
+           {
+            "situation": "arrays",
+            "q": [
+             53
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "types": "test.ends_0_or_5"
+      },
+      {
+       "givens": {
+        "n": 54,
+        "story": [
+         {
+          "text": "54 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row.",
+          "asks": [
+           {
+            "situation": "arrays",
+            "q": [
+             54
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "types": "test.ends_0_or_5"
+      },
+      {
+       "givens": {
+        "n": 55,
+        "story": [
+         {
+          "text": "55 chairs are set out in equal rows, with none left over. List every number of chairs that could be in one row.",
+          "asks": [
+           {
+            "situation": "arrays",
+            "q": [
+             55
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "types": "test.ends_0_or_5"
+      }
+     ]
+    },
+    "restricted": true,
+    "lost": "instances whose worked solutions use a step type no sampled problem shows: test.ends_0_or_5",
+    "lost_mass": 0.204082
    }
   },
   "forms_compare": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'forms_compare', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {
@@ -2839,8 +3134,10 @@
   "frac_add_equation": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'frac_add_equation', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -2856,8 +3153,10 @@
   "frac_add_like": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'like_sum', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {
@@ -2881,8 +3180,10 @@
   "frac_compare_half": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'frac_relation', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -2898,8 +3199,10 @@
   "frac_compare_model": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'frac_relation_model', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -2915,8 +3218,10 @@
   "frac_compare_test": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'frac_relation_test', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -2932,8 +3237,10 @@
   "frac_from_model": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'model_sum', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -2949,8 +3256,10 @@
   "frac_from_whole": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'from_whole', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {
@@ -2971,8 +3280,10 @@
   "frac_from_whole_story": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'from_whole', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -2988,8 +3299,10 @@
   "frac_plot": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'plot_tick', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {
@@ -3016,8 +3329,10 @@
   "frac_sub_like": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'model_difference', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3033,8 +3348,10 @@
   "frac_sum_test": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'sum_test', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {
@@ -3064,8 +3381,10 @@
   "fracs_from_models": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'fracs_from_models', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3081,8 +3400,10 @@
   "from_units": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'from_units', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3098,8 +3419,10 @@
   "from_words": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'from_words', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {
@@ -3120,8 +3443,10 @@
   "larger_perimeter": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'larger_perimeter', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3137,8 +3462,10 @@
   "mixed_add_sub": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'mixed_add_sub', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3154,8 +3481,10 @@
   "mixed_from_model": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'mixed_from_model', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {
@@ -3179,8 +3508,10 @@
   "mixed_missing": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'mixed_missing', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3199,8 +3530,10 @@
   "mixed_missing_eq": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'mixed_missing', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3219,8 +3552,10 @@
   "mixed_sub": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'mixed_difference', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3239,8 +3574,10 @@
   "mixed_sum_test": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'mixed_sum_test', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3256,8 +3593,10 @@
   "model_product": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'model_product', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {
@@ -3278,8 +3617,10 @@
   "model_product_test": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'model_product_test', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {
@@ -3300,8 +3641,10 @@
   "more_than_one": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'more_than_one', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3317,8 +3660,10 @@
   "mul_1digit": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'product', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {
@@ -3429,8 +3774,10 @@
   "mul_2by2": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'product', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3446,8 +3793,10 @@
   "mul_area_model": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'product', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3463,8 +3812,10 @@
   "mul_tens_by_ones": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'partial_product', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3480,8 +3831,10 @@
   "mul_test": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'product_test', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {
@@ -3502,8 +3855,10 @@
   "mul_then_add": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'chain_mul_add', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3519,8 +3874,10 @@
   "mul_then_div": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'chain_mul_div', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3536,8 +3893,10 @@
   "mul_then_group": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'chain_mul_group', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3553,8 +3912,10 @@
   "multiple_factor_test": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'multiple_factor_test', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3570,8 +3931,10 @@
   "multiple_with_factor_test": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'multiple_with_factor', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3581,14 +3944,50 @@
     "bank": {
      "problems": 1,
      "covered": 1
-    }
+    },
+    "item_support": {
+     "lost": "instances whose worked solutions use a step type no sampled problem shows: test.ends_0_or_5",
+     "lost_instances": 3,
+     "lost_mass": 0.047619,
+     "lost_examples": [
+      {
+       "givens": {
+        "m": 56,
+        "of": 4,
+        "k": 5
+       },
+       "types": "test.ends_0_or_5"
+      },
+      {
+       "givens": {
+        "m": 56,
+        "of": 6,
+        "k": 5
+       },
+       "types": "test.ends_0_or_5"
+      },
+      {
+       "givens": {
+        "m": 56,
+        "of": 8,
+        "k": 5
+       },
+       "types": "test.ends_0_or_5"
+      }
+     ]
+    },
+    "restricted": true,
+    "lost": "instances whose worked solutions use a step type no sampled problem shows: test.ends_0_or_5",
+    "lost_mass": 0.047619
    }
   },
   "name_figure": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'figure_name', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3604,8 +4003,10 @@
   "order_units": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'units_ascending', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3621,8 +4022,10 @@
   "order_whole": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'ascending', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "cells",
     "cuts": {
      "digits": []
@@ -3658,8 +4061,10 @@
   "other_rectangle": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'other_rectangle', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3675,8 +4080,10 @@
   "prime_test": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'prime_test', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3686,14 +4093,44 @@
     "bank": {
      "problems": 2,
      "covered": 2
-    }
+    },
+    "item_support": {
+     "lost": "instances whose worked solutions use a step type no sampled problem shows: test.ends_0_or_5",
+     "lost_instances": 3,
+     "lost_mass": 0.050847,
+     "lost_examples": [
+      {
+       "givens": {
+        "n": 53
+       },
+       "types": "test.ends_0_or_5"
+      },
+      {
+       "givens": {
+        "n": 55
+       },
+       "types": "test.ends_0_or_5"
+      },
+      {
+       "givens": {
+        "n": 59
+       },
+       "types": "test.ends_0_or_5"
+      }
+     ]
+    },
+    "restricted": true,
+    "lost": "instances whose worked solutions use a step type no sampled problem shows: test.ends_0_or_5",
+    "lost_mass": 0.050847
    }
   },
   "rect_area_units": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'area_units', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3709,8 +4146,10 @@
   "rect_perimeter_units": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'perimeter_units', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3726,8 +4165,10 @@
   "regroup_units": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'regroup_units', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3743,8 +4184,10 @@
   "round": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'rounded', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {
@@ -3819,8 +4262,10 @@
   "round_cards": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'rounds_to_with_cards', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {
@@ -3853,14 +4298,96 @@
     "bank": {
      "problems": 4,
      "covered": 4
-    }
+    },
+    "item_support": {
+     "lost": "instances whose worked solutions use a step type no sampled problem shows: card.decide_places_free, card.decide_too_small",
+     "lost_instances": 102288,
+     "lost_mass": 0.329227,
+     "lost_examples": [
+      {
+       "givens": {
+        "cards": [
+         0,
+         5,
+         3,
+         2
+        ],
+        "target": 3100,
+        "unit": 100,
+        "want": "least"
+       },
+       "types": "card.decide_too_small"
+      },
+      {
+       "givens": {
+        "cards": [
+         0,
+         5,
+         3,
+         2
+        ],
+        "target": 3000,
+        "unit": 100,
+        "want": "least"
+       },
+       "types": "card.decide_too_small"
+      },
+      {
+       "givens": {
+        "cards": [
+         0,
+         5,
+         3,
+         2
+        ],
+        "target": 3500,
+        "unit": 100,
+        "want": "least"
+       },
+       "types": "card.decide_too_small"
+      },
+      {
+       "givens": {
+        "cards": [
+         0,
+         5,
+         3,
+         2
+        ],
+        "target": 3200,
+        "unit": 100,
+        "want": "least"
+       },
+       "types": "card.decide_too_small"
+      },
+      {
+       "givens": {
+        "cards": [
+         0,
+         5,
+         3,
+         2
+        ],
+        "target": 3300,
+        "unit": 100,
+        "want": "least"
+       },
+       "types": "card.decide_too_small"
+      }
+     ]
+    },
+    "restricted": true,
+    "lost": "instances whose worked solutions use a step type no sampled problem shows: card.decide_places_free, card.decide_too_small",
+    "lost_mass": 0.329227
    }
   },
   "round_test": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'round_test', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {
@@ -3923,8 +4450,10 @@
   "scale_read": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'scale_read', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3940,8 +4469,10 @@
   "side_from_area": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'side_from_area', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3957,8 +4488,10 @@
   "square_side": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'square_side', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3974,8 +4507,10 @@
   "straight_test": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'straight_test', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -3991,8 +4526,10 @@
   "sub_multi": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'difference', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "cells",
     "cuts": {
      "a_digits": [
@@ -4222,8 +4759,10 @@
   "sub_then_div": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'chain_sub_div', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -4239,8 +4778,10 @@
   "sum_times": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'sum_times', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -4256,8 +4797,10 @@
   "th_expr": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'th_expr', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -4273,8 +4816,10 @@
   "th_expr_model": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'th_expr_model', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -4290,8 +4835,10 @@
   "th_missing": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'th_missing_tenths', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -4307,8 +4854,10 @@
   "to_whole": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'to_whole', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -4324,8 +4873,10 @@
   "turn_degrees": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'turn_degrees', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -4341,8 +4892,10 @@
   "whole_times": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'whole_times', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -4358,8 +4911,10 @@
   "whole_times_mixed": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'whole_times_mixed', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -4375,8 +4930,10 @@
   "whole_times_story": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures, each clause of the story as a phrase-card holding its numbers as number-cards; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'whole_times', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -4392,8 +4949,10 @@
   "whole_times_test": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'whole_times_test', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "enumerated",
     "thetas": [
      {}
@@ -4409,8 +4968,10 @@
   "words_compare_test": {
    "layout": "the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures; the goal as one sentence; an empty, unlabelled place for each product",
    "layout_id": "rack",
+   "success": "the final answer accepted by the checker 'words_relation_test', and every step of one stored method committed",
    "support": {
     "status": "certified",
+    "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; route conformance is gates G10 and G16 (P step 6)",
     "method": "cells",
     "cuts": {},
     "cells": [
@@ -4693,7 +5254,7 @@
     {
      "mode": "drag",
      "template": "card-drop",
-     "e": 0.5
+     "e": 0.0
     },
     {
      "mode": "entry",
@@ -4931,6 +5492,18 @@
      "mode": "drag",
      "template": "slot-fill",
      "e": 0.5
+    }
+   ],
+   "dec.in_units": [
+    {
+     "mode": "drag",
+     "template": "number-board",
+     "e": 0.997701
+    },
+    {
+     "mode": "entry",
+     "template": "number-field",
+     "e": 0.999999
     }
    ],
    "dec.read": [
@@ -5975,7 +6548,7 @@
     {
      "mode": "entry",
      "template": "word-field",
-     "e": 0.999999
+     "e": 0.5
     }
    ],
    "name.read": [
@@ -6085,7 +6658,7 @@
     },
     {
      "mode": "entry",
-     "template": "word-field",
+     "template": "number-field",
      "e": 0.999999
     }
    ],

@@ -46,17 +46,18 @@
      "rule": "ord.place",
      "inputs": [
       "given:units#1",
+      "given:units#0",
       "step:s1"
      ],
-     "result": "km",
-     "reason": "place a km just after a m"
+     "result": 1,
+     "reason": "place a km just after a m: gap 1 of the row from its start"
     },
     {
      "id": "s4",
      "rule": "unit.compare",
      "inputs": [
       "given:units#2",
-      "step:s3"
+      "given:units#1"
      ],
      "result": "<",
      "reason": "is a mm shorter or longer than a km?"
@@ -106,18 +107,20 @@
      "rule": "ord.place",
      "inputs": [
       "given:units#2",
+      "given:units#0",
+      "given:units#1",
       "step:s4",
       "step:s6"
      ],
-     "result": "mm",
-     "reason": "place a mm at the start of the row"
+     "result": 0,
+     "reason": "place a mm at the start of the row: gap 0 of the row from its start"
     },
     {
      "id": "s9",
      "rule": "unit.compare",
      "inputs": [
       "given:units#3",
-      "step:s3"
+      "given:units#1"
      ],
      "result": "<",
      "reason": "is a cm shorter or longer than a km?"
@@ -167,7 +170,7 @@
      "rule": "unit.compare",
      "inputs": [
       "given:units#3",
-      "step:s8"
+      "given:units#2"
      ],
      "result": ">",
      "reason": "is a cm shorter or longer than a mm?"
@@ -192,21 +195,24 @@
      "rule": "ord.place",
      "inputs": [
       "given:units#3",
+      "given:units#2",
+      "given:units#0",
+      "given:units#1",
       "step:s9",
       "step:s11",
       "step:s13"
      ],
-     "result": "cm",
-     "reason": "place a cm just after a mm"
+     "result": 1,
+     "reason": "place a cm just after a mm: gap 1 of the row from its start"
     },
     {
      "id": "s16",
      "rule": "ans.state",
      "inputs": [
-      "step:s8",
-      "step:s15",
+      "given:units#2",
+      "given:units#3",
       "given:units#0",
-      "step:s3"
+      "given:units#1"
      ],
      "result": [
       "mm",

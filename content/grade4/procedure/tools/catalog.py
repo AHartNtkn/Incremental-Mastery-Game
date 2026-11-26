@@ -429,7 +429,10 @@ def insert_all(t, xs, compare, say):
         # the comparisons that put it there are its inputs (review 8 L-1)
         # the first item starts the row as it stands: any item could, so placing it has no wrong
         # response and carries no evidence (LOG items 26, 81)
-        placed.insert(i, t.step("ord.place", [x, *seen], f"place {say(x)} {where}") if seen else x)
+        if seen:
+            # the result is the gap: its place in the row from the start (review 23 M-1)
+            t.step("ord.place", [x, *placed, *seen], f"place {say(x)} {where}: gap {i} of the row from its start")
+        placed.insert(i, x)
     return placed
 
 
@@ -756,7 +759,7 @@ class EquivTest:
         if ad == cd:
             return None
         an = r.randint(ad + 1, 2 * ad - 1) if over1 else r.randint(1, ad - 1)
-        if r.random() < 0.5:
+        if r.randint(1, 2) == 1:
             if (an * cd) % ad:
                 return None
             cn = an * cd // ad
@@ -852,7 +855,7 @@ class BetweenTest:
         if len(set(val)) < 3:
             return None
         xs = [x for _, x in sorted(zip(val, xs))]
-        if r.random() < 0.3:
+        if r.randint(1, 10) <= 3:
             xs = [xs[1], xs[0], xs[2]]
         return {"lo": xs[0], "mid": xs[1], "hi": xs[2]}
 
@@ -1180,9 +1183,9 @@ class WholeTimesTest:
         a = r.randint(1, min(9, d - 1))
         k = r.randint(2, min(30, 81 // a))
         off = r.choice([0, 0, 1]) if holds is None else (0 if holds else 1)
-        if off and k * d <= 20 and r.random() < 0.5:
+        if off and k * d <= 20 and r.randint(1, 2) == 1:
             return {"k": k, "a_n": a, "a_d": d, "m": 1, "c_n": k * a, "c_d": k * d}
-        if r.random() < 0.5:
+        if r.randint(1, 2) == 1:
             return {"k": k, "a_n": a, "a_d": d, "m": k * a + off, "c_n": 1, "c_d": d}
         return {"k": k, "a_n": a, "a_d": d, "m": 1, "c_n": k * a + off, "c_d": d}
 
@@ -1428,7 +1431,7 @@ class DecimalTest:
         n = r.randint(1, d - 1)
         right = f"0.{n:02d}" if d == 100 else f"0.{n}"
         wrong = f"0.{n}" if d == 100 and n < 10 else right[:-1] + str((int(right[-1]) + 1) % 10)
-        return {"x": right if holds or r.random() < 0.6 else wrong, "n": n, "d": d}
+        return {"x": right if holds or r.randint(1, 10) <= 6 else wrong, "n": n, "d": d}
 
     def solve(t):
         xn, xd = read_dec(t, t.g("x"))
@@ -1492,7 +1495,7 @@ class DecCompareTest:
 class DecPlot:
     def draw(r, zoom=None):
         """zoom: a line from one tenth to the next, cut into hundredths (MCAS-2024-29's description; review 20 L-4)."""
-        if not zoom and (zoom is False or r.random() < 0.5):
+        if not zoom and (zoom is False or r.randint(1, 2) == 1):
             return {"x": f"0.{r.randint(1, 9)}", "start": "0", "end": "1", "line": {"intervals": 10}}
         lo = r.randint(1, 8)
         return {"x": f"0.{lo}{r.randint(1, 9)}", "start": f"0.{lo}0", "end": f"0.{lo + 1}0", "line": {"intervals": 10}}
@@ -2439,7 +2442,7 @@ class ExpandedWordsTest:
     def draw(r):
         n = ndig(r, 5)
         terms = [[int(c), 10 ** i] for i, c in reversed(list(enumerate(reversed(str(n))))) if c != "0"]
-        m = n if r.random() < 0.5 or str(n)[1] == "0" else int(str(n)[1:])
+        m = n if r.randint(1, 2) == 1 or str(n)[1] == "0" else int(str(n)[1:])
         return {"coefs": [c for c, u in terms], "units": [u for c, u in terms], "words": P._words(m)}
 
     def solve(t):

@@ -4,9 +4,9 @@
  "numbers": "generated from the description",
  "params": {},
  "givens": {
-  "x": "0.13",
-  "start": "0.10",
-  "end": "0.20",
+  "x": "0.3",
+  "start": "0",
+  "end": "1",
   "line": {
    "intervals": 10
   }
@@ -14,7 +14,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s14",
+   "answer": "step:s6",
    "steps": [
     {
      "id": "s1",
@@ -23,107 +23,23 @@
       "given:x"
      ],
      "result": [
-      13,
-      100
+      3,
+      10
      ],
-     "reason": "0.13: 13 hundredths"
+     "reason": "0.3: 3 tenths"
     },
     {
      "id": "s2",
-     "rule": "dec.read",
+     "rule": "dec.in_units",
      "inputs": [
-      "given:start"
+      "given:end",
+      "step:s1#1"
      ],
-     "result": [
-      10,
-      100
-     ],
-     "reason": "0.10: 10 hundredths"
+     "result": 10,
+     "reason": "the end, 1, is 10 tenths"
     },
     {
      "id": "s3",
-     "rule": "dec.read",
-     "inputs": [
-      "given:end"
-     ],
-     "result": [
-      20,
-      100
-     ],
-     "reason": "0.20: 20 hundredths"
-    },
-    {
-     "id": "s4",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s3#0"
-     ],
-     "result": [
-      0,
-      2
-     ],
-     "reason": "write the end, 20, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s5",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s2#0"
-     ],
-     "result": [
-      0,
-      1
-     ],
-     "reason": "write the start, 10, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s6",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s4#0",
-      "step:s5#0"
-     ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
-    },
-    {
-     "id": "s7",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s4#1",
-      "step:s5#1"
-     ],
-     "result": "no regroup",
-     "reason": "2 is at least 1, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s8",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s4#1",
-      "step:s5#1"
-     ],
-     "result": 1,
-     "reason": "subtract the tens digits: 2 − 1"
-    },
-    {
-     "id": "s9",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s8",
-      "step:s6"
-     ],
-     "result": 10,
-     "reason": "read the difference off the chart: 10"
-    },
-    {
-     "id": "s10",
      "rule": "cnt.intervals",
      "inputs": [
       "given:line"
@@ -132,47 +48,37 @@
      "reason": "count the equal intervals between the two labels"
     },
     {
-     "id": "s11",
+     "id": "s4",
      "rule": "rel.share_equally",
      "inputs": [
-      "step:s9",
-      "step:s10"
+      "step:s2",
+      "step:s3"
      ],
      "result": [
       10,
       10
      ],
-     "reason": "the 10 hundredths from start to end cut into 10 equal intervals: one interval times 10 makes 10"
+     "reason": "the 10 tenths from start to end cut into 10 equal intervals: one interval times 10 makes 10"
     },
     {
-     "id": "s12",
+     "id": "s5",
      "rule": "div.self",
      "inputs": [
-      "step:s11#0",
-      "step:s11#1"
+      "step:s4#0",
+      "step:s4#1"
      ],
      "result": 1,
      "reason": "10 ÷ 10 is 1"
     },
     {
-     "id": "s13",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s1#0",
-      "step:s2#0"
-     ],
-     "result": 3,
-     "reason": "13 − 10"
-    },
-    {
-     "id": "s14",
+     "id": "s6",
      "rule": "line.count_on",
      "inputs": [
-      "step:s13",
-      "step:s12"
+      "step:s1#0",
+      "step:s5"
      ],
      "result": 3,
-     "reason": "each tick is one of the hundredths: count 3 ticks on from 0.10"
+     "reason": "each tick is one of the tenths: count 3 ticks on from 0"
     }
    ]
   }

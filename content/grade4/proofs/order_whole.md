@@ -31,10 +31,10 @@ sorted list.
 - **`ord.next`**: card-drop, m = 4 − (the numbers already taken). The
   line-up trace takes the first three numbers in turn, so m is 4, 3 and
   2 in every instance. The least is 0.5 and fixed.
-- **`ord.place`**: gap-drop, m = row + 2. The insertion trace places the
-  second, third and fourth numbers with rows 0, 1 and 2 in every
-  instance. The least is 0.5 and fixed.
+- **`ord.place`**: gap-drop, m = L + 1 for a row of L. The insertion
+  trace places the second, third and fourth numbers into rows of 1, 2
+  and 3 in every instance. The least is 0.5 and fixed. Its result is the
+  gap, at most 3.
 - **`ans.state`**: answer-field, fixed.
-- **Largest results.** `ord.next` and `ord.place` give one of the
-  numbers, at most 999,999. They have no board: their drags are the
-  card-drop and the gap-drop.
+- **Largest results.** `ord.next` gives one of the numbers, at most
+  999,999; its drag is the card-drop. `ord.place` gives a gap, at most 3.

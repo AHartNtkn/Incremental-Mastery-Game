@@ -959,3 +959,37 @@ For problem 49, Codex proved that a finite bias supremum on L1 or L2 permits a p
 ## 2026-11-26. Price a capped lapse in the five-root gain comparison
 
 For problem 49, Codex proved that every four-root maximizer with three review slots has more than 0.00000478 capped lapses per day. If adding the fifth root and fourth slot earns exactly one additional daily cap, the mean difficulty offset at those lapses must be below $2.3\times10^{-23}$. The tail estimate charges preparation only on days a fresh cap is omitted and permits review dates to depend on the grades. The actual maximizing law's mean and the existence of a finite bias maximum from empty are still open. [Proof and interval certificate](theory/49-planner-certificates-and-quitting-resolution.md#difficulty-at-cap-lapses)
+
+## 2026-11-26: Grade 4 certificates: what the checks implement
+
+- **Decided by:** Claude (grade 4 DAG thread), after translation reviews
+  22 and 23, under the rule that a changed check names the rule it
+  implements (note 56 §6).
+- **What, and the rule each implements:**
+  - `certify.py` refuses a family whose checker accepts every wrong
+    answer near the right one, and also tries one far off (10r + 1): §7.18
+    rule 1 (✓_G checks the source claim). The old perturbations (r ± 1)
+    could not tell a range answer's checker from a vacuous one.
+  - Every sampled problem must be an instance of Θ (`certify.py`,
+    `prove.py`): §7.2 (the sample estimates the target distribution) and
+    §7.18 rule 12. The old certificates covered a narrower draw.
+  - The item support Θ′ excludes instances whose worked solutions use a
+    step type with no unit, and records its mass under the draw: rule 4
+    of `CLAUDE.md`, §7.18 rule 7d, resolution §6 "Restriction of Θ". The
+    old record called such families certified over all of Θ.
+  - Draws do not call `random()`: the mass of Θ′ needs each choice
+    path's probability (resolution §6).
+  - `Trace.pick` keys each choice of method by its occurrence: §7.16 rule
+    11 (one trace per method). The old key forced one comparison's
+    method on a later comparison where it did not apply.
+  - `prove.py` checks the step types the proof names, per-cell
+    constancy, bounds of at least 0.5, attained least values with a
+    witness, and the proof's Θ′: §7.18 rule 12 and resolution §6 (a
+    replay refutes, never sets, a value).
+  - `ord.place` gives the gap and checks the comparisons place the item:
+    §7.16 rules 1, 2 and 12 (a step check that cannot fail checks
+    nothing).
+  - Declared ranges of givens are set to the draw's support: they
+    describe it (`families.json` `ranges`); they are not parameters.
+- **Why:** each old version let a family be recorded certified while a
+  rule it names was unmet; the reviews found the cases.

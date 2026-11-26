@@ -180,12 +180,13 @@ def candidates(rule, occ):
         out.append(("entry", "answer-field", const(10 ** DIGITS)))
         out.append(("drag", "slot-fill", None, "some answers have two or more parts, and one drop places one; one template serves every occurrence (rule 7d)"))
         return out
-    if rule == "card.put":                 # drag one of the cards not in a higher place onto this place
-        PLACES = ["thousands", "hundreds", "tens", "ones"]
-        def left(s):
-            k = next(i for i, p_ in enumerate(PLACES) if f"in the {p_}" in s["reason"])
-            return len(PLACES) - k
-        out.append(("drag", "card-drop", [(left(s), 1) for s, _ in occ]))
+    if rule == "card.put":                 # drag one of the cards not yet placed onto this place
+        # the cards shown and not yet placed; a written single-step anchor shows only its inputs, so
+        # only its one card (review 23 L-1: counted from the display, not from the reason's words)
+        def left(c):
+            g = c["givens"]
+            return len(g["cards"]) - len(c["placed"]) if "cards" in g else sum(1 for v in g.values() if _ints(v))
+        out.append(("drag", "card-drop", [(left(c), 1) for _, c in occ]))
         out.append(("entry", "number-field", const(10 ** DIGITS)))
         return out
     if rule in ("card.largest_left", "card.smallest_left"):   # drag the card from those not yet tried
@@ -197,8 +198,11 @@ def candidates(rule, occ):
         out.append(("entry", "word-field", const(7)))
         return out
     if rule == "name.periods":             # drop the divider in one of the gaps between the name's words
-        out.append(("drag", "gap-drop", [(len(str(c["inputs"][0]).replace("-", " ").split()) - 1, 1) for _, c in occ]))
-        out.append(("entry", "word-field", const(10 ** DIGITS)))
+        words = lambda c: len(str(c["inputs"][0]).replace(",", " ").replace("-", " ").split())
+        out.append(("drag", "gap-drop", [(words(c) - 1, 1) for _, c in occ]))
+        # the field's language is the name's own words: type the word the thousands period ends on (the
+        # last word means no split); no other response is in the field's vocabulary (review 23 L-1)
+        out.append(("entry", "word-field", [(words(c), 1) for _, c in occ]))
         return out
     if rule == "ord.next":                 # drag the number that comes next from those not yet written
         def n_items(c):
@@ -208,9 +212,9 @@ def candidates(rule, occ):
         out.append(("entry", "number-field", const(10 ** DIGITS)))
         return out
     if rule == "ord.place":                # drop the item in a gap of the row built so far
-        # the row holds the first item (it starts the row with no step) and each one placed since
-        out.append(("drag", "gap-drop", [(c["row"] + 2, 1) for _, c in occ]))
-        out.append(("entry", "number-field" if _ints(occ[0][0]["result"]) else "word-field", const(10 ** DIGITS)))
+        # the row is among the step's inputs (P._place_gap): a row of L has L + 1 gaps
+        out.append(("drag", "gap-drop", [(P._place_gap(c["inputs"])[1] + 1, 1) for _, c in occ]))
+        out.append(("entry", "number-field", const(10 ** DIGITS)))      # the gap's number
         return out
     if "check" in pr and all(_ints(r) for r in res):     # any of several responses is right: count them on the board
         ms = [(BOARD, sum(1 for v in range(BOARD) if pr["check"](c["inputs"], v))) for _, c in occ]
@@ -372,7 +376,16 @@ def record():
         if cert:
             support["bank"] = cert.get("bank")
         if getattr(cls, "restricted", None):
+            # a draw that corrects the source family and so loses part of its support (LOG item 82)
             support.update(restricted=True, **cls.restricted)
+        sc = (cert or {}).get("scope") or {}
+        if sc.get("restricted"):
+            # the item support Θ′: instances whose worked solutions use only sampled step types
+            # (resolution §6, "Restriction of Θ"; certify.run_instance)
+            support["item_support"] = {k: v for k, v in sc.items() if k != "restricted"}
+            support["restricted"] = True
+            support.setdefault("lost", sc["lost"])
+            support.setdefault("lost_mass", sc["lost_mass"])
         status = "certified" if ok else "outstanding"
         layouts[fid] = [
             {"id": "rack", "requires": {}, "medium_commits": 0, "sentences": 1, "cert_cost": (cert or {}).get("instances", 0), "auxiliary_families": 0},
@@ -383,7 +396,15 @@ def record():
                        + (", each clause of the story as a phrase-card holding its numbers as number-cards" if story else "")
                        + "; the goal as one sentence; an empty, unlabelled place for each product"),
             "layout_id": "rack",
-            "support": {"status": status, **support},
+            # ✓_G (rule 1): the final response decoded and checked, including the required scored work. The
+            # player commits every step (decision 2026-11-24), so the scored work is every step of one
+            # stored method; a route succeeds when it completes one, and is irredundant when it contains no
+            # other method (LOG item 86).
+            "success": f"the final answer accepted by the checker {cls.checker!r}, and every step of one stored method committed",
+            # status "certified" is the parameter certificate of rule 12 (§6 items 1-3 and 5); that the
+            # admitted routes conform to the stored methods (§6 item 4) is gates G10 and G16, at step 6
+            "support": {"status": status, "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; "
+                        "route conformance is gates G10 and G16 (P step 6)", **support},
         }
     rules = sorted(occ)
     best = chk.joint_best(ct, layouts, rules, fams)

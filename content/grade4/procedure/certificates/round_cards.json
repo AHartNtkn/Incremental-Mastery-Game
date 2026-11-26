@@ -44,24 +44,16 @@
   "card.decide_low_binds|word-field": 0.5,
   "card.decide_low_free|option-drop": 0.5,
   "card.decide_low_free|word-field": 0.5,
-  "card.decide_places_free|option-drop": 0.5,
-  "card.decide_places_free|word-field": 0.5,
   "card.decide_too_big|option-drop": 0.5,
   "card.decide_too_big|word-field": 0.5,
-  "card.decide_too_small|option-drop": 0.5,
-  "card.decide_too_small|word-field": 0.5,
   "card.largest_left|card-drop": 0.5,
   "card.largest_left|number-field": 0.999999,
-  "card.put|card-drop": 0.5,
+  "card.put|card-drop": 0.0,
   "card.put|number-field": 0.999999,
   "card.smallest_left|card-drop": 0.5,
   "card.smallest_left|number-field": 0.999999,
   "cmp.digits|option-drop": 0.666666,
   "cmp.digits|word-field": 0.666666,
-  "cmp.whole|option-drop": 0.666666,
-  "cmp.whole|word-field": 0.666666,
-  "cnt.items|number-board": 0.997701,
-  "cnt.items|number-field": 0.999999,
   "cnt.prev|number-field": 0.999999,
   "copy|slot-fill": 0.90909,
   "pv.add_ten|number-board": 0.997701,
@@ -70,8 +62,6 @@
   "pv.all_zero|number-field": 0.999999,
   "pv.combine|number-field": 0.999999,
   "pv.compose|number-field": 0.999999,
-  "pv.count_places|number-board": 0.997701,
-  "pv.count_places|number-field": 0.999999,
   "pv.half_unit|number-board": 0.997701,
   "pv.half_unit|number-field": 0.999999,
   "pv.split|chart-field": 0.99,
@@ -90,14 +80,12 @@
   "card.largest_left": 9,
   "card.put": 9,
   "card.smallest_left": 8,
-  "cnt.items": 4,
-  "cnt.prev": 10499,
+  "cnt.prev": 9949,
   "copy": 9,
   "pv.add_ten": 10,
   "pv.all_zero": 0,
-  "pv.combine": 10500,
+  "pv.combine": 9950,
   "pv.compose": 9876,
-  "pv.count_places": 5,
   "pv.half_unit": 500,
   "sub.fact": 5,
   "sub.lend": 9
@@ -105,6 +93,84 @@
  "bank": {
   "problems": 4,
   "covered": 4
+ },
+ "scope": {
+  "restricted": true,
+  "lost": "instances whose worked solutions use a step type no sampled problem shows: card.decide_places_free, card.decide_too_small",
+  "lost_instances": 102288,
+  "lost_mass": 0.329227,
+  "lost_examples": [
+   {
+    "givens": {
+     "cards": [
+      0,
+      5,
+      3,
+      2
+     ],
+     "target": 3100,
+     "unit": 100,
+     "want": "least"
+    },
+    "types": "card.decide_too_small"
+   },
+   {
+    "givens": {
+     "cards": [
+      0,
+      5,
+      3,
+      2
+     ],
+     "target": 3000,
+     "unit": 100,
+     "want": "least"
+    },
+    "types": "card.decide_too_small"
+   },
+   {
+    "givens": {
+     "cards": [
+      0,
+      5,
+      3,
+      2
+     ],
+     "target": 3500,
+     "unit": 100,
+     "want": "least"
+    },
+    "types": "card.decide_too_small"
+   },
+   {
+    "givens": {
+     "cards": [
+      0,
+      5,
+      3,
+      2
+     ],
+     "target": 3200,
+     "unit": 100,
+     "want": "least"
+    },
+    "types": "card.decide_too_small"
+   },
+   {
+    "givens": {
+     "cards": [
+      0,
+      5,
+      3,
+      2
+     ],
+     "target": 3300,
+     "unit": 100,
+     "want": "least"
+    },
+    "types": "card.decide_too_small"
+   }
+  ]
  },
  "ranges": {
   "declared": {
@@ -117,5 +183,5 @@
   "found": {},
   "differ": []
  },
- "seconds": 96.4
+ "seconds": 119.4
 }

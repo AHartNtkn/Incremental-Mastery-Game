@@ -245,8 +245,11 @@ greatest.
 2. Each next number is compared with the placed ones from the greatest
    down by `compare_big` (L5), which never returns "=".
 3. It writes `ins.decide_lower` on "<" and `ins.decide_here` on ">"
-   (L7), then `ord.place` on [x, the comparisons], which has at least one
-   entry.
+   (L7), then `ord.place` on [x, the row so far, the comparisons]. The
+   comparisons run from the row's greatest down, each "<" but the last,
+   which is ">" or reaches the row's start, and each is the true
+   comparison of x with that member (L5). So `ord.place` is in bounds and
+   gives the gap x goes in, counted from the row's start (table L7).
 4. This is insertion sort, so the row is ascending.
 
 Both methods end with `ans.state`, which has no bounds. ∎

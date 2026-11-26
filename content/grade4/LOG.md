@@ -1134,6 +1134,73 @@ failed the translation. Each finding was fixed at its cause.
     the irredundant ones (`catalog._admitted`, with the compiler's step
     ids). Item 49's rule that one route per family first chooses one that
     fails is struck. Two step types occurred only in those methods and are
-    gone (`cnt.decide_try_again`, `card.decide_too_small`): 211 atoms, 131
-    anchored by sampled problems. Where the order shown is irredundant
+    gone from the bank (`cnt.decide_try_again`, `card.decide_too_small`):
+    211 atoms, 131 anchored by sampled problems. ~~They are gone~~ (review
+    23 H-1): `card.decide_too_small` still occurs in Θ, at instances now
+    outside the item support (item 86). Where the order shown is irredundant
     (it does not contain a direct placement), it stays.
+
+## Translation rework after review 23 (P step 4)
+
+Review: [`reviews/trace-review-23.md`](reviews/trace-review-23.md). It
+failed the translation on two high findings and two medium ones.
+
+86. **Response to review 23.**
+    - *H-1 (step types in Θ that no sampled problem shows).* A step type
+      gets a unit only from the sampled problems' worked solutions
+      (rule 4 of `CLAUDE.md`; §7.3), and a template only from a unit's
+      occurrences (§7.18 rule 7d). An instance whose worked solution uses
+      another type cannot be posed. It is outside the item support Θ′,
+      the instances where every predicate of the template holds
+      (resolution §6, "Restriction of Θ"). The certificates now compute
+      Θ′ and record the restricted scope, its lost cases and its mass
+      under the draw's own distribution (each choice path's probability;
+      draws no longer call `random()`, whose thresholds a path cannot
+      know). `closest_left` is certified by proof, so its proof states
+      Θ′ (no option above 1,000) and computes the lost mass exactly.
+      Five families lose the instances that test 5 by the last digit,
+      `round_cards` loses its tries of a card too small and its
+      places-free decision (a third of its mass), and `closest_left` its
+      option 1,050. `between_test`'s order coin now has ten branches, so
+      its support is enumerated with a larger limit. The
+      generated `dec_plot` problem was drawn again after the coin of
+      its draw changed from `random()` to `randint`, and the new draw
+      shows `dec.in_units` (212 atoms).
+    - *H-2 (routes that skip a step still succeed).* Rule 1 of §7.18
+      defines ✓_G as decoding the final response and checking the
+      source claim *including required scored work*. The player commits
+      every step (decision 2026-11-24): every step of the method is
+      scored work. So a route succeeds when it completes a stored
+      method with the answer accepted, and a route is irredundant when
+      it contains no other method's steps (note 36 over this ✓_G),
+      which is what `_admitted` and the compiler test. The record now
+      states each family's success predicate (`success`). A failed try
+      that the method itself prescribes (trying the cards from the
+      largest down) is part of that method, and the item poses it.
+    - *M-1 (`ord.place` cannot fail).* Its inputs are the item, the row
+      so far and the comparisons; its result is the gap, counted from
+      the row's start; it refuses comparisons that do not place the
+      item, or that are false for whole numbers (`P._place_gap`).
+    - *M-2 (changes without decision entries).* Recorded in
+      `docs/decisions.md`, 2026-11-26, "Grade 4 certificates: what the
+      checks implement".
+    - *L-1 (field counts).* `name.periods`' word-field's language is the
+      name's own words; `ord.place`'s field writes the gap's number;
+      `card.put` counts the cards shown and not yet placed, not the
+      words of its reason. Its written single-step anchor shows one card,
+      so the card-drop has no wrong response there (e = 0, rule 8) and
+      `card.put` takes a number-field. The selection follows from the
+      anchor as written by `construct.anchor_order`, which poses a step
+      on its inputs alone.
+    - *L-2 (exact values from replays).* A pair the proof says is fixed
+      by the cell is evaluated at the cell's representative by the same
+      count law, and every other replay must agree; the README says so.
+    - *L-3 (declared ranges narrowed).* A declared range of a given is a
+      description of the draw's support, not a parameter, and the
+      sampled problems are all inside the support; a description that
+      differs from the support is corrected to it. Restrictions of the
+      source family are recorded only where a draw deliberately loses
+      part of it (item 82).
+    - *L-4 (`certified` while routes are pending).* The record says what
+      the certificate covers: rule 12's items, with route conformance
+      left to gates G10 and G16 at step 6.

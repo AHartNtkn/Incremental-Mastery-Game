@@ -28,7 +28,9 @@ five-digit numbers, every such pair possible (as in
   one fewer than its words. "ten thousand" has two words, m = 1 and e = 0.
   No name has fewer than two words. So the least over Θ is **0**,
   attained (witness: "ten thousand"). Rule 8 then discards the gap-drop
-  for `name.periods`. Its word-field is fixed (m = 10^7).
+  for `name.periods`. Its word-field's language is the name's words
+  (type the word the thousands period ends on), m = the words, at least
+  2: the least is **0.5**, attained by "ten thousand".
 - **`name.read`, `pv.term_thousands`, `pv.combine`**: number-field,
   m = 10^7, fixed. Largest results: `name.read` reads a period, at most
   999; `pv.term_thousands` is at most 99 × 1,000 = 99,000; `pv.combine`
