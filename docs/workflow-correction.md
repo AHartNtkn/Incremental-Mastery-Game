@@ -33,6 +33,20 @@ work was being produced. The measurement afterwards (note 66 §1) showed:
 - its new tool was unused;
 - a stale file it should have caught was on main.
 
+This binds a review's findings as it binds a builder's changes ([note
+87](theory/87-workflow-overregulation-audit-resolution.md) R1). A review
+fails, and a change starts, only on a defect shown on the stored work, on
+the work in flight, or on an input the tool's ordinary use produces. A
+failure the reviewer can produce only by planting an input no worker has
+produced is written as a residual (W9): it does not fail the review or
+open a change. If that input later turns up in real work, it is measured,
+and W5 applies.
+
+*From:* pipeline reviews 10, 12, 13 and 14: four decisions, three kernel
+changes and an undo that would have deleted real work, all against writes
+that never happened, while the commit gate already covered derived files
+(note 87 §1).
+
 **W2. A rule that lives only in prose is not done.** A workflow change is
 done when one object does both of these at the point of action:
 
@@ -127,6 +141,15 @@ names, for each tool:
 A thread changes a tool's files only while it is that tool's builder. A
 review rebuilds from a clean export (`verify.py --full`) and checks the
 tool against its governing documents, not against the builder's account.
+
+A change that keeps behaviour needs no review round ([note
+87](theory/87-workflow-overregulation-audit-resolution.md) R2). That means
+a rename, a comment or wording change, or an inputs-only rerun of a stage
+the ledger records, with the tool's tests unchanged and passing. The
+builder says so in the commit message. `status` keeps showing "files
+changed since the pass", and the next review of a behaviour change covers
+it and can challenge the claim. *From:* 8 tool review rounds of renames
+and comments, none of which found anything.
 
 *From:*
 

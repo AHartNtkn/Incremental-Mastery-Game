@@ -121,7 +121,11 @@ is a pointer to it.
     `python3 procedure/pipeline.py bless <file> --because '<heading>'`:
     a procedure file needs a `decisions.md` entry added in the same
     commit, whose entry names the file on its **Licenses:** line
-    (`decide.py add --licenses`). Git hooks in `procedure/githooks`
+    (`decide.py add --licenses`), unless the change only brings the file
+    into line with the text of an existing entry that already licenses it,
+    which it may then cite (decision 2026-11-26 "A blessing may cite the
+    existing decision whose text the change implements", note 87 R3; the
+    verifier asks for a new entry until the pipeline builder lands it). Git hooks in `procedure/githooks`
     (installed by any procedure tool) refuse a commit or merge whose
     staged tree HEAD's `procedure/verify.py` rejects, and a push that the
     remote's verifier rejects; the edit guard (`.claude/settings.json`)
