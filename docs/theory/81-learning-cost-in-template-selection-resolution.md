@@ -46,20 +46,83 @@ So the tray costs fewer interface rules wherever it serves two or more
 types, which covers every family where `pv.ones` carries. If rule 11
 counted interface rules, the tray would win the carry case.
 
-## 3. What is open
+## 3. Where in rule 11, and what is counted
 
-1. **Where in rule 11's order.** It could come before the drag count,
-   between the drag count and evidence, or as the tie-break before
-   canonical encoding. Only the last is a change no existing ranking
-   feels. That is the least-change candidate, and I am working it first.
-2. **How to count rules computably** from a build, so that the count is
-   a construction (note 56) and not a judgment. The candidate is to count
-   distinct (carrier kind, decoding) pairs plus one identification rule
-   per carrier that serves exactly one step type.
-3. **The per-rule cost for children.** It is needed only if the criterion
-   trades against time, not if it only breaks ties. If it is needed and
-   no source gives it, this becomes an ask by `procedure/ask.py`.
+**The ask trail.** The construction for tray against board stops at its
+A4 exit, a tie under the binding objective
+(`docs/ask-drafts/carrier-per-act.json`). So the pending decision is the
+objective itself, and that is this note.
 
-## 4. Status
+**Placement: the last criterion before the canonical tie-break.** The
+source gives a direction (fewer new rules, less training time) for
+adults with text editors, not a cost per rule for these players. A
+criterion that trades against time or evidence would need that cost. A
+criterion placed after every existing one needs only the direction,
+because it acts only where the build is otherwise tied. Today those ties
+are settled by the canonical encoding, which "orders encodings, not
+players" (note 78 §7). So the criterion changes no ranking that any
+existing criterion makes, and it replaces an arbitrary order with one
+grounded in study time. It is the least-change placement, and the only
+one the source supports.
 
-In progress.
+**What is counted, computably.** A player learns one identification rule
+for each response carrier on an item's screen: which board, tray, option
+set or field takes which act. A carrier shared by several step types is
+one rule. A carrier's place on the method's own object (a chart cell) is
+the skill's knowledge, not an interface rule, and is not counted. So the
+count is:
+
+> **C(f)** = the number of distinct response carriers in family f's
+> selected layout: each board, each tray, each option set, each field.
+
+It is read off the build record, which already lists the carriers per
+family (the canvas report, note 80 FF3), so it is a construction (note
+56). The criterion has the same form as rule 11's other per-family
+counts: the **smallest maximum over families of C(f)**.
+
+**The carry case.** In `add_multi` the board build shows the `add.fact`
+board, the `pv.ones` board, the `pv.tens` board and the carry decision's
+options: C = 4. The tray build shows the `add.fact` board, one tray (for
+`pv.ones` and `pv.tens`) and the options: C = 3. The two builds are tied
+up to this criterion only if `pv.tens` can take the tray, and rule 6
+(note 80) makes the tray infeasible for `pv.tens`. So the joint
+comparison is between:
+
+- (a) boards for both, C = 4;
+- (b) tray for `pv.ones` and board for `pv.tens`, C = 4 (`add.fact`
+  board, tray, `pv.tens` board, options).
+
+These tie again. The criterion does not reach the carry case while rule
+6 holds `pv.tens` on its board. Rule 6 gives the board to `pv.tens`
+because, at r = 2, its two-detent board is searched faster than a ten-
+tile tray. That is a time term the box prices, and it outranks a
+learning term the box does not.
+
+## 4. Result
+
+1. **Proposed rule 7.** As the last criterion of rule 11, before the
+   canonical tie-break: the smallest maximum over families of C(f), the
+   number of distinct response carriers in a family's selected layout.
+2. **The carry case is not changed by it.** Rule 6 keeps `pv.tens` on
+   its board, and then `pv.ones` ties at C = 4 either way. "Write the 5,
+   carry the 1" stays as two boards. That follows from the time
+   advantage of a two-detent carry board, which the durations box
+   prices. Overriding it would need a learning cost per rule for
+   children, set against the commit time saved. No repo source gives
+   that cost.
+3. **Whether to ask for that cost.** It would be an ask with an objective
+   (study minutes), a model (the durations box plus a per-rule learning
+   time), and one unknown, the per-rule learning time for 9- to 10-year-
+   olds. Its cut is derived from rule 6's time difference, (11 − n_t − r)
+   inspected items times the slope per commit, against one rule's
+   learning time spread over the commits of a course. That is buildable
+   by `procedure/ask.py`. It is the next step if the project wants the
+   carry case decided on learning cost rather than commit time.
+4. **Where rule 7 does act.** Any tie the existing criteria leave between
+   builds with different carrier counts, for example a tray against
+   boards for types with r = 10 that share a family's tray.
+
+## 5. Status
+
+Ready for review: proposed rule 7 and its placement (§3), and the carry
+case's outcome under it (§4).
