@@ -129,6 +129,42 @@ class PipelineTest(unittest.TestCase):
         r = self.record(self.form("Accepted.", handed="- `dag`: margins\n  - at the third corner"), "pass")
         self.assertEqual(r.returncode, 0, r.stderr)
 
+    def test_review_of_what_a_player_handles_looks_at_it(self):
+        # Anthony's advice: render it, look at it, and say whether you would be proud of it
+        spec = json.loads((self.base / "pipeline.json").read_text())
+        spec["reviews"][0]["look"] = True
+        (self.base / "pipeline.json").write_text(json.dumps(spec))
+        sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
+        seen = "\n\nThe board shows two cards and a row of 435 detents for a two-digit sum; far too many to read.\n"
+        proud = "## Would I be proud of it?\n\nNo. A child would scroll past the answer, and the row has no columns at all.\n"
+        r = self.record(self.form("Accepted.") + "## What I saw\n\nIt looks fine.\n\n" + proud.replace("No.", "Yes."), "pass")
+        self.assertIn("holds no rendered image", r.stderr)
+        (self.t / "docs" / "img").mkdir()
+        (self.t / "docs" / "img" / "a.png").write_bytes(b"\x89PNG fake")
+        look = "## What I saw\n\n![item a, lesson](img/a.png)" + seen + "\n" + proud
+        r = self.record(self.form("Accepted.") + look, "pass")
+        self.assertIn("a 'No' here is a fail", r.stderr)
+        r = self.record(self.form("Accepted.") + look.replace(seen, "\n\nok\n"), "fail")
+        self.assertIn("say what you saw", r.stderr)
+        r = self.record(self.form("Not accepted.", "- F1. the board has 435 detents for a two-digit sum") + look, "fail")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        led = json.loads((self.base / "ledger.json").read_text())
+        self.assertIn("docs/img/a.png", led["reviews"]["rev"]["looked"])
+        self.git_commit()
+        r = self.record(self.form("Not accepted.", "- F1. the board has 435 detents") + look, "fail")
+        self.assertIn("already committed", r.stderr)
+        self.assertIn("## What I saw", sh(self.t, sys.executable, "procedure/pipeline.py", "review-form", "toy", "rev").stdout)
+
+    def test_tool_review_looks_when_owners_asks(self):
+        (self.t / "procedure" / "owners.json").write_text(json.dumps({"tools": [
+            {"id": "ui", "files": ["content/toy/procedure/tools/make.py"], "status": "partial", "builder": "B",
+             "reviewer": "R", "look": True}]}))
+        (self.t / "docs" / "tr.md").write_text("# review\n\nAll checks pass.\n")
+        r = sh(self.t, sys.executable, "procedure/pipeline.py", "review-tool", "ui", "--verdict", "pass",
+               "--file", "docs/tr.md", "--by", "R", ok=False)
+        self.assertIn("holds no rendered image", r.stderr)
+        self.assertIn("## Would I be proud of it?", r.stderr)
+
     def test_review_without_a_question_is_refused(self):
         spec = json.loads((self.base / "pipeline.json").read_text())
         spec["reviews"][0].pop("question")

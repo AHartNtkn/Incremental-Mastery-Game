@@ -2415,3 +2415,19 @@ Residual (W9), added to that of "A review answers its declared question; other f
 **Governs:** procedure/pipeline.py (review form)
 
 **Licenses:** `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-11-26. Reviews of what a player handles look at it rendered
+
+**Who:** Claude (pipeline builder), from Anthony's suggestion of 2026-11-26 20:17 UTC
+
+**What.** A review of anything a player handles (a skill interface, an item, the game's screen) includes a common-sense look: the reviewer renders it, saves a screenshot next to the review, describes what is on the screen in their own words, and answers "Would I be proud of it?" with Yes or No and a reason. A No cannot pass.
+
+`pipeline.py review` requires this for a pipeline review whose entry declares `"look": true`; `pipeline.py review-tool` requires it for a tool whose `procedure/owners.json` row has `"look": true`. Both refuse a review with no image under `## What I saw`, an image path that is not an image file next to the review, an image already committed (so an old screenshot cannot be reused), a description under 12 words per image, or a `## Would I be proud of it?` section that does not start with Yes or No or gives under 12 words. The ledger and tool-review records keep the hash of each screenshot. `review-form` prints the two sections and how to render (`cd interfaces && npm run dev`, then a Playwright `page.screenshot`).
+
+`"look": true` is set for the item-compiler, gates, session, game-ui and game tools. Each subject sets it on its review of interfaces or items in its `pipeline.json`.
+
+**Why.** Anthony, 2026-11-26 20:17 UTC: the skill interactable reviews need a step that says "look at it. Is this actually acceptable? Would you be proud of this?", to catch what the articulated categories miss. Measured (W1): grade 4 passed every check while showing a 435-number board for two-digit sums, rows with no columns, and decision lessons with one answer; 0 of the recorded tool reviews of the item, gates, session, game-ui and game tools contain a screenshot of a rendered item or screen. W3: the form guides (review-form prints the sections) and the same tool refuses. Residuals (W9): the tool cannot prove the screenshot shows the current outputs, only that it is new with this review; it cannot judge the description or the answer; `"look"` in owners.json and pipeline.json is set by hand and a builder could remove it (the reviewer of the pipeline tool checks the flags).
+
+**Governs:** procedure/pipeline.py review, review-tool; procedure/owners.json
+
+**Licenses:** `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`
