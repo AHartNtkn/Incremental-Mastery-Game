@@ -33,6 +33,20 @@
   {"id": "durations", "stages": ["grade4/durations", "euclid-book1/durations"], "files": ["procedure/durations.py", "procedure/tests/test_durations.py"],
    "governs": "note 44 resolution; decision 'Lesson offers, pass rules, the base and standard durations follow notes 41-44'", "status": "missing",
    "builder": "Build the skill graph and durations stages (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hV9G4HXf4q5jxmGRiwhZGc98)", "reviewer": null,
-   "note": "Assigned by the coordinator (T4 of docs/audit-workflow-tools.md §4). durations.py moved here from procedure-p, which had no builder; no stage runs it yet."}
+   "note": "Assigned by the coordinator (T4 of docs/audit-workflow-tools.md §4). durations.py moved here from procedure-p, which had no builder; no stage runs it yet."},
+  {"id": "research-certificates", "stages": ["research/*"],
+   "files": ["docs/theory/certificates/pipeline.json", "procedure/certificates.py", "procedure/tests/test_certificates.py"],
+   "governs": "notes 41, 48, 49; decision 'The scheduler is derived'; note 66 §3; docs/audit-workflow-tools.md T7", "status": "missing",
+   "builder": "Generate game constants from research (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVXQ54U2KLsdV9Y49PwgAkJR)", "reviewer": null,
+   "note": "Assigned by the coordinator (T7). The certificate scripts and witness files in docs/theory/certificates/ are research inputs: the stages run them and never rewrite them. Needs pipeline.py to serve a non-subject pipeline (the pipeline builder's change)."},
+  {"id": "game-constants", "stages": ["game/constants"],
+   "files": ["game/pipeline.json", "game/tools/constants.py", "game/constants.inputs.json", "procedure/tests/test_constants.py"],
+   "governs": "CLAUDE.md rule 12; game/README.md 'Choices made here'; notes 13, 41-44, 48, 49; docs/audit-workflow-tools.md T8", "status": "missing",
+   "builder": "Generate game constants from research (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVXQ54U2KLsdV9Y49PwgAkJR)", "reviewer": null,
+   "note": "Assigned by the coordinator (T8). Writes game/src/core/constants.generated.ts. Depends on T7."},
+  {"id": "game", "files": ["game/src/**"],
+   "governs": "game/README.md; decision 'The scheduler is derived'; CLAUDE.md rows for the scheduler, economy and game code", "status": "partial",
+   "builder": null, "reviewer": null,
+   "note": "Not a workflow tool: the prototype that consumes a subject's DAG and items (docs/audit-workflow-tools.md §4.2). Until a builder is assigned, the game-constants builder changes core modules only to replace typed constants with imports from constants.generated.ts (W10 migration); other changes go through the coordinator."}
  ]
 }
