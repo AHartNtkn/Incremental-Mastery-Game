@@ -1,7 +1,7 @@
 # Mastery Town: the dev prototype
 
 A browser prototype of the incremental mastery game: a town whose buildings
-are the skill DAG's lessons, a timber economy funded by study, research
+are the skill DAG's lessons, an inspiration economy funded by study, research
 bars as review timers, and the derived day planner deciding what is on offer.
 It reads its content from a DAG file and item modules; nothing about the
 subject is hard-coded.
@@ -9,7 +9,7 @@ subject is hard-coded.
 ```
 npm install
 npm run dev        # open the printed URL; add ?dev for developer tools
-npm test           # core rules: memory model, timber, planner, a month of simulated play
+npm test           # core rules: memory model, inspiration, planner, a month of simulated play
 npm run typecheck
 ```
 
@@ -20,7 +20,7 @@ by an hour, six hours, a day or a week.
 
 ## How it plays
 
-The screen is the town and one counter (timber, the woodland meter, how fast
+The screen is the town and one counter (inspiration and its collect button, the meter, how fast
 it fills and when it fills or stops, when the next day starts, and how many
 of the offered plots can be built today). There is no menu, panel or log.
 Text is only what is essential, and the test is that the player can always
@@ -30,11 +30,11 @@ bubble over the town; tapping a bubble is the only way into a task. The
 design is in [`docs/brainstorm/09-the-screen.md`](../docs/brainstorm/09-the-screen.md).
 
 - **Bubbles.** Research over a built building (a review), build over a plot
-  (a lesson, showing its price and what it pays), and timber over the
-  timber yard. Each shows what it pays before you start; one tap starts it.
-  Task rewards plant woodland (🌲) that grows into timber (🪵); a build
-  bubble you can't pay for yet says, when tapped, when the woodland will
-  have grown enough.
+  (a lesson, showing its price and what it pays). Each shows what it pays
+  before you start; one tap starts it. Task rewards are inspiration (✨)
+  that comes in over the day; the counter's button collects what has come
+  in. A build bubble you can't pay for yet says, when tapped, when enough
+  will have come in.
 - **Today.** At the first visit of each day the planner plans the day for
   the study time of your recent days (15 minutes at first): which buildings
   get research (reviews) and how many plots (lessons). One build bubble
@@ -50,13 +50,14 @@ design is in [`docs/brainstorm/09-the-screen.md`](../docs/brainstorm/09-the-scre
   plot laid out and says when trying again (free) comes. Research is one
   problem that counts; after a miss the guide walks you through that same
   problem, every direction showing at once.
-- **Timber** (decision 2026-11-26 "The learning currency is timber; the
-  second currency is coins"). Passed lessons and all research plant
-  woodland at their standard minutes × the town rate; it grows into timber
-  over a day and the timber yard's bubble collects it. The yard holds just
-  under two buildings' worth; while it is full, growth waits (nothing is
-  lost). Starting a construction frees a little of its timber for the next
-  one. Coins, the second currency of note 76, are not built yet.
+- **Inspiration** (decision 2026-11-26 "The learning currency is
+  inspiration, not timber"). Passed lessons and all research inspire the
+  town at their standard minutes × the town rate; it comes in over a day
+  and the counter's Collect button takes it. The town holds just under two
+  buildings' worth; while it is full, nothing more comes in (nothing is
+  lost). Finishing a construction inspires the next one with a little of
+  its price, at once. Coins, the second currency of note 76, are not built
+  yet.
 - **Tapping a building** gives its research countdown; tapping the town
   hall says when the next day starts and that it brings the day's plots and
   research.
@@ -86,7 +87,7 @@ layout order, opening once the slots it reads are filled); an item with no view 
 |---|---|
 | `src/core/memory.ts` | Per-unit capped FSRS, ported from `sim/mastery_sim.py` |
 | `src/core/planner.ts` | The rollout day planner, ported from `sim/mastery_sim.py` |
-| `src/core/economy.ts` | Rate, price, timber yard, growth; the tuning numbers |
+| `src/core/economy.ts` | Rate, price, the cap, inspiration coming in; the tuning numbers |
 | `src/core/game.ts` | Game state and every rule that changes it (pure functions) |
 | `src/core/blame.ts` | One attempt's log → per-unit outcomes |
 | `src/content/` | The schema, the loader, placeholders, and the stub package |
@@ -104,27 +105,27 @@ These fill gaps no decision covers yet. None is settled design.
    stability (its full interval at the 90% target, as prototype-blockers
    asks). The 1 is a town hall so a new town earns; the 10 is display scale.
 3. **Price** = one mean standard lesson's minutes × the rate at day start,
-   so one passed lesson funds about one building. The timber yard holds 1.92
-   prices and the freed share is 0.08 = 2 − 1.92, so a full yard plus
+   so one passed lesson funds about one building. The town holds 1.92
+   prices and the freed share is 0.08 = 2 − 1.92, so a full town plus
    the freed resources covers exactly a second building (theory/13). A new
-   town starts with a full yard.
-4. **A full timber yard pauses growth** rather than discarding the timber.
+   town starts full.
+4. **A full town pauses what is coming in** rather than discarding it.
 5. **The planner** evaluates at most seven candidates with ten-day, eight-sample rollouts. Below B_lesson (some lesson does not fit) it scores discounted daily integrals with the terminal value from theory/41 §3, and the discount δ = 1/180 remains provisional there only. In regime L (every lesson fits, below the hold budget) it follows note 75 §6 (decision 2026-11-26 "The planner scores rollouts without a discount below the hold budget (note 75)"): each candidate first day is scored against the worst pick from that day's lesson offer, by undiscounted rollouts under the basket rule plus the rule's relative value h at the leaf (`src/core/relative-value.ts`). h is tabulated once per course and budget: each unit's stability chain on a log grid from the protected floor 1/20 to C (LEAF_GRID_PER_DOUBLING points per doubling), its periodic stationary law by an exact linear solve, and the phase offsets c_φ; a leaf sums E_x r_t − μ_{φ+t}(r) for LEAF_CYCLES cycles, each unit exact until its first basket date. An acquisition leaf is extended under the rule to the end of acquisition, centred on g(π). π's own day wins ties. The grid and the truncation are computational limits with no certified error (note 75 §5), so the day log reports no bias-loss bound there. In regime H (the hold regime, where note 49's prefix continuation fits the budget and every learned unit has a whole-day age and stability at least 1/20) it sums undiscounted days and scores each rollout leaf with the midpoint of note 49's deficit bounds [L*, U_pref] (`src/core/prefix.ts`; decision 2026-11-26 "Problem 49 answered"); a leaf outside those hypotheses is scored, as note 49 says, by the midpoint of the general finite continuation's [L*, U_0], with U_0 bounded outward by the hold certificate's 2^k bound. Only if that bound is not a finite double does the day fall back to the discounted score. The day log says which was used. The lesson offer uses theory/41 §5 and theory/47. When every lesson fits, each candidate first action and each continuation day must satisfy the course guarantee. Above the hold budget the rule acquires the course, trains every unit to cap and keeps it fresh. Below it the rule acquires the course, then cycles through affordable baskets with a rest day between them. The saved day event states the model gain and bias guarantees at that fixed budget. At budgets outside those regimes the multi-node planner uses its Math Academy-style continuation. The isolated unit uses the certified rule of theory/48. [Course guarantees](../docs/theory/49-planner-certificates-and-quitting-resolution.md) · [Singleton proof](../docs/theory/48-bias-terminal-value-resolution.md)
 6. **The research bar** fills from the unit's last practice to the midnight
    on which that building's research next comes, and shows full whenever
    the planner has scheduled it today. That day comes from `researchDays`
    (`researchForecast` in `src/core/game.ts`) on a declared path: the player
-   finishes each day's plan (collects the timber, does the research, builds
+   finishes each day's plan (collects the inspiration, does the research, builds
    the planner's lessons in its order) at the time of day it is now, and
    every task succeeds. The next ten days (the planner's own horizon) are replayed
    with the game's own rules; the planner's continuation (`nextReviewDays`
    in `src/core/planner.ts`) covers the days after. Each day is planned as
    of its midnight and practice is stamped on the day lattice (choice 13),
    so the memory does not depend on the hour; the hour only sets how much
-   timber has grown to pay for lessons. On the path, every day named up
+   inspiration has come in to pay for lessons. On the path, every day named up
    to ten days ahead is the day the game plans it (`src/core/forecast.test.ts`,
    working at 0:00, 14:00 and 23:00). Any step off the path (a miss, a
-   skipped task, another pick, work at another hour when timber is short)
+   skipped task, another pick, work at another hour when inspiration is short)
    changes the state, and the countdown is recomputed in the background,
    one replayed day per slice. A building with no research of
    its own coming shows "🔬 –".

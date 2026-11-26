@@ -8,8 +8,8 @@ import {
   pendingReviews, researchForecast, reviewReward, type GameState,
 } from "../core/game";
 import { Town, plotPositions, wonderPosition, type Bubble, type PlotView } from "./Town";
-import { Card, timber } from "./Card";
-import { countdown, dayBar, woodlandForecast, researchBar, untilRipe } from "./clock";
+import { Card, inspiration } from "./Card";
+import { countdown, dayBar, inflowForecast, researchBar, untilRipe } from "./clock";
 
 const saveKey = (pkg: ContentPackage) => `mastery-town:${pkg.dag.subject}`;
 
@@ -27,7 +27,7 @@ function load(pkg: ContentPackage): GameState {
 }
 
 // One icon per kind of thing that can happen, used on the bubble and on the bar that leads to it.
-const ICON = { research: "🔬", build: "🔨", growth: "🌲", day: "☀" } as const;
+const ICON = { research: "🔬", build: "🔨", day: "☀" } as const;
 
 type Open = { id: string; kind: "build" | "research"; first: boolean } | null;
 
@@ -59,9 +59,9 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     const h = setTimeout(() => setGain(null), 1800);
     return () => clearTimeout(h);
   }, [gain]);
-  // Task rewards plant woodland (it grows into timber over a day); freed timber goes straight to the purse.
-  const flash = (growth: number, freed = 0) => {
-    const parts = [growth >= 0.5 ? `+${Math.round(growth)} ${ICON.growth}` : "", freed >= 0.5 ? `+${timber(freed)}` : ""].filter(Boolean);
+  // Task rewards inspire the town: they come in over the day. Finishing a construction inspires the next one at once.
+  const flash = (earned: number, freed = 0) => {
+    const parts = [earned >= 0.5 ? `+${inspiration(earned)} over the day` : "", freed >= 0.5 ? `+${inspiration(freed)} now` : ""].filter(Boolean);
     if (parts.length) setGain({ text: parts.join("  "), k: Date.now() });
   };
 
@@ -73,7 +73,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const allBuilt = built.length === nodes.length;
   const ripe = g.purse.ripe;
   const left = lessonsLeft(g);
-  const forecast = woodlandForecast(g.purse, cap);
+  const forecast = inflowForecast(g.purse, cap);
   const perHour = ripeningPerDay(g.purse, cap) / 24;
   const day = dayBar(g);
   // When each building's research next comes (core/game.ts researchForecast): replayed one
@@ -96,11 +96,11 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const plots: PlotView[] = nodes.flatMap((n): PlotView[] => {
     const site = g.sites[n.id];
     let bubble: Bubble | undefined;
-    if (site === "built" && reviews.includes(n.id)) bubble = { kind: "research", label: `${ICON.research} +${Math.round(reviewReward(g, n).timber)} ${ICON.growth}` };
+    if (site === "built" && reviews.includes(n.id)) bubble = { kind: "research", label: `${ICON.research} +${inspiration(reviewReward(g, n).inspiration)}` };
     else if (site !== "built" && choices.includes(n.id)) {
       // The bubble is the whole offer: what it costs and what it pays. Tapping it builds.
-      const pays = `+${Math.round(buildReward(g, n).timber)} ${ICON.growth}`;
-      bubble = site === "laid" ? { kind: "build", label: `${ICON.build} free → ${pays}` } : { kind: "build", label: `${ICON.build} ${timber(price)} → ${pays}`, dim: !canAfford(g, n) };
+      const pays = `+${inspiration(buildReward(g, n).inspiration)}`;
+      bubble = site === "laid" ? { kind: "build", label: `${ICON.build} free → ${pays}` } : { kind: "build", label: `${ICON.build} ${inspiration(price)} → ${pays}`, dim: !canAfford(g, n) };
     }
     if (!site && !bubble) return [];
     const m = g.mem[n.unit];
@@ -116,10 +116,6 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const onBubble = (id: string) => {
     setPeek(null);
     setNote(null);
-    if (id === "yard") {
-      if (ripe >= 0.5) setGain({ text: `+${timber(ripe)}`, k: Date.now() });
-      return setG((x) => ({ ...x, purse: collect(x.purse) }));
-    }
     if (id === "hall")
       return setNote({ title: "Town hall", text: `A new day starts in ${countdown(day.left)}. That's when the day's plots and research are chosen.` });
     if (id === "wonder")
@@ -130,9 +126,9 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       const wait = untilRipe(g.purse, cap, price - g.purse.store);
       return setNote({
         title: n.title,
-        text: wait === 0 ? "Collect the timber at the timber yard to pay for it."
-          : Number.isFinite(wait) ? `The woodland will grow enough in ${countdown(wait)}. Then collect it at the timber yard.`
-          : `It needs ${timber(price - forecast.end)} more than the woodland will grow. Research and building plant more.`,
+        text: wait === 0 ? "Collect the inspiration that has come in to pay for it."
+          : Number.isFinite(wait) ? `Enough comes in within ${countdown(wait)}. Then collect it.`
+          : `It needs ${inspiration(price - forecast.end)} more than is coming in. Research and building inspire more.`,
       });
     }
     const first = g.sites[id] !== "laid";
@@ -164,25 +160,27 @@ export function App({ pkg }: { pkg: ContentPackage }) {
         plots={plots}
         positions={positions}
         wonder={{ ...wonderPosition(nodes.length), open: allBuilt, show: built.length >= Math.min(3, nodes.length), label: `🏠 ${built.length} of ${nodes.length}` }}
-        yard={{
-          fill: Math.min(1, (g.purse.store + ripe) / Math.max(cap, 1)),
-          label: forecast.left > 0 ? `${forecast.full ? "full in" : "done in"} ${countdown(forecast.left)}` : forecast.full ? "full" : undefined,
-          bubble: ripe >= 0.5 ? { kind: "timber", label: `+${timber(ripe)}` } : undefined,
-        }}
         onBubble={onBubble}
         onBuilding={(id) => { setNote(null); setPeek(peek?.id === id ? null : { id, x: 0, y: 0 }); }}
         onGround={() => { setPeek(null); setNote(null); }}
       />
       <div className="hud">
-        <div className="purse" aria-live="polite">{timber(g.purse.store)}</div>
-        <div className="meter" title="Woodland">
+        <div className="purse" aria-live="polite">
+          {inspiration(g.purse.store)}
+          {ripe >= 0.5 && (
+            <button className="collect" onClick={() => { setGain({ text: `+${inspiration(ripe)}`, k: Date.now() }); setG((x) => ({ ...x, purse: collect(x.purse) })); }}>
+              {`Collect +${inspiration(ripe)}`}
+            </button>
+          )}
+        </div>
+        <div className="meter" title="Inspiration">
           <b style={{ width: `${Math.min(100, (100 * forecast.end) / Math.max(cap, 1))}%` }} />
           <i style={{ width: `${Math.min(100, (100 * (g.purse.store + ripe)) / Math.max(cap, 1))}%` }} />
         </div>
         <div className="rate">
           {forecast.full && forecast.left === 0 ? "Full. Building makes room."
-            : forecast.left > 0 ? `${ICON.growth} +${timber(Math.max(1, perHour))} an hour, ${forecast.full ? `full in ${countdown(forecast.left)}` : `stops at ${timber(forecast.end)} in ${countdown(forecast.left)}`}`
-            : "Not growing. Building and research add to it."}
+            : forecast.left > 0 ? `+${inspiration(Math.max(1, perHour))} an hour, ${forecast.full ? `full in ${countdown(forecast.left)}` : `stops at ${inspiration(forecast.end)} in ${countdown(forecast.left)}`}`
+            : "Nothing coming in. Building and research inspire more."}
         </div>
         <div className="daybar" title="A new day brings the day's new plots and research">
           <span className="meter"><i style={{ width: `${100 * day.fill}%` }} /></span>
