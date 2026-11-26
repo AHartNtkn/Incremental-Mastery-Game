@@ -1617,7 +1617,7 @@ class DecClosest:
                 t.step("dist.decide_from_candidate", [rel], f"{cn.value} is above {x.value}: the distance is {cn.value} − {x.value}", dopts)
                 dist = sub_any(t, cn, x, "the candidate", "the number")
             else:
-                t.step("dist.decide_from_number", [rel], f"{cn.value} is below {x.value}: the distance is {x.value} − {cn.value}", dopts)
+                t.step("dist.decide_from_candidate", [rel], f"{cn.value} is below {x.value}: the distance is {x.value} − {cn.value}", dopts)
                 dist = sub_any(t, x, cn, "the number", "the candidate")
             if best is None:
                 best, bestd = c, dist
@@ -2354,7 +2354,7 @@ def closest_of(t, x, cands, unit):
             dist = sub_any(t, c, x, "the candidate", "the number")
         else:
             where = "below" if rel.value == "<" else "the same as"
-            t.step("dist.decide_from_number", [rel], f"{c.value:,} is {where} {x.value:,}: the distance is {x.value:,} − {c.value:,}", dopts)
+            t.step("dist.decide_from_candidate", [rel], f"{c.value:,} is {where} {x.value:,}: the distance is {x.value:,} − {c.value:,}", dopts)
             dist = sub_any(t, x, c, "the number", "the candidate")
         if best is None:
             best, bestd = c, dist

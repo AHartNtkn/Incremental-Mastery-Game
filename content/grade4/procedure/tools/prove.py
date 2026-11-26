@@ -127,8 +127,7 @@ def _tables():
                ("test.equal", [(10, 10), (10, 100)])]
     # L9 the nearest option (proofs/closest_left.md, proofs/dec_closest.md)
     T["L9"] = [("cmp.whole", [(0, 0), (0, 1000), (1000, 0), (1000, 1000), (950, 0), (100, 899)]),
-               ("dist.decide_from_candidate", [(">",)]),
-               ("dist.decide_from_number", [("<",), ("=",)]),
+               ("dist.decide_from_candidate", [(">",), ("<",), ("=",)]),
                ("cmp.decide_keep", [("<",)]), ("cmp.decide_keep", [(">",), ("=",)]),
                ("frac.cmp_like", [(a, 100, b, 100) for a in (0, 1, 98, 99) for b in (0, 1, 98, 99)]),
                ("dec.read", [(f"0.{v:02d}",) for v in range(1, 100)]),
@@ -314,7 +313,7 @@ PROOFS = {
     "dec_closest": {
         "cells": lambda: _grid_cells("dec_closest"),
         "member": _in_dec_closest,
-        "types": ['ans.state', 'cmp.decide_keep', 'copy', 'dec.read', 'dist.decide_from_candidate', 'dist.decide_from_number', 'frac.cmp_like', 'pv.add_ten', 'pv.all_zero', 'pv.bring_down', 'pv.compose', 'pv.split', 'sub.decide_lend_here', 'sub.decide_no_regroup', 'sub.fact', 'sub.lend', 'sub.self'],
+        "types": ['ans.state', 'cmp.decide_keep', 'copy', 'dec.read', 'dist.decide_from_candidate', 'frac.cmp_like', 'pv.add_ten', 'pv.all_zero', 'pv.bring_down', 'pv.compose', 'pv.split', 'sub.decide_lend_here', 'sub.decide_no_regroup', 'sub.fact', 'sub.lend', 'sub.self'],
         "witnesses": [{"x": "0.50", "cands": ["0.10", "0.20", "0.31"]}],
         "bound": {"copy|slot-fill": 0.5, "pv.split|chart-field": 0.9},
         "largest": {"sub.fact": 18, "sub.self": 0, "sub.lend": 9, "pv.add_ten": 19, "pv.bring_down": 9, "pv.all_zero": 0,
@@ -324,7 +323,7 @@ PROOFS = {
         "cells": lambda: _grid_cells("closest_left"),
         "member": _in_closest_left,
 
-        "types": ['add.decide_carry', 'add.fact', 'ans.state', 'cmp.decide_keep', 'cmp.decide_more_places', 'cmp.whole', 'copy', 'dist.decide_from_candidate', 'dist.decide_from_number', 'meth.add_known_first', 'meth.subtract_each', 'pv.add_ten', 'pv.all_zero', 'pv.bring_down', 'pv.combine', 'pv.compose', 'pv.count_places', 'pv.ones', 'pv.split', 'pv.tens', 'rel.missing_part', 'sub.decide_lend_here', 'sub.decide_no_regroup', 'sub.fact', 'sub.lend', 'sub.self'],
+        "types": ['add.decide_carry', 'add.fact', 'ans.state', 'cmp.decide_keep', 'cmp.decide_more_places', 'cmp.whole', 'copy', 'dist.decide_from_candidate', 'meth.add_known_first', 'meth.subtract_each', 'pv.add_ten', 'pv.all_zero', 'pv.bring_down', 'pv.combine', 'pv.compose', 'pv.count_places', 'pv.ones', 'pv.split', 'pv.tens', 'rel.missing_part', 'sub.decide_lend_here', 'sub.decide_no_regroup', 'sub.fact', 'sub.lend', 'sub.self'],
         "witnesses": [{"goal": 999, "done1": 50, "done2": 50, "cands": [900, 950, 1000, 1050]}, {"goal": 500, "done1": 100, "done2": 100, "cands": [200, 250, 300, 350]}],
         "bound": {"copy|slot-fill": 0.5, "pv.split|chart-field": 0.9},
         "largest": {"add.fact": 19, "pv.ones": 9, "pv.tens": 1, "pv.bring_down": 9, "pv.all_zero": 0, "sub.fact": 9, "sub.self": 0,

@@ -942,6 +942,8 @@ for _k, _v in PRODUCTIONS.items():
 # the option picked is its result, not its key. These groups were registered one production per option
 # (picks) and are one test each; the first name stands for the group.
 ONE_DECISION = {
+    'card.decide_places_free': ['card.decide_places_free'],
+    'dist.decide_from_candidate': ['dist.decide_from_candidate', 'dist.decide_from_number'],
     'add.decide_carry': ['add.decide_carry', 'add.decide_no_carry'],
     'ang.decide_inner': ['ang.decide_inner', 'ang.decide_outer'],
     'card.decide_fits_high': ['card.decide_fits_high', 'card.decide_too_big'],

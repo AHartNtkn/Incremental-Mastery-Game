@@ -44,9 +44,9 @@ story is told from these numbers (`tell`). **Cell**: one, Θ itself.
   - When c and x are at most 1000, it writes `cmp.whole` (bound 0..1000).
     Otherwise c = 1050, and `compare_big` (L5; 1050 ≠ x) counts four
     places against three.
-  - On ">" it writes `dist.decide_from_candidate` and `sub_any(c, x)`.
-    On "<" or "=" it writes `dist.decide_from_number` and `sub_any(x, c)`.
-    The production accepts "=", and the key agrees with its run.
+  - It writes `dist.decide_from_candidate` (one production, note 77).
+    On ">" it then writes `sub_any(c, x)`; on "<" or "=", `sub_any(x, c)`.
+    The production accepts "=", and its result is its run's option.
   - `sub_any(a, b)` with a ≥ b ≥ 0:
     - equal numbers give `sub.self`, since x ≥ 100 ≥ 1;
     - b and a − b are never a fact, because a ≥ 100 makes a − b or b

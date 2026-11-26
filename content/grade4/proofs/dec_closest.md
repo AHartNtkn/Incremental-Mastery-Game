@@ -22,9 +22,9 @@ has no arguments).
   count of at most 999. Each reads as [n, 100] with 1 ≤ n ≤ 99.
 - **`frac.cmp_like`** on (c, 100, x, 100) and on (dist, 100, best, 100):
   whole numbers 0 to 1000 with equal denominators. It is in bounds.
-- **`dist.decide_from_candidate`** on ">" and **`dist.decide_from_number`**
-  on "<". The candidates differ from x, so "=" does not occur. The key
-  agrees with the production's run.
+- **`dist.decide_from_candidate`** on ">" and on "<" (one production,
+  note 77). The candidates differ from x, so "=" does not occur. Its
+  result is its run's option.
 - **`sub_any(a, b)`** with a > b ≥ 1, both at most 99. When b and a − b
   form a fact, it writes `sub.fact`, whose bound is that same test. Its
   result a − b is then at most 18, since the fact's two numbers sum to at
