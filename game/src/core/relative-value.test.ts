@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { normalize } from "../content/schema";
 import { STUB } from "../content/stub";
-import { basketAt, courseSchedule, phaseOf, type RotateSchedule } from "./course-schedule";
+import { basketAt, courseActions, courseSchedule, phaseOf, type RotateSchedule } from "./course-schedule";
 import { recall, S0, sLapse, sSuccess } from "./memory";
-import { Model, planDay, SimState } from "./planner";
+import { Model, mulberry32, planDay, SimState } from "./planner";
 import { maintenanceValue, relativeTable } from "./relative-value";
 import { rDayFlat } from "./value";
 
@@ -19,7 +19,8 @@ function state(t: number, s: number[], ago: number): SimState {
 
 /**
  * The Poisson equation h(x) = r(x) − g(π) + E[h(X₁) | x, π] (note 75 §3), with E taken by
- * enumerating every outcome of the day's reviews exactly: an oracle independent of the grid.
+ * enumerating every outcome of the day's reviews exactly. Both sides share μ_φ(r) and c_φ, so this
+ * checks the grid and the leaf's recursion, not the stationary law; the gain test above checks that.
  * Truncated at T days on the left and T − 1 on the right, the identity is exact but for the grid.
  */
 function poissonRight(x: SimState, days: number): number {
@@ -50,6 +51,24 @@ describe("the basket rule's relative value (note 75 §5)", () => {
     expect(Math.abs(around)).toBeLessThan(1e-9);
     expect(t.g).toBeGreaterThan(0);
     expect(t.g).toBeLessThanOrEqual(model.N);
+  });
+
+  it("has the gain of a long simulation of the basket rule (an oracle for μ_φ and g that shares neither)", () => {
+    // The basket rule's days by the model's rules, written out here: judge at the day start, stamp the next day start.
+    const rng = mulberry32(11), x = state(0, [S0], 1);
+    const burn = 2000, days = 40000;
+    let total = 0;
+    for (let d = 0; d < burn + days; d++) {
+      if (d >= burn) total += rDayFlat(model, x);
+      const units = new Set(courseActions(model, x, schedule).flatMap((a) => model.K[a.node]));
+      for (const u of units) {
+        const r = recall(x.s[u], x.t - x.last[u]);
+        x.s[u] = rng() < r ? sSuccess(x.s[u], r) : Math.min(x.s[u], sLapse(x.s[u], r));
+        x.last[u] = x.t + 1;
+      }
+      x.t++;
+    }
+    expect(Math.abs(total / days - relativeTable(model, schedule, BUDGET).g)).toBeLessThan(1e-3);
   });
 
   for (const [name, s, ago] of [["fresh lessons", [S0], 1], ["mixed stabilities", [S0, 30, 400, 3650], 3], ["long unreviewed", [2, 9], 12]] as const) {
