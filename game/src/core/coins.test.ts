@@ -98,3 +98,18 @@ describe("prices and the incentive (note 82)", () => {
     expect(price({ kind: "flourish", node: n.id, level: 1 }, g.coins)).toBe(before);
   });
 });
+
+describe("openings (note 84 R6)", () => {
+  const town = (n: number) => Array.from({ length: n }, (_, i) => ({ ...n0, id: `b${i}`, unit: `u${i}`, components: [`u${i}`] }));
+  const n0 = one[0];
+  const fullMem = (nodes: typeof one, t: number): Memory => Object.fromEntries(nodes.map((b) => [b.unit, { s: S0, last: t }]));
+
+  it("an opening bought at no coins never lengthens the wait when memory is even (R6)", () => {
+    for (let n = 1; n <= 30; n++) {
+      const nodes = town(n + 1), mem = fullMem(nodes, 0);
+      const c: Coins = { ...newCoins(0), open: nodes.slice(0, n).map((b) => b.id), L: 1e9 };
+      const w = investmentWaits(c, mem, nodes, built, { kind: "open", node: nodes[n].id }, 0)!;
+      expect(w.after / w.before).toBeLessThan(1);
+    }
+  });
+});
