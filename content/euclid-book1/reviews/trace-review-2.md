@@ -588,3 +588,53 @@ would accept, and that a route search will find, are:
 5. Rerun `solve.py` and review again before Split.
 6. Settle O1–O3 from the editions, alongside the work above. O1 and O2
    can change a trace.
+
+## Response (2026-11-26)
+
+Every finding was addressed in one pass of `solve.py`, `productions.py`,
+`families.json`, `forms.json` and the shared `procedure/check.py`.
+
+| Finding | What was done |
+|---|---|
+| B1 (a) | [Note 54](../../../docs/theory/54-choices-at-inference-sites-resolution.md): a pick is a field `pick: {goal, menu}` of the inference step, keyed `pick:<goal>:<rule>`. `tools/menus.py` computes every menu from the family's palette and what is accessible at the step, and `solve.py` runs it. The search binds inputs lazily (a production run on a partial tuple fails or names the input it reads next), which is exact; every menu in the bank is complete. `check.py` checks the form and fails on an incomplete menu. Productions whose rivals were costly to exclude read their inputs in the order that fails first (I.26, I.27, I.28, I.29, I.33, I.36, I.38, I.39), and I.30 and I.36 now take the points their parallels are written with in the order written, each once. |
+| B1 (b) | Note 54 C4: a `plan` production (role `choose`). `kite_right_angles` and `isosceles_least_perimeter` (now two methods, producing AB or CB) begin each trace with the same plan decision. |
+| B1 (c) | Every family declares `palette` (`full`, `mask`). `forbid_rules` is gone; the checker refuses a masked rule, inside suppositions too. |
+| B2 | Recognitions on every branch: `rec.between` (which of C, D is nearer AB), `rec.on_line` (F on DC or BC produced), `rec.inside` (C inside BAP, in the opposite angle, or neither; the argument is read from C's lines only in the second case), `rec.ray` (each `_right_transfer`), `rec.meets` (where a drawn line meets another: which way, and between the ends or beyond one), `rec.sector` and `rec.on_line` (which sides EO cuts; E itself on a side, M8). `least_perimeter`'s side is a method choice; inside each method `rec.side` settles the angle argument. |
+| S1 | The editions define "rectangle" two ways (`search/rectangle.tsv`), so the item has two readings at ½ weight each: `rectangle_point_squares` (a parallelogram with one right angle; the others by I.29) and `rectangle_point_squares_oblong` (four right angles; the parallels by I.28). `def.rectangle` and the `rect` kind are no longer used. |
+| S2 | `productions.figure_findings`, called by `check.py`: every straight line a fact speaks of is drawn (a given segment, a join, or a line produced) by the time the fact is used. Constructions give a point and a fact; the line through it is drawn by a base step. Kite, triangle and diagonal sides are given where the item names them; AC is joined in `ont1873b_7`; the parallels and the triangle sides are drawn where used. |
+| S3 | `c.I11` gives the perpendicular's point only; meeting another line is `rec.meets`, a drawing and `g.mark`. `c.I31` is removed. Lines are joined, or produced only beyond an end, and drawn once. `ont1873a_8` draws its two parallels and marks nothing more (O5). |
+| S4 | Reason corrected ("between the equal angles"). |
+| S5 | Ratios bounded by the length boxes and the 1° bound stated in each family named; the corner exclusion is in DOMAIN.md. |
+| S6 | A step that commits a free pick names its class in `free` (README step format; `check.py` checks it is named). |
+| M1, M2 | `I.32.quad` removed; `I.32.cor1` at n = 4 with `ax.cancel`. Each "twice" is one `ax.subst`. |
+| M3 | Left to Split (§7.17 item 2), as the review says. |
+| M4 | The impossible option is dropped. |
+| M5 | Kept: note 51 N1 allows a fixed scope figure, and the interface shows it. |
+| M6 | The unused `fig.seg_sum` is gone; the two reasons say only what the step states (and O3). |
+| M7 | One rule in DOMAIN.md: a construction the hypothesis states is given; one the item tells the learner to make is on the trace. `cop1888_10b`'s "AD be joined" is now given. |
+| M8 | Done with B2. |
+| M9 | Docstring: one problem per family. |
+| M10 | The perpendiculars box is bounded (S5); the sweep result is below. |
+| O1, O2 | [Note 55](../../../docs/theory/55-granted-results-and-obligations-resolution.md): a result the item grants by name is a premise, not a §7.12 item 4 obligation, and a grant covers only what it names. The I.13 corollary families record `granted: I.13`. `exterior_angles_four_right` grants I.32 only, masks I.32 Cor. 1 and finds the interior angles by I.32 in the triangles on the diagonals from one corner. |
+| O3 | Casey (1885) Def. X defines the re-entrant angle as the larger angle of the legs. The two families record in `goal_reading` how their requested results are stated (equal parts; the sum form). |
+| O4 | Note 54. |
+| O5 | The parallels are drawn; F and G are not marked. |
+
+**Sweeps after the fixes.** 19 families were drawn uniformly from their
+boxes (300 draws each; 200 for the three angle-sum families), and every
+draw's trace was required to pass the family checker and the figure check
+(§7.16 rule 1). The first sweep found two families that fail on part of
+their box:
+
+- `isosceles_perpendiculars_sum` failed 136 of 300. The feet of the
+  perpendiculars, and the foot from the vertex, can fall on a side produced
+  beyond C. The given figure now draws the side produced when the
+  hypothesis's foot lies there, and the trace recognizes (`rec.ray`) where
+  the constructed foot falls and produces the side when it must. The box
+  is unchanged.
+- `two_isosceles_same_base` failed 1 of 300, with the two vertices
+  0.001 apart. The constraint is now the box rule's ratio bound (CD at
+  least a fifth of AB).
+
+On the rerun, both pass 300 of 300 and the other 17 are unchanged (all
+draws pass).

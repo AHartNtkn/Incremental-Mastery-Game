@@ -298,6 +298,15 @@ class Checker:
                 self.fail(f"Trace: {at} rule '{st['rule']}' is not a registered production (§7.16 rule 12)")
                 res[st["id"]] = st["result"]
                 continue
+            if "free" in st and not (isinstance(st["free"], str) and st["free"].strip()):
+                self.fail(f"Trace: {at} marks a free pick without naming its class of equivalent witnesses (§7.12 item 3)")
+            if "pick" in st:
+                pk = st["pick"]
+                menu = pk.get("menu") if isinstance(pk, dict) else None
+                if not isinstance(menu, list) or len(menu) < 2 or st["rule"] not in menu or not str(pk.get("goal", "")).strip():
+                    self.fail(f"Trace: {at} records a pick without a goal and a menu of at least two that holds its rule (note 54 C1)")
+                elif pk.get("complete") is False:
+                    self.fail(f"Trace: {at} pick menu was not computed to the end; an outstanding obligation (note 54 C3)")
             if kind == "decision":
                 opts = st.get("options")
                 if not isinstance(opts, list) or len(opts) < 2 or not str(st.get("feature", "")).strip():
@@ -343,6 +352,9 @@ class Checker:
                     self.fail(f"Trace: {where} has no steps")
                     continue
                 res = self.steps_ok(where, steps, env, P)
+                # a subject whose rules read a figure declares what a step must have drawn
+                for msg in dict.fromkeys(getattr(P, "figure_findings", lambda g, s: [])(env["given"], steps)):
+                    self.fail(f"Trace: {where} {msg} (§7.16 rule 1: what a step speaks of is on the figure, and drawing it is a step)")
                 fam = fams[q["family"]]
                 chk = P.CHECKERS.get(fam["checker"])
                 last = steps[-1].get("id")
@@ -363,6 +375,9 @@ class Checker:
                             out.add("node:" + s["node"])
                         elif s.get("rule") not in P.BASE:
                             out.add(s.get("rule"))
+                        if isinstance(s.get("pick"), dict):
+                            # note 54 C2: the choice is its own step type, keyed by goal and option
+                            out.add(f"pick:{s['pick'].get('goal')}:{s.get('rule')}")
                     return out
                 rows[where] = kinds(steps)
         return rows

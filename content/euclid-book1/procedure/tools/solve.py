@@ -4,22 +4,30 @@ rule that gives it.
 
     python3 content/euclid-book1/procedure/tools/solve.py   # writes procedure/bank/
 
-One bank problem per sampled item part in the support of D (DOMAIN.md), on
-a figure drawn from its family's declared parameters. Each admitted method
+One bank problem per family in the support of D (DOMAIN.md), on a figure
+drawn from the family's declared parameters (readings of one item part that
+share a family share its problem). Each admitted method
 is its own trace (§7.16 rule 11).
 
-Palette and decisions (§7.16 rule 10, §7.12 item 3). Every bank item is
-posed under the full palette of the productions in productions.py, with no
-mask: the target is to use Book I's results on new riders (DOMAIN.md), so
-nothing is withheld. Under that palette the learner's open choices are of
-two kinds. Where the figure itself settles which argument applies (where a
-point or a line falls), the learner must classify the figure among
-candidates: that is a recognition, stored as a `decision` step with its
-options and the deciding feature (`rec.*` productions). Where the choice is
-among equivalent witnesses (which letter to give a point, which of two
-marked meetings to name first), it is a free pick and no decision (§7.12 item 3).
-A choice between different arguments is a choice of method: each admitted
-method has its own trace.
+Palette and decisions (§7.16 rule 10, §7.12 items 3 and 7, §7.15 item 13,
+note 54). Each family declares its palette in domain/families.json
+(`palette`: the full set of productions in productions.py, less a `mask`
+where the item withholds a result). The learner's open choices under it are
+of four kinds, and each is on the trace:
+- Which inference to make. At every inference, recognition or taught
+  construction, tools/menus.py (run at the end of this script) computes the
+  menu: the palette's productions with a binding on what is accessible
+  there that conclude a statement of the same kind. Where the menu holds a
+  rival, the step carries `pick: {goal, menu}` (note 54 C1-C3).
+- Which argument the figure calls for. Where a point or a line falls
+  settles the steps that follow, the learner classifies the figure among
+  candidates: a recognition, stored as a `decision` step with its options
+  and the deciding feature (`rec.*` productions), and the trace's `case`.
+- Which method. Where an item admits several methods, each has its own
+  trace, and every one begins (or, where they part later, parts) with the
+  same `plan` decision whose options are the methods (note 54 C4).
+- Which of equivalent witnesses (which letter to give a point, which of two
+  marked meetings to name first): a free pick, with no decision.
 """
 import json
 import math
@@ -64,6 +72,7 @@ def kite(params):
     bx = ab * ab / ac
     by = ab * math.sqrt(1 - (ab / ac) ** 2)
     g = rot([("A", (0, 0)), ("B", (bx, by)), ("C", (ac, 0)), ("D", (bx, -by))], turn)
+    g.update(segs("AB", "BC", "CD", "DA"))
     g.update(h1=eq([seg("A", "B")], [seg("A", "D")]),
              h2=eq([ang("A", "B", "C")], ["R"]),
              h3=eq([ang("A", "D", "C")], ["R"]),
@@ -73,6 +82,8 @@ def kite(params):
     # Method 1: join BD; the base angles of ABD are equal; take them from the right angles.
     t = Trace(g)
     A, B, C, D = (t.g(x) for x in "ABCD")
+    t.plan(["isosceles", "squares"], "isosceles", "isosceles: AB equals AD, so joining BD makes a triangle with two equal sides; squares: the right angles at B and D both stand opposite AC, so joining AC makes two right-angled triangles on it",
+           "use the equal sides AB, AD: the triangle ABD has equal base angles")
     t.step("g.join", [B, D], "join BD, so that ABD is a triangle with two equal sides")
     s2 = t.step("I.5", [t.g("h1")], "AB equals AD, so the angles at the base BD of the triangle ABD are equal")
     s3 = t.step("fig.ang_sum", [A, B, C, D], "BD lies inside the angle ABC, so that angle is made up of the angles ABD and DBC")
@@ -87,6 +98,8 @@ def kite(params):
     # Method 2: join AC; the squares on the sides (I.47) in both right-angled triangles.
     t = Trace(g)
     A, B, C, D = (t.g(x) for x in "ABCD")
+    t.plan(["isosceles", "squares"], "squares", "isosceles: AB equals AD, so joining BD makes a triangle with two equal sides; squares: the right angles at B and D both stand opposite AC, so joining AC makes two right-angled triangles on it",
+           "use the right angles: the triangles ABC and ADC are right-angled with the common side AC")
     t.step("g.join", [A, C], "join AC, the side opposite both right angles")
     s2 = t.step("I.47", [t.g("h2")], "ABC is right-angled at B, so the square on AC equals the squares on AB and BC")
     s3 = t.step("I.47", [t.g("h3")], "ADC is right-angled at D, so the square on AC equals the squares on AD and DC")
@@ -99,30 +112,60 @@ def kite(params):
 
 
 
-def parallel_meet(t, Pr, Ar, Br, Cr, Dr, name, side_key, line=None, line_reason=None):
-    """Through P draw the parallel to AB (I.31, its own step, once per line), draw
-    it towards the straight line CD, draw CD produced if the meeting is beyond C
-    or D, mark the meeting point (a base step), and read that PE lies on the
+def draw_line(t, Cr, Dr, how, side_key=None):
+    """Draw the straight line CD as far as `how` needs ("between", "beyond D",
+    "beyond C"), once: a given side or an earlier drawing is reused, an undrawn
+    segment is joined, and the line is produced only beyond an end."""
+    Cn, Dn = Cr.value["pt"], Dr.value["pt"]
+    drawn = t.__dict__.setdefault("drawn", {})
+    key = (frozenset((Cn, Dn)), how if how != "between" else "between")
+    for k2 in ([key] if how != "between" else [key, (key[0], f"beyond {Cn}"), (key[0], f"beyond {Dn}")]):
+        if k2 in drawn:
+            return drawn[k2]
+    if how == "between":
+        obj = t.g(side_key) if side_key in t.givens else t.step("g.join", [Cr, Dr], f"join {Cn}{Dn}")
+    else:
+        ends = [Cr, Dr] if how == f"beyond {Dn}" else [Dr, Cr]
+        obj = t.step("g.produce", ends, f"produce {ends[0].value['pt']}{ends[1].value['pt']} beyond {ends[1].value['pt']}")
+    drawn[key] = obj
+    return obj
+
+
+def line_meet(t, Pr, K, Cr, Dr, name, side_key, rays=None):
+    """The straight line through P and K (drawn by a construction) meets the
+    straight line CD: see where (a recognition), draw each line as far as that
+    needs, and mark the meeting point (a base step). Returns the point."""
+    m = t.coords
+    Pn, Kn, Cn, Dn = (x.value["pt"] for x in (Pr, K, Cr, Dr))
+    rays = {} if rays is None else rays
+    where = t.step("rec.meets", [Pr, K, Cr, Dr], "",
+                   decision=(P.meets_options(Pn, Kn, Cn, Dn),
+                             f"where the straight line {Pn}{Kn} meets the straight line {Cn}{Dn}: on which side of {Pn}, and whether between {Cn} and {Dn} or beyond an end")).value
+    t.steps[-1]["reason"] = f"the straight line {Pn}{Kn} meets {Cn}{Dn} {where.split(', ')[0]} from {Pn}, {where.split(', ')[1]}"
+    forward = where.startswith("towards")
+    if forward not in rays:
+        ends = [Pr, K] if forward else [K, Pr]
+        rays[forward] = t.step("g.produce", ends, f"draw the straight line through {Pn} towards {Cn}{Dn}")
+    how = where.split(", ")[1]
+    obj = draw_line(t, Cr, Dr, "between" if how.startswith("between") else how, side_key)
+    at = _line_meet(m[Pn], m[Kn], m[Cn], m[Dn])[0]
+    return t.step("g.mark", [rays[forward], obj, Pr, K, Cr, Dr], f"mark {name} where it meets {Cn}{Dn}", result=pt(name, *at))
+
+
+def parallel_meet(t, Pr, Ar, Br, Cr, Dr, name, side_key, line=None, line_reason=None, free=None):
+    """Through P draw the parallel to AB (I.31, its own step, once per line).
+    See where it meets the straight line CD (a recognition: towards K or away,
+    between C and D or beyond an end), draw each line as far as that needs,
+    mark the meeting point (a base step), and read that PE lies on the
     parallel. Returns (the point, the fact PE parallel to AB, the line)."""
     m = t.coords
     Pn, An, Bn, Cn, Dn = (x.value["pt"] for x in (Pr, Ar, Br, Cr, Dr))
     if line is None:
         aux = next(c for c in "KLMNSTUVWXYZ" if c not in m)
-        K = t.tool("c.I31.line", [Pr, Ar, Br], aux, line_reason or f"through {Pn} draw a straight line parallel to {An}{Bn}")
+        K = t.tool("c.I31.line", [Pr, Ar, Br], aux, line_reason or f"through {Pn} draw a straight line parallel to {An}{Bn}", free=free)
         line = {"K": K, "aux": aux, "fact": pick(K, P.par(Pn + aux, An + Bn)), "rays": {}}
     K, aux = line["K"], line["aux"]
-    at = _line_meet(m[Pn], m[aux], m[Cn], m[Dn])[0]
-    forward = P.on_ray(at, m[Pn], m[aux])
-    if forward not in line["rays"]:
-        ends = [Pr, K] if forward else [K, Pr]
-        line["rays"][forward] = t.step("g.produce", ends, f"draw the parallel through {Pn} towards {Cn}{Dn}")
-    ray = line["rays"][forward]
-    if P.between(m[Cn], at, m[Dn]) and side_key in t.givens:
-        obj = t.g(side_key)
-    else:
-        ends = [Cr, Dr] if P.on_ray(at, m[Cn], m[Dn]) else [Dr, Cr]
-        obj = t.step("g.produce", ends, f"produce {ends[0].value['pt']}{ends[1].value['pt']}")
-    E = t.step("g.mark", [ray, obj, Pr, K, Cr, Dr], f"mark {name} where the parallel meets {Cn}{Dn}", result=pt(name, *at))
+    E = line_meet(t, Pr, K, Cr, Dr, name, side_key, rays=line["rays"])
     f = t.step("fig.par_on_line", [line["fact"], Pr, K, E], f"{name} is on the parallel through {Pn}, so {Pn}{name} is parallel to {An}{Bn}")
     return E, f, line
 
@@ -145,15 +188,19 @@ def midpoints(params):
     g = {k: pt(k, *xy) for k, xy in (A, B, C)}
     g["D"] = pt("D", (ax + bx) / 2, (ay + by) / 2)
     g["E"] = pt("E", (ax + cx) / 2, (ay + cy) / 2)
+    g.update(segs("AB", "BC", "CA", "DE"))
     g.update(h1=eq([seg("A", "D")], [seg("D", "B")]), h2=eq([seg("A", "E")], [seg("E", "C")]),
              goal=P.par("DE", "BC"))
     t, (A, B, C, D, Ee) = setup(g, "A", "B", "C", "D", "E")
     t.step("g.join", [B, Ee], "join BE: the triangles ADE and DBE now stand on the halves of AB")
     t.step("g.join", [C, D], "join CD: the triangles ADE and EDC now stand on the halves of AC")
-    F, fF, _ = parallel_meet(t, Ee, A, B, B, C, "F", "sBC", line_reason="through E draw a straight line parallel to AB, so that ADE and DBE lie between the same parallels")
-    G, fG, _ = parallel_meet(t, D, A, C, B, C, "G", "sBC", line_reason="through D draw a straight line parallel to AC, so that ADE and EDC lie between the same parallels")
-    s5 = t.step("I.38", [t.g("h1"), fF, A, D, D, B, Ee, Ee, F], "AD equals DB, on one straight line, and E is on the parallel to AB: the triangles ADE and DBE are equal")
-    s6 = t.step("I.38", [t.g("h2"), fG, A, Ee, Ee, C, D, D, G], "AE equals EC, on one straight line, and D is on the parallel to AC: the triangles ADE and EDC are equal")
+    K = t.tool("c.I31.line", [Ee, A, B], "K", "through E draw a straight line parallel to AB, so that ADE and DBE lie between the same parallels")
+    L_ = t.tool("c.I31.line", [D, A, C], "L", "through D draw a straight line parallel to AC, so that ADE and EDC lie between the same parallels")
+    t.step("g.join", [Ee, K], "draw the parallel EK")
+    t.step("g.join", [D, L_], "draw the parallel DL")
+    fK, fL = pick(K, P.par("EK", "AB")), pick(L_, P.par("DL", "AC"))
+    s5 = t.step("I.38", [t.g("h1"), fK, A, D, D, B, Ee, Ee, K], "AD equals DB, on one straight line, and E is on the parallel to AB: the triangles ADE and DBE are equal")
+    s6 = t.step("I.38", [t.g("h2"), fL, A, Ee, Ee, C, D, D, L_], "AE equals EC, on one straight line, and D is on the parallel to AC: the triangles ADE and EDC are equal")
     s7 = t.step("ax.trans", [s5, s6], "both equal the triangle ADE, so the triangles DBE and EDC are equal")
     t.step("I.39", [s7, s7, D, Ee, D, Ee, B, C], "the equal triangles DBE and DCE stand on the same base DE on the same side of it, so they are between the same parallels: DE is parallel to BC")
     return g, [("equal_triangles", t)]
@@ -174,6 +221,7 @@ def parallel_bisects(params):
     g = {k: pt(k, *xy) for k, xy in zip("ABC", (a, b, c))}
     g["D"] = pt("D", (a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
     g["E"] = pt("E", (a[0] + c[0]) / 2, (a[1] + c[1]) / 2)
+    g.update(segs("AB", "BC", "CA", "DE"))
     g.update(h1=eq([seg("A", "D")], [seg("D", "B")]), h2=P.par("DE", "BC"),
              goal=eq([seg("A", "E")], [seg("E", "C")]))
     t, (A, B, C, D, Ee) = setup(g, "A", "B", "C", "D", "E")
@@ -192,7 +240,7 @@ def parallel_bisects(params):
     s13 = t.step("ax.trans", [s12, s11], "and so the angle ADE equals the angle FBA")
     s14 = t.step("ax.trans", [s13, s9], "and so the angle ADE equals the angle CFE")
     t.step("I.26", [s7, s14, s4, A, D, Ee, Ee, F, C],
-           "the triangles ADE and EFC have the angles at A and E equal, the angles at D and F equal, and AD equal to EF, the sides opposite equal angles: so AE equals EC")
+           "the triangles ADE and EFC have the angles at A and E equal, the angles at D and F equal, and the sides AD, EF, between the equal angles, equal: so AE equals EC")
     return g, [("parallelogram", t)]
 
 
@@ -200,6 +248,21 @@ def parallel_bisects(params):
 def place(points, turn=0.0, scale=1.0, cx=0.5, cy=0.5):
     out = rot([(k, (x * scale, y * scale)) for k, (x, y) in points], turn, cx, cy)
     return out
+
+
+def i36(t, inputs):
+    """I.35/I.36's inputs: then the points the parallel is written with that are
+    not vertices, in the order written."""
+    fp = P.one_fact(inputs[1].value)
+    vert = [x.value["pt"] for x in inputs[4:12]]
+    return list(inputs) + [t.points[k] for k in dict.fromkeys(fp[1] + fp[2]) if k not in vert]
+
+
+def i30(t, f, g):
+    """I.30's inputs: the two parallels, then the points they are written with."""
+    fs = [P.one_fact(x.value) for x in (f, g)]
+    order = list(dict.fromkeys(fs[0][1] + fs[0][2] + fs[1][1] + fs[1][2]))
+    return [f, g] + [t.points[k] for k in order]
 
 
 def segs(*names_):
@@ -215,29 +278,54 @@ def least_perimeter(params):
     g.update(segs("AC", "AB", "BC", "AD", "DC", "BD"))
     g.update(h1=eq([seg("A", "B")], [seg("B", "C")]), h2=P.par("AC", "BD"),
              goal=gt([seg("A", "D"), seg("D", "C")], [seg("A", "B"), seg("B", "C")]))
-    t = Trace(g)
-    # produce the side whose end is on the far side of BD from D
-    X, Y = ("A", "C") if off > 0 else ("C", "A")
-    Xr, Yr, B, D = t.g(X), t.g(Y), t.g("B"), t.g("D")
-    ray = t.step("g.produce", [Xr, B], f"produce {X}B beyond B")
-    Ee = t.tool("c.I3", [ray, Xr, B, Xr, B], "E", f"from {X}B produced cut off BE equal to {X}B")
-    t.step("g.join", [D, Ee], "join DE")
-    s4 = t.step("I.29.ext", [t.g("h2"), B, D, Xr, Yr, B, Xr, Ee],
-                f"BD is parallel to {X}{Y} and {X}E falls on them: the exterior angle EBD equals the interior opposite angle B{X}{Y}")
-    s5 = t.step("I.29.alt", [t.g("h2"), D, B, Yr, Xr, B, Yr],
-                f"BD is parallel to {X}{Y} and B{Y} falls on them: the alternate angles DB{Y} and B{Y}{X} are equal")
-    s6 = t.step("I.5", [t.g("h1")], "AB equals BC, so the angles at the base AC of the triangle ABC are equal")
-    s7 = t.step("ax.trans", [s4, s6], f"so the angle EBD equals the angle B{Y}{X}")
-    s8 = t.step("ax.trans", [s7, s5], f"and so the angle EBD equals the angle DB{Y}")
-    s9 = t.step("ax.trans", [Ee, t.g("h1")], f"BE equals {X}B, which equals B{Y}: so BE equals B{Y}")
-    s10 = t.step("ax.common", [B, D], f"BD is a side of both triangles EBD and {Y}BD")
-    s11 = t.step("I.4", [s9, s10, s8], f"the triangles EBD and {Y}BD have two sides and the included angle equal, so DE equals D{Y}")
-    s12 = t.step("I.20", [Xr, D, Ee], f"in the triangle {X}DE, {X}D and DE together are greater than {X}E")
-    s13 = t.step("fig.seg_sum", [Xr, B, Ee], f"{X}E is made up of {X}B and BE")
-    s14 = t.step("ax.subst", [s12, s13], f"so {X}D and DE together are greater than {X}B and BE")
-    s15 = t.step("ax.subst", [s14, s9], f"put B{Y} for its equal BE")
-    t.step("ax.subst", [s15, pick(s11, eq([seg("D", "E")], [seg("D", Y)]))], f"put D{Y} for its equal DE: AD and DC together are greater than AB and BC")
-    return g, [("reflect", t)]
+    methods = ["produce_AB", "produce_CB"]
+    feature = ("produce_AB: AB produced beyond B gives a point E with BE equal to BC; "
+               "produce_CB: CB produced beyond B gives a point E with BE equal to AB; "
+               "either way BD stands between BE and the other equal side")
+    out = []
+    # Either equal side may be produced beyond B; the other end is then reflected in BD.
+    for X, Y, name in (("A", "C", methods[0]), ("C", "A", methods[1])):
+        t = Trace(g)
+        t.plan(methods, name, feature, f"produce {X}B beyond B and cut off BE equal to {X}B, so that BE is equal to B{Y} too")
+        Xr, Yr, B, D = t.g(X), t.g(Y), t.g("B"), t.g("D")
+        ray = t.step("g.produce", [Xr, B], f"produce {X}B beyond B")
+        Ee = t.tool("c.I3", [ray, Xr, B, Xr, B], "E", f"from {X}B produced cut off BE equal to {X}B")
+        t.step("g.join", [D, Ee], "join DE")
+        near, far = "same", "opposite"
+        case = t.step("rec.side", [Xr, Ee, D, Yr], "",
+                      decision=([near, far], f"whether D lies on the same side of the straight line {X}E as {Y}, or on the other side"))
+        if case.value == near:
+            t.steps[-1]["reason"] = f"D is on the same side of {X}E as {Y}: BD lies inside the angle EB{Y}"
+            s4 = t.step("I.29.ext", [t.g("h2"), B, D, Xr, Yr, B, Xr, Ee],
+                        f"BD is parallel to {X}{Y} and {X}E falls on them: the exterior angle EBD equals the interior opposite angle B{X}{Y}")
+            s5 = t.step("I.29.alt", [t.g("h2"), D, B, Yr, Xr, B, Yr],
+                        f"BD is parallel to {X}{Y} and B{Y} falls on them: the alternate angles DB{Y} and B{Y}{X} are equal")
+            s6 = t.step("I.5", [t.g("h1")], "AB equals BC, so the angles at the base AC of the triangle ABC are equal")
+            s7 = t.step("ax.trans", [s4, s6], f"so the angle EBD equals the angle B{Y}{X}")
+            s8 = t.step("ax.trans", [s7, s5], f"and so the angle EBD equals the angle DB{Y}")
+        else:
+            t.steps[-1]["reason"] = f"D is on the other side of {X}E from {Y}: BD lies inside the angle {X}BE"
+            a1 = t.step("I.29.alt", [t.g("h2"), D, B, Xr, Yr, B, Xr],
+                        f"BD is parallel to {X}{Y} and {X}E falls on them: the alternate angles DB{X} and B{X}{Y} are equal")
+            a2 = t.step("I.13", [D, B, Ee, Xr], f"DB stands on the straight line {X}E: the angles DBE, DB{X} together equal two right angles")
+            a3 = t.step("I.29.int", [t.g("h2"), B, D, Yr, Xr, B, Yr],
+                        f"BD is parallel to {X}{Y} and B{Y} falls on them: the interior angles DB{Y}, B{Y}{X} on the same side together equal two right angles")
+            a4 = t.step("I.5", [t.g("h1")], "AB equals BC, so the angles at the base AC of the triangle ABC are equal")
+            a5 = t.step("ax.subst", [a2, a1], f"put the angle B{X}{Y} for its equal DB{X}", out=ang("D", "B", X))
+            a6 = t.step("ax.subst", [a5, a4], f"put the angle B{Y}{X} for its equal B{X}{Y}", out=ang("B", X, Y))
+            a7 = t.step("ax.trans", [a6, a3], f"both are two right angles: DBE, B{Y}{X} together equal DB{Y}, B{Y}{X} together")
+            s8 = t.step("ax.cancel", [a7], f"take the common angle B{Y}{X} away: the angle EBD equals the angle DB{Y}")
+        s9 = t.step("ax.trans", [Ee, t.g("h1")], f"BE equals {X}B, which equals B{Y}: so BE equals B{Y}")
+        s10 = t.step("ax.common", [B, D], f"BD is a side of both triangles EBD and {Y}BD")
+        s11 = t.step("I.4", [s9, s10, s8], f"the triangles EBD and {Y}BD have two sides and the included angle equal, so DE equals D{Y}")
+        s12 = t.step("I.20", [Xr, D, Ee], f"in the triangle {X}DE, {X}D and DE together are greater than {X}E")
+        s13 = t.step("fig.seg_sum", [Xr, B, Ee], f"{X}E is made up of {X}B and BE")
+        s14 = t.step("ax.subst", [s12, s13], f"so {X}D and DE together are greater than {X}B and BE")
+        s15 = t.step("ax.subst", [s14, s9], f"put B{Y} for its equal BE")
+        t.step("ax.subst", [s15, pick(s11, eq([seg("D", "E")], [seg("D", Y)]))], f"put D{Y} for its equal DE: AD and DC together are greater than AB and BC")
+        t.case = "D on the side of " + Y if case.value == near else "D on the far side from " + Y
+        out.append((name, t))
+    return g, out
 
 
 # ---------------------------------------------------------------- two_isosceles_same_base
@@ -247,10 +335,17 @@ def two_isosceles(params):
     L, hc, hd, turn = params["AB"], params["hC"], params["hD"], params["turn_deg"]
     g = place([("A", (0, 0)), ("B", (L, 0)), ("C", (L / 2, hc)), ("D", (L / 2, hd))], turn)
     g.update(segs("AB", "CA", "CB", "DA", "DB", "CD"))
-    U, V = ("C", "D") if hc > hd else ("D", "C")
-    g.update(h1=eq([seg("C", "A")], [seg("C", "B")]), h2=eq([seg("D", "A")], [seg("D", "B")]),
-             goal=[eq([ang("A", "E", U)], ["R"]), eq([ang("B", "E", U)], ["R"])])
+    g.update(h1=eq([seg("C", "A")], [seg("C", "B")]), h2=eq([seg("D", "A")], [seg("D", "B")]))
     t = Trace(g)
+    # which vertex is nearer AB: the line from A to it lies inside the angle
+    # between AB and the line to the other
+    near = t.step("rec.between", [t.g("A"), t.g("B"), t.g("C"), t.g("D")], "",
+                  decision=(["AC", "AD"], "which of C, D is nearer AB: AD lies inside the angle BAC, or AC inside the angle BAD"))
+    V = near.value[1]
+    U = "C" if V == "D" else "D"
+    t.steps[-1]["reason"] = f"{V} is nearer AB than {U}: A{V} lies inside the angle BA{U}, so {U}{V} produced beyond {V} meets AB"
+    t.case = f"{V} nearer AB"
+    g["goal"] = [eq([ang("A", "E", U)], ["R"]), eq([ang("B", "E", U)], ["R"])]
     A, B, Ur, Vr = t.g("A"), t.g("B"), t.g(U), t.g(V)
     hU, hV = (t.g("h1"), t.g("h2")) if U == "C" else (t.g("h2"), t.g("h1"))
     s1 = t.step("ax.common", [Ur, Vr], f"{U}{V} is a side of both triangles A{U}{V} and B{U}{V}")
@@ -389,11 +484,10 @@ def square_hyp(params):
     D = (B[0] + n[0], B[1] + n[1])
     Ee = (C[0] + n[0], C[1] + n[1])
     g = place([("A", A), ("B", B), ("C", C), ("D", D), ("E", Ee)], turn, 0.6)
-    g.update(segs("AB", "AC", "BC", "BD", "DE", "EC"))
+    g.update(segs("AB", "AC", "BC", "BD", "DE", "EC", "AD"))     # "and AD be joined": the hypothesis draws it
     g.update(h1=eq([ang("B", "A", "C")], ["R"]), h2=["sq", P.fig_name("sq", "BDEC")],
              goal=eq([ang("B", "A", "D"), ang("B", "D", "A")], [ang("B", "C", "A")]))
     t, (Aa, Bb, Cc, Dd) = setup(g, "A", "B", "C", "D")
-    t.step("g.join", [Aa, Dd], "join AD")
     s1 = t.step("I.32.sum", [Aa, Bb, Dd], "the three angles of the triangle ABD together equal two right angles")
     s2 = t.step("fig.ang_sum", [Aa, Bb, Dd, Cc], "BC lies inside the angle ABD, so that angle is made up of ABC and CBD")
     s3 = t.step("def.square", [t.g("h2")], "CBD is an angle of the square on BC, so it is a right angle", result=eq([ang("C", "B", "D")], ["R"]))
@@ -495,6 +589,11 @@ def square_secant(params):
     g.update(segs("AB", "BC", "CD", "DA", "AF", "CF"))
     g.update(h1=["sq", "ABCD"])
     t, (A, B, C, D, Ee, F) = setup(g, "A", "B", "C", "D", "E", "F")
+    on = t.step("rec.on_line", [F, D, C, B, C], "",
+                decision=(["DC", "BC"], "which side of the square, produced beyond C, the point F lies on"))
+    X = on.value[0]
+    t.steps[-1]["reason"] = f"F is on {X}C produced: the triangle to use is A{X}C, whose side {X}C is produced to F"
+    t.case = f"F on {X}C produced"
     Xr = {"B": B, "D": D}[X]
     t.step("g.join", [A, C], "join the diagonal AC")
     s2 = t.step("I.16", [A, Xr, C, F], f"{X}C of the triangle A{X}C is produced to F, so the exterior angle ACF is greater than the interior opposite angle A{X}C")
@@ -534,14 +633,11 @@ def quad_bisectors(params):
     hA = on_bisector(A, D, B, Pa, "K", "A", "D", "B", Pa)
     hB = on_bisector(B, A, C, Pb, "L", "B", "A", "C", Pb)
     s1 = t.step("fig.ang_sum", [D, A, B, O], "AO lies inside the angle DAB, so that angle is made up of DAO and OAB")
-    s2 = t.step("ax.common", [O, A, B], "the angle OAB")
-    s3 = t.step("ax.add", [hA, s2], "add the angle OAB to the equal angles DAO and OAB")
-    s4 = t.step("ax.trans", [s1, s3], "so the angle DAB is twice the angle OAB")
+    s4 = t.step("ax.subst", [s1, hA], "put OAB for its equal DAO: the angle DAB is twice the angle OAB", out=ang("D", "A", "O"))
     s5 = t.step("fig.ang_sum", [A, B, C, O], "BO lies inside the angle ABC, so that angle is made up of ABO and OBC")
-    s6 = t.step("ax.common", [A, B, O], "the angle ABO")
-    s7 = t.step("ax.add", [hB, s6], "add the angle ABO to the equal angles ABO and OBC")
-    s8 = t.step("ax.trans", [s5, s7], "so the angle ABC is twice the angle ABO")
-    s9 = t.step("I.32.quad", [A, B, C, D], "the four angles of the four-sided figure ABCD together equal four right angles")
+    s8 = t.step("ax.subst", [s5, hB], "put ABO for its equal OBC: the angle ABC is twice the angle ABO", out=ang("O", "B", "C"))
+    s9 = t.step("I.32.cor1", [A, B, C, D], "the interior angles of the four-sided figure ABCD, with four right angles, equal eight right angles")
+    s9 = t.step("ax.cancel", [s9], "take four right angles from both: the four angles of ABCD together equal four right angles")
     s10 = t.step("ax.subst", [s9, s4], "put twice OAB for the angle DAB")
     s11 = t.step("ax.subst", [s10, s8], "put twice ABO for the angle ABC")
     s12 = t.step("I.32.sum", [O, A, B], "the three angles of the triangle AOB together equal two right angles")
@@ -569,11 +665,14 @@ def _right_isosceles_halves(t, O, Xr, Vr, X, V, eqOX_OV, right_XOV):
 @solver("square_on_diagonal")
 def square_on_diagonal(params):
     g = {k: pt(k, params[k + "x"], params[k + "y"]) for k in "AC"}
+    g.update(segs("AC"))                  # "the given segment AC"
     g.update(goal=["sq", P.fig_name("sq", "ABCD")])
     t, (A, C) = setup(g, "A", "C")
     O = t.tool("c.I10", [A, C], "O", "bisect AC at O")
     eAO = pick(O, eq([seg("A", "O")], [seg("O", "C")]))
     F = t.tool("c.I1", [A, C], "F", "on AC describe the equilateral triangle AFC")
+    t.step("g.join", [A, F], "draw its side AF")
+    t.step("g.join", [C, F], "draw its side CF")
     t.step("g.join", [F, O], "join FO")
     s4 = t.step("ax.trans", [pick(F, eq([seg("A", "F")], [seg("A", "C")])), pick(F, eq([seg("C", "F")], [seg("A", "C")]))],
                 "FA and FC both equal AC, so FA equals FC")
@@ -647,11 +746,20 @@ def isosceles_perps(params):
     A0, B0, C0 = (0, 0), (b, 0), (b / 2, b / 2 * math.tan(th))
     D0 = (r * b, 0)
     g = place([("A", A0), ("B", B0), ("C", C0), ("D", D0), ("E", _foot(D0, A0, C0)), ("F", _foot(D0, B0, C0))], turn)
-    g.update(segs("AB", "BC", "CA", "DE", "DF"))
+    # a perpendicular the hypothesis lets fall is part of the given figure, and
+    # so is the side it falls on, produced beyond C when the foot lies there
+    m0 = {k: g[k]["at"] for k in "ABCEF"}
+    beyond = lambda X, Y: P.dist(tuple(m0[X]), tuple(m0[Y])) > P.dist(tuple(m0[X]), tuple(m0["C"])) + 1e-9
+    g.update(segs("AB", "AE" if beyond("A", "E") else "CA", "BF" if beyond("B", "F") else "BC", "DE", "DF"))
     g.update(h1=eq([seg("C", "A")], [seg("C", "B")]), h2=eq([ang("D", "E", "A")], ["R"]), h3=eq([ang("D", "F", "B")], ["R"]),
              goal=eq([seg("A", "G")], [seg("D", "E"), seg("D", "F")]))
     t, (A, B, C, D, Ee, F) = setup(g, "A", "B", "C", "D", "E", "F")
-    G = t.tool("c.I12", [A, B, C], "G", "from A let fall AG perpendicular to BC")
+    G = t.tool("c.I12", [A, B, C], "G", "from A let fall AG perpendicular to BC", free="either extremity of the base: from A to BC, or from B to AC")
+    on = t.step("rec.ray", [C, B, G], "",
+                decision=(["same", "opposite"], "whether the foot G lies on the side of C towards B, or on BC produced beyond C"))
+    t.steps[-1]["reason"] = "G is between B and C" if on.value == "same" else "G is on BC produced beyond C"
+    t.case = t.steps[-1]["reason"]
+    draw_line(t, B, C, "between" if on.value == "same" else "beyond C", "sBC")
     H, pDH, _ = parallel_meet(t, D, B, C, A, G, "H", "sAG")
     rAGB = pick(G, eq([ang("A", "G", "B")], ["R"]))
     # DE equals AH (I.26)
@@ -730,7 +838,9 @@ def _right_transfer(t, R, F, Y0, Z0, Y, Z, fact):
         new, old, other = (Y, cy, cz) if which == "Y" else (Z, cz, cy)
         if new == old:
             continue
-        if P.on_ray(m[new], m[F], m[old]):
+        r = t.step("rec.ray", [R[F], R[old], R[new]], f"{new} lies on the straight line {F}{old}: on the ray {F}{old}, or beyond {F}",
+                   decision=(["same", "opposite"], f"whether {new} lies on the ray from {F} through {old} or on the ray opposite"))
+        if r.value == "same":
             x = t.step("fig.same_angle", [R[old], R[F], R[other], R[new]], f"{new} is on {F}{old}, so the angle {new}{F}{other} is the angle {old}{F}{other}")
             fact = t.step("ax.trans", [fact, x], f"so the angle {new}{F}{other} is a right angle")
         else:
@@ -744,16 +854,90 @@ def _right_transfer(t, R, F, Y0, Z0, Y, Z, fact):
     return fact
 
 
+class RectParts:
+    """What the hypothesis of a rectangle gives, put on the trace when first needed.
+    Two readings (DOMAIN.md, Editions): "right-angled parallelogram" (Book II
+    Def. 1: a parallelogram with the angle DAB right; the other right angles by
+    I.29) and the oblong (Book I Def.: all four angles right; the parallels by
+    I.28)."""
+    corners = {"A": ("D", "B"), "B": ("A", "C"), "C": ("B", "D"), "D": ("C", "A")}
+
+    def __init__(self, t, R, reading):
+        self.t, self.R, self.reading = t, R, reading
+        self.right, self.pars, self.pg_ = {}, {}, None
+
+    def right_at(self, X):
+        t, R = self.t, self.R
+        if X in self.right:
+            return self.right[X]
+        u, w = self.corners[X]
+        if self.reading == "oblong" or X == "A":
+            self.right[X] = t.g(f"h_{X}")
+            return self.right[X]
+        # a right-angled parallelogram: from the right angle at the neighbour, by I.29
+        prev = {"B": "A", "D": "A", "C": "B"}[X]
+        rp = self.right_at(prev)
+        # the side prev-X falls on the two parallels through prev and X
+        o_prev = [c for c in self.corners[prev] if c != X][0]
+        o_X = [c for c in self.corners[X] if c != prev][0]
+        par_ = self.par(prev + o_prev, X + o_X)
+        y = t.step("I.29.int", [par_, R[prev], R[o_prev], R[X], R[o_X], R[prev], R[X]],
+                   f"{prev}{X} falls on the parallels {prev}{o_prev} and {X}{o_X}: the interior angles {o_prev}{prev}{X} and {prev}{X}{o_X} together equal two right angles")
+        y = t.step("ax.subst", [y, rp], f"the angle {o_prev}{prev}{X} is a right angle", out=ang(o_prev, prev, X))
+        self.right[X] = t.step("ax.cancel", [y], f"take one right angle from both: the angle {prev}{X}{o_X} is a right angle")
+        return self.right[X]
+
+    def par(self, l1, l2):
+        """AB parallel to DC, or AD parallel to BC (given as two sides through corners)."""
+        t, R = self.t, self.R
+        key = frozenset((frozenset(l1), frozenset(l2)))
+        if key in self.pars:
+            return self.pars[key]
+        if self.reading == "parallelogram":
+            f = P.par(l1, l2)
+            self.pars[key] = t.step("def.parallelogram", [t.g("h1")], f"ABCD is a parallelogram: {l1} is parallel to {l2}", result=f)
+            return self.pars[key]
+        # the oblong: the interior angles at the ends of the side between them make two right angles
+        a, b = l1[0], l2[0]               # the corners joined by a side, e.g. A and D for AB, DC
+        x = t.step("ax.add", [self.right_at(a), self.right_at(b)], f"the angles at {a} and {b} together make two right angles",
+                   side=["R", "R"])
+        oa, ob = l1[1], l2[1]
+        self.pars[key] = t.step("I.28.int", [x, R[a], R[oa], R[b], R[ob], R[a], R[b]],
+                                f"the interior angles {oa}{a}{b} and {a}{b}{ob} together equal two right angles: {a}{oa} is parallel to {b}{ob}")
+        return self.pars[key]
+
+    def pg(self):
+        t, R = self.t, self.R
+        if self.reading == "parallelogram":
+            return t.g("h1")
+        if self.pg_ is None:
+            self.pg_ = t.step("def.parallelogram_from", [R["A"], R["B"], R["C"], R["D"], self.par("AB", "DC"), self.par("AD", "BC")],
+                              "ABCD has its opposite sides parallel, so it is a parallelogram")
+        return self.pg_
+
+
 @solver("rectangle_point_squares")
 def rectangle_point(params):
+    return _rectangle_point(params, "parallelogram")
+
+
+@solver("rectangle_point_squares_oblong")
+def rectangle_point_oblong(params):
+    return _rectangle_point(params, "oblong")
+
+
+def _rectangle_point(params, reading):
     w, h, turn, u, v = params["width"], params["height"], params["turn_deg"], params["u"], params["v"]
     g = place([("A", (0, 0)), ("B", (w, 0)), ("C", (w, h)), ("D", (0, h)), ("P", (u * w, v * h))], turn)
     g.update(segs("AB", "BC", "CD", "DA", "PA", "PB", "PC", "PD"))
-    g.update(h1=["rect", P.fig_name("rect", "ABCD")])
+    if reading == "parallelogram":
+        g.update(h1=["pg", P.fig_name("pg", "ABCD")], h_A=eq([ang("D", "A", "B")], ["R"]))
+    else:
+        g.update({f"h_{X}": eq([ang(u, X, w)], ["R"]) for X, (u, w) in RectParts.corners.items()})
     t, (A, B, C, D, Pp) = setup(g, "A", "B", "C", "D", "P")
     R = {"A": A, "B": B, "C": C, "D": D, "P": Pp}
     m = t.coords
-    rect = t.g("h1")
+    rp = RectParts(t, R, reading)
     lines = ["AB", "BC", "CD", "DA"]
     where = t.step("rec.on_line", [Pp] + [R[k] for l in lines for k in l],
                    "see whether P lies on the straight line of a side",
@@ -762,13 +946,13 @@ def rectangle_point(params):
     # P on the straight line of a side XY (W, Z the other corners, XYZW in order)
     for X, Y, Z, W in (("A", "B", "C", "D"), ("B", "C", "D", "A"), ("C", "D", "A", "B"), ("D", "A", "B", "C")):
         if on(X, Y):
-            rX = t.step("def.rectangle", [rect], f"the angle {W}{X}{Y} of the rectangle is right", result=eq([ang(W, X, Y)], ["R"]))
-            rY = t.step("def.rectangle", [rect], f"the angle {X}{Y}{Z} of the rectangle is right", result=eq([ang(X, Y, Z)], ["R"]))
+            rX = rp.right_at(X)
+            rY = rp.right_at(Y)
             rX = _right_transfer(t, R, X, Y, W, "P", W, rX)
             rY = _right_transfer(t, R, Y, X, Z, "P", Z, rY)
             qW = t.step("I.47", [rX], f"PX{W} is right-angled at {X}: the square on P{W} equals the squares on {X}{W} and {X}P".replace("PX", "P" + X))
             qZ = t.step("I.47", [rY], f"the triangle P{Y}{Z} is right-angled at {Y}: the square on P{Z} equals the squares on {Y}{Z} and {Y}P")
-            e = pick(t.step("I.34", [rect], "the opposite sides of the rectangle are equal"), eq([seg(X, W)], [seg(Y, Z)]))
+            e = pick(t.step("I.34", [rp.pg()], "the opposite sides of the parallelogram ABCD are equal"), eq([seg(X, W)], [seg(Y, Z)]))
             sq_ = t.step("lem.sq_of_equal", [e], f"{X}{W} equals {Y}{Z}, so the squares on them are equal")
             qW = t.step("ax.subst", [qW, sq_], f"put the square on {Y}{Z} for its equal", out=P.sq(X, W))
             x = t.step("ax.add", [qZ, qW], f"add the square on P{X} and the square on {Y}{Z} to both",
@@ -777,13 +961,14 @@ def rectangle_point(params):
             t.case = "P on the straight line of a side"
             return g, [("right_angled_triangles", t)]
     # P off every side: the parallel to AD through P meets AB at E and DC at G
-    Ee, pPE, line = parallel_meet(t, Pp, A, D, A, B, "E", "sAB")
+    Ee, pPE, line = parallel_meet(t, Pp, A, D, A, B, "E", "sAB",
+                                  free="the parallel to either pair of sides: to AD (meeting AB and DC) or to AB (meeting AD and BC)")
     G, pPG, _ = parallel_meet(t, Pp, A, D, D, C, "G", "sCD", line=line)
     R.update(E=Ee, G=G)
-    pAB_DC = t.step("def.parallelogram", [rect], "a rectangle is a parallelogram: AB is parallel to DC", result=P.par("AB", "CD"))
-    pAD_BC = t.step("def.parallelogram", [rect], "and AD is parallel to BC", result=P.par("AD", "BC"))
-    rA = t.step("def.rectangle", [rect], "the angle DAB of the rectangle is right", result=eq([ang("D", "A", "B")], ["R"]))
-    rD = t.step("def.rectangle", [rect], "the angle CDA of the rectangle is right", result=eq([ang("C", "D", "A")], ["R"]))
+    pAB_DC = rp.par("AB", "DC")
+    pAD_BC = rp.par("AD", "BC")
+    rA = rp.right_at("A")
+    rD = rp.right_at("D")
     # the right angles at E
     x = _right_transfer(t, R, "A", "D", "B", "D", "E", rA)
     y = t.step("I.29.int", [pPE, A, D, Ee, G, A, Ee, Pp], "AE falls on the parallels AD and EG: the interior angles DAE and AEG together equal two right angles")
@@ -801,7 +986,7 @@ def rectangle_point(params):
     # AE equals DG and EB equals GC (I.34)
     pg1 = t.step("def.parallelogram_from", [A, Ee, G, D, pAB_DC, pPE, B, C, Pp], "AEGD has its opposite sides parallel, so it is a parallelogram")
     eA = pick(t.step("I.34", [pg1], "its opposite sides are equal"), eq([seg("A", "E")], [seg("D", "G")]))
-    pEBC = t.step("I.30", [pPE, pAD_BC, Pp, Ee, A, D, B, C], "EG and BC are both parallel to AD, so EG is parallel to BC")
+    pEBC = t.step("I.30", i30(t, pPE, pAD_BC), "EG and BC are both parallel to AD, so EG is parallel to BC")
     pg2 = t.step("def.parallelogram_from", [Ee, B, C, G, pAB_DC, pEBC, A, D, Pp], "EBCG has its opposite sides parallel, so it is a parallelogram")
     eB = pick(t.step("I.34", [pg2], "its opposite sides are equal"), eq([seg("B", "E")], [seg("C", "G")]))
     # the four squares
@@ -856,18 +1041,24 @@ def bisect_parallelogram(params):
                    decision=(["AC", "BD", "AC+BD", "none"], "whether E lies on a diagonal, and which")).value
     for X, Z in (("A", "C"), ("B", "D")):
         if X + Z in where.split("+"):
-            t.step("g.join", [pts[X], pts[Z]], f"join the diagonal {X}{Z}")
-            if min(P.dist(m["E"], m[X]), P.dist(m["E"], m[Z])) > 1e-9:   # at a corner, E is an end of the diagonal
-                order = sorted((X, "E", Z), key=lambda k: P.dot(P.sub(m[k], m[X]), P.sub(m[Z], m[X])))
-                t.step("fig.seg_sum", [{"A": A, "B": B, "C": C, "D": D, "E": Ee}[k] for k in order],
-                       f"E lies on the straight line {X}{Z}, so the diagonal {X}{Z} is a straight line through E")
+            t.step("g.join", [pts[X], pts[Z]], f"join the diagonal {X}{Z}, the straight line through E")
             t.step("I.34", [t.g("h1")], f"the diagonal {X}{Z} bisects the parallelogram")
             t.case = "E on a diagonal"
             return g, [("through_the_centre", t)]
+    t.step("g.join", [A, C], "join a diagonal, AC", free="either diagonal: AC or BD, the same argument with B, D for A, C")
     O = t.tool("c.I10", [A, C], "O", "bisect the diagonal AC at O")
     eAO = pick(O, eq([seg("A", "O")], [seg("C", "O")]))
     r1 = t.step("g.produce", [Ee, O], "draw the straight line EO and produce it beyond O")
     r2 = t.step("g.produce", [O, Ee], "and produce it beyond E")
+    sec = t.step("rec.sector", [O, Ee, A, B, C, D], "",
+                 decision=(["AOB", "BOC", "COD", "DOA"], "which of the angles AOB, BOC, COD, DOA the straight line OE falls in")).value
+    # the side through A that the line EO cuts, and its opposite through C
+    P2, P4 = ("B", "D") if sec in ("AOB", "COD") else ("D", "B")
+    t.steps[-1]["reason"] = f"OE falls in the angle {sec}, so the line EO cuts the sides A{P2} and C{P4}"
+    onl = t.step("rec.on_line", [Ee, A, pts[P2], C, pts[P4]], "",
+                 decision=([f"A{P2}", f"C{P4}", "none"], f"whether E itself lies on the side A{P2} or C{P4}")).value
+    t.steps[-1]["reason"] = {"none": "E lies on neither side", f"A{P2}": f"E lies on A{P2}: E is where the line meets it",
+                             f"C{P4}": f"E lies on C{P4}: E is where the line meets it"}[onl]
     Xa, _ = _line_meet(m["E"], O0, m["A"], m[P2])
     Ya, _ = _line_meet(m["E"], O0, m["C"], m[P4])
     on_r1 = lambda q: (q[0] - O0[0]) * (O0[0] - m["E"][0]) + (q[1] - O0[1]) * (O0[1] - m["E"][1]) >= 0
@@ -876,31 +1067,32 @@ def bisect_parallelogram(params):
         key = next(k for k in ("s" + side_name, "s" + side_name[::-1]) if k in t.givens)
         return t.step("g.mark", [ray, t.g(key), Ee, O, *ends], f"mark {name} where the line meets {side_name}",
                       result=pt(name, *at))
-    X = mark("X", Xa, "A" + P2, [A, pts[P2]])
-    Y = mark("Y", Ya, "C" + P4, [C, pts[P4]])
+    X = Ee if onl == "A" + P2 else mark("X", Xa, "A" + P2, [A, pts[P2]])
+    Y = Ee if onl == "C" + P4 else mark("Y", Ya, "C" + P4, [C, pts[P4]])
+    x_, y_ = X.value["pt"], Y.value["pt"]
     pg = t.g("h1")
     pr = t.step("def.parallelogram", [pg], f"A{P2} is parallel to {P4}C, the opposite side", result=P.par("A" + P2, "C" + P4))
-    a1 = t.step("I.29.alt", [pr, X, pts[P2], pts[P4], Y, A, C], f"AC falls on the parallels A{P2} and C{P4}: the alternate angles XAC and ACY are equal")
-    a2 = t.step("fig.same_angle", [C, A, X, O], "O is on AC, so the angle XAO is the angle XAC")
-    a3 = t.step("fig.same_angle", [A, C, Y, O], "O is on CA, so the angle YCO is the angle YCA")
-    a4 = t.step("ax.trans", [a2, a1], "so the angle XAO equals the angle ACY")
-    eXAO = t.step("ax.trans", [a4, a3], "and so equals the angle YCO")
-    eAOX = t.step("I.15", [X, Y, A, C, O], "XY and AC cut at O: the vertical angles XOA and YOC are equal")
-    k1 = t.step("I.26", [eXAO, eAOX, eAO, A, O, X, C, O, Y], "the triangles AOX and COY have two angles equal and the side AO, between them, equal to CO: OX equals OY")
-    k2 = t.step("I.4", [eAO, pick(k1, eq([seg("O", "X")], [seg("O", "Y")])), eAOX], "AO, OX equal CO, OY and contain equal angles: the triangles AOX and COY are equal")
-    tAOX = pick(k2, eq([tri("A", "O", "X")], [tri("C", "O", "Y")]))
+    a1 = t.step("I.29.alt", [pr, X, pts[P2], pts[P4], Y, A, C], f"AC falls on the parallels A{P2} and C{P4}: the alternate angles {x_}AC and AC{y_} are equal")
+    a2 = t.step("fig.same_angle", [C, A, X, O], f"O is on AC, so the angle {x_}AO is the angle {x_}AC")
+    a3 = t.step("fig.same_angle", [A, C, Y, O], f"O is on CA, so the angle {y_}CO is the angle {y_}CA")
+    a4 = t.step("ax.trans", [a2, a1], f"so the angle {x_}AO equals the angle AC{y_}")
+    eXAO = t.step("ax.trans", [a4, a3], f"and so equals the angle {y_}CO")
+    eAOX = t.step("I.15", [X, Y, A, C, O], f"{x_}{y_} and AC cut at O: the vertical angles {x_}OA and {y_}OC are equal")
+    k1 = t.step("I.26", [eXAO, eAOX, eAO, A, O, X, C, O, Y], f"the triangles AO{x_} and CO{y_} have two angles equal and the side AO, between them, equal to CO: O{x_} equals O{y_}")
+    k2 = t.step("I.4", [eAO, pick(k1, eq([seg("O", x_)], [seg("O", y_)])), eAOX], f"AO, O{x_} equal CO, O{y_} and contain equal angles: the triangles AO{x_} and CO{y_} are equal")
+    tAOX = pick(k2, eq([tri("A", "O", x_)], [tri("C", "O", y_)]))
     halves = t.step("I.34", [pg], "the diagonal AC bisects the parallelogram")
     d1 = pick(halves, eq([tri("A", "B", "C")], [tri("A", "C", "D")]))
-    b1 = t.step("fig.area_split", [A, pts[P2], C, X, O], f"XO cuts the triangle A{P2}C into AXO and X{P2}CO")
-    b2 = t.step("fig.area_split", [X, pts[P2], C, Y, O, C], f"OC cuts X{P2}CY into X{P2}CO and OCY")
-    b3 = t.step("ax.subst", [b2, tAOX], "put AOX for its equal COY", out=tri("C", "O", "Y"))
-    b4 = t.step("ax.subst", [b3, b1], f"X{P2}CO and AOX together make the triangle A{P2}C")
-    c1 = t.step("fig.area_split", [C, pts[P4], A, Y, O], f"YO cuts the triangle C{P4}A into CYO and Y{P4}AO")
-    c2 = t.step("fig.area_split", [Y, pts[P4], A, X, O, A], f"OA cuts Y{P4}AX into Y{P4}AO and OAX")
-    c3 = t.step("ax.subst", [c2, tAOX], "put COY for its equal AOX", out=tri("A", "O", "X"))
-    c4 = t.step("ax.subst", [c3, c1], f"Y{P4}AO and COY together make the triangle C{P4}A")
-    e1 = t.step("ax.trans", [b4, d1], f"X{P2}CY equals the triangle A{P2}C, which is half the parallelogram")
-    t.step("ax.trans", [e1, c4], f"and Y{P4}AX equals the other half: the line XY divides the parallelogram into equal parts")
+    b1 = t.step("fig.area_split", [A, pts[P2], C, X, O], f"{x_}O cuts the triangle A{P2}C into A{x_}O and {x_}{P2}CO")
+    b2 = t.step("fig.area_split", [X, pts[P2], C, Y, O, C], f"OC cuts {x_}{P2}C{y_} into {x_}{P2}CO and OC{y_}")
+    b3 = t.step("ax.subst", [b2, tAOX], f"put AO{x_} for its equal CO{y_}", out=tri("C", "O", y_))
+    b4 = t.step("ax.subst", [b3, b1], f"{x_}{P2}CO and AO{x_} together make the triangle A{P2}C")
+    c1 = t.step("fig.area_split", [C, pts[P4], A, Y, O], f"{y_}O cuts the triangle C{P4}A into C{y_}O and {y_}{P4}AO")
+    c2 = t.step("fig.area_split", [Y, pts[P4], A, X, O, A], f"OA cuts {y_}{P4}A{x_} into {y_}{P4}AO and OA{x_}")
+    c3 = t.step("ax.subst", [c2, tAOX], f"put CO{y_} for its equal AO{x_}", out=tri("A", "O", x_))
+    c4 = t.step("ax.subst", [c3, c1], f"{y_}{P4}AO and CO{y_} together make the triangle C{P4}A")
+    e1 = t.step("ax.trans", [b4, d1], f"{x_}{P2}C{y_} equals the triangle A{P2}C, which is half the parallelogram")
+    t.step("ax.trans", [e1, c4], f"and {y_}{P4}A{x_} equals the other half: the line {x_}{y_} divides the parallelogram into equal parts")
     t.case = "E off the diagonals"
     return g, [("through_the_centre", t)]
 
@@ -920,15 +1112,18 @@ def parallels_inclinations(params):
          "P": pt("P", A0[0] + L * w[0], A0[1] + L * w[1]), "Q": pt("Q", C0[0] + L * w[0], C0[1] + L * w[1])}
     g.update(segs("AB", "CD", "AP", "CQ"))
     g.update(h1=P.par("AB", "CD"), h2=eq([ang("B", "A", "P")], [ang("D", "C", "Q")]), goal=P.par("AP", "CQ"))
-    m = {k: tuple(g[k]["at"]) for k in "ABCDPQ"}
-    # The figure is the same with the two lines' roles exchanged; the teacher
-    # reads it from whichever line the joining straight line leaves inside
-    # the angle or outside it.
-    first = ("A", "B", "P", "C", "D", "Q")
-    if P.inside_angle(m["C"], m["B"], m["A"], m["P"]) is False and P.inside_angle(m["A"], m["D"], m["C"], m["Q"]):
-        first = ("C", "D", "Q", "A", "B", "P")
-    a_, b_, p_, c_, d_, q_ = first
+    # The argument is read from A's lines, unless C lies in the angle vertically
+    # opposite BAP: then AC falls outside A's lines on both sides, and it is
+    # read from C's lines, among which CA falls inside DCQ.
     t = Trace(g)
+    where = t.step("rec.inside", [t.g("A"), t.g("B"), t.g("P"), t.g("C")], "",
+                   decision=(["inside", "opposite", "outside"],
+                             "whether C lies inside the angle BAP, inside the angle vertically opposite it, or neither"))
+    first = ("A", "B", "P", "C", "D", "Q") if where.value != "opposite" else ("C", "D", "Q", "A", "B", "P")
+    t.steps[-1]["reason"] = {"inside": "C lies inside the angle BAP",
+                             "outside": "C lies outside the angle BAP and the angle opposite it",
+                             "opposite": "C lies in the angle opposite BAP: read the figure from C's lines"}[where.value]
+    a_, b_, p_, c_, d_, q_ = first
     A, B, Pp, C, D, Q = (t.g(x) for x in first)
     t.step("g.join", [A, C], f"join {a_}{c_}, which falls on both pairs of lines")
     s1 = t.step("I.29.int", [t.g("h1"), A, B, C, D, A, C],
@@ -971,7 +1166,7 @@ def parallels_inclinations(params):
         how = "joining_line_inside"
     t.step("I.28.int", [s6, A, Pp, C, Q, A, C],
            f"the interior angles {p_}{a_}{c_} and {a_}{c_}{q_} on the same side of {a_}{c_} together equal two right angles: {a_}{p_} is parallel to {c_}{q_}")
-    t.case = how
+    t.case = f"C {where.value}; {how}"
     return g, [("joining_line", t)]
 
 # ---------------------------------------------------------------- isosceles_equal_to_triangle
@@ -982,12 +1177,15 @@ def isosceles_equal(params):
     g.update(segs("AB", "BC", "CA"))
     g.update(goal=[eq([seg("B", "E")], [seg("C", "E")]), eq([tri("A", "B", "C")], [tri("B", "C", "E")])])
     t, (A, B, C) = setup(g, "A", "B", "C")
-    D = t.tool("c.I10", [B, C], "D", "bisect BC at D")
+    D = t.tool("c.I10", [B, C], "D", "bisect BC at D", free="any side as the base: BC, CA or AB, the same argument with the letters exchanged")
     F = t.tool("c.I31.line", [A, B, C], "F", "through A draw the straight line AF parallel to BC")
-    Ee = t.tool("c.I11", [D, B, C, A, F], "E", "from D draw DE at right angles to BC, meeting AF at E")
+    K = t.tool("c.I11", [D, B, C], "K", "at D draw DK at right angles to BC")
+    Ee = line_meet(t, D, K, A, F, "E", None)
+    R_ = {"B": B, "D": D, "K": K, "E": Ee}
+    rBDE = _right_transfer(t, R_, "D", "B", "K", "B", "E", pick(K, eq([ang("B", "D", "K")], ["R"])))
     t.step("g.join", [B, Ee], "join EB")
     t.step("g.join", [C, Ee], "join EC")
-    rB = pick(Ee, eq([ang("B", "D", "E")], ["R"]))
+    rB = rBDE
     s1 = t.step("I.13", [Ee, D, B, C], "ED stands on BC: the angles EDB and EDC together equal two right angles")
     s2 = t.step("ax.subst", [s1, rB], "the angle EDB is a right angle", out=ang("B", "D", "E"))
     rC = t.step("ax.cancel", [s2], "take one right angle from both: the angle EDC is a right angle")
@@ -1097,8 +1295,8 @@ def square_midpoints(params):
     pAD_EG = pick(k1, P.par("AD", "EG"))
     k2 = t.step("I.33", [eAH_BF, pAD_BC, A, H, B, F, D, C], "AH and BF are equal and parallel, so AB and HF, which join their ends, are equal and parallel")
     pAB_HF = pick(k2, P.par("AB", "HF"))
-    pEG_BC = t.step("I.30", [pAD_EG, pAD_BC, A, D, Ee, G, B, C], "EG and BC are both parallel to AD, so EG is parallel to BC")
-    pHF_DC = t.step("I.30", [pAB_HF, pAB_CD, A, B, H, F, C, D], "HF and DC are both parallel to AB, so HF is parallel to DC")
+    pEG_BC = t.step("I.30", i30(t, pAD_EG, pAD_BC), "EG and BC are both parallel to AD, so EG is parallel to BC")
+    pHF_DC = t.step("I.30", i30(t, pAB_HF, pAB_CD), "HF and DC are both parallel to AB, so HF is parallel to DC")
     O = t.step("g.mark", [jEG, jHF, Ee, G, H, F], "mark O where EG and HF cross", result=pt("O", *_meet(t, "E", "G", "H", "F")))
     # the four parallelograms
     pg1 = t.step("def.parallelogram_from", [A, Ee, O, H, pAB_HF, pAD_EG, B, F, D, G], "AEOH has its opposite sides parallel, so it is a parallelogram")
@@ -1121,9 +1319,9 @@ def square_midpoints(params):
                  "AEOH has its four sides equal and its four angles right angles: it is a square")
     fAE = t.step("lem.square_figure", [sq1, A, Ee], "so the figure AEOH is the square on AE")
     # the four parallelograms are equal
-    q12 = t.step("I.36", [t.g("h2"), pAB_HF, pg1, pg2, A, Ee, O, H, Ee, B, F, O, H, F], "AEOH and EBFO stand on the equal bases AE, EB between the parallels AB, HF: they are equal")
-    q23 = t.step("I.36", [t.g("h3"), pEG_BC, pg2, pg3, B, F, O, Ee, F, C, G, O, Ee, G], "EBFO and OFCG stand on the equal bases BF, FC between the parallels BC, EG: they are equal")
-    q14 = t.step("I.36", [t.g("h5"), pAD_EG, pg1, pg4, H, A, Ee, O, D, H, O, G, Ee, G], "AEOH and HOGD stand on the equal bases HA, DH between the parallels AD, EG: they are equal")
+    q12 = t.step("I.36", i36(t, [t.g("h2"), pAB_HF, pg1, pg2, A, Ee, O, H, Ee, B, F, O]), "AEOH and EBFO stand on the equal bases AE, EB between the parallels AB, HF: they are equal")
+    q23 = t.step("I.36", i36(t, [t.g("h3"), pEG_BC, pg2, pg3, B, F, O, Ee, F, C, G, O]), "EBFO and OFCG stand on the equal bases BF, FC between the parallels BC, EG: they are equal")
+    q14 = t.step("I.36", i36(t, [t.g("h5"), pAD_EG, pg1, pg4, H, A, Ee, O, D, H, O, G]), "AEOH and HOGD stand on the equal bases HA, DH between the parallels AD, EG: they are equal")
     q13 = t.step("ax.trans", [q12, q23], "both equal EBFO, so OFCG equals AEOH")
     # the square ABCD is the four parallelograms
     a1 = t.step("fig.area_split", [A, B, C, D, Ee, G], "EG divides ABCD into EBCG and GDAE")
@@ -1243,8 +1441,9 @@ def about_point(params):
     B = t.g("B")
     X = {n: t.g(n) for n in names_}
     Y = produced_point(t, X[names_[0]], B, "D")
+    # (X1B produced cannot fall in either angle next to X1B: each angle between lines in turn is under two right angles)
     where = t.step("rec.sector", [B, Y] + [X[n] for n in names_], f"see where {names_[0]}B produced falls among the other lines",
-                   decision=(["B" + n for n in names_[1:]] + [names_[j] + "B" + names_[(j + 1) % k] for j in range(1, k)],
+                   decision=(["B" + n for n in names_[1:]] + [names_[j] + "B" + names_[j + 1] for j in range(1, k - 1)],
                              f"where {names_[0]}B produced falls: on one of the lines, or between two of them")).value
     x1 = names_[0]
     if where.startswith("B"):
@@ -1272,6 +1471,36 @@ def about_point(params):
     return g, [("produce_one_line", t)]
 
 
+def fan_interior_angles(t, v, V):
+    """The interior angles of the convex figure V0 V1 ... V(n-1) together equal
+    2(n-2) right angles, by I.32 in the triangles V0 Vj Vj+1 on the diagonals
+    from V0. Returns the step stating it."""
+    n = len(V)
+    A = V[0]
+    for j in range(2, n - 1):
+        t.step("g.join", [v[0], v[j]], f"join the diagonal {A}{V[j]}")
+    tri_sums = [t.step("I.32.sum", [v[0], v[j], v[j + 1]], f"the three angles of the triangle {A}{V[j]}{V[j + 1]} together equal two right angles")
+                for j in range(1, n - 1)]
+    total, side = tri_sums[0], [q for q in tri_sums[0].value[1] if q != "R"] or tri_sums[0].value[2]
+    side = [q for q in (tri_sums[0].value[1] + tri_sums[0].value[2]) if q != "R"]
+    for k, f in enumerate(tri_sums[1:], start=2):
+        side = side + [q for q in (f.value[1] + f.value[2]) if q != "R"]
+        total = t.step("ax.add", [total, f], f"add the angles of the triangle {A}{V[k]}{V[k + 1]}", side=side)
+    # the angle at V0 is made up of the angles of the triangles there
+    for j in range(2, n - 1):
+        comp = t.step("fig.ang_sum", [v[1], v[0], v[j + 1], v[j]],
+                      f"{A}{V[j]} lies inside the angle {V[1]}{A}{V[j + 1]}, so that angle is made up of {V[1]}{A}{V[j]} and {V[j]}{A}{V[j + 1]}")
+        total = t.step("ax.subst", [total, comp], f"the angles {V[1]}{A}{V[j]} and {V[j]}{A}{V[j + 1]} together make the angle {V[1]}{A}{V[j + 1]}",
+                       out=ang(V[1], A, V[j]))
+    # the angle at each other corner touched by a diagonal is made up of two
+    for j in range(2, n - 1):
+        comp = t.step("fig.ang_sum", [v[j - 1], v[j], v[j + 1], v[0]],
+                      f"{V[j]}{A} lies inside the angle {V[j - 1]}{V[j]}{V[j + 1]}, so that angle is made up of {V[j - 1]}{V[j]}{A} and {A}{V[j]}{V[j + 1]}")
+        total = t.step("ax.subst", [total, comp], f"the angles {V[j - 1]}{V[j]}{A} and {A}{V[j]}{V[j + 1]} together make the angle {V[j - 1]}{V[j]}{V[j + 1]}",
+                       out=ang(V[j - 1], V[j], A))
+    return total
+
+
 @solver("exterior_angles_four_right")
 def exterior_angles(params):
     n = params["n"]
@@ -1292,9 +1521,11 @@ def exterior_angles(params):
     for f in facts[1:]:
         side = side + [q for q in (f.value[1] if f.value[1] != ["R", "R"] else f.value[2])]
         x = t.step("ax.add", [x, f], "add the angles at the next corner", side=side)
-    c1 = t.step("I.32.cor1", v, "all the interior angles of the figure, with four right angles, equal twice as many right angles as the figure has sides")
-    y = t.step("ax.trans", [x, c1], "both equal twice as many right angles as the figure has sides")
-    t.step("ax.cancel", [y], "take the interior angles from both: the exterior angles together equal four right angles")
+    # Only Proposition XXXII is assumed (note 55 G2): the interior angles are
+    # found from it by the triangles on the diagonals from the first corner.
+    interior = fan_interior_angles(t, v, V)
+    y = t.step("ax.subst", [x, interior], f"put {2 * n - 4} right angles for the interior angles", out=ang(V[-1], V[0], V[1]))
+    t.step("ax.cancel", [y], f"take {2 * n - 4} right angles from both: the exterior angles together equal four right angles")
     return g, [("interior_and_exterior", t)]
 
 
@@ -1325,7 +1556,7 @@ def bisector_reentrant(params):
     s2 = t.step("I.13", [C, A, D, E], "AC stands on the straight line DE: the angles CAD and CAE together equal two right angles")
     s3 = t.step("ax.trans", [s1, s2], "both equal two right angles")
     s4 = t.step("ax.subst", [s3, t.g("h1")], "put the angle DAC for its equal BAD", out=ang("B", "A", "D"))
-    t.step("ax.cancel", [s4], "take the angle DAC from both: the angle BAE equals the angle CAE, so AE bisects the re-entrant angle")
+    t.step("ax.cancel", [s4], "take the angle DAC from both: the angle BAE equals the angle CAE, the two parts into which AE divides the re-entrant angle at A")
     return g, [("produce_the_bisector", t)]
 
 
@@ -1367,7 +1598,7 @@ def half_difference(params):
     s2 = t.step("ax.subst", [s1, t.g("h1")], "the angle CBE is a right angle", out=ang("C", "B", "E"))
     s3 = t.step("fig.ang_sum", [E, B, D, A], "BA lies inside the angle EBD, so that angle is made up of EBA and ABD")
     s4 = t.step("ax.subst", [s3, t.g("h2")], "the angle EBD is a right angle", out=ang("E", "B", "D"))
-    t.step("ax.subst", [s2, s4], "put the angles EBA and ABD for the right angle: CBA is ABD and twice EBA, so EBA is half the difference of CBA and ABD",
+    t.step("ax.subst", [s2, s4], "put the angles EBA and ABD for the right angle: CBA equals ABD and twice EBA",
            out="R")
     return g, [("perpendicular_splits", t)]
 
@@ -1427,7 +1658,9 @@ def main():
                         for m, t in traces]}
         (outdir / f"{qid}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
         n += 1
-    print(f"wrote {n} bank problems")
+    print(f"wrote {n} bank problems; computing the menus at inference sites")
+    import menus
+    menus.main()
 
 
 if __name__ == "__main__":

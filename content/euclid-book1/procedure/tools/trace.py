@@ -61,7 +61,7 @@ class Trace:
                            "result": result, "reason": reason})
         return Ref(f"step:{sid}", result)
 
-    def step(self, rule, inputs, reason, result=None, decision=None, out=None, side=None):
+    def step(self, rule, inputs, reason, result=None, decision=None, out=None, side=None, free=None):
         prod = P.PRODUCTIONS[rule]
         if "triangles" in prod and len(inputs) == prod["triangles"][0]:
             # a proposition about a triangle: its vertices follow the facts
@@ -91,6 +91,8 @@ class Trace:
             raise ValueError(f"{rule} does not accept {result} on {vals}")
         sid = f"s{len(self.steps) + 1}"
         st = {"id": sid, "rule": rule, "inputs": [i.ref for i in inputs], "result": result, "reason": reason}
+        if free is not None:
+            st["free"] = free
         if decision is not None:
             options, feature = decision
             assert result in options
@@ -107,12 +109,16 @@ class Trace:
         return ref
 
 
-    def tool(self, rule, inputs, name, reason):
+    def plan(self, options, chosen, feature, reason):
+        """The choice of method where the admitted methods part (note 54 C4)."""
+        return self.step("plan", [], reason, result=chosen, decision=(options, feature))
+
+    def tool(self, rule, inputs, name, reason, free=None):
         """A construction of Book I used as a tool: the new point and its facts."""
         vals = [i.value for i in inputs]
         at, facts = P.WANT[rule](vals, name)
         res = {"pt": name, "at": [round(at[0], 12), round(at[1], 12)], "facts": facts}
-        return self.step(rule, inputs, reason, result=res)
+        return self.step(rule, inputs, reason, result=res, free=free)
 
 
 # ---------------------------------------------------------------- numeric truth

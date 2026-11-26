@@ -97,6 +97,16 @@ Results:
 
   The earlier reading through Hall and Stevens (1888) is withdrawn: that
   edition is not among the documents of the stored search.
+- `CSC-FA 1874-01 6` speaks of "a rectangle". The admissible editions
+  define the term two ways (`search/rectangle.tsv`): 29 in Book II Def. 1
+  as a right-angled parallelogram, three (1852, 1860, 1869) as the oblong
+  of Book I, with all its angles right angles but not all its sides
+  equal; one (1854) prints both, and in six no definition was found. The
+  two readings give different hypotheses, so each is its own problem and
+  they share the part's weight, ½ each: `rectangle_point_squares` (a
+  parallelogram with one right angle; the others by I.29) and
+  `rectangle_point_squares_oblong` (four right angles; the parallels by
+  I.28; width and height unequal).
 - `COP-2C 1889 2` asks for a proof "after the manner of" I.6, which is not
   under clause (c) in any edition, so it stays using or new
   (`equiangular_is_equilateral`).
@@ -190,18 +200,32 @@ the one slot's weight, ½ each (H4, as amended).
   of lengths are bounded by the length boxes (sides in [0.1, 0.5] give
   ratios from 1/5 to 5); points the item calls "any" or "given" are placed
   in the figure's own frame, with a range reaching one figure-width beyond
-  every side and including its sides and vertices. Position and scale are free, and the canvas fixes them at
+  every side and including its sides and vertices, unless the item's own
+  words exclude a place (`rectangle_point_squares`: P is joined to the four
+  corners, and a straight line joins two different points, so P is not a
+  corner). Position and scale are free, and the canvas fixes them at
   translation.
+- A construction the item's hypothesis states as made ("if AD be joined",
+  "perpendiculars be let fall", "the middle points are joined") is part of
+  the given figure: its lines are given segments, and what the hypothesis
+  says of them is a given fact. A construction the item tells the learner
+  to make ("cut off AD ... and join BD", "draw a straight line"), and every
+  line the proof needs besides, is a step on the trace.
+- A result the item grants by name ("having proved this proposition",
+  "assuming Proposition XXXII") is in the family's palette and recorded as
+  `granted`; a statement it does not name, such as a corollary of the
+  granted proposition, is masked when it contains the requested result
+  ([note 55](../../docs/theory/55-granted-results-and-obligations-resolution.md)).
 - `procedure/domain/dropped.csv`: every form seen and left out, with the
   rule.
 
 ## Counts
 
-9 forms, 91 rows under a kept tag: 56 reproducing parts (weight 0) and 35
-rows in the support of D. Those are 25 parts at weight 1 or ½ (two
-alternatives) plus the 10 result rows of the three readings of
-`COP-2C 1888 3b`, which together carry that part's weight 1. Total weight
-25, in 33 families. 12 further rows are the Ontario questions outside the
+9 forms, 92 rows under a kept tag: 56 reproducing parts (weight 0) and 36
+rows in the support of D. Those are 24 parts at weight 1 or ½ (two
+alternatives), the 2 reading rows of `CSC-FA 1874-01 6` (½ each), and the
+10 result rows of the three readings of `COP-2C 1888 3b`, which together
+carry that part's weight 1. Total weight 25, in 34 families. 12 further rows are the Ontario questions outside the
 Book I run (`tag_kept = no`).
 
 ## Reviews

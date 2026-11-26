@@ -81,10 +81,29 @@
  "traces": [
   {
    "method": "joining_line",
-   "case": "joining_line_beyond",
+   "case": "C outside; joining_line_beyond",
    "steps": [
     {
      "id": "s1",
+     "rule": "rec.inside",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:P",
+      "given:C"
+     ],
+     "result": "outside",
+     "reason": "C lies outside the angle BAP and the angle opposite it",
+     "kind": "decision",
+     "options": [
+      "inside",
+      "opposite",
+      "outside"
+     ],
+     "feature": "whether C lies inside the angle BAP, inside the angle vertically opposite it, or neither"
+    },
+    {
+     "id": "s2",
      "rule": "g.join",
      "inputs": [
       "given:A",
@@ -96,7 +115,7 @@
      "reason": "join AC, which falls on both pairs of lines"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "I.29.int",
      "inputs": [
       "given:h1",
@@ -118,10 +137,23 @@
        "a:BAC"
       ]
      ],
-     "reason": "AC falls on the parallels AB and CD: the interior angles BAC and ACD together equal two right angles"
+     "reason": "AC falls on the parallels AB and CD: the interior angles BAC and ACD together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "rec.between",
      "inputs": [
       "given:A",
@@ -140,7 +172,7 @@
      "feature": "which of the three straight lines from A lies inside the angle of the other two"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "fig.ang_sum",
      "inputs": [
       "given:P",
@@ -158,10 +190,22 @@
        "a:CAP"
       ]
      ],
-     "reason": "AB lies inside the angle PAC, so that angle is made up of PAB and BAC"
+     "reason": "AB lies inside the angle PAC, so that angle is made up of PAB and BAC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "fig.ang_sum",
      "inputs": [
       "given:A",
@@ -179,14 +223,26 @@
        "a:DCQ"
       ]
      ],
-     "reason": "CQ lies inside the angle ACD, so that angle is made up of ACQ and QCD"
+     "reason": "CQ lies inside the angle ACD, so that angle is made up of ACQ and QCD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
     },
     {
-     "id": "s6",
+     "id": "s7",
      "rule": "ax.subst",
      "inputs": [
-      "step:s2",
-      "step:s5"
+      "step:s3",
+      "step:s6"
      ],
      "result": [
       "=",
@@ -200,13 +256,26 @@
        "a:DCQ"
       ]
      ],
-     "reason": "write the angle ACD as its two parts"
+     "reason": "write the angle ACD as its two parts",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "ax.subst",
      "inputs": [
-      "step:s6",
+      "step:s7",
       "given:h2"
      ],
      "result": [
@@ -221,14 +290,28 @@
        "a:BAP"
       ]
      ],
-     "reason": "put the angle BAP for its equal DCQ"
+     "reason": "put the angle BAP for its equal DCQ",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "ax.subst",
      "inputs": [
-      "step:s7",
-      "step:s4"
+      "step:s8",
+      "step:s5"
      ],
      "result": [
       "=",
@@ -241,13 +324,27 @@
        "a:CAP"
       ]
      ],
-     "reason": "PAB and BAC together make the angle PAC"
+     "reason": "PAB and BAC together make the angle PAC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "I.28.int",
      "inputs": [
-      "step:s8",
+      "step:s9",
       "given:A",
       "given:P",
       "given:C",
@@ -260,7 +357,14 @@
       "AP",
       "CQ"
      ],
-     "reason": "the interior angles PAC and ACQ on the same side of AC together equal two right angles: AP is parallel to CQ"
+     "reason": "the interior angles PAC and ACQ on the same side of AC together equal two right angles: AP is parallel to CQ",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.int",
+       "c.I31.line"
+      ]
+     }
     }
    ]
   }

@@ -46,6 +46,18 @@
     0.45
    ]
   },
+  "sAB": {
+   "seg": "AB"
+  },
+  "sBC": {
+   "seg": "BC"
+  },
+  "sCA": {
+   "seg": "AC"
+  },
+  "sDE": {
+   "seg": "DE"
+  },
   "h1": [
    "=",
    [
@@ -119,86 +131,6 @@
     },
     {
      "id": "s4",
-     "rule": "g.produce",
-     "inputs": [
-      "given:E",
-      "step:s3"
-     ],
-     "result": {
-      "ray": [
-       "E",
-       "K"
-      ]
-     },
-     "reason": "draw the parallel through E towards BC"
-    },
-    {
-     "id": "s5",
-     "rule": "g.produce",
-     "inputs": [
-      "given:B",
-      "given:C"
-     ],
-     "result": {
-      "ray": [
-       "B",
-       "C"
-      ]
-     },
-     "reason": "produce BC"
-    },
-    {
-     "id": "s6",
-     "rule": "g.mark",
-     "inputs": [
-      "step:s4",
-      "step:s5",
-      "given:E",
-      "step:s3",
-      "given:B",
-      "given:C"
-     ],
-     "result": {
-      "pt": "F",
-      "at": [
-       0.5,
-       0.775
-      ],
-      "on": [
-       {
-        "ray": [
-         "E",
-         "K"
-        ]
-       },
-       {
-        "ray": [
-         "B",
-         "C"
-        ]
-       }
-      ]
-     },
-     "reason": "mark F where the parallel meets BC"
-    },
-    {
-     "id": "s7",
-     "rule": "fig.par_on_line",
-     "inputs": [
-      "step:s3#0",
-      "given:E",
-      "step:s3",
-      "step:s6"
-     ],
-     "result": [
-      "par",
-      "AB",
-      "EF"
-     ],
-     "reason": "F is on the parallel through E, so EF is parallel to AB"
-    },
-    {
-     "id": "s8",
      "rule": "c.I31.line",
      "inputs": [
       "given:D",
@@ -219,101 +151,52 @@
        ]
       ]
      },
-     "reason": "through D draw a straight line parallel to AC, so that ADE and EDC lie between the same parallels"
+     "reason": "through D draw a straight line parallel to AC, so that ADE and EDC lie between the same parallels",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "c.I31.line",
+       "fig.par_on_line"
+      ]
+     }
     },
     {
-     "id": "s9",
-     "rule": "g.produce",
+     "id": "s5",
+     "rule": "g.join",
      "inputs": [
-      "given:D",
-      "step:s8"
+      "given:E",
+      "step:s3"
      ],
      "result": {
-      "ray": [
-       "D",
-       "L"
-      ]
+      "seg": "EK"
      },
-     "reason": "draw the parallel through D towards BC"
+     "reason": "draw the parallel EK"
     },
     {
-     "id": "s10",
-     "rule": "g.produce",
+     "id": "s6",
+     "rule": "g.join",
      "inputs": [
-      "given:B",
-      "given:C"
+      "given:D",
+      "step:s4"
      ],
      "result": {
-      "ray": [
-       "B",
-       "C"
-      ]
+      "seg": "DL"
      },
-     "reason": "produce BC"
+     "reason": "draw the parallel DL"
     },
     {
-     "id": "s11",
-     "rule": "g.mark",
-     "inputs": [
-      "step:s9",
-      "step:s10",
-      "given:D",
-      "step:s8",
-      "given:B",
-      "given:C"
-     ],
-     "result": {
-      "pt": "G",
-      "at": [
-       0.5,
-       0.775
-      ],
-      "on": [
-       {
-        "ray": [
-         "D",
-         "L"
-        ]
-       },
-       {
-        "ray": [
-         "B",
-         "C"
-        ]
-       }
-      ]
-     },
-     "reason": "mark G where the parallel meets BC"
-    },
-    {
-     "id": "s12",
-     "rule": "fig.par_on_line",
-     "inputs": [
-      "step:s8#0",
-      "given:D",
-      "step:s8",
-      "step:s11"
-     ],
-     "result": [
-      "par",
-      "AC",
-      "DG"
-     ],
-     "reason": "G is on the parallel through D, so DG is parallel to AC"
-    },
-    {
-     "id": "s13",
+     "id": "s7",
      "rule": "I.38",
      "inputs": [
       "given:h1",
-      "step:s7",
+      "step:s3#0",
       "given:A",
       "given:D",
       "given:D",
       "given:B",
       "given:E",
       "given:E",
-      "step:s6"
+      "step:s3"
      ],
      "result": [
       "=",
@@ -324,21 +207,29 @@
        "t:BDE"
       ]
      ],
-     "reason": "AD equals DB, on one straight line, and E is on the parallel to AB: the triangles ADE and DBE are equal"
+     "reason": "AD equals DB, on one straight line, and E is on the parallel to AB: the triangles ADE and DBE are equal",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "fig.area_split_tri"
+      ]
+     }
     },
     {
-     "id": "s14",
+     "id": "s8",
      "rule": "I.38",
      "inputs": [
       "given:h2",
-      "step:s12",
+      "step:s4#0",
       "given:A",
       "given:E",
       "given:E",
       "given:C",
       "given:D",
       "given:D",
-      "step:s11"
+      "step:s4"
      ],
      "result": [
       "=",
@@ -349,14 +240,22 @@
        "t:CDE"
       ]
      ],
-     "reason": "AE equals EC, on one straight line, and D is on the parallel to AC: the triangles ADE and EDC are equal"
+     "reason": "AE equals EC, on one straight line, and D is on the parallel to AC: the triangles ADE and EDC are equal",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "I.38",
+       "fig.area_split_tri"
+      ]
+     }
     },
     {
-     "id": "s15",
+     "id": "s9",
      "rule": "ax.trans",
      "inputs": [
-      "step:s13",
-      "step:s14"
+      "step:s7",
+      "step:s8"
      ],
      "result": [
       "=",
@@ -367,14 +266,22 @@
        "t:CDE"
       ]
      ],
-     "reason": "both equal the triangle ADE, so the triangles DBE and EDC are equal"
+     "reason": "both equal the triangle ADE, so the triangles DBE and EDC are equal",
+     "pick": {
+      "goal": "=:t",
+      "menu": [
+       "I.37",
+       "ax.trans",
+       "fig.area_split_tri"
+      ]
+     }
     },
     {
-     "id": "s16",
+     "id": "s10",
      "rule": "I.39",
      "inputs": [
-      "step:s15",
-      "step:s15",
+      "step:s9",
+      "step:s9",
       "given:D",
       "given:E",
       "given:D",
@@ -387,7 +294,15 @@
       "BC",
       "DE"
      ],
-     "reason": "the equal triangles DBE and DCE stand on the same base DE on the same side of it, so they are between the same parallels: DE is parallel to BC"
+     "reason": "the equal triangles DBE and DCE stand on the same base DE on the same side of it, so they are between the same parallels: DE is parallel to BC",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.39",
+       "c.I31.line",
+       "fig.par_on_line"
+      ]
+     }
     }
    ]
   }

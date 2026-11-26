@@ -54,11 +54,11 @@
   "sAB": {
    "seg": "AB"
   },
-  "sBC": {
-   "seg": "BC"
-  },
   "sCA": {
    "seg": "AC"
+  },
+  "sBC": {
+   "seg": "BC"
   },
   "sDE": {
    "seg": "DE"
@@ -97,6 +97,7 @@
  "traces": [
   {
    "method": "parallel_through_foot",
+   "case": "G is between B and C",
    "steps": [
     {
      "id": "s1",
@@ -124,10 +125,46 @@
        ]
       ]
      },
-     "reason": "from A let fall AG perpendicular to BC"
+     "reason": "from A let fall AG perpendicular to BC",
+     "free": "either extremity of the base: from A to BC, or from B to AC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s2",
+     "rule": "rec.ray",
+     "inputs": [
+      "given:C",
+      "given:B",
+      "step:s1"
+     ],
+     "result": "same",
+     "reason": "G is between B and C",
+     "kind": "decision",
+     "options": [
+      "same",
+      "opposite"
+     ],
+     "feature": "whether the foot G lies on the side of C towards B, or on BC produced beyond C"
+    },
+    {
+     "id": "s3",
      "rule": "c.I31.line",
      "inputs": [
       "given:D",
@@ -151,11 +188,33 @@
      "reason": "through D draw a straight line parallel to BC"
     },
     {
-     "id": "s3",
+     "id": "s4",
+     "rule": "rec.meets",
+     "inputs": [
+      "given:D",
+      "step:s3",
+      "given:A",
+      "step:s1"
+     ],
+     "result": "towards K, between A and G",
+     "reason": "the straight line DK meets AG towards K from D, between A and G",
+     "kind": "decision",
+     "options": [
+      "towards K, between A and G",
+      "towards K, beyond G",
+      "towards K, beyond A",
+      "away from K, between A and G",
+      "away from K, beyond G",
+      "away from K, beyond A"
+     ],
+     "feature": "where the straight line DK meets the straight line AG: on which side of D, and whether between A and G or beyond an end"
+    },
+    {
+     "id": "s5",
      "rule": "g.produce",
      "inputs": [
       "given:D",
-      "step:s2"
+      "step:s3"
      ],
      "result": {
       "ray": [
@@ -163,31 +222,28 @@
        "K"
       ]
      },
-     "reason": "draw the parallel through D towards AG"
+     "reason": "draw the straight line through D towards AG"
     },
     {
-     "id": "s4",
-     "rule": "g.produce",
+     "id": "s6",
+     "rule": "g.join",
      "inputs": [
       "given:A",
       "step:s1"
      ],
      "result": {
-      "ray": [
-       "A",
-       "G"
-      ]
+      "seg": "AG"
      },
-     "reason": "produce AG"
+     "reason": "join AG"
     },
     {
-     "id": "s5",
+     "id": "s7",
      "rule": "g.mark",
      "inputs": [
-      "step:s3",
-      "step:s4",
+      "step:s5",
+      "step:s6",
       "given:D",
-      "step:s2",
+      "step:s3",
       "given:A",
       "step:s1"
      ],
@@ -205,41 +261,45 @@
         ]
        },
        {
-        "ray": [
-         "A",
-         "G"
-        ]
+        "seg": "AG"
        }
       ]
      },
-     "reason": "mark H where the parallel meets AG"
+     "reason": "mark H where it meets AG"
     },
     {
-     "id": "s6",
+     "id": "s8",
      "rule": "fig.par_on_line",
      "inputs": [
-      "step:s2#0",
+      "step:s3#0",
       "given:D",
-      "step:s2",
-      "step:s5"
+      "step:s3",
+      "step:s7"
      ],
      "result": [
       "par",
       "BC",
       "DH"
      ],
-     "reason": "H is on the parallel through D, so DH is parallel to BC"
+     "reason": "H is on the parallel through D, so DH is parallel to BC",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "c.I31.line",
+       "fig.par_on_line"
+      ]
+     }
     },
     {
-     "id": "s7",
+     "id": "s9",
      "rule": "I.29.ext",
      "inputs": [
-      "step:s6",
-      "step:s5",
+      "step:s8",
+      "step:s7",
       "given:D",
       "given:C",
       "given:B",
-      "step:s5",
+      "step:s7",
       "step:s1",
       "given:A"
      ],
@@ -252,16 +312,38 @@
        "a:BGH"
       ]
      ],
-     "reason": "AG falls on the parallels DH and BC: the exterior angle AHD equals the interior opposite angle HGB"
+     "reason": "AG falls on the parallels DH and BC: the exterior angle AHD equals the interior opposite angle HGB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s8",
+     "id": "s10",
      "rule": "fig.same_angle",
      "inputs": [
       "given:A",
       "step:s1",
       "given:B",
-      "step:s5"
+      "step:s7"
      ],
      "result": [
       "=",
@@ -272,14 +354,36 @@
        "a:BGH"
       ]
      ],
-     "reason": "H is on GA, so the angle HGB is the angle AGB"
+     "reason": "H is on GA, so the angle HGB is the angle AGB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s9",
+     "id": "s11",
      "rule": "ax.trans",
      "inputs": [
-      "step:s7",
-      "step:s8"
+      "step:s9",
+      "step:s10"
      ],
      "result": [
       "=",
@@ -290,13 +394,35 @@
        "a:AHD"
       ]
      ],
-     "reason": "so the angle AHD equals the angle AGB"
+     "reason": "so the angle AHD equals the angle AGB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s10",
+     "id": "s12",
      "rule": "ax.trans",
      "inputs": [
-      "step:s9",
+      "step:s11",
       "step:s1#0"
      ],
      "result": [
@@ -308,14 +434,36 @@
        "a:AHD"
       ]
      ],
-     "reason": "the angle AGB is right, so the angle AHD is right"
+     "reason": "the angle AGB is right, so the angle AHD is right",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s11",
+     "id": "s13",
      "rule": "ax.trans",
      "inputs": [
       "given:h2",
-      "step:s10"
+      "step:s12"
      ],
      "result": [
       "=",
@@ -326,15 +474,37 @@
        "a:AHD"
       ]
      ],
-     "reason": "both are right angles, so the angles DEA and AHD are equal"
+     "reason": "both are right angles, so the angles DEA and AHD are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s12",
+     "id": "s14",
      "rule": "I.29.ext",
      "inputs": [
-      "step:s6",
+      "step:s8",
       "given:D",
-      "step:s5",
+      "step:s7",
       "given:B",
       "given:C",
       "given:D",
@@ -350,10 +520,32 @@
        "a:CBD"
       ]
      ],
-     "reason": "AB falls on the parallels DH and BC: the exterior angle ADH equals the interior opposite angle DBC"
+     "reason": "AB falls on the parallels DH and BC: the exterior angle ADH equals the interior opposite angle DBC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s13",
+     "id": "s15",
      "rule": "fig.same_angle",
      "inputs": [
       "given:A",
@@ -370,10 +562,32 @@
        "a:CBD"
       ]
      ],
-     "reason": "D is on BA, so the angle DBC is the angle ABC"
+     "reason": "D is on BA, so the angle DBC is the angle ABC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s14",
+     "id": "s16",
      "rule": "I.5",
      "inputs": [
       "given:h1",
@@ -390,10 +604,32 @@
        "a:BAC"
       ]
      ],
-     "reason": "CA equals CB, so the angles CAB and CBA at the base are equal"
+     "reason": "CA equals CB, so the angles CAB and CBA at the base are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s15",
+     "id": "s17",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
@@ -410,10 +646,32 @@
        "a:CAD"
       ]
      ],
-     "reason": "D is on AB, so the angle DAC is the angle BAC"
+     "reason": "D is on AB, so the angle DAC is the angle BAC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s16",
+     "id": "s18",
      "rule": "fig.same_angle",
      "inputs": [
       "given:C",
@@ -430,14 +688,36 @@
        "a:DAE"
       ]
      ],
-     "reason": "E is on AC, so the angle DAE is the angle DAC"
+     "reason": "E is on AC, so the angle DAE is the angle DAC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s17",
+     "id": "s19",
      "rule": "ax.trans",
      "inputs": [
-      "step:s12",
-      "step:s13"
+      "step:s14",
+      "step:s15"
      ],
      "result": [
       "=",
@@ -448,43 +728,29 @@
        "a:ADH"
       ]
      ],
-     "reason": "so the angle ADH equals the angle ABC"
-    },
-    {
-     "id": "s18",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s17",
-      "step:s14"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ADH"
-      ],
-      [
-       "a:BAC"
+     "reason": "so the angle ADH equals the angle ABC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
       ]
-     ],
-     "reason": "and so equals the angle CAB"
-    },
-    {
-     "id": "s19",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s18",
-      "step:s15"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ADH"
-      ],
-      [
-       "a:CAD"
-      ]
-     ],
-     "reason": "and so equals the angle DAC"
+     }
     },
     {
      "id": "s20",
@@ -499,13 +765,115 @@
        "a:ADH"
       ],
       [
-       "a:DAE"
+       "a:BAC"
       ]
      ],
-     "reason": "and so equals the angle DAE"
+     "reason": "and so equals the angle CAB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s21",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s20",
+      "step:s17"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ADH"
+      ],
+      [
+       "a:CAD"
+      ]
+     ],
+     "reason": "and so equals the angle DAC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s22",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s21",
+      "step:s18"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ADH"
+      ],
+      [
+       "a:DAE"
+      ]
+     ],
+     "reason": "and so equals the angle DAE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s23",
      "rule": "ax.common",
      "inputs": [
       "given:A",
@@ -520,20 +888,31 @@
        "s:AD"
       ]
      ],
-     "reason": "AD is common to the triangles DEA and AHD"
+     "reason": "AD is common to the triangles DEA and AHD",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.6",
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
     },
     {
-     "id": "s22",
+     "id": "s24",
      "rule": "I.26",
      "inputs": [
-      "step:s11",
-      "step:s20",
-      "step:s21",
+      "step:s13",
+      "step:s22",
+      "step:s23",
       "given:D",
       "given:E",
       "given:A",
       "given:A",
-      "step:s5",
+      "step:s7",
       "given:D"
      ],
      "result": [
@@ -565,16 +944,28 @@
        ]
       ]
      ],
-     "reason": "the triangles DEA and AHD have two angles equal and the side AD, opposite equal angles, common: DE equals AH"
+     "reason": "the triangles DEA and AHD have two angles equal and the side AD, opposite equal angles, common: DE equals AH",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.26",
+       "I.6",
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
     },
     {
-     "id": "s23",
+     "id": "s25",
      "rule": "fig.same_angle",
      "inputs": [
       "given:A",
       "step:s1",
       "given:F",
-      "step:s5"
+      "step:s7"
      ],
      "result": [
       "=",
@@ -585,10 +976,34 @@
        "a:FGH"
       ]
      ],
-     "reason": "H is on GA, so the angle HGF is the angle AGF"
+     "reason": "H is on GA, so the angle HGF is the angle AGF",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s24",
+     "id": "s26",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
@@ -605,14 +1020,38 @@
        "a:AGF"
       ]
      ],
-     "reason": "F is on GB, so the angle AGF is the angle AGB"
+     "reason": "F is on GB, so the angle AGF is the angle AGB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s25",
+     "id": "s27",
      "rule": "ax.trans",
      "inputs": [
-      "step:s23",
-      "step:s24"
+      "step:s25",
+      "step:s26"
      ],
      "result": [
       "=",
@@ -623,13 +1062,37 @@
        "a:FGH"
       ]
      ],
-     "reason": "so the angle HGF equals the angle AGB"
+     "reason": "so the angle HGF equals the angle AGB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s26",
+     "id": "s28",
      "rule": "ax.trans",
      "inputs": [
-      "step:s25",
+      "step:s27",
       "step:s1#0"
      ],
      "result": [
@@ -641,10 +1104,34 @@
        "a:FGH"
       ]
      ],
-     "reason": "and is a right angle"
+     "reason": "and is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s27",
+     "id": "s29",
      "rule": "I.13",
      "inputs": [
       "given:D",
@@ -663,13 +1150,37 @@
        "a:DFG"
       ]
      ],
-     "reason": "DF stands on the straight line GB: the angles DFG and DFB together equal two right angles"
+     "reason": "DF stands on the straight line GB: the angles DFG and DFB together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s28",
+     "id": "s30",
      "rule": "ax.subst",
      "inputs": [
-      "step:s27",
+      "step:s29",
       "given:h3"
      ],
      "result": [
@@ -683,13 +1194,38 @@
        "a:DFG"
       ]
      ],
-     "reason": "the angle DFB is a right angle"
+     "reason": "the angle DFB is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s29",
+     "id": "s31",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s28"
+      "step:s30"
      ],
      "result": [
       "=",
@@ -700,14 +1236,39 @@
        "a:DFG"
       ]
      ],
-     "reason": "take one right angle from both: the angle DFG is a right angle"
+     "reason": "take one right angle from both: the angle DFG is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s30",
+     "id": "s32",
      "rule": "ax.add",
      "inputs": [
-      "step:s26",
-      "step:s29"
+      "step:s28",
+      "step:s31"
      ],
      "result": [
       "=",
@@ -720,15 +1281,41 @@
        "a:FGH"
       ]
      ],
-     "reason": "the interior angles HGF and GFD together make two right angles"
+     "reason": "the interior angles HGF and GFD together make two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.4",
+       "I.5",
+       "I.8",
+       "ax.add",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
-     "id": "s31",
+     "id": "s33",
      "rule": "I.28.int",
      "inputs": [
-      "step:s30",
+      "step:s32",
       "given:A",
-      "step:s5",
+      "step:s7",
       "given:F",
       "given:D",
       "step:s1",
@@ -739,18 +1326,27 @@
       "AH",
       "DF"
      ],
-     "reason": "so AG is parallel to FD"
+     "reason": "so AG is parallel to FD",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "I.28.ext",
+       "I.28.int",
+       "c.I31.line",
+       "fig.par_on_line"
+      ]
+     }
     },
     {
-     "id": "s32",
+     "id": "s34",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:D",
-      "step:s5",
+      "step:s7",
       "step:s1",
       "given:F",
-      "step:s6",
-      "step:s31",
+      "step:s8",
+      "step:s33",
       "given:B",
       "given:C",
       "given:A"
@@ -762,10 +1358,10 @@
      "reason": "DHGF has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s33",
+     "id": "s35",
      "rule": "I.34",
      "inputs": [
-      "step:s32"
+      "step:s34"
      ],
      "result": [
       [
@@ -823,14 +1419,27 @@
        ]
       ]
      ],
-     "reason": "the opposite sides of the parallelogram DHGF are equal"
+     "reason": "the opposite sides of the parallelogram DHGF are equal",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.34",
+       "I.4",
+       "I.6",
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
     },
     {
-     "id": "s34",
+     "id": "s36",
      "rule": "fig.seg_sum",
      "inputs": [
       "given:A",
-      "step:s5",
+      "step:s7",
       "step:s1"
      ],
      "result": [
@@ -843,14 +1452,29 @@
        "s:GH"
       ]
      ],
-     "reason": "H is on AG, so AG is made up of AH and HG"
+     "reason": "H is on AG, so AG is made up of AH and HG",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.33",
+       "I.34",
+       "I.4",
+       "I.6",
+       "ax.common",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
     },
     {
-     "id": "s35",
+     "id": "s37",
      "rule": "ax.subst",
      "inputs": [
-      "step:s34",
-      "step:s22#0"
+      "step:s36",
+      "step:s24#0"
      ],
      "result": [
       "=",
@@ -862,14 +1486,30 @@
        "s:GH"
       ]
      ],
-     "reason": "put DE for its equal AH"
+     "reason": "put DE for its equal AH",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.33",
+       "I.34",
+       "I.4",
+       "I.6",
+       "ax.common",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
     },
     {
-     "id": "s36",
+     "id": "s38",
      "rule": "ax.subst",
      "inputs": [
-      "step:s35",
-      "step:s33#0"
+      "step:s37",
+      "step:s35#0"
      ],
      "result": [
       "=",
@@ -881,7 +1521,23 @@
        "s:DF"
       ]
      ],
-     "reason": "put DF for its equal HG: AG equals DE and DF together"
+     "reason": "put DF for its equal HG: AG equals DE and DF together",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.33",
+       "I.34",
+       "I.4",
+       "I.6",
+       "ax.common",
+       "ax.subst",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
     }
    ]
   }

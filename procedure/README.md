@@ -38,6 +38,18 @@ A trace step (§7.16 rules 1, 8–12):
   recorded inputs and fails on a wrong result or out-of-bounds inputs.
 - `kind: "decision"` adds `options` (at least two) and `feature` (what
   settles the choice); the result must be one of the options.
+- `pick: {goal, menu}` on an inference, recognition or taught construction
+  step ([note 54](../docs/theory/54-choices-at-inference-sites-resolution.md)):
+  the step is also a choice, because its menu (the palette's productions
+  with a binding at that point concluding a statement of the same kind)
+  holds a rival. `goal` is that kind, `menu` the computed menu with the
+  step's rule in it; the choice is the step type `pick:<goal>:<rule>`. A
+  choice of method is a `decision` whose options are the methods.
+- `free` (optional, any step): the step commits a free pick among
+  equivalent witnesses (§7.12 item 3: no decision), and names the class,
+  e.g. "either diagonal". Conformance (§7.16 rule 11) matches a route that
+  picks another member of the class to this trace, with the letters
+  exchanged, instead of counting it as an untraced method.
 - `kind: "call"` adds `node` (the callee) and `expansion` (the callee's
   trace on these inputs); the call's result must equal the expansion's last
   result (rule 8).

@@ -46,6 +46,18 @@
     0.475
    ]
   },
+  "sAB": {
+   "seg": "AB"
+  },
+  "sBC": {
+   "seg": "BC"
+  },
+  "sCA": {
+   "seg": "AC"
+  },
+  "sDE": {
+   "seg": "DE"
+  },
   "h1": [
    "=",
    [
@@ -91,6 +103,28 @@
     },
     {
      "id": "s2",
+     "rule": "rec.meets",
+     "inputs": [
+      "given:E",
+      "step:s1",
+      "given:B",
+      "given:C"
+     ],
+     "result": "towards K, between B and C",
+     "reason": "the straight line EK meets BC towards K from E, between B and C",
+     "kind": "decision",
+     "options": [
+      "towards K, between B and C",
+      "towards K, beyond C",
+      "towards K, beyond B",
+      "away from K, between B and C",
+      "away from K, beyond C",
+      "away from K, beyond B"
+     ],
+     "feature": "where the straight line EK meets the straight line BC: on which side of E, and whether between B and C or beyond an end"
+    },
+    {
+     "id": "s3",
      "rule": "g.produce",
      "inputs": [
       "given:E",
@@ -102,29 +136,14 @@
        "K"
       ]
      },
-     "reason": "draw the parallel through E towards BC"
-    },
-    {
-     "id": "s3",
-     "rule": "g.produce",
-     "inputs": [
-      "given:B",
-      "given:C"
-     ],
-     "result": {
-      "ray": [
-       "B",
-       "C"
-      ]
-     },
-     "reason": "produce BC"
+     "reason": "draw the straight line through E towards BC"
     },
     {
      "id": "s4",
      "rule": "g.mark",
      "inputs": [
-      "step:s2",
       "step:s3",
+      "given:sBC",
       "given:E",
       "step:s1",
       "given:B",
@@ -144,14 +163,11 @@
         ]
        },
        {
-        "ray": [
-         "B",
-         "C"
-        ]
+        "seg": "BC"
        }
       ]
      },
-     "reason": "mark F where the parallel meets BC"
+     "reason": "mark F where it meets BC"
     },
     {
      "id": "s5",
@@ -167,7 +183,14 @@
       "AB",
       "EF"
      ],
-     "reason": "F is on the parallel through E, so EF is parallel to AB"
+     "reason": "F is on the parallel through E, so EF is parallel to AB",
+     "pick": {
+      "goal": "par",
+      "menu": [
+       "c.I31.line",
+       "fig.par_on_line"
+      ]
+     }
     },
     {
      "id": "s6",
@@ -250,7 +273,18 @@
        ]
       ]
      ],
-     "reason": "the opposite sides of the parallelogram DBFE are equal"
+     "reason": "the opposite sides of the parallelogram DBFE are equal",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.34",
+       "ax.common",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
     },
     {
      "id": "s8",
@@ -268,7 +302,21 @@
        "s:EF"
       ]
      ],
-     "reason": "AD and EF both equal DB, so AD equals EF"
+     "reason": "AD and EF both equal DB, so AD equals EF",
+     "pick": {
+      "goal": "=:s",
+      "menu": [
+       "I.33",
+       "I.34",
+       "I.4",
+       "ax.common",
+       "ax.trans",
+       "c.I1",
+       "c.I10",
+       "c.I3",
+       "fig.seg_sum"
+      ]
+     }
     },
     {
      "id": "s9",
@@ -292,7 +340,29 @@
        "a:CEF"
       ]
      ],
-     "reason": "EF is parallel to AB and AC falls on them: the exterior angle CEF equals the interior opposite angle EAB"
+     "reason": "EF is parallel to AB and AC falls on them: the exterior angle CEF equals the interior opposite angle EAB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s10",
@@ -312,7 +382,29 @@
        "a:DAE"
       ]
      ],
-     "reason": "the angle BAE is the angle DAE, since D is on AB"
+     "reason": "the angle BAE is the angle DAE, since D is on AB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.common",
+       "ax.doubles",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s11",
@@ -330,7 +422,30 @@
        "a:DAE"
       ]
      ],
-     "reason": "so the angle CEF equals the angle DAE"
+     "reason": "so the angle CEF equals the angle DAE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s12",
@@ -354,7 +469,30 @@
        "a:CBD"
       ]
      ],
-     "reason": "DE is parallel to BC and AB falls on them: the exterior angle ADE equals the interior opposite angle DBC"
+     "reason": "DE is parallel to BC and AB falls on them: the exterior angle ADE equals the interior opposite angle DBC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s13",
@@ -378,7 +516,30 @@
        "a:CFE"
       ]
      ],
-     "reason": "EF is parallel to AB and BC falls on them: the exterior angle CFE equals the interior opposite angle FBA"
+     "reason": "EF is parallel to AB and BC falls on them: the exterior angle CFE equals the interior opposite angle FBA",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s14",
@@ -398,7 +559,30 @@
        "a:CBD"
       ]
      ],
-     "reason": "the angle DBC is the angle ABC, since D is on BA"
+     "reason": "the angle DBC is the angle ABC, since D is on BA",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s15",
@@ -418,7 +602,30 @@
        "a:ABF"
       ]
      ],
-     "reason": "the angle FBA is the angle CBA, since F is on BC"
+     "reason": "the angle FBA is the angle CBA, since F is on BC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s16",
@@ -436,7 +643,30 @@
        "a:ADE"
       ]
      ],
-     "reason": "so the angle ADE equals the angle ABC"
+     "reason": "so the angle ADE equals the angle ABC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s17",
@@ -454,7 +684,30 @@
        "a:ADE"
       ]
      ],
-     "reason": "and so the angle ADE equals the angle FBA"
+     "reason": "and so the angle ADE equals the angle FBA",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s18",
@@ -472,7 +725,30 @@
        "a:CFE"
       ]
      ],
-     "reason": "and so the angle ADE equals the angle CFE"
+     "reason": "and so the angle ADE equals the angle CFE",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.34",
+       "I.4",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
     },
     {
      "id": "s19",
@@ -517,7 +793,15 @@
        ]
       ]
      ],
-     "reason": "the triangles ADE and EFC have the angles at A and E equal, the angles at D and F equal, and AD equal to EF, the sides opposite equal angles: so AE equals EC"
+     "reason": "the triangles ADE and EFC have the angles at A and E equal, the angles at D and F equal, and the sides AD, EF, between the equal angles, equal: so AE equals EC",
+     "pick": {
+      "goal": "=:a+=:s",
+      "menu": [
+       "I.26",
+       "I.34",
+       "I.4"
+      ]
+     }
     }
    ]
   }

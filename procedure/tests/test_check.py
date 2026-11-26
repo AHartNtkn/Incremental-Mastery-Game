@@ -89,6 +89,20 @@ class PlantedViolations(unittest.TestCase):
         self.edit("bank/p1.json", lambda d: self._positional(d, "arg:0"))
         self.assertFalse(any("note 52" in x for x in self.errs()))
 
+    # note 54: a pick on an inference step
+    def test_pick_without_menu(self):
+        self.edit("bank/p1.json", lambda d: d["traces"][0]["steps"][1].update(pick={"goal": "digit", "menu": ["u.write_ones"]}))
+        self.assertFails("note 54 C1")
+
+    def test_pick_incomplete(self):
+        self.edit("bank/p1.json", lambda d: d["traces"][0]["steps"][1].update(
+            pick={"goal": "digit", "menu": ["u.write_ones", "u.carry"], "complete": False}))
+        self.assertFails("note 54 C3")
+
+    def test_free_without_class(self):
+        self.edit("bank/p1.json", lambda d: d["traces"][0]["steps"][1].update(free=" "))
+        self.assertFails("§7.12 item 3")
+
     def prod_edit(self, old, new):
         f = self.p / "productions.py"
         src = f.read_text()

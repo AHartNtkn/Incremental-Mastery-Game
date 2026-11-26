@@ -53,6 +53,10 @@
    "D": [
     "made"
    ]
+  },
+  "palette": {
+   "full": true,
+   "mask": []
   }
  },
  {
@@ -116,7 +120,8 @@
    }
   },
   "constraints": [
-   "simple_quadrilateral(A,B,C,D)"
+   "simple_quadrilateral(A,B,C,D)",
+   "every angle of the figure at least 1° (DOMAIN.md: angles stop 1° short of a degenerate figure; trace review 2 S5), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)"
   ],
   "fixed": {},
   "checker": "family",
@@ -136,7 +141,11 @@
      "s:BD"
     ]
    ]
-  ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  }
  },
  {
   "id": "rhombus_opposite_angles",
@@ -199,7 +208,11 @@
      "a:ADC"
     ]
    ]
-  ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  }
  },
  {
   "id": "square_secant_exceeds_diagonal",
@@ -228,8 +241,8 @@
    },
    "BE_over_side": {
     "range": [
-     0.0,
-     1.0
+     0.2,
+     0.8
     ]
    },
    "mirror": {
@@ -240,7 +253,7 @@
    }
   },
   "constraints": [
-   "0 < BE_over_side < 1 (E strictly between B and C, so F exists beyond C)",
+   "BE_over_side in [1/5, 4/5]: E strictly between B and C, and BE, EC and CF each at least 1/5 of the side (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
    "mirror = true: the line cuts DC and meets BC produced (the item's 'one of the opposite sides'); the two cases are mirror images"
   ],
   "fixed": {},
@@ -262,7 +275,11 @@
      "s:AC"
     ]
    ]
-  ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  }
  },
  {
   "id": "quad_bisectors_angle",
@@ -325,7 +342,8 @@
    }
   },
   "constraints": [
-   "convex(A,B,C,D): restricted from 'convex or re-entrant'. At a re-entrant C or D, 'half the sum of the angles C and D' names an angle of two right angles or more, which Book I does not have (Defs. 10-12), so the item's words apply only to convex figures (trace review 1, B3)."
+   "convex(A,B,C,D): restricted from 'convex or re-entrant'. At a re-entrant C or D, 'half the sum of the angles C and D' names an angle of two right angles or more, which Book I does not have (Defs. 10-12), so the item's words apply only to convex figures (trace review 1, B3).",
+   "every angle of the figure at least 1° (DOMAIN.md: angles stop 1° short of a degenerate figure; trace review 2 S5), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)"
   ],
   "fixed": {},
   "checker": "family",
@@ -355,6 +373,10 @@
     "B",
     "C"
    ]
+  },
+  "palette": {
+   "full": true,
+   "mask": []
   }
  },
  {
@@ -367,7 +389,7 @@
    "D",
    "P"
   ],
-  "requested": "with ABCD a rectangle and P any point, the squares on PA and PC together equal the squares on PB and PD",
+  "requested": "with ABCD a rectangle, read as a right-angled parallelogram (Book II Def. 1), and P any point, the squares on PA and PC together equal the squares on PB and PD",
   "params": {
    "width": {
     "range": [
@@ -409,8 +431,17 @@
   "method": null,
   "hyp": [
    [
-    "rect",
+    "pg",
     "ABCD"
+   ],
+   [
+    "=",
+    [
+     "R"
+    ],
+    [
+     "a:BAD"
+    ]
    ]
   ],
   "goal": [
@@ -425,7 +456,120 @@
      "S:DP"
     ]
    ]
-  ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "reading": "rectangle: a right-angled parallelogram (Book II Def. 1), DOMAIN.md Editions"
+ },
+ {
+  "id": "rectangle_point_squares_oblong",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "P"
+  ],
+  "requested": "with ABCD a rectangle, read as a four-sided figure with all its angles right angles but not all its sides equal (the oblong of Book I), and P any point, the squares on PA and PC together equal the squares on PB and PD",
+  "params": {
+   "width": {
+    "range": [
+     0.2,
+     0.6
+    ]
+   },
+   "height": {
+    "range": [
+     0.2,
+     0.6
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "u": {
+    "range": [
+     -1.0,
+     2.0
+    ]
+   },
+   "v": {
+    "range": [
+     -1.0,
+     2.0
+    ]
+   }
+  },
+  "constraints": [
+   "P = A + u*AB + v*AD in the rectangle's own frame: inside, outside or on a side (u, v in [-1, 2] reach one rectangle-width beyond every side)",
+   "P is not a corner: the item joins P to the four corners, and a straight line joins two different points (Post. 1); at a corner one of PA, PB, PC, PD is no line (trace review 1, B3)",
+   "width != height: an oblong has not all its sides equal"
+  ],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "=",
+    [
+     "R"
+    ],
+    [
+     "a:BAD"
+    ]
+   ],
+   [
+    "=",
+    [
+     "R"
+    ],
+    [
+     "a:ABC"
+    ]
+   ],
+   [
+    "=",
+    [
+     "R"
+    ],
+    [
+     "a:BCD"
+    ]
+   ],
+   [
+    "=",
+    [
+     "R"
+    ],
+    [
+     "a:ADC"
+    ]
+   ]
+  ],
+  "goal": [
+   [
+    "=",
+    [
+     "S:AP",
+     "S:CP"
+    ],
+    [
+     "S:BP",
+     "S:DP"
+    ]
+   ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "reading": "rectangle: an oblong, all its angles right angles but not all its sides equal (Book I Def.), DOMAIN.md Editions"
  },
  {
   "id": "kite_right_angles",
@@ -458,7 +602,7 @@
    }
   },
   "constraints": [
-   "AC > AB (the right angles at B and D exist)"
+   "AC > AB, with BC = sqrt(AC^2 - AB^2) at least AB/5, i.e. AB/AC <= 5/sqrt(26) (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)"
   ],
   "fixed": {},
   "checker": "family",
@@ -502,7 +646,11 @@
      "s:CD"
     ]
    ]
-  ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  }
  },
  {
   "id": "trapezium_midline_halves",
@@ -581,6 +729,10 @@
     "D",
     "C"
    ]
+  },
+  "palette": {
+   "full": true,
+   "mask": []
   }
  },
  {
@@ -633,7 +785,8 @@
    }
   },
   "constraints": [
-   "triangle(A,B,C)"
+   "triangle(A,B,C)",
+   "every angle of the figure at least 1° (DOMAIN.md: angles stop 1° short of a degenerate figure; trace review 2 S5), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)"
   ],
   "fixed": {},
   "checker": "family",
@@ -664,7 +817,11 @@
     "BC",
     "DE"
    ]
-  ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  }
  },
  {
   "id": "isosceles_perpendiculars_sum",
@@ -693,8 +850,8 @@
    },
    "AD_over_AB": {
     "range": [
-     0.0,
-     1.0
+     0.2,
+     0.8
     ]
    },
    "turn_deg": {
@@ -705,7 +862,7 @@
    }
   },
   "constraints": [
-   "0 < AD_over_AB < 1 (D strictly inside the base)"
+   "AD_over_AB in [1/5, 4/5]: D strictly inside the base, AD and DB each at least 1/5 of it (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)"
   ],
   "fixed": {},
   "checker": "family",
@@ -758,6 +915,10 @@
     "B",
     "C"
    ]
+  },
+  "palette": {
+   "full": true,
+   "mask": []
   }
  },
  {
@@ -828,6 +989,10 @@
     "ABCD",
     "E"
    ]
+  },
+  "palette": {
+   "full": true,
+   "mask": []
   }
  },
  {
@@ -867,7 +1032,7 @@
    }
   },
   "constraints": [
-   "hC != hD"
+   "|hC - hD| >= AB/5: CD at least a fifth of AB (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)"
   ],
   "fixed": {},
   "checker": "family",
@@ -945,6 +1110,10 @@
     "A",
     "B"
    ]
+  },
+  "palette": {
+   "full": true,
+   "mask": []
   }
  },
  {
@@ -1017,6 +1186,10 @@
    "D": [
     "made"
    ]
+  },
+  "palette": {
+   "full": true,
+   "mask": []
   }
  },
  {
@@ -1069,7 +1242,8 @@
    }
   },
   "constraints": [
-   "triangle(A,B,C)"
+   "triangle(A,B,C)",
+   "every angle of the figure at least 1° (DOMAIN.md: angles stop 1° short of a degenerate figure; trace review 2 S5), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)"
   ],
   "fixed": {},
   "checker": "family",
@@ -1100,7 +1274,11 @@
      "s:CE"
     ]
    ]
-  ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  }
  },
  {
   "id": "isosceles_least_perimeter",
@@ -1139,7 +1317,7 @@
    }
   },
   "constraints": [
-   "D_offset != 0 (D is not B)"
+   "|D_offset| >= AC/5: D is not B, and BD is at least 1/5 of the base (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)"
   ],
   "fixed": {},
   "checker": "family",
@@ -1172,7 +1350,11 @@
      "s:BC"
     ]
    ]
-  ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  }
  },
  {
   "id": "parallels_equal_inclinations",
@@ -1215,7 +1397,9 @@
   "constraints": [
    "C is not on the line AB",
    "P and Q on the same side of their lines",
-   "C is not on the line AP (else CQ falls on AP and there are not two lines)"
+   "C is not on the line AP (else CQ falls on AP and there are not two lines)",
+   "AC between AB/5 and 5*AB (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
+   "the angles CAB and CAP each at least 1° (DOMAIN.md: angles stop 1° short of a degenerate figure; trace review 2 S5)"
   ],
   "fixed": {
    "Ax": 0.5,
@@ -1245,7 +1429,11 @@
     "AP",
     "CQ"
    ]
-  ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  }
  },
  {
   "id": "square_on_hypotenuse_angles",
@@ -1308,7 +1496,11 @@
      "a:BAD"
     ]
    ]
-  ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  }
  },
  {
   "id": "sss_equal_in_every_respect",
@@ -1421,7 +1613,11 @@
      "t:DEF"
     ]
    ]
-  ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  }
  },
  {
   "id": "perpendicular_shortest",
@@ -1456,7 +1652,7 @@
   },
   "constraints": [
    "R is on BC at signed distance QR from Q",
-   "QR != 0"
+   "dist/5 <= |QR| <= 5*dist: R is not Q, and QR stays comparable with PQ (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)"
   ],
   "fixed": {},
   "checker": "family",
@@ -1492,7 +1688,11 @@
     ]
    ]
   ],
-  "hyp_note": "PQ perpendicular to BC (Def. 10): both adjacent angles at Q are right (trace review 1, M9)"
+  "hyp_note": "PQ perpendicular to BC (Def. 10): both adjacent angles at Q are right (trace review 1, M9)",
+  "palette": {
+   "full": true,
+   "mask": []
+  }
  },
  {
   "id": "square_opposite_sides_parallel",
@@ -1539,7 +1739,11 @@
     "AD",
     "BC"
    ]
-  ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  }
  },
  {
   "id": "isosceles_equal_to_triangle",
@@ -1590,7 +1794,8 @@
   },
   "constraints": [
    "triangle(A,B,C)",
-   "scalene(A,B,C)"
+   "scalene(A,B,C)",
+   "every angle of the figure at least 1° (DOMAIN.md: angles stop 1° short of a degenerate figure; trace review 2 S5), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)"
   ],
   "fixed": {},
   "checker": "family",
@@ -1620,6 +1825,10 @@
    "E": [
     "made"
    ]
+  },
+  "palette": {
+   "full": true,
+   "mask": []
   }
  },
  {
@@ -1688,7 +1897,11 @@
     "pg",
     "ABCD"
    ]
-  ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  }
  },
  {
   "id": "square_midpoint_squares",
@@ -1778,7 +1991,11 @@
      "q:ABCD"
     ]
    ]
-  ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  }
  },
  {
   "id": "equiangular_is_equilateral",
@@ -1849,9 +2066,12 @@
     ]
    ]
   ],
-  "forbid_rules": [
-   "I.6"
-  ]
+  "palette": {
+   "full": true,
+   "mask": [
+    "I.6"
+   ]
+  }
  },
  {
   "id": "angles_on_one_side_two_right",
@@ -2044,6 +2264,16 @@
     "D",
     "two"
    ]
+  },
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "granted": {
+   "results": [
+    "I.13"
+   ],
+   "words": "Having proved this proposition, prove also its corollaries (note 55 G1)"
   }
  },
  {
@@ -2116,7 +2346,17 @@
      "a:BED"
     ]
    ]
-  ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "granted": {
+   "results": [
+    "I.13"
+   ],
+   "words": "Having proved this proposition, prove also its corollaries (note 55 G1)"
+  }
  },
  {
   "id": "angles_about_point_four_right",
@@ -2311,6 +2551,16 @@
    "D": [
     "made"
    ]
+  },
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "granted": {
+   "results": [
+    "I.13"
+   ],
+   "words": "Having proved this proposition, prove also its corollaries (note 55 G1)"
   }
  },
  {
@@ -2499,7 +2749,20 @@
    "pred": "exterior_angles",
    "args": []
   },
-  "construct_note": "the item instructs the sides to be produced, so the trace produces each and takes a point on the part produced"
+  "construct_note": "the item instructs the sides to be produced, so the trace produces each and takes a point on the part produced",
+  "palette": {
+   "full": true,
+   "mask": [
+    "I.32.cor1"
+   ],
+   "why": "I.32 Cor. 1 is a separate statement the item does not grant, and it contains most of the requested deduction (note 55 G2)"
+  },
+  "granted": {
+   "results": [
+    "I.32"
+   ],
+   "words": "Assuming Proposition XXXII (note 55 G1)"
+  }
  },
  {
   "id": "supplemental_angles_two_right",
@@ -2560,7 +2823,17 @@
      "a:ABD"
     ]
    ]
-  ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "granted": {
+   "results": [
+    "I.13"
+   ],
+   "words": "Having proved this proposition, prove also its corollaries (note 55 G1)"
+  }
  },
  {
   "id": "bisector_bisects_reentrant",
@@ -2618,6 +2891,17 @@
    "E": [
     "made"
    ]
+  },
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "goal_reading": "Casey (1885) Def. X: of the two angles the legs AB, AC make, the larger is the re-entrant angle. E on DA produced lies inside it, so it is made up of BAE and EAC: that is where E is, read from the figure (E is made by producing DA), not a step. Book I's angle magnitudes are under two right angles, so the requested result is stated as its equal parts, BAE = CAE (trace review 2 O3).",
+  "granted": {
+   "results": [
+    "I.13"
+   ],
+   "words": "Having proved this proposition, prove also its corollaries (note 55 G1)"
   }
  },
  {
@@ -2682,7 +2966,17 @@
      "a:EBF"
     ]
    ]
-  ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "granted": {
+   "results": [
+    "I.13"
+   ],
+   "words": "Having proved this proposition, prove also its corollaries (note 55 G1)"
+  }
  },
  {
   "id": "half_difference_of_supplements",
@@ -2748,7 +3042,18 @@
      "a:ABE"
     ]
    ]
-  ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "goal_reading": "'EBA is half the difference of CBA and ABD' is stated as CBA = ABD + 2 EBA: the excess of CBA over ABD is twice EBA (Axioms 2 and 3 turn one into the other). Book I's productions have no magnitude 'difference', so the sum form is the statement (trace review 2 O3).",
+  "granted": {
+   "results": [
+    "I.13"
+   ],
+   "words": "Having proved this proposition, prove also its corollaries (note 55 G1)"
+  }
  },
  {
   "id": "no_common_segment",
@@ -2795,6 +3100,16 @@
      "ABD"
     ]
    ]
-  ]
+  ],
+  "palette": {
+   "full": true,
+   "mask": []
+  },
+  "granted": {
+   "results": [
+    "I.13"
+   ],
+   "words": "Having proved this proposition, prove also its corollaries (note 55 G1)"
+  }
  }
 ]

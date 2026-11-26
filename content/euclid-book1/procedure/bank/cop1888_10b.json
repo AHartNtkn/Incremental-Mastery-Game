@@ -61,6 +61,9 @@
   "sEC": {
    "seg": "CE"
   },
+  "sAD": {
+   "seg": "AD"
+  },
   "h1": [
    "=",
    [
@@ -81,18 +84,6 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "g.join",
-     "inputs": [
-      "given:A",
-      "given:D"
-     ],
-     "result": {
-      "seg": "AD"
-     },
-     "reason": "join AD"
-    },
-    {
-     "id": "s2",
      "rule": "I.32.sum",
      "inputs": [
       "given:A",
@@ -111,10 +102,22 @@
        "a:BAD"
       ]
      ],
-     "reason": "the three angles of the triangle ABD together equal two right angles"
+     "reason": "the three angles of the triangle ABD together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "fig.ang_sum",
      "inputs": [
       "given:A",
@@ -132,10 +135,22 @@
        "a:ABD"
       ]
      ],
-     "reason": "BC lies inside the angle ABD, so that angle is made up of ABC and CBD"
+     "reason": "BC lies inside the angle ABD, so that angle is made up of ABC and CBD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "def.square",
      "inputs": [
       "given:h2"
@@ -149,14 +164,27 @@
        "a:CBD"
       ]
      ],
-     "reason": "CBD is an angle of the square on BC, so it is a right angle"
+     "reason": "CBD is an angle of the square on BC, so it is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "c.I12",
+       "c.I9",
+       "def.square",
+       "fig.ang_sum"
+      ]
+     }
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "ax.subst",
      "inputs": [
-      "step:s3",
-      "step:s4"
+      "step:s2",
+      "step:s3"
      ],
      "result": [
       "=",
@@ -168,14 +196,28 @@
        "a:ABD"
       ]
      ],
-     "reason": "so the angle ABD is the angle ABC and a right angle"
+     "reason": "so the angle ABD is the angle ABC and a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "ax.subst",
      "inputs": [
-      "step:s2",
-      "step:s5"
+      "step:s1",
+      "step:s4"
      ],
      "result": [
       "=",
@@ -190,10 +232,24 @@
        "a:BAD"
       ]
      ],
-     "reason": "put this for the angle ABD in the triangle ABD"
+     "reason": "put this for the angle ABD in the triangle ABD",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "I.32.sum",
      "inputs": [
       "given:A",
@@ -212,13 +268,27 @@
        "a:BAC"
       ]
      ],
-     "reason": "the three angles of the triangle ABC together equal two right angles"
+     "reason": "the three angles of the triangle ABC together equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "ax.subst",
      "inputs": [
-      "step:s7",
+      "step:s6",
       "given:h1"
      ],
      "result": [
@@ -233,40 +303,69 @@
        "a:ACB"
       ]
      ],
-     "reason": "the angle BAC is a right angle"
+     "reason": "the angle BAC is a right angle",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
+    },
+    {
+     "id": "s8",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s5",
+      "step:s7"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "a:ABC",
+       "a:ACB"
+      ],
+      [
+       "R",
+       "a:ABC",
+       "a:ADB",
+       "a:BAD"
+      ]
+     ],
+     "reason": "both equal two right angles",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
     },
     {
      "id": "s9",
-     "rule": "ax.trans",
+     "rule": "ax.cancel",
      "inputs": [
-      "step:s6",
       "step:s8"
      ],
      "result": [
       "=",
       [
-       "R",
-       "a:ABC",
-       "a:ACB"
-      ],
-      [
-       "R",
-       "a:ABC",
-       "a:ADB",
-       "a:BAD"
-      ]
-     ],
-     "reason": "both equal two right angles"
-    },
-    {
-     "id": "s10",
-     "rule": "ax.cancel",
-     "inputs": [
-      "step:s9"
-     ],
-     "result": [
-      "=",
-      [
        "a:ACB"
       ],
       [
@@ -274,7 +373,21 @@
        "a:BAD"
       ]
      ],
-     "reason": "take the angle ABC and a right angle from both: the angles BAD and BDA together equal the angle BCA"
+     "reason": "take the angle ABC and a right angle from both: the angles BAD and BDA together equal the angle BCA",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.32.cor1",
+       "I.32.sum",
+       "ax.cancel",
+       "ax.common",
+       "ax.doubles",
+       "ax.trans",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum"
+      ]
+     }
     }
    ]
   }
