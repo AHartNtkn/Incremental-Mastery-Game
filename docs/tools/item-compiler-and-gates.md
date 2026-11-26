@@ -82,6 +82,17 @@ family's carriers and run on one catalog":
   exhausted items pass G12 (0 before).
 - F2: `index.ts` exports `CATALOG` (all items, `mergeCatalogs`), and the
   gates stage runs on it, so the gates certify the catalog the game runs.
+- Review 2, finding 1: G10 and G12 matched a commit to a trace step by
+  rule, result and consumption only. Under the decision "G10 matches a
+  commit to a trace step only if it acts on that step's givens", the route
+  search records each commit's givens and the matcher requires them.
+  Measured with a stand-in kit on the whole bank: 247 of 247 exhausted items
+  pass G10 and G12.
+- Review 2, finding 2: 89 of 262 grade 4 problems refuse because 80
+  families (mostly extend.py's `step:*` families) have no `layout_id` in
+  the translation record. The refusal is right (§7.18 rule 10), and it
+  blocks grade 4's whole interfaces stage until the translate stages
+  record a layout for every family (grade 4 thread).
 - F1, G2: open, above.
 - F3 (wrong acts make no product; offers name the trace step), F4
   (direction text, `args[0]` carries the result) and F5 (not yet run

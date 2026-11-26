@@ -1732,3 +1732,15 @@ the shape this reader knows") until the reader is updated with a decision.
 **Governs:** procedure/durations.py; note 67 §4
 
 **Licenses:** `procedure/durations.py`, `procedure/tests/test_durations.py`, `procedure/tests/test_dag.py`
+
+## 2026-11-26. G10 matches a commit to a trace step only if it acts on that step's givens
+
+**Who:** Claude (thread: Build the item compiler and gates stages), on tool review 2 of item-compiler and gates
+
+**What.** The route search records, for each commit, the givens it acts on (the origins of its operand carriers on the item's display, where the item has a display and the move declares operands). G10's matcher (conformance.ts matchRoute) realizes a trace step by a commit only if the commit's givens are the step's givens. G12 binds each commit to the step it realizes with givens; only when no trace matches that way does it fall back to rule, result and consumption, so a commit on the wrong givens is still reported as a binding failure.
+
+**Why.** Review 2 (docs/reviews/tools/item-compiler-and-gates-review-2.md) finding 1: matchRoute ignored which givens a step reads, so where two methods apply one rule with one result to different givens, G12 checked a route against the other method's step (6 of 167 items failed) and G10 could pass a route that applies a step to the wrong givens, contrary to §7.16 rule 5 and §7.18 rule 7a (binding identity). Measured with the reviewer's stand-in kit on grade 4's whole bank: 247 of 247 exhausted items pass G10 and G12.
+
+**Governs:** interfaces/src/engine/conformance.ts
+
+**Licenses:** `interfaces/src/engine/conformance.ts`, `interfaces/src/engine/enumerate.ts`, `interfaces/src/engine/presentation.ts`, `interfaces/src/engine/compile.test.ts`

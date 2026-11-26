@@ -52,7 +52,10 @@ export function g12Carriers<S>(cat: Catalog<S>, item: Item<S>, e: Enumeration, b
   }
   for (const [ri, r] of e.routes.entries()) {
     if (!r.moveList || !r.steps) { f.push(`route ${ri} has no replayable moves`); continue; }
-    const match = flats.map((fl) => matchRoute(r.steps!, fl)).find((x) => x);
+    // the trace step each commit realizes, givens included; failing that, by rule, result and
+    // consumption alone, so a commit on the wrong givens is still reported here as a binding failure
+    const blind = r.steps.map((x) => ({ ...x, givens: undefined }));
+    const match = flats.map((fl) => matchRoute(r.steps!, fl)).find((x) => x) ?? flats.map((fl) => matchRoute(blind, fl)).find((x) => x);
     if (!match) continue; // G10 fails this route
     let s = s0;
     const owner = new Map<string, number>();

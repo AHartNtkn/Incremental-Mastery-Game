@@ -84,6 +84,9 @@ export function matchRoute(route: RouteStep[], flat: Flat[]): Map<number, Flat> 
     const c = route[i];
     for (const f of steps) {
       if (used.has(f.id) || f.rule !== c.rule || String(c.result) !== f.result) continue;
+      // a commit that names the givens it acts on realizes only a step that reads those givens
+      // (§7.16 rule 5: the route takes the trace's steps; §7.18 rule 7a: binding identity)
+      if (c.givens && c.givens.join("|") !== [...new Set(f.givens)].sort().join("|")) continue;
       // commits are in creation order, so every dep of c is already assigned
       const depIds = new Set(c.deps.map((d) => assign.get(d)!));
       // the step's consumed commits: its step inputs, less decisions not (yet) posed as commits

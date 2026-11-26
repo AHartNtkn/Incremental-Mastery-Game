@@ -3,7 +3,7 @@
 // refuses inputs that cannot give a conforming item.
 import { describe, expect, it } from "vitest";
 import { compileItem, linearExtensions, mergeCatalogs, type TemplateKit } from "./compile";
-import { g10Conformance } from "./conformance";
+import { flattenings, g10Conformance, matchRoute } from "./conformance";
 import { enumerateRoutes } from "./enumerate";
 import { g11Presentation } from "./gates";
 import { contextCounts, g12Carriers, itemGuessRate } from "./presentation";
@@ -172,6 +172,22 @@ describe("compiled items (note 56 §4)", () => {
     expect(g12Carriers(catalog, item, enumerateRoutes(catalog, item), { q1: problem }, tr).findings).toEqual([]);
     expect(() => compileItem(problem, tr, { ...kit, givenCarrier: () => "given" }, opts)).toThrow(/not a published carrier/);
     expect(() => compileItem(problem, { ...tr, families: {} }, kit, opts)).toThrow(/no layout_id/);
+  });
+
+  it("matches a commit only to a step that reads the givens it acts on (G10, G12)", () => {
+    // two methods apply the same rule with the same result to different givens
+    const twin: BankProblem = { id: "q6", family: "add2", givens: { a: 5, b: 5 }, traces: [
+      { method: "from_a", steps: [{ id: "a1", rule: "add.tens", inputs: ["given:a"], result: 5, reason: "a" }, { id: "a2", rule: "add.whole", inputs: ["step:a1", "given:a"], result: 10, reason: "a" }] },
+      { method: "from_b", steps: [{ id: "b1", rule: "add.tens", inputs: ["given:b"], result: 5, reason: "b" }, { id: "b2", rule: "add.whole", inputs: ["step:b1", "given:b"], result: 10, reason: "b" }] },
+    ] };
+    const c = compileItem(twin, tr, kit, opts);
+    const e = enumerateRoutes(c.catalog, c.item);
+    expect(e.routes.map((r) => r.steps!.map((x) => x.givens!.join(",")).join(" ")).sort()).toEqual(["given:a given:a", "given:b given:b"]);
+    expect(g10Conformance(c.item, e, { q6: twin }).pass).toBe(true);
+    expect(g12Carriers(c.catalog, c.item, e, { q6: twin }, tr).findings).toEqual([]);
+    // a route that acts on b realizes no step of the method that reads a
+    const onB = e.routes.find((r) => r.steps![0].givens![0] === "given:b")!;
+    expect(matchRoute(onB.steps!, flattenings(twin.traces[0].steps)[0])).toBeNull();
   });
 
   it("runs every item on one merged catalog exactly as on its own (the game's CATALOG)", () => {

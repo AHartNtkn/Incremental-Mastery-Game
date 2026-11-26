@@ -15,7 +15,9 @@ import type { Item, Move, MoveSpec } from "./types";
 export const isDecisionEvent = (u: string) => /^(choose|judge-not)\[/.test(u);
 
 /** One commit of a route, for trace conformance (G10): its unit, its result, the commits it consumes. */
-export type RouteStep = { rule: string; result?: string | number; deps: number[]; events: string[] };
+/** `givens`: the givens the commit acts on (the origins of its operand carriers), when the item
+ *  declares a display and the move its operands; G10 matches them against the step's inputs. */
+export type RouteStep = { rule: string; result?: string | number; deps: number[]; events: string[]; givens?: string[] };
 export type Route = { units: string[]; moves: string[]; size: number; steps?: RouteStep[]; /** The committed moves, in an order that replays. */ moveList?: Move[] };
 export type Enumeration = {
   item: string;
@@ -30,7 +32,7 @@ export type Enumeration = {
   possible: string[];
 };
 
-type Commit = { key: string; unit: string; events: string[]; desc: string; deps: number[]; result?: string | number; move: Move };
+type Commit = { key: string; unit: string; events: string[]; desc: string; deps: number[]; result?: string | number; givens?: string[]; move: Move };
 type Node<S> = { state: S; keys: string[]; commits: Commit[]; owner: Map<string, number>; used: Set<number> };
 
 export function enumerateRoutes<S>(catalog: Catalog<S>, item: Item<S>, opts: { seed?: number; stateLimit?: number; budget?: number; onlyKeys?: Set<string> } = {}): Enumeration {
@@ -55,6 +57,12 @@ export function enumerateRoutes<S>(catalog: Catalog<S>, item: Item<S>, opts: { s
     return out;
   };
 
+  // the givens a commit acts on, read off the display (§7.18 rule 7a): the origins of its operands
+  const givensOf = (s: S, sp: MoveSpec<S>, m: Move): string[] | undefined => {
+    if (!item.display || !sp.operands) return undefined;
+    const disp = item.display(s);
+    return [...new Set(sp.operands(s, m).map((id) => disp.find((c) => c.id === id)?.origin).filter((o): o is string => !!o && o.startsWith("given:")))].sort();
+  };
   const root: Node<S> = { state: item.givens(opts.seed ?? 0), keys: [], commits: [], owner: new Map(), used: new Set() };
   const visited = new Set<string>([""]);
   const successes: { keys: Set<string>; route: Route }[] = [];
@@ -82,13 +90,13 @@ export function enumerateRoutes<S>(catalog: Catalog<S>, item: Item<S>, opts: { s
         const used = new Set(node.used);
         deps.forEach((d) => used.add(d));
         const events = [...catalog.decisions(item.palette, sp, node.state), ...(sp.holes?.(node.state, m) ?? []), sp.unit];
-        const commits = [...node.commits, { key, unit: sp.unit, events, desc: sp.describe(node.state, m), deps, result: sp.result?.(node.state, state, m), move: m }];
+        const commits = [...node.commits, { key, unit: sp.unit, events, desc: sp.describe(node.state, m), deps, result: sp.result?.(node.state, state, m), givens: givensOf(node.state, sp, m), move: m }];
         const keySet = new Set(keys);
         if (successes.some((x) => [...x.keys].every((k) => keySet.has(k)))) continue; // superset of a success
         if (item.grade(state).ok) {
           const leaves = commits.length - used.size;
           if (leaves > item.goalLeaves) throw new Error(`${item.id}: a success has ${leaves} unconsumed commits, goalLeaves is ${item.goalLeaves}`);
-          successes.push({ keys: keySet, route: { units: commits.flatMap((c) => c.events), moves: commits.map((c) => c.desc), size: commits.length, steps: commits.map((c) => ({ rule: c.unit, result: c.result, deps: c.deps, events: c.events.filter(isDecisionEvent) })), moveList: commits.map((c) => c.move) } });
+          successes.push({ keys: keySet, route: { units: commits.flatMap((c) => c.events), moves: commits.map((c) => c.desc), size: commits.length, steps: commits.map((c) => ({ rule: c.unit, result: c.result, deps: c.deps, events: c.events.filter(isDecisionEvent), givens: c.givens })), moveList: commits.map((c) => c.move) } });
           continue;
         }
         const leaves = commits.length - used.size;
