@@ -93,11 +93,11 @@ def solver(fid):
             hyp = FAMILIES.get(fid, {}).get("hyp")
             P.BOX.update(collapse=FAMILIES.get(fid, {}).get("collapse"),
                          lines=P._case(hyp.get("lines", []), params) if isinstance(hyp, dict) else None,
-                         answer=ANSWER.get(fid), family=FAMILIES.get(fid))
+                         answer=ANSWER.get(fid), family=FAMILIES.get(fid), snaps=fid in SNAP)
             try:
                 g, traces = f(params)
             finally:
-                P.BOX.update(collapse=None, lines=None, answer=None, family=None)
+                P.BOX.update(collapse=None, lines=None, answer=None, family=None, snaps=None)
             for m, t in traces:
                 dead = t.dead_produces()
                 if dead:
@@ -524,12 +524,14 @@ def line_meet(t, Pr, K, Cr, Dr, name, side_key=None, rays=None, data=()):
     return t.step("g.mark", [o1, o2, Pr, K, Cr, Dr], f"mark {name} where it meets {Cn}{Dn}", result=pt(name, *at))
 
 
-def parallel_meet(t, Pr, Ar, Br, Cr, Dr, name, side_key, line=None, line_reason=None, free=None):
+def parallel_meet(t, Pr, Ar, Br, Cr, Dr, name, side_key, line=None, line_reason=None, free=None, then=()):
     """Through P draw the parallel to AB (I.31, its own step, once per line).
     See where it meets the straight line CD (a recognition: towards K or away,
     between C and D or beyond an end), draw each line as far as that needs,
     mark the meeting point (a base step), and read that PE lies on the
-    parallel. Returns (the point, the fact PE parallel to AB, the line)."""
+    parallel. `then` names the lines a later call meets with this parallel,
+    which its naming point also keeps away from (note 61 F3). Returns (the
+    point, the fact PE parallel to AB, the line)."""
     m = t.coords
     Pn, An, Bn, Cn, Dn = (x.value["pt"] for x in (Pr, Ar, Br, Cr, Dr))
     if line is None:
@@ -539,7 +541,7 @@ def parallel_meet(t, Pr, Ar, Br, Cr, Dr, name, side_key, line=None, line_reason=
         k0 = P.WANT["c.I31.line"]([Pr.value, Ar.value, Br.value], aux)[0]
         hit = _line_meet(m[Pn], k0, m[Cn], m[Dn])[0]
         K = free_point(t, "c.I31.line", [Pr, Ar, Br], aux, line_reason or f"through {Pn} draw a straight line parallel to {An}{Bn}",
-                       avoid=[hit], free=free, avoid_lines=[(m[Cn], m[Dn])])
+                       avoid=[hit], free=free, avoid_lines=[(m[Cn], m[Dn])] + [(m[c.value["pt"]], m[d.value["pt"]]) for c, d in then])
         line = {"K": K, "aux": aux, "fact": pick(K, P.par(Pn + aux, An + Bn)), "rays": {}}
     K, aux = line["K"], line["aux"]
     E = line_meet(t, Pr, K, Cr, Dr, name, side_key, rays=line["rays"])
@@ -1579,7 +1581,7 @@ def _rectangle_point(params, reading):
             t.case = "P on the straight line of a side"
             return g, [("right_angled_triangles", t)]
     # P off every side: the parallel to AD through P meets AB at E and DC at G
-    Ee, pPE, line = parallel_meet(t, Pp, A, D, A, B, "E", "sAB",
+    Ee, pPE, line = parallel_meet(t, Pp, A, D, A, B, "E", "sAB", then=[(D, C)],
                                   free="the parallel to either pair of sides: to AD (meeting AB and DC) or to AB (meeting AD and BC)")
     G, pPG, _ = parallel_meet(t, Pp, A, D, D, C, "G", "sCD", line=line)
     R.update(E=Ee, G=G)

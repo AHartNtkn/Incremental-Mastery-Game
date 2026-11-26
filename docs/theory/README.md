@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **74**.
+Next free number: **75**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -77,6 +77,7 @@ Next free number: **74**.
 | [71](71-a-figures-inside-resolution.md) | Claude's research | Superseded by [73](73-readings-through-known-lines-resolution.md) | A figure the statement speaks of by its area (compared, or divided by a line) is read by its depth, the largest distance an inside point can keep from every side; where that is within the margin no point can be read inside it, and the box leaves the configuration out. |
 | [72](72-stated-method-gates-resolution.md) | Claude's research | In progress | the gate realization of a family whose every whole-outcome realization fails §7.15 item 1 (note 15 §7.14 item 4; note 35 L1-L2) |
 | [73](73-readings-through-known-lines-resolution.md) | Claude's research | Applied | The box is cut only by J2's readings over the item's figure (note 71's depth reading is withdrawn); a reading of three points on one line, two of them on a line the trace holds, is the reading of the third on that line, measured by the bend over that line's farthest named points; a meeting point's order is not measured twice. |
+| [74](74-one-relation-one-reading-resolution.md) | Claude's research | Applied | A reading whose boundary is a declared relation of the same points takes that relation's measure (J4 governs the rest); a reading through a line the trace holds is the third point's gap, the line's two points read apart; a stop grid counts only kept draws and reports short strips. |
 
 ## Interfaces
 

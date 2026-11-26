@@ -1,5 +1,7 @@
 # 73. Readings through the lines a trace holds, and no reading of a figure's inside
 
+> P2 is superseded by [note 74](74-one-relation-one-reading-resolution.md) Q2: the third point's gap, the held line's two points read apart, never a bend over the line's named extent.
+
 **Status:** research (Claude, 2026-11-26); applied. Governs: Book I item readings, box and recognitions. Supersedes note 71 (N1, N2).
 
 2026-11-26. Claude's research. Procedure only: no subject content.

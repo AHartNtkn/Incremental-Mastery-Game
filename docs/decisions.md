@@ -2172,3 +2172,19 @@ Grade 4 writes no such file and is unchanged: its check passes.
 **Governs:** notes 60, 64, 69, 70, 73
 
 **Licenses:** `content/euclid-book1/procedure/productions.py`, `content/euclid-book1/procedure/pipeline.json`
+
+## 2026-11-26. Book I: trace review 13 applied
+
+**Who:** Claude, applying note 74 to trace review 13 (content/euclid-book1/reviews/trace-review-13.md, Response)
+
+**What.** - *A second measure takes the relation's measure* (`item_readings(figures=...)`, fed by `box_readings`): reading (b) of a corner of the named figure against its neighbours' segment, or of three points of a declared collapse where the family snaps no point onto a line, is measured by the bend. Rule implemented: note 74 Q1 (trace review 13 S2, O1).
+- *A reading through a held line* (`_through_known_line`): the third point's gap from the line; where the line's two points are within the margin of one place, their distance. Rule implemented: note 74 Q2, superseding note 73 P2 (trace review 13 S1, O2).
+- *Stop grids count kept draws* (`tools/sweep.py`): a strip holds N draws the rest of the box keeps; a short strip is reported with its reason; strips on every declared collapse and on the least item reading; the box's reasons for leaving draws out are recorded; a parameter-ratio strip reads the bound by `param_bounds`. Rule implemented: note 74 Q3, note 70 L5, note 64 J7 (trace review 13 S3, M1, M2).
+- *A stated constraint names what applies it* (families.json, `angles_on_one_side_two_right`). Rule implemented: note 70 L5 (trace review 13 M3).
+- Banners on notes 64, 65 and 73 (trace review 13 M4).
+
+**Why.** Trace review 13 found note 73 P2 measuring a point named on a line by a bend, reading (b) measuring a declared collapse a second time, and stop grids that counted draws the box leaves out. Note 74 settles the measures from notes 61, 64 and 65.
+
+**Governs:** notes 64, 65, 70, 73, 74
+
+**Licenses:** `content/euclid-book1/procedure/productions.py`, `content/euclid-book1/procedure/pipeline.json`

@@ -138,8 +138,8 @@ class Menus(unittest.TestCase):
         with self.assertRaises(ValueError):
             t.step("g.point", [t.g("sAB"), t.g("A"), t.g("B")], "take a point N on AB", result=pt("N", 5e-8, 0))
         self.assertTrue(P.same_place((0, 0), (5e-8, 0)))
-        with self.assertRaises(AssertionError):
-            T.Trace({"A": pt("A", 0, 0), "Z": pt("Z", 5e-8, 0)})        # given points at one place (review 6 M3)
+        with self.assertRaises(P.OutsideBox):
+            T.Trace({"A": pt("A", 0, 0), "Z": pt("Z", 5e-8, 0)})        # given points at one place: outside the box (review 6 M3; note 65 K1 reading (a))
 
     def test_builder_refuses_a_given_place(self):
         """The builder refuses a tool's point at a given point's place, under a
@@ -349,9 +349,8 @@ class Menus(unittest.TestCase):
         self.assertEqual(solve._snap_about(dict(q)), q)
 
     def test_a_reading_through_a_known_line(self):
-        """Whether O lies on AB, where the trace holds O on AC, is whether C
-        lies on AB: measured by the bend over A, C and B, not by O's gap
-        (note 73 P2). A parallelogram whose centre is near its long sides,
+        """Whether O lies on AB, where the trace holds O on AC, is whether B
+        lies on AC: the largest of the two gaps (note 74 Q2). A parallelogram whose centre is near its long sides,
         but whose corners pass the angle stop, is kept, and the stored
         method passes; nothing reads its inside (note 73 P1)."""
         import solve
@@ -364,8 +363,18 @@ class Menus(unittest.TestCase):
             (_, d, _), = P.READING["log"]
         finally:
             P.READING.clear(); P.READING.update(old)
-        self.assertAlmostEqual(d, max(P.off_line_deg(o, a, b, 1.0), P.bend_deg(a, c, b, 1.0)))
-        self.assertGreater(d, P.off_line_deg(o, a, b, 1.0))
+        # B's gap from the held line AOC, never a bend over its named extent
+        self.assertAlmostEqual(d, max(P.off_line_deg(o, a, b, 1.0), P.off_line_deg(b, a, c, 1.0)))
+        # a pair within the margin of one place fixes no line (note 74 Q2)
+        x = (math.cos(math.radians(0.3)) * 0 + 0.005, 0.0)
+        z = (math.cos(math.radians(20)), math.sin(math.radians(20)))
+        try:
+            P.READING.update(scale=1.0, log=[], known=({"A": a, "B": b, "X": x, "Z": z}, [{"A", "B", "X"}, {"A", "Z"}]))
+            P.collinear(a, z, x, ask=2)
+            (_, d2, _), = P.READING["log"]
+        finally:
+            P.READING.clear(); P.READING.update(old)
+        self.assertTrue(P.within_margin(d2))
         self.assertFalse(hasattr(P, "area_regions"))
         for p in ({"AB": 0.221, "AD": 0.5204, "angle_A_deg": 1.56, "turn_deg": 270, "u": 1.9, "v": 0.0, "on": ["ABE"]},
                   {"AB": 0.29263, "AD": 0.59098, "turn_deg": 173.05226, "angle_A_deg": 1.77357, "u": -0.91478, "v": 0.53699}):

@@ -517,3 +517,19 @@ unchanged, and on this review's regeneration and sweeps.
    box's reasons in `sweep.json`.
 4. Rerun the trace stage and the sweep stage through the pipeline, then
    `regen_cmp.py`, and review again before Split.
+
+## Response
+
+Applied in the commit that adds [note 74](../../../docs/theory/74-one-relation-one-reading-resolution.md) and the decision "Book I: trace review 13 applied".
+
+- **O1, S2.** Note 74 Q1: a reading whose boundary is a declared relation of the same points (a named figure's corner with its neighbours, or any three points of a declared collapse where the family snaps none) takes that relation's J1 measure, the bend. J4 governs only a reading with no declared relation behind it. `box_readings` builds those figures from the declarations and passes them to `item_readings`, which measures reading (b) of such a point by the bend.
+- **O2, S1.** Note 74 Q2 supersedes note 73 P2: a reading through a line the trace holds is the third point's gap from that line (an incidence the trace holds names its points, in K3's sense), or, where the line's two points are within the margin of one place, their distance (K3). The largest of the equivalent readings is taken. `_through_known_line` applies it; the test covers the near-pair case.
+- **S3.** Note 74 Q3: a strip counts only draws the box keeps, each run in full, up to N within its try budget. A short strip is reported with its reason and never shown as covered. Strips are built for every declared collapse and for the least item reading.
+- **M1.** `sweep.json` records the box's reasons for leaving draws out, grouped by declaration, for each sweep and strip.
+- **M2.** A `param_ratio` strip places draws by `param_bounds`' own value.
+- **M3.** The constraint's prose names the reading that applies it (reading (a) on the rays' ends), and the least-item-reading strip covers it.
+- **M4.** Notes 64, 65 and 73 carry banners pointing to note 74.
+
+The new grids found two failures, both fixed by general rules. A draw that puts two given points at one place now leaves the box by reading (a), instead of failing in the trace builder. And the point that names a parallel, where one parallel is met with two lines, is kept off every line it will meet (note 61 F3), not only the first.
+
+Result through the pipeline: 17,000 sweep draws (2,534 left out), 0 failures; 305 strips, 211 at N, 42 short because the box leaves their draws out, 52 that no draw in the ranges reaches; 114,012 kept grid draws, 0 failures. No stored trace changed; split-anchor and check pass.
