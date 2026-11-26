@@ -194,6 +194,26 @@ def verify_reserved_root():
     assert frames.hi < 44000 and deficit.hi < 143
     print("C2 five-root preparation: mean frames <=", frames.hi, "mean node-days lost <=", deficit.hi)
 
+    # The extra root and one virtual label share at least one daily slot.
+    # The same two-day frame potentials apply with one root in each phase.
+    pair_success = (one-miss).power(I(2*cooling))
+    pair_frames = (I(2)*max_w/(I("1.05")-cap_risk)+I(cooling))/pair_success
+    pair_reset_loss = I(5)+I(2)*max_u+I(2)*alternating*pair_frames
+    assert pair_reset_loss.hi < 48
+    assert (I(2)+I(2)*pair_frames).hi < 20500
+    assert (I(7)+I(2)*max_u).hi < 47
+    cutoff_age = I(8192)
+    scale = I(9)*cap
+    long_loss = cutoff_age*(fresh-alternating)-scale*(one+cutoff_age/scale).ln()
+    marked_loss = I(399)-cutoff_age*(alternating-missed_day)
+    assert min(long_loss.lo, marked_loss.lo) > 398
+    initial_good = recall(cap, cutoff_age+one, False)
+    completion = initial_good*initial_good/(one+initial_good)
+    assert initial_good.lo > Decimal("0.79") and completion.lo > Decimal("0.34")
+    assert (I(49)/completion).hi < 145
+    print("C2 pair reset deficit <", pair_reset_loss.hi,
+          "and recovery-attempt completion probability >", completion.lo)
+
     outside_margin = alternating + I("0.00000009")
     assert (fresh - I(9)*I(354)*(one+one/(I(9)*I(354))).ln()).lo > outside_margin.hi
     assert (fresh - I(9)*cap*(one+one/(I(9)*cap+I(5))).ln()).lo > outside_margin.hi
