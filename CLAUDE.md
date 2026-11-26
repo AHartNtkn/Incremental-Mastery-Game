@@ -153,9 +153,10 @@ before step 5.
   the bank is pending; its tasks are built by note 15 §7.18.
 - **Euclid Book I:** restarting under P. The old build is blocked (its
   traces are unit-id lists), so its builders refuse to run and gates P and
-  G10 fail. The domain is stored (`content/euclid-book1/DOMAIN.md`, note
-  50); productions and traces are in progress in
-  `content/euclid-book1/procedure/`.
+  G10 fail. The domain is stored and its editions examined
+  (`content/euclid-book1/DOMAIN.md`, note 50); 33 bank problems have
+  stored, step-checked worked solutions in `content/euclid-book1/procedure/`
+  (trace review 1 applied; review 2 next), then Split and anchor.
 - **Game:** runs its built-in stub until a DAG produced by P exists.
 - **Research:** resolutions for problems 38 and 41–44 are in the
   [theory index](docs/theory/README.md).

@@ -1,0 +1,605 @@
+{
+ "id": "ont1875_5",
+ "family": "exterior_angles_four_right",
+ "item": "ONT-2C 1875 5",
+ "params": {
+  "n": 5,
+  "turn_deg": 0,
+  "x1": 0.2,
+  "y1": 0.2,
+  "x2": 0.75,
+  "y2": 0.15,
+  "x3": 0.9,
+  "y3": 0.6,
+  "x4": 0.55,
+  "y4": 0.9,
+  "x5": 0.15,
+  "y5": 0.65
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.19,
+    0.2
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.74,
+    0.15
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.89,
+    0.6
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.54,
+    0.9
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.14,
+    0.65
+   ]
+  },
+  "sAB": {
+   "seg": "AB"
+  },
+  "sBC": {
+   "seg": "BC"
+  },
+  "sCD": {
+   "seg": "CD"
+  },
+  "sDE": {
+   "seg": "DE"
+  },
+  "sEA": {
+   "seg": "AE"
+  }
+ },
+ "traces": [
+  {
+   "method": "interior_and_exterior",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.produce",
+     "inputs": [
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "ray": [
+       "A",
+       "B"
+      ]
+     },
+     "reason": "produce AB beyond B"
+    },
+    {
+     "id": "s2",
+     "rule": "g.point",
+     "inputs": [
+      "step:s1",
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "pt": "N",
+      "at": [
+       0.859507185,
+       0.13913571
+      ],
+      "on": [
+       {
+        "ray": [
+         "A",
+         "B"
+        ]
+       }
+      ]
+     },
+     "reason": "take a point N on AB produced"
+    },
+    {
+     "id": "s3",
+     "rule": "I.13",
+     "inputs": [
+      "given:C",
+      "given:B",
+      "given:A",
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABC",
+       "a:CBN"
+      ]
+     ],
+     "reason": "CB stands on the straight line AN: the interior angle ABC and the exterior angle CBN together equal two right angles"
+    },
+    {
+     "id": "s4",
+     "rule": "g.produce",
+     "inputs": [
+      "given:B",
+      "given:C"
+     ],
+     "result": {
+      "ray": [
+       "B",
+       "C"
+      ]
+     },
+     "reason": "produce BC beyond C"
+    },
+    {
+     "id": "s5",
+     "rule": "g.point",
+     "inputs": [
+      "step:s4",
+      "given:B",
+      "given:C"
+     ],
+     "result": {
+      "pt": "O",
+      "at": [
+       0.927947332,
+       0.713841996
+      ],
+      "on": [
+       {
+        "ray": [
+         "B",
+         "C"
+        ]
+       }
+      ]
+     },
+     "reason": "take a point O on BC produced"
+    },
+    {
+     "id": "s6",
+     "rule": "I.13",
+     "inputs": [
+      "given:D",
+      "given:C",
+      "given:B",
+      "step:s5"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BCD",
+       "a:DCO"
+      ]
+     ],
+     "reason": "DC stands on the straight line BO: the interior angle BCD and the exterior angle DCO together equal two right angles"
+    },
+    {
+     "id": "s7",
+     "rule": "g.produce",
+     "inputs": [
+      "given:C",
+      "given:D"
+     ],
+     "result": {
+      "ray": [
+       "C",
+       "D"
+      ]
+     },
+     "reason": "produce CD beyond D"
+    },
+    {
+     "id": "s8",
+     "rule": "g.point",
+     "inputs": [
+      "step:s7",
+      "given:C",
+      "given:D"
+     ],
+     "result": {
+      "pt": "P",
+      "at": [
+       0.448889208,
+       0.978094965
+      ],
+      "on": [
+       {
+        "ray": [
+         "C",
+         "D"
+        ]
+       }
+      ]
+     },
+     "reason": "take a point P on CD produced"
+    },
+    {
+     "id": "s9",
+     "rule": "I.13",
+     "inputs": [
+      "given:E",
+      "given:D",
+      "given:C",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:CDE",
+       "a:EDP"
+      ]
+     ],
+     "reason": "ED stands on the straight line CP: the interior angle CDE and the exterior angle EDP together equal two right angles"
+    },
+    {
+     "id": "s10",
+     "rule": "g.produce",
+     "inputs": [
+      "given:D",
+      "given:E"
+     ],
+     "result": {
+      "ray": [
+       "D",
+       "E"
+      ]
+     },
+     "reason": "produce DE beyond E"
+    },
+    {
+     "id": "s11",
+     "rule": "g.point",
+     "inputs": [
+      "step:s10",
+      "given:D",
+      "given:E"
+     ],
+     "result": {
+      "pt": "Q",
+      "at": [
+       0.038240204,
+       0.586400127
+      ],
+      "on": [
+       {
+        "ray": [
+         "D",
+         "E"
+        ]
+       }
+      ]
+     },
+     "reason": "take a point Q on DE produced"
+    },
+    {
+     "id": "s12",
+     "rule": "I.13",
+     "inputs": [
+      "given:A",
+      "given:E",
+      "given:D",
+      "step:s11"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AED",
+       "a:AEQ"
+      ]
+     ],
+     "reason": "AE stands on the straight line DQ: the interior angle DEA and the exterior angle AEQ together equal two right angles"
+    },
+    {
+     "id": "s13",
+     "rule": "g.produce",
+     "inputs": [
+      "given:E",
+      "given:A"
+     ],
+     "result": {
+      "ray": [
+       "E",
+       "A"
+      ]
+     },
+     "reason": "produce EA beyond A"
+    },
+    {
+     "id": "s14",
+     "rule": "g.point",
+     "inputs": [
+      "step:s13",
+      "given:E",
+      "given:A"
+     ],
+     "result": {
+      "pt": "S",
+      "at": [
+       0.203251783,
+       0.080733952
+      ],
+      "on": [
+       {
+        "ray": [
+         "E",
+         "A"
+        ]
+       }
+      ]
+     },
+     "reason": "take a point S on EA produced"
+    },
+    {
+     "id": "s15",
+     "rule": "I.13",
+     "inputs": [
+      "given:B",
+      "given:A",
+      "given:E",
+      "step:s14"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BAE",
+       "a:BAS"
+      ]
+     ],
+     "reason": "BA stands on the straight line ES: the interior angle EAB and the exterior angle BAS together equal two right angles"
+    },
+    {
+     "id": "s16",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s3",
+      "step:s6"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R"
+      ],
+      [
+       "a:ABC",
+       "a:BCD",
+       "a:CBN",
+       "a:DCO"
+      ]
+     ],
+     "reason": "add the angles at the next corner"
+    },
+    {
+     "id": "s17",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s16",
+      "step:s9"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R"
+      ],
+      [
+       "a:ABC",
+       "a:BCD",
+       "a:CBN",
+       "a:CDE",
+       "a:DCO",
+       "a:EDP"
+      ]
+     ],
+     "reason": "add the angles at the next corner"
+    },
+    {
+     "id": "s18",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s17",
+      "step:s12"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R"
+      ],
+      [
+       "a:ABC",
+       "a:AED",
+       "a:AEQ",
+       "a:BCD",
+       "a:CBN",
+       "a:CDE",
+       "a:DCO",
+       "a:EDP"
+      ]
+     ],
+     "reason": "add the angles at the next corner"
+    },
+    {
+     "id": "s19",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s18",
+      "step:s15"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R"
+      ],
+      [
+       "a:ABC",
+       "a:AED",
+       "a:AEQ",
+       "a:BAE",
+       "a:BAS",
+       "a:BCD",
+       "a:CBN",
+       "a:CDE",
+       "a:DCO",
+       "a:EDP"
+      ]
+     ],
+     "reason": "add the angles at the next corner"
+    },
+    {
+     "id": "s20",
+     "rule": "I.32.cor1",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:D",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "R",
+       "R",
+       "R",
+       "a:ABC",
+       "a:AED",
+       "a:BAE",
+       "a:BCD",
+       "a:CDE"
+      ]
+     ],
+     "reason": "all the interior angles of the figure, with four right angles, equal twice as many right angles as the figure has sides"
+    },
+    {
+     "id": "s21",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s19",
+      "step:s20"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R",
+       "a:ABC",
+       "a:AED",
+       "a:BAE",
+       "a:BCD",
+       "a:CDE"
+      ],
+      [
+       "a:ABC",
+       "a:AED",
+       "a:AEQ",
+       "a:BAE",
+       "a:BAS",
+       "a:BCD",
+       "a:CBN",
+       "a:CDE",
+       "a:DCO",
+       "a:EDP"
+      ]
+     ],
+     "reason": "both equal twice as many right angles as the figure has sides"
+    },
+    {
+     "id": "s22",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s21"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R"
+      ],
+      [
+       "a:AEQ",
+       "a:BAS",
+       "a:CBN",
+       "a:DCO",
+       "a:EDP"
+      ]
+     ],
+     "reason": "take the interior angles from both: the exterior angles together equal four right angles"
+    }
+   ]
+  }
+ ]
+}

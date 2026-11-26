@@ -46,32 +46,41 @@ def main():
                 alts[it["choice"]] = alts.get(it["choice"], 0) + 1
         for it in form["items"]:
             cls = it["class"]
-            fam = it.get("family", "")
             kept = not it.get("out_of_run")
-            if cls == "N":
-                assert kept and fam in fams, (src, admin, it["item"], fam)
             in_scope = kept and cls == "N"
             # note 50 H4: weight 0 for reproducing; alternatives share one slot
             weight = (1 / alts[it["choice"]] if it.get("choice") else 1) if in_scope else 0
-            irows.append({
-                "source": src,
-                "year": admin,
-                "item": it["item"],
-                "part": it.get("part", ""),
-                "standard": form["tag"] if kept else it["tag"],
-                "type": "written",
-                "tag_kept": "yes" if kept else "no",
-                "class": cls,
-                "ref": it.get("ref", ""),
-                "class_reason": it.get("class_reason", ""),
-                "in_scope": "yes" if in_scope else "no",
-                "key": "",
-                "pvalue": "",
-                "weight": f"{weight:g}",
-                "family": fam,
-                "choice": it.get("choice", ""),
-                "text": it["text"],
-            })
+            # H4: readings that differ are each a problem and share the part's
+            # weight equally; a reading that asks for several results shares its
+            # weight among them (one row per requested result, note 39 S4)
+            rows = [(it.get("family", ""), weight, "")]
+            if it.get("readings"):
+                rd = it["readings"]
+                rows = [(r["family"], weight / len(rd) / len(x["results"]), f"{x['editions']}: {r['text']}")
+                        for x in rd for r in x["results"]]
+            for fam, w, reading in rows:
+                if cls == "N":
+                    assert kept and fam in fams, (src, admin, it["item"], fam)
+                irows.append({
+                    "source": src,
+                    "year": admin,
+                    "item": it["item"],
+                    "part": it.get("part", ""),
+                    "standard": form["tag"] if kept else it["tag"],
+                    "type": "written",
+                    "tag_kept": "yes" if kept else "no",
+                    "class": cls,
+                    "ref": it.get("ref", ""),
+                    "class_reason": it.get("class_reason", ""),
+                    "in_scope": "yes" if in_scope else "no",
+                    "key": "",
+                    "pvalue": "",
+                    "weight": f"{w:.6g}",
+                    "family": fam,
+                    "choice": it.get("choice", ""),
+                    "reading": reading,
+                    "text": it["text"],
+                })
     with open(HERE / "sources.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(srows[0]))
         w.writeheader()
@@ -86,8 +95,9 @@ def main():
     n = sum(r["in_scope"] == "yes" for r in irows)
     k = sum(r["tag_kept"] == "yes" for r in irows)
     r_ = sum(r["tag_kept"] == "yes" and r["class"] == "R" for r in irows)
-    print(f"{len(srows)} forms, {len(irows)} rows: {k} item parts under a kept tag "
-          f"({r_} reproducing, {n} in the support of D), {len(irows) - k} outside the run; {len(used)} families")
+    print(f"{len(srows)} forms, {len(irows)} rows: {k} under a kept tag "
+          f"({r_} reproducing, {n} in the support of D), {len(irows) - k} outside the run; {len(used)} families; "
+          f"total weight {sum(float(r['weight']) for r in irows):g}")
 
 
 if __name__ == "__main__":

@@ -813,12 +813,27 @@ def _I8(v):
     raise AssertionError("not two sides and the bases of two triangles")
 
 
+def line_fact(c, b, d):
+    """A positional fact: C, B, D in one straight line, B between C and D
+    (note 52). Only ever an input as a supposed fact inside a scope."""
+    return ["line", c + b + d]
+
+
+POSITIONAL_FACTS = {"line"}
+
+
 def _I13(v):
     """I.13: AB standing on CD at B (C, B, D in one straight line): the angles
-    ABC, ABD together equal two right angles."""
-    a, b, c, d = v
-    assert between(xy(c), xy(b), xy(d)) and not collinear(xy(a), xy(c), xy(d))
-    A, B, C, D = names(v)
+    ABC, ABD together equal two right angles. A fifth input, the supposed fact
+    that C, B, D are in one straight line, stands for reading it off the figure
+    (note 52; check.py admits it only as a scope's supposition)."""
+    a, b, c, d = v[:4]
+    A, B, C, D = names(v[:4])
+    if len(v) == 5:
+        assert v[4] in (line_fact(C, B, D), line_fact(D, B, C)), "not the supposed straight line"
+    else:
+        assert len(v) == 4 and between(xy(c), xy(b), xy(d))
+    assert not collinear(xy(a), xy(c), xy(b)) and not collinear(xy(a), xy(b), xy(d))
     return eq([ang(A, B, C), ang(A, B, D)], ["R", "R"])
 
 
@@ -1106,7 +1121,7 @@ _treg("I.4", _I4, 3, 2, _tri_by_tri)
 _treg("I.5", _I5, 1, 1, _tri_one)
 _treg("I.6", _I6, 1, 1, _tri_one)
 _treg("I.8", _I8, 3, 2, _tri_by_angle)
-reg("I.13", "infer", arity=4, run=_I13)
+reg("I.13", "infer", arity=None, run=_I13)
 reg("I.15", "infer", arity=5, run=_I15)
 reg("I.16", "infer", arity=4, run=_I16)
 _treg("I.18", _I18, 1, 1, _tri_one)
@@ -1288,6 +1303,37 @@ reg("g.state", "execute", arity=None, run=_state, gesture="state")
 
 # ---- recognitions: classifying the given figure (note 15 §7.12 item 3)
 
+def _sector(v):
+    """Where a straight line BY from B falls among the straight lines BX1, ...,
+    BXk drawn from B in order round it: on one of them ("BXj") or inside the
+    angle of two in turn ("XjBXj+1", the last with the first). Inputs B, Y, X1..Xk."""
+    B, Y, *X = v
+    assert len(X) >= 2 and all(is_point(p) for p in v)
+    b, y = xy(B), xy(Y)
+    for i, x in enumerate(X):
+        if on_ray(y, b, xy(x)):
+            return B["pt"] + x["pt"]
+    for i, x in enumerate(X):
+        z = X[(i + 1) % len(X)]
+        if inside_angle(y, xy(x), b, xy(z)):
+            return x["pt"] + B["pt"] + z["pt"]
+    raise AssertionError("the line falls nowhere among them")
+
+
+def _I32_cor1(v):
+    """I.32 Cor. 1: all the interior angles of a rectilineal figure, with four
+    right angles, are equal to twice as many right angles as the figure has
+    sides. Inputs the vertices in order round a figure with no re-entrant angle."""
+    n = len(v)
+    assert n >= 3 and all(is_point(p) for p in v)
+    m = [xy(p) for p in v]
+    turns = [cross(sub(m[(i + 1) % n], m[i]), sub(m[(i + 2) % n], m[(i + 1) % n])) for i in range(n)]
+    assert all(t > EPS for t in turns) or all(t < -EPS for t in turns), "not a figure without re-entrant angles"
+    N = names(v)
+    inner = [ang(N[i - 1], N[i], N[(i + 1) % n]) for i in range(n)]
+    return eq(inner + ["R"] * 4, ["R"] * (2 * n))
+
+
 def _between(v):
     """Of three straight lines from one point V, the one that lies inside the
     angle made by the other two. Inputs V, X, Y, Z; result the line, e.g. "VY"."""
@@ -1313,6 +1359,8 @@ def _on_line(v):
 
 
 reg("rec.between", "recognize", arity=4, run=_between)
+reg("rec.sector", "recognize", arity=None, run=_sector)
+reg("I.32.cor1", "infer", arity=None, run=_I32_cor1)
 reg("rec.on_line", "recognize", arity=None, run=_on_line)
 
 
@@ -1615,6 +1663,53 @@ def _divides_through(have, m, fig, through):
     return False
 
 
+def _angles_in_turn(have, m, given, c, b, d, rights):
+    """Some fact of the result says that the angles made in turn at b by the given
+    straight lines from b equal two right angles (from bc round to bd, through the
+    side where the other given points lie) or four (all round b)."""
+    others = sorted((k for k in given if k not in (b, c, d)),
+                    key=lambda k: math.atan2(given[k][1] - given[b][1], given[k][0] - given[b][0]))
+    if rights == "four":
+        ring = others
+        want = [ang(ring[i], b, ring[(i + 1) % len(ring)]) for i in range(len(ring))]
+        n = 4
+    else:
+        u = sub(given[c], given[b])
+        key = lambda k: math.atan2(cross(u, sub(given[k], given[b])), dot(u, sub(given[k], given[b])))
+        if not all(cross(u, sub(given[k], given[b])) > 0 for k in others) and \
+           not all(cross(u, sub(given[k], given[b])) < 0 for k in others):
+            return False
+        ring = [c] + sorted(others, key=lambda k: abs(key(k))) + [d]
+        want = [ang(ring[i], b, ring[i + 1]) for i in range(len(ring) - 1)]
+        n = 2
+    return eq(want, ["R"] * n) in have
+
+
+def _exterior_angles(have, m, given, made):
+    """Some fact of the result says that the exterior angles of the figure whose
+    corners are the given points, in order of their letters, together equal four
+    right angles, each exterior angle read at a point made on a side produced."""
+    V = sorted(given)
+    n = len(V)
+    for f in have:
+        e = eq_sides(f)
+        if not e:
+            continue
+        for x, y in (e, e[::-1]):
+            if y != ["R"] * 4 or len(x) != n:
+                continue
+            ok = True
+            for i in range(n):
+                a, v, c = V[i], V[(i + 1) % n], V[(i + 2) % n]
+                hit = [t for t in x if t[0] == "a" and letters(t)[1] == v and c in letters(t)[::2]
+                       and (set(letters(t)[::2]) - {c}) <= made
+                       and between(m[a], m[v], m[(set(letters(t)[::2]) - {c}).pop()])]
+                ok = ok and len(hit) == 1
+            if ok:
+                return True
+    return False
+
+
 def _where(kind, args, m):
     """Where a point the trace constructs must be (families.json "construct")."""
     if kind == "made":            # any point a step produces
@@ -1666,7 +1761,14 @@ def _family_check(g, params, r, family=None, steps=None):
     if isinstance(goal, dict) and "any" in goal:      # equivalent statements of the one result
         return bool(have) and any(all(norm(f) in have for f in alt) for alt in goal["any"])
     if isinstance(goal, dict):
-        return goal["pred"] == "divides_through" and _divides_through(have, m, *goal["args"])
+        given = {k: tuple(v["at"]) for k, v in g.items() if is_point(v)}
+        if goal["pred"] == "divides_through":
+            return _divides_through(have, m, *goal["args"])
+        if goal["pred"] == "angles_in_turn":
+            return _angles_in_turn(have, m, given, *goal["args"])
+        if goal["pred"] == "exterior_angles":
+            return _exterior_angles(have, m, given, made - set(given))
+        return False
     return bool(have) and all(norm(f) in have for f in goal)
 
 

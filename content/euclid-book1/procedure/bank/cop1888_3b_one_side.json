@@ -1,0 +1,182 @@
+{
+ "id": "cop1888_3b_one_side",
+ "family": "angles_on_one_side_two_right",
+ "item": "COP-2C 1888-12 Pupils' 3b",
+ "params": {
+  "k": 3,
+  "th1": 35,
+  "th2": 80,
+  "th3": 130,
+  "turn_deg": 10
+ },
+ "givens": {
+  "C": {
+   "pt": "C",
+   "at": [
+    0.207504557,
+    0.330410827
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.502946883,
+    0.38250528
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.798389209,
+    0.434599734
+   ]
+  },
+  "A": {
+   "pt": "A",
+   "at": [
+    0.27313355,
+    0.575341563
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.502946883,
+    0.68250528
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.715078917,
+    0.594637315
+   ]
+  },
+  "sCD": {
+   "seg": "CD"
+  },
+  "sBA": {
+   "seg": "AB"
+  },
+  "sBE": {
+   "seg": "BE"
+  },
+  "sBF": {
+   "seg": "BF"
+  }
+ },
+ "traces": [
+  {
+   "method": "adjacent_angles",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.13",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABC",
+       "a:ABD"
+      ]
+     ],
+     "reason": "BA stands on the straight line CD: the angles CBA and ABD together equal two right angles"
+    },
+    {
+     "id": "s2",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:D",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABD"
+      ],
+      [
+       "a:ABE",
+       "a:DBE"
+      ]
+     ],
+     "reason": "BE lies inside the angle ABD, so that angle is made up of ABE and EBD"
+    },
+    {
+     "id": "s3",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s1",
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABC",
+       "a:ABE",
+       "a:DBE"
+      ]
+     ],
+     "reason": "write the angle ABD as its two parts"
+    },
+    {
+     "id": "s4",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:E",
+      "given:B",
+      "given:D",
+      "given:F"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DBE"
+      ],
+      [
+       "a:DBF",
+       "a:EBF"
+      ]
+     ],
+     "reason": "BF lies inside the angle EBD, so that angle is made up of EBF and FBD"
+    },
+    {
+     "id": "s5",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABC",
+       "a:ABE",
+       "a:DBF",
+       "a:EBF"
+      ]
+     ],
+     "reason": "write the angle EBD as its two parts"
+    }
+   ]
+  }
+ ]
+}

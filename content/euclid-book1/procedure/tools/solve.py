@@ -1001,34 +1001,6 @@ def isosceles_equal(params):
     return g, [("same_base_same_parallels", t)]
 
 
-# ---------------------------------------------------------------- supplements_of_same_angle_equal
-
-@solver("supplements_of_same_angle_equal")
-def supplements_equal(params):
-    kind, a, t1, t2 = params["kind"], params["angle_deg"], params["turn1_deg"], params["turn2_deg"]
-    total = 90 if kind == "complementary" else 180
-    rights = ["R"] if kind == "complementary" else ["R", "R"]
-    L = 0.12
-
-    def angle_at(names_, vertex, deg, turn, cx, cy):
-        x, v, z = names_
-        th1, th2 = math.radians(turn), math.radians(turn + deg)
-        return {x: pt(x, cx + L * math.cos(th1), cy + L * math.sin(th1)), v: pt(v, cx, cy),
-                z: pt(z, cx + L * math.cos(th2), cy + L * math.sin(th2))}
-    g = {}
-    g.update(angle_at("ABC", "B", total - a, t1, 0.2, 0.5))
-    g.update(angle_at("DEF", "E", total - a, t2, 0.5, 0.5))
-    g.update(angle_at("GHK", "H", a, 0, 0.8, 0.5))
-    g.update(segs("AB", "BC", "DE", "EF", "GH", "HK"))
-    g.update(h1=eq([ang("A", "B", "C"), ang("G", "H", "K")], rights), h2=eq([ang("D", "E", "F"), ang("G", "H", "K")], rights),
-             goal=eq([ang("A", "B", "C")], [ang("D", "E", "F")]))
-    t = Trace(g)
-    s1 = t.step("ax.trans", [t.g("h1"), t.g("h2")], f"ABC with GHK and DEF with GHK both make {'one right angle' if len(rights) == 1 else 'two right angles'}, so they are equal")
-    t.step("ax.cancel", [s1], "take the common angle GHK from both: ABC equals DEF")
-    t.case = kind
-    return g, [("common_angle", t)]
-
-
 # ---------------------------------------------------------------- equiangular_is_equilateral
 
 def _after_I6(t, hyp, V, W, U, reason_pair):
@@ -1198,6 +1170,238 @@ def square_midpoints(params):
                side=[P.sq("E", "F"), P.sq("F", "G"), P.sq("G", "H"), P.sq("H", "E")])
     t.step("ax.trans", [x, whole], "both are eight times the square on AE: the squares on EF, FG, GH, HE together are twice the square ABCD")
     return g, [("four_squares", t)]
+
+
+# ---------------------------------------------------------------- corollaries read in editions that print them without proof
+
+def produced_point(t, A, B, name, k=0.12):
+    """Produce AB beyond B and take a point `name` on the part produced."""
+    a, b = t.coords[A.value["pt"]], t.coords[B.value["pt"]]
+    d = math.dist(a, b)
+    r = t.step("g.produce", [A, B], f"produce {A.value['pt']}{B.value['pt']} beyond {B.value['pt']}")
+    return t.step("g.point", [r, A, B], f"take a point {name} on {A.value['pt']}{B.value['pt']} produced",
+                  result=pt(name, b[0] + k * (b[0] - a[0]) / d, b[1] + k * (b[1] - a[1]) / d))
+
+
+def chain_one_side(t, first, B, C, D, Xs, X_names, c_, d_):
+    """I.13 on the first line, then each later line splits the angle beyond it:
+    the angles C B X1, X1 B X2, ..., Xk B D together equal two right angles."""
+    s = t.step("I.13", [first, B, C, D], f"B{X_names[0]} stands on the straight line {c_}{d_}: the angles {c_}B{X_names[0]} and {X_names[0]}B{d_} together equal two right angles")
+    for j in range(len(Xs) - 1):
+        a, b = X_names[j], X_names[j + 1]
+        sp = t.step("fig.ang_sum", [Xs[j], B, D, Xs[j + 1]], f"B{b} lies inside the angle {a}B{d_}, so that angle is made up of {a}B{b} and {b}B{d_}")
+        s = t.step("ax.subst", [s, sp], f"write the angle {a}B{d_} as its two parts", out=ang(a, "B", d_))
+    return s
+
+
+POOL = "AEFGHIJKLMNOPQSTUVWXYZ"   # letters for the lines from B (C, B, D and R are taken)
+
+
+@solver("angles_on_one_side_two_right")
+def one_side(params):
+    k = params["k"]
+    th = [params[f"th{i + 1}"] for i in range(k)]
+    names_ = list(POOL[:k])
+    L = 0.3
+    pts = [("C", (-L, 0)), ("B", (0, 0)), ("D", (L, 0))]
+    pts += [(n, (L * math.cos(math.radians(a)), L * math.sin(math.radians(a)))) for n, a in zip(names_, sorted(th, reverse=True))]
+    g = place(pts, params["turn_deg"])
+    g.update(segs("CD", *("B" + n for n in names_)))
+    t = Trace(g)
+    B, C, D = t.g("B"), t.g("C"), t.g("D")
+    Xs = [t.g(n) for n in names_]
+    chain_one_side(t, Xs[0], B, C, D, Xs, names_, "C", "D")
+    return g, [("adjacent_angles", t)]
+
+
+@solver("intersecting_lines_four_right")
+def intersecting(params):
+    a = math.radians(params["angle_deg"])
+    g = place([("E", (0, 0)), ("A", (-params["EA"], 0)), ("B", (params["EB"], 0)),
+               ("C", (params["EC"] * math.cos(a), params["EC"] * math.sin(a))),
+               ("D", (-params["ED"] * math.cos(a), -params["ED"] * math.sin(a)))], params["turn_deg"])
+    g.update(segs("AB", "CD"))
+    t = Trace(g)
+    A, B, C, D, E = (t.g(x) for x in "ABCDE")
+    s1 = t.step("I.13", [C, E, A, B], "CE stands on the straight line AB: the angles CEA and CEB together equal two right angles")
+    s2 = t.step("I.13", [D, E, A, B], "DE stands on the straight line AB: the angles DEA and DEB together equal two right angles")
+    t.step("ax.add", [s1, s2], "add: the four angles about E together equal four right angles",
+           side=[ang("A", "E", "C"), ang("C", "E", "B"), ang("B", "E", "D"), ang("D", "E", "A")])
+    return g, [("adjacent_angles", t)]
+
+
+@solver("angles_about_point_four_right")
+def about_point(params):
+    k = params["k"]
+    th = sorted(params[f"th{i + 1}"] for i in range(k))
+    names_ = list(POOL[:k])
+    L = 0.3
+    g = place([("B", (0, 0))] + [(n, (L * math.cos(math.radians(a)), L * math.sin(math.radians(a)))) for n, a in zip(names_, th)],
+              params["turn_deg"])
+    g.update(segs(*("B" + n for n in names_)))
+    t = Trace(g)
+    B = t.g("B")
+    X = {n: t.g(n) for n in names_}
+    Y = produced_point(t, X[names_[0]], B, "D")
+    where = t.step("rec.sector", [B, Y] + [X[n] for n in names_], f"see where {names_[0]}B produced falls among the other lines",
+                   decision=(["B" + n for n in names_[1:]] + [names_[j] + "B" + names_[(j + 1) % k] for j in range(1, k)],
+                             f"where {names_[0]}B produced falls: on one of the lines, or between two of them")).value
+    x1 = names_[0]
+    if where.startswith("B"):
+        # X1 B produced falls on the line BXj: X1 B Xj is one straight line
+        j = names_.index(where[1])
+        left, right, far = names_[1:j], names_[j + 1:], where[1]
+        s1 = chain_one_side(t, X[left[0]], B, X[x1], X[far], [X[n] for n in left], left, x1, far)
+        s2 = chain_one_side(t, X[right[0]], B, X[far], X[x1], [X[n] for n in right], right, far, x1)
+        t.step("ax.add", [s1, s2], "add: the angles on both sides of the straight line together equal four right angles",
+               side=sorted([ang(p, "B", q) for p, q in zip(names_, names_[1:] + [x1])]))
+        t.case = "on a line"
+        return g, [("produce_one_line", t)]
+    j = names_.index(where[0])
+    left = names_[1:j + 1]           # the lines on one side of X1 D, in order from X1
+    right = names_[j + 1:]            # the lines on the other side, in order from D
+    s1 = chain_one_side(t, X[left[0]], B, X[x1], Y, [X[n] for n in left], left, x1, "D")
+    s2 = chain_one_side(t, X[right[0]], B, Y, X[x1], [X[n] for n in right], right, "D", x1)
+    a, b = left[-1], right[0]
+    sp = t.step("fig.ang_sum", [X[a], B, X[b], Y], f"BD lies inside the angle {a}B{b}, so that angle is made up of {a}BD and DB{b}")
+    x = t.step("ax.add", [s1, s2], "add: the angles on both sides of the straight line together equal four right angles",
+               side=sorted([ang(p, "B", q) for p, q in zip([x1] + left[:-1], left)] + [ang(a, "B", "D"), ang("D", "B", b)]
+                           + [ang(p, "B", q) for p, q in zip(right, right[1:] + [x1])]))
+    t.step("ax.subst", [x, sp], f"the angles {a}BD and DB{b} together make the angle {a}B{b}", out=ang(a, "B", "D"))
+    t.case = "between two lines"
+    return g, [("produce_one_line", t)]
+
+
+@solver("exterior_angles_four_right")
+def exterior_angles(params):
+    n = params["n"]
+    V = "ABCDEFGHIJKLM"[:n]
+    Pn = "NOPQSTUVWXYZ"[:n]
+    g = place([(V[i], (params[f"x{i + 1}"], params[f"y{i + 1}"])) for i in range(n)], params["turn_deg"])
+    g.update(segs(*(V[i] + V[(i + 1) % n] for i in range(n))))
+    t = Trace(g)
+    v = [t.g(x) for x in V]
+    facts = []
+    for i in range(n):
+        a, b, c = V[i], V[(i + 1) % n], V[(i + 2) % n]
+        p = produced_point(t, v[i], v[(i + 1) % n], Pn[i])
+        facts.append(t.step("I.13", [v[(i + 2) % n], v[(i + 1) % n], v[i], p],
+                            f"{c}{b} stands on the straight line {a}{Pn[i]}: the interior angle {a}{b}{c} and the exterior angle {c}{b}{Pn[i]} together equal two right angles"))
+    x = facts[0]
+    side = list(facts[0].value[1] if facts[0].value[1] != ["R", "R"] else facts[0].value[2])
+    for f in facts[1:]:
+        side = side + [q for q in (f.value[1] if f.value[1] != ["R", "R"] else f.value[2])]
+        x = t.step("ax.add", [x, f], "add the angles at the next corner", side=side)
+    c1 = t.step("I.32.cor1", v, "all the interior angles of the figure, with four right angles, equal twice as many right angles as the figure has sides")
+    y = t.step("ax.trans", [x, c1], "both equal twice as many right angles as the figure has sides")
+    t.step("ax.cancel", [y], "take the interior angles from both: the exterior angles together equal four right angles")
+    return g, [("interior_and_exterior", t)]
+
+
+@solver("supplemental_angles_two_right")
+def supplemental(params):
+    a = math.radians(params["angle_deg"])
+    g = place([("B", (0, 0)), ("C", (params["BC"], 0)), ("D", (-params["BD"], 0)),
+               ("A", (params["BA"] * math.cos(a), params["BA"] * math.sin(a)))], params["turn_deg"])
+    g.update(segs("CD", "AB"))
+    t = Trace(g)
+    A, B, C, D = (t.g(x) for x in "ABCD")
+    t.step("I.13", [A, B, C, D], "AB stands on the straight line CD: the angles ABC and ABD together equal two right angles")
+    return g, [("one_proposition", t)]
+
+
+@solver("bisector_bisects_reentrant")
+def bisector_reentrant(params):
+    a = math.radians(params["angle_deg"])
+    L = 0.3
+    g = place([("A", (0, 0)), ("B", (L, 0)), ("C", (L * math.cos(a), L * math.sin(a))),
+               ("D", (L * math.cos(a / 2), L * math.sin(a / 2)))], params["turn_deg"])
+    g.update(segs("AB", "AC", "AD"))
+    g.update(h1=eq([ang("B", "A", "D")], [ang("D", "A", "C")]))
+    t = Trace(g)
+    A, B, C, D = (t.g(x) for x in "ABCD")
+    E = produced_point(t, D, A, "E")
+    s1 = t.step("I.13", [B, A, D, E], "AB stands on the straight line DE: the angles BAD and BAE together equal two right angles")
+    s2 = t.step("I.13", [C, A, D, E], "AC stands on the straight line DE: the angles CAD and CAE together equal two right angles")
+    s3 = t.step("ax.trans", [s1, s2], "both equal two right angles")
+    s4 = t.step("ax.subst", [s3, t.g("h1")], "put the angle DAC for its equal BAD", out=ang("B", "A", "D"))
+    t.step("ax.cancel", [s4], "take the angle DAC from both: the angle BAE equals the angle CAE, so AE bisects the re-entrant angle")
+    return g, [("produce_the_bisector", t)]
+
+
+@solver("bisectors_of_supplements_right")
+def bisectors_supplements(params):
+    a = math.radians(params["angle_deg"])
+    L = 0.3
+    g = place([("B", (0, 0)), ("C", (L, 0)), ("D", (-L, 0)), ("A", (L * math.cos(a), L * math.sin(a))),
+               ("E", (L * math.cos(a / 2), L * math.sin(a / 2))),
+               ("F", (L * math.cos((a + math.pi) / 2), L * math.sin((a + math.pi) / 2)))], params["turn_deg"])
+    g.update(segs("CD", "AB", "BE", "BF"))
+    g.update(h1=eq([ang("A", "B", "E")], [ang("E", "B", "C")]), h2=eq([ang("A", "B", "F")], [ang("F", "B", "D")]))
+    t = Trace(g)
+    A, B, C, D, E, F = (t.g(x) for x in "ABCDEF")
+    s1 = t.step("I.13", [A, B, C, D], "AB stands on the straight line CD: the angles ABC and ABD together equal two right angles")
+    s2 = t.step("fig.ang_sum", [A, B, C, E], "BE lies inside the angle ABC, so that angle is made up of ABE and EBC")
+    s3 = t.step("fig.ang_sum", [A, B, D, F], "BF lies inside the angle ABD, so that angle is made up of ABF and FBD")
+    x = t.step("ax.subst", [s1, s2], "write the angle ABC as its two parts", out=ang("A", "B", "C"))
+    x = t.step("ax.subst", [x, s3], "write the angle ABD as its two parts", out=ang("A", "B", "D"))
+    x = t.step("ax.subst", [x, t.g("h1")], "put the angle ABE for its equal EBC", out=ang("E", "B", "C"))
+    x = t.step("ax.subst", [x, t.g("h2")], "put the angle ABF for its equal FBD", out=ang("F", "B", "D"))
+    h = t.step("ax.halves", [x], "halves of equals: ABE and ABF together equal one right angle")
+    s4 = t.step("fig.ang_sum", [E, B, F, A], "BA lies inside the angle EBF, so that angle is made up of EBA and ABF")
+    t.step("ax.trans", [s4, h], "so the angle EBF is a right angle")
+    return g, [("halves_of_two_right", t)]
+
+
+@solver("half_difference_of_supplements")
+def half_difference(params):
+    a = math.radians(90 - params["angle_deg"])     # the line BA, angle_deg from BE towards BD
+    L = 0.3
+    g = place([("B", (0, 0)), ("C", (-L, 0)), ("D", (L, 0)), ("E", (0, L)),
+               ("A", (L * math.cos(a), L * math.sin(a)))], params["turn_deg"])
+    g.update(segs("CD", "BE", "BA"))
+    g.update(h1=eq([ang("C", "B", "E")], ["R"]), h2=eq([ang("E", "B", "D")], ["R"]))
+    t = Trace(g)
+    A, B, C, D, E = (t.g(x) for x in "ABCDE")
+    s1 = t.step("fig.ang_sum", [C, B, A, E], "BE lies inside the angle CBA, so that angle is made up of CBE and EBA")
+    s2 = t.step("ax.subst", [s1, t.g("h1")], "the angle CBE is a right angle", out=ang("C", "B", "E"))
+    s3 = t.step("fig.ang_sum", [E, B, D, A], "BA lies inside the angle EBD, so that angle is made up of EBA and ABD")
+    s4 = t.step("ax.subst", [s3, t.g("h2")], "the angle EBD is a right angle", out=ang("E", "B", "D"))
+    t.step("ax.subst", [s2, s4], "put the angles EBA and ABD for the right angle: CBA is ABD and twice EBA, so EBA is half the difference of CBA and ABD",
+           out="R")
+    return g, [("perpendicular_splits", t)]
+
+
+@solver("no_common_segment")
+def no_common_segment(params):
+    a = math.radians(params["angle_deg"])
+    L = 0.3
+    g = place([("A", (-L, 0)), ("B", (0, 0)), ("C", (L, 0)),
+               ("D", (params["BD"] * math.cos(a), params["BD"] * math.sin(a)))], params["turn_deg"])
+    g.update(segs("AC", "BD"))
+    t = Trace(g)
+    A, B, C, D = (t.g(x) for x in "ABCD")
+    b = t.coords["B"]
+    e = (a + math.pi) / 2                       # between BD and BA
+    u = (t.coords["C"][0] - b[0], t.coords["C"][1] - b[1])
+    r = math.atan2(u[1], u[0])
+    E = t.step("g.point", [], "take any point E on the same side of AC as D, beyond BD from C",
+               result=pt("E", b[0] + 0.2 * math.cos(r + e), b[1] + 0.2 * math.sin(r + e)))
+    t.step("g.join", [B, E], "join BE")
+    s0 = t.step("I.13", [E, B, A, C], "EB stands on the straight line AC: the angles EBA and EBC together equal two right angles")
+    sup = P.line_fact("A", "B", "D")
+    fig = {"A": pt("A", -0.4, 0), "B": pt("B", 0, 0), "C": pt("C", 0.4, 0), "D": pt("D", 0.4, 0.15), "E": pt("E", -0.1, 0.4)}
+
+    def argue(sub, s_, args):
+        A_, B_, C_, D_, E_ = (sub.g(x) for x in "ABCDE")
+        s1 = sub.step("I.13", [E_, B_, A_, D_, s_], "if ABD were a straight line, EB standing on it would make the angles EBA and EBD together equal two right angles")
+        s2 = sub.step("ax.trans", [args[0], s1], "both equal two right angles")
+        s3 = sub.step("ax.cancel", [s2], "take the angle EBA from both: the angle EBC equals the angle EBD")
+        s4 = sub.step("fig.ang_sum", [E_, B_, C_, D_], "BD lies inside the angle EBC, so that angle is made up of EBD and DBC")
+        s5 = sub.step("ax.whole_part_sum", [s4], "the whole angle EBC is greater than its part EBD")
+        sub.step("ax.absurd", [s3, pick(s5, gt([ang("E", "B", "C")], [ang("E", "B", "D")]))], "the less equal to the greater, which is impossible")
+    t.suppose(sup, fig, [s0], "suppose ABD were also a straight line, so that the straight lines ABC and ABD had the common segment AB", argue)
+    return g, [("whole_and_part", t)]
 
 
 def main():

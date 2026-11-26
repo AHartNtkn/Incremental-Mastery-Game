@@ -56,6 +56,8 @@ The subject supplies its productions as Python in procedure/productions.py:
   CHECKERS = {checker name: callable(givens, params, result) -> bool}; a checker
              that takes `family` and `steps` keywords also receives the family's
              declaration and the trace (so the goal comes from the declaration)
+  POSITIONAL_FACTS = optional set of fact kinds that state positions (note 52);
+             such a fact may be an input only as a scope's supposition (arg:0)
 
 Usage:  python3 procedure/check.py content/<subject> [--stage translate]
         Steps 1-4 must pass before the translation is built; interfaces
@@ -260,6 +262,12 @@ class Checker:
                     else:
                         self.fail(f"Trace: {at} input '{ref}#{comp}' names no component of that value")
                         vals[-1] = None
+                v = vals[-1] if len(vals) > n0 else None
+                if isinstance(v, list) and v and isinstance(v[0], str) and v[0] in getattr(P, "POSITIONAL_FACTS", ()) \
+                        and not (kind == "arg" and name == "0" and scope_figure is not None):
+                    # note 52 P2-P3: a fact about positions stands for the figure only as
+                    # the supposition of a scope; everywhere else positions are read
+                    self.fail(f"Trace: {at} takes the positional fact {v} as an input; only a scope's supposition (arg:0) may stand for the figure (note 52)")
             kind = st.get("kind", "op")
             if kind == "suppose":
                 exp, fig, sup = st.get("expansion"), st.get("figure"), st.get("supposed")

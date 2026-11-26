@@ -48,6 +48,10 @@ A trace step (§7.16 rules 1, 8–12):
   k-th input and `fig:<name>` a point of the figure; nothing else from
   outside may be an input. The expansion ends in a production registered
   with `contradiction=True`, and the step's result is `["not", supposed]`.
+  When the supposed fact is a position the figure cannot show
+  ([note 52](../docs/theory/52-supposing-a-position-resolution.md)), a recognition
+  inside may take it as `arg:0` instead of reading the figure; a value of a
+  kind in the subject's `POSITIONAL_FACTS` is accepted from no other input.
 
 ## The checks
 

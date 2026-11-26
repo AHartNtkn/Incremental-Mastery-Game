@@ -7,8 +7,10 @@ Usage (from this folder):
 
 Writes editions.tsv (every edition of Book I in the stored search, its date,
 and whether it is admissible for each publisher) and matches.tsv (each
-reproducing part against each admissible edition of its publisher). Exits 1
-if any edition or pair is left undecided.
+reproducing part against each admissible edition of its publisher), and lists
+the parts read as differing in some admissible edition: those are not
+reproducing, and forms.json must class them N. Exits 1 if any edition or pair
+is left undecided.
 
 Editions. An edition of the text is a document of the stored search
 (results_ab.tsv, results_c.tsv) whose title names Euclid and which prints
@@ -249,7 +251,7 @@ def main(corpus):
             fh.write("\t".join(row) + "\n")
         for ident, why in dropped:
             fh.write(f"{ident}\t\t(left out: {why})\t\t\t\t\n")
-    open_ = []
+    open_, differs = [], []
     with open(os.path.join(HERE, "matches.tsv"), "w") as fh:
         fh.write("part\tedition\tresult\tcoverage\twindow\n")
         for r in csv.DictReader(open(os.path.join(DOM, "items.csv"))):
@@ -263,7 +265,7 @@ def main(corpus):
                 if h:
                     fh.write(f"{key}\t{ident}\t{h[0]} (read)\t\t{h[1]}\n")
                     if h[0] != "match":
-                        open_.append((key, ident, "differs: " + h[1]))
+                        differs.append((key, ident, h[1]))
                     continue
                 if k == "prop":
                     cov, i = t.find(r["text"])
@@ -285,7 +287,15 @@ def main(corpus):
         print("  flagged:", *x)
     for x in open_:
         print("  open:", *x)
-    return not (open_ or flagged)
+    # a read 'differs' is decided: the part is not reproducing (H4: one admissible
+    # edition without a match makes it using or new), so its class must be N
+    rows = {f"{r['source']} {r['year']} {r['item']}{r['part']}": r["class"]
+            for r in csv.DictReader(open(os.path.join(DOM, "items.csv")))}
+    print(f"{len({k for k, _, _ in differs})} parts differ in some admissible edition and are N:")
+    for k in sorted({k for k, _, _ in differs}):
+        print("  N:", k, "|", "; ".join(i for kk, i, _ in differs if kk == k),
+              "" if rows.get(k) == "N" else "<- still classed " + rows.get(k, "?"))
+    return not (open_ or flagged or any(rows.get(k) != "N" for k, _, _ in differs))
 
 
 if __name__ == "__main__":

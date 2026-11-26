@@ -72,6 +72,23 @@ class PlantedViolations(unittest.TestCase):
         self.edit("bank/p1.json", lambda d: self._suppose(d, result=["x"]))
         self.assertFails("not the negation of the supposed fact")
 
+    # note 52: a positional fact stands for the figure only as a scope's supposition
+    def _positional(self, d, ref):
+        d["givens"]["pos"] = ["x"]
+        self._suppose(d, last_rule="no_such_rule", inputs=[ref, ref])
+        if ref == "arg:1":
+            d["traces"][0]["steps"][0]["inputs"] = ["given:pos"]
+
+    def test_positional_fact_carried_in(self):
+        (self.p / "productions.py").write_text((self.p / "productions.py").read_text() + "\nPOSITIONAL_FACTS = {'x'}\n")
+        self.edit("bank/p1.json", lambda d: self._positional(d, "arg:1"))
+        self.assertFails("only a scope's supposition (arg:0)")
+
+    def test_positional_fact_supposed(self):
+        (self.p / "productions.py").write_text((self.p / "productions.py").read_text() + "\nPOSITIONAL_FACTS = {'x'}\n")
+        self.edit("bank/p1.json", lambda d: self._positional(d, "arg:0"))
+        self.assertFalse(any("note 52" in x for x in self.errs()))
+
     def prod_edit(self, old, new):
         f = self.p / "productions.py"
         src = f.read_text()

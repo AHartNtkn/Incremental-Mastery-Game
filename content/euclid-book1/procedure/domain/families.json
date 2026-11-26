@@ -1854,40 +1854,436 @@
   ]
  },
  {
-  "id": "supplements_of_same_angle_equal",
+  "id": "angles_on_one_side_two_right",
+  "kind": "proof",
+  "givens": [
+   "B",
+   "C",
+   "D",
+   "X1..Xk (letters AEFGHIJKLMNOPQSTUVWXYZ)"
+  ],
+  "requested": "several straight lines drawn from a point B of the straight line CD, all on one side of it: the angles they make in turn, from BC round to BD, together equal two right angles",
+  "params": {
+   "k": {
+    "values": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "th1": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "th2": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "th3": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "th4": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "th5": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "th6": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "th7": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "th8": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "th9": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "th10": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "th11": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "th12": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "th13": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "th14": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "th15": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "th16": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "th17": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "th18": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "th19": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "th20": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "th21": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "th22": {
+    "range": [
+     1,
+     179
+    ]
+   }
+  },
+  "constraints": [
+   "only th1..thk are read; the k directions (degrees from BD) differ pairwise by at least 1 degree (no angle of the figure less than 1 degree, the box rule of DOMAIN.md)",
+   "k is bounded by the letters of the figure: one capital per line, C, B, D and R being taken; the wording allows any number"
+  ],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [],
+  "goal": {
+   "pred": "angles_in_turn",
+   "args": [
+    "C",
+    "B",
+    "D",
+    "two"
+   ]
+  }
+ },
+ {
+  "id": "intersecting_lines_four_right",
   "kind": "proof",
   "givens": [
    "A",
    "B",
    "C",
    "D",
-   "E",
-   "F",
-   "G",
-   "H",
-   "K"
+   "E"
   ],
-  "requested": "angles which are complementary to the same angle, or supplementary to the same angle, are equal: with ABC and GHK together equal to one right angle (or two), and DEF and GHK together equal to the same, ABC equals DEF",
+  "requested": "two straight lines AB and CD cut one another at E: the four angles they make at E together equal four right angles",
   "params": {
-   "kind": {
-    "values": [
-     "complementary",
-     "supplementary"
-    ]
-   },
    "angle_deg": {
     "range": [
      1,
-     89
+     179
     ]
    },
-   "turn1_deg": {
+   "EA": {
+    "range": [
+     0.1,
+     0.5
+    ]
+   },
+   "EB": {
+    "range": [
+     0.1,
+     0.5
+    ]
+   },
+   "EC": {
+    "range": [
+     0.1,
+     0.5
+    ]
+   },
+   "ED": {
+    "range": [
+     0.1,
+     0.5
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   }
+  },
+  "constraints": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [],
+  "goal": [
+   [
+    "=",
+    [
+     "R",
+     "R",
+     "R",
+     "R"
+    ],
+    [
+     "a:AEC",
+     "a:AED",
+     "a:BEC",
+     "a:BED"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "angles_about_point_four_right",
+  "kind": "proof",
+  "givens": [
+   "B",
+   "X1..Xk (letters AEFGHIJKLMNOPQSTUVWXYZ)"
+  ],
+  "requested": "any number of straight lines drawn from one point B: the angles they make in turn all round B together equal four right angles",
+  "params": {
+   "k": {
+    "values": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22
+    ]
+   },
+   "turn_deg": {
     "range": [
      0,
      360
     ]
    },
-   "turn2_deg": {
+   "th1": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "th2": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "th3": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "th4": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "th5": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "th6": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "th7": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "th8": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "th9": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "th10": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "th11": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "th12": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "th13": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "th14": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "th15": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "th16": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "th17": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "th18": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "th19": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "th20": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "th21": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "th22": {
     "range": [
      0,
      360
@@ -1895,62 +2291,451 @@
    }
   },
   "constraints": [
-   "for 'complementary' the given angle is acute (in [1, 89]); for 'supplementary' it may be any angle less than two right angles, so angle_deg is read on [1, 179]"
+   "only th1..thk are read; taken in order round B, each angle between one line and the next is between 1 and 179 degrees (the box rule of DOMAIN.md; an angle is less than two right angles)",
+   "k is bounded by the letters of the figure: one capital per line, B, C, D and R being taken; the wording allows any number"
   ],
   "fixed": {},
   "checker": "family",
   "method": null,
-  "hyp": {
-   "by": "kind",
-   "cases": {
-    "supplementary": [
-     [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "a:ABC",
-       "a:GHK"
-      ]
-     ],
-     [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "a:DEF",
-       "a:GHK"
-      ]
-     ]
-    ],
-    "complementary": [
-     [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:ABC",
-       "a:GHK"
-      ]
-     ],
-     [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:DEF",
-       "a:GHK"
-      ]
-     ]
+  "hyp": [],
+  "goal": {
+   "pred": "angles_in_turn",
+   "args": [
+    null,
+    "B",
+    null,
+    "four"
+   ]
+  },
+  "construct": {
+   "D": [
+    "made"
+   ]
+  }
+ },
+ {
+  "id": "exterior_angles_four_right",
+  "kind": "proof",
+  "givens": [
+   "A..",
+   "(the n corners, lettered from A in order round the figure)"
+  ],
+  "requested": "given I.32, the exterior angles of a rectilineal figure, made by producing its sides in turn in the same direction, together equal four right angles",
+  "params": {
+   "n": {
+    "values": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "x1": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "y1": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "x2": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "y2": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "x3": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "y3": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "x4": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "y4": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "x5": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "y5": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "x6": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "y6": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "x7": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "y7": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "x8": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "y8": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "x9": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "y9": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "x10": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "y10": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "x11": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "y11": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "x12": {
+    "range": [
+     0,
+     1
+    ]
+   },
+   "y12": {
+    "range": [
+     0,
+     1
     ]
    }
   },
+  "constraints": [
+   "only the first n corners are read; taken in order they make a figure with no re-entrant angle, every interior angle between 1 and 179 degrees (the box rule of DOMAIN.md)",
+   "n is bounded by the letters of the figure: a corner and a point on each produced side, two capitals per side, R left out; the wording allows any number of sides"
+  ],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [],
+  "goal": {
+   "pred": "exterior_angles",
+   "args": []
+  },
+  "construct_note": "the item instructs the sides to be produced, so the trace produces each and takes a point on the part produced"
+ },
+ {
+  "id": "supplemental_angles_two_right",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "requested": "supplemental angles (two angles at a point whose outer arms make one straight line) together equal two right angles: AB standing on CD at B, the angles ABC and ABD",
+  "params": {
+   "angle_deg": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "BA": {
+    "range": [
+     0.1,
+     0.5
+    ]
+   },
+   "BC": {
+    "range": [
+     0.1,
+     0.5
+    ]
+   },
+   "BD": {
+    "range": [
+     0.1,
+     0.5
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   }
+  },
+  "constraints": [],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [],
+  "goal": [
+   [
+    "=",
+    [
+     "R",
+     "R"
+    ],
+    [
+     "a:ABC",
+     "a:ABD"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "bisector_bisects_reentrant",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "requested": "AD bisects the angle BAC: DA produced to E bisects the re-entrant angle at A, so the angles BAE and CAE are equal",
+  "params": {
+   "angle_deg": {
+    "range": [
+     2,
+     178
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   }
+  },
+  "constraints": [
+   "angle_deg is the angle BAC; each half is at least 1 degree (the box rule of DOMAIN.md)"
+  ],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "=",
+    [
+     "a:BAD"
+    ],
+    [
+     "a:CAD"
+    ]
+   ]
+  ],
+  "goal": [
+   [
+    "=",
+    [
+     "a:BAE"
+    ],
+    [
+     "a:CAE"
+    ]
+   ]
+  ],
+  "construct": {
+   "E": [
+    "made"
+   ]
+  }
+ },
+ {
+  "id": "bisectors_of_supplements_right",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "requested": "AB stands on CD at B; BE bisects the angle ABC and BF the angle ABD: the angle EBF is a right angle",
+  "params": {
+   "angle_deg": {
+    "range": [
+     2,
+     178
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   }
+  },
+  "constraints": [
+   "angle_deg is the angle ABC; each half of either angle is at least 1 degree"
+  ],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "=",
+    [
+     "a:ABE"
+    ],
+    [
+     "a:CBE"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:ABF"
+    ],
+    [
+     "a:DBF"
+    ]
+   ]
+  ],
+  "goal": [
+   [
+    "=",
+    [
+     "R"
+    ],
+    [
+     "a:EBF"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "half_difference_of_supplements",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "requested": "BE is perpendicular to CD at B and BA another straight line from B on the same side as E: the angle EBA is half the difference of the angles CBA and ABD (CBA equals ABD and twice EBA)",
+  "params": {
+   "angle_deg": {
+    "range": [
+     1,
+     89
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   }
+  },
+  "constraints": [
+   "angle_deg is the angle EBA, with A lettered on the side of BE towards D; ABD is at least 1 degree"
+  ],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "=",
+    [
+     "R"
+    ],
+    [
+     "a:CBE"
+    ]
+   ],
+   [
+    "=",
+    [
+     "R"
+    ],
+    [
+     "a:DBE"
+    ]
+   ]
+  ],
+  "hyp_note": "BE perpendicular to CD (Def. 10): both adjacent angles at B are right",
   "goal": [
    [
     "=",
@@ -1958,7 +2743,56 @@
      "a:ABC"
     ],
     [
-     "a:DEF"
+     "a:ABD",
+     "a:ABE",
+     "a:ABE"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "no_common_segment",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "requested": "two straight lines cannot have a common segment: ABC being a straight line and D a point not on it, ABD is not a straight line",
+  "params": {
+   "angle_deg": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "BD": {
+    "range": [
+     0.1,
+     0.5
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   }
+  },
+  "constraints": [
+   "angle_deg is the angle CBD; D is on one side of AC (the other side is the same figure turned over)"
+  ],
+  "fixed": {},
+  "checker": "family",
+  "method": null,
+  "hyp": [],
+  "goal": [
+   [
+    "not",
+    [
+     "line",
+     "ABD"
     ]
    ]
   ]
