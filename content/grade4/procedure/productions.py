@@ -1179,3 +1179,15 @@ PORTS = {
 }
 for _k, _sigs in PORTS.items():
     PRODUCTIONS[_k]['ports'] = _sigs
+
+
+# ---- registry equivalences (note 35 L1: aliases only under declared registry equivalences), read by
+# tools/translate.py --record into translation.json (same_task, why) and by procedure/dag.py. Kept here,
+# in a kernel file, so that a declaration needs a decision (review dag-builder-review-3 R3-1).
+SAME_TASK = {
+    "equiv_denominator": ("equiv_numerator",
+                          "a/b = c/? is a/b = ?/D read the other way: every method of each finds the factor between the "
+                          "known pair (by dividing, or by recalling the missing factor) and multiplies the other term, "
+                          "with the same step types in the same wiring, so every route of each executes the other's "
+                          "whole contract (the containment cycle dag.py reports)"),
+}

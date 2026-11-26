@@ -230,13 +230,19 @@ def wrong(r):
     return [None]
 
 
+def instance(q):
+    """A bank problem's instance of Θ: its givens, less a stated method (`plan`, note 72 rule 2), which
+    restricts the admitted methods and is not a parameter of the draw."""
+    return {k: v for k, v in q["givens"].items() if k != "plan"}
+
+
 def bank_of(fid):
     """The family's sampled problems: the certificate must cover each (their givens are instances of Θ)."""
     out = {}
     for f in sorted((PROC / "bank").glob("*.json")):
         q = json.loads(f.read_text())
         if q.get("family") == fid:
-            out[digest(q["givens"])] = q["id"]
+            out[digest(instance(q))] = q["id"]
     return out
 
 

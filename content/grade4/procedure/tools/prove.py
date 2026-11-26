@@ -383,12 +383,12 @@ def prove(fid):
         q = json.loads(f.read_text())
         if q.get("family") != fid:
             continue
-        m = spec["member"](q["givens"])
-        if not m or CE.key(cls.finish(m[1])) != CE.key(q["givens"]):
+        m = spec["member"](CE.instance(q))
+        if not m or CE.key(cls.finish(m[1])) != CE.key(CE.instance(q)):
             fails.append({"why": f"the sampled problem {q['id']} is not an instance of Θ: no cell contains it"})
             continue
         covered += 1
-        placed.append((m[0], q["givens"]))
+        placed.append((m[0], CE.instance(q)))
     for raw in spec.get("witnesses", []):
         g = cls.finish(raw)
         m = spec["member"](g)

@@ -1,6 +1,6 @@
 # 72. Families whose every route adds two or more units: stated-method realizations
 
-**Status:** research (Claude, 2026-11-26); in progress. Governs: the gate realization of a family whose every whole-outcome realization fails §7.15 item 1 (note 15 §7.14 item 4; note 35 L1-L2). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-26); a rule by the decision of 2026-11-26 "Stated-method realizations for families no whole-outcome realization can ship". Governs: the gate realization of a family whose every whole-outcome realization fails §7.15 item 1 (note 15 §7.14 item 4; note 35 L1-L2). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** `procedure/dag.py` (note 67) refuses a family when every
 realization has two or more admitted methods and each method has two or
@@ -79,8 +79,7 @@ writing a difference equation") as part of its givens. Then:
 
 The class stays the family's class: one class per registered whole task
 (C2), with the stated-method problems as candidate realizations next to
-the unrestricted ones. The dag stage reads them together through the
-family's `same_task` declaration (dag.py, c423c78). The candidates are
+the unrestricted ones. The candidates are
 ranked by L1 order as usual. The unrestricted problems remain practice
 items, which accept any admitted method. They are placed only where the
 frontier makes some route doable (note 35 L1, "additional bank items").
@@ -99,14 +98,18 @@ For a family F whose bank realizations all fail §7.15 item 1 on w:
 1. Search F's Θ for an instance with w ≤ 1 (`extend.py F:@gate`). If one
    exists, add the least such instance, in dag.py's order of
    realizations, to the bank as a realization of F.
-2. Otherwise, take each method key that F's draws admit. The key is the
-   sequence of the method's plan picks: the choices where more than one
-   taught method applies (`Trace.pick`, `taken` in grade 4's teacher). For each key, the
-   stated-method realization is F's draw restricted to instances that
-   admit the key. Its givens add the stated plan (the words of its plan
-   picks, in order), and its solver stores that method's trace alone. Add the least one, by
-   dag.py's order, as a generated family F@key, declared `same_task` F,
-   with its parameter certificate (§7.18 rule 12) over its own Θ.
+2. Otherwise, take the least stated-method realization in dag.py's order
+   of realizations: over F's draws, the (instance, method) whose method
+   has the fewest steps. The method's key is the sequence of its plan
+   picks, the choices where more than one taught method applies
+   (`Trace.pick`, `taken` in grade 4's teacher), or the method's name
+   where the solver names its methods itself. Store it as a generated
+   problem of F itself, like the realizations of rule 1. Its givens are
+   the instance's givens plus the stated plan, the words of its plan
+   picks in order. The plan is not a parameter of Θ: the instance is the
+   givens without it. It stores that method's trace alone. F's
+   certificate covers it, since the instance is in F's Θ and the trace is
+   one of F's traces there (§7.18 rule 12).
 3. If neither exists, F cannot ship on the DAG contract (L2 items 1 and
    4): report it, with its routes' extra units.
 

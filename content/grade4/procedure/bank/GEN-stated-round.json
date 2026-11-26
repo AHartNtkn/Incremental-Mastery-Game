@@ -1,0 +1,123 @@
+{
+ "id": "GEN-stated-round",
+ "family": "round",
+ "numbers": "generated as a stated-method realization of round (note 72 rule 2)",
+ "params": {
+  "n_digits": 4,
+  "unit": 10
+ },
+ "givens": {
+  "n": 4050,
+  "unit": 10,
+  "plan": [
+   "look at the next digit"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rnd.meth_digit",
+     "inputs": [
+      "given:n",
+      "given:unit"
+     ],
+     "result": "look at the next digit",
+     "reason": "look at the next digit",
+     "kind": "decision",
+     "options": [
+      "look at the next digit",
+      "find the halfway number"
+     ],
+     "feature": "either works: the next digit, or where the number sits against the halfway number"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      0,
+      5,
+      0,
+      4
+     ],
+     "reason": "write the number, 4,050, in the place-value chart, one digit per place",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "rnd.decide_down",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": "round down",
+     "reason": "the digit after the tens is 0, less than 5: round down, the tens stay",
+     "kind": "decision",
+     "options": [
+      "round up",
+      "round down"
+     ],
+     "feature": "the digit to the right of the rounding place is 5 or more"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.zero_out",
+     "inputs": [
+      "step:s2#0"
+     ],
+     "result": 0,
+     "reason": "0 in the ones",
+     "after": [
+      "step:s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 5,
+     "reason": "the tens stay 5"
+    },
+    {
+     "id": "s6",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 0,
+     "reason": "the hundreds stay 0"
+    },
+    {
+     "id": "s7",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#3"
+     ],
+     "result": 4,
+     "reason": "the thousands stay 4"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s7",
+      "step:s6",
+      "step:s5",
+      "step:s4"
+     ],
+     "result": 4050,
+     "reason": "read the rounded number off the chart: 4050"
+    }
+   ]
+  }
+ ]
+}

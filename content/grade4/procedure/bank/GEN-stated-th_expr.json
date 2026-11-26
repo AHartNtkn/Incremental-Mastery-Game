@@ -1,0 +1,85 @@
+{
+ "id": "GEN-stated-th_expr",
+ "family": "th_expr",
+ "numbers": "generated as a stated-method realization of th_expr (note 72 rule 2)",
+ "params": {},
+ "givens": {
+  "a": 1,
+  "b": 7,
+  "tenths": 10,
+  "hundredths": 100,
+  "plan": [
+   "each tenth is ten hundredths"
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s4",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_scale_one",
+     "inputs": [
+      "given:tenths",
+      "given:hundredths"
+     ],
+     "result": "scale one fraction",
+     "reason": "100 is a multiple of 10: write the tenths as hundredths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.meth_tenths",
+     "inputs": [
+      "given:a",
+      "given:tenths",
+      "given:hundredths"
+     ],
+     "result": "each tenth is ten hundredths",
+     "reason": "each tenth is ten hundredths",
+     "kind": "decision",
+     "options": [
+      "find the scale",
+      "each tenth is ten hundredths"
+     ],
+     "feature": "either works when tenths are written as hundredths",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.times10",
+     "inputs": [
+      "given:a"
+     ],
+     "result": 10,
+     "reason": "each tenth is ten hundredths: 1 tenth = 10 hundredths",
+     "after": [
+      "step:s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s3",
+      "given:b"
+     ],
+     "result": [
+      10,
+      7
+     ],
+     "reason": "10/100 + 7/100"
+    }
+   ]
+  }
+ ]
+}
