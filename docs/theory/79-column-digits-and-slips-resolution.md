@@ -338,7 +338,15 @@ a wrong commit in a test, the session:
 - sets a boolean `unscored` on the entry when those inputs are outside
   the production's bounds.
 
-`blame.ts` then only skips entries marked `unscored`. These are changes
+`blame.ts` then only skips entries marked `unscored`. The session needs each production's bounds and `run` as data. A
+production's `in_bounds` is a predicate in `productions.py`, but on an
+item the inputs an act can take are finite: given values, and the values
+of the item's trays and boards, which are R_T sets. So the subject's
+record stage evaluates `in_bounds` and `run` over those values and writes
+the table into the translation record, for the compiler to pass on
+(grade4-tools, item-compiler). Until that table exists, and until the
+compiler makes offers from every legal binding (theory 69 §4), the
+actual inputs equal the trace's and `unscored` is always false. These are changes
 for their owners, the session tool and the game tool, and this note does
 not make them.
 
