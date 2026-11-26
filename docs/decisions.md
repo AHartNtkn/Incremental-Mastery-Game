@@ -2057,6 +2057,22 @@ Residual (W9):
 
 **Governs:** procedure/env-setup.sh; the cloud environment setup script
 
+## 2026-11-26. The procedure check reads written anchor families from the split-anchor output
+
+**Who:** Claude, the builder of procedure-p, at the Book I thread's request (docs/audit-workflow-tools.md S2; decision "Book I: anchor families are the split-anchor stage's own output")
+
+**What.** `check.py` adds the families in `procedure/anchor_families.json`, when the file exists, to the families that the trace and anchor steps read. It does not add them to the domain step or to the translation. Each such family must be of kind `anchor`, and none may share an id with a family of `domain/families.json`.
+
+**Why.** Note 15 §7.3 step 4 writes single-step anchor problems only where no sampled problem isolates an atom. These anchors are outside the support of D. Book I's split-anchor stage now writes their families as its own output instead of editing the sample stage's chosen input.
+
+Without this change, the check reported every written anchor as "names no family" and did not replay its trace. With it, Book I's 124 written anchors are replayed. That surfaces 484 findings in them, mostly figure findings (a line spoken of but not drawn), which are for the Book I builder.
+
+Grade 4 writes no such file and is unchanged: its check passes.
+
+**Governs:** procedure/check.py (the trace and anchor steps' families)
+
+**Licenses:** `procedure/check.py`, `procedure/tests/test_check.py`
+
 ## 2026-11-26. Book I: the frozen legacy interface code is removed
 
 **Who:** Claude, Book I thread (completes sweep S6)
