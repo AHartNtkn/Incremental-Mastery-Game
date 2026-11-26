@@ -485,9 +485,27 @@ def anchor_order(rws, aof, write, P, inputs=None, support=None):
 
 # ---------------------------------------------------------------- translation: joint selection (§7.18 rule 11)
 
+def _feasible(c):
+    """Rule 8's feasibility, on the declared law (note 78: 'rule 8's feasibility is unchanged'). A
+    candidate that records `e_declared` is feasible by it; `e` is rule 4's ranking value."""
+    return c.get("e_declared", c.get("e", 0)) > 0
+
+
+def _carriers(tys):
+    """C (note 81 rule 7): the distinct response carriers of the build, each board, tray, option set and
+    field counted once however many types and families use it. Each type candidate names its carrier;
+    null names none: a drop onto the item's own objects (its cards, gaps, chart places) is a place on
+    the method's own object, the skill's knowledge and not an interface rule (note 81 §3)."""
+    miss = sorted(r for r, c in tys.items() if "carrier" not in c or c["carrier"] is not None and not str(c["carrier"]).strip())
+    if miss:
+        raise ConstructionError(f"Translate: type candidates without a 'carrier' ({miss[:5]}); rule 11's last "
+                                "criterion counts them (note 81 rule 7); null names none")
+    return len({c["carrier"] for c in tys.values()} - {None})
+
+
 def _score(tys, lays):
     """§7.18 rule 11's order on a joint build (types: rule -> candidate; layouts: family -> candidate)."""
-    if any(c.get("e", 0) <= 0 for c in tys.values()):
+    if not all(_feasible(c) for c in tys.values()):
         return None
     for l in lays.values():
         if any(tys[r]["template"] != t for r, t in (l.get("requires") or {}).items() if r in tys):
@@ -500,7 +518,45 @@ def _score(tys, lays):
             -min((c["e"] for c in tys.values()), default=0),
             max((l.get("medium_commits", 0) for l in lays.values()), default=0),
             max((l.get("sentences", 0) for l in lays.values()), default=0),
-            sum(l.get("cert_cost", 0) for l in lays.values()))
+            sum(l.get("cert_cost", 0) for l in lays.values()),
+            _carriers(tys))
+
+
+def _least_carriers(ok, rules, limit):
+    """The types of least (C, code) when each rule may take any of ok[rule] (all tied on every earlier
+    criterion), or "too many". Exact: a carrier that only one rule can take adds one to C whenever it is
+    taken; so the search is over S, the set of carriers two or more rules could share, that are used.
+    Given S, a rule takes a candidate whose carrier is in S or null if it has one, and otherwise one whose
+    carrier no other rule can take; C = |S| + the rules of the second kind. Each S that attains the least
+    C is completed with the per-rule least code, and the least code among them is taken."""
+    _carriers({r: c for r in rules for c in ok[r]})   # every candidate names its carrier
+    takers = {}
+    for r in rules:
+        for c in ok[r]:
+            if c["carrier"] is not None:
+                takers.setdefault(c["carrier"], set()).add(r)
+    shared = sorted(k for k, rs in takers.items() if len(rs) > 1)
+    if 2 ** len(shared) > limit:
+        return "too many"
+    best = None
+    for n in range(len(shared) + 1):
+        for S in itertools.combinations(shared, n):
+            S = set(S)
+            tys = {}
+            for r in rules:
+                inS = [c for c in ok[r] if c["carrier"] is None or c["carrier"] in S]   # null adds nothing
+                own = [c for c in ok[r] if c["carrier"] is not None and len(takers[c["carrier"]]) == 1]
+                pool = inS or own
+                if not pool:
+                    break
+                tys[r] = min(pool, key=lambda c: json.dumps([c["mode"], c["template"]]))
+            else:
+                if {c["carrier"] for c in tys.values()} & set(shared) != S:
+                    continue   # a carrier of S unused: a smaller S gives the same build
+                key = (_carriers(tys), json.dumps({r: [c["mode"], c["template"]] for r, c in sorted(tys.items())}, sort_keys=True))
+                if best is None or key < best[0]:
+                    best = (key, tys)
+    return best[1] if best else None
 
 
 def _code(tys, lays):
@@ -513,17 +569,19 @@ def joint_best(ct, cl, rules, fams, limit=1_000_000):
     build is feasible, or "too many" when brute force is needed and exceeds the limit.
 
     When no layout requires a template, types and layouts do not interact: the order is
-    (aux[L], drags[T], fields[T], min e[T], max commits[L], max sentences[L], cert[L], code T, code L),
-    and the least of a product of independent sets in such an order is the least T with the least L.
-    Each component is then decided exactly: per-type choices for drags and fields (every type with a
-    feasible drag takes one), the minimum e as a bottleneck (e* = the least over types of the best e
-    within the type's mode; then any candidate with e ≥ e*), per-family choices for the sums and
+    (aux[L], drags[T], fields[T], min e[T], max commits[L], max sentences[L], cert[L], C[T], code T,
+    code L), and the least of a product of independent sets in such an order is the least T with the
+    least L. Each component is then decided exactly: per-type choices for drags and fields (every type
+    with a feasible drag takes one; feasible is rule 8's, on e_declared where recorded), the minimum e
+    as a bottleneck (e* = the least over types of the best e within the type's mode; then any candidate
+    with e ≥ e*), C and the type code jointly by _least_carriers (C is not per type: a tray is one
+    carrier shared by every type that takes it, note 81), per-family choices for the sums and
     bottlenecks for the maxima in order, and per-entry least codes (the code is compared entry by entry
     in key order, so its least is the per-entry least). procedure/tests/test_check.py checks this against
     brute force."""
     if not any(l.get("requires") for f in fams for l in cl[f]):
         tys = {}
-        ok = {r: [c for c in ct[r] if c.get("e", 0) > 0] for r in rules}
+        ok = {r: [c for c in ct[r] if _feasible(c)] for r in rules}
         if any(not ok[r] for r in rules):
             return None
         for r in rules:
@@ -531,8 +589,10 @@ def joint_best(ct, cl, rules, fams, limit=1_000_000):
             ok[r] = [c for c in ok[r] if c["mode"] == mode]
         if rules:
             e_star = min(max(c["e"] for c in ok[r]) for r in rules)
-            for r in rules:
-                tys[r] = min((c for c in ok[r] if c["e"] >= e_star), key=lambda c: json.dumps([c["mode"], c["template"]]))
+            tied = {r: [c for c in ok[r] if c["e"] >= e_star] for r in rules}
+            tys = _least_carriers(tied, rules, limit)
+            if tys == "too many" or tys is None:
+                return tys
         okl = {f: [l for l in cl[f] if l.get("feasible") is not False] for f in fams}
         if any(not okl[f] for f in fams):
             return None

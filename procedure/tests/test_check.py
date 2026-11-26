@@ -321,8 +321,12 @@ class JointSelection(unittest.TestCase):
         for trial in range(400):
             rules = [f"r{i}" for i in range(rng.randint(1, 4))]
             fams = [f"f{i}" for i in range(rng.randint(1, 3))]
+            # notes 78 and 81: feasibility on e_declared where recorded, and C over shared and own carriers
             ct = {r: [{"mode": rng.choice(["drag", "entry"]), "template": rng.choice("abcd"),
-                       "e": rng.choice([0, 0.25, 0.5, 0.5, 0.75])} for _ in range(rng.randint(1, 3))] for r in rules}
+                       "e": rng.choice([0, 0.25, 0.5, 0.5, 0.75]),
+                       "carrier": rng.choice(["tray", "field", "options", f"board:{r}", f"board:{r}", None]),
+                       **({"e_declared": rng.choice([0, 0.5])} if rng.random() < 0.3 else {})}
+                      for _ in range(rng.randint(1, 3))] for r in rules}
             cl = {f: [{"id": rng.choice(["row", "col", "grid", "pile"]), "auxiliary_families": rng.randint(0, 1),
                        "medium_commits": rng.randint(0, 3), "sentences": rng.randint(1, 2), "cert_cost": rng.randint(0, 2),
                        "feasible": rng.random() > 0.1} for _ in range(rng.randint(1, 3))] for f in fams}

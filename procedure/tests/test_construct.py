@@ -137,6 +137,37 @@ class Decisions(unittest.TestCase):
             construct.anchor_order({"q0/m": ["d"]}, {"d": "d"}, lambda *a: None, Q)
 
 
+class JointSelection(unittest.TestCase):
+    def test_feasible_on_the_declared_law_ranked_on_e(self):
+        # note 78: a check that accepts every value of R_T ranks at e = 0 but stays feasible by rule 8
+        ct = {"cnt.choose": [{"mode": "drag", "template": "board", "e": 0, "e_declared": 0.999956, "carrier": "board:cnt.choose"}]}
+        best = construct.joint_best(ct, {"f": [{"id": "L"}]}, ["cnt.choose"], ["f"])
+        self.assertEqual(best[1]["cnt.choose"]["template"], "board")
+        ct["cnt.choose"][0]["e_declared"] = 0
+        self.assertIsNone(construct.joint_best(ct, {"f": [{"id": "L"}]}, ["cnt.choose"], ["f"]))
+
+    def test_fewest_carriers_breaks_the_remaining_tie(self):
+        # note 81 §3: the tray is in the build anyway, so the ones digit joining it adds no carrier
+        drag = lambda t, k: {"mode": "drag", "template": t, "e": 0.9, "carrier": k}
+        ct = {"pv.zero": [drag("tray", "tray")], "pv.ones": [drag("board", "board:pv.ones"), drag("tray", "tray")],
+              "pv.tens": [drag("board", "board:pv.tens")]}
+        best = construct.joint_best(ct, {"f": [{"id": "L"}]}, sorted(ct), ["f"])
+        self.assertEqual({r: c["template"] for r, c in best[1].items()}, {"pv.zero": "tray", "pv.ones": "tray", "pv.tens": "board"})
+        self.assertEqual(best[0], construct.brute_best(ct, {"f": [{"id": "L"}]}, sorted(ct), ["f"])[0])
+
+    def test_null_carrier_counts_none(self):
+        # note 81 §3: a drop onto the item's own objects is no interface rule
+        drag = lambda t, k: {"mode": "drag", "template": t, "e": 0.9, "carrier": k}
+        ct = {"a": [drag("board", "board:a"), drag("card-drop", None)], "b": [drag("board", "board:b")]}
+        best = construct.joint_best(ct, {"f": [{"id": "L"}]}, ["a", "b"], ["f"])
+        self.assertEqual(best[1]["a"]["template"], "card-drop")
+        self.assertEqual(best[0][0][-1], 1)
+
+    def test_candidate_without_carrier_refused(self):
+        with self.assertRaisesRegex(ConstructionError, "without a 'carrier'"):
+            construct.joint_best({"r": [{"mode": "entry", "template": "f", "e": 1}]}, {"f": [{"id": "L"}]}, ["r"], ["f"])
+
+
 class Signature(unittest.TestCase):
     def test_declared_base_must_be_the_derived_one(self):
         tmp = pathlib.Path(tempfile.mkdtemp())
