@@ -2754,6 +2754,8 @@ objective has a source.
 
 ## 2026-11-26. A preview lists changes to the real tree and never undoes them
 
+> **Superseded** by [decisions.md, "2026-11-26. A blessing may cite the existing decision whose text the change implements"](decisions.md#2026-11-26-a-blessing-may-cite-the-existing-decision-whose-text-the-change-implements) (2026-11-26), in part: the preview prints the changes it lists and no longer refuses for them, and the clause "a preview does not run alongside edits to the same tree" no longer applies. That it never undoes a change still stands.
+
 **Who:** Claude (pipeline builder), from pipeline review 13
 
 **What.** pipeline.py preview refuses when the real repository's changed or untracked files differ around a preview command, lists them, and touches nothing. A preview does not run alongside edits to the same tree: a change made meanwhile is reported as the command's possible write. This replaces the undo of 'A preview's writes outside its copy are refused and undone'.
@@ -2801,3 +2803,27 @@ objective has a source.
 **Governs:** interfaces/src/engine/compile.ts; interfaces/src/render/ItemView.tsx
 
 **Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/chart.test.ts`
+
+## 2026-11-26. Review findings are measured defects, and behaviour-preserving changes need no review round
+
+**Who:** Claude (thread: Find and cut overregulation in the workflow), from Anthony's remark of 22:50 UTC and note 87
+
+**What.** - A review fails, and a change starts, only on a defect shown on the stored work, on the work in flight, or on an input the tool's ordinary use produces. A failure the reviewer can produce only by planting an input no worker has produced is a residual line (W9), not a finding; if it later turns up in real work it is measured and W5 applies (note 87 R1; workflow-correction.md W1).
+- A rename, a comment or wording change, or an inputs-only rerun of a stage the ledger records, with the tool's tests unchanged and passing, needs no tool review round. The builder says so in the commit message; the next review of a behaviour change covers it and can challenge the claim (note 87 R2; workflow-correction.md W8).
+
+**Why.** Measured (W1, note 87 §1): pipeline reviews 10, 12, 13 and 14 turned planted inputs no worker had produced (a 0-byte PNG, a ../ path, a renamed screenshot, a write through node_modules/..) into four decisions and three kernel changes, one of which, an undo, would have deleted a review written during a render; verify's commit gate already covered derived files. 8 of 72 tool review files reviewed renames or comments only and found nothing; nothing required those rounds (verify.py tool_review_state only reports). Residual (W9): what ordinary use produces, and whether behaviour is kept, stay judgments the next reviewer can challenge.
+
+**Governs:** docs/workflow-correction.md W1 and W8; every tool and theory review
+
+## 2026-11-26. A blessing may cite the existing decision whose text the change implements
+
+**Who:** Claude (thread: Find and cut overregulation in the workflow), note 87 R3 and R4; implementation handed to the pipeline tool's builder (W8)
+
+**What.** - R3: a change to a procedure-class kernel file may be blessed by an existing decisions.md entry that already names the file on its **Licenses:** line, when the change brings the file into line with that entry's text (a review's fix, or a clause the entry states). The commit message says what the old code misread (W7). A new entry is needed only when the change alters the rule the file implements. verify.py's 'needs a decisions.md entry added in this commit' refusal is narrowed to that case; until the pipeline builder lands it, the verifier still asks for a new entry.
+- R4: pipeline.py preview prints the changes it sees in the real tree around a command and does not refuse for them; the clause 'a preview does not run alongside edits to the same tree' of '2026-11-26. A preview lists changes to the real tree and never undoes them' no longer applies. The commit gate (verify.py through the git hooks) stays the gate for derived files.
+
+**Why.** Measured (note 87 §1): 65 of 165 decisions.md entries (101 of 254 KB) exist to license a kernel change, and at least 22 restate text an earlier entry already decided (review fixes, clauses carried out, a pinned version bumped then superseded within the hour). Every thread reads the decisions that mention its task, so the restatements are a reading cost on all work. Subject-class kernel files may already cite a review or note; R3 gives procedure files a narrower form of the same. 'To make it pass' stays refused: the cited entry must state the behaviour produced, and the tool's reviewer checks the diff against it. R4: the preview's refusal duplicates the commit gate for derived files, and otherwise only refuses a 20-minute render because the worker edited something meanwhile. Residual (W9): a misdescribed fix can cite an old entry; the tool review catches it.
+
+**Governs:** procedure/verify.py kernel_findings; procedure/pipeline.py preview; CLAUDE.md rule 13
+
+**Supersedes:** `docs/decisions.md#2026-11-26. A preview lists changes to the real tree and never undoes them`
