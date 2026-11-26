@@ -1,6 +1,6 @@
 # 80. How many response carriers an item shows: one tray or a board per type
 
-**Status:** research (Claude, 2026-11-26); in progress, revised after [review 1](../reviews/theory/80-response-carriers-review-1.md) (GG1–GG4). Governs: the choice between tile-to-cell and type-sized boards for chart digit types (note 15 §7.18 rules 6, 7, 10, 11; note 79 §2.1). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-26); in progress, revised after [review 1](../reviews/theory/80-response-carriers-review-1.md) (GG1–GG4) and [review 2](../reviews/theory/80-response-carriers-review-2.md) (HH1–HH4). Governs: the choice between tile-to-cell and type-sized boards for chart digit types (note 15 §7.18 rules 6, 7, 10, 11; note 79 §2.1). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-11-26. Claude's research. Procedure only. Opened from note 79 §6
 (review 10 FF2).
@@ -153,85 +153,104 @@ distances would enter and the comparison would be per layout. What
 remains is the locate term. It has two parts: finding the carrier among
 the item's response carriers, and finding the value on it.
 
-**The declared search bound.** As in note 78 §4, take serial,
-self-terminating search with a positive per-item slope s, shared by the
-player (Wolfe 1998: 20 to 30 ms; Hornof & Kieras 1997: about 100 ms).
-Finding one of n items inspects (n + 1)/2 on average. Let:
+**The declared search bound (review 2 HH1).** As in note 78 §4, take
+serial search with a positive per-item slope s, shared by the player
+(Wolfe 1998: 20 to 30 ms; Hornof & Kieras 1997: about 100 ms). The
+comparison is on the **worst-case** number of items inspected. No law
+over carrier or target positions is declared, so an expected count
+would not be dominance. Let:
 
 - k be the response carriers on the screen in the board build;
 - n_t be the types the tray serves in the family, so the tray build has
   k − n_t + 1 carriers;
 - r = |R_T| be the type's detents on its board, against 10 tiles.
 
-Then the board build's expected locate time minus the tray build's is
+The worst cases are k + r items for the board build and
+(k − n_t + 1) + 10 for the tray build. The board's bound exceeds the
+tray's by **n_t + r − 11**. That number is a bound argued from search
+slopes measured on other displays, as in note 78 §4, not a measurement
+of these screens. Rule 6 is stated on it:
 
-  (s/2)·[(k + 1) − (k − n_t + 2) + (r + 1) − 11] = (s/2)·(n_t + r − 11).
+> **Rule 6 (proposed).** A drag template A is infeasible at a step type
+> when another drag template B, with the same number of drags per commit
+> and ranking e at least A's, has the lower worst-case count of
+> inspected items at every required commit of every instance. Under the
+> durations box, with its shared operators and a positive slope, B is
+> then faster for every operator vector.
 
-So the board is slower, for every s > 0, exactly when **n_t + r > 11**.
+**What it gives, jointly (review 2 HH2, HH3).** Rule 6 is symmetric: the
+build with the lower bound wins, whichever it is.
 
-**What it gives.**
+- `pv.tens` has r = 2 on the bank (results {1, 2}). The earlier "4" was
+  `largest_result` read as a count. So n_t + r ≤ 2 + 2 < 11 in every
+  family, the **board** is faster, and rule 6 makes the tray infeasible
+  for `pv.tens`.
+- Then `pv.ones` is compared with `pv.tens` on its board. Ten bank
+  families hold `pv.ones` and no zero type: `add_multi`, `angle_sum`,
+  `convert_compound`, `larger_perimeter`, `mixed_add_sub`, `mixed_sub`,
+  `mul_area_model`, `mul_test`, `rect_perimeter_units` and `sum_times`.
+  There n_t = 1 and r = 10, so n_t + r = 11, a tie. Rule 6 needs a
+  strict difference at every commit, so it does not fire, and rule 11's
+  tie-break gives the board.
+- **The joint fixed point is boards for both `pv.ones` and `pv.tens`.**
+  The zero types take the tray (§3), and so does no other chart digit
+  type.
 
-- `pv.ones` (r = 10) needs n_t ≥ 2: the tray must serve another type in
-  the family as well, a zero type or `pv.tens`. Rule 6, like rule 2,
-  needs this at every commit of every instance. Under rule 7(d) that
-  means in every family that holds `pv.ones`. `pv.ones` and `pv.tens`
-  occur together on the same column sum (§2), so wherever `pv.ones`
-  carries, `pv.tens` is a tray type too, and n_t ≥ 2. The exception is
-  the written anchor `step:pv.ones`, whose one-column chart has no
-  `pv.tens`. There n_t = 1 and the two builds tie. So rule 6 gives the
-  tray to `pv.ones` everywhere except its anchor, and rule 7(d) needs
-  one template for both. **Not settled**, unless the anchor's chart
-  holds the carry cell too. It does if it is "that trace's chart cut to
-  the step's column" (note 79 §2.1) and that cut keeps the carry row.
-  This is to check.
-- `pv.tens` (sampled r = 4, and certify decides) needs n_t ≥ 8. No
-  family comes near that. **Rule 6 does not decide it.** It keeps the
-  board by the tie-break.
+So the box does not give the tray the win. "Write the 5, carry the 1" is
+two drags of 15 onto two boards, and serial search does not price
+having one carrier for one act. That question is §3.3's.
 
-So the box prices the tie only in part. Counting the tray as one carrier
-among the others removes most of the board's apparent extra search.
-Review 1's "at least one more item" holds only when the tray's other
-types are not counted. The common-sense gap ("write the 5, carry the
-1" as two drags of 15 onto two boards) is about one carrier for one act,
-writing a digit. Serial search does not price that.
+### 3.2 The second case: `sub_multi` (reviews 1 and 2)
 
-### 3.2 The second failing case: `sub_multi` (review 1)
+83,600 − 8,650 shows four digit carriers: the 0–9 tray, used once for
+`pv.all_zero`, and the boards of `sub.fact` (0–9), `sub.lend` (0–8) and
+`pv.add_ten` (10–19). Its five answer digits come from a tile, three
+`sub.fact` board drops, and one bring-down.
 
-83,600 − 8,650 shows four digit carriers: the 0–9 tray (used once, for
-`pv.all_zero`), and the boards of `sub.fact` (0–9), `sub.lend` (0–8)
-and `pv.add_ten` (10–19). Its five answer digits come from three
-gestures: a tile, three `sub.fact` board drops, and one bring-down.
+**One gesture per answer digit is not the target (HH4).** The leading 7
+is a `copy`, dragged down, so no choice of templates gives this trace one
+gesture. The right target is one carrier for the computed digits, with
+`copy` as the bring-down.
 
-The sources do not allow one gesture here. `sub.fact` has rack
-occurrences in other families. At a rack place the tray cannot decode,
-since the place is unlabelled (note 79 §2.1). Rule 7(d) gives one
-template per type, and the resolution of problem 38 forbids switching
-it by family. So `sub.fact` keeps its board in every family. One
-gesture per answer digit is reachable only where every type that writes
-an answer digit in the family is tray-feasible everywhere.
+**The sources do not allow that here.** `sub.fact` keeps its board in
+every family, for two reasons (review 2's analysis):
 
-The two ways out are both outside this note's reach:
+- **Relaxing rule 7(d)** contradicts the resolution of problem 38 §3
+  item 4 directly ("the same parametrized template and decoding contract
+  for every occurrence of a type").
+- **A public place for `sub.fact`'s rack occurrences** decodes only if
+  the place names its inputs. On the bank, 45 of the 49 non-chart
+  `sub.fact` steps bind their operands at the commit itself. A place
+  labelled with the operands and the operation would do that binding,
+  which theory 69 §3 makes a skill wherever more than one binding is
+  legal. It would also pre-select the operation (the resolution of
+  problem 38 §3 item 3) and label a role the player must infer (rule
+  10). Only 4 of 49 take both operands from one committed step.
 
-- give the rack occurrences of such types a public place, a layout
-  change for those families;
-- or relax rule 7(d), which is a change to the resolution of problem 38
-  itself.
+Rule 7(d) gives its own uniformity: each skill has one gesture
+everywhere. `sub.fact` is "drag the two numbers onto the difference" in a
+story problem and in a column alike, and in a story problem the board
+choice carries a real decision, the operation. Four carriers in
+`sub_multi` are the price of that, and the case is acceptable. The one
+avoidable piece is the tray shown for a single `pv.all_zero` digit.
 
 ### 3.3 What remains
 
-- **`pv.tens`, and the general case**, need a criterion that counts
-  carriers per act, which serial search does not supply. The fallback is
-  a source on the number of response carriers for children. If none is
-  found, it becomes a research ask by `procedure/ask.py`. Its pending
-  decision is tray against board for `pv.ones` and `pv.tens`, and its
-  status quo is the tie-break.
-- **The anchor check** for `pv.ones` (above).
+**Two boards to write 5 and carry 1.** In a column that carries, the
+child drags 15 onto the `pv.ones` board and again onto the `pv.tens`
+board. By hand they write two digits in two places, and the tray build
+draws exactly that. Rule 6 ties `pv.ones` and makes `pv.tens` a board.
+What would separate them is a criterion that counts response carriers
+per act, or that prices locating a carrier differently from locating a
+value. A source is sought next (§5). If none settles it, the question
+becomes a research ask built by `procedure/ask.py`. Its pending decision
+is tray against board for `pv.ones` and `pv.tens`, and its status quo is
+boards for both.
 
 ## 4. Status
 
-In progress. Proposed rule 6 (drag against drag) is derived from note
-78 rule 2. It gives the tray to `pv.ones` if its anchor's chart keeps
-the carry cell, and does not decide `pv.tens`. The tray takes a chart
-cell's language 0–9, which removes the typed 0. `pv.add_ten` and
-`pv.digit_up` keep their boards. `sub_multi` cannot reach one gesture
-under rule 7(d), and the note says why.
+In progress. The tray takes a chart cell's language 0–9, which removes
+the typed 0. `pv.add_ten` and `pv.digit_up` keep their boards. Proposed
+rule 6 (drag against drag, on a worst-case bound) gives boards for both
+`pv.ones` and `pv.tens`. `sub_multi` is acceptable under rule 7(d). The
+open case is "write the 5, carry the 1" (§3.3).
