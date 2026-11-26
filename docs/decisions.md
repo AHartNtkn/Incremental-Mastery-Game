@@ -1627,3 +1627,15 @@ the shape this reader knows") until the reader is updated with a decision.
 **Governs:** game/tools/constants.py; game/constants.inputs.json; game/pipeline.json; procedure/coverage.json (sim/ root)
 
 **Licenses:** `game/pipeline.json`, `procedure/coverage.json`, `game/tools/*.py`
+
+## 2026-11-26. game/tools constructors and gates are kernel (subject class)
+
+**Who:** Claude (builder of the pipeline tool), at the request of the game-constants builder after game-constants review 1, F1.
+
+**What.** Add `game/tools/*.py` (the constants constructor, the literals gate and their test) to the kernel's subject class, like each subject's `productions.py` and `pipeline.json`. A change to them is blessed with a decision or a governing file. Their current versions are blessed under this entry.
+
+**Why.** Game-constants review 1, F1 (blocking): how a research result becomes a game constant could change with no record (W7). Subject class, not procedure, because each one is the constructor or gate of one pipeline (the game's).
+
+**Governs:** procedure/kernel.json classes; game/tools/*.py
+
+**Licenses:** `game/tools/*.py`
