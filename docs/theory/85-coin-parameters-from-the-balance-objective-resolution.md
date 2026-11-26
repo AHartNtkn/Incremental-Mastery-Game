@@ -1,9 +1,8 @@
 # 85. Puzzle bonuses as one multiplier, and the coin numbers from the balance objective
 
-**Status:** research (Claude, 2026-11-26). Reviews 1 and 2 failed
-(`docs/reviews/theory/85-coin-parameters-review-1.md`, `…-review-2.md`),
-and their findings NN1–NN3, OO1–OO3, PP1–PP3 and QQ1–QQ3 are applied.
-Awaiting review 3, then
+**Status:** research (Claude, 2026-11-26). Reviews 1–3 failed
+(`docs/reviews/theory/85-coin-parameters-review-1.md` to `…-review-3.md`),
+and their findings are applied. Awaiting review 4, then
 `docs/decisions.md`. Once adopted it supersedes note 82's R1 (the
 town-wide price index), R2 and θ, R4, and the "playtest parameters" of
 §4, and note 84's I′, R5 and R6, which refine the town-wide design this
@@ -85,25 +84,21 @@ B̄/(1 + Σ) > (k − 1)·s_i.
   B̄_p/(1 + Σ_{q≠p} B_q) > (k − 1)·s_i. Its own bonus is not in the sum
   (review 2, QQ1). ∎
 
-**The budget (review 2, PP1–PP2).** What limits the puzzle scale is the
-class's abundance (§2), not the gates, which no longer depend on it. Note
-11 §1.4 measures abundance robustly, as the sup over the class. The
-class already contains players who earn κ times the reference's coins
-per lesson: the slowest member, at note 11's pace spread
-κ = λ₊/λ₋ = 1/0.3 ≈ 3.3, with about the reference's income and κ times
-its time per lesson. A puzzler at the reference's pace whose puzzles all
-sit at the curated best earns F_max times the reference per lesson. While
-F_max ≤ κ, that puzzler is no richer per lesson than a member the design
-already serves, so the sup over the pace axis does not move. So the
-total puzzle budget is
+**The budget (a choice; review 3, RR2).** The gates no longer depend on
+the puzzle scale, so nothing in Rule S limits it. Anthony asked for an
+"outsized" effect. The budget is
 
-  F_max = 1 + Σ_p B̄_p = κ.
+  F_max = 1 + Σ_p B̄_p = κ ≈ 3.3,
 
-The largest budget that leaves the class's spread of coins per lesson
-where note 11 already puts it is the one taken, because Anthony asked
-for the effect to be "outsized". The corner where the slowest pace meets
-a strong puzzler earns about κ² per lesson. That is the cost, sized in §2
-with the slow member's ceilings, and the simulator measures it.
+note 11's pace spread (κ = λ₊/λ₋ = 1/0.3). With it, a strong puzzler at
+the fastest pace earns per lesson what the slowest non-puzzler earns. It
+is a choice, not a derivation. Review 2's argument that it leaves the
+class's sup abundance unmoved fails, because the class contains the
+slowest member with every puzzle at the curated best, at about κ² per
+lesson. Its cost, from review 3's toy model: that member has nothing to
+buy on about 69% of its daily returns, against 53% without puzzles. The
+cost saturates, because items run out, not money (§2). No stated aim
+fixes the stopping point more finely than "outsized".
 
 **The split (rule B).** Each puzzle gets an equal share of the budget,
 measured as the fraction by which it raises income when it opens. In the
@@ -181,26 +176,30 @@ releases work daily) and δ₊ = 7 days (a week away). Returns more often
 than daily are served by puzzles (Prop. 2) and by new buildings' cheap
 levels.
 
-**How O1 and O2 relate to note 11 (review 1, OO1).** Note 11 §1.4 states
-blocking and abundance as long-run fractions over a class of players.
-Its §2 Prop. 1 shows that requiring zero of both, robustly across a
-spread of players, forces steep price growth. This note asks for zero of
-both, pointwise, for one player only: the reference player below. For
-every other class member it asks only O1, and it shows below that O1
-holds for them. Members richer than the reference at the same content
-have abundance on returns longer than δ₊ divided by their income ratio.
-In note 11's terms that is the long-run abundance fraction, and here it
-is the investment ceiling: D3 doing its work, and note 82 Prop. 5's
-trade-off, which no design removes. That is how Rule S escapes note 11
-Prop. 1. It does not ask for robust non-abundance, and it says what that
-costs.
+**How O1 and O2 relate to note 11.** Note 11 §1.4 states blocking and
+abundance as long-run fractions over a class of players. Here levels meet
+O1 and O2 for the reference player below, and Rule M (monuments) meets
+O2 for everyone. O2 is weaker than note 11's test ("the slots and one
+more"), because coin purchases fill no slots: the coin analogue of money
+left over beyond every slot is money left over beyond everything for
+sale.
 
-O2 is also weaker than note 11's test ("the slots and one more"), because
-coin purchases fill no slots. The coin analogue of money left over beyond
-every slot is money left over beyond everything for sale, which is the
-ceiling.
+**Proposition 7 (level ceilings are forced for slower members; review 3,
+RR1).** L at the same content differs across the class by about κ,
+because L counts node-days. So any schedule of level gates on L either
+over-opens for the slowest member or blocks the fastest, and D4 rules
+out gating on content alone (note 76 §3). The alternatives cost more:
 
-**The reference player (review 1, OO3).** The reference is the class
+- Gates on a slower member's L block the fastest member, which breaks O1
+  for the player with the least coins.
+- Lines past ℓ_max leave levels to buy after the content ends, which
+  breaks O3.
+
+So with gates on the fastest member's L, slower members reach a level
+ceiling, every open level bought, on many returns. This is not money
+running short. Note 11 Prop. 1 is about money, and is not the cause. ∎
+
+**The reference player.** The reference is the class
 member who has earned the fewest coins by the time each building is
 built. Coins accrue with time and production grows with buildings, so
 this is the fastest-paced member, without puzzles (F = 1), following the
@@ -213,7 +212,9 @@ everywhere (review 2, QQ3). The construction therefore takes the
 pointwise lower envelope: at each content state, the least income and
 the least cumulative coins over the class. That envelope is the reference
 path, a synthetic member who is at or below every real one by
-construction, so nothing is refused.
+construction, so nothing is refused. Its L is the class minimum of L at
+each content state, which is the fastest member's, and its time is the
+fastest member's (review 3, SS3).
 
 **Rule S (the schedule).** Let t_ℓ be the time the reference town's
 frontier reaches level ℓ, Y_ref(t) its coin income, and t_c the time its
@@ -232,37 +233,30 @@ reference time earlier: O2 at its edge.
   level on each of n buildings, takes n·δ₋. New buildings' early levels,
   priced at earlier and smaller incomes, add purchases between. Every
   other member has at least the reference's income at the same content,
-  so the same holds for them.
+  so below the level ceiling the same holds for them. At the level
+  ceiling, see the next bullet and Rule M.
 - *O2, the reference.* Gates run δ₊ ahead of its frontier, so it has a
   week of purchases open at every return.
-- *O2's cost for everyone else (review 2, PP3).* A member richer than the
-  reference at the same content is at the investment ceiling more often.
-  The slowest member is the largest case. It earns about κ times the
-  reference's coins per lesson, and it has about κ times the knowledge at
-  the same content, because L counts node-days. So its gates pass the
-  reference's ℓ_max from about 1/√κ of the content onward, the last ~45%
-  of its course at κ = 3.3. Review 2 played Rule S's prices and gates in
-  a toy model (reference at λ = 1, no puzzles, reviews or monuments), and
-  counted each daily return:
+- *Level ceilings for everyone else (Prop. 7).* A member richer than the
+  reference at the same content reaches the level ceiling more often. The
+  slowest member is the largest case. Its gates pass the reference's
+  ℓ_max from about 1/√κ of the content onward, the last ~45% of its course
+  at κ = 3.3. Reviews 2 and 3 played Rule S's prices and gates in a toy
+  model (reference at λ = 1, no reviews or monuments) and counted each
+  daily return:
 
   | Member λ | A purchase | Gate ceiling | Everything bought | Coin wait |
   |---|---|---|---|---|
   | 1.0 (reference) | 100% | 0 | 0 | 0 |
   | 0.5 | 76% | 7% | 15% | 2% |
   | 0.3 (slowest) | 45% | 14% | 39% | 2% |
+  | 0.3, every puzzle at the curated best | 30% | 23% | 46% | 0 |
 
-  So the slowest member has nothing to buy on more than half its daily
-  returns, and on about 40% of them only a lesson reopens anything (about
-  one lesson every three days for that member). O1 holds: coin waits stay
-  rare. O2 fails for the player with the least time. That is the size of
-  the cost of escaping note 11 Prop. 1, and it is accepted because Prop.
-  1 leaves no design without it. The toy is an estimate. The simulator
-  run that Rule S needs measures it, member by member, with puzzles and
-  reviews. In those stretches monuments are the only coin sink, so how
-  they are priced against the slowest member's surplus decides how that
-  member's game feels. Monument prices are not set here: they are the
-  place to absorb this surplus, and are left to the note that prices
-  them.
+  So no level is buyable on about 53% of the slowest member's daily
+  returns, and on 69% for that member as a strong puzzler. O1, read on
+  levels, fails on those returns. Rule M is what keeps a goal in reach
+  there. The toy is an estimate. The simulator run that Rule S needs
+  measures the shares member by member.
 - *O3 (review 1, NN2).* The reference buys ℓ_max at t_c, by the
   definition of ℓ_max, and so has nothing left when the content is
   complete. A richer member's existing lines reach ℓ_max earlier. Until
@@ -308,9 +302,24 @@ every step (review 15, finding 1). ∎
    which is also an investment, and for every class member it is
    affordable now or by the next daily return (Prop. 5, O1). Every
    purchase the player makes builds up.
-2. At the investment ceiling (every open level bought) or at the ceiling
-   (every open item bought): learning reopens it (D3), and every open
-   puzzle below its ideal point pays (Prop. 2).
+2. At the level ceiling (every open level bought): some monument is open
+   and not yet affordable (Rule M), so saving and every puzzle
+   improvement shorten a real wait (Prop. 2), and learning reopens the
+   levels (D3).
+
+**Rule M (a monument is always in reach; review 3, RR1).** At every
+knowledge L, the open, unbought monuments must cost more in total than
+the most any class member can have saved at L beyond what its levels
+absorb. The member that bounds this is the slowest, with every puzzle at
+the curated best. Monuments keep their own gates on L (D3). The rule
+binds monument prices and gates, which are set elsewhere: it is the
+requirement they must meet, and the simulator run of Rule S gives the
+bound. With Rule M, O2 holds for every member at every return. Late in
+the course levels pay toward a monument only far off (below), so coin
+build-up there is puzzles and saving toward monuments, and Rule M
+carries the late game (review 3, SS2). A monument left unbought when the
+content is complete is saved for, not worked through, so O3 is
+unaffected.
 
 Toward a monument, a level on building i of share s shortens the wait iff
 p < (k − 1)·s·(G − M). For a frontier level on the reference path that
@@ -348,10 +357,14 @@ it is open on the reference path:
 
 At k*, a puzzle ties the best level at its tightest moment, and beats it
 everywhere else. k* is computed from the same reference path, never
-typed. The binding moment is early, when the first puzzles open in a
-small town with large shares. If the first puzzle opens with about ten
-buildings, the largest holding about 15% of production, then with r ≈ 6%
-the bound gives k* ≈ 1.4. Late in the course a frontier level then pays
+typed. It is conditional on rule B's equal-step split. A split giving
+the earliest puzzles larger steps would raise it (review 3, SS1). The
+binding moment is the earliest opening, when shares are large. If the
+first puzzle opens with about ten buildings, the largest holding about
+15% of production, then with r ≈ 6% the bound gives k* ≈ 1.4. If the DAG
+opens a puzzle in a town of one or two buildings, k* ≈ 1 + r/s_max comes
+out near 1.06 to 1.09, and levels barely produce. The construction
+reports that, and the fix belongs to where puzzles open, not to k. Late in the course a frontier level then pays
 toward a monument only more than about 2.5·n days off. So, as review 2
 put it, late levels are flourishes that also produce, not investments
 toward monuments. Property I does not need them to be: below the
@@ -439,5 +452,6 @@ k* is derived, not a stopgap.
   has no stated bound. A bound, if one is adopted, is the input that would
   change it. The draft `docs/ask-drafts/coin-incentive-strength.json` is
   withdrawn: Rule S answers its question (β and the threshold spacing).
-- The slowest member's O2 failure (Prop. 5) is the accepted cost of note
-  11 Prop. 1. Monument pricing is where its surplus can be given a sink.
+- Level ceilings for slower members are forced (Prop. 7). Rule M keeps a
+  goal in reach there. It binds monument prices and gates, which are
+  set elsewhere.
