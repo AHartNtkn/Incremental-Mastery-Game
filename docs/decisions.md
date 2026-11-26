@@ -1944,3 +1944,15 @@ Residual (W9):
 **Governs:** notes 64, 65, 70, 71
 
 **Licenses:** `content/euclid-book1/procedure/productions.py`
+
+## 2026-11-26. Book I: port sorts for every production
+
+**Who:** Claude, Book I thread, at the request of the procedure-p builder
+
+**What.** productions.py declares SORTS (pt, obj, fact) and REFINE (a fact's kind), and ports for the gestures (g.join, g.circle, g.produce, g.mark, g.point), the recognitions (rec.*) and the plan. A fact port takes whatever carries facts, as port_ok always read it; a gesture's context points and a recognition's stated data are trailing ports of any count. The new ports are data only: those runs are not wrapped by _held, so no trace changes. check.py's fit passes on every stored step. Rule implemented: note 69 §5, §4.
+
+**Why.** Note 69 needs every step type on a palette with the sort of carrier each port takes, so the item compiler can offer every legal move from the display.
+
+**Governs:** note 69 §5
+
+**Licenses:** `content/euclid-book1/procedure/productions.py`

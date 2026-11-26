@@ -2837,6 +2837,43 @@ for _r, (_ports, _kinds) in DECL.items():
     if _r in WANT:
         WANT[_r] = _held_want(_r, WANT[_r])
 
+# The ports of the gestures, the recognitions and the plan (note 69 §4-§5:
+# every step type is on a palette). They are data for the item compiler and
+# the check's fit (procedure/construct.py, port_table, fits); the runs of
+# these productions already refuse what they cannot take, so they are not
+# wrapped by `_held`. A gesture's points after its objects, and a
+# recognition's stated data after its points, are read for their places.
+PORTS = {
+    "g.join": [[PT, PT]],
+    "g.circle": [[PT, PT]],
+    "g.produce": [[OB, PT, PT]],
+    "g.mark": [[OB, OB, "pt{0,None}"]],
+    "g.point": [[], [OB, "pt{0,None}"]],
+    "plan": [[]],
+    "rec.between": [_P4],
+    "rec.side": [_P4],
+    "rec.inside": [_P4],
+    "rec.ray": [_P3],
+    "rec.meets": [_P4 + ["fact{0,None}"]],
+    "rec.foot": [_P3 + ["fact{0,None}"]],
+    "rec.sector": [["pt{4,None}", "fact{0,None}"]],
+    "rec.on_line": [["pt{3,None}", "fact{0,None}"]],
+}
+for _r, _ports in PORTS.items():
+    PRODUCTIONS[_r]["ports"] = _ports
+
+# The sorts of carrier a port takes, and a fact's refinement (note 69 §5;
+# procedure/construct.py): a point, a drawn object, a fact. A fact port
+# takes whatever carries facts: a fact, a conjunction, or a construction's
+# point with the facts it brings (as `port_ok` has always read "fact"); a
+# refined port takes one fact of a listed kind.
+SORTS = {
+    PT: lambda x: is_point(x),
+    OB: lambda x: isinstance(x, dict) and any(k in x for k in ("seg", "ray", "circle")),
+    F: lambda x: bool(facts_of(x)),
+}
+REFINE = {F: lambda x: fact_kind(one_fact(x))}
+
 BASE = {k for k, p in PRODUCTIONS.items() if "gesture" in p}
 
 # every taught production is declared (note 57 R2-R3)
