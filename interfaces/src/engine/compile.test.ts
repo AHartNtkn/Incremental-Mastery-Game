@@ -205,6 +205,16 @@ describe("compiled items (note 56 §4)", () => {
     expect(one.spec("add.decide_carry").offers(b.item.givens(0))).toEqual([]);
   });
 
+  it("asks the kit for each trace occurrence of a step and refuses answers that disagree", () => {
+    const seen: string[] = [];
+    const k2: TemplateKit = { ...kit, responses: (t, st, g, at) => { seen.push(`${at.problem}/${at.trace}/${at.id}`); return kit.responses(t, st, g, at); } };
+    compileItem(problem, tr, k2, opts);
+    // add.ones on the same digits is one commit in both traces: asked at s1 and at t2
+    expect(seen.filter((x) => /\/0\/s1$|\/1\/t2$/.test(x)).sort()).toEqual(["q1/0/s1", "q1/1/t2"]);
+    const split: TemplateKit = { ...kit, responses: (t, st, g, at) => (at.trace === 1 && st.rule === "add.ones" ? [st.result, JSON.stringify(99)] : kit.responses(t, st, g, at)) };
+    expect(() => compileItem(problem, tr, split, opts)).toThrow(/different responses/);
+  });
+
   it("refuses a step type the record does not translate", () => {
     const t2: Translation = { ...tr, types: { ...tr.types } };
     delete t2.types["add.whole"];

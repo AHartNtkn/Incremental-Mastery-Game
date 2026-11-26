@@ -31,6 +31,9 @@ import { Catalog } from "./session";
 import type { BankProblem, Carrier, Item, Move, MoveSpec, Role, ScriptStep, SkillModule, TraceStep, Translation } from "./types";
 
 /** One compiled step: a trace step with its inputs resolved to canonical, label-free ids. */
+/** Where a compiled step occurs in the stored traces. */
+export type StepAt = { problem: string; trace: number; id: string };
+
 export type CompiledStep = {
   sig: string;          // canonical id: rule, resolved inputs, result (shared by methods that take the same step)
   rule: string;
@@ -57,7 +60,10 @@ export type Language = { listed: string[]; size: number; member?: (value: string
 /** What a published template can produce at a step: its distinct responses, canonical (JSON) values,
  *  either all listed or as a Language with a declared size. */
 export interface TemplateKit {
-  responses(template: string, step: CompiledStep, givens: Record<string, unknown>): string[] | Language;
+  /** `at` names the trace step being posed (bank problem, trace index, trace step id): a step's
+   *  responses may depend on what its trace has shown so far, not on its inputs alone. A step shared
+   *  by several traces is asked once per occurrence, and the answers must agree. */
+  responses(template: string, step: CompiledStep, givens: Record<string, unknown>, at: StepAt): string[] | Language;
   /** The published carrier template a given sits on in the family's initial layout (§7.18 rule 10,
    *  the family's `layout_id`), e.g. a number on a number-card. The compiler refuses an unpublished one. */
   givenCarrier(layoutId: string, name: string, value: unknown): string;
@@ -148,6 +154,9 @@ export const REFUSED_PER_SITE = 2;
 export function compileItem(problem: BankProblem, tr: Translation, kit: TemplateKit, opts: CompileOptions): { catalog: Catalog<CState>; item: Item<CState>; methods: CompiledMethod[] } {
   if (!problem.traces?.length) throw new Error(`${problem.id}: no stored worked solution (§7.16 rule 1)`);
   const methods = problem.traces.map((t) => compileMethod(problem, t));
+  // every occurrence of each step in the traces, in trace order
+  const occurs = new Map<string, StepAt[]>();
+  methods.forEach((m, t) => m.steps.forEach((st, k) => occurs.set(st.sig, [...(occurs.get(st.sig) ?? []), { problem: problem.id, trace: t, id: problem.traces[t].steps[k].id }])));
   const steps = new Map<string, CompiledStep>();
   for (const m of methods) for (const s of m.steps) steps.set(s.sig, s);
   const inMethod = new Map(methods.map((m) => [m.method, new Set(m.steps.map((s) => s.sig))]));
@@ -165,8 +174,10 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   for (const s of steps.values()) {
     const t = tr.types[s.rule];
     if (!t) throw new Error(`${problem.id}: step type ${s.rule} has no mode and template in the translation record (§7.18 rule 7d)`);
-    const got = kit.responses(t.template, s, problem.givens);
-    const lang: Language = Array.isArray(got) ? { listed: got, size: new Set(got).size } : got;
+    const asLang = (got: string[] | Language): Language => (Array.isArray(got) ? { listed: got, size: new Set(got).size } : got);
+    const [lang, ...others] = occurs.get(s.sig)!.map((at) => asLang(kit.responses(t.template, s, problem.givens, at)));
+    const same = (x: Language) => x.size === lang.size && [...new Set(x.listed)].sort().join("\n") === [...new Set(lang.listed)].sort().join("\n");
+    if (!others.every(same)) throw new Error(`${problem.id}: ${s.rule} step ${s.sig} is one commit in several traces, but the kit gives it different responses there`);
     const rs = [...new Set(lang.listed)];
     if (!rs.includes(s.result)) throw new Error(`${problem.id}: template ${t.template} cannot give ${s.rule}'s result ${s.result}`);
     if (lang.size < rs.length) throw new Error(`${problem.id}: template ${t.template} at ${s.rule} declares ${lang.size} responses but lists ${rs.length}`);

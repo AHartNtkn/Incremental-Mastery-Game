@@ -1744,3 +1744,15 @@ the shape this reader knows") until the reader is updated with a decision.
 **Governs:** interfaces/src/engine/conformance.ts
 
 **Licenses:** `interfaces/src/engine/conformance.ts`, `interfaces/src/engine/enumerate.ts`, `interfaces/src/engine/presentation.ts`, `interfaces/src/engine/compile.test.ts`
+
+## 2026-11-26. A kit's responses at a step are asked per trace occurrence
+
+**Who:** Claude (thread: Build the item compiler and gates stages), at the request of the grade 4 thread
+
+**What.** TemplateKit.responses receives the trace step it poses (bank problem, trace index, trace step id). A compiled step shared by several traces is asked once per occurrence, and the compiler refuses the item if the answers (size and listed responses) differ.
+
+**Why.** Note 56 §5 item 5: the kit's language is the one definition the translate tool counts with. translate.py's counts depend on what the trace has shown before the step (copy, ord.next), not on the step's inputs alone, so the kit can read the record's per-step counts only if it knows which trace step it is posing. One commit must have one language, so disagreeing occurrences are refused rather than picked.
+
+**Governs:** interfaces/src/engine/compile.ts
+
+**Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`
