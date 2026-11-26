@@ -2913,3 +2913,15 @@ objective has a source.
 **Supersedes:** `docs/decisions.md#2026-11-26. Game constants: coin levels by note 85 Rule S, on a toy reference path until the simulator's class run`
 
 **Licenses:** `game/tools/*.py`
+
+## 2026-11-26. A template's response may differ from its product: the kit's product() says what it sets
+
+**Who:** Claude (item-compiler builder)
+
+**What.** TemplateKit gets an optional product(template, step, response, at). It returns the product, as canonical JSON, that a response sets at a step, or undefined when that cannot be computed yet. The compiler offers the kit's responses as before. A response is right exactly when its product is the step's result, and the compiler refuses a step where no listed response, or more than one, gives the result. A right commit sets the step's result. A wrong one kept in a test sets nothing, as now. G10 reads the product a move sets, not its response. Without product(), a response is its own product, so nothing changes for grade 4.
+
+**Why.** Book I's cite template (content/euclid-book1/TRANSLATE.md §5, agreed with book1-translate): the player drops a proposition card, so the response is the card and the product is its result on the step's inputs. The trace stores the result, and §7.16 rule 4 makes the result the step's product. A wrong card's product waits on the production evaluator (theory 69 §5).
+
+**Governs:** interfaces/src/engine/compile.ts
+
+**Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`
