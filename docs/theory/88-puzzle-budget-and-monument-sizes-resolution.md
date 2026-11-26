@@ -1,13 +1,16 @@
 # 88. The puzzle budget, the level factor and monument sizes, from the objectives
 
-**Status:** research (Claude, 2026-11-26); awaiting independent review.
-§1 computes the puzzle budget from k, replacing note 85's κ and
-equal-step split. §2 computes k from the incentive to build up and the
-monuments' share from the "several upgrades" requirement, each as the
-Pareto limit of note 11's vector. Nothing types a value for any of them (Anthony, 2026-11-26
-23:08: a number that comes from a calculation is implemented as the
-calculation; trial and error is not a calculation). Governs: Rule B's
-budget and split, the level factor k, monument sizes D_j (note 85).
+**Status:** research (Claude, 2026-11-26). Review 1 failed
+(`docs/reviews/theory/88-puzzle-budget-and-monument-sizes-review-1.md`)
+and its findings are applied. Result: the stated objectives do not fix
+the puzzle budget, k or the monuments' share. Each is pushed toward a
+limit (budget and k toward their floors, φ toward 0) that a stated aim
+forbids, and no source says how far short of that limit to stop. The
+missing inputs are objective statements, not mathematics, so no research
+ask can be built (`docs/research-asks.md` A2 and A4's first exit) and no
+value is computed until they exist. Nothing types a value for any of
+them (Anthony, 2026-11-26 23:08). Governs: Rule B's budget and split, the
+level factor k, monument sizes D_j (note 85).
 
 **The question.** Note 85 left two "stated choices": the puzzle budget
 F_max = κ and the monument sizes D_j. It derived k* from the budget. Can
@@ -18,7 +21,7 @@ reference path?
 measured quantities β, α, γ) and note 12; note 76 (D1–D5, Prop. 6);
 Anthony's requirements as note 85 quotes them.
 
-## 1. The budget is the least that keeps every puzzle the best upgrade
+## 1. The budget: "best" gives a floor, "outsized" is unmeasured
 
 **What the budget does not touch.** Rule S prices levels in income, and
 Rule M prices monuments on the reference path, which has F = 1. So O1
@@ -33,10 +36,16 @@ more income can only bring a full ceiling earlier, so it weakly raises
 those members' blocking and abundance (note 11's β and α), and it raises
 growth γ. The one stated aim it serves is Prop. 3 of note 85, Anthony's
 "best upgrades possible": each puzzle at the curated best beats the best
-single level at every moment it is open. So the budget is the least that
-meets that aim. ∎
+single level at every moment it is open. So the vector pushes the budget down to
+the least that meets that aim. ∎
 
-**Rule B′ (replaces note 85's κ and equal split).** With c(t) =
+But Anthony asked for more than "best": puzzles should have "an outsized
+effect" (22:10). Review 1 (VV3), as review 2 of note 85 (PP1) did, shows
+that the least budget makes a late puzzle at the curated best worth about
+one level on one building, (k − 1)/n of income. That is not outsized. So
+"outsized" sets a floor above Rule B′'s, and no source says how large.
+
+**Rule B′ (the floor from "best").** With c(t) =
 (k − 1)·s_max(t) on the reference path, B̄ is the least vector with
 
   B̄_p ≥ c(t) · (1 + Σ_{q ≠ p, open at t} B̄_q)  for every t and every p open at t.
@@ -46,85 +55,60 @@ B̄ = 0. A finite one exists iff c(t)·(P(t) − 1) < 1 at every t, with P(t)
 the puzzles open at t. Otherwise the construction refuses k. So k has a
 computed ceiling, 1 + min_t 1/(s_max(t)·(P(t) − 1)). B_p(g) keeps note
 85's log gap form with this B̄_p. Monument puzzles count from their
-purchase on the reference path, as in Rule M. Every puzzle now ties the
-best level at its tightest moment and beats it everywhere else, which is
-note 85's k* condition read the other way: k* was the k that made a
-chosen budget tight, and B̄ is now the budget that makes a given k tight.
+purchase on the reference path, as in Rule M. Every puzzle then ties the
+best level at its tightest moment, which is note 85's k* condition read
+the other way. Any budget the outsized requirement fixes must be at least
+this, at every puzzle.
 
-## 2. k and the monument sizes
+## 2. k and the monuments' share are not fixed by the sources
 
-**The objective.** Note 11 §1.4 measures an economy over its class by a
-vector: blocking β and abundance α (sup over the class), growth γ, and
-the rest. Read on coins (note 85), β is the share of returns where no
-open item is affordable (O1 fails) and α the share where every open item
-is affordable or bought (O2 fails). Note 12 shows that the front of this
-vector is not one point in general. Here no scalarisation is needed: each
-change below lowers some coordinates and raises none, so it is a Pareto
-improvement, and it is taken until a stated requirement binds.
+**k (review 1, VV2).** Every coordinate of note 11's vector weakly prefers
+a smaller k (§1 and Prop. 1: a smaller k lowers the floor of the budget,
+puzzlers' income and growth γ, and Rule S makes non-puzzlers indifferent).
+The stated aim that resists it is "always some incentive to build them up
+… regardless of what state they might be in" (21:42). Every k > 1 meets
+those words, since a level always adds income (note 85 §2). A stronger
+reading needs a horizon within which a level must repay its price: its
+round, δ₊, the course, or the next monument. No source names one, and
+the payback must integrate x_i over the horizon because memory m_i grows
+from about 1.55 to 5 within a round late in the course. So the
+objectives push k toward 1 with no floor above it. That is A4's first
+exit: the objective ties across k.
 
-**Proposition 2 (k is the least value at which a level pays for itself
-within its round).** Lowering k lowers the budget of §1 (Rule B′ is
-monotone in k), and with it the income of members who solve puzzles. At
-a fixed content that can only delay their ceilings, so their β and α fall
-weakly. It lowers γ. It changes nothing for members without puzzles,
-because Rule S prices levels in income. So k falls until a requirement
-binds. The requirement is Anthony's "always some incentive to build them
-up … regardless of what state they might be in" (2026-11-26 21:42,
-note 82). A level is an incentive to build up when it returns its price
-before the next level on its building falls due, one round n·δ₋ later on
-the reference path. Its added income over the round is (k − 1)·x_i·n·δ₋,
-and its price is δ₋·Y. So the least k is
+**φ (review 1, VV1).** Monuments open by units, so members richer than
+the reference can buy each one as it opens, and a monument covers almost
+none of their returns. Raising φ instead removes L-gated levels, which
+are what those members buy ahead with. In review 1's toy the slowest
+member's everything-bought share rises from 39% at φ = 0 to 58% at
+φ = 0.6, and the monument-wait share stays at 0–1%. So the vector points
+to φ → 0, which makes a monument nearly free. That contradicts what
+monuments are for, goals bought with coins (note 76, Anthony 19:29).
+No source says what a monument's price should achieve (whose saving, for
+how long), so the vector gives no interior φ.
 
-  k = 1 + max over frontier purchases on the reference path of Y/(n·x_i) = 1 + max m̄/m_i,
+**What would fix them.** Three objective statements, each the kind of
+statement Anthony's balance target already is:
 
-since frontier buildings share a level and differ only in memory. With
-equal memory that is k = 2. It is computed from the reference path, and
-it does not depend on k itself. ∎
+1. *How large "outsized" is:* what a puzzle at the curated best should be
+   worth, in a measure the game has (for example relative to a lesson's
+   pace, or to a day of coins). With it, the budget is the larger of that
+   and Rule B′, computed.
+2. *The horizon of "an incentive to build up":* within what span a level
+   must repay its price. With it, k is the least value that meets it on
+   the reference path, computed from the integral of x_i.
+3. *What a monument's price is for:* whom it should make save, and for
+   how long, in the game's measures. With it, D_j follow on the reference
+   path, under Rule M's refusal.
 
-If this k breaks Rule B′'s condition (k − 1)·s_max(t)·(P(t) − 1) < 1 at
-some t, "every puzzle the best upgrade" and "always an incentive to
-build up" cannot both hold there with one k. The construction then
-refuses and reports the moments, and that conflict is what an ask would
-be built on. With s_max ≈ 1/n late in the course it can bind only while
-the town is small and several puzzles are open.
-
-**Proposition 3 (the monuments' share is the largest that leaves a new
-building several levels to catch up).** Let φ be the share of the
-reference's income that goes to monuments. Raising φ moves spending from
-levels to monuments. For a member richer than the reference, it turns
-some returns with everything bought (O1 and O2 fail) into returns with a
-monument open and unaffordable (only O1 fails), so α falls. Nothing else
-in the vector rises: the reference keeps an affordable level at every
-return, and gates still run δ₊ ahead. Raising φ also lowers ℓ_max, which
-falls about in proportion to 1 − φ. So φ rises until a requirement binds.
-That requirement is Anthony's "when I buy a new building … I should be
-able to immediately buy several of its upgrades" (22:20). A new
-building's levels below the frontier cost about p(ℓ_max)/(g − 1) in
-all, with g ≥ 2 on the reference path (note 85 Prop. 4), so all of them
-are affordable at once. "Several" means more than two. So φ is the
-largest value at which ℓ_max − 1 ≥ 3 on the reference path, computed by
-the simulator. ∎
-
-**The split among monuments.** To first order the split does not move
-the vector. A richer member saves for monument j for about
-D_j·Y_ref/Y_member, and that ratio changes slowly along the course, so
-the covered time depends on the total. The rule that keeps the
-reference's monument share at φ throughout, and so its level frontier
-climbing evenly, is D_j = φ·(t_{j+1} − t_j), with t_{J+1} = t_c. It
-also meets Rule M's refusal by construction. The simulator reports the
-second-order differences.
-
-**Costs, stated.** A larger φ delays the monument puzzles for the
-reference by D_j each. k = 2 makes late levels flourishes that also
-produce, as note 85 said, and not investments toward monuments. Neither
-cost is a coordinate of note 11's vector, and no stated aim prices it.
+Each is an objective, not an unknown about a fixed objective, so the
+research-ask construction stops at A2 and none is sent. Until they exist
+the coin economy has no valid k, budget or monument prices.
 
 ## 3. What this changes now
 
-- Note 85's κ ≈ 3.3 and r ≈ 6% are withdrawn as inputs. The budget is
-  Rule B′'s output.
-- k (Prop. 2), φ (Prop. 3) and D_j (the split) are computed from the
-  reference path, with Rule S, Rule B′ and Rule M, by one function each
-  in `game/src/core` that takes the reference path as data. None is typed.
-  The figures here (k = 2 at equal memory, "more than two" levels) are
-  illustrations and readings of the sources, not inputs.
+- Note 85's κ ≈ 3.3, r ≈ 6% and k* are withdrawn as inputs. Rule B′ is
+  the budget's floor, not the budget.
+- k, the budget and D_j are not determined. Nothing types a value for
+  any of them, as a stand-in or otherwise. The functions in
+  `game/src/core` that implement Rules S, B and M take them, once
+  determined, from the reference path, and refuse until then.

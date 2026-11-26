@@ -138,7 +138,7 @@ Next free number: **89**.
 | [82](82-side-currency-incentives-resolution.md) | Claude's research | Applied in part (review 3 passed); R1, R2, R4 and the coin rate superseded by note 85 | Prices, returns and unlock cadence of the second currency (coins) |
 | [84](84-coin-investment-ceiling-resolution.md) | Claude's research | Prop. 1 used by note 85; rest superseded by note 85 | Gating of coin investments against goals, opening prices and the goal ladder ratio (refines note 82) |
 | [85](85-coin-parameters-from-the-balance-objective-resolution.md) | Claude's research | Applied (review 5 passed; decision 2026-11-26) | Puzzle bonus form; per-building coin price schedule, knowledge thresholds of coin items, session gaps |
-| [88](88-puzzle-budget-and-monument-sizes-resolution.md) | Claude's research | Awaiting review (budget from k; k, monument share and sizes computed) | Rule B's budget and split, the level factor k, monument sizes D_j (note 85) |
+| [88](88-puzzle-budget-and-monument-sizes-resolution.md) | Claude's research | Research: budget, k and monument share not fixed by the stated objectives; three objective statements missing (§2) | Rule B's budget and split, the level factor k, monument sizes D_j (note 85) |
 
 ## Other files
 
