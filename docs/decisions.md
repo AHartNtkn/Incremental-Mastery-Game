@@ -771,3 +771,7 @@ For the five-root gain comparison, the certificate integrates the recall advanta
 ## 2026-11-26. Check the five-root gain comparison against observed grades
 
 For note 49, Codex used the C2 probabilities of the grades actually observed to bound the cost a controller could foresee while a root went unreviewed. The numerical certificate also checks how much a matched review contracts an initial strength difference. In the two-root residual problem it combines that contraction with the recall lost while the single slot keeps serving one root. It verifies the resulting 7129 node-day threshold for the range of the bias and the 175 node-day bound at a capped state. [Derivation](theory/49-planner-certificates-and-quitting-resolution.md#cap-exchange-tail) · [Certificate](theory/certificates/49-course-bounds.py)
+
+## 2026-11-26. Require at least three rotating roots in the five-root gain comparison
+
+Codex proved that two fully learned roots sharing one slot have a bias range below 1120 node-days. The certificate tracks the probability of each successful review as the roots reach the stability cap, then bounds the cost of matching the ages and the bias error from the remaining difficulty differences. Combined with the gain comparison in note 49, this rules out a maximizing five-root stationary component with only two rotating roots. The remaining comparisons must allow three or more roots to rotate. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#two-root-bias-range) · [Certificate](theory/certificates/49-course-bounds.py)

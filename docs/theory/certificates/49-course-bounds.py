@@ -534,6 +534,122 @@ def verify_strength_sensitivity():
           "and bias below the maximum by at most", distance.hi)
 
 
+def verify_two_root_bias_range():
+    c = I(9) * cap
+    gain = c * (one + one / c).ln()
+    eta, ep = I("0.000142"), I("0.000143")
+    anchor, contraction = I("5.1618"), I("0.969")
+    low, h, w = I(350), I("1.0461"), I("0.1367")
+    k0 = growth / cap.power(w)
+    power80 = contraction.power(I(80))
+    trained = I(11) - anchor - (I(10) - anchor) * power80
+    product_floor = (I(2) / (I(18) * (I(2)*(one-gain) + eta)
+                             * (one + one/(I(9)*low)))).power(I(2))
+    assert product_floor.lo > 414000
+    short_days = I(11+10*80) + I(2)*(cap-low)*(I(9)+I(5)/low)/(k0*h*trained)
+    assert (eta * short_days).hi < Decimal("0.992")
+
+    def exponent(q):
+        return (I(0) - (one-q).ln()) / (one+k0*((h*q).exp()-one)).ln()
+
+    q0 = I("0.07")
+    x = q0 / (one-q0)
+    assert exponent(q0).hi < Decimal("0.60") and exponent(I("0.2")).hi < Decimal("0.68")
+    p = (low / cap).power(I("0.60"))
+    assert (p*(I(9)*low*(x*(gain-eta)-(one+x).ln())-I(4))).lo > Decimal("0.992")
+    initial = I("0.992")/(one-q0)*(cap*low/product_floor).power(I("0.60"))
+    assert initial.hi < Decimal("2.25")
+    assert (gain*c/(c+one)-ep).lo > Decimal("0.999")
+    assert (eta*(one+one/c).power(I(2))).hi < ep.lo
+
+    def increment(z):
+        return (z+I(6)).power(I(2))/(I("1.8")*c)
+
+    # A positive drift on either run is confined to its first 1000 days.
+    assert (gain*c/(c+I(1001))).lo > Decimal("0.96")
+    assert (I("0.96")*I(1000)/c).lo > (ep+I(202)/c).hi
+    # d(z) <= .004(z+6), so the quadratic allowance also covers its own drift.
+    assert (I(206)/(I("1.8")*c)).hi < Decimal("0.004")
+    assert (ep*c + I("0.96")).hi < 6
+    assert (I("1.004").power(I(2))*I("1.8")).hi < Decimal("1.92")
+    assert (I("1.004").power(I(2))).hi < 2
+
+    t = (cap/low).power(I("0.68"))
+    b = I("2.25")
+    for _ in range(80):
+        step = max(increment(b).hi, (increment(b*t)/t).hi)
+        b = I((b+I(3)*I(step)).hi)
+    assert b.hi < Decimal("2.55")
+
+    # A convex, piecewise linear upper bound on the distance from maximum bias.
+    # Using exact Decimal upper endpoints makes adjoining cells share a vertex.
+    speed = k0*h*I("0.9")*trained/I(9)
+    left_value, previous_rate = I("3.2"), I(0)
+    for left in range(350, 3650, 5):
+        s = I(left)
+        assert left_value.lo > (I("2.55")*((s+I(5))/low).power(I("0.68"))).hi
+        z = left_value + I("0.25")
+        assert z.hi < (I("0.025")*s).lo
+        diff = increment(z)
+        peak = z + I(3)*diff
+        charge = diff + I(2)*(ep+peak/c) + peak/(I(9)*s)
+        rate = I(max(previous_rate.hi, (charge/speed).hi))
+        next_value = I((left_value+I(5)*rate).hi)
+        assert (next_value-left_value).hi < Decimal("0.25")
+        previous_rate = I(((next_value-left_value)/I(5)).hi)
+        left_value = next_value
+    assert left_value.hi < 33
+    capped_weight = (left_value+I(3)*increment(left_value))/I("0.9")
+    assert capped_weight.hi < 38 and ((I(13)+I(3)*increment(I(13)))/I("0.8")).hi < 38
+    assert (I("2.55")*t).hi < 13
+    # The miss threshold forces at least floor(.9s) paid omission days.
+    assert (I("0.25")-x-one/(I(9)*low)).lo > Decimal("0.1")
+    assert (I(1)/I(9)).lo > Decimal("0.1")
+    assert (I("0.025") + I(3)*I("0.004")*(I("0.025")+I(6)/low)).hi < Decimal("0.027")
+    barrier_per_strength = I(9)*(I("0.1")*gain-I("1.1").ln()) - one/low
+    assert barrier_per_strength.lo > (I("0.027")+I("0.9")*(ep+I("0.027")/I(9))).hi
+
+    weight = I(38)
+    for _ in range(312):
+        step = (I("2.001")*weight+I(7)).power(I(2))/(I("1.83")*c)
+        required = (I("2.001")*(weight+step)+ep*c+I("0.999")).power(I(2))/(I("1.998")*c)
+        assert step.lo > required.hi
+        weight = I((weight+step).hi)
+    assert weight.hi < 300
+    days = I(6000)
+    assert (I("0.999")*days*(days-one)/(I(2)*c)).lo > (I(300)+days*(ep+I("2.001")*I(300)/c)).hi
+    assert (days*(days+one)/(I(2)*c)).hi < 550
+    d1 = gain - c*(one+one/(c+one)).ln()
+    success = (c/(c+one)).power(I(621))
+    assert ((I(48)+I(621)*d1)/success).hi < 50
+    error_factor = I(2)*(I(10)-anchor)*contraction.power(I(310))/(one-contraction)
+    assert error_factor.hi < Decimal("0.018")
+    # The coefficient bounds here reproduce the earlier one-slot slope estimate.
+    age_loss = gain - c*(one+one/(c+I(40))).ln()
+    a = one/age_loss+I(82)/(gain-I("0.5"))
+    cost = (one-gain+eta)/(one-a*eta)
+    q_cap = one/(c+one)
+    assert (I("9.5")+cost*a).hi < Decimal("9.681")
+    assert (cost*I(82)*(one+I(2)/(q_cap*(one-q_cap)))).hi < 986
+    assert (I(900)+error_factor*(I("9.681")*I(1120)+I(986))).hi < 1120
+    print("C2 two-root bias: joint cap weight <", capped_weight.hi,
+          "cooled weight <", weight.hi, "and absolute range < 1120")
+
+    q = I("0.1")
+    x = q/(one-q)
+    price = exponent(q)
+    for size, limit in [(3, 26), (4, 53)]:
+        m = I(size)
+        product_floor = (m/(I(18)*(m*(one-gain)+eta)*(one+one/(I(9)*low)))).power(m)
+        budget = eta * (I(405)*m + m*(cap-low)*(I(9)+I(5)/low)/(k0*h*trained))
+        weight_at_crossing = (product_floor/(low*cap.power(m-one))).power(price)
+        cost = weight_at_crossing * (I(9)*low*(x*(gain-eta)-(one+x).ln())-I(4))
+        prob = (product_floor/cap.power(m)).power(price)*(one-q).power(m-one)
+        assert price.hi < 1 and cost.lo > budget.hi
+        assert (budget/prob).hi < limit
+        print("C2", size, "roots, first cap below bias maximum by at most", (budget/prob).hi)
+
+
 def verify_hold_comparison():
     width = I("0.000001")
     low = cap*(I(-3)*width).exp()
@@ -714,6 +830,7 @@ if __name__ == "__main__":
     verify_lapse_reversal_cost()
     verify_lapse_strength_price()
     verify_strength_sensitivity()
+    verify_two_root_bias_range()
     verify_omission_forecast()
     verify_bank_comparison()
     verify_omission_price(alternating)
