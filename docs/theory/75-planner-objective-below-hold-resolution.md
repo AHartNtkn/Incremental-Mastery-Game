@@ -1,12 +1,6 @@
 # 75. What the course planner aims for below the hold budget
 
-**Status:** research (Claude, 2026-11-26); revised for review 1 (F1–F7); the proposed rule awaits an independent re-review before it is adopted (CLAUDE.md rule 3). The rule is in §6: below the
-hold budget, the planner scores its rollouts without a discount, as the
-average-reward improvement step on the basket rule, and values each leaf
-by that rule's relative value. Governs: game/src/core/value.ts and
-planner.ts rollout scoring in regime L; DELTA in regime L. Update this line
-and the index row when it becomes a rule (CLAUDE.md, "How to settle an
-open question" step 4).
+**Status:** rule (Claude, 2026-11-26), adopted after independent reviews 1 (fail) and 2 (pass) in `docs/reviews/theory/`; decision "The planner scores rollouts without a discount below the hold budget (note 75)". The rule is in §6. Governs: game/src/core/value.ts and planner.ts rollout scoring in regime L; DELTA in regime L.
 
 **The question.** Below the hold budget (regime L of
 [problem 49](49-open-problem-planner-certificates-and-quitting.md):
@@ -120,14 +114,14 @@ argument runs on its **P-skeleton** started at a fixed phase.
   every stability is at least 1/20. The chain enters this set within P
   days of acquisition's end and never leaves it. Take a window of mP
   days, a multiple of P. Each unit is reviewed at least m times in it, and the course has
-  at most n·mP/2 reviews in it, since reviews are at least two days apart.
+  at most N·mP/2 reviews in it (the units are the nodes on an affordable course), since reviews are at least two days apart.
   Every review is at an age of at most P, so it succeeds with probability
   at least R(1/20, P). If every review in the window succeeds, every unit
   ends at C with an age fixed by the schedule. That is one joint state.
   So from every start at phase φ, this state is reached with probability
   at least
 
-      κ = R(1/20, P)^(n·mP/2) > 0.
+      κ = R(1/20, P)^(N·mP/2) > 0.
 
   Every review must succeed, because a lapse between Goods undoes the
   reset. κ does not depend on the start, so the skeleton satisfies
@@ -166,9 +160,12 @@ the candidate a that maximizes
 
 against the worst player pick. Then define Δ_t = Q(X_t, A_t) − h(X_t),
 where A_t is π′'s choice and X_t is the state under π′ against any player.
-Telescoping the Poisson equation gives
+The pick actually made does at least as well as the worst pick, so
+telescoping the Poisson equation gives
 
-    E Σ_{t<T} r_t = T·g(π) + h(x) − E h(X_T) + E Σ_{t<T} Δ_t.        (1)
+    E Σ_{t<T} r_t ≥ T·g(π) + h(x) − E h(X_T) + E Σ_{t<T} Δ_t.        (1)
+
+(With Δ_t defined from the realized pick, (1) holds with equality.)
 
 The sign of Δ_t depends on the phase of play (F5):
 
@@ -248,9 +245,19 @@ converges by §3: its terms shrink geometrically on the skeleton.
 Each m_u, and each unit's periodic stationary mean recall, comes from a
 one-dimensional chain: stability on [1/20, C], with reviews at the
 phase-determined dates. It can be tabulated once per course and budget on
-a stability grid, for each phase and start age. μ_φ(r) is a product of
-these stationary means within each node, by independence, and g(π) is
-their phase average.
+a stability grid, for each phase and start age. By independence, the
+stationary reward is taken inside the day integral:
+
+    μ_φ(r) = Σ_v ∫₀¹ ∏_{u∈K(v)} E_{μ_φ}[R_u(s)] ds,
+
+with each unit's stationary mean recall taken at each time s of the day.
+A product of day-averaged means is a different number. g(π) is the phase
+average of μ_φ(r).
+
+Leaves just after acquisition can have start ages beyond P, for units
+not exercised during a long acquisition. Apply one exact review
+transition at the unit's first basket date, which maps such a state onto
+the table.
 
 **Acquisition leaves.** Extend the rollout under π until acquisition ends,
 at a time τ with finite mean, and add the maintenance value there at the

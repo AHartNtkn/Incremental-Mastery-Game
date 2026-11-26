@@ -147,8 +147,8 @@ finite.~~ *(2026-11-25, [note 49](49-open-problem-planner-certificates-and-quitt
 §2.)* The ceiling Σ G is attainable only when the budget reaches
 B_hold, the review time of every maximal node. This form is the
 objective at those budgets. Below B_hold every policy has infinite deficit, so the form
-ranks nothing there, and the bias must be taken relative to the optimal
-gain. A gain-optimal policy with finite bias exists from empty in regime L. Whether any policy attains the greatest bias at this gain remains open. [Proofs for problem 49](49-planner-certificates-and-quitting-resolution.md)
+ranks nothing there. ~~The bias must be taken relative to the optimal
+gain.~~ *(2026-11-26, [note 75](75-planner-objective-below-hold-resolution.md) §2: Blackwell's order compares policies by their own gain and then their own bias, so it ranks the planner's basket class without centring on the optimal gain.)* A gain-optimal policy with finite bias exists from empty in regime L. Whether any policy attains the greatest bias at this gain remains open. [Proofs for problem 49](49-planner-certificates-and-quitting-resolution.md)
 
 ## 6. Limits of this derivation
 
@@ -169,8 +169,8 @@ gain. A gain-optimal policy with finite bias exists from empty in regime L. Whet
   it (question standard Q11).
 - **δ is a computational device, not part of the objective.** A
   discounted planner is acceptable only as an approximation of the bias
-  criterion, with a stated bound on its loss against it. δ = 1/180 stays
-  provisional for the multi-node planner. The resolution of 48 Q1(d)
+  criterion, with a stated bound on its loss against it. ~~δ = 1/180 stays
+  provisional for the multi-node planner.~~ *(2026-11-26: above the hold budget the planner uses the certified prefix midpoint (decision "Problem 49 answered"), and below it the undiscounted improvement step of [note 75](75-planner-objective-below-hold-resolution.md); δ = 1/180 stays provisional only outside both regimes.)* The resolution of 48 Q1(d)
   rules out a positive all-state safe rate. In regime H the continuing-player rule attains full gain with finite deficit. It also attains the class-wide minimax quit loss of one, a score shared by every delay-blind policy. In regime L the planner has certified gain gaps on all three benchmarks. [Problem 49 results](49-planner-certificates-and-quitting-resolution.md)
 - **Simulation reports** state the knowledge held at the end of the run
   (a proxy for gain) together with the total node-days of knowledge over

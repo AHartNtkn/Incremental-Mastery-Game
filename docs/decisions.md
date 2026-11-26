@@ -2235,6 +2235,8 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 ## 2026-11-26. No research ask for the planner's leaf value below the hold budget: the objective ties there (A4 exit one)
 
+> **Superseded** by [decisions.md, "2026-11-26. The planner scores rollouts without a discount below the hold budget (note 75)"](decisions.md#2026-11-26-the-planner-scores-rollouts-without-a-discount-below-the-hold-budget-note-75) (2026-11-26), in part: the clause "delta = 1/180 stays provisional in regime L until that note decides" and the reading that bias is taken against g\* (note 75 §2) no longer apply. That no ask is sent still stands.
+
 **Who:** Claude, building the follow-up that problem 49's O+ row called for
 
 **What.** The construction of the follow-up ask (draft docs/ask-drafts/regime-l-terminal-value.json, steps A1 to A4) stops at A4's first exit. Below the hold budget the planner's first day and its rollout continuation observe the basket rule. The leaf value therefore changes only the lesson order, which is transient, and the basket-day extras. Those change gain only inside the shared free guarantee (0.05, 0.20 and 0.15 nodes on L1, L2 and L3). Bias relative to g* is minus infinity for both options unless the planner is gain-optimal, and nothing shows it is. So no ask is sent. The pending decision becomes the objective for the planner's own policy class below the hold budget, which is Claude's research note restarted at A1. delta = 1/180 stays provisional in regime L until that note decides. This replaces the clause 'a further research ask for bias terminal values in regime L follows' in the decision 'Problem 49 answered'.
@@ -2256,3 +2258,22 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 **Why.** Note 76 defines 'learning dominates' (separation of money and time, a learning-only ceiling, an index that ranks policies like gain-then-bias, nothing breaks) and derives: coins cannot fund a side sink without blocking offered lessons (Prop. 1); coin multipliers are void or break non-abundance (Prop. 2); side progress without a learning ceiling is decoupled from learning (Prop. 3); a separate currency leaves every economy and planner guarantee unchanged (Prop. 4); per-topic thresholds distort the lesson choice (Prop. 5). Of five candidate indices only collected node-days never falls, moves for reviews and lessons, and orders policies by the scheduler's objective. Residual: compounding side growth weights earlier node-days where a ceiling binds (Prop. 6), a simulator measurement. [Note 76](theory/76-side-currency-gated-by-learning-resolution.md)
 
 **Governs:** Any outer-loop mechanism other than lessons and reviews
+
+## 2026-11-26. The planner scores rollouts without a discount below the hold budget (note 75)
+
+**Who:** Claude, on note 75 after independent reviews 1 (fail) and 2 (pass)
+
+**What.** Below the hold budget when every lesson fits (regime L), the multi-node planner follows note 75 §6:
+- **Aim.** The greatest gain within the basket class, then the greatest bias at that gain where it is defined (Blackwell's order, note 46 §5).
+- **Scoring.** Each candidate first day, with π's own day always among the candidates, is scored by H-day rollouts under the basket rule π, without a discount: the sum of daily rewards plus h(X_H), where h is π's relative value. The first day is scored against the worst pick.
+- **Leaf.** h is fixed up to one constant through the phase offsets c_φ. At a maintenance leaf, use the per-unit independence formula, with the stationary reward taken inside the day integral. At an acquisition leaf, extend the rollout under π to the end of acquisition, centre on g(π), and apply the maintenance formula. Start ages beyond P are mapped by one exact review transition.
+- **Guarantee.** With exact scores, the lower long-run average is at least g(π) against every player (at least g(π) − ε with per-day error ε). The certificate g_ holds regardless.
+- **Day log.** The log keeps the gain bound and reports no bias-loss bound in regime L until a certified error for ĥ exists.
+
+δ = 1/180 is no longer used in regime L, and stays provisional only below B_lesson. The game builder implements this in game/src/core/value.ts and planner.ts. Following the standing rule, saves need no backwards compatibility or migration for this change.
+
+**Why.** Note 75 settles the objective for the planner's class, which the A4 step of the abandoned request left open: Blackwell's order ranks policies by their own gain and bias. Howard's improvement step on the certified basket rule guarantees gain at least the rule's, while the discounted scoring guarantees nothing against it and has no stated loss bound (note 46 §7). Independent review 2 (docs/reviews/theory/75-planner-objective-below-hold-review-2.md) passed the note.
+
+**Governs:** game/src/core/value.ts; game/src/core/planner.ts; DELTA in regime L
+
+**Supersedes:** in `docs/decisions.md#2026-11-26. No research ask for the planner's leaf value below the hold budget: the objective ties there (A4 exit one)`, its clause on delta in regime L and its bias-against-g\* reading; the no-ask outcome stands.
