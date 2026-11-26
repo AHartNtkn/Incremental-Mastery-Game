@@ -17,6 +17,7 @@ sys.path.insert(0, str(HERE))
 import productions as P  # noqa: E402
 sys.path.insert(0, str(HERE / "tools"))
 import chart as CH  # noqa: E402
+from teacher import PLACE as _PLACE  # noqa: E402
 
 # ---------------------------------------------------------------- the instrument (rule 6)
 CANVAS = {"width": 1280, "height": 720, "unit": "CSS px", "pointer": "mouse"}
@@ -55,7 +56,10 @@ CONVENTIONS = {
     },
     "field_templates": {
         "number-field": {"language": f"whole numbers written with at most {DIGITS} digits", "editor": "keypad 0-9, backspace, enter", "parse": "integer"},
-        "chart-field": {"language": "one digit 0-9 in each place of the chart", "editor": "keypad per cell, enter", "parse": "digits, lowest place first"},
+        # the place labels are part of the declared chart (note 79 §3), lowest place first, in the words the
+        # stored reasons use (tools/teacher.py PLACE)
+        "chart-field": {"language": "one digit 0-9 in each place of the chart", "editor": "keypad per cell, enter", "parse": "digits, lowest place first",
+                        "places": list(_PLACE)},
         "fraction-field": {"language": f"numerator over denominator, each at most {DIGITS} digits", "editor": "keypad per box, enter", "parse": "[n, d]"},
         "decimal-field": {"language": "0 or more digits, a point, one or two digits", "editor": "keypad with point, enter", "parse": "decimal string"},
         "count-unit-field": {"language": f"a count of at most {DIGITS} digits and the unit word tenths or hundredths", "editor": "keypad and two unit keys", "parse": "[n, unit]"},
@@ -408,7 +412,7 @@ def main():
     print(dict(sel), "board", BOARD)
 
 
-if __name__ == "__main__" and "--record" not in sys.argv:
+if __name__ == "__main__" and "--record" not in sys.argv and "--preview" not in sys.argv:
     main()
 
 
@@ -713,10 +717,13 @@ def _rule6(ct, occ, R, layouts, chk, fams, families):
             return
 
 
-def record():
+def record(only=None, out=None):
     """translation.json: the conventions, every type's candidates with their evidence over the whole
     of every family's Θ (the certificates), the selection by procedure/check.py's own joint rule,
-    the family layouts and their certificates."""
+    the family layouts and their certificates.
+
+    only: one family, for a preview (decision "A family's items can be previewed without a pipeline
+    run"): the record of that family alone, its own types selected jointly over it, written to out."""
     import csv, importlib.util
     spec = importlib.util.spec_from_file_location("check", HERE.parent.parent.parent / "procedure" / "check.py")
     chk = importlib.util.module_from_spec(spec)
@@ -726,12 +733,15 @@ def record():
 
     with open(HERE / "domain" / "items.csv", newline="") as f:
         fams = sorted({r["family"] for r in csv.DictReader(f) if r["in_scope"] == "yes"})
+    if only:
+        fams = [only]
     certs = {}
     for fid in fams:
         p = HERE / "certificates" / f"{fid}.json"
         if p.exists():
             certs[fid] = json.loads(p.read_text())
-    occ = contexts()
+    occ = contexts() if not only else contexts_of(
+        q for q in (json.load(open(f)) for f in sorted(glob.glob(str(HERE / "bank" / "*.json")))) if q["family"] == only)
     # R_T: each type's certified whole-number results, the union over the certificates (note 78 §7.1)
     R = {}
     for cert in certs.values():
@@ -824,7 +834,7 @@ def record():
     # each, the single step with the inputs it had on a sampled trace. Θ is that one instance, so the
     # support is enumerated by the bank's own step-checked trace, and its (type, template) evidence is
     # already in the source family's certificate, which counts the same step on the same inputs.
-    for p in sorted((HERE / "bank").glob("anchor-*.json")):
+    for p in ([] if only else sorted((HERE / "bank").glob("anchor-*.json"))):
         q = json.loads(p.read_text())
         fid = q["family"]
         sk = anchor_source_key(q)
@@ -852,7 +862,7 @@ def record():
                                   "its evidence and result occur at the same step of the sampled problem it was written from"},
         }
     # Registry equivalences (note 35 L1: aliases only under declared equivalences), read by procedure/dag.py
-    for fid, (canon, why) in getattr(P, "SAME_TASK", {}).items():     # declared in productions.py (kernel)
+    for fid, (canon, why) in ({} if only else getattr(P, "SAME_TASK", {})).items():     # declared in productions.py (kernel)
         families[fid]["same_task"] = canon
         families[fid]["why"] = why
     rules = sorted(occ)
@@ -892,25 +902,29 @@ def record():
             need = sum(boards.values()) + cells + len(families[f].get("tray", [])) + sum(chips.values())
             families[f]["canvas"] = {"board_detents": dict(sorted(boards.items())), "chart_cells": cells,
                                      "tray_tiles": len(families[f].get("tray", [])), "option_chips": sum(chips.values()),
-                                     "cells_needed_lower_bound": need, "canvas_cells": COLS * ROWS,
+                                     "cells_needed_lower_bound": need, "canvas_cells": BOARD,
                                      "uncounted": "the givens' cards and figures (no drawing convention declared)"}
-        over = sorted(f for f, v in families.items() if v["canvas"]["cells_needed_lower_bound"] > COLS * ROWS)
+        over = sorted(f for f, v in families.items() if v["canvas"]["cells_needed_lower_bound"] > BOARD)
         if over:
             # fitting the declared canvas is part of rule 11's feasibility (rule 10; review 10 FF3): the selected
             # build is infeasible in these families, so the selection must search builds with the fit as a constraint
             raise SystemExit(f"translate: the selected build does not fit the canvas in {over} "
-                             f"({[families[f]['canvas']['cells_needed_lower_bound'] for f in over]} cells of {COLS * ROWS})")
+                             f"({[families[f]['canvas']['cells_needed_lower_bound'] for f in over]} cells of {BOARD})")
         trays_sel = {f: set(v.get("tray", [])) for f, v in families.items()}
         for p in sorted((HERE / "bank").glob("*.json")):
             q = json.loads(p.read_text())
+            if only and q["family"] != only:
+                continue
             bounds[q["id"]] = _bounds(q, fam_types.get(q["family"], set()), trays_sel, R, types)
     rec = {"conventions": CONVENTIONS, "media": [], "types": types, "families": families,
            "candidates": {"types": ct, "layouts": layouts}, "columns": {}, "commits": commits(occ, types, R, families),
            # R_T per type, as runs [[lo, hi], ...] (note 78 §7.1)
            "results": {r: _runs(v) for r, v in sorted(R.items())}}
-    (HERE / "translation.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False, default=str) + "\n")
+    dest = pathlib.Path(out) if out else HERE
+    dest.mkdir(parents=True, exist_ok=True)
+    (dest / "translation.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False, default=str) + "\n")
     # the bounds table, per item, beside the record (note 79 §2.2; read by the item compiler and the session)
-    (HERE / "bounds.json").write_text(json.dumps(bounds, separators=(",", ":")) + "\n")
+    (dest / "bounds.json").write_text(json.dumps(bounds, separators=(",", ":")) + "\n")
     entry = sorted(r for r, t in types.items() if t["mode"] == "entry")
     print(f"{len(types)} types: {len(types) - len(entry)} drag, {len(entry)} entry; "
           f"{sum(1 for f in families.values() if f['support']['status'] == 'certified')} of {len(families)} families certified")
@@ -919,3 +933,22 @@ def record():
 
 if __name__ == "__main__" and "--record" in sys.argv:
     record()
+
+
+def preview(fid, out):
+    """One family's record from the current inputs (decision "A family's items can be previewed without a
+    pipeline run"): its certificate is made first (tools/certify.py, or tools/prove.py for a family with a
+    written proof), then its record alone is written to out/translation.json and out/bounds.json. Run only
+    by `pipeline.py preview`, in a scratch copy, so nothing reaches the repository or the ledger."""
+    sys.path.insert(0, str(HERE / "tools"))
+    import prove as PR
+    import certify as CE
+    rec = PR.prove(fid) if fid in PR.PROOFS else CE.certify(fid)
+    if rec["failures"]:
+        raise SystemExit(f"preview: {fid}'s certificate fails: {rec['failed'][:3]}")
+    record(only=fid, out=out)
+
+
+if __name__ == "__main__" and "--preview" in sys.argv:
+    i = sys.argv.index("--preview")
+    preview(sys.argv[i + 1], sys.argv[i + 2])

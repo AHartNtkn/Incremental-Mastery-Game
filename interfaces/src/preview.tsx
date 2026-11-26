@@ -1,0 +1,32 @@
+// One compiled item drawn by the game's renderer (src/render/ItemView.tsx), for scripts/preview.ts to
+// screenshot: ?item=<id>&at=start shows the item as posed, ?at=end after its worked example (the
+// first stored method's script) is committed move by move through the session, as a player would.
+// It reads the items preview.ts writes beside it (src/__preview__/index.ts); nothing here is subject
+// content.
+import { createRoot } from "react-dom/client";
+import type { CState } from "./engine/compile";
+import { Session, type Catalog } from "./engine/session";
+import type { Item } from "./engine/types";
+import { ItemView, type Instrument } from "./render/ItemView";
+import "./style.css";
+
+type Compiled = { ITEMS: Record<string, Item<CState>>; CATALOG: Catalog<CState>; INSTRUMENT: Instrument };
+const mods = import.meta.glob<Compiled>("./__preview__/index.ts");
+const q = new URLSearchParams(location.search);
+const root = createRoot(document.getElementById("root")!);
+const load = mods["./__preview__/index.ts"];
+if (!load) root.render(<p>No items to preview: run scripts/preview.ts.</p>);
+else load().then((c) => {
+  (window as unknown as { __ITEMS__: string[] }).__ITEMS__ = Object.keys(c.ITEMS).sort();
+  const item = c.ITEMS[q.get("item") ?? ""];
+  if (!item) { root.render(<p id="ready">{Object.keys(c.ITEMS).length} items</p>); return; }
+  const ses = new Session(c.CATALOG, item, "lesson", () => 0);
+  let refused = 0;
+  if (q.get("at") === "end") for (const st of item.script) if (!ses.commit(st.move).accepted) refused++;
+  root.render(
+    <main id="ready" data-refused={refused}>
+      <h2>{item.prompt}</h2>
+      <ItemView session={ses} instrument={c.INSTRUMENT} commit={() => undefined} disabled={q.get("at") === "end"} />
+    </main>,
+  );
+});
