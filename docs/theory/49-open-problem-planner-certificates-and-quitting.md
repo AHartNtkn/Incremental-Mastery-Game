@@ -1,6 +1,6 @@
 # Open problem 49: what the course planner can certify, and whether quitting matters
 
-**Partially answered.** Q1 meets the factor-of-ten target on all three high-budget benchmarks, Q2(a) meets the one-node target on all three benchmarks, and Q3 has a full-class minimax value of one. Q2(b) has a gain-optimal policy with finite bias from empty. Whether a policy attains a finite maximum bias remains open. [Research note and proofs](49-planner-certificates-and-quitting-resolution.md)
+**Answered under the 2026-11-26 addendum.** The game's three deficit ratios meet the factor-of-ten target, and all three maintenance gain gaps are below one node. From empty, a gain-optimal policy exists with finite bias and the supremum of gain-optimal biases is finite on every finite regime-L course. Q2(b) therefore selects O+. The full-class worst relative quit loss is 100%. [Addendum](#addendum-2026-11-26-the-model-the-game-runs-and-which-part-of-q2b-still-decides-anything) · [Proofs and benchmark results](49-planner-certificates-and-quitting-resolution.md)
 
 2026-11-25. Procedure only (decision 2026-11-24): no subject content, no
 learner data or experiments. Written to the question standard (decision

@@ -1,6 +1,11 @@
 # 49. Course-planner certificates and the finite quitting comparison
 
-In regime H a stationary scheduler minimizes total deficit from every state. The certified upper-to-lower deficit ratios from empty are at most **2.844, 9.227 and 5.377** on S1, H1 and H2, meeting the factor-of-ten target on all three. In regime L the implemented maintenance rule has certified gain gaps of **0.05, 0.20 and 0.15 nodes**. From empty, a gain-optimal policy has Cesàro means converging to a **finite bias** in the stated variable-difficulty model. The supremum at that gain is finite for the game’s recall curve even with variable difficulty. For C2 the unrestricted excess through day $T$ is at most a power of the iterated logarithm $\log^*(T+2)$ for independent roots (at most cubic on L1 and L2) and a fixed power of the ordinary logarithm on general courses, with a constant ceiling on specified schedules and from selected stationary support points. In every gain-maximizing stationary ergodic component at least three of five roots rotate on L1 and eighteen of twenty on L2. On L3 the roots $a,c$ stay fresh at the cap and $b,d,e$ rotate in every maximizing ergodic law. The unrestricted excess there is at most fourth order in $1+\log(T+2)$. Whether a policy attains a finite *maximum bias* under the full C2 model is still open, including on L1.
+**Research complete under the 2026-11-26 addendum.** The outcome table applies at fixed difficulty $D=5$ with the game's square-root recall curve. [Corrected question](49-open-problem-planner-certificates-and-quitting.md#addendum-2026-11-26-the-model-the-game-runs-and-which-part-of-q2b-still-decides-anything)
+
+- **Q1.** A stationary scheduler attains the minimum expected total deficit. The certified upper-to-lower ratios from empty are at most **2.852 on S1, 9.240 on H1 and 5.433 on H2**. All meet the factor-of-ten target for using the midpoint at rollout leaves. [Deficit bounds and summed slack](#hold-bounds) · [Game-curve benchmark calculations](#prefix-hold)
+- **Q2(a).** The basket maintenance rule has certified gain gaps of **0.05 on L1, 0.20 on L2 and 0.15 on L3**, in nodes. [Rule and proof](#maintenance)
+- **Q2(b).** On every finite regime-L course from empty, a gain-optimal scheduler exists, some such scheduler has finite bias, and the supremum of their biases is finite. This selects **O+**. Note 46's gain-then-bias objective stands. Every finite bias below the supremum is attainable. Whether the supremum itself is attained remains mathematically open and both answers give the same decision. [Gain attainment](#gain-attainment-in-regime-l) · [Fixed-difficulty finiteness proof](#bounded-positive-surplus-and-existence-of-a-finite-bias-policy-fixed-difficulty) · [Attainable biases](#empty-bias-range)
+- **Q3.** The class-wide minimax relative quit loss is **100%** for every positive hazard upper endpoint in the question, including the halved and doubled endpoints. The Q1 continuation attains the minimax value and has bounded deficit for a continuing player. [Quit comparison](#quit-minimax) · [Continuing-player benchmarks](#perpetual)
 
 Over the unrestricted class of finite regime-H courses and all allowed initial states, **every policy blind to retention delay has worst relative quit loss 100%**. This supremum applies even when the policy knows the daily hazard. At a fixed benchmark from empty the minimax value can be strictly smaller. [Problem and decision table](49-open-problem-planner-certificates-and-quitting.md)
 
@@ -91,6 +96,8 @@ Use the smaller of the available continuation bounds and follow its associated p
 | S1 | 1.11109 | 3.160 | 2.844 | 1.11109 | 3.168 | 2.852 |
 | H1 | 31.10921 | 287.017 | 9.227 | 31.10911 | 287.429 | 9.240 |
 | H2 | 233.28480 | 1254.280 | 5.377 | 233.28210 | 1267.247 | 5.433 |
+
+The certificate reconstructs the closures, greedy chain cover, lesson depths and locking weights from the benchmark edges. It verifies the two-day deficit and training-time bounds on each curve and prints all six rows, taking the ratio before rounding the endpoints. [Certificate transcript](certificates/runs/49-course-bounds.out)
 
 Here $\rho=0.9$. H1's greedy chains are $(a,b),(c,d),(e),(f,g)$, whose end reviews total 11.5 minutes. Its multiplicities are $(4,1,5,1,1,2,1)$, giving $\sum m_i=15$ and $\sum i m_i=49$. H2 has one chain with the same end cost, multiplicities $20,19,\ldots,1$, and sums 210 and 1540. S1 has one two-minute review. Ratios use the unrounded endpoints. For Q1(c) the earlier daily slack bounds and their three summed bounds apply verbatim to the midpoint using these endpoints. Their hitting-time bound is for the candidate dispatcher, whose required first days and behavior at the absorbing state apply to every leaf scoring rule. In particular $U_{\rm pref}/H$ is a cost bound divided by $H$ and cannot serve as an upper bound on that dispatcher's mean time.
 
@@ -2908,6 +2915,45 @@ $$
 $$
 This gives a uniform geometric tail by conditioning on successive blocks of twice the uniform mean bound, rounded up. From a maximizer, let $T\to\infty$ in the stopped inequality. Some reachable state in $P$ has bias at least $\max b_n-0.94n$. For $n=5$ under strict gain separation the same reasoning gives 4.70 node-days. In each bounded-bias case, attainment at a physical start is equivalent to a calibrated policy reaching $P$ with an attaining continuation at every positive-probability entry history. This follows by pasting at the almost surely finite time and by the [conditional attainment criterion](#attaining-states). The two capped strengths and their age configurations are specified at these entries. The continuation values at their remaining memories have yet to be determined.
 
+### Two capped roots with all difficulties near the Good anchor
+
+For the minimal residual problem on $m=3$ or $4$ roots with $m-1$ slots, let $M$ be the maximum of the selected bias $b_m$. There is a state of bias greater than $M-18$ with **two strengths exactly at the cap, every strength above 739, every age at most 3650 and every difficulty within $0.00000071$ of $D_0$**. Starting at a maximizer, every deterministic calibrated selector reaches such a state on a finite all-Good path of probability greater than $10^{-146}$. Vacancies are allowed. The statement also holds with $M$ taken over any nonempty compact set closed under calibrated successors, in particular the set $Z$ of the [five-root excursion test](#capped-excursions). In that test this localizes the possible zero-improvement starts to two cold caps and at most two remaining strengths.
+
+Write $c=9C$, $G=c\log(1+1/c)$, $F(s,i)$ for the day integral, $d(s,i)=G-F(s,i)$, and $d_t$ for its sum over roots. By (IA), $\lambda=mG-g_m<0.000059844$. Set $z=M-b_m\ge0$ on the chosen set. A calibrated day satisfies $E_t z'=z+\lambda-d_t$. At the initial maximum this gives $d_0\le\lambda$. Since $1-F(s,0)\ge1/[2(9s+1)]$, every initial $s>739$. The harmonic mean of the initial strengths, hence also their arithmetic and geometric means, is at least
+$$
+ h_m=\big[18(1-G+\lambda/m)(1+1/(9\cdot739))\big]^{-1}.
+$$
+All these strength lower bounds persist on a string of Goods.
+
+**Cooling before a lapse.** The probability $q=a/(9s+a)$ of a lapse at a test of age $a$ costs at least $G(1-1/c)q$ in that day's deficit. For $a>0$ put $v=9s$. The ratio of the instantaneous deficit at elapsed time $t\in[0,1]$ to $R(C,t)q$ is $1+tv(c-v-a)/[ca(v+a+t)]\ge1-1/c$. At zero age the claim follows from $q=0$. Thus the expected number of lapses through any bounded stop is at most the expected sum of deficits divided by $G(1-1/c)$.
+
+Let $\tau$ be the first morning after every label has received at least 500 exercises. On each path stopped at $\tau\wedge T$ some label has received at most 500. Partition that label's days at its exercises. Each of at most 501 intervals of length $l$ earns at most $c\log(1+l/c)$, even from an aged start. Every other root earns at most $G$ per day. Put $t=E(\tau\wedge T)$. Calibration from the maximum gives nonnegative expected centered reward, so two applications of concavity give
+$$
+            (G-\lambda)t\le 501c\log(1+t/(501c)).
+$$
+Since $5(G-\lambda)>c\log(1+5/c)$, $E\tau\le5\cdot501$ by truncation. Continue to the first morning $\sigma\ge\tau$ with $d_\sigma\le D=0.0005$. Before $\tau$ the centered reward per day is at most $\lambda$, and from $\tau$ until $\sigma$ it is at most $\lambda-D$. Calibration at bounded truncations gives $E\sigma\le t_0=5\cdot501D/(D-\lambda)$. Both $E z_\sigma$ and $E\sum_{t<\sigma}d_t$ are at most $\lambda t_0$. The probability of no lapse is at least $p_0=1-\lambda t_0/[G(1-1/c)]>0.82$. On this event the deterministic selector has a single endpoint, with $z\le\lambda t_0/p_0$. All its ages are at most 16 since $d(C,17)>D$. Every difficulty offset is at most $(10-D_0)\kappa^{500}<0.00000071$. If there are already two caps this proves the claim.
+
+**Growth until the second cap.** Continue along the Good successors. A subcap test with $q\le0.1$ before clipping gains at least $1.03a$ in raw strength, by $e^x-1\ge x$ and $sa/(9s+a)=(1-q)a/9$. Its inverse Good probability on an unclipped test is at most $(s'/s)^{0.144}$. Indeed $-\log(1-q)$ is convex and $\log[1+B(e^{1.0461q}-1)]$ is concave for $B=e^{1.6474}C^{-0.1367}(11-5.161801)>1$. Both vanish at zero and their ratio at $0.1$ is below $0.144$. Count age-zero Goods as factors of one. Let $P$ be the product of Good probabilities at subcap tests since cooling. Until two caps occur there has been at most one clip, so $P\ge0.9(h_m/C)^{0.144m}>0.54$ as long as the test bound holds. On the terminal day several tests can clip, giving $P\ge0.9^m(h_m/C)^{0.144m}>0.43$. Also the sum of all completed unclipped test ages is at most $m(C-h_m)/1.03<7030$.
+
+Before there are two caps, designate the sole cap if present, let $i$ be its age, and put $W=P(1+i/c)z$. With no cap use $i=0$. At the cooling endpoint $W<0.206$. On a day with a cap the inverse probability of its Good exactly cancels $1+i/c$ when it is tested. If it is omitted this factor grows by the ratio $1+1/(c+i)$. Dropping the nonnegative $z$ on other grade branches from the calibrated identity yields
+$$
+ W'-W\le [2+W\mathbf1_{\rm cap\ omitted}-0.539i]/c
+                  -0.54\sum_{u\ {\rm subcap}}d(s_u,a_u).
+$$
+Here $d(C,i)\ge Gi/(c+i+1)$, $c\lambda(1+1/c)<2$, and $0.54[Gc/(c+1)-\lambda(1+1/c)]>0.539$. With no cap the same bound follows directly, without the $W$ term. At the first clip the new cap is fresh. At a terminal second clip keep the previous designated label for that last update, or use a fresh cap if none was designated. Only the **incoming** $P$ in the deficit terms needs to exceed $0.54$.
+
+To bound $W$, group a day omitting any subcap with the subsequent consecutive days omitting only the cap. Allow an initial group consisting just of the latter days. Until a first crossing of $W=8$, a day omitting a subcap can give a positive increment only if every omitted subcap has age below 20, by $0.54d(C,20)>10/c$. Count the groups with such a positive increment or with a subsequent cap-only run. Charge each to one omitted subcap day. For an omission run ending in an unclipped Good within the prefix, all its charged days fit in the already counted test ages. In a run ending in a clip or still unfinished, at most 20 low-age days and its last omission can be charged. Indeed a cap-only run can follow only if that omitted subcap is exercised on the next day. There are at most $2m$ clipped or unfinished runs of this kind. Including the initial group gives fewer than $7030+21\cdot 2m+2<7300$ charged groups on every prefix.
+
+In a group starting below $u\le8$, the start-day increase is at most $(2+u+0.04)/c$. The following cap-only omissions have ages at least $j=0,1,\ldots$, so their total positive increase is at most $(2.58+u)^2/(1.078c)$ by summing the positive parts of $(2+u+0.04-0.539j)/c$ against a decreasing triangle. These bounds hold also on every partial group. Their sum is below $0.04$ for $u\le8$, excluding a first crossing of $u+0.04$ inside the group. The sum is at most $(u+3.12)^2/(1.078c)$ by expansion. After $k$ charged groups the scalar recurrence starting at $0.206$ is therefore bounded above by
+$$
+       [1/3.326-k/(1.078c)]^{-1}-3.12 .
+$$
+The bound follows by taking reciprocals after adding $3.12$ to the scalar iterate. At $k=7300$ it is below $7.5$, ruling out a crossing of eight. Groups with no charge cannot increase the bound.
+
+It remains to justify the test bound without assuming it on the unknown continuation. At a first subcap morning of miss probability above $0.1$, its age would exceed its strength $s>739$. The preceding 369 days all omitted it and each had age at least $0.49s$, since the initial ages were at most 16. The normalized drift would have spent at least $369[0.54(0.49/9.49-(1-G))-10/c]>8$ on that interval. This contradicts nonnegativity of $W$. The same argument stops at the first proposed crossing or second cap, so it applies if those mornings coincide. A sole cap cannot reach age 1500 either. Its last 750 omissions would spend at least $750(0.539\cdot750-10)/c>8$. All bounds above thus hold to the second cap. The count gives a finite deadline: subcap omission days number at most $7030+8\cdot3651$, including the final partial runs. Each of at most 7300 cap-only runs lasts at most 1501 days. Before 11 million further days two caps must occur. At their first joint morning $z<7.5/0.43<18$, and every difficulty has continued to cool.
+
+Conditional on the initial no-lapse branch, the Good probability on this final path is at least $0.43\exp[-(11000000+16)/c]$. The designated cap's completed test ages sum to at most the elapsed length plus its initial age, and $1/(1+i/c)\ge e^{-i/c}$. Multiplication by $p_0$ gives the stated ordinary grade probability. The argument uses neither a bound on the oscillation of $b_m$ nor a frequency assumption about vacancies. The two small difficulty offsets at the capped labels can still be strictly positive, which matters for transferring the unrestricted bias from empty. [Outward arithmetic](certificates/49-course-bounds.py)
+
 <a id="priced-cap-loss"></a>
 
 ### An explicit gain advantage for a third rotating root
@@ -4262,13 +4308,13 @@ The finite game has a compact parameter rectangle. Write $z=R(C,\tau)$, $\lambda
 
 ### Perpetual play under a minimax scheduler
 
-Select the Q1 continuation supplying the smallest applicable upper endpoint. The [prefix continuation](#prefix-hold) supplies it from empty on all three named benchmarks. This policy observes neither the hazard nor the retention delay. On the full class it attains the minimax value exactly. It also reaches and holds the full fresh cap in finite expected time against every player. Its perpetual gain is exactly the sum of the daily node ceilings. Its worst-player total expected deficit lies between the unrounded Q1 endpoints. Rounded outward, the C2 results from empty are
+Select the Q1 continuation supplying the smallest applicable upper endpoint. The [prefix continuation](#prefix-hold) supplies it from empty on all three named benchmarks. This policy observes neither the hazard nor the retention delay. On the full class it attains the minimax value exactly. It also reaches and holds the full fresh cap in finite expected time against every player. Its perpetual gain is exactly the sum of the daily node ceilings. Its worst-player total expected deficit lies between the unrounded Q1 endpoints. From empty the gains below are rounded to six decimals and the deficit intervals are rounded outward.
 
-| Course | Gain in nodes, rounded | Total deficit in node-days |
-|---|---:|---:|
-| S1 | 0.999985 | $[1.11109,3.160]$ |
-| H1 | 6.999772 | $[31.10921,287.017]$ |
-| H2 | 19.996804 | $[233.28480,1254.280]$ |
+| Course | Game gain in nodes | Game deficit in node-days | C2 gain in nodes | C2 deficit in node-days |
+|---|---:|---:|---:|---:|
+| S1 | 0.999984 | $[1.11109,3.168]$ | 0.999985 | $[1.11109,3.160]$ |
+| H1 | 6.999759 | $[31.10911,287.429]$ | 6.999772 | $[31.10921,287.017]$ |
+| H2 | 19.996627 | $[233.28210,1267.247]$ | 19.996804 | $[233.28480,1254.280]$ |
 
 Here $J$ denotes the *optimal* deficit in the question. The row bounds also cover the chosen policy’s own deficit because the upper bound was proved for that very continuation. For an arbitrarily accurate evaluation from any one fixed start, let $K$ be a uniform upper bound on its expected remaining time to absorption after any prefix. For the prefix rule, $2n/\rho+3+2nM$ bounds the residual mean from any phase, allowing synchronization and the completion of a partial frame. The basic rule has its uniform block bound above. Choose an integer $m>2K$. Conditional Markov inequality gives survival probability at most $2^{-j}$ after $jm$ days under every player. A worst-player finite-tree sum of deficits through that date therefore underestimates the chosen policy’s total by at most $HK2^{-j}$, with $H=\sum_vG_v$. This optional benchmark calculation grows exponentially with the horizon. The on-device certificate uses the direct bounds in Q1.
 
