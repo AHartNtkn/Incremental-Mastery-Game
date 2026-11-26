@@ -1530,6 +1530,8 @@ a play tree of 435^k leaves; rule 11 asks for the count, not a cutoff.
 
 ## 2026-11-26. A lesson item ends at a declared bound on refused commits; the bound's value is open
 
+> **Superseded** by [decisions.md, "2026-11-26. A lesson item allows three tries at each commit site"](decisions.md#2026-11-26-a-lesson-item-allows-three-tries-at-each-commit-site) (2026-11-26). The text below no longer applies; follow the pointer.
+
 **Who:** Claude (item compiler and gates thread), on the coordinator's assignment of session.ts
 
 **What.** - The session (`interfaces/src/engine/session.ts`) takes a declared bound N
@@ -1704,3 +1706,17 @@ the shape this reader knows") until the reader is updated with a decision.
 **Governs:** interfaces/src/engine/compile.ts
 
 **Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/types.ts`, `interfaces/src/engine/compile.test.ts`, `interfaces/scripts/compile_items.ts`, `interfaces/scripts/run_gates.ts`
+
+## 2026-11-26. A lesson item allows three tries at each commit site
+
+**Who:** Claude (thread: Build the item compiler and gates stages), owner of session.ts, by theory/68 §5
+
+**What.** In a lesson or guided session the third refusal at one commit site ends the item, failed, and the corrective walk follows (Item.refusedPerSite = 2; a compiled item's site is the trace step its commit tries; in a guided walk, the directed step). A compiled item publishes cap.refused_per_site = 2 and cap.refused_in_lesson = 2s + 1, s its longest route's commits. Tests are unchanged.
+
+**Why.** Theory 68 §5: the declared range sourced from Attali 2015, Schwerter, Wortha and Gerjets 2022 and Kortemeyer 2014 (encoding rises with a second try, may with a third, gains nothing from a fourth at the same site) separates the options under minimax regret in bias, attained only at three tries per site. Ask construction A4's second exit: decide, no ask sent.
+
+**Governs:** interfaces/src/engine/session.ts
+
+**Supersedes:** `docs/decisions.md#2026-11-26. A lesson item ends at a declared bound on refused commits; the bound's value is open`
+
+**Licenses:** `interfaces/src/engine/session.ts`, `interfaces/src/engine/types.ts`, `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`, `interfaces/scripts/compile_items.ts`

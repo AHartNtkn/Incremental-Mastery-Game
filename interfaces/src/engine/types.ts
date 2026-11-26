@@ -171,6 +171,12 @@ export interface Item<S> {
    *  item 4; theory/68): the session ends the item at the N-th refusal. Undefined while N is not
    *  declared (theory/68 §4), in which case nothing bounds refusals. */
   refusedCap?: number;
+  /** Refusals allowed at one commit site in a lesson or guided session; the next one ends the item
+   *  (theory/68 §5: three tries per site, so 2). Absent: no per-site bound. */
+  refusedPerSite?: number;
+  /** The commit site a move tries (one trace step), for refusedPerSite; in a guided session the site
+   *  is the directed step. */
+  site?(s: S, m: Move): string;
   /** A key such that two states with equal keys have the same offers, effects and grade from here on
    *  (the play tree below them is the same). Lets the guess rate of §7.18 rule 11 be counted exactly
    *  over a play tree too large to walk. */

@@ -82,8 +82,9 @@ for (const q of bank) {
     budget: c.item.budget,
     goal_leaves: c.item.goalLeaves,
     // what the session enforces (interfaces/src/engine/session.ts): the cap counts kept commits and is
-    // checked at submit; refused commits end the item at refusedCap, whose value theory/68 leaves open
-    cap: { kept: c.item.budget, refused_in_lesson: c.item.refusedCap ?? null }, // theory/68: undeclared until its value is settled
+    // checked at submit; in a lesson or guided walk the third refusal at one commit site ends the item
+    // (theory/68 §5), so at most 2s + 1 commits are refused, s the commit sites of the longest route
+    cap: { kept: c.item.budget, refused_per_site: c.item.refusedPerSite!, refused_in_lesson: c.item.refusedPerSite! * c.item.budget + 1 },
     // the text a refused commit shows: in a lesson only (a test keeps the commit and shows nothing)
     feedback: { lesson: "not the step's result", test: null },
     methods: c.methods.map((m) => ({

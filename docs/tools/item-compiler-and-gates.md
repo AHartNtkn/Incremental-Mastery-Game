@@ -150,9 +150,11 @@ declared `requested` result, verbatim (§7.18 rules 1, 10).
   Book I has no translation stage, and its legacy runner
   (`scripts/gates.ts`, `npm run gates`) stays until the Book I thread
   retires the legacy build (audit S6).
-- The session enforces the move cap only on kept commits, at submit; a
-  commit refused in a lesson is not capped (reported to the durations
-  builder in `items.json`'s `cap`).
+- The session enforces the move cap on kept commits at submit; in a lesson
+  or guided walk the third refusal at one commit site ends the item
+  (theory/68 §5, decision "A lesson item allows three tries at each commit
+  site"), published in `items.json`'s `cap` as `refused_per_site` and
+  `refused_in_lesson` = 2s + 1.
 
 ## 5. Build and wire
 

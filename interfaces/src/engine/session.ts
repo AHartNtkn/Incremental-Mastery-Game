@@ -67,6 +67,8 @@ export class Session<S> {
   submitted?: Verdict;
   /** Commits refused so far (lesson and guide modes). */
   refused = 0;
+  /** Refusals so far at each commit site (theory/68 §5). */
+  refusedAt = new Map<string, number>();
 
   constructor(
     readonly catalog: Catalog<S>,
@@ -140,13 +142,21 @@ export class Session<S> {
       onset: this.lastOnset, dragStart: timing.dragStart, release: now, offered, menu, bindings, recognition, holes, guide: guideRec,
     });
     if (accepted) this.lastOnset = now;
-    else if (++this.refused >= (this.item.refusedCap ?? Infinity)) {
-      // the declared bound on refusals is reached: the item ends, failed (note 44 item 4; theory/68 §3)
-      this.submitted = { ok: false, error: `${this.refused} refused commits; the bound is ${this.item.refusedCap}` };
-      this.log.push({
-        seq: this.log.length, move: { kind: "end", args: [] }, unit: "glue", step: "end", frame: this.frame, accepted: true,
-        verdict: this.submitted, effects: [], onset: this.lastOnset, release: now, offered: 0,
-      });
+    else {
+      // a try at a commit site: the guided walk's directed step, else the item's site for the move
+      const site = guideRec ? `guide:${guideRec.step}` : this.item.site?.(this.state, m);
+      const atSite = site === undefined ? 0 : (this.refusedAt.get(site) ?? 0) + 1;
+      if (site !== undefined) this.refusedAt.set(site, atSite);
+      const overSite = atSite > (this.item.refusedPerSite ?? Infinity);
+      const overItem = ++this.refused >= (this.item.refusedCap ?? Infinity);
+      if (overSite || overItem) {
+        // the declared bound on refusals is reached: the item ends, failed (note 44 item 4; theory/68 §§3, 5)
+        this.submitted = { ok: false, error: overSite ? `${atSite} refused tries at one commit site; ${this.item.refusedPerSite} are allowed` : `${this.refused} refused commits; the bound is ${this.item.refusedCap}` };
+        this.log.push({
+          seq: this.log.length, move: { kind: "end", args: [] }, unit: "glue", step: "end", frame: this.frame, accepted: true,
+          verdict: this.submitted, effects: [], onset: this.lastOnset, release: now, offered: 0,
+        });
+      }
     }
     return { accepted, verdict, explanation };
   }

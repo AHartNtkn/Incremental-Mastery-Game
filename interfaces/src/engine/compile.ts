@@ -136,9 +136,13 @@ export type CompileOptions = {
   /** Step types that are base (B = G: derived from the gestures, procedure/construct.py base_of). */
   base: Set<string>;
   roles?: Record<string, Role>;
-  /** The declared bound on refused commits (theory/68); absent while undeclared. */
+  /** A bound on all refused commits of the item; absent: only the per-site bound applies. */
   refusedCap?: number;
 };
+
+/** Refusals allowed at one commit site before the next ends the item: three tries per site
+ *  (theory/68 §5, decision "A lesson item allows three tries at each commit site"). */
+export const REFUSED_PER_SITE = 2;
 
 /** Compile one bank problem into an item and the catalog that runs it. */
 export function compileItem(problem: BankProblem, tr: Translation, kit: TemplateKit, opts: CompileOptions): { catalog: Catalog<CState>; item: Item<CState>; methods: CompiledMethod[] } {
@@ -289,6 +293,8 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     display,
     // the future of a state depends only on the accepted commits: refused ones make no product
     refusedCap: opts.refusedCap,
+    refusedPerSite: REFUSED_PER_SITE,
+    site: (_s, m) => String(m.args[0]), // the trace step the commit tries
     stateKey: (s) => Object.keys(s.done).map((k) => stepIndex.get(k)!).sort((x, y) => x - y).join(","),
     family: problem.family,
     problem: problem.id,

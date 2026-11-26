@@ -1,7 +1,9 @@
 # 68. A bound on refused commits in a lesson item
 
-**Status:** research (Claude, 2026-11-26); in progress. Settles the
-*form* (§3); the *value* stays open (§4). Governs: interfaces/src/engine/session.ts; items.json cap.refused_in_lesson; procedure/durations.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** resolution (Claude, 2026-11-26). §3 settles the form; §5
+settles the value from a sourced range (note 46 R3): **at most three tries
+at each commit site; the third refusal at a site ends the item**. The
+corrective walk follows. Governs: interfaces/src/engine/session.ts; items.json cap.refused_in_lesson; procedure/durations.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** In a lesson the session refuses a wrong commit with its
 reason and lets the player try again ([brainstorm 07](../brainstorm/07-composing-skill-interfaces.md)
@@ -103,3 +105,69 @@ opens the corrective walk); N = k ≥ 2 per item; k per commit site.
 3. **Tests**: enforcing the move cap at commit time and closing the undo
    loop, so a scored item is finite too (a session change this note's
    owner makes once the form above is reviewed).
+
+## 5. The declared range, sourced (note 46 R3), and A4 rerun
+
+§4 item 1 asked for a range on how the practice item's encoding depends on
+the tries it allows. The published studies of multiple-try feedback give
+it. In each study a "try" is one response to one question, so the unit is
+a **commit site** (one trace step), not the whole item.
+
+| Source | Setting | Finding used |
+|---|---|---|
+| Attali, Y. (2015). Effects of multiple-try feedback and question type during mathematics problem solving on performance in similar problems. *Computers & Education* 86, 260–267. doi:10.1016/j.compedu.2015.08.011 | 804 adults, mathematics problems. Conditions: no feedback, the correct answer shown after one try (KCR), multiple tries then the answer, and multiple tries with a hint after the first error | Gains on similar problems: none ≈ KCR < multiple tries < multiple tries with hints. **A further try after feedback adds learning over one try with the answer shown.** |
+| Schwerter, J., Wortha, F., & Gerjets, P. (2022). E-learning with multiple-try-feedback: Can hints foster students' achievement during the semester? *Educational Technology Research and Development*. doi:10.1007/s11423-022-10105-z | 87 students over 12 weekly sessions. **Up to three attempts per exercise**, a hint after the first error, the correct response after the third miss | Hints between tries: +3.7 points correct in practice (SE 1.5), 14.3% fewer mistakes per try, +4.6 points on a test one week later (SE 2.3). The three-try design with the answer shown after the third miss is the one studied. |
+| Kortemeyer, G. (2014). An empirical study of the effect of granting multiple tries for online homework. arXiv:1407.2276 | Physics homework with numerical answers, more than 500 students per semester, caps of 10, 12, 20 and 99 tries, "incorrect" as the only feedback | The chance of success on each try is constant across tries ("the students did not learn or in any other way profit from previous attempts"). The share solved was highest under the lowest cap: 98.0% at 10 tries, 91.8% at 99. Unlimited tries lowered the success rate of each attempt. |
+
+**Declared range.** The chance that the practice item encodes the new unit
+behaves as follows:
+- (i) It rises with a second try after a refusal with its reason (Attali:
+  more learning than the answer after one try).
+- (ii) It may rise with a third (the three-try design of Schwerter et al.;
+  their data do not separate tries 2 and 3).
+- (iii) It gains nothing from a fourth or later try at the same site. No
+  study shows a gain there. Kortemeyer's per-try success is memoryless,
+  and more allowed tries lowered it.
+
+Every law in the range is otherwise free, as in note 42.
+
+**Applying the range.** The status quo (unbounded) is excluded, as in §2.
+For a bound of t tries per site (t − 1 refusals allowed; the t-th refusal
+ends the item):
+- **t ≤ 2.** Some law in the range encodes the unit only at a third try.
+  Under it a t ≤ 2 item ends one try short and fails the lesson. Note 42
+  then reschedules it, and the cost is at least a whole lesson attempt,
+  which is more than one commit, plus the node-days it is not held. Its
+  regret is at least that.
+- **t = 3.** It attains every encoding the range allows (iii). In laws
+  where the third try adds nothing, its regret against t = 2 is the
+  upper cost of one commit at that site (note 44 box).
+- **t ≥ 4.** It adds nothing in any law of the range (iii). Against t = 3
+  it costs at least one commit per site, so its regret is at least that.
+
+Under gain, every bound that eventually encodes ties, so the comparison is
+in bias. Bias is node-days held, less the time spent on attempts. The
+minimax regret is attained only at **t = 3**. One commit is less than a
+lesson attempt, since an attempt holds at least the worked example and
+the scored items. So t = 3 beats t ≤ 2. It beats t ≥ 4 by one commit at
+least. **The derivation separates the options.** A4's second exit applies:
+decide, and record the derivation here. No ask is sent.
+
+**The rule.**
+- A lesson or guided session ends the item at the third refusal at any
+  one commit site (`Item.refusedPerSite = 2`, two refusals allowed per
+  site). The corrective walk follows.
+- An item with s commit sites on its longest route refuses at most
+  2s + 1 commits. The compiler publishes this as `cap.refused_in_lesson`,
+  with `refused_per_site`.
+
+**What this rests on, and what would change it.**
+- The range's upper end (iii) rests on one study with "incorrect" as the
+  only feedback, plus the absence of any study showing a gain after three
+  tries. A source showing encoding from a fourth try with reasons would
+  move t up.
+- The guided walk takes the same bound. A misdirected move there is a try
+  at a site whose direction is shown, and (iii) applies with more force.
+  This extends the range beyond what the sources studied, and it is
+  stated as such.
+- Scored tests (§4 item 3) are not changed here.

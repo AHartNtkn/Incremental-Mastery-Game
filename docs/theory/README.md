@@ -80,7 +80,7 @@ Next free number: **69**.
 |---|---|---|---|
 | [23](23-open-problem-interface-composition.md) | Question | Answered by 25 | — |
 | [25](25-interface-composition-resolution.md) | Answer | Adopted, mostly not built | Decision 2026-11-24 "Rules for composed skill tests". C1 logging partly enforced (G9); C2–C7 not built (audit gap 7). |
-| [68](68-lesson-refusal-bound-resolution.md) | Claude's research | In progress | interfaces/src/engine/session.ts; items.json cap.refused_in_lesson; procedure/durations.py |
+| [68](68-lesson-refusal-bound-resolution.md) | Claude's research | Resolution: three tries per commit site | interfaces/src/engine/session.ts; items.json cap.refused_in_lesson; procedure/durations.py |
 
 ## Scheduler and memory (governs `game/src/core/`)
 
