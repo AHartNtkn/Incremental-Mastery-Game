@@ -1,6 +1,6 @@
 # 79. Where a column digit is committed, and what a mis-drop costs
 
-**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/79-column-digits-and-slips-review-1.md) (W1–W5) and [review 2](../reviews/theory/79-column-digits-and-slips-review-2.md) (X1–X3) and [review 3](../reviews/theory/79-column-digits-and-slips-review-3.md) (Y1–Y2) and [review 4](../reviews/theory/79-column-digits-and-slips-review-4.md) (Z1–Z2) and [review 5](../reviews/theory/79-column-digits-and-slips-review-5.md) (AA1–AA2) and [review 6](../reviews/theory/79-column-digits-and-slips-review-6.md) (BB1–BB2) and [review 7](../reviews/theory/79-column-digits-and-slips-review-7.md) (CC1–CC2). The results in §§2–5 await re-review. Governs: the template and layout for a step whose product the written method writes at a place (note 15 §7.18 rules 8, 10, 11); the slip term s of drag against entry. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/79-column-digits-and-slips-review-1.md) (W1–W5) and [review 2](../reviews/theory/79-column-digits-and-slips-review-2.md) (X1–X3) and [review 3](../reviews/theory/79-column-digits-and-slips-review-3.md) (Y1–Y2) and [review 4](../reviews/theory/79-column-digits-and-slips-review-4.md) (Z1–Z2) and [review 5](../reviews/theory/79-column-digits-and-slips-review-5.md) (AA1–AA2) and [review 6](../reviews/theory/79-column-digits-and-slips-review-6.md) (BB1–BB2) and [review 7](../reviews/theory/79-column-digits-and-slips-review-7.md) (CC1–CC2) and [review 8](../reviews/theory/79-column-digits-and-slips-review-8.md) (DD1). The results in §§2–5 await re-review. Governs: the template and layout for a step whose product the written method writes at a place (note 15 §7.18 rules 8, 10, 11); the slip term s of drag against entry. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-11-26. Claude's research. Procedure only. Opened from note 78 §8
 (review 5 U6) so that the two questions note 78 cannot settle have an
@@ -279,47 +279,67 @@ Following the trace would switch the gesture and tell the player
 mid-test that the decision was wrong (rule 7(c): no display by
 correctness).
 
-The resolution of problem 38 §3 governs this case: a context reached
-through an erroneous child return is either graded, or an error state
-in which a move is "unavailable or unscored". Theory 69 §4 item 2
-("production-correct but on no alive method is wrong") does not apply.
-It covers a player who took an untraced route, and here the route died
-because of an earlier wrong return. "Unavailable" would leak, because a
-refusal shows the decision was wrong. So the moves stay **available and
-are scored as follows**:
+The resolution of problem 38 §3 governs this case, and every case like
+it. A context reached through **any** erroneous child return is either
+graded, or an error state in which a move is "unavailable or unscored".
+That covers a wrong decision outcome and a wrong executed product alike:
+if `add.fact` gives 14 for 7 + 8, the child's 4 and 1 that follow are
+right `pv.ones` and `pv.tens` on 14. Theory 69 §4 item 2 ("production-
+correct but on no alive method is wrong") does not apply. It covers a
+player who took an untraced route, and here the route died because of
+an earlier wrong return. "Unavailable" would leak, because a refusal
+shows the earlier commit was wrong. So the moves stay available.
 
-- After a committed wrong outcome, every act is logged and counts toward
-  the item.
-- An act is **unscored for its unit** when its inputs are outside its
-  production's bounds, since then no response is right, which carries no
-  evidence (the converse of TRANSLATE.md §3). It is also unscored when
-  it is production-correct on its actual inputs.
-- Only a production-wrong act within bounds is a failure of its unit.
-- The decision's unit carries the item's failure.
+**The rule (review 8 DD1), for every context after a wrong commit in a
+test:**
+
+- Every act is logged and counts toward the item.
+- An act whose inputs are **outside its production's bounds** is
+  **unscored** for its unit. No response is right there, so the act
+  carries no evidence (the converse of TRANSLATE.md §3).
+- An act **within bounds** is **graded on its actual inputs**: right by
+  its production's `run` is a success of its unit, wrong is a failure.
+  Grading both ways keeps the record unbiased. Unscoring only the right
+  answers would make every unit observed after an error fail whenever it
+  is observed.
+- The earlier wrong commit's unit carries its own failure, and that
+  failure decides the item.
 
 Applied:
 
 - **Wrong "carry" on a sum of 7.** A tile in the answer cell is
-  `pv.ones` on 7, out of bounds, so it is unscored. The same holds for
-  `pv.tens` in the carry cell. A child who then writes 7 and carries 0
-  is recorded as failing only the carry decision.
-- **Wrong "no carry" on 15.** Dragging 15 down is `copy` done right on
-  its actual input, so it is unscored. The trace's `pv.ones` step there
-  is never committed. The blame rule treats a step that was never
-  committed as unobserved, so no unit fails for it. Dragging some other
-  visible value down is a production-wrong `copy` in bounds, a failure
-  of `copy`.
+  `pv.ones` on 7, out of bounds, so it is unscored, and so is `pv.tens`
+  in the carry cell. A child who writes 7 and carries 0 is recorded as
+  failing only the carry decision.
+- **Wrong "no carry" on 15.** Dragging 15 down is a right `copy` on its
+  actual input, so it is a success of `copy`. Dragging some other
+  visible value down is a wrong `copy`, a failure. The trace's `pv.ones`
+  step there is never committed, and the blame rule treats it as
+  unobserved.
+- **Wrong `add.fact`, 14 for 7 + 8.** The 4 and the carried 1 are right
+  `pv.ones` and `pv.tens` on 14, so both are successes. `add.fact` fails.
+- **Later columns.** In 47 + 38 after a wrong ones column, the tens
+  column's `add.fact` and decision commits are graded on their actual
+  inputs as usual.
 - **The verdict.** An item succeeds when the checker accepts the final
   answer and every step of one stored method is committed (the family's
-  `success` in `translation.json`). A wrong outcome is not that method's
-  step, so the decision's failure already decides the item.
+  `success` in `translation.json`). The earlier wrong commit is not that
+  method's step, so its failure already decides the item.
 
-**What this needs in the tools.** `game/src/core/blame.ts` records
-"failure on each unit that committed a wrong move", so it needs each log
-entry marked scored or unscored by this rule. The session log
-(`interfaces/src/engine/session.ts`) has to carry that mark. Both are
-changes for their owners, the game tool and the session tool. This note
-does not make them.
+**What this needs in the tools.** `game/src/core/blame.ts` already
+records success for units that were right throughout a failed gate, and
+failure on each unit that committed a wrong move. It needs to:
+
+- grade acts after an error on their actual inputs, not against the
+  dead method;
+- skip entries marked **unscored**.
+
+The session log (`interfaces/src/engine/session.ts`) has to carry that
+one mark, a boolean `unscored` on a log entry, set when the act's inputs
+are outside its production's bounds. It also has to record each act's
+actual inputs so that blame can grade them. These are changes for their
+owners, the session tool and the game tool, and this note does not make
+them.
 
 The other way, letting every answer cell accept both gestures from the
 start as offers, would score a child who drops the right digit 3 as a
