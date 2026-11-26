@@ -566,6 +566,9 @@ decision requires (no new choice of Anthony's is involved).
   must be finite and well defined on the stated domain, checked on its
   simplest instance. Problem 48 Q2 passed Q1–Q12 and still asked for the
   regret of an infinite objective.
+- **Extended 2026-11-26:** the standard now lives in
+  [`research-asks.md`](research-asks.md) as Q1–Q20; see "Research asks
+  follow the ask standard" below.
 
 ## 2026-11-25: The scheduler's objective is gain first, then bias
 
@@ -639,6 +642,44 @@ and proofs](theory/48-bias-terminal-value-resolution.md)
 - **At the hold budget**, a stationary optimizer has finite total ceiling deficit. The computed upper-to-lower ratios exceed ten on S1, H1 and H2. The planner keeps its provisional discount for scoring. It constrains the daily action to acquire one lesson, train all units with spaced reviews, and cover them daily once capped. Under repeated daily play at the stated budget this attains the ceiling gain. The day event bounds its bias loss in node-days.
 - **Below the hold budget**, when every lesson fits, the planner uses a cyclic basket of maximal reviews with a rest day between baskets during maintenance. Both the real first action and its rollout continuation observe the schedule. The gain-loss bounds on L1, L2 and L3 are 0.05, 0.20 and 0.15 nodes. A gain-optimal policy with finite bias exists from empty. Attainment of a finite maximum in Q2(b) is still open.
 - **For quitting in regime H**, use the finite retention payoff and minimax relative regret across all allowed courses, horizons and start states. Its value is one for every positive hazard in the three ranges, for every delay-blind policy. Choose the full-gain continuation among the ties. From empty its C2 gains on S1, H1 and H2 are 0.999985, 6.999772 and 19.996804 nodes, with certified total deficits below $10^{13.12147}$, $10^{86.48342}$ and $10^{237.32713}$ node-days. These are conservative bounds on continuing play. The class supremum permits starts unreachable from empty and courses of unbounded finite size. [Derivations and numerical certificate](theory/49-planner-certificates-and-quitting-resolution.md)
+
+## 2026-11-26: Research asks follow the ask standard
+
+- **Rule (Claude, on Anthony's request that the episode of problems 45,
+  48 and 49 become permanent guidance for research requests):** every
+  research ask meets Q1–Q20 of [`research-asks.md`](research-asks.md),
+  which is now the one home of the standard (moved out of the
+  question-quality review, whose section points there). Q1–Q13 keep their
+  numbers. New: Q14 settle first and ask only the residue, checking
+  premises from Claude's own notes; Q15 check finiteness and that the
+  objective separates the options at the operating point; Q16 worst cases
+  only over reachable states and a bounded class of instances; Q17
+  guarantees must beat the one every policy gets free, with a sourced
+  threshold; Q18 every combination of outcomes mapped, conjuncts asked
+  separately; Q19 no ask conditional on a note in flight, clean
+  withdrawal and re-posing; Q20 an independent pre-send review recorded in
+  the note. Q6 now counts tolerances as parameters; Q10's latitude check
+  cannot excuse another item; Q12 freezes an ask at its commit. Drafts are
+  written outside `docs/theory/` and `procedure/check_ask.py` must pass
+  before the commit. When an answer shows an ask was ill-posed, the ask is
+  graded in the review and the missing item added in the same commit.
+- **Why:** the asks after the standard still failed in ways it did not
+  name. 45 was conditional on note 46, written the same hour, and was
+  withdrawn three minutes later; the withdrawal edited the already
+  committed 48. 48 met Q1–Q12 and asked for an infinite payoff, over a
+  domain of unreachable states, with a negative row that left only the
+  bound every policy has, and without the few lines that show the
+  objective ranks nothing below the hold budget (where a real course
+  runs). 49 fixed most of this but took a worst case over unbounded
+  courses and unreachable starts, so every delay-blind policy lost 100%,
+  and asked a conjunction whose partial answer no row maps. Each item's
+  evidence is in `research-asks.md`; the grading is in
+  [the review](reviews/research-question-quality.md#after-problems-45-48-and-49).
+- **Enforcement:** `procedure/check_ask.py` (tests in
+  `procedure/tests/test_check_ask.py`) checks the note's sections, outcome
+  rows, a line per item, latitude phrases, unsourced conventions, links and
+  the Q12 freeze, for asks numbered 54 and above. Shape only; the pre-send
+  review checks substance.
 
 ## 2026-11-26: Book I target weights (note 15 §7.9 item 7)
 

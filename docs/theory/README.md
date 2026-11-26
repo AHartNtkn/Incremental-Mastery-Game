@@ -105,9 +105,12 @@ Next free number: **54**.
 
 ## Other files
 
+- [`../research-asks.md`](../research-asks.md): the binding standard
+  (Q1–Q20) every new open problem must meet, the note layout
+  `procedure/check_ask.py` enforces, and the rule for applying an answer.
 - [`../reviews/research-question-quality.md`](../reviews/research-question-quality.md):
-  how well-posed each open problem was, the failure patterns, and the
-  binding standard (Q1–Q12) every new open problem must meet.
+  how well-posed each open problem was (1–44, then 45, 48 and 49) and the
+  failure patterns behind the standard.
 
 - [`certificates/`](certificates/): computer-checked certificates cited by
   the scheduler and Book I notes.

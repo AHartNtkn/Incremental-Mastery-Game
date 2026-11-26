@@ -54,27 +54,28 @@ is a pointer to it.
     procedure and numbers only: no Book I theorems, constructions, proof
     strategies or problem content. He does not review or playtest Book I
     content. Subject specifics live beside the content, not in `docs/`.
-11. **Open problems meet the question standard** (2026-11-25). Before an
-    ask is committed it must: name the decision it sets and what each
-    outcome (positive, negative, partial) changes; list every hard
-    constraint with its source, including every decision in
-    `decisions.md` that touches the question (player choice, honesty, no
-    punishment for absence…); rest on no unfounded premise (ask the
-    premise instead of asking conditionally on it); define every term;
-    state one objective that we choose, never the researcher; give every
-    parameter the answer may depend on a value and source in the ask, or
-    ask for its derivation (a "declared convention" with no value is not
-    allowed); guard proxy metrics against useless attainment; state the
-    answer's form and inputs; contain no latitude clauses ("an objective
-    you state", "whichever is cleanest"); stay consistent with the
-    current objective and notation; end with a recorded **latitude
-    check** (two compliant answers that would lead to different decisions
-    mean the ask is not ready); check that every quantity it requests is
-    finite on the whole stated domain, starting from its simplest instance
-    (Q13); and stay frozen once sent. When applying
-    an answer, a value taken from an example in it is not a derivation:
-    an unowned parameter is an open question. Full text and the evidence:
-    [`docs/reviews/research-question-quality.md`](docs/reviews/research-question-quality.md).
+11. **Research asks follow [`docs/research-asks.md`](docs/research-asks.md)**
+    (2026-11-25, extended 2026-11-26). Every open problem meets its items
+    Q1–Q20 before it is committed, and committing it sends it. In short:
+    name the decision and map every outcome, including partial ones and
+    those that decide nothing; settle first what existing results and a
+    short derivation settle, and ask only the residue; source every
+    constraint, premise, parameter and threshold, and pose nothing
+    conditional on an open question or a note still being written; fix
+    one objective, ours; check that every requested quantity is finite and
+    that the objective separates the options, on the simplest instance
+    and at the operating point where the game runs; take worst cases only
+    over reachable states and a bounded class of instances; ask for
+    guarantees that must beat the one every policy gets free; no latitude
+    clauses, with a recorded latitude check; an independent pre-send
+    review that tries to break the draft; frozen once committed. Draft
+    outside `docs/theory/`, then `python3 procedure/check_ask.py <draft>`
+    must pass before the commit (it checks shape, not substance). When
+    applying an answer, a value taken from an example in it is not a
+    derivation: an unowned parameter is an open question. When an answer
+    shows an ask was ill-posed, grade it in
+    [`docs/reviews/research-question-quality.md`](docs/reviews/research-question-quality.md)
+    and add the missing item to the standard in the same commit.
 
 ## Find what governs your task
 
@@ -94,7 +95,7 @@ and "Superseded" banners mark what no longer applies; follow the pointer.
 | Economy and pacing | Notes 11–14; decisions on income, completion, failed lessons | Note 14's ungameable-pacing question (unposed until a playtest) |
 | What the player sees, any player-facing text | [`docs/vision/gameplay-in-anthonys-words.md`](docs/vision/gameplay-in-anthonys-words.md), [`docs/vision/writing-style-references.md`](docs/vision/writing-style-references.md), [brainstorm 09](docs/brainstorm/09-the-screen.md), [`docs/principles.md`](docs/principles.md) | — |
 | Game prototype code | [`game/README.md`](game/README.md) (its "choices made here" are labelled stopgaps, not derivations) plus the rows above | — |
-| Write a research ask | Decisions "Research asks are about procedure only", "Research questions go straight into the docs" and "Open problems meet the question standard"; [the question standard](docs/reviews/research-question-quality.md#the-standard-for-future-open-problems) (Q1–Q12) | — |
+| Write a research ask (an open problem for the researchers) | [`docs/research-asks.md`](docs/research-asks.md) (the standard Q1–Q20, the note layout, applying an answer); decisions "Research asks are about procedure only", "Research questions go straight into the docs", "Open problems meet the question standard" and "Research asks follow the ask standard"; `procedure/check_ask.py` | — |
 | Review someone else's work | The rows above for that work; brainstorm 08 §5 (reviewer brief) | — |
 
 The full map of theory notes, with each one's status and what it governs,
@@ -115,8 +116,8 @@ violating them.
 3. If nothing settles it, research it: write a theory note at the next
    free number that states the question, works it out from the existing
    results and literature, and gives a rule (notes 39 and 40 are examples).
-   If it needs the outside researchers, write it as an open problem in the
-   procedure-only form instead.
+   If it needs the outside researchers, write it as an open problem that
+   meets [`docs/research-asks.md`](docs/research-asks.md) instead.
 4. Add the note to `docs/theory/README.md` and, when it becomes a rule,
    carry it into note 15 §7, `procedure/`, or `docs/decisions.md`, and into
    a check where one can enforce it.

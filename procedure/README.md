@@ -73,6 +73,11 @@ A trace step (§7.16 rules 1, 8–12):
 - `procedure/guard.py`: every DAG builder calls `require_procedure_p(...)`
   first and refuses to run when the check fails.
 - Gate **P**, gate **G10** and gate **G11** in `interfaces/scripts/gates.ts`.
+- `python3 procedure/check_ask.py [draft]`: not part of P. It checks the
+  shape of a research ask against [`docs/research-asks.md`](../docs/research-asks.md)
+  (sections, an outcome row per question, a line per item Q1–Q20, latitude
+  phrases, unsourced conventions, links, and the freeze of a committed
+  ask). With no argument it checks every ask numbered 54 and above.
   P runs the check above with `--stage translate`. G10
   (`interfaces/src/engine/conformance.ts`) requires each item to name its
   bank problem (`Item.problem`) and each move spec to report its result
