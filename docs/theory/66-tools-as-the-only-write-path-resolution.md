@@ -220,6 +220,22 @@ What this does not do:
 - Hooks bind only Claude Code sessions started after this commit, in this
   repository.
 
+**Amended 2026-11-26 (pipeline review 1, F1–F2).** The last two points were
+wrong as stated: thread sessions in this project start outside the
+repository, so `.claude/settings.json` never loads and neither the editor
+guard nor the commit check ran; five commits on main failed their HEAD's
+verifier. The commit check is now a set of git hooks
+(`procedure/githooks`, `procedure/hooks/git_gate.py`) that every procedure
+tool installs by setting `core.hooksPath`: pre-commit and pre-merge-commit
+verify the staged tree with HEAD's verifier, pre-push verifies the pushed
+commit with the remote's verifier, which also covers cherry-pick, revert and
+rebase. What remains: `--no-verify` skips the hooks; a clone where no
+procedure tool has run has none; a pushed range is verified at its tip only;
+the editor guard still binds only sessions started in the repository, so
+its refusals that verify does not repeat (the grade rows, the counter's
+value, a hand-edited status block, which verify only warns about) hold only
+there.
+
 What it does: every departure from the declared path becomes a deliberate
 act with a written reason, at the moment it is taken. It is no longer an
 incidental edit discovered, if at all, by a reviewer. That is the most a

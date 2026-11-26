@@ -119,8 +119,13 @@ command's output is written there) and `"requires": ["<program>"]`.
 declared outputs, ledgers, `kernel.json`, `tool-reviews.json` and ask drafts;
 refuses creating a numbered theory note other than by `note.py` or `ask.py
 send`; refuses hand changes to the index counter, a decisions.md heading, the
-grade table's rows and CLAUDE.md's status block; and runs HEAD's
-`verify.py --commit` before every `git commit`. `verify.py` also re-derives the
+grade table's rows and CLAUDE.md's status block. It binds only sessions
+started in the repository. The commit gate is git's own: `githooks/`
+(installed by every procedure tool through `core.hooksPath`) runs
+`hooks/git_gate.py`, which verifies the staged tree at commit and merge with
+HEAD's `verify.py --commit`, verifies the pushed commit at push with the
+remote's verifier, and writes a sent ask's snapshot to the project folder
+after the commit on main. `verify.py` also re-derives the
 theory index, checks every Supersedes target has its banner, and warns about
 files nothing claims (`coverage.json`), stale status blocks and built tools
 without a covering review.

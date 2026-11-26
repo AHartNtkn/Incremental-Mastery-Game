@@ -4,11 +4,12 @@ supersede (sweep item T6; CLAUDE.md "Repo conventions"; rule 13's blessings cite
 
     python3 procedure/decide.py add --title '<what was decided>' --who '<who decided, and on what>' \\
         --what '<Markdown>' | --what-file <file.md>   --why '<Markdown>' | --why-file <file.md> \\
-        [--governs '<what it governs>'] [--supersedes '<path>[#<heading>]' ...]
+        [--governs '<what it governs>'] [--licenses '<path or glob>' ...] [--supersedes '<path>[#<heading>]' ...]
 
 `add` writes one entry at the end of docs/decisions.md in one heading format,
 "## YYYY-MM-DD. <title>", with **Who:**, **What.**, **Why.**, and optionally **Governs:** and
-**Supersedes:**. For each superseded target it puts a banner under the named heading (or under the
+**Supersedes:**, and **Licenses:** (the kernel files the entry licenses: `pipeline.py bless --because`
+with this heading is refused for a file the line does not name). For each superseded target it puts a banner under the named heading (or under the
 file's title when no heading is named) that points back to the entry, in the same run, so the old
 text and the new one are never both live. It refuses a title already used, a target that does not
 exist, and a heading the target does not have.
@@ -61,7 +62,7 @@ def place_banner(target, heading, date, decisions=None):
     f.write_text("\n".join(lines))
 
 
-def add(title, who, what, why, governs=None, supersedes=(), date=None, decisions=None):
+def add(title, who, what, why, governs=None, supersedes=(), date=None, decisions=None, licenses=()):
     decisions = decisions or DECISIONS
     date = date or datetime.date.today().isoformat()
     for name, v in (("title", title), ("who", who), ("what", what), ("why", why)):
@@ -84,6 +85,8 @@ def add(title, who, what, why, governs=None, supersedes=(), date=None, decisions
         body += ["", f"**Governs:** {governs.strip()}"]
     if supersedes:
         body += ["", "**Supersedes:** " + ", ".join(f"`{t}`" for t in supersedes)]
+    if licenses:
+        body += ["", "**Licenses:** " + ", ".join(f"`{t}`" for t in licenses)]
     decisions.write_text(text.rstrip("\n") + "\n\n" + "\n".join(body) + "\n")
     for t in supersedes:
         place_banner(t, heading, date, decisions)
@@ -93,6 +96,8 @@ def add(title, who, what, why, governs=None, supersedes=(), date=None, decisions
 
 
 def main(argv):
+    import verify
+    verify.install_hooks()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("add")
@@ -101,11 +106,12 @@ def main(argv):
         g = a.add_mutually_exclusive_group(required=True)
         g.add_argument(f"--{f}"); g.add_argument(f"--{f}-file")
     a.add_argument("--governs"); a.add_argument("--supersedes", action="append", default=[])
+    a.add_argument("--licenses", action="append", default=[], help="a kernel file (or glob) this entry licenses changing")
     o = ap.parse_args(argv)
     what = o.what if o.what is not None else pathlib.Path(o.what_file).read_text()
     why = o.why if o.why is not None else pathlib.Path(o.why_file).read_text()
     try:
-        add(o.title, o.who, what, why, o.governs, o.supersedes)
+        add(o.title, o.who, what, why, o.governs, o.supersedes, licenses=o.licenses)
     except DecideError as e:
         sys.exit(f"decide: {e}")
 

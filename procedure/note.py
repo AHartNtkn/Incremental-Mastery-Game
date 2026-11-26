@@ -110,6 +110,9 @@ def new(slug, title, kind, section, governs, resolves=None):
 
 
 def main(argv):
+    sys.path.insert(0, str(ROOT / "procedure"))
+    import verify
+    verify.install_hooks()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("new"); a.add_argument("slug"); a.add_argument("--title", required=True)

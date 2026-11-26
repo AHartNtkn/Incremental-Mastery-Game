@@ -746,7 +746,6 @@ and proofs](theory/48-bias-terminal-value-resolution.md)
   response sets, cells by cuts for grade 4, calls and suppositions in the
   compiler and Book I's items.
 
-
 ## 2026-11-26. Reproduce the first-cap probability bounds from the C2 updates
 
 For note 49's physical recurrence calculation, the numerical certificate multiplies the age-one Good probabilities until the first capped successor. It encloses the upper probability by the strength-growth inequality proved for every review age. Outward rounding on both calculations certifies the probability bounds used for L1 and L2. [Derivation](theory/49-planner-certificates-and-quitting-resolution.md#physical-recurrence) · [Certificate](theory/certificates/49-course-bounds.py)
@@ -890,7 +889,6 @@ For problem 49, Codex proved that failure of joint preparation under a five-root
     reader apply both. Rule implemented: note 60 E2.
 - **Why:** each change implements the named rule. The coincidences the
   review found are now cases each method meets, inside the box.
-
 
 ## 2026-11-26. Price a shared pair of review slots on L1
 
@@ -1551,3 +1549,43 @@ learning value of a retry against its time, so the value is left open
 rather than chosen from the cost side alone (theory/68 §2).
 
 **Governs:** interfaces/src/engine/session.ts; theory/68
+
+## 2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built
+
+**Who:** Claude (thread 'Build tools that make right work easy', builder of pipeline, ask-builder, theory-notes, decisions), answering the reviews by the thread 'Review the pipeline and records tools'.
+
+**What.** The first independent reviews of four tools ([pipeline](reviews/tools/pipeline-review-1.md) and [ask-builder](reviews/tools/ask-builder-review-1.md) failed; [theory-notes](reviews/tools/theory-notes-review-1.md) and [decisions](reviews/tools/decisions-review-1.md) passed, with findings) are answered at the step that let each failure through (W5):
+
+1. **The commit gate is git's, not the editor's** (pipeline F1, F2). `procedure/githooks` holds pre-commit, pre-merge-commit, pre-push and post-commit hooks that run `procedure/hooks/git_gate.py`. Every procedure tool installs them by setting `core.hooksPath`. Commit and merge verify the staged tree, not the working tree, with HEAD's verifier. Push verifies the pushed commit with the remote's verifier, against the remote's commit (`VERIFY_BASE`), which catches cherry-picks, reverts and rebases. The editor guard's own commit check is removed.
+2. **A run sees writes anywhere in the repository** (F3). The snapshot covers every file that differs from HEAD, and a refused run undoes the stray writes that git can restore.
+3. **Records are not what a tool review binds** (F4). `kernel.json` and `tool-reviews.json` are left out of a tool's reviewed files.
+4. **Reasons for a blessing** (F5, F6; decisions F3). A file reason must be a governing file (a review or a theory note), never the blessed file itself. A heading reason must name the file on the entry's **Licenses:** line (`decide.py add --licenses`). `bless` refuses otherwise, and `verify --commit` checks every new blessing.
+5. **Reviews name their reviewer** (F7). `pipeline.py review` takes `--by` and refuses the builder of the reviewed stages' tool.
+6. **Coverage** (F8). A stage's inputs no longer claim a file. The derived Book I domain files are excluded from the chosen inputs.
+7. **A stale gate refuses the commit.** Asked by the game-constants thread: under `--commit`, a stage with `gate: true` whose inputs changed since it passed is an error.
+8. **Asks** (ask-builder F1–F6).
+   - `set` no longer crashes, and the tests now run the commands.
+   - A6 refuses an unknown whose two sides select the same option.
+   - A2 requires a model input and refuses a source note whose index status is in flight.
+   - The snapshot is written after the commit on main, not by `send`.
+   - `grade` refuses a note that is not an answered question. A regrade needs `--reason`, which is recorded. C or D needs a change inside the named step's section of `research-asks.md` or its parser in `ask.py`.
+   - `verify` applies the A8 freeze to every sent ask.
+9. **Decisions** (F1, F2). The banner check looks under the named heading. `verify --commit` refuses a heading added since HEAD that does not have `decide.py`'s format.
+10. **A glob in owners.json names its stages' owner** (research-certificates review 1, F2): `owner_of_stage` matches globs, as `check_owners` does.
+11. **Kernel classes.** Added `procedure/githooks/*`, plus `interfaces/scripts/*.ts` and `interfaces/src/engine/*.ts` at the item-compiler builder's request.
+
+**Why.** The reviews measured each defect by reproducing it (W1). The commit check never ran in this project's threads: five commits on main failed their HEAD's verifier. The one tool for asks could not build an ask.
+
+Residual, restated in note 66 §4:
+- `--no-verify` skips the git hooks.
+- A clone where no procedure tool has run has no hooks.
+- A pushed range is verified at its tip only.
+- The editor guard still binds only sessions started in the repository. Its refusals that `verify` does not repeat (the grade rows, the counter's value, the status block, which `verify` only warns about) hold only there.
+- `owners.json` is not kernel. Who reviews is the coordinator's assignment, and a thread could rename itself into it; the review file and the commit log show who did.
+- An undeclared read leaves a stage "current" (pipeline F9). Only `verify --full` shows its effect.
+- Two branches can both allocate the same note number (theory-notes F1). The push gate refuses the second push, not the second allocation.
+- A thin decision entry still licenses whatever it names. Judgment stays with the review.
+
+**Governs:** the commit and push gates, kernel blessings, tool and content reviews, research asks, decisions.md entries
+
+**Licenses:** `procedure/*.py`, `procedure/hooks/*.py`, `procedure/tests/*.py`, `procedure/coverage.json`, `procedure/githooks/*`, `interfaces/scripts/*.ts`, `interfaces/src/engine/*.ts`

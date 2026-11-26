@@ -32,7 +32,8 @@ class PipelineTest(unittest.TestCase):
             {"id": "dag", "note": "no tool", "outputs": ["dag.json"]}],
             "reviews": [{"id": "rev", "of": ["make"]}]}))
         (t / "docs").mkdir()
-        (t / "docs" / "decisions.md").write_text("# Decisions\n\n## 2026-01-01. Old rule\n")
+        (t / "docs" / "decisions.md").write_text("# Decisions\n\n## 2026-01-01. Old rule\n\n"
+                                                 "**Licenses:** `procedure/*.py`, `content/*/procedure/pipeline.json`\n")
         (t / "procedure" / "kernel.json").write_text(json.dumps(
             {"classes": {"procedure": ["procedure/*.py"], "subject": ["content/*/procedure/pipeline.json"]}, "files": {}}))
         sh(t, "git", "init", "-q"); sh(t, "git", "-c", "user.email=a@b", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "0")
@@ -84,14 +85,14 @@ class PipelineTest(unittest.TestCase):
                "--because", "2026-01-01. Old rule", ok=False)
         self.assertIn("needs a decisions.md entry added in this commit", r.stderr)
         with open(self.t / "docs" / "decisions.md", "a") as f:
-            f.write("\n## 2026-02-02. Why the pipeline changed\n")
+            f.write("\n## 2026-02-02. Why the pipeline changed\n\n**Licenses:** `procedure/pipeline.py`\n")
         sh(self.t, sys.executable, "procedure/pipeline.py", "bless", "procedure/pipeline.py", "--because", "2026-02-02. Why the pipeline changed")
         self.assertEqual(self.verify("--commit").returncode, 0)
 
     def test_review_binds_to_outputs(self):
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
         (self.t / "docs" / "rev.md").write_text("pass")
-        sh(self.t, sys.executable, "procedure/pipeline.py", "review", "toy", "rev", "--verdict", "pass", "--file", "docs/rev.md")
+        sh(self.t, sys.executable, "procedure/pipeline.py", "review", "toy", "rev", "--verdict", "pass", "--file", "docs/rev.md", "--by", "R")
         self.assertNotIn("rev:", self.verify().stdout)
         (self.base / "src.txt").write_text("5\n")
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
@@ -168,7 +169,8 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(self.verify("--commit").returncode, 0)
 
     def test_coverage_warns_about_unclaimed_files(self):
-        (self.t / "procedure" / "coverage.json").write_text(json.dumps({"roots": ["content/"], "documents": ["content/*/*.md"]}))
+        (self.t / "procedure" / "coverage.json").write_text(json.dumps({"roots": ["content/"], "documents": ["content/*/*.md"],
+                                                                     "code": ["content/*/procedure/tools/*.py"], "chosen": ["content/*/procedure/*.txt"]}))
         (self.base.parent / "LOG.md").write_text("log")
         (self.base / "loose.json").write_text("{}")
         self.git_commit()
@@ -188,6 +190,68 @@ class PipelineTest(unittest.TestCase):
         (self.t / "procedure" / "owners.json").write_text(json.dumps({"tools": [
             {"id": "a", "stages": ["toy/*"], "status": "partial"}, {"id": "b", "stages": ["toy/make"], "status": "partial"}]}))
         self.assertIn("belongs to both a and b", self.verify().stdout)
+        self.assertIn("tool a (partial)", sh(self.t, sys.executable, "procedure/pipeline.py", "status", "toy").stdout)
+
+
+    def test_review_refuses_the_builder(self):
+        (self.t / "procedure" / "owners.json").write_text(json.dumps({"tools": [
+            {"id": "maker", "stages": ["toy/make"], "files": [], "status": "partial", "builder": "B", "reviewer": "R"}]}))
+        sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
+        (self.t / "docs" / "rev.md").write_text("pass")
+        r = sh(self.t, sys.executable, "procedure/pipeline.py", "review", "toy", "rev", "--verdict", "pass",
+               "--file", "docs/rev.md", "--by", "B", ok=False)
+        self.assertIn("builds the reviewed stages' tool", r.stderr)
+
+    def test_a_write_outside_the_pipeline_folder_is_refused_and_undone(self):
+        (self.t / "docs" / "principles.md").write_text("p\n")
+        self.git_commit()
+        (self.base / "tools" / "make.py").write_text(self.base.joinpath("tools", "make.py").read_text()
+                                                    + "open('../../../docs/principles.md','a').write('x')\nopen('../../../docs/new.md','w').write('n')\n")
+        r = sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make", ok=False)
+        self.assertIn("does not own", r.stderr)
+        self.assertIn("docs/principles.md", r.stderr)
+        self.assertEqual((self.t / "docs" / "principles.md").read_text(), "p\n")
+        self.assertFalse((self.t / "docs" / "new.md").exists())
+
+    def test_blessing_reasons(self):
+        p = self.t / "content" / "toy" / "procedure" / "pipeline.json"
+        r = sh(self.t, sys.executable, "procedure/pipeline.py", "bless", "content/toy/procedure/pipeline.json",
+               "--because", "content/toy/procedure/pipeline.json", ok=False)
+        self.assertIn("governing file", r.stderr)
+        (self.t / "docs" / "reviews").mkdir()
+        (self.t / "docs" / "reviews" / "r.md").write_text("ok")
+        p.write_text(p.read_text() + " ")
+        sh(self.t, sys.executable, "procedure/pipeline.py", "bless", "content/toy/procedure/pipeline.json", "--because", "docs/reviews/r.md")
+        with open(self.t / "docs" / "decisions.md", "a") as f:
+            f.write("\n## 2026-03-03. x\n\n**Who:** x\n")
+        q = self.t / "procedure" / "pipeline.py"
+        q.write_text(q.read_text() + "\n# x\n")
+        r = sh(self.t, sys.executable, "procedure/pipeline.py", "bless", "procedure/pipeline.py", "--because", "2026-03-03. x", ok=False)
+        self.assertIn("Licenses", r.stderr)
+
+    def test_a_stale_gate_refuses_the_commit(self):
+        spec = json.loads((self.base / "pipeline.json").read_text())
+        spec["stages"].insert(1, {"id": "gate", "gate": True, "run": [["python3", "-c", "pass"]], "inputs": ["src.txt"], "outputs": []})
+        (self.base / "pipeline.json").write_text(json.dumps(spec))
+        with open(self.t / "docs" / "decisions.md", "a") as f:
+            f.write("\n## 2026-02-02. A gate\n\n**Licenses:** `content/*/procedure/pipeline.json`\n")
+        sh(self.t, sys.executable, "procedure/pipeline.py", "bless", "content/toy/procedure/pipeline.json", "--because", "2026-02-02. A gate")
+        sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "gate")
+        self.assertEqual(self.verify("--commit").returncode, 0)
+        (self.base / "src.txt").write_text("7\n")
+        r = self.verify("--commit")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("a gate whose inputs changed", r.stdout)
+        self.assertEqual(self.verify().returncode, 0)     # without --commit it is the stale warning
+
+    def test_a_tools_own_records_are_not_what_its_review_binds(self):
+        t = self.t
+        (t / "procedure" / "owners.json").write_text(json.dumps({"tools": [
+            {"id": "pipeline", "files": ["procedure/pipeline.py", "procedure/kernel.json", "procedure/tool-reviews.json"],
+             "status": "built", "builder": "B", "reviewer": "R"}]}))
+        (t / "docs" / "toolrev.md").write_text("pass")
+        sh(t, sys.executable, "procedure/pipeline.py", "review-tool", "pipeline", "--verdict", "pass", "--file", "docs/toolrev.md", "--by", "R")
+        self.assertIn("covers the current files", sh(t, sys.executable, "procedure/pipeline.py", "tools").stdout)
 
 
 if __name__ == "__main__":

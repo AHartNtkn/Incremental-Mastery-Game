@@ -120,10 +120,14 @@ is a pointer to it.
     guard, the verifier) is changed only together with
     `python3 procedure/pipeline.py bless <file> --because '<heading>'`:
     a procedure file needs a `decisions.md` entry added in the same
-    commit. The edit guard (`.claude/settings.json`) refuses hand edits
-    of derived files and any commit that HEAD's `procedure/verify.py`
-    rejects. Never work around it with a shell write; if the guard is
-    wrong, that is a kernel change with a decision.
+    commit, whose entry names the file on its **Licenses:** line
+    (`decide.py add --licenses`). Git hooks in `procedure/githooks`
+    (installed by any procedure tool) refuse a commit or merge whose
+    staged tree HEAD's `procedure/verify.py` rejects, and a push that the
+    remote's verifier rejects; the edit guard (`.claude/settings.json`)
+    refuses hand edits of derived files in sessions started in the repo.
+    Never work around either with a shell write or `--no-verify`; if a
+    gate is wrong, that is a kernel change with a decision.
 14. **Change the workflow by its own procedure** (2026-11-26,
     [`docs/workflow-correction.md`](docs/workflow-correction.md)). Before
     changing a stage, tool, constructor, check, gate, the guard, the
@@ -245,7 +249,7 @@ pipeline and tool; the prose above it is kept by hand.
 Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
 
 - **euclid-book1:** · sample, ✓ trace, ○ split-anchor, ○ check, · translate, · interfaces, · dag. Reviews: trace-review: none recorded.
-- **game:** ✓ constants, ✓ literals. Reviews: constants-review: none recorded.
+- **game:** ✱ constants, ✓ literals. Reviews: constants-review: none recorded.
 - **grade4:** · sample, ✓ trace, ✓ check, ✓ types, ○ certify, ○ record, ○ check-translate, ○ interfaces, ○ gates, ○ durations, ○ dag. Reviews: trace-review: none recorded; translation-review: none recorded.
 - **research:** ✓ 49-course-bounds, ✓ exponential, ✓ euclid-line-riders, ✓ fsrs, ✓ fsrs-average-gain, ✓ fsrs-average-gain-upper, ✓ fsrs-average-secants, ✓ fsrs-gain-comparison, ✓ fsrs-high-price, ✓ fsrs-stability-band, ✓ fsrs-stopped-comparison.
 
@@ -253,13 +257,14 @@ Tools (procedure/owners.json):
 
 - `pipeline`: built; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/pipeline-review-1.md).
 - `ask-builder`: built; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/ask-builder-review-1.md).
-- `theory-notes`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `decisions`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `theory-notes`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/theory-notes-review-1.md): ['procedure/note.py'].
+- `decisions`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/decisions-review-1.md): ['procedure/decide.py', 'procedure/tests/test_decide.py'].
 - `procedure-p`: built; builder assigned, reviewer none; no review recorded.
 - `grade4-tools`: partial; builder assigned, reviewer none; no review recorded.
 - `book1-tools`: partial; builder assigned, reviewer none; no review recorded.
 - `book1-translate`: missing; builder none, reviewer none; no review recorded.
 - `item-compiler`: partial; builder assigned, reviewer none; no review recorded.
+- `session`: partial; builder assigned, reviewer none; no review recorded.
 - `gates`: partial; builder assigned, reviewer none; no review recorded.
 - `dag-builder`: missing; builder assigned, reviewer none; no review recorded.
 - `durations`: missing; builder assigned, reviewer none; no review recorded.

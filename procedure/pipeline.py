@@ -5,7 +5,7 @@ what each read and wrote, and show where the work stands.
     python3 procedure/pipeline.py status [subject]           # the order of work, each step's state, what to do next
     python3 procedure/pipeline.py run <subject> <stage>|all  # run the stage (and any stale stage before it)
     python3 procedure/pipeline.py adopt <subject> <stage>    # record outputs already stored, if a clean rebuild reproduces them
-    python3 procedure/pipeline.py review <subject> <review> --verdict pass|fail --file <review file>
+    python3 procedure/pipeline.py review <subject> <review> --verdict pass|fail --file <review file> --by '<thread>'
     python3 procedure/pipeline.py tools                      # each tool: status, builder, reviewer, review state
     python3 procedure/pipeline.py review-tool <tool> --verdict pass|fail --file <review> --by '<reviewer thread>'
     python3 procedure/pipeline.py status --write-claude      # regenerate the status block in CLAUDE.md
@@ -47,8 +47,32 @@ def ledger_path(subject):
 
 
 def snapshot(base):
-    return {V.rel(p): V.sha(p) for p in base.rglob("*")
-            if p.is_file() and "__pycache__" not in p.parts and "node_modules" not in p.parts}
+    """Hashes of every file a run could have touched: the pipeline's folder (ignored files included) and
+    every file of the repository that differs from HEAD or is untracked (a clean tracked file that a
+    run changes shows up in the second snapshot and not the first)."""
+    out = {V.rel(p): V.sha(p) for p in base.rglob("*")
+           if p.is_file() and "__pycache__" not in p.parts and "node_modules" not in p.parts}
+    st = V.git("status", "--porcelain", "-z", "-uall") or ""
+    for ent in filter(None, st.split("\0")):
+        f = ent[3:]
+        if "__pycache__" in f or "node_modules" in f:
+            continue
+        out[f] = V.sha(ROOT / f) if (ROOT / f).is_file() else "deleted"
+    return out
+
+
+def restore(paths, before):
+    """Undo a refused run's stray writes where git can: a file that was clean before is checked out
+    again, a file that did not exist is removed. Returns the paths it could not restore."""
+    left = []
+    for f in paths:
+        if f in before:          # dirty before the run: git does not hold its earlier content
+            left.append(f)
+        elif V.git("ls-files", "--error-unmatch", f) is not None:
+            subprocess.run(["git", "checkout", "--", f], cwd=ROOT, capture_output=True)
+        elif (ROOT / f).is_file():
+            (ROOT / f).unlink()
+    return left
 
 
 # ---------------------------------------------------------------- status: the lever frame
@@ -119,10 +143,12 @@ def run(subject, target, force=False):
                 out.write_text(r.stdout)
         after = snapshot(base)
         changed = sorted(p for p in set(before) | set(after) if before.get(p) != after.get(p))
-        stray = [p for p in changed if not V.owns(base, st, p)]
+        stray = [p for p in changed if not V.owns(base, st, p) and p not in (V.rel(ledger_path(subject)), "CLAUDE.md")]
         if stray:
+            left = restore(stray, before)
             sys.exit(f"{subject}/{st['id']}: the tools wrote files the stage does not own: {stray[:8]}. "
-                     f"Declare them as outputs in pipeline.json (a kernel change) or fix the tool; the ledger is unchanged")
+                     f"Declare them as outputs in pipeline.json (a kernel change) or fix the tool; the ledger is unchanged. "
+                     + (f"Not restored (they were already modified before the run): {left[:8]}" if left else "The stray writes were undone."))
         outs = V.expand(base, st["outputs"])
         if not outs and not st.get("gate"):
             sys.exit(f"{subject}/{st['id']}: the stage wrote no outputs; the ledger is unchanged")
@@ -161,11 +187,14 @@ def adopt(subject, target):
     refresh_block()
 
 
-def review(subject, rid, verdict, file):
+def review(subject, rid, verdict, file, by):
     base, spec = V.pipeline(subject)
     rv = next((r for r in spec.get("reviews", []) if r["id"] == rid), None)
     if rv is None:
         sys.exit(f"{subject} declares no review {rid}")
+    builders = {t.get("builder") for s in rv["of"] for t in [V.owner_of_stage(subject, s)] if t and t.get("builder")}
+    if by in builders:
+        sys.exit(f"{subject}/{rid}: {by!r} builds the reviewed stages' tool; a review is another thread's (W8, §7.16 rule 2)")
     if not (ROOT / file).is_file():
         sys.exit(f"{file}: the review must be a file in the repository")
     led = V.ledger(subject)
@@ -175,7 +204,7 @@ def review(subject, rid, verdict, file):
         if state not in ("current", "no tool"):
             sys.exit(f"{subject}/{s} is {state}: a verdict binds to outputs the pipeline made; run it first")
     outs = sorted({p for s in rv["of"] for p in V.expand(base, stages[s]["outputs"])})
-    led.setdefault("reviews", {})[rid] = {"verdict": verdict, "file": file, "recorded": now(), "outputs": V.hashes(outs)}
+    led.setdefault("reviews", {})[rid] = {"verdict": verdict, "file": file, "by": by, "recorded": now(), "outputs": V.hashes(outs)}
     write_json(ledger_path(subject), led)
     print(f"{subject}/{rid}: {verdict} recorded against {len(outs)} outputs")
     refresh_block()
@@ -190,8 +219,14 @@ def bless(path, because, remove=False):
         cls = next((c for c, fs in V.kernel_files(k).items() if p in fs), None)
         if cls is None:
             sys.exit(f"{p} is not a kernel file (procedure/kernel.json 'classes')")
-        if not V.resolves(because):
-            sys.exit(f"'{because}' is neither a '## ' heading of docs/decisions.md nor a file in the repository")
+        if not V.resolves(because, path=p):
+            sys.exit(f"'{because}' is neither a '## ' heading of docs/decisions.md nor a governing file "
+                     f"(a review or a theory note, not {p} itself)")
+        dec = (ROOT / "docs" / "decisions.md").read_text()
+        fresh = because not in V.headings(V.git("show", "HEAD:docs/decisions.md"))
+        if because in V.headings(dec) and fresh and not V.licenses(because, p, dec):
+            sys.exit(f"'{because}' does not name {p} on its **Licenses:** line. The entry that licenses a kernel change "
+                     f"names the files it governs: python3 procedure/decide.py add ... --licenses {p}")
         if cls == "procedure" and because in V.headings(V.git("show", "HEAD:docs/decisions.md")):
             sys.exit(f"{p} is procedure: changing it changes what counts as correct, so it needs a decisions.md "
                      f"entry added in this commit that names the rule it implements (CLAUDE.md rule 12). "
@@ -282,6 +317,7 @@ def classify(cls, pattern, because, remove=False):
 
 
 def main(argv):
+    V.install_hooks()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("status"); a.add_argument("subject", nargs="?")
@@ -294,6 +330,7 @@ def main(argv):
     a = sub.add_parser("adopt"); a.add_argument("subject"); a.add_argument("stage")
     a = sub.add_parser("review"); a.add_argument("subject"); a.add_argument("review")
     a.add_argument("--verdict", choices=["pass", "fail"], required=True); a.add_argument("--file", required=True)
+    a.add_argument("--by", required=True, help="the reviewing thread; refused if it builds the reviewed stages' tool")
     a = sub.add_parser("bless"); a.add_argument("path"); a.add_argument("--because", default="")
     a.add_argument("--remove", action="store_true")
     a = sub.add_parser("classify"); a.add_argument("cls"); a.add_argument("pattern")
@@ -314,7 +351,7 @@ def main(argv):
     elif o.cmd == "adopt":
         adopt(o.subject, o.stage)
     elif o.cmd == "review":
-        review(o.subject, o.review, o.verdict, o.file)
+        review(o.subject, o.review, o.verdict, o.file, o.by)
     elif o.cmd == "bless":
         if not o.remove and not o.because:
             sys.exit("--because '<decisions.md heading or file>' is required")

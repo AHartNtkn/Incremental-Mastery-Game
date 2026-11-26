@@ -30,7 +30,7 @@ This file is in the kernel. The commit hook runs HEAD's copy of it, not the work
 edit to it is judged by the version before the edit.
 Exit 0 with no errors, 1 otherwise.
 """
-import fnmatch, hashlib, json, pathlib, re, shutil, subprocess, sys, tempfile
+import fnmatch, hashlib, json, os, pathlib, re, shutil, subprocess, sys, tempfile
 
 def _root():
     """The repository: this file's, or, when HEAD's copy is piped to python (the commit hook), the cwd's."""
@@ -43,6 +43,18 @@ def _root():
 
 ROOT = _root()
 KERNEL = "procedure/kernel.json"
+BASE = os.environ.get("VERIFY_BASE", "HEAD")   # what --commit compares against (the pre-push gate sets it)
+HOOKS = "procedure/githooks"
+
+
+def install_hooks(root=ROOT):
+    """Point git at the committed hooks (procedure/githooks): the commit, merge and push gates and the
+    snapshot after a sent ask. Every procedure tool calls this, so a clone is gated from its first use
+    of any tool; it does nothing when already set or outside a git checkout."""
+    if not (root / HOOKS).is_dir() or git("rev-parse", "--git-dir", root=root) is None:
+        return
+    if (git("config", "core.hooksPath", root=root) or "").strip() != HOOKS:
+        subprocess.run(["git", "config", "core.hooksPath", HOOKS], cwd=root, capture_output=True)
 
 
 def sha(p):
@@ -173,19 +185,40 @@ def headings(text):
     return {m.strip() for m in re.findall(r"^##\s+(.+)$", text or "", re.M)}
 
 
-def resolves(because, root=ROOT):
-    """A reason resolves if it is a '## ' heading of docs/decisions.md or an existing repo path."""
+GOVERNING = ("docs/reviews/*", "docs/reviews/**/*", "docs/theory/*.md", "content/*/reviews/*", "content/*/reviews/**/*")
+
+
+def resolves(because, root=ROOT, path=None):
+    """A reason resolves if it is a '## ' heading of docs/decisions.md, or a governing file (a review or
+    a theory note, note 66 §4 item 2) other than the blessed file itself."""
     dec = (root / "docs" / "decisions.md").read_text()
-    return because in headings(dec) or (root / because.split("#")[0]).is_file()
+    if because in headings(dec):
+        return True
+    f = because.split("#")[0]
+    return (root / f).is_file() and f != path and any(fnmatch.fnmatch(f, g) for g in GOVERNING)
+
+
+def entry(heading, text):
+    m = re.search(r"^## " + re.escape(heading) + r"\s*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    return m.group(1) if m else None
+
+
+def licenses(heading, path, text):
+    """Whether the decisions.md entry names path (or a glob matching it) on its '**Licenses:**' line
+    (procedure/decide.py add --licenses), so a blessing is tied to the entry that licenses it."""
+    body = entry(heading, text)
+    m = re.search(r"^\*\*Licenses:\*\* (.+)$", body or "", re.M)
+    return bool(m) and any(fnmatch.fnmatch(path, g) for g in re.findall(r"`([^`]+)`", m.group(1)))
 
 
 def check_kernel(commit, root=ROOT):
     errs = []
     k = kernel(root)
     blessed = k["files"]
-    head = json.loads(git("show", f"HEAD:{KERNEL}", root=root) or '{"files": {}}')
+    head = json.loads(git("show", f"{BASE}:{KERNEL}", root=root) or '{"files": {}}')
     head_k = head["files"]
-    head_dec = headings(git("show", "HEAD:docs/decisions.md", root=root))
+    head_dec = headings(git("show", f"{BASE}:docs/decisions.md", root=root))
+    dec_text = (root / "docs" / "decisions.md").read_text() if (root / "docs" / "decisions.md").is_file() else ""
     if commit and head.get("classes") is not None and head["classes"] != k["classes"] \
             and (k.get("classes_because") in head_dec or not resolves(k.get("classes_because", ""), root)):
         errs.append("kernel: the kernel's classes changed; set classes_because to a decisions.md heading added in this commit")
@@ -200,12 +233,16 @@ def check_kernel(commit, root=ROOT):
             if b["sha256"] != sha(root / f):
                 errs.append(f"kernel: {f} changed since it was blessed ({b['because']}); bless the change with its governing text")
                 continue
-            if not resolves(b["because"], root):
-                errs.append(f"kernel: {f}'s blessing '{b['because']}' is neither a decisions.md heading nor a file")
-            if commit and cls == "procedure" and head_k.get(f, {}).get("sha256") != b["sha256"] \
-                    and b["because"] in head_dec:
+            if not resolves(b["because"], root, f):
+                errs.append(f"kernel: {f}'s blessing '{b['because']}' is neither a decisions.md heading nor a governing "
+                            f"file (a review or a theory note other than {f})")
+            new = head_k.get(f, {}).get("sha256") != b["sha256"]
+            if commit and cls == "procedure" and new and b["because"] in head_dec:
                 errs.append(f"kernel: {f} is procedure; its change needs a decisions.md entry added in this commit "
-                                f"('{b['because']}' was already in HEAD)")
+                                f"('{b['because']}' was already in {BASE})")
+            if commit and new and b["because"] in headings(dec_text) and not licenses(b["because"], f, dec_text):
+                errs.append(f"kernel: {f} is blessed by '{b['because']}', whose **Licenses:** line does not name it "
+                            f"(procedure/decide.py add --licenses {f})")
     for f in blessed:
         if f not in seen:
             errs.append(f"kernel: {f} is blessed but no longer exists or is no longer kernel (bless --remove it)")
@@ -220,7 +257,7 @@ def owners(root=ROOT):
 
 
 def owner_of_stage(subject, sid, root=ROOT):
-    return next((t for t in owners(root) if f"{subject}/{sid}" in t.get("stages", [])), None)
+    return next((t for t in owners(root) if any(fnmatch.fnmatch(f"{subject}/{sid}", g) for g in t.get("stages", []))), None)
 
 
 def check_owners(root=ROOT):
@@ -250,8 +287,11 @@ def check_owners(root=ROOT):
 TOOL_REVIEWS = "procedure/tool-reviews.json"
 
 
+RECORDS = {KERNEL, "procedure/tool-reviews.json"}   # written by the tool as records, not part of what is reviewed
+
+
 def tool_files(tool, root=ROOT):
-    return expand(root, ["/" + g for g in tool.get("files", [])], root)
+    return [f for f in expand(root, ["/" + g for g in tool.get("files", [])], root) if f not in RECORDS]
 
 
 def tool_reviews(root=ROOT):
@@ -318,12 +358,56 @@ def decision_findings(root=ROOT):
         if not sup:
             continue
         for t in re.findall(r"`([^`]+)`", sup.group(1)):
-            f = root / t.split("#")[0]
+            path, _, anchor = t.partition("#")
+            f = root / path
             if not f.is_file():
                 errs.append(f"decisions: '{m.group(1)}' supersedes {t}, which does not exist")
-            elif banner(m.group(1)) not in f.read_text():
-                errs.append(f"decisions: '{m.group(1)}' supersedes {t}, which has no banner pointing back")
+                continue
+            sec = section(f.read_text(), anchor)
+            if sec is None:
+                errs.append(f"decisions: '{m.group(1)}' supersedes {t}; {path} has no heading '{anchor}'")
+            elif banner(m.group(1)) not in sec:
+                errs.append(f"decisions: '{m.group(1)}' supersedes {t}, which has no banner pointing back under that heading")
     return errs
+
+
+def section(text, anchor):
+    """The text under a heading (up to the next heading of the same or a higher level), or under the
+    file's title when anchor is empty; None if there is no such heading."""
+    lines = text.split("\n")
+    pat = (r"#+\s+" + re.escape(anchor.strip()) + r"\s*") if anchor else r"#\s+.*"
+    at = next((i for i, l in enumerate(lines) if re.fullmatch(pat, l)), None)
+    if at is None:
+        return None
+    level = len(lines[at]) - len(lines[at].lstrip("#"))
+    end = next((j for j in range(at + 1, len(lines))
+                if re.match(r"#+\s", lines[j]) and len(lines[j]) - len(lines[j].lstrip("#")) <= level), len(lines))
+    return "\n".join(lines[at + 1:end])
+
+
+HEADING_FORMAT = re.compile(r"\d{4}-\d{2}-\d{2}\. \S.*")
+
+
+def new_heading_findings(root=ROOT):
+    """--commit: a decisions.md heading added since BASE has procedure/decide.py's format."""
+    old = headings(git("show", f"{BASE}:docs/decisions.md", root=root))
+    if not old or not (root / "docs" / "decisions.md").is_file():
+        return []
+    new = headings((root / "docs" / "decisions.md").read_text()) - old
+    return [f"decisions: '{h}' was added since {BASE} but not in decide.py's format 'YYYY-MM-DD. Title' "
+            f"(entries are written by python3 procedure/decide.py add)" for h in sorted(new) if not HEADING_FORMAT.fullmatch(h)]
+
+
+def frozen_ask_findings(root=ROOT):
+    """A8: a sent ask changes only in its banner or by appended addenda (check_ask.frozen_errors)."""
+    if not (root / "procedure" / "check_ask.py").is_file():
+        return []
+    sys.path.insert(0, str(root / "procedure"))
+    try:
+        import check_ask
+    finally:
+        sys.path.pop(0)
+    return [f"ask {p.name}: {e}" for p in check_ask.asks_to_check() for e in check_ask.frozen_errors(p)]
 
 
 # ---------------------------------------------------------------- coverage (every file is claimed)
@@ -332,7 +416,7 @@ COVERAGE = "procedure/coverage.json"
 
 
 def coverage_findings(root=ROOT):
-    """Files under the coverage roots that nothing claims: no stage's output or input, no kernel class,
+    """Files under the coverage roots that nothing claims: no stage's output, no kernel class,
     and no glob of procedure/coverage.json ('documents', 'code', 'chosen', 'frozen'). Returns
     {root: [files]}."""
     p = root / COVERAGE
@@ -344,11 +428,11 @@ def coverage_findings(root=ROOT):
         base, spec = pipeline(s, root)
         claimed |= {rel(base / f, root) for f in ("pipeline.json", "ledger.json")}
         for st in spec["stages"]:
-            claimed |= set(expand(base, st.get("outputs", []), root)) | set(expand(base, st.get("inputs", []), root))
+            claimed |= set(expand(base, st.get("outputs", []), root))   # a stage's inputs say who reads, not who writes
     for fs in kernel_files(kernel(root), root).values():
         claimed |= set(fs)
     for kind in ("documents", "code", "chosen", "frozen"):
-        claimed |= set(expand(root, ["/" + g for g in cov.get(kind, [])], root))
+        claimed |= set(expand(root, [("!/" + g[1:]) if g.startswith("!") else "/" + g for g in cov.get(kind, [])], root))
     tracked = set(filter(None, (git("ls-files", "-z", root=root) or "").split("\0")))
     out = {}
     for r in cov["roots"]:
@@ -466,7 +550,10 @@ def reproduce(subject, upto, root=ROOT):
 def main(argv):
     commit, full = "--commit" in argv, "--full" in argv
     errs, warns = [], []
-    errs += check_kernel(commit) + check_owners() + theory_findings() + decision_findings()
+    install_hooks()
+    errs += check_kernel(commit) + check_owners() + theory_findings() + decision_findings() + frozen_ask_findings()
+    if commit:
+        errs += new_heading_findings()
     warns += block_findings()
     for r, left in coverage_findings().items():
         warns.append(f"coverage: {len(left)} file(s) under {r} claimed by no stage, kernel class or procedure/coverage.json, "
@@ -483,6 +570,9 @@ def main(argv):
             if state == "hand-edited":
                 errs.append(f"{where}: {len(files)} output(s) differ from what the stage's last run wrote, e.g. {files[:3]}; "
                             f"rerun it: python3 procedure/pipeline.py run {s} {st['id']}")
+            elif state == "stale" and commit and st.get("gate"):
+                errs.append(f"{where}: a gate whose inputs changed since it last passed ({len(files)}, e.g. {files[:3]}); "
+                            f"run it before committing: python3 procedure/pipeline.py run {s} {st['id']}")
             elif state == "stale":
                 warns.append(f"{where}: stale ({len(files)} input(s) changed, e.g. {files[:3]}); python3 procedure/pipeline.py run {s} {st['id']}")
             elif state == "not run":

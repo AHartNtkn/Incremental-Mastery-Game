@@ -10,6 +10,7 @@ DEC = "docs/decisions.md"
 STEPS = {
     "A1": {"decided": "the toy constant", "lands": ["procedure/README.md"], "options": ["keep", "raise"], "status_quo": "keep"},
     "A2": {"inputs": [{"name": "objective", "kind": "objective", "value": "gain", "source": "docs/theory/46-the-learning-objective.md"},
+                      {"name": "memory", "kind": "model", "value": "the game's memory law", "source": DEC},
                       {"name": "budget", "kind": "operating point", "value": "15 min", "source": DEC}],
            "search": {"components": ["procedure/README.md"], "terms": ["constant"]}},
     "A3": {"start_states": "the empty course", "instances": [
@@ -77,7 +78,7 @@ class AskTest(unittest.TestCase):
             ask.parse("A7", {"questions": {"U1": {"form": "bound", "text": "also tell us anything interesting"}}}, self.d)
 
 
-    def test_send_numbers_through_the_allocator_and_snapshots(self):
+    def test_send_numbers_through_the_allocator(self):
         import note, verify
         root = pathlib.Path(self.tmp.name) / "repo"
         th = root / "docs" / "theory"
@@ -93,30 +94,80 @@ class AskTest(unittest.TestCase):
         try:
             self.build()
             ask.save("toy", self.d)
-            snaps = pathlib.Path(self.tmp.name) / "snaps"
-            ask.cmd_send("toy", "Toy", "Asks", snapshot_dir=snaps)
+            ask.cmd_send("toy", "Toy", "Asks")
         finally:
             ask.THEORY, note.THEORY, note.INDEX = saved
         self.assertTrue((th / "47-open-problem-toy.md").is_file())
-        self.assertEqual((snaps / "47-open-problem-toy.md").read_text(), (th / "47-open-problem-toy.md").read_text())
         self.assertIn("Next free number: **48**", (th / "README.md").read_text())
         self.assertEqual(verify.theory_findings(root), [])
 
-    def test_grade_moves_the_note_and_c_needs_an_amended_step(self):
+    def test_grade(self):
         q = pathlib.Path(self.tmp.name) / "q.md"
         q.write_text("| Grade | Meaning | Notes |\n|---|---|---|\n| A | good | 02, 04 |\n| B | open param | 41 |\n"
                      "| C | under-determined | 11 |\n| D | mis-aimed | 16 |\n")
-        ask.cmd_grade("45", "B", quality=q)
+        g = lambda *a, **k: ask.cmd_grade(*a, quality=q, **k)
+        with self.assertRaises(SystemExit):
+            g("9999", "A")                       # not a question in the index
+        with self.assertRaises(SystemExit):
+            g("66", "A")                         # a note, not a question
+        g("45", "B")
         self.assertIn("| B | open param | 41, 45 |", q.read_text())
-        ask.cmd_grade("45", "A", quality=q)
+        with self.assertRaises(SystemExit):
+            g("45", "A")                         # a regrade needs a reason
+        g("45", "A", reason="the parameter was fixed by a later decision")
         self.assertIn("| A | good | 02, 04, 45 |", q.read_text())
-        self.assertIn("| B | open param | 41 |", q.read_text())
+        self.assertIn("note 45, B to A. the parameter", q.read_text())
+        ra = (ask.ROOT / "docs" / "research-asks.md").read_text()
+        a5 = ask.step_range("docs/research-asks.md", ra, "A5")
+        a1 = ask.step_range("docs/research-asks.md", ra, "A1")
         with self.assertRaises(SystemExit):
-            ask.cmd_grade("48", "C", quality=q, diff="")
-        with self.assertRaises(SystemExit):
-            ask.cmd_grade("48", "C", amends="A5", quality=q, diff="+ an unrelated line\n")
-        ask.cmd_grade("48", "C", amends="A5", quality=q, diff="-old A5 text\n+A5. new text\n")
+            g("48", "C", diffs={})               # no --amends
+        with self.assertRaises(SystemExit):     # a change elsewhere in the file, mentioning A5
+            g("48", "C", amends="A5", diffs={"docs/research-asks.md": (f"@@ -{a1[0]} +{a1[0]} @@\n+<!-- A5 -->\n", ra)})
+        g("48", "C", amends="A5", diffs={"docs/research-asks.md": (f"@@ -{a5[0] + 2} +{a5[0] + 2} @@\n-old\n+new\n", ra)})
         self.assertIn("| C | under-determined | 11, 48 |", q.read_text())
+        src = (ask.ROOT / "procedure" / "ask.py").read_text()
+        r = ask.step_range("procedure/ask.py", src, "A6")
+        self.assertIn('step == "A6"', src.split("\n")[r[0] - 1])
+
+    def test_degenerate_a6_and_in_flight_sources_are_refused(self):
+        self.build("A5")
+        with self.assertRaises(SystemExit):
+            ask.parse("A6", {"rows": {"U1": {"below": "keep", "above": "keep"}}}, self.d)
+        self.d["steps"] = {}
+        self.build("A1")
+        a2 = json.loads(json.dumps(STEPS["A2"]))
+        a2["inputs"] = [i for i in a2["inputs"] if i["kind"] != "model"]
+        with self.assertRaises(SystemExit):
+            ask.parse("A2", a2, self.d)          # no model input
+        idx = (ask.THEORY / "README.md").read_text()
+        import re
+        flight = re.search(r"^\| \[\d+\]\(([^)]+)\) \| [^|]* \| (Being applied|In progress)", idx, re.M)
+        if flight:
+            a2 = json.loads(json.dumps(STEPS["A2"]))
+            a2["inputs"][1]["source"] = "docs/theory/" + flight.group(1)
+            with self.assertRaises(SystemExit):
+                ask.parse("A2", a2, self.d)
+
+    def test_the_commands_run(self):
+        """The command line, not the functions (ask-builder review 1, F1: set A1 crashed)."""
+        import subprocess
+        d = pathlib.Path(self.tmp.name)
+        env = dict(__import__("os").environ)
+        run = lambda *a: subprocess.run([sys.executable, "-c", "import sys, pathlib; sys.path.insert(0, %r); import ask; "
+                                         "ask.DRAFTS = pathlib.Path(%r); ask.main(sys.argv[1:])" % (str(HERE.parent), str(d)), *a],
+                                        capture_output=True, text=True, env=env)
+        self.assertEqual(run("new", "cli").returncode, 0)
+        for k in ask.STEPS:
+            f = d / f"{k}.json"
+            f.write_text(json.dumps(STEPS[k]))
+            r = run("set", "cli", k, str(f))
+            self.assertEqual(r.returncode, 0, r.stderr)
+        r = run("render", "cli")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("not determined", r.stdout)
+        r = run("set", "cli2", "A3", str(d / "A3.json"))
+        self.assertNotEqual(r.returncode, 0)
 
 
 if __name__ == "__main__":

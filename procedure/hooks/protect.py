@@ -15,9 +15,9 @@ Edit, Write, MultiEdit, NotebookEdit:
     added, changed or removed docs/decisions.md heading (entries: procedure/decide.py add);
   - refuses editing a research-ask draft (docs/ask-drafts/*.json: ask.py set) and creating a research ask (docs/theory/NN-open-problem-*.md): asks are made only by
     `python3 procedure/ask.py send <slug>` from a completed construction (docs/research-asks.md).
-Bash `git commit ...`:
-  - runs HEAD's procedure/verify.py --commit on the working tree (HEAD's copy, so an edit to the
-    verifier is judged by the verifier before the edit) and refuses the commit on any error.
+Bash running git: installs the git hooks (procedure/githooks) if they are not set. The commit, merge
+  and push gates are those hooks (procedure/hooks/git_gate.py), which check what is committed or
+  pushed with the verifier from before the change, and bind sessions that never load this file.
 
 Anything else passes. The guard is in the kernel; it is a convenience that puts the refusal at the
 moment of the wrong action, and procedure/verify.py finds whatever gets past it (a file written by a
@@ -113,18 +113,11 @@ def guard_path(path, tool, inp=None):
                  "Edits inside an entry's body pass.")
 
 
-def guard_commit():
-    head = subprocess.run(["git", "show", "HEAD:procedure/verify.py"], cwd=ROOT, capture_output=True, text=True)
-    if head.returncode == 0:
-        r = subprocess.run([sys.executable, "-", "--commit"], input=head.stdout, cwd=ROOT, capture_output=True, text=True)
-    else:
-        r = subprocess.run([sys.executable, str(ROOT / "procedure" / "verify.py"), "--commit"], cwd=ROOT,
-                           capture_output=True, text=True)
-    out = (r.stdout + r.stderr).strip()
-    if r.returncode != 0:
-        deny("Commit refused by procedure/verify.py (HEAD's copy):\n" + out)
-    print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "additionalContext": out[-3000:]}}))
-    sys.exit(0)
+def guard_git():
+    """The commit gate is a git hook now (procedure/hooks/git_gate.py: the staged tree at commit and merge,
+    the pushed commit at push), so it binds whatever runs git. Here: make sure the hooks are installed."""
+    import verify as V
+    V.install_hooks()
 
 
 def main():
@@ -135,8 +128,8 @@ def main():
     tool, inp = ev.get("tool_name", ""), ev.get("tool_input", {}) or {}
     if tool in ("Edit", "Write", "MultiEdit", "NotebookEdit"):
         guard_path(inp.get("file_path") or inp.get("notebook_path") or "", tool, inp)
-    elif tool == "Bash" and re.search(r"(^|[;&|(]\s*|\s)git(\s+-C\s+\S+)?\s+commit\b", inp.get("command", "")):
-        guard_commit()
+    elif tool == "Bash" and re.search(r"\bgit\b", inp.get("command", "")):
+        guard_git()
 
 
 if __name__ == "__main__":

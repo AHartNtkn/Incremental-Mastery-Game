@@ -54,5 +54,18 @@ class DecideTest(unittest.TestCase):
         self.assertIn("no banner pointing back", " ".join(verify.decision_findings(self.root)))
 
 
+    def test_licenses_line_and_banner_placement(self):
+        decide.add("L", "Claude", "w", "y", licenses=["procedure/x.py"], supersedes=["docs/plan.md#Step two"], date="2026-02-04")
+        text = self.dec.read_text()
+        self.assertIn("**Licenses:** `procedure/x.py`", text)
+        self.assertTrue(verify.licenses("2026-02-04. L", "procedure/x.py", text))
+        self.assertFalse(verify.licenses("2026-02-04. L", "procedure/y.py", text))
+        plan = self.root / "docs" / "plan.md"           # move the banner under another heading
+        t = plan.read_text()
+        b = next(l for l in t.split("\n") if l.startswith("> **Superseded**"))
+        plan.write_text(t.replace(b + "\n", "").replace("Intro.", "Intro.\n\n" + b))
+        self.assertIn("under that heading", " ".join(verify.decision_findings(self.root)))
+
+
 if __name__ == "__main__":
     unittest.main()

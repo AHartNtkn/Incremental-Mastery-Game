@@ -12,7 +12,10 @@
    "interfaces/src/engine/presentation.ts",
    "interfaces/scripts/gates.ts",
    "procedure/pipelines.json",
-   "procedure/coverage.json"
+   "procedure/coverage.json",
+   "procedure/githooks/*",
+   "interfaces/scripts/*.ts",
+   "interfaces/src/engine/*.ts"
   ],
   "subject": [
    "content/*/procedure/productions.py",
@@ -21,7 +24,7 @@
    "game/pipeline.json"
   ]
  },
- "classes_because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
+ "classes_because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
  "files": {
   ".claude/settings.json": {
    "because": "2026-11-26. Tools are the only write path (note 66)",
@@ -65,11 +68,35 @@
    "class": "subject",
    "sha256": "ebd6bd82afb0ceafdb08d19e036adc6f5cdfb5a1cd3249861e07e8fc0bc2ab1f"
   },
+  "interfaces/scripts/compile_items.ts": {
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:52:10Z",
+   "class": "procedure",
+   "sha256": "dcab1fe466ddb7a6c8896c094cec6b23b240814c5b41cba8ecb5735e8321655a"
+  },
   "interfaces/scripts/gates.ts": {
    "because": "2026-11-26. Tools are the only write path (note 66)",
    "blessed": "2026-11-26T14:04:00Z",
    "class": "procedure",
    "sha256": "8c78d2c749c7691b5733531f10320c09e1188f4388cd0afb4487df6770939404"
+  },
+  "interfaces/scripts/run_gates.ts": {
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:51:34Z",
+   "class": "procedure",
+   "sha256": "107b92d193293bc424ca8620a4ed5a92c299834bd90bd20b4920c8adac09d003"
+  },
+  "interfaces/src/engine/annotate.ts": {
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:51:34Z",
+   "class": "procedure",
+   "sha256": "eef783737c2cd3c10525e322828750a4af0490d81364a90601db697550e31ac3"
+  },
+  "interfaces/src/engine/compile.test.ts": {
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:52:10Z",
+   "class": "procedure",
+   "sha256": "d23984bb7bc1bf9fff758d43799ef0371e3574315a5831041664d7e87c80cf0f"
   },
   "interfaces/src/engine/compile.ts": {
    "because": "2026-11-26. A lesson item ends at a declared bound on refused commits; the bound's value is open",
@@ -77,11 +104,29 @@
    "class": "procedure",
    "sha256": "cfff9bd53bc448fb059915bd484a911002f6651b2c0aec7f647304f8c57eb0f6"
   },
+  "interfaces/src/engine/conformance.test.ts": {
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:51:34Z",
+   "class": "procedure",
+   "sha256": "d4fa15243a1b7dd8c17cbe4d73d13679fd8c43d293318a15028cd23976cbe58e"
+  },
   "interfaces/src/engine/conformance.ts": {
    "because": "2026-11-26. Items are compiled per bank problem; G10 matches decisions posed as commits",
    "blessed": "2026-11-26T14:46:25Z",
    "class": "procedure",
    "sha256": "c6f8c2ef1dcf31718af17632bdc5be23f66d84025626d2ff253d3b28cebef0ba"
+  },
+  "interfaces/src/engine/enumerate.ts": {
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:51:34Z",
+   "class": "procedure",
+   "sha256": "ab6c83b78fd5679a182a49cda8394a8fcad8b32f23aa41f6c4084457fc70857f"
+  },
+  "interfaces/src/engine/gates.test.ts": {
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:51:34Z",
+   "class": "procedure",
+   "sha256": "4593be014edfd17d005240b9f5c35ac4ecb18951ae5c0f4b5bd02874cd59e3a6"
   },
   "interfaces/src/engine/gates.ts": {
    "because": "2026-11-26. Tools are the only write path (note 66)",
@@ -89,17 +134,41 @@
    "class": "procedure",
    "sha256": "a275e19ed524aa49271a665a18d07ac1d67a903503642ef25bb25789f973e333"
   },
+  "interfaces/src/engine/guide.ts": {
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:51:34Z",
+   "class": "procedure",
+   "sha256": "18e4ed09d7da6ad1d411fc66beea13ad23b24d9354a60ac9ab706458ced04b54"
+  },
+  "interfaces/src/engine/presentation.test.ts": {
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:51:34Z",
+   "class": "procedure",
+   "sha256": "e2f106b23560d796b00583490427d607ea2593a8123f013bf0c77fee1e9a07f3"
+  },
   "interfaces/src/engine/presentation.ts": {
    "because": "2026-11-26. Items are compiled per bank problem; G10 matches decisions posed as commits",
    "blessed": "2026-11-26T14:46:25Z",
    "class": "procedure",
    "sha256": "a2df5019b13ab3c7c8a2f1150b0c55b4ec45fb5395b3822e17e1d383e4fec1b0"
   },
-  "procedure/ask.py": {
-   "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
-   "blessed": "2026-11-26T14:33:07Z",
+  "interfaces/src/engine/session.ts": {
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:52:10Z",
    "class": "procedure",
-   "sha256": "c1b2aec6f205315ca92af08a978d5bae1524ab4e7186ee12acae02cb131ff766"
+   "sha256": "9a90ad08df31f2fdcf1545eb5f47e1510b1004590ec3097c541d7f4bbc5e53c5"
+  },
+  "interfaces/src/engine/types.ts": {
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:52:10Z",
+   "class": "procedure",
+   "sha256": "bc79956db86388a8f2a2dc373b148e1acf1a01469f0ba315ee30c31d69a43007"
+  },
+  "procedure/ask.py": {
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:51:35Z",
+   "class": "procedure",
+   "sha256": "b6d08bae3c158db4b1770fb09b6955528a77895cfc5de9c9b51212ffdcd7e582"
   },
   "procedure/check.py": {
    "because": "2026-11-26. Tools are the only write path (note 66)",
@@ -120,10 +189,10 @@
    "sha256": "3587746e49d23dcfc0f51012ab3a20a975f1e235c81b4a2f0b3dfb7290e076f9"
   },
   "procedure/coverage.json": {
-   "because": "2026-11-26. Research certificates and game constants are written by stages (T7, T8)",
-   "blessed": "2026-11-26T14:41:21Z",
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:51:35Z",
    "class": "procedure",
-   "sha256": "b55a4ea3fb731c5c5c1bfcde5983045e08e4c383fbe5551c110ba3e0e2725a4e"
+   "sha256": "95f58e600c3a6fc8a8183560d8b4e17cb8d5596d392fa7688480a5569119fdf8"
   },
   "procedure/dag.py": {
    "because": "2026-11-26. The DAG and the standard durations are built by shared stages (note 67)",
@@ -132,10 +201,10 @@
    "sha256": "58a55fe47eec0bb237bea078cf18c0fbe3b21541ce9181a877a735be56c724cb"
   },
   "procedure/decide.py": {
-   "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
-   "blessed": "2026-11-26T14:33:08Z",
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:51:35Z",
    "class": "procedure",
-   "sha256": "c139627aa3a0ca568ec23552f3731150c628c3d10f2d073619b15c9470efdb2a"
+   "sha256": "4ff7c49f496a1807b6edcdc8091ddda832b223651102f8bfd61bf99eef097a5e"
   },
   "procedure/durations.py": {
    "because": "2026-11-26. Durations read the compiled items' cap and feedback; grade 4 declares the durations and dag stages (note 67)",
@@ -143,29 +212,59 @@
    "class": "procedure",
    "sha256": "44d272d09d25b621c1e6dd58995c442c89c764691ba837fcd76f4e967ed7fd42"
   },
+  "procedure/githooks/post-commit": {
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:51:35Z",
+   "class": "procedure",
+   "sha256": "54ed7af4174ae7aada59fc70dae2a792326596856f65b2353426147b16376c51"
+  },
+  "procedure/githooks/pre-commit": {
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:51:35Z",
+   "class": "procedure",
+   "sha256": "aed2bbc8032d04b1c3e318bdc87dc30930b04f1666b5f12a6335ea5fc3ede50e"
+  },
+  "procedure/githooks/pre-merge-commit": {
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:51:35Z",
+   "class": "procedure",
+   "sha256": "aed2bbc8032d04b1c3e318bdc87dc30930b04f1666b5f12a6335ea5fc3ede50e"
+  },
+  "procedure/githooks/pre-push": {
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:51:35Z",
+   "class": "procedure",
+   "sha256": "3aa5c984a707cc3f6bf09ed683f839dab9156ac5f6645d558170c0fe82883137"
+  },
   "procedure/guard.py": {
    "because": "2026-11-26. Tools are the only write path (note 66)",
    "blessed": "2026-11-26T14:04:00Z",
    "class": "procedure",
    "sha256": "ab7cd937a3b1944436e7334213b99d590fd3fa0f0188f9de53cafaae61742b26"
   },
-  "procedure/hooks/protect.py": {
-   "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
-   "blessed": "2026-11-26T14:33:07Z",
+  "procedure/hooks/git_gate.py": {
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:51:35Z",
    "class": "procedure",
-   "sha256": "ac3aab43195a99629adc7995d7ce99095b63e6060102aa26b0c0a0873137131c"
+   "sha256": "3485775e5b30375a00bc2c886ecb092bb323096e962b7ed7839b9f421417d2d4"
+  },
+  "procedure/hooks/protect.py": {
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:51:35Z",
+   "class": "procedure",
+   "sha256": "b03db16d88430132073862386b188c6882bbdcfb12d3dbd9f6da56113eba46d2"
   },
   "procedure/note.py": {
-   "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
-   "blessed": "2026-11-26T14:33:08Z",
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:51:35Z",
    "class": "procedure",
-   "sha256": "541843dfedb7e7f3bc4824a1a633aa6ef940e1178dc18698c2f65d33518c9c6d"
+   "sha256": "c7694032b6aa43455dc984f45224ed47a6eaf7ed4d942a269a740544720f71ea"
   },
   "procedure/pipeline.py": {
-   "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
-   "blessed": "2026-11-26T14:33:08Z",
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:51:35Z",
    "class": "procedure",
-   "sha256": "3785db99d31e20a3df47c8849c4d74a54eefabd0528270f83f38426e40a1af9c"
+   "sha256": "602f81667f2fe7ebfb973293be4693962600fbc1bd71016aa247cc5fe7aa8b38"
   },
   "procedure/pipelines.json": {
    "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
@@ -174,10 +273,10 @@
    "sha256": "76a4ec31b1cf8faa5f662016520f26f999c48f7767ae4c92129982e5ea28f2e2"
   },
   "procedure/tests/test_ask.py": {
-   "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
-   "blessed": "2026-11-26T14:33:08Z",
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:51:35Z",
    "class": "procedure",
-   "sha256": "8f6787a4ed415babdded47df288da67d56241bc4adac0769bbc1f5151036b230"
+   "sha256": "881e0cd2f61e9ba94226a692c3971c945469b3da52ade4b4e07ec359fbdb7380"
   },
   "procedure/tests/test_check.py": {
    "because": "2026-11-26. Tools are the only write path (note 66)",
@@ -204,16 +303,22 @@
    "sha256": "4c5d9d2755da26b6eef3caa8e6fb1ee43ed7e6e0b0b84ce5103a450a7233a1ab"
   },
   "procedure/tests/test_decide.py": {
-   "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
-   "blessed": "2026-11-26T14:33:08Z",
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:51:36Z",
    "class": "procedure",
-   "sha256": "92b3fa9fda265f1e0e0e8d2c473319a1a10c5e63fa4819563046a075b764fef8"
+   "sha256": "0d9dbca381305fee495e892537cff0cb5cda06201b4d944e40b6525fff93a24f"
   },
   "procedure/tests/test_durations.py": {
    "because": "2026-11-26. Durations read the compiled items' cap and feedback; grade 4 declares the durations and dag stages (note 67)",
    "blessed": "2026-11-26T14:47:56Z",
    "class": "procedure",
    "sha256": "ef624befe566fee17a24f40ba56b0dcbe9f2d7a75c825358c308a21d44e13261"
+  },
+  "procedure/tests/test_git_gate.py": {
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:51:36Z",
+   "class": "procedure",
+   "sha256": "df24ca8f5b057bda7ead6c84beb05f7c2406edf9bcc2278c9b358996919c2ad8"
   },
   "procedure/tests/test_note.py": {
    "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
@@ -222,10 +327,10 @@
    "sha256": "1e834542f7a2e71935d505f51c6fcde3979e65c70d36dfeeaf3c9e05fec2d96a"
   },
   "procedure/tests/test_pipeline.py": {
-   "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
-   "blessed": "2026-11-26T14:33:08Z",
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:51:36Z",
    "class": "procedure",
-   "sha256": "faf868ff5ccc33fbc02b5eba3c0f90e5d1830801ccc7726c5c92eb9f9af8a278"
+   "sha256": "67b9056cd1a228c192931f52995d78ed9e0eb4952c80ef91f76c4344b122c5d2"
   },
   "procedure/tests/test_protect.py": {
    "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
@@ -234,10 +339,10 @@
    "sha256": "75a7222399f0c237fb2e911577dc7b9fd2e67dc34bb494bf83a13fec09dd740b"
   },
   "procedure/verify.py": {
-   "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
-   "blessed": "2026-11-26T14:33:08Z",
+   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
+   "blessed": "2026-11-26T14:51:36Z",
    "class": "procedure",
-   "sha256": "2516614abf78033e194fd085e2c3ae212f2ca8030b5a2c8a3007ac3bb2a715dc"
+   "sha256": "30209452b81bbbd489a576fc9758a8b42353791835672b2d71fa03f31d802c81"
   }
  }
 }
