@@ -354,6 +354,31 @@ def verify_bank_comparison():
     largest_lapse = (I("2.1072")*I("5.1618").power(I("-0.0793"))
                      *((one+cap).power(exponent)-one)*ell.exp())
     assert largest_lapse.hi < 121
+    after_one_good = I(121) + (growth*(I(11)-I("5.1618"))*I(121).power(I("0.8633"))
+                               *(I("1.0461").exp()-one))
+    assert after_one_good.hi < 3638
+    print("C2 first raw positive-age Good after any lapse <", after_one_good.hi)
+
+    # Follow the raw branch to the final Good. An intermediate cap would
+    # prevent this record from starting at the most recent departure.
+    anchor, contraction = I("5.1618"), I("0.969")
+    def return_output(seed):
+        miss = one-recall(cap, one, False)
+        strength = (I("2.1072")*seed.power(I("-0.0793"))
+                    *((one+cap).power(exponent)-one)*(ell*miss).exp())
+        difficulty = anchor+contraction*(seed-anchor+I("1.795"))
+        assert difficulty.hi < 10
+        for age in (750, 10000):
+            assert strength.hi < cap.lo
+            miss = one-recall(strength, I(age), False)
+            strength = (strength + growth*(I(11)-difficulty)*strength.power(I("0.8633"))
+                        *((I("1.0461")*miss).exp()-one))
+            difficulty = anchor+contraction*(difficulty-anchor)
+        return strength
+
+    left, right = I("6.06207157"), I("6.06207158")
+    assert return_output(left).lo > cap.hi and return_output(right).hi < cap.lo
+    print("C2 two-Good cap threshold, departure difficulty in", left.lo, right.hi)
     assert (elasticity(I(160))-ell/I(4)).lo > 0
     assert ((ell-I(4)*elasticity(cap)).exp()-one).hi < Decimal("0.213")
     assert (one-I(121)/I(160)).lo > Decimal("0.213")
