@@ -351,9 +351,20 @@ class Checker:
                 elif last in res and not chk(env["given"], q.get("params", {}), res[last], **(
                         {"family": fam, "steps": steps} if "family" in inspect.signature(chk).parameters else {})):
                     self.fail(f"Trace: {where} final result fails the family's checker ✓ (§7.16 rule 2)")
-                # row (problem, method): the step types it uses, calls counted as the callee node
-                rows[where] = {("node:" + s["node"]) if s.get("kind") == "call" else s.get("rule")
-                               for s in steps if s.get("rule") not in P.BASE}
+                # row (problem, method): the step types it uses, calls counted as the callee node;
+                # the steps of a supposition's argument are steps the learner takes (note 51)
+                def kinds(sts):
+                    out = set()
+                    for s in sts:
+                        if s.get("kind") == "suppose":
+                            out.add("suppose")      # supposing the contrary is itself a step taken
+                            out |= kinds(s.get("expansion") or [])
+                        elif s.get("kind") == "call":
+                            out.add("node:" + s["node"])
+                        elif s.get("rule") not in P.BASE:
+                            out.add(s.get("rule"))
+                    return out
+                rows[where] = kinds(steps)
         return rows
 
     # ---- step 3: split, step 4: anchors
