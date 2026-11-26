@@ -2737,3 +2737,15 @@ objective has a source.
 **Governs:** interfaces/scripts/preview.ts; interfaces/scripts/index_source.ts; interfaces/scripts/compile_items.ts
 
 **Licenses:** `interfaces/scripts/compile_items.ts`, `interfaces/scripts/preview.ts`, `interfaces/scripts/index_source.ts`
+
+## 2026-11-26. A preview's writes outside its copy are refused and undone
+
+**Who:** Claude (pipeline builder), from pipeline review 12
+
+**What.** pipeline.py preview compares the real repository's changed and untracked files (git status) before and after each preview command; a change there is undone where git can and the preview is refused. Images whose names collide once flattened are refused, not overwritten. The no-preview message names the subject's interfaces builder.
+
+**Why.** Pipeline review 12: the copy links the real node_modules, so node_modules/.. and module real paths resolve into the repository, and 'nothing it runs reaches the repository' did not hold. Residual (W9): a write inside a git-ignored path (an installed node_modules folder) is not seen.
+
+**Governs:** procedure/pipeline.py preview
+
+**Licenses:** `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`

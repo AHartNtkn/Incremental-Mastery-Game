@@ -498,8 +498,10 @@ def preview(subject, family, out=None):
         "preview": {"run": [[cmd, ...], ...], "governs": "...", "note": "..."}
 
     with '{family}' and '{out}' substituted ('{out}' is an empty folder for the images). They run in a
-    scratch copy of the working tree (tracked and untracked files, node_modules linked), so nothing they
-    write reaches the repository, a ledger or a derived file; the write path is unchanged. The images
+    scratch copy of the working tree (tracked and untracked files, node_modules linked). The real tree's
+    changed and untracked files are compared around each command, and a write there is undone and
+    refused, so nothing they write reaches the repository, a ledger or a derived file; the write path is
+    unchanged. Residual: a write inside a git-ignored path (an installed node_modules) is not seen. The images
     are copied to `out` (default a new temporary folder) with preview.json: the subject, family, HEAD,
     whether the tree differed from HEAD, and each image's hash. Refuses when nothing was rendered."""
     import shutil, tempfile
@@ -509,8 +511,8 @@ def preview(subject, family, out=None):
         reg = ROOT / "procedure/owners.json"
         owner = next((t.get("builder") for t in (json.loads(reg.read_text())["tools"] if reg.exists() else [])
                       if f"{subject}/interfaces" in (t.get("stages") or [])), None)
-        sys.exit(f"{subject} declares no preview in pipeline.json; the compile-and-render commands come from the "
-                 f"subject's tools and the item compiler ({owner or 'no builder assigned'})")
+        sys.exit(f"{subject} declares no preview in pipeline.json; its commands come from the subject's tools and "
+                 f"the builder of its interfaces stage ({owner or 'none declared for ' + subject + '/interfaces'})")
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)
         files = (V.git("ls-files", "-z", "-co", "--exclude-standard") or "").split("\0")
@@ -524,9 +526,24 @@ def preview(subject, family, out=None):
         cbase = tmp / V.rel(base)
         imgs = tmp / ".preview"
         imgs.mkdir()
+
+        def real_tree():
+            # pipeline review 12: a linked node_modules resolves '..' and module paths into the real
+            # repository, so the copy alone does not keep writes out; the real tree is compared too
+            st = V.git("status", "--porcelain", "-z", "-uall") or ""
+            return {e[3:]: (V.sha(ROOT / e[3:]) if (ROOT / e[3:]).is_file() else "deleted")
+                    for e in filter(None, st.split("\0"))}
+        before = real_tree()
         for cmd in pv["run"]:
             cmd = [c.replace("{family}", family).replace("{out}", str(imgs)) for c in cmd]
             r = subprocess.run(cmd, cwd=cbase, env=dict(os.environ, PIPELINE_PREVIEW=family))
+            after = real_tree()
+            stray = sorted(f for f in set(before) | set(after) if before.get(f) != after.get(f))
+            if stray:
+                left = restore(stray, before)
+                sys.exit(f"{subject} preview {family}: {' '.join(cmd)} wrote into the repository, outside its copy: "
+                         f"{stray[:8]}. A preview writes nothing there; fix the command. "
+                         + (f"Not restored (they were already modified before): {left[:8]}" if left else "The writes were undone."))
             if r.returncode != 0:
                 sys.exit(f"{subject} preview {family}: {' '.join(cmd)} exited {r.returncode}; nothing was rendered")
         got = sorted(p for p in imgs.rglob("*") if p.is_file() and any(p.read_bytes()[:12].startswith(m) for m in IMAGE_MAGIC))
@@ -535,8 +552,13 @@ def preview(subject, family, out=None):
         dest = pathlib.Path(out).resolve() if out else pathlib.Path(tempfile.mkdtemp(prefix=f"preview-{subject}-"))
         dest.mkdir(parents=True, exist_ok=True)
         shas = {}
+        names = {}
         for p in got:
-            name = p.relative_to(imgs).as_posix().replace("/", "_")
+            names.setdefault(p.relative_to(imgs).as_posix().replace("/", "__"), []).append(p)
+        clash = sorted(n for n, ps in names.items() if len(ps) > 1)
+        if clash:
+            sys.exit(f"{subject} preview {family}: images whose names collide once flattened: {clash[:5]}; rename them")
+        for name, (p,) in names.items():
             shutil.copy2(p, dest / name)
             shas[name] = V.sha(dest / name)
         head = (V.git("rev-parse", "HEAD") or "").strip()
