@@ -1364,3 +1364,76 @@ both read the `interfaces` and `gates` stages' outputs (T1, T2), which are
 not built. Until they are, both tools are reported `missing` (W3).
 
 **Governs:** procedure/dag.py; procedure/durations.py; note 67
+
+## 2026-11-26. Research certificates and game constants are written by stages (T7, T8)
+
+**Who:** Claude, the "Generate game constants from research" thread (builder of research-certificates and game-constants), applying CLAUDE.md rules 12 and 13 and docs/audit-workflow-tools.md T7 and T8
+
+**What.**
+
+- **Research pipeline** (`docs/theory/certificates/pipeline.json`, run by `pipeline.py`
+  through the registry the pipeline builder added): one stage per certificate script. Its
+  inputs are the script, every file it includes and every witness it reads; its output is
+  the transcript `runs/<stage>.out`. A failing assertion leaves the ledger unchanged.
+  Julia stages declare `requires: ["julia"]`. The scripts and witnesses stay research
+  inputs and no stage writes them.
+- **Game constants** (`game/pipeline.json`, stage `constants`): `game/tools/constants.py`
+  writes `game/src/core/constants.generated.ts` from `game/constants.inputs.json` and the
+  research transcripts. Sourced values carry a source that must resolve. Provisional values
+  must name the `game/README.md` choice they come from, and are listed in an exported
+  `PROVISIONAL` array; a value derived from a provisional one is provisional too. δ = 1/180
+  stays provisional (note 45 open; note 49 open: the 14:20 check of problem 49 applied
+  nothing). Derived values are computed by one function per rule (note 49's day-log bound
+  in exact rationals; note 49's rotation bound checked against the game curve's certified
+  values in the transcript; note 42's p* and item count; R(S, S); FSRS-4.5's S0). The stage
+  refuses unless `research/49-course-bounds` is current, and its assertions
+  (`block == 8935`, product below 2^48) are the independent oracle for the day-log values.
+- Core modules import those constants from the generated file and type none themselves.
+  Behaviour is unchanged: every value is the same number as before.
+
+**What it cannot enforce (W9).**
+- A new literal typed into a core module is not refused by anything; the
+  `constants-review` and the game-constants reviewer catch it. Coefficients inside a
+  function that implements a proved bound (for example `1/(1 + 3P)` in
+  `course-schedule.ts`, `18 * S_MAX` in `planner.ts`) are the implementation of that bound,
+  not typed values, and are reviewed against their note.
+- Witness files are chosen inputs: how they were found is not recorded. Their check is the
+  certificate that reads them.
+- `sim/results/` is not declared. Its scripts need numpy and scipy, and most of its outputs
+  were made with command-line arguments that were never stored. It is recorded evidence
+  from before note 66 (`sim/README.md`). A note that cites a sim result as current
+  (note 13 cites `interval_harvest.txt`) should get that script a research stage; owner:
+  the research-certificates builder.
+- UI and interface constants (the 4-second guide delay in `interfaces/`, layout numbers in
+  `game/src/ui/`) are outside this stage.
+
+- `procedure/coverage.json` claims `game/content/stub-dag.json` as a chosen input: the
+  hand-written stub DAG the game runs until a DAG made by procedure P exists (game/README.md),
+  not a derived file. The 17 certificate scripts and witnesses are claimed as stage inputs.
+
+**Migration (W10).** Research commits that change a certificate now rerun its stage
+(`python3 procedure/pipeline.py run research <stage>`). Commits that change a game constant
+edit `game/constants.inputs.json` (or the rule in `game/tools/constants.py`) and run
+`python3 procedure/pipeline.py run game constants`; the guard refuses a hand edit of the
+generated file and verify reports one.
+
+**Why.** Builds items T7 and T8 of [`audit-workflow-tools.md`](audit-workflow-tools.md) §4, by the procedure of
+[`workflow-correction.md`](workflow-correction.md). Governing rules: CLAUDE.md rule 12 (a
+value the procedure determines is computed by the function that implements its rule, never
+typed) and rule 13 / [note 66](theory/66-tools-as-the-only-write-path-resolution.md) §3 (one
+write path per derived artefact, with its provenance in a ledger).
+
+**Defect measured (W1, at `6dcb8c2`).**
+- The certificate scripts in `docs/theory/certificates/` write no files. Their `.txt` and
+  `.txt.gz` files are *witnesses the scripts read*, written by the research commits, not
+  outputs (the audit's item 20 had this backwards). Each script's result is its assertions
+  and its stdout, and no stdout was stored, so no note's cited number was tied to a run.
+  All 11 scripts pass here (3 Python, 8 Julia 1.10; the longest 88 s).
+- 36 named constants and default parameters in `game/src/core/` and
+  `game/src/content/schema.ts` were typed by hand. Of them, 10 restate a derivation
+  (`hold-certificate.ts`'s 8935 reviews and 24 success bits, `course-schedule.ts`'s period
+  six and bound 1/100, `lesson.ts`'s p* = 0.9 and three scored items, `memory.ts`'s
+  target 0.9 and S0, the economy's freed share and starting store), 7 are sourced model
+  parameters, and 19 are stopgaps (δ among them). Nothing separated the three kinds.
+
+**Governs:** docs/theory/certificates/pipeline.json; game/pipeline.json; game/tools/constants.py; game/constants.inputs.json; game/src/core/constants.generated.ts; procedure/coverage.json (stub DAG claim)

@@ -1,15 +1,15 @@
 import { S_MAX } from "./memory";
 import type { Model, SimState } from "./planner";
+import { HOLD_BASE_FLOOR as BASE_FLOOR, HOLD_BASE_REVIEWS as BASE_REVIEWS,
+  HOLD_BASE_SUCCESS_BITS as BASE_SUCCESS_BITS } from "./constants.generated";
 
 // Note 49's synchronized age-one reviews, specialized to the game's fixed
 // difficulty 5 and recall curve. From s = .001, double the floor up to C.
 // For t = min(2s, C), each success below t multiplies S by at least
 // 1 + 285/(4(81t + 19)). Thus j = ceil(4(81t + 19)/285) successes suffice.
-// The 22 stages have sum(j) = 8935 and product((1 + 19/(81s))^j) < 2^48
-// by rational arithmetic. One unit's success probability is at least 2^-24.
-const BASE_FLOOR = 0.001;
-const BASE_REVIEWS = 8935;
-const BASE_SUCCESS_BITS = 24;
+// The stage lengths' sum (BASE_REVIEWS) and the success bits b with
+// product((1 + 19/(81s))^j) < 2^(2b) are computed in exact rationals by the
+// game-constants stage; 49-course-bounds.py's assertions are the oracle.
 
 /** Smallest j with s >= threshold * 2^-j. Doubling also works on subnormals. */
 function extraStages(s: number, threshold: number): number {

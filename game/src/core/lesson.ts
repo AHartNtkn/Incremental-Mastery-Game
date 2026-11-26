@@ -18,9 +18,10 @@
 import type { LogEntry } from "../../../interfaces/src/engine/types";
 import type { Node } from "../content/schema";
 import type { Outcome } from "./game";
+import { MAX_SCORED, P_STAR } from "./constants.generated";
 
-export const P_STAR = 0.9; // declared cost ratio C_P : C_F = 9 : 1
-export const MAX_SCORED = 3;
+// P_STAR = C_P / (C_P + C_F) and MAX_SCORED = 2a - 1 are derived by the game-constants stage.
+export { MAX_SCORED, P_STAR };
 
 export function voteOf(node: Node, pass: boolean, log: LogEntry[]): boolean {
   const own = log.find((e) => e.accepted && e.unit === node.unit);

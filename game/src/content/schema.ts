@@ -5,6 +5,7 @@
 
 import type { Catalog } from "../../../interfaces/src/engine/session";
 import type { Item } from "../../../interfaces/src/engine/types";
+import { STUB_LESSON_MIN, STUB_MIN_PER_UNIT, STUB_REVIEW_MIN } from "../core/constants.generated";
 
 export type UnitDecl = { title: string; role?: string };
 
@@ -102,8 +103,8 @@ export function normalize(pkg: ContentPackage): Node[] {
       id: n.id, title: n.title, topic: n.topic ?? n.id, unit, prereqs: n.prereqs ?? [], components: comps,
       lessonItems: lesson.length ? lesson : gate, gateItems: gate, reviewItems: review.length ? review : gate,
       // Defaults are the simulator's standard durations (sim/mastery_sim.py).
-      lessonMin: m.lesson ?? 8 + 0.5 * comps.length,
-      reviewMin: m.review ?? 1.5 + 0.5 * comps.length,
+      lessonMin: m.lesson ?? STUB_LESSON_MIN + STUB_MIN_PER_UNIT * comps.length,
+      reviewMin: m.review ?? STUB_REVIEW_MIN + STUB_MIN_PER_UNIT * comps.length,
     };
   });
   const ids = new Set(nodes.map((n) => n.id));

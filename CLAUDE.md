@@ -245,7 +245,9 @@ pipeline and tool; the prose above it is kept by hand.
 Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
 
 - **euclid-book1:** · sample, ✓ trace, ○ split-anchor, ○ check, · translate, · interfaces, · dag. Reviews: trace-review: none recorded.
+- **game:** ✓ constants. Reviews: constants-review: none recorded.
 - **grade4:** · sample, ✓ trace, ✓ check, ✓ types, ○ certify, ○ record, ○ check-translate, · interfaces, · dag. Reviews: trace-review: none recorded; translation-review: none recorded.
+- **research:** ✓ 49-course-bounds, ✓ exponential, ✓ euclid-line-riders, ✓ fsrs, ✓ fsrs-average-gain, ✓ fsrs-average-gain-upper, ✓ fsrs-average-secants, ✓ fsrs-gain-comparison, ✓ fsrs-high-price, ✓ fsrs-stability-band, ✓ fsrs-stopped-comparison.
 
 Tools (procedure/owners.json):
 
@@ -261,8 +263,8 @@ Tools (procedure/owners.json):
 - `gates`: partial; builder assigned, reviewer none; no review recorded.
 - `dag-builder`: missing; builder assigned, reviewer none; no review recorded.
 - `durations`: missing; builder assigned, reviewer none; no review recorded.
-- `research-certificates`: missing; builder assigned, reviewer none; no review recorded.
-- `game-constants`: missing; builder assigned, reviewer none; no review recorded.
+- `research-certificates`: built; builder assigned, reviewer none; no review recorded.
+- `game-constants`: built; builder assigned, reviewer none; no review recorded.
 - `game`: partial; builder none, reviewer none; no review recorded.
 
 <!-- status:end -->

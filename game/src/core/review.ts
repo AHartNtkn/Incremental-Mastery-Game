@@ -24,9 +24,9 @@
 import { recall, sLapse, sSuccess } from "./memory";
 import { BETA, DELTA, discInt } from "./value";
 import { nodeLearned, type Model, type SimState } from "./planner";
+import { FIRST_DATES, MAX_LEAVES } from "./constants.generated";
 
-export const FIRST_DATES = 14;
-export const MAX_LEAVES = 1024;
+export { FIRST_DATES, MAX_LEAVES };
 
 type Mem = { s: number[]; age: number[] }; // the node's units: stability and age (days)
 

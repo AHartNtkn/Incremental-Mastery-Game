@@ -6,6 +6,7 @@ import { capacity, priceAt, rateOf, ripen, TUNING, type Purse } from "./economy"
 import { Model, SimState, frontier, offerNodes, planDay } from "./planner";
 import { chooseReviewTree, minutePrice, type ReviewTree } from "./review";
 import { courseSchedule } from "./course-schedule";
+import { STUB_LESSON_MIN } from "./constants.generated";
 import type { Node } from "../content/schema";
 
 export const DAY_MS = 86_400_000;
@@ -55,7 +56,7 @@ export function dayKey(ms: number): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-export function newGame(content: string, lessonMin = 8): GameState {
+export function newGame(content: string, lessonMin = STUB_LESSON_MIN): GameState {
   const g: GameState = {
     version: 1, content, offsetMs: 0, mem: {}, sites: {}, purse: { store: 0, fields: [] }, tick: 0,
     doneReviews: [], lessonsDone: 0, minutes: {}, events: [],

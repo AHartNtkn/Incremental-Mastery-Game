@@ -1,0 +1,243 @@
+{
+ "pipeline": "research",
+ "about": "The research certificates (docs/audit-workflow-tools.md T7; note 66 §3). Each stage runs one certificate script from this folder and records its transcript (stdout) in runs/, with the hash of the script and of every witness file it reads. The scripts and witnesses are research inputs, written by the research commits and never by a stage; the transcripts are written only by `python3 procedure/pipeline.py run research <stage>`. A script's assertions are the certificate: a run that fails leaves the ledger unchanged. Every script here is deterministic (exact or outward-rounded arithmetic, no clock, no randomness), so every stage is reproducible and verify --full reruns it. A new certificate script gets its stage in the same commit (W4). This file is in the kernel (procedure/kernel.json, subject class).",
+ "stages": [
+  {
+   "id": "49-course-bounds",
+   "governs": "note 49 resolution (course guarantees, day-log bound, rotation bound, quitting witness); read by the game-constants stage",
+   "run": [
+    [
+     "python3",
+     "49-course-bounds.py"
+    ]
+   ],
+   "stdout": "runs/49-course-bounds.out",
+   "inputs": [
+    "49-course-bounds.py"
+   ],
+   "outputs": [
+    "runs/49-course-bounds.out"
+   ]
+  },
+  {
+   "id": "exponential",
+   "governs": "note 03 resolution (exponential-law action gaps)",
+   "run": [
+    [
+     "python3",
+     "exponential.py"
+    ]
+   ],
+   "stdout": "runs/exponential.out",
+   "inputs": [
+    "exponential.py"
+   ],
+   "outputs": [
+    "runs/exponential.out"
+   ]
+  },
+  {
+   "id": "euclid-line-riders",
+   "governs": "note 22 resolution (Book I decision types on parallel and perpendicular riders)",
+   "run": [
+    [
+     "python3",
+     "euclid_line_riders.py"
+    ]
+   ],
+   "stdout": "runs/euclid-line-riders.out",
+   "inputs": [
+    "euclid_line_riders.py"
+   ],
+   "outputs": [
+    "runs/euclid-line-riders.out"
+   ]
+  },
+  {
+   "id": "fsrs",
+   "governs": "note 03 resolution (FSRS-4.5 infinite-horizon advantage intervals)",
+   "run": [
+    [
+     "julia",
+     "--startup-file=no",
+     "fsrs.jl"
+    ]
+   ],
+   "requires": [
+    "julia"
+   ],
+   "stdout": "runs/fsrs.out",
+   "inputs": [
+    "fsrs.jl"
+   ],
+   "outputs": [
+    "runs/fsrs.out"
+   ]
+  },
+  {
+   "id": "fsrs-average-gain",
+   "governs": "note 08 resolution (FSRS average gain: average-gain lower bound on a stability grid)",
+   "run": [
+    [
+     "julia",
+     "--startup-file=no",
+     "fsrs_average_gain.jl"
+    ]
+   ],
+   "requires": [
+    "julia"
+   ],
+   "stdout": "runs/fsrs-average-gain.out",
+   "inputs": [
+    "fsrs_average_gain.jl"
+   ],
+   "outputs": [
+    "runs/fsrs-average-gain.out"
+   ]
+  },
+  {
+   "id": "fsrs-average-gain-upper",
+   "governs": "note 08 resolution (FSRS average gain: average-gain upper bound from a potential witness)",
+   "run": [
+    [
+     "julia",
+     "--startup-file=no",
+     "fsrs_average_gain_upper.jl"
+    ]
+   ],
+   "requires": [
+    "julia"
+   ],
+   "stdout": "runs/fsrs-average-gain-upper.out",
+   "inputs": [
+    "fsrs_average_gain_upper.jl",
+    "fsrs_gain_upper_5000.txt",
+    "fsrs_gain_upper_100000.txt"
+   ],
+   "outputs": [
+    "runs/fsrs-average-gain-upper.out"
+   ]
+  },
+  {
+   "id": "fsrs-average-secants",
+   "governs": "note 08 resolution (FSRS average gain: secant conditions at s = 50000)",
+   "run": [
+    [
+     "julia",
+     "--startup-file=no",
+     "fsrs_average_secants.jl"
+    ]
+   ],
+   "requires": [
+    "julia"
+   ],
+   "stdout": "runs/fsrs-average-secants.out",
+   "inputs": [
+    "fsrs_average_secants.jl",
+    "fsrs_average_gain_upper.jl",
+    "fsrs_gain_upper_5000.txt",
+    "fsrs_gain_upper_100000.txt"
+   ],
+   "outputs": [
+    "runs/fsrs-average-secants.out"
+   ]
+  },
+  {
+   "id": "fsrs-gain-comparison",
+   "governs": "note 08 resolution (FSRS average gain: restricted versus unrestricted gain)",
+   "run": [
+    [
+     "julia",
+     "--startup-file=no",
+     "fsrs_gain_comparison.jl"
+    ]
+   ],
+   "requires": [
+    "julia"
+   ],
+   "stdout": "runs/fsrs-gain-comparison.out",
+   "inputs": [
+    "fsrs_gain_comparison.jl",
+    "fsrs_average_gain_upper.jl",
+    "fsrs_gain_lower_control.txt.gz",
+    "fsrs_gain_cap_upper.txt.gz"
+   ],
+   "outputs": [
+    "runs/fsrs-gain-comparison.out"
+   ]
+  },
+  {
+   "id": "fsrs-high-price",
+   "governs": "note 08 resolution (FSRS average gain: limiting harvest gain at high price)",
+   "run": [
+    [
+     "julia",
+     "--startup-file=no",
+     "fsrs_high_price.jl"
+    ]
+   ],
+   "requires": [
+    "julia"
+   ],
+   "stdout": "runs/fsrs-high-price.out",
+   "inputs": [
+    "fsrs_high_price.jl",
+    "fsrs_average_gain_upper.jl",
+    "fsrs_high_price_potential.txt"
+   ],
+   "outputs": [
+    "runs/fsrs-high-price.out"
+   ]
+  },
+  {
+   "id": "fsrs-stability-band",
+   "governs": "note 08 resolution (FSRS average gain: stability band and the repair ages)",
+   "run": [
+    [
+     "julia",
+     "--startup-file=no",
+     "fsrs_stability_band.jl"
+    ]
+   ],
+   "requires": [
+    "julia"
+   ],
+   "stdout": "runs/fsrs-stability-band.out",
+   "inputs": [
+    "fsrs_stability_band.jl",
+    "fsrs_high_price.jl",
+    "fsrs_average_gain_upper.jl",
+    "fsrs_high_price_potential.txt",
+    "fsrs_repair_435.txt"
+   ],
+   "outputs": [
+    "runs/fsrs-stability-band.out"
+   ]
+  },
+  {
+   "id": "fsrs-stopped-comparison",
+   "governs": "note 08 resolution (FSRS average gain: stopped comparison of training ages)",
+   "run": [
+    [
+     "julia",
+     "--startup-file=no",
+     "fsrs_stopped_comparison.jl"
+    ]
+   ],
+   "requires": [
+    "julia"
+   ],
+   "stdout": "runs/fsrs-stopped-comparison.out",
+   "inputs": [
+    "fsrs_stopped_comparison.jl",
+    "fsrs_high_price.jl",
+    "fsrs_average_gain_upper.jl",
+    "fsrs_high_price_potential.txt"
+   ],
+   "outputs": [
+    "runs/fsrs-stopped-comparison.out"
+   ]
+  }
+ ],
+ "reviews": []
+}

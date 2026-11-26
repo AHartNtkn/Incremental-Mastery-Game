@@ -15,26 +15,12 @@
 // prototype-blockers.md.
 
 import type { Memory } from "./memory";
+import { COINS, TUNING } from "./constants.generated";
 
-export const TUNING = {
-  /** Ripening window for each harvest batch, days. */
-  ripenDays: 1,
-  /** Price = priceLessons × (mean standard lesson minutes) × rate at day start:
-   *  one passed lesson's study funds about one building. */
-  priceLessons: 1,
-  /** The study time the planner assumes for a new player, minutes per day. */
-  standardDayMin: 15,
-  /** Storehouse capacity in buildings' worth at the posted price (just under two). */
-  storeBuildings: 1.92,
-  /** Share of the price freed when a construction's first lesson is attempted.
-   *  2 − storeBuildings, so a full storehouse covers exactly a second building (theory/13). */
-  freedShare: 0.08,
-  /** A new town starts with a full storehouse, like any day after a full rest. */
-  startBuildings: 1.92,
-};
-
-/** Coins per credited study minute at the town hall's base rate (display scale only). */
-export const COINS = 10;
+// TUNING (ripening window, price, storehouse, freed share, starting store, the assumed
+// study minutes) and COINS (display scale) are provisional and written by the
+// game-constants stage; freedShare = 2 - storeBuildings is derived there.
+export { COINS, TUNING };
 export const rateOf = (mem: Memory) => COINS * (1 + Object.values(mem).reduce((a, m) => a + Math.log1p(m.s), 0));
 
 export type Batch = { total: number; left: number; start: number };

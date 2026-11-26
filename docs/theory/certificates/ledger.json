@@ -1,0 +1,195 @@
+{
+ "reviews": {},
+ "stages": {
+  "49-course-bounds": {
+   "commands": [
+    [
+     "python3",
+     "49-course-bounds.py"
+    ]
+   ],
+   "inputs": {
+    "docs/theory/certificates/49-course-bounds.py": "cb948e7fd56be1d85f40bdabf3264c2e8b0d9b954e28d686cd5c6fddc31fea2f"
+   },
+   "outputs": {
+    "docs/theory/certificates/runs/49-course-bounds.out": "85711ba8c610ce66f56fe8e937c24e01e0ff7c6cfa8e9638adb9c8d22f16aecc"
+   },
+   "ran": "2026-11-26T14:37:36Z"
+  },
+  "euclid-line-riders": {
+   "commands": [
+    [
+     "python3",
+     "euclid_line_riders.py"
+    ]
+   ],
+   "inputs": {
+    "docs/theory/certificates/euclid_line_riders.py": "6ef9f8ef4c433a895edb32e28bede17b99bfb95e2b1ae116adc07f267b710249"
+   },
+   "outputs": {
+    "docs/theory/certificates/runs/euclid-line-riders.out": "a0636b1b44f75df22f0cf5c0b65e9d6f665a23a21159de8a97160a4765626eb3"
+   },
+   "ran": "2026-11-26T14:37:43Z"
+  },
+  "exponential": {
+   "commands": [
+    [
+     "python3",
+     "exponential.py"
+    ]
+   ],
+   "inputs": {
+    "docs/theory/certificates/exponential.py": "158f5a7a2433d7306f24bd0ac8c6c802f0188245ed7766024d43312d6524f454"
+   },
+   "outputs": {
+    "docs/theory/certificates/runs/exponential.out": "695ae43f9ea579db29504f1e5ae9610e21042c8bb329cda0dd593cab82791ba5"
+   },
+   "ran": "2026-11-26T14:37:43Z"
+  },
+  "fsrs": {
+   "commands": [
+    [
+     "julia",
+     "--startup-file=no",
+     "fsrs.jl"
+    ]
+   ],
+   "inputs": {
+    "docs/theory/certificates/fsrs.jl": "e09b4475dc075b82c1f5936960a151aa11eea78f627febcd1df81ef9255aaf0d"
+   },
+   "outputs": {
+    "docs/theory/certificates/runs/fsrs.out": "ea4f0ec046745dd1eee10875b357aefdc92ecb8afa340b35a980ea4535404fdf"
+   },
+   "ran": "2026-11-26T14:38:17Z"
+  },
+  "fsrs-average-gain": {
+   "commands": [
+    [
+     "julia",
+     "--startup-file=no",
+     "fsrs_average_gain.jl"
+    ]
+   ],
+   "inputs": {
+    "docs/theory/certificates/fsrs_average_gain.jl": "9fe7d274023577b54d6ddc1cd6e05ff48cc3fda765c570d5f033bdd061ee040a"
+   },
+   "outputs": {
+    "docs/theory/certificates/runs/fsrs-average-gain.out": "dc7d0d26a196c18dfe0645df542f9c24412e4943a6ecf4c74b80356d6302acd5"
+   },
+   "ran": "2026-11-26T14:38:23Z"
+  },
+  "fsrs-average-gain-upper": {
+   "commands": [
+    [
+     "julia",
+     "--startup-file=no",
+     "fsrs_average_gain_upper.jl"
+    ]
+   ],
+   "inputs": {
+    "docs/theory/certificates/fsrs_average_gain_upper.jl": "86e56f50fa59ea56ec6ac47fd4a76bf7bf76bdbf85a6c6f4c7b3f9464dd07be9",
+    "docs/theory/certificates/fsrs_gain_upper_100000.txt": "12f2ccd056bc095381c613f69f7120d023993597919fd0bc1611022c58e2c8b4",
+    "docs/theory/certificates/fsrs_gain_upper_5000.txt": "d288eae5408900d3369333dd6839596c9549777efc48c6e8887190d611d83e33"
+   },
+   "outputs": {
+    "docs/theory/certificates/runs/fsrs-average-gain-upper.out": "33ebc44f069536409689dbcde10ebaa4d80dc3b00ea031846104d1a80f0f4bd0"
+   },
+   "ran": "2026-11-26T14:38:25Z"
+  },
+  "fsrs-average-secants": {
+   "commands": [
+    [
+     "julia",
+     "--startup-file=no",
+     "fsrs_average_secants.jl"
+    ]
+   ],
+   "inputs": {
+    "docs/theory/certificates/fsrs_average_gain_upper.jl": "86e56f50fa59ea56ec6ac47fd4a76bf7bf76bdbf85a6c6f4c7b3f9464dd07be9",
+    "docs/theory/certificates/fsrs_average_secants.jl": "3ea11174a643258a3b7f126d552e0ffecace23c517d2e7ce0b89269503168b94",
+    "docs/theory/certificates/fsrs_gain_upper_100000.txt": "12f2ccd056bc095381c613f69f7120d023993597919fd0bc1611022c58e2c8b4",
+    "docs/theory/certificates/fsrs_gain_upper_5000.txt": "d288eae5408900d3369333dd6839596c9549777efc48c6e8887190d611d83e33"
+   },
+   "outputs": {
+    "docs/theory/certificates/runs/fsrs-average-secants.out": "1a18b8fb04ed8c64c81e9e543a51aced3e4b794a25eb7d15573c6dab21ae0f2c"
+   },
+   "ran": "2026-11-26T14:38:26Z"
+  },
+  "fsrs-gain-comparison": {
+   "commands": [
+    [
+     "julia",
+     "--startup-file=no",
+     "fsrs_gain_comparison.jl"
+    ]
+   ],
+   "inputs": {
+    "docs/theory/certificates/fsrs_average_gain_upper.jl": "86e56f50fa59ea56ec6ac47fd4a76bf7bf76bdbf85a6c6f4c7b3f9464dd07be9",
+    "docs/theory/certificates/fsrs_gain_cap_upper.txt.gz": "704fe9427e46c2e01da53ebf8fd5bb32ff181952cfdcdf75147675893c4be68e",
+    "docs/theory/certificates/fsrs_gain_comparison.jl": "128078bff24fe5963b3bfc6e778a0435d28197487ab9fb0cc3c727af274ddddf",
+    "docs/theory/certificates/fsrs_gain_lower_control.txt.gz": "4305512750b446422e33aede84a825754897961bad024c65525206953a92a96a"
+   },
+   "outputs": {
+    "docs/theory/certificates/runs/fsrs-gain-comparison.out": "b400de183356b201f530abc09970820960c6f51125c8b5657bec88d2cf9e9d7a"
+   },
+   "ran": "2026-11-26T14:39:07Z"
+  },
+  "fsrs-high-price": {
+   "commands": [
+    [
+     "julia",
+     "--startup-file=no",
+     "fsrs_high_price.jl"
+    ]
+   ],
+   "inputs": {
+    "docs/theory/certificates/fsrs_average_gain_upper.jl": "86e56f50fa59ea56ec6ac47fd4a76bf7bf76bdbf85a6c6f4c7b3f9464dd07be9",
+    "docs/theory/certificates/fsrs_high_price.jl": "8cf2849762f0919961ead698e0b61ca377ae22d68b72750107c9acdb15b2b6d3",
+    "docs/theory/certificates/fsrs_high_price_potential.txt": "7cf87f7bb26a4bfb5b6659782cdf8c43b628251905db7d469c5b95434de3d242"
+   },
+   "outputs": {
+    "docs/theory/certificates/runs/fsrs-high-price.out": "54bd617fe753c39c26392eb31f0e403dcbc7bb9fc33a8e25a44c7e0d55f43faf"
+   },
+   "ran": "2026-11-26T14:39:13Z"
+  },
+  "fsrs-stability-band": {
+   "commands": [
+    [
+     "julia",
+     "--startup-file=no",
+     "fsrs_stability_band.jl"
+    ]
+   ],
+   "inputs": {
+    "docs/theory/certificates/fsrs_average_gain_upper.jl": "86e56f50fa59ea56ec6ac47fd4a76bf7bf76bdbf85a6c6f4c7b3f9464dd07be9",
+    "docs/theory/certificates/fsrs_high_price.jl": "8cf2849762f0919961ead698e0b61ca377ae22d68b72750107c9acdb15b2b6d3",
+    "docs/theory/certificates/fsrs_high_price_potential.txt": "7cf87f7bb26a4bfb5b6659782cdf8c43b628251905db7d469c5b95434de3d242",
+    "docs/theory/certificates/fsrs_repair_435.txt": "de019f5c354fa8e8ffb7953f1120cc26a1f1c92279f1466f576844f846b964d3",
+    "docs/theory/certificates/fsrs_stability_band.jl": "b5ad405bc86de0d95a0fd81fd9adc35baada7d8ac6873bc0e6af4aa575e81f7e"
+   },
+   "outputs": {
+    "docs/theory/certificates/runs/fsrs-stability-band.out": "f5633f58cc2aa86ae735db6526118a250eae808196efe5bd0d168a0a016b444c"
+   },
+   "ran": "2026-11-26T14:40:41Z"
+  },
+  "fsrs-stopped-comparison": {
+   "commands": [
+    [
+     "julia",
+     "--startup-file=no",
+     "fsrs_stopped_comparison.jl"
+    ]
+   ],
+   "inputs": {
+    "docs/theory/certificates/fsrs_average_gain_upper.jl": "86e56f50fa59ea56ec6ac47fd4a76bf7bf76bdbf85a6c6f4c7b3f9464dd07be9",
+    "docs/theory/certificates/fsrs_high_price.jl": "8cf2849762f0919961ead698e0b61ca377ae22d68b72750107c9acdb15b2b6d3",
+    "docs/theory/certificates/fsrs_high_price_potential.txt": "7cf87f7bb26a4bfb5b6659782cdf8c43b628251905db7d469c5b95434de3d242",
+    "docs/theory/certificates/fsrs_stopped_comparison.jl": "696aace8369e3e9815351aaed2815395a2ea5c8b308914e2a5c68d897a2316d2"
+   },
+   "outputs": {
+    "docs/theory/certificates/runs/fsrs-stopped-comparison.out": "7e8c9dfd0043af62d6c6c52da73f3728bdf0c426b069dede78d3c7989121a526"
+   },
+   "ran": "2026-11-26T14:40:46Z"
+  }
+ }
+}

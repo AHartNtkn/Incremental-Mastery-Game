@@ -1,0 +1,92 @@
+"""Tests of game/tools/constants.py: its derivations reproduce the notes' stated values, and it refuses
+bad inputs instead of writing. Run: python3 -m pytest game/tools/test_constants.py (or python3 -m unittest)."""
+import importlib.util, json, pathlib, unittest
+from fractions import Fraction as F
+
+HERE = pathlib.Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location("constants", HERE / "constants.py")
+C = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(C)
+W = [F(str(x)) for x in [0.4872, 1.4003, 3.7145, 13.8206, 5.1618, 1.2298, 0.8975, 0.031, 1.6474, 0.1367, 1.0461,
+                         2.1072, 0.0793, 0.3246, 1.587]]
+GAME_LINE = "game ['0.0054752', '0.0073852', '0.0084677', '0.0092229', '0.0098176']\n"
+
+
+class Derivations(unittest.TestCase):
+    def test_target_is_exact(self):
+        self.assertEqual(C.fsrs_target(F(19, 81), F(-1, 2)), F(9, 10))
+
+    def test_target_refuses_irrational(self):
+        with self.assertRaises(C.Refuse):
+            C.fsrs_target(F(1, 3), F(-1, 2))
+
+    def test_note_42(self):
+        self.assertEqual(C.release_threshold([F(9), F(1)]), F(9, 10))
+        self.assertEqual(C.max_scored(2), 3)
+
+    def test_note_49_day_log_bound(self):
+        # note 49: 'the 22 stage lengths sum to 8935', product below 2^48, so 2^-24 per unit
+        self.assertEqual(C.hold_block(W, F(19, 81), F(5), F(3650), F(1, 1000), F(5), F(1, 4)), (8935, 24))
+
+    def test_day_log_bound_refuses_false_bounds(self):
+        with self.assertRaises(C.Refuse):
+            C.hold_block(W, F(19, 81), F(5), F(3650), F(1, 1000), F(6), F(1, 4))   # e^1.6474 < 6
+        with self.assertRaises(C.Refuse):
+            C.hold_block(W, F(19, 81), F(5), F(3650), F(1, 1000), F(5), F(1, 3))   # 3650^-0.1367 < 1/3
+
+    def test_rotation(self):
+        self.assertEqual(C.rotate_certificate("C2 [...]\n" + GAME_LINE, F(1, 100)), 6)
+        with self.assertRaises(C.Refuse):
+            C.rotate_certificate(GAME_LINE, F(1, 200))      # a certified value exceeds the bound
+        with self.assertRaises(C.Refuse):
+            C.rotate_certificate("no line\n", F(1, 100))
+
+    def test_ts_writes_exact_values(self):
+        self.assertEqual(C.ts(F(1, 180)), "1 / 180")
+        self.assertEqual(C.ts(F(48, 25)), "1.92")
+        self.assertEqual(C.ts(F(-1, 2)), "-0.5")
+        self.assertEqual(C.ts(F(3650)), "3650")
+
+
+class Refusals(unittest.TestCase):
+    def setUp(self):
+        self.saved = C.INPUTS
+        self.tmp = HERE / "_test_inputs.json"
+        C.INPUTS = self.tmp
+
+    def tearDown(self):
+        C.INPUTS = self.saved
+        self.tmp.unlink(missing_ok=True)
+
+    def load(self, spec):
+        self.tmp.write_text(json.dumps(spec))
+        return C.load_inputs()
+
+    def test_unresolved_source(self):
+        with self.assertRaises(C.Refuse):
+            self.load({"sourced": [{"name": "X", "value": 1, "source": "no/such/file", "why": "w"}]})
+
+    def test_provisional_needs_a_readme_choice(self):
+        with self.assertRaises(C.Refuse):
+            self.load({"provisional": [{"name": "X", "value": 1, "source": "game/README.md", "why": "w"}]})
+        with self.assertRaises(C.Refuse):
+            self.load({"provisional": [{"name": "X", "value": 1, "readme_choice": 999, "source": "game/README.md", "why": "w"}]})
+
+    def test_sourced_cannot_claim_a_readme_choice(self):
+        with self.assertRaises(C.Refuse):
+            self.load({"sourced": [{"name": "X", "value": 1, "readme_choice": 5, "source": "game/README.md", "why": "w"}]})
+
+    def test_duplicate(self):
+        e = {"name": "X", "value": 1, "source": "game/README.md", "why": "w"}
+        with self.assertRaises(C.Refuse):
+            self.load({"sourced": [e, e]})
+
+    def test_the_stored_inputs_load(self):
+        C.INPUTS = self.saved
+        v, kind, _ = C.load_inputs()
+        self.assertEqual(kind["DELTA"], "provisional")
+        self.assertEqual(v["DELTA"], F(1, 180))
+
+
+if __name__ == "__main__":
+    unittest.main()

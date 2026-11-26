@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+"""Write the game's constants (docs/audit-workflow-tools.md T8; CLAUDE.md rule 12).
+
+    python3 procedure/pipeline.py run game constants      # the only way to run it (note 66)
+
+Reads game/constants.inputs.json (chosen inputs: sourced values and labelled stopgaps) and the
+research certificates' transcripts (docs/theory/certificates/runs/, written by the research
+pipeline), computes every value a rule determines, and writes game/src/core/constants.generated.ts.
+Core modules import their constants from that file and type none themselves.
+
+Three kinds of constant, each marked in the generated file:
+
+  sourced      fixed by a governing document or by the model the scheduler plans over;
+  derived      computed here by the function that implements its rule (below), from sourced values
+               and certificate transcripts; provisional when any of its inputs is;
+  provisional  a stopgap no result derives, listed with the game/README.md 'Choices made here' item
+               it comes from (the coordinator's brief: delta and the like stay labelled).
+
+It refuses, writing nothing, when an input's source does not resolve to a file or a decisions.md
+heading, when a provisional value names no README choice that exists, when a bound a derivation
+uses does not hold, or when the certificate a value depends on is not current in the research
+ledger. A refusal is fixed in the inputs or the research, never by editing the output.
+"""
+import json, math, pathlib, re, sys
+from decimal import Decimal, getcontext
+from fractions import Fraction
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "procedure"))
+import verify as V  # noqa: E402  (what resolves as a source; the research pipeline's ledger state)
+
+GAME = ROOT / "game"
+INPUTS = GAME / "constants.inputs.json"
+OUT = GAME / "src" / "core" / "constants.generated.ts"
+README = GAME / "README.md"
+
+
+class Refuse(Exception):
+    pass
+
+
+# ---------------------------------------------------------------- inputs
+
+def number(v):
+    if isinstance(v, list):
+        return [number(x) for x in v]
+    if isinstance(v, bool) or not isinstance(v, (int, float, str)):
+        raise Refuse(f"{v!r}: a value is a number, an exact rational string or a list of numbers")
+    return Fraction(str(v))
+
+
+def readme_choices():
+    text = README.read_text()
+    sec = text.split("## Choices made here", 1)
+    if len(sec) < 2:
+        raise Refuse("game/README.md has no 'Choices made here' section")
+    body = sec[1].split("\n## ", 1)[0]
+    return {int(m) for m in re.findall(r"^(\d+)\. \*\*", body, re.M)}
+
+
+def load_inputs():
+    spec = json.loads(INPUTS.read_text())
+    choices = readme_choices()
+    vals, kind, meta = {}, {}, {}
+    for k in ("sourced", "provisional"):
+        for e in spec.get(k, []):
+            name = e["name"]
+            if name in vals:
+                raise Refuse(f"{name}: declared twice")
+            if not V.resolves(e.get("source", "")):
+                raise Refuse(f"{name}: source '{e.get('source')}' is neither a file in the repository nor a "
+                             f"'## ' heading of docs/decisions.md")
+            if not e.get("why"):
+                raise Refuse(f"{name}: say why the value is what it is")
+            if k == "provisional":
+                if e.get("readme_choice") not in choices:
+                    raise Refuse(f"{name}: a provisional value names the game/README.md 'Choices made here' item it "
+                                 f"comes from; {e.get('readme_choice')!r} is not one of {sorted(choices)}")
+            elif "readme_choice" in e:
+                raise Refuse(f"{name}: a sourced value is not a README choice; move it to 'provisional'")
+            vals[name], kind[name], meta[name] = number(e["value"]), k, e
+    return vals, kind, meta
+
+
+# ---------------------------------------------------------------- derivations (one function per rule)
+
+def fsrs_target(fact, decay):
+    """memory.ts: R(S, S) = (1 + FACT)^DECAY, the recall at an interval equal to the stability.
+    Exact when (1 + FACT)^DECAY is rational (19/81, -1/2 gives 9/10)."""
+    base = 1 + fact
+    if decay.denominator == 1:
+        return base ** decay.numerator
+    if decay.denominator != 2:
+        raise Refuse(f"DECAY {decay}: only integer and half-integer exponents give an exact target")
+    n, d = math.isqrt(base.numerator), math.isqrt(base.denominator)
+    if n * n != base.numerator or d * d != base.denominator:
+        raise Refuse(f"1 + FACT = {base} is not a rational square; the target is not exact")
+    return Fraction(n, d) ** decay.numerator
+
+
+def fsrs_initial_stability(w):
+    """FSRS-4.5: the stability after a first 'Good' is w[2] (memory.ts S0)."""
+    return w[2]
+
+
+def release_threshold(ratio):
+    """Note 42 Q1: release when the first spaced use succeeds with probability p* = C_P / (C_P + C_F)."""
+    cp, cf = ratio
+    return cp / (cp + cf)
+
+
+def max_scored(agreeing):
+    """Note 42 Q2: a items must agree; a split takes more until one side has a, so at most 2a - 1."""
+    return 2 * agreeing - 1
+
+
+def dec(f):
+    return Decimal(f.numerator) / Decimal(f.denominator)
+
+
+def hold_block(w, fact, diff, cap, floor, growth_lower, cap_power_lower):
+    """Note 49's day-log bound for the implemented curve. Each success at age one below t multiplies S
+    by at least 1 + x(t), x(t) = k FACT / (2 (t + FACT)) with k = growth_lower (11 - D) cap_power_lower,
+    using e^w8 > growth_lower, C^-w9 > cap_power_lower, w10 >= 1, e^z - 1 >= z and
+    1 - R >= (1 - R^2) / 2. Doubling stages from the floor to C, each of ceil(1 / x(t)) successes,
+    t = min(2 s, C). Returns (sum of stage lengths, success bits b with prod (1/R)^2 < 2^(2b))."""
+    getcontext().prec = 60
+    if not dec(w[8]).exp() > dec(growth_lower):
+        raise Refuse(f"HOLD_GROWTH_LOWER {growth_lower} is not below e^{w[8]}")
+    if not (dec(cap).ln() * -dec(w[9])).exp() > dec(cap_power_lower):
+        raise Refuse(f"HOLD_CAP_POWER_LOWER {cap_power_lower} is not below {cap}^-{w[9]}")
+    if w[10] < 1:
+        raise Refuse(f"w10 = {w[10]} < 1: the bound drops w10 and needs it at least 1")
+    k = growth_lower * (11 - diff) * cap_power_lower
+    left, block, reciprocal = floor, 0, Fraction(1)
+    while left < cap:
+        right = min(2 * left, cap)
+        count = math.ceil(2 * (right + fact) / (k * fact))
+        reciprocal *= (1 + fact / left) ** count    # (1 / R(left, 1))^2, the stage's worst success
+        block += count
+        left = right
+    bits = 0
+    while reciprocal >= Fraction(4) ** bits:
+        bits += 1
+    return block, bits
+
+
+def rotate_certificate(transcript, bound):
+    """Note 49's rotation bound, game curve: the per-incidence gain loss for review intervals
+    j = 2 .. P is at most `bound`. The certificate prints the certified upper values for
+    j = 2, 3, ... on the line starting 'game ['. Returns P, the longest interval it covers."""
+    lines = [l for l in transcript.splitlines() if l.startswith("game [")]
+    if len(lines) != 1:
+        raise Refuse("the 49-course-bounds transcript has no single 'game [...]' line (note 49 rotation bound)")
+    values = [Decimal(v) for v in json.loads(lines[0][5:].replace("'", '"'))]
+    if not values or max(values) >= dec(bound):
+        raise Refuse(f"ROTATE_INCIDENCE_BOUND {bound} is not above the certified values {values}")
+    if bound.numerator != 1:
+        raise Refuse(f"ROTATE_INCIDENCE_BOUND {bound}: the course schedule scales by 1/bound, an integer")
+    return 1 + len(values)
+
+
+def certificate(stage):
+    """A certificate's transcript, refused unless the research ledger records the stage as current."""
+    base, spec = V.pipeline("research")
+    st = next((s for s in spec["stages"] if s["id"] == stage), None)
+    if st is None:
+        raise Refuse(f"the research pipeline declares no stage {stage}")
+    state, files = V.stage_state("research", st, V.ledger("research"))
+    if state != "current":
+        raise Refuse(f"research/{stage} is {state} {files[:3]}: run `python3 procedure/pipeline.py run research "
+                     f"{stage}` first, so the values below come from a recorded run of the certificate")
+    return (base / st["stdout"]).read_text()
+
+
+def derive(v, kind):
+    """name -> (value, rule, inputs). Every derived constant is listed here and nowhere else."""
+    out = {}
+    def put(name, value, rule, uses):
+        out[name] = (value, rule, uses)
+    put("TARGET", fsrs_target(v["FACT"], v["DECAY"]), "R(S, S) = (1 + FACT)^DECAY: the interval at this target equals the stability", ["FACT", "DECAY"])
+    put("S0", fsrs_initial_stability(v["W"]), "FSRS-4.5 first-Good stability w[2]", ["W"])
+    put("P_STAR", release_threshold(v["LESSON_COST_RATIO"]), "note 42 Q1: p* = C_P / (C_P + C_F)", ["LESSON_COST_RATIO"])
+    put("MAX_SCORED", Fraction(max_scored(int(v["LESSON_AGREEING_SCORED"]))), "note 42 Q2: at most 2a - 1 scored items", ["LESSON_AGREEING_SCORED"])
+    block, bits = hold_block(v["W"], v["FACT"], v["DIFF"], v["S_MAX"], v["HOLD_BASE_FLOOR"],
+                             v["HOLD_GROWTH_LOWER"], v["HOLD_CAP_POWER_LOWER"])
+    hold_uses = ["W", "FACT", "DIFF", "S_MAX", "HOLD_BASE_FLOOR", "HOLD_GROWTH_LOWER", "HOLD_CAP_POWER_LOWER"]
+    certificate("49-course-bounds")  # its assertions (block == 8935, product < 2^48) are the independent oracle
+    put("HOLD_BASE_REVIEWS", Fraction(block), "note 49 day-log bound: the doubling stages' lengths from the floor to C", hold_uses)
+    put("HOLD_BASE_SUCCESS_BITS", Fraction(bits), "note 49 day-log bound: one unit's block succeeds with probability at least 2^-bits", hold_uses)
+    period = rotate_certificate(certificate("49-course-bounds"), v["ROTATE_INCIDENCE_BOUND"])
+    put("ROTATE_CERTIFIED_PERIOD", Fraction(period), "note 49 rotation bound: the longest review interval the certificate covers (docs/theory/certificates/runs/49-course-bounds.out)", ["ROTATE_INCIDENCE_BOUND"])
+    put("ROTATE_INCIDENCE_SCALE", 1 / v["ROTATE_INCIDENCE_BOUND"], "note 49 rotation bound: 1 / the per-incidence bound", ["ROTATE_INCIDENCE_BOUND"])
+    store = v["TUNING.storeBuildings"]
+    put("TUNING.freedShare", 2 - store, "theory/13: a full storehouse plus the freed share covers exactly a second building", ["TUNING.storeBuildings"])
+    put("TUNING.startBuildings", store, "a new town starts with a full storehouse", ["TUNING.storeBuildings"])
+    return out
+
+
+# ---------------------------------------------------------------- writing
+
+def ts(x):
+    if isinstance(x, list):
+        return "[" + ", ".join(ts(y) for y in x) + "]"
+    if x.denominator == 1:
+        return str(x.numerator)
+    d = x.denominator
+    while d % 2 == 0: d //= 2
+    while d % 5 == 0: d //= 5
+    if d == 1:  # a terminating decimal: write it exactly
+        s = format(dec(x), "f").rstrip("0")
+        return s
+    return f"{x.numerator} / {x.denominator}"
+
+
+def render(v, kind, meta, derived):
+    entries = []  # (name, value, kind, comment)
+    for name, val in v.items():
+        e = meta[name]
+        c = f"{e['why']} Source: {e['source']}."
+        if kind[name] == "provisional":
+            c = f"PROVISIONAL (game/README.md choice {e['readme_choice']}). " + c
+        entries.append((name, val, kind[name], c))
+    for name, (val, rule, uses) in derived.items():
+        prov = sorted(u for u in uses if kind.get(u) == "provisional")
+        k = "provisional" if prov else "derived"
+        c = f"{rule}. From {', '.join(uses)}."
+        if prov:
+            c = f"PROVISIONAL (derived from provisional {', '.join(prov)}). " + c
+        entries.append((name, val, k, c))
+    lines = [
+        "// GENERATED by `python3 procedure/pipeline.py run game constants` (game/tools/constants.py) from",
+        "// game/constants.inputs.json and the research certificates. Do not edit: change the inputs and rerun.",
+        "// sourced: fixed by a governing document. derived: computed by the rule named. PROVISIONAL: a stopgap",
+        "// (game/README.md 'Choices made here'), or computed from one.",
+        "",
+    ]
+    groups = {}
+    for name, val, k, c in entries:
+        if "." in name:
+            g, f = name.split(".", 1)
+            groups.setdefault(g, []).append((f, val, k, c))
+            continue
+        lines += [f"/** {k}: {c} */", f"export const {name} = {ts(val)};", ""]
+    for g, fields in groups.items():
+        lines.append(f"export const {g} = {{")
+        for f, val, k, c in sorted(fields):
+            lines += [f"  /** {k}: {c} */", f"  {f}: {ts(val)},"]
+        lines += ["} as const;", ""]
+    prov = sorted(n for n, _, k, _ in entries if k == "provisional")
+    lines += ["/** Every constant marked provisional above. */",
+              "export const PROVISIONAL = " + json.dumps(prov) + " as const;", ""]
+    return "\n".join(lines)
+
+
+def main():
+    try:
+        v, kind, meta = load_inputs()
+        derived = derive(v, kind)
+        clash = set(derived) & set(v)
+        if clash:
+            raise Refuse(f"{sorted(clash)}: a derived value cannot also be written as an input")
+    except Refuse as e:
+        sys.exit(f"game/constants: refused, nothing written: {e}")
+    OUT.write_text(render(v, kind, meta, derived))
+    print(f"game/constants: wrote {OUT.relative_to(ROOT)} ({len(v)} inputs, {len(derived)} derived)")
+
+
+if __name__ == "__main__":
+    main()

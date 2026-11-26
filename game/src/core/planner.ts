@@ -7,6 +7,7 @@
 // browser; every other candidate is the simulator's.
 
 import { RHO, S0, S_MAX, recall, sLapse, sSuccess } from "./memory";
+import { MA_MIN_READINESS, MA_TARGET, MA_TARGET_HIGH, MA_TARGET_LOW, PLANNER_HORIZON_DAYS, PLANNER_ROLLOUTS } from "./constants.generated";
 import type { Memory } from "./memory";
 import type { Node } from "../content/schema";
 import { BETA, lowerValue, offerLessons, rDay, upperValue } from "./value";
@@ -134,7 +135,7 @@ function applyDay(m: Model, st: SimState, actions: Action[], rng: () => number):
   st.t = t + 1;
 }
 
-function addLessons(m: Model, st: SimState, r: Float64Array, budget: number, acts: Action[], minReady = 0.45): number {
+function addLessons(m: Model, st: SimState, r: Float64Array, budget: number, acts: Action[], minReady = MA_MIN_READINESS): number {
   const reviewed = new Set(acts.filter((a) => a.kind === "review").map((a) => a.node));
   const tried = new Set<number>();
   for (;;) {
@@ -161,7 +162,7 @@ function addLessons(m: Model, st: SimState, r: Float64Array, budget: number, act
   return budget;
 }
 
-function maReviews(m: Model, st: SimState, budget: number, target = 0.9): [Action[], number] {
+function maReviews(m: Model, st: SimState, budget: number, target = MA_TARGET): [Action[], number] {
   const rTom = st.R(st.t + 1);
   const due = new Set<number>();
   for (let u = 0; u < rTom.length; u++) if (st.learned[u] && rTom[u] < target) due.add(u);
@@ -194,9 +195,9 @@ function policyMa(m: Model, st: SimState, budget: number, opts: { target?: numbe
   if (opts.lessonsFirst) {
     const acts: Action[] = [];
     const left = addLessons(m, st, r, budget, acts);
-    return [...acts, ...maReviews(m, st, left, opts.target ?? 0.9)[0]];
+    return [...acts, ...maReviews(m, st, left, opts.target ?? MA_TARGET)[0]];
   }
-  const [acts, left] = maReviews(m, st, budget, opts.target ?? 0.9);
+  const [acts, left] = maReviews(m, st, budget, opts.target ?? MA_TARGET);
   addLessons(m, st, r, left, acts);
   return acts;
 }
@@ -275,7 +276,7 @@ function planSingleUnit(m: Model, st: SimState, budget: number): Plan {
 }
 
 /** Plan one day with `budget` minutes. `st.t` should be the start of the day. */
-export function planDay(m: Model, st: SimState, budget: number, seed: number, H = 10, rollouts = 8): Plan {
+export function planDay(m: Model, st: SimState, budget: number, seed: number, H = PLANNER_HORIZON_DAYS, rollouts = PLANNER_ROLLOUTS): Plan {
   if (m.N === 1 && m.K[0].length === 1 && m.PRE[0].length === 0) return planSingleUnit(m, st, budget);
   const schedule = courseSchedule(m, budget);
   const continueDay = schedule.regime !== "outside"
@@ -284,8 +285,8 @@ export function planDay(m: Model, st: SimState, budget: number, seed: number, H 
   const cands: Record<string, Action[]> = {
     ma: policyMa(m, st, budget),
     ma_lessons_first: policyMa(m, st, budget, { lessonsFirst: true }),
-    ma_t80: policyMa(m, st, budget, { target: 0.8 }),
-    ma_t95: policyMa(m, st, budget, { target: 0.95 }),
+    ma_t80: policyMa(m, st, budget, { target: MA_TARGET_LOW }),
+    ma_t95: policyMa(m, st, budget, { target: MA_TARGET_HIGH }),
     reviews_only: maReviews(m, st, budget)[0],
   };
   const fr = frontier(m, st);

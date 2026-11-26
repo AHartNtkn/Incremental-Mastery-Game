@@ -22,12 +22,12 @@
 
 import { RHO, S0, S_MAX, recall, sLapse, sSuccess } from "./memory";
 import { frontier, nodeLearned, readiness, type Model, type SimState } from "./planner";
+import { CELLS, DELTA } from "./constants.generated";
 
-export const DELTA = 1 / 180;
+export { DELTA };
 export const BETA = Math.exp(-DELTA);
 const B_DAY = (1 - BETA) / DELTA; // discount mass of one day
 const Z = (BETA * RHO) / (1 - BETA * (1 - RHO));
-const CELLS = 24;
 
 /** ∫_{t0}^{t1} e^{-δt} f(t) dt by equal discount-mass cells (midpoint rule); t1 may be Infinity. */
 export function discInt(f: (t: number) => number, t0: number, t1: number, cells = CELLS): number {

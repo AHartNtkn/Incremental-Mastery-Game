@@ -1,5 +1,6 @@
 // Review baskets for a fixed course and daily budget (theory/49).
 import { S_MAX } from "./memory";
+import { ROTATE_CERTIFIED_PERIOD, ROTATE_INCIDENCE_SCALE } from "./constants.generated";
 import type { Action, Model, SimState } from "./planner";
 
 export type CourseSchedule =
@@ -32,12 +33,12 @@ export function courseSchedule(m: Model, budget: number): CourseSchedule {
       if (baskets.length === 1) schedule = { regime: "hold", maxima };
       else {
         // With a rest day between baskets every unit has review intervals
-        // of 2..2*baskets.length. The per-incidence bound is 1/100 for
-        // intervals up to six (verified by 49-course-bounds.py).
+        // of 2..2*baskets.length. The per-incidence bound is 1/ROTATE_INCIDENCE_SCALE
+        // for intervals up to ROTATE_CERTIFIED_PERIOD (49-course-bounds.py).
         const period = 2 * baskets.length;
         const roots = m.K.filter(units => units.length === 1).length;
-        const gainLossUpper = period <= 6
-          ? m.K.reduce((sum, units) => sum + Math.min(100, units.length), 0) / 100
+        const gainLossUpper = period <= ROTATE_CERTIFIED_PERIOD
+          ? m.K.reduce((sum, units) => sum + Math.min(ROTATE_INCIDENCE_SCALE, units.length), 0) / ROTATE_INCIDENCE_SCALE
           : (100 * m.N - Math.floor(100 * roots / (1 + 3 * period))) / 100;
         schedule = { regime: "rotate", baskets, gainLossUpper };
       }
