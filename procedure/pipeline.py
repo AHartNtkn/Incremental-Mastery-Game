@@ -238,10 +238,13 @@ def review_form_errors(subject, rv, text, verdict, stage_ids):
     if verdict == "fail" and not items(sec.get(SEC_F, [])):
         errs.append(f"a fail needs at least one finding listed under '{SEC_F}': only findings on the question fail this review; "
                     f"list the others under '{SEC_H}', each as - `<stage>`: ...")
-    for l in items(sec.get(SEC_H, [])):
-        m = re.match(r"^\s*(?:[-*]|\d+\.)\s+`([^`]+)`", l)
+    for l in sec.get(SEC_H, []):
+        if not l.strip() or l[0] in " \t":
+            continue   # a blank line, or an indented continuation or sub-bullet of the item above
+        m = re.match(r"^(?:[-*]|\d+\.)\s+`([^`]+)`", l)
         if not m or m.group(1) not in stage_ids:
-            errs.append(f"handed-on finding names no stage of {subject} (one of {sorted(stage_ids)}): {l.strip()[:80]!r}")
+            errs.append(f"each line under '{SEC_H}' is an item naming a stage of {subject} (one of {sorted(stage_ids)}), "
+                        f"as - `<stage>`: ...: {l.strip()[:80]!r}")
     return errs
 
 

@@ -2396,3 +2396,22 @@ Residual (W9): a tool cannot judge whether a finding listed on the question real
 **Governs:** interfaces/scripts/compile_items.ts; interfaces/src/render/ItemView.tsx
 
 **Licenses:** `interfaces/scripts/compile_items.ts`
+
+## 2026-11-26. Handed-on findings are items naming their stage (pipeline review 8)
+
+**Who:** Claude, the builder of the pipeline tool, applying pipeline review 8 (docs/reviews/tools/pipeline-review-8.md)
+
+**What.** - F1: every unindented line under `## Handed on` must be an item naming a stage of the pipeline. A prose paragraph there is refused.
+- F2: an indented line is a continuation or sub-bullet of the item above it, and is accepted.
+- F3 and F4 stay as they are; see Why.
+
+**Why.** - F1: a prose paragraph under Handed on was recorded with no owning stage, so the hand-off could be skipped silently.
+- F2: an indented sub-bullet was refused as naming no stage.
+- F3: matching the verdict by substring, and headings by exact text, both fail safe, so they stay.
+- F4: the builders of book1-tools, grade4-tools and game were told at 01ccc007 to declare their questions. game has since done so.
+
+Residual (W9), added to that of "A review answers its declared question; other findings are handed on to their stage": a finding written in any other `##` section of the review file (reviews keep sections such as what was checked, or a Response) is neither counted nor handed on. The tool cannot tell a finding from prose there, so those sections stay the reviewer's responsibility.
+
+**Governs:** procedure/pipeline.py (review form)
+
+**Licenses:** `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`
