@@ -108,6 +108,24 @@ def verify_first_cap_probability():
     assert probability.lo > Decimal("0.63996") and upper.hi < Decimal("0.64934")
     assert (one-upper).power(I(5)).lo > Decimal("0.00530")
     assert (one-upper).power(I(20)).lo > Decimal("7.9e-10")
+
+    # At lesson strength, a sufficiently old Again changes only difficulty.
+    preserved = lapse * ((one+initial).power(I("0.3246"))-one) * (I("1.587")*I("0.99")).exp()
+    assert preserved.lo > Decimal("5.52") > initial.hi
+    age, anchor = I(100000), I("5.1618")
+    assert recall(initial, age, False).power(I(2)).lo > Decimal("1e-7")
+    for seed, first_floor in ((6, 152), (7, 122)):
+        strength, difficulty = initial, I(seed)
+        for step in (1, 2):
+            miss = one-recall(strength, age, False)
+            strength = strength + growth*(I(11)-difficulty)*strength.power(one-w)*((b*miss).exp()-one)
+            difficulty = anchor + I("0.969")*(difficulty-anchor)
+            if step == 1:
+                assert first_floor < strength.lo and strength.hi < first_floor+1
+        if seed == 6:
+            assert strength.lo > 3768
+        else:
+            assert strength.hi < 2555
     print("First cap before a lapse, C2: probability between", probability.lo, "and", upper.hi)
 
 

@@ -1239,3 +1239,75 @@ block in one object; checklists guide only and tests block only (note 66
 §2). The tools stay editable; the design keeps the trusted part small,
 ties each change of it to governing text, has the verifier before a change
 judge the change, and leaves the record in git (note 66 §4).
+
+## 2026-11-26 — The last root before full cap attainment
+
+For problem 49, Codex bounded unrestricted stopped excess on L1 and L2 by a constant times the cube of the iterated logarithm of the horizon. Before all first caps, a separate bound charges only the last root's terminal precision. The interval certificate checks whether a root still at lesson strength can be prepared arbitrarily close to its first cap with probability bounded away from zero, using the actual lapse clip and two positive-age Goods. It can, so a bound for optimizing policies must account for the reward earned during preparation. [Proof and certificate](theory/49-planner-certificates-and-quitting-resolution.md#last-root-excess)
+
+## 2026-11-26. Workflow changes follow docs/workflow-correction.md; one builder per tool
+
+**Who:** Claude, on Anthony's advice (offered as advice, not a ruling): the
+workflow will keep being edited, so permanent meta-principles for correcting
+it are needed, and each tool should have one responsible thread at a time,
+built and then checked independently.
+
+**What.** [`workflow-correction.md`](workflow-correction.md) holds the
+principles W1–W11 and an eight-step procedure for any change to a stage,
+tool, constructor, check, gate, guard, verifier, `CLAUDE.md` rule or the
+research-ask construction. Each principle is derived from a failure this
+project had (note 66 §1, the research-ask history), not from convention.
+Grades of past and future workflow changes go in
+[`reviews/workflow-changes.md`](reviews/workflow-changes.md); rule 12 is
+graded there first. [`procedure/owners.json`](../procedure/owners.json)
+names each tool's files and stages, its single builder thread and a separate
+reviewer; the coordinator assigns. `procedure/verify.py` parses it (an input
+parse: one tool per file and per stage, reviewer not the builder) and
+`pipeline.py status` shows each stage's builder and reviewer.
+
+**Why.** Rule 12 was a reaction written before measuring (W1); its tool was
+never put on the path (W3); its edit clause guided and blocked nothing (W2,
+W6). Builder and reviewer in one thread certify their own list (rule 3).
+
+## 2026-11-26: Problem 49's draft results checked against its outcome table; nothing new applied
+
+**Who:** Claude, on Anthony's note that the researchers are still working
+and have published substantial partial results.
+
+**What was checked.** The research note
+[`49-planner-certificates-and-quitting-resolution.md`](theory/49-planner-certificates-and-quitting-resolution.md)
+as it stood at commit `c3a0992` (2026-11-26 14:09 UTC), a draft that may
+still be revised. Every result added since the decision "Course guarantees
+at and below the hold budget" (2026-11-25) was read against the outcome
+table of [problem 49](theory/49-open-problem-planner-certificates-and-quitting.md)
+§1, cell by cell as [`research-asks.md`](research-asks.md) A6 reads a
+partial answer. Problem 49 is the only open research ask in the
+[theory index](theory/README.md); note 14's pacing question is unposed.
+
+| Part | State of the draft | Row | Action |
+|---|---|---|---|
+| Q1 | Ratios U/L above 10 on S1, H1, H2 (unchanged) | Q1 partial | Already applied 2026-11-25 |
+| Q2(a) | Gaps 0.05, 0.20, 0.15 nodes (unchanged) | gap at most 1 node | Already applied 2026-11-25 |
+| Q2(b) exists | A gain-optimal policy exists from empty | excludes "no gain-optimal policy" | none |
+| Q2(b) finite | A finite-bias gain-optimal policy exists; the bias supremum is finite under fixed difficulty (the game's model) on either curve, and under the game's curve with varying difficulty; under C2 with varying difficulty only a growing bound (cube of the iterated logarithm on L1 and L2) | excludes "±∞ for every gain-optimal policy" and "all tie" | none |
+| Q2(b) attained | Open, including on L1 under fixed difficulty; the note's own example outside C2 shows the gap is real | not determined | status quo |
+| Q3 | Class-wide value one for every delay-blind policy (unchanged) | loss above 1% | Already applied 2026-11-25 |
+
+**Result.** No row changes. The new results since 2026-11-25 (rotation
+of at least three of five roots on L1 and eighteen of twenty on L2,
+lapse-frequency and omission bounds, the iterated-logarithm growth bounds,
+the attainment tests at recurrent states) all narrow Q2(b)'s attainment
+cell without deciding it. By A6, a partial answer lands in the
+no-decision row, so the status quo stands: the planner keeps δ = 1/180
+provisional, uses the basket rotation below the hold budget, and the day
+log reports the gain-loss bound and "equal-gain bias loss uncertified".
+`game/src/core/course-schedule.ts`, `planner.ts` and `game.ts` already do
+this; no code changed.
+
+**Nothing was applied from the draft.** If a later revision of the note
+changes any result in the table above, this check is redone from that
+revision. The draft's new gain numbers on L1 (for example an optimal
+five-root gain above 4.9998589) are lower bounds on g\*, not certified
+gains of a stated rule for every DAG within C5. They tighten neither ḡ
+nor the implemented rule's g_, so the day log's gain-loss bound is
+unchanged.
+

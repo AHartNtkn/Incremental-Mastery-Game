@@ -189,6 +189,37 @@ def check_kernel(commit, root=ROOT):
     return errs
 
 
+# ---------------------------------------------------------------- ownership (docs/workflow-correction.md W8)
+
+def owners(root=ROOT):
+    p = root / "procedure" / "owners.json"
+    return json.loads(p.read_text())["tools"] if p.exists() else []
+
+
+def owner_of_stage(subject, sid, root=ROOT):
+    return next((t for t in owners(root) if f"{subject}/{sid}" in t.get("stages", [])), None)
+
+
+def check_owners(root=ROOT):
+    """Input parse of procedure/owners.json: one tool per file and per stage, reviewer not the builder."""
+    errs, by_file, by_stage = [], {}, {}
+    stages = {f"{s}/{st['id']}" for s in subjects(root) for st in pipeline(s, root)[1]["stages"]}
+    for t in owners(root):
+        if t.get("builder") and t.get("builder") == t.get("reviewer"):
+            errs.append(f"owners: {t['id']} has the same thread as builder and reviewer (W8)")
+        for st in t.get("stages", []):
+            if st not in stages:
+                errs.append(f"owners: {t['id']} names stage {st}, which no pipeline declares")
+            if st in by_stage:
+                errs.append(f"owners: stage {st} belongs to both {by_stage[st]} and {t['id']} (one tool per stage)")
+            by_stage[st] = t["id"]
+        for f in expand(root, ["/" + g for g in t.get("files", [])], root):
+            if f in by_file:
+                errs.append(f"owners: {f} belongs to both {by_file[f]} and {t['id']} (one builder per file, W8)")
+            by_file[f] = t["id"]
+    return errs
+
+
 # ---------------------------------------------------------------- reproduction in a clean export
 
 def export_head(dest, root=ROOT):
@@ -235,7 +266,7 @@ def reproduce(subject, upto, root=ROOT):
 def main(argv):
     commit, full = "--commit" in argv, "--full" in argv
     errs, warns = [], []
-    errs += check_kernel(commit)
+    errs += check_kernel(commit) + check_owners()
     for s in subjects():
         _, spec = pipeline(s)
         led = ledger(s)
