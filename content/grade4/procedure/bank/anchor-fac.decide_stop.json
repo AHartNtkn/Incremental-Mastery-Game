@@ -1,11 +1,11 @@
 {
- "id": "anchor-fac.decide_try",
- "family": "step:fac.decide_try",
- "numbers": "written (the inputs of MCAS-2026-37 step s3)",
+ "id": "anchor-fac.decide_stop",
+ "family": "step:fac.decide_stop",
+ "numbers": "written (the inputs of GEN-factors-test.ends_0_or_5 step s3)",
  "params": {},
  "givens": {
   "in0": 2,
-  "in1": 44
+  "in1": 59
  },
  "traces": [
   {
@@ -14,13 +14,13 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "fac.decide_try",
+     "rule": "fac.decide_stop",
      "inputs": [
       "given:in0",
       "given:in1"
      ],
      "result": "try it",
-     "reason": "2 is below the last partner, 44, and at most 9: try it",
+     "reason": "2 is below the last partner, 59, and at most 9: try it",
      "kind": "decision",
      "options": [
       "try it",
@@ -31,5 +31,5 @@
    ]
   }
  ],
- "written_anchor": "fac.decide_try"
+ "written_anchor": "fac.decide_stop"
 }

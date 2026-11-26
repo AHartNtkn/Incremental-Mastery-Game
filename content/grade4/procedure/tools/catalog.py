@@ -194,7 +194,7 @@ def leftover(t, part, q, rem):
     """What the story does with what is left over: one more group for it, or leave it out."""
     opts = (["one more for what is left", "drop what is left"], "what the question says about every item")
     if P._leftover_kind(part.value) == "must_fit":
-        t.step("rem.decide_round_up", [part, rem], f"{rem.value} are left over and every one must go somewhere: one more", opts)
+        t.step("rem.decide_drop", [part, rem], f"{rem.value} are left over and every one must go somewhere: one more", opts)
         return t.step("cnt.next", [q], f"{q.value} + 1")
     t.step("rem.decide_drop", [part, rem], f"the {rem.value} left over cannot fill another, and only full ones count", opts)
     return q
@@ -423,7 +423,7 @@ def insert_all(t, xs, compare, say):
             if rel.value == ">":
                 t.step("ins.decide_here", [rel], f"{say(x)} is greater than {say(placed[i - 1])}: it goes just after it", INSERT)
                 break
-            t.step("ins.decide_lower", [rel], f"{say(x)} is less than {say(placed[i - 1])}: look lower", INSERT)
+            t.step("ins.decide_here", [rel], f"{say(x)} is less than {say(placed[i - 1])}: look lower", INSERT)
             i -= 1
         where = "first in the row" if n == 0 else ("at the start of the row" if i == 0 else f"just after {say(placed[i - 1])}")
         # the comparisons that put it there are its inputs (review 8 L-1)
@@ -449,7 +449,7 @@ def line_up(t, xs):
     for x, c, k in zip(xs, cs, r.value):
         groups.setdefault(k, []).append((x, c))
     if all(len(g) == 1 for g in groups.values()):
-        t.step("ord.decide_settled", [r], "no two have the same number of places: that settles the order", opts)
+        t.step("ord.decide_next_place", [r], "no two have the same number of places: that settles the order", opts)
     else:
         t.step("ord.decide_next_place", [r], "some have the same number of places: line them up and compare the highest place", opts)
     out = []
@@ -474,7 +474,7 @@ def _order_group(t, group, k, opts, why):
     if k == 0:
         pass      # the ones are the last place: nothing is left to compare, so no choice (§7.15 item 13; review 22 L-7)
     elif all(len(g) == 1 for g in sub.values()):
-        t.step("ord.decide_settled", [r], f"the {PLACE[k]} digits are all different: that settles these", opts)
+        t.step("ord.decide_next_place", [r], f"the {PLACE[k]} digits are all different: that settles these", opts)
     else:
         t.step("ord.decide_next_place", [r], f"some {PLACE[k]} digits are the same: compare those numbers in the next place", opts)
     out = []
@@ -1376,7 +1376,7 @@ class THExpr:
 
     def solve(t):
         # whether the parts match is decided before converting (review 11 M-1)
-        t.step("frac.decide_scale_one", [t.g("tenths"), t.g("hundredths")], "100 is a multiple of 10: write the tenths as hundredths", TH_OPTS)
+        t.step("frac.decide_same", [t.g("tenths"), t.g("hundredths")], "100 is a multiple of 10: write the tenths as hundredths", TH_OPTS)
         h = tenths_as_hundredths(t, t.g("a"), t.g("tenths"), t.g("hundredths"))
         return ans(t, [h, t.g("b")], f"{h.value}/100 + {t.givens['b']}/100")
 
@@ -1390,7 +1390,7 @@ class THExprModel:
         m = items(t, "models")
         a = t.step("dec.read_model", [m[0]], "the first model is cut into 10 equal parts: count the shaded ones")
         b = t.step("dec.read_model", [m[1]], "the second model is cut into 100 equal parts: count the shaded ones")
-        t.step("frac.decide_scale_one", [a[1], b[1]], "100 is a multiple of 10: write the tenths as hundredths", TH_OPTS)
+        t.step("frac.decide_same", [a[1], b[1]], "100 is a multiple of 10: write the tenths as hundredths", TH_OPTS)
         h = tenths_as_hundredths(t, a[0], a[1], b[1])
         return ans(t, [h, b[0]], f"{h.value}/100 + {b.value[0]}/100")
 
@@ -1411,7 +1411,7 @@ class THMissing:
         # the total and the part given are both hundredths: decided before they are worked (review 12 M-1)
         t.step("frac.decide_same", [t.g("hundredths"), t.g("hundredths")], "the total and the part given are both in hundredths: the parts are the same size", TH_OPTS)
         h = unknown(t, o.value, xs, lambda w, k: sub_any(t, w, k, "the total hundredths", "the hundredths given"))
-        t.step("frac.decide_scale_one", [t.g("tenths"), t.g("hundredths")], "the box is in tenths and the rest in hundredths: write the hundredths found as tenths", TH_OPTS)
+        t.step("frac.decide_same", [t.g("tenths"), t.g("hundredths")], "the box is in tenths and the rest in hundredths: write the hundredths found as tenths", TH_OPTS)
         return ans(t, [hundredths_as_tenths(t, h, t.g("tenths"), t.g("hundredths"))])
 
 
@@ -1449,7 +1449,7 @@ def dec_rel(t):
     if xd.value == yd.value:
         t.step("frac.decide_same", [xd, yd], f"both are counted in {'tenths' if xd.value == 10 else 'hundredths'}: compare the counts", opts)
     else:
-        t.step("frac.decide_scale_one", [xd, yd], "one is in tenths and one in hundredths: write the tenths as hundredths", opts)
+        t.step("frac.decide_same", [xd, yd], "one is in tenths and one in hundredths: write the tenths as hundredths", opts)
         if xd.value == 10:
             xn = tenths_as_hundredths(t, xn, xd, yd)
             xd = yd
@@ -1624,7 +1624,7 @@ class DecClosest:
                 continue
             rr = t.step("frac.cmp_like", [dist, xd, bestd, xd], f"{dist.value} hundredths away, against {bestd.value} for the best so far")
             if rr.value == "<":
-                t.step("cmp.decide_take", [rr], f"{c.value} is closer", opts)
+                t.step("cmp.decide_keep", [rr], f"{c.value} is closer", opts)
                 best, bestd = c, dist
             else:
                 t.step("cmp.decide_keep", [rr], f"{best.value} is still closer", opts)
@@ -2113,7 +2113,7 @@ class AngleMeasure:
     def solve(t):
         opts = (["inner scale", "outer scale"], "which scale reads 0 where the base ray lies")
         inner = t.givens["base"] == "right"
-        sc = t.step("ang.decide_inner" if inner else "ang.decide_outer", [t.g("base")],
+        sc = t.step("ang.decide_inner" if inner else "ang.decide_inner", [t.g("base")],
                     f"the base ray points {t.givens['base']}, where the {'inner' if inner else 'outer'} scale reads 0", opts)
         return ans(t, [t.step("ang.read", [t.g("ray"), sc], "read that scale where the other ray crosses it")])
 
@@ -2361,7 +2361,7 @@ def closest_of(t, x, cands, unit):
             continue
         rr = t.step("cmp.whole", [dist, bestd], f"{dist.value:,} {unit} away, against {bestd.value:,} for the best so far")
         if rr.value == "<":
-            t.step("cmp.decide_take", [rr], f"{c.value:,} is closer", opts)
+            t.step("cmp.decide_keep", [rr], f"{c.value:,} is closer", opts)
             best, bestd = c, dist
         else:
             t.step("cmp.decide_keep", [rr], f"{best.value:,} is still closer", opts)
@@ -2531,13 +2531,13 @@ class RoundCards:
                 if tight_lo:
                     rl = t.step("cmp.digits", [cref, L[pk]], f"{c} against {L[pk].value}, the {PLACE[pk]} of {lo_v:,}")
                     if rl.value == "<":
-                        t.step("card.decide_too_small", [rl], f"{c} is less than {L[pk].value}: the number would be below {lo_v:,}", lopts)
+                        t.step("card.decide_fits_low", [rl], f"{c} is less than {L[pk].value}: the number would be below {lo_v:,}", lopts)
                         continue
                     lic.append(t.step("card.decide_fits_low", [rl], f"{c} is not less than {L[pk].value}", lopts))
                 if tight_hi:
                     rh = t.step("cmp.digits", [cref, H[pk]], f"{c} against {H[pk].value}, the {PLACE[pk]} of {hi.value:,}")
                     if rh.value == ">":
-                        t.step("card.decide_too_big", [rh], f"{c} is more than {H[pk].value}: the number would be above {hi.value:,}", hopts)
+                        t.step("card.decide_fits_high", [rh], f"{c} is more than {H[pk].value}: the number would be above {hi.value:,}", hopts)
                         continue
                     lic.append(t.step("card.decide_fits_high", [rh], f"{c} is not more than {H[pk].value}", hopts))
                 # the checks here, and the decisions that freed the bounds, let the card go here (review 9 L-2)
@@ -2551,13 +2551,13 @@ class RoundCards:
                 nlo, nhi = tight_lo and rl.value == "=", tight_hi and rh.value == "="
                 nfree = list(free)
                 if tight_lo:
-                    bl = t.step("card.decide_low_binds" if nlo else "card.decide_low_free", [rl],
+                    bl = t.step("card.decide_low_binds" if nlo else "card.decide_low_binds", [rl],
                            f"{c} equals {L[pk].value}: the least number still limits the next place" if nlo else
                            f"{c} is more than {L[pk].value}: the number is above {lo_v:,} whatever comes next", bopts)
                     if not nlo:
                         nfree.append(bl)
                 if tight_hi:
-                    bh = t.step("card.decide_high_binds" if nhi else "card.decide_high_free", [rh],
+                    bh = t.step("card.decide_high_binds" if nhi else "card.decide_high_binds", [rh],
                            f"{c} equals {H[pk].value}: the greatest number still limits the next place" if nhi else
                            f"{c} is less than {H[pk].value}: the number is below {hi.value:,} whatever comes next", bopts)
                     if not nhi:
@@ -2591,7 +2591,7 @@ class RoundCards:
         # cards that do not fit, and backs up (review 3 M3). It is admitted only where it is irredundant,
         # that is, where it does not contain a route that places the cards directly (LOG item 85)
         shown = _run(RoundCards.solve, g, "shown")
-        if any(s["rule"] in ("card.decide_too_small", "card.decide_too_big") for s in shown.steps):
+        if any(s["rule"] in ("card.decide_fits_low", "card.decide_fits_high") for s in shown.steps):
             out.append((f"taught: the cards in the order shown, {shown.steps[-1]['result']}", shown))
         return out
 

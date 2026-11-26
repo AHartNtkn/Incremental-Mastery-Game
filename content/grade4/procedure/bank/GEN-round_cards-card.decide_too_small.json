@@ -1,7 +1,7 @@
 {
  "id": "GEN-round_cards-card.decide_too_small",
  "family": "round_cards",
- "numbers": "generated to extend the bank (note 15 §7.3 step 1): it shows card.decide_too_small",
+ "numbers": "generated to extend the bank (note 15 §7.3 step 1): it shows card.decide_fits_low",
  "params": {
   "unit": 100,
   "want": "least"
@@ -69,7 +69,7 @@
     },
     {
      "id": "s5",
-     "rule": "sub.decide_regroup",
+     "rule": "sub.decide_no_regroup",
      "inputs": [
       "step:s2#1",
       "step:s3#1"
@@ -207,7 +207,7 @@
     },
     {
      "id": "s17",
-     "rule": "card.decide_too_small",
+     "rule": "card.decide_fits_low",
      "inputs": [
       "step:s16"
      ],
@@ -246,7 +246,7 @@
     },
     {
      "id": "s20",
-     "rule": "card.decide_too_small",
+     "rule": "card.decide_fits_low",
      "inputs": [
       "step:s19"
      ],
@@ -284,7 +284,7 @@
     },
     {
      "id": "s23",
-     "rule": "card.decide_too_small",
+     "rule": "card.decide_fits_low",
      "inputs": [
       "step:s22"
      ],
@@ -505,7 +505,7 @@
     },
     {
      "id": "s38",
-     "rule": "card.decide_high_free",
+     "rule": "card.decide_high_binds",
      "inputs": [
       "step:s34"
      ],
@@ -546,7 +546,7 @@
     },
     {
      "id": "s41",
-     "rule": "card.decide_too_small",
+     "rule": "card.decide_fits_low",
      "inputs": [
       "step:s40"
      ],
@@ -605,7 +605,7 @@
     },
     {
      "id": "s45",
-     "rule": "card.decide_low_free",
+     "rule": "card.decide_low_binds",
      "inputs": [
       "step:s42"
      ],

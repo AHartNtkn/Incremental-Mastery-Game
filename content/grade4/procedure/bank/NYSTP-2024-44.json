@@ -244,7 +244,7 @@
     },
     {
      "id": "s20",
-     "rule": "add.decide_no_carry",
+     "rule": "add.decide_carry",
      "inputs": [
       "step:s19"
      ],
@@ -309,7 +309,7 @@
     },
     {
      "id": "s25",
-     "rule": "div.decide_zero",
+     "rule": "div.decide_divide",
      "inputs": [
       "step:s24#2",
       "step:s23#1"
@@ -448,7 +448,7 @@
     },
     {
      "id": "s36",
-     "rule": "sub.decide_regroup",
+     "rule": "sub.decide_no_regroup",
      "inputs": [
       "step:s24#0",
       "step:s35#0"
@@ -552,7 +552,7 @@
     },
     {
      "id": "s44",
-     "rule": "rem.decide_round_up",
+     "rule": "rem.decide_drop",
      "inputs": [
       "given:story#1",
       "step:s40"

@@ -280,7 +280,7 @@ def expanded(t, n, what="the number"):
         if N[k].value == 0:
             t.step("pv.decide_no_term", [N[k]], f"0 {PLACE[k]}: nothing to write for this place", opts)
             continue
-        t.step("pv.decide_term", [N[k]], f"{N[k].value} in the {PLACE[k]}: write its value", opts)
+        t.step("pv.decide_no_term", [N[k]], f"{N[k].value} in the {PLACE[k]}: write its value", opts)
         terms.append((k, N[k], term(t, N[k], k)))
     return terms
 
@@ -358,7 +358,7 @@ def column_add_many(t, nums, names):
             out.append(t.step("pv.ones", [s_], f"keep the {s_.value % 10} in the {place}"))
             carry = t.step("pv.tens", [s_], f"the {s_.value // 10} ten{'s' if s_.value >= 20 else ''} of {s_.value} go{'' if s_.value >= 20 else 'es'} to the {PLACE[k + 1]} as {s_.value // 10}")
         else:
-            t.step("add.decide_no_carry", [s_], f"{s_.value} is less than 10: it stays in the {place}", opts)
+            t.step("add.decide_carry", [s_], f"{s_.value} is less than 10: it stays in the {place}", opts)
             out.append(s_)
             carry = None
     if carry is not None:
@@ -386,10 +386,10 @@ def column_sub(t, a, b, wa="the larger number", wb="the number taken away", off=
             out.append(_bring_down(t, top[k], place, [db] if db is not None else []))
             continue
         if top[k].value < db.value:
-            t.step("sub.decide_regroup", [top[k], db], f"{top[k].value} is less than {db.value}, so take a ten from the next place", opts)
+            t.step("sub.decide_no_regroup", [top[k], db], f"{top[k].value} is less than {db.value}, so take a ten from the next place", opts)
             j = k + 1
             while top[j].value == 0:
-                t.step("sub.decide_look_further", [top[j]], f"the {PL[j]} hold 0: look further left", lopts)
+                t.step("sub.decide_lend_here", [top[j]], f"the {PL[j]} hold 0: look further left", lopts)
                 j += 1
             t.step("sub.decide_lend_here", [top[j]], f"the {PL[j]} hold {top[j].value}: take one here", lopts)
             top[j] = t.step("sub.lend", [top[j]], f"take one from the {PL[j]}: {top[j].value} becomes {top[j].value - 1}")
@@ -572,7 +572,7 @@ def divide(t, a, b, what="the number being divided", need_q=True):
                 t.charts[part.ref] = [D[k], left]     # its digits are on the page already
         if part.value < b.value:
             if part.value:     # 0 units: no group is possible, nothing to decide (§7.15 item 13)
-                t.step("div.decide_zero", [part, b], f"{part.value} {PLACE[k]} is less than {b.value}: no group of {b.value} {PLACE[k]}", opts)
+                t.step("div.decide_divide", [part, b], f"{part.value} {PLACE[k]} is less than {b.value}: no group of {b.value} {PLACE[k]}", opts)
             if qdigits:
                 qdigits.append(t.step("div.qdigit", [part, b], f"so 0 in the {PLACE[k]} of the quotient"))
             left = part
@@ -646,7 +646,7 @@ def pair_decision(t, d, K):
     """Whether the number tried starts a pair: the test's answer decides it (§7.16 rule 10)."""
     opts = (["write the pair", "go on"], "the number tried divides with nothing left")
     if d.value:
-        t.step("fac.decide_pair", [d], f"{K.value} divides it: write {K.value} and its partner", opts)
+        t.step("fac.decide_go_on", [d], f"{K.value} divides it: write {K.value} and its partner", opts)
     else:
         t.step("fac.decide_go_on", [d], f"{K.value} does not divide it: no pair, go on", opts)
     return d.value
@@ -670,7 +670,7 @@ def factor_pairs(t, n, first_only=False):
                 else "the times tables up to 9 are done: any other pair was found as a partner"
             t.step("fac.decide_stop", [K, mate], why, opts)
             break
-        t.step("fac.decide_try", [K, mate], f"{K.value} is below the partner {mate.value} and at most 9: try it", opts)
+        t.step("fac.decide_stop", [K, mate], f"{K.value} is below the partner {mate.value} and at most 9: try it", opts)
         t.last_quotient = None
         d = divides(t, n, K)
         tests.append(d)
@@ -695,7 +695,7 @@ def compare_big(t, a, b, wa="the first number", wb="the second number"):
     if rel.value != "=":
         t.step("cmp.decide_more_places", [rel], "the number with more places is the larger", popts)
         return rel
-    t.step("cmp.decide_same_places", [rel], "the same number of places: compare from the highest place", popts)
+    t.step("cmp.decide_more_places", [rel], "the same number of places: compare from the highest place", popts)
     opts = (["compare the next place", "settled"], "the digits compared so far are equal")
     for k in reversed(range(len(A))):
         rel = t.step("cmp.digits", [A[k], B[k]], f"compare the {PLACE[k]}: {A[k].value} and {B[k].value}")
@@ -704,7 +704,7 @@ def compare_big(t, a, b, wa="the first number", wb="the second number"):
             # (§7.15 item 13; LOG item 82)
             return rel
         if rel.value != "=":
-            t.step("cmp.decide_settled", [rel], f"the {PLACE[k]} differ, so that settles it", opts)
+            t.step("cmp.decide_next_place", [rel], f"the {PLACE[k]} differ, so that settles it", opts)
             return rel
         t.step("cmp.decide_next_place", [rel], f"the {PLACE[k]} are equal: go to the next place", opts)
     return rel
@@ -745,7 +745,7 @@ def round_half(t, n, unit, what):
     if rel.value == "<":
         t.step("rnd.decide_down_half", [rel], f"{n.value:,} is below the halfway number {mid.value:,}: round down to {low.value:,}", opts)
         return low
-    t.step("rnd.decide_up_half", [rel], f"{n.value:,} is {'at' if rel.value == '=' else 'past'} the halfway number {mid.value:,}: round up", opts)
+    t.step("rnd.decide_down_half", [rel], f"{n.value:,} is {'at' if rel.value == '=' else 'past'} the halfway number {mid.value:,}: round up", opts)
     return add_any(t, low, unit, "the multiple below", "one more unit")
 
 
@@ -758,7 +758,7 @@ def round_digit(t, n, unit, what="the number"):
     digits = list(N)
     opts = (["round up", "round down"], "the digit to the right of the rounding place is 5 or more")
     if d.value >= 5:
-        t.step("rnd.decide_up", [d], f"the digit after the {PLACE[k]} is {d.value}, 5 or more: round up", opts)
+        t.step("rnd.decide_down", [d], f"the digit after the {PLACE[k]} is {d.value}, 5 or more: round up", opts)
         j = k
         while True:
             up = t.step("pv.digit_up", [digits[j]], f"one more in the {PLACE[j]}: {digits[j].value} becomes {digits[j].value + 1}")
@@ -790,12 +790,12 @@ def common_scale(t, a_n, a_d, c_n, c_d):
         return a_n, c_n, a_d
     if c_d.value % a_d.value == 0 or a_d.value % c_d.value == 0:
         big, small = (c_d, a_d) if c_d.value % a_d.value == 0 else (a_d, c_d)
-        t.step("frac.decide_scale_one", [a_d, c_d], f"{big.value} is a multiple of {small.value}: rewrite the fraction in {parts_name(small.value)} as {parts_name(big.value)}", opts)
+        t.step("frac.decide_same", [a_d, c_d], f"{big.value} is a multiple of {small.value}: rewrite the fraction in {parts_name(small.value)} as {parts_name(big.value)}", opts)
         k = quotient(t, big, small)
         if big is c_d:
             return multiply(t, a_n, k, "the numerator", "the scale"), c_n, c_d
         return a_n, multiply(t, c_n, k, "the numerator", "the scale"), a_d
-    t.step("frac.decide_scale_both", [a_d, c_d], f"neither {a_d.value} nor {c_d.value} is a multiple of the other: use {a_d.value} × {c_d.value}", opts)
+    t.step("frac.decide_same", [a_d, c_d], f"neither {a_d.value} nor {c_d.value} is a multiple of the other: use {a_d.value} × {c_d.value}", opts)
     D = multiply(t, a_d, c_d, "the first denominator", "the second denominator")
     n1 = multiply(t, a_n, c_d, "the first numerator", "the second denominator")
     n2 = multiply(t, c_n, a_d, "the second numerator", "the first denominator")
@@ -849,14 +849,14 @@ def frac_compare(t, a_n, a_d, c_n, c_d):
                 t.step("frac.decide_num_same", [a_n, c_n], f"both have {a_n.value} parts: the numerators are already the same", nopts)
             elif a_n.value % c_n.value and c_n.value % a_n.value:
                 # neither numerator a multiple of the other: scale each by the other's numerator (review 13 S-1)
-                t.step("frac.decide_num_scale_both", [a_n, c_n], f"neither {a_n.value} nor {c_n.value} is a multiple of the other: use {a_n.value} × {c_n.value}", nopts)
+                t.step("frac.decide_num_same", [a_n, c_n], f"neither {a_n.value} nor {c_n.value} is a multiple of the other: use {a_n.value} × {c_n.value}", nopts)
                 a_n0 = a_n
                 N = multiply(t, a_n, c_n, "the numerator", "the other numerator")      # the common numerator, written once (review 16 L-2)
                 a_n, a_d = N, multiply(t, a_d, c_n, "the denominator", "the other numerator")
                 c_n, c_d = N, multiply(t, c_d, a_n0, "the denominator", "the other numerator")
             else:
                 # creating common numerators (4.NF.2): scale the fraction with the smaller numerator (review 11 S-2)
-                t.step("frac.decide_num_scale", [a_n, c_n], f"{max(a_n.value, c_n.value)} is a multiple of {min(a_n.value, c_n.value)}: scale the fraction with fewer parts", nopts)
+                t.step("frac.decide_num_same", [a_n, c_n], f"{max(a_n.value, c_n.value)} is a multiple of {min(a_n.value, c_n.value)}: scale the fraction with fewer parts", nopts)
                 big, small = (a_n, c_n) if a_n.value > c_n.value else (c_n, a_n)
                 k = quotient(t, big, small, "the larger numerator")
                 if small is a_n:
@@ -914,7 +914,7 @@ def compare_mixed(t, x, y):
     if r.value != "=":
         t.step("mix.decide_wholes_differ", [r], "the wholes differ, so that settles it", opts)
         return r
-    t.step("mix.decide_wholes_equal", [r], "the wholes are equal: compare the fractions", opts)
+    t.step("mix.decide_wholes_differ", [r], "the wholes are equal: compare the fractions", opts)
     return frac_compare(t, x[1], x[2], y[1], y[2])
 
 
@@ -923,7 +923,7 @@ def mixed_add(t, w1, n1, w2, n2, d):
     n = add_any(t, n1, n2, "the first parts", "the second parts")
     opts = (["make a whole", "keep the fraction"], "the parts make at least one whole")
     if n.value >= d.value:
-        t.step("mix.decide_make_whole", [n, d], f"{n.value} parts are at least {d.value}: they make another whole", opts)
+        t.step("mix.decide_keep", [n, d], f"{n.value} parts are at least {d.value}: they make another whole", opts)
         n = sub_any(t, n, d, "the parts", "one whole's parts")
         w = t.step("cnt.next", [w], f"one more whole: {w.value} + 1")
     else:
@@ -934,7 +934,7 @@ def mixed_add(t, w1, n1, w2, n2, d):
 def mixed_sub(t, w1, n1, w2, n2, d, missing=False):
     opts = (["trade a whole", "subtract as is"], "the first fraction's parts are fewer than the second's")
     if n1.value < n2.value:
-        t.step("mix.decide_trade", [n1, n2], f"{n1.value} parts are fewer than {n2.value}: trade one whole for parts", opts)
+        t.step("mix.decide_no_trade", [n1, n2], f"{n1.value} parts are fewer than {n2.value}: trade one whole for parts", opts)
         w1 = t.step("cnt.prev", [w1], f"one whole fewer: {w1.value} − 1")
         one = t.step("frac.whole_as", [d], f"the whole traded is {d.value}/{d.value}")     # LOG item 51; review 9 M-3
         n1 = add_any(t, n1, one, "the parts", "one whole's parts")
@@ -953,7 +953,7 @@ def make_wholes(t, n, d):
     if n.value < d.value:
         t.step("mix.decide_keep", [n, d], f"{n.value} parts are less than a whole: keep them as a fraction", opts)
         return None, n
-    t.step("mix.decide_make_whole", [n, d], f"{n.value} parts are at least {d.value}: they make wholes", opts)
+    t.step("mix.decide_keep", [n, d], f"{n.value} parts are at least {d.value}: they make wholes", opts)
     return divide(t, n, d, "the parts")
 
 
