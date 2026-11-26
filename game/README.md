@@ -56,8 +56,11 @@ design is in [`docs/brainstorm/09-the-screen.md`](../docs/brainstorm/09-the-scre
   and the counter's Collect button takes it. The town holds just under two
   buildings' worth; while it is full, nothing more comes in (nothing is
   lost). Finishing a construction inspires the next one with a little of
-  its price, at once. Coins, the second currency of note 76, are not built
-  yet.
+  its price, at once.
+- **Coins** (🪙, choice 14) come in all the time from the workshops you
+  open, more from buildings whose research is up to date. They buy workshop
+  levels and flourishes on the buildings learning built. Knowledge (what
+  lessons and research add up to) opens each next level.
 - **Tapping a building** gives its research countdown; tapping the town
   hall says when the next day starts and that it brings the day's plots and
   research.
@@ -181,3 +184,51 @@ These fill gaps no decision covers yet. None is settled design.
     the local calendar date's UTC midnight divided by a day (`latticeDay`),
     so a learned unit's age is a whole number of days, as note 49's prefix
     continuation requires (choice 5).
+14. **Coins** (notes 76 and 82; decisions "A second currency for
+    interactions besides learning, gated by knowledge held" and "Coin
+    prices scale with bought production, and puzzles pay on a bounded log
+    gap scale"). The notes leave three things open, filled here:
+    - *What production is bought.* A building produces nothing until its
+      workshop is opened with coins (note 76 Prop. 7: no upgrades, no
+      production). An opened building produces U · m per day, with m =
+      log(1 + S) · min(1, R/0.9) of the building's own unit (the unit its
+      research bar follows) and U = COIN_BASE_PRODUCTION · k^(ℓ − 1), ℓ the
+      town's workshop level. The workshop is one town-wide multiplicative
+      ladder with factor k, so every level multiplies all base production
+      exactly, the case note 82 Prop. 4 calls exact; per-building ladders
+      would act on a share that shrinks as the town grows. Opening is the
+      one purchase that adds rather than multiplies, because production
+      starts from zero.
+    - *The start.* Prices are b · Î^β with Î the base production of the
+      opened buildings (never falls, excludes memory, R1). At Î = 0 every
+      price is 0, so the town's first opening is free. That is what starts
+      coin income while puzzles wait for content. A lesson changes no price:
+      a new building adds nothing to Î until it is opened, so no learning
+      action lengthens a wait to a coin goal (note 82 Prop. 3's reason).
+    - *Goals and thresholds.* Every built building has the same
+      COIN_FLOURISH_LEVELS flourishes, one after another (equal room, note
+      76 Prop. 9). Flourish level ℓ costs COIN_GOAL_BASE · r^(ℓ − 1) · Î^β
+      (R4's geometric ladder), and COIN_GOAL_BASE is derived so that the
+      first flourish costs COIN_GOAL_HOURS of income for one opened building
+      at the initial stability with full memory (R4). Openings and workshop
+      levels cost COIN_INVEST_BASE · Î^β, within R2's bound θ − k^(β − 1) of
+      the first flourish's base. An item at step j needs the town's
+      knowledge L ≥ COIN_THRESHOLD_FIRST · q^(j − 1) (steps j ≥ 1; step 0
+      needs none): opening a building is step 0, workshop level ℓ is step
+      ℓ − 1 and flourish level ℓ is step ℓ, so each new flourish level opens
+      with a workshop level that shortens the wait for it. L is note 76 §3's
+      collected node-days: each built node's daily node recall, by the
+      planner's own undiscounted daily integral (`nodeDayFlat` in
+      `src/core/value.ts`), collected at the day stamp of a practice of any
+      of its units.
+    - *What the player sees.* An investment's button shows the wait to the
+      cheapest open flourish before and after buying it, at the current
+      income (note 82 §5a); a locked item shows how much knowledge it still
+      needs; a building shows what its next research adds to its production.
+    - *Stopgaps.* β = 1/2, k = 2, θ = 9/10 and COIN_INVEST_BASE /
+      COIN_GOAL_BASE = 1/10 are note 82's worked example; r = 2,
+      COIN_GOAL_HOURS = 2, COIN_BASE_PRODUCTION = 240 a day,
+      COIN_FLOURISH_LEVELS = 5, COIN_THRESHOLD_FIRST = 1 node-day and q = 2
+      are chosen. All are playtest parameters (note 82 §4).
+    - *Not built.* Puzzles and monuments wait for puzzle content; the
+      wonder stays as it is until then.

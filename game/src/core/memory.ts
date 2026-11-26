@@ -37,3 +37,10 @@ export function observe(m: Memory, u: string, ok: boolean, t: number): void {
   const r = recall(cur.s, t - cur.last);
   m[u] = { s: ok ? sSuccess(cur.s, r) : Math.min(cur.s, sLapse(cur.s, r)), last: t };
 }
+
+/** ∫_a^b recall(s, age) d(age): the forgetting curve's antiderivative (recall is 1 at ages ≤ 0). */
+export function recallIntegral(s: number, a: number, b: number): number {
+  const F = (x: number) => (s / (FACT * (DECAY + 1))) * Math.pow(1 + (FACT * x) / s, DECAY + 1);
+  const lo = Math.max(a, 0), hi = Math.max(b, 0);
+  return Math.max(0, Math.min(b, 0) - a) + (hi > lo ? F(hi) - F(lo) : 0);
+}
