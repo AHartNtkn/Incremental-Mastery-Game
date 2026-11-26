@@ -85,11 +85,11 @@ def solver(fid):
             hyp = FAMILIES.get(fid, {}).get("hyp")
             P.BOX.update(collapse=FAMILIES.get(fid, {}).get("collapse"),
                          lines=P._case(hyp.get("lines", []), params) if isinstance(hyp, dict) else None,
-                         answer=ANSWER.get(fid))
+                         answer=ANSWER.get(fid), family=FAMILIES.get(fid))
             try:
                 g, traces = f(params)
             finally:
-                P.BOX.update(collapse=None, lines=None, answer=None)
+                P.BOX.update(collapse=None, lines=None, answer=None, family=None)
             for m, t in traces:
                 dead = t.dead_produces()
                 if dead:
@@ -161,9 +161,16 @@ def _frame_snap(params, frame, lines, scale_at, crossing_ok=True, e="E"):
     hit = sorted((P.off_line_deg(p, frame(*_CORNERS[n[0]]), frame(*_CORNERS[n[1]]), scale), (n, a, b, c))
                  for n, a, b, c in lines)
     hit = [h for d, h in hit if P.within_margin(d)]
-    if hit:
-        n1, a1, b1, c1 = hit[0]
-        cross = [h for h in hit[1:] if abs(a1 * h[2] - h[1] * b1) > 1e-12]
+    # the snap is closed (note 70 L2): after the move every line is measured
+    # again, and one then within the margin snaps jointly with the first, or
+    # the box leaves the configuration out (note 62 G4)
+    S = list(hit)
+    q = p
+    for _ in range(len(lines) + 1):
+        if not S:
+            break
+        n1, a1, b1, c1 = S[0]
+        cross = [h for h in S[1:] if abs(a1 * h[2] - h[1] * b1) > 1e-12]
         if not cross:
             q = foot(p, n1)
         else:
@@ -173,6 +180,15 @@ def _frame_snap(params, frame, lines, scale_at, crossing_ok=True, e="E"):
             ok = crossing_ok(n1, n2) if callable(crossing_ok) else crossing_ok
             if not ok or not P.within_margin(P.apart_deg(p, q, scale)):
                 raise OutsideBox(f"{e} is within the margin of two straight lines, and {'their meeting is degenerate' if not ok else 'not of where they meet'} (note 62 G4)")
+        qu, qv = back(q)
+        if any(abs(a * qu + b * qv - c) > 1e-9 for n, a, b, c in S):
+            raise OutsideBox(f"{e} is within the margin of three straight lines that do not meet at one point (note 62 G4)")
+        new = [(n, a, b, c) for n, a, b, c in lines if (n, a, b, c) not in S and abs(a * qu + b * qv - c) > 1e-9
+               and P.within_margin(P.off_line_deg(q, frame(*_CORNERS[n[0]]), frame(*_CORNERS[n[1]]), scale))]
+        if not new:
+            break
+        S += new
+    if S:
         u, v = (round(x, 12) for x in back(q))
         params["u"], params["v"] = u, v
     on = [n for n, a, b, c in lines if abs(a * u + b * v - c) < 1e-9]
@@ -224,6 +240,11 @@ def _bp_answer(g):
     e = m["E"]
     if P.same_place(e, O):
         return None
+    # E stated on a diagonal: the answer is that diagonal, drawn to E
+    for x, z in ((pg[0], pg[2]), (pg[1], pg[3])):
+        if any(P.is_fact(v) and v[0] == "line" and {"E", x, z} <= set(v[1]) for v in g.values()):
+            ends = sorted([x, z, "E"], key=lambda n: P.dot(P.sub(m[n], m[x]), P.sub(m[z], m[x])))
+            return {"pts": {}, "segs": [(ends[0], ends[-1])], "lines": []}
     u = (O[0] - e[0], O[1] - e[1])
     hits = []
     for i in range(4):
@@ -240,8 +261,10 @@ def _bp_answer(g):
     # where it meets the sides, a place already named keeps its name
     pts, names_, lines = {}, [], []
     for r, at, side in sorted(hits):
-        n = next((k for k, q in m.items() if P.same_place(q, at)), None) \
-            or next((k for k, q in pts.items() if P.same_place(q, at)), None)
+        # (the givens are placed to 1e-9, so a meeting at one is found to
+        # within that rounding)
+        n = next((k for k, q in m.items() if math.dist(q, at) < 1e-7), None) \
+            or next((k for k, q in pts.items() if math.dist(q, at) < 1e-7), None)
         if n is None:
             n = "XY"[len(pts)] if len(pts) < 2 else None
             pts[n] = at
@@ -316,6 +339,24 @@ SNAP.update({"rectangle_point_squares": _snap_rect, "rectangle_point_squares_obl
 FIGURE.update({"rectangle_point_squares": _rect_figure, "rectangle_point_squares_oblong": _rect_figure,
                "bisect_parallelogram_from_point": _bp_figure, "isosceles_perpendiculars_sum": _iso_figure})
 ANSWER["bisect_parallelogram_from_point"] = _bp_answer
+
+
+def _square_answer(g):
+    """The square on the given diagonal AC, unique (note 70 L1): B and D."""
+    a, c = (tuple(g[k]["at"]) for k in "AC")
+    o, h = ((a[0] + c[0]) / 2, (a[1] + c[1]) / 2), ((c[0] - a[0]) / 2, (c[1] - a[1]) / 2)
+    pts = {"B": (o[0] + h[1], o[1] - h[0]), "D": (o[0] - h[1], o[1] + h[0])}
+    return {"pts": pts, "segs": [("A", "B"), ("B", "C"), ("C", "D"), ("D", "A")], "lines": []}
+
+
+def _cut_off_answer(g):
+    """AD cut off from AC equal to AB, unique (note 70 L1): D, with BD."""
+    a, b, c = (tuple(g[k]["at"]) for k in "ABC")
+    k = math.dist(a, b) / math.dist(a, c)
+    return {"pts": {"D": (a[0] + k * (c[0] - a[0]), a[1] + k * (c[1] - a[1]))}, "segs": [("B", "D")], "lines": ["ADC"]}
+
+
+ANSWER.update(square_on_diagonal=_square_answer, right_triangle_cut_off=_cut_off_answer)
 
 
 # ---------------------------------------------------------------- kite_right_angles
@@ -517,7 +558,12 @@ def free_point(t, rule, inputs, name, reason, avoid=(), free=None, avoid_lines=(
     o, ray = P.FREE_ON[rule]
     O = t.coords[vals[o]["pt"]]
     d = P.sub(at0, O)
-    ks = [1, 0.5, 1.5, 0.75, 1.25, 0.6, 2] + ([] if ray else [-1, -0.5, -1.5])
+    # a free extent is taken at least as far as the figure's scale from its
+    # fixed point, so that what is read on it is read on an arm the scale
+    # long (note 63 H4, note 65 K3; trace review 11 S5)
+    f = max(1.0, t.scale / math.hypot(*d)) if math.hypot(*d) > 0 else 1.0
+    d = (d[0] * f, d[1] * f)
+    ks = [1, 1.5, 1.25, 2, 3, 4] + ([] if ray else [-1, -1.5, -1.25, -2, -3, -4])
     others = [c for c in list(t.coords.values()) + [a for a in avoid if a is not None]]
     # and away from the straight lines the method will read it against (note
     # 63 H4): its gap from each, by the one measure
@@ -1121,8 +1167,12 @@ def quad_bisectors(params):
     ka = P.WANT["c.I9"]([D.value, A.value, B.value], "K")[0]
     kb = P.WANT["c.I9"]([A.value, B.value, C.value], "L")[0]
     at = _line_meet(m["A"], ka, m["B"], kb)[0]
-    Pa = free_point(t, "c.I9", [D, A, B], "K", "bisect the angle DAB: AK is its bisector", avoid=[at], avoid_lines=[(m["B"], kb)])
-    Pb = free_point(t, "c.I9", [A, B, C], "L", "bisect the angle ABC: BL is its bisector", avoid=[at], avoid_lines=[(m["A"], ka)])
+    # and off the arms of the angle it bisects, which the method reads it
+    # against (note 63 H4)
+    Pa = free_point(t, "c.I9", [D, A, B], "K", "bisect the angle DAB: AK is its bisector", avoid=[at],
+                    avoid_lines=[(m["B"], kb), (m["A"], m["D"]), (m["A"], m["B"])])
+    Pb = free_point(t, "c.I9", [A, B, C], "L", "bisect the angle ABC: BL is its bisector", avoid=[at],
+                    avoid_lines=[(m["A"], ka), (m["B"], m["A"]), (m["B"], m["C"])])
     # where the bisectors meet, recognized before either is drawn (trace
     # review 6 S2)
     O = line_meet(t, A, Pa, B, Pb, "O")
@@ -1607,79 +1657,84 @@ def bisect_parallelogram(params):
         t.step("g.state", [pick(k, half)], f"the diagonal E{Z}, the straight line through E, bisects the parallelogram")
         t.case = "E on a diagonal (a vertex)"
         return g, [("through_the_centre", t)]
-    g = place([("A", (0, 0)), ("B", B0), ("C", C0), ("D", D0), ("E", E0)], turn)
-    g.update(segs("AB", "BC", "CD", "DA"))
-    data = stated(g, params)
-    m = {k: tuple(g[k]["at"]) for k in "ABCDE"}
-    O0 = ((m["A"][0] + m["C"][0]) / 2, (m["A"][1] + m["C"][1]) / 2)
-    _, s_ab = _line_meet(m["E"], O0, m["A"], m["B"])
-    # the side through A that the line EO cuts, and its opposite through C
-    P2, P4 = ("B", "D") if s_ab is not None and -1e-9 <= s_ab <= 1 + 1e-9 else ("D", "B")
-    g.update(h1=["pg", P.fig_name("pg", "ABCD")])
-    t, (A, B, C, D, Ee) = setup(g, "A", "B", "C", "D", "E")
-    pts = {"A": A, "B": B, "C": C, "D": D}
-    # E on a diagonal (the centre included): that diagonal is the line (I.34)
-    dref = [t.g(k) for k in data]
-    where = t.step("rec.on_line", [Ee, A, C, B, D] + [d for d in dref if "E" in d.value[1] and ({"A", "C"} <= set(d.value[1]) or {"B", "D"} <= set(d.value[1]))],
-                   "see whether E lies on a diagonal",
-                   decision=(["AC", "BD", "AC+BD", "none"], "whether E lies on a diagonal, and which")).value
-    for X, Z in (("A", "C"), ("B", "D")):
-        if X + Z in where.split("+"):
-            t.step("g.join", [pts[X], pts[Z]], f"join the diagonal {X}{Z}, the straight line through E")
-            k = t.step("I.34", [t.g("h1")], f"the opposite sides and angles of the parallelogram are equal, and each diagonal bisects it")
-            half = next(f for f in P.facts_of(k.value) if f[0] == "=" and all(x.startswith("t:") for sd in f[1:] for x in sd)
-                        and all(X in x and Z in x for sd in f[1:] for x in sd))
-            t.step("g.state", [pick(k, half)], f"the diagonal {X}{Z}, the straight line through E, bisects the parallelogram")
-            t.case = "E on a diagonal"
-            return g, [("through_the_centre", t)]
-    # either diagonal serves (a free choice, note 61 F3): take the one whose
-    # ends lie farther from the straight line EO, so that where EO meets the
-    # sides is read away from that diagonal's ends (note 64 J6)
-    clear = lambda X, Z: min(_line_gap(m[X], m["E"], O0), _line_gap(m[Z], m["E"], O0))
-    a_, b_, c_, d_ = ("A", "B", "C", "D") if clear("A", "C") >= clear("B", "D") else ("B", "C", "D", "A")
-    A, B, C, D = (pts[k] for k in (a_, b_, c_, d_))
-    t.step("g.join", [A, C], f"join a diagonal, {a_}{c_}", free="either diagonal: AC or BD, the same argument with B, D for A, C")
-    O = t.tool("c.I10", [A, C], "O", f"bisect the diagonal {a_}{c_} at O")
-    eAO = pick(O, eq([seg(a_, "O")], [seg(c_, "O")]))
-    secs = [a_ + "O" + b_, b_ + "O" + c_, c_ + "O" + d_, d_ + "O" + a_]
-    sec = t.step("rec.sector", [O, Ee, A, B, C, D], "",
-                 decision=(secs, f"which of the angles {', '.join(secs[:3])}, {secs[3]} the straight line OE falls in")).value
-    # the side through the diagonal's first end that the line EO cuts, and
-    # its opposite through the other end
-    P2, P4 = (b_, d_) if sec in (secs[0], secs[2]) else (d_, b_)
-    t.steps[-1]["reason"] = f"OE falls in the angle {sec}"
-    # where the line EO meets each side, recognized before it is drawn (trace
-    # review 6 S2): at E itself when E is on that side (note 60)
-    X = line_meet(t, Ee, O, A, pts[P2], "X", data=dref)
-    wX = next(st for st in reversed(t.steps) if st["rule"] == "rec.meets")["result"]
-    Y = line_meet(t, Ee, O, C, pts[P4], "Y", data=dref)
-    wY = next(st for st in reversed(t.steps) if st["rule"] == "rec.meets")["result"]
-    x_, y_ = X.value["pt"], Y.value["pt"]
-    pg = t.g("h1")
-    pr = t.step("def.parallelogram", [pg], f"{a_}{P2} is parallel to {P4}{c_}, the opposite side", result=P.par(a_ + P2, c_ + P4))
-    a1 = t.step("I.29.alt", [pr, X, pts[P2], pts[P4], Y, A, C], f"{a_}{c_} falls on the parallels {a_}{P2} and {c_}{P4}: the alternate angles {x_}{a_}{c_} and {a_}{c_}{y_} are equal")
-    a2 = t.step("fig.same_angle", [C, A, X, O], f"O is on {a_}{c_}, so the angle {x_}{a_}O is the angle {x_}{a_}{c_}")
-    a3 = t.step("fig.same_angle", [A, C, Y, O], f"O is on {c_}{a_}, so the angle {y_}{c_}O is the angle {y_}{c_}{a_}")
-    a4 = t.step("ax.trans", [a2, a1], f"so the angle {x_}{a_}O equals the angle {a_}{c_}{y_}")
-    eXAO = t.step("ax.trans", [a4, a3], f"and so equals the angle {y_}{c_}O")
-    eAOX = t.step("I.15", [X, Y, A, C, O], f"{x_}{y_} and {a_}{c_} cut at O: the vertical angles {x_}O{a_} and {y_}O{c_} are equal")
-    k1 = t.step("I.26", [eXAO, eAOX, eAO, A, O, X, C, O, Y], f"the triangles {a_}O{x_} and {c_}O{y_} have two angles equal and the side {a_}O, between them, equal to {c_}O: O{x_} equals O{y_}")
-    k2 = t.step("I.4", [eAO, pick(k1, eq([seg("O", x_)], [seg("O", y_)])), eAOX], f"{a_}O, O{x_} equal {c_}O, O{y_} and contain equal angles: the triangles {a_}O{x_} and {c_}O{y_} are equal")
-    tAOX = pick(k2, eq([tri(a_, "O", x_)], [tri(c_, "O", y_)]))
-    halves = t.step("I.34", [pg], f"the diagonal {a_}{c_} bisects the parallelogram")
-    d1 = pick(halves, eq([tri(a_, b_, c_)], [tri(a_, c_, d_)]))
-    b1 = t.step("fig.area_split", [A, pts[P2], C, X, O], f"{x_}O cuts the triangle {a_}{P2}{c_} into {a_}{x_}O and {x_}{P2}{c_}O")
-    b2 = t.step("fig.area_split", [X, pts[P2], C, Y, O, C], f"O{c_} cuts {x_}{P2}{c_}{y_} into {x_}{P2}{c_}O and O{c_}{y_}")
-    b3 = t.step("ax.subst", [b2, tAOX], f"put {a_}O{x_} for its equal {c_}O{y_}", out=tri(c_, "O", y_))
-    b4 = t.step("ax.subst", [b3, b1], f"{x_}{P2}{c_}O and {a_}O{x_} together make the triangle {a_}{P2}{c_}")
-    c1 = t.step("fig.area_split", [C, pts[P4], A, Y, O], f"{y_}O cuts the triangle {c_}{P4}{a_} into {c_}{y_}O and {y_}{P4}{a_}O")
-    c2 = t.step("fig.area_split", [Y, pts[P4], A, X, O, A], f"O{a_} cuts {y_}{P4}{a_}{x_} into {y_}{P4}{a_}O and O{a_}{x_}")
-    c3 = t.step("ax.subst", [c2, tAOX], f"put {c_}O{y_} for its equal {a_}O{x_}", out=tri(a_, "O", x_))
-    c4 = t.step("ax.subst", [c3, c1], f"{y_}{P4}{a_}O and {c_}O{y_} together make the triangle {c_}{P4}{a_}")
-    e1 = t.step("ax.trans", [b4, d1], f"{x_}{P2}{c_}{y_} equals the triangle {a_}{P2}{c_}, which is half the parallelogram")
-    t.step("ax.trans", [e1, c4], f"and {y_}{P4}{a_}{x_} equals the other half: the line {x_}{y_} divides the parallelogram into equal parts")
-    t.case = f"E off the diagonals; EO meets {a_}{P2} {wX.split(', ')[0]}, {c_}{P4} {wY.split(', ')[0]}"
-    return g, [("through_the_centre", t)]
+    def build(first):
+        g = place([("A", (0, 0)), ("B", B0), ("C", C0), ("D", D0), ("E", E0)], turn)
+        g.update(segs("AB", "BC", "CD", "DA"))
+        data = stated(g, params)
+        m = {k: tuple(g[k]["at"]) for k in "ABCDE"}
+        O0 = ((m["A"][0] + m["C"][0]) / 2, (m["A"][1] + m["C"][1]) / 2)
+        _, s_ab = _line_meet(m["E"], O0, m["A"], m["B"])
+        # the side through A that the line EO cuts, and its opposite through C
+        P2, P4 = ("B", "D") if s_ab is not None and -1e-9 <= s_ab <= 1 + 1e-9 else ("D", "B")
+        g.update(h1=["pg", P.fig_name("pg", "ABCD")])
+        t, (A, B, C, D, Ee) = setup(g, "A", "B", "C", "D", "E")
+        pts = {"A": A, "B": B, "C": C, "D": D}
+        # E on a diagonal (the centre included): that diagonal is the line (I.34)
+        dref = [t.g(k) for k in data]
+        where = t.step("rec.on_line", [Ee, A, C, B, D] + [d for d in dref if "E" in d.value[1] and ({"A", "C"} <= set(d.value[1]) or {"B", "D"} <= set(d.value[1]))],
+                       "see whether E lies on a diagonal",
+                       decision=(["AC", "BD", "AC+BD", "none"], "whether E lies on a diagonal, and which")).value
+        for X, Z in (("A", "C"), ("B", "D")):
+            if X + Z in where.split("+"):
+                t.step("g.join", [pts[X], pts[Z]], f"join the diagonal {X}{Z}, the straight line through E")
+                k = t.step("I.34", [t.g("h1")], f"the opposite sides and angles of the parallelogram are equal, and each diagonal bisects it")
+                half = next(f for f in P.facts_of(k.value) if f[0] == "=" and all(x.startswith("t:") for sd in f[1:] for x in sd)
+                            and all(X in x and Z in x for sd in f[1:] for x in sd))
+                t.step("g.state", [pick(k, half)], f"the diagonal {X}{Z}, the straight line through E, bisects the parallelogram")
+                t.case = "E on a diagonal"
+                return g, [("through_the_centre", t)]
+        a_, b_, c_, d_ = first
+        A, B, C, D = (pts[k] for k in (a_, b_, c_, d_))
+        t.step("g.join", [A, C], f"join a diagonal, {a_}{c_}", free="either diagonal: AC or BD, the same argument with B, D for A, C")
+        O = t.tool("c.I10", [A, C], "O", f"bisect the diagonal {a_}{c_} at O")
+        eAO = pick(O, eq([seg(a_, "O")], [seg(c_, "O")]))
+        secs = [a_ + "O" + b_, b_ + "O" + c_, c_ + "O" + d_, d_ + "O" + a_]
+        sec = t.step("rec.sector", [O, Ee, A, B, C, D], "",
+                     decision=(secs, f"which of the angles {', '.join(secs[:3])}, {secs[3]} the straight line OE falls in")).value
+        # the side through the diagonal's first end that the line EO cuts, and
+        # its opposite through the other end
+        P2, P4 = (b_, d_) if sec in (secs[0], secs[2]) else (d_, b_)
+        t.steps[-1]["reason"] = f"OE falls in the angle {sec}"
+        # where the line EO meets each side, recognized before it is drawn (trace
+        # review 6 S2): at E itself when E is on that side (note 60)
+        X = line_meet(t, Ee, O, A, pts[P2], "X", data=dref)
+        wX = next(st for st in reversed(t.steps) if st["rule"] == "rec.meets")["result"]
+        Y = line_meet(t, Ee, O, C, pts[P4], "Y", data=dref)
+        wY = next(st for st in reversed(t.steps) if st["rule"] == "rec.meets")["result"]
+        x_, y_ = X.value["pt"], Y.value["pt"]
+        pg = t.g("h1")
+        pr = t.step("def.parallelogram", [pg], f"{a_}{P2} is parallel to {P4}{c_}, the opposite side", result=P.par(a_ + P2, c_ + P4))
+        a1 = t.step("I.29.alt", [pr, X, pts[P2], pts[P4], Y, A, C], f"{a_}{c_} falls on the parallels {a_}{P2} and {c_}{P4}: the alternate angles {x_}{a_}{c_} and {a_}{c_}{y_} are equal")
+        a2 = t.step("fig.same_angle", [C, A, X, O], f"O is on {a_}{c_}, so the angle {x_}{a_}O is the angle {x_}{a_}{c_}")
+        a3 = t.step("fig.same_angle", [A, C, Y, O], f"O is on {c_}{a_}, so the angle {y_}{c_}O is the angle {y_}{c_}{a_}")
+        a4 = t.step("ax.trans", [a2, a1], f"so the angle {x_}{a_}O equals the angle {a_}{c_}{y_}")
+        eXAO = t.step("ax.trans", [a4, a3], f"and so equals the angle {y_}{c_}O")
+        eAOX = t.step("I.15", [X, Y, A, C, O], f"{x_}{y_} and {a_}{c_} cut at O: the vertical angles {x_}O{a_} and {y_}O{c_} are equal")
+        k1 = t.step("I.26", [eXAO, eAOX, eAO, A, O, X, C, O, Y], f"the triangles {a_}O{x_} and {c_}O{y_} have two angles equal and the side {a_}O, between them, equal to {c_}O: O{x_} equals O{y_}")
+        k2 = t.step("I.4", [eAO, pick(k1, eq([seg("O", x_)], [seg("O", y_)])), eAOX], f"{a_}O, O{x_} equal {c_}O, O{y_} and contain equal angles: the triangles {a_}O{x_} and {c_}O{y_} are equal")
+        tAOX = pick(k2, eq([tri(a_, "O", x_)], [tri(c_, "O", y_)]))
+        halves = t.step("I.34", [pg], f"the diagonal {a_}{c_} bisects the parallelogram")
+        d1 = pick(halves, eq([tri(a_, b_, c_)], [tri(a_, c_, d_)]))
+        b1 = t.step("fig.area_split", [A, pts[P2], C, X, O], f"{x_}O cuts the triangle {a_}{P2}{c_} into {a_}{x_}O and {x_}{P2}{c_}O")
+        b2 = t.step("fig.area_split", [X, pts[P2], C, Y, O, C], f"O{c_} cuts {x_}{P2}{c_}{y_} into {x_}{P2}{c_}O and O{c_}{y_}")
+        b3 = t.step("ax.subst", [b2, tAOX], f"put {a_}O{x_} for its equal {c_}O{y_}", out=tri(c_, "O", y_))
+        b4 = t.step("ax.subst", [b3, b1], f"{x_}{P2}{c_}O and {a_}O{x_} together make the triangle {a_}{P2}{c_}")
+        c1 = t.step("fig.area_split", [C, pts[P4], A, Y, O], f"{y_}O cuts the triangle {c_}{P4}{a_} into {c_}{y_}O and {y_}{P4}{a_}O")
+        c2 = t.step("fig.area_split", [Y, pts[P4], A, X, O, A], f"O{a_} cuts {y_}{P4}{a_}{x_} into {y_}{P4}{a_}O and O{a_}{x_}")
+        c3 = t.step("ax.subst", [c2, tAOX], f"put {c_}O{y_} for its equal {a_}O{x_}", out=tri(a_, "O", x_))
+        c4 = t.step("ax.subst", [c3, c1], f"{y_}{P4}{a_}O and {c_}O{y_} together make the triangle {c_}{P4}{a_}")
+        e1 = t.step("ax.trans", [b4, d1], f"{x_}{P2}{c_}{y_} equals the triangle {a_}{P2}{c_}, which is half the parallelogram")
+        t.step("ax.trans", [e1, c4], f"and {y_}{P4}{a_}{x_} equals the other half: the line {x_}{y_} divides the parallelogram into equal parts")
+        t.case = f"E off the diagonals; EO meets {a_}{P2} {wX.split(', ')[0]}, {c_}{P4} {wY.split(', ')[0]}"
+        return g, [("through_the_centre", t)]
+
+    # either diagonal serves (a free choice, note 61 F3): the method takes AC,
+    # or BD where a reading it makes with AC is within the margin, so that its
+    # free choice removes its own failure (note 64 J6, note 65 K1)
+    try:
+        return build(("A", "B", "C", "D"))
+    except ValueError:
+        return build(("B", "C", "D", "A"))
 
 
 # ---------------------------------------------------------------- parallels_equal_inclinations
@@ -2208,17 +2263,22 @@ def _snap_about(p):
     produced, and the problem states it (note 61 F2). Two such pairs snap
     together; a line within the margin of two others' parts produced cannot
     be shown (note 62 G4)."""
-    names_, th = _about_names(p)
-    n = len(th)
-    pairs = [(i, j) for j in range(n) for i in range(j) if P.within_margin(_opposite_gap(th, i, j))]
-    used = [x for pr in pairs for x in pr]
-    if len(used) != len(set(used)):
-        raise OutsideBox("a line is within the margin of the parts produced of two others: their joint relation is degenerate (note 62 G4)")
     on = []
-    for i, j in pairs:
-        key = next(f"th{q + 1}" for q in range(p["k"]) if p[f"th{q + 1}"] % 360 == th[j])
-        p[key] = (th[i] + 180) % 360
-        on.append(names_[i] + "B" + names_[j])
+    for _ in range(p["k"]):
+        # closed (note 70 L2): measured again after each snap
+        names_, th = _about_names(p)
+        n = len(th)
+        pairs = [(i, j) for j in range(n) for i in range(j) if P.within_margin(_opposite_gap(th, i, j))]
+        used = [x for pr in pairs for x in pr]
+        if len(used) != len(set(used)):
+            raise OutsideBox("a line is within the margin of the parts produced of two others: their joint relation is degenerate (note 62 G4)")
+        todo = [(i, j) for i, j in pairs if _opposite_gap(th, i, j) > 1e-9]
+        on = [names_[i] + "B" + names_[j] for i, j in pairs]
+        if not todo:
+            break
+        for i, j in todo:
+            key = next(f"th{q + 1}" for q in range(p["k"]) if p[f"th{q + 1}"] % 360 == th[j])
+            p[key] = (th[i] + 180) % 360
     if on:
         p["on"] = on
     else:

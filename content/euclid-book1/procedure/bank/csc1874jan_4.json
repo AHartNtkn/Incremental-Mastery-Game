@@ -57,7 +57,7 @@
  "traces": [
   {
    "method": "angle_sums",
-   "case": "the bisectors meet beyond K, beyond L",
+   "case": "the bisectors meet between A and K, between B and L",
    "steps": [
     {
      "id": "s1",
@@ -70,8 +70,8 @@
      "result": {
       "pt": "K",
       "at": [
-       0.393739070672,
-       0.3903057157
+       0.685312785691,
+       0.617959593114
       ],
       "facts": [
        [
@@ -110,8 +110,8 @@
      "result": {
       "pt": "L",
       "at": [
-       0.635406867701,
-       0.37909435382
+       0.502385619665,
+       0.490110741932
       ],
       "facts": [
        [
@@ -150,8 +150,8 @@
       "given:B",
       "step:s2"
      ],
-     "result": "beyond K, beyond L",
-     "reason": "the straight line AK meets BL beyond K, beyond L",
+     "result": "between A and K, between B and L",
+     "reason": "the straight line AK meets BL between A and K, between B and L",
      "kind": "decision",
      "options": [
       "between A and K, between B and L",
@@ -192,22 +192,6 @@
     },
     {
      "id": "s5",
-     "rule": "g.produce",
-     "inputs": [
-      "step:s4",
-      "given:A",
-      "step:s1"
-     ],
-     "result": {
-      "ray": [
-       "A",
-       "K"
-      ]
-     },
-     "reason": "produce AK beyond K, towards BL"
-    },
-    {
-     "id": "s6",
      "rule": "g.join",
      "inputs": [
       "given:B",
@@ -219,27 +203,11 @@
      "reason": "join BL"
     },
     {
-     "id": "s7",
-     "rule": "g.produce",
-     "inputs": [
-      "step:s6",
-      "given:B",
-      "step:s2"
-     ],
-     "result": {
-      "ray": [
-       "B",
-       "L"
-      ]
-     },
-     "reason": "produce BL beyond L"
-    },
-    {
-     "id": "s8",
+     "id": "s6",
      "rule": "g.mark",
      "inputs": [
+      "step:s4",
       "step:s5",
-      "step:s7",
       "given:A",
       "step:s1",
       "given:B",
@@ -253,29 +221,23 @@
       ],
       "on": [
        {
-        "ray": [
-         "A",
-         "K"
-        ]
+        "seg": "AK"
        },
        {
-        "ray": [
-         "B",
-         "L"
-        ]
+        "seg": "BL"
        }
       ]
      },
      "reason": "mark O where the two bisectors meet"
     },
     {
-     "id": "s9",
+     "id": "s7",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s1",
       "given:A",
       "given:D",
-      "step:s8"
+      "step:s6"
      ],
      "result": [
       "=",
@@ -291,6 +253,7 @@
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.15",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
@@ -306,13 +269,13 @@
      }
     },
     {
-     "id": "s10",
+     "id": "s8",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s1",
       "given:A",
       "given:B",
-      "step:s8"
+      "step:s6"
      ],
      "result": [
       "=",
@@ -328,6 +291,83 @@
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s9",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s1#0",
+      "step:s7"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAK"
+      ],
+      [
+       "a:DAO"
+      ]
+     ],
+     "reason": "put DAO for DAK",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s10",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s9",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAO"
+      ],
+      [
+       "a:DAO"
+      ]
+     ],
+     "reason": "put OAB for KAB: the angles DAO and OAB are equal",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
@@ -346,25 +386,28 @@
     },
     {
      "id": "s11",
-     "rule": "ax.subst",
+     "rule": "fig.same_angle",
      "inputs": [
-      "step:s1#0",
-      "step:s9"
+      "step:s2",
+      "given:B",
+      "given:A",
+      "step:s6"
      ],
      "result": [
       "=",
       [
-       "a:BAK"
+       "a:ABL"
       ],
       [
-       "a:DAO"
+       "a:ABO"
       ]
      ],
-     "reason": "put DAO for DAK",
+     "reason": "O is on BL, so the angle ABO is the angle ABL",
      "pick": {
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.15",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
@@ -383,25 +426,28 @@
     },
     {
      "id": "s12",
-     "rule": "ax.subst",
+     "rule": "fig.same_angle",
      "inputs": [
-      "step:s11",
-      "step:s10"
+      "step:s2",
+      "given:B",
+      "given:C",
+      "step:s6"
      ],
      "result": [
       "=",
       [
-       "a:BAO"
+       "a:CBL"
       ],
       [
-       "a:DAO"
+       "a:CBO"
       ]
      ],
-     "reason": "put OAB for KAB: the angles DAO and OAB are equal",
+     "reason": "and the angle OBC is the angle LBC",
      "pick": {
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.15",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
@@ -420,27 +466,26 @@
     },
     {
      "id": "s13",
-     "rule": "fig.same_angle",
+     "rule": "ax.subst",
      "inputs": [
-      "step:s2",
-      "given:B",
-      "given:A",
-      "step:s8"
+      "step:s2#0",
+      "step:s11"
      ],
      "result": [
       "=",
       [
-       "a:ABL"
+       "a:ABO"
       ],
       [
-       "a:ABO"
+       "a:CBL"
       ]
      ],
-     "reason": "O is on BL, so the angle ABO is the angle ABL",
+     "reason": "put ABO for ABL",
      "pick": {
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.15",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
@@ -459,27 +504,26 @@
     },
     {
      "id": "s14",
-     "rule": "fig.same_angle",
+     "rule": "ax.subst",
      "inputs": [
-      "step:s2",
-      "given:B",
-      "given:C",
-      "step:s8"
+      "step:s13",
+      "step:s12"
      ],
      "result": [
       "=",
       [
-       "a:CBL"
+       "a:ABO"
       ],
       [
        "a:CBO"
       ]
      ],
-     "reason": "and the angle OBC is the angle LBC",
+     "reason": "put OBC for LBC: the angles ABO and OBC are equal",
      "pick": {
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.15",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
@@ -498,25 +542,29 @@
     },
     {
      "id": "s15",
-     "rule": "ax.subst",
+     "rule": "fig.ang_sum",
      "inputs": [
-      "step:s2#0",
-      "step:s13"
+      "given:D",
+      "given:A",
+      "given:B",
+      "step:s6"
      ],
      "result": [
       "=",
       [
-       "a:ABO"
+       "a:BAD"
       ],
       [
-       "a:CBL"
+       "a:BAO",
+       "a:DAO"
       ]
      ],
-     "reason": "put ABO for ABL",
+     "reason": "AO lies inside the angle DAB, so that angle is made up of DAO and OAB",
      "pick": {
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.15",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
@@ -538,22 +586,24 @@
      "rule": "ax.subst",
      "inputs": [
       "step:s15",
-      "step:s14"
+      "step:s10"
      ],
      "result": [
       "=",
       [
-       "a:ABO"
+       "a:BAD"
       ],
       [
-       "a:CBO"
+       "a:BAO",
+       "a:BAO"
       ]
      ],
-     "reason": "put OBC for LBC: the angles ABO and OBC are equal",
+     "reason": "put OAB for its equal DAO: the angle DAB is twice the angle OAB",
      "pick": {
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.15",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
@@ -574,26 +624,27 @@
      "id": "s17",
      "rule": "fig.ang_sum",
      "inputs": [
-      "given:D",
       "given:A",
       "given:B",
-      "step:s8"
+      "given:C",
+      "step:s6"
      ],
      "result": [
       "=",
       [
-       "a:BAD"
+       "a:ABC"
       ],
       [
-       "a:BAO",
-       "a:DAO"
+       "a:ABO",
+       "a:CBO"
       ]
      ],
-     "reason": "AO lies inside the angle DAB, so that angle is made up of DAO and OAB",
+     "reason": "BO lies inside the angle ABC, so that angle is made up of ABO and OBC",
      "pick": {
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.15",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
@@ -615,23 +666,24 @@
      "rule": "ax.subst",
      "inputs": [
       "step:s17",
-      "step:s12"
+      "step:s14"
      ],
      "result": [
       "=",
       [
-       "a:BAD"
+       "a:ABC"
       ],
       [
-       "a:BAO",
-       "a:BAO"
+       "a:ABO",
+       "a:ABO"
       ]
      ],
-     "reason": "put OAB for its equal DAO: the angle DAB is twice the angle OAB",
+     "reason": "put ABO for its equal OBC: the angle ABC is twice the angle ABO",
      "pick": {
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.15",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
@@ -650,84 +702,6 @@
     },
     {
      "id": "s19",
-     "rule": "fig.ang_sum",
-     "inputs": [
-      "given:A",
-      "given:B",
-      "given:C",
-      "step:s8"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ABC"
-      ],
-      [
-       "a:ABO",
-       "a:CBO"
-      ]
-     ],
-     "reason": "BO lies inside the angle ABC, so that angle is made up of ABO and OBC",
-     "pick": {
-      "goal": "=:a",
-      "menu": [
-       "I.13",
-       "I.32.cor1",
-       "I.32.ext",
-       "I.32.sum",
-       "ax.add",
-       "ax.common",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I11",
-       "c.I12",
-       "c.I9",
-       "fig.ang_sum",
-       "fig.same_angle"
-      ]
-     }
-    },
-    {
-     "id": "s20",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s19",
-      "step:s16"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ABC"
-      ],
-      [
-       "a:ABO",
-       "a:ABO"
-      ]
-     ],
-     "reason": "put ABO for its equal OBC: the angle ABC is twice the angle ABO",
-     "pick": {
-      "goal": "=:a",
-      "menu": [
-       "I.13",
-       "I.32.cor1",
-       "I.32.ext",
-       "I.32.sum",
-       "ax.add",
-       "ax.common",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I11",
-       "c.I12",
-       "c.I9",
-       "fig.ang_sum",
-       "fig.same_angle"
-      ]
-     }
-    },
-    {
-     "id": "s21",
      "rule": "I.32.cor1",
      "inputs": [
       "given:A",
@@ -763,6 +737,7 @@
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.15",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
@@ -780,10 +755,10 @@
      }
     },
     {
-     "id": "s22",
+     "id": "s20",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s21"
+      "step:s19"
      ],
      "result": [
       "=",
@@ -805,6 +780,7 @@
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.15",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
@@ -823,11 +799,11 @@
      }
     },
     {
-     "id": "s23",
+     "id": "s21",
      "rule": "ax.subst",
      "inputs": [
-      "step:s22",
-      "step:s18"
+      "step:s20",
+      "step:s16"
      ],
      "result": [
       "=",
@@ -850,6 +826,7 @@
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.15",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
@@ -869,11 +846,11 @@
      }
     },
     {
-     "id": "s24",
+     "id": "s22",
      "rule": "ax.subst",
      "inputs": [
-      "step:s23",
-      "step:s20"
+      "step:s21",
+      "step:s18"
      ],
      "result": [
       "=",
@@ -897,6 +874,7 @@
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.15",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
@@ -916,10 +894,10 @@
      }
     },
     {
-     "id": "s25",
+     "id": "s23",
      "rule": "I.32.sum",
      "inputs": [
-      "step:s8",
+      "step:s6",
       "given:A",
       "given:B"
      ],
@@ -940,6 +918,7 @@
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.15",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
@@ -959,10 +938,10 @@
      }
     },
     {
-     "id": "s26",
+     "id": "s24",
      "rule": "ax.doubles",
      "inputs": [
-      "step:s25"
+      "step:s23"
      ],
      "result": [
       "=",
@@ -986,6 +965,7 @@
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.15",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
@@ -1005,11 +985,11 @@
      }
     },
     {
-     "id": "s27",
+     "id": "s25",
      "rule": "ax.trans",
      "inputs": [
-      "step:s24",
-      "step:s26"
+      "step:s22",
+      "step:s24"
      ],
      "result": [
       "=",
@@ -1035,6 +1015,7 @@
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.15",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",
@@ -1055,10 +1036,10 @@
      }
     },
     {
-     "id": "s28",
+     "id": "s26",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s27"
+      "step:s25"
      ],
      "result": [
       "=",
@@ -1076,6 +1057,7 @@
       "goal": "=:a",
       "menu": [
        "I.13",
+       "I.15",
        "I.32.cor1",
        "I.32.ext",
        "I.32.sum",

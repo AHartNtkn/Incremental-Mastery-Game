@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **70**.
+Next free number: **72**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -73,6 +73,8 @@ Next free number: **70**.
 | [40](40-worked-solution-rules-review.md) | Claude's review | Applied | §7.16 rules 8–13; `procedure/check.py`, gate G10. |
 | [43](43-open-problem-declaring-the-base.md) | Question | Answered | Common base and placement without learner data. |
 | [43 resolution](43-declaring-the-base-resolution.md) | Answer | Applied | Note 15 §7.15 item 6 and §7.8 item 4; `procedure/check.py` (B = direct gesture primitives). Placement (Q3) not built. |
+| [70](70-items-figure-closed-snaps-and-stop-grids-resolution.md) | Claude's research | Applied | The item's figure is note 59 D1's (the givens, what the hypothesis draws, the points the conclusion names, and a unique answer), built from each family's construction; a snap is closed (every declared relation is measured again after it, and snaps jointly or is left out); a snap's move is measured on the figure the reader is shown; a relation is snapped by the measure of the form its statement gives it, with the readings it bounds charged to it; edge grids cover every stated bound of the box, 500 draws within three margins of each. |
+| [71](71-a-figures-inside-resolution.md) | Claude's research | Applied | A figure the statement speaks of by its area (compared, or divided by a line) is read by its depth, the largest distance an inside point can keep from every side; where that is within the margin no point can be read inside it, and the box leaves the configuration out. |
 
 ## Interfaces
 
