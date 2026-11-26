@@ -2544,7 +2544,8 @@ class RoundCards:
                 if k == 3:
                     # the last card left is the only one that can go here: no rival, no step (LOG items 26, 81)
                     return [cref]
-                d = t.step("card.put", [cref, *lic, *free], f"put the {c} in {where}" + ("" if tight_lo or tight_hi else ": the number is already inside the range, so the card fits"))
+                lrefs = [t.g("cards")[cards.index(x)] for x in left]
+                d = t.step("card.put", [cref, *lrefs, *lic, *free], f"put the {c} in {where}" + ("" if tight_lo or tight_hi else ": the number is already inside the range, so the card fits"))
                 # does each bound still bind the places below? only while the digits so far equal its digits (LOG item 48)
                 bopts = (["still binds", "no longer binds"], "the card equals the bound's digit in this place")
                 nlo, nhi = tight_lo and rl.value == "=", tight_hi and rh.value == "="
@@ -2561,9 +2562,9 @@ class RoundCards:
                            f"{c} is less than {H[pk].value}: the number is below {hi.value:,} whatever comes next", bopts)
                     if not nhi:
                         nfree.append(bh)
-                rest = place(k + 1, picked + [d], nlo, nhi, nfree)
+                rest = place(k + 1, picked + [d[0]], nlo, nhi, nfree)
                 if rest is not None:
-                    return [d] + rest
+                    return [d[0]] + rest
             return None
 
         tight_hi, free = True, []

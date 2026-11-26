@@ -54,6 +54,18 @@ describe("compiled items (note 56 §4)", () => {
     expect(linearExtensions(methods[1]).length).toBe(2);
   });
 
+  it("offers a step that follows a decision only after the decision (after)", () => {
+    const p2: BankProblem = { ...problem, id: "q2", traces: [{ method: "columns", steps: [
+      { id: "s1", rule: "add.ones", inputs: ["given:a#1", "given:b#1"], result: 12, reason: "add the ones" },
+      { id: "s2", rule: "add.decide_carry", kind: "decision", inputs: ["step:s1"], result: "carry", options: ["carry", "no carry"], feature: "f", reason: "12 is 10 or more" },
+      { id: "s3", rule: "add.tens", inputs: ["given:a#0", "given:b#0"], result: 60, reason: "the tens", after: ["step:s2"] },
+      { id: "s4", rule: "write.two", inputs: ["step:s3", "step:s1"], result: 72, reason: "write it" },
+    ] }] };
+    const c = compileItem(p2, tr, kit, opts);
+    const exts = linearExtensions(c.methods[0]).map((o) => o.map((sig) => c.methods[0].steps.find((s) => s.sig === sig)!.rule));
+    expect(exts).toEqual([["add.ones", "add.decide_carry", "add.tens", "write.two"]]);
+  });
+
   it("takes every mode and template from the translation record", () => {
     for (const sp of catalog.specs.values()) {
       expect(sp.mode).toBe(tr.types[sp.unit].mode);

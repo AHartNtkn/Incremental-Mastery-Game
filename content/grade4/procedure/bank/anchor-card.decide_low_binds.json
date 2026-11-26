@@ -1,7 +1,7 @@
 {
- "id": "anchor-card.decide_high_binds",
- "family": "step:card.decide_high_binds",
- "numbers": "written (the inputs of MCAS-2026-12a step s21)",
+ "id": "anchor-card.decide_low_binds",
+ "family": "step:card.decide_low_binds",
+ "numbers": "written (the inputs of GEN-round_cards-card.decide_places_free step s26)",
  "params": {},
  "givens": {
   "in0": "="
@@ -13,12 +13,12 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "card.decide_high_binds",
+     "rule": "card.decide_low_binds",
      "inputs": [
       "given:in0"
      ],
      "result": "still binds",
-     "reason": "the card equals the greatest number's digit here: that bound still limits the next place",
+     "reason": "the card equals the least number's digit here: that bound still limits the next place",
      "kind": "decision",
      "options": [
       "still binds",
@@ -29,5 +29,5 @@
    ]
   }
  ],
- "written_anchor": "card.decide_high_binds"
+ "written_anchor": "card.decide_low_binds"
 }

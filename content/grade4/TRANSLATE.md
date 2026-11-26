@@ -116,8 +116,8 @@ result is 435 or more.
 
 **By enumeration.** `certify.py` runs the draw with a random source that
 visits every sequence of choices: every value of `randint`, `choice`,
-`sample` and `shuffle`, and a value below and one above every threshold
-of `random()`. For every instance it writes the worked solutions, checks
+`sample` and `shuffle` (draws do not call `random()`, so every choice
+path is a finite sequence of uniform choices). For every instance it writes the worked solutions, checks
 the answer and counts the responses at every commit. The checker must
 also refuse at least one wrong answer near the right one; a checker that
 accepts them all fails the family. Evidence is floored to six places, so
@@ -136,6 +136,12 @@ is unchanged. The bound is 0.5, and e\* ≤ 0.5 because every binary
 decision's best template has m = 2. A proof may instead show the least e
 over Θ exactly and name a witness that attains it. The certificate marks
 which values are exact, attained or bounds.
+
+**Every step type the support uses has a sampled problem.** Σ_D is
+taken over the whole support (note 15 §7.3). An instance whose worked
+solution uses a step type no sampled problem shows fails the
+certificate, and the bank is extended by the generator
+(`tools/extend.py`, LOG item 87), never the support narrowed.
 
 **The sampled problems.** The bank estimates the target distribution
 (§7.2), so every sampled problem of a family must be an instance of its

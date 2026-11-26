@@ -1,0 +1,639 @@
+{
+ "id": "GEN-round_cards-card.decide_too_small",
+ "family": "round_cards",
+ "numbers": "generated to extend the bank (note 15 §7.3 step 1): it shows card.decide_too_small",
+ "params": {
+  "unit": 100,
+  "want": "least"
+ },
+ "givens": {
+  "cards": [
+   1,
+   7,
+   9,
+   0
+  ],
+  "target": 9100,
+  "unit": 100,
+  "want": "least"
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s46",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.half_unit",
+     "inputs": [
+      "given:unit"
+     ],
+     "result": 50,
+     "reason": "half of 100 is 50"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.split",
+     "inputs": [
+      "given:target"
+     ],
+     "result": [
+      0,
+      0,
+      1,
+      9
+     ],
+     "reason": "write the target, 9,100, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1"
+     ],
+     "result": [
+      0,
+      5
+     ],
+     "reason": "write half the unit, 50, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.all_zero",
+     "inputs": [
+      "step:s2#0",
+      "step:s3#0"
+     ],
+     "result": 0,
+     "reason": "every digit in the ones is 0: write 0"
+    },
+    {
+     "id": "s5",
+     "rule": "sub.decide_regroup",
+     "inputs": [
+      "step:s2#1",
+      "step:s3#1"
+     ],
+     "result": "regroup",
+     "reason": "0 is less than 5, so take a ten from the next place",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.decide_lend_here",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": "take one here",
+     "reason": "the hundreds hold 1: take one here",
+     "kind": "decision",
+     "options": [
+      "look further left",
+      "take one here"
+     ],
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "rule": "sub.lend",
+     "inputs": [
+      "step:s2#2"
+     ],
+     "result": 0,
+     "reason": "take one from the hundreds: 1 becomes 0",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "pv.add_ten",
+     "inputs": [
+      "step:s2#1"
+     ],
+     "result": 10,
+     "reason": "the ten you took joins the tens: 0 becomes 10"
+    },
+    {
+     "id": "s9",
+     "rule": "sub.fact",
+     "inputs": [
+      "step:s8",
+      "step:s3#1"
+     ],
+     "result": 5,
+     "reason": "subtract the tens digits: 10 − 5"
+    },
+    {
+     "id": "s10",
+     "rule": "copy",
+     "inputs": [
+      "step:s7"
+     ],
+     "result": 0,
+     "reason": "nothing else in the hundreds: bring the 0 down"
+    },
+    {
+     "id": "s11",
+     "rule": "copy",
+     "inputs": [
+      "step:s2#3"
+     ],
+     "result": 9,
+     "reason": "nothing else in the thousands: bring the 9 down"
+    },
+    {
+     "id": "s12",
+     "rule": "pv.combine",
+     "inputs": [
+      "given:target",
+      "step:s1"
+     ],
+     "result": 9150,
+     "reason": "no two of them share a place: write each digit in its place, 9,150"
+    },
+    {
+     "id": "s13",
+     "rule": "cnt.prev",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 9149,
+     "reason": "9,150 already rounds up to the next 100; the largest that rounds to 9,100 is 9,149"
+    },
+    {
+     "id": "s14",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": [
+      9,
+      4,
+      1,
+      9
+     ],
+     "reason": "write the greatest number in the range, 9,149, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s15",
+     "rule": "card.smallest_left",
+     "inputs": [
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#2",
+      "given:cards#3"
+     ],
+     "result": 0,
+     "reason": "the smallest card not yet tried here: 0"
+    },
+    {
+     "id": "s16",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#3",
+      "step:s11"
+     ],
+     "result": "<",
+     "reason": "0 against 9, the thousands of 9,050"
+    },
+    {
+     "id": "s17",
+     "rule": "card.decide_too_small",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": "too small",
+     "reason": "0 is less than 9: the number would be below 9,050",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too small"
+     ],
+     "feature": "the card is at least the digit of the least number in this place"
+    },
+    {
+     "id": "s18",
+     "rule": "card.smallest_left",
+     "inputs": [
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#2"
+     ],
+     "result": 1,
+     "reason": "the smallest card not yet tried here: 1",
+     "after": [
+      "step:s17"
+     ]
+    },
+    {
+     "id": "s19",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#0",
+      "step:s11"
+     ],
+     "result": "<",
+     "reason": "1 against 9, the thousands of 9,050"
+    },
+    {
+     "id": "s20",
+     "rule": "card.decide_too_small",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": "too small",
+     "reason": "1 is less than 9: the number would be below 9,050",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too small"
+     ],
+     "feature": "the card is at least the digit of the least number in this place"
+    },
+    {
+     "id": "s21",
+     "rule": "card.smallest_left",
+     "inputs": [
+      "given:cards#1",
+      "given:cards#2"
+     ],
+     "result": 7,
+     "reason": "the smallest card not yet tried here: 7",
+     "after": [
+      "step:s20"
+     ]
+    },
+    {
+     "id": "s22",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#1",
+      "step:s11"
+     ],
+     "result": "<",
+     "reason": "7 against 9, the thousands of 9,050"
+    },
+    {
+     "id": "s23",
+     "rule": "card.decide_too_small",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": "too small",
+     "reason": "7 is less than 9: the number would be below 9,050",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too small"
+     ],
+     "feature": "the card is at least the digit of the least number in this place"
+    },
+    {
+     "id": "s24",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#2",
+      "step:s11"
+     ],
+     "result": "=",
+     "reason": "9 against 9, the thousands of 9,050",
+     "after": [
+      "step:s23"
+     ]
+    },
+    {
+     "id": "s25",
+     "rule": "card.decide_fits_low",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": "it fits",
+     "reason": "9 is not less than 9",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too small"
+     ],
+     "feature": "the card is at least the digit of the least number in this place"
+    },
+    {
+     "id": "s26",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#2",
+      "step:s14#3"
+     ],
+     "result": "=",
+     "reason": "9 against 9, the thousands of 9,149",
+     "after": [
+      "step:s25"
+     ]
+    },
+    {
+     "id": "s27",
+     "rule": "card.decide_fits_high",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": "it fits",
+     "reason": "9 is not more than 9",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too big"
+     ],
+     "feature": "the card is at most the digit of the greatest number in this place"
+    },
+    {
+     "id": "s28",
+     "rule": "card.put",
+     "inputs": [
+      "given:cards#2",
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#2",
+      "given:cards#3",
+      "step:s25",
+      "step:s27"
+     ],
+     "result": [
+      9,
+      0
+     ],
+     "reason": "put the 9 in the thousands"
+    },
+    {
+     "id": "s29",
+     "rule": "card.decide_low_binds",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": "still binds",
+     "reason": "9 equals 9: the least number still limits the next place",
+     "kind": "decision",
+     "options": [
+      "still binds",
+      "no longer binds"
+     ],
+     "feature": "the card equals the bound's digit in this place"
+    },
+    {
+     "id": "s30",
+     "rule": "card.decide_high_binds",
+     "inputs": [
+      "step:s26"
+     ],
+     "result": "still binds",
+     "reason": "9 equals 9: the greatest number still limits the next place",
+     "kind": "decision",
+     "options": [
+      "still binds",
+      "no longer binds"
+     ],
+     "feature": "the card equals the bound's digit in this place",
+     "after": [
+      "step:s29"
+     ]
+    },
+    {
+     "id": "s31",
+     "rule": "card.smallest_left",
+     "inputs": [
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#3"
+     ],
+     "result": 0,
+     "reason": "the smallest card not yet tried here: 0",
+     "after": [
+      "step:s30"
+     ]
+    },
+    {
+     "id": "s32",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#3",
+      "step:s10"
+     ],
+     "result": "=",
+     "reason": "0 against 0, the hundreds of 9,050"
+    },
+    {
+     "id": "s33",
+     "rule": "card.decide_fits_low",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": "it fits",
+     "reason": "0 is not less than 0",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too small"
+     ],
+     "feature": "the card is at least the digit of the least number in this place"
+    },
+    {
+     "id": "s34",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#3",
+      "step:s14#2"
+     ],
+     "result": "<",
+     "reason": "0 against 1, the hundreds of 9,149",
+     "after": [
+      "step:s33"
+     ]
+    },
+    {
+     "id": "s35",
+     "rule": "card.decide_fits_high",
+     "inputs": [
+      "step:s34"
+     ],
+     "result": "it fits",
+     "reason": "0 is not more than 1",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too big"
+     ],
+     "feature": "the card is at most the digit of the greatest number in this place"
+    },
+    {
+     "id": "s36",
+     "rule": "card.put",
+     "inputs": [
+      "given:cards#3",
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#3",
+      "step:s33",
+      "step:s35"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "put the 0 in the hundreds"
+    },
+    {
+     "id": "s37",
+     "rule": "card.decide_low_binds",
+     "inputs": [
+      "step:s32"
+     ],
+     "result": "still binds",
+     "reason": "0 equals 0: the least number still limits the next place",
+     "kind": "decision",
+     "options": [
+      "still binds",
+      "no longer binds"
+     ],
+     "feature": "the card equals the bound's digit in this place"
+    },
+    {
+     "id": "s38",
+     "rule": "card.decide_high_free",
+     "inputs": [
+      "step:s34"
+     ],
+     "result": "no longer binds",
+     "reason": "0 is less than 1: the number is below 9,149 whatever comes next",
+     "kind": "decision",
+     "options": [
+      "still binds",
+      "no longer binds"
+     ],
+     "feature": "the card equals the bound's digit in this place",
+     "after": [
+      "step:s37"
+     ]
+    },
+    {
+     "id": "s39",
+     "rule": "card.smallest_left",
+     "inputs": [
+      "given:cards#0",
+      "given:cards#1"
+     ],
+     "result": 1,
+     "reason": "the smallest card not yet tried here: 1",
+     "after": [
+      "step:s38"
+     ]
+    },
+    {
+     "id": "s40",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#0",
+      "step:s9"
+     ],
+     "result": "<",
+     "reason": "1 against 5, the tens of 9,050"
+    },
+    {
+     "id": "s41",
+     "rule": "card.decide_too_small",
+     "inputs": [
+      "step:s40"
+     ],
+     "result": "too small",
+     "reason": "1 is less than 5: the number would be below 9,050",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too small"
+     ],
+     "feature": "the card is at least the digit of the least number in this place"
+    },
+    {
+     "id": "s42",
+     "rule": "cmp.digits",
+     "inputs": [
+      "given:cards#1",
+      "step:s9"
+     ],
+     "result": ">",
+     "reason": "7 against 5, the tens of 9,050",
+     "after": [
+      "step:s41"
+     ]
+    },
+    {
+     "id": "s43",
+     "rule": "card.decide_fits_low",
+     "inputs": [
+      "step:s42"
+     ],
+     "result": "it fits",
+     "reason": "7 is not less than 5",
+     "kind": "decision",
+     "options": [
+      "it fits",
+      "too small"
+     ],
+     "feature": "the card is at least the digit of the least number in this place"
+    },
+    {
+     "id": "s44",
+     "rule": "card.put",
+     "inputs": [
+      "given:cards#1",
+      "given:cards#0",
+      "given:cards#1",
+      "step:s43",
+      "step:s38"
+     ],
+     "result": [
+      7,
+      2
+     ],
+     "reason": "put the 7 in the tens"
+    },
+    {
+     "id": "s45",
+     "rule": "card.decide_low_free",
+     "inputs": [
+      "step:s42"
+     ],
+     "result": "no longer binds",
+     "reason": "7 is more than 5: the number is above 9,050 whatever comes next",
+     "kind": "decision",
+     "options": [
+      "still binds",
+      "no longer binds"
+     ],
+     "feature": "the card equals the bound's digit in this place"
+    },
+    {
+     "id": "s46",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s28#0",
+      "step:s36#0",
+      "step:s44#0",
+      "given:cards#0"
+     ],
+     "result": 9071,
+     "reason": "read the number off the chart: 9071",
+     "after": [
+      "step:s45"
+     ]
+    }
+   ]
+  }
+ ]
+}

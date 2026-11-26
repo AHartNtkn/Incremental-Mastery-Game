@@ -104,7 +104,10 @@
       "look further left",
       "take one here"
      ],
-     "feature": "the next place holds 0"
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s6"
+     ]
     },
     {
      "id": "s8",
@@ -113,7 +116,10 @@
       "step:s2#3"
      ],
      "result": 3,
-     "reason": "take one from the thousands: 4 becomes 3"
+     "reason": "take one from the thousands: 4 becomes 3",
+     "after": [
+      "step:s7"
+     ]
     },
     {
      "id": "s9",
@@ -209,7 +215,10 @@
       "step:s14#3"
      ],
      "result": "=",
-     "reason": "4 against 4, the thousands of 4,499"
+     "reason": "4 against 4, the thousands of 4,499",
+     "after": [
+      "step:s16"
+     ]
     },
     {
      "id": "s18",
@@ -231,10 +240,17 @@
      "rule": "card.put",
      "inputs": [
       "given:cards#2",
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#2",
+      "given:cards#3",
       "step:s16",
       "step:s18"
      ],
-     "result": 4,
+     "result": [
+      4,
+      0
+     ],
      "reason": "put the 4 in the thousands"
     },
     {
@@ -265,7 +281,10 @@
       "still binds",
       "no longer binds"
      ],
-     "feature": "the card equals the bound's digit in this place"
+     "feature": "the card equals the bound's digit in this place",
+     "after": [
+      "step:s20"
+     ]
     },
     {
      "id": "s22",
@@ -275,7 +294,10 @@
       "step:s14#2"
      ],
      "result": "<",
-     "reason": "0 against 4, the hundreds of 4,499"
+     "reason": "0 against 4, the hundreds of 4,499",
+     "after": [
+      "step:s21"
+     ]
     },
     {
      "id": "s23",
@@ -297,10 +319,16 @@
      "rule": "card.put",
      "inputs": [
       "given:cards#3",
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#3",
       "step:s23",
       "step:s20"
      ],
-     "result": 0,
+     "result": [
+      0,
+      1
+     ],
      "reason": "put the 0 in the hundreds"
     },
     {
@@ -323,19 +351,24 @@
      "rule": "card.put",
      "inputs": [
       "given:cards#0",
+      "given:cards#0",
+      "given:cards#1",
       "step:s20",
       "step:s25"
      ],
-     "result": 2,
+     "result": [
+      2,
+      2
+     ],
      "reason": "put the 2 in the tens: the number is already inside the range, so the card fits"
     },
     {
      "id": "s27",
      "rule": "pv.compose",
      "inputs": [
-      "step:s19",
-      "step:s24",
-      "step:s26",
+      "step:s19#0",
+      "step:s24#0",
+      "step:s26#0",
       "given:cards#1"
      ],
      "result": 4028,
@@ -432,7 +465,10 @@
       "look further left",
       "take one here"
      ],
-     "feature": "the next place holds 0"
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s6"
+     ]
     },
     {
      "id": "s8",
@@ -441,7 +477,10 @@
       "step:s2#3"
      ],
      "result": 3,
-     "reason": "take one from the thousands: 4 becomes 3"
+     "reason": "take one from the thousands: 4 becomes 3",
+     "after": [
+      "step:s7"
+     ]
     },
     {
      "id": "s9",
@@ -537,7 +576,10 @@
       "step:s14#3"
      ],
      "result": "=",
-     "reason": "4 against 4, the thousands of 4,499"
+     "reason": "4 against 4, the thousands of 4,499",
+     "after": [
+      "step:s16"
+     ]
     },
     {
      "id": "s18",
@@ -559,10 +601,17 @@
      "rule": "card.put",
      "inputs": [
       "given:cards#2",
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#2",
+      "given:cards#3",
       "step:s16",
       "step:s18"
      ],
-     "result": 4,
+     "result": [
+      4,
+      0
+     ],
      "reason": "put the 4 in the thousands"
     },
     {
@@ -593,7 +642,10 @@
       "still binds",
       "no longer binds"
      ],
-     "feature": "the card equals the bound's digit in this place"
+     "feature": "the card equals the bound's digit in this place",
+     "after": [
+      "step:s20"
+     ]
     },
     {
      "id": "s22",
@@ -603,7 +655,10 @@
       "step:s14#2"
      ],
      "result": "<",
-     "reason": "0 against 4, the hundreds of 4,499"
+     "reason": "0 against 4, the hundreds of 4,499",
+     "after": [
+      "step:s21"
+     ]
     },
     {
      "id": "s23",
@@ -625,10 +680,16 @@
      "rule": "card.put",
      "inputs": [
       "given:cards#3",
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#3",
       "step:s23",
       "step:s20"
      ],
-     "result": 0,
+     "result": [
+      0,
+      1
+     ],
      "reason": "put the 0 in the hundreds"
     },
     {
@@ -651,19 +712,24 @@
      "rule": "card.put",
      "inputs": [
       "given:cards#1",
+      "given:cards#0",
+      "given:cards#1",
       "step:s20",
       "step:s25"
      ],
-     "result": 8,
+     "result": [
+      8,
+      2
+     ],
      "reason": "put the 8 in the tens: the number is already inside the range, so the card fits"
     },
     {
      "id": "s27",
      "rule": "pv.compose",
      "inputs": [
-      "step:s19",
-      "step:s24",
-      "step:s26",
+      "step:s19#0",
+      "step:s24#0",
+      "step:s26#0",
       "given:cards#0"
      ],
      "result": 4082,
@@ -760,7 +826,10 @@
       "look further left",
       "take one here"
      ],
-     "feature": "the next place holds 0"
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s6"
+     ]
     },
     {
      "id": "s8",
@@ -769,7 +838,10 @@
       "step:s2#3"
      ],
      "result": 3,
-     "reason": "take one from the thousands: 4 becomes 3"
+     "reason": "take one from the thousands: 4 becomes 3",
+     "after": [
+      "step:s7"
+     ]
     },
     {
      "id": "s9",
@@ -865,7 +937,10 @@
       "step:s14#3"
      ],
      "result": "=",
-     "reason": "4 against 4, the thousands of 4,499"
+     "reason": "4 against 4, the thousands of 4,499",
+     "after": [
+      "step:s16"
+     ]
     },
     {
      "id": "s18",
@@ -887,10 +962,17 @@
      "rule": "card.put",
      "inputs": [
       "given:cards#2",
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#2",
+      "given:cards#3",
       "step:s16",
       "step:s18"
      ],
-     "result": 4,
+     "result": [
+      4,
+      0
+     ],
      "reason": "put the 4 in the thousands"
     },
     {
@@ -921,7 +1003,10 @@
       "still binds",
       "no longer binds"
      ],
-     "feature": "the card equals the bound's digit in this place"
+     "feature": "the card equals the bound's digit in this place",
+     "after": [
+      "step:s20"
+     ]
     },
     {
      "id": "s22",
@@ -931,7 +1016,10 @@
       "step:s14#2"
      ],
      "result": "<",
-     "reason": "2 against 4, the hundreds of 4,499"
+     "reason": "2 against 4, the hundreds of 4,499",
+     "after": [
+      "step:s21"
+     ]
     },
     {
      "id": "s23",
@@ -953,10 +1041,16 @@
      "rule": "card.put",
      "inputs": [
       "given:cards#0",
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#3",
       "step:s23",
       "step:s20"
      ],
-     "result": 2,
+     "result": [
+      2,
+      1
+     ],
      "reason": "put the 2 in the hundreds"
     },
     {
@@ -979,19 +1073,24 @@
      "rule": "card.put",
      "inputs": [
       "given:cards#3",
+      "given:cards#1",
+      "given:cards#3",
       "step:s20",
       "step:s25"
      ],
-     "result": 0,
+     "result": [
+      0,
+      2
+     ],
      "reason": "put the 0 in the tens: the number is already inside the range, so the card fits"
     },
     {
      "id": "s27",
      "rule": "pv.compose",
      "inputs": [
-      "step:s19",
-      "step:s24",
-      "step:s26",
+      "step:s19#0",
+      "step:s24#0",
+      "step:s26#0",
       "given:cards#1"
      ],
      "result": 4208,
@@ -1088,7 +1187,10 @@
       "look further left",
       "take one here"
      ],
-     "feature": "the next place holds 0"
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s6"
+     ]
     },
     {
      "id": "s8",
@@ -1097,7 +1199,10 @@
       "step:s2#3"
      ],
      "result": 3,
-     "reason": "take one from the thousands: 4 becomes 3"
+     "reason": "take one from the thousands: 4 becomes 3",
+     "after": [
+      "step:s7"
+     ]
     },
     {
      "id": "s9",
@@ -1193,7 +1298,10 @@
       "step:s14#3"
      ],
      "result": "=",
-     "reason": "4 against 4, the thousands of 4,499"
+     "reason": "4 against 4, the thousands of 4,499",
+     "after": [
+      "step:s16"
+     ]
     },
     {
      "id": "s18",
@@ -1215,10 +1323,17 @@
      "rule": "card.put",
      "inputs": [
       "given:cards#2",
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#2",
+      "given:cards#3",
       "step:s16",
       "step:s18"
      ],
-     "result": 4,
+     "result": [
+      4,
+      0
+     ],
      "reason": "put the 4 in the thousands"
     },
     {
@@ -1249,7 +1364,10 @@
       "still binds",
       "no longer binds"
      ],
-     "feature": "the card equals the bound's digit in this place"
+     "feature": "the card equals the bound's digit in this place",
+     "after": [
+      "step:s20"
+     ]
     },
     {
      "id": "s22",
@@ -1259,7 +1377,10 @@
       "step:s14#2"
      ],
      "result": "<",
-     "reason": "2 against 4, the hundreds of 4,499"
+     "reason": "2 against 4, the hundreds of 4,499",
+     "after": [
+      "step:s21"
+     ]
     },
     {
      "id": "s23",
@@ -1281,10 +1402,16 @@
      "rule": "card.put",
      "inputs": [
       "given:cards#0",
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#3",
       "step:s23",
       "step:s20"
      ],
-     "result": 2,
+     "result": [
+      2,
+      1
+     ],
      "reason": "put the 2 in the hundreds"
     },
     {
@@ -1307,19 +1434,24 @@
      "rule": "card.put",
      "inputs": [
       "given:cards#1",
+      "given:cards#1",
+      "given:cards#3",
       "step:s20",
       "step:s25"
      ],
-     "result": 8,
+     "result": [
+      8,
+      2
+     ],
      "reason": "put the 8 in the tens: the number is already inside the range, so the card fits"
     },
     {
      "id": "s27",
      "rule": "pv.compose",
      "inputs": [
-      "step:s19",
-      "step:s24",
-      "step:s26",
+      "step:s19#0",
+      "step:s24#0",
+      "step:s26#0",
       "given:cards#3"
      ],
      "result": 4280,

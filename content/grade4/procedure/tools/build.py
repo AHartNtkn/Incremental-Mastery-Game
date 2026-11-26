@@ -78,6 +78,18 @@ def main():
         q = {"id": key, "family": fid, "numbers": numbers, "params": kwargs, "givens": g, "traces": traces}
         (bank / f"{key}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
         n += 1
+    # the bank extended by the generator (§7.3 step 1): instances whose worked solutions show a step type
+    # the support uses and no item's problem shows (tools/extend.py, domain/extend.json)
+    ext = PROC / "domain" / "extend.json"
+    for e in (json.loads(ext.read_text()) if ext.exists() else []):
+        fid, g = e["family"], catalog.FAMILIES[e["family"]].finish(e["givens"])
+        traces = [{"method": m, "answer": t.answer[0], "steps": t.steps} for m, t in catalog.FAMILIES[fid].solve_all(g)]
+        if not any(s["rule"] == e["type"] for tr in traces for s in tr["steps"]):
+            sys.exit(f"{e['id']}: its worked solution no longer shows {e['type']}; run tools/extend.py again")
+        q = {"id": e["id"], "family": fid, "numbers": f"generated to extend the bank (note 15 §7.3 step 1): it shows {e['type']}",
+             "params": e.get("params", {}), "givens": g, "traces": traces}
+        (bank / f"{e['id']}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
+        n += 1
     print(f"{len(fams)} families, {n} bank problems")
 
 

@@ -258,32 +258,6 @@ def _in_words_compare_test(g):
         return {}, dict(g)
 
 
-def _closest_left_lost_mass():
-    """The probability, under the draw, that an accepted instance has an option above 1,000 (its worked
-    solution then compares numbers with different numbers of places, a step no sampled problem shows).
-    Exact: the draw's choices are summed over, with the sum of the two parts counted by pairs."""
-    tot = lost = 0.0
-    for g in range(300, 1000):
-        lo, hi = 50, g // 2
-        h = hi - lo + 1
-        for s_ in range(2 * lo, 2 * hi + 1):
-            pairs = min(s_ - 2 * lo, 2 * hi - s_) + 1            # d1 + d2 = s_ with both in [lo, hi]
-            x = g - s_
-            if x < 100:
-                continue
-            near = (x + 25) // 50 * 50
-            for k in range(4):
-                start = max(0, near - 50 * k)
-                cands = [start + 50 * i for i in range(4)]
-                ds = sorted(abs(c - x) for c in cands)
-                if ds[0] < ds[1]:
-                    p = pairs / (700 * h * h * 4)
-                    tot += p
-                    if cands[-1] > 1000:
-                        lost += p
-    return lost / tot
-
-
 PROOFS = {
     # exact: constant on every cell (the replays must equal it); bound: the proof's lower bound
     # largest: the proof's upper bound on a whole-number result
@@ -351,11 +325,8 @@ PROOFS = {
     "closest_left": {
         "cells": lambda: _grid_cells("closest_left"),
         "member": _in_closest_left,
-        # Θ′: no option above 1,000 (proofs/closest_left.md, "The item support")
-        "lost": lambda g: max(g["cands"]) > 1000,
-        "lost_types": ["cmp.decide_more_places"],
-        "lost_mass": _closest_left_lost_mass,
-        "types": ['add.decide_carry', 'add.decide_no_carry', 'add.fact', 'ans.state', 'cmp.decide_keep', 'cmp.decide_take', 'cmp.whole', 'copy', 'dist.decide_from_candidate', 'dist.decide_from_number', 'meth.add_known_first', 'meth.subtract_each', 'pv.add_ten', 'pv.all_zero', 'pv.bring_down', 'pv.combine', 'pv.compose', 'pv.ones', 'pv.split', 'pv.tens', 'rel.missing_part', 'sub.decide_lend_here', 'sub.decide_look_further', 'sub.decide_no_regroup', 'sub.decide_regroup', 'sub.fact', 'sub.lend', 'sub.self'],
+
+        "types": ['add.decide_carry', 'add.decide_no_carry', 'add.fact', 'ans.state', 'cmp.decide_keep', 'cmp.decide_more_places', 'cmp.decide_take', 'cmp.whole', 'copy', 'dist.decide_from_candidate', 'dist.decide_from_number', 'meth.add_known_first', 'meth.subtract_each', 'pv.add_ten', 'pv.all_zero', 'pv.bring_down', 'pv.combine', 'pv.compose', 'pv.count_places', 'pv.ones', 'pv.split', 'pv.tens', 'rel.missing_part', 'sub.decide_lend_here', 'sub.decide_look_further', 'sub.decide_no_regroup', 'sub.decide_regroup', 'sub.fact', 'sub.lend', 'sub.self'],
         "witnesses": [{"goal": 999, "done1": 50, "done2": 50, "cands": [900, 950, 1000, 1050]}, {"goal": 500, "done1": 100, "done2": 100, "cands": [200, 250, 300, 350]}],
         "bound": {"copy|slot-fill": 0.5, "pv.split|chart-field": 0.9},
         "largest": {"add.fact": 19, "pv.ones": 9, "pv.tens": 1, "pv.bring_down": 9, "pv.all_zero": 0, "sub.fact": 9, "sub.self": 0,
@@ -406,7 +377,6 @@ def prove(fid):
         raise SystemExit(f"{fid}: no proof at {proof}")
     cls = C.FAMILIES[fid]
     cells, fails, least, top, seen, n = [], [], {}, {}, set(), 0
-    lost_seen = set()
     # the sampled problems and the proof's own witnesses: each must be an instance of a cell, and is replayed there
     bank, covered, placed = CE.bank_of(fid), 0, []
     for f in sorted((PROC / "bank").glob("*.json")):
@@ -414,9 +384,6 @@ def prove(fid):
         if q.get("family") != fid:
             continue
         m = spec["member"](q["givens"])
-        if spec.get("lost") and m and spec["lost"](q["givens"]):
-            fails.append({"why": f"the sampled problem {q['id']} is outside Θ′"})
-            continue
         if not m or CE.key(cls.finish(m[1])) != CE.key(q["givens"]):
             fails.append({"why": f"the sampled problem {q['id']} is not an instance of Θ: no cell contains it"})
             continue
@@ -440,15 +407,6 @@ def prove(fid):
             ok, why, le, tp = CE.run_instance(fid, g)
             if not ok:
                 fails.append({"cell": kw, "givens": g, "why": why})
-                continue
-            outside = why.startswith("outside Θ′")
-            claimed = bool(spec.get("lost") and spec["lost"](g))
-            if outside != claimed:
-                fails.append({"cell": kw, "givens": g, "why": f"the proof says this instance is {'outside' if claimed else 'inside'} Θ′; "
-                              f"its worked solution says {why or 'inside'}"})
-                continue
-            if outside:
-                lost_seen.update(why[len("outside Θ′: "):].split(", "))
                 continue
             for (rule, tpl), e in le.items():
                 least.setdefault(f"{rule}|{tpl}", {}).setdefault(i, set()).add(round(e, 9))
@@ -493,14 +451,8 @@ def prove(fid):
             fails.append({"why": f"{rule}: a whole-number result the proof does not bound"})
         elif v > b:
             fails.append({"why": f"{rule}: a replay gives {v}, above the proof's bound {b}"})
-    if lost_seen - set(spec.get("lost_types", [])):
-        fails.append({"why": f"replays outside Θ′ use {sorted(lost_seen)}, not only the types the proof names"})
-    scope = {"restricted": False}
-    if spec.get("lost"):
-        scope = {"restricted": True, "lost": "instances whose worked solutions use a step type no sampled problem shows: "
-                 + ", ".join(spec["lost_types"]), "lost_mass": round(spec["lost_mass"](), 6), "proof": f"proofs/{fid}.md"}
     rec = {"family": fid, "theta": "the draw's support over " + (", ".join(CE.grid(C.FAMILIES[fid])[0]) or "its default arguments"),
-           "method": "proof", "proof": f"proofs/{fid}.md", "cells": cells, "instances": n, "bank": {"problems": len(bank), "covered": covered}, "scope": scope, "failures": len(fails),
+           "method": "proof", "proof": f"proofs/{fid}.md", "cells": cells, "instances": n, "bank": {"problems": len(bank), "covered": covered}, "failures": len(fails),
            "failed": fails[:20],
            "least_evidence": {k: v["value"] for k, v in ev.items()},
            "evidence_kind": {k: v["kind"] for k, v in ev.items()},

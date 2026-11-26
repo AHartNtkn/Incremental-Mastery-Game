@@ -1108,3 +1108,35 @@ For problem 49, Codex used the two-root bias to price an exchange of fresh caps 
     describe it (`families.json` `ranges`); they are not parameters.
 - **Why:** each old version let a family be recorded certified while a
   rule it names was unmet; the reviews found the cases.
+
+## 2026-11-26: A route's success includes the method's scored work; decisions come first
+
+- **Decided by:** Claude (grade 4 DAG thread), after translation reviews
+  23 and 24, settling the reading in note 15 §7.17 item 4.
+- **What:**
+  - ✓_G for an item is the final answer accepted by the family's checker
+    *and* every step of one stored method committed (§7.18 rule 1, "including
+    required scored work"; §7.16 rule 5; decision 2026-11-24, the player
+    commits every step). Each grade 4 family records it (`success` in
+    `translation.json`).
+  - A step written right after a decision that does not consume the
+    decision's result records it in `after` (`teacher.Trace.step`), and
+    the item compiler (`interfaces/src/engine/compile.ts`) offers the step
+    only once the decision is committed. The old compiler took order from
+    data inputs alone, so a decision could be committed after the steps
+    it settles, which assesses nothing (§7.16 rules 1 and 5).
+  - `card.put` gives the card and its place, and takes the cards not yet
+    placed as inputs, so its check can fail and its card-drop counts the
+    cards on show (§7.16 rules 1, 2, 12). The changed response counts in
+    the grade 4 translate tool (`name.periods`' word-field over the
+    name's words, `ord.place` from its row, `card.put` from its cards)
+    implement §7.18 rule 8's count of the responses a template offers.
+  - A step type the support uses that no sampled problem shows is a
+    certificate failure, fixed by extending the bank with the generator
+    (note 15 §7.3 step 1, Σ_D over the whole support; grade 4
+    `tools/extend.py`), never by narrowing the support. The earlier
+    restriction to an item support Θ′ is withdrawn (resolution §6 allows Θ′
+    only where a template's own predicates fail).
+- **Why:** the reviews showed routes that skip scored work, decisions
+  made after the fact, placements whose check could not fail, and a
+  support narrowed by the accident of which problems were sampled.

@@ -1980,6 +1980,21 @@ to match.
    lesson grain, and only as evaluation after release (the scope note at
    the top of §7). §9 item 4 is struck to match.
 
+4. **What counts as success for a route (§7.18 rule 1 against note 36,
+   2026-11-26).** Note 36 calls a route irredundant when no proper part of
+   it succeeds, and a reading of "succeeds" as "the final answer is
+   accepted" makes every check and decision of a method optional, since
+   dropping them still reaches the answer. §7.18 rule 1 defines ✓_G as
+   decoding the final response and checking the source claim *including
+   required scored work*, and §7.16 rule 5 requires a commit for every
+   trace step; the decision of 2026-11-24 has the player commit every
+   step. So the scored work is every step of a stored method, and a route
+   succeeds when it completes one with its answer accepted. Over that
+   ✓_G, a route is irredundant exactly when it contains no other stored
+   method's steps, and a decision is committed before the step it
+   settles (the step records it in `after`). Both texts were consistent;
+   this states the reading.
+
 The fourth conflict the audit listed (brainstorm 08 making the interface
 the source of the trace) is settled by §7.16 rule 13.
 

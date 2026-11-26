@@ -35,14 +35,6 @@ family proofs show both. The bounds they rely on are finite tables of
 input tuples, and `tools/prove.py` runs every tuple through the
 production itself.
 
-## The item support
-
-An instance whose worked solution uses a step type no sampled problem
-shows is outside the item support Θ′ (resolution §6, "Restriction of
-Θ"). A proof that has such instances states Θ′, the step types lost and
-the lost mass under the draw, computed exactly; each replay must fall
-outside Θ′ exactly when the proof says it does.
-
 ## Format
 
 Each family file:

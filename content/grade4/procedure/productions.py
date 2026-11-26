@@ -179,6 +179,32 @@ def _gap_applies(an, ad, cn, cd):
     short by the same number of parts, of different sizes (review 12 S-1)."""
     return 1 <= an < ad and 1 <= cn < cd and ad - an == cd - cn and ad != cd
 
+def _card_left(v):
+    """card.put's cards not yet placed: the whole numbers after the card, before the decisions."""
+    out = []
+    for x in v[1:]:
+        if not _int(x):
+            break
+        out.append(x)
+    return out
+
+
+def _order_value(x):
+    """An ordered item's value, for checking a comparison: a whole number, a decimal or fraction
+    written as text ("0.5", "3/4"), or [n, d] / [w, n, d]. None for anything else."""
+    from fractions import Fraction
+    try:
+        if _int(x):
+            return Fraction(x)
+        if isinstance(x, str):
+            return Fraction(x)
+        if isinstance(x, (list, tuple)) and len(x) in (2, 3) and all(_int(y) for y in x) and x[-1] > 0:
+            return (x[0] if len(x) == 3 else 0) + Fraction(x[-2], x[-1])
+    except (ValueError, ZeroDivisionError):
+        return None
+    return None
+
+
 def _place_gap(v):
     """(gap, row length) for ord.place's inputs, or None when they do not place the item: the comparisons
     run from the row's greatest down, each "<" but the last; the last is ">" (it goes just after that
@@ -198,8 +224,9 @@ def _place_gap(v):
         return None
     if rels[-1] == "<" and len(rels) != len(row):
         return None
-    if _int(v[0], *row):
-        if any(_rel(v[0], row[-1 - j]) != r for j, r in enumerate(rels)):
+    vals = [_order_value(x) for x in (v[0], *row)]
+    if all(x is not None for x in vals):
+        if any(_rel(vals[0], vals[-1 - j]) != r for j, r in enumerate(rels)):
             return None
     k = sum(1 for r in rels if r == "<")
     return len(row) - k, len(row)
@@ -677,7 +704,12 @@ PRODUCTIONS = {
     # a decimal model: a grid cut into 10 or 100 equal parts, some shaded, read as tenths or hundredths
     "dec.read_model": dict(role="execute", arity=1, run=lambda v: [v[0][1], v[0][0]], in_bounds=lambda v: isinstance(v[0], list) and v[0][0] in (10, 100) and 0 <= v[0][1] <= v[0][0]),
     # a card put in its place, with the checks or decisions that let it go there (review 9 L-2)
-    "card.put": dict(role="execute", arity=None, run=lambda v: v[0], in_bounds=lambda v: len(v) >= 2 and _digit(v[0])),
+    # inputs: the card, the cards not yet placed (it among them), then the checks or decisions that let it go
+    # here; the result is the card and its place, counted from the highest (a puzzle of four cards fills its
+    # places from the thousands down, so the place is how many cards are already placed; review 24 M-3)
+    "card.put": dict(role="execute", arity=None, run=lambda v: [v[0], 4 - len(_card_left(v))],
+                     in_bounds=lambda v: _digit(v[0]) and 2 <= len(_card_left(v)) <= 4 and v[0] in _card_left(v)
+                     and all(x in ("it fits", "no longer binds") for x in v[1 + len(_card_left(v)):])),
     # the unit a perimeter or an area is measured in, from the clause that gives the side lengths' unit
     "unit.perimeter": dict(role="recognize", arity=1, run=lambda v: v[0]["unit"], in_bounds=lambda v: _part(v[0]) and isinstance(v[0].get("unit"), str)),
     "unit.area": dict(role="recognize", arity=1, run=lambda v: "square " + v[0]["unit"], in_bounds=lambda v: _part(v[0]) and isinstance(v[0].get("unit"), str)),

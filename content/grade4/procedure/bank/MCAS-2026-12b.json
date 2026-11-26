@@ -104,7 +104,10 @@
       "look further left",
       "take one here"
      ],
-     "feature": "the next place holds 0"
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s6"
+     ]
     },
     {
      "id": "s8",
@@ -113,7 +116,10 @@
       "step:s2#3"
      ],
      "result": 3,
-     "reason": "take one from the thousands: 4 becomes 3"
+     "reason": "take one from the thousands: 4 becomes 3",
+     "after": [
+      "step:s7"
+     ]
     },
     {
      "id": "s9",
@@ -221,7 +227,10 @@
       "step:s14#3"
      ],
      "result": ">",
-     "reason": "9 against 4, the thousands of 4,499"
+     "reason": "9 against 4, the thousands of 4,499",
+     "after": [
+      "step:s17"
+     ]
     },
     {
      "id": "s19",
@@ -247,7 +256,10 @@
       "given:cards#3"
      ],
      "result": 8,
-     "reason": "the largest card not yet tried here: 8"
+     "reason": "the largest card not yet tried here: 8",
+     "after": [
+      "step:s19"
+     ]
     },
     {
      "id": "s21",
@@ -282,7 +294,10 @@
       "step:s14#3"
      ],
      "result": ">",
-     "reason": "8 against 4, the thousands of 4,499"
+     "reason": "8 against 4, the thousands of 4,499",
+     "after": [
+      "step:s22"
+     ]
     },
     {
      "id": "s24",
@@ -307,7 +322,10 @@
       "given:cards#3"
      ],
      "result": 5,
-     "reason": "the largest card not yet tried here: 5"
+     "reason": "the largest card not yet tried here: 5",
+     "after": [
+      "step:s24"
+     ]
     },
     {
      "id": "s26",
@@ -342,7 +360,10 @@
       "step:s14#3"
      ],
      "result": ">",
-     "reason": "5 against 4, the thousands of 4,499"
+     "reason": "5 against 4, the thousands of 4,499",
+     "after": [
+      "step:s27"
+     ]
     },
     {
      "id": "s29",
@@ -367,7 +388,10 @@
       "step:s11"
      ],
      "result": "=",
-     "reason": "3 against 3, the thousands of 3,500"
+     "reason": "3 against 3, the thousands of 3,500",
+     "after": [
+      "step:s29"
+     ]
     },
     {
      "id": "s31",
@@ -392,7 +416,10 @@
       "step:s14#3"
      ],
      "result": "<",
-     "reason": "3 against 4, the thousands of 4,499"
+     "reason": "3 against 4, the thousands of 4,499",
+     "after": [
+      "step:s31"
+     ]
     },
     {
      "id": "s33",
@@ -414,10 +441,17 @@
      "rule": "card.put",
      "inputs": [
       "given:cards#1",
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#2",
+      "given:cards#3",
       "step:s31",
       "step:s33"
      ],
-     "result": 3,
+     "result": [
+      3,
+      0
+     ],
      "reason": "put the 3 in the thousands"
     },
     {
@@ -448,7 +482,10 @@
       "still binds",
       "no longer binds"
      ],
-     "feature": "the card equals the bound's digit in this place"
+     "feature": "the card equals the bound's digit in this place",
+     "after": [
+      "step:s35"
+     ]
     },
     {
      "id": "s37",
@@ -459,7 +496,10 @@
       "given:cards#3"
      ],
      "result": 9,
-     "reason": "the largest card not yet tried here: 9"
+     "reason": "the largest card not yet tried here: 9",
+     "after": [
+      "step:s36"
+     ]
     },
     {
      "id": "s38",
@@ -491,10 +531,16 @@
      "rule": "card.put",
      "inputs": [
       "given:cards#0",
+      "given:cards#0",
+      "given:cards#2",
+      "given:cards#3",
       "step:s39",
       "step:s36"
      ],
-     "result": 9,
+     "result": [
+      9,
+      1
+     ],
      "reason": "put the 9 in the hundreds"
     },
     {
@@ -520,26 +566,34 @@
       "given:cards#3"
      ],
      "result": 8,
-     "reason": "the largest card not yet tried here: 8"
+     "reason": "the largest card not yet tried here: 8",
+     "after": [
+      "step:s41"
+     ]
     },
     {
      "id": "s43",
      "rule": "card.put",
      "inputs": [
       "given:cards#2",
+      "given:cards#2",
+      "given:cards#3",
       "step:s36",
       "step:s41"
      ],
-     "result": 8,
+     "result": [
+      8,
+      2
+     ],
      "reason": "put the 8 in the tens: the number is already inside the range, so the card fits"
     },
     {
      "id": "s44",
      "rule": "pv.compose",
      "inputs": [
-      "step:s34",
-      "step:s40",
-      "step:s43",
+      "step:s34#0",
+      "step:s40#0",
+      "step:s43#0",
       "given:cards#3"
      ],
      "result": 3985,

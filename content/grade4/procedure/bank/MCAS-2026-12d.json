@@ -97,7 +97,10 @@
       "look further left",
       "take one here"
      ],
-     "feature": "the next place holds 0"
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s5"
+     ]
     },
     {
      "id": "s7",
@@ -106,7 +109,10 @@
       "step:s2#2"
      ],
      "result": 6,
-     "reason": "take one from the hundreds: 7 becomes 6"
+     "reason": "take one from the hundreds: 7 becomes 6",
+     "after": [
+      "step:s6"
+     ]
     },
     {
      "id": "s8",
@@ -211,7 +217,10 @@
       "step:s14#3"
      ],
      "result": "=",
-     "reason": "9 against 9, the thousands of 9,749"
+     "reason": "9 against 9, the thousands of 9,749",
+     "after": [
+      "step:s16"
+     ]
     },
     {
      "id": "s18",
@@ -233,10 +242,17 @@
      "rule": "card.put",
      "inputs": [
       "given:cards#0",
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#2",
+      "given:cards#3",
       "step:s16",
       "step:s18"
      ],
-     "result": 9,
+     "result": [
+      9,
+      0
+     ],
      "reason": "put the 9 in the thousands"
     },
     {
@@ -267,7 +283,10 @@
       "still binds",
       "no longer binds"
      ],
-     "feature": "the card equals the bound's digit in this place"
+     "feature": "the card equals the bound's digit in this place",
+     "after": [
+      "step:s20"
+     ]
     },
     {
      "id": "s22",
@@ -277,7 +296,10 @@
       "step:s10"
      ],
      "result": "=",
-     "reason": "6 against 6, the hundreds of 9,650"
+     "reason": "6 against 6, the hundreds of 9,650",
+     "after": [
+      "step:s21"
+     ]
     },
     {
      "id": "s23",
@@ -302,7 +324,10 @@
       "step:s14#2"
      ],
      "result": "<",
-     "reason": "6 against 7, the hundreds of 9,749"
+     "reason": "6 against 7, the hundreds of 9,749",
+     "after": [
+      "step:s23"
+     ]
     },
     {
      "id": "s25",
@@ -324,10 +349,16 @@
      "rule": "card.put",
      "inputs": [
       "given:cards#2",
+      "given:cards#1",
+      "given:cards#2",
+      "given:cards#3",
       "step:s23",
       "step:s25"
      ],
-     "result": 6,
+     "result": [
+      6,
+      1
+     ],
      "reason": "put the 6 in the hundreds"
     },
     {
@@ -358,7 +389,10 @@
       "still binds",
       "no longer binds"
      ],
-     "feature": "the card equals the bound's digit in this place"
+     "feature": "the card equals the bound's digit in this place",
+     "after": [
+      "step:s27"
+     ]
     },
     {
      "id": "s29",
@@ -368,7 +402,10 @@
       "step:s9"
      ],
      "result": ">",
-     "reason": "7 against 5, the tens of 9,650"
+     "reason": "7 against 5, the tens of 9,650",
+     "after": [
+      "step:s28"
+     ]
     },
     {
      "id": "s30",
@@ -390,10 +427,15 @@
      "rule": "card.put",
      "inputs": [
       "given:cards#1",
+      "given:cards#1",
+      "given:cards#3",
       "step:s30",
       "step:s28"
      ],
-     "result": 7,
+     "result": [
+      7,
+      2
+     ],
      "reason": "put the 7 in the tens"
     },
     {
@@ -415,13 +457,16 @@
      "id": "s33",
      "rule": "pv.compose",
      "inputs": [
-      "step:s19",
-      "step:s26",
-      "step:s31",
+      "step:s19#0",
+      "step:s26#0",
+      "step:s31#0",
       "given:cards#3"
      ],
      "result": 9674,
-     "reason": "read the number off the chart: 9674"
+     "reason": "read the number off the chart: 9674",
+     "after": [
+      "step:s32"
+     ]
     }
    ]
   },
@@ -503,7 +548,10 @@
       "look further left",
       "take one here"
      ],
-     "feature": "the next place holds 0"
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s5"
+     ]
     },
     {
      "id": "s7",
@@ -512,7 +560,10 @@
       "step:s2#2"
      ],
      "result": 6,
-     "reason": "take one from the hundreds: 7 becomes 6"
+     "reason": "take one from the hundreds: 7 becomes 6",
+     "after": [
+      "step:s6"
+     ]
     },
     {
      "id": "s8",
@@ -617,7 +668,10 @@
       "step:s14#3"
      ],
      "result": "=",
-     "reason": "9 against 9, the thousands of 9,749"
+     "reason": "9 against 9, the thousands of 9,749",
+     "after": [
+      "step:s16"
+     ]
     },
     {
      "id": "s18",
@@ -639,10 +693,17 @@
      "rule": "card.put",
      "inputs": [
       "given:cards#0",
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#2",
+      "given:cards#3",
       "step:s16",
       "step:s18"
      ],
-     "result": 9,
+     "result": [
+      9,
+      0
+     ],
      "reason": "put the 9 in the thousands"
     },
     {
@@ -673,7 +734,10 @@
       "still binds",
       "no longer binds"
      ],
-     "feature": "the card equals the bound's digit in this place"
+     "feature": "the card equals the bound's digit in this place",
+     "after": [
+      "step:s20"
+     ]
     },
     {
      "id": "s22",
@@ -683,7 +747,10 @@
       "step:s10"
      ],
      "result": ">",
-     "reason": "7 against 6, the hundreds of 9,650"
+     "reason": "7 against 6, the hundreds of 9,650",
+     "after": [
+      "step:s21"
+     ]
     },
     {
      "id": "s23",
@@ -708,7 +775,10 @@
       "step:s14#2"
      ],
      "result": "=",
-     "reason": "7 against 7, the hundreds of 9,749"
+     "reason": "7 against 7, the hundreds of 9,749",
+     "after": [
+      "step:s23"
+     ]
     },
     {
      "id": "s25",
@@ -730,10 +800,16 @@
      "rule": "card.put",
      "inputs": [
       "given:cards#1",
+      "given:cards#1",
+      "given:cards#2",
+      "given:cards#3",
       "step:s23",
       "step:s25"
      ],
-     "result": 7,
+     "result": [
+      7,
+      1
+     ],
      "reason": "put the 7 in the hundreds"
     },
     {
@@ -764,7 +840,10 @@
       "still binds",
       "no longer binds"
      ],
-     "feature": "the card equals the bound's digit in this place"
+     "feature": "the card equals the bound's digit in this place",
+     "after": [
+      "step:s27"
+     ]
     },
     {
      "id": "s29",
@@ -774,7 +853,10 @@
       "step:s14#1"
      ],
      "result": "=",
-     "reason": "4 against 4, the tens of 9,749"
+     "reason": "4 against 4, the tens of 9,749",
+     "after": [
+      "step:s28"
+     ]
     },
     {
      "id": "s30",
@@ -796,10 +878,15 @@
      "rule": "card.put",
      "inputs": [
       "given:cards#3",
+      "given:cards#2",
+      "given:cards#3",
       "step:s30",
       "step:s27"
      ],
-     "result": 4,
+     "result": [
+      4,
+      2
+     ],
      "reason": "put the 4 in the tens"
     },
     {
@@ -825,7 +912,10 @@
       "step:s14#0"
      ],
      "result": "<",
-     "reason": "6 against 9, the ones of 9,749"
+     "reason": "6 against 9, the ones of 9,749",
+     "after": [
+      "step:s32"
+     ]
     },
     {
      "id": "s34",
@@ -846,13 +936,16 @@
      "id": "s35",
      "rule": "pv.compose",
      "inputs": [
-      "step:s19",
-      "step:s26",
-      "step:s31",
+      "step:s19#0",
+      "step:s26#0",
+      "step:s31#0",
       "given:cards#2"
      ],
      "result": 9746,
-     "reason": "read the number off the chart: 9746"
+     "reason": "read the number off the chart: 9746",
+     "after": [
+      "step:s34"
+     ]
     }
    ]
   }

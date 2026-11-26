@@ -1,0 +1,39 @@
+{
+ "id": "GEN-factor_test-test.ends_0_or_5",
+ "family": "factor_test",
+ "numbers": "generated to extend the bank (note 15 §7.3 step 1): it shows test.ends_0_or_5",
+ "params": {},
+ "givens": {
+  "n": 89,
+  "k": 5
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s2",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "pv.split",
+     "inputs": [
+      "given:n"
+     ],
+     "result": [
+      9,
+      8
+     ],
+     "reason": "write the number, 89, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s2",
+     "rule": "test.ends_0_or_5",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": false,
+     "reason": "the ones digit is 9: a number is a multiple of 5 when its ones digit is 0 or 5"
+    }
+   ]
+  }
+ ]
+}

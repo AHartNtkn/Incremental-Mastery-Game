@@ -80,6 +80,14 @@ export function compileMethod(problem: BankProblem, method: { method: string; st
       } else throw new Error(`${problem.id}/${method.method} step ${st.id}: input ${ref} cannot be laid out`);
       inputs.push(comp === undefined ? carrier : `${carrier}#${comp}`);
     }
+    // a step that follows a decision without consuming its result is offered only once the decision is
+    // committed: the decision settles what is done next (§7.16 rule 5: the route takes the trace's steps in
+    // an order the trace allows; grade 4 LOG item 87)
+    for (const ref of st.after ?? []) {
+      const sig = sigOf.get(ref.replace(/^step:/, ""));
+      if (!sig) throw new Error(`${problem.id}/${method.method} step ${st.id}: after ${ref} is not an earlier step`);
+      if (!deps.includes(sig)) deps.push(sig);
+    }
     const result = canon(st.result);
     const sig = `${st.rule}(${inputs.join(",")})=${result}`;
     sigOf.set(st.id, sig);

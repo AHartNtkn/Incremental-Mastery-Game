@@ -76,7 +76,7 @@ story is told from these numbers (`tell`). **Cell**: one, Θ itself.
   - `sub.lend` ≤ 9;
   - `pv.add_ten` ≤ 19;
   - `copy` ≤ 9;
-  - `pv.count_places` ≤ 4 (only outside Θ′, see below);
+  - `pv.count_places` ≤ 4;
   - `pv.combine` ≤ 899;
   - `pv.compose` ≤ 999 (g − d1 ≤ 949, s ≤ 899, x ≤ 899, a distance
     ≤ 950);
@@ -87,20 +87,3 @@ story is told from these numbers (`tell`). **Cell**: one, Θ itself.
   can have one digit, so m ≥ 10. **Bound** ≥ 0.9, attained by a one-digit
   distance.
 
-## The item support
-
-An instance with an option above 1,000 has the option 1,050, and its
-worked solution compares 1,050 with x by `compare_big`, which counts four
-places against three and writes `cmp.decide_more_places`. No sampled
-problem's worked solution shows that step type, so it has no unit and no
-template, and the instance is outside the item support Θ′ (resolution
-§6, "Restriction of Θ"; `certify.run_instance`). Conversely, with every
-option at most 1,000, every comparison is `cmp.whole`, and the step
-types are those listed above, all of which the sampled problems show.
-So Θ′ is exactly the instances whose options are all at most 1,000.
-
-The option 1,050 occurs only when near = 900 and j = 0, that is
-x ∈ [875, 899]. `prove.py` (`_closest_left_lost_mass`) sums the draw's
-probabilities exactly over g, the sum d1 + d2 (counting its pairs) and
-j: the lost mass is about 6 × 10⁻⁶. Every replay checks that an
-instance is outside Θ′ exactly when an option is above 1,000.

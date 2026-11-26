@@ -175,6 +175,8 @@ export type TraceStep = {
   kind?: "op" | "decision" | "call";
   options?: (string | number)[];
   feature?: string;
+  /** Steps this one follows without consuming their results: the decision that settles it (grade 4 LOG item 87). */
+  after?: string[];
   node?: string;
   expansion?: TraceStep[];
 };

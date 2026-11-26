@@ -150,10 +150,10 @@ def run_instance(fid, g):
     occ = TR.contexts_of([{"id": "x", "givens": g, "traces": traces}])
     unsampled = sorted(set(occ) - bank_types())
     if unsampled:
-        # a step type no sampled problem's worked solution shows has no unit (rule 4 of CLAUDE.md; §7.3)
-        # and no template (§7.18 rule 7d): the instance is outside the item support Θ′ (resolution §6,
-        # "Restriction of Θ"). It is not a failure of the family; the record declares the restricted scope.
-        return True, "outside Θ′: " + ", ".join(unsampled), {}, {}
+        # Σ_D is taken over the whole support (§7.3): a step type the support uses must be shown by a
+        # sampled problem, or it has no unit and no template. The bank is extended by the generator
+        # (§7.3 step 1; tools/extend.py), never the support narrowed.
+        return False, "a step type no sampled problem shows: " + ", ".join(unsampled) + " (extend the bank: tools/extend.py)", {}, {}
     least, top = {}, {}
     for rule, os_ in occ.items():
         for c in TR.candidates(rule, os_):
@@ -176,11 +176,6 @@ def bank_types():
         _BANK_TYPES = {s["rule"] for f in sorted((PROC / "bank").glob("*.json"))
                        for tr in json.loads(f.read_text()).get("traces", []) for s in tr["steps"]}
     return _BANK_TYPES
-
-
-def in_scope(fid, g):
-    """Whether an instance is in the item support Θ′: its worked solutions use only sampled step types."""
-    return not run_instance(fid, g)[1].startswith("outside Θ′")
 
 
 def _accepts(chk, g, w):
@@ -284,7 +279,6 @@ def certify(fid, procs=4, limit=LIMIT, dedupe=True):
         for _ in support(cls.draw, kw, limit):
             pass
     least, top, fails, n = {}, {}, [], 0
-    lost, lost_ex = {}, []
     bank, seen_bank = bank_of(fid), set()
     seen_vals = {k: set() for k in cls.ranges}
     with mp.Pool(procs) as pool:
@@ -301,11 +295,6 @@ def certify(fid, procs=4, limit=LIMIT, dedupe=True):
                 if not ok:
                     fails.append({"givens": g, "why": why})
                     continue
-                if why.startswith("outside Θ′"):
-                    lost[h] = why[len("outside Θ′: "):]
-                    if len(lost_ex) < 5:
-                        lost_ex.append({"givens": g, "types": lost[h]})
-                    continue
                 for k, e in le.items():
                     if e < least.get(k, 2):
                         least[k] = e
@@ -314,22 +303,6 @@ def certify(fid, procs=4, limit=LIMIT, dedupe=True):
     for h, qid in bank.items():
         if h not in seen_bank:
             fails.append({"why": f"the sampled problem {qid} is not an instance of Θ: the certificate does not cover it"})
-    for h, qid in bank.items():
-        if h in lost:
-            fails.append({"why": f"the sampled problem {qid} is outside Θ′"})
-    restriction = None
-    if lost:
-        # the mass Θ′ loses under the draw's own distribution: each choice path has its probability, and
-        # paths the draw rejects are not instances (so the mass is taken among the accepted paths)
-        tot = out_ = 0.0
-        for kw in grid(cls):
-            for g, p in support(cls.draw, kw, limit, with_prob=True):
-                tot += p
-                if digest(g) in lost:
-                    out_ += p
-        restriction = {"restricted": True, "lost": "instances whose worked solutions use a step type no sampled problem shows: "
-                       + ", ".join(sorted({t for v in lost.values() for t in v.split(", ")})),
-                       "lost_instances": len(lost), "lost_mass": round(out_ / tot, 6) if tot else None, "lost_examples": lost_ex}
     found = {k: range_of(v, cls.ranges[k]) for k, v in seen_vals.items() if v}
     def norm(d):
         return {k: (sorted(v, key=str) if k == "values" else list(v)) for k, v in d.items()}
@@ -339,7 +312,6 @@ def certify(fid, procs=4, limit=LIMIT, dedupe=True):
            "least_evidence": {f"{r}|{t}": floor6(e) for (r, t), e in sorted(least.items())},
            "largest_result": dict(sorted(top.items())),
            "bank": {"problems": len(bank), "covered": len(seen_bank)},
-           "scope": restriction or {"restricted": False},
            "ranges": {"declared": cls.ranges, "found": found, "differ": off}, "seconds": round(time.time() - t0, 1)}
     OUT.mkdir(exist_ok=True)
     (OUT / f"{fid}.json").write_text(json.dumps(rec, indent=1, default=str) + "\n")

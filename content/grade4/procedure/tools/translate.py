@@ -181,12 +181,9 @@ def candidates(rule, occ):
         out.append(("drag", "slot-fill", None, "some answers have two or more parts, and one drop places one; one template serves every occurrence (rule 7d)"))
         return out
     if rule == "card.put":                 # drag one of the cards not yet placed onto this place
-        # the cards shown and not yet placed; a written single-step anchor shows only its inputs, so
-        # only its one card (review 23 L-1: counted from the display, not from the reason's words)
-        def left(c):
-            g = c["givens"]
-            return len(g["cards"]) - len(c["placed"]) if "cards" in g else sum(1 for v in g.values() if _ints(v))
-        out.append(("drag", "card-drop", [(left(c), 1) for _, c in occ]))
+        # the cards not yet placed are among its inputs (P._card_left), so a written anchor shows them too
+        # (a card equal to the one placed is an equally right response)
+        out.append(("drag", "card-drop", [(len(P._card_left(c["inputs"])), P._card_left(c["inputs"]).count(c["inputs"][0])) for _, c in occ]))
         out.append(("entry", "number-field", const(10 ** DIGITS)))
         return out
     if rule in ("card.largest_left", "card.smallest_left"):   # drag the card from those not yet tried
@@ -378,14 +375,7 @@ def record():
         if getattr(cls, "restricted", None):
             # a draw that corrects the source family and so loses part of its support (LOG item 82)
             support.update(restricted=True, **cls.restricted)
-        sc = (cert or {}).get("scope") or {}
-        if sc.get("restricted"):
-            # the item support Θ′: instances whose worked solutions use only sampled step types
-            # (resolution §6, "Restriction of Θ"; certify.run_instance)
-            support["item_support"] = {k: v for k, v in sc.items() if k != "restricted"}
-            support["restricted"] = True
-            support.setdefault("lost", sc["lost"])
-            support.setdefault("lost_mass", sc["lost_mass"])
+
         status = "certified" if ok else "outstanding"
         layouts[fid] = [
             {"id": "rack", "requires": {}, "medium_commits": 0, "sentences": 1, "cert_cost": (cert or {}).get("instances", 0), "auxiliary_families": 0},
@@ -403,7 +393,7 @@ def record():
             "success": f"the final answer accepted by the checker {cls.checker!r}, and every step of one stored method committed",
             # status "certified" is the parameter certificate of rule 12 (§6 items 1-3 and 5); that the
             # admitted routes conform to the stored methods (§6 item 4) is gates G10 and G16, at step 6
-            "support": {"status": status, "covers": "rule 12: totality, correctness, evidence and largest results over Θ′; "
+            "support": {"status": status, "covers": "rule 12: totality, correctness, evidence and largest results over Θ; "
                         "route conformance is gates G10 and G16 (P step 6)", **support},
         }
     rules = sorted(occ)

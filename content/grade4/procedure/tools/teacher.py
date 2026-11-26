@@ -78,6 +78,7 @@ class Trace:
         self.answer = None # the refs that hold the answer, once it is stated
         self.forced = {}   # method choices fixed for this trace: key -> option (see pick)
         self.taken = []    # method choices made on the way: (key, option, options, label)
+        self.pending = None  # the decision just written, until the step it settles is written
 
     def pick(self, key, options, label):
         """Where more than one taught method applies, the trace follows one; solve_all runs each."""
@@ -115,6 +116,12 @@ class Trace:
             st["kind"] = "decision"
             st["options"] = list(options)
             st["feature"] = feature
+        # a decision settles what is done next: the step written next follows it, even when it does not
+        # consume its result (review 24 M-2). `after` records that order; the item compiler offers the
+        # step only once the decision is committed.
+        if self.pending and not any(r.partition("#")[0] == f"step:{self.pending}" for r in st["inputs"]):
+            st["after"] = [f"step:{self.pending}"]
+        self.pending = sid if st.get("kind") == "decision" else None
         self.steps.append(st)
         return Ref(f"step:{sid}", result)
 

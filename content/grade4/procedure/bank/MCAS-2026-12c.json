@@ -93,7 +93,10 @@
       "look further left",
       "take one here"
      ],
-     "feature": "the next place holds 0"
+     "feature": "the next place holds 0",
+     "after": [
+      "step:s5"
+     ]
     },
     {
      "id": "s7",
@@ -102,7 +105,10 @@
       "step:s2#2"
      ],
      "result": 4,
-     "reason": "take one from the hundreds: 5 becomes 4"
+     "reason": "take one from the hundreds: 5 becomes 4",
+     "after": [
+      "step:s6"
+     ]
     },
     {
      "id": "s8",
@@ -219,7 +225,10 @@
       "step:s14#3"
      ],
      "result": "=",
-     "reason": "3 against 3, the thousands of 3,549"
+     "reason": "3 against 3, the thousands of 3,549",
+     "after": [
+      "step:s17"
+     ]
     },
     {
      "id": "s19",
@@ -241,10 +250,17 @@
      "rule": "card.put",
      "inputs": [
       "given:cards#2",
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#2",
+      "given:cards#3",
       "step:s17",
       "step:s19"
      ],
-     "result": 3,
+     "result": [
+      3,
+      0
+     ],
      "reason": "put the 3 in the thousands"
     },
     {
@@ -275,7 +291,10 @@
       "still binds",
       "no longer binds"
      ],
-     "feature": "the card equals the bound's digit in this place"
+     "feature": "the card equals the bound's digit in this place",
+     "after": [
+      "step:s21"
+     ]
     },
     {
      "id": "s23",
@@ -286,7 +305,10 @@
       "given:cards#3"
      ],
      "result": 4,
-     "reason": "the smallest card not yet tried here: 4"
+     "reason": "the smallest card not yet tried here: 4",
+     "after": [
+      "step:s22"
+     ]
     },
     {
      "id": "s24",
@@ -321,7 +343,10 @@
       "step:s14#2"
      ],
      "result": "<",
-     "reason": "4 against 5, the hundreds of 3,549"
+     "reason": "4 against 5, the hundreds of 3,549",
+     "after": [
+      "step:s25"
+     ]
     },
     {
      "id": "s27",
@@ -343,10 +368,16 @@
      "rule": "card.put",
      "inputs": [
       "given:cards#3",
+      "given:cards#0",
+      "given:cards#1",
+      "given:cards#3",
       "step:s25",
       "step:s27"
      ],
-     "result": 4,
+     "result": [
+      4,
+      1
+     ],
      "reason": "put the 4 in the hundreds"
     },
     {
@@ -377,7 +408,10 @@
       "still binds",
       "no longer binds"
      ],
-     "feature": "the card equals the bound's digit in this place"
+     "feature": "the card equals the bound's digit in this place",
+     "after": [
+      "step:s29"
+     ]
     },
     {
      "id": "s31",
@@ -387,7 +421,10 @@
       "given:cards#1"
      ],
      "result": 5,
-     "reason": "the smallest card not yet tried here: 5"
+     "reason": "the smallest card not yet tried here: 5",
+     "after": [
+      "step:s30"
+     ]
     },
     {
      "id": "s32",
@@ -419,10 +456,15 @@
      "rule": "card.put",
      "inputs": [
       "given:cards#0",
+      "given:cards#0",
+      "given:cards#1",
       "step:s33",
       "step:s30"
      ],
-     "result": 5,
+     "result": [
+      5,
+      2
+     ],
      "reason": "put the 5 in the tens"
     },
     {
@@ -448,7 +490,10 @@
       "step:s4"
      ],
      "result": ">",
-     "reason": "9 against 0, the ones of 3,450"
+     "reason": "9 against 0, the ones of 3,450",
+     "after": [
+      "step:s35"
+     ]
     },
     {
      "id": "s37",
@@ -469,13 +514,16 @@
      "id": "s38",
      "rule": "pv.compose",
      "inputs": [
-      "step:s20",
-      "step:s28",
-      "step:s34",
+      "step:s20#0",
+      "step:s28#0",
+      "step:s34#0",
       "given:cards#1"
      ],
      "result": 3459,
-     "reason": "read the number off the chart: 3459"
+     "reason": "read the number off the chart: 3459",
+     "after": [
+      "step:s37"
+     ]
     }
    ]
   }

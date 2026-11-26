@@ -1137,7 +1137,7 @@ failed the translation. Each finding was fixed at its cause.
     gone from the bank (`cnt.decide_try_again`, `card.decide_too_small`):
     211 atoms, 131 anchored by sampled problems. ~~They are gone~~ (review
     23 H-1): `card.decide_too_small` still occurs in Θ, at instances now
-    outside the item support (item 86). Where the order shown is irredundant
+    outside the bank until item 87 extends it. Where the order shown is irredundant
     (it does not contain a direct placement), it stays.
 
 ## Translation rework after review 23 (P step 4)
@@ -1146,7 +1146,9 @@ Review: [`reviews/trace-review-23.md`](reviews/trace-review-23.md). It
 failed the translation on two high findings and two medium ones.
 
 86. **Response to review 23.**
-    - *H-1 (step types in Θ that no sampled problem shows).* A step type
+    - ~~*H-1 (step types in Θ that no sampled problem shows).*~~
+      Superseded by item 87: the bank is extended, the support is not
+      narrowed. A step type
       gets a unit only from the sampled problems' worked solutions
       (rule 4 of `CLAUDE.md`; §7.3), and a template only from a unit's
       occurrences (§7.18 rule 7d). An instance whose worked solution uses
@@ -1204,3 +1206,37 @@ failed the translation on two high findings and two medium ones.
     - *L-4 (`certified` while routes are pending).* The record says what
       the certificate covers: rule 12's items, with route conformance
       left to gates G10 and G16 at step 6.
+
+## Translation rework after review 24 (P step 4)
+
+Review: [`reviews/trace-review-24.md`](reviews/trace-review-24.md). It
+failed the translation on one high finding and three medium ones.
+
+87. **Response to review 24.**
+    - *H-1 (the support narrowed instead of the bank extended).* Σ_D is
+      the union of τ(q) over the whole support of D (note 15 §7.3), and
+      step 1 draws the bank from D "extended by a generator". A step type
+      the support uses and the items' problems do not show is therefore
+      a gap in the bank. `tools/extend.py` runs the family's own draw from
+      a fixed seed until an instance shows the type, and `tools/build.py`
+      writes it into the bank as a generated problem
+      (`domain/extend.json`). The certificates now fail on any such type
+      and name the fix. Item 86's item support Θ′ is withdrawn.
+    - *M-1 (the success predicate recorded only in the LOG).* Note 15
+      §7.17 item 4 states the reading and `docs/decisions.md` records it.
+    - *M-2 (decisions committed after the steps they settle).* The step
+      written right after a decision, when it does not consume the
+      decision's result, records the decision in `after`; the item
+      compiler offers it only after the decision.
+    - *M-3 (`card.put` cannot fail; a typed field).* `card.put` takes the
+      cards not yet placed as inputs and gives the card and its place; its
+      check refuses a card that is not among them or decisions that do not
+      free the place. Its written anchor shows the cards, so the
+      card-drop has evidence again.
+    - *L-1.* `TRANSLATE.md` §4 is brought up to date.
+    - *L-2.* The shadowed `in_scope` is gone with Θ′.
+    - *L-3 (`ord.place` checks comparisons only for whole numbers).*
+      It now checks them for any item it can read as a number: a whole
+      number, a decimal or a fraction.
+    - *L-4.* Restrictions are now only the three deliberate corrections
+      of item 82, whose masses are stated in the catalogue.
