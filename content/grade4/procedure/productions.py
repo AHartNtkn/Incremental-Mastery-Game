@@ -4,9 +4,12 @@ Every step of a stored worked solution applies exactly one of these
 (§7.16 rule 12). A production is keyed by its role, the sorts of its
 inputs and the sort of its result; values enter a key only through a
 declared finite class (the place of a digit, the option a decision picks).
-A decision is keyed by its goal and the option it picks (§7.15 item 13), so
-each picked option is its own production; its `run` computes the option
-the feature settles, so a wrong pick fails the step check.
+A decision whose production computes its option is keyed by its goal,
+feature and option set (note 77; §7.9 rule 3): the option picked is its
+result, and its `run` computes the option the feature settles, so a wrong
+pick fails the step check. (Formerly keyed by the option picked under
+§7.15 item 13, which now governs only picks among rival productions and
+choices among admitted methods.)
 
 Base (note 43): exactly the operations a gesture performs directly: moving
 a value, unchanged, to another place on the display (`copy`) and writing
@@ -934,6 +937,50 @@ for _k, _v in PRODUCTIONS.items():
     CHECKERS[f"step:{_k}"] = _one_step(_v)
 
 
+# ---- one decision, one production (note 77 rules 1 and 3; decision "A computed decision is one unit,
+# keyed by its feature"). A choose production with a run is typed by (choose, goal, feature, option set):
+# the option picked is its result, not its key. These groups were registered one production per option
+# (picks) and are one test each; the first name stands for the group.
+ONE_DECISION = {
+    'add.decide_carry': ['add.decide_carry', 'add.decide_no_carry'],
+    'ang.decide_inner': ['ang.decide_inner', 'ang.decide_outer'],
+    'card.decide_fits_high': ['card.decide_fits_high', 'card.decide_too_big'],
+    'card.decide_fits_low': ['card.decide_fits_low', 'card.decide_too_small'],
+    'card.decide_high_binds': ['card.decide_high_binds', 'card.decide_high_free'],
+    'card.decide_low_binds': ['card.decide_low_binds', 'card.decide_low_free'],
+    'cmp.decide_keep': ['cmp.decide_keep', 'cmp.decide_take'],
+    'cmp.decide_more_places': ['cmp.decide_more_places', 'cmp.decide_same_places'],
+    'cmp.decide_next_place': ['cmp.decide_next_place', 'cmp.decide_settled'],
+    'cnt.decide_keep': ['cnt.decide_keep', 'cnt.decide_try_again'],
+    'div.decide_divide': ['div.decide_divide', 'div.decide_zero'],
+    'fac.decide_go_on': ['fac.decide_go_on', 'fac.decide_pair'],
+    'fac.decide_stop': ['fac.decide_stop', 'fac.decide_try'],
+    'frac.decide_num_same': ['frac.decide_num_same', 'frac.decide_num_scale', 'frac.decide_num_scale_both'],
+    'frac.decide_same': ['frac.decide_same', 'frac.decide_scale_both', 'frac.decide_scale_one'],
+    'ins.decide_here': ['ins.decide_here', 'ins.decide_lower'],
+    'mix.decide_keep': ['mix.decide_keep', 'mix.decide_make_whole'],
+    'mix.decide_no_trade': ['mix.decide_no_trade', 'mix.decide_trade'],
+    'mix.decide_wholes_differ': ['mix.decide_wholes_differ', 'mix.decide_wholes_equal'],
+    'ord.decide_next_place': ['ord.decide_next_place', 'ord.decide_settled'],
+    'pv.decide_no_term': ['pv.decide_no_term', 'pv.decide_term'],
+    'rem.decide_drop': ['rem.decide_drop', 'rem.decide_round_up'],
+    'rnd.decide_down': ['rnd.decide_down', 'rnd.decide_up'],
+    'rnd.decide_down_half': ['rnd.decide_down_half', 'rnd.decide_up_half'],
+    'sub.decide_lend_here': ['sub.decide_lend_here', 'sub.decide_look_further'],
+    'sub.decide_no_regroup': ['sub.decide_no_regroup', 'sub.decide_regroup'],
+}
+# old name -> (production, the option it used to pick): kept for the anchor reasons (tools/split_anchor.py)
+MERGED = {}
+for _canon, _members in ONE_DECISION.items():
+    for _m in _members:
+        MERGED[_m] = (_canon, PRODUCTIONS[_m]["picks"])
+    PRODUCTIONS[_canon] = {k: v for k, v in PRODUCTIONS[_canon].items() if k != "picks"}
+    for _m in _members[1:]:
+        del PRODUCTIONS[_m]
+# Declared finite input domains (note 77, "The declared input domain"): the sign tuples these tests take.
+PRODUCTIONS["cnt.decide_keep"]["domain"] = [[a] for a in "<=>"] + [[a, b] for a in "<=>" for b in "<=>"]
+PRODUCTIONS["card.decide_places_free"]["domain"] = [[a] for a in "<=>"]
+
 # ---- port sorts (note 69 §5; procedure/construct.py 'port sorts'): the sort of carrier each input takes
 # A sort is the shape of a value as the display carries it. Each production's signatures are the sorts its
 # in_bounds admits, as its steps use them in the bank and in the families' draws over Θ; a variadic tail
@@ -1178,7 +1225,8 @@ PORTS = {
     'unit.perimeter': [["clause"]],
 }
 for _k, _sigs in PORTS.items():
-    PRODUCTIONS[_k]['ports'] = _sigs
+    _to = MERGED.get(_k, (_k,))[0]
+    PRODUCTIONS[_to]['ports'] = PRODUCTIONS[_to].get('ports', []) + [s for s in _sigs if s not in PRODUCTIONS[_to].get('ports', [])]
 
 
 # ---- registry equivalences (note 35 L1: aliases only under declared registry equivalences), read by

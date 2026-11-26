@@ -3024,18 +3024,6 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:cnt.meth_next",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of cnt.meth_next",
-  "params": {},
-  "fixed": {},
-  "checker": "step:cnt.meth_next",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
   "id": "step:dec.read",
   "givens": [
    "in0"
@@ -3061,6 +3049,19 @@
   "params": {},
   "fixed": {},
   "checker": "step:mix.meth_wholes",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:cnt.meth_next",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of cnt.meth_next",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cnt.meth_next",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -3104,19 +3105,6 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:mix.decide_make_whole",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of mix.decide_make_whole",
-  "params": {},
-  "fixed": {},
-  "checker": "step:mix.decide_make_whole",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
   "id": "step:cnt.level",
   "givens": [
    "in0"
@@ -3149,18 +3137,6 @@
   "params": {},
   "fixed": {},
   "checker": "step:name.periods",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:pv.decide_term",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of pv.decide_term",
-  "params": {},
-  "fixed": {},
-  "checker": "step:pv.decide_term",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -3252,6 +3228,18 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
+  "id": "step:pv.ones",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of pv.ones",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.ones",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
   "id": "step:eq.decide_difference",
   "givens": [
    "in0"
@@ -3339,6 +3327,31 @@
   "params": {},
   "fixed": {},
   "checker": "step:rel.perimeter",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:fac.decide_stop",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of fac.decide_stop",
+  "params": {},
+  "fixed": {},
+  "checker": "step:fac.decide_stop",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:test.even",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of test.even",
+  "params": {},
+  "fixed": {},
+  "checker": "step:test.even",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -3435,30 +3448,6 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:rnd.decide_up",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of rnd.decide_up",
-  "params": {},
-  "fixed": {},
-  "checker": "step:rnd.decide_up",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:pv.ones",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of pv.ones",
-  "params": {},
-  "fixed": {},
-  "checker": "step:pv.ones",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
   "id": "step:rect.meth_recall",
   "givens": [
    "in0",
@@ -3499,14 +3488,63 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:fac.pick_side",
+  "id": "step:sub.decide_lend_here",
   "givens": [
    "in0"
   ],
-  "requested": "the result of one step of fac.pick_side",
+  "requested": "the result of one step of sub.decide_lend_here",
   "params": {},
   "fixed": {},
-  "checker": "step:fac.pick_side",
+  "checker": "step:sub.decide_lend_here",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:sub.lend",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of sub.lend",
+  "params": {},
+  "fixed": {},
+  "checker": "step:sub.lend",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:dist.decide_from_number",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of dist.decide_from_number",
+  "params": {},
+  "fixed": {},
+  "checker": "step:dist.decide_from_number",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.count_places",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of pv.count_places",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.count_places",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:cmp.digits",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of cmp.digits",
+  "params": {},
+  "fixed": {},
+  "checker": "step:cmp.digits",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -3562,141 +3600,6 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:fac.decide_try",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of fac.decide_try",
-  "params": {},
-  "fixed": {},
-  "checker": "step:fac.decide_try",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:test.even",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of test.even",
-  "params": {},
-  "fixed": {},
-  "checker": "step:test.even",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:fac.decide_go_on",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of fac.decide_go_on",
-  "params": {},
-  "fixed": {},
-  "checker": "step:fac.decide_go_on",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:pv.count_places",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of pv.count_places",
-  "params": {},
-  "fixed": {},
-  "checker": "step:pv.count_places",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:cmp.decide_same_places",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of cmp.decide_same_places",
-  "params": {},
-  "fixed": {},
-  "checker": "step:cmp.decide_same_places",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:cmp.digits",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of cmp.digits",
-  "params": {},
-  "fixed": {},
-  "checker": "step:cmp.digits",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:sub.decide_regroup",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of sub.decide_regroup",
-  "params": {},
-  "fixed": {},
-  "checker": "step:sub.decide_regroup",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:sub.decide_lend_here",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of sub.decide_lend_here",
-  "params": {},
-  "fixed": {},
-  "checker": "step:sub.decide_lend_here",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:sub.lend",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of sub.lend",
-  "params": {},
-  "fixed": {},
-  "checker": "step:sub.lend",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:dist.decide_from_number",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of dist.decide_from_number",
-  "params": {},
-  "fixed": {},
-  "checker": "step:dist.decide_from_number",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:dist.decide_from_candidate",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of dist.decide_from_candidate",
-  "params": {},
-  "fixed": {},
-  "checker": "step:dist.decide_from_candidate",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
   "id": "step:unit.compare",
   "givens": [
    "in0",
@@ -3718,20 +3621,6 @@
   "params": {},
   "fixed": {},
   "checker": "step:ins.decide_here",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:ord.place",
-  "givens": [
-   "in0",
-   "in1",
-   "in2"
-  ],
-  "requested": "the result of one step of ord.place",
-  "params": {},
-  "fixed": {},
-  "checker": "step:ord.place",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -3789,18 +3678,6 @@
   "params": {},
   "fixed": {},
   "checker": "step:card.put",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:card.decide_low_binds",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of card.decide_low_binds",
-  "params": {},
-  "fixed": {},
-  "checker": "step:card.decide_low_binds",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -3870,18 +3747,6 @@
   "params": {},
   "fixed": {},
   "checker": "step:ord.by_digit",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:ord.decide_settled",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of ord.decide_settled",
-  "params": {},
-  "fixed": {},
-  "checker": "step:ord.decide_settled",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  }

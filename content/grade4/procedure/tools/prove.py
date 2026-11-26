@@ -55,7 +55,7 @@ def _tables():
     # L1 column addition of two numbers (proofs/lemmas.md L1)
     T["L1"] = [("add.fact", [(x, y) for x in D1 for y in D1] + [(s, 1) for s in range(1, 19)]),
                ("add.decide_carry", [(s,) for s in range(10, 20)]),
-               ("add.decide_no_carry", [(s,) for s in range(1, 10)]),
+               ("add.decide_carry", [(s,) for s in range(1, 10)]),
                ("pv.ones", [(s,) for s in range(10, 20)]),
                ("pv.tens", [(s,) for s in range(10, 20)]),
                ("pv.bring_down", [(x, 0) for x in D1] + [(1, 0), (1, 0, 0)]),
@@ -69,16 +69,16 @@ def _tables():
     T["L2"] = [("add.fact", [(x, y) for x in D1 for y in D1] + f1 + f2),
                ("add.digit_on", o1 + o2),
                ("add.decide_carry", [(s_,) for s_ in range(10, 30)]),
-               ("add.decide_no_carry", [(s_,) for s_ in range(1, 10)]),
+               ("add.decide_carry", [(s_,) for s_ in range(1, 10)]),
                ("pv.ones", [(s_,) for s_ in range(10, 30)]),
                ("pv.tens", [(s_,) for s_ in range(10, 30)]),
                ("pv.bring_down", [(c, 0, 0, 0) for c in (1, 2)] + [(c, 0, 0) for c in (1, 2)] + [(c, 0) for c in (1, 2)]
                 + [(x, 0, 0) for x in D1] + [(x, 0) for x in D1]),
                ("pv.all_zero", [(0, 0), (0, 0, 0)])]
     # L3 column subtraction (proofs/lemmas.md L3)
-    T["L3"] = [("sub.decide_regroup", [(x, y) for x in D for y in D1 if x < y]),
+    T["L3"] = [("sub.decide_no_regroup", [(x, y) for x in D for y in D1 if x < y]),
                ("sub.decide_no_regroup", [(x, y) for x in D for y in D1 if x >= y]),
-               ("sub.decide_look_further", [(0,)]),
+               ("sub.decide_lend_here", [(0,)]),
                ("sub.decide_lend_here", [(x,) for x in D1]),
                ("sub.lend", [(x,) for x in D1] + [(10,)]),
                ("pv.add_ten", [(x,) for x in D]),
@@ -94,11 +94,11 @@ def _tables():
     T["L5"] = [("cmp.whole", [(x, y) for x in range(1, 8) for y in range(1, 8)]),
                ("cmp.digits", [(x, y) for x in D for y in D]),
                ("cmp.decide_more_places", [("<",), (">",)]),
-               ("cmp.decide_same_places", [("=",)]),
-               ("cmp.decide_settled", [("<",), (">",)]),
+               ("cmp.decide_more_places", [("=",)]),
+               ("cmp.decide_next_place", [("<",), (">",)]),
                ("cmp.decide_next_place", [("=",)])]
     # L6 rounding a 3-digit number to the hundred (proofs/lemmas.md L6)
-    T["L6"] = [("rnd.decide_up", [(x,) for x in range(5, 10)]),
+    T["L6"] = [("rnd.decide_down", [(x,) for x in range(5, 10)]),
                ("rnd.decide_down", [(x,) for x in range(0, 5)]),
                ("pv.digit_up", [(x,) for x in D1]),
                ("pv.ones", [(10,)]), ("pv.tens", [(10,)]),
@@ -107,19 +107,19 @@ def _tables():
                ("pv.combine", [(100 * h, 50) for h in D1]),
                ("cmp.whole", [(n, 100 * h + 50) for h in D1 for n in range(100 * h, 100 * h + 100)]),
                ("rnd.decide_down_half", [("<",)]),
-               ("rnd.decide_up_half", [("=",), (">",)]),
+               ("rnd.decide_down_half", [("=",), (">",)]),
                ("add.fact", [(h, 1) for h in D1]),
                ("pv.all_zero", [(0, 0)])]
     # L7 ordering by places and digits (proofs/lemmas.md L7)
     T["L7"] = [("ord.by_places", [tuple([6] * k) for k in (2, 3, 4)]),
                ("ord.by_digit", [t for k in (2, 3, 4) for t in itertools.product(D, repeat=k)]),
-               ("ord.decide_settled", [(list(r),) for k in (2, 3, 4) for r in itertools.permutations(range(k))]),
+               ("ord.decide_next_place", [(list(r),) for k in (2, 3, 4) for r in itertools.permutations(range(k))]),
                ("ord.decide_next_place", [(r,) for k in (2, 3, 4) for r in map(list, itertools.product(range(k), repeat=k))
                                           if len(set(r)) < k and set(r) == set(range(len(set(r))))]),
                ("ord.next", [(1, 2, [0, 1]), (1, 2, 3, [0, 1, 2]), (5, 6, 7, 8, [0, 0, 0, 0], [3, 2, 1, 0])]),
                ("ord.place", [(1, 2, "<"), (3, 2, ">"), (1, 2, 5, "<", "<"), (3, 2, 5, "<", ">"), (6, 2, 5, ">"),
                              (1, 2, 5, 7, "<", "<", "<"), (3, 2, 5, 7, "<", "<", ">"), (6, 2, 5, 7, "<", ">")]),
-               ("ins.decide_here", [(">",)]), ("ins.decide_lower", [("<",)])]
+               ("ins.decide_here", [(">",)]), ("ins.decide_here", [("<",)])]
     # L8 a digit's value and the ratio of two (proofs/lemmas.md L8)
     T["L8"] = [("pv.term_tens", [(d, 1) for d in D1]), ("pv.term_hundreds", [(d, 2) for d in D1]),
                ("pv.term_thousands", [(d, 3) for d in D1]), ("pv.term_ten_thousands", [(d, 4) for d in D1]),
@@ -129,7 +129,7 @@ def _tables():
     T["L9"] = [("cmp.whole", [(0, 0), (0, 1000), (1000, 0), (1000, 1000), (950, 0), (100, 899)]),
                ("dist.decide_from_candidate", [(">",)]),
                ("dist.decide_from_number", [("<",), ("=",)]),
-               ("cmp.decide_take", [("<",)]), ("cmp.decide_keep", [(">",), ("=",)]),
+               ("cmp.decide_keep", [("<",)]), ("cmp.decide_keep", [(">",), ("=",)]),
                ("frac.cmp_like", [(a, 100, b, 100) for a in (0, 1, 98, 99) for b in (0, 1, 98, 99)]),
                ("dec.read", [(f"0.{v:02d}",) for v in range(1, 100)]),
                ("sub.self", [(x, x) for x in (1, 100, 899, 1000)]),
@@ -264,7 +264,7 @@ PROOFS = {
     "add_multi": {
         "cells": lambda: _grid_cells("add_multi"),
         "member": _in_add_multi,
-        "types": ['add.decide_carry', 'add.decide_no_carry', 'add.fact', 'copy', 'pv.all_zero', 'pv.bring_down', 'pv.compose', 'pv.ones', 'pv.split', 'pv.tens'],
+        "types": ['add.decide_carry', 'add.fact', 'copy', 'pv.all_zero', 'pv.bring_down', 'pv.compose', 'pv.ones', 'pv.split', 'pv.tens'],
         "bound": {"copy|slot-fill": 0.5},
         "largest": {"add.fact": 19, "pv.ones": 9, "pv.tens": 1, "pv.bring_down": 9, "pv.all_zero": 0, "pv.compose": 1_999_998,
                     "copy": 9},
@@ -272,7 +272,7 @@ PROOFS = {
     "sub_multi": {
         "cells": lambda: _grid_cells("sub_multi"),
         "member": _in_sub_multi,
-        "types": ['ans.state', 'copy', 'pv.add_ten', 'pv.all_zero', 'pv.bring_down', 'pv.compose', 'pv.split', 'sub.decide_lend_here', 'sub.decide_look_further', 'sub.decide_no_regroup', 'sub.decide_regroup', 'sub.fact', 'sub.lend', 'sub.self'],
+        "types": ['ans.state', 'copy', 'pv.add_ten', 'pv.all_zero', 'pv.bring_down', 'pv.compose', 'pv.split', 'sub.decide_lend_here', 'sub.decide_no_regroup', 'sub.fact', 'sub.lend', 'sub.self'],
         "bound": {"copy|slot-fill": 0.5},
         "largest": {"sub.fact": 9, "sub.self": 0, "sub.lend": 9, "pv.add_ten": 19, "pv.bring_down": 9, "pv.all_zero": 0, "pv.compose": 999_998,
                     "copy": 9, "ans.state": 999_998},
@@ -280,7 +280,7 @@ PROOFS = {
     "estimate_total": {
         "cells": lambda: _grid_cells("estimate_total"),
         "member": _in_estimate_total,
-        "types": ['add.decide_carry', 'add.decide_no_carry', 'add.digit_on', 'add.fact', 'cmp.whole', 'copy', 'pv.all_zero', 'pv.bring_down', 'pv.combine', 'pv.compose', 'pv.digit_up', 'pv.half_unit', 'pv.ones', 'pv.split', 'pv.tens', 'pv.zero_out', 'rel.join', 'rnd.decide_down', 'rnd.decide_down_half', 'rnd.decide_up', 'rnd.decide_up_half', 'rnd.meth_digit', 'rnd.meth_halfway'],
+        "types": ['add.decide_carry', 'add.digit_on', 'add.fact', 'cmp.whole', 'copy', 'pv.all_zero', 'pv.bring_down', 'pv.combine', 'pv.compose', 'pv.digit_up', 'pv.half_unit', 'pv.ones', 'pv.split', 'pv.tens', 'pv.zero_out', 'rel.join', 'rnd.decide_down', 'rnd.decide_down_half', 'rnd.meth_digit', 'rnd.meth_halfway'],
         "bound": {"copy|slot-fill": 0.5},
         "largest": {"add.fact": 19, "add.digit_on": 27, "pv.ones": 9, "pv.tens": 2, "pv.bring_down": 9, "pv.all_zero": 0,
                     "pv.digit_up": 10, "pv.zero_out": 0, "pv.half_unit": 50, "pv.combine": 3000, "pv.compose": 3000,
@@ -289,16 +289,14 @@ PROOFS = {
     "compare_whole_test": {
         "cells": lambda: _grid_cells("compare_whole_test"),
         "member": _in_compare_whole_test,
-        "types": ['cmp.decide_next_place', 'cmp.decide_same_places', 'cmp.decide_settled', 'cmp.digits', 'cmp.whole',
-                  'pv.count_places', 'pv.split', 'test.relation'],
+        "types": ['cmp.decide_next_place', 'cmp.decide_more_places', 'cmp.digits', 'cmp.whole', 'pv.count_places', 'pv.split', 'test.relation'],
         "bound": {},
         "largest": {"pv.count_places": 6},
     },
     "words_compare_test": {
         "cells": lambda: _grid_cells("words_compare_test"),
         "member": _in_words_compare_test,
-        "types": ['cmp.decide_next_place', 'cmp.decide_same_places', 'cmp.decide_settled', 'cmp.digits', 'cmp.whole',
-                  'name.periods', 'name.read', 'pv.combine', 'pv.count_places', 'pv.split', 'pv.term_thousands', 'test.relation'],
+        "types": ['cmp.decide_next_place', 'cmp.decide_more_places', 'cmp.digits', 'cmp.whole', 'name.periods', 'name.read', 'pv.combine', 'pv.count_places', 'pv.split', 'pv.term_thousands', 'test.relation'],
         # "ten thousand" has one gap between its words, so its gap-drop has no wrong response (e = 0, the
         # least over Θ); the second witness is the longest name
         "witnesses": [{"words": "ten thousand", "op": "<", "b": 10001}, {"words": "ninety-nine thousand, nine hundred ninety-nine", "op": ">", "b": 99998}],
@@ -309,14 +307,14 @@ PROOFS = {
     "order_whole": {
         "cells": lambda: _grid_cells("order_whole"),
         "member": _in_order_whole,
-        "types": ['ans.state', 'cmp.decide_next_place', 'cmp.decide_same_places', 'cmp.decide_settled', 'cmp.digits', 'cmp.whole', 'ins.decide_here', 'ins.decide_lower', 'ord.by_digit', 'ord.by_places', 'ord.decide_next_place', 'ord.decide_settled', 'ord.meth_insert', 'ord.meth_line_up', 'ord.next', 'ord.place', 'pv.count_places', 'pv.split'],
+        "types": ['ans.state', 'cmp.decide_next_place', 'cmp.decide_more_places', 'cmp.digits', 'cmp.whole', 'ins.decide_here', 'ord.by_digit', 'ord.by_places', 'ord.decide_next_place', 'ord.meth_insert', 'ord.meth_line_up', 'ord.next', 'ord.place', 'pv.count_places', 'pv.split'],
         "bound": {"ord.by_digit|number-field": 0.99},
         "largest": {"pv.count_places": 6, "ord.next": 999_999, "ord.place": 3},
     },
     "dec_closest": {
         "cells": lambda: _grid_cells("dec_closest"),
         "member": _in_dec_closest,
-        "types": ['ans.state', 'cmp.decide_keep', 'cmp.decide_take', 'copy', 'dec.read', 'dist.decide_from_candidate', 'dist.decide_from_number', 'frac.cmp_like', 'pv.add_ten', 'pv.all_zero', 'pv.bring_down', 'pv.compose', 'pv.split', 'sub.decide_lend_here', 'sub.decide_no_regroup', 'sub.decide_regroup', 'sub.fact', 'sub.lend', 'sub.self'],
+        "types": ['ans.state', 'cmp.decide_keep', 'copy', 'dec.read', 'dist.decide_from_candidate', 'dist.decide_from_number', 'frac.cmp_like', 'pv.add_ten', 'pv.all_zero', 'pv.bring_down', 'pv.compose', 'pv.split', 'sub.decide_lend_here', 'sub.decide_no_regroup', 'sub.fact', 'sub.lend', 'sub.self'],
         "witnesses": [{"x": "0.50", "cands": ["0.10", "0.20", "0.31"]}],
         "bound": {"copy|slot-fill": 0.5, "pv.split|chart-field": 0.9},
         "largest": {"sub.fact": 18, "sub.self": 0, "sub.lend": 9, "pv.add_ten": 19, "pv.bring_down": 9, "pv.all_zero": 0,
@@ -326,7 +324,7 @@ PROOFS = {
         "cells": lambda: _grid_cells("closest_left"),
         "member": _in_closest_left,
 
-        "types": ['add.decide_carry', 'add.decide_no_carry', 'add.fact', 'ans.state', 'cmp.decide_keep', 'cmp.decide_more_places', 'cmp.decide_take', 'cmp.whole', 'copy', 'dist.decide_from_candidate', 'dist.decide_from_number', 'meth.add_known_first', 'meth.subtract_each', 'pv.add_ten', 'pv.all_zero', 'pv.bring_down', 'pv.combine', 'pv.compose', 'pv.count_places', 'pv.ones', 'pv.split', 'pv.tens', 'rel.missing_part', 'sub.decide_lend_here', 'sub.decide_look_further', 'sub.decide_no_regroup', 'sub.decide_regroup', 'sub.fact', 'sub.lend', 'sub.self'],
+        "types": ['add.decide_carry', 'add.fact', 'ans.state', 'cmp.decide_keep', 'cmp.decide_more_places', 'cmp.whole', 'copy', 'dist.decide_from_candidate', 'dist.decide_from_number', 'meth.add_known_first', 'meth.subtract_each', 'pv.add_ten', 'pv.all_zero', 'pv.bring_down', 'pv.combine', 'pv.compose', 'pv.count_places', 'pv.ones', 'pv.split', 'pv.tens', 'rel.missing_part', 'sub.decide_lend_here', 'sub.decide_no_regroup', 'sub.fact', 'sub.lend', 'sub.self'],
         "witnesses": [{"goal": 999, "done1": 50, "done2": 50, "cands": [900, 950, 1000, 1050]}, {"goal": 500, "done1": 100, "done2": 100, "cands": [200, 250, 300, 350]}],
         "bound": {"copy|slot-fill": 0.5, "pv.split|chart-field": 0.9},
         "largest": {"add.fact": 19, "pv.ones": 9, "pv.tens": 1, "pv.bring_down": 9, "pv.all_zero": 0, "sub.fact": 9, "sub.self": 0,
@@ -377,6 +375,7 @@ def prove(fid):
         raise SystemExit(f"{fid}: no proof at {proof}")
     cls = C.FAMILIES[fid]
     cells, fails, least, top, seen, n = [], [], {}, {}, set(), 0
+    bad_results = set()
     # the sampled problems and the proof's own witnesses: each must be an instance of a cell, and is replayed there
     bank, covered, placed = CE.bank_of(fid), 0, []
     for f in sorted((PROC / "bank").glob("*.json")):
@@ -412,7 +411,10 @@ def prove(fid):
                 least.setdefault(f"{rule}|{tpl}", {}).setdefault(i, set()).add(round(e, 9))
                 seen.add(rule)
             for rule, v in tp.items():
-                top[rule] = max(top.get(rule, v), v)
+                top[rule] = max(top.get(rule, max(v)), max(v))
+                for x in v:
+                    if x not in spec.get("results", {}).get(rule, ()):
+                        bad_results.add((rule, x))
         cells.append({"id": f"cell {i + 1}", "box": kw, "representative": reps[0], "replays": len(reps) + len(mine)})
     # the step types: exactly those the proof names (a type it does not name is a gap in the proof; a type
     # it names but no replay shows has no witnessed value)
@@ -445,6 +447,11 @@ def prove(fid):
                 if len(v) > 1:
                     fails.append({"why": f"{key}: its least e differs within cell {i + 1} ({sorted(v)}), so the proof must bound it"})
             ev[key] = {"value": CE.floor6(lo), "kind": "exact"}
+    # R_T: the proof declares each type's whole-number results; a replay may only refute them (note 78 §7.1)
+    for rule, x in sorted(bad_results):
+        fails.append({"why": f"{rule}: a replay gives {x}, a result the proof does not declare"})
+    for rule in sorted(set(spec["largest"]) - set(spec.get("results", {}))):
+        fails.append({"why": f"{rule}: the proof bounds its results but does not declare them (results)"})
     for rule, v in top.items():
         b = spec["largest"].get(rule)
         if b is None:
@@ -457,6 +464,7 @@ def prove(fid):
            "least_evidence": {k: v["value"] for k, v in ev.items()},
            "evidence_kind": {k: v["kind"] for k, v in ev.items()},
            "largest_result": dict(sorted(spec["largest"].items())),
+           "results": {k: sorted(v) for k, v in sorted(spec.get("results", {}).items())},
            "seconds": round(time.time() - t0, 1)}
     OUT.mkdir(exist_ok=True)
     (OUT / f"{fid}.json").write_text(json.dumps(rec, indent=1, default=str) + "\n")

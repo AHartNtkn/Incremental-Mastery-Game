@@ -136,7 +136,7 @@ def grid(cls):
 
 
 def run_instance(fid, g):
-    """Solve, check, and count. Returns (ok, why, per-(rule, template) least e, per-rule largest int)."""
+    """Solve, check, and count. Returns (ok, why, per-(rule, template) least e, per-rule set of whole-number results)."""
     cls = C.FAMILIES[fid]
     try:
         traces = [{"method": m, "steps": t.steps} for m, t in cls.solve_all(g)]
@@ -164,9 +164,9 @@ def run_instance(fid, g):
             if len(c) == 4 or c[2] is None:
                 continue
             least[(rule, c[1])] = TR.evidence(c[2])
-        ints = [s["result"] for s, _ in os_ if TR._ints(s["result"])]
+        ints = {s["result"] for s, _ in os_ if TR._ints(s["result"])}
         if ints:
-            top[rule] = max(ints)
+            top[rule] = ints           # the whole-number results this instance gives (note 78 §7.1: R_T)
     return True, "", least, top
 
 
@@ -288,7 +288,7 @@ def certify(fid, procs=4, limit=LIMIT, dedupe=True):
     for kw in grid(cls):            # refuse before solving anything when the support is too large
         for _ in support(cls.draw, kw, limit):
             pass
-    least, top, fails, n = {}, {}, [], 0
+    least, top, results, fails, n = {}, {}, {}, [], 0
     bank, seen_bank = bank_of(fid), set()
     seen_vals = {k: set() for k in cls.ranges}
     with mp.Pool(procs) as pool:
@@ -309,7 +309,8 @@ def certify(fid, procs=4, limit=LIMIT, dedupe=True):
                     if e < least.get(k, 2):
                         least[k] = e
                 for k, v in tp.items():
-                    top[k] = max(top.get(k, v), v)
+                    top[k] = max(top.get(k, max(v)), max(v))
+                    results.setdefault(k, set()).update(v)
     for h, qid in bank.items():
         if h not in seen_bank:
             fails.append({"why": f"the sampled problem {qid} is not an instance of Θ: the certificate does not cover it"})
@@ -321,6 +322,9 @@ def certify(fid, procs=4, limit=LIMIT, dedupe=True):
            "grid": grid(cls), "instances": n, "distinct": dedupe, "failures": len(fails), "failed": fails[:20],
            "least_evidence": {f"{r}|{t}": floor6(e) for (r, t), e in sorted(least.items())},
            "largest_result": dict(sorted(top.items())),
+           # each type's whole-number results over Θ, sorted: R_T (note 78 §7.1; decision "Template selection
+           # counts only functional foils and sizes number boards to the type")
+           "results": {k: sorted(v) for k, v in sorted(results.items())},
            "bank": {"problems": len(bank), "covered": len(seen_bank)},
            "ranges": {"declared": cls.ranges, "found": found, "differ": off}, "seconds": round(time.time() - t0, 1)}
     OUT.mkdir(exist_ok=True)

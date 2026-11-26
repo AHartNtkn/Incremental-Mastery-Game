@@ -168,6 +168,15 @@ SAY = {
     "test.is_equal": lambda v, r: f"the relation is {v[0]}: {'equal' if r else 'not equal'}",
 }
 
+# A decision is one production whatever it picks (note 77): its reason is the one written for the option
+# its result is (the table above keeps one entry per option, under the names productions.py MERGED keeps).
+_BY_OPTION = {}
+for _old, (_canon, _pick) in P.MERGED.items():
+    if _old in SAY:
+        _BY_OPTION.setdefault(_canon, {})[_pick] = SAY.pop(_old)
+for _canon, _say in _BY_OPTION.items():
+    SAY[_canon] = lambda v, r, _say=_say: _say[r](v, r)
+
 
 def single_step(key, st, bank):
     qid, method = key
