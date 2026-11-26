@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **75**.
+Next free number: **76**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -123,6 +123,7 @@ Next free number: **75**.
 | [12](12-economy-pacing-resolution.md) | Answer | Applied | Decisions on income and completion. |
 | [13](13-performance-currencies-harvest.md) | Answer | Applied | Study-funded capped harvest. |
 | [14](14-economy-status.md) | Summary | Reference | What 11–13 settled. Its ungameable-pacing question stays unposed until a playtest shows the refund design does not feel right. |
+| [75](75-side-currency-gated-by-learning-resolution.md) | Claude's research | Applied | Interactions besides learning: a second currency gated by collected node-days. Decision 2026-11-26. |
 
 ## Other files
 

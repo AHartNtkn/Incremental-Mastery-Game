@@ -2201,3 +2201,17 @@ Grade 4 writes no such file and is unchanged: its check passes.
 **Governs:** notes 64, 65, 70, 73, 74
 
 **Licenses:** `content/euclid-book1/procedure/productions.py`, `content/euclid-book1/procedure/pipeline.json`
+
+## 2026-11-26. A second currency for interactions besides learning, gated by knowledge held
+
+**Who:** Claude, from note 75, on Anthony's question and his suggested direction (2026-11-26)
+
+**What.** - Interactions besides lessons and reviews use **a second currency**, never convertible to or from coins, with no effect on prices, harvest, storehouse, planner, research timers or task content.
+- It is produced by the town over time into its own capped store (production pauses when full; nothing is lost) and collected by tapping, so there is something to do between tasks. It is spent on upgrade lines that are not learning: its own production and storage, town projects and decoration, per-building materials.
+- **Every level of every line has a threshold** on one whole-town index, the collected node-days of the scheduler's own node recall (undiscounted, collected on a day a task practises the node's units). Every line bottoms out; only lessons and reviews get past a threshold; thresholds are never lost.
+- Nothing timed: no boosts for a period, no expiring offers, no streaks, no decay.
+- Cadence, threshold spacing, production rates and costs are prototype stopgaps, tuned by playtest. Code waits for an implementation thread.
+
+**Why.** Note 75 defines 'learning dominates' (separation of money and time, a learning-only ceiling, an index that ranks policies like gain-then-bias, nothing breaks) and derives: coins cannot fund a side sink without blocking offered lessons (Prop. 1); coin multipliers are void or break non-abundance (Prop. 2); side progress without a learning ceiling is decoupled from learning (Prop. 3); a separate currency leaves every economy and planner guarantee unchanged (Prop. 4); per-topic thresholds distort the lesson choice (Prop. 5). Of five candidate indices only collected node-days never falls, moves for reviews and lessons, and orders policies by the scheduler's objective. Residual: compounding side growth weights earlier node-days where a ceiling binds (Prop. 6), a simulator measurement. [Note 75](theory/75-side-currency-gated-by-learning-resolution.md)
+
+**Governs:** Any outer-loop mechanism other than lessons and reviews
