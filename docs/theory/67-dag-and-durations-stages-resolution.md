@@ -114,9 +114,27 @@ sets (§7.15 item 12) come first. It must also pass C7 and C8 on the graph
 the other classes' choices make. That coupling is L1's "lexicographically
 least feasible tuple" in stable class order. The builder starts every class
 at its least realization. Each class that C7 or C8 refuses moves to its next
-one, and the graph is rebuilt, until nothing is refused or a refused class
-has no realization left. It then refuses the whole build, naming every such
-class with each realization's reason (L1: "return the failed target"). The
+one, and the graph is rebuilt, until nothing is refused or every refused
+class has run out of realizations.
+
+This search returns the least feasible tuple, and its refusals are sound,
+exactly when every realization it passed over or refused is *refuted
+alone*: infeasible whatever the other classes choose. The test uses
+M_max, the units of every candidate gate or atom whose contract embeds in
+every route of that realization. A larger mastered set only makes C7 and C8
+easier to meet, so a realization that fails at M_max fails under every
+tuple. Any tuple lexicographically smaller than the result then puts some
+class at a refuted realization.
+
+When some passed-over realization is not refuted alone, the classes'
+choices are coupled. This builder does not search coupled tuples, so it
+refuses rather than return a tuple that may not be the least (review 1,
+F3).
+
+A class with every realization refuted alone is reported as a claim about
+the bank's compiled problems. L1's menu is generated from the registry, and
+nonexistence there would need an exhaustion argument (§7.14 item 1), which
+this builder does not make. The
 family's other items are practice for that node, not gates. Adding them
 never changes the DAG (L1, "Why further practice leaves the DAG fixed").
 
@@ -148,20 +166,25 @@ steps to r's steps that:
 - keeps the rule, the kind and the number of inputs;
 - sends every product input and every `after` dependency of u to the image
   of its source step;
-- sends u's given inputs to any carrier.
+- binds each of u's givens to one carrier of r across all its uses, a
+  given or a product. This is binding identity: which object feeds which
+  port, including repeated uses (§7.18 rule 3; L1, "wiring"). Two distinct
+  givens of u may bind to one carrier, since the contract then runs on that
+  instance.
 
 Embedding composes, so a call of u carries u's own universal calls (L2:
 "transitive by substitution").
 
 **C5. Edges.** u → v iff u is called on every route of some gate item of v
 (union over items of the common calls, §7.15 item 2; §7.13 item 2;
-§7.14 item 2). Two composition classes can each execute the other's whole
-contract on every route: identical step bodies with the givens wired
-differently, as in two grade 4 families that ask for a missing numerator and
-a missing denominator. Passing either then certifies exactly the same calls.
-They are one certified task, and L1 says to reuse one node for it. They
-become one node, with both gate items, listed under `same_task`. Any other
-cycle is a construction error, and the builder refuses it (§7.13 item 2).
+§7.14 item 2). Every cycle of distinct nodes is a construction error, and
+the builder refuses it (§7.13 item 2; L2: "Reject a cycle of distinct
+required nodes"). An earlier version merged two composition classes whose
+gates execute each other. Review 1 (F1) found that this inferred an alias,
+which L1 allows only under a declared registry equivalence. Two families
+that are one task are an equivalence the subject declares; the tool never
+infers it. On grade 4's stand-in, one such pair is refused: the families
+asking for a missing numerator and a missing denominator.
 The published `prereqs` are the transitive reduction.
 
 **C6. Components.** K(v) is the union over v's gate items of the units on
@@ -259,10 +282,23 @@ DAG.
 
 ## 6. Residual (W9)
 
-- Matching by contract (C4) decides calls from wiring and rule names. A
-  host stretch with the right wiring but a different *meaning* (a value
-  constraint the provider's checker imposes) counts as a call. The gates'
-  forcing test (§7.12 item 6) and review catch that.
+- Matching by contract (C4) decides calls from rule names, products,
+  dependencies and given bindings. A host stretch with the same wiring
+  but a different *meaning* still counts as a call: for example, a value
+  constraint the provider's checker imposes. The gates' forcing test
+  (§7.12 item 6) and review catch that.
+- The realization search (C2) is exact only when every passed-over
+  realization is refuted alone. Otherwise it refuses, so a bank whose
+  classes' choices are coupled has no DAG until an exact tuple search is
+  built.
+- What the tools refuse in practice (review 1, F5):
+  - `dag.json` and `durations.out.json` are protected from hand edits only
+    by the `pipeline` tool's guard and verifier.
+  - The game loads `dag.json` without checking its provenance (`game` has
+    no builder).
+  - `guard.require_procedure_p` also counts the `dag` stage itself, which
+    is not run before its first run. That is `procedure-p`'s to fix; until
+    then the stage refuses its own first run.
 - Generated gates are proposals. Whether x's premises can be posed as
   public givens (L1) is a realization question the subject's bank answers.
   Until then the node and its edges are marked provisional, and nothing

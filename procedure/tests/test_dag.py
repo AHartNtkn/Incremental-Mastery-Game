@@ -36,7 +36,16 @@ class Embedding(unittest.TestCase):
         r = dag.route_of
         self.assertTrue(dag.embeds(dag.strip_base(r({"steps": AB}), P.BASE), r({"steps": ABB})))
         self.assertFalse(dag.embeds(dag.strip_base(r({"steps": AB}), P.BASE), r({"steps": BA})))
-        self.assertTrue(dag.embeds(dag.strip_base(r({"steps": A}), P.BASE), r({"steps": BA})))  # a on a product: givens map anywhere
+        self.assertTrue(dag.embeds(dag.strip_base(r({"steps": A}), P.BASE), r({"steps": BA})))  # a on a product: a given may bind to it
+
+    def test_binding_identity(self):
+        # the provider feeds one x to both steps; a host feeding two different objects does not call it (§7.18 rule 3)
+        r = dag.route_of
+        prov = [st("a1", "a", ["given:x"]), st("b1", "b", ["given:x", "product:a1"])]
+        same = [st("a1", "a", ["given:p"]), st("b1", "b", ["given:p", "product:a1"])]
+        diff = [st("a1", "a", ["given:p"]), st("b1", "b", ["given:q", "product:a1"])]
+        self.assertTrue(dag.embeds(r({"steps": prov}), r({"steps": same})))
+        self.assertFalse(dag.embeds(r({"steps": prov}), r({"steps": diff})))
 
 
 class Build(unittest.TestCase):
@@ -63,17 +72,17 @@ class Build(unittest.TestCase):
     def test_method_specific_steps_refused(self):
         with self.assertRaises(dag.DagError) as e:
             self.build({"q": item("F", *TWO)})
-        self.assertIn("no realization can ship", e.exception.args[0][0])
+        self.assertIn("no realization of it in the bank can ship", e.exception.args[0][0])
 
     def test_alternative_realization(self):
         d = self.build({"q1": item("F", *TWO), "q2": item("F", ABBS)})
         self.assertEqual({x["id"]: x for x in d["nodes"]}["F"]["gate"], ["q2"])   # the least feasible one (L1)
 
-    def test_mutual_containment_is_one_task(self):
-        d = self.build({"p": item("F1", AB), "q": item("F2", AB)})
-        n = {x["id"]: x for x in d["nodes"]}
-        self.assertEqual(n["F1"]["same_task"], ["F1", "F2"])
-        self.assertNotIn("F2", n)
+    def test_mutual_containment_is_refused(self):
+        # two families with one body: a cycle of distinct nodes, refused (§7.13 item 2; note 35 L1, L2)
+        with self.assertRaises(dag.DagError) as e:
+            self.build({"p": item("F1", AB), "q": item("F2", AB)})
+        self.assertIn("containment cycle", e.exception.args[0][0])
 
     def test_certified_only_with_routes(self):
         d = self.build({"pa": item("FA", A)}, {"items": {"pa": {"certified": True}}})
