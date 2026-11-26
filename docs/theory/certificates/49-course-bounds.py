@@ -164,6 +164,7 @@ def verify_reserved_root():
     floor = I("0.05")
     max_u = slope*(cap/floor).ln() + extra_slope*(breakpoint/floor).ln() + cap_bonus
     max_u += difficulty_cost*(I(10)-anchor)
+    assert (one+max_u).hi < 21
     max_w = I("1.1")*cap + I(50)*(cap/floor).ln() + I(3) + I(8)*(I(10)-anchor)
     cap_risk = miss*(I("1.1")*(cap-I(23)) + I(50)*(cap/I(23)).ln() + I(3) + I(8)*contraction*shift)
     cooling = 51
@@ -180,6 +181,41 @@ def verify_reserved_root():
     suffix_cost = I(25)*I(5)/(I(9)*cap)
     suffix_success = recall(cap, I(5), False).power(I(5))
     assert ((deficit+suffix_cost)/suffix_success).hi < 143
+    return alternating
+
+
+def verify_omission_price(alternating):
+    # The potential is integrated only over the interval where its density is positive.
+    scale = I(9)*cap
+    fresh = scale*(one+one/scale).ln()
+    age_one = scale*(one+one/(scale+one)).ln()
+    age_two = scale*(one+one/(scale+I(2))).ln()
+    miss = one/(scale+one)
+    base = I("0.00004")
+    price_slope = I(2)*(one-fresh)+base
+    cutoff = (one/price_slope-one)/I(9)
+    exponent = I("0.1367")
+    anchor = I("5.1618")
+    factor = growth*(I(11)-anchor)*I("1.0461")
+    largest_lapse = (I("2.1072")*anchor.power(I("-0.0793"))
+                     *((one+cap).power(I("0.3246"))-one)*(I("1.587")/(one+I(9)*cutoff)).exp())
+    assert Decimal("0.05") < largest_lapse.lo < largest_lapse.hi < cutoff.lo < cutoff.hi < cap.lo
+    recovery = ((one-price_slope)*(cutoff.power(exponent)-largest_lapse.power(exponent))/exponent
+                - I(9)*price_slope*(cutoff.power(one+exponent)-largest_lapse.power(one+exponent))
+                /(one+exponent))/factor
+    price = fresh-age_one+miss*recovery
+    assert Decimal("0.00003647") < price.lo < price.hi < base.lo
+    assert (I(5)*fresh-alternating).lo > Decimal("4.9997823")
+    assert (I(5)*fresh-price).hi < Decimal("4.9998875")
+    for n, ceiling in ((5, "0.000212"), (4, "0.000247")):
+        half_count = I(n)/I(2)
+        assert ((half_count*alternating-price)/(half_count-one)).hi < Decimal(ceiling)
+    assert (fresh-(age_one+age_two)/I(2)).lo > base.hi
+    assert (one-fresh+base).hi < Decimal("0.5")
+    # There are at most six initial days on which the omission credit exceeds the deficit.
+    assert (fresh-scale*(one+one/(scale+I(6))).ln()).lo > Decimal("0.000142")
+    assert (I(400)-I(82125)*I("0.000142")).lo > 388
+    print("C2 critical omission credit: lower bound", price.lo, "node-days per omitted review")
 
 
 def verify_lapse_reversal_cost():
@@ -381,8 +417,9 @@ def verify_hold(game):
 
 if __name__ == "__main__":
     verify_review_order()
-    verify_reserved_root()
+    alternating = verify_reserved_root()
     verify_lapse_reversal_cost()
+    verify_omission_price(alternating)
     verify_hold_comparison()
     verify_difficulty_preparation()
     verify_reachable_lapse_reversal()
