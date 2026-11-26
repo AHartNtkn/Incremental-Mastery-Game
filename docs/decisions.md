@@ -1071,3 +1071,7 @@ For problem 49, Codex bounded the gain earned before two recently reviewed roots
     `test_incidence_needs_a_datum`; the corner test uses the scale of note
     64 J5. Each states the rule above.
 - **Why:** each change implements the named rule.
+
+## 2026-11-26. Quantify the gain from a third rotating root
+
+For problem 49, Codex used the two-root bias to price an exchange of fresh caps before a proposed omission. Counting the exercises between cap losses gives a certified three-root gain advantage above $7.9\times10^{-238}$ nodes. This supplies a finite bound from the model parameters on the three-root bias range and strengthens the necessary clustered-lapse rate for a five-root gain tie. The five-root maximum bias from empty remains open. [Proof, recursions and numerical certificate](theory/49-planner-certificates-and-quitting-resolution.md#priced-cap-loss)

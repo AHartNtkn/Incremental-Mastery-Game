@@ -1065,6 +1065,41 @@ def verify_recent_caps():
     print("C2 recent caps: mean count >", mean_count.lo,
           "and reward penalty before a fresh pair >", (price-deficit_bound-cap_credit).lo)
 
+    # Retain the cost of each capped block instead of assigning it to mornings.
+    margin = price-deficit_bound
+    for age in range(1, 7):
+        miss = I(age)/(scale+I(age))
+        credit = excess(cap, age)
+        assert credit.hi < (I("1.51")*miss).lo
+        for slots, allowance_per_lapse in [(1, 15664), (3, 111096)]:
+            assert (I(slots)*credit).hi < (margin*(one+I(allowance_per_lapse)*miss)).lo
+    lapse_rate = I("0.00002083")
+    assert (margin/I("1.51")).lo > lapse_rate.hi
+    cutoff, cooling = 15700, 15760
+    jump = I("1.795")*kappa
+    offset_floor = jump*kappa.power(I(cutoff))
+    assert ((I(10)-anchor)*kappa.power(I(cooling))).hi < (offset_floor/I(2)).lo
+    short_phases = lapse_rate*(one-I(15664)/I(cutoff+1))
+    exchanges = short_phases/I(2*(cooling+1))
+    gain_gap = exchanges*offset_floor/(I(2_000_000)*(scale+one))
+    assert gain_gap.lo > Decimal("7.9e-238")
+    assert (I("7.9e-238")/(I(50)+deficit_bound)).lo > Decimal("1.57e-239")
+    clustered = ((one-I("1e-33"))*I("1.795")*kappa.power(I(111097))*lapse_rate
+                 /(I(4_100_000)*(scale+one)))
+    assert clustered.lo > Decimal("1e-1535")
+    # Omission run ending just before the next nonfresh review.
+    peer_rate = fresh-deficit_bound
+    peak = scale*((one/peer_rate).ln()-one+peer_rate)
+    assert peak.hi < Decimal("0.001")
+    penalized_rate = peer_rate-I("0.25")
+    tail_peak = scale*((one/penalized_rate).ln()-one+penalized_rate)
+    assert (I(50)+deficit_bound+tail_peak).hi < 1400
+    separation = I("7.9e-238")
+    replay_error = I(6)*(I(10)-anchor)*kappa.power(I(18000))/(one-kappa)
+    assert (replay_error*(I(11)+one/separation)).hi < Decimal("0.5")
+    print("C2 three-root gain above a daily cap and an optimal pair >", gain_gap.lo,
+          "and clustered reversal rate under a five-root tie >", clustered.lo)
+
 
 def verify_isolated_cap_omissions(sharing):
     price, band_price, charge = I("0.0000494"), I("0.0000634"), I("0.0000155")
