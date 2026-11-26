@@ -8,8 +8,8 @@ import {
   pendingReviews, researchForecast, reviewReward, type GameState,
 } from "../core/game";
 import { Town, plotPositions, wonderPosition, type Bubble, type PlotView } from "./Town";
-import { Card, coins } from "./Card";
-import { countdown, dayBar, harvestForecast, researchBar, untilRipe } from "./clock";
+import { Card, timber } from "./Card";
+import { countdown, dayBar, woodlandForecast, researchBar, untilRipe } from "./clock";
 
 const saveKey = (pkg: ContentPackage) => `mastery-town:${pkg.dag.subject}`;
 
@@ -27,7 +27,7 @@ function load(pkg: ContentPackage): GameState {
 }
 
 // One icon per kind of thing that can happen, used on the bubble and on the bar that leads to it.
-const ICON = { research: "🔬", build: "🔨", harvest: "🌾", day: "☀" } as const;
+const ICON = { research: "🔬", build: "🔨", growth: "🌲", day: "☀" } as const;
 
 type Open = { id: string; kind: "build" | "research"; first: boolean } | null;
 
@@ -59,9 +59,9 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     const h = setTimeout(() => setGain(null), 1800);
     return () => clearTimeout(h);
   }, [gain]);
-  // Task rewards go to the harvest (they ripen over a day); freed coins go straight to the purse.
-  const flash = (harvest: number, freed = 0) => {
-    const parts = [harvest >= 0.5 ? `+${Math.round(harvest)} ${ICON.harvest}` : "", freed >= 0.5 ? `+${coins(freed)}` : ""].filter(Boolean);
+  // Task rewards plant woodland (it grows into timber over a day); freed timber goes straight to the purse.
+  const flash = (growth: number, freed = 0) => {
+    const parts = [growth >= 0.5 ? `+${Math.round(growth)} ${ICON.growth}` : "", freed >= 0.5 ? `+${timber(freed)}` : ""].filter(Boolean);
     if (parts.length) setGain({ text: parts.join("  "), k: Date.now() });
   };
 
@@ -73,7 +73,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const allBuilt = built.length === nodes.length;
   const ripe = g.purse.ripe;
   const left = lessonsLeft(g);
-  const forecast = harvestForecast(g.purse, cap);
+  const forecast = woodlandForecast(g.purse, cap);
   const perHour = ripeningPerDay(g.purse, cap) / 24;
   const day = dayBar(g);
   // When each building's research next comes (core/game.ts researchForecast): replayed one
@@ -96,11 +96,11 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const plots: PlotView[] = nodes.flatMap((n): PlotView[] => {
     const site = g.sites[n.id];
     let bubble: Bubble | undefined;
-    if (site === "built" && reviews.includes(n.id)) bubble = { kind: "research", label: `${ICON.research} +${Math.round(reviewReward(g, n).coins)} ${ICON.harvest}` };
+    if (site === "built" && reviews.includes(n.id)) bubble = { kind: "research", label: `${ICON.research} +${Math.round(reviewReward(g, n).timber)} ${ICON.growth}` };
     else if (site !== "built" && choices.includes(n.id)) {
       // The bubble is the whole offer: what it costs and what it pays. Tapping it builds.
-      const pays = `+${Math.round(buildReward(g, n).coins)} ${ICON.harvest}`;
-      bubble = site === "laid" ? { kind: "build", label: `${ICON.build} free → ${pays}` } : { kind: "build", label: `${ICON.build} ${Math.round(price)} ◆ → ${pays}`, dim: !canAfford(g, n) };
+      const pays = `+${Math.round(buildReward(g, n).timber)} ${ICON.growth}`;
+      bubble = site === "laid" ? { kind: "build", label: `${ICON.build} free → ${pays}` } : { kind: "build", label: `${ICON.build} ${timber(price)} → ${pays}`, dim: !canAfford(g, n) };
     }
     if (!site && !bubble) return [];
     const m = g.mem[n.unit];
@@ -116,8 +116,8 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const onBubble = (id: string) => {
     setPeek(null);
     setNote(null);
-    if (id === "granary") {
-      if (ripe >= 0.5) setGain({ text: `+${coins(ripe)}`, k: Date.now() });
+    if (id === "yard") {
+      if (ripe >= 0.5) setGain({ text: `+${timber(ripe)}`, k: Date.now() });
       return setG((x) => ({ ...x, purse: collect(x.purse) }));
     }
     if (id === "hall")
@@ -130,9 +130,9 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       const wait = untilRipe(g.purse, cap, price - g.purse.store);
       return setNote({
         title: n.title,
-        text: wait === 0 ? "Collect the harvest at the granary to pay for it."
-          : Number.isFinite(wait) ? `The harvest will cover it in ${countdown(wait)}. Then collect it at the granary.`
-          : `It needs ${coins(price - g.purse.store - ripe)} more than the harvest holds. Research and building add to the harvest.`,
+        text: wait === 0 ? "Collect the timber at the timber yard to pay for it."
+          : Number.isFinite(wait) ? `The woodland will grow enough in ${countdown(wait)}. Then collect it at the timber yard.`
+          : `It needs ${timber(price - g.purse.store - ripe)} more than the woodland will grow. Research and building plant more.`,
       });
     }
     const first = g.sites[id] !== "laid";
@@ -164,24 +164,24 @@ export function App({ pkg }: { pkg: ContentPackage }) {
         plots={plots}
         positions={positions}
         wonder={{ ...wonderPosition(nodes.length), open: allBuilt, show: built.length >= Math.min(3, nodes.length), label: `🏠 ${built.length} of ${nodes.length}` }}
-        granary={{
+        yard={{
           fill: Math.min(1, (g.purse.store + ripe) / Math.max(cap, 1)),
           label: forecast.left > 0 ? `${forecast.full ? "full in" : "done in"} ${countdown(forecast.left)}` : forecast.full ? "full" : undefined,
-          bubble: ripe >= 0.5 ? { kind: "harvest", label: `+${coins(ripe)}` } : undefined,
+          bubble: ripe >= 0.5 ? { kind: "timber", label: `+${timber(ripe)}` } : undefined,
         }}
         onBubble={onBubble}
         onBuilding={(id) => { setNote(null); setPeek(peek?.id === id ? null : { id, x: 0, y: 0 }); }}
         onGround={() => { setPeek(null); setNote(null); }}
       />
       <div className="hud">
-        <div className="purse" aria-live="polite">{coins(g.purse.store)}</div>
-        <div className="meter" title="Harvest">
+        <div className="purse" aria-live="polite">{timber(g.purse.store)}</div>
+        <div className="meter" title="Woodland">
           <b style={{ width: `${Math.min(100, (100 * forecast.end) / Math.max(cap, 1))}%` }} />
           <i style={{ width: `${Math.min(100, (100 * (g.purse.store + ripe)) / Math.max(cap, 1))}%` }} />
         </div>
         <div className="rate">
           {forecast.full && forecast.left === 0 ? "Full. Building makes room."
-            : forecast.left > 0 ? `${ICON.harvest} +${Math.max(1, Math.round(perHour))} ◆ an hour, ${forecast.full ? `full in ${countdown(forecast.left)}` : `stops at ${coins(forecast.end)} in ${countdown(forecast.left)}`}`
+            : forecast.left > 0 ? `${ICON.growth} +${timber(Math.max(1, perHour))} an hour, ${forecast.full ? `full in ${countdown(forecast.left)}` : `stops at ${timber(forecast.end)} in ${countdown(forecast.left)}`}`
             : "Not growing. Building and research add to it."}
         </div>
         <div className="daybar" title="A new day brings the day's new plots and research">

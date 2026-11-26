@@ -1,4 +1,4 @@
-/* A town seen from above on a quiet day: grass, warm timber, a gold coin. */
+/* A town seen from above on a quiet day: grass, warm timber, a stacked yard. */
 :root {
   --grass: #cfe3b4; --grass-2: #bdd79d; --dirt: #d9c29a; --shadow: rgba(40, 50, 20, .16);
   --ink: #2b2f26; --muted: #6a7060; --paper: #fbfcf7; --line: #d7dccb; --well: #eef1e6;
@@ -40,7 +40,7 @@ input.wide { width: 14em; }
 .shadow { fill: var(--shadow); }
 .dirt { fill: var(--dirt); opacity: .8; }
 .hall-wall { fill: var(--hall); } .hall-roof { fill: var(--hall-roof); } .flag { fill: var(--gold); }
-.granary-wall { fill: var(--hall); } .granary-fill { fill: var(--gold); opacity: .55; }
+.yard-wall { fill: var(--hall); } .yard-fill { fill: var(--gold); opacity: .55; }
 .plot { cursor: pointer; }
 .stakes path { stroke: var(--hall-roof); stroke-width: 2.2; fill: none; stroke-linecap: round; }
 .plot.laid .stakes path { stroke-dasharray: 3 4; }
@@ -55,7 +55,7 @@ input.wide { width: 14em; }
 .bubble text { font: 800 13px var(--font); fill: var(--ink); }
 .bubble.research path { stroke: var(--research); stroke-width: 2; }
 .bubble.build path { stroke: var(--build); stroke-width: 2; }
-.bubble.harvest path { fill: var(--gold); stroke: var(--gold); } .bubble.harvest text { fill: #fff; }
+.bubble.timber path { fill: var(--gold); stroke: var(--gold); } .bubble.timber text { fill: #fff; }
 .bubble.more text { fill: var(--muted); }
 .bubble.dim { opacity: .55; } .bubble.dim path { stroke: var(--line); }
 .bob { animation: bob 2.6s ease-in-out infinite; }

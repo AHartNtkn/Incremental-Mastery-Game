@@ -295,12 +295,12 @@ export function researchFill(g: GameState, n: Node): number {
 export const recallOf = (g: GameState, u: string) => unitRecall(g.mem, u, nowLattice(g));
 
 /** What a task pays if it goes well, shown before the player starts it (rewards are never opaque).
- *  coins: the harvest it funds; perDay: how much more a standard study day then earns. */
-export type Reward = { coins: number; perDay: number };
+ *  timber: the woodland it plants; perDay: how much more a standard study day then earns. */
+export type Reward = { timber: number; perDay: number };
 
 function rewardAfter(g: GameState, mem: Memory, minutes: number): Reward {
   const before = rateOf(g.mem), after = rateOf(mem);
-  return { coins: minutes * after, perDay: (after - before) * TUNING.standardDayMin };
+  return { timber: minutes * after, perDay: (after - before) * TUNING.standardDayMin };
 }
 
 export function buildReward(g: GameState, n: Node): Reward {
