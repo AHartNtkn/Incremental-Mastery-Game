@@ -51,3 +51,11 @@ The game builder's removal of `migrate()`, the version field, its check and the 
 ## Update: the removal landed (b984559)
 
 It matches the decision; see game review 6.
+
+## Update: F1 and F2 applied (a7dab89)
+
+**F1:** the rule and the decision now limit the exception to growth that keeps node ids, unit ids and components. A rename or re-split is a mechanic change. The id-stability refusal is named as a residual for the dag-builder.
+
+**F2:** the day plan is named as the one allowed content-derived field.
+
+Both are resolved. The refusal itself remains open until the dag-builder is built.
