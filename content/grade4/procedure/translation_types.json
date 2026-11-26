@@ -104,6 +104,157 @@
     "parse": "string"
    }
   },
+  "law_grammar": {
+   "pick.binds": {
+    "ports": "one visible carrier per input port of the step type, each holding a value of the port's declared sort (productions.py PORTS, construct.fits on the values), picked as one group",
+    "one": "one visible carrier whose value is of the sort of the step type's first port"
+   },
+   "pick.state": {
+    "any": "any visible carrier",
+    "unplaced": "a carrier not yet dropped into a place of the item"
+   },
+   "drop.on": "the carrier template every drop target is",
+   "drop.among": {
+    "vocabulary": "the option-chips of the step type's vocabulary (its options)",
+    "board": "the detents of the number board",
+    "empty-product": "an empty product place of the item",
+    "gaps-of-row": "the row-gaps of the row the step's other ports are bound to",
+    "places-of-chart": "the place labels of the chart holding the picked digit's number"
+   },
+   "field": "a field template has no drop: its pick binds the step type's ports; the response is typed"
+  },
+  "laws": {
+   "option-drop": {
+    "pick": {
+     "binds": "ports",
+     "state": "any"
+    },
+    "drop": {
+     "on": "option-chip",
+     "among": "vocabulary"
+    }
+   },
+   "number-board": {
+    "pick": {
+     "binds": "ports",
+     "state": "any"
+    },
+    "drop": {
+     "on": "board-detent",
+     "among": "board"
+    }
+   },
+   "card-drop": {
+    "pick": {
+     "binds": "one",
+     "state": "unplaced"
+    },
+    "drop": {
+     "on": "answer-slot",
+     "among": "empty-product"
+    }
+   },
+   "gap-drop": {
+    "pick": {
+     "binds": "one",
+     "state": "unplaced"
+    },
+    "drop": {
+     "on": "row-gap",
+     "among": "gaps-of-row"
+    }
+   },
+   "place-drop": {
+    "pick": {
+     "binds": "one",
+     "state": "any"
+    },
+    "drop": {
+     "on": "digit-cell",
+     "among": "places-of-chart"
+    }
+   },
+   "slot-fill": {
+    "pick": {
+     "binds": "one",
+     "state": "any"
+    },
+    "drop": {
+     "on": "answer-slot",
+     "among": "empty-product"
+    }
+   },
+   "number-field": {
+    "pick": {
+     "binds": "ports",
+     "state": "any"
+    },
+    "drop": null
+   },
+   "chart-field": {
+    "pick": {
+     "binds": "ports",
+     "state": "any"
+    },
+    "drop": null
+   },
+   "fraction-field": {
+    "pick": {
+     "binds": "ports",
+     "state": "any"
+    },
+    "drop": null
+   },
+   "decimal-field": {
+    "pick": {
+     "binds": "ports",
+     "state": "any"
+    },
+    "drop": null
+   },
+   "count-unit-field": {
+    "pick": {
+     "binds": "ports",
+     "state": "any"
+    },
+    "drop": null
+   },
+   "pair-field": {
+    "pick": {
+     "binds": "ports",
+     "state": "any"
+    },
+    "drop": null
+   },
+   "equation-field": {
+    "pick": {
+     "binds": "ports",
+     "state": "any"
+    },
+    "drop": null
+   },
+   "relation-field": {
+    "pick": {
+     "binds": "ports",
+     "state": "any"
+    },
+    "drop": null
+   },
+   "answer-field": {
+    "pick": {
+     "binds": "ports",
+     "state": "any"
+    },
+    "drop": null
+   },
+   "word-field": {
+    "pick": {
+     "binds": "ports",
+     "state": "any"
+    },
+    "drop": null
+   }
+  },
   "canvas": {
    "width": 1280,
    "height": 720,
