@@ -401,6 +401,44 @@ def verify_lapse_reversal_cost():
           "times the common-lapse probability")
 
 
+def verify_omission_forecast():
+    # Upper log-strength Riemann sums for V(s), the miss-probability bound
+    # up to a cap. The integrand increases with log strength.
+    factor = growth * (I("1.0461").exp()-one)
+    w = I("0.1367")
+    assert (growth / cap.power(w)).lo > 1
+
+    def remaining(strength):
+        left = Decimal(strength)
+        total = I(0)
+        while left < cap.lo:
+            right = min(cap.lo, left*Decimal("1.005"))
+            denominator = (one+factor/I(right).power(w)).ln()
+            total += (I(right)/I(left)).ln()/denominator
+            left = right
+        return total
+
+    scale = I(9)*cap
+    slope = I("0.1")
+    fresh = scale*(one+one/scale).ln()
+    eta = I("0.000142")
+    for x in (one/I(3), I(8192)/scale):
+        assert (fresh-eta-(one+x).ln()/x).lo > slope.hi
+    assert (lapse*((one+cap).power(I("0.3246"))-one)).lo > 23
+    lapse_charge = I(2)+remaining("23")
+    assert lapse_charge.hi < Decimal("5.04")
+
+    def required(rotating_peers):
+        return I(398)/I(44)-one-I(rotating_peers)*(one+I(3990)/scale)
+
+    assert remaining("0.05").hi < required(1).lo
+    assert (remaining("200")+lapse_charge).hi < required(1).lo
+    assert (I(2)*remaining("32")).hi < required(2).lo
+    assert (I(3)*remaining("354")).hi < required(3).lo
+    print("C2 omitted-root forecast: peer strength charges above",
+          *(required(r).lo for r in (1, 2, 3)), "with lapse charge below", lapse_charge.hi)
+
+
 def verify_lapse_strength_price():
     ell, exponent = I("1.587"), I("0.3246")
     # Only these miss probabilities can make the raw log-lapse slope negative.
@@ -429,6 +467,71 @@ def verify_lapse_strength_price():
         left = right
     assert minimum.is_finite() and minimum > 70300
     print("C2 accrued reward per expected unit of reversed log strength >", minimum)
+
+
+def verify_strength_sensitivity():
+    w = I("0.1367")
+    h = I("1.0461")
+    k = growth * h / cap.power(w)
+    half_range = I("0.51")
+    assert ((w + one - half_range) * k / (one + k * half_range)).lo > Decimal("0.5")
+    small_scale = growth / I(16).power(w)
+    small_k = small_scale * h
+    large_growth = small_scale * ((I("0.98") * h).exp() - one)
+    assert (I("8.5") * (w + I("0.02")) * small_k / (one + small_k)).lo > 1
+    assert (I("8.5") * w * large_growth / (one + large_growth)).lo > 1
+    exponent = I("0.3246")
+    raw_lapse = I("2.1072") * (I(17).power(exponent) - one) * I("1.587").exp()
+    elasticity = exponent * I(16) / (I(17) * (one - I(17).power(I(0) - exponent)))
+    assert raw_lapse.hi < Decimal("15.55") and elasticity.hi < Decimal("0.51")
+    eta = I("0.000142")
+    fresh_miss = one / (I(18) * cap)
+    span_factor = I("9.5")
+    assert (span_factor * I(5000) + (eta + fresh_miss) * I(143000000)).hi < 70000
+
+    def finite_horizon_slope(horizon):
+        deficit = I(4) * (I(22) + eta * horizon / I(2))
+        return span_factor * deficit + fresh_miss * horizon
+
+    long_slope = finite_horizon_slope(I(25400000))
+    discount_slope = finite_horizon_slope(one / (one - (I(-1) / I(180)).exp()))
+    assert long_slope.hi < 70000 and discount_slope.hi < 837
+    print("C2 one-coordinate slopes at 25.4 million days and the provisional discount <",
+          long_slope.hi, discount_slope.hi)
+
+    scale = I(9) * cap
+    gain = scale * (one + one / scale).ln()
+    age_loss = gain - scale * (one + one / (scale + I(40))).ln()
+    interval_days = I(82)
+    a = one / age_loss + interval_days / (gain - I("0.5"))
+    assert (a * eta).hi < 1
+    cap_miss = one / (scale + one)
+    span = I(7129)
+    weight_sum = (interval_days * (one + I(2) / (cap_miss * (one - cap_miss)))
+                  + a * span) / (one - a * eta)
+    two_root_slope = span_factor * span + (one - gain + eta) * weight_sum
+    assert two_root_slope.hi < 70000
+    print("C2 two-root slope at bias oscillation 7129 <", two_root_slope.hi)
+
+    initial = I(350)
+    initial_scale = I(9) * initial
+    assert (gain - initial_scale * (one + one / initial_scale).ln()).lo > eta.hi
+    assert (gain - scale * (one + one / (scale + I(5))).ln()).lo > eta.hi
+    q = I("0.15")
+    age_ratio = q / (one - q)
+    k0 = growth / cap.power(w)
+    v = (I(0) - (one - q).ln()) / (one + k0 * ((h * q).exp() - one)).ln()
+    assert v.hi < 1
+    p = (initial / cap).power(v)
+    deadline = (I(18) * (cap - initial) / (k0 * h * (one - q))
+                + I(18) * cap * age_ratio + I(4))
+    barrier = p * (initial_scale * (age_ratio * gain - (one + age_ratio).ln()) - I(4))
+    branch_probability = (one - q) * p * p
+    distance = eta * deadline / branch_probability
+    assert deadline.hi < 51072 and barrier.lo > Decimal("8.84") > (eta * deadline).hi
+    assert branch_probability.lo > Decimal("0.0416") and distance.hi < 175
+    print("C2 capped two-root branch: probability >", branch_probability.lo,
+          "and bias below the maximum by at most", distance.hi)
 
 
 def verify_hold_comparison():
@@ -610,6 +713,8 @@ if __name__ == "__main__":
     alternating = verify_reserved_root()
     verify_lapse_reversal_cost()
     verify_lapse_strength_price()
+    verify_strength_sensitivity()
+    verify_omission_forecast()
     verify_bank_comparison()
     verify_omission_price(alternating)
     verify_hold_comparison()

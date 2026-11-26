@@ -767,3 +767,7 @@ For note 49's physical recurrence calculation, the numerical certificate multipl
 ## 2026-11-26. Price a common lapse by the stability actually lost
 
 For the five-root gain comparison, the certificate integrates the recall advantage over the days before the review and bounds the negative derivative of log lapse strength at that review. Taking their ratio on outward-rounded cells gives the reward available per expected unit of reversed log strength. This is the quantity the calibrated continuation spends when its simulated strength is corrected. [Derivation](theory/49-planner-certificates-and-quitting-resolution.md#cap-exchange-tail) · [Certificate](theory/certificates/49-course-bounds.py)
+
+## 2026-11-26. Check the five-root gain comparison against observed grades
+
+For note 49, Codex used the C2 probabilities of the grades actually observed to bound the cost a controller could foresee while a root went unreviewed. The numerical certificate also checks how much a matched review contracts an initial strength difference. In the two-root residual problem it combines that contraction with the recall lost while the single slot keeps serving one root. It verifies the resulting 7129 node-day threshold for the range of the bias and the 175 node-day bound at a capped state. [Derivation](theory/49-planner-certificates-and-quitting-resolution.md#cap-exchange-tail) · [Certificate](theory/certificates/49-course-bounds.py)
