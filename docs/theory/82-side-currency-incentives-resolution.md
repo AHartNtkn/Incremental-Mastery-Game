@@ -4,7 +4,10 @@
 their findings KK1–KK4, LL1–LL3 and MM1–MM3 were applied; review 3 passed
 (`docs/reviews/theory/82-side-currency-incentives-review-3.md`). Carried
 into `docs/decisions.md` as "Coin prices scale with bought production, and
-puzzles pay on a bounded log gap scale". Governs: prices,
+puzzles pay on a bounded log gap scale". Note 85 (awaiting review)
+proposes replacing R1, R2, θ, R4, §4's playtest parameters and R3's coin
+rate with per-building lines priced from the balance objective and a
+product of puzzle factors. Governs: prices,
 returns and unlock cadence of the second currency (coins).
 
 **The question.** Anthony (2026-11-26 21:42, project chat): the rewards

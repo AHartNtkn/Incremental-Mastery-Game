@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **85**.
+Next free number: **86**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -135,6 +135,7 @@ Next free number: **85**.
 | [76](76-side-currency-gated-by-learning-resolution.md) | Claude's research | Applied | Interactions besides learning: a second currency gated by collected node-days. Decision 2026-11-26. |
 | [82](82-side-currency-incentives-resolution.md) | Claude's research | Applied (review 3 passed; decision 2026-11-26) | Prices, returns and unlock cadence of the second currency (coins) |
 | [84](84-coin-investment-ceiling-resolution.md) | Claude's research | In progress | Gating of coin investments against goals, opening prices and the goal ladder ratio (refines note 82) |
+| [85](85-coin-parameters-from-the-balance-objective-resolution.md) | Claude's research | In progress | Puzzle bonus form; per-building coin price schedule, knowledge thresholds of coin items, session gaps |
 
 ## Other files
 
