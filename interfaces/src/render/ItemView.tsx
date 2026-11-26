@@ -11,9 +11,9 @@
 // typed. The commit is the offer whose step's operands are exactly the picked carriers, with the
 // response the target gives. The renderer never colours or filters targets by correctness, and it
 // shows a product only once committed (§7.18 rule 7(c)).
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactElement } from "react";
 import type { Session } from "../engine/session";
-import type { Carrier, Move } from "../engine/types";
+import { givenRows, type Carrier, type ChartCell, type ChartLayout, type Move } from "../engine/types";
 
 export type Law = { pick: { binds: "ports" | "one"; state: "any" | "unplaced" }; drop: null | { on: string; among: string } };
 /** `fields`: each field template's parse, from the record's conventions.field_templates. */
@@ -94,6 +94,21 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
     setNote(undefined); setPicked([]); commit(m);
   }
   function drop(target: HTMLElement, ids: string[]) {
+    const cell = target.dataset.cell;
+    if (cell !== undefined) {
+      // a chart cell is the reserved place of one product (theory/79 §2): the offer whose step goes
+      // there, with the response the pick gives (a tile's value, or the one card dragged in)
+      if (ids.length !== 1) return setNote("Drag one tile or card into a cell.");
+      const tile = ids[0].startsWith("tile:") ? ids[0].slice(5) : undefined;
+      const card = display.find((c) => c.id === ids[0]);
+      for (const [t, os] of byTemplate) {
+        const law = lawOf(t);
+        if (!law?.drop || (tile !== undefined) !== (law.drop.on === "chart-cell")) continue;
+        const o = os.find((x) => item.cellOf?.(String(x.args[0])) === cell);
+        if (o) return tryCommit(act(t, ids, tile ?? (card ? canonOf(card) : ""), String(o.args[0])), "That does not go there.");
+      }
+      return setNote("Nothing happened: no step writes that cell now.");
+    }
     const t = target.dataset.template!, r = target.dataset.response, place = target.dataset.place;
     if (place !== undefined) {
       const card = display.find((c) => c.id === ids[0]);
@@ -121,7 +136,7 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
       if (!p.moved) { setPicked((xs) => (xs.includes(p.id) ? xs.filter((x) => x !== p.id) : [...xs, p.id])); return; }
       const ids = picked.includes(p.id) ? picked : [...picked, p.id];
       setDrag(undefined);
-      const el = (document.elementFromPoint(e.clientX, e.clientY) as HTMLElement | null)?.closest("[data-template]") as HTMLElement | null;
+      const el = (document.elementFromPoint(e.clientX, e.clientY) as HTMLElement | null)?.closest("[data-template],[data-cell]") as HTMLElement | null;
       if (el) drop(el, ids); else setPicked(ids);
     };
     window.addEventListener("pointermove", move);
@@ -135,20 +150,22 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
       {label(c.value)}
     </button>
   );
-  const givens = display.filter((c) => c.origin.startsWith("given:") && !c.origin.includes("#"));
-  /** A given laid out with its parts: each member a step reads is its own carrier, in place. */
+  const isPart = (c: Carrier) => /#\d+$/.test(c.id);
+  const givens = display.filter((c) => c.origin.startsWith("given:") && !isPart(c));
+  /** A given or product laid out with its parts: each member a step reads is its own carrier, in place. */
   const laidOut = (g: Carrier) => {
-    const parts = display.filter((c) => c.origin.startsWith(`${g.origin}#`));
+    const parts = display.filter((c) => c.id.startsWith(`${g.id}#`));
     if (!parts.length) return carrier(g);
     let whole: unknown;
     try { whole = JSON.parse(String(g.value)); } catch { whole = g.value; }
     const members: unknown[] = Array.isArray(whole) ? whole : String(whole).split("");
-    return <div className="parts">{members.map((v, i) => {
-      const c = parts.find((x) => x.origin === `${g.origin}#${i}`);
+    return <div key={g.id} className="parts">{members.map((v, i) => {
+      const c = parts.find((x) => x.id === `${g.id}#${i}`);
       return c ? carrier(c) : <span key={i} className="static">{label(v)}</span>;
     })}</div>;
   };
-  const products = display.filter((c) => c.origin.startsWith("product:"));
+  const products = display.filter((c) => c.origin.startsWith("product:") && !c.at && !isPart(c));
+  const chart = item.layout?.chart;
 
   const targets = templates.map((t) => {
     const law = lawOf(t);
@@ -162,7 +179,7 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
         <div key={t} className={`field f-${t}`} data-template={t}>
           {boxes.map((b, k) => b.keys
             ? <span key={k} className="seg">{b.keys.map((w) => <button key={w} type="button" className={val(k) === w ? "on" : ""} onClick={() => setTyped({ ...typed, [`${t}#${k}`]: w })} disabled={disabled}>{w}</button>)}</span>
-            : <input key={k} aria-label={`${t} ${b.label}`} placeholder={b.label} className={b.cell ? "cell" : ""} inputMode={b.numeric ? "numeric" : "text"} maxLength={b.cell ? 1 : undefined}
+            : <input key={k} aria-label={`${t} ${b.label}`} placeholder={b.cell ? "" : b.label} className={b.cell ? "cell" : ""} inputMode={b.numeric ? "numeric" : "text"} maxLength={b.cell ? 1 : undefined}
                 value={val(k)} onChange={(e) => setTyped({ ...typed, [`${t}#${k}`]: e.target.value })} onKeyDown={(e) => { if (e.key === "Enter") go(); }} disabled={disabled} />)}
           <button type="button" onClick={go} disabled={disabled}>Enter</button>
         </div>
@@ -182,6 +199,7 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
         </div>
       );
     }
+    if (chart && (law.drop.among === "empty-product" || law.drop.on === "chart-cell")) return null; // the chart's cells
     if (law.drop.among === "empty-product") {
       const places = [...new Set((byTemplate.get(t) ?? []).map((o) => String(o.args[0])))]; // an empty place shows only while it is empty
       return (
@@ -202,11 +220,53 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
           </div>
         ))}
       </div>
-      {!!products.length && <div className="rack products">{products.map(carrier)}</div>}
+      {chart && <Chart chart={chart} display={display} carrier={carrier} onCell={(el) => picked.length && drop(el, picked)} />}
+      {chart && item.layout?.tray && templates.some((t) => lawOf(t)?.drop?.on === "chart-cell") && (
+        <div className="tray" role="group" aria-label="digit tray">
+          {item.layout.tray.map((v) => (
+            <button key={v} type="button" className={`tile${picked.includes(`tile:${v}`) ? " on" : ""}`}
+              onPointerDown={(e) => { if (!disabled) { e.preventDefault(); press.current = { x: e.clientX, y: e.clientY, id: `tile:${v}`, moved: false }; } }}>{label(v)}</button>
+          ))}
+        </div>
+      )}
+      {!!products.length && <div className="rack products">{products.map(laidOut)}</div>}
       <div className="targets">{targets}</div>
       {note && <p className="msg bad">{note}</p>}
-      {drag && <div className="ghost" style={{ left: drag.x + 8, top: drag.y + 8 }}>{drag.ids.map((id) => label(display.find((c) => c.id === id)?.value)).join(" · ")}</div>}
+      {drag && <div className="ghost" style={{ left: drag.x + 8, top: drag.y + 8 }}>{drag.ids.map((id) => (id.startsWith("tile:") ? label(id.slice(5)) : label(display.find((c) => c.id === id)?.value))).join(" · ")}</div>}
     </div>
+  );
+}
+
+/** The chart (theory/79 §2), drawn in full from the start: one column per place, highest on the left;
+ *  the carry and regroup rows above the numbers written in, the working and answer rows below. Every
+ *  cell is a drop target, and none is marked by whether a step can write it now (§7.18 rule 7c). */
+function Chart({ chart, display, carrier, onCell }: { chart: ChartLayout; display: Carrier[]; carrier: (c: Carrier) => ReactElement; onCell: (el: HTMLElement) => void }) {
+  const cols = Array.from({ length: chart.columns }, (_, k) => chart.columns - 1 - k);
+  const rowsOf = (row: Exclude<ChartCell["row"], "given">) => Math.max(0, ...chart.cells.filter((c) => c.row === row).map((c) => c.index + 1));
+  const at = (id: string) => display.find((c) => c.at === id);
+  const cellRow = (row: Exclude<ChartCell["row"], "given">, index: number) => (
+    <tr key={`${row}${index}`} className={`r-${row}`}>
+      {cols.map((col) => {
+        const c = chart.cells.find((x) => x.column === col && x.row === row && x.index === index);
+        if (!c) return <td key={col} />;
+        const here = at(c.id);
+        return <td key={col} className="cell" data-cell={c.id} onClick={(e) => { if (e.target === e.currentTarget) onCell(e.currentTarget); }}>{here ? carrier(here) : null}</td>;
+      })}
+    </tr>
+  );
+  const numberRow = (k: number) => {
+    const here = at(`row:${k}`);
+    let digits: unknown[] = [];
+    try { digits = here ? (JSON.parse(String(here.value)) as unknown[]) : []; } catch { digits = []; }
+    const part = (col: number) => here && display.find((c) => c.id === `${here.id}#${col}`);
+    return <tr key={`n${k}`} className="r-number">{cols.map((col) => { const c = part(col); return <td key={col} className="digit">{c ? carrier(c) : digits[col] === undefined ? "" : label(digits[col])}</td>; })}</tr>;
+  };
+  return (
+    <table className="chart" aria-label="place-value chart"><tbody>
+      {(["carry", "regroup"] as const).flatMap((r) => Array.from({ length: rowsOf(r) }, (_, i) => cellRow(r, i)))}
+      {Array.from({ length: givenRows(chart) }, (_, k) => numberRow(k))}
+      {(["working", "answer"] as const).flatMap((r) => Array.from({ length: rowsOf(r) }, (_, i) => cellRow(r, i)))}
+    </tbody></table>
   );
 }
 

@@ -2120,6 +2120,17 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
     act requires establishing the relation; otherwise it is a declared
     transport. "Some wrong arrangement is rejected" is not a valid test
     (§4).
+    *Applied by [note 79](79-column-digits-and-slips-resolution.md)
+    (adopted 2026-11-26): where a trace writes numbers into a chart
+    (`pv.split`) and reads the answer off it (`pv.compose`), each
+    product with a computed place goes in a chart cell whose row and
+    count per column are maxima over the certified Θ, drawn from the
+    start; types whose every occurrence has a cell take one shared tray
+    (tile-to-cell, decoded by the cell); an answer cell waiting on a
+    carry decision takes the gesture of the committed outcome. In a
+    test, acts after any wrong commit stay available, unscored when
+    their inputs are out of bounds and graded on their actual inputs
+    otherwise (resolution of problem 38 §3).*
 11. **Selecting the build, jointly.** Families sharing a step type share its
     template (rule 7d), so choose over joint tuples, not family by family,
     unless the joint selection is checked directly. Feasibility first: rules
@@ -2144,6 +2155,16 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
     declared law where |R_T| = 1; (iii) a number board's detents are R_T
     at hundred-chart positions (rule 9's N is the range 0–199 on grade 4's
     canvas), infeasible outside that range or with one detent.*
+    *Amended by [note 80](80-response-carriers-per-item-resolution.md)
+    (adopted 2026-11-26): (iv) a drag template is infeasible where
+    another drag with the same drag count and ranking e no worse has the
+    lower worst-case count of inspected items at every required commit
+    (the durations box's shared operators, a positive search slope);
+    (v) a chart cell's tray offers the cell's declared language, 0–9.*
+    *Amended by [note 81](81-learning-cost-in-template-selection-resolution.md)
+    (adopted 2026-11-26): (vi) the last criterion before the canonical
+    tie-break is the smallest number of distinct response carriers in
+    the whole build, each counted once.*
 12. **Certify the whole declared parameter set.** Sampled seeds prove
     nothing about Θ. Enumerate a finite Θ; for an infinite Θ give finitely
     many cells covering Θ with a bidirectional replay correspondence per

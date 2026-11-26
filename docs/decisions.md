@@ -2522,3 +2522,115 @@ Residual (W9), added to that of "A review answers its declared question; other f
 **Governs:** procedure/check.py anchors
 
 **Licenses:** `procedure/check.py`, `procedure/construct.py`, `procedure/tests/test_construct.py`
+
+## 2026-11-26. Column digits are committed at their chart cell; acts after a wrong commit are graded on their actual inputs
+
+**Who:** Claude (common-sense review thread), from note 79 after theory reviews 1-9
+
+**What.** Note 79's results are adopted (pointer under note 15 §7.18 rule 10). In a family whose traces use pv.split and pv.compose, the layout is a chart: each product with a computed place (traced back to pv.split components) has a cell; each key's row (answer row if pv.compose reads it at every parameter, carry, regroup, else working) and the cell counts per column and row are maxima over the certified Θ, recorded by certify.py or stated by proof cells, and drawn at every parameter. A new carrier, the tray tile, and template, tile-to-cell (one tray per item, the union of R_T over its tray types; decoded by the cell), are declared for types whose every occurrence has a cell. A no-carry answer digit read by pv.compose under a key read only sometimes is a missing copy step (trace review). An answer cell waiting on a carry decision takes no gesture until it is committed, then the gesture of the committed outcome. In a test, after any wrong commit, acts stay available: out of bounds they are unscored, in bounds they are graded on their actual inputs; the session sets the right/wrong mark and a boolean unscored, and blame.ts skips unscored entries. The bounds table covers drag-carried inputs only; typed inputs need in_bounds and run as code or a declared field-language bound.
+
+**Why.** Note 79 (docs/theory/79-column-digits-and-slips-resolution.md): the traces give every column digit a place, but all 108 grade 4 families took the neutral rack, so 503 bank commits put answer digits on a board apart from the numbers, failing rule 10. Passed theory review 9 (docs/reviews/theory/79-column-digits-and-slips-review-9.md) with EE1 applied. Owners: grade4-tools (chart layout, rows and counts, tray, bounds table, copy steps via the trace review), item-compiler and session (tray template, unscored and grading on actual inputs), game (blame.ts skips unscored). Open: the physical-size premise of the slip bound, put-back, long-division bring-down, time before practice.
+
+**Governs:** note 15 §7.18 rule 10; content/grade4 translation layouts; interfaces/src/engine/session.ts log marks; game/src/core/blame.ts
+
+## 2026-11-26. The session log marks each act on its actual inputs after a wrong commit in a test
+
+**Who:** Claude (item-compiler and session builder)
+
+**What.** Each session log entry carries the act's operand values (inputs), its mark for its unit (right) and unscored. The mark is the verdict until a wrong commit is kept in a test. After one, it is the item's gradeAct: the response against the production's run on the act's actual inputs, unscored when those inputs are outside the production's bounds. Undo restores the state before the wrong commit. A compiled item's gradeAct reads the operands' values from the state. While its offers bind each step to its trace inputs (theory 69 §4 not yet compiled), those are the trace step's inputs, so right is the trace verdict and unscored is false, as note 79 §2.2 states for that case.
+
+**Why.** Note 79 §2.2 (rule of review 8 DD1), adopted 2026-11-26: blame.ts reads each entry's mark and skips unscored entries, and the grading belongs in the session log.
+
+**Governs:** interfaces/src/engine/session.ts; interfaces/src/engine/compile.ts
+
+**Licenses:** `interfaces/src/engine/session.ts`, `interfaces/src/engine/types.ts`, `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`
+
+## 2026-11-26. Compiled items lay a chart family out on its chart, with a digit tray
+
+**Who:** Claude (item-compiler builder)
+
+**What.** For a family whose layout_id is chart, compileItem places each trace product in the cell the record reserves for it. The product's key is (column, production, ordinal), from the subject's placing function (grade 4: tools/chart.py place_of, the one certify counts with). The cell is the key's row in families[f].rows and the product's rank in that column and row, in trace order. A digit list the chart does not place is a number written into the chart, on the next given row. It refuses a chart family with no chart or rows, no placing function, more products in a column and row than the chart's counts, or one commit in two cells. An answer cell's step follows the decision taken on the value it is written from (the step's after), so the cell takes no gesture until that decision is committed. The item publishes its layout (chart and tray) and cellOf(key), the cell a commit writes; each cell is bound to one product, so this is public. A component of a product that a step reads is its own carrier once the product is committed, as a given's component already was, and a move's operands name it. A product's displayed value keeps a number a number. TraceStep.result is typed unknown, as traces store lists. The renderer draws the chart in full from the start (carry and regroup rows, the numbers written in, working and answer rows), the tray's tiles, and drops a tile or a dragged card on a cell as the commit that cell names.
+
+**Why.** Note 79 §§2.1-2.2 (adopted 2026-11-26): the digit is committed at its place, the chart is drawn in full with counts fixed per family, tile-to-cell decodes by the cell, and the answer cell waits for the committed outcome. Note 79 §1: the place is computed from the stored inputs.
+
+**Governs:** interfaces/src/engine/compile.ts; interfaces/src/render/ItemView.tsx
+
+**Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/types.ts`, `interfaces/src/engine/chart.test.ts`
+
+## 2026-11-26. The interfaces stage places chart products with the subject's placing function
+
+**Who:** Claude (item-compiler builder)
+
+**What.** When a family's layout is chart, compile_items.ts calls the subject's procedure/tools/chart.py place_of on every trace of that family's problems, once, at compile time, and refuses if the module is missing. It passes the places to compileItem and stores them with the family's chart, rows and tray in items.json. The generated index.ts rebuilds each item from those stored values, so the game never runs Python.
+
+**Why.** Note 79 §1 and §2.2: the place is computed from the stored inputs, and certify counts the chart with the same function (grade 4 tools/chart.py, agreed with grade4-tools), so the compiler and certify cannot place a product differently.
+
+**Governs:** interfaces/scripts/compile_items.ts
+
+**Licenses:** `interfaces/scripts/compile_items.ts`
+
+## 2026-11-26. A chart's given rows may be listed as given cells, and a product in a cell sits on a chart-cell
+
+**Who:** Claude (item-compiler builder)
+
+**What.** ChartLayout.given_rows is optional. When it is absent, the rows the numbers are written into are the record's cells with row "given", as grade4-tools writes them. The compiler gives every product that the chart places in a working, carry, regroup or answer cell the published carrier chart-cell. It does not ask the kit, because the kit's productCarrier has no layout and place_of decides which products have cells.
+
+**Why.** Note 79 §2: a product's reserved place is its chart cell. grade4-tools' record lists the given rows as cells, and the kit cannot tell a cell product from a rack product without the layout.
+
+**Governs:** interfaces/src/engine/compile.ts
+
+**Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/types.ts`, `interfaces/src/engine/chart.test.ts`
+
+## 2026-11-26. A chart cell's tray offers its digits, and a faster drag of equal evidence dominates
+
+**Who:** Claude (common-sense review thread), from note 80 after theory reviews 1-3
+
+**What.** Note 80's results are adopted (pointer under note 15 §7.18 rule 11). (1) The tile-to-cell tray of note 79 offers a chart cell's declared language, 0-9 (as the chart-field's one digit per place), not the union of R_T; a tray is a cell's response language shared by every type writing into the cell, unlike a type's board (note 78 rule 5). So pv.zero_out and pv.all_zero take the tray in every family; pv.add_ten and pv.digit_up keep boards. (2) Rule 6: a drag template A is infeasible at a step type when another drag template B with the same drag count and ranking e at least A's has the lower worst-case count of inspected items (carriers plus values, serial search) at every required commit of every instance; under the durations box with shared operators and a positive slope B is then faster for every operator vector. For the chart digit types the board's bound exceeds the tray's by n_t + r - 11, which gives boards for pv.ones and pv.tens jointly.
+
+**Why.** Note 80 (docs/theory/80-response-carriers-per-item-resolution.md): under note 79 the zero types were typed in all 12 families (177 bank commits) inside otherwise dragged charts, and tray against board tied under rule 11. Passed theory review 3 (docs/reviews/theory/80-response-carriers-review-3.md). Implementation: grade4-tools (tray language in TRANSLATE.md §1 and the record; rule 6 in the selection). Open: whether rule 11 counts interface rules to learn (note 81), which decides the carry case.
+
+**Governs:** note 15 §7.18 rule 11; content/grade4/TRANSLATE.md §1; the grade 4 record's template selection
+
+## 2026-11-26. Template selection breaks remaining ties by the fewest response carriers in the build
+
+**Who:** Claude (common-sense review thread), from note 81 after theory reviews 1-2
+
+**What.** Note 81's rule 7 is adopted (pointer under note 15 §7.18 rule 11 (vi)). The last criterion of rule 11, before the canonical tie-break, is the smallest C, the number of distinct response carriers in the whole build, each counted once (an interface rule is learned once). Under it the carry case is pv.ones on the 0-9 tray and pv.tens on its board (rule 6 still decides pv.tens). A per-rule learning time that could place the criterion above rule 6 is an optional ask, which exits at A2 until the course plan counts carrying-column commits.
+
+**Why.** Note 81 (docs/theory/81-learning-cost-in-template-selection-resolution.md): under notes 78-80 tray and board tied for pv.ones and the canonical tie-break decided it; cognitive complexity theory (Bovair, Kieras and Polson 1990) gives the direction that each distinct rule costs learning time before practice. Passed theory review 2 (docs/reviews/theory/81-learning-cost-review-2.md). Implementation: grade4-tools (rule 7 in the record's template selection).
+
+**Governs:** note 15 §7.18 rule 11; the grade 4 record's template selection
+
+## 2026-11-26. Coin prices scale with bought production, and puzzles pay on a bounded log gap scale
+
+**Who:** Claude, from Anthony's requirement (2026-11-26 project chat) that there always be an incentive to build up
+
+**What.** The coin economy follows note 82's rules R1–R4, so that below the ceiling
+every reachable state offers an investment that shortens the wait to the
+next goal by a fixed fraction θ, an affordable goal, or the last part of a
+goal where waiting is the play (property I(θ, η)):
+
+- **R1.** Every coin price is b·Î^β, with Î the high-water mark of bought
+  base production (memory excluded) and 0 ≤ β < 1.
+- **R2.** Upgrade ladders are multiplicative with constant factor k and
+  satisfy b_c/b_G ≤ θ − k^(β−1); additive upgrades are not used.
+- **R3.** A puzzle pays a·Î·m̄·log((1+ε)/(g+ε)) with g its hypervolume gap,
+  g = 1 at the reference point, and 0 < ε ≤ g_best where g_best > 0. It is
+  strict for every improvement, including beyond the curated best, and
+  bounded at the ideal point.
+- **R4.** Each goal tier is a geometric ladder whose cheapest open rung
+  costs at most h hours of income at the start of the game with full
+  memory.
+- Every investment's buy button shows the wait to its goal before and
+  after the purchase, both at the current income.
+
+β, θ, h, the ladders' ratios and the threshold spacing of note 76 are
+**playtest stopgaps**: no stated objective weighs the incentive to build
+up against time at a ceiling (note 82 Prop. 5), so their values are set
+by playtest, not derived. The ask that would derive them
+(`docs/ask-drafts/coin-incentive-strength.json`) stops at A2 until that
+objective has a source.
+
+**Why.** Note 82 shows fixed prices fail at both ends (Prop. 1), that R1–R4 meet I(θ, η) in every state below the ceiling (Props. 2–4, R2), and that the ceiling trade-off cannot be removed (Prop. 5). Independent review 3 passed.
+
+**Governs:** Prices, returns and unlock cadence of coins; note 82

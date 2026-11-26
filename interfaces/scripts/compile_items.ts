@@ -55,6 +55,20 @@ if (!kit?.responses || !kit.givenCarrier || !kit.productCarrier) refuse(`${KIT.s
 const bank: BankProblem[] = readdirSync(join(PROC, "bank")).filter((n) => n.endsWith(".json")).sort()
   .map((n) => JSON.parse(readFileSync(join(PROC, "bank", n), "utf8")));
 
+// a chart family's products are placed by the subject's one placing function (theory/79 §1), the one
+// its certify stage counts the chart with: procedure/tools/chart.py place_of(steps) -> {step id:
+// (column, production, ordinal)}. Called here, at compile time, and stored with the item.
+const chartFamilies = new Set(Object.entries(tr.families ?? {}).filter(([, f]) => f.layout_id === "chart").map(([k]) => k));
+const places: Record<string, Record<string, [number, string, number]>[]> = {};
+if (chartFamilies.size) {
+  if (!existsSync(join(PROC, "tools", "chart.py"))) refuse(`families ${[...chartFamilies].join(", ")} are laid out on a chart, but procedure/tools/chart.py (place_of) is missing (theory/79 §1)`);
+  const traces = Object.fromEntries(bank.filter((q) => chartFamilies.has(q.family)).map((q) => [q.id, q.traces.map((t) => t.steps)]));
+  Object.assign(places, JSON.parse(execFileSync("python3", ["-c",
+    "import json,sys; sys.path.insert(0, sys.argv[1]); from chart import place_of; d = json.load(sys.stdin); " +
+    "print(json.dumps({q: [{k: list(v) for k, v in place_of(steps).items()} for steps in ts] for q, ts in d.items()}))",
+    join(PROC, "tools")], { encoding: "utf8", input: JSON.stringify(traces), maxBuffer: 1 << 28 })));
+}
+
 const refusals: string[] = [];
 const items: Record<string, unknown> = {};
 for (const q of bank) {
@@ -62,7 +76,8 @@ for (const q of bank) {
   if (!req) { refusals.push(`${q.id}: family ${q.family} declares no requested result in domain/families.json (§7.18 rule 1)`); continue; }
   const prompt = req; // the family's declared goal, verbatim: rewording it would be text with no source
   let c;
-  try { c = compileItem(q, tr, kit, { prompt, base: new Set(base), roles: sig.roles }); } catch (e) { refusals.push((e as Error).message); continue; }
+  const place = places[q.id] ? (at: { trace: number; id: string }) => places[q.id][at.trace]?.[at.id] : undefined;
+  try { c = compileItem(q, tr, kit, { prompt, base: new Set(base), roles: sig.roles, place }); } catch (e) { refusals.push((e as Error).message); continue; }
   const rules = [...new Set(c.methods.flatMap((m) => m.steps.map((s) => s.rule)))].sort();
   const lang = (sp: string, rule: string) => {
     const spec = c.catalog.spec(rule);
@@ -73,6 +88,8 @@ for (const q of bank) {
     problem: q,
     family: q.family,
     layout_id: tr.families![q.family]!.layout_id!, // compileItem refuses a family without one
+    // a chart family's chart, rows and tray, and where its traces' steps sit (theory/79 §2)
+    ...(chartFamilies.has(q.family) ? { chart: tr.families![q.family]!.chart, rows: tr.families![q.family]!.rows, tray: tr.families![q.family]!.tray, places: places[q.id] } : {}),
     carriers: tr.conventions!.carriers!,
     prompt,
     prompt_sentences: sentences(prompt),
@@ -129,13 +146,16 @@ import type { Item, Role } from "../engine/types";
 import { KIT } from "../kits/${subject}/index";
 import data from "./items.json";
 
-type Rec = { problem: Parameters<typeof compileItem>[0]; prompt: string; base: string[]; roles: Record<string, Role>; types: Parameters<typeof compileItem>[1]["types"]; layout_id: string; carriers: string[] };
+type Fam = NonNullable<Parameters<typeof compileItem>[1]["families"]>[string];
+type Rec = { problem: Parameters<typeof compileItem>[0]; prompt: string; base: string[]; roles: Record<string, Role>; types: Parameters<typeof compileItem>[1]["types"]; layout_id: string; carriers: string[];
+  chart?: Fam["chart"]; rows?: Fam["rows"]; tray?: Fam["tray"]; places?: Record<string, [number, string, number]>[] };
 export const ITEMS: Record<string, Item<CState>> = {};
 /** Each item's own compiled catalog (the gates stage runs these and the merged one). */
 export const CATALOGS: Record<string, Catalog<CState>> = {};
 for (const [id, r] of Object.entries(data.items as unknown as Record<string, Rec>)) {
-  const tr = { types: r.types, conventions: { carriers: r.carriers }, families: { [r.problem.family]: { layout_id: r.layout_id } } };
-  const c = compileItem(r.problem, tr, KIT, { prompt: r.prompt, base: new Set(r.base), roles: r.roles });
+  const tr = { types: r.types, conventions: { carriers: r.carriers }, families: { [r.problem.family]: { layout_id: r.layout_id, chart: r.chart, rows: r.rows, tray: r.tray } } };
+  const place = r.places ? (at: { trace: number; id: string }) => r.places![at.trace]?.[at.id] : undefined;
+  const c = compileItem(r.problem, tr, KIT, { prompt: r.prompt, base: new Set(r.base), roles: r.roles, place });
   ITEMS[id] = c.item;
   CATALOGS[id] = c.catalog;
 }
