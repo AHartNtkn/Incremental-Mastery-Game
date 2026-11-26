@@ -72,15 +72,32 @@ opens the corrective walk); N = k ≥ 2 per item; k per commit site.
 
 ## 4. Open
 
-1. **The value of N** (and whether per item or per commit site): needs the
-   learning value of a retry with reason, priced against its time under
-   note 46's objective. This is a research ask by
-   [`docs/research-asks.md`](../research-asks.md). Its construction was
-   started with `procedure/ask.py` and stopped at A1 by a defect in
-   `ask.py set` (reported to its builder, the pipeline thread); the A2
-   input "value of a retry" has no source in the repository, which by the
-   construction's A2 exit stops the ask until an input is sourced or the
-   question is reposed without it.
+1. **The value of N** (and whether per item or per commit site). The ask
+   construction was run with `procedure/ask.py` (draft
+   `docs/ask-drafts/lesson-refusal-cap.json`, A1–A4). Every input has a
+   source. The effect of refusals on encoding enters, by note 46 R3, as a
+   minimax over note 42 Q2 step 1's encoding class. A4 exits at
+   *infinite or tie*. With no bound, U and H are infinite. Every finite N
+   meets a law in that class that encodes only after more than N
+   refusals, so the node is never held. Maximin and minimax regret then tie
+   every finite N, and the time cost that separates them is never reached.
+   So no ask is sent: the objective does not rank N under the declared
+   class.
+
+   **What is missing** is a narrower declared range for one learner
+   quantity: how the probability that the practice item encodes the new
+   unit depends on the number of refusals the item allows. At least two
+   things must be declared. First, that the probability does not fall as
+   the bound grows. Second, a refusal count past which further refusals
+   add no encoding, or a bound on what they add. Each needs a stated
+   source (note 46 R3: a sourced convention or a minimax over a declared
+   range; never fitted to learners). With such a range, A4 can weigh the
+   encoding gained against the time added (note 44's U and H). It would
+   then either separate the options or leave a priced comparison for an
+   ask. A source would be published research on corrective feedback with
+   retries (answer-until-correct). That is research Claude can do. It is
+   not a question for the outside researchers, because asks carry no
+   learner content (CLAUDE.md rule 9).
 2. **The guided walk's own bound**: the same question for misdirected
    moves during the correction.
 3. **Tests**: enforcing the move cap at commit time and closing the undo
