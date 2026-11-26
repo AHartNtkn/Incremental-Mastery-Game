@@ -1109,6 +1109,9 @@ For problem 49, Codex used the two-root bias to price an exchange of fresh caps 
 - **Why:** each old version let a family be recorded certified while a
   rule it names was unmet; the reviews found the cases.
 
+## 2026-11-26 — Gain certificates for replayed review schedules
+
+For problem 49, Codex derived the exact gain loss of an optimal independent-root schedule replayed from different memories. Only roots eventually reviewed daily can contribute. Their physical strengths on the daily tail determine the loss. The interval check enumerates all sixteen histories of a four-test C2 calendar because a single reversed lapse leaves the terminal cap probabilities undetermined. It also verifies the gain loss of the grade-based schedule from two initially capped roots. Whether the five-root optimal gain admits a daily root, and whether the greatest bias is attained from empty, remain open. [Proof and numerical certificate](theory/49-planner-certificates-and-quitting-resolution.md#daily-replay-gain)
 ## 2026-11-26: A route's success includes the method's scored work; decisions come first
 
 - **Decided by:** Claude (grade 4 DAG thread), after translation reviews

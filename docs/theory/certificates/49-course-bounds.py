@@ -1343,21 +1343,27 @@ def verify_reachable_lapse_reversal():
         difficulty = I(10).minimum(anchor + kappa*(difficulty-anchor))
         return stability, difficulty
 
-    def prepare(extra_lapse):
+    def prepare_cap(extra_lapse):
         state = (I("3.7145"), anchor)
         if extra_lapse:
             state = practice(state, 1, False)
         for _ in range(3):
             state = practice(state, 10000, True)
         assert state[0].lo == cap.lo
+        return state
+
+    def cooled_start(state):
         state = practice(state, 1, False)
         stability, difficulty = practice(state, 10000, True)
         # At zero age each Good leaves stability unchanged. Iterate the affine
         # difficulty update in closed form to retain its strict separation.
         return stability, anchor + kappa.power(I(1000))*(difficulty-anchor)
 
-    better = prepare(False)
-    worse = prepare(True)
+    easy_cap = prepare_cap(False)
+    hard_cap = prepare_cap(True)
+    assert easy_cap[1].hi < hard_cap[1].lo
+    better = cooled_start(easy_cap)
+    worse = cooled_start(hard_cap)
     assert better[1].hi < worse[1].lo
     assert Decimal("628.63") < better[0].lo <= better[0].hi < Decimal("628.64")
     assert Decimal("395.56") < worse[0].lo <= worse[0].hi < Decimal("395.58")
@@ -1366,6 +1372,49 @@ def verify_reachable_lapse_reversal():
     assert Decimal("26.76") < after_better.lo <= after_better.hi < Decimal("26.78")
     assert Decimal("27.02") < after_worse.lo <= after_worse.hi < Decimal("27.05")
     print("Reachable L1 histories: common lapse at age 4600 reverses the stability order")
+
+    # Sum the true grade probabilities on a fixed calendar. Record every
+    # endpoint so the comparison also applies to a continuous terminal payoff.
+    def calendar(start):
+        paths = {(): (start, one)}
+        for age in (4600, 100, 720, 3350):
+            children = {}
+            for history, (memory, mass) in paths.items():
+                good_prob = recall(memory[0], I(age), False)
+                for grade, prob in ((True, good_prob), (False, one-good_prob)):
+                    children[history+(grade,)] = (practice(memory, age, grade), mass*prob)
+            paths = children
+        cap_mass = I(0)
+        for (strength, _), mass in paths.values():
+            if strength.lo == cap.lo:
+                cap_mass += mass
+            else:
+                assert strength.hi < Decimal("3649.6")
+        return paths, cap_mass
+
+    easy_paths, easy_mass = calendar(better)
+    hard_paths, hard_mass = calendar(worse)
+    assert Decimal("0.48829") < easy_mass.lo <= easy_mass.hi < Decimal("0.48830")
+    assert Decimal("0.57225") < hard_mass.lo <= hard_mass.hi < Decimal("0.57226")
+    exceptional = (False, True, True, True)
+    all_good = (True,)*4
+    for paths, capped in ((easy_paths, {all_good}), (hard_paths, {all_good, exceptional})):
+        assert {word for word, ((s, _), _) in paths.items() if s.lo == cap.lo} == capped
+    (terminal, _), branch_prob = easy_paths[exceptional]
+    assert Decimal("3649.59") < terminal.lo <= terminal.hi < Decimal("3649.60")
+    first_lapse_prob = one-recall(cap, one, False)
+    next_good_prob = recall(practice(easy_cap, 1, False)[0], I(10000), False)
+    hold_prob = first_lapse_prob*next_good_prob*branch_prob
+
+    def fresh_reward(strength):
+        c = I(9)*strength
+        return c*(one+one/c).ln()
+
+    gain_loss = hold_prob*(fresh_reward(cap)-fresh_reward(terminal))
+    assert hold_prob.lo > Decimal("9.74e-8")
+    assert Decimal("1.65e-16") < gain_loss.lo <= gain_loss.hi < Decimal("1.66e-16")
+    print("C2 four-test cap probability advantage for the weaker start >", (hard_mass-easy_mass).lo,
+          "and easier-cap replay gain loss >", gain_loss.lo)
 
 
 def verify_quit_witness():
