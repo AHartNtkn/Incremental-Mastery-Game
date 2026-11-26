@@ -890,6 +890,33 @@ def isosceles_equal(params):
     return g, [("same_base_same_parallels", t)]
 
 
+# ---------------------------------------------------------------- supplements_of_same_angle_equal
+
+@solver("supplements_of_same_angle_equal")
+def supplements_equal(params):
+    kind, a, t1, t2 = params["kind"], params["angle_deg"], params["turn1_deg"], params["turn2_deg"]
+    total = 90 if kind == "complementary" else 180
+    rights = ["R"] if kind == "complementary" else ["R", "R"]
+    L = 0.12
+
+    def angle_at(names_, vertex, deg, turn, cx, cy):
+        x, v, z = names_
+        th1, th2 = math.radians(turn), math.radians(turn + deg)
+        return {x: pt(x, cx + L * math.cos(th1), cy + L * math.sin(th1)), v: pt(v, cx, cy),
+                z: pt(z, cx + L * math.cos(th2), cy + L * math.sin(th2))}
+    g = {}
+    g.update(angle_at("ABC", "B", total - a, t1, 0.2, 0.5))
+    g.update(angle_at("DEF", "E", total - a, t2, 0.5, 0.5))
+    g.update(angle_at("GHK", "H", a, 0, 0.8, 0.5))
+    g.update(segs("AB", "BC", "DE", "EF", "GH", "HK"))
+    g.update(h1=eq([ang("A", "B", "C"), ang("G", "H", "K")], rights), h2=eq([ang("D", "E", "F"), ang("G", "H", "K")], rights),
+             goal=eq([ang("A", "B", "C")], [ang("D", "E", "F")]))
+    t = Trace(g)
+    s1 = t.step("ax.trans", [t.g("h1"), t.g("h2")], f"ABC with GHK and DEF with GHK both make {'one right angle' if len(rights) == 1 else 'two right angles'}, so they are equal")
+    t.step("ax.cancel", [s1], "take the common angle GHK from both: ABC equals DEF")
+    return g, [(kind, t)]
+
+
 def main():
     dom = HERE.parent / "domain"
     fams = {f["id"]: f for f in json.loads((dom / "families.json").read_text())}
