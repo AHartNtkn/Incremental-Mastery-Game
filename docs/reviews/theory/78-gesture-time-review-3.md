@@ -81,7 +81,8 @@ Q1 and Q3 must be answered before adoption; Q2 and Q4 are corrections.
 practice). Correction.** §4 says that finding a number by its order on
 29-wide rows "means dividing by 29", so a child who cannot falls back to
 scanning all 435. It does not. Each row starts at a number shown on the
-board (0, 29, 58, …, 406); a player compares the target with the 15 row
+board (0, 29, 58, …, 406; the note, like this review, takes the detents
+to show their numbers, which `TRANSLATE.md` should declare); a player compares the target with the 15 row
 starts, then scans at most 29 cells in one row, comparing whole numbers
 below 435, which is grade 4 content the player meets on these very items
 (4.NBT.2). That inspects at most 44 items, about 22 on average: about
