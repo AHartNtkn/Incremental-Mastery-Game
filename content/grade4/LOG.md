@@ -852,7 +852,7 @@ Review: [`reviews/trace-review-17.md`](reviews/trace-review-17.md).
     common denominator where neither is a multiple of the other (L-5;
     item 53): 4.NF.1–2 do not ask for the least.
 
-## Trace rework after review 17 (P step 2), continued: review 18
+## Trace rework after review 18 (P step 2)
 
 Review: [`reviews/trace-review-18.md`](reviews/trace-review-18.md).
 
