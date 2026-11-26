@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **77**.
+Next free number: **79**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -78,6 +78,7 @@ Next free number: **77**.
 | [72](72-stated-method-gates-resolution.md) | Claude's research | In progress | the gate realization of a family whose every whole-outcome realization fails §7.15 item 1 (note 15 §7.14 item 4; note 35 L1-L2) |
 | [73](73-readings-through-known-lines-resolution.md) | Claude's research | Applied | The box is cut only by J2's readings over the item's figure (note 71's depth reading is withdrawn); a reading of three points on one line, two of them on a line the trace holds, is the reading of the third on that line, measured by the bend over that line's farthest named points; a meeting point's order is not measured twice. |
 | [74](74-one-relation-one-reading-resolution.md) | Claude's research | Applied | A reading whose boundary is a declared relation of the same points takes that relation's measure (J4 governs the rest); a reading through a line the trace holds is the third point's gap, the line's two points read apart; a stop grid counts only kept draws and reports short strips. |
+| [77](77-two-way-decisions-are-one-unit-resolution.md) | Claude's research | In progress | the unit of a decision step whose options are the outcomes of one test (note 15 §7.15 item 13, §7.9 rule 3) |
 
 ## Interfaces
 
@@ -87,6 +88,7 @@ Next free number: **77**.
 | [25](25-interface-composition-resolution.md) | Answer | Adopted, mostly not built | Decision 2026-11-24 "Rules for composed skill tests". C1 logging partly enforced (G9); C2–C7 not built (audit gap 7). |
 | [68](68-lesson-refusal-bound-resolution.md) | Claude's research | Resolution: three tries per commit site | interfaces/src/engine/session.ts; items.json cap.refused_in_lesson; procedure/durations.py |
 | [69](69-compiled-offers-and-wrong-acts-resolution.md) | Claude's research | Resolution: offers from the display, wrong acts set their product (compiler pending inputs) | interfaces/src/engine/compile.ts (what a compiled item offers and what a wrong act does) |
+| [78](78-gesture-time-in-template-selection-resolution.md) | Claude's research | In progress | which step types may take a drag template (note 15 §7.18 rules 6, 9, 11); the instrument's commit-time model |
 
 ## Scheduler and memory (governs `game/src/core/`)
 
