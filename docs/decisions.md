@@ -2245,7 +2245,7 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 ## 2026-11-26. A second currency for interactions besides learning, gated by knowledge held
 
-**Who:** Claude, from note 75, on Anthony's question and his suggested direction (2026-11-26)
+**Who:** Claude, from note 76, on Anthony's question and his suggested direction (2026-11-26)
 
 **What.** - Interactions besides lessons and reviews use **a second currency**, never convertible to or from coins, with no effect on prices, harvest, storehouse, planner, research timers or task content.
 - It is produced by the town over time into its own capped store (production pauses when full; nothing is lost) and collected by tapping, so there is something to do between tasks. It is spent on upgrade lines that are not learning: its own production and storage, town projects and decoration, per-building materials.
@@ -2253,6 +2253,6 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 - Nothing timed: no boosts for a period, no expiring offers, no streaks, no decay.
 - Cadence, threshold spacing, production rates and costs are prototype stopgaps, tuned by playtest. Code waits for an implementation thread.
 
-**Why.** Note 75 defines 'learning dominates' (separation of money and time, a learning-only ceiling, an index that ranks policies like gain-then-bias, nothing breaks) and derives: coins cannot fund a side sink without blocking offered lessons (Prop. 1); coin multipliers are void or break non-abundance (Prop. 2); side progress without a learning ceiling is decoupled from learning (Prop. 3); a separate currency leaves every economy and planner guarantee unchanged (Prop. 4); per-topic thresholds distort the lesson choice (Prop. 5). Of five candidate indices only collected node-days never falls, moves for reviews and lessons, and orders policies by the scheduler's objective. Residual: compounding side growth weights earlier node-days where a ceiling binds (Prop. 6), a simulator measurement. [Note 75](theory/75-side-currency-gated-by-learning-resolution.md)
+**Why.** Note 76 defines 'learning dominates' (separation of money and time, a learning-only ceiling, an index that ranks policies like gain-then-bias, nothing breaks) and derives: coins cannot fund a side sink without blocking offered lessons (Prop. 1); coin multipliers are void or break non-abundance (Prop. 2); side progress without a learning ceiling is decoupled from learning (Prop. 3); a separate currency leaves every economy and planner guarantee unchanged (Prop. 4); per-topic thresholds distort the lesson choice (Prop. 5). Of five candidate indices only collected node-days never falls, moves for reviews and lessons, and orders policies by the scheduler's objective. Residual: compounding side growth weights earlier node-days where a ceiling binds (Prop. 6), a simulator measurement. [Note 76](theory/76-side-currency-gated-by-learning-resolution.md)
 
 **Governs:** Any outer-loop mechanism other than lessons and reviews
