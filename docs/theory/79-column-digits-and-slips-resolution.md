@@ -497,11 +497,14 @@ it, and nothing here changes it.
 
 ## 6. What stays open
 
-- **Response widgets per item.** Should rule 11 count the distinct
-  response carriers an item shows (one tray against a board per type),
-  and where in its order? This decides between tile-to-cell and the
-  board for the column digit types (§2.1).
-
+- **Response widgets per item.** Worked in [note 80](80-response-carriers-per-item-resolution.md)
+  (review 10 FF2). Until it settles, rule 11 as it stands gives the
+  board build, and the zero types (`pv.zero_out`, `pv.all_zero`, R_T =
+  {0}) take a number-field in all 12 families that hold them, 177 bank
+  commits, because their tray is {0} in `dec_plot`, `mul_1digit` and
+  `round`, and rule 7(d) gives one template across families (review 10
+  FF1). That typed 0 in an otherwise dragged chart is the failing case
+  note 80 starts from.
 - **The physical-size premise of §5's bound** (is 44 CSS px on the
   game's displays at least Inkpen's 32 px?). This premise is needed only
   for the reported e and the retry time. If no source settles it, it
