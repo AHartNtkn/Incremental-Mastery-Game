@@ -211,9 +211,12 @@ From [`prototype-blockers.md`](prototype-blockers.md).
   the extra time. Anthony didn't want a goal as a feature, and the planner
   doesn't need one.
 - **The wonder** unlocks once every building in the slice is built. Its
-  capstone is a multi-step set of problems that build on each other. It costs
-  nothing and pays no income (paying would need its own fairness analysis).
-  Finishing it ends the prototype.
+  ~~capstone is a multi-step set of problems that build on each other. It costs
+  nothing and pays no income (paying would need its own fairness analysis).~~
+  *Amended 2026-11-26 by "A second currency for interactions besides
+  learning, gated by knowledge held" (note 76 Prop. 9): the wonder is a
+  monument bought with the second currency, and its problems are open-ended
+  puzzles that update no memory.* Finishing it ends the prototype.
 - **Still open:** what the wonder's problems look like. Anthony wants
   something more ambitious than textbook word problems (and avoids
   textbook-style problems for ordinary skills too where possible). A
@@ -2254,7 +2257,8 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 - **Open-ended puzzles** around the map earn it: a declarative-dragging slot whose moves are learned units, scored by a function, whose best score sets a bounded rate, multiplied by the recall of the nodes it uses. A puzzle opens when the units its moves use are learned (derived by the compiler); playing it updates no memory and earns no harvest credit (note 76 Prop. 8).
 - **Every level of every line has a threshold** on one whole-town index, the collected node-days of the scheduler's own node recall (undiscounted, collected on a day a task practises the node's units). Every line bottoms out; only lessons and reviews get past a threshold; thresholds are never lost.
 - Nothing timed: no boosts for a period, no expiring offers, no streaks; nothing decays except the recall multiplier, which a review restores.
-- Whether puzzles replace the wonder is left to the wonder's decision (2026-11-24).
+- **Most purchases are aesthetic flourishes** (gardens, trees, road upgrades, materials) attached to buildings, roads and plots that coins built, with equal room per building; new buildings and essential infrastructure are never bought with it (Anthony's advice, 2026-11-26 19:29; note 76 Prop. 9).
+- **Monuments, the wonder included, are bought with the second currency** and hold puzzles under the conditions above, never graded tasks: a graded task behind the side currency would make learning depend on side play (note 76 Prop. 9).
 - Cadence, threshold spacing, production rates and costs are prototype stopgaps, tuned by playtest. Code waits for an implementation thread.
 
 **Why.** Note 76 defines 'learning dominates' (separation of money and time, a learning-only ceiling, an index that ranks policies like gain-then-bias, nothing breaks) and derives: coins cannot fund a side sink without blocking offered lessons (Prop. 1); coin multipliers are void or break non-abundance (Prop. 2); side progress without a learning ceiling is decoupled from learning (Prop. 3); a separate currency leaves every economy and planner guarantee unchanged (Prop. 4); per-topic upgrade thresholds distort the lesson choice, while a puzzle's necessary per-topic unlock costs at most the offer's certified loss (Prop. 5); an interval-based multiplier would make skipping a capped review pay, so reviews strengthen production through current recall (Prop. 7); puzzles keep dominance under five conditions (Prop. 8). Of five candidate indices only collected node-days never falls, moves for reviews and lessons, and orders policies by the scheduler's objective. Residual: compounding side growth weights earlier node-days where a ceiling binds (Prop. 6), a simulator measurement. [Note 76](theory/76-side-currency-gated-by-learning-resolution.md)
