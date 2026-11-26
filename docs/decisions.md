@@ -1957,6 +1957,33 @@ Residual (W9):
 
 **Licenses:** `content/grade4/procedure/productions.py`
 
+## 2026-11-26. Procedure P answers tool review 1: findings stay local, cuts stay inside the range, only choices and scopes merge
+
+**Who:** Claude, the builder of procedure-p ("Build tools that make right work easy"), applying procedure-p review 1 (docs/reviews/tools/procedure-p-review-1.md)
+
+**What.** - **F1.** The domain step of `check.py` now stops only on its own findings, its missing files. A port finding, or any earlier one, no longer empties the families. So the traces are still replayed. On Book I the check gives 3 findings (ports, split, anchors) instead of 37.
+- **F3.** `construct.cells_from_cuts` refuses a cut outside lo < cut <= hi on a range. Before, only finite ranges refused it. It also refuses a range with no least value, because no cell of it has a least corner to represent it. A cut equal to hi stays allowed: it starts the one-value cell [hi, hi].
+- **F4.**
+  - `joint_best` with no step types returns the best layouts instead of raising. The minimum e over no types is the same for every build, so it ranks none of them.
+  - A merge is refused unless every step in it has role choose or scope. That covers a missing or unknown role, which was allowed before.
+- **F2 (migration, W10).** The subjects' productions files belong to their own builders (W8), so this tool cannot write their port declarations.
+  - Book I declares ports on 74 of 88 productions. Its check lists the missing SORTS and ports (one finding) beside its two earlier findings.
+  - Grade 4 declares none. It passes the units stage, and its check-translate stage will refuse all 224 productions until they are declared.
+  - Both threads were sent the form to write (see "Productions declare their port sorts as data (note 69 §5)").
+
+**Why.** Review 1 measured each defect:
+- F1 turned one port finding into 34 spurious "names no family" findings and switched off the replay of every trace, which is the check's purpose (note 56 §2: a check reproduces the construction).
+- F3 broke the "covering and disjoint by construction" promise of §7.18 rule 12's cell partition on unbounded ranges.
+- F4: §7.17 item 2 permits merging choice and scope steps only, and the old test refused only three named roles.
+
+Each fix has a test that fails on the old code.
+
+Residual (W9): `PIPELINE_STAGE` is an environment variable. A builder run by hand with it set skips the provenance check of later stages. `verify.py` still reports those outputs as unrecorded or stale, so the gap is in the guard's early refusal, not in what reaches main.
+
+**Governs:** procedure/check.py; procedure/construct.py (cells_from_cuts, split, joint_best)
+
+**Licenses:** `procedure/check.py`, `procedure/construct.py`, `procedure/tests/test_check.py`, `procedure/tests/test_construct.py`
+
 ## 2026-11-26. Book I: port sorts for every production
 
 **Who:** Claude, Book I thread, at the request of the procedure-p builder

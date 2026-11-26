@@ -34,6 +34,12 @@ class Split(unittest.TestCase):
         with self.assertRaisesRegex(ConstructionError, "§7.17 item 2"):
             construct.split({"q/m": ["x", "y"]}, P, [{"id": "X", "steps": ["x", "y"], "certificate": "c"}])
 
+    def test_merge_needs_choose_or_scope_roles(self):
+        # procedure-p review 1 F4: §7.17 item 2 merges only choices and scopes; an unknown role is refused
+        Q = type("Q", (), {"PRODUCTIONS": {"c1": {"role": "choose"}, "z": {}}, "BASE": set()})
+        with self.assertRaisesRegex(ConstructionError, "not choose or scope"):
+            construct.split({"q/m": ["c1", "z"]}, Q, [{"id": "C", "steps": ["c1", "z"], "certificate": "c"}])
+
     def test_merge_of_separated_types_refused(self):
         with self.assertRaisesRegex(ConstructionError, "already separates"):
             construct.split({"q1/m": ["c1"], "q2/m": ["c1", "c2"]}, P, [{"id": "C", "steps": ["c1", "c2"], "certificate": "c"}])
@@ -93,6 +99,16 @@ class Supports(unittest.TestCase):
     def test_bad_cut_refused(self):
         with self.assertRaises(ConstructionError):
             construct.cells_from_cuts(self.fam, {"b": [4]})
+
+    def test_unbounded_range_cuts(self):
+        # procedure-p review 1 F3: a cut at or below the least value made an inverted or overlapping box
+        fam = {"id": "u", "params": {"n": {"range": [1, None]}}}
+        for bad in ([0], [1], [-3, 5]):
+            with self.assertRaises(ConstructionError):
+                construct.cells_from_cuts(fam, {"n": bad})
+        self.assertEqual([c["box"]["n"] for c in construct.cells_from_cuts(fam, {"n": [2, 5]})], [[1, 1], [2, 4], [5, None]])
+        with self.assertRaises(ConstructionError):
+            construct.cells_from_cuts({"id": "v", "params": {"n": {"range": [None, 9]}}}, {})
 
 
 class Reproduction(unittest.TestCase):
@@ -161,6 +177,14 @@ class Ports(unittest.TestCase):
         self.refuses({"a": {"ports": []}}, "non-empty list")
         S = type("S", (), {"SORTS": self.S.SORTS, "PRODUCTIONS": {"a": {"arity": 1}}})
         self.assertEqual(construct.port_table(S, require_all=False)["productions"], {})
+
+
+class JointBestEmpty(unittest.TestCase):
+    def test_no_rules(self):
+        # procedure-p review 1 F4: no step types is a build with layouts only, not a ValueError
+        best = construct.joint_best({}, {"f": [{"id": "L1", "cert_cost": 2}, {"id": "L2", "cert_cost": 1}]}, [], ["f"])
+        self.assertEqual(best[2]["f"]["id"], "L2")
+        self.assertEqual(best, construct.brute_best({}, {"f": [{"id": "L1", "cert_cost": 2}, {"id": "L2", "cert_cost": 1}]}, [], ["f"]))
 
 
 if __name__ == "__main__":
