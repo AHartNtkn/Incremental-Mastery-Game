@@ -1568,7 +1568,7 @@ rather than chosen from the cost side alone (theory/68 §2).
 **What.** The first independent reviews of four tools ([pipeline](reviews/tools/pipeline-review-1.md) and [ask-builder](reviews/tools/ask-builder-review-1.md) failed; [theory-notes](reviews/tools/theory-notes-review-1.md) and [decisions](reviews/tools/decisions-review-1.md) passed, with findings) are answered at the step that let each failure through (W5):
 
 1. **The commit gate is git's, not the editor's** (pipeline F1, F2). `procedure/githooks` holds pre-commit, pre-merge-commit, pre-push and post-commit hooks that run `procedure/hooks/git_gate.py`. Every procedure tool installs them by setting `core.hooksPath`. Commit and merge verify the staged tree, not the working tree, with HEAD's verifier. Push verifies the pushed commit with the remote's verifier, against the remote's commit (`VERIFY_BASE`), which catches cherry-picks, reverts and rebases. The editor guard's own commit check is removed.
-2. **A run sees writes anywhere in the repository** (F3). The snapshot covers every file that differs from HEAD, and a refused run undoes the stray writes that git can restore.
+2. **A run sees writes anywhere in the repository** (F3). The snapshot covers every file that differs from HEAD, ~~and a refused run undoes the stray writes that git can restore~~ (superseded: a refused run lists them and touches nothing, decision 2026-11-26 "A refused stage run lists stray changes and never undoes them").
 3. **Records are not what a tool review binds** (F4). `kernel.json` and `tool-reviews.json` are left out of a tool's reviewed files.
 4. **Reasons for a blessing** (F5, F6; decisions F3). A file reason must be a governing file (a review or a theory note), never the blessed file itself. A heading reason must name the file on the entry's **Licenses:** line (`decide.py add --licenses`). `bless` refuses otherwise, and `verify --commit` checks every new blessing.
 5. **Reviews name their reviewer** (F7). `pipeline.py review` takes `--by` and refuses the builder of the reviewed stages' tool.
@@ -2777,3 +2777,15 @@ objective has a source.
 **Governs:** interfaces/scripts/compile_items.ts; interfaces/scripts/preview.ts
 
 **Licenses:** `interfaces/scripts/compile_items.ts`, `interfaces/scripts/preview.ts`
+
+## 2026-11-26. A refused stage run lists stray changes and never undoes them
+
+**Who:** Claude (pipeline builder), from pipeline review 14's note
+
+**What.** pipeline.py run, when files the stage does not own changed during the run, refuses, lists them, leaves the ledger unchanged and touches nothing. A stage does not run alongside edits to the same tree. This replaces the undo in 'Tool reviews 1 answered' item 2 (struck there), as 'A preview lists changes to the real tree and never undoes them' did for preview.
+
+**Why.** Pipeline review 14 (note): the comparison sees every change made during the run, not only the tools', so the undo could revert or delete someone's edit made during a long stage and blame the stage. Measured: the grade 4 builder's first Euclid check run was spoiled when edits made during it were restored. Residual: a stray write by the tools is now left for the person running the stage to undo.
+
+**Governs:** procedure/pipeline.py run
+
+**Licenses:** `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`

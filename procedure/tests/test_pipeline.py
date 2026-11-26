@@ -76,6 +76,7 @@ class PipelineTest(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("does not own", r.stderr)
         self.assertFalse((self.base / "ledger.json").exists())
+        self.assertEqual((self.base / "src.txt").read_text(), "9")   # pipeline review 14: listed, never undone
 
     def test_kernel_edit_needs_a_new_decision(self):
         p = self.t / "procedure" / "pipeline.py"
@@ -318,7 +319,7 @@ class PipelineTest(unittest.TestCase):
                "--file", "docs/rev.md", "--by", "B", ok=False)
         self.assertIn("builds the reviewed stages' tool", r.stderr)
 
-    def test_a_write_outside_the_pipeline_folder_is_refused_and_undone(self):
+    def test_a_write_outside_the_pipeline_folder_is_refused_and_listed(self):
         (self.t / "docs" / "principles.md").write_text("p\n")
         self.git_commit()
         (self.base / "tools" / "make.py").write_text(self.base.joinpath("tools", "make.py").read_text()
@@ -326,8 +327,11 @@ class PipelineTest(unittest.TestCase):
         r = sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make", ok=False)
         self.assertIn("does not own", r.stderr)
         self.assertIn("docs/principles.md", r.stderr)
-        self.assertEqual((self.t / "docs" / "principles.md").read_text(), "p\n")
-        self.assertFalse((self.t / "docs" / "new.md").exists())
+        self.assertIn("docs/new.md", r.stderr)
+        # pipeline review 14: listed, never undone (it may be an edit someone made meanwhile)
+        self.assertEqual((self.t / "docs" / "principles.md").read_text(), "p\nx")
+        self.assertTrue((self.t / "docs" / "new.md").exists())
+        self.assertFalse((self.base / "ledger.json").exists())
 
     def test_blessing_reasons(self):
         p = self.t / "content" / "toy" / "procedure" / "pipeline.json"

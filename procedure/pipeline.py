@@ -62,20 +62,6 @@ def snapshot(base):
     return out
 
 
-def restore(paths, before):
-    """Undo a refused run's stray writes where git can: a file that was clean before is checked out
-    again, a file that did not exist is removed. Returns the paths it could not restore."""
-    left = []
-    for f in paths:
-        if f in before:          # dirty before the run: git does not hold its earlier content
-            left.append(f)
-        elif V.git("ls-files", "--error-unmatch", f) is not None:
-            subprocess.run(["git", "checkout", "--", f], cwd=ROOT, capture_output=True)
-        elif (ROOT / f).is_file():
-            (ROOT / f).unlink()
-    return left
-
-
 # ---------------------------------------------------------------- status: the lever frame
 
 def status(subject):
@@ -148,10 +134,12 @@ def run(subject, target, force=False):
         changed = sorted(p for p in set(before) | set(after) if before.get(p) != after.get(p))
         stray = [p for p in changed if not V.owns(base, st, p) and p not in (V.rel(ledger_path(subject)), "CLAUDE.md")]
         if stray:
-            left = restore(stray, before)
-            sys.exit(f"{subject}/{st['id']}: the tools wrote files the stage does not own: {stray[:8]}. "
-                     f"Declare them as outputs in pipeline.json (a kernel change) or fix the tool; the ledger is unchanged. "
-                     + (f"Not restored (they were already modified before the run): {left[:8]}" if left else "The stray writes were undone."))
+            # pipeline review 14: a change outside the stage's outputs may be the tool's or anyone's edit made
+            # meanwhile, so it is listed, never undone (as for preview); a stage does not run alongside edits
+            sys.exit(f"{subject}/{st['id']}: files the stage does not own changed during the run: {stray[:8]}. "
+                     f"If its tools wrote them, declare them as outputs in pipeline.json (a kernel change) or fix the "
+                     f"tool, and undo them; if they are edits made meanwhile, rerun when the tree is quiet. Nothing was "
+                     f"touched and the ledger is unchanged.")
         outs = V.expand(base, st["outputs"])
         if not outs and not st.get("gate"):
             sys.exit(f"{subject}/{st['id']}: the stage wrote no outputs; the ledger is unchanged")
