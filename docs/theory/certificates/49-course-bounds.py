@@ -269,6 +269,20 @@ def verify_omission_price(alternating):
     assert Decimal("0.00003647") < price.lo < price.hi < base.lo
     assert (I(5)*fresh-alternating).lo > Decimal("4.9997823")
     assert (I(5)*fresh-price).hi < Decimal("4.9998875")
+    # Until the sixth report the best L1 prefix attempts a new lesson daily.
+    lesson_scale = I(9)*I("3.7145")
+    lesson_days = [lesson_scale*(one+one/(lesson_scale+I(a))).ln() for a in range(5)]
+    rho = I("0.9")
+    gain_lower = I(5)*fresh-alternating
+    gain_upper = I(5)*fresh-price
+    assert (I(5)*(fresh-lesson_days[4])).hi < (rho*fresh).lo
+    assert (I(5)*rho*fresh).hi < gain_lower.lo
+    weighted = sum((I((5-a)*(6-a))*f for a, f in enumerate(lesson_days)), I(0))
+    reward = rho*weighted/I(12)
+    report_lo = (reward-I("3.5")*gain_upper).lo
+    report_hi = (reward-I("3.5")*gain_lower).hi
+    assert Decimal("-12.4700") < report_lo < report_hi < Decimal("-12.4695")
+    print("C2 L1 optimal sixth reporting payoff between", report_lo, "and", report_hi)
     for n, ceiling in ((5, "0.000212"), (4, "0.000247")):
         half_count = I(n)/I(2)
         assert ((half_count*alternating-price)/(half_count-one)).hi < Decimal(ceiling)
