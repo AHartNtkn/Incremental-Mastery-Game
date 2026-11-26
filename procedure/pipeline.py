@@ -5,6 +5,7 @@ what each read and wrote, and show where the work stands.
     python3 procedure/pipeline.py status [subject]           # the order of work, each step's state, what to do next
     python3 procedure/pipeline.py run <subject> <stage>|all  # run the stage (and any stale stage before it)
     python3 procedure/pipeline.py adopt <subject> <stage>    # record outputs already stored, if a clean rebuild reproduces them
+    python3 procedure/pipeline.py review-form <subject> <review>   # the review's question and the form its file takes
     python3 procedure/pipeline.py review <subject> <review> --verdict pass|fail --file <review file> --by '<thread>'
     python3 procedure/pipeline.py tools                      # each tool: status, builder, reviewer, review state
     python3 procedure/pipeline.py review-tool <tool> --verdict pass|fail --file <review> --by '<reviewer thread>'
@@ -99,6 +100,7 @@ def status(subject):
             nxt = st
     for rv in spec.get("reviews", []):
         print(f"   review {rv['id']:14} {V.review_state(subject, rv, led)}   ({rv.get('governs', '')})")
+        print(f"      question: {rv.get('question') or 'none declared'}   (form: pipeline.py review-form {subject} {rv['id']})")
     if nxt:
         print(f"next: python3 procedure/pipeline.py run {subject} {nxt['id']}   (read first: {nxt.get('governs', '')})")
     else:
@@ -188,6 +190,92 @@ def adopt(subject, target):
     refresh_block()
 
 
+# A review answers one declared question (note 15 §7.16 rule 2 for the trace review: "would a careful
+# teacher accept this as showing every step a learner takes?"). Its file states the question, a verdict,
+# the findings that answer the question, and hands every other finding on to the stage it belongs to,
+# so a finding outside the question cannot fail the review (decisions.md, "A review answers its declared
+# question; other findings are handed on to their stage").
+SEC_Q, SEC_V, SEC_F, SEC_H = "## Question", "## Verdict", "## Findings on the question", "## Handed on"
+
+
+def norm(s):
+    return " ".join(s.split()).lower()
+
+
+def sections(text):
+    out, cur = {}, None
+    for line in text.split("\n"):
+        if line.startswith("## "):
+            cur = line.strip()
+            out[cur] = []
+        elif cur:
+            out[cur].append(line)
+    return out
+
+
+def items(lines):
+    import re
+    return [l for l in lines if re.match(r"^\s{0,3}(?:[-*]|\d+\.)\s+\S", l)]
+
+
+def review_form_errors(subject, rv, text, verdict, stage_ids):
+    """What keeps a review file from being recorded: the declared question absent, a verdict that does not
+    match, a fail with no finding on the question, a handed-on finding that names no stage."""
+    import re
+    q = rv.get("question")
+    if not q:
+        return [f"{subject}/{rv['id']} declares no question; add \"question\": \"<the one question this review answers>\" "
+                f"to its entry under \"reviews\" in pipeline.json, quoted from the rule it governs ({rv.get('governs', '?')})"]
+    errs, sec = [], sections(text)
+    if norm(q) not in norm("\n".join(sec.get(SEC_Q, []))):
+        errs.append(f"the file's '{SEC_Q}' section does not state the declared question: {q!r}")
+    vtext = norm("\n".join(sec.get(SEC_V, []))[:400])
+    said = "fail" if "not accepted" in vtext else ("pass" if "accepted" in vtext else None)
+    if said is None:
+        errs.append(f"the file's '{SEC_V}' section says neither 'Accepted' nor 'Not accepted'")
+    elif said != verdict:
+        errs.append(f"--verdict {verdict}, but the file's verdict is {'Not accepted' if said == 'fail' else 'Accepted'}")
+    if verdict == "fail" and not items(sec.get(SEC_F, [])):
+        errs.append(f"a fail needs at least one finding listed under '{SEC_F}': only findings on the question fail this review; "
+                    f"list the others under '{SEC_H}', each as - `<stage>`: ...")
+    for l in items(sec.get(SEC_H, [])):
+        m = re.match(r"^\s*(?:[-*]|\d+\.)\s+`([^`]+)`", l)
+        if not m or m.group(1) not in stage_ids:
+            errs.append(f"handed-on finding names no stage of {subject} (one of {sorted(stage_ids)}): {l.strip()[:80]!r}")
+    return errs
+
+
+def review_form(subject, rid):
+    base, spec = V.pipeline(subject)
+    rv = next((r for r in spec.get("reviews", []) if r["id"] == rid), None)
+    if rv is None:
+        sys.exit(f"{subject} declares no review {rid}")
+    q = rv.get("question") or "<declare \"question\" on this review in pipeline.json first>"
+    stages = ", ".join(f"`{s['id']}`" for s in spec["stages"])
+    print(f"""# <title>
+
+Reviewed: {subject} stages {', '.join(rv['of'])}, at <commit>. Governing: {rv.get('governs', '?')}.
+
+{SEC_Q}
+
+{q}
+
+{SEC_V}
+
+Accepted. | Not accepted.
+
+{SEC_F}
+
+- F1. <a finding that answers the question; only these can fail the review>
+
+{SEC_H}
+
+- `<stage>`: <a finding about another stage's work; it does not count toward this verdict>
+  (stages: {stages})
+
+Record it: python3 procedure/pipeline.py review {subject} {rid} --verdict pass|fail --file <this file> --by '<thread>'""")
+
+
 def review(subject, rid, verdict, file, by):
     base, spec = V.pipeline(subject)
     rv = next((r for r in spec.get("reviews", []) if r["id"] == rid), None)
@@ -198,6 +286,10 @@ def review(subject, rid, verdict, file, by):
         sys.exit(f"{subject}/{rid}: {by!r} builds the reviewed stages' tool; a review is another thread's (W8, §7.16 rule 2)")
     if not (ROOT / file).is_file():
         sys.exit(f"{file}: the review must be a file in the repository")
+    errs = review_form_errors(subject, rv, (ROOT / file).read_text(), verdict, {s["id"] for s in spec["stages"]})
+    if errs:
+        sys.exit(f"{subject}/{rid}: not recorded (python3 procedure/pipeline.py review-form {subject} {rid}):\n  - "
+                 + "\n  - ".join(errs))
     led = V.ledger(subject)
     stages = {s["id"]: s for s in spec["stages"]}
     for s in rv["of"]:
@@ -329,6 +421,7 @@ def main(argv):
     a.add_argument("--by", required=True, help="the reviewer thread, exactly as owners.json names it")
     a = sub.add_parser("run"); a.add_argument("subject"); a.add_argument("stage"); a.add_argument("--force", action="store_true")
     a = sub.add_parser("adopt"); a.add_argument("subject"); a.add_argument("stage")
+    a = sub.add_parser("review-form"); a.add_argument("subject"); a.add_argument("review")
     a = sub.add_parser("review"); a.add_argument("subject"); a.add_argument("review")
     a.add_argument("--verdict", choices=["pass", "fail"], required=True); a.add_argument("--file", required=True)
     a.add_argument("--by", required=True, help="the reviewing thread; refused if it builds the reviewed stages' tool")
@@ -351,6 +444,8 @@ def main(argv):
         run(o.subject, o.stage, o.force)
     elif o.cmd == "adopt":
         adopt(o.subject, o.stage)
+    elif o.cmd == "review-form":
+        review_form(o.subject, o.review)
     elif o.cmd == "review":
         review(o.subject, o.review, o.verdict, o.file, o.by)
     elif o.cmd == "bless":
