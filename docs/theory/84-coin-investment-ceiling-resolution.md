@@ -14,7 +14,7 @@ It is not an edge case. By note 82 Prop. 2, at M̃ = 0 an open investment shorte
 
 ## 2. The property that can hold
 
-Call a state below the goal ceiling an **investment ceiling** when every open investment is bought. There, as at the goal ceiling, a learning action is what reopens the side (only L opens the next investment level, D3). What a design can still control is how long the player waits there for the cheapest open goal. Note 82 R4 already sets the scale of a wait worth having: h hours of income at the start of the game with full memory.
+Call a state below the goal ceiling an **investment ceiling** when every open multiplicative (workshop) level is bought, whether or not openings remain: an opening's factor f = (n + 1)/n can lie below the one R2 needs, so it cannot carry case (b) (with 6 buildings open, f = 7/6 gives W'/W = 0.948 > θ under R6), and R5's bound below holds with any buildings left unopened. There, as at the goal ceiling, a learning action is what reopens the side (only L opens the next investment level, D3). What a design can still control is how long the player waits there for the cheapest open goal. Note 82 R4 already sets the scale of a wait worth having: h hours of income at the start of the game with full memory.
 
 **Property I′(θ, η, h).** In every reachable state:
 
@@ -42,7 +42,7 @@ Part 1 of I′ is note 82's own analysis: away from an investment ceiling the wo
 
   b(f) = b_c · ln f / ln k  (times Î^β, R1),
 
-so a workshop level (f = k) costs b_c as before. At M̃ = 0, with the new building's amplifier equal to the mean, note 82 Prop. 2 gives W'/W = g(x) = (b_c/b_G) · x / ln k + e^((β−1) x) with x = ln f. g is convex, g(0) = 1, and g(ln k) = b_c/b_G + k^(β−1) ≤ θ < 1 by R2. So g(x) < 1 for every 0 < x ≤ ln k: an opening never lengthens the wait from a fresh purchase while f ≤ k, which holds for every paid opening when k ≥ 2 (the first paid opening has f = 2; the first opening of all is free, Î = 0). Every investment then buys the same shortening per doubling of production, whatever its size. The first opening's price is 0 by R1 (Î = 0) and needs no factor.
+so a workshop level (f = k) costs b_c as before. At M̃ = 0, with the new building's amplifier equal to the mean, note 82 Prop. 2 gives W'/W = g(x) = (b_c/b_G) · x / ln k + e^((β−1) x) with x = ln f. g is convex, g(0) = 1, and g(ln k) = b_c/b_G + k^(β−1) ≤ θ < 1 by R2. So g(x) < 1 for every 0 < x ≤ ln k: an opening never lengthens the wait from a fresh purchase while f ≤ k, which holds for every paid opening when k ≥ 2 (the first paid opening has f = 2; the first opening of all is free, Î = 0). Every investment then buys the same shortening per doubling of production, whatever its size. R6 amends note 82 R1, where b is an item's authored base: an opening's base now depends on the state through f. The first opening's price is 0 by R1 (Î = 0) and needs no factor.
 
 ## 4. What this cannot enforce
 
