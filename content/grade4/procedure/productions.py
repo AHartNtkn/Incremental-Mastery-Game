@@ -207,8 +207,9 @@ PATTERN = {"equal_groups_total": "product", "area": "product", "join": "sum", "p
 INVERSE = {"product": "×", "sum": "+", "part": "−", "factor": "÷", "square": "√"}
 
 def _missing_mul(k, total):
-    """`k × ? = total` is a recalled fact (the bounds of div.fact)."""
-    return _int(k, total) and 1 <= k <= 10 and 0 <= total <= 10 * k and total % k == 0
+    """`k × ? = total` is a recalled fact (the bounds of div.fact), other than × 1 or a number by itself, which
+    are their own keys with no second method (`div.one`, `div.self`; LOG items 42, 74, 75)."""
+    return _int(k, total) and 2 <= k <= 10 and k != total and 0 <= total <= 10 * k and total % k == 0
 
 def _missing_add(k, total):
     return _int(k, total) and 0 <= k <= total and _add_fact(k, total - k)
@@ -299,6 +300,12 @@ PRODUCTIONS = {
     "pv.empty_zero": dict(role="execute", arity=1, run=lambda v: 0, in_bounds=lambda v: v[0] in (1, 10, 100, 1000, 10000, 100000)),
     "pv.zero_out": dict(role="execute", arity=1, run=lambda v: 0, in_bounds=lambda v: _digit(v[0])),
     "pv.digit_up": dict(role="execute", arity=1, run=lambda v: v[0] + 1, in_bounds=lambda v: _digit(v[0])),
+    # how a numerator over 10 is written over 100 (inputs: the numerator and the two denominators): find the
+    # scale and multiply, or each tenth is ten hundredths (4.NF.5; review 16 M-3)
+    "frac.meth_find_scale": dict(role="choose", arity=3, picks="find the scale", in_bounds=lambda v: _int(*v),
+                                 check=lambda v, r: r == "find the scale"),
+    "frac.meth_tenths": dict(role="choose", arity=3, picks="each tenth is ten hundredths", in_bounds=lambda v: _int(*v),
+                             check=lambda v, r: r == "each tenth is ten hundredths" and v[1] == 10 and v[2] == 100),
     "pv.times10": dict(role="execute", arity=1, run=lambda v: v[0] * 10, in_bounds=lambda v: _int(v[0]) and 0 <= v[0] <= 99_999),
     # dividing by ten (inputs: the number, and the 10 it is divided by where that is a value shown; review 11 L-1)
     "pv.div10": dict(role="execute", arity=None, run=lambda v: v[0] // 10, in_bounds=lambda v: len(v) in (1, 2) and _int(v[0]) and 0 <= v[0] <= 990 and v[0] % 10 == 0 and (len(v) == 1 or v[1] == 10)),

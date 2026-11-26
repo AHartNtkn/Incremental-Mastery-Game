@@ -786,3 +786,33 @@ Review: [`reviews/trace-review-15.md`](reviews/trace-review-15.md).
     twin as a 0 in a column (`pv.all_zero`, items 31, 55); rounding
     traces are named by the number rounded (item 44); reasons agree in
     number; the `pv.place_ratio` anchor reason is written from its inputs.
+
+## Trace rework after review 16 (P step 2)
+
+Review: [`reviews/trace-review-16.md`](reviews/trace-review-16.md).
+
+75. **Rules from review 16.** *No recall choice before ÷ 1 or a number by
+    itself* (M-1): the bound of a recalled missing factor (`_missing_mul`)
+    now leaves out k = 1 and k = total, so neither a relation read nor a
+    quotient offers the choice there (item 74). `th_missing` finds its
+    tenths through the quotient, so its ÷ 10 gets the choice. Where the
+    count is exactly the units that make one larger unit, the answer is 1
+    by `div.self`, with no relation read (NYSTP-2026-17). *The divide
+    route of `other_rectangle` within the facts* recalls the partner from
+    the fact it tested (`partner`, as the factor search does; M-2).
+    *Tenths as hundredths* (M-3): an equivalent fraction from tenths to
+    hundredths has two methods, finding the scale or "each tenth is ten
+    hundredths" (4.NF.5), chosen by `frac.meth_find_scale` /
+    `frac.meth_tenths`. *Test items are drawn true* (L-1; items 2, 51):
+    MCAS-2024-31, MCAS-2025-17 and MCAS-2025-27 now take `holds`. The
+    common numerator of the scale-both route is written once (L-2).
+    **Kept:** doubling to compare with one half stays `mul.double` (M-4,
+    judgment): whether it is the same recognition as a times fact or as
+    adding a number to itself is not decidable from the bank (note 15
+    §7.8 table), and over-splitting is harmless for the units (Theorem
+    2a). In a digit-ratio item the place found for a ones digit is not an
+    input of the ratio (L-3): it selects the cell read, and the ones
+    digit is its own value (item 69). Heavy but sound routes stay (L-4):
+    the closest option worked by its distances (item 62), adding shaded
+    parts where the item asks for a sum, and a missing addend beyond the
+    facts by subtraction.

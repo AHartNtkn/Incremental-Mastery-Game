@@ -14,7 +14,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s15",
+   "answer": "step:s14",
    "steps": [
     {
      "id": "s1",
@@ -142,21 +142,6 @@
     },
     {
      "id": "s12",
-     "rule": "meth.divide",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": "÷",
-     "reason": "divide: 10 ÷ 10",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
-    },
-    {
-     "id": "s13",
      "rule": "div.self",
      "inputs": [
       "step:s11#0",
@@ -166,182 +151,7 @@
      "reason": "10 ÷ 10 is 1"
     },
     {
-     "id": "s14",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s1#0",
-      "step:s2"
-     ],
-     "result": 3,
-     "reason": "13 − 10"
-    },
-    {
-     "id": "s15",
-     "rule": "line.count_on",
-     "inputs": [
-      "step:s14",
-      "step:s13"
-     ],
-     "result": 3,
-     "reason": "each tick is one of the hundredths: count 3 ticks on from 0.10"
-    }
-   ]
-  },
-  {
-   "method": "taught: the unknown from 10 and 10 by ×",
-   "answer": "step:s15",
-   "steps": [
-    {
-     "id": "s1",
-     "rule": "dec.read",
-     "inputs": [
-      "given:x"
-     ],
-     "result": [
-      13,
-      100
-     ],
-     "reason": "0.13: 13 hundredths"
-    },
-    {
-     "id": "s2",
-     "rule": "dec.in_units",
-     "inputs": [
-      "given:start",
-      "step:s1#1"
-     ],
-     "result": 10,
-     "reason": "the start, 0.10, is 10 hundredths"
-    },
-    {
-     "id": "s3",
-     "rule": "dec.in_units",
-     "inputs": [
-      "given:end",
-      "step:s1#1"
-     ],
-     "result": 20,
-     "reason": "the end, 0.20, is 20 hundredths"
-    },
-    {
-     "id": "s4",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s3"
-     ],
-     "result": [
-      0,
-      2
-     ],
-     "reason": "write the end, 20, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s5",
-     "rule": "pv.split",
-     "inputs": [
-      "step:s2"
-     ],
-     "result": [
-      0,
-      1
-     ],
-     "reason": "write the start, 10, in the place-value chart, one digit per place"
-    },
-    {
-     "id": "s6",
-     "rule": "pv.all_zero",
-     "inputs": [
-      "step:s4#0",
-      "step:s5#0"
-     ],
-     "result": 0,
-     "reason": "every digit in the ones is 0: write 0"
-    },
-    {
-     "id": "s7",
-     "rule": "sub.decide_no_regroup",
-     "inputs": [
-      "step:s4#1",
-      "step:s5#1"
-     ],
-     "result": "no regroup",
-     "reason": "2 is at least 1, so subtract the tens as they are",
-     "kind": "decision",
-     "options": [
-      "regroup",
-      "no regroup"
-     ],
-     "feature": "the top digit is smaller than the digit taken away"
-    },
-    {
-     "id": "s8",
-     "rule": "sub.fact",
-     "inputs": [
-      "step:s4#1",
-      "step:s5#1"
-     ],
-     "result": 1,
-     "reason": "subtract the tens digits: 2 − 1"
-    },
-    {
-     "id": "s9",
-     "rule": "pv.compose",
-     "inputs": [
-      "step:s8",
-      "step:s6"
-     ],
-     "result": 10,
-     "reason": "read the difference off the chart: 10"
-    },
-    {
-     "id": "s10",
-     "rule": "cnt.intervals",
-     "inputs": [
-      "given:line"
-     ],
-     "result": 10,
-     "reason": "count the equal intervals between the two labels"
-    },
-    {
-     "id": "s11",
-     "rule": "rel.share_equally",
-     "inputs": [
-      "step:s9",
-      "step:s10"
-     ],
-     "result": [
-      10,
-      10
-     ],
-     "reason": "the 10 hundredths from start to end cut into 10 equal intervals: one interval times 10 makes 10"
-    },
-    {
-     "id": "s12",
-     "rule": "meth.recall_factor",
-     "inputs": [
-      "step:s11"
-     ],
-     "result": "×",
-     "reason": "recall the fact: 10 × ? = 10",
-     "kind": "decision",
-     "options": [
-      "÷",
-      "×"
-     ],
-     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
-    },
-    {
      "id": "s13",
-     "rule": "mul.missing_fact",
-     "inputs": [
-      "step:s11#1",
-      "step:s11#0"
-     ],
-     "result": 1,
-     "reason": "10 × what is 10? 1"
-    },
-    {
-     "id": "s14",
      "rule": "sub.fact",
      "inputs": [
       "step:s1#0",
@@ -351,11 +161,11 @@
      "reason": "13 − 10"
     },
     {
-     "id": "s15",
+     "id": "s14",
      "rule": "line.count_on",
      "inputs": [
-      "step:s14",
-      "step:s13"
+      "step:s13",
+      "step:s12"
      ],
      "result": 3,
      "reason": "each tick is one of the hundredths: count 3 ticks on from 0.10"

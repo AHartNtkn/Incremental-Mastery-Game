@@ -359,7 +359,7 @@
   },
   {
    "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s14",
+   "answer": "step:s13",
    "steps": [
     {
      "id": "s1",
@@ -480,16 +480,6 @@
      "id": "s10",
      "rule": "mul.fact",
      "inputs": [
-      "given:hi#1",
-      "given:mid#1"
-     ],
-     "result": 10,
-     "reason": "5 × 2"
-    },
-    {
-     "id": "s11",
-     "rule": "mul.fact",
-     "inputs": [
       "given:hi#2",
       "given:mid#1"
      ],
@@ -497,32 +487,32 @@
      "reason": "6 × 2"
     },
     {
-     "id": "s12",
+     "id": "s11",
      "rule": "frac.via_numerators",
      "inputs": [
       "step:s8",
       "step:s9",
-      "step:s10",
-      "step:s11"
+      "step:s8",
+      "step:s10"
      ],
      "result": "<",
      "reason": "the same number of parts: fifteenths are smaller than twelfths, so 10/15 is less than 10/12"
     },
     {
-     "id": "s13",
+     "id": "s12",
      "rule": "test.is_less",
      "inputs": [
-      "step:s12"
+      "step:s11"
      ],
      "result": true,
      "reason": "is the middle number less than the upper one?"
     },
     {
-     "id": "s14",
+     "id": "s13",
      "rule": "logic.and",
      "inputs": [
       "step:s3",
-      "step:s13"
+      "step:s12"
      ],
      "result": true,
      "reason": "between means both"

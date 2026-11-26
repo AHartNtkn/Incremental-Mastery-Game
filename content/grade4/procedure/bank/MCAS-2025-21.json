@@ -11,10 +11,27 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s4",
+   "answer": "step:s5",
    "steps": [
     {
      "id": "s1",
+     "rule": "frac.meth_find_scale",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:D"
+     ],
+     "result": "find the scale",
+     "reason": "find the scale",
+     "kind": "decision",
+     "options": [
+      "find the scale",
+      "each tenth is ten hundredths"
+     ],
+     "feature": "either works when tenths are written as hundredths"
+    },
+    {
+     "id": "s2",
      "rule": "meth.divide",
      "inputs": [
       "given:D",
@@ -30,7 +47,7 @@
      "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "pv.div10",
      "inputs": [
       "given:D",
@@ -40,20 +57,20 @@
      "reason": "100 ÷ 10: each digit moves one place down, 10"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "pv.times_pow10",
      "inputs": [
       "given:a_n",
-      "step:s2"
+      "step:s3"
      ],
      "result": 30,
      "reason": "3 × 10: each digit moves 1 place up"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "ans.state",
      "inputs": [
-      "step:s3",
+      "step:s4",
       "given:D"
      ],
      "result": [
@@ -66,10 +83,27 @@
   },
   {
    "method": "taught: the factor from 100 and 10 by ×",
-   "answer": "step:s4",
+   "answer": "step:s5",
    "steps": [
     {
      "id": "s1",
+     "rule": "frac.meth_find_scale",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:D"
+     ],
+     "result": "find the scale",
+     "reason": "find the scale",
+     "kind": "decision",
+     "options": [
+      "find the scale",
+      "each tenth is ten hundredths"
+     ],
+     "feature": "either works when tenths are written as hundredths"
+    },
+    {
+     "id": "s2",
      "rule": "meth.recall_factor",
      "inputs": [
       "given:D",
@@ -85,7 +119,7 @@
      "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
     },
     {
-     "id": "s2",
+     "id": "s3",
      "rule": "mul.missing_fact",
      "inputs": [
       "given:a_d",
@@ -95,20 +129,20 @@
      "reason": "10 × what is 100? 10"
     },
     {
-     "id": "s3",
+     "id": "s4",
      "rule": "pv.times_pow10",
      "inputs": [
       "given:a_n",
-      "step:s2"
+      "step:s3"
      ],
      "result": 30,
      "reason": "3 × 10: each digit moves 1 place up"
     },
     {
-     "id": "s4",
+     "id": "s5",
      "rule": "ans.state",
      "inputs": [
-      "step:s3",
+      "step:s4",
       "given:D"
      ],
      "result": [
@@ -116,6 +150,51 @@
       100
      ],
      "reason": "each part split into 10: 30/100"
+    }
+   ]
+  },
+  {
+   "method": "taught: tenths as hundredths by each tenth is ten hundredths",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.meth_tenths",
+     "inputs": [
+      "given:a_n",
+      "given:a_d",
+      "given:D"
+     ],
+     "result": "each tenth is ten hundredths",
+     "reason": "each tenth is ten hundredths",
+     "kind": "decision",
+     "options": [
+      "find the scale",
+      "each tenth is ten hundredths"
+     ],
+     "feature": "either works when tenths are written as hundredths"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.times10",
+     "inputs": [
+      "given:a_n"
+     ],
+     "result": 30,
+     "reason": "each tenth is ten hundredths: 3 tenths = 30 hundredths"
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s2",
+      "given:D"
+     ],
+     "result": [
+      30,
+      100
+     ],
+     "reason": "30/100"
     }
    ]
   }

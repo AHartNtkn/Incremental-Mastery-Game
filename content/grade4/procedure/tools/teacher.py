@@ -831,8 +831,9 @@ def frac_compare(t, a_n, a_d, c_n, c_d):
                 # neither numerator a multiple of the other: scale each by the other's numerator (review 13 S-1)
                 t.step("frac.decide_num_scale_both", [a_n, c_n], f"neither {a_n.value} nor {c_n.value} is a multiple of the other: use {a_n.value} × {c_n.value}", nopts)
                 a_n0 = a_n
-                a_n, a_d = multiply(t, a_n, c_n, "the numerator", "the other numerator"), multiply(t, a_d, c_n, "the denominator", "the other numerator")
-                c_n, c_d = multiply(t, c_n, a_n0, "the numerator", "the other numerator"), multiply(t, c_d, a_n0, "the denominator", "the other numerator")
+                N = multiply(t, a_n, c_n, "the numerator", "the other numerator")      # the common numerator, written once (review 16 L-2)
+                a_n, a_d = N, multiply(t, a_d, c_n, "the denominator", "the other numerator")
+                c_n, c_d = N, multiply(t, c_d, a_n0, "the denominator", "the other numerator")
             else:
                 # creating common numerators (4.NF.2): scale the fraction with the smaller numerator (review 11 S-2)
                 t.step("frac.decide_num_scale", [a_n, c_n], f"{max(a_n.value, c_n.value)} is a multiple of {min(a_n.value, c_n.value)}: scale the fraction with fewer parts", nopts)

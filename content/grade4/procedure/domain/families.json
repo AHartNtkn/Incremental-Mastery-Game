@@ -2784,28 +2784,16 @@
   "written": "anchor written where missing (P step 4)"
  },
  {
-  "id": "step:pv.place_ratio",
+  "id": "step:frac.meth_tenths",
   "givens": [
    "in0",
-   "in1"
+   "in1",
+   "in2"
   ],
-  "requested": "the result of one step of pv.place_ratio",
+  "requested": "the result of one step of frac.meth_tenths",
   "params": {},
   "fixed": {},
-  "checker": "step:pv.place_ratio",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:frac.decide_scale_one",
-  "givens": [
-   "in0",
-   "in1"
-  ],
-  "requested": "the result of one step of frac.decide_scale_one",
-  "params": {},
-  "fixed": {},
-  "checker": "step:frac.decide_scale_one",
+  "checker": "step:frac.meth_tenths",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2843,6 +2831,19 @@
   "params": {},
   "fixed": {},
   "checker": "step:frac.decide_same",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:pv.place_ratio",
+  "givens": [
+   "in0",
+   "in1"
+  ],
+  "requested": "the result of one step of pv.place_ratio",
+  "params": {},
+  "fixed": {},
+  "checker": "step:pv.place_ratio",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -2894,30 +2895,6 @@
   "params": {},
   "fixed": {},
   "checker": "step:mix.decide_make_whole",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:eq.decide_quotient",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of eq.decide_quotient",
-  "params": {},
-  "fixed": {},
-  "checker": "step:eq.decide_quotient",
-  "method": null,
-  "written": "anchor written where missing (P step 4)"
- },
- {
-  "id": "step:eq.decide_factor",
-  "givens": [
-   "in0"
-  ],
-  "requested": "the result of one step of eq.decide_factor",
-  "params": {},
-  "fixed": {},
-  "checker": "step:eq.decide_factor",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },
@@ -3425,6 +3402,42 @@
   "params": {},
   "fixed": {},
   "checker": "step:pv.half_unit",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:rel.how_many_groups",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of rel.how_many_groups",
+  "params": {},
+  "fixed": {},
+  "checker": "step:rel.how_many_groups",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:eq.decide_quotient",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of eq.decide_quotient",
+  "params": {},
+  "fixed": {},
+  "checker": "step:eq.decide_quotient",
+  "method": null,
+  "written": "anchor written where missing (P step 4)"
+ },
+ {
+  "id": "step:eq.decide_factor",
+  "givens": [
+   "in0"
+  ],
+  "requested": "the result of one step of eq.decide_factor",
+  "params": {},
+  "fixed": {},
+  "checker": "step:eq.decide_factor",
   "method": null,
   "written": "anchor written where missing (P step 4)"
  },

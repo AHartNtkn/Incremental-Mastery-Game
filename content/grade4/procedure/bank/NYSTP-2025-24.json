@@ -105,7 +105,7 @@
   },
   {
    "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s8",
+   "answer": "step:s7",
    "steps": [
     {
      "id": "s1",
@@ -167,16 +167,6 @@
      "id": "s5",
      "rule": "mul.fact",
      "inputs": [
-      "given:c_n",
-      "given:a_n"
-     ],
-     "result": 15,
-     "reason": "3 × 5"
-    },
-    {
-     "id": "s6",
-     "rule": "mul.fact",
-     "inputs": [
       "given:c_d",
       "given:a_n"
      ],
@@ -184,22 +174,22 @@
      "reason": "6 × 5"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "frac.via_numerators",
      "inputs": [
       "step:s3",
       "step:s4",
-      "step:s5",
-      "step:s6"
+      "step:s3",
+      "step:s5"
      ],
      "result": "=",
      "reason": "the same number of parts, and both in thirtieths: the parts are the same size, so the fractions are equal"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "test.is_equal",
      "inputs": [
-      "step:s7"
+      "step:s6"
      ],
      "result": true,
      "reason": "the fractions are equivalent only if the relation is =: it is"

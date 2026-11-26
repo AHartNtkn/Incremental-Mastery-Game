@@ -488,6 +488,8 @@ class RegroupUnits:
         else:
             # the place-value fact alone, then how many groups of it the count makes (review 13 L-4, S-2)
             k = t.step("pv.units_in", [to, f], f"how many {f.value:,}s make one {to.value:,}? {to.value // f.value}")
+            if c.value == k.value:      # exactly the count that makes one: nothing more to work out (review 16 M-1)
+                return ans(t, [t.step("div.self", [c, k], f"{c.value} {f.value:,}s are exactly the {k.value} that make one {to.value:,}: 1")])
             res = rel_div(t, "how_many_groups", c, k, f"{c.value} {f.value:,}s in groups of {k.value}: each group makes one {to.value:,}", "the count")
         return ans(t, [res])
 
@@ -585,6 +587,15 @@ class EquivNumerator:
         return {"a_n": r.randint(1, ad - 1), "a_d": ad, "D": ad * r.randint(2, 4)}
 
     def solve(t):
+        if t.givens["a_d"] == 10 and t.givens["D"] == 100:
+            # tenths to hundredths: two taught methods (4.NF.5; LOG item 75)
+            ms = ["find the scale", "each tenth is ten hundredths"]
+            m = t.pick("tenths", ms, "tenths as hundredths")
+            t.step("frac.meth_find_scale" if m == ms[0] else "frac.meth_tenths", [t.g("a_n"), t.g("a_d"), t.g("D")], m,
+                   (ms, "either works when tenths are written as hundredths"), result=m)
+            if m == ms[1]:
+                h = t.step("pv.times10", [t.g("a_n")], f"each tenth is ten hundredths: {t.givens['a_n']} tenths = {t.givens['a_n'] * 10} hundredths")
+                return ans(t, [h, t.g("D")], f"{h.value}/100")
         k = quotient(t, t.g("D"), t.g("a_d"))
         n = multiply(t, t.g("a_n"), k, "the numerator", "the scale")
         return ans(t, [n, t.g("D")], f"each part split into {k.value}: {n.value}/{t.givens['D']}")
@@ -692,10 +703,14 @@ class FracsFromModels(FracCompareModel):
 @family("frac_compare_test", ["a_n", "a_d", "op", "c_n", "c_d"], "whether a_n/a_d op c_n/c_d is true",
         {"a_d": {"range": [2, 12]}, "c_d": {"range": [2, 12]}, "op": {"values": ["<", ">"]}}, "frac_relation_test")
 class FracCompareTest:
-    def draw(r):
+    def draw(r, holds=None):
+        """holds: the statement drawn true (the option the key marks, LOG items 2, 51)."""
         g = FracCompare.draw(r)
         if g:
-            g["op"] = r.choice(["<", ">"])
+            rel = P._rel(g["a_n"] * g["c_d"], g["c_n"] * g["a_d"])
+            if rel == "=":
+                return None
+            g["op"] = rel if holds else r.choice(["<", ">"])
         return g
 
     def solve(t):
@@ -1265,7 +1280,7 @@ class THMissing:
         t.step("frac.decide_same", [t.g("hundredths"), t.g("hundredths")], "the total and the part given are both in hundredths: the parts are the same size", TH_OPTS)
         h = unknown(t, o.value, xs, lambda w, k: sub_any(t, w, k, "the total hundredths", "the hundredths given"))
         t.step("frac.decide_scale_one", [t.g("tenths"), t.g("hundredths")], "the box is in tenths and the rest in hundredths: write the hundredths found as tenths", TH_OPTS)
-        return ans(t, [t.step("pv.div10", [h, t.g("tenths")], f"{h.value} hundredths is {h.value // 10} tenths")])
+        return ans(t, [quotient(t, h, t.g("tenths"), "the hundredths")])      # the divide-or-recall choice first (review 16 M-1)
 
 
 @family("decimal_write", ["n", "d"], "n/d written as a decimal", {"d": {"values": [10, 100]}, "n": {"range": [1, 99]}}, "decimal")
@@ -1279,12 +1294,12 @@ class DecimalWrite:
 
 @family("decimal_test", ["x", "n", "d"], "whether the decimal x equals n/d", {"d": {"values": [10, 100]}}, "decimal_test")
 class DecimalTest:
-    def draw(r):
+    def draw(r, holds=None):
         d = r.choice([10, 100])
         n = r.randint(1, d - 1)
         right = f"0.{n:02d}" if d == 100 else f"0.{n}"
         wrong = f"0.{n}" if d == 100 and n < 10 else right[:-1] + str((int(right[-1]) + 1) % 10)
-        return {"x": right if r.random() < 0.6 else wrong, "n": n, "d": d}
+        return {"x": right if holds or r.random() < 0.6 else wrong, "n": n, "d": d}
 
     def solve(t):
         xn, xd = read_dec(t, t.g("x"))
@@ -1767,9 +1782,7 @@ class OtherRectangle:
                 if A.value <= 10 * kk:      # within the facts: whether it divides is recalled, then the quotient (review 15 S-1)
                     z = t.step("test.divides", [A, K], f"is {A.value} in the {kk}s facts?")
                     if pair_decision(t, z, K):
-                        t.chosen = True      # the route is dividing: the quotient does not choose again
-                        mate = quotient(t, A, K, "the area")
-                        t.chosen = False
+                        mate = partner(t, A, K)      # the fact recalled names the partner (LOG item 74; review 16 M-2)
                         break
                     continue
                 q, left = divide(t, A, K, "the area")
@@ -2407,11 +2420,11 @@ class RoundCards:
 @family("div_place_test", ["a", "b", "c"], "whether a ÷ b = c, where a and b have the same digits and a has more zeros",
         {"a": {"range": [10, 900000]}}, "place_quotient_test")
 class DivPlaceTest:
-    def draw(r):
+    def draw(r, holds=None):
         d = r.randint(1, 9)
         i, j = sorted(r.sample(range(0, 5), 2))
         q = 10 ** (j - i)
-        return {"a": d * 10 ** j, "b": d * 10 ** i, "c": r.choice([q, q, q * 10, q // 10 or 10])}
+        return {"a": d * 10 ** j, "b": d * 10 ** i, "c": q if holds else r.choice([q, q, q * 10, q // 10 or 10])}
 
     def solve(t):
         k = t.step("pv.place_ratio", [t.g("a"), t.g("b")], f"{t.givens['a']:,} is {t.givens['b']:,} with its digits moved {len(str(t.givens['a'])) - len(str(t.givens['b']))} places left")

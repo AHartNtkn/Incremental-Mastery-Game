@@ -236,7 +236,7 @@
   },
   {
    "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s12",
+   "answer": "step:s11",
    "steps": [
     {
      "id": "s1",
@@ -339,16 +339,6 @@
      "id": "s9",
      "rule": "mul.fact",
      "inputs": [
-      "given:c_n",
-      "given:a_n"
-     ],
-     "result": 20,
-     "reason": "4 × 5"
-    },
-    {
-     "id": "s10",
-     "rule": "mul.fact",
-     "inputs": [
       "given:c_d",
       "given:a_n"
      ],
@@ -356,22 +346,22 @@
      "reason": "8 × 5"
     },
     {
-     "id": "s11",
+     "id": "s10",
      "rule": "frac.via_numerators",
      "inputs": [
       "step:s3",
       "step:s8",
-      "step:s9",
-      "step:s10"
+      "step:s3",
+      "step:s9"
      ],
      "result": "<",
      "reason": "the same number of parts: forty-eighths are smaller than fortieths, so 20/48 is less than 20/40"
     },
     {
-     "id": "s12",
+     "id": "s11",
      "rule": "test.relation",
      "inputs": [
-      "step:s11",
+      "step:s10",
       "given:op"
      ],
      "result": true,

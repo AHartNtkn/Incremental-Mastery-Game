@@ -28,7 +28,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s10",
+   "answer": "step:s11",
    "steps": [
     {
      "id": "s1",
@@ -146,13 +146,175 @@
     },
     {
      "id": "s10",
+     "rule": "meth.divide",
+     "inputs": [
+      "step:s8",
+      "given:tenths"
+     ],
+     "result": "÷",
+     "reason": "divide: 20 ÷ 10",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s11",
      "rule": "pv.div10",
      "inputs": [
       "step:s8",
       "given:tenths"
      ],
      "result": 2,
-     "reason": "20 hundredths is 2 tenths"
+     "reason": "20 ÷ 10: each digit moves one place down, 2"
+    }
+   ]
+  },
+  {
+   "method": "taught: the factor from 20 and 10 by ×",
+   "answer": "step:s11",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "rel.equation_addend",
+     "inputs": [
+      "given:story#0"
+     ],
+     "result": [
+      29,
+      9
+     ],
+     "reason": "the equation: 9 and the unknown make 29, so the unknown is the missing part"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:hundredths",
+      "given:hundredths"
+     ],
+     "result": "already the same",
+     "reason": "the total and the part given are both in hundredths: the parts are the same size",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#0"
+     ],
+     "result": [
+      9,
+      2
+     ],
+     "reason": "write the total hundredths, 29, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s1#1"
+     ],
+     "result": [
+      9
+     ],
+     "reason": "write the hundredths given, 9, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "sub.decide_no_regroup",
+     "inputs": [
+      "step:s3#0",
+      "step:s4#0"
+     ],
+     "result": "no regroup",
+     "reason": "9 is at least 9, so subtract the ones as they are",
+     "kind": "decision",
+     "options": [
+      "regroup",
+      "no regroup"
+     ],
+     "feature": "the top digit is smaller than the digit taken away"
+    },
+    {
+     "id": "s6",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s3#0",
+      "step:s4#0"
+     ],
+     "result": 0,
+     "reason": "subtract the ones digits: 9 − 9: nothing is left"
+    },
+    {
+     "id": "s7",
+     "rule": "copy",
+     "inputs": [
+      "step:s3#1"
+     ],
+     "result": 2,
+     "reason": "nothing else in the tens: bring the 2 down"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s7",
+      "step:s6"
+     ],
+     "result": 20,
+     "reason": "read the difference off the chart: 20"
+    },
+    {
+     "id": "s9",
+     "rule": "frac.decide_scale_one",
+     "inputs": [
+      "given:tenths",
+      "given:hundredths"
+     ],
+     "result": "scale one fraction",
+     "reason": "the box is in tenths and the rest in hundredths: write the hundredths found as tenths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s10",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "step:s8",
+      "given:tenths"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 10 × ? = 20",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s11",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "given:tenths",
+      "step:s8"
+     ],
+     "result": 2,
+     "reason": "10 × what is 20? 2"
     }
    ]
   }

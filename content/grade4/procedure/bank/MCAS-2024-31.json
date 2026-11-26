@@ -2,13 +2,15 @@
  "id": "MCAS-2024-31",
  "family": "frac_compare_test",
  "numbers": "generated from the description",
- "params": {},
+ "params": {
+  "holds": true
+ },
  "givens": {
   "a_n": 4,
   "a_d": 5,
   "c_n": 5,
   "c_d": 9,
-  "op": "<"
+  "op": ">"
  },
  "traces": [
   {
@@ -99,14 +101,14 @@
       "step:s6",
       "given:op"
      ],
-     "result": false,
-     "reason": "the statement says <; the fractions say >"
+     "result": true,
+     "reason": "the statement says >; the fractions say >"
     }
    ]
   },
   {
    "method": "taught: comparing by compare the sizes of the parts",
-   "answer": "step:s8",
+   "answer": "step:s7",
    "steps": [
     {
      "id": "s1",
@@ -167,16 +169,6 @@
      "id": "s5",
      "rule": "mul.fact",
      "inputs": [
-      "given:c_n",
-      "given:a_n"
-     ],
-     "result": 20,
-     "reason": "5 × 4"
-    },
-    {
-     "id": "s6",
-     "rule": "mul.fact",
-     "inputs": [
       "given:c_d",
       "given:a_n"
      ],
@@ -184,26 +176,26 @@
      "reason": "9 × 4"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "frac.via_numerators",
      "inputs": [
       "step:s3",
       "step:s4",
-      "step:s5",
-      "step:s6"
+      "step:s3",
+      "step:s5"
      ],
      "result": ">",
      "reason": "the same number of parts: twenty-fifths are larger than thirty-sixths, so 20/25 is greater than 20/36"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "test.relation",
      "inputs": [
-      "step:s7",
+      "step:s6",
       "given:op"
      ],
-     "result": false,
-     "reason": "the statement says <; the fractions say >"
+     "result": true,
+     "reason": "the statement says >; the fractions say >"
     }
    ]
   }

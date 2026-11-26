@@ -1,0 +1,36 @@
+{
+ "id": "anchor-frac.meth_tenths",
+ "family": "step:frac.meth_tenths",
+ "numbers": "written (the inputs of MCAS-2025-21 step s1)",
+ "params": {},
+ "givens": {
+  "in0": 3,
+  "in1": 10,
+  "in2": 100
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.meth_tenths",
+     "inputs": [
+      "given:in0",
+      "given:in1",
+      "given:in2"
+     ],
+     "result": "each tenth is ten hundredths",
+     "reason": "each tenth is ten hundredths",
+     "kind": "decision",
+     "options": [
+      "find the scale",
+      "each tenth is ten hundredths"
+     ],
+     "feature": "either works when tenths are written as hundredths"
+    }
+   ]
+  }
+ ]
+}

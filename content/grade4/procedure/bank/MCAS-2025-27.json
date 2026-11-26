@@ -2,11 +2,13 @@
  "id": "MCAS-2025-27",
  "family": "div_place_test",
  "numbers": "generated from the description",
- "params": {},
+ "params": {
+  "holds": true
+ },
  "givens": {
   "a": 90000,
   "b": 90,
-  "c": 100
+  "c": 1000
  },
  "traces": [
   {
@@ -30,8 +32,8 @@
       "step:s1",
       "given:c"
      ],
-     "result": false,
-     "reason": "the quotient is 1,000; the equation says 100"
+     "result": true,
+     "reason": "the quotient is 1,000; the equation says 1,000"
     }
    ]
   }
