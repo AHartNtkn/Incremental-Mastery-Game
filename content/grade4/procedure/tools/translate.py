@@ -113,12 +113,11 @@ def flat_ints(v, out):
             flat_ints(x, out)
 
 
-def contexts():
-    """Every occurrence of every step type in the bank, with its resolved inputs and what the trace
-    has shown before it (the givens and every earlier product)."""
+def contexts_of(problems):
+    """Every occurrence of every step type in the given problems ({id, givens, traces}), with its
+    resolved inputs and what the trace has shown before it (the givens and every earlier product)."""
     occ = collections.defaultdict(list)
-    for f in sorted(glob.glob(str(HERE / "bank" / "*.json"))):
-        q = json.load(open(f))
+    for q in problems:
         g = q.get("givens", {})
         for t in q.get("traces") or []:
             steps = []
@@ -139,6 +138,10 @@ def contexts():
                 if s["rule"] == "ord.next":
                     taken += 1
     return occ
+
+
+def contexts():
+    return contexts_of(json.load(open(f)) for f in sorted(glob.glob(str(HERE / "bank" / "*.json"))))
 
 
 def _ints(x):
@@ -177,16 +180,12 @@ def candidates(rule, occ):
         out.append(("entry", "answer-field", const(10 ** DIGITS)))
         out.append(("drag", "slot-fill", None, "the answer has two or more parts (a one-part answer has no step, LOG item 26); one drop places one"))
         return out
-    if rule == "card.put":                 # drag one of the unplaced cards onto the place
-        ms = []
-        for s, c in occ:
-            cards = c["givens"].get("cards") or [c["givens"][k] for k in sorted(c["givens"]) if k.startswith("in")][:4]
-            left = list(cards)
-            for v in c["placed"]:
-                if v in left:
-                    left.remove(v)
-            ms.append((len(set(left)), 1))
-        out.append(("drag", "card-drop", ms))
+    if rule == "card.put":                 # drag one of the cards not in a higher place onto this place
+        PLACES = ["thousands", "hundreds", "tens", "ones"]
+        def left(s):
+            k = next(i for i, p_ in enumerate(PLACES) if f"in the {p_}" in s["reason"])
+            return len(PLACES) - k
+        out.append(("drag", "card-drop", [(left(s), 1) for s, _ in occ]))
         out.append(("entry", "number-field", const(10 ** DIGITS)))
         return out
     if rule in ("card.largest_left", "card.smallest_left"):   # drag the card from those not yet tried
@@ -296,5 +295,93 @@ def main():
     print(dict(sel), "board", BOARD)
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and "--record" not in sys.argv:
     main()
+
+
+# ---------------------------------------------------------------- the record (rule 14)
+def record():
+    """translation.json: the conventions, every type's candidates with their evidence over the whole
+    of every family's Θ (the certificates), the selection by procedure/check.py's own joint rule,
+    the family layouts and their certificates."""
+    import csv, importlib.util
+    spec = importlib.util.spec_from_file_location("check", HERE.parent.parent.parent / "procedure" / "check.py")
+    chk = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(chk)
+    sys.path.insert(0, str(HERE / "tools"))
+    import catalog as C
+
+    with open(HERE / "domain" / "items.csv", newline="") as f:
+        fams = sorted({r["family"] for r in csv.DictReader(f) if r["in_scope"] == "yes"})
+    certs = {}
+    for fid in fams:
+        p = HERE / "certificates" / f"{fid}.json"
+        if p.exists():
+            certs[fid] = json.loads(p.read_text())
+    occ = contexts()
+    ct = {}
+    for rule in sorted(occ):
+        rows = []
+        for c in candidates(rule, occ[rule]):
+            if len(c) == 4 or c[2] is None:
+                rows.append({"mode": c[0], "template": c[1], "e": 0, "ineligible": c[3] if len(c) == 4 else "none"})
+                continue
+            e = evidence(c[2])
+            for cert in certs.values():                      # the least over every family's Θ
+                e = min(e, cert["least_evidence"].get(f"{rule}|{c[1]}", e))
+            if c[1] == "number-board":
+                top = max([cert["largest_result"].get(rule, -1) for cert in certs.values()] + [-1])
+                if top >= BOARD:
+                    rows.append({"mode": c[0], "template": c[1], "e": 0, "ineligible": f"a result in Θ, {top:,}, is beyond the board"})
+                    continue
+            rows.append({"mode": c[0], "template": c[1], "e": round(e, 6)})
+        ct[rule] = rows
+    layouts, families = {}, {}
+    for fid in fams:
+        cls = C.FAMILIES[fid]
+        story = "story" in cls.givens
+        cert = certs.get(fid)
+        ok = bool(cert) and cert["failures"] == 0
+        box, rep = {}, {}
+        for k, v in cls.params.items():
+            vals = list(v["values"]) if "values" in v else [v["range"][0], v["range"][1]]
+            box[k] = [min(vals), max(vals)]
+            rep[k] = vals[0]
+        if cert and cert.get("method") == "proof":
+            # proofs/<family>.md over its cells; tools/prove.py replays each cell and checks the cited tables
+            cells = [{"id": c["id"], "box": c["box"], "representative": c["representative"], "proof": cert["proof"],
+                      "replays": c["replays"]} for c in cert["cells"]]
+        else:
+            # the whole support enumerated (tools/certify.py)
+            cells = [{"id": "all", "box": box, "representative": rep, "proof": f"procedure/certificates/{fid}.json",
+                      "instances": (cert or {}).get("instances")}]
+        status = "certified" if ok else "outstanding"
+        layouts[fid] = [
+            {"id": "rack", "requires": {}, "medium_commits": 0, "sentences": 1, "cert_cost": (cert or {}).get("instances", 0), "auxiliary_families": 0},
+            {"id": "statement-with-fields", "feasible": False, "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"},
+        ]
+        families[fid] = {
+            "layout": ("the givens in their public order on a neutral rack: numbers as number-cards, pictures as figures"
+                       + (", each clause of the story as a phrase-card holding its numbers as number-cards" if story else "")
+                       + "; the goal as one sentence; an empty, unlabelled place for each product"),
+            "layout_id": "rack",
+            "support": {"status": status, "method": "proof" if cert and cert.get("method") == "proof" else "enumeration",
+                        "cells": cells},
+        }
+    rules = sorted(occ)
+    best = chk.joint_best(ct, layouts, rules, fams)
+    types = {}
+    if best and best != "too many":
+        _, bt, _ = best
+        types = {r: {"mode": bt[r]["mode"], "template": bt[r]["template"], "min_evidence": bt[r]["e"]} for r in rules}
+    rec = {"conventions": CONVENTIONS, "media": [], "types": types, "families": families,
+           "candidates": {"types": ct, "layouts": layouts}, "columns": {}}
+    (HERE / "translation.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False, default=str) + "\n")
+    entry = sorted(r for r, t in types.items() if t["mode"] == "entry")
+    print(f"{len(types)} types: {len(types) - len(entry)} drag, {len(entry)} entry; "
+          f"{sum(1 for f in families.values() if f['support']['status'] == 'certified')} of {len(families)} families certified")
+    return rec
+
+
+if __name__ == "__main__" and "--record" in sys.argv:
+    record()

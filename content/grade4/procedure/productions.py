@@ -155,6 +155,11 @@ def _ranks(v):
 _HALF = {"<": -1, "=": 0, ">": 1}
 
 def _half_settles(an, ad, cn, cd):
+    """One half settles the comparison, and each numerator can be doubled as a fact (mul.double's bound).
+    A count past 12 is not doubled from memory, so the benchmark route is not offered there: the common
+    denominator, which always works, compares them (LOG item 82)."""
+    if max(an, cn) > 12:
+        return False
     a, c = _rel(2 * an, ad), _rel(2 * cn, cd)
     return a != c or a == "="
 
@@ -700,7 +705,10 @@ def _round(n, u):
     return (n + u // 2) // u * u
 
 def _expanded(n):
-    return [int(c) * 10 ** i for i, c in reversed(list(enumerate(reversed(str(n))))) if c != "0"]
+    """The nonzero terms, highest first; a number with one nonzero digit is its own expanded form, a
+    one-part answer (LOG item 26), so it is the number itself (LOG item 82)."""
+    ts = [int(c) * 10 ** i for i, c in reversed(list(enumerate(reversed(str(n))))) if c != "0"]
+    return ts[0] if len(ts) == 1 else ts
 
 def _ratio(g):
     return 10 ** (str(g["b"])[::-1].index(str(g["digit"])) - str(g["a"])[::-1].index(str(g["digit"])))

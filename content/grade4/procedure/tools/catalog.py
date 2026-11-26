@@ -647,7 +647,10 @@ def frac_rel(t):
 class EquivNumeratorModel:
     def draw(r):
         ad = r.choice([2, 3, 4, 5, 6])
-        return {"a_n": r.randint(1, ad - 1), "a_d": ad, "model": [ad * r.randint(2, 3), 0]}
+        k = r.randint(2, 3)
+        if ad * k > 12:       # a model is cut into at most 12 parts (cnt.parts; as equiv_test_model)
+            return None
+        return {"a_n": r.randint(1, ad - 1), "a_d": ad, "model": [ad * k, 0]}
 
     def solve(t):
         D = t.step("cnt.parts", [t.g("model")], "count the equal parts of the model")
@@ -919,6 +922,8 @@ class MixedSub:
         d = r.randint(3, 10)
         a, b = r.randint(d + 1, 9 * d), r.randint(d + 1, 9 * d)
         a, b = max(a, b), min(a, b)
+        if a % d == 0 and b % d == 0:      # two whole numbers: no fraction to work (LOG item 82)
+            return None
         return {"w1": a // d, "n1": a % d, "w2": b // d, "n2": b % d, "d": d} if a // d > b // d else None
 
     def solve(t):
@@ -1796,7 +1801,7 @@ class OtherRectangle:
         # which route: a decision keyed by the option picked (§7.15 item 13; review 5 S-1). 1 by the area and
         # a chosen side always apply; a recalled fact only when A is in the times tables with another pair
         Av = A.value
-        has_fact = any(Av % j == 0 and Av // j <= 10 and j not in (l.value, w.value) for j in range(2, 11))
+        has_fact = any(Av % j == 0 and 2 <= Av // j <= 10 and j not in (l.value, w.value) for j in range(2, 11))
         opts = (["1 by the area", "recall a times fact", "choose a side and divide"] if has_fact else ["1 by the area", "choose a side and divide"],
                 "1 by the area and a chosen side always work; a recalled fact works when the area has another pair in the times tables")
         name = {"one": "1 by the area", "recall": "recall a times fact", "divide": "choose a side and divide"}[route]
@@ -1855,7 +1860,8 @@ class OtherRectangle:
             for label, t in _run_all(OtherRectangle.solve, g, *a):
                 out.append((f"taught: {name}" + label[len("taught"):], t))
         add("1 by the area", "one")
-        valid = [k for k in range(2, 11) if A % k == 0 and k not in sides]
+        # a side k of another rectangle: k by A ÷ k, with neither side 1 (that is the first route) nor a side of the given one
+        valid = [k for k in range(2, 11) if A % k == 0 and k not in sides and A // k >= 2]
         for k in valid:
             if k <= A // k and A // k <= 10:
                 add(f"{k} by {A // k}, a times fact", "recall", k)
@@ -2443,7 +2449,17 @@ class RoundCards:
                     return [d] + rest
             return None
 
-        picked = place(0, [], True, True)
+        tight_hi, free = True, []
+        if len(H) > len(cards):
+            # the greatest number in the range has more places than the cards can fill: every number they
+            # make is below it, so it limits no place (LOG item 82)
+            ph = count_places(t, hi, "the greatest number in the range")
+            nc = t.step("cnt.items", [t.g("cards")], f"count the cards: {len(cards)}")
+            rp = t.step("cmp.whole", [nc, ph], f"{len(cards)} places against {ph.value}")
+            free.append(t.step("card.decide_high_free", [rp], f"the cards make {len(cards)} places, fewer than the {ph.value} of {hi.value:,}: "
+                               "every number they make is below it", (["still binds", "no longer binds"], "the card equals the bound's digit in this place")))
+            tight_hi = False
+        picked = place(0, [], True, tight_hi, free)
         return ans(t, [compose(t, picked, "the number")])
 
     def solve_all(g):

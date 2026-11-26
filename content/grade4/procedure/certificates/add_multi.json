@@ -1,0 +1,251 @@
+{
+ "family": "add_multi",
+ "theta": "the draw's support over a_digits, b_digits",
+ "method": "proof",
+ "proof": "proofs/add_multi.md",
+ "cells": [
+  {
+   "id": "cell 1",
+   "box": {
+    "a_digits": 3,
+    "b_digits": 3
+   },
+   "representative": {
+    "a": 100,
+    "b": 100
+   },
+   "replays": 402
+  },
+  {
+   "id": "cell 2",
+   "box": {
+    "a_digits": 3,
+    "b_digits": 4
+   },
+   "representative": {
+    "a": 100,
+    "b": 1000
+   },
+   "replays": 402
+  },
+  {
+   "id": "cell 3",
+   "box": {
+    "a_digits": 3,
+    "b_digits": 5
+   },
+   "representative": {
+    "a": 100,
+    "b": 10000
+   },
+   "replays": 402
+  },
+  {
+   "id": "cell 4",
+   "box": {
+    "a_digits": 3,
+    "b_digits": 6
+   },
+   "representative": {
+    "a": 100,
+    "b": 100000
+   },
+   "replays": 402
+  },
+  {
+   "id": "cell 5",
+   "box": {
+    "a_digits": 4,
+    "b_digits": 3
+   },
+   "representative": {
+    "a": 1000,
+    "b": 100
+   },
+   "replays": 402
+  },
+  {
+   "id": "cell 6",
+   "box": {
+    "a_digits": 4,
+    "b_digits": 4
+   },
+   "representative": {
+    "a": 1000,
+    "b": 1000
+   },
+   "replays": 402
+  },
+  {
+   "id": "cell 7",
+   "box": {
+    "a_digits": 4,
+    "b_digits": 5
+   },
+   "representative": {
+    "a": 1000,
+    "b": 10000
+   },
+   "replays": 402
+  },
+  {
+   "id": "cell 8",
+   "box": {
+    "a_digits": 4,
+    "b_digits": 6
+   },
+   "representative": {
+    "a": 1000,
+    "b": 100000
+   },
+   "replays": 402
+  },
+  {
+   "id": "cell 9",
+   "box": {
+    "a_digits": 5,
+    "b_digits": 3
+   },
+   "representative": {
+    "a": 10000,
+    "b": 100
+   },
+   "replays": 402
+  },
+  {
+   "id": "cell 10",
+   "box": {
+    "a_digits": 5,
+    "b_digits": 4
+   },
+   "representative": {
+    "a": 10000,
+    "b": 1000
+   },
+   "replays": 402
+  },
+  {
+   "id": "cell 11",
+   "box": {
+    "a_digits": 5,
+    "b_digits": 5
+   },
+   "representative": {
+    "a": 10000,
+    "b": 10000
+   },
+   "replays": 402
+  },
+  {
+   "id": "cell 12",
+   "box": {
+    "a_digits": 5,
+    "b_digits": 6
+   },
+   "representative": {
+    "a": 10000,
+    "b": 100000
+   },
+   "replays": 402
+  },
+  {
+   "id": "cell 13",
+   "box": {
+    "a_digits": 6,
+    "b_digits": 3
+   },
+   "representative": {
+    "a": 100000,
+    "b": 100
+   },
+   "replays": 402
+  },
+  {
+   "id": "cell 14",
+   "box": {
+    "a_digits": 6,
+    "b_digits": 4
+   },
+   "representative": {
+    "a": 100000,
+    "b": 1000
+   },
+   "replays": 402
+  },
+  {
+   "id": "cell 15",
+   "box": {
+    "a_digits": 6,
+    "b_digits": 5
+   },
+   "representative": {
+    "a": 100000,
+    "b": 10000
+   },
+   "replays": 402
+  },
+  {
+   "id": "cell 16",
+   "box": {
+    "a_digits": 6,
+    "b_digits": 6
+   },
+   "representative": {
+    "a": 100000,
+    "b": 100000
+   },
+   "replays": 402
+  }
+ ],
+ "instances": 6432,
+ "failures": 0,
+ "failed": [],
+ "least_evidence": {
+  "add.decide_carry|option-drop": 0.5,
+  "add.decide_carry|word-field": 0.5,
+  "add.decide_no_carry|option-drop": 0.5,
+  "add.decide_no_carry|word-field": 0.5,
+  "add.fact|number-board": 0.997701,
+  "add.fact|number-field": 1.0,
+  "copy|slot-fill": 0.5,
+  "pv.all_zero|number-board": 0.997701,
+  "pv.all_zero|number-field": 1.0,
+  "pv.bring_down|number-board": 0.997701,
+  "pv.bring_down|number-field": 1.0,
+  "pv.compose|number-field": 1.0,
+  "pv.ones|number-board": 0.997701,
+  "pv.ones|number-field": 1.0,
+  "pv.split|chart-field": 0.999,
+  "pv.tens|number-board": 0.997701,
+  "pv.tens|number-field": 1.0
+ },
+ "evidence_kind": {
+  "add.decide_carry|option-drop": "exact",
+  "add.decide_carry|word-field": "exact",
+  "add.decide_no_carry|option-drop": "exact",
+  "add.decide_no_carry|word-field": "exact",
+  "add.fact|number-board": "exact",
+  "add.fact|number-field": "exact",
+  "copy|slot-fill": "lower bound",
+  "pv.all_zero|number-board": "exact",
+  "pv.all_zero|number-field": "exact",
+  "pv.bring_down|number-board": "exact",
+  "pv.bring_down|number-field": "exact",
+  "pv.compose|number-field": "exact",
+  "pv.ones|number-board": "exact",
+  "pv.ones|number-field": "exact",
+  "pv.split|chart-field": "exact",
+  "pv.tens|number-board": "exact",
+  "pv.tens|number-field": "exact"
+ },
+ "largest_result": {
+  "add.fact": 19,
+  "copy": 9,
+  "pv.all_zero": 0,
+  "pv.bring_down": 9,
+  "pv.compose": 1999998,
+  "pv.ones": 9,
+  "pv.tens": 1
+ },
+ "seconds": 1.6
+}

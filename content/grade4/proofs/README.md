@@ -1,0 +1,101 @@
+# Grade 4: parameter certificates by proof
+
+2026-11-26. Rule 12 of note 15 §7.18 certifies a family over its whole
+parameter set Θ, the support of its draw. `procedure/tools/certify.py`
+enumerates the support when it has at most 2,000,000 choice paths per
+argument combination, or more when it is run with a larger `--limit`. A
+family whose support is too large for that is certified here by a proof
+in the cell format of the
+[resolution of problem 38 §6](../../../docs/theory/38-hands-on-task-resolution.md#6-certification-across-the-generator-t6).
+Sampling never certifies a family.
+
+## What a certificate must establish
+
+A family certificate records three things over Θ (`certify.py`,
+`run_instance`):
+
+1. **Every worked solution can be written, and its answer is right.** The
+   solver completes at every instance, and the family's checker accepts
+   the last result of every trace.
+2. **The least evidence of every (step type, template) pair.** This is
+   e = 1 − a/m at every commit, as `tools/translate.py` counts m and a.
+3. **The largest whole-number result of every step type.** The number
+   board must reach it.
+
+**Lemma 0 (step-checking).** `Trace.step` (`tools/teacher.py`) checks
+every step as it is written. It checks the production's `in_bounds`, then
+runs the production (or checks the given result). For a decision it
+checks that the result is the option the production's key picks, and
+that the result is among the options. It raises otherwise. So a trace
+that a solver completes is step-checked throughout. Item 1 therefore
+comes down to two things: every step call receives inputs inside its
+production's bounds (with, for a decision, the key whose pick is the
+production's result), and the solver's own control flow cannot fail. The
+family proofs show both. The bounds they rely on are finite tables of
+input tuples, and `tools/prove.py` runs every tuple through the
+production itself.
+
+## Format
+
+Each family file:
+
+- **Θ and the cells.** The cells are the combinations of the draw's
+  declared arguments. Their union is Θ by definition of the support. Where
+  two combinations can give the same instance, they agree on it, because
+  the solver reads only the givens.
+- **Totality and correctness** (item 1). The proof is by the lemmas in
+  [lemmas.md](lemmas.md) together with the family's own steps.
+- **Observations** (items 2 and 3). The proof shows, for every pair, one
+  of two things. Either the pair's response count is fixed by the cell,
+  so the replays of the cell give its exact value. Or it gives a lower
+  bound on e that holds over Θ. In both cases it gives an upper bound on
+  every whole-number result.
+
+`tools/prove.py` does the mechanical part of each proof:
+
+- It checks the finite tables.
+- It replays every cell. For each cell it replays the draw's least and
+  greatest instance and a fixed sample of 400 instances. A replay writes
+  and step-checks every worked solution, as `certify.py` does.
+- It writes `procedure/certificates/<family>.json` with
+  `"method": "proof"`.
+
+A replay can refute a proof but never sets a value. It refutes the proof
+if:
+
+- it fails;
+- it goes below a bound;
+- it goes above a largest result;
+- it produces a whole-number result the proof does not bound;
+- it disagrees with a value the proof claims is fixed by the cell.
+
+## Why a lower bound suffices for the selection
+
+The joint rule (`procedure/check.py`, `joint_best`) uses a type's
+evidence in three ways:
+
+- whether e > 0;
+- in e\* = min over types of the best e within the type's mode;
+- in the test e ≥ e\* among a type's candidates.
+
+Every binary decision type has an option-drop with m = 2. It is the
+type's best drag, so its e is exactly 0.5, and therefore e\* ≤ 0.5. A
+pair whose e is only bounded below by 0.5 thus passes every test the
+rule applies to it with the bound exactly as with its true value. The
+selection is the same either way. The certificate records which values
+are exact and which are bounds (`evidence_kind`).
+
+## The families
+
+| Family | Proof | Cells |
+|---|---|---|
+| add_multi | [add_multi.md](add_multi.md) | 16: digits of a and of b, 3 to 6 each |
+| sub_multi | [sub_multi.md](sub_multi.md) | 9: digits drawn for the two numbers |
+| estimate_total | [estimate_total.md](estimate_total.md) | 2: two or three numbers |
+| order_whole | [order_whole.md](order_whole.md) | 1 |
+| digit_ratio | [digit_ratio.md](digit_ratio.md) | 2: four or five digits |
+| digit_ratio_test | [digit_ratio_test.md](digit_ratio_test.md) | 2: four or five digits |
+
+The other families with supports beyond 2,000,000 paths are enumerated
+with a larger limit: add_missing, between_test, closest_left,
+compare_whole_test, dec_closest, frac_sum_test and round_test.

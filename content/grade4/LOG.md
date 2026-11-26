@@ -967,3 +967,37 @@ recorded.
     The answer statement's gesture is writing the parts in the answer
     boxes, one commit (the base keeps it; `ans.state` occurs only for
     answers of two or more parts, LOG item 26).
+
+82. **What the parameter certificates found** (§7.18 rule 12). The
+    certificates run every family's solver over the whole support of its
+    draw. They found instances outside the bank where a trace could not
+    be written, and each was fixed at its cause:
+    - *A model is cut into at most 12 parts*: `equiv_numerator_model`
+      drew models of up to 18 parts, beyond `cnt.parts`. Its draw is now
+      bounded as `equiv_test_model`'s is.
+    - *Mixed-number subtraction has a fraction to work*: two whole
+      numbers (both remainders 0) are not a mixed-number problem, and the
+      draws of `mixed_sub`, `mixed_missing` and `mixed_missing_eq` no
+      longer make them.
+    - *Another rectangle has no side of 1*: a side k with A ÷ k = 1 is
+      the first route (1 by the area), not a second rectangle, so it is
+      not offered twice. The recalled-fact route likewise needs both
+      sides from 2 to 10.
+    - *The half benchmark is offered only where each numerator can be
+      doubled from memory* (`mul.double`'s bound, 12). Past that, the
+      common denominator, which always works, compares the fractions.
+    - *A number with one nonzero digit is its own expanded form*: a
+      one-part answer (item 26), so the checker takes the number itself.
+    - *Comparing place by place has no decision at the ones*: no place is
+      left after it, so there is no choice to make (§7.15 item 13). The
+      decision `cmp.decide_settled` now says only that the digits differ.
+    - *A bound with more places than the cards can fill limits no place*:
+      in `round_cards`, when the greatest number in the range has more
+      places than there are cards, the trace counts the cards against
+      those places and records that the upper bound no longer binds
+      (`card.decide_high_free`) before placing the cards.
+
+    Each family is certified over its whole support: by enumeration
+    (`tools/certify.py`), or by proof over cells
+    ([`proofs/`](proofs/README.md), `tools/prove.py`) where the support is
+    too large to enumerate.

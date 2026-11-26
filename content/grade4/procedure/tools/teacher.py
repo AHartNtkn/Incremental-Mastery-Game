@@ -689,8 +689,12 @@ def compare_big(t, a, b, wa="the first number", wb="the second number"):
     opts = (["compare the next place", "settled"], "the digits compared so far are equal")
     for k in reversed(range(len(A))):
         rel = t.step("cmp.digits", [A[k], B[k]], f"compare the {PLACE[k]}: {A[k].value} and {B[k].value}")
-        if rel.value != "=" or k == 0:
-            t.step("cmp.decide_settled", [rel], f"the {PLACE[k]} {'differ' if rel.value != '=' else 'are equal and no places are left'}, so that settles it", opts)
+        if k == 0:
+            # the ones are the last place: nothing is left to compare, so there is no choice to make
+            # (§7.15 item 13; LOG item 82)
+            return rel
+        if rel.value != "=":
+            t.step("cmp.decide_settled", [rel], f"the {PLACE[k]} differ, so that settles it", opts)
             return rel
         t.step("cmp.decide_next_place", [rel], f"the {PLACE[k]} are equal: go to the next place", opts)
     return rel

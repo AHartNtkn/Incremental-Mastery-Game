@@ -1,0 +1,72 @@
+{
+ "family": "digit_ratio_test",
+ "theta": "the draw's support over digits",
+ "method": "proof",
+ "proof": "proofs/digit_ratio_test.md",
+ "cells": [
+  {
+   "id": "cell 1",
+   "box": {
+    "digits": 4
+   },
+   "representative": {
+    "a": 8988,
+    "b": 9888,
+    "digit": 9,
+    "ratio": 100
+   },
+   "replays": 402
+  },
+  {
+   "id": "cell 2",
+   "box": {
+    "digits": 5
+   },
+   "representative": {
+    "a": 89888,
+    "b": 98888,
+    "digit": 9,
+    "ratio": 100
+   },
+   "replays": 402
+  }
+ ],
+ "instances": 804,
+ "failures": 0,
+ "failed": [],
+ "least_evidence": {
+  "pv.place_of|place-drop": 0.75,
+  "pv.place_of|word-field": 0.857143,
+  "pv.place_ratio|number-board": 0.997701,
+  "pv.place_ratio|number-field": 1.0,
+  "pv.split|chart-field": 0.9999,
+  "pv.term_hundreds|number-field": 1.0,
+  "pv.term_ten_thousands|number-field": 1.0,
+  "pv.term_tens|number-field": 1.0,
+  "pv.term_thousands|number-field": 1.0,
+  "test.equal|option-drop": 0.5,
+  "test.equal|word-field": 0.5
+ },
+ "evidence_kind": {
+  "pv.place_of|place-drop": "exact",
+  "pv.place_of|word-field": "exact",
+  "pv.place_ratio|number-board": "exact",
+  "pv.place_ratio|number-field": "exact",
+  "pv.split|chart-field": "exact",
+  "pv.term_hundreds|number-field": "exact",
+  "pv.term_ten_thousands|number-field": "exact",
+  "pv.term_tens|number-field": "exact",
+  "pv.term_thousands|number-field": "exact",
+  "test.equal|option-drop": "exact",
+  "test.equal|word-field": "exact"
+ },
+ "largest_result": {
+  "pv.place_of": 4,
+  "pv.place_ratio": 10,
+  "pv.term_hundreds": 900,
+  "pv.term_ten_thousands": 90000,
+  "pv.term_tens": 90,
+  "pv.term_thousands": 9000
+ },
+ "seconds": 0.1
+}
