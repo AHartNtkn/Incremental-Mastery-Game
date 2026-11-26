@@ -23,8 +23,12 @@ unlock those upgrades or make them stronger; and the main side activity
 could be open-ended optimisation puzzles in the style of Zachtronics games,
 dotted over the map and unlocked by prerequisites: a declarative-dragging
 slot whose moves are the tools being learned, solvable many ways, whose
-score sets the currency's rate. §2 (Props. 7, 8) and §4 test these against
-the same definition. Revised 2026-11-26.
+score sets the currency's rate. At 19:29 he added that monuments and their
+problems should be bought only with the second currency, and that most
+side purchases should be small aesthetic flourishes (gardens, trees, road
+upgrades) on what coins build, while new buildings and essential
+infrastructure stay tied to learning. §2 (Props. 7–9) and §4 test these
+against the same definition. Revised 2026-11-26.
 
 This note makes "dominate" a definition (§1), derives what any such
 mechanism may and may not do against the adopted economy (§2), picks the
@@ -216,6 +220,31 @@ within the day. What no rule can do is make a player spend time on tasks
 they choose not to do (§5). The interfaces rule holds as for items: the
 player commits every move (decision 2026-11-24). ∎
 
+**Proposition 9 (flourishes on foundations, and monuments).**
+
+*Flourishes.* If every side purchase attaches to something coins built (a
+building, a road, a plot), the set of things the second currency can buy
+is bounded by the built town, which only passed lessons enlarge. That is a
+second ceiling of the D3 kind. On its own it fails D4 the way "buildings
+built" does in §3 (reviews never move it), so it complements the L
+thresholds rather than replacing them: foundations bound *what* can be
+flourished, L bounds *how far*. A purely aesthetic flourish feeds nothing
+back into income, so the more of the side spending is aesthetic, the
+smaller the compounding residual of Prop. 6. If buildings differ in how
+many flourishes they carry, the lesson choice is swayed within the offer's
+certified loss (Prop. 5); equal flourish room per building removes even
+that.
+
+*Monuments.* Buying a monument with the second currency puts side play in
+front of whatever the monument holds. If its problems were learning tasks
+(graded, updating memory, as the 2026-11-24 capstone was described), side
+play would decide which learning exists, which breaks D1, and learning
+would no longer dominate: it would depend on grinding. If its problems are
+puzzles under Prop. 8 (not study, bounded rate, best result persists,
+opened by the units their moves use), nothing is gated but side play. So a
+monument bought with the second currency is a larger puzzle site, and its
+problems are puzzles. ∎
+
 ## 3. The learning index
 
 D3–D5 need an index L that is moved only by learning tasks, never falls,
@@ -286,29 +315,37 @@ contributes to the objective. That coin-side gap is unchanged by this note.
    storage if any, and town decoration and materials, bought with it. Each
    building's production is multiplied by that node's current recall f_i
    (Prop. 7).
-4. **Open-ended puzzles** placed around the map, under the five conditions
+4. **Most purchases are aesthetic flourishes on coin-built foundations**
+   (gardens, trees, road upgrades, building materials): each attaches to a
+   building, road or plot that learning paid for, with the same room on
+   every building (Prop. 9). New buildings and essential infrastructure are
+   never bought with the second currency.
+5. **Open-ended puzzles** placed around the map, under the five conditions
    of Prop. 8: unlocked by the units their moves use, not study, bounded
    rate, best result persists, return multiplied by the recall of the nodes
    they use. Their score-to-rate rule is a chosen input of each puzzle, and
    the score is computed by a function, never judged by hand.
-5. **Every level of every upgrade line has a threshold on L**, the town's
+6. **Monuments** are bought with the second currency, open only when the
+   units their problems use are learned, and hold puzzles under Prop. 8,
+   not graded tasks (Prop. 9).
+7. **Every level of every upgrade line has a threshold on L**, the town's
    collected node-days (§3), one index for all lines (Prop. 5). Each line
    has finitely many levels below any threshold, so every line bottoms out
    (D3). Thresholds never move back (D5).
-6. **Nothing timed.** No boosts that run for a period, no offers that
+8. **Nothing timed.** No boosts that run for a period, no offers that
    expire, no streaks, nothing that decays except the recall multiplier,
    which the next review restores (D2, D5).
-7. **What the player sees** follows [principle 13](../principles.md): a
+9. **What the player sees** follows [principle 13](../principles.md): a
    locked level shows how much knowledge it still needs; a building whose
    production a review would raise says so; a puzzle shows the rate its
    best result earns. Wording and art are governed by the vision documents
    and brainstorm 09.
 
-**The wonder.** Anthony prefers puzzles to the capstone wonder
-(decision 2026-11-24, "No daily goal; the wonder is the prototype's end
-goal"; brainstorm 05). Nothing here depends on the wonder, and nothing here
-needs it removed. Whether the prototype keeps the wonder as its end goal is
-that decision's question and is not settled by this note.
+**The wonder.** The prototype's wonder (decision 2026-11-24) becomes such a
+monument: bought with the second currency, its problems puzzles under
+Prop. 8. That decision's "costs nothing" and its capstone of graded
+problems are amended there to point here. It stays the prototype's end
+goal; what its puzzles look like remains the open question of brainstorm 05.
 
 ## 5. What this cannot enforce, and what is left
 
