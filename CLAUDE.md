@@ -283,9 +283,9 @@ Tools (procedure/owners.json):
 - `dag-builder`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-review-3.md).
 - `durations`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-and-durations-review-1.md).
 - `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `game-constants`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-constants-review-7.md): ['game/pipeline.json'].
+- `game-constants`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-constants-review-7.md): ['game/constants.inputs.json', 'game/pipeline.json'].
 - `game-ui`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-ui-review-8.md): ['game/src/style.css', 'game/src/ui/App.tsx', 'game/src/ui/Card.tsx'].
-- `game`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-review-11.md): ['game/src/core/core.test.ts', 'game/src/core/economy.ts', 'game/src/core/game.ts'].
+- `game`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-review-11.md): ['game/src/core/constants.generated.ts', 'game/src/core/core.test.ts', 'game/src/core/economy.ts'].
 
 <!-- status:end -->
 

@@ -1,7 +1,7 @@
 // The outer-loop economy (decisions.md 2026-11-24 entries):
 // - Study funds inspiration: each credited task (passed lesson, any review)
 //   adds standard minutes × the town's rate to the fields.
-// - The rate is TIMBER_RATE_SCALE × (1 + Σ over learned units of log(1 + I), I the full interval
+// - The rate is INSPIRATION_RATE_SCALE × (1 + Σ over learned units of log(1 + I), I the full interval
 //   (days) assigned at the unit's last practice). Under the model's 90% target
 //   I equals the unit's stability. The 1 is the town hall, so a new town
 //   earns something (prototype choice, see game/README.md).
@@ -15,13 +15,13 @@
 // prototype-blockers.md.
 
 import type { Memory } from "./memory";
-import { TIMBER_RATE_SCALE, TUNING } from "./constants.generated";
+import { INSPIRATION_RATE_SCALE, TUNING } from "./constants.generated";
 
 // TUNING (ripening window, price, cap, freed share, starting store, the assumed
-// study minutes) and TIMBER_RATE_SCALE (display scale) are provisional and written by the
+// study minutes) and INSPIRATION_RATE_SCALE (display scale) are provisional and written by the
 // game-constants stage; freedShare = 2 - storeBuildings is derived there.
-export { TIMBER_RATE_SCALE, TUNING };
-export const rateOf = (mem: Memory) => TIMBER_RATE_SCALE * (1 + Object.values(mem).reduce((a, m) => a + Math.log1p(m.s), 0));
+export { INSPIRATION_RATE_SCALE, TUNING };
+export const rateOf = (mem: Memory) => INSPIRATION_RATE_SCALE * (1 + Object.values(mem).reduce((a, m) => a + Math.log1p(m.s), 0));
 
 export type Batch = { total: number; left: number; start: number };
 /** store: inspiration to spend. ripe: inspiration come in, waiting to be collected. fields: inspiration still coming in. */
