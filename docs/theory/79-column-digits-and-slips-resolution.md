@@ -1,6 +1,6 @@
 # 79. Where a column digit is committed, and what a mis-drop costs
 
-**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/79-column-digits-and-slips-review-1.md) (W1–W5) and [review 2](../reviews/theory/79-column-digits-and-slips-review-2.md) (X1–X3) and [review 3](../reviews/theory/79-column-digits-and-slips-review-3.md) (Y1–Y2). The results in §§2–5 await re-review. Governs: the template and layout for a step whose product the written method writes at a place (note 15 §7.18 rules 8, 10, 11); the slip term s of drag against entry. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/79-column-digits-and-slips-review-1.md) (W1–W5) and [review 2](../reviews/theory/79-column-digits-and-slips-review-2.md) (X1–X3) and [review 3](../reviews/theory/79-column-digits-and-slips-review-3.md) (Y1–Y2) and [review 4](../reviews/theory/79-column-digits-and-slips-review-4.md) (Z1–Z2). The results in §§2–5 await re-review. Governs: the template and layout for a step whose product the written method writes at a place (note 15 §7.18 rules 8, 10, 11); the slip term s of drag against entry. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-11-26. Claude's research. Procedure only. Opened from note 78 §8
 (review 5 U6) so that the two questions note 78 cannot settle have an
@@ -74,13 +74,9 @@ traces use `pv.split` and `pv.compose`. This is a finding for the grade
 candidates. A chart layout has to be added to the menu for those
 families.
 
-**The chart's cells.** Each product with a computed place gets one cell
-in its column. A product that `pv.compose` reads goes in the answer row.
-Any other product goes in a row above, stacked in trace order when one
-column holds more than one, for example a sum and then the sum with its
-carry. The rows are part of the declared chart, and stacked cells open
-in trace order. So which product a cell holds is fixed by the family's
-structure and is public. The player never infers it.
+**The chart's cells** are fixed per family and drawn in full from the
+start (§2.2). Each cell is bound to one production on the column's
+inputs, so which product it holds is public.
 
 ### 2.1 A new carrier and template: the digit tray (review 3 Y1)
 
@@ -134,14 +130,26 @@ A written anchor `step:<production>` isolates one step of a chart trace,
 so its layout is that trace's chart cut to the step's column. That gives
 `pv.ones`' anchor a cell.
 
-**The board types still put their product in its cell.** For `add.fact`
+**The board types put their product in a working cell.** For `add.fact`
 in a column, the player drags the column's two digits onto the sum on
-`add.fact`'s board. The sum then appears in its cell, the answer cell
-when it is below 10 (101 commits on the bank) and the working cell
-otherwise. This is the board's effect, not a step. §4 shows the place is
-a consequence of the step, so placing the product performs nothing the
-player must commit. The pick decodes `add.fact` uniquely, since no other
-production in these families takes two column digits.
+`add.fact`'s board, and the sum appears in the column's working cell.
+That is the board's effect, not a step: §4 shows the place is a
+consequence of the step.
+
+**Decoding the board (review 4 Z2).** In 8 chart families one trace
+holds both `add.fact` and `sub.fact` (`sum_times`, `mixed_sub`,
+`closest_left`, `mixed_missing`, `mul_then_div`, `mixed_add_sub`,
+`angle_missing`, `mul_then_group`). Each type has its own board, so the
+decoding is by which board the digits are dropped on, not by the pick,
+and choosing the board is choosing the operation. On the bank, every one
+of the 73 `add.fact` and `sub.fact` occurrences in those families comes
+after a committed relation or method step (`rel.join`,
+`rel.take_away`, `mix.meth_wholes`, `meth.sum_first`, …). That step is
+where the operation is chosen, so the board repeats a committed choice
+and poses no new one. The measurement shows order, not dependence.
+Where the trace review finds a fact whose operation no committed step
+fixes, the operation is a missing step on the trace (§7.15 item 6). It
+is not a cue the layout may give.
 
 **Evidence of the shared tray.** Under note 78 rule 4, the ranking
 blind law is uniform over the template's responses in the type's R_T.
@@ -154,15 +162,86 @@ to 19). The one-result types `pv.all_zero` and `pv.zero_out` are ranked
 under the declared law (note 78 rule 4), and on the shared tray they are
 feasible, unlike a one-detent board.
 
-**The common-sense look, 47 + 38.** The screen holds the chart, one
-digit tray 0–9 and `add.fact`'s board 2–19. In the ones column the child
-drags 7 and 8 onto 15, and 15 appears above the column. They drag 5 from
-the tray to the ones answer cell and 1 to the tens carry cell. In the
-tens column, 4 and 3 onto 7, then 7 and the carried 1 onto 8, and 8
-appears in the tens answer cell. That makes two objects, not one per
-type. The board stays only because `add.fact` has rack occurrences. If
-the trace review finds that 15 is not a written product (§4), `add.fact`
-leaves the column and the screen keeps one tray.
+### 2.2 Cells fixed per family, and one gesture for every answer digit (review 4 Z1)
+
+**The leak.** If a column's cells depend on whether it carries (a
+working cell and a carry cell only where it does), the layout shows the
+outcome of `add.decide_carry`, and of `sub.decide_regroup` and the
+division decisions in their families, before the player commits it.
+That breaks rule 10's leak test and undoes note 77's separation. So the
+cell structure must be a function of the public givens alone. The
+construction:
+
+- the columns are the places of the numbers `pv.split` writes. Their
+  count comes from the givens' digit counts, which are public;
+- every column has a working cell for its result and an answer cell.
+  Every column after the first also has a carry cell above it and a
+  second working cell for the result with the carry. In subtraction
+  families the column instead has a regroup cell (for `pv.add_ten` and
+  `sub.lend`);
+- all cells are drawn from the start, at every parameter. A cell no step
+  fills at this parameter stays empty. A tile dropped there is a wrong
+  act of the production the cell is bound to (for example a carry where
+  `add.decide_no_carry` was committed), so rule 7(b) holds.
+
+**How the reachable displays pass rule 10's leak test.** The initial
+display is a function of the family and the givens' digit counts. Each
+later display differs from it only by products the player has
+committed. So no reachable display shows an uncommitted product or
+decision outcome. The earlier "stacked cells open in trace order" is
+withdrawn, because it showed how many steps remain.
+
+**One gesture per answer digit: the options.**
+
+- **(b) Every cell accepts both gestures.** A wrong-gesture act becomes
+  an offer that decodes to a wrong product (theory 69 §4). That removes
+  the refusal but keeps two ways to write a digit.
+- **(c) Display timing.** Cells appear only once the decision before
+  them is committed. That removes the leak but keeps two gestures: in
+  a column with no carry, the answer digit is still `add.fact`'s
+  product, placed by the board.
+- **(a) Every answer digit is one step type.** This is the only option
+  that gives one gesture. Under rule 7(d) and §7.16, the interface can
+  pose every answer digit the same way only if the trace writes every
+  answer digit with the same step type.
+
+**(a) is what the sources settle.** By hand, the answer row of a column
+method is written digit by digit, the same act in every column (rule 8:
+producing the written string). The traces already say so. In a column
+that does not carry, `add.decide_no_carry` gives the reason "3 is less
+than 10: it stays in the ones", which names the placement but commits no
+step for it. The only obstacle is `pv.ones`' bounds (10 to 99), which
+leave out sums below 10. So the rule is:
+
+> In a family whose traces use `pv.split` and `pv.compose`, every
+> product `pv.compose` reads is a `pv.ones` product: "write the ones
+> digit of the column's result in its answer cell", on every column's
+> result, with `pv.ones` bounded 0 to 99. The column's computation
+> (`add.fact`, `sub.fact`, `div.qdigit`, `sub.self`, …) goes to its
+> working cell, and `pv.tens` writes the carry. Every answer digit is
+> then a tile dropped from the one tray into its answer cell.
+
+This is a change to the traces and to `productions.py` (`pv.ones`'
+bounds), so it belongs to the grade 4 trace review and grade4-tools,
+through their own procedures. The note derives it. It does not make the
+change.
+
+**The common-sense look, 47 + 38, under (a).** The screen has the chart
+with its fixed cells, one digit tray 0–9 and `add.fact`'s board 2–19.
+
+- Ones column: the child drags 7 and 8 onto 15 on the board, and 15
+  appears in the working cell. They commit "carry" on the decision.
+  They drag 5 from the tray to the ones answer cell and 1 to the tens
+  carry cell.
+- Tens column: 4 and 3 onto 7, then 7 and the carried 1 onto 8. They
+  commit "no carry", and drag 8 from the tray to the tens answer cell.
+
+Every answer digit is written the same way. The board means "work out
+the column" and the tray means "write a digit". They are different
+acts, but both show 2 to 9. Whether `add.fact`'s sum needs writing at
+all stays with the trace review (§4). If it does not, the board leaves
+the column. Whether `pv.compose`'s final typing of the whole numeral
+repeats the answer row is a question for the same review.
 
 ## 3. Result: the place labels are part of a declared template (W2)
 
