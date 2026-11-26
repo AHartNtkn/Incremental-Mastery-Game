@@ -1,6 +1,8 @@
 # One measure for each kind of relation, the scale, and what a snap may move
 
 > Note 65 says which readings J4 and J6 are read over (K1), completes J4's move measure (K2), defines "named" in J1 and reads J3 for the bend (K3), and restates J5's premise (K4). Note 70 L5 completes J7: the grids cover every stated bound of the box.
+>
+> Note 74 Q1 says a reading whose boundary is a declared relation of the same points takes that relation's J1 measure (J4 governs only readings with no declared relation behind them), and Q2 measures a reading through a line the trace holds by the third point's gap, the line's two points read apart.
 
 2026-11-26. Claude's research. Procedure only: no subject content. An
 independent trace review of notes 62 and 63 found five problems:

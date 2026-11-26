@@ -337,6 +337,17 @@ def box_check(givens):
     for ok, what, _ in stated_bounds(givens, fam):
         if not ok:
             raise OutsideBox(f"{what} (the family's stated bounds; note 70 L5)")
+    for d, what in box_readings(givens):
+        if within_margin(d):
+            raise OutsideBox(f"the item's reading {what} is {d:.3f}° from its boundary, within the margin, and no declared relation holds it (note 65 K1; note 64 J3-J4)")
+
+
+def box_readings(givens):
+    """The item's readings the box reads (note 65 K1, note 70 L1): over the
+    given figure with the construction the statement fixes and its unique
+    answer, each declared collapse and the named figure read as their own
+    relation (note 74 Q1)."""
+    fam = BOX.get("family") or {}
     extra = statement_figure(givens, fam)
     answer = BOX.get("answer")
     a = answer(givens) if answer else None
@@ -344,9 +355,14 @@ def box_check(givens):
         extra["pts"].update(a.get("pts", {}))
         extra["segs"] += a.get("segs", [])
         extra["lines"] += a.get("lines", [])
-    for d, what in item_readings(givens, extra):
-        if within_margin(d):
-            raise OutsideBox(f"the item's reading {what} is {d:.3f}° from its boundary, within the margin, and no declared relation holds it (note 65 K1; note 64 J3-J4)")
+    given = {k for k, v in givens.items() if is_point(v)}
+    ren = _given_names(fam, given)
+    # a declared collapse, where the family snaps no point onto a line (a
+    # snapped relation is a point named on a line, read by its gap); and
+    # each corner of the named figure with its two neighbours
+    figures = [] if BOX.get("snaps") else [given if "*" in pts_ else {ren.get(c, c) for c in pts_} for pts_ in (BOX.get("collapse") or [])]
+    figures += [{poly[i - 1], poly[i], poly[(i + 1) % len(poly)]} for poly in named_figures(givens, fam) for i in range(len(poly))]
+    return item_readings(givens, extra, figures=figures)
 
 
 def named_figures(givens, family):
@@ -639,7 +655,7 @@ def item_figure(givens, answer=None):
     return m, segs_, lines
 
 
-def item_readings(givens, answer=None):
+def item_readings(givens, answer=None, figures=()):
     """Every reading of the item's figure, by note 64 J2's forms, as
     (degrees from its boundary, what it reads) (note 65 K1):
     (a) every two points, by their distance;
@@ -649,7 +665,11 @@ def item_readings(givens, answer=None):
         meet, with their far ends, unless the figure puts the three on one
         line, by the bend.
     No other form is read: a figure's inside is read only through its
-    points (note 73 P1, withdrawing note 71's reading (d)). Fixed by the item alone: nothing a method draws enters it."""
+    points (note 73 P1, withdrawing note 71's reading (d)). Where a reading's
+    three points are points of one figure in `figures` (a declared collapse,
+    or the named figure), it bounds that figure's collapse and takes the
+    collapse's one measure, the bend (note 74 Q1). Fixed by the item alone:
+    nothing a method draws enters it."""
     m, segs_, lines = item_figure(givens, answer)
     s_ = figure_scale(givens)
     on_one = lambda *xs: any(set(xs) <= L for L in lines)
@@ -666,7 +686,10 @@ def item_readings(givens, answer=None):
             u = sub(m[b], m[a])
             t_ = dot(sub(m[X], m[a]), u) / dot(u, u)
             if 0 < t_ < 1:
-                out.append((off_line_deg(m[X], m[a], m[b], s_), f"{X} on {a}{b}"))
+                if any({X, a, b} <= F for F in figures):
+                    out.append((bend_deg(m[a], m[X], m[b], s_), f"{X} on {a}{b} (the collapse of {''.join(sorted(X + a + b))})"))
+                else:
+                    out.append((off_line_deg(m[X], m[a], m[b], s_), f"{X} on {a}{b}"))
     # the arms from each point along the drawn segments through it, to every
     # other point the figure puts on that segment (note 65 K3: a bend beside
     # a short arm is read on that arm)
@@ -762,11 +785,14 @@ def _through_known_line(trip, ask, s_):
     """A reading of whether three points lie on one straight line, where two
     of them lie on a straight line the trace holds that does not hold the
     third, is the reading of whether the third lies on that line (two points
-    fix a line): charged to that relation and measured as three points on one
-    line, by the bend over the third point and the two farthest-apart points
-    the trace names on that line (note 73 P2). Every such line, and the
-    reading in its own form, are one relation, read where it shows most: the
-    largest of them. None where no line the trace holds applies."""
+    fix a line). The trace's incidence names the pair on that line, so the
+    relation is a point on a line, measured by the third point's gap from it
+    (note 74 Q2, amending note 73 P2). Where the two points are within the
+    margin of one place they do not fix a line to the reader: the reading is
+    charged to their coincidence and measured by their distance (note 65
+    K3). Every such line, and the reading in its own form, are one relation,
+    read where it shows most: the largest of them. None where no line the
+    trace holds applies."""
     k = READING.get("known")
     if k is None:
         return None
@@ -779,10 +805,11 @@ def _through_known_line(trip, ask, s_):
         z, a, b = ns[i], ns[(i + 1) % 3], ns[(i + 2) % 3]
         for L in lines:
             if a in L and b in L and z not in L:
-                on_l = [n for n in L if n in m]
-                far = max(((u, w) for u in on_l for w in on_l if u < w), key=lambda uw: dist(m[uw[0]], m[uw[1]]))
-                d = bend_deg(m[far[0]], m[far[1]], m[z], s_)
+                d = apart_deg(m[a], m[b], s_)
+                if not within_margin(d):
+                    d = off_line_deg(m[z], m[a], m[b], s_)
                 best = d if best is None else max(best, d)
+                break
     if best is None:
         return None
     x, a, b = trip if ask is None else [trip[i] for i in (ask, (ask + 1) % 3, (ask + 2) % 3)]
@@ -900,7 +927,7 @@ def side(p, a, b):
     c = cross(sub(b, a), sub(p, a))
     if abs(c) >= EPS and READING["log"] is not None:
         # its boundary is p on the line ab, measured as that reading is
-        # (note 64 J2; note 73 P2)
+        # (note 64 J2; note 74 Q2)
         held = _through_known_line((a, b, p), 2, READING["scale"] or 1.0)
         _read("side of a line", _gap_deg(_off_line(a, b, p)) if held is None else held, (a, b, p))
     return 0 if abs(c) < EPS else (1 if c > 0 else -1)
@@ -1208,7 +1235,7 @@ def _area_split_quad(v):
     for i in range(n):
         a, b = P[i], P[(i + 1) % n]
         # each end's place off the side's line, measured as that reading is
-        # (note 73 P2)
+        # (note 74 Q2)
         held = [_through_known_line((a, b, xy(e)), 2, READING["scale"] or 1.0) for e in (p, q)]
         _read("a cut inside the figure", max(_gap_deg(_off_line(a, b, xy(e))) if h is None else h for e, h in zip((p, q), held)),
               (a, b, xy(p), xy(q)))

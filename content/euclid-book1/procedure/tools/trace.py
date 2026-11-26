@@ -43,8 +43,10 @@ class Trace:
         for i, x in enumerate(ks):
             for y in ks[:i]:
                 # given points at one place: the family gives the place one
-                # name (note 60 E2; trace review 6 M3)
-                assert not P.same_place(self.coords[x], self.coords[y]), f"the given points {y} and {x} are at one place"
+                # name (note 60 E2; trace review 6 M3), so a draw that puts
+                # two there is outside the box, by reading (a) (note 65 K1)
+                if P.same_place(self.coords[x], self.coords[y]):
+                    raise P.OutsideBox(f"the given points {y} and {x} are at one place")
         self.scope = scope    # inside a supposition (note 51): no numeric guard
         # the points the statement puts on one straight line, stated as given
         # facts in the order they lie (note 61 F2; trace review 9 S6)
