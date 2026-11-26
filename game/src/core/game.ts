@@ -61,6 +61,27 @@ export function nextDayStartMs(ms: number): number {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime();
 }
 
+/**
+ * The memory model's day lattice (planner.ts SimState, sim/mastery_sim.py): the
+ * local calendar date of `ms` as a whole day number, so ages between practice
+ * days are whole numbers of days, daylight-saving changes included (note 49's
+ * prefix continuation needs integer ages).
+ */
+export function latticeDay(ms: number): number {
+  const d = new Date(ms);
+  return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY_MS;
+}
+/** The local midnight that starts lattice day `day`. */
+export function latticeMs(day: number): number {
+  const d = new Date(Math.floor(day) * DAY_MS);
+  return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()).getTime();
+}
+/** Now on the lattice: today's day number plus the share of the local day gone. */
+export function nowLattice(g: GameState): number {
+  const now = nowMs(g), a = dayStartMs(now);
+  return latticeDay(now) + (now - a) / (nextDayStartMs(now) - a);
+}
+
 export function dayKey(ms: number): string {
   const d = new Date(ms);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -124,7 +145,7 @@ function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameS
   // The day is planned as of its start (local midnight), whenever the player
   // first opens it: the plan is then a function of the state and the day
   // alone, so researchDays can replay it exactly before the day comes.
-  const t = dayStartMs(nowMs(g)) / DAY_MS;
+  const t = latticeDay(nowMs(g));
   const budget = assumedBudget(g, key);
   const price = priceAt(rateOf(g.mem), meanLessonMin(nodes));
   const st = SimState.from(model, g.mem, t);
@@ -141,14 +162,15 @@ function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameS
     ? (courseSchedule(model, budget).regime === "rotate" ? "equal-gain bias loss uncertified" : "equal-gain bias loss has no finite general bound")
     : plan.biasLossLog2Upper === -Infinity ? "bias loss 0 node-days" : `bias loss ≤ 2^${plan.biasLossLog2Upper} node-days`;
   const note = `plan ${plan.candidate}: ${day.reviews.length} reviews, ${day.lessonSlots} lessons, budget ${budget.toFixed(0)} min. `
-    + `Daily model at this budget: gain loss ≤ ${plan.gainLossUpper} nodes, ${bias}.`;
+    + `Daily model at this budget: gain loss ≤ ${plan.gainLossUpper} nodes, ${bias}`
+    + (plan.leaves === "prefix" ? " (note 49 Q1(c) summed slack; leaves scored by the prefix midpoint, undiscounted)." : ".");
   return { ...g, day, doneReviews: [], lessonsDone: 0, events: [...g.events, { t, kind: "day", note }] };
 }
 
 /** The player keeps going after the day's plan: replan with one more standard day's minutes. */
 export function studyMore(g: GameState, nodes: Node[], model: Model): GameState {
   if (!g.day) return g;
-  const t = dayStartMs(nowMs(g)) / DAY_MS;
+  const t = latticeDay(nowMs(g));
   const st = SimState.from(model, g.mem, t);
   const plan = planDay(model, st, TUNING.standardDayMin, Math.floor(t * 1000) % 100000 + g.day.rounds);
   // A unit already practised today is not practised again today (as in the simulator).
@@ -209,7 +231,8 @@ export function buy(g: GameState, n: Node): GameState {
  * and the research countdown's replay does not depend on it.
  */
 function practiceDay(g: GameState): { at: number; stamp: number } {
-  return { at: dayStartMs(nowMs(g)) / DAY_MS, stamp: nextDayStartMs(nowMs(g)) / DAY_MS };
+  const at = latticeDay(nowMs(g));
+  return { at, stamp: at + 1 };
 }
 
 /** Apply one task's items to the units not yet practised today: in order, at their standard
@@ -265,10 +288,10 @@ export function finishReview(g: GameState, n: Node, outs: Outcome | Outcome[]): 
 export function researchFill(g: GameState, n: Node): number {
   const m = g.mem[n.unit];
   if (!m) return 0;
-  return Math.min(1, Math.max(0, (nowDays(g) - m.last) / m.s));
+  return Math.min(1, Math.max(0, (nowLattice(g) - m.last) / m.s));
 }
 
-export const recallOf = (g: GameState, u: string) => unitRecall(g.mem, u, nowDays(g));
+export const recallOf = (g: GameState, u: string) => unitRecall(g.mem, u, nowLattice(g));
 
 /** What a task pays if it goes well, shown before the player starts it (rewards are never opaque).
  *  coins: the harvest it funds; perDay: how much more a standard study day then earns. */
@@ -336,7 +359,7 @@ export function* researchForecast(g: GameState, nodes: Node[], model: Model): Ge
     if (nodes.every((n) => h.sites[n.id] !== "built" || out.has(n.id))) return out;
     h = completeToday(h, nodes);
   }
-  const rest = nextReviewDays(model, SimState.from(model, h.mem, nowDays(h)), h.day?.budget ?? TUNING.standardDayMin, [], S_MAX);
+  const rest = nextReviewDays(model, SimState.from(model, h.mem, latticeDay(nowMs(h))), h.day?.budget ?? TUNING.standardDayMin, [], S_MAX);
   for (const [i, d] of rest) if (!out.has(nodes[i].id)) out.set(nodes[i].id, PLANNER_HORIZON_DAYS + d);
   return out;
 }
@@ -353,5 +376,5 @@ export function researchDays(g: GameState, nodes: Node[], model: Model): Map<str
 /** Days until a built building's unit reaches the recall target (0 when there). */
 export function researchDue(g: GameState, n: Node): number {
   const m = g.mem[n.unit];
-  return m ? Math.max(0, m.last + m.s - nowDays(g)) : Infinity;
+  return m ? Math.max(0, m.last + m.s - nowLattice(g)) : Infinity;
 }

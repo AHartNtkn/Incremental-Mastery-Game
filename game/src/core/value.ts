@@ -17,8 +17,10 @@
 // equals the 180-day evaluation length of note 10. Note 46 makes the
 // objective gain, then bias (Blackwell), so δ is only a computational device;
 // note 48's resolution rules out an all-state safe discount. The day log
-// records the course guarantees of note 49. Its hold-regime endpoint
-// ratios exceed ten, so the rollout scores retain the provisional discount.
+// records the course guarantees of note 49. In regime H the rollout instead
+// sums undiscounted days (rDayFlat) and scores its leaf with note 49's prefix
+// midpoint (prefix.ts), whose ratios meet the factor-of-ten target (decision
+// 2026-11-26 "Problem 49 answered"); the discount stays only below it.
 
 import { RHO, S0, S_MAX, recall, sLapse, sSuccess } from "./memory";
 import { frontier, nodeLearned, readiness, type Model, type SimState } from "./planner";
@@ -29,12 +31,15 @@ export const BETA = Math.exp(-DELTA);
 const B_DAY = (1 - BETA) / DELTA; // discount mass of one day
 const Z = (BETA * RHO) / (1 - BETA * (1 - RHO));
 
+/** The midpoint of cell c, in cell widths from the start (the midpoint rule). */
+const cellMid = (c: number) => c + 0.5;
+
 /** ∫_{t0}^{t1} e^{-δt} f(t) dt by equal discount-mass cells (midpoint rule); t1 may be Infinity. */
 export function discInt(f: (t: number) => number, t0: number, t1: number, cells = CELLS): number {
   const w0 = Math.exp(-DELTA * t0), w1 = t1 === Infinity ? 0 : Math.exp(-DELTA * t1);
   const dw = (w0 - w1) / cells;
   let s = 0;
-  for (let c = 0; c < cells; c++) s += f(-Math.log(w0 - (c + 0.5) * dw) / DELTA);
+  for (let c = 0; c < cells; c++) s += f(-Math.log(w0 - cellMid(c) * dw) / DELTA);
   return (s * dw) / DELTA;
 }
 
@@ -59,6 +64,20 @@ function nodeInt(m: Model, st: SimState, i: number, j: number): number {
 export function rDay(m: Model, st: SimState): number {
   let v = 0;
   for (let i = 0; i < m.N; i++) if (nodeLearned(m, st, i)) v += nodeInt(m, st, i, 1);
+  return v;
+}
+
+/** The coming day's reward without discount: Σ over learned nodes of ∫_0^1 ∏_{u∈K} r_u(age + t) dt (midpoint rule, CELLS cells). */
+export function rDayFlat(m: Model, st: SimState, cells = CELLS): number {
+  let v = 0;
+  for (let i = 0; i < m.N; i++) {
+    if (!nodeLearned(m, st, i)) continue;
+    for (let c = 0; c < cells; c++) {
+      let p = 1;
+      for (const u of m.K[i]) p *= recall(st.s[u], st.t - st.last[u] + cellMid(c) / cells);
+      v += p / cells;
+    }
+  }
   return v;
 }
 
