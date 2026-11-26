@@ -1437,3 +1437,40 @@ write path per derived artefact, with its provenance in a ledger).
   parameters, and 19 are stopgaps (δ among them). Nothing separated the three kinds.
 
 **Governs:** docs/theory/certificates/pipeline.json; game/pipeline.json; game/tools/constants.py; game/constants.inputs.json; game/src/core/constants.generated.ts; procedure/coverage.json (stub DAG claim)
+
+## 2026-11-26. Core modules type no number outside the generated constants (literals gate)
+
+**Who:** Claude, the "Generate game constants from research" thread (builder of game-constants), on the coordinator's push-back to the T7/T8 residual; applying CLAUDE.md rule 12 and docs/workflow-correction.md W2, W6
+
+**What.** - `game/pipeline.json` gets a gate stage, `literals` (`game/tools/literals.py`). It refuses any
+  numeric literal in `game/src/core/*.ts` or `game/src/content/schema.ts` that is neither in
+  the generated constants nor listed in `game/literals.allow.json`. Each entry in that list
+  gives the file, the literal, how many times it may occur, and the reason it is not a
+  constant. A literal with no entry, or with more uses than its entry allows, is refused. So
+  is an entry with no reason, or one that matches fewer uses than it claims, so the list
+  cannot go stale.
+- The allowed kinds are: 0 and 1 as identities; unit conversions; float tolerances; FSRS
+  weight indices; the mulberry32 constants; seed derivation; and coefficients of proved bounds
+  inside the function that implements each bound, citing its note (49's 1/(1 + 3P) and
+  hundredths rounding, 48's 18C, 49's day-log exponents).
+- The sweep turned up three numbers that are choices, not identities. Each moved to the
+  constants stage:
+  - `lesson.ts`'s 2 is now `LESSON_AGREEING_SCORED`. The verdict rule is the same.
+  - `review.ts`'s 30 bisection steps are now `LAMBDA_BISECTIONS` (provisional, choice 12).
+  - `game.ts`'s 7 recent days are now `RECENT_DAYS` (provisional, choice 5).
+- Tests in `game/tools/test_constants.py` check that comments and strings are skipped, that
+  unlisted, excess, stale and unexplained entries are refused, and that the current core
+  passes.
+
+**Why.** The T7/T8 entry gave "a new literal typed into a core module is not refused" as a residual.
+The coordinator pointed out that this leaves the wrong act easy (W2, W6), and it can be
+refused. Refusing the act is preferred over relying on review.
+
+Residual (W9): the gate refuses when it runs. `verify --commit` currently reports a stale gate
+only as a warning. Refusing it at commit would need a change to the verifier, which is the
+pipeline builder's tool. Until then, review catches an unrun gate.
+
+The kind of check (note 56 §3): this is a refusal at the point of the act, and the allowlist
+records a judgment for each entry. It does not check its own outputs.
+
+**Governs:** game/pipeline.json (literals gate); game/tools/literals.py; game/literals.allow.json

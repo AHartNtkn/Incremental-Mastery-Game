@@ -1,0 +1,215 @@
+{
+ "about": "Numeric literals allowed in the game's core modules (game/tools/literals.py). Each entry gives the file ('*' for every file), the literal as written, how many times it may occur in that file (null with '*'), and why it is not a constant: an identity, a unit conversion, a float tolerance, an index into a sourced table, a published algorithm's constant, or a coefficient of a proved bound inside the function that implements it, citing the note. Any other number goes to constants.inputs.json. Changing this list is reviewed with the game-constants tool.",
+ "allow": [
+  {
+   "file": "*",
+   "literal": "0",
+   "count": null,
+   "reason": "Zero: initial values, indices, comparisons with zero. Not a quantity any rule or choice sets."
+  },
+  {
+   "file": "*",
+   "literal": "1",
+   "count": null,
+   "reason": "One: identities (1 - r, 1 + x), increments, the first index. Not a quantity any rule or choice sets."
+  },
+  {
+   "file": "src/core/course-schedule.ts",
+   "literal": "2",
+   "count": 4,
+   "reason": "Note 49 rotation: each basket is followed by a rest day, so the period is two days per basket; phase parity picks review or rest."
+  },
+  {
+   "file": "src/core/course-schedule.ts",
+   "literal": "100",
+   "count": 3,
+   "reason": "Note 49's lower log bound floor(100 N1 / (1 + 3P)) / 100 for P > 6: rounding to hundredths, part of the stated bound (the per-incidence scale is ROTATE_INCIDENCE_SCALE)."
+  },
+  {
+   "file": "src/core/course-schedule.ts",
+   "literal": "3",
+   "count": 1,
+   "reason": "Note 49: R(1/20, P) >= 1/(1 + 3P) for P > 6, the coefficient of the proved bound."
+  },
+  {
+   "file": "src/core/economy.ts",
+   "literal": "1e-12",
+   "count": 3,
+   "reason": "Floating-point tolerance on event times in the exact ripening loop."
+  },
+  {
+   "file": "src/core/economy.ts",
+   "literal": "1e-9",
+   "count": 3,
+   "reason": "Floating-point tolerance on a batch's remaining amount."
+  },
+  {
+   "file": "src/core/economy.ts",
+   "literal": "1e-6",
+   "count": 1,
+   "reason": "Floating-point tolerance on a full storehouse."
+  },
+  {
+   "file": "src/core/game.ts",
+   "literal": "86_400_000",
+   "count": 1,
+   "reason": "Milliseconds per day: a unit conversion."
+  },
+  {
+   "file": "src/core/game.ts",
+   "literal": "1440",
+   "count": 1,
+   "reason": "Minutes per day: a unit conversion."
+  },
+  {
+   "file": "src/core/game.ts",
+   "literal": "2",
+   "count": 2,
+   "reason": "Date formatting: two-digit month and day."
+  },
+  {
+   "file": "src/core/game.ts",
+   "literal": "1000",
+   "count": 2,
+   "reason": "Seed derivation for the planner's random numbers: time in thousandths of a day."
+  },
+  {
+   "file": "src/core/game.ts",
+   "literal": "100000",
+   "count": 2,
+   "reason": "Seed derivation: keeps the seed in a small integer range."
+  },
+  {
+   "file": "src/core/game.ts",
+   "literal": "1e-6",
+   "count": 2,
+   "reason": "Floating-point tolerance on affordability."
+  },
+  {
+   "file": "src/core/hold-certificate.ts",
+   "literal": "2",
+   "count": 4,
+   "reason": "Note 49 day-log bound: doubling stages, the age-one success exponent j/2, the base-two logarithm."
+  },
+  {
+   "file": "src/core/hold-certificate.ts",
+   "literal": "4",
+   "count": 5,
+   "reason": "Note 49 day-log bound: a first fractional-age lapse keeps min(S, 1)/4; R(S, 1) >= 2^(-4 - i/2) below the floor; the 4 + j/2 acquisition exponent."
+  },
+  {
+   "file": "src/core/memory.ts",
+   "literal": "8",
+   "count": 1,
+   "reason": "FSRS-4.5 weight index w8 (growth), into the sourced W."
+  },
+  {
+   "file": "src/core/memory.ts",
+   "literal": "9",
+   "count": 1,
+   "reason": "FSRS-4.5 weight index w9 (stability decay of growth)."
+  },
+  {
+   "file": "src/core/memory.ts",
+   "literal": "10",
+   "count": 1,
+   "reason": "FSRS-4.5 weight index w10 (retrievability term of growth)."
+  },
+  {
+   "file": "src/core/memory.ts",
+   "literal": "11",
+   "count": 2,
+   "reason": "FSRS-4.5 weight index w11 (lapse scale), and the 11 - D difficulty factor of the FSRS-4.5 success update."
+  },
+  {
+   "file": "src/core/memory.ts",
+   "literal": "12",
+   "count": 1,
+   "reason": "FSRS-4.5 weight index w12 (lapse difficulty exponent)."
+  },
+  {
+   "file": "src/core/memory.ts",
+   "literal": "13",
+   "count": 2,
+   "reason": "FSRS-4.5 weight index w13 (lapse stability exponent)."
+  },
+  {
+   "file": "src/core/memory.ts",
+   "literal": "14",
+   "count": 1,
+   "reason": "FSRS-4.5 weight index w14 (lapse retrievability term)."
+  },
+  {
+   "file": "src/core/planner.ts",
+   "literal": "15",
+   "count": 1,
+   "reason": "mulberry32 PRNG shift constant (the published algorithm)."
+  },
+  {
+   "file": "src/core/planner.ts",
+   "literal": "7",
+   "count": 1,
+   "reason": "mulberry32 PRNG shift constant."
+  },
+  {
+   "file": "src/core/planner.ts",
+   "literal": "61",
+   "count": 1,
+   "reason": "mulberry32 PRNG multiplier constant."
+  },
+  {
+   "file": "src/core/planner.ts",
+   "literal": "14",
+   "count": 1,
+   "reason": "mulberry32 PRNG shift constant."
+  },
+  {
+   "file": "src/core/planner.ts",
+   "literal": "4294967296",
+   "count": 1,
+   "reason": "2^32: mulberry32 maps a 32-bit integer to [0, 1)."
+  },
+  {
+   "file": "src/core/planner.ts",
+   "literal": "1000",
+   "count": 1,
+   "reason": "Seed derivation: distinct streams per candidate (common random numbers)."
+  },
+  {
+   "file": "src/core/planner.ts",
+   "literal": "2",
+   "count": 3,
+   "reason": "Note 48 singleton rule: a success must double S, the base-two exponent (2 + j); and the terminal value V = (L + U) / 2 of note 41 §3."
+  },
+  {
+   "file": "src/core/planner.ts",
+   "literal": "18",
+   "count": 1,
+   "reason": "Note 48 singleton bias bound: the 18 C term of the expected time to a fresh cap."
+  },
+  {
+   "file": "src/core/review.ts",
+   "literal": "2",
+   "count": 2,
+   "reason": "Bisection midpoint; 2^(units x items) records in a tree."
+  },
+  {
+   "file": "src/core/review.ts",
+   "literal": "1440",
+   "count": 1,
+   "reason": "Minutes per day: a unit conversion."
+  },
+  {
+   "file": "src/core/review.ts",
+   "literal": "1e-12",
+   "count": 3,
+   "reason": "Floating-point tolerance in the value-of-information comparison."
+  },
+  {
+   "file": "src/core/value.ts",
+   "literal": "0.5",
+   "count": 1,
+   "reason": "Midpoint rule: each quadrature cell is evaluated at its middle."
+  }
+ ]
+}

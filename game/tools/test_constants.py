@@ -90,3 +90,29 @@ class Refusals(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Literals(unittest.TestCase):
+    """game/tools/literals.py: the gate refuses a number typed into a core module."""
+    def setUp(self):
+        spec = importlib.util.spec_from_file_location("literals", HERE / "literals.py")
+        self.L = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.L)
+
+    def test_comments_and_strings_are_not_code(self):
+        src = 'const a = 0; // 42\n/* 7 */ const s = "9" + `x ${3} y 5`;'
+        self.assertEqual(sorted(self.L.NUM.findall(self.L.code_only(src))), ["0", "3"])
+
+    def test_refuses_unlisted_and_excess(self):
+        allow = [{"file": "*", "literal": "0", "count": None, "reason": "r"},
+                 {"file": "a.ts", "literal": "4", "count": 1, "reason": "r"}]
+        self.assertEqual(self.L.problems({"a.ts": {"0": 9, "4": 1}}, allow), [])
+        self.assertTrue(self.L.problems({"a.ts": {"4": 2}}, allow))
+        self.assertTrue(self.L.problems({"a.ts": {"4": 1, "42": 1}}, allow))
+
+    def test_refuses_stale_or_unexplained_entries(self):
+        self.assertTrue(self.L.problems({"a.ts": {}}, [{"file": "a.ts", "literal": "4", "count": 1, "reason": "r"}]))
+        self.assertTrue(self.L.problems({}, [{"file": "*", "literal": "0", "count": None, "reason": ""}]))
+
+    def test_the_core_modules_pass(self):
+        self.assertEqual(self.L.problems(self.L.found(), json.loads(self.L.ALLOW.read_text())["allow"]), [])

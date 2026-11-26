@@ -18,7 +18,7 @@
 import type { LogEntry } from "../../../interfaces/src/engine/types";
 import type { Node } from "../content/schema";
 import type { Outcome } from "./game";
-import { MAX_SCORED, P_STAR } from "./constants.generated";
+import { LESSON_AGREEING_SCORED as AGREE, MAX_SCORED, P_STAR } from "./constants.generated";
 
 // P_STAR = C_P / (C_P + C_F) and MAX_SCORED = 2a - 1 are derived by the game-constants stage.
 export { MAX_SCORED, P_STAR };
@@ -30,9 +30,10 @@ export function voteOf(node: Node, pass: boolean, log: LogEntry[]): boolean {
 
 /** "pass" | "fail" once decided, "more" while another scored item is needed. */
 export function lessonVerdict(votes: boolean[]): "pass" | "fail" | "more" {
-  if (votes.length < 2) return "more";
-  if (votes.length === 2) return votes[0] === votes[1] ? (votes[0] ? "pass" : "fail") : "more";
-  return votes.filter(Boolean).length >= 2 ? "pass" : "fail";
+  const yes = votes.filter(Boolean).length, no = votes.length - yes;
+  if (yes >= AGREE) return "pass";
+  if (no >= AGREE) return "fail";
+  return "more";
 }
 
 /** One memory update per unit for the whole lesson (all items share one timestamp): a unit fails if it failed on any item. */

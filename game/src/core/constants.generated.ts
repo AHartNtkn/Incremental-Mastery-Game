@@ -63,6 +63,12 @@ export const MA_TARGET_HIGH = 0.95;
 /** provisional: PROVISIONAL (game/README.md choice 5). Readiness below which a candidate policy reviews a weak prerequisite instead of a lesson. The decision 'Lesson offers, pass rules, the base and standard durations follow notes 41–44' says no result supports this cutoff and removed it from the lesson offer; it survives only inside the candidate policies. Source: docs/decisions.md. */
 export const MA_MIN_READINESS = 0.45;
 
+/** provisional: PROVISIONAL (game/README.md choice 12). Bisection steps for the minute price lambda of note 41 §2 equation (6) (a computational limit of the review-length rule). Source: game/README.md. */
+export const LAMBDA_BISECTIONS = 30;
+
+/** provisional: PROVISIONAL (game/README.md choice 5). Days of recent study the planner averages for the day's budget ('How it plays': the study time of your recent days); prototype-blockers 3 recommends a player-set goal instead. Source: game/README.md. */
+export const RECENT_DAYS = 7;
+
 /** provisional: PROVISIONAL (game/README.md choice 12). Declared computational limit of the review-length rule: first dates up to 14 days. Source: game/README.md. */
 export const FIRST_DATES = 14;
 
@@ -121,4 +127,4 @@ export const TUNING = {
 } as const;
 
 /** Every constant marked provisional above. */
-export const PROVISIONAL = ["CELLS", "COINS", "DELTA", "FIRST_DATES", "MAX_LEAVES", "MA_MIN_READINESS", "MA_TARGET", "MA_TARGET_HIGH", "MA_TARGET_LOW", "PLANNER_HORIZON_DAYS", "PLANNER_ROLLOUTS", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "TUNING.freedShare", "TUNING.priceLessons", "TUNING.ripenDays", "TUNING.standardDayMin", "TUNING.startBuildings", "TUNING.storeBuildings"] as const;
+export const PROVISIONAL = ["CELLS", "COINS", "DELTA", "FIRST_DATES", "LAMBDA_BISECTIONS", "MAX_LEAVES", "MA_MIN_READINESS", "MA_TARGET", "MA_TARGET_HIGH", "MA_TARGET_LOW", "PLANNER_HORIZON_DAYS", "PLANNER_ROLLOUTS", "RECENT_DAYS", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "TUNING.freedShare", "TUNING.priceLessons", "TUNING.ripenDays", "TUNING.standardDayMin", "TUNING.startBuildings", "TUNING.storeBuildings"] as const;

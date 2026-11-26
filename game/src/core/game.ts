@@ -6,7 +6,7 @@ import { capacity, priceAt, rateOf, ripen, TUNING, type Purse } from "./economy"
 import { Model, SimState, frontier, offerNodes, planDay } from "./planner";
 import { chooseReviewTree, minutePrice, type ReviewTree } from "./review";
 import { courseSchedule } from "./course-schedule";
-import { STUB_LESSON_MIN } from "./constants.generated";
+import { RECENT_DAYS, STUB_LESSON_MIN } from "./constants.generated";
 import type { Node } from "../content/schema";
 
 export const DAY_MS = 86_400_000;
@@ -72,7 +72,7 @@ export const isBuilt = (g: GameState, n: Node) => g.sites[n.id] === "built";
 
 /** The study budget the planner assumes: mean of recent study days, 15 minutes for a new player. */
 export function assumedBudget(g: GameState, today: string): number {
-  const days = Object.entries(g.minutes).filter(([k, v]) => k < today && v > 0).sort(([a], [b]) => (a < b ? -1 : 1)).slice(-7);
+  const days = Object.entries(g.minutes).filter(([k, v]) => k < today && v > 0).sort(([a], [b]) => (a < b ? -1 : 1)).slice(-RECENT_DAYS);
   if (!days.length) return TUNING.standardDayMin;
   return Math.max(TUNING.standardDayMin, days.reduce((a, [, v]) => a + v, 0) / days.length);
 }

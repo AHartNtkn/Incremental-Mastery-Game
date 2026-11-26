@@ -1,14 +1,54 @@
 {
  "pipeline": "game",
- "about": "The game's derived files (docs/audit-workflow-tools.md T8; CLAUDE.md rule 12; note 66). Commands run from game/. constants.generated.ts is written only by `python3 procedure/pipeline.py run game constants`; core modules import their constants from it and type none themselves. Its chosen inputs are constants.inputs.json (sourced values, and provisional stopgaps tied to a game/README.md choice); its derived values are computed by tools/constants.py from those and from the research certificates' transcripts, which must be current in the research ledger. This file is in the kernel (procedure/kernel.json, subject class).",
+ "about": "The game's derived files (docs/audit-workflow-tools.md T8; CLAUDE.md rule 12; note 66). Commands run from game/. constants.generated.ts is written only by `python3 procedure/pipeline.py run game constants`; core modules import their constants from it and type none themselves. Its chosen inputs are constants.inputs.json (sourced values, and provisional stopgaps tied to a game/README.md choice); its derived values are computed by tools/constants.py from those and from the research certificates' transcripts, which must be current in the research ledger. The literals gate refuses any other number typed into a core module (tools/literals.py, literals.allow.json). This file is in the kernel (procedure/kernel.json, subject class).",
  "stages": [
-  {"id": "constants", "governs": "CLAUDE.md rule 12; game/README.md 'Choices made here'; notes 41, 42, 49 (the derivations in tools/constants.py)",
-   "run": [["python3", "tools/constants.py"]],
-   "inputs": ["constants.inputs.json", "tools/constants.py", "README.md",
-              "/docs/theory/certificates/runs/49-course-bounds.out", "/procedure/verify.py"],
-   "outputs": ["src/core/constants.generated.ts"]}
+  {
+   "id": "constants",
+   "governs": "CLAUDE.md rule 12; game/README.md 'Choices made here'; notes 41, 42, 49 (the derivations in tools/constants.py)",
+   "run": [
+    [
+     "python3",
+     "tools/constants.py"
+    ]
+   ],
+   "inputs": [
+    "constants.inputs.json",
+    "tools/constants.py",
+    "README.md",
+    "/docs/theory/certificates/runs/49-course-bounds.out",
+    "/procedure/verify.py"
+   ],
+   "outputs": [
+    "src/core/constants.generated.ts"
+   ]
+  },
+  {
+   "id": "literals",
+   "gate": true,
+   "governs": "CLAUDE.md rule 12; decision 'Research certificates and game constants are written by stages (T7, T8)': no numeric literal in a core module except a generated constant or an allowlisted one with its reason",
+   "run": [
+    [
+     "python3",
+     "tools/literals.py"
+    ]
+   ],
+   "inputs": [
+    "src/core/*.ts",
+    "!src/core/*.test.ts",
+    "src/content/schema.ts",
+    "literals.allow.json",
+    "tools/literals.py"
+   ],
+   "outputs": []
+  }
  ],
  "reviews": [
-  {"id": "constants-review", "of": ["constants"], "governs": "docs/workflow-correction.md W8: the game-constants reviewer checks each derivation against its note and each stopgap against its README choice"}
+  {
+   "id": "constants-review",
+   "of": [
+    "constants"
+   ],
+   "governs": "docs/workflow-correction.md W8: the game-constants reviewer checks each derivation against its note and each stopgap against its README choice"
+  }
  ]
 }

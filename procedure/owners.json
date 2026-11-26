@@ -50,7 +50,7 @@
    "builder": "Generate game constants from research (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVXQ54U2KLsdV9Y49PwgAkJR)", "reviewer": null,
    "note": "Assigned by the coordinator (T7). The certificate scripts and witness files in docs/theory/certificates/ are research inputs: the stages run them and never rewrite them. Runs through the pipeline registry (procedure/pipelines.json). sim/ is recorded evidence, not declared (sim/README.md)."},
   {"id": "game-constants", "stages": ["game/constants"],
-   "files": ["game/pipeline.json", "game/tools/constants.py", "game/tools/test_constants.py", "game/constants.inputs.json"],
+   "files": ["game/pipeline.json", "game/tools/constants.py", "game/tools/literals.py", "game/tools/test_constants.py", "game/constants.inputs.json", "game/literals.allow.json"],
    "governs": "CLAUDE.md rule 12; game/README.md 'Choices made here'; notes 13, 41-44, 48, 49; docs/audit-workflow-tools.md T8", "status": "built",
    "builder": "Generate game constants from research (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVXQ54U2KLsdV9Y49PwgAkJR)", "reviewer": null,
    "note": "Assigned by the coordinator (T8). Writes game/src/core/constants.generated.ts. Depends on T7."},

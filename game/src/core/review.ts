@@ -24,7 +24,7 @@
 import { recall, sLapse, sSuccess } from "./memory";
 import { BETA, DELTA, discInt } from "./value";
 import { nodeLearned, type Model, type SimState } from "./planner";
-import { FIRST_DATES, MAX_LEAVES } from "./constants.generated";
+import { FIRST_DATES, LAMBDA_BISECTIONS, MAX_LEAVES } from "./constants.generated";
 
 export { FIRST_DATES, MAX_LEAVES };
 
@@ -94,7 +94,7 @@ export function minutePrice(m: Model, st: SimState, budget: number): number {
     }, 0);
   if (spend(0) <= CB) return 0;
   let lo = 0, hi = learned.length / (DELTA * CB);
-  for (let it = 0; it < 30; it++) {
+  for (let it = 0; it < LAMBDA_BISECTIONS; it++) {
     const mid = (lo + hi) / 2;
     if (spend(mid) > CB) lo = mid;
     else hi = mid;
