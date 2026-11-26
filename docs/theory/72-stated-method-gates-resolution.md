@@ -61,13 +61,11 @@ checker on the answer (§7.14 item 1). The routes it admits are fixed by
 the task itself. The task may state the method ("find the length by
 writing a difference equation") as part of its givens. Then:
 
-- **Its stored trace is one method.** That method's route, without the
-  plan decisions the statement settles. Those decisions are givens now,
-  not commits. This is not "supplying a decision" in the sense of §7.16
-  item 10, which forbids a gate interface fixing a decision that its own
-  problem's trace makes. Here the problem is different and its trace has
-  no such decision. Nor is it shrinking the method (§7.16 item 7): the
-  stated method's steps are all there.
+- **Its stored trace is one method,** the stated method's trace exactly
+  as the family's solver writes it, plan decisions included. The player
+  still commits each plan decision: the statement makes the right pick
+  readable, and nothing is supplied (§7.16 item 10), dropped or merged
+  (§7.16 item 7).
 - **It forces its method** (note 35 L2 item 2). Every other method's
   route is refused by the interface (§7.16 rule 11, "or the interface
   refuses it"), so d₋ = ∞ and d₊ < ∞.
@@ -102,11 +100,11 @@ For a family F whose bank realizations all fail §7.15 item 1 on w:
    exists, add the least such instance, in dag.py's order of
    realizations, to the bank as a realization of F.
 2. Otherwise, take each method key that F's draws admit. The key is the
-   sequence of plan decisions (choice steps whose production picks a
-   taught method, `meth`) on the method's route. For each key, the
+   sequence of the method's plan picks: the choices where more than one
+   taught method applies (`Trace.pick`, `taken` in grade 4's teacher). For each key, the
    stated-method realization is F's draw restricted to instances that
-   admit the key. Its givens add the stated plan, and its solver stores
-   that method alone without the plan decisions. Add the least one, by
+   admit the key. Its givens add the stated plan (the words of its plan
+   picks, in order), and its solver stores that method's trace alone. Add the least one, by
    dag.py's order, as a generated family F@key, declared `same_task` F,
    with its parameter certificate (§7.18 rule 12) over its own Θ.
 3. If neither exists, F cannot ship on the DAG contract (L2 items 1 and
