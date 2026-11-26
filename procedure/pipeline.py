@@ -491,6 +491,64 @@ def classify(cls, pattern, because, remove=False):
           (f"; now bless {new}" if new and not remove else ""))
 
 
+def preview(subject, family, out=None):
+    """Render one family's items from the current inputs, for a look (decision 'A family's items can be
+    previewed without a pipeline run'). The subject declares the commands in pipeline.json:
+
+        "preview": {"run": [[cmd, ...], ...], "governs": "...", "note": "..."}
+
+    with '{family}' and '{out}' substituted ('{out}' is an empty folder for the images). They run in a
+    scratch copy of the working tree (tracked and untracked files, node_modules linked), so nothing they
+    write reaches the repository, a ledger or a derived file; the write path is unchanged. The images
+    are copied to `out` (default a new temporary folder) with preview.json: the subject, family, HEAD,
+    whether the tree differed from HEAD, and each image's hash. Refuses when nothing was rendered."""
+    import shutil, tempfile
+    base, spec = V.pipeline(subject)
+    pv = spec.get("preview")
+    if not pv or not pv.get("run"):
+        reg = ROOT / "procedure/owners.json"
+        owner = next((t.get("builder") for t in (json.loads(reg.read_text())["tools"] if reg.exists() else [])
+                      if f"{subject}/interfaces" in (t.get("stages") or [])), None)
+        sys.exit(f"{subject} declares no preview in pipeline.json; the compile-and-render commands come from the "
+                 f"subject's tools and the item compiler ({owner or 'no builder assigned'})")
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = pathlib.Path(tmp)
+        files = (V.git("ls-files", "-z", "-co", "--exclude-standard") or "").split("\0")
+        for f in filter(None, files):
+            src = ROOT / f
+            if src.is_file():
+                (tmp / f).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, tmp / f)
+            if f.endswith("package.json") and (src.parent / "node_modules").is_dir() and not (tmp / f).parent.joinpath("node_modules").exists():
+                (tmp / f).parent.joinpath("node_modules").symlink_to(src.parent / "node_modules")
+        cbase = tmp / V.rel(base)
+        imgs = tmp / ".preview"
+        imgs.mkdir()
+        for cmd in pv["run"]:
+            cmd = [c.replace("{family}", family).replace("{out}", str(imgs)) for c in cmd]
+            r = subprocess.run(cmd, cwd=cbase, env=dict(os.environ, PIPELINE_PREVIEW=family))
+            if r.returncode != 0:
+                sys.exit(f"{subject} preview {family}: {' '.join(cmd)} exited {r.returncode}; nothing was rendered")
+        got = sorted(p for p in imgs.rglob("*") if p.is_file() and any(p.read_bytes()[:12].startswith(m) for m in IMAGE_MAGIC))
+        if not got:
+            sys.exit(f"{subject} preview {family}: the commands rendered no image into {{out}}")
+        dest = pathlib.Path(out).resolve() if out else pathlib.Path(tempfile.mkdtemp(prefix=f"preview-{subject}-"))
+        dest.mkdir(parents=True, exist_ok=True)
+        shas = {}
+        for p in got:
+            name = p.relative_to(imgs).as_posix().replace("/", "_")
+            shutil.copy2(p, dest / name)
+            shas[name] = V.sha(dest / name)
+        head = (V.git("rev-parse", "HEAD") or "").strip()
+        dirty = bool((V.git("status", "--porcelain") or "").strip())
+        (dest / "preview.json").write_text(json.dumps({"subject": subject, "family": family, "head": head,
+                                                        "tree_differs_from_head": dirty, "images": shas}, indent=1) + "\n")
+    for n in shas:
+        print(dest / n)
+    print(f"{len(shas)} image(s) of {subject}/{family} at {dest} (preview.json records the commit); "
+          "attach one to a look ('## What I saw') by saving it next to the review")
+
+
 def main(argv):
     V.install_hooks()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -507,6 +565,8 @@ def main(argv):
     a = sub.add_parser("review"); a.add_argument("subject"); a.add_argument("review")
     a.add_argument("--verdict", choices=["pass", "fail"], required=True); a.add_argument("--file", required=True)
     a.add_argument("--by", required=True, help="the reviewing thread; refused if it builds the reviewed stages' tool")
+    a = sub.add_parser("preview"); a.add_argument("subject"); a.add_argument("family")
+    a.add_argument("--out", help="folder for the images (default: a new temporary folder)")
     a = sub.add_parser("bless"); a.add_argument("path"); a.add_argument("--because", default="")
     a.add_argument("--remove", action="store_true")
     a = sub.add_parser("classify"); a.add_argument("cls"); a.add_argument("pattern")
@@ -530,6 +590,8 @@ def main(argv):
         review_form(o.subject, o.review)
     elif o.cmd == "review":
         review(o.subject, o.review, o.verdict, o.file, o.by)
+    elif o.cmd == "preview":
+        preview(o.subject, o.family, o.out)
     elif o.cmd == "bless":
         if not o.remove and not o.because:
             sys.exit("--because '<decisions.md heading or file>' is required")

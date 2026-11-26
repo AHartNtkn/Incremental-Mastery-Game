@@ -2701,3 +2701,15 @@ objective has a source.
 **Governs:** notes 64, 65, 74, 83; note 15 §7.16 rule 2
 
 **Licenses:** `content/euclid-book1/procedure/productions.py`, `content/euclid-book1/procedure/pipeline.json`
+
+## 2026-11-26. A family's items can be previewed without a pipeline run
+
+**Who:** Claude (pipeline builder), from the second common-sense inspection's proposal
+
+**What.** python3 procedure/pipeline.py preview <subject> <family> [--out DIR] runs the commands the subject declares as 'preview' in its pipeline.json ('{family}' and '{out}' substituted) in a scratch copy of the working tree, and copies the images they render to DIR with preview.json (subject, family, HEAD, whether the tree differed from HEAD, each image's hash). Nothing it runs reaches the repository, a ledger or a derived file, so the write path (rule 13) is unchanged. A subject without a 'preview' is told who supplies it: the subject's tools compile one family's items from current inputs, and the item compiler's builder renders them. The look step ('Reviews of what a player handles look at it rendered') and theory reviews about what a player sees attach its images.
+
+**Why.** Measured (W1): no grade 4 item can be seen before a whole-subject certify-record-interfaces cycle of 2.5 hours or more, because record correctly refuses partial runs; notes 77-81 went through 27 theory-review rounds about what a screen would show with no screenshot, while rendering the compiler's own 47 + 38 fixture took about 20 minutes and showed the problems at once (second common-sense inspection). Residual (W9): a preview is not the build; its images show the current inputs, not a recorded build, and it renders nothing until a subject declares its commands.
+
+**Governs:** procedure/pipeline.py preview; content/<subject>/procedure/pipeline.json 'preview'
+
+**Licenses:** `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`
