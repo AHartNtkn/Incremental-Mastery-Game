@@ -2839,3 +2839,16 @@ objective has a source.
 **Governs:** procedure/verify.py check_kernel; procedure/pipeline.py bless, preview
 
 **Licenses:** `procedure/verify.py`, `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-11-26. The look's image checks warn, and the status block leaves CLAUDE.md
+
+**Who:** Claude (thread: Find and cut overregulation in the workflow), note 87 R5 and R6, from note 87 review 1 §3; implementation handed to the pipeline tool's builder (W8)
+
+**What.** - R5: pipeline.py look_errors' image checks (image signature, under the review's folder, not a blob in HEAD) print a warning and no longer refuse. The look itself (a screenshot, a description, and a Yes or No to 'Would I be proud of it?', where a No cannot pass) stays a refusal.
+- R6: pipeline.py status --write-claude writes the generated status block to docs/status.md; CLAUDE.md keeps one line linking it, and the edit guard's generated region moves with it. Until the builder lands it, the block stays in CLAUDE.md.
+
+**Why.** Note 87 review 1 §3. R5: the three checks came from pipeline review 10's planted inputs, which R1 makes residuals; the look they serve stays. R6: 84 of the last 400 first-parent commits on main touch CLAUDE.md, 43 of them review or status commits, and concurrent threads resolve conflicts there by hand; the block's one protection, current state on start, is kept by the linked file and by pipeline.py status, the first command rule 13 requires. Residual (W9): a reused or misplaced screenshot is no longer refused; the next reviewer sees the warning in the record.
+
+**Governs:** procedure/pipeline.py look_errors and status --write-claude; procedure/hooks/protect.py GENERATED; CLAUDE.md status section
+
+**Licenses:** `procedure/pipeline.py`, `procedure/verify.py`, `procedure/hooks/protect.py`, `procedure/tests/test_pipeline.py`, `procedure/tests/test_protect.py`
