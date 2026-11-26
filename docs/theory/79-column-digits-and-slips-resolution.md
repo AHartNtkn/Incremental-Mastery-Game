@@ -1,6 +1,6 @@
 # 79. Where a column digit is committed, and what a mis-drop costs
 
-**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/79-column-digits-and-slips-review-1.md) (W1–W5) and [review 2](../reviews/theory/79-column-digits-and-slips-review-2.md) (X1–X3) and [review 3](../reviews/theory/79-column-digits-and-slips-review-3.md) (Y1–Y2) and [review 4](../reviews/theory/79-column-digits-and-slips-review-4.md) (Z1–Z2) and [review 5](../reviews/theory/79-column-digits-and-slips-review-5.md) (AA1–AA2) and [review 6](../reviews/theory/79-column-digits-and-slips-review-6.md) (BB1–BB2). The results in §§2–5 await re-review. Governs: the template and layout for a step whose product the written method writes at a place (note 15 §7.18 rules 8, 10, 11); the slip term s of drag against entry. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/79-column-digits-and-slips-review-1.md) (W1–W5) and [review 2](../reviews/theory/79-column-digits-and-slips-review-2.md) (X1–X3) and [review 3](../reviews/theory/79-column-digits-and-slips-review-3.md) (Y1–Y2) and [review 4](../reviews/theory/79-column-digits-and-slips-review-4.md) (Z1–Z2) and [review 5](../reviews/theory/79-column-digits-and-slips-review-5.md) (AA1–AA2) and [review 6](../reviews/theory/79-column-digits-and-slips-review-6.md) (BB1–BB2) and [review 7](../reviews/theory/79-column-digits-and-slips-review-7.md) (CC1–CC2). The results in §§2–5 await re-review. Governs: the template and layout for a step whose product the written method writes at a place (note 15 §7.18 rules 8, 10, 11); the slip term s of drag against entry. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-11-26. Claude's research. Procedure only. Opened from note 78 §8
 (review 5 U6) so that the two questions note 78 cannot settle have an
@@ -183,9 +183,19 @@ construction:
     answer cell. No working cell and no `copy` is needed;
   - the carry row for `pv.tens`, and the regroup row for `pv.add_ten`
     and `sub.lend`;
-  - otherwise the **working row**. Only these products wait for a later
-    decision, a carry, to settle where their value goes. Only for these
-    is `copy` to the answer cell the missing step (below).
+  - otherwise the **working row**. That includes keys `pv.compose`
+    never reads, such as `round_cards`' `sub.fact` (0 of 10 read on the
+    bank) and the remainders in the division families. Those are not
+    answer digits and need no `copy`. **The missing `copy` belongs only
+    to an occurrence that `pv.compose` reads, under a key it reads only
+    sometimes.** Such an occurrence waits in the working cell for a
+    later decision, a carry, to settle where its value goes (below).
+
+  Who records the rows: the same tools as the counts (next item). For an
+  enumerated certificate, certify.py records each key's row from the
+  instances it solves. For a proof certificate, the proof's cells state
+  each key's row, and a replay refuses an instance whose product lands
+  in a row the cells did not state.
 
   Measured on the bank, as a proxy for Θ: of the 442 chart board commits
   that `pv.compose` reads, 374 are under keys it reads at every
@@ -261,31 +271,55 @@ display, so it shows nothing new. It is not a guard that leaves only the
 correct target (rule 7(c)). After "carry", every tile can be dropped.
 After "no carry", any visible value can be dragged in, not only the sum.
 
-**When the committed outcome is wrong.** In a lesson, the wrong pick is
-shown and refused (theory 69 §4), the player commits the right one, and
-the cell follows it. In a test, the wrong pick is kept, and the cell
-still follows the player's state, never the trace's. Following the trace
-would switch the gesture and tell the player mid-test that the decision
-was wrong (rule 7(c): no display by correctness). Acts in that
-erroneous context decode as follows (resolution of problem 38 §3):
+**When the committed outcome is wrong (review 7 CC1).** In a lesson,
+the wrong pick is shown and refused (theory 69 §4), the player commits
+the right one, and the cell follows it. In a test, the wrong pick is
+kept, and the cell still follows the player's state, never the trace's.
+Following the trace would switch the gesture and tell the player
+mid-test that the decision was wrong (rule 7(c): no display by
+correctness).
 
-- **Wrong "carry"** (for example on a sum of 7). The answer cell takes
-  tiles and the next column's carry cell takes tiles. A tile in the
-  answer cell is an act of `pv.ones` on 7, outside its bounds (10 to 99).
-  It is **accepted, not refused**, and decodes to a wrong product,
-  because the production has no correct value there. A tile in the carry
-  cell is `pv.tens` on 7, decoded the same way. A refusal would itself
-  show that the input is under 10, which is the decision's answer.
-- **Wrong "no carry"** (for example on 15). The answer cell takes a
-  dragged value. Dragging 15 down is a correct `copy` act, but the
-  product it sets, 15 in a one-digit cell, differs from the trace's
-  answer digit 5, so the answer digit's step fails.
-- **The test's verdict.** An item succeeds when the checker accepts the
-  final answer and every step of one stored method is committed (the
-  family's `success` in `translation.json`). A wrong outcome is not that
-  method's step, so the decision's failure already decides the item. The later wrong
-  products add failures to their own steps' records but cannot change
-  the item's verdict, and nothing on the display marks any of them.
+The resolution of problem 38 §3 governs this case: a context reached
+through an erroneous child return is either graded, or an error state
+in which a move is "unavailable or unscored". Theory 69 §4 item 2
+("production-correct but on no alive method is wrong") does not apply.
+It covers a player who took an untraced route, and here the route died
+because of an earlier wrong return. "Unavailable" would leak, because a
+refusal shows the decision was wrong. So the moves stay **available and
+are scored as follows**:
+
+- After a committed wrong outcome, every act is logged and counts toward
+  the item.
+- An act is **unscored for its unit** when its inputs are outside its
+  production's bounds, since then no response is right, which carries no
+  evidence (the converse of TRANSLATE.md §3). It is also unscored when
+  it is production-correct on its actual inputs.
+- Only a production-wrong act within bounds is a failure of its unit.
+- The decision's unit carries the item's failure.
+
+Applied:
+
+- **Wrong "carry" on a sum of 7.** A tile in the answer cell is
+  `pv.ones` on 7, out of bounds, so it is unscored. The same holds for
+  `pv.tens` in the carry cell. A child who then writes 7 and carries 0
+  is recorded as failing only the carry decision.
+- **Wrong "no carry" on 15.** Dragging 15 down is `copy` done right on
+  its actual input, so it is unscored. The trace's `pv.ones` step there
+  is never committed. The blame rule treats a step that was never
+  committed as unobserved, so no unit fails for it. Dragging some other
+  visible value down is a production-wrong `copy` in bounds, a failure
+  of `copy`.
+- **The verdict.** An item succeeds when the checker accepts the final
+  answer and every step of one stored method is committed (the family's
+  `success` in `translation.json`). A wrong outcome is not that method's
+  step, so the decision's failure already decides the item.
+
+**What this needs in the tools.** `game/src/core/blame.ts` records
+"failure on each unit that committed a wrong move", so it needs each log
+entry marked scored or unscored by this rule. The session log
+(`interfaces/src/engine/session.ts`) has to carry that mark. Both are
+changes for their owners, the game tool and the session tool. This note
+does not make them.
 
 The other way, letting every answer cell accept both gestures from the
 start as offers, would score a child who drops the right digit 3 as a
