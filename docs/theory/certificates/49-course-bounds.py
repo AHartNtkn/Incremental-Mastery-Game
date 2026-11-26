@@ -6,9 +6,9 @@ The cap, grid cell ends, FSRS parameters and comparisons are exact decimals.
 """
 
 from bisect import bisect_right
-from decimal import Decimal, ROUND_CEILING, getcontext
+from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, getcontext
 from fractions import Fraction
-from math import ceil
+from math import ceil, comb
 
 getcontext().prec = 36
 
@@ -129,6 +129,87 @@ def verify_first_cap_probability():
     print("First cap before a lapse, C2: probability between", probability.lo, "and", upper.hi)
 
 
+def verify_anchor_trial():
+    """Bound the best first-cap script, including every possible integer test age."""
+    initial, w, b = I("3.7145"), I("0.1367"), I("1.0461")
+    coefficient = growth * (I(11) - I("5.1618"))
+    scale = w * coefficient * b
+    cap_power = cap.power(w)
+
+    def test(s, age):
+        miss = I(age) / (I(9)*s + I(age))
+        raw = s + coefficient*s.power(one-w)*((b*miss).exp()-one)
+        return one-miss, raw.minimum(cap)
+
+    def relaxed(s):
+        return ((s.power(w)-cap_power)/scale).exp()
+
+    # Lower bounds on hazard cost per increment of S^w / scale.
+    edges = [initial.lo]
+    weights = []
+    while edges[-1] < cap.lo:
+        left = I(edges[-1])
+        right = I(min(cap.lo, left.lo*Decimal("1.005")))
+        q_lo = one/(one+I(9)*right)
+        q_hi = one/(one+I(9)*left)
+        x_lo = coefficient*right.power(I(0)-w)*((b*q_lo).exp()-one)
+        weight = ((one/(one-q_lo)).ln()/q_lo) * (b*q_hi/((b*q_hi).exp()-one))
+        weight *= w*x_lo/((one+x_lo).power(w)-one)
+        weight = weight.maximum(one)
+        if weights:
+            weight = weight.minimum(weights[-1])
+        weights.append(I(weight.lo))
+        edges.append(right.lo)
+
+    powers = [I(edge).power(w) for edge in edges]
+    remaining = [I(0)] * len(edges)
+    for i in reversed(range(len(weights))):
+        remaining[i] = remaining[i+1] + weights[i]*(powers[i+1]-powers[i])/scale
+
+    def survival_upper(s):
+        strength = I(s.hi)
+        i = min(bisect_right(edges, strength.hi)-1, len(weights)-1)
+        integral = remaining[i+1] + weights[i]*(powers[i+1]-strength.power(w))/scale
+        return (I(0)-integral).exp()
+
+    cutoff = Decimal("0.63996938")
+    cutoff_upper = Decimal("0.63998")
+    strength, probability = initial, one
+    early_departure = Decimal(0)
+    upper = Decimal(0)
+    prefix = 0
+    while strength.lo < cap.lo:
+        assert strength.hi < cap.lo
+        coarse = (probability*relaxed(strength)).hi
+        if prefix >= 32 and coarse < cutoff_upper:
+            upper = max(upper, coarse)
+        else:
+            # The relaxed bound is decreasing in age beyond the last age tested.
+            age = 2
+            while True:
+                success, successor = test(strength, age)
+                tail = (probability*success*relaxed(successor)).hi
+                bound = tail if tail < cutoff else (probability*success*survival_upper(successor)).hi
+                upper = max(upper, bound)
+                if prefix < 32:
+                    early_departure = max(early_departure, bound)
+                if tail < cutoff or successor.lo == cap.lo:
+                    break
+                age += 1
+        success, strength = test(strength, 1)
+        probability *= success
+        prefix += 1
+
+    assert prefix == 2795 and early_departure < cutoff < probability.lo
+    assert max(upper, probability.hi) < cutoff_upper
+    # Probability of at most three passes in 24 independent attempts.
+    tail = sum(Fraction(comb(24, j)*9**j, 10**24) for j in range(4))
+    assert tail == Fraction(1498069, 10**24)
+    print("Virgin cap trial: age-one prefix of 32 forced; probability between",
+          probability.lo, "and", max(upper, probability.hi),
+          "; L1 concurrent training timeout", tail)
+
+
 def verify_review_order():
     # Uniform derivatives in the 301-day comparison. All endpoints round
     # outwards. No memory state or age is sampled in these checks.
@@ -151,6 +232,43 @@ def verify_review_order():
     print("C2 order: increasing at review ages 0..300; negative lapse derivative at S=3600, age=32400")
 
 
+share_knots = [(I("0.25"), I("2.132")), (I(1), I("0.403")), (I(3), I("0.254")),
+               (I(8), I("0.294")), (I(20), I("0.0565"))]
+high_knots = [(I(150), I("0.0172")), (I(400), I("0.0318"))]
+share_slope, share_bonus = I("0.191"), I("0.001")
+linear_d, cubic_d = I("0.00405"), I("0.00602")
+
+
+def share_upper(s, offset):
+    total = share_slope*(cap/s).ln()+share_bonus+linear_d*offset+cubic_d*(offset*offset*offset)
+    for knot, weight in share_knots:
+        total += weight*(knot/s).ln().maximum(I(0))
+    for knot, weight in high_knots:
+        total += weight*(cap/s.maximum(knot)).ln()
+    return total
+
+
+def share_cell_distances(a, b):
+    share_distances = [(weight, I(max(0, (knot/b).ln().lo)), I(max(0, (a/knot).ln().lo)))
+                       for knot, weight in share_knots]
+    high_distances = [(weight, (a/knot).ln(), (b/knot).ln().maximum(I(0)))
+                      for knot, weight in high_knots]
+    return share_distances, high_distances
+
+
+def share_strength_drop(odds, log_good, log_again, distances):
+    share_distances, high_distances = distances
+    share_drop = share_slope*(odds*log_good+log_again)
+    for weight, below, above in share_distances:
+        share_drop += weight*(odds*log_good.minimum(below)
+                              +I(0).minimum(log_again+above))
+    for weight, offset, width in high_distances:
+        good = log_good.minimum((log_good+offset).maximum(I(0)))
+        again = log_again.maximum(I(0)-width)
+        share_drop += weight*(odds*good+again)
+    return share_drop
+
+
 def verify_reserved_root():
     # Potential differences use log ratios, preserving accuracy near the cap.
     slope, extra_slope, breakpoint = I("0.65"), I("1.95"), I(20)
@@ -159,11 +277,6 @@ def verify_reserved_root():
     minimum = Decimal("Infinity")
     minimum_time_drift = Decimal("Infinity")
     share_margin = Decimal("Infinity")
-    share_knots = [(I("0.25"), I("2.132")), (I(1), I("0.403")), (I(3), I("0.254")),
-                   (I(8), I("0.294")), (I(20), I("0.0565"))]
-    high_knots = [(I(150), I("0.0172")), (I(400), I("0.0318"))]
-    share_slope, share_bonus = I("0.191"), I("0.001")
-    linear_d, cubic_d = I("0.00405"), I("0.00602")
     k3 = contraction.power(I(3))
     scale = I(9)*cap
     fresh = scale*(one+one/scale).ln()
@@ -176,10 +289,7 @@ def verify_reserved_root():
         lapse_factor = I("2.1072")*((one+a).power(I("0.3246"))-one)*(I("1.587")*miss).exp()/b
         below_break = I(max(0, (breakpoint/b).ln().lo))
         above_break = I(max(0, (a/breakpoint).ln().lo))
-        share_distances = [(weight, I(max(0, (knot/b).ln().lo)), I(max(0, (a/knot).ln().lo)))
-                           for knot, weight in share_knots]
-        high_distances = [(weight, (a/knot).ln(), (b/knot).ln().maximum(I(0)))
-                          for knot, weight in high_knots]
+        distances = share_cell_distances(a, b)
         block_cost = (I(2)*fresh-I(9)*a*(one+I(2)/(I(9)*a)).ln())*(one+I(9)*b)
         low_d = anchor.lo
         while low_d < 10:
@@ -196,14 +306,8 @@ def verify_reserved_root():
             yl, yh = I(low_d)-anchor, I(high_d)-anchor
             cubic_drop = (one-k3)*(one+I(9)*a)*yl*yl*yl
             cubic_drop -= k3*shift*(I(3)*yh*yh+I(3)*shift*yh+shift*shift)
-            share_drop = share_slope*(I(9)*a*log_good+log_again)+linear_d*d_drop+cubic_d*cubic_drop
-            for weight, below, above in share_distances:
-                share_drop += weight*(I(9)*a*log_good.minimum(below)
-                                      +I(0).minimum(log_again+above))
-            for weight, offset, width in high_distances:
-                good = log_good.minimum((log_good+offset).maximum(I(0)))
-                again = log_again.maximum(I(0)-width)
-                share_drop += weight*(I(9)*a*good+again)
+            share_drop = share_strength_drop(I(9)*a, log_good, log_again, distances)
+            share_drop += linear_d*d_drop+cubic_d*cubic_drop
             share_margin = min(share_margin, (share_drop-block_cost).lo)
             # Lower bound on the absolute growth of strength on either branch.
             good_time = I("1.1")*a*good_increment + I(50)*log_good
@@ -215,6 +319,8 @@ def verify_reserved_root():
     assert minimum > 2
     assert share_margin > Decimal("0.022")
     assert minimum_time_drift > Decimal("1.05")
+    print("C2 prefix subcap scaled deficit margin >", share_margin,
+          "time potential drop >", minimum_time_drift)
     miss = one / (one + I(9)*cap)
     overshoot = I(10)*growth*cap.power(I("-0.1367"))*((I("1.0461")*miss).exp()-one)
     assert (slope*(one+overshoot).ln()).hi < cap_bonus.lo
@@ -399,14 +505,6 @@ def verify_reserved_root():
     charged_omissions = I(2)+(I(2)*max_w/(I("1.05")-cap_risk)+one+I(2*cooling))/pair_success
     reset_charge = sharing*charged_omissions
     assert reset_charge.hi < Decimal("0.661")
-
-    def share_upper(s, offset):
-        total = share_slope*(cap/s).ln()+share_bonus+linear_d*offset+cubic_d*offset.power(I(3))
-        for knot, weight in share_knots:
-            total += weight*(knot/s).ln().maximum(I(0))
-        for knot, weight in high_knots:
-            total += weight*(cap/s.maximum(knot)).ln()
-        return total
 
     assert (lapse*((one+I(121)).power(I("0.3246"))-one)).lo > 6
     maximum_offset = I(10)-anchor
@@ -1187,6 +1285,49 @@ def recovery_potentials(price, threshold, exception_cost, ceiling, starts):
     return values
 
 
+def verify_two_cooled_caps():
+    c = I(9) * cap
+    gain = c * (one + one/c).ln()
+    loss = I("0.000059844")
+    miss_price = gain * (one - one/c)
+    assert (I(5)*(gain-loss) - c*(one+I(5)/c).ln()).lo > 0
+    end_deficit = I("0.0005")
+    duration = I(5*501)*end_deficit/(end_deficit-loss)
+    credit = loss*duration
+    survival = one-credit/miss_price
+    assert survival.lo > Decimal("0.82")
+    assert ((one+I(16)/c)*credit/survival).hi < Decimal("0.206")
+    assert (gain-c*(one+one/(c+I(17))).ln()).lo > end_deficit.hi
+    assert (I("4.8382")*I("0.969").power(I(500))).hi < Decimal("0.00000071")
+    assert ((one/(I(2)*(one-gain+loss))-one)/I(9)).lo > 739
+
+    coefficient = growth * cap.power(I("-0.1367")) * (I(11)-I("5.161801"))
+    assert (coefficient*I("1.0461")*I("0.9")/I(9)).lo > Decimal("1.03")
+    chord = (one/I("0.9")).ln()/(one+coefficient*((I("0.10461")).exp()-one)).ln()
+    assert chord.hi < Decimal("0.144")
+    for m in (3, 4):
+        harmonic = one / (I(18)*(one-gain+loss/I(m))*(one+one/I(9*739)))
+        assert (I(m)*(cap-harmonic)/I("1.03")).hi < 7030
+        uncut = (harmonic/cap).power(I("0.144")*I(m))
+        assert (I("0.9")*uncut).lo > Decimal("0.54")
+        # Up to one earlier clip and at most m-1 clips on the terminal day.
+        assert (I("0.9").power(I(m))*uncut).lo > Decimal("0.43")
+
+    assert (c*loss*(one+one/c)).hi < 2
+    assert (I("0.54")*(gain*c/(c+one)-loss*(one+one/c))).lo > Decimal("0.539")
+    assert (I("0.54")*gain*I(20)/(c+I(21))).lo > (I(10)/c).hi
+    chunk = (I("10.04") + I("10.58").power(I(2))/I("1.078"))/c
+    assert chunk.hi < Decimal("0.04")
+    final = one/(one/I("3.326")-I(7300)/(I("1.078")*c))-I("3.12")
+    assert final.hi < Decimal("7.5")
+    assert (I(369)*(I("0.54")*(I("0.49")/I("9.49")-(one-gain))-I(10)/c)).lo > 8
+    assert (I(750)*(I("0.539")*I(750)-I(10))/c).lo > 8
+    assert 7030+8*3651+7300*1501+2 < 11_000_000
+    assert (survival*I("0.43")*((I(0)-I(11_000_016))/c).exp()).lo > Decimal("1e-146")
+    print("cooled cap pair", "initial Good probability >", survival.lo,
+          "maximum normalized distance <", final.hi)
+
+
 def verify_recent_caps():
     """Pay for subcap omissions and count capped mornings of ages zero and one."""
     price, cap_credit = I("0.0000913"), I("0.00003074")
@@ -1632,6 +1773,113 @@ def node_ceiling(size, game):
     return scale * difference / I(abs(exponent))
 
 
+def verify_game_prefix_frames():
+    """Pay an unlocked two-day frame with the fixed-D game potentials."""
+    fresh = node_ceiling(1, True)
+    def frame_integral(s):
+        return I(4)/(one+(one+I(38)/(I(81)*s)).power(I("0.5")))
+
+    min_deficit_margin = Decimal("Infinity")
+    min_time_margin = Decimal("Infinity")
+    max_overshoot = I(0)
+    left = Decimal("0.05")
+    while left < cap.lo:
+        right = min(cap.lo, left*Decimal("1.005"))
+        a, b = I(left), I(right)
+        p = recall(a, one, True)
+        q = one-recall(b, one, True)
+        odds = p/(one-p)
+        good_increment = I(6)*growth*b.power(I("-0.1367"))*((I("1.0461")*q).exp()-one)
+        again = I("2.1072")*I(5).power(I("-0.0793"))*((one+a).power(I("0.3246"))-one)
+        again_ratio = one.minimum(again*(I("1.587")*q).exp()/b)
+        log_good = (one+good_increment).ln()
+        log_again = again_ratio.ln()
+        drop = share_strength_drop(odds, log_good, log_again, share_cell_distances(a, b))
+        cost = I(2)*fresh-frame_integral(a)
+        min_deficit_margin = min(min_deficit_margin, (drop-cost/q).lo)
+        good_time = I("1.1")*a*good_increment + I(50)*log_good
+        again_time = I("1.1")*b*(again_ratio-one) + I(50)*log_again
+        min_time_margin = min(min_time_margin, (odds*good_time+again_time-I("1.05")/q).lo)
+        increment_upper = I(6)*growth*b.power(I("0.8633"))*((I("1.0461")*(one-p)).exp()-one)
+        if (b+increment_upper).hi >= cap.lo:
+            max_overshoot = max_overshoot.maximum(increment_upper)
+        left = right
+
+    assert min_deficit_margin > Decimal("0.3149") and min_time_margin > Decimal("132.97")
+    assert max_overshoot.hi < Decimal("1.248")
+    log_clip = (one+max_overshoot/cap).ln()
+    top_slope = share_slope + sum((weight for _, weight in high_knots), I(0))
+    assert (top_slope*log_clip).hi < share_bonus.lo
+    assert (I("1.1")*max_overshoot+I(50)*log_clip).hi < 3
+    after_lapse = I("2.1072")*I(5).power(I("-0.0793"))*((one+cap).power(I("0.3246"))-one)
+    capped_cost = I(2)*fresh-frame_integral(cap)+(one-recall(cap, one, True))*share_upper(after_lapse, I(0))
+    print("game prefix subcap scaled margins >", min_deficit_margin, min_time_margin,
+          "clipping increment <=", max_overshoot.hi)
+    return capped_cost
+
+
+def verify_prefix_table(game, capped_cost):
+    model = "game" if game else "C2"
+    price = I("0.000066836" if game else "0.000064921")
+    worst_offset = I(0) if game else I(10)-I("5.1618")
+    floor = I("0.05")
+    floor_cost = share_upper(floor, worst_offset)
+    lesson_cost = share_upper(I("3.7145"), I(0))
+    time_potential = I("1.1")*(cap-floor)+I(50)*(cap/floor).ln()+I(3)+I(8)*worst_offset
+    mean_frames = time_potential/I("1.05")
+    assert capped_cost.hi < price.lo
+    assert floor_cost.hi < Decimal("9.775" if game else "10.476")
+    assert lesson_cost.hi < Decimal("1.763") and mean_frames.hi < (4360 if game else 4397)
+    print(model, "prefix capped-frame cost <=", capped_cost.hi, "mean frames <=", mean_frames.hi,
+          "initial potentials (floor, lesson) <=", floor_cost.hi, lesson_cost.hi)
+
+    # Direct predecessors in the question's listing order. Derive all closures,
+    # depths, greedy chain ends and prefix locking weights from those edges.
+    courses = [
+        ("S1", Decimal("8.5"), [()], ("1.11109", "3.160", "2.844"), ("1.11109", "3.168", "2.852")),
+        ("H1", Decimal(15), [(), (0,), (), (2,), (2, 0), (2,), (5, 0)],
+         ("31.10921", "287.017", "9.227"), ("31.10911", "287.429", "9.240")),
+        ("H2", Decimal(18), [()]+[(i,) for i in range(19)],
+         ("233.28480", "1254.280", "5.377"), ("233.28210", "1267.247", "5.433")),
+    ]
+    rho = I("0.9")
+    for name, budget, parents, c2_row, game_row in courses:
+        closures, depths, ends = [], [], []
+        for i, pred in enumerate(parents):
+            closure = {i}.union(*(closures[j] for j in pred))
+            closures.append(closure)
+            depths.append(1+max((depths[j] for j in pred), default=0))
+            for chain, end in enumerate(ends):
+                if end in closure:
+                    ends[chain] = i
+                    break
+            else:
+                ends.append(i)
+        assert sum(3+len(closures[i]) for i in ends) <= 2*budget
+        assert max(16+len(closure) for closure in closures) <= 2*budget
+        n = len(parents)
+        ceilings = [node_ceiling(len(closure), game) for closure in closures]
+        depth_bound = sum((g*I(d) for g, d in zip(ceilings, depths)), I(0))/rho
+        slots = int(budget//Decimal("8.5"))
+        lesson_bound = min(ceilings, key=lambda g: g.lo)*I(n*(n+1))/(I(2*slots)*rho)
+        lower = depth_bound.maximum(lesson_bound)
+        is_chain = len(ends) == 1
+        acquisition = I(n)/rho if is_chain else I(2*n)/rho+one
+        initial = I("1.763" if is_chain else "10.476")
+        upper = I(n)*acquisition
+        for i in range(n):
+            multiplicity = sum(i in closure for closure in closures)
+            upper += I(multiplicity)*(initial+price*I((i+1)*4397))
+        ratio = upper/lower
+        assert ratio.hi <= 10
+        expected = game_row if game else c2_row
+        row = (lower.lo.quantize(Decimal("0.00001"), rounding=ROUND_FLOOR),
+               upper.hi.quantize(Decimal("0.001"), rounding=ROUND_CEILING),
+               ratio.hi.quantize(Decimal("0.001"), rounding=ROUND_CEILING))
+        assert row == tuple(map(Decimal, expected)), (model, name, row, expected)
+        print(f"{model} prefix {name}: L >= {row[0]}, U <= {row[1]}, U/L <= {row[2]}")
+
+
 def verify_hold(game):
     floor = I("0.001")
     left = floor
@@ -1677,6 +1925,7 @@ def verify_hold(game):
 if __name__ == "__main__":
     verify_l2_rotation()
     verify_first_cap_probability()
+    verify_anchor_trial()
     verify_review_order()
     alternating, sharing = verify_reserved_root()
     verify_lapse_reversal_cost()
@@ -1691,9 +1940,12 @@ if __name__ == "__main__":
     verify_clamp_calendars(sharing, omission_price)
     verify_isolated_cap_omissions(sharing)
     verify_recent_caps()
+    verify_two_cooled_caps()
     verify_reachable_lapse_reversal()
     verify_quit_witness()
     verify_game_exponent()
+    verify_prefix_table(False, sharing)
+    verify_prefix_table(True, verify_game_prefix_frames())
     for game_curve in (False, True):
         verify_hold(game_curve)
         certify(game_curve)

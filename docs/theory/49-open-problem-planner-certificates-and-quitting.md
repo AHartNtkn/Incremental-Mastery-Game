@@ -1,6 +1,6 @@
 # Open problem 49: what the course planner can certify, and whether quitting matters
 
-**Partially answered.** Q1 meets the factor-of-ten target on all three high-budget benchmarks, Q2(a) meets the one-node target on all three benchmarks, and Q3 has a full-class minimax value of one. Q2(b) has a gain-optimal policy with finite bias from empty. Whether a policy attains a finite maximum bias remains open. [Research note and proofs](49-planner-certificates-and-quitting-resolution.md)
+**Answered under the 2026-11-26 addendum.** The game's three deficit ratios meet the factor-of-ten target, and all three maintenance gain gaps are below one node. From empty, a gain-optimal policy exists with finite bias and the supremum of gain-optimal biases is finite on every finite regime-L course. Q2(b) therefore selects O+. The full-class worst relative quit loss is 100%. [Addendum](#addendum-2026-11-26-the-model-the-game-runs-and-which-part-of-q2b-still-decides-anything) · [Proofs and benchmark results](49-planner-certificates-and-quitting-resolution.md)
 
 2026-11-25. Procedure only (decision 2026-11-24): no subject content, no
 learner data or experiments. Written to the question standard (decision
@@ -326,3 +326,99 @@ the tail, so 48 §4's divergence cannot recur.
     its gain and J. A drop in gain cannot be hidden.
 - **Objective.** Fixed (C1). Where it may fail to rank (regime L), Q2(b)
   asks whether it does, instead of assuming it.
+
+## Addendum 2026-11-26: the model the game runs, and which part of Q2(b) still decides anything
+
+This is a correction under step A8 of [`research-asks.md`](../research-asks.md). The text
+above is unchanged. This request was written to the Q1–Q13 standard,
+before the construction existed. Two of the construction's steps would
+have caught the problems below. It is read against the
+[research note](49-planner-certificates-and-quitting-resolution.md) at
+commit `082a5a6`.
+
+### 1. Where the outcome table is applied (A2, A3)
+
+Step A3 requires the operating point to be the model the game actually
+runs. C2 above names the model of note 41 §1, which has variable FSRS
+difficulty and the rational recall curve. It asks only whether a result
+also holds on the game's curve. The game's model differs on both counts:
+
+| Input | Value where the game runs | Source |
+|---|---|---|
+| Difficulty | Fixed at D = 5, with no difficulty update | `game/src/core/memory.ts` (header); `sim/mastery_sim.py`; `game/constants.inputs.json` (`DIFF`) |
+| Recall curve | (1 + 19a/(81S))^(−1/2) | `game/src/core/memory.ts` (`recall`); [resolution of 41](41-learned-unit-value-resolution.md) §1 |
+| ρ, cap, costs, budgets, benchmarks | As in C2 and §4 above | Unchanged |
+
+So the project reads every row of §1 in the game's model:
+- A result proved at fixed difficulty on the game's curve decides the
+  game's row.
+- A result proved only for variable difficulty, or only on the rational
+  curve, leaves the game's row undetermined.
+- Results under C2 as stated are still welcome and are recorded. They
+  decide nothing that the game-model result has not already decided.
+
+No other input has changed with a source:
+- No course built by procedure P exists yet, because neither the grade 4
+  DAG stage nor the Book I DAG stage has run. So no larger instance has a
+  source. The earlier grade 4 DAG was deleted on 2026-11-25 for skipping
+  P, so it does not count as one.
+- The durations stage (note 67) will price lessons from compiled items,
+  but it has not run for any subject. Until it does, the costs in C2
+  stand.
+
+### 2. Q2(b) holds three unknowns, and the third separates nothing (A4, A5)
+
+Step A5 splits "exists, is finite and is attained" into three unknowns,
+taken in order. Each is read at the game's model, from ∅, on every
+regime-L benchmark:
+
+- **U1.** A gain-optimal scheduler policy exists.
+- **U2.** The supremum h\*(∅) of the biases (§4) of gain-optimal
+  policies is finite, and some gain-optimal policy has a finite bias.
+- **U3.** Some gain-optimal policy attains h\*(∅).
+
+Q2(b) has two options in §1:
+- **O+:** note 46 stands in regime L, and a further request for bias
+  terminal values there follows.
+- **O−:** the objective is reopened for regime L. This is the action for
+  the case where the criterion cannot rank today's decisions (note 46 R4).
+
+**A4 for U3.** Suppose U1 and U2 hold. Then three things follow:
+1. Every gain-optimal policy has a bias in [−∞, h\*(∅)]. So any two
+   policies the scheduler must choose between are ranked by their biases.
+   That meets R4.
+2. Every finite value below h\*(∅) is the bias of some gain-optimal
+   policy. This is the research note's result "Every finite bias below the
+   empty-start supremum is attainable". So the scheduler can come within
+   any margin of the optimum.
+3. At fixed difficulty, the research note's section "What would establish
+   attainment of the greatest bias" builds a bounded potential h. It has a
+   nonnegative one-step slack d(x, a) for every action, and it gives an
+   exact bias formula for every policy of finite total slack. That
+   potential is the terminal value that O+'s further request would ask
+   for.
+
+None of points 1–3 uses attainment. Both answers to U3 therefore select
+O+. By A4's second exit, U3 is not an unknown of this request.
+
+**Corrected rows for Q2(b) (A6),** at the game's model:
+
+| U1 and U2 | Action |
+|---|---|
+| Both hold | O+ |
+| No gain-optimal policy exists, or every gain-optimal policy has bias −∞ | O− |
+| h\*(∅) = +∞ | The original negative row applies unchanged, with its sub-question on ties |
+| Not determined | Status quo (no decision) |
+
+**Where the research note stands on these rows.** It proves U1 and U2
+from ∅ on every finite regime-L course at fixed difficulty, on either
+curve. The proofs are in "Bounded positive surplus and existence of a
+finite-bias policy (fixed difficulty)" and the existence results before
+it. So Q2(b) lands in the O+ row at the game's model. Attainment, at fixed
+or variable difficulty, no longer changes any action this request can
+take. The researchers do not need to continue that work for this
+request.
+
+The other parts are unchanged:
+- Q1 and Q2(a) are applied by their own rows in §1.
+- Q3 was applied on 2026-11-25.
