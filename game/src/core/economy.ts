@@ -1,7 +1,7 @@
 // The outer-loop economy (decisions.md 2026-11-24 entries):
 // - Study funds a harvest: each credited task (passed lesson, any review)
 //   adds standard minutes × the town's rate to the fields.
-// - The rate is COINS × (1 + Σ over learned units of log(1 + I), I the full interval
+// - The rate is TIMBER_RATE_SCALE × (1 + Σ over learned units of log(1 + I), I the full interval
 //   (days) assigned at the unit's last practice). Under the model's 90% target
 //   I equals the unit's stability. The 1 is the town hall, so a new town
 //   earns something (prototype choice, see game/README.md).
@@ -15,13 +15,13 @@
 // prototype-blockers.md.
 
 import type { Memory } from "./memory";
-import { COINS, TUNING } from "./constants.generated";
+import { TIMBER_RATE_SCALE, TUNING } from "./constants.generated";
 
 // TUNING (ripening window, price, storehouse, freed share, starting store, the assumed
-// study minutes) and COINS (display scale) are provisional and written by the
+// study minutes) and TIMBER_RATE_SCALE (display scale) are provisional and written by the
 // game-constants stage; freedShare = 2 - storeBuildings is derived there.
-export { COINS, TUNING };
-export const rateOf = (mem: Memory) => COINS * (1 + Object.values(mem).reduce((a, m) => a + Math.log1p(m.s), 0));
+export { TIMBER_RATE_SCALE, TUNING };
+export const rateOf = (mem: Memory) => TIMBER_RATE_SCALE * (1 + Object.values(mem).reduce((a, m) => a + Math.log1p(m.s), 0));
 
 export type Batch = { total: number; left: number; start: number };
 /** store: coins to spend. ripe: harvest ripened and waiting to be collected. fields: still ripening. */

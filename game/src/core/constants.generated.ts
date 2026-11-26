@@ -87,8 +87,8 @@ export const LEAF_GRID_PER_DOUBLING = 8;
 /** provisional: PROVISIONAL (game/README.md choice 5). Truncation of note 75 §5's maintenance series at 32 basket cycles (T = 32 P days), a computational limit with no certified bound (note 75 §5). Source: docs/theory/75-planner-objective-below-hold-resolution.md. */
 export const LEAF_CYCLES = 32;
 
-/** provisional: PROVISIONAL (game/README.md choice 2). Display scale of the rate. Source: game/README.md. */
-export const COINS = 10;
+/** provisional: PROVISIONAL (game/README.md choice 2). Display scale of the timber rate (renamed from COINS, since coins now name the side currency: note 76). Source: game/README.md. */
+export const TIMBER_RATE_SCALE = 10;
 
 /** provisional: PROVISIONAL (game/README.md choice 10). Stopgap lesson minutes when the DAG gives none: 8 + 0.5|K| (the simulator's). Source: game/README.md. */
 export const STUB_LESSON_MIN = 8;
@@ -151,4 +151,4 @@ export const TUNING = {
 } as const;
 
 /** Every constant marked provisional above. */
-export const PROVISIONAL = ["CELLS", "COINS", "DELTA", "FIRST_DATES", "LAMBDA_BISECTIONS", "LEAF_CYCLES", "LEAF_GRID_PER_DOUBLING", "MAX_LEAVES", "MA_MIN_READINESS", "MA_TARGET", "MA_TARGET_HIGH", "MA_TARGET_LOW", "PLANNER_HORIZON_DAYS", "PLANNER_ROLLOUTS", "RECENT_DAYS", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "TUNING.freedShare", "TUNING.priceLessons", "TUNING.ripenDays", "TUNING.standardDayMin", "TUNING.startBuildings", "TUNING.storeBuildings"] as const;
+export const PROVISIONAL = ["CELLS", "DELTA", "FIRST_DATES", "LAMBDA_BISECTIONS", "LEAF_CYCLES", "LEAF_GRID_PER_DOUBLING", "MAX_LEAVES", "MA_MIN_READINESS", "MA_TARGET", "MA_TARGET_HIGH", "MA_TARGET_LOW", "PLANNER_HORIZON_DAYS", "PLANNER_ROLLOUTS", "RECENT_DAYS", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "TIMBER_RATE_SCALE", "TUNING.freedShare", "TUNING.priceLessons", "TUNING.ripenDays", "TUNING.standardDayMin", "TUNING.startBuildings", "TUNING.storeBuildings"] as const;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COINS, collect, capacity, priceAt, rateOf, ripen, TUNING } from "./economy";
+import { TIMBER_RATE_SCALE, collect, capacity, priceAt, rateOf, ripen, TUNING } from "./economy";
 import { recall, S0, S_MAX, sLapse, sSuccess, TARGET } from "./memory";
 import { Model, SimState, planDay } from "./planner";
 import { DAY_MS, advance, buy, finishLesson, finishReview, lessonChoices, lessonsLeft, meanLessonMin, newGame, pendingReviews, studyMore, type GameState } from "./game";
@@ -95,7 +95,7 @@ describe("a few days of play", () => {
   it("runs the loop: buy, build, harvest, review", () => {
     let g: GameState = newGame("stub", meanLessonMin(nodes));
     g = advance(g, nodes, model);
-    expect(g.purse.store).toBeCloseTo(TUNING.startBuildings * priceAt(COINS, meanLessonMin(nodes)));
+    expect(g.purse.store).toBeCloseTo(TUNING.startBuildings * priceAt(TIMBER_RATE_SCALE, meanLessonMin(nodes)));
     let built = 0, reviews = 0;
     for (let day = 0; day < 30; day++) {
       for (let k = 0; k < 6; k++) {
@@ -125,7 +125,7 @@ describe("a few days of play", () => {
     }
     expect(built).toBe(nodes.length);
     expect(reviews).toBeGreaterThan(0);
-    expect(rateOf(g.mem)).toBeGreaterThan(COINS);
+    expect(rateOf(g.mem)).toBeGreaterThan(TIMBER_RATE_SCALE);
   }, 30000);
 });
 
