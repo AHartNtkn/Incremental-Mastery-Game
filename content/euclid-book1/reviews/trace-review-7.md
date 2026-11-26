@@ -544,3 +544,20 @@ review 6's, rechecked against the menus.
 4. **M1–M6**, then **O1** (an amendment to note 60 on reading against
    proving a coincidence).
 5. Rerun `solve.py` and review again before Split.
+
+## Response (2026-11-26)
+
+| Finding | What was done |
+|---|---|
+| S1 | Research note 61 F3: a construction whose point only names its line takes that point where the method chooses on the line. `c.I9`, `c.I11` and `c.I31.line` accept any place on their line (`FREE_ON`); `free_point` takes the default place unless it is within the margin of a drawn point or a point the method will mark, and then the first clear place along the line. `quad_bisectors_angle` takes K and L away from C, D and O, so no meeting at K or L remains. `kc_locus.py`: 0 of 200 refused; `coinc_quad*.py`, `grid.py`: 0 failures. |
+| S2 | Note 61 F1–F2: an exact relation is a datum or proved, never read. At 45° (snapped, F4) the angle ACB is a stated hypothesis (`hyp` by case); the trace proves DE ∥ BC by I.28 from h2 and that datum, and draws no parallel. Test `test_every_hypothesis_used_with_the_right_angle` (all hypotheses used at 30°, 45° and 60°). |
+| S3 | Note 61 F4: each family snaps to the exact relations among its givens within the angle margin (gaps measured against the shortest given length), so no configuration lies in a band between a relation and its margin. The perpendiculars' family snaps to 45°, the parallelogram's E to sides, diagonals, vertices and the centre, the rectangle's P to the lines of the sides. Method coincidences are avoided by F3. `near45.py`, `ef_seam.py`, `atK_seam.py`, `seam2.py`, `nearloci.py`: no failures. `rec.meets` reads "at" from the end lying on the other line, which agrees with `same_place` wherever the margin separates the cases. |
+| M1 | Only a construction names a drawn point once; `g.mark` and `g.point` are refused at any drawn place, in the builder and `figure_findings`. `prodtests7.py` confirms; test `test_mark_never_names_a_drawn_point`. |
+| M2 | `figure_findings` replays the builder's refusals inside every supposition (`_builder_refusals`); `sup_replay.py` now reports the duplicate join. |
+| M3 | The vertex case opens with the same `rec.on_line` as the other cases ("E is a vertex, so on the diagonal through it"); case "E on a diagonal (a vertex)". |
+| M4 | The feature of `rec.meets` names "at either" end; the eight traces were regenerated. |
+| M5 | The note 59 bullet is struck with a pointer to notes 60 and 61; the `productions.py` docstring is restated. |
+| M6 | Note 61 F4 replaces note 60 E3's exact-set clause: a degenerate set is left out with its margin, so the 1° bands on CAB and CAP stand, now citing F4. The other exact-set exclusions are restated the same way (the rectangle's corner, the oblong's square, the rhombus's right angle, the scalene triangle). |
+| O1 | Research note 61 (Manders's exact and co-exact features): F1 a step reads only co-exact features; F2 exact relations among the givens are stated data; F3 a method's free choices avoid exact relations, and a fixed point is named once only on a datum; F4 the figure snaps within the angle margin. |
+| Also | The coincidence search drove `square_on_diagonal` to |AC| ≈ 10⁻⁴, where fixed tolerances fail; scale is free (DOMAIN.md), so the box takes |AC| ≥ 0.1. |
+| Rerun | 34 problems, 44 traces, 860 picks, every menu complete, no faults; 23 menu tests and 70 procedure tests pass; `check.py` fails only on Split and Anchor. Edge grids iso 15,120 (44.5°–45.5° included), bp 8,748, rect 3,773, ends 1,520; constrained sweeps; `grid.py`; all pass. |

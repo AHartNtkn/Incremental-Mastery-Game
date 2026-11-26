@@ -1,7 +1,7 @@
 # Which configurations a family's box may leave out as degenerate
 
 > Note 60 says what D1's "points the item names" are (E1, E2) and which of
-> D2's clauses governs (E3).
+> D2's clauses governs (E3, replaced by note 61 F4).
 
 2026-11-26. Claude's research. Procedure only: no subject content. It
 settles a question raised by an independent trace review. A subject's
@@ -70,5 +70,7 @@ case.
 - Each subject's box restrictions name the collapse of the item's figure
   they avoid. Book I's are recorded with its families
   (`content/euclid-book1/procedure/domain/families.json`).
-- The step builder refuses any new point at a drawn place, so a method
-  that reaches one inside a box fails when its trace is made (D3).
+- ~~The step builder refuses any new point at a drawn place, so a method
+  that reaches one inside a box fails when its trace is made (D3).~~
+  *(Superseded by note 60 and note 61 F3: a point at a drawn place is named
+  once, and only on a stated datum.)*

@@ -1,5 +1,9 @@
 # What a degenerate figure is when points fall together, and which margin applies
 
+> Note 61 F4 replaces E3's exact-set clause: a degenerate set is left out
+> with the margin, and a figure snaps to an exact relation it fails by less
+> than the margin. Note 61 F1–F3 say when a coincidence may be named once.
+
 2026-11-26. Claude's research. Procedure only: no subject content. It
 settles the open question of an independent trace review on note 59. Note
 59 D1 calls a configuration degenerate when "two points the item names fall
@@ -72,7 +76,9 @@ figure is readable, and only the set itself fails.
   configuration back, records the one name it gives the place, and has
   each method meet it. Book I's families record this in
   `content/euclid-book1/procedure/domain/families.json`.
-- A construction that lands on a point already drawn, inside the box, is a
+- ~~A construction that lands on a point already drawn, inside the box, is a
   case the method meets (note 59 D3). Where it cannot be laid off
   elsewhere, the step names that point once, and the search, the step
-  builder and the replay accept it under that name only.
+  builder and the replay accept it under that name only.~~ *(Narrowed by
+  note 61 F3: a free point is taken elsewhere; a fixed point is named once
+  only on a stated datum.)*

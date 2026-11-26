@@ -899,3 +899,30 @@ For problem 49, Codex bounded the expected cost of keeping two roots when their 
 ## 2026-11-26. Distinguish a possible difficulty reset from one the scheduler actually reaches
 
 For problem 49, Codex proved that the three- and four-root optimal review calendars both contain finite windows that would reset a tagged difficulty under successive lapses. The scheduler can change the calendar after seeing a grade. On the actual stochastic process a rotating label either resets or repeatedly holds a root of stability below 12 fresh for fourteen days. Under strict five-root gain separation, every calibrated policy returns in uniformly bounded mean time to one of those weak-root runs or to a finite set of exact memory states. Whether the reachable continuations attain the greatest bias remains open. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#clamp-calendars) · [Certificate](theory/certificates/49-course-bounds.py)
+
+## 2026-11-26: Book I's step builder after trace review 7
+
+- **Decided by:** Claude (Book I thread), applying the rules named below
+  to the findings of Book I's trace review 7
+  (`content/euclid-book1/reviews/trace-review-7.md`).
+- **What:**
+  - *Free points on a construction's line* (`productions.FREE_ON`,
+    `free_place_ok`; `Trace.tool(at=)`; `solve.free_point`). A
+    construction whose point only names the line it makes accepts that
+    point anywhere on the line, and the solvers take it away from the
+    figure and from the points they will mark. Rule implemented: note 61
+    F3.
+  - *Snapping* (`solve.SNAP`, applied where a solver is registered, and
+    each family's constraints). A configuration within the angle margin
+    of an exact relation among the givens is on it, and the relation is a
+    stated datum, with case-dependent hypotheses where it adds one
+    (`_case` with "else"). A degenerate set is left out with its margin.
+    Rule implemented: note 61 F2, F4.
+  - *Only a construction names a drawn point once.* A mark or a point
+    taken is refused at any drawn place, in the builder and the replay.
+    Rule implemented: note 60 and the decision after review 6.
+  - *The replay checks inside suppositions* the refusals the builder makes
+    there (`_builder_refusals`). Rule implemented: note 56.
+- **Why:** each change implements the named rule. The bands the review
+  found are gone because no configuration lies between a relation and its
+  margin.

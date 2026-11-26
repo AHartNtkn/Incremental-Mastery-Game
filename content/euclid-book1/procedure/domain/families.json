@@ -34,7 +34,7 @@
    }
   },
   "constraints": [
-   "distinct(A,C)"
+   "distinct(A,C), with |AC| at least 0.1: position and scale are free and the canvas fixes them at translation (DOMAIN.md), so a smaller figure is the same problem at another scale; the box takes the scale of every other family's length box (trace review 7, coincidence search)"
   ],
   "fixed": {},
   "checker": "family",
@@ -178,7 +178,7 @@
    }
   },
   "constraints": [
-   "angle_A_deg != 90 (Simson's rhombus is not right-angled)"
+   "|angle_A_deg - 90| >= 1: Simson's rhombus is not right-angled, so the square is left out with the 1° margin (note 61 F4)"
   ],
   "fixed": {},
   "checker": "family",
@@ -424,7 +424,8 @@
   },
   "constraints": [
    "P = A + u*AB + v*AD in the rectangle's own frame: inside, outside or on a side (u, v in [-1, 2] reach one rectangle-width beyond every side)",
-   "P is not a corner: the item joins P to the four corners, and a straight line joins two different points (Post. 1); at a corner one of PA, PB, PC, PD is no line (trace review 1, B3)"
+   "P is not a corner, nor within the margin of one: the item joins P to the four corners, and a straight line joins two different points (Post. 1); at a corner one of PA, PB, PC, PD is no line (trace review 1, B3). A point within the 1° margin of a corner snaps onto it, so the corner is left out with its margin (note 61 F4)",
+   "snap: P within the 1° margin of the straight line of a side (the angle at the farther corner) is on it, a datum of the problem (note 61 F2, F4; solve.py SNAP)"
   ],
   "fixed": {},
   "checker": "family",
@@ -508,8 +509,9 @@
   },
   "constraints": [
    "P = A + u*AB + v*AD in the rectangle's own frame: inside, outside or on a side (u, v in [-1, 2] reach one rectangle-width beyond every side)",
-   "P is not a corner: the item joins P to the four corners, and a straight line joins two different points (Post. 1); at a corner one of PA, PB, PC, PD is no line (trace review 1, B3)",
-   "width != height: an oblong has not all its sides equal"
+   "P is not a corner, nor within the margin of one: the item joins P to the four corners, and a straight line joins two different points (Post. 1); at a corner one of PA, PB, PC, PD is no line (trace review 1, B3). A point within the 1° margin of a corner snaps onto it, so the corner is left out with its margin (note 61 F4)",
+   "width != height, with the margin: an oblong has not all its sides equal, so the square is left out together with every rectangle whose diagonal makes an angle within 1° of half a right angle with a side (note 61 F4)",
+   "snap: P within the 1° margin of the straight line of a side (the angle at the farther corner) is on it, a datum of the problem (note 61 F2, F4; solve.py SNAP)"
   ],
   "fixed": {},
   "checker": "family",
@@ -865,40 +867,83 @@
   "constraints": [
    "AD_over_AB in [1/5, 4/5]: D strictly inside the base, AD and DB each at least 1/5 of it (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
    "base_angle_deg <= 84.26: CA/AB = 1/(2 cos base_angle) stays at most 5 (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 4 B1)",
-   "at base_angle_deg = 45 the angle C is right and the perpendicular from A on BC is the side AC itself: the item's statement still describes its figure, so the box keeps it, and the foot is C, named once (note 60 E1-E3, which settles trace review 6 O1; note 59 D3)"
+   "snap: a base angle within 1/2° of 45° is 45° (the angle C within the 1° margin of a right angle; note 61 F4). There the angle ACB is right, a datum of the problem (hyp, note 61 F2), and the foot of the perpendicular from A is C, named once (note 60 E2)"
   ],
   "fixed": {},
   "checker": "family",
   "method": null,
-  "hyp": [
-   [
-    "=",
-    [
-     "s:AC"
-    ],
-    [
-     "s:BC"
+  "hyp": {
+   "by": "base_angle_deg",
+   "cases": {
+    "45": [
+     [
+      "=",
+      [
+       "s:AC"
+      ],
+      [
+       "s:BC"
+      ]
+     ],
+     [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:AED"
+      ]
+     ],
+     [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BFD"
+      ]
+     ],
+     [
+      "=",
+      [
+       "a:ACB"
+      ],
+      [
+       "R"
+      ]
+     ]
     ]
-   ],
-   [
-    "=",
+   },
+   "else": [
     [
-     "R"
+     "=",
+     [
+      "s:AC"
+     ],
+     [
+      "s:BC"
+     ]
     ],
     [
-     "a:AED"
-    ]
-   ],
-   [
-    "=",
-    [
-     "R"
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:AED"
+     ]
     ],
     [
-     "a:BFD"
+     "=",
+     [
+      "R"
+     ],
+     [
+      "a:BFD"
+     ]
     ]
    ]
-  ],
+  },
   "goal": [
    [
     "=",
@@ -975,7 +1020,8 @@
   },
   "constraints": [
    "E = A + u*AB + v*AD in the parallelogram's own frame: inside, outside, on a side, on a diagonal or at a vertex (u, v in [-1, 2]). At a vertex the item's statement still describes its figure, so the box keeps it; that place has one name, E, and the vertex's own letter is not given (one_name; note 60 E1-E2, which settles trace review 6 O1)",
-   "when E is the centre, every straight line through it is an answer; the item's 'a given point' includes it"
+   "when E is the centre, every straight line through it is an answer; the item's 'a given point' includes it",
+   "snap: E within the 1° margin of the straight line of a side or of a diagonal (the angle at the farther end) is on it, and within the margin of two such lines is where they meet: a vertex or the centre (note 61 F2, F4; solve.py SNAP)"
   ],
   "fixed": {},
   "checker": "family",
@@ -1412,7 +1458,7 @@
    "P and Q on the same side of their lines",
    "C is not on the line AP (else CQ falls on AP and there are not two lines)",
    "AC between AB/5 and 5*AB (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
-   "the angles CAB and CAP each at least 1° (DOMAIN.md: angles stop 1° short of a degenerate figure; trace review 2 S5)"
+   "the angles CAB and CAP each at least 1°: at 0° the lines AB and CD, or AP and CQ, which the statement requires to differ, fall into one; that set is left out with its 1° margin (note 61 F4, which replaces note 60 E3's exact-set clause; trace review 7 M6)"
   ],
   "fixed": {
    "Ax": 0.5,
@@ -1807,7 +1853,7 @@
   },
   "constraints": [
    "triangle(A,B,C)",
-   "scalene(A,B,C)",
+   "scalene(A,B,C), with the margin: no two angles within 1° of each other, since two equal sides (equal base angles) are not the item's scalene triangle (note 61 F4)",
    "every angle of the figure at least 1° (DOMAIN.md: angles stop 1° short of a degenerate figure; trace review 2 S5), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)"
   ],
   "fixed": {},

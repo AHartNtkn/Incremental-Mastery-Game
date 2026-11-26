@@ -132,7 +132,9 @@ class Trace:
             # another is; a construction landing on a drawn point names it
             # once, by its own name (note 60)
             at = tuple(result["at"])
-            if not P.named_once(result["pt"], at, self.coords):
+            ok = P.named_once(result["pt"], at, self.coords) if rule in P.WANT else \
+                result["pt"] not in self.coords and P.place_of(at, self.coords) is None
+            if not ok:
                 raise ValueError(f"{rule}: {result['pt']} would be at the place of {P.place_of(at, self.coords) or result['pt']}")
             self.coords[result["pt"]] = at
         if rule == "g.join" and self.drawn(*(i.value["pt"] for i in inputs)):
@@ -169,10 +171,14 @@ class Trace:
         """The choice of method where the admitted methods part (note 54 C4)."""
         return self.step("plan", [], reason, result=chosen, decision=(options, feature))
 
-    def tool(self, rule, inputs, name, reason, free=None):
-        """A construction of Book I used as a tool: the new point and its facts."""
+    def tool(self, rule, inputs, name, reason, free=None, at=None):
+        """A construction of Book I used as a tool: the new point and its facts.
+        A construction whose point only names its line (P.FREE_ON) takes the
+        point at `at` when given (note 61 F3)."""
         vals = [i.value for i in inputs]
-        at, facts = P.WANT[rule](vals, name)
+        at0, facts = P.WANT[rule](vals, name)
+        assert at is None or rule in P.FREE_ON, f"{rule}: its point is fixed"
+        at = at0 if at is None else at
         res = {"pt": name, "at": [round(at[0], 12), round(at[1], 12)], "facts": facts}
         return self.step(rule, inputs, reason, result=res, free=free)
 

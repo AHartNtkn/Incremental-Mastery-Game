@@ -37,16 +37,21 @@ because the drawing makes them look true: equalities come only from
 givens, constructions, definitions and propositions.
 
 One name, one place (trace review 4 O2). No two names stand for one
-place: a construction, a mark or a point taken never makes a point where a
-point already is (the step builder refuses it too), and a production whose
-hypothesis names different points refuses the same point given twice
-(`distinct`). One test says what "one place" is (`same_place`), for the
-productions, the step builder, the search and the replay alike. Where a
-construction lands on a point already drawn, inside the family's box, the
-method meets the case (note 59 D3, note 60): it lays its point off
-elsewhere, or the step names that point once, as its own name
-(`named_once`). A family's box leaves out only configurations where the
-item's statement no longer describes a figure (note 60 E1).
+place, and one test says what "one place" is (`same_place`), for the
+productions, the step builder, the search and the replay alike. A mark or
+a point taken never makes a point where a point already is. A production
+whose hypothesis names different points refuses the same point given
+twice (`distinct`). Exact relations (two points at one place, a point on a
+line not drawn through it) are never read off the figure: they come from
+the data or a proof, and a recognition reads only co-exact features or
+stated data (note 61 F1-F2). A construction whose point only names its
+line takes that point where the method chooses, away from the figure
+(`FREE_ON`, note 61 F3); a construction whose fixed point lands on a drawn
+point, as a stated datum makes it, names that point once (`named_once`,
+note 60). A family's box leaves out only configurations where the item's
+statement no longer describes a figure, with the angle margin, and snaps
+to every other exact relation it comes within the margin of (notes 60 E1,
+61 F4).
 """
 import math
 from itertools import permutations
@@ -1651,8 +1656,26 @@ reg("rec.on_line", "recognize", arity=None, run=_on_line)
 # ---- constructions of Book I used as tools (each one step: the figure it adds
 #      and what its construction guarantees)
 
-def _tool_point(v, r, want):
-    """Check a tool's result: a new point at the computed place, with its facts."""
+# A construction whose point only names the line it makes: the point is taken
+# where the learner chooses on that line (note 61 F3). (index of the input the
+# line starts from, whether only the ray from it beyond nothing else counts)
+FREE_ON = {"c.I9": (1, True), "c.I11": (0, False), "c.I31.line": (0, False)}
+
+
+def free_place_ok(rule, v, at0, at):
+    """Whether `at` is a place a free point of the construction may take: on the
+    line it makes (through its start and the default place at0), not at the
+    start, and on the ray from the start where only that ray is made."""
+    o, ray = FREE_ON[rule]
+    O = xy(v[o])
+    if same_place(at, O) or not collinear(O, at0, at):
+        return False
+    return on_ray(at, O, at0) if ray else True
+
+
+def _tool_point(v, r, want, rule=None):
+    """Check a tool's result: a new point at the computed place (anywhere on
+    the line it makes, for a free point), with its facts."""
     if not (isinstance(r, dict) and "pt" in r and "at" in r and "facts" in r):
         return False
     m = coords(v)
@@ -1662,7 +1685,8 @@ def _tool_point(v, r, want):
         return False
     if not named_once(r["pt"], tuple(r["at"]), m):
         return False                         # one name, one place (note 60)
-    return dist(tuple(r["at"]), at) < 1e-6 and sorted(map(str, r["facts"])) == sorted(map(str, facts))
+    placed = free_place_ok(rule, v, at, tuple(r["at"])) if rule in FREE_ON else dist(tuple(r["at"]), at) < 1e-6
+    return placed and sorted(map(str, r["facts"])) == sorted(map(str, facts))
 
 
 def _foot(p, a, b):
@@ -1779,14 +1803,14 @@ WANT = {"c.I9": _want_I9, "c.I10": _want_I10, "c.I12": _want_I12, "c.I3": _want_
         "c.I3.on": _want_I3_on, "c.I11": _want_I11, "c.I1": _want_I1,
         "c.I31.line": _want_I31_line}
 
-reg("c.I9", "execute", arity=3, check=lambda v, r: _tool_point(v, r, WANT["c.I9"]))
+reg("c.I9", "execute", arity=3, check=lambda v, r: _tool_point(v, r, WANT["c.I9"], "c.I9"))
 reg("c.I10", "execute", arity=2, check=lambda v, r: _tool_point(v, r, WANT["c.I10"]))
 reg("c.I12", "execute", arity=3, check=lambda v, r: _tool_point(v, r, WANT["c.I12"]))
 reg("c.I3", "execute", arity=5, check=lambda v, r: _tool_point(v, r, WANT["c.I3"]))
 reg("c.I3.on", "execute", arity=5, check=lambda v, r: _tool_point(v, r, WANT["c.I3.on"]))
 reg("c.I1", "execute", arity=2, check=lambda v, r: _tool_point(v, r, WANT["c.I1"]))
-reg("c.I31.line", "execute", arity=3, check=lambda v, r: _tool_point(v, r, WANT["c.I31.line"]))
-reg("c.I11", "execute", arity=3, check=lambda v, r: _tool_point(v, r, WANT["c.I11"]))
+reg("c.I31.line", "execute", arity=3, check=lambda v, r: _tool_point(v, r, WANT["c.I31.line"], "c.I31.line"))
+reg("c.I11", "execute", arity=3, check=lambda v, r: _tool_point(v, r, WANT["c.I11"], "c.I11"))
 
 
 
@@ -2211,7 +2235,9 @@ def norm(f):
 def _case(spec, params):
     """A hand-written list of facts, or {"by": param, "cases": {value: list}}."""
     if isinstance(spec, dict) and "by" in spec:
-        return spec["cases"][str(params[spec["by"]]).lower()]
+        v = params[spec["by"]]
+        keys = [str(v).lower()] + ([str(int(v))] if isinstance(v, float) and v.is_integer() else [])
+        return next((spec["cases"][k] for k in keys if k in spec["cases"]), spec.get("else"))
     return spec
 
 
@@ -2596,7 +2622,9 @@ def _figure_findings(givens, steps):
             # a step a learner does not take (trace review 5 S1, review 6 M3)
             out.append(f"step {st['id']} joins {r['seg']}, which is already drawn")
         if is_point(r):
-            if not named_once(r["pt"], tuple(r["at"]), m):
+            ok = named_once(r["pt"], tuple(r["at"]), m) if st["rule"] in WANT else \
+                r["pt"] not in m and place_of(tuple(r["at"]), m) is None
+            if not ok:
                 out.append(f"step {st['id']} ({st['rule']}) puts {r['pt']} at the place of {place_of(tuple(r['at']), m) or r['pt']}")
             m[r["pt"]] = tuple(r["at"])
         if isinstance(r, dict) and "seg" in r:
@@ -2644,6 +2672,39 @@ def figure_findings(givens, steps):
     name for one place, no join of a line already drawn, and no line produced
     that nothing uses beyond its end. The step builder refuses the same, so
     that a stored trace and a built one are held alike (trace review 6 M3)."""
-    return _figure_findings(givens, steps) + [
+    out = _figure_findings(givens, steps) + [
         f"step {k} produces a straight line nothing uses beyond its end" for k in dead_produces(givens, steps)]
+    # a supposition's argument has its own figure: the builder's refusals hold
+    # there too (trace review 7 M2)
+    for st in steps:
+        if st.get("kind") == "suppose":
+            out += [f"in the supposition at {st['id']}: {f}" for f in _builder_refusals(st["figure"], st.get("expansion") or [])]
+    return out
+
+
+def _builder_refusals(givens, steps):
+    """What the step builder refuses as each step is made, read back from the
+    steps: a point at a drawn place under another name, and a join of a line
+    already drawn (the replay of `Trace.step`)."""
+    m = {k: tuple(v["at"]) for k, v in givens.items() if is_point(v)}
+    objs = [("seg", v["seg"][0], v["seg"][1]) for v in givens.values() if isinstance(v, dict) and "seg" in v]
+    out = []
+    for st in steps:
+        r = st["result"]
+        if st["rule"] == "g.join" and isinstance(r, dict) and "seg" in r and all(x in m for x in r["seg"]) \
+                and _covered(m, objs, *r["seg"]):
+            out.append(f"step {st['id']} joins {r['seg']}, which is already drawn")
+        if is_point(r):
+            ok = named_once(r["pt"], tuple(r["at"]), m) if st["rule"] in WANT else \
+                r["pt"] not in m and place_of(tuple(r["at"]), m) is None
+            if not ok:
+                out.append(f"step {st['id']} ({st['rule']}) puts {r['pt']} at the place of {place_of(tuple(r['at']), m) or r['pt']}")
+            m[r["pt"]] = tuple(r["at"])
+        if isinstance(r, dict) and "seg" in r:
+            objs.append(("seg", r["seg"][0], r["seg"][1]))
+        if isinstance(r, dict) and "ray" in r:
+            objs.append(("ray", r["ray"][0], r["ray"][1]))
+        if st.get("kind") == "suppose":
+            out += [f"in the supposition at {st['id']}: {f}" for f in _builder_refusals(st["figure"], st.get("expansion") or [])]
+    return out
 

@@ -205,6 +205,46 @@ class Menus(unittest.TestCase):
         at, facts = P.WANT["c.I11"]([A, A, B], "X")
         self.assertTrue(P.PRODUCTIONS["c.I11"]["check"]([A, A, B], {"pt": "X", "at": list(at), "facts": facts}))
 
+    def test_free_point_on_its_line(self):
+        """A construction whose point only names its line accepts any place on
+        that line, and only there (note 61 F3)."""
+        B, A, C = pt("B", 1, 0), pt("A", 0, 0), pt("C", 0, 1)
+        at, facts = P.WANT["c.I9"]([B, A, C], "K")
+        far = [3 * at[0], 3 * at[1]]
+        self.assertTrue(P.PRODUCTIONS["c.I9"]["check"]([B, A, C], {"pt": "K", "at": far, "facts": facts}))
+        self.assertFalse(P.PRODUCTIONS["c.I9"]["check"]([B, A, C], {"pt": "K", "at": [-at[0], -at[1]], "facts": facts}))
+        self.assertFalse(P.PRODUCTIONS["c.I9"]["check"]([B, A, C], {"pt": "K", "at": [at[0], at[1] + 0.1], "facts": facts}))
+
+    def test_snaps_to_exact_relations(self):
+        """A figure within the angle margin of an exact relation is on it (note 61 F4)."""
+        import solve
+        self.assertEqual(solve._snap_iso({"base_angle_deg": 45.3})["base_angle_deg"], 45)
+        self.assertEqual(solve._snap_iso({"base_angle_deg": 45.6})["base_angle_deg"], 45.6)
+        p = solve._snap_bp({"AB": 0.4, "AD": 0.3, "angle_A_deg": 70, "u": 0.004, "v": 0.003})
+        self.assertEqual((p["u"], p["v"]), (0.0, 0.0))
+        p = solve._snap_bp({"AB": 0.4, "AD": 0.3, "angle_A_deg": 70, "u": 0.5, "v": 0.502})
+        self.assertEqual((p["u"], p["v"]), (0.5, 0.5))
+
+    def test_every_hypothesis_used_with_the_right_angle(self):
+        """Each case of the perpendiculars' family uses every hypothesis, the
+        stated right angle included: nothing is read off the figure (review 7 S2)."""
+        import solve
+        for th in (30, 45, 60):
+            g, out = solve.SOLVERS["isosceles_perpendiculars_sum"]({"base": 0.5, "base_angle_deg": th, "AD_over_AB": 0.3, "turn_deg": 20})
+            used = {str(i).split("#")[0] for _, t in out for st in t.steps for i in st["inputs"]}
+            for k in g:
+                if k.startswith("h"):
+                    self.assertIn(f"given:{k}", used, (th, k))
+
+    def test_mark_never_names_a_drawn_point(self):
+        """Only a construction names a drawn point once; a mark or a point taken
+        under a drawn point's name is refused (review 7 M1)."""
+        import trace as T
+        g = {"A": pt("A", 0, 0), "B": pt("B", 1, 0), "E": pt("E", 0.5, 0), "sAB": {"seg": "AB"}}
+        t = T.Trace(g)
+        with self.assertRaises(ValueError):
+            t.step("g.point", [t.g("sAB"), t.g("A"), t.g("B")], "take E on AB", result=pt("E", 0.5, 0))
+
 
 if __name__ == "__main__":
     unittest.main()
