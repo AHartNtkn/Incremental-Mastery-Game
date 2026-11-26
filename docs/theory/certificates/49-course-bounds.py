@@ -222,6 +222,37 @@ def verify_hold_comparison():
     print("C2 near-cap holds: a positive-age Good caps both copies; a lapse contracts log error by 0.4")
 
 
+def verify_difficulty_preparation():
+    anchor = I("5.1618")
+    contraction = I("0.969")
+    shift = I("1.795")
+    clip_threshold = anchor+(I(10)-anchor)/contraction-shift
+    strength, difficulty = I("0.05"), I(10)
+    for _ in range(5):
+        # Growth at fixed miss probability is increasing in strength.
+        strength = cap.minimum(strength + growth*(I(11)-difficulty)
+                               *strength.power(I("0.8633"))*((I("1.0461")*I("0.99")).exp()-one))
+        difficulty = anchor+contraction*(difficulty-anchor)
+    assert strength.lo == cap.lo
+    assert anchor.hi < clip_threshold.lo and clip_threshold.hi < difficulty.lo
+    assert (contraction*shift).hi < (contraction*(I(10)-anchor)).lo
+    assert (contraction*(I(10)-anchor+shift)).lo > (I(10)-anchor).hi
+    largest_lapse = (I("2.1072")*clip_threshold.power(I("-0.0793"))
+                     *((one+cap).power(I("0.3246"))-one)*I("1.587").exp())
+    assert largest_lapse.hi < cap.lo
+
+    k = Fraction("0.969")
+    jump = k*Fraction("1.795")
+    maximum = 10-Fraction("5.1618")
+    assert jump == Fraction(347871, 200000) and maximum/jump == Fraction(56920, 20463)
+    assert k.denominator == 1000 and (maximum/jump).numerator % k.denominator != 0
+    prime = 359
+    assert all(prime % d for d in range(2, 19))
+    assert jump.numerator % prime == 0 and maximum.numerator % prime != 0
+    assert all(n % prime for n in (k.numerator, k.denominator, jump.denominator, maximum.denominator))
+    print("C2 difficulty: the two exact seed classes are disjoint; five spaced Goods reach the cap")
+
+
 def verify_reachable_lapse_reversal():
     anchor = I("5.1618")
     kappa = I("0.969")
@@ -353,6 +384,7 @@ if __name__ == "__main__":
     verify_reserved_root()
     verify_lapse_reversal_cost()
     verify_hold_comparison()
+    verify_difficulty_preparation()
     verify_reachable_lapse_reversal()
     verify_quit_witness()
     verify_game_exponent()
