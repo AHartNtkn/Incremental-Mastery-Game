@@ -45,11 +45,8 @@ export const PREFIX_STABILITY_FLOOR = 0.05;
 /** sourced: Note 75 §3 (from note 49 Q2(a) 'A common floor for maintenance'): under the basket rule every unit's stability stays at or above the protected floor 1/20; note 75 §5 tabulates each unit's chain on [1/20, C]. Source: docs/theory/75-planner-objective-below-hold-resolution.md. */
 export const ROTATE_STABILITY_FLOOR = 0.05;
 
-/** sourced: delta_- of Rule S: each level costs one day of the reference town's income when it is due (note 85 §2). Source: 2026-11-26. Coin levels per building, priced on the reference path, and puzzle bonuses summed. */
+/** sourced: delta_- of note 85 Rule S, derived: the game plans and stamps practice on whole days, so a return more often than daily finds no new work and one day is the shortest gap that changes anything (note 88 §2, 798d907). Source: 2026-11-26. The game stamps practice on the memory model's day lattice. */
 export const COIN_RETURN_DAYS = 1;
-
-/** sourced: delta_+ of Rule S: each level's knowledge gate opens a week of reference time before the reference reaches it (note 85 §2). Source: 2026-11-26. Coin levels per building, priced on the reference path, and puzzle bonuses summed. */
-export const COIN_GATE_LEAD_DAYS = 7;
 
 /** provisional: PROVISIONAL (game/README.md choice 5). Discount per day, chosen so the mean horizon 1/delta equals note 10's 180-day evaluation; no result derives it (note 45 open; decision 'Lesson offers, pass rules, the base and standard durations follow notes 41–44': provisional). Source: docs/decisions.md. */
 export const DELTA = 1 / 180;
