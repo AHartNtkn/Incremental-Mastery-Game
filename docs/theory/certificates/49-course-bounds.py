@@ -1012,6 +1012,60 @@ def recovery_potentials(price, threshold, exception_cost, ceiling, starts):
     return values
 
 
+def verify_recent_caps():
+    """Pay for subcap omissions and count capped mornings of ages zero and one."""
+    price, cap_credit = I("0.0000913"), I("0.00003074")
+    threshold, reserve, lapse_charge = I(2200), I("0.035"), I("0.49")
+    floor, short_lapse, any_lapse = recovery_potentials(
+        price, threshold.lo, I(0), threshold.lo,
+        [Decimal("0.05"), Decimal(25), Decimal(121)])
+    assert floor.hi < Decimal("0.901")
+    assert short_lapse.lo > (reserve+lapse_charge).hi and any_lapse.lo > reserve.hi
+
+    scale = I(9)*cap
+    fresh = scale*(one+one/scale).ln()
+    anchor, kappa = I("5.1618"), I("0.969")
+    raw_lapse = I("2.1072")*anchor.power(I("-0.0793"))*((one+cap).power(I("0.3246"))-one)
+    assert (raw_lapse*I("1.587").exp()).hi < 121
+    assert (raw_lapse*(I("1.587")*I(6)/(I(9)*threshold+I(6))).exp()).hi < 25
+
+    def deficit(s, age):
+        length, c = I(age+1), I(9)*s
+        return length*fresh-c*(one+length/c).ln()
+
+    assert (deficit(cap, 7)-I(7)*price).lo > 0
+    assert (deficit(cap, 8)-deficit(cap, 7)-price).lo > 0
+    boundary = max((I(a)*price-deficit(cap, a)).hi for a in range(7))
+    assert (price+I(boundary)).hi < Decimal("0.001")
+
+    def excess(s, age):
+        a = I(age)
+        return (a*price-deficit(s, age)-lapse_charge*a/(I(9)*s+a)).maximum(I(0))
+
+    maximum = I(0)
+    for age in range(1, 7):
+        extra = excess(cap, age)
+        maximum = maximum.maximum(extra)
+        assert extra.hi < (I(2)*cap_credit).lo
+    area = I(0)
+    for right in range(2210, 3651, 10):
+        density = max((excess(I(right), a)/I(a)).hi for a in range(1, 7))
+        area += I(10)*I(density)
+    speed = growth*cap.power(I("-0.1367"))*(I(11)-anchor)*I("1.0461")/(I(9)+I(6)/threshold)
+    offset = (I(10)-anchor)/(I(11)-anchor)
+    assert (area/speed+maximum*(one+offset/(one-kappa))).hi < reserve.lo
+    allowance = floor+reserve+I("0.002")
+    assert allowance.hi < Decimal("0.938")
+    assert (I("0.938")+cap_credit).hi < Decimal("0.94")
+    deficit_bound = I("0.000059844")
+    mean_count = (price-deficit_bound)/cap_credit
+    assert mean_count.lo > Decimal("1.02329")
+    assert ((mean_count-one)/I(8)).lo > Decimal("0.0029")
+    assert (price-deficit_bound-cap_credit).lo > Decimal("0.00000071")
+    print("C2 recent caps: mean count >", mean_count.lo,
+          "and reward penalty before a fresh pair >", (price-deficit_bound-cap_credit).lo)
+
+
 def verify_isolated_cap_omissions(sharing):
     price, band_price, charge = I("0.0000494"), I("0.0000634"), I("0.0000155")
     floor = Decimal("0.05")
@@ -1376,6 +1430,7 @@ if __name__ == "__main__":
     verify_difficulty_preparation()
     verify_clamp_calendars(sharing, omission_price)
     verify_isolated_cap_omissions(sharing)
+    verify_recent_caps()
     verify_reachable_lapse_reversal()
     verify_quit_witness()
     verify_game_exponent()
