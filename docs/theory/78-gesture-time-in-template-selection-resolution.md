@@ -1,6 +1,6 @@
 # 78. The time a gesture takes, in choosing drag or entry
 
-**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/78-gesture-time-review-1.md) (F1–F7) and [review 2](../reviews/theory/78-gesture-time-review-2.md) (M1–M5). The proposed rule in §4 awaits re-review before it is adopted (CLAUDE.md rule 3). Governs: which step types may take a drag template (note 15 §7.18 rule 11; resolution of problem 38 §5); the locate term of the declared commit-time model. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/78-gesture-time-review-1.md) (F1–F7) [review 2](../reviews/theory/78-gesture-time-review-2.md) (M1–M5) and [review 3](../reviews/theory/78-gesture-time-review-3.md) (Q1–Q4). The proposed rule in §4 awaits re-review before it is adopted (CLAUDE.md rule 3). Governs: which step types may take a drag template (note 15 §7.18 rule 11; resolution of problem 38 §5); the locate term of the declared commit-time model. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-11-26. Claude's research. Procedure only.
 
@@ -70,41 +70,49 @@ rule.**
 The box's claim that "player variation is already in the box" means it
 declares K for this instrument's players from an adult source. That claim
 is unsourced for 9- to 10-year-olds (review 2 M4). It does not affect
-rule 2, and is recorded against the durations box (durations tool,
-`procedure/owners.json`).
+rule 2. The gap has been passed to the grade 4 thread, which writes and
+owns `durations.json` (the durations tool only reads it); until that file
+carries a population source, this note is the record (review 3 Q4).
 
-## 4. What the literature says about L for the board
+## 4. The board's locate time, bounded
 
-- **Scanning without order.** Serial visual search costs about 20 to 30 ms
-  per item when the target is present (Wolfe 1998, "What can 1 million
-  trials tell us about visual search?", *Psychological Science* 9(1)).
-  In menus selected with a mouse, the observed slope is about 100 ms per
-  item (Hornof & Kieras 1997, CHI '97). A self-terminating scan of 435
-  detents inspects about 218 on average: 4.4 to 6.5 s at Wolfe's slopes
-  and far more at Hornof and Kieras's. Both are above the 3.5 s
-  threshold.
-- **Using the order, or a learned layout.** For a list the user can
-  subdivide by its order, selection time grows with the logarithm of its
-  length (Hick's law as applied to ordered menus; Landauer & Nachbar
-  1985). For practised users of a fixed layout, search time is "nearly
-  constant (i.e., independent of n)" (UCI ICS 104 course notes, "Selection
-  time for menu items", https://ics.uci.edu/~kobsa/courses/ICS104/course-notes/selection-time.htm). No source in the repo
-  gives a coefficient for an ordered grid of 435 numbers.
+Rule 2 quantifies over every operator vector of the box, so L_min is the
+locate time of the fastest player the box admits. That is the rule's own
+definition, not an assumption about who plays; with no declared
+distribution over players, dominance is the only comparison the model
+supports (review 3).
 
-So L_min, taken over the whole population including a practised player
-who uses the order, is not shown to exceed 3.5 s. **Under rule 2 the
-board stays feasible.** This is the verdict, not an open question.
+That player need not be practised. Each of the board's 15 rows starts at
+a number shown on the board (0, 29, 58, …, 406). A player compares the
+target with the row starts, then scans at most 29 cells of one row,
+comparing whole numbers below 435, which is grade 4 content these items
+use (4.NBT.2). That inspects at most 44 items, about 22 on average
+(review 3 Q2). At the serial-search slopes of 20 to 30 ms per item for a
+present target (Wolfe 1998, "What can 1 million trials tell us about
+visual search?", *Psychological Science* 9(1)), that is about 0.5 to
+0.7 s. At about 100 ms per item, the slope Hornof & Kieras (1997, CHI '97)
+observed for mouse selection in menus of three to nine items, it is
+about 2.2 s; 22 items is within about a factor of three of their data.
+For one-character responses the targets 0 to 9 are the first ten cells
+of the first row. Every figure is below the thresholds of §2 (2.3, 3.5
+and 4.7 s).
 
-The common-sense objection survives in a narrower and more useful form.
-The board's rows are 29 wide, so the order does not line up with place
-value: 12 is in the first row, 41 in the second at the same column, and
-finding a number by its order means dividing by 29. A fourth-grader who
-cannot do that falls back to scanning, which by Wolfe's slopes costs
-more than typing. A board whose rows hold ten numbers (tens down, ones
-across) would let place value guide the search. That is a property of
-the instrument's layout (§7.18 rules 6 and 10), which the grade 4 thread
-can change as a chosen input without any change to rule 11. It is not
-decided here.
+These slopes were measured on other displays, so this is a bound
+argued from them, not a measurement of the board. It is enough for the
+verdict: **under rule 2 the board stays feasible.** (TRANSLATE.md should
+declare that the detents show their numbers, which this argument and
+review 3 assume.)
+
+**Open question (CLAUDE.md rule 2).** What costs remain is a learner's
+time before practice, and any search that does not use the row starts.
+KLM, the durations box and rule 11 do not price time before practice.
+Whether something should, and whether it would enter rule 11 or the
+durations box, is a research question this note does not settle. A
+board aligned to place value (ten per row) is not a free choice under
+the current rules. With 44 px targets and one row reserved, the canvas
+holds 15 rows, so ten per row reaches only 149. That changes which
+types can take a board at all, and rule 11 would prefer the 29-wide board
+on drag count and on e (review 3 Q3).
 
 ## 5. Rule (proposed)
 
@@ -125,6 +133,5 @@ It would remove a drag only where a sourced L_min exceeds the §2
 threshold.
 
 Residual: KLM predicts practised, error-free time. Rule 2 says nothing
-about a learner's first meeting with a layout, which is where the board's
-cost falls. That cost is reached through the layout (§4, last paragraph),
-not through rule 11.
+about a learner's first meeting with a layout; that is the open question
+at the end of §4.

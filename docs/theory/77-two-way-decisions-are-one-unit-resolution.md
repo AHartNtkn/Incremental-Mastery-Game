@@ -1,6 +1,6 @@
 # 77. A two-way test on one feature is one unit
 
-**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/77-two-way-decisions-review-1.md) (F1–F7) and [review 2](../reviews/theory/77-two-way-decisions-review-2.md) (N1–N5). The proposed rule in §4 awaits re-review before it is adopted (CLAUDE.md rule 3). Governs: the unit of a decision step whose correct option is a function of its inputs (note 15 §7.9 rule 3, §7.15 item 13). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/77-two-way-decisions-review-1.md) (F1–F7) [review 2](../reviews/theory/77-two-way-decisions-review-2.md) (N1–N5) and [review 3](../reviews/theory/77-two-way-decisions-review-3.md) (O1). The proposed rule in §4 awaits re-review before it is adopted (CLAUDE.md rule 3). Governs: the unit of a decision step whose correct option is a function of its inputs (note 15 §7.9 rule 3, §7.15 item 13). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-11-26. Claude's research. Procedure only: no subject content beyond
 the grade 4 rule names used as measurements.
@@ -115,12 +115,28 @@ outcome.
    choices among admitted methods (§7.11 item 3, note 54 C4), where
    options have separate applicability conditions or several are
    correct.
-3. **A decision unit's anchor separates.** The anchor of a unit typed by
-   rule 1 is a family over the decision's inputs whose certified support
-   (§7.18 rule 12) gives every option that its `run` returns on the bank.
-   Where `anchor_order` writes an anchor for such a unit, it writes that
-   family, not a single instance; this amends, for these units only, the
-   2026-11-26 decision that a written anchor has a one-instance Θ.
+3. **A decision unit's anchor separates, by construction** (construction
+   from review 3 O1). For a unit typed by rule 1, `anchor_order`:
+   1. takes a sampled (problem, method) row as the unit's anchor only if
+      its family's certified support (§7.18 rule 12), restricted to the
+      parameters where the trace's atoms are the unit plus earlier ones,
+      still gives every option the unit's `run` returns on the bank;
+      otherwise it moves on to the next row;
+   2. where no sampled row qualifies, writes the family
+      `step:<production>` whose Θ is the set of input tuples the decision
+      takes on the bank's traces. That set is finite, computed from the
+      stored traces, and by definition gives every outcome on the bank.
+      This amends, for these units only, the 2026-11-26 decision that a
+      written anchor has a one-instance Θ.
+
+   Both steps compute on what is stored, so the property is made by
+   construction (note 56). Measured (review 3): of the 10 sampled
+   one-outcome anchors under the proposed key, only 3 (`sub_then_div`,
+   `dec_closest`, `estimate_total`) pass step 1; the other 7 move on and
+   end at step 2 unless a later row qualifies. The restricted support in
+   step 1 is a Θ′ in rule 12's sense, and its lost cases are recorded
+   there. `anchor_order` is in `procedure/construct.py`, the kernel file
+   the procedure-p change licenses.
 4. **Constant outcome is not evidence; the step stays.** A decision step
    stays on the stored trace and is committed wherever the method takes
    it (§7.16 rule 5, §7.17 item 4). An item whose Θ gives that decision
