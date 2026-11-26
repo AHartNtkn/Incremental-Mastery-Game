@@ -1271,6 +1271,8 @@ W6). Builder and reviewer in one thread certify their own list (rule 3).
 
 ## 2026-11-26: Problem 49's draft results checked against its outcome table; nothing new applied
 
+> **Superseded** by [decisions.md, "2026-11-26. Problem 49 answered: the high-budget planner row applies, Q2(b) selects note 46, quitting stays as applied"](decisions.md#2026-11-26-problem-49-answered-the-high-budget-planner-row-applies-q2b-selects-note-46-quitting-stays-as-applied) (2026-11-26). The text below no longer applies; follow the pointer.
+
 **Who:** Claude, on Anthony's note that the researchers are still working
 and have published substantial partial results.
 
@@ -2185,3 +2187,20 @@ Grade 4 writes no such file and is unchanged: its check passes.
 **Why.** Research-asks.md A3 requires the operating point to be the model the game runs, and A5 requires one unknown per quantity. Note 49 was written to Q1-Q13 before the construction existed, and research-asks.md already lists its bundled Q2(b) as a past failure. Sent requests change only by a dated addendum (A8), so the correction was appended there and nothing above it changed.
 
 **Governs:** docs/theory/49-open-problem-planner-certificates-and-quitting.md; docs/theory/46-the-learning-objective.md §5
+
+## 2026-11-26. Problem 49 answered: the high-budget planner row applies, Q2(b) selects note 46, quitting stays as applied
+
+**Who:** Claude, on Anthony's report that the researchers' final note 49 research is posted
+
+**What.** Problem 49 is answered under its 2026-11-26 addendum, at the game's model (fixed difficulty D = 5, square-root curve). The certificate stage research/49-course-bounds was rerun and reproduces its committed transcript byte for byte. The transcript now asserts the prefix-continuation bounds on both curves. Rows of the outcome table:
+- **Q1 positive.** A stationary scheduler attains the least total deficit in regime H. Certified U/L from empty is at most 2.852 (S1), 9.240 (H1) and 5.433 (H2) on the game's curve, and 2.844, 9.227 and 5.377 under C2. The leaf bounds cost O(Σ|K(v)|) per leaf after an O(n² + Σ|K(v)|) precomputation per budget, which is within C5. **Action:** in regime H the planner scores rollout leaves with (L* + U)/2 from the prefix continuation of the research note (its §'Holding a capped prefix meets the factor-of-ten target'), with no discount there. The day log reports the Q1(c) summed slack bound as the bias-loss bound. This is applied by the game tool's builder in game/src/core/ (value.ts, planner.ts), with the certified constants (price per capped frame, mean frames, initial potentials) read from the transcript by the game-constants stage. Until both land, the game runs as before.
+- **Q2(a).** The gaps 0.05, 0.20 and 0.15 nodes are at most one node. Already applied on 2026-11-25; unchanged.
+- **Q2(b) O+.** Read under the addendum: a gain-optimal policy exists from empty, some has finite bias, and the supremum is finite on every finite regime-L course. Note 46's gain-then-bias objective stands in regime L. Attainment of the supremum stays mathematically open and decides nothing. **Action:** a further research ask for bias terminal values in regime L follows, built by research-asks.md A1 to A9. Until it is answered, δ = 1/180 stays provisional for regime L (and for budgets outside both regimes).
+- **Q3.** Class-wide minimax relative quit loss is 100% for every hazard endpoint, the halved and doubled ones included. Already applied on 2026-11-25 (the full-gain continuation among the ties); unchanged.
+Problem 49 is graded C in reviews/research-question-quality.md, and research-asks.md A2 is amended in the same commit.
+
+**Why.** research-asks.md A9: locate the answer in the outcome table and take each row's action. The rows and their parameters were fixed in the ask and its addendum, and the certificate is the independent oracle for every number used (rule 12). The game's core modules and its constants stage belong to other builders (procedure/owners.json, rule 14), so this entry fixes what they implement rather than editing their files.
+
+**Governs:** docs/theory/49-open-problem-planner-certificates-and-quitting.md; game/src/core/value.ts; game/src/core/planner.ts; game/constants.inputs.json
+
+**Supersedes:** `docs/decisions.md#2026-11-26: Problem 49's draft results checked against its outcome table; nothing new applied`
