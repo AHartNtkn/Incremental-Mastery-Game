@@ -22,6 +22,7 @@ step of the trace. Revised after the first trace review
 (content/grade4/reviews/trace-review-1.md).
 """
 import inspect
+import json
 import itertools
 from teacher import (Ref, times_one, Trace, missing_part_of, choose_checked, ans, against_half, range_method, RANGE_METHODS, mix_method, MIX_METHODS, setup, unknown, make_wholes, chart, compose, as_number, term, expanded, column_add, column_sub,
                      add_any, sub_any, sub_many, add_many, multiply, divide, quotient, divides, partner, pair_decision, factor_pairs, compare_big, count_places,
@@ -67,9 +68,41 @@ def family(fid, givens, requested, params, checker, fixed=None):
         cls.finish = staticmethod(finish)
         if "solve_all" not in cls.__dict__:      # a subclass family runs its own solve
             cls.solve_all = staticmethod(lambda g, _s=cls.solve: _run_all(_s, g))
+        if not getattr(cls.solve_all, "admitted", False):
+            cls.solve_all = staticmethod(_admitted(cls.solve_all))
         FAMILIES[fid] = cls
         return cls
     return deco
+
+
+def step_signatures(steps):
+    """Each step's canonical id: its rule, its inputs resolved to givens or to the ids of the steps that
+    made them, and its result. Two methods that take the same step share its id (as the item compiler,
+    interfaces/src/engine/compile.ts)."""
+    made, out = {}, []
+    for s in steps:
+        def res(x):
+            if x.startswith("given:"):
+                return x
+            sid, _, i = x[len("step:"):].partition("#")
+            return made[sid] + (f"#{i}" if i else "")
+        sig = json.dumps([s["rule"], [res(x) for x in s["inputs"]], s["result"]], sort_keys=True, default=str)
+        made[s["id"]] = sig
+        out.append(sig)
+    return set(out)
+
+
+def _admitted(solve_all):
+    """Only irredundant methods are admitted (§7.16 rule 11; note 36 defines a route as irredundant: no
+    proper part of it succeeds). A method whose steps contain every step of another method is never
+    irredundant, so it is not a method of the problem (LOG item 85)."""
+    def run(g):
+        out = solve_all(g)
+        sigs = [step_signatures(t.steps) for _, t in out]
+        return [m for i, m in enumerate(out)
+                if not any(j != i and len(sigs[j]) < len(sigs[i]) and sigs[j] <= sigs[i] for j in range(len(out)))]
+    run.admitted = True
+    return run
 
 
 def _run(solve, g, *a, forced=None):
@@ -1902,7 +1935,7 @@ class OtherRectangle:
     def solve_all(g):
         """Every taught route, each run through every method choice inside it (the width, the perimeters):
         1 by the area; each other pair within the facts recalled; a chosen side divided, always (the route
-        always applies, review 15 S-1), and once after a side that leaves some over (LOG item 49)."""
+        always applies, review 15 S-1). A side that leaves some over first is not a route (LOG item 85)."""
         A, l = g["A"], g["l"]
         sides = (l, A // l)
         out = []
@@ -1920,9 +1953,6 @@ class OtherRectangle:
         dk = (big or valid)[0] if valid else None
         if dk:
             add(f"{dk} by {A // dk}, dividing by a chosen side", "divide", dk)
-            miss = [k for k in range(2, 10) if A % k and k not in sides]
-            if miss:
-                add(f"{miss[0]} leaves some over, then {dk} by {A // dk}", "divide", [miss[0], dk])
         return out
 
 
@@ -2534,7 +2564,8 @@ class RoundCards:
                        if q[0] and (int("".join(map(str, q))) + u // 2) // u * u == g["target"]})
         out = [(f"taught: {n}", _run(RoundCards.solve, g, [int(c) for c in str(n)])) for n in nums]
         # the order of trying is free (LOG item 35): a route that tries the cards as they are shown meets
-        # cards that do not fit, and backs up (review 3 M3)
+        # cards that do not fit, and backs up (review 3 M3). It is admitted only where it is irredundant,
+        # that is, where it does not contain a route that places the cards directly (LOG item 85)
         shown = _run(RoundCards.solve, g, "shown")
         if any(s["rule"] in ("card.decide_too_small", "card.decide_too_big") for s in shown.steps):
             out.append((f"taught: the cards in the order shown, {shown.steps[-1]['result']}", shown))

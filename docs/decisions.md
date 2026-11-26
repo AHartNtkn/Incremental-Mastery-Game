@@ -746,3 +746,17 @@ and proofs](theory/48-bias-terminal-value-resolution.md)
   response sets, cells by cuts for grade 4, calls and suppositions in the
   compiler and Book I's items.
 
+
+## 2026-11-26: Grade 4 stores only irredundant methods
+
+- **Decided by:** Claude (grade 4 DAG thread), applying §7.16 rule 11 and
+  note 36's definition of a route.
+- **What:** the grade 4 trace constructor (`content/grade4/procedure/tools/catalog.py`,
+  `_admitted`) keeps a method only when no other method's steps are all
+  among its steps. The rule it implements: a route is irredundant (note
+  36), and every stored trace must match a route (§7.16 rule 11). The old
+  code misread item 49 of the grade 4 LOG as asking for a route that first
+  chooses wrongly; such a route contains a shorter success and is never a
+  route. Six bank problems changed (note 56 §5 item 8; grade 4 LOG item 85).
+- **Why:** a stored method no item can pose leaves rule 11 unsatisfiable
+  and makes units of steps no route exercises.

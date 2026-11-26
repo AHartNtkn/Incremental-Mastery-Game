@@ -337,6 +337,7 @@ def record():
             rows.append({"mode": c[0], "template": c[1], "e": math.floor(e * 1e6) / 1e6})   # never rounded up (G14)
         ct[rule] = rows
     layouts, families = {}, {}
+    DOMAIN_FAMS = {f["id"]: f for f in json.loads((HERE / "domain" / "families.json").read_text())}
     for fid in fams:
         cls = C.FAMILIES[fid]
         story = "story" in cls.givens
@@ -345,9 +346,24 @@ def record():
         if cert and cert.get("method") == "proof":
             # proofs/<family>.md over its cells (the draw's argument combinations); tools/prove.py replays
             # each cell and checks the tables the proof cites
-            support = {"method": "cells", "cells": [
-                {"id": c["id"], "box": {k: [v, v] for k, v in c["box"].items()}, "representative": c["box"],
-                 "instance": c["representative"], "proof": cert["proof"], "replays": c["replays"]} for c in cert["cells"]]}
+            # The cells are construct.cells_from_cuts with a cut at every inner value of every declared
+            # parameter (note 56 §5 item 6): one box per argument combination, covering and disjoint by
+            # construction. Each box's proof and replays are the proof certificate's for that combination.
+            sys.path.insert(0, str(HERE.parent.parent.parent / "procedure"))
+            import construct  # noqa: E402
+            fam = {**DOMAIN_FAMS[fid], "id": fid}
+            dom = construct.param_domain(fam)
+            cuts = {k: sorted(v)[1:] for k, v in dom.items()}
+            by_box = {json.dumps(c["box"], sort_keys=True): c for c in cert["cells"]}
+            cells = []
+            for b in construct.cells_from_cuts(fam, cuts):
+                pc = by_box.get(json.dumps(b["representative"], sort_keys=True))
+                if pc is None:
+                    raise SystemExit(f"{fid}: the proof has no cell for {b['representative']}")
+                cells.append({**b, "instance": pc["representative"], "proof": cert["proof"], "replays": pc["replays"]})
+            if len(cells) != len(cert["cells"]):
+                raise SystemExit(f"{fid}: the proof's cells are not the declared argument combinations")
+            support = {"method": "cells", "cuts": cuts, "cells": cells}
         else:
             # the whole support at every parameter value enumerated (tools/certify.py)
             import certify as CE

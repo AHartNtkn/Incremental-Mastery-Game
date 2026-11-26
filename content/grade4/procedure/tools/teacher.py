@@ -988,19 +988,14 @@ def range_method(t, inputs):
 
 def choose_checked(t, inputs, inside, outside, compare, unit=""):
     """A number chosen and checked against the bounds (LOG item 41): compare(n) writes the comparisons
-    (with the lower bound first, if there is one, then the upper) and returns them; keep the number if it
-    is inside, otherwise choose again. One route chooses a number above the range first (review 4 L-e)."""
-    vals = [inside]
-    if outside is not None and t.pick("range_first", ["a number inside", "a number above the range"], "the first try") != "a number inside":
-        vals = [outside, inside]
+    (with the lower bound first, if there is one, then the upper) and returns them, and the number is
+    kept. A first try outside the range is not a route: the route without it also succeeds, so it is
+    never irredundant (note 36; §7.16 rule 11; LOG item 85). `outside` is unused and kept for callers."""
     opts = (["keep it", "try another"], "the number is above the lower bound and below the upper one")
-    for v in vals:
-        n = t.step("cnt.choose", inputs, f"try {v:,}{unit}", result=v)
-        rels = compare(n)
-        if v == inside:
-            t.step("cnt.decide_keep", rels, f"{v:,} is inside the range: keep it", opts)
-            return n
-        t.step("cnt.decide_try_again", rels, f"{v:,} is not below the upper bound: try another", opts)
+    n = t.step("cnt.choose", inputs, f"try {inside:,}{unit}", result=inside)
+    rels = compare(n)
+    t.step("cnt.decide_keep", rels, f"{inside:,} is inside the range: keep it", opts)
+    return n
 
 
 MIX_METHODS = ["wholes and parts separately", "turn each into parts"]

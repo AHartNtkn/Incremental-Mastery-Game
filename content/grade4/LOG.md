@@ -357,7 +357,8 @@ that the bank does not pass. These rules answer it.
     (`fac.is_prime`), not by counting failed tests. A chosen number (a
     side, a number in a range) is checked and kept or replaced by a
     decision (`fac.decide_pair`/`go_on`, `cnt.decide_keep`/`try_again`),
-    and one route per family first chooses one that fails. Anchor reasons
+    ~~and one route per family first chooses one that fails~~ (item 85: such
+    a route is never irredundant, so it is not a method). Anchor reasons
     are written per step type from what the anchor shows.
 
 ## Trace rework after review 5 (P step 2)
@@ -1103,3 +1104,23 @@ failed the translation. Each finding was fixed at its cause.
       as the review allows: the bound follows item 51.
     - *L-7.* Comments, wording, the ones-place decision in place-by-place
       comparison and the digest used for membership were fixed.
+
+85. **Only irredundant methods are stored** (§7.16 rule 11; note 36 §1;
+    note 56 §5 item 8). A route is irredundant: no proper part of its
+    commits succeeds (note 36). Rule 11 asks that every stored trace be
+    matched by a route. Compiling the bank found six problems with a
+    method that contains every step of another: a first try above the
+    range, then the number that is inside (three problems); a side that
+    leaves some over, then a side that divides (one); and the cards tried
+    in the order shown, meeting cards that do not fit (two). Dropping the
+    failed try leaves the other method, which succeeds, so none of these
+    is a route, and no item can pose them. They are not lesson variations
+    either: a lesson poses an item, and the item's routes are its methods.
+    So they are removed at their causes: the generators of the first two
+    no longer write them, and every family's methods are now filtered to
+    the irredundant ones (`catalog._admitted`, with the compiler's step
+    ids). Item 49's rule that one route per family first chooses one that
+    fails is struck. Two step types occurred only in those methods and are
+    gone (`cnt.decide_try_again`, `card.decide_too_small`): 211 atoms, 131
+    anchored by sampled problems. Where the order shown is irredundant
+    (it does not contain a direct placement), it stays.
