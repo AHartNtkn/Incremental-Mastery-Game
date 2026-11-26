@@ -82,6 +82,17 @@ describe("a chart family (theory/79 §2)", () => {
     expect(item.cellOf!(String(right(ses, "pv.tens").args[0]))).toBe("k1");
   });
 
+  it("reads the given rows off the record's given cells, and puts every product in a cell on a chart-cell", () => {
+    const given = [0, 1, 2].flatMap((col) => [0, 1].map((i) => ({ id: `g${col}${i}`, column: col, row: "given" as const, index: i })));
+    const t2 = { ...tr, families: { addc: { ...tr.families!.addc, chart: { columns: 3, cells: [...given, ...cells] } } } };
+    const c = compileItem(problem, t2, { ...kit, productCarrier: () => "answer-slot" }, opts);
+    const ses = new Session(c.catalog, c.item, "lesson", () => 0);
+    for (const r of ["pv.split", "pv.split", "add.fact"]) ses.commit(ses.offers().find((m) => m.kind === r && c.catalog.spec(m.kind).verdict(ses.state, m).ok)!);
+    const shown = c.item.display!(ses.state).filter((x) => x.at);
+    expect(shown.find((x) => x.at === "w0a")?.template).toBe("chart-cell");
+    expect(shown.find((x) => x.at === "row:1")?.template).toBe("answer-slot"); // a number written in keeps the kit's carrier
+  });
+
   it("passes G10", () => {
     expect(g10Conformance(item, enumerateRoutes(catalog, item), { c1: problem }).pass).toBe(true);
   });

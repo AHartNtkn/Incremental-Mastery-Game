@@ -28,6 +28,7 @@
 
 import { resultKey } from "./conformance";
 import { Catalog } from "./session";
+import { givenRows } from "./types";
 import type { BankProblem, Carrier, Item, Move, MoveSpec, Role, ScriptStep, SkillModule, TraceStep, Translation } from "./types";
 
 /** One compiled step: a trace step with its inputs resolved to canonical, label-free ids. */
@@ -247,7 +248,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
         } else {
           const v = JSON.parse(st.result);
           if (Array.isArray(v) && v.length && v.every((d) => Number.isInteger(d) && d >= 0 && d <= 9)) {
-            if (given >= chart.given_rows) throw new Error(`${problem.id}: more numbers are written into the chart than its ${chart.given_rows} rows`);
+            if (given >= givenRows(chart)) throw new Error(`${problem.id}: more numbers are written into the chart than its ${givenRows(chart)} rows`);
             cell = `row:${given++}`;
           }
         }
@@ -275,7 +276,9 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   }
   const productTemplate = new Map<string, string>();
   for (const s of steps.values()) {
-    const c = kit.productCarrier(tr.types[s.rule].template, s);
+    // a product the chart places in a cell sits on the cell (theory/79 §2); place_of is the authority
+    const inCell = cellOfSig.has(s.sig) && !cellOfSig.get(s.sig)!.startsWith("row:");
+    const c = inCell ? "chart-cell" : kit.productCarrier(tr.types[s.rule].template, s);
     if (!published.has(c)) throw new Error(`${problem.id}: ${s.rule}'s result sits on ${c}, which is not a published carrier (§7.18 rule 6)`);
     productTemplate.set(s.sig, c);
   }

@@ -2556,3 +2556,15 @@ Residual (W9), added to that of "A review answers its declared question; other f
 **Governs:** interfaces/scripts/compile_items.ts
 
 **Licenses:** `interfaces/scripts/compile_items.ts`
+
+## 2026-11-26. A chart's given rows may be listed as given cells, and a product in a cell sits on a chart-cell
+
+**Who:** Claude (item-compiler builder)
+
+**What.** ChartLayout.given_rows is optional. When it is absent, the rows the numbers are written into are the record's cells with row "given", as grade4-tools writes them. The compiler gives every product that the chart places in a working, carry, regroup or answer cell the published carrier chart-cell. It does not ask the kit, because the kit's productCarrier has no layout and place_of decides which products have cells.
+
+**Why.** Note 79 §2: a product's reserved place is its chart cell. grade4-tools' record lists the given rows as cells, and the kit cannot tell a cell product from a rack product without the layout.
+
+**Governs:** interfaces/src/engine/compile.ts
+
+**Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/types.ts`, `interfaces/src/engine/chart.test.ts`

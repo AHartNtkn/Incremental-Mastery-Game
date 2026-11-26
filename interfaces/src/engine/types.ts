@@ -102,8 +102,10 @@ export type Carrier = { id: string; template: string; value?: string | number; o
 
 /** A chart the method writes into (theory/79 §2): drawn in full from the start, its cells fixed per
  *  family (the maxima over the certified Θ), each the reserved place of one product. */
-export type ChartCell = { id: string; column: number; row: "working" | "carry" | "regroup" | "answer"; index: number };
-export type ChartLayout = { columns: number; given_rows: number; cells: ChartCell[] };
+export type ChartCell = { id: string; column: number; row: "given" | "working" | "carry" | "regroup" | "answer"; index: number };
+/** `given_rows`: the rows the numbers are written into; when absent, the given cells' rows. */
+export type ChartLayout = { columns: number; given_rows?: number; cells: ChartCell[] };
+export const givenRows = (c: ChartLayout) => c.given_rows ?? Math.max(0, ...c.cells.filter((x) => x.row === "given").map((x) => x.index + 1));
 
 /** A declared menu at a choice or recognition site (G8). */
 export type MenuDecl = {
