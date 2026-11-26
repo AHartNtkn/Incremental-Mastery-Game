@@ -8,7 +8,7 @@
 // - The fields ripen into the storehouse over one town-wide window (~1 day).
 // - The storehouse holds a little under two buildings' worth at the posted
 //   price. While it is full, ripening pauses: nothing is lost, and waiting
-//   never makes a harvest larger than the study that funded it.
+//   never grows more timber than the study that funded it.
 // - Each building's price is posted at the start of the day.
 // - Attempting a building's first lesson frees a small share of its price.
 // The tunable numbers are below, all marked "tune in playtest" in
