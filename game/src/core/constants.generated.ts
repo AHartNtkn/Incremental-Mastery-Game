@@ -42,6 +42,9 @@ export const ROTATE_INCIDENCE_BOUND = 0.01;
 /** sourced: Note 49 'Which courses can use the continuation': every initially learned memory needs stability at least 1/20 for the prefix continuation; the game-curve check starts its cells at a = 0.05. Source: docs/theory/49-planner-certificates-and-quitting-resolution.md. */
 export const PREFIX_STABILITY_FLOOR = 0.05;
 
+/** sourced: Note 75 §3 (from note 49 Q2(a) 'A common floor for maintenance'): under the basket rule every unit's stability stays at or above the protected floor 1/20; note 75 §5 tabulates each unit's chain on [1/20, C]. Source: docs/theory/75-planner-objective-below-hold-resolution.md. */
+export const ROTATE_STABILITY_FLOOR = 0.05;
+
 /** provisional: PROVISIONAL (game/README.md choice 5). Discount per day, chosen so the mean horizon 1/delta equals note 10's 180-day evaluation; no result derives it (note 45 open; decision 'Lesson offers, pass rules, the base and standard durations follow notes 41–44': provisional). Source: docs/decisions.md. */
 export const DELTA = 1 / 180;
 
@@ -77,6 +80,12 @@ export const FIRST_DATES = 14;
 
 /** provisional: PROVISIONAL (game/README.md choice 12). Declared computational limit: at most 1,024 records per review tree. Source: game/README.md. */
 export const MAX_LEAVES = 1024;
+
+/** provisional: PROVISIONAL (game/README.md choice 5). Stability grid points per doubling from the floor to C for note 75 §5's per-unit tables (a computational limit: note 75 §5 says the grid error has no certified bound yet; measured Poisson residual at most 6e-4 on the stub). Source: docs/theory/75-planner-objective-below-hold-resolution.md. */
+export const LEAF_GRID_PER_DOUBLING = 8;
+
+/** provisional: PROVISIONAL (game/README.md choice 5). Truncation of note 75 §5's maintenance series at 32 basket cycles (T = 32 P days), a computational limit with no certified bound (note 75 §5); measured one-day residual about 2e-2 on the stub, halving per doubling of T. Source: docs/theory/75-planner-objective-below-hold-resolution.md. */
+export const LEAF_CYCLES = 32;
 
 /** provisional: PROVISIONAL (game/README.md choice 2). Display scale of the rate. Source: game/README.md. */
 export const COINS = 10;
@@ -142,4 +151,4 @@ export const TUNING = {
 } as const;
 
 /** Every constant marked provisional above. */
-export const PROVISIONAL = ["CELLS", "COINS", "DELTA", "FIRST_DATES", "LAMBDA_BISECTIONS", "MAX_LEAVES", "MA_MIN_READINESS", "MA_TARGET", "MA_TARGET_HIGH", "MA_TARGET_LOW", "PLANNER_HORIZON_DAYS", "PLANNER_ROLLOUTS", "RECENT_DAYS", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "TUNING.freedShare", "TUNING.priceLessons", "TUNING.ripenDays", "TUNING.standardDayMin", "TUNING.startBuildings", "TUNING.storeBuildings"] as const;
+export const PROVISIONAL = ["CELLS", "COINS", "DELTA", "FIRST_DATES", "LAMBDA_BISECTIONS", "LEAF_CYCLES", "LEAF_GRID_PER_DOUBLING", "MAX_LEAVES", "MA_MIN_READINESS", "MA_TARGET", "MA_TARGET_HIGH", "MA_TARGET_LOW", "PLANNER_HORIZON_DAYS", "PLANNER_ROLLOUTS", "RECENT_DAYS", "STUB_LESSON_MIN", "STUB_MIN_PER_UNIT", "STUB_REVIEW_MIN", "TUNING.freedShare", "TUNING.priceLessons", "TUNING.ripenDays", "TUNING.standardDayMin", "TUNING.startBuildings", "TUNING.storeBuildings"] as const;
