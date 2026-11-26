@@ -160,18 +160,21 @@
       "given:A",
       "step:s2"
      ],
-     "result": "towards K, between A and F",
-     "reason": "the straight line DK meets AF towards K from D, between A and F",
+     "result": "between D and K, between A and F",
+     "reason": "the straight line DK meets AF between D and K, between A and F",
      "kind": "decision",
      "options": [
-      "towards K, between A and F",
-      "towards K, beyond F",
-      "towards K, beyond A",
-      "away from K, between A and F",
-      "away from K, beyond F",
-      "away from K, beyond A"
+      "between D and K, between A and F",
+      "between D and K, beyond F",
+      "between D and K, beyond A",
+      "beyond K, between A and F",
+      "beyond K, beyond F",
+      "beyond K, beyond A",
+      "beyond D, between A and F",
+      "beyond D, beyond F",
+      "beyond D, beyond A"
      ],
-     "feature": "where the straight line DK meets the straight line AF: on which side of D, and whether between A and F or beyond an end"
+     "feature": "where the straight line DK meets the straight line AF: between D and K, beyond K or beyond D, and whether between A and F or beyond an end"
     },
     {
      "id": "s5",
@@ -187,22 +190,6 @@
     },
     {
      "id": "s6",
-     "rule": "g.produce",
-     "inputs": [
-      "step:s5",
-      "step:s1",
-      "step:s3"
-     ],
-     "result": {
-      "ray": [
-       "D",
-       "K"
-      ]
-     },
-     "reason": "produce DK beyond K, towards AF"
-    },
-    {
-     "id": "s7",
      "rule": "g.join",
      "inputs": [
       "given:A",
@@ -214,11 +201,11 @@
      "reason": "join AF"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "g.mark",
      "inputs": [
+      "step:s5",
       "step:s6",
-      "step:s7",
       "step:s1",
       "step:s3",
       "given:A",
@@ -232,10 +219,7 @@
       ],
       "on": [
        {
-        "ray": [
-         "D",
-         "K"
-        ]
+        "seg": "DK"
        },
        {
         "seg": "AF"
@@ -245,13 +229,13 @@
      "reason": "mark E where it meets AF"
     },
     {
-     "id": "s9",
+     "id": "s8",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s3",
       "step:s1",
       "given:B",
-      "step:s8"
+      "step:s7"
      ],
      "result": [
       "=",
@@ -286,11 +270,11 @@
      }
     },
     {
-     "id": "s10",
+     "id": "s9",
      "rule": "ax.trans",
      "inputs": [
       "step:s3#0",
-      "step:s9"
+      "step:s8"
      ],
      "result": [
       "=",
@@ -327,11 +311,11 @@
      }
     },
     {
-     "id": "s11",
+     "id": "s10",
      "rule": "g.join",
      "inputs": [
       "given:B",
-      "step:s8"
+      "step:s7"
      ],
      "result": {
       "seg": "BE"
@@ -339,11 +323,11 @@
      "reason": "join EB"
     },
     {
-     "id": "s12",
+     "id": "s11",
      "rule": "g.join",
      "inputs": [
       "given:C",
-      "step:s8"
+      "step:s7"
      ],
      "result": {
       "seg": "CE"
@@ -351,10 +335,10 @@
      "reason": "join EC"
     },
     {
-     "id": "s13",
+     "id": "s12",
      "rule": "I.13",
      "inputs": [
-      "step:s8",
+      "step:s7",
       "step:s1",
       "given:B",
       "given:C"
@@ -396,11 +380,11 @@
      }
     },
     {
-     "id": "s14",
+     "id": "s13",
      "rule": "ax.subst",
      "inputs": [
-      "step:s13",
-      "step:s10"
+      "step:s12",
+      "step:s9"
      ],
      "result": [
       "=",
@@ -440,10 +424,10 @@
      }
     },
     {
-     "id": "s15",
+     "id": "s14",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s14"
+      "step:s13"
      ],
      "result": [
       "=",
@@ -482,11 +466,11 @@
      }
     },
     {
-     "id": "s16",
+     "id": "s15",
      "rule": "ax.trans",
      "inputs": [
-      "step:s10",
-      "step:s15"
+      "step:s9",
+      "step:s14"
      ],
      "result": [
       "=",
@@ -525,10 +509,10 @@
      }
     },
     {
-     "id": "s17",
+     "id": "s16",
      "rule": "ax.common",
      "inputs": [
-      "step:s8",
+      "step:s7",
       "step:s1"
      ],
      "result": [
@@ -549,24 +533,23 @@
        "ax.doubles",
        "c.I1",
        "c.I10",
-       "c.I3",
        "fig.seg_sum"
       ]
      }
     },
     {
-     "id": "s18",
+     "id": "s17",
      "rule": "I.4",
      "inputs": [
       "step:s1#0",
-      "step:s17",
       "step:s16",
+      "step:s15",
       "given:B",
       "step:s1",
-      "step:s8",
+      "step:s7",
       "given:C",
       "step:s1",
-      "step:s8"
+      "step:s7"
      ],
      "result": [
       [
@@ -616,20 +599,19 @@
        "ax.doubles",
        "c.I1",
        "c.I10",
-       "c.I3",
        "fig.seg_sum"
       ]
      }
     },
     {
-     "id": "s19",
+     "id": "s18",
      "rule": "I.37",
      "inputs": [
       "step:s2#0",
       "given:B",
       "given:C",
       "given:A",
-      "step:s8",
+      "step:s7",
       "step:s2"
      ],
      "result": [
@@ -656,11 +638,11 @@
      }
     },
     {
-     "id": "s20",
+     "id": "s19",
      "rule": "g.state",
      "inputs": [
-      "step:s18#0",
-      "step:s19"
+      "step:s17#0",
+      "step:s18"
      ],
      "result": [
       [

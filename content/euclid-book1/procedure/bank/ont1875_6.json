@@ -123,18 +123,21 @@
       "given:B",
       "given:C"
      ],
-     "result": "towards K, between B and C",
-     "reason": "the straight line EK meets BC towards K from E, between B and C",
+     "result": "between E and K, between B and C",
+     "reason": "the straight line EK meets BC between E and K, between B and C",
      "kind": "decision",
      "options": [
-      "towards K, between B and C",
-      "towards K, beyond C",
-      "towards K, beyond B",
-      "away from K, between B and C",
-      "away from K, beyond C",
-      "away from K, beyond B"
+      "between E and K, between B and C",
+      "between E and K, beyond C",
+      "between E and K, beyond B",
+      "beyond K, between B and C",
+      "beyond K, beyond C",
+      "beyond K, beyond B",
+      "beyond E, between B and C",
+      "beyond E, beyond C",
+      "beyond E, beyond B"
      ],
-     "feature": "where the straight line EK meets the straight line BC: on which side of E, and whether between B and C or beyond an end"
+     "feature": "where the straight line EK meets the straight line BC: between E and K, beyond K or beyond E, and whether between B and C or beyond an end"
     },
     {
      "id": "s4",
@@ -150,25 +153,9 @@
     },
     {
      "id": "s5",
-     "rule": "g.produce",
-     "inputs": [
-      "step:s4",
-      "given:E",
-      "step:s2"
-     ],
-     "result": {
-      "ray": [
-       "E",
-       "K"
-      ]
-     },
-     "reason": "produce EK beyond K, towards BC"
-    },
-    {
-     "id": "s6",
      "rule": "g.mark",
      "inputs": [
-      "step:s5",
+      "step:s4",
       "given:sBC",
       "given:E",
       "step:s2",
@@ -183,10 +170,7 @@
       ],
       "on": [
        {
-        "ray": [
-         "E",
-         "K"
-        ]
+        "seg": "EK"
        },
        {
         "seg": "BC"
@@ -196,13 +180,13 @@
      "reason": "mark F where it meets BC"
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "fig.par_on_line",
      "inputs": [
       "step:s2#0",
       "given:E",
       "step:s2",
-      "step:s6"
+      "step:s5"
      ],
      "result": [
       "par",
@@ -219,14 +203,14 @@
      }
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:D",
       "given:B",
-      "step:s6",
+      "step:s5",
       "given:E",
-      "step:s7",
+      "step:s6",
       "given:h2",
       "given:A",
       "given:C"
@@ -238,10 +222,10 @@
      "reason": "DBFE has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s9",
+     "id": "s8",
      "rule": "I.34",
      "inputs": [
-      "step:s8"
+      "step:s7"
      ],
      "result": [
       [
@@ -309,17 +293,16 @@
        "ax.doubles",
        "c.I1",
        "c.I10",
-       "c.I3",
        "fig.seg_sum"
       ]
      }
     },
     {
-     "id": "s10",
+     "id": "s9",
      "rule": "ax.trans",
      "inputs": [
       "given:h1",
-      "step:s9#0"
+      "step:s8#0"
      ],
      "result": [
       "=",
@@ -344,18 +327,17 @@
        "ax.trans",
        "c.I1",
        "c.I10",
-       "c.I3",
        "fig.seg_sum"
       ]
      }
     },
     {
-     "id": "s11",
+     "id": "s10",
      "rule": "I.29.ext",
      "inputs": [
-      "step:s7",
-      "given:E",
       "step:s6",
+      "given:E",
+      "step:s5",
       "given:A",
       "given:B",
       "given:E",
@@ -397,7 +379,7 @@
      }
     },
     {
-     "id": "s12",
+     "id": "s11",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
@@ -440,11 +422,11 @@
      }
     },
     {
-     "id": "s13",
+     "id": "s12",
      "rule": "ax.trans",
      "inputs": [
-      "step:s11",
-      "step:s12"
+      "step:s10",
+      "step:s11"
      ],
      "result": [
       "=",
@@ -483,7 +465,7 @@
      }
     },
     {
-     "id": "s14",
+     "id": "s13",
      "rule": "I.29.ext",
      "inputs": [
       "given:h2",
@@ -532,15 +514,15 @@
      }
     },
     {
-     "id": "s15",
+     "id": "s14",
      "rule": "I.29.ext",
      "inputs": [
-      "step:s7",
       "step:s6",
+      "step:s5",
       "given:E",
       "given:B",
       "given:A",
-      "step:s6",
+      "step:s5",
       "given:B",
       "given:C"
      ],
@@ -581,7 +563,7 @@
      }
     },
     {
-     "id": "s16",
+     "id": "s15",
      "rule": "fig.same_angle",
      "inputs": [
       "given:A",
@@ -626,13 +608,13 @@
      }
     },
     {
-     "id": "s17",
+     "id": "s16",
      "rule": "fig.same_angle",
      "inputs": [
       "given:C",
       "given:B",
       "given:A",
-      "step:s6"
+      "step:s5"
      ],
      "result": [
       "=",
@@ -671,11 +653,11 @@
      }
     },
     {
-     "id": "s18",
+     "id": "s17",
      "rule": "ax.trans",
      "inputs": [
-      "step:s14",
-      "step:s16"
+      "step:s13",
+      "step:s15"
      ],
      "result": [
       "=",
@@ -714,11 +696,11 @@
      }
     },
     {
-     "id": "s19",
+     "id": "s18",
      "rule": "ax.trans",
      "inputs": [
-      "step:s18",
-      "step:s17"
+      "step:s17",
+      "step:s16"
      ],
      "result": [
       "=",
@@ -757,11 +739,11 @@
      }
     },
     {
-     "id": "s20",
+     "id": "s19",
      "rule": "ax.trans",
      "inputs": [
-      "step:s19",
-      "step:s15"
+      "step:s18",
+      "step:s14"
      ],
      "result": [
       "=",
@@ -800,17 +782,17 @@
      }
     },
     {
-     "id": "s21",
+     "id": "s20",
      "rule": "I.26",
      "inputs": [
-      "step:s13",
-      "step:s20",
-      "step:s10",
+      "step:s12",
+      "step:s19",
+      "step:s9",
       "given:A",
       "given:D",
       "given:E",
       "given:E",
-      "step:s6",
+      "step:s5",
       "given:C"
      ],
      "result": [
@@ -857,7 +839,6 @@
        "ax.trans",
        "c.I1",
        "c.I10",
-       "c.I3",
        "fig.seg_sum"
       ]
      }
@@ -913,18 +894,21 @@
       "given:D",
       "given:E"
      ],
-     "result": "away from K, beyond E",
-     "reason": "the straight line CK meets DE away from K from C, beyond E",
+     "result": "beyond C, beyond E",
+     "reason": "the straight line CK meets DE beyond C, beyond E",
      "kind": "decision",
      "options": [
-      "towards K, between D and E",
-      "towards K, beyond E",
-      "towards K, beyond D",
-      "away from K, between D and E",
-      "away from K, beyond E",
-      "away from K, beyond D"
+      "between C and K, between D and E",
+      "between C and K, beyond E",
+      "between C and K, beyond D",
+      "beyond K, between D and E",
+      "beyond K, beyond E",
+      "beyond K, beyond D",
+      "beyond C, between D and E",
+      "beyond C, beyond E",
+      "beyond C, beyond D"
      ],
-     "feature": "where the straight line CK meets the straight line DE: on which side of C, and whether between D and E or beyond an end"
+     "feature": "where the straight line CK meets the straight line DE: between C and K, beyond K or beyond C, and whether between D and E or beyond an end"
     },
     {
      "id": "s4",

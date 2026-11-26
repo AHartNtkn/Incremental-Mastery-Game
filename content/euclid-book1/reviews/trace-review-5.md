@@ -576,3 +576,26 @@ These were checked by hand and with adversarial inputs.
 5. **O1**: settle it in `docs/theory/` before Translate certifies the
    boxes.
 6. Rerun `solve.py`, then review again before Split.
+
+## Response (2026-11-26)
+
+| Finding | What was done |
+|---|---|
+| S1 | Lines are drawn only as far as a meeting point needs (`solve.line_through`): a drawn line that reaches the point is reused, a segment is joined when the point lies between its ends, and otherwise the drawn segment of the line nearest the point is produced from its own end. `rec.meets` now recognizes where the meet lies on PK (between P and K, beyond K, beyond P) as well as on CD. `bisect_parallelogram_from_point` and `quad_bisectors_angle` draw their lines the same way. The step builder refuses a join of a line already drawn, and every solver's trace is refused when it produces a line no later step uses beyond its end, whether by a point put there or by a line a later fact speaks of (`Trace.dead_produces`, run at registration in `solve.solver`). |
+| S2 | The step builder refuses a new point at the place of any drawn point (`Trace.step`); the replay reports one (`figure_findings`, given points included); every construction refuses its point at an input's place inside the held `WANT`, which the builder, the search and the replay all call. `bisect_parallelogram_from_point` leaves out E at a vertex: the given point and the vertex, both named by the item, would fall at one place ([note 59](../../../docs/theory/59-degenerate-figures-resolution.md) D1–D2). Tests: `test_builder_refuses_a_drawn_place`, `test_builder_refuses_a_drawn_line`. |
+| S3 | `SHARE["c.I11"]` lets the point be an end of its line (Euclid in I.46). The tools' `check` calls the held `WANT`, so the replay runs the rule the builder ran. Test: `test_I11_at_an_end`. |
+| M1 | The `plan` decision stands where the methods part: in `cop1889_9` after the four parallelograms, in `cop1889_5b` after the right angle at Q. |
+| M2 | I.39 asserts that its second input repeats the first. |
+| M3 | `ont1873b_6` names the line through A and uses the angle AGF: two steps fewer. |
+| M4 | `_want_I12` has no end branch: a foot at an end of the line is refused. |
+| M5 | The place test runs inside the held `WANT` (S2), so the search, the builder and the replay refuse the same bindings. |
+| O1 | [Note 59](../../../docs/theory/59-degenerate-figures-resolution.md): a box may leave out only configurations where the item's own figure collapses, stopping short by the domain's margins; a method meets its own coincidences. The 45° band of `isosceles_perpendiculars_sum` stands because its conclusion names the foot G, which falls at C; the reason is restated. The wider sentence in `decisions.md` is narrowed. |
+
+After the fixes: 34 problems, 44 traces, 860 picks, every menu complete
+and no production fault. `check.py` fails only on the missing Split and
+Anchor files; 70 procedure tests and 15 menu tests pass. Every family's box
+sweep (60 draws) fails only on draws outside its stated constraints; the
+six constrained samplers (900 draws), the box ends (80 draws a family) and
+the edge grids (7,560 + 8,316 + 3,234 draws) pass, with the dead-step
+guard on. Recorded in `docs/decisions.md` (2026-11-26, "Book I's step
+builder after trace review 5").

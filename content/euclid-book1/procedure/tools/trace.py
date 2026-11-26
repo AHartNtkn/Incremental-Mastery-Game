@@ -42,6 +42,25 @@ class Trace:
         self.scope = scope    # inside a supposition (note 51): no numeric guard
         self.points = {k: self.g(k) for k in self.coords}   # name -> the ref that put it there
         self.segs = {v["seg"]: self.g(k) for k, v in givens.items() if isinstance(v, dict) and "seg" in v}
+        # the straight lines drawn so far: (kind, a, b, the ref that drew it)
+        self.objs = [("seg", v["seg"][0], v["seg"][1], self.g(k)) for k, v in givens.items()
+                     if isinstance(v, dict) and "seg" in v]
+
+    def drawn(self, a, b):
+        """Whether the segment ab lies within the straight lines drawn so far."""
+        return P._covered(self.coords, [o[:3] for o in self.objs], a, b)
+
+    def on_drawn(self, a, b, at):
+        """A drawn straight line of the line ab that the place `at` lies on, or None."""
+        m = self.coords
+        for kind, x, y, ref in self.objs:
+            if not (P.collinear(m[a], m[b], m[x]) and P.collinear(m[a], m[b], m[y])):
+                continue
+            if kind == "seg" and P.between(m[x], at, m[y]):
+                return ref
+            if kind == "ray" and (P.on_ray(at, m[x], m[y]) or P.dist(at, m[x]) < 1e-9):
+                return ref
+        return None
 
     def g(self, name):
         return Ref(f"{'fig' if self.scope else 'given'}:{name}", self.givens[name])
@@ -103,7 +122,16 @@ class Trace:
             assert result in options
             st.update(kind="decision", options=list(options), feature=feature)
         if P.is_point(result):
-            self.coords[result["pt"]] = tuple(result["at"])
+            # one name, one place (productions.py): a new point is never put
+            # where a point already is (trace review 5 S2)
+            at = tuple(result["at"])
+            same = [k for k, c in self.coords.items() if P.dist(c, at) < 1e-9]
+            if same:
+                raise ValueError(f"{rule}: {result['pt']} would be at the place of {same[0]}")
+            self.coords[result["pt"]] = at
+        if rule == "g.join" and self.drawn(*(i.value["pt"] for i in inputs)):
+            # a step a learner does not take (trace review 5 S1)
+            raise ValueError(f"g.join: {inputs[0].value['pt']}{inputs[1].value['pt']} is already drawn")
         for f in ([] if self.scope else P.facts_of(result)):
             if not numeric(f, self.coords):
                 raise ValueError(f"step {sid} ({rule}) states {f}, false in the figure")
@@ -113,6 +141,9 @@ class Trace:
             self.points[result["pt"]] = ref
         if isinstance(result, dict) and "seg" in result:
             self.segs.setdefault(result["seg"], ref)
+            self.objs.append(("seg", result["seg"][0], result["seg"][1], ref))
+        if isinstance(result, dict) and "ray" in result:
+            self.objs.append(("ray", result["ray"][0], result["ray"][1], ref))
         return ref
 
     def produce(self, a, b, reason, free=None):
@@ -122,6 +153,32 @@ class Trace:
         seg = self.segs.get(name) or self.step("g.join", [a, b], f"join {a.value['pt']}{b.value['pt']}")
         return self.step("g.produce", [seg, a, b], reason, free=free)
 
+
+    def dead_produces(self):
+        """The produces no later step uses beyond the end produced (trace
+        review 5 S1). A line produced beyond B is used when a later step that
+        takes it puts a point beyond B, or when a straight line a later fact
+        speaks of is drawn only because of it (P.figure_findings, run as if
+        the line were not produced)."""
+        import copy
+        out = []
+        base = P.figure_findings(self.givens, self.steps)
+        for i, st in enumerate(self.steps):
+            if st["rule"] != "g.produce":
+                continue
+            a, b = st["result"]["ray"]
+            ref = f"step:{st['id']}"
+            live = any(ref in later["inputs"] and P.is_point(later["result"])
+                       and P.on_ray(tuple(later["result"]["at"]), self.coords[a], self.coords[b])
+                       and not P.between(self.coords[a], tuple(later["result"]["at"]), self.coords[b])
+                       for later in self.steps[i + 1:])
+            if not live:
+                alt = copy.deepcopy(self.steps)
+                alt[i]["result"] = {"seg": "".join(sorted(a + b))}
+                live = len(P.figure_findings(self.givens, alt)) > len(base)
+            if not live:
+                out.append(st["id"])
+        return out
 
     def plan(self, options, chosen, feature, reason):
         """The choice of method where the admitted methods part (note 54 C4)."""

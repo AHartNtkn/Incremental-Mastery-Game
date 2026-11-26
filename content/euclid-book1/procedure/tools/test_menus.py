@@ -121,8 +121,9 @@ class Menus(unittest.TestCase):
     def test_new_point_at_old_place_refused(self):
         """A construction never makes a point where one already is (review 4 B1, O2)."""
         A, B, C = pt("A", 0, 0), pt("B", 1, 0), pt("C", 0, 1)
-        # the foot from C on AB is A: the step's check refuses a new name there
-        self.assertEqual(P.WANT["c.I12"]([C, A, B], "G")[0], (0, 0))
+        # the foot from C on AB is A: the construction and the step's check refuse it
+        with self.assertRaises(AssertionError):
+            P.WANT["c.I12"]([C, A, B], "G")
         self.assertFalse(P.PRODUCTIONS["c.I12"]["check"]([C, A, B], {"pt": "G", "at": [0, 0], "facts": []}))
 
     def test_same_and_equal_bases_separate(self):
@@ -138,6 +139,32 @@ class Menus(unittest.TestCase):
         pts = [pt(n, x, y) for n, (x, y) in zip("ABCDE", ((0, 0), (2, 0), (3, 1), (1, 2), (-1, 1)))]
         with self.assertRaises(AssertionError):
             P.PRODUCTIONS["fig.area_split"]["run"](pts + [pts[0], pts[2]])
+
+    def test_builder_refuses_a_drawn_place(self):
+        """The step builder refuses a new point at the place of any drawn point,
+        an input of the step or not (review 5 S2)."""
+        import trace as T
+        g = {"A": pt("A", 0, 0), "B": pt("B", 1, 0), "sAB": {"seg": "AB"}}
+        t = T.Trace(g)
+        t.tool("c.I10", [t.g("A"), t.g("B")], "M", "bisect AB at M")
+        with self.assertRaises(ValueError):
+            t.tool("c.I10", [t.g("A"), t.g("B")], "N", "bisect AB again")
+        with self.assertRaises(ValueError):
+            t.step("g.point", [t.g("sAB"), t.g("A"), t.g("B")], "take a point N on AB", result=pt("N", 0.5, 0))
+
+    def test_builder_refuses_a_drawn_line(self):
+        """Joining a straight line already drawn is a step a learner does not take (review 5 S1)."""
+        import trace as T
+        g = {"A": pt("A", 0, 0), "B": pt("B", 1, 0), "C": pt("C", 2, 0), "sAC": {"seg": "AC"}}
+        t = T.Trace(g)
+        with self.assertRaises(ValueError):
+            t.step("g.join", [t.g("A"), t.g("B")], "join AB")
+
+    def test_I11_at_an_end(self):
+        """I.11 at an end of its straight line (as in I.46) is a binding (review 5 S3)."""
+        A, B = pt("A", 0, 0), pt("B", 1, 0)
+        at, facts = P.WANT["c.I11"]([A, A, B], "X")
+        self.assertTrue(P.PRODUCTIONS["c.I11"]["check"]([A, A, B], {"pt": "X", "at": list(at), "facts": facts}))
 
 
 if __name__ == "__main__":

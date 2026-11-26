@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **59**.
+Next free number: **60**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -61,6 +61,7 @@ Next free number: **59**.
 | [56](56-correct-by-construction-resolution.md) | Claude's research | Applied | Every check of the workflow, and the construction that replaces it: `procedure/construct.py` (B, split, anchors, selection, supports), `interfaces/src/engine/compile.ts` (items compiled from traces). Which checks stay (reproduction, oracle, judgment) and why; editing a check or constructor is a decision. Rule 12 of `CLAUDE.md`. |
 | [57](57-rivals-at-inference-sites-resolution.md) | Claude's research | Applied | Rivals at an inference site: any non-base palette card with a binding whose result contains a statement of the goal's kind, whatever its role; every card searched or the menu is incomplete; ports and conclusion kinds are the production's declarations. |
 | [58](58-goal-of-the-last-step-resolution.md) | Claude's research | Applied | The goal of a step is the kinds its readers read; the last step's reader is the family's check, so its goal is the kinds of the facts the check reads (clarifies note 54 C1). |
+| [59](59-degenerate-figures-resolution.md) | Claude's research | Applied | A box may leave out only configurations where the item's own figure collapses, stopping short by the domain's margins; a method meets its own coincidences and never cuts the box. |
 | [40](40-worked-solution-rules-review.md) | Claude's review | Applied | §7.16 rules 8–13; `procedure/check.py`, gate G10. |
 | [43](43-open-problem-declaring-the-base.md) | Question | Answered | Common base and placement without learner data. |
 | [43 resolution](43-declaring-the-base-resolution.md) | Answer | Applied | Note 15 §7.15 item 6 and §7.8 item 4; `procedure/check.py` (B = direct gesture primitives). Placement (Q3) not built. |

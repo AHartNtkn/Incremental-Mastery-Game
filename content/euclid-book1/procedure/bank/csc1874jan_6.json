@@ -155,18 +155,21 @@
       "given:A",
       "given:B"
      ],
-     "result": "away from K, between A and B",
-     "reason": "the straight line PK meets AB away from K from P, between A and B",
+     "result": "beyond P, between A and B",
+     "reason": "the straight line PK meets AB beyond P, between A and B",
      "kind": "decision",
      "options": [
-      "towards K, between A and B",
-      "towards K, beyond B",
-      "towards K, beyond A",
-      "away from K, between A and B",
-      "away from K, beyond B",
-      "away from K, beyond A"
+      "between P and K, between A and B",
+      "between P and K, beyond B",
+      "between P and K, beyond A",
+      "beyond K, between A and B",
+      "beyond K, beyond B",
+      "beyond K, beyond A",
+      "beyond P, between A and B",
+      "beyond P, beyond B",
+      "beyond P, beyond A"
      ],
-     "feature": "where the straight line PK meets the straight line AB: on which side of P, and whether between A and B or beyond an end"
+     "feature": "where the straight line PK meets the straight line AB: between P and K, beyond K or beyond P, and whether between A and B or beyond an end"
     },
     {
      "id": "s4",
@@ -260,40 +263,27 @@
       "given:D",
       "given:C"
      ],
-     "result": "towards K, between D and C",
-     "reason": "the straight line PK meets DC towards K from P, between D and C",
+     "result": "between P and K, between D and C",
+     "reason": "the straight line PK meets DC between P and K, between D and C",
      "kind": "decision",
      "options": [
-      "towards K, between D and C",
-      "towards K, beyond C",
-      "towards K, beyond D",
-      "away from K, between D and C",
-      "away from K, beyond C",
-      "away from K, beyond D"
+      "between P and K, between D and C",
+      "between P and K, beyond C",
+      "between P and K, beyond D",
+      "beyond K, between D and C",
+      "beyond K, beyond C",
+      "beyond K, beyond D",
+      "beyond P, between D and C",
+      "beyond P, beyond C",
+      "beyond P, beyond D"
      ],
-     "feature": "where the straight line PK meets the straight line DC: on which side of P, and whether between D and C or beyond an end"
+     "feature": "where the straight line PK meets the straight line DC: between P and K, beyond K or beyond P, and whether between D and C or beyond an end"
     },
     {
      "id": "s9",
-     "rule": "g.produce",
-     "inputs": [
-      "step:s4",
-      "given:P",
-      "step:s2"
-     ],
-     "result": {
-      "ray": [
-       "P",
-       "K"
-      ]
-     },
-     "reason": "produce PK beyond K, towards DC"
-    },
-    {
-     "id": "s10",
      "rule": "g.mark",
      "inputs": [
-      "step:s9",
+      "step:s4",
       "given:sCD",
       "given:P",
       "step:s2",
@@ -308,10 +298,7 @@
       ],
       "on": [
        {
-        "ray": [
-         "P",
-         "K"
-        ]
+        "seg": "KP"
        },
        {
         "seg": "CD"
@@ -321,13 +308,13 @@
      "reason": "mark G where it meets DC"
     },
     {
-     "id": "s11",
+     "id": "s10",
      "rule": "fig.par_on_line",
      "inputs": [
       "step:s2#0",
       "given:P",
       "step:s2",
-      "step:s10"
+      "step:s9"
      ],
      "result": [
       "par",
@@ -345,7 +332,7 @@
      }
     },
     {
-     "id": "s12",
+     "id": "s11",
      "rule": "def.parallelogram",
      "inputs": [
       "given:h1"
@@ -366,7 +353,7 @@
      }
     },
     {
-     "id": "s13",
+     "id": "s12",
      "rule": "def.parallelogram",
      "inputs": [
       "given:h1"
@@ -387,10 +374,10 @@
      }
     },
     {
-     "id": "s14",
+     "id": "s13",
      "rule": "I.29.int",
      "inputs": [
-      "step:s12",
+      "step:s11",
       "given:A",
       "given:B",
       "given:D",
@@ -434,10 +421,10 @@
      }
     },
     {
-     "id": "s15",
+     "id": "s14",
      "rule": "ax.subst",
      "inputs": [
-      "step:s14",
+      "step:s13",
       "given:h_A"
      ],
      "result": [
@@ -478,10 +465,10 @@
      }
     },
     {
-     "id": "s16",
+     "id": "s15",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s15"
+      "step:s14"
      ],
      "result": [
       "=",
@@ -521,7 +508,7 @@
      }
     },
     {
-     "id": "s17",
+     "id": "s16",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
@@ -567,11 +554,11 @@
      }
     },
     {
-     "id": "s18",
+     "id": "s17",
      "rule": "ax.trans",
      "inputs": [
       "given:h_A",
-      "step:s17"
+      "step:s16"
      ],
      "result": [
       "=",
@@ -611,14 +598,14 @@
      }
     },
     {
-     "id": "s19",
+     "id": "s18",
      "rule": "I.29.int",
      "inputs": [
       "step:s7",
       "given:A",
       "given:D",
       "step:s6",
-      "step:s10",
+      "step:s9",
       "given:A",
       "step:s6",
       "given:P"
@@ -663,11 +650,11 @@
      }
     },
     {
-     "id": "s20",
+     "id": "s19",
      "rule": "ax.subst",
      "inputs": [
-      "step:s19",
-      "step:s18"
+      "step:s18",
+      "step:s17"
      ],
      "result": [
       "=",
@@ -709,10 +696,10 @@
      }
     },
     {
-     "id": "s21",
+     "id": "s20",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s20"
+      "step:s19"
      ],
      "result": [
       "=",
@@ -752,10 +739,10 @@
      }
     },
     {
-     "id": "s22",
+     "id": "s21",
      "rule": "fig.same_angle",
      "inputs": [
-      "step:s10",
+      "step:s9",
       "step:s6",
       "given:A",
       "given:P"
@@ -798,11 +785,11 @@
      }
     },
     {
-     "id": "s23",
+     "id": "s22",
      "rule": "ax.trans",
      "inputs": [
-      "step:s21",
-      "step:s22"
+      "step:s20",
+      "step:s21"
      ],
      "result": [
       "=",
@@ -842,7 +829,7 @@
      }
     },
     {
-     "id": "s24",
+     "id": "s23",
      "rule": "I.13",
      "inputs": [
       "given:P",
@@ -890,11 +877,11 @@
      }
     },
     {
-     "id": "s25",
+     "id": "s24",
      "rule": "ax.subst",
      "inputs": [
-      "step:s24",
-      "step:s23"
+      "step:s23",
+      "step:s22"
      ],
      "result": [
       "=",
@@ -936,10 +923,10 @@
      }
     },
     {
-     "id": "s26",
+     "id": "s25",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s25"
+      "step:s24"
      ],
      "result": [
       "=",
@@ -979,13 +966,13 @@
      }
     },
     {
-     "id": "s27",
+     "id": "s26",
      "rule": "fig.same_angle",
      "inputs": [
       "given:C",
       "given:D",
       "given:A",
-      "step:s10"
+      "step:s9"
      ],
      "result": [
       "=",
@@ -1025,11 +1012,11 @@
      }
     },
     {
-     "id": "s28",
+     "id": "s27",
      "rule": "ax.trans",
      "inputs": [
-      "step:s16",
-      "step:s27"
+      "step:s15",
+      "step:s26"
      ],
      "result": [
       "=",
@@ -1069,16 +1056,16 @@
      }
     },
     {
-     "id": "s29",
+     "id": "s28",
      "rule": "I.29.int",
      "inputs": [
-      "step:s11",
+      "step:s10",
       "given:D",
       "given:A",
-      "step:s10",
+      "step:s9",
       "step:s6",
       "given:D",
-      "step:s10",
+      "step:s9",
       "given:P"
      ],
      "result": [
@@ -1121,11 +1108,11 @@
      }
     },
     {
-     "id": "s30",
+     "id": "s29",
      "rule": "ax.subst",
      "inputs": [
-      "step:s29",
-      "step:s28"
+      "step:s28",
+      "step:s27"
      ],
      "result": [
       "=",
@@ -1167,10 +1154,10 @@
      }
     },
     {
-     "id": "s31",
+     "id": "s30",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s30"
+      "step:s29"
      ],
      "result": [
       "=",
@@ -1210,11 +1197,11 @@
      }
     },
     {
-     "id": "s32",
+     "id": "s31",
      "rule": "fig.same_angle",
      "inputs": [
       "step:s6",
-      "step:s10",
+      "step:s9",
       "given:D",
       "given:P"
      ],
@@ -1256,11 +1243,11 @@
      }
     },
     {
-     "id": "s33",
+     "id": "s32",
      "rule": "ax.trans",
      "inputs": [
-      "step:s31",
-      "step:s32"
+      "step:s30",
+      "step:s31"
      ],
      "result": [
       "=",
@@ -1300,11 +1287,11 @@
      }
     },
     {
-     "id": "s34",
+     "id": "s33",
      "rule": "I.13",
      "inputs": [
       "given:P",
-      "step:s10",
+      "step:s9",
       "given:D",
       "given:C"
      ],
@@ -1348,11 +1335,11 @@
      }
     },
     {
-     "id": "s35",
+     "id": "s34",
      "rule": "ax.subst",
      "inputs": [
-      "step:s34",
-      "step:s33"
+      "step:s33",
+      "step:s32"
      ],
      "result": [
       "=",
@@ -1394,10 +1381,10 @@
      }
     },
     {
-     "id": "s36",
+     "id": "s35",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s35"
+      "step:s34"
      ],
      "result": [
       "=",
@@ -1437,14 +1424,14 @@
      }
     },
     {
-     "id": "s37",
+     "id": "s36",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:A",
       "step:s6",
-      "step:s10",
+      "step:s9",
       "given:D",
-      "step:s12",
+      "step:s11",
       "step:s7",
       "given:B",
       "given:C",
@@ -1457,10 +1444,10 @@
      "reason": "AEGD has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s38",
+     "id": "s37",
      "rule": "I.34",
      "inputs": [
-      "step:s37"
+      "step:s36"
      ],
      "result": [
       [
@@ -1532,11 +1519,11 @@
      }
     },
     {
-     "id": "s39",
+     "id": "s38",
      "rule": "I.30",
      "inputs": [
       "step:s7",
-      "step:s13",
+      "step:s12",
       "given:A",
       "given:D",
       "step:s6",
@@ -1563,15 +1550,15 @@
      }
     },
     {
-     "id": "s40",
+     "id": "s39",
      "rule": "def.parallelogram_from",
      "inputs": [
       "step:s6",
       "given:B",
       "given:C",
-      "step:s10",
-      "step:s12",
-      "step:s39",
+      "step:s9",
+      "step:s11",
+      "step:s38",
       "given:A",
       "given:D",
       "given:P"
@@ -1583,10 +1570,10 @@
      "reason": "EBCG has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s41",
+     "id": "s40",
      "rule": "I.34",
      "inputs": [
-      "step:s40"
+      "step:s39"
      ],
      "result": [
       [
@@ -1662,10 +1649,10 @@
      }
     },
     {
-     "id": "s42",
+     "id": "s41",
      "rule": "I.47",
      "inputs": [
-      "step:s23",
+      "step:s22",
       "given:A",
       "step:s6",
       "given:P"
@@ -1690,10 +1677,10 @@
      }
     },
     {
-     "id": "s43",
+     "id": "s42",
      "rule": "I.47",
      "inputs": [
-      "step:s26",
+      "step:s25",
       "given:B",
       "step:s6",
       "given:P"
@@ -1720,12 +1707,12 @@
      }
     },
     {
-     "id": "s44",
+     "id": "s43",
      "rule": "I.47",
      "inputs": [
-      "step:s36",
+      "step:s35",
       "given:C",
-      "step:s10",
+      "step:s9",
       "given:P"
      ],
      "result": [
@@ -1750,12 +1737,12 @@
      }
     },
     {
-     "id": "s45",
+     "id": "s44",
      "rule": "I.47",
      "inputs": [
-      "step:s33",
+      "step:s32",
       "given:D",
-      "step:s10",
+      "step:s9",
       "given:P"
      ],
      "result": [
@@ -1780,10 +1767,10 @@
      }
     },
     {
-     "id": "s46",
+     "id": "s45",
      "rule": "lem.sq_of_equal",
      "inputs": [
-      "step:s38#1"
+      "step:s37#1"
      ],
      "result": [
       "=",
@@ -1806,10 +1793,10 @@
      }
     },
     {
-     "id": "s47",
+     "id": "s46",
      "rule": "lem.sq_of_equal",
      "inputs": [
-      "step:s41#1"
+      "step:s40#1"
      ],
      "result": [
       "=",
@@ -1833,11 +1820,11 @@
      }
     },
     {
-     "id": "s48",
+     "id": "s47",
      "rule": "ax.add",
      "inputs": [
-      "step:s42",
-      "step:s44"
+      "step:s41",
+      "step:s43"
      ],
      "result": [
       "=",
@@ -1865,11 +1852,11 @@
      }
     },
     {
-     "id": "s49",
+     "id": "s48",
      "rule": "ax.subst",
      "inputs": [
-      "step:s48",
-      "step:s47"
+      "step:s47",
+      "step:s46"
      ],
      "result": [
       "=",
@@ -1898,11 +1885,11 @@
      }
     },
     {
-     "id": "s50",
+     "id": "s49",
      "rule": "ax.add",
      "inputs": [
-      "step:s43",
-      "step:s45"
+      "step:s42",
+      "step:s44"
      ],
      "result": [
       "=",
@@ -1932,11 +1919,11 @@
      }
     },
     {
-     "id": "s51",
+     "id": "s50",
      "rule": "ax.subst",
      "inputs": [
-      "step:s50",
-      "step:s46"
+      "step:s49",
+      "step:s45"
      ],
      "result": [
       "=",
@@ -1966,11 +1953,11 @@
      }
     },
     {
-     "id": "s52",
+     "id": "s51",
      "rule": "ax.trans",
      "inputs": [
-      "step:s49",
-      "step:s51"
+      "step:s48",
+      "step:s50"
      ],
      "result": [
       "=",

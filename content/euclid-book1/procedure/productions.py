@@ -1355,6 +1355,9 @@ def _I39_40(v, same):
     equality, the bases' equality for I.40 (repeat the first for one base),
     X1, Y1, X2, Y2, V1, V2. Result: V1V2 parallel to the base line."""
     f = one_fact(v[0])
+    if same:
+        # one base: the second input repeats the first (trace review 5 M2)
+        assert one_fact(v[1]) == f, "I.39 takes the triangles' equality twice"
     x1, y1, x2, y2, v1, v2 = v[2:]
     assert f[0] == "=" and len(f[1]) == 1 and len(f[2]) == 1
     tris = [set(letters(f[1][0])), set(letters(f[2][0]))]
@@ -1546,9 +1549,9 @@ reg("rec.ray", "recognize", arity=3, run=_ray)
 
 def _meets(v):
     """Where the straight line through P and K, drawn as far as need be, meets
-    the straight line CD: on the side of P towards K or away from it, and
+    the straight line CD: between P and K, beyond K or beyond P, and
     between C and D, beyond D or beyond C. Inputs P, K, C, D; result e.g.
-    "towards K, between C and D"."""
+    "beyond K, between C and D"."""
     P_, K, C, D = v
     assert all(is_point(p) for p in v)
     p, k, c, d = (xy(x) for x in v)
@@ -1557,8 +1560,10 @@ def _meets(v):
     assert abs(den) > EPS, "the lines are parallel"
     s_ = cross(sub(c, p), w) / den
     at = (p[0] + s_ * u[0], p[1] + s_ * u[1])
-    assert dist(at, p) > EPS and dist(at, c) > EPS and dist(at, d) > EPS
-    r1 = f"towards {K['pt']}" if s_ > 0 else f"away from {K['pt']}"
+    assert dist(at, p) > EPS and dist(at, k) > EPS and dist(at, c) > EPS and dist(at, d) > EPS
+    # where on the line PK: the learner draws only as far as that (trace review 5 S1)
+    r1 = (f"between {P_['pt']} and {K['pt']}" if 0 < s_ < 1 else
+          f"beyond {K['pt']}" if s_ > 1 else f"beyond {P_['pt']}")
     if between(c, at, d):
         r2 = f"between {C['pt']} and {D['pt']}"
     elif on_ray(at, c, d):
@@ -1569,7 +1574,7 @@ def _meets(v):
 
 
 def meets_options(Pn, Kn, Cn, Dn):
-    return [f"{a}, {b}" for a in (f"towards {Kn}", f"away from {Kn}")
+    return [f"{a}, {b}" for a in (f"between {Pn} and {Kn}", f"beyond {Kn}", f"beyond {Pn}")
             for b in (f"between {Cn} and {Dn}", f"beyond {Dn}", f"beyond {Cn}")]
 
 
@@ -1599,9 +1604,10 @@ def _tool_point(v, r, want):
     m = coords(v)
     if r["pt"] in m:
         return False
-    at, facts = want(v, r["pt"])
-    if any(dist(at, q) < 1e-9 for q in m.values()):
-        return False                         # one name, one place
+    try:
+        at, facts = want(v, r["pt"])         # held: refuses an input's place too
+    except AssertionError:
+        return False
     return dist(tuple(r["at"]), at) < 1e-6 and sorted(map(str, r["facts"])) == sorted(map(str, facts))
 
 
@@ -1627,8 +1633,9 @@ def _want_I12(v, n):
     assert not collinear(xy(p), xy(a), xy(b)), "I.12: the point is off the line"
     at = _foot(xy(p), xy(a), xy(b))
     P_, A, B = p["pt"], a["pt"], b["pt"]
-    other = A if dist(at, xy(a)) > 1e-9 else B
-    return at, [eq([ang(P_, n, other)], ["R"])]
+    # a foot at A or B would be a second name for it (one name, one place)
+    assert dist(at, xy(a)) > 1e-9 and dist(at, xy(b)) > 1e-9, "I.12: the foot is a point already drawn"
+    return at, [eq([ang(P_, n, A)], ["R"])]
 
 
 def _want_I31_line(v, n):
@@ -1719,14 +1726,14 @@ WANT = {"c.I9": _want_I9, "c.I10": _want_I10, "c.I12": _want_I12, "c.I3": _want_
         "c.I3.on": _want_I3_on, "c.I11": _want_I11, "c.I1": _want_I1,
         "c.I31.line": _want_I31_line}
 
-reg("c.I9", "execute", arity=3, check=lambda v, r: _tool_point(v, r, _want_I9))
-reg("c.I10", "execute", arity=2, check=lambda v, r: _tool_point(v, r, _want_I10))
-reg("c.I12", "execute", arity=3, check=lambda v, r: _tool_point(v, r, _want_I12))
-reg("c.I3", "execute", arity=5, check=lambda v, r: _tool_point(v, r, _want_I3_produced))
-reg("c.I3.on", "execute", arity=5, check=lambda v, r: _tool_point(v, r, _want_I3_on))
-reg("c.I1", "execute", arity=2, check=lambda v, r: _tool_point(v, r, _want_I1))
-reg("c.I31.line", "execute", arity=3, check=lambda v, r: _tool_point(v, r, _want_I31_line))
-reg("c.I11", "execute", arity=3, check=lambda v, r: _tool_point(v, r, _want_I11))
+reg("c.I9", "execute", arity=3, check=lambda v, r: _tool_point(v, r, WANT["c.I9"]))
+reg("c.I10", "execute", arity=2, check=lambda v, r: _tool_point(v, r, WANT["c.I10"]))
+reg("c.I12", "execute", arity=3, check=lambda v, r: _tool_point(v, r, WANT["c.I12"]))
+reg("c.I3", "execute", arity=5, check=lambda v, r: _tool_point(v, r, WANT["c.I3"]))
+reg("c.I3.on", "execute", arity=5, check=lambda v, r: _tool_point(v, r, WANT["c.I3.on"]))
+reg("c.I1", "execute", arity=2, check=lambda v, r: _tool_point(v, r, WANT["c.I1"]))
+reg("c.I31.line", "execute", arity=3, check=lambda v, r: _tool_point(v, r, WANT["c.I31.line"]))
+reg("c.I11", "execute", arity=3, check=lambda v, r: _tool_point(v, r, WANT["c.I11"]))
 
 
 
@@ -2048,6 +2055,8 @@ SHARE = {
     # I.3: the line cut off may be measured on the line it is cut from
     "c.I3": _cross((1, 2), (3, 4)),
     "c.I3.on": _cross((0, 1), (2, 3)),
+    # I.11 at a point of AB, which may be an end of it (Euclid in I.46)
+    "c.I11": [{0, 1}, {0, 2}],
     # a cut's ends may be vertices of the figure
     "fig.area_split": lambda n: _cross(range(n - 2), (n - 2, n - 1)),
 }
@@ -2095,9 +2104,17 @@ def _held(rule, fn, many=False):
 
 
 def _held_want(rule, fn):
+    """A construction held to its ports, which also never puts its new point
+    at the place of one of its inputs (one name, one place; trace review 5
+    M5), so that the search, the step builder and the replay refuse alike."""
     def want(vals, name):
         out = {}
-        _held(rule, lambda v: out.setdefault("r", fn(v, name))[1])(vals)
+
+        def run(v):
+            at, facts = out.setdefault("r", fn(v, name))
+            assert all(dist(at, xy(x)) > 1e-9 for x in v if is_point(x)), f"{rule}: the new point is at an input's place"
+            return facts
+        _held(rule, run)(vals)
         return out["r"]
     return want
 
@@ -2415,6 +2432,12 @@ def figure_findings(givens, steps):
     m = {k: tuple(v["at"]) for k, v in givens.items() if is_point(v)}
     objs = [("seg", v["seg"][0], v["seg"][1]) for v in givens.values() if isinstance(v, dict) and "seg" in v]
     out = []
+    # one name, one place (module docstring; trace review 5 S2)
+    ks = sorted(m)
+    for i, x in enumerate(ks):
+        for y in ks[:i]:
+            if dist(m[x], m[y]) < 1e-9:
+                out.append(f"the given points {y} and {x} are at one place")
 
     def read(facts, who):
         for f in facts:
@@ -2447,6 +2470,9 @@ def figure_findings(givens, steps):
                         out.append(f"step {st['id']} ({st['rule']}) speaks of the triangle {a}{b}{c}, whose side {x}{y} is not drawn")
         r = st["result"]
         if is_point(r):
+            same = [k for k, c in m.items() if dist(c, tuple(r["at"])) < 1e-9]
+            if same:
+                out.append(f"step {st['id']} ({st['rule']}) puts {r['pt']} at the place of {same[0]}")
             m[r["pt"]] = tuple(r["at"])
         if isinstance(r, dict) and "seg" in r:
             objs.append(("seg", r["seg"][0], r["seg"][1]))

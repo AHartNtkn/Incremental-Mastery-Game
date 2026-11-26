@@ -95,20 +95,6 @@
     },
     {
      "id": "s2",
-     "rule": "plan",
-     "inputs": [],
-     "result": "I.17",
-     "reason": "use I.17 in the triangle PQR",
-     "kind": "decision",
-     "options": [
-      "I.17",
-      "I.16",
-      "I.32"
-     ],
-     "feature": "I.17: two angles of the triangle PQR are less than two right angles, and one of them is right; I.16: RQ produced beyond Q makes an exterior angle at Q, a right angle, greater than the angle at R; I.32: the three angles of PQR make two right angles, and one of them is right"
-    },
-    {
-     "id": "s3",
      "rule": "fig.same_angle",
      "inputs": [
       "given:C",
@@ -147,11 +133,11 @@
      }
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "ax.trans",
      "inputs": [
       "given:h2",
-      "step:s3"
+      "step:s2"
      ],
      "result": [
       "=",
@@ -182,6 +168,20 @@
        "fig.same_angle"
       ]
      }
+    },
+    {
+     "id": "s4",
+     "rule": "plan",
+     "inputs": [],
+     "result": "I.17",
+     "reason": "use I.17 in the triangle PQR",
+     "kind": "decision",
+     "options": [
+      "I.17",
+      "I.16",
+      "I.32"
+     ],
+     "feature": "I.17: two angles of the triangle PQR are less than two right angles, and one of them is right; I.16: RQ produced beyond Q makes an exterior angle at Q, a right angle, greater than the angle at R; I.32: the three angles of PQR make two right angles, and one of them is right"
     },
     {
      "id": "s5",
@@ -217,7 +217,7 @@
      "rule": "ax.subst",
      "inputs": [
       "step:s5",
-      "step:s4"
+      "step:s3"
      ],
      "result": [
       ">",
@@ -277,7 +277,7 @@
      "rule": "ax.subst",
      "inputs": [
       "step:s7",
-      "step:s4"
+      "step:s3"
      ],
      "result": [
       ">",
@@ -356,20 +356,6 @@
     },
     {
      "id": "s2",
-     "rule": "plan",
-     "inputs": [],
-     "result": "I.16",
-     "reason": "use I.16: RQ produced beyond Q is QB",
-     "kind": "decision",
-     "options": [
-      "I.17",
-      "I.16",
-      "I.32"
-     ],
-     "feature": "I.17: two angles of the triangle PQR are less than two right angles, and one of them is right; I.16: RQ produced beyond Q makes an exterior angle at Q, a right angle, greater than the angle at R; I.32: the three angles of PQR make two right angles, and one of them is right"
-    },
-    {
-     "id": "s3",
      "rule": "fig.same_angle",
      "inputs": [
       "given:C",
@@ -408,11 +394,11 @@
      }
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "ax.trans",
      "inputs": [
       "given:h2",
-      "step:s3"
+      "step:s2"
      ],
      "result": [
       "=",
@@ -443,6 +429,20 @@
        "fig.same_angle"
       ]
      }
+    },
+    {
+     "id": "s4",
+     "rule": "plan",
+     "inputs": [],
+     "result": "I.16",
+     "reason": "use I.16: RQ produced beyond Q is QB",
+     "kind": "decision",
+     "options": [
+      "I.17",
+      "I.16",
+      "I.32"
+     ],
+     "feature": "I.17: two angles of the triangle PQR are less than two right angles, and one of them is right; I.16: RQ produced beyond Q makes an exterior angle at Q, a right angle, greater than the angle at R; I.32: the three angles of PQR make two right angles, and one of them is right"
     },
     {
      "id": "s5",
@@ -517,7 +517,7 @@
      "rule": "ax.subst",
      "inputs": [
       "step:s6",
-      "step:s4"
+      "step:s3"
      ],
      "result": [
       ">",
@@ -594,20 +594,6 @@
     },
     {
      "id": "s2",
-     "rule": "plan",
-     "inputs": [],
-     "result": "I.32",
-     "reason": "use I.32 in the triangle PQR",
-     "kind": "decision",
-     "options": [
-      "I.17",
-      "I.16",
-      "I.32"
-     ],
-     "feature": "I.17: two angles of the triangle PQR are less than two right angles, and one of them is right; I.16: RQ produced beyond Q makes an exterior angle at Q, a right angle, greater than the angle at R; I.32: the three angles of PQR make two right angles, and one of them is right"
-    },
-    {
-     "id": "s3",
      "rule": "fig.same_angle",
      "inputs": [
       "given:C",
@@ -646,11 +632,11 @@
      }
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "ax.trans",
      "inputs": [
       "given:h2",
-      "step:s3"
+      "step:s2"
      ],
      "result": [
       "=",
@@ -681,6 +667,20 @@
        "fig.same_angle"
       ]
      }
+    },
+    {
+     "id": "s4",
+     "rule": "plan",
+     "inputs": [],
+     "result": "I.32",
+     "reason": "use I.32 in the triangle PQR",
+     "kind": "decision",
+     "options": [
+      "I.17",
+      "I.16",
+      "I.32"
+     ],
+     "feature": "I.17: two angles of the triangle PQR are less than two right angles, and one of them is right; I.16: RQ produced beyond Q makes an exterior angle at Q, a right angle, greater than the angle at R; I.32: the three angles of PQR make two right angles, and one of them is right"
     },
     {
      "id": "s5",
@@ -728,7 +728,7 @@
      "rule": "ax.subst",
      "inputs": [
       "step:s5",
-      "step:s4"
+      "step:s3"
      ],
      "result": [
       "=",
@@ -845,7 +845,7 @@
      "rule": "ax.subst",
      "inputs": [
       "step:s8#0",
-      "step:s4"
+      "step:s3"
      ],
      "result": [
       ">",

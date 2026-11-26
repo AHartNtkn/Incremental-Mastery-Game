@@ -58,9 +58,19 @@ SOLVERS = {}
 
 
 def solver(fid):
+    """Register a family's solver. Every trace it makes is refused if it has
+    a step a learner does not take: a line produced and never used beyond its
+    end (trace review 5 S1; note 56: the guard runs where the trace is made)."""
     def d(f):
-        SOLVERS[fid] = f
-        return f
+        def run(params):
+            g, traces = f(params)
+            for m, t in traces:
+                dead = t.dead_produces()
+                if dead:
+                    raise ValueError(f"{fid} {m}: steps {dead} produce a line no later step uses beyond its end")
+            return g, traces
+        SOLVERS[fid] = run
+        return run
     return d
 
 
@@ -112,23 +122,36 @@ def kite(params):
 
 
 
-def draw_line(t, Cr, Dr, how, side_key=None):
-    """Draw the straight line CD as far as `how` needs ("between", "beyond D",
-    "beyond C"), once: a given side or an earlier drawing is reused, an undrawn
-    segment is joined, and the line is produced only beyond an end."""
-    Cn, Dn = Cr.value["pt"], Dr.value["pt"]
-    drawn = t.__dict__.setdefault("drawn", {})
-    key = (frozenset((Cn, Dn)), how if how != "between" else "between")
-    for k2 in ([key] if how != "between" else [key, (key[0], f"beyond {Cn}"), (key[0], f"beyond {Dn}")]):
-        if k2 in drawn:
-            return drawn[k2]
-    if how == "between":
-        obj = t.g(side_key) if side_key in t.givens else t.step("g.join", [Cr, Dr], f"join {Cn}{Dn}")
-    else:
-        ends = [Cr, Dr] if how == f"beyond {Dn}" else [Dr, Cr]
-        obj = t.produce(*ends, f"produce {ends[0].value['pt']}{ends[1].value['pt']} beyond {ends[1].value['pt']}")
-    drawn[key] = obj
-    return obj
+def line_through(t, Xr, Yr, at, towards=""):
+    """A drawn straight line of the line XY on which the place `at` lies,
+    drawing only what is needed (trace review 5 S1): a straight line already
+    drawn there is reused; else XY is joined when `at` is between X and Y;
+    else the drawn segment of the line nearest to `at` is produced beyond its
+    end towards `at` (XY joined first if none is drawn)."""
+    Xn, Yn = Xr.value["pt"], Yr.value["pt"]
+    obj = t.on_drawn(Xn, Yn, at)
+    if obj is not None:
+        return obj
+    m = t.coords
+    if P.between(m[Xn], at, m[Yn]):
+        return t.step("g.join", [Xr, Yr], f"join {Xn}{Yn}")
+    best = None
+    for kind, a, b, _ in t.objs:
+        if kind != "seg" or not (P.collinear(m[Xn], m[Yn], m[a]) and P.collinear(m[Xn], m[Yn], m[b])):
+            continue
+        for u, w in ((a, b), (b, a)):
+            if P.on_ray(at, m[u], m[w]) and not P.between(m[u], at, m[w]):
+                if best is None or P.dist(m[w], at) < P.dist(m[best[1]], at):
+                    best = (u, w)
+    if best is None:
+        best = (Xn, Yn) if P.on_ray(at, m[Xn], m[Yn]) else (Yn, Xn)
+    u, w = best
+    return t.produce(t.points[u], t.points[w], f"produce {u}{w} beyond {w}{towards}")
+
+
+def draw_line(t, Cr, Dr, at):
+    """Draw the straight line CD as far as the place `at` (line_through)."""
+    return line_through(t, Cr, Dr, at)
 
 
 def seen_order(t, p, q, r):
@@ -158,24 +181,20 @@ def ray_side(t, R, V, A, X):
     return r.value
 
 
-def line_meet(t, Pr, K, Cr, Dr, name, side_key, rays=None):
+def line_meet(t, Pr, K, Cr, Dr, name, side_key=None, rays=None):
     """The straight line through P and K (drawn by a construction) meets the
-    straight line CD: see where (a recognition), draw each line as far as that
-    needs, and mark the meeting point (a base step). Returns the point."""
+    straight line CD: see where (a recognition), draw each line only as far
+    as that needs, and mark the meeting point (a base step). Returns the point."""
     m = t.coords
     Pn, Kn, Cn, Dn = (x.value["pt"] for x in (Pr, K, Cr, Dr))
-    rays = {} if rays is None else rays
     where = t.step("rec.meets", [Pr, K, Cr, Dr], "",
                    decision=(P.meets_options(Pn, Kn, Cn, Dn),
-                             f"where the straight line {Pn}{Kn} meets the straight line {Cn}{Dn}: on which side of {Pn}, and whether between {Cn} and {Dn} or beyond an end")).value
-    t.steps[-1]["reason"] = f"the straight line {Pn}{Kn} meets {Cn}{Dn} {where.split(', ')[0]} from {Pn}, {where.split(', ')[1]}"
-    forward = where.startswith("towards")
-    if forward not in rays:
-        ends = [Pr, K] if forward else [K, Pr]
-        rays[forward] = t.produce(*ends, f"produce {ends[0].value['pt']}{ends[1].value['pt']} beyond {ends[1].value['pt']}, towards {Cn}{Dn}")
-    how = where.split(", ")[1]
-    obj = draw_line(t, Cr, Dr, "between" if how.startswith("between") else how, side_key)
+                             f"where the straight line {Pn}{Kn} meets the straight line {Cn}{Dn}: between {Pn} and {Kn}, beyond {Kn} or beyond {Pn}, and whether between {Cn} and {Dn} or beyond an end")).value
+    t.steps[-1]["reason"] = f"the straight line {Pn}{Kn} meets {Cn}{Dn} {where.split(', ')[0]}, {where.split(', ')[1]}"
+    forward = not where.startswith(f"beyond {Pn}")
     at = _line_meet(m[Pn], m[Kn], m[Cn], m[Dn])[0]
+    o1 = line_through(t, Pr, K, at, f", towards {Cn}{Dn}")
+    o2 = line_through(t, Cr, Dr, at)
     seen_ray(t, Pn, Kn, name, "same" if forward else "opposite")
     # two meets on one line through P on opposite rays from P have P between
     # them (trace review 4 S6); on the same ray their order is still unread
@@ -184,12 +203,13 @@ def line_meet(t, Pr, K, Cr, Dr, name, side_key, rays=None):
         if fw != forward:
             seen_order(t, other, Pn, name)
     met.append((name, forward))
+    how = where.split(", ")[1]
     if how.startswith("between"):
         seen_order(t, Cn, name, Dn)
     else:
         far, near = (Dn, Cn) if how == f"beyond {Dn}" else (Cn, Dn)
         seen_order(t, near, far, name)
-    return t.step("g.mark", [rays[forward], obj, Pr, K, Cr, Dr], f"mark {name} where it meets {Cn}{Dn}", result=pt(name, *at))
+    return t.step("g.mark", [o1, o2, Pr, K, Cr, Dr], f"mark {name} where it meets {Cn}{Dn}", result=pt(name, *at))
 
 
 def parallel_meet(t, Pr, Ar, Br, Cr, Dr, name, side_key, line=None, line_reason=None, free=None):
@@ -558,11 +578,12 @@ def perp_shortest(params):
         Y, hY = ("B", t.g("h1")) if X == "C" else ("C", t.g("h2"))
         t.steps[-1]["reason"] = f"R lies on Q{X}"
         t.case = f"R on Q{X}"
+        x = t.step("fig.same_angle", [t.g(X), Q, Pp, Rr], f"R is on Q{X}, so the angle PQR is the angle PQ{X}")
+        rQ = t.step("ax.trans", [h, x], "PQ is perpendicular to BC, so the angle PQR is a right angle")
+        # the methods part here (note 54 C4; trace review 5 M1)
         t.plan(PERP_METHODS, method, PERP_FEATURE, {"I.17": "use I.17 in the triangle PQR",
                                                      "I.16": f"use I.16: RQ produced beyond Q is Q{Y}",
                                                      "I.32": "use I.32 in the triangle PQR"}[method])
-        x = t.step("fig.same_angle", [t.g(X), Q, Pp, Rr], f"R is on Q{X}, so the angle PQR is the angle PQ{X}")
-        rQ = t.step("ax.trans", [h, x], "PQ is perpendicular to BC, so the angle PQR is a right angle")
         if method == "I.17":
             s1 = t.step("I.17", [Pp, Q, Rr], "the angles PQR and PRQ of the triangle PQR are together less than two right angles")
             s2 = t.step("ax.subst", [s1, rQ], "the angle PQR is a right angle",
@@ -804,10 +825,11 @@ def quad_bisectors(params):
     t, (A, B, C, D) = setup(g, "A", "B", "C", "D")
     Pa = t.tool("c.I9", [D, A, B], "K", "bisect the angle DAB: AK is its bisector")
     Pb = t.tool("c.I9", [A, B, C], "L", "bisect the angle ABC: BL is its bisector")
-    ra = t.produce(A, Pa, "produce the bisector from A beyond the point that fixes it")
-    rb = t.produce(B, Pb, "produce the bisector from B beyond the point that fixes it")
-    O = t.step("g.mark", [ra, rb, A, Pa, B, Pb], "mark O where the two bisectors meet",
-               result=pt("O", *_meet(t, "A", "K", "B", "L")))
+    at = _meet(t, "A", "K", "B", "L")
+    # each bisector drawn only as far as the meeting point (trace review 5 S1)
+    ra = line_through(t, A, Pa, at, ", to meet the other bisector")
+    rb = line_through(t, B, Pb, at, ", to meet the other bisector")
+    O = t.step("g.mark", [ra, rb, A, Pa, B, Pb], "mark O where the two bisectors meet", result=pt("O", *at))
     def on_bisector(V, X, Y, K, Kn, Vn, Xn, Yn, tool):
         f = pick(tool, eq([ang(Xn, Vn, Kn)], [ang(Kn, Vn, Yn)]))
         x1 = t.step("fig.same_angle", [K, V, X, O], f"O is on {Vn}{Kn}, so the angle {Xn}{Vn}O is the angle {Xn}{Vn}{Kn}")
@@ -964,7 +986,7 @@ def isosceles_perps(params):
     t.steps[-1]["reason"] = {"same": "G lies on the side of C towards B",
                              "opposite": "G lies on BC produced beyond C"}[on.value]
     t.case = t.steps[-1]["reason"]
-    draw_line(t, B, C, "beyond C" if on.value == "opposite" else "between", "sBC")
+    draw_line(t, B, C, t.coords["G"])
     H, pDH, _ = parallel_meet(t, D, B, C, A, G, "H", "sAG")
     rAGB = pick(G, eq([ang("A", "G", "B")], ["R"]))
     # DE equals AH (I.26)
@@ -986,15 +1008,13 @@ def isosceles_perps(params):
                 "the triangles DEA and AHD have two angles equal and the side AD, opposite equal angles, common: DE equals AH")
     eDE_AH = pick(k1, eq([seg("D", "E")], [seg("A", "H")]))
     # HG equals DF (I.34)
-    z1 = t.step("fig.same_angle", [A, G, F, H], "H is on GA, so the angle HGF is the angle AGF")
     z2 = t.step("fig.same_angle", [B, G, A, F], "F is on GB, so the angle AGF is the angle AGB")
-    z3 = t.step("ax.trans", [z1, z2], "so the angle HGF equals the angle AGB")
-    rHGF = t.step("ax.trans", [z3, rAGB], "and is a right angle")
+    rAGF = t.step("ax.trans", [z2, rAGB], "so the angle AGF is a right angle")
     z5 = t.step("I.13", [D, F, G, B], "DF stands on the straight line GB: the angles DFG and DFB together equal two right angles")
     z6 = t.step("ax.subst", [z5, t.g("h3")], "the angle DFB is a right angle", out=ang("D", "F", "B"))
     rDFG = t.step("ax.cancel", [z6], "take one right angle from both: the angle DFG is a right angle")
-    z8 = t.step("ax.add", [rHGF, rDFG], "the interior angles HGF and GFD together make two right angles", side=["R", "R"])
-    pAH_FD = t.step("I.28.int", [z8, A, H, F, D, G, F], "so AG is parallel to FD")
+    z8 = t.step("ax.add", [rAGF, rDFG], "the interior angles AGF and GFD together make two right angles", side=["R", "R"])
+    pAH_FD = t.step("I.28.int", [z8, H, A, F, D, G, F], "so AG is parallel to FD")
     pg = t.step("def.parallelogram_from", [D, H, G, F, pDH, pAH_FD, B, C, A], "DHGF has its opposite sides parallel, so it is a parallelogram")
     k2 = t.step("I.34", [pg], "the opposite sides of the parallelogram DHGF are equal")
     eHG_DF = pick(k2, eq([seg("G", "H")], [seg("D", "F")]))
@@ -1254,8 +1274,6 @@ def bisect_parallelogram(params):
     t.step("g.join", [A, C], "join a diagonal, AC", free="either diagonal: AC or BD, the same argument with B, D for A, C")
     O = t.tool("c.I10", [A, C], "O", "bisect the diagonal AC at O")
     eAO = pick(O, eq([seg("A", "O")], [seg("C", "O")]))
-    r1 = t.produce(Ee, O, "produce EO beyond O")
-    r2 = t.produce(O, Ee, "and produce OE beyond E")
     sec = t.step("rec.sector", [O, Ee, A, B, C, D], "",
                  decision=(["AOB", "BOC", "COD", "DOA"], "which of the angles AOB, BOC, COD, DOA the straight line OE falls in")).value
     # the side through A that the line EO cuts, and its opposite through C
@@ -1267,11 +1285,11 @@ def bisect_parallelogram(params):
                              f"C{P4}": f"E lies on C{P4}: E is where the line meets it"}[onl]
     Xa, _ = _line_meet(m["E"], O0, m["A"], m[P2])
     Ya, _ = _line_meet(m["E"], O0, m["C"], m[P4])
-    on_r1 = lambda q: (q[0] - O0[0]) * (O0[0] - m["E"][0]) + (q[1] - O0[1]) * (O0[1] - m["E"][1]) >= 0
     def mark(name, at, side_name, ends):
-        ray = r1 if on_r1(at) else r2
+        # the line EO drawn only as far as this meeting point (trace review 5 S1)
+        line = line_through(t, Ee, O, at, f", to meet {side_name}")
         key = next(k for k in ("s" + side_name, "s" + side_name[::-1]) if k in t.givens)
-        return t.step("g.mark", [ray, t.g(key), Ee, O, *ends], f"mark {name} where the line meets {side_name}",
+        return t.step("g.mark", [line, t.g(key), Ee, O, *ends], f"mark {name} where the line meets {side_name}",
                       result=pt(name, *at))
     X = Ee if onl == "A" + P2 else mark("X", Xa, "A" + P2, [A, pts[P2]])
     Y = Ee if onl == "C" + P4 else mark("Y", Ya, "C" + P4, [C, pts[P4]])
@@ -1472,11 +1490,6 @@ SMS_METHODS = ["four_squares", "inner_square"]
 
 def _square_midpoints(g, method):
     t, (A, B, C, D, Ee, F, G, H) = setup(g, *"ABCDEFGH")
-    t.plan(SMS_METHODS, method,
-           "four_squares: each square on a side of EFGH is, by I.47 at a corner of ABCD, twice the square on half a side, and ABCD is four such squares; "
-           "inner_square: EFGH is itself a square, so the four squares on its sides are four times EFGH, and EFGH is half of ABCD",
-           {"four_squares": "find each square by I.47 at a corner of the square ABCD",
-            "inner_square": "show that EFGH is a square and compare it with ABCD"}[method])
     sqr = t.g("h1")
     sAE = [seg("A", "E")]
     # the halves of the sides are all equal
@@ -1521,6 +1534,12 @@ def _square_midpoints(g, method):
     pg2 = t.step("def.parallelogram_from", [Ee, B, F, O, pAB_HF, pEG_BC, A, H, G, C], "EBFO has its opposite sides parallel, so it is a parallelogram")
     pg3 = t.step("def.parallelogram_from", [O, F, C, G, pHF_DC, pEG_BC, H, D, Ee, B], "OFCG has its opposite sides parallel, so it is a parallelogram")
     pg4 = t.step("def.parallelogram_from", [H, O, G, D, pHF_DC, pAD_EG, F, C, Ee, A], "HOGD has its opposite sides parallel, so it is a parallelogram")
+    # the methods part here (note 54 C4; trace review 5 M1)
+    t.plan(SMS_METHODS, method,
+           "four_squares: each square on a side of EFGH is, by I.47 at a corner of ABCD, twice the square on half a side, and ABCD is four such squares; "
+           "inner_square: EFGH is itself a square, so the four squares on its sides are four times EFGH, and EFGH is half of ABCD",
+           {"four_squares": "find each square by I.47 at a corner of the square ABCD",
+            "inner_square": "show that EFGH is a square and compare it with ABCD"}[method])
     if method == "inner_square":
         return _inner_square(t, locals())
     # AEOH is the square on AE

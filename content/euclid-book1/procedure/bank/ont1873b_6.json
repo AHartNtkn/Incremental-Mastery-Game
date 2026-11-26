@@ -198,18 +198,21 @@
       "given:A",
       "step:s1"
      ],
-     "result": "towards K, between A and G",
-     "reason": "the straight line DK meets AG towards K from D, between A and G",
+     "result": "between D and K, between A and G",
+     "reason": "the straight line DK meets AG between D and K, between A and G",
      "kind": "decision",
      "options": [
-      "towards K, between A and G",
-      "towards K, beyond G",
-      "towards K, beyond A",
-      "away from K, between A and G",
-      "away from K, beyond G",
-      "away from K, beyond A"
+      "between D and K, between A and G",
+      "between D and K, beyond G",
+      "between D and K, beyond A",
+      "beyond K, between A and G",
+      "beyond K, beyond G",
+      "beyond K, beyond A",
+      "beyond D, between A and G",
+      "beyond D, beyond G",
+      "beyond D, beyond A"
      ],
-     "feature": "where the straight line DK meets the straight line AG: on which side of D, and whether between A and G or beyond an end"
+     "feature": "where the straight line DK meets the straight line AG: between D and K, beyond K or beyond D, and whether between A and G or beyond an end"
     },
     {
      "id": "s5",
@@ -225,22 +228,6 @@
     },
     {
      "id": "s6",
-     "rule": "g.produce",
-     "inputs": [
-      "step:s5",
-      "given:D",
-      "step:s3"
-     ],
-     "result": {
-      "ray": [
-       "D",
-       "K"
-      ]
-     },
-     "reason": "produce DK beyond K, towards AG"
-    },
-    {
-     "id": "s7",
      "rule": "g.join",
      "inputs": [
       "given:A",
@@ -252,11 +239,11 @@
      "reason": "join AG"
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "g.mark",
      "inputs": [
+      "step:s5",
       "step:s6",
-      "step:s7",
       "given:D",
       "step:s3",
       "given:A",
@@ -270,10 +257,7 @@
       ],
       "on": [
        {
-        "ray": [
-         "D",
-         "K"
-        ]
+        "seg": "DK"
        },
        {
         "seg": "AG"
@@ -283,13 +267,13 @@
      "reason": "mark H where it meets AG"
     },
     {
-     "id": "s9",
+     "id": "s8",
      "rule": "fig.par_on_line",
      "inputs": [
       "step:s3#0",
       "given:D",
       "step:s3",
-      "step:s8"
+      "step:s7"
      ],
      "result": [
       "par",
@@ -306,15 +290,15 @@
      }
     },
     {
-     "id": "s10",
+     "id": "s9",
      "rule": "I.29.ext",
      "inputs": [
-      "step:s9",
       "step:s8",
+      "step:s7",
       "given:D",
       "given:C",
       "given:B",
-      "step:s8",
+      "step:s7",
       "step:s1",
       "given:A"
      ],
@@ -354,13 +338,13 @@
      }
     },
     {
-     "id": "s11",
+     "id": "s10",
      "rule": "fig.same_angle",
      "inputs": [
       "given:A",
       "step:s1",
       "given:B",
-      "step:s8"
+      "step:s7"
      ],
      "result": [
       "=",
@@ -398,11 +382,11 @@
      }
     },
     {
-     "id": "s12",
+     "id": "s11",
      "rule": "ax.trans",
      "inputs": [
-      "step:s10",
-      "step:s11"
+      "step:s9",
+      "step:s10"
      ],
      "result": [
       "=",
@@ -440,10 +424,10 @@
      }
     },
     {
-     "id": "s13",
+     "id": "s12",
      "rule": "ax.trans",
      "inputs": [
-      "step:s12",
+      "step:s11",
       "step:s1#0"
      ],
      "result": [
@@ -482,11 +466,11 @@
      }
     },
     {
-     "id": "s14",
+     "id": "s13",
      "rule": "ax.trans",
      "inputs": [
       "given:h2",
-      "step:s13"
+      "step:s12"
      ],
      "result": [
       "=",
@@ -524,12 +508,12 @@
      }
     },
     {
-     "id": "s15",
+     "id": "s14",
      "rule": "I.29.ext",
      "inputs": [
-      "step:s9",
-      "given:D",
       "step:s8",
+      "given:D",
+      "step:s7",
       "given:B",
       "given:C",
       "given:D",
@@ -572,7 +556,7 @@
      }
     },
     {
-     "id": "s16",
+     "id": "s15",
      "rule": "fig.same_angle",
      "inputs": [
       "given:A",
@@ -616,7 +600,7 @@
      }
     },
     {
-     "id": "s17",
+     "id": "s16",
      "rule": "I.5",
      "inputs": [
       "given:h1",
@@ -660,7 +644,7 @@
      }
     },
     {
-     "id": "s18",
+     "id": "s17",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
@@ -704,7 +688,7 @@
      }
     },
     {
-     "id": "s19",
+     "id": "s18",
      "rule": "fig.same_angle",
      "inputs": [
       "given:C",
@@ -748,11 +732,11 @@
      }
     },
     {
-     "id": "s20",
+     "id": "s19",
      "rule": "ax.trans",
      "inputs": [
-      "step:s15",
-      "step:s16"
+      "step:s14",
+      "step:s15"
      ],
      "result": [
       "=",
@@ -764,6 +748,48 @@
       ]
      ],
      "reason": "so the angle ADH equals the angle ABC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s20",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s19",
+      "step:s16"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ADH"
+      ],
+      [
+       "a:BAC"
+      ]
+     ],
+     "reason": "and so equals the angle CAB",
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -802,10 +828,10 @@
        "a:ADH"
       ],
       [
-       "a:BAC"
+       "a:CAD"
       ]
      ],
-     "reason": "and so equals the angle CAB",
+     "reason": "and so equals the angle DAC",
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -844,48 +870,6 @@
        "a:ADH"
       ],
       [
-       "a:CAD"
-      ]
-     ],
-     "reason": "and so equals the angle DAC",
-     "pick": {
-      "goal": "=:a",
-      "menu": [
-       "I.13",
-       "I.15",
-       "I.29.alt",
-       "I.29.ext",
-       "I.29.int",
-       "I.32.cor1",
-       "I.32.ext",
-       "I.32.sum",
-       "I.5",
-       "ax.add",
-       "ax.common",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I11",
-       "c.I12",
-       "c.I9",
-       "fig.ang_sum",
-       "fig.same_angle"
-      ]
-     }
-    },
-    {
-     "id": "s23",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s22",
-      "step:s19"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ADH"
-      ],
-      [
        "a:DAE"
       ]
      ],
@@ -916,7 +900,7 @@
      }
     },
     {
-     "id": "s24",
+     "id": "s23",
      "rule": "ax.common",
      "inputs": [
       "given:A",
@@ -941,23 +925,22 @@
        "ax.doubles",
        "c.I1",
        "c.I10",
-       "c.I3",
        "fig.seg_sum"
       ]
      }
     },
     {
-     "id": "s25",
+     "id": "s24",
      "rule": "I.26",
      "inputs": [
-      "step:s14",
+      "step:s13",
+      "step:s22",
       "step:s23",
-      "step:s24",
       "given:D",
       "given:E",
       "given:A",
       "given:A",
-      "step:s8",
+      "step:s7",
       "given:D"
      ],
      "result": [
@@ -1000,60 +983,12 @@
        "ax.doubles",
        "c.I1",
        "c.I10",
-       "c.I3",
        "fig.seg_sum"
       ]
      }
     },
     {
-     "id": "s26",
-     "rule": "fig.same_angle",
-     "inputs": [
-      "given:A",
-      "step:s1",
-      "given:F",
-      "step:s8"
-     ],
-     "result": [
-      "=",
-      [
-       "a:AGF"
-      ],
-      [
-       "a:FGH"
-      ]
-     ],
-     "reason": "H is on GA, so the angle HGF is the angle AGF",
-     "pick": {
-      "goal": "=:a",
-      "menu": [
-       "I.13",
-       "I.15",
-       "I.26",
-       "I.29.alt",
-       "I.29.ext",
-       "I.29.int",
-       "I.32.cor1",
-       "I.32.ext",
-       "I.32.sum",
-       "I.4",
-       "I.5",
-       "I.8",
-       "ax.add",
-       "ax.common",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I11",
-       "c.I12",
-       "c.I9",
-       "fig.ang_sum",
-       "fig.same_angle"
-      ]
-     }
-    },
-    {
-     "id": "s27",
+     "id": "s25",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
@@ -1100,55 +1035,10 @@
      }
     },
     {
-     "id": "s28",
+     "id": "s26",
      "rule": "ax.trans",
      "inputs": [
-      "step:s26",
-      "step:s27"
-     ],
-     "result": [
-      "=",
-      [
-       "a:AGB"
-      ],
-      [
-       "a:FGH"
-      ]
-     ],
-     "reason": "so the angle HGF equals the angle AGB",
-     "pick": {
-      "goal": "=:a",
-      "menu": [
-       "I.13",
-       "I.15",
-       "I.26",
-       "I.29.alt",
-       "I.29.ext",
-       "I.29.int",
-       "I.32.cor1",
-       "I.32.ext",
-       "I.32.sum",
-       "I.4",
-       "I.5",
-       "I.8",
-       "ax.add",
-       "ax.common",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I11",
-       "c.I12",
-       "c.I9",
-       "fig.ang_sum",
-       "fig.same_angle"
-      ]
-     }
-    },
-    {
-     "id": "s29",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s28",
+      "step:s25",
       "step:s1#0"
      ],
      "result": [
@@ -1157,10 +1047,10 @@
        "R"
       ],
       [
-       "a:FGH"
+       "a:AGF"
       ]
      ],
-     "reason": "and is a right angle",
+     "reason": "so the angle AGF is a right angle",
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -1190,7 +1080,7 @@
      }
     },
     {
-     "id": "s30",
+     "id": "s27",
      "rule": "I.13",
      "inputs": [
       "given:D",
@@ -1239,10 +1129,10 @@
      }
     },
     {
-     "id": "s31",
+     "id": "s28",
      "rule": "ax.subst",
      "inputs": [
-      "step:s30",
+      "step:s27",
       "given:h3"
      ],
      "result": [
@@ -1287,10 +1177,10 @@
      }
     },
     {
-     "id": "s32",
+     "id": "s29",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s31"
+      "step:s28"
      ],
      "result": [
       "=",
@@ -1333,11 +1223,11 @@
      }
     },
     {
-     "id": "s33",
+     "id": "s30",
      "rule": "ax.add",
      "inputs": [
-      "step:s29",
-      "step:s32"
+      "step:s26",
+      "step:s29"
      ],
      "result": [
       "=",
@@ -1346,11 +1236,11 @@
        "R"
       ],
       [
-       "a:DFG",
-       "a:FGH"
+       "a:AGF",
+       "a:DFG"
       ]
      ],
-     "reason": "the interior angles HGF and GFD together make two right angles",
+     "reason": "the interior angles AGF and GFD together make two right angles",
      "pick": {
       "goal": "=:a",
       "menu": [
@@ -1382,12 +1272,12 @@
      }
     },
     {
-     "id": "s34",
+     "id": "s31",
      "rule": "I.28.int",
      "inputs": [
-      "step:s33",
+      "step:s30",
+      "step:s7",
       "given:A",
-      "step:s8",
       "given:F",
       "given:D",
       "step:s1",
@@ -1410,15 +1300,15 @@
      }
     },
     {
-     "id": "s35",
+     "id": "s32",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:D",
-      "step:s8",
+      "step:s7",
       "step:s1",
       "given:F",
-      "step:s9",
-      "step:s34",
+      "step:s8",
+      "step:s31",
       "given:B",
       "given:C",
       "given:A"
@@ -1430,10 +1320,10 @@
      "reason": "DHGF has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s36",
+     "id": "s33",
      "rule": "I.34",
      "inputs": [
-      "step:s35"
+      "step:s32"
      ],
      "result": [
       [
@@ -1504,17 +1394,16 @@
        "ax.doubles",
        "c.I1",
        "c.I10",
-       "c.I3",
        "fig.seg_sum"
       ]
      }
     },
     {
-     "id": "s37",
+     "id": "s34",
      "rule": "fig.seg_sum",
      "inputs": [
       "given:A",
-      "step:s8",
+      "step:s7",
       "step:s1"
      ],
      "result": [
@@ -1543,17 +1432,16 @@
        "ax.trans",
        "c.I1",
        "c.I10",
-       "c.I3",
        "fig.seg_sum"
       ]
      }
     },
     {
-     "id": "s38",
+     "id": "s35",
      "rule": "ax.subst",
      "inputs": [
-      "step:s37",
-      "step:s25#0"
+      "step:s34",
+      "step:s24#0"
      ],
      "result": [
       "=",
@@ -1581,17 +1469,16 @@
        "ax.trans",
        "c.I1",
        "c.I10",
-       "c.I3",
        "fig.seg_sum"
       ]
      }
     },
     {
-     "id": "s39",
+     "id": "s36",
      "rule": "ax.subst",
      "inputs": [
-      "step:s38",
-      "step:s36#0"
+      "step:s35",
+      "step:s33#0"
      ],
      "result": [
       "=",
@@ -1619,7 +1506,6 @@
        "ax.trans",
        "c.I1",
        "c.I10",
-       "c.I3",
        "fig.seg_sum"
       ]
      }

@@ -134,19 +134,6 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "plan",
-     "inputs": [],
-     "result": "four_squares",
-     "reason": "find each square by I.47 at a corner of the square ABCD",
-     "kind": "decision",
-     "options": [
-      "four_squares",
-      "inner_square"
-     ],
-     "feature": "four_squares: each square on a side of EFGH is, by I.47 at a corner of ABCD, twice the square on half a side, and ABCD is four such squares; inner_square: EFGH is itself a square, so the four squares on its sides are four times EFGH, and EFGH is half of ABCD"
-    },
-    {
-     "id": "s2",
      "rule": "fig.seg_sum",
      "inputs": [
       "given:A",
@@ -179,10 +166,10 @@
      }
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "ax.subst",
      "inputs": [
-      "step:s2",
+      "step:s1",
       "given:h2"
      ],
      "result": [
@@ -212,7 +199,7 @@
      }
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "fig.seg_sum",
      "inputs": [
       "given:B",
@@ -247,10 +234,10 @@
      }
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "ax.subst",
      "inputs": [
-      "step:s4",
+      "step:s3",
       "given:h3"
      ],
      "result": [
@@ -281,7 +268,7 @@
      }
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "fig.seg_sum",
      "inputs": [
       "given:D",
@@ -316,10 +303,10 @@
      }
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "ax.subst",
      "inputs": [
-      "step:s6",
+      "step:s5",
       "given:h4"
      ],
      "result": [
@@ -350,7 +337,7 @@
      }
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "fig.seg_sum",
      "inputs": [
       "given:A",
@@ -385,10 +372,10 @@
      }
     },
     {
-     "id": "s9",
+     "id": "s8",
      "rule": "ax.subst",
      "inputs": [
-      "step:s8",
+      "step:s7",
       "given:h5"
      ],
      "result": [
@@ -419,7 +406,7 @@
      }
     },
     {
-     "id": "s10",
+     "id": "s9",
      "rule": "def.square",
      "inputs": [
       "given:h1"
@@ -451,7 +438,7 @@
      }
     },
     {
-     "id": "s11",
+     "id": "s10",
      "rule": "def.square",
      "inputs": [
       "given:h1"
@@ -483,7 +470,7 @@
      }
     },
     {
-     "id": "s12",
+     "id": "s11",
      "rule": "def.square",
      "inputs": [
       "given:h1"
@@ -515,11 +502,11 @@
      }
     },
     {
-     "id": "s13",
+     "id": "s12",
      "rule": "ax.trans",
      "inputs": [
-      "step:s3",
-      "step:s10"
+      "step:s2",
+      "step:s9"
      ],
      "result": [
       "=",
@@ -549,11 +536,11 @@
      }
     },
     {
-     "id": "s14",
+     "id": "s13",
      "rule": "ax.trans",
      "inputs": [
-      "step:s13",
-      "step:s7"
+      "step:s12",
+      "step:s6"
      ],
      "result": [
       "=",
@@ -584,10 +571,10 @@
      }
     },
     {
-     "id": "s15",
+     "id": "s14",
      "rule": "ax.halves",
      "inputs": [
-      "step:s14"
+      "step:s13"
      ],
      "result": [
       "=",
@@ -617,11 +604,11 @@
      }
     },
     {
-     "id": "s16",
+     "id": "s15",
      "rule": "ax.trans",
      "inputs": [
-      "step:s3",
-      "step:s11"
+      "step:s2",
+      "step:s10"
      ],
      "result": [
       "=",
@@ -653,11 +640,11 @@
      }
     },
     {
-     "id": "s17",
+     "id": "s16",
      "rule": "ax.trans",
      "inputs": [
-      "step:s16",
-      "step:s9"
+      "step:s15",
+      "step:s8"
      ],
      "result": [
       "=",
@@ -690,10 +677,10 @@
      }
     },
     {
-     "id": "s18",
+     "id": "s17",
      "rule": "ax.halves",
      "inputs": [
-      "step:s17"
+      "step:s16"
      ],
      "result": [
       "=",
@@ -724,11 +711,11 @@
      }
     },
     {
-     "id": "s19",
+     "id": "s18",
      "rule": "ax.trans",
      "inputs": [
-      "step:s9",
-      "step:s12"
+      "step:s8",
+      "step:s11"
      ],
      "result": [
       "=",
@@ -760,11 +747,11 @@
      }
     },
     {
-     "id": "s20",
+     "id": "s19",
      "rule": "ax.trans",
      "inputs": [
-      "step:s19",
-      "step:s5"
+      "step:s18",
+      "step:s4"
      ],
      "result": [
       "=",
@@ -797,10 +784,10 @@
      }
     },
     {
-     "id": "s21",
+     "id": "s20",
      "rule": "ax.halves",
      "inputs": [
-      "step:s20"
+      "step:s19"
      ],
      "result": [
       "=",
@@ -831,7 +818,7 @@
      }
     },
     {
-     "id": "s22",
+     "id": "s21",
      "rule": "def.square",
      "inputs": [
       "given:h1"
@@ -865,7 +852,7 @@
      }
     },
     {
-     "id": "s23",
+     "id": "s22",
      "rule": "def.square",
      "inputs": [
       "given:h1"
@@ -901,7 +888,7 @@
      }
     },
     {
-     "id": "s24",
+     "id": "s23",
      "rule": "def.square",
      "inputs": [
       "given:h1"
@@ -939,11 +926,11 @@
      }
     },
     {
-     "id": "s25",
+     "id": "s24",
      "rule": "ax.add",
      "inputs": [
-      "step:s22",
-      "step:s23"
+      "step:s21",
+      "step:s22"
      ],
      "result": [
       "=",
@@ -980,10 +967,10 @@
      }
     },
     {
-     "id": "s26",
+     "id": "s25",
      "rule": "I.28.int",
      "inputs": [
-      "step:s25",
+      "step:s24",
       "given:A",
       "given:D",
       "given:B",
@@ -1006,11 +993,11 @@
      }
     },
     {
-     "id": "s27",
+     "id": "s26",
      "rule": "ax.add",
      "inputs": [
-      "step:s23",
-      "step:s24"
+      "step:s22",
+      "step:s23"
      ],
      "result": [
       "=",
@@ -1050,10 +1037,10 @@
      }
     },
     {
-     "id": "s28",
+     "id": "s27",
      "rule": "I.28.int",
      "inputs": [
-      "step:s27",
+      "step:s26",
       "given:B",
       "given:A",
       "given:C",
@@ -1078,7 +1065,7 @@
      }
     },
     {
-     "id": "s29",
+     "id": "s28",
      "rule": "g.join",
      "inputs": [
       "given:E",
@@ -1090,7 +1077,7 @@
      "reason": "join EG"
     },
     {
-     "id": "s30",
+     "id": "s29",
      "rule": "g.join",
      "inputs": [
       "given:H",
@@ -1102,11 +1089,11 @@
      "reason": "join HF"
     },
     {
-     "id": "s31",
+     "id": "s30",
      "rule": "I.33",
      "inputs": [
-      "step:s15",
-      "step:s28",
+      "step:s14",
+      "step:s27",
       "given:A",
       "given:E",
       "given:D",
@@ -1142,11 +1129,11 @@
      }
     },
     {
-     "id": "s32",
+     "id": "s31",
      "rule": "I.33",
      "inputs": [
-      "step:s21",
-      "step:s26",
+      "step:s20",
+      "step:s25",
       "given:A",
       "given:H",
       "given:B",
@@ -1183,11 +1170,11 @@
      }
     },
     {
-     "id": "s33",
+     "id": "s32",
      "rule": "I.30",
      "inputs": [
-      "step:s31#1",
-      "step:s26",
+      "step:s30#1",
+      "step:s25",
       "given:A",
       "given:D",
       "given:E",
@@ -1213,11 +1200,11 @@
      }
     },
     {
-     "id": "s34",
+     "id": "s33",
      "rule": "I.30",
      "inputs": [
-      "step:s32#1",
-      "step:s28",
+      "step:s31#1",
+      "step:s27",
       "given:A",
       "given:B",
       "given:F",
@@ -1243,11 +1230,11 @@
      }
     },
     {
-     "id": "s35",
+     "id": "s34",
      "rule": "g.mark",
      "inputs": [
+      "step:s28",
       "step:s29",
-      "step:s30",
       "given:E",
       "given:G",
       "given:H",
@@ -1271,15 +1258,15 @@
      "reason": "mark O where EG and HF cross"
     },
     {
-     "id": "s36",
+     "id": "s35",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:A",
       "given:E",
-      "step:s35",
+      "step:s34",
       "given:H",
-      "step:s32#1",
       "step:s31#1",
+      "step:s30#1",
       "given:B",
       "given:F",
       "given:D",
@@ -1292,15 +1279,15 @@
      "reason": "AEOH has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s37",
+     "id": "s36",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:E",
       "given:B",
       "given:F",
-      "step:s35",
-      "step:s32#1",
-      "step:s33",
+      "step:s34",
+      "step:s31#1",
+      "step:s32",
       "given:A",
       "given:H",
       "given:C",
@@ -1313,15 +1300,15 @@
      "reason": "EBFO has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s38",
+     "id": "s37",
      "rule": "def.parallelogram_from",
      "inputs": [
-      "step:s35",
+      "step:s34",
       "given:F",
       "given:C",
       "given:G",
-      "step:s34",
       "step:s33",
+      "step:s32",
       "given:D",
       "given:H",
       "given:B",
@@ -1334,15 +1321,15 @@
      "reason": "OFCG has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s39",
+     "id": "s38",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:H",
-      "step:s35",
+      "step:s34",
       "given:G",
       "given:D",
-      "step:s34",
-      "step:s31#1",
+      "step:s33",
+      "step:s30#1",
       "given:C",
       "given:F",
       "given:A",
@@ -1355,10 +1342,23 @@
      "reason": "HOGD has its opposite sides parallel, so it is a parallelogram"
     },
     {
+     "id": "s39",
+     "rule": "plan",
+     "inputs": [],
+     "result": "four_squares",
+     "reason": "find each square by I.47 at a corner of the square ABCD",
+     "kind": "decision",
+     "options": [
+      "four_squares",
+      "inner_square"
+     ],
+     "feature": "four_squares: each square on a side of EFGH is, by I.47 at a corner of ABCD, twice the square on half a side, and ABCD is four such squares; inner_square: EFGH is itself a square, so the four squares on its sides are four times EFGH, and EFGH is half of ABCD"
+    },
+    {
      "id": "s40",
      "rule": "I.34",
      "inputs": [
-      "step:s36"
+      "step:s35"
      ],
      "result": [
       [
@@ -1470,7 +1470,7 @@
      "id": "s42",
      "rule": "ax.trans",
      "inputs": [
-      "step:s22",
+      "step:s21",
       "step:s41"
      ],
      "result": [
@@ -1610,11 +1610,11 @@
      "id": "s45",
      "rule": "I.29.int",
      "inputs": [
-      "step:s31#1",
+      "step:s30#1",
       "given:D",
       "given:H",
       "given:G",
-      "step:s35",
+      "step:s34",
       "given:A",
       "given:E"
      ],
@@ -1853,11 +1853,11 @@
      "inputs": [
       "given:A",
       "given:E",
-      "step:s35",
+      "step:s34",
       "given:H",
       "step:s40#0",
       "step:s40#1",
-      "step:s18",
+      "step:s17",
       "step:s44",
       "step:s47",
       "step:s49",
@@ -1893,17 +1893,17 @@
      "rule": "I.36",
      "inputs": [
       "given:h2",
-      "step:s32#1",
+      "step:s31#1",
+      "step:s35",
       "step:s36",
-      "step:s37",
       "given:A",
       "given:E",
-      "step:s35",
+      "step:s34",
       "given:H",
       "given:E",
       "given:B",
       "given:F",
-      "step:s35"
+      "step:s34"
      ],
      "result": [
       "=",
@@ -1928,17 +1928,17 @@
      "rule": "I.36",
      "inputs": [
       "given:h3",
-      "step:s33",
+      "step:s32",
+      "step:s36",
       "step:s37",
-      "step:s38",
       "given:B",
       "given:F",
-      "step:s35",
+      "step:s34",
       "given:E",
       "given:F",
       "given:C",
       "given:G",
-      "step:s35"
+      "step:s34"
      ],
      "result": [
       "=",
@@ -1965,16 +1965,16 @@
      "rule": "I.36",
      "inputs": [
       "given:h5",
-      "step:s31#1",
-      "step:s36",
-      "step:s39",
+      "step:s30#1",
+      "step:s35",
+      "step:s38",
       "given:H",
       "given:A",
       "given:E",
-      "step:s35",
+      "step:s34",
       "given:D",
       "given:H",
-      "step:s35",
+      "step:s34",
       "given:G"
      ],
      "result": [
@@ -2071,7 +2071,7 @@
       "given:C",
       "given:G",
       "given:F",
-      "step:s35"
+      "step:s34"
      ],
      "result": [
       "=",
@@ -2105,7 +2105,7 @@
       "given:A",
       "given:E",
       "given:H",
-      "step:s35"
+      "step:s34"
      ],
      "result": [
       "=",
@@ -2452,8 +2452,8 @@
      "id": "s69",
      "rule": "ax.trans",
      "inputs": [
-      "step:s18",
-      "step:s21"
+      "step:s17",
+      "step:s20"
      ],
      "result": [
       "=",
@@ -2528,7 +2528,7 @@
      "id": "s71",
      "rule": "ax.trans",
      "inputs": [
-      "step:s15",
+      "step:s14",
       "given:h4"
      ],
      "result": [
@@ -2566,7 +2566,7 @@
      "id": "s72",
      "rule": "ax.trans",
      "inputs": [
-      "step:s18",
+      "step:s17",
       "given:h5"
      ],
      "result": [
@@ -2604,7 +2604,7 @@
      "id": "s73",
      "rule": "lem.sq_of_equal",
      "inputs": [
-      "step:s18"
+      "step:s17"
      ],
      "result": [
       "=",
@@ -2710,7 +2710,7 @@
      "id": "s77",
      "rule": "lem.sq_of_equal",
      "inputs": [
-      "step:s15"
+      "step:s14"
      ],
      "result": [
       "=",
@@ -2843,7 +2843,7 @@
      "id": "s81",
      "rule": "ax.trans",
      "inputs": [
-      "step:s23",
+      "step:s22",
       "step:s80"
      ],
      "result": [
@@ -3128,7 +3128,7 @@
      "id": "s88",
      "rule": "ax.trans",
      "inputs": [
-      "step:s24",
+      "step:s23",
       "step:s87"
      ],
      "result": [
@@ -3910,19 +3910,6 @@
    "steps": [
     {
      "id": "s1",
-     "rule": "plan",
-     "inputs": [],
-     "result": "inner_square",
-     "reason": "show that EFGH is a square and compare it with ABCD",
-     "kind": "decision",
-     "options": [
-      "four_squares",
-      "inner_square"
-     ],
-     "feature": "four_squares: each square on a side of EFGH is, by I.47 at a corner of ABCD, twice the square on half a side, and ABCD is four such squares; inner_square: EFGH is itself a square, so the four squares on its sides are four times EFGH, and EFGH is half of ABCD"
-    },
-    {
-     "id": "s2",
      "rule": "fig.seg_sum",
      "inputs": [
       "given:A",
@@ -3955,10 +3942,10 @@
      }
     },
     {
-     "id": "s3",
+     "id": "s2",
      "rule": "ax.subst",
      "inputs": [
-      "step:s2",
+      "step:s1",
       "given:h2"
      ],
      "result": [
@@ -3988,7 +3975,7 @@
      }
     },
     {
-     "id": "s4",
+     "id": "s3",
      "rule": "fig.seg_sum",
      "inputs": [
       "given:B",
@@ -4023,10 +4010,10 @@
      }
     },
     {
-     "id": "s5",
+     "id": "s4",
      "rule": "ax.subst",
      "inputs": [
-      "step:s4",
+      "step:s3",
       "given:h3"
      ],
      "result": [
@@ -4057,7 +4044,7 @@
      }
     },
     {
-     "id": "s6",
+     "id": "s5",
      "rule": "fig.seg_sum",
      "inputs": [
       "given:D",
@@ -4092,10 +4079,10 @@
      }
     },
     {
-     "id": "s7",
+     "id": "s6",
      "rule": "ax.subst",
      "inputs": [
-      "step:s6",
+      "step:s5",
       "given:h4"
      ],
      "result": [
@@ -4126,7 +4113,7 @@
      }
     },
     {
-     "id": "s8",
+     "id": "s7",
      "rule": "fig.seg_sum",
      "inputs": [
       "given:A",
@@ -4161,10 +4148,10 @@
      }
     },
     {
-     "id": "s9",
+     "id": "s8",
      "rule": "ax.subst",
      "inputs": [
-      "step:s8",
+      "step:s7",
       "given:h5"
      ],
      "result": [
@@ -4195,7 +4182,7 @@
      }
     },
     {
-     "id": "s10",
+     "id": "s9",
      "rule": "def.square",
      "inputs": [
       "given:h1"
@@ -4227,7 +4214,7 @@
      }
     },
     {
-     "id": "s11",
+     "id": "s10",
      "rule": "def.square",
      "inputs": [
       "given:h1"
@@ -4259,7 +4246,7 @@
      }
     },
     {
-     "id": "s12",
+     "id": "s11",
      "rule": "def.square",
      "inputs": [
       "given:h1"
@@ -4291,11 +4278,11 @@
      }
     },
     {
-     "id": "s13",
+     "id": "s12",
      "rule": "ax.trans",
      "inputs": [
-      "step:s3",
-      "step:s10"
+      "step:s2",
+      "step:s9"
      ],
      "result": [
       "=",
@@ -4325,11 +4312,11 @@
      }
     },
     {
-     "id": "s14",
+     "id": "s13",
      "rule": "ax.trans",
      "inputs": [
-      "step:s13",
-      "step:s7"
+      "step:s12",
+      "step:s6"
      ],
      "result": [
       "=",
@@ -4360,10 +4347,10 @@
      }
     },
     {
-     "id": "s15",
+     "id": "s14",
      "rule": "ax.halves",
      "inputs": [
-      "step:s14"
+      "step:s13"
      ],
      "result": [
       "=",
@@ -4393,11 +4380,11 @@
      }
     },
     {
-     "id": "s16",
+     "id": "s15",
      "rule": "ax.trans",
      "inputs": [
-      "step:s3",
-      "step:s11"
+      "step:s2",
+      "step:s10"
      ],
      "result": [
       "=",
@@ -4429,11 +4416,11 @@
      }
     },
     {
-     "id": "s17",
+     "id": "s16",
      "rule": "ax.trans",
      "inputs": [
-      "step:s16",
-      "step:s9"
+      "step:s15",
+      "step:s8"
      ],
      "result": [
       "=",
@@ -4466,10 +4453,10 @@
      }
     },
     {
-     "id": "s18",
+     "id": "s17",
      "rule": "ax.halves",
      "inputs": [
-      "step:s17"
+      "step:s16"
      ],
      "result": [
       "=",
@@ -4500,11 +4487,11 @@
      }
     },
     {
-     "id": "s19",
+     "id": "s18",
      "rule": "ax.trans",
      "inputs": [
-      "step:s9",
-      "step:s12"
+      "step:s8",
+      "step:s11"
      ],
      "result": [
       "=",
@@ -4536,11 +4523,11 @@
      }
     },
     {
-     "id": "s20",
+     "id": "s19",
      "rule": "ax.trans",
      "inputs": [
-      "step:s19",
-      "step:s5"
+      "step:s18",
+      "step:s4"
      ],
      "result": [
       "=",
@@ -4573,10 +4560,10 @@
      }
     },
     {
-     "id": "s21",
+     "id": "s20",
      "rule": "ax.halves",
      "inputs": [
-      "step:s20"
+      "step:s19"
      ],
      "result": [
       "=",
@@ -4607,7 +4594,7 @@
      }
     },
     {
-     "id": "s22",
+     "id": "s21",
      "rule": "def.square",
      "inputs": [
       "given:h1"
@@ -4641,7 +4628,7 @@
      }
     },
     {
-     "id": "s23",
+     "id": "s22",
      "rule": "def.square",
      "inputs": [
       "given:h1"
@@ -4677,7 +4664,7 @@
      }
     },
     {
-     "id": "s24",
+     "id": "s23",
      "rule": "def.square",
      "inputs": [
       "given:h1"
@@ -4715,11 +4702,11 @@
      }
     },
     {
-     "id": "s25",
+     "id": "s24",
      "rule": "ax.add",
      "inputs": [
-      "step:s22",
-      "step:s23"
+      "step:s21",
+      "step:s22"
      ],
      "result": [
       "=",
@@ -4756,10 +4743,10 @@
      }
     },
     {
-     "id": "s26",
+     "id": "s25",
      "rule": "I.28.int",
      "inputs": [
-      "step:s25",
+      "step:s24",
       "given:A",
       "given:D",
       "given:B",
@@ -4782,11 +4769,11 @@
      }
     },
     {
-     "id": "s27",
+     "id": "s26",
      "rule": "ax.add",
      "inputs": [
-      "step:s23",
-      "step:s24"
+      "step:s22",
+      "step:s23"
      ],
      "result": [
       "=",
@@ -4826,10 +4813,10 @@
      }
     },
     {
-     "id": "s28",
+     "id": "s27",
      "rule": "I.28.int",
      "inputs": [
-      "step:s27",
+      "step:s26",
       "given:B",
       "given:A",
       "given:C",
@@ -4854,7 +4841,7 @@
      }
     },
     {
-     "id": "s29",
+     "id": "s28",
      "rule": "g.join",
      "inputs": [
       "given:E",
@@ -4866,7 +4853,7 @@
      "reason": "join EG"
     },
     {
-     "id": "s30",
+     "id": "s29",
      "rule": "g.join",
      "inputs": [
       "given:H",
@@ -4878,11 +4865,11 @@
      "reason": "join HF"
     },
     {
-     "id": "s31",
+     "id": "s30",
      "rule": "I.33",
      "inputs": [
-      "step:s15",
-      "step:s28",
+      "step:s14",
+      "step:s27",
       "given:A",
       "given:E",
       "given:D",
@@ -4918,11 +4905,11 @@
      }
     },
     {
-     "id": "s32",
+     "id": "s31",
      "rule": "I.33",
      "inputs": [
-      "step:s21",
-      "step:s26",
+      "step:s20",
+      "step:s25",
       "given:A",
       "given:H",
       "given:B",
@@ -4959,11 +4946,11 @@
      }
     },
     {
-     "id": "s33",
+     "id": "s32",
      "rule": "I.30",
      "inputs": [
-      "step:s31#1",
-      "step:s26",
+      "step:s30#1",
+      "step:s25",
       "given:A",
       "given:D",
       "given:E",
@@ -4989,11 +4976,11 @@
      }
     },
     {
-     "id": "s34",
+     "id": "s33",
      "rule": "I.30",
      "inputs": [
-      "step:s32#1",
-      "step:s28",
+      "step:s31#1",
+      "step:s27",
       "given:A",
       "given:B",
       "given:F",
@@ -5019,11 +5006,11 @@
      }
     },
     {
-     "id": "s35",
+     "id": "s34",
      "rule": "g.mark",
      "inputs": [
+      "step:s28",
       "step:s29",
-      "step:s30",
       "given:E",
       "given:G",
       "given:H",
@@ -5047,15 +5034,15 @@
      "reason": "mark O where EG and HF cross"
     },
     {
-     "id": "s36",
+     "id": "s35",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:A",
       "given:E",
-      "step:s35",
+      "step:s34",
       "given:H",
-      "step:s32#1",
       "step:s31#1",
+      "step:s30#1",
       "given:B",
       "given:F",
       "given:D",
@@ -5068,15 +5055,15 @@
      "reason": "AEOH has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s37",
+     "id": "s36",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:E",
       "given:B",
       "given:F",
-      "step:s35",
-      "step:s32#1",
-      "step:s33",
+      "step:s34",
+      "step:s31#1",
+      "step:s32",
       "given:A",
       "given:H",
       "given:C",
@@ -5089,15 +5076,15 @@
      "reason": "EBFO has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s38",
+     "id": "s37",
      "rule": "def.parallelogram_from",
      "inputs": [
-      "step:s35",
+      "step:s34",
       "given:F",
       "given:C",
       "given:G",
-      "step:s34",
       "step:s33",
+      "step:s32",
       "given:D",
       "given:H",
       "given:B",
@@ -5110,15 +5097,15 @@
      "reason": "OFCG has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s39",
+     "id": "s38",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:H",
-      "step:s35",
+      "step:s34",
       "given:G",
       "given:D",
-      "step:s34",
-      "step:s31#1",
+      "step:s33",
+      "step:s30#1",
       "given:C",
       "given:F",
       "given:A",
@@ -5131,11 +5118,24 @@
      "reason": "HOGD has its opposite sides parallel, so it is a parallelogram"
     },
     {
+     "id": "s39",
+     "rule": "plan",
+     "inputs": [],
+     "result": "inner_square",
+     "reason": "show that EFGH is a square and compare it with ABCD",
+     "kind": "decision",
+     "options": [
+      "four_squares",
+      "inner_square"
+     ],
+     "feature": "four_squares: each square on a side of EFGH is, by I.47 at a corner of ABCD, twice the square on half a side, and ABCD is four such squares; inner_square: EFGH is itself a square, so the four squares on its sides are four times EFGH, and EFGH is half of ABCD"
+    },
+    {
      "id": "s40",
      "rule": "ax.trans",
      "inputs": [
-      "step:s18",
-      "step:s21"
+      "step:s17",
+      "step:s20"
      ],
      "result": [
       "=",
@@ -5208,7 +5208,7 @@
      "id": "s42",
      "rule": "ax.trans",
      "inputs": [
-      "step:s15",
+      "step:s14",
       "given:h4"
      ],
      "result": [
@@ -5245,7 +5245,7 @@
      "id": "s43",
      "rule": "ax.trans",
      "inputs": [
-      "step:s18",
+      "step:s17",
       "given:h5"
      ],
      "result": [
@@ -5373,7 +5373,7 @@
      "id": "s46",
      "rule": "ax.trans",
      "inputs": [
-      "step:s22",
+      "step:s21",
       "step:s45"
      ],
      "result": [
@@ -5557,7 +5557,7 @@
      "id": "s50",
      "rule": "ax.trans",
      "inputs": [
-      "step:s23",
+      "step:s22",
       "step:s49"
      ],
      "result": [
@@ -5741,7 +5741,7 @@
      "id": "s54",
      "rule": "ax.trans",
      "inputs": [
-      "step:s24",
+      "step:s23",
       "step:s53"
      ],
      "result": [
@@ -6256,7 +6256,7 @@
      "rule": "ax.trans",
      "inputs": [
       "step:s41",
-      "step:s15"
+      "step:s14"
      ],
      "result": [
       "=",
@@ -6456,8 +6456,8 @@
      "id": "s69",
      "rule": "ax.trans",
      "inputs": [
-      "step:s15",
-      "step:s18"
+      "step:s14",
+      "step:s17"
      ],
      "result": [
       "=",
@@ -6618,7 +6618,7 @@
      "id": "s72",
      "rule": "I.5",
      "inputs": [
-      "step:s18",
+      "step:s17",
       "given:A",
       "given:E",
       "given:H"
@@ -7610,7 +7610,7 @@
      "id": "s92",
      "rule": "ax.trans",
      "inputs": [
-      "step:s15",
+      "step:s14",
       "step:s43"
      ],
      "result": [
@@ -9630,7 +9630,7 @@
      "id": "s135",
      "rule": "I.34",
      "inputs": [
-      "step:s36"
+      "step:s35"
      ],
      "result": [
       [
@@ -9709,7 +9709,7 @@
      "id": "s136",
      "rule": "I.34",
      "inputs": [
-      "step:s37"
+      "step:s36"
      ],
      "result": [
       [
@@ -9788,7 +9788,7 @@
      "id": "s137",
      "rule": "I.34",
      "inputs": [
-      "step:s38"
+      "step:s37"
      ],
      "result": [
       [
@@ -9867,7 +9867,7 @@
      "id": "s138",
      "rule": "I.34",
      "inputs": [
-      "step:s39"
+      "step:s38"
      ],
      "result": [
       [
@@ -9972,7 +9972,7 @@
       "given:F",
       "given:E",
       "given:G",
-      "step:s35"
+      "step:s34"
      ],
      "result": [
       "=",
@@ -10008,7 +10008,7 @@
       "given:H",
       "given:E",
       "given:G",
-      "step:s35"
+      "step:s34"
      ],
      "result": [
       "=",

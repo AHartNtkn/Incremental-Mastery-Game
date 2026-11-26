@@ -140,50 +140,6 @@
     },
     {
      "id": "s4",
-     "rule": "g.join",
-     "inputs": [
-      "given:E",
-      "step:s3"
-     ],
-     "result": {
-      "seg": "EO"
-     },
-     "reason": "join EO"
-    },
-    {
-     "id": "s5",
-     "rule": "g.produce",
-     "inputs": [
-      "step:s4",
-      "given:E",
-      "step:s3"
-     ],
-     "result": {
-      "ray": [
-       "E",
-       "O"
-      ]
-     },
-     "reason": "produce EO beyond O"
-    },
-    {
-     "id": "s6",
-     "rule": "g.produce",
-     "inputs": [
-      "step:s4",
-      "step:s3",
-      "given:E"
-     ],
-     "result": {
-      "ray": [
-       "O",
-       "E"
-      ]
-     },
-     "reason": "and produce OE beyond E"
-    },
-    {
-     "id": "s7",
      "rule": "rec.sector",
      "inputs": [
       "step:s3",
@@ -205,7 +161,7 @@
      "feature": "which of the angles AOB, BOC, COD, DOA the straight line OE falls in"
     },
     {
-     "id": "s8",
+     "id": "s5",
      "rule": "rec.on_line",
      "inputs": [
       "given:E",
@@ -225,10 +181,38 @@
      "feature": "whether E itself lies on the side AB or CD"
     },
     {
-     "id": "s9",
+     "id": "s6",
+     "rule": "g.join",
+     "inputs": [
+      "given:E",
+      "step:s3"
+     ],
+     "result": {
+      "seg": "EO"
+     },
+     "reason": "join EO"
+    },
+    {
+     "id": "s7",
+     "rule": "g.produce",
+     "inputs": [
+      "step:s6",
+      "given:E",
+      "step:s3"
+     ],
+     "result": {
+      "ray": [
+       "E",
+       "O"
+      ]
+     },
+     "reason": "produce EO beyond O, to meet AB"
+    },
+    {
+     "id": "s8",
      "rule": "g.mark",
      "inputs": [
-      "step:s5",
+      "step:s7",
       "given:sAB",
       "given:E",
       "step:s3",
@@ -256,10 +240,26 @@
      "reason": "mark X where the line meets AB"
     },
     {
+     "id": "s9",
+     "rule": "g.produce",
+     "inputs": [
+      "step:s6",
+      "step:s3",
+      "given:E"
+     ],
+     "result": {
+      "ray": [
+       "O",
+       "E"
+      ]
+     },
+     "reason": "produce OE beyond E, to meet CD"
+    },
+    {
      "id": "s10",
      "rule": "g.mark",
      "inputs": [
-      "step:s6",
+      "step:s9",
       "given:sCD",
       "given:E",
       "step:s3",
@@ -311,7 +311,7 @@
      "rule": "I.29.alt",
      "inputs": [
       "step:s11",
-      "step:s9",
+      "step:s8",
       "given:B",
       "given:D",
       "step:s10",
@@ -354,7 +354,7 @@
      "inputs": [
       "given:C",
       "given:A",
-      "step:s9",
+      "step:s8",
       "step:s3"
      ],
      "result": [
@@ -518,7 +518,7 @@
      "id": "s17",
      "rule": "I.15",
      "inputs": [
-      "step:s9",
+      "step:s8",
       "step:s10",
       "given:A",
       "given:C",
@@ -567,7 +567,7 @@
       "step:s3#0",
       "given:A",
       "step:s3",
-      "step:s9",
+      "step:s8",
       "given:C",
       "step:s3",
       "step:s10"
@@ -626,7 +626,7 @@
       "step:s17",
       "given:A",
       "step:s3",
-      "step:s9",
+      "step:s8",
       "given:C",
       "step:s3",
       "step:s10"
@@ -764,7 +764,7 @@
       "given:A",
       "given:B",
       "given:C",
-      "step:s9",
+      "step:s8",
       "step:s3"
      ],
      "result": [
@@ -783,7 +783,7 @@
      "id": "s22",
      "rule": "fig.area_split",
      "inputs": [
-      "step:s9",
+      "step:s8",
       "given:B",
       "given:C",
       "step:s10",
@@ -908,7 +908,7 @@
       "step:s10",
       "given:D",
       "given:A",
-      "step:s9",
+      "step:s8",
       "step:s3",
       "given:A"
      ],
