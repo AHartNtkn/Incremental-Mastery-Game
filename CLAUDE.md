@@ -29,7 +29,8 @@ is a pointer to it.
    work of §7.16) run on stored, step-checked worked solutions of sampled
    problems. Never from topic lists, standards, syllabus headings, chapter
    names or your own sense of what the topics are.
-   `procedure/check.py` enforces this.
+   `procedure/construct.py` derives the units from the stored traces;
+   `procedure/check.py` reproduces that construction.
 5. **Problems are hands-on tasks in the game's interfaces, not textbook
    exercises with an answer field.** Source exercises only estimate the
    target distribution (note 15 §7.2). Construct tasks using the
@@ -79,6 +80,24 @@ is a pointer to it.
     `procedure/check_ask.py` only shows that the construction's trail is
     present. It cannot judge the steps, and editing it to pass is a
     decision that needs a `decisions.md` entry.
+12. **Construct, don't check** (2026-11-26,
+    [note 56](docs/theory/56-correct-by-construction-resolution.md)).
+    Make every artefact by a construction whose steps give its property:
+    a value the procedure determines (a step's result, B, the atoms, the
+    anchors, the selected template, a certificate's parameter set, an
+    item's interface) is computed by the one function that implements its
+    rule (`procedure/construct.py`, the subject step builders,
+    `interfaces/src/engine/compile.ts`) and never typed by hand; only
+    chosen inputs (sampled items, taught methods, reasons, sourced
+    conventions, proofs) are written. A construction refuses bad inputs
+    instead of writing a failing artefact. A check stays only as a
+    reproduction of a construction, an independent oracle (a family's ✓),
+    or judgment and proof that no function can decide, and the commit
+    that adds one says which and why. Checks do not constrain their own
+    editing, and neither do constructors: a refusal or failure is fixed in
+    the inputs, and changing a constructor, check, test or gate needs a
+    `decisions.md` entry naming the rule it implements, never "to make it
+    pass".
 
 ## Find what governs your task
 
@@ -88,11 +107,11 @@ and "Superseded" banners mark what no longer applies; follow the pointer.
 
 | Task | Governing documents | Open questions you must not settle by invention |
 |---|---|---|
-| Identify a subject's skills, build its DAG | Note 15 §7 (§7.3 procedure, §7.16 order of work and rules 1–13, §§7.9–7.15 rules, §7.17 conflict resolutions, §7.18 translation into hands-on items); [`procedure/README.md`](procedure/README.md); notes 38 (tasks), 39 (sampling the domain), 43 (the base); decisions of 2026-11-25 | — |
+| Identify a subject's skills, build its DAG | [Note 56](docs/theory/56-correct-by-construction-resolution.md) (constructions, `procedure/construct.py`); note 15 §7 (§7.3 procedure, §7.16 order of work and rules 1–13, §§7.9–7.15 rules, §7.17 conflict resolutions, §7.18 translation into hands-on items); [`procedure/README.md`](procedure/README.md); notes 38 (tasks), 39 (sampling the domain), 43 (the base); decisions of 2026-11-25 | — |
 | Sample the domain | Note 39 (S1–S5); note 50 (H1–H4, historical papers); note 15 §7.2; for grade 4, [`content/grade4/DOMAIN.md`](content/grade4/DOMAIN.md); for Book I, [`content/euclid-book1/DOMAIN.md`](content/euclid-book1/DOMAIN.md) | — |
 | Write worked solutions (traces) | Note 15 §7.16 rules 1–3, 8–12; `procedure/README.md` (step format) | — |
 | Choose gates, generators, pricing of open choices | Note 15 §§7.11–7.15 (notes 28, 31, 32, 34, 35, 37) | — |
-| Build a teaching interface or skill module | Note 15 §7.16 rules 4–6, 13; [brainstorm 08](docs/brainstorm/08-building-teaching-interfaces.md) §§2–5 as amended by its banner; [brainstorm 07](docs/brainstorm/07-composing-skill-interfaces.md); note 25 (adopted in decisions 2026-11-24); [`interfaces/README.md`](interfaces/README.md) | — |
+| Build a teaching interface or skill module | [Note 56](docs/theory/56-correct-by-construction-resolution.md) §4 (items are compiled, `interfaces/src/engine/compile.ts`); note 15 §7.16 rules 4–6, 13; [brainstorm 08](docs/brainstorm/08-building-teaching-interfaces.md) §§2–5 as amended by its banner; [brainstorm 07](docs/brainstorm/07-composing-skill-interfaces.md); note 25 (adopted in decisions 2026-11-24); [`interfaces/README.md`](interfaces/README.md) | — |
 | Turn sampled problems into game tasks | Decision "problems are hands-on tasks"; note 15 §7.18 (rules from the [resolution of problem 38](docs/theory/38-hands-on-task-resolution.md), which holds the exact tests); `procedure/README.md` step 5 | — |
 | Scheduler, memory model, lesson offers | Notes 01, 09, 10, 46 (objective), 47 (lesson offer) and the resolutions of 41 (value), 42 (pass rules) and 44 (durations); decision "The scheduler is derived"; [`game/src/core/`](game/src/core/) | [48](docs/theory/48-bias-terminal-value-resolution.md) governs the singleton. [49](docs/theory/49-planner-certificates-and-quitting-resolution.md) gives the high-budget continuation, low-budget maintenance rule, day-log guarantees and class-wide quitting result. The multi-node discount remains provisional. Finiteness and attainment of the maximum bias below the hold budget remain open. |
 | Economy and pacing | Notes 11–14; decisions on income, completion, failed lessons | Note 14's ungameable-pacing question (unposed until a playtest) |
@@ -140,11 +159,13 @@ From note 15 §7.16. A run that skips or reorders these is not following P.
    the instrument conventions, choose one mode and template per step type
    by evidence, lay out the givens, certify the parameter range, select
    the build jointly; record it in `procedure/translation.json`.
-5. **Interfaces**, derived from the traces and the translation.
+5. **Interfaces**, compiled from the traces and the translation
+   (`interfaces/src/engine/compile.ts`, note 56 §4), never written by hand
+   and then gated.
 6. **Gates**, including P, G10 trace conformance and G11 presentation
    (`npm run gates` in `interfaces/`).
-7. **DAG** by containment, built only by builders that call
-   `procedure/guard.py` first.
+7. **DAG** by containment, built only by builders that take their
+   units from `construct.split` and call `procedure/guard.py` first.
 
 `python3 procedure/check.py content/<subject>` must pass before step 4,
 and `python3 procedure/check.py content/<subject> --stage translate`

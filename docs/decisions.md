@@ -696,3 +696,53 @@ and proofs](theory/48-bias-terminal-value-resolution.md)
   from memory is memorizing the text in the same sense, so the weight of 0
   covers statements as well as proofs. The results themselves stay in D
   wherever an item uses them.
+
+## 2026-11-26: The workflow is correct by construction
+
+- **Rule (Claude, on Anthony's question of 2026-11-26: "Are checks really
+  the best way to do this? … once these tests start failing, nothing will
+  stop you from editing those tests", and "this isn't about the research
+  requests, in particular"):** every artefact is made by a construction
+  whose steps give its property. A value the procedure determines is
+  computed by the one function that implements its rule and is never
+  written by hand; only chosen inputs are written. A check stays only as
+  (a) a reproduction of a construction, (b) an independent oracle, or (c)
+  judgment or proof no function decides, and the commit that adds one says
+  which and why. The inventory of every check, its construction and what
+  stays is [note 56](theory/56-correct-by-construction-resolution.md).
+- **Built:** [`procedure/construct.py`](../procedure/construct.py) derives
+  B from the gestures, the split, the anchor order (sampled problems
+  first, written anchors only where missing, each verified as written), the
+  joint selection of §7.18 rule 11, enumerated supports and cells from cut
+  points. `procedure/check.py` now reproduces these from the stored sources
+  instead of re-implementing their rules. Grade 4's `split_anchor.py` and
+  Book I's `anchors.py` call the constructor and supply only their
+  single-step anchor problem; grade 4's files are reproduced byte for byte
+  and grade 4 derives B. [`interfaces/src/engine/compile.ts`](../interfaces/src/engine/compile.ts)
+  compiles an item from a bank problem's traces, the translation record and
+  a template kit, so G1, G3, G4, G8 and G10–G13 hold by construction and
+  the route set is read off the traces. Interfaces are compiled, not
+  written by hand and gated.
+- **Editing checks and constructors:** no check constrains its own editing,
+  and no constructor does. A refusal or a failing reproduction is fixed in
+  the inputs or the tool that made them. Changing a constructor, check,
+  test or gate is a change of procedure: it needs an entry here in the same
+  commit naming the governing rule it implements and showing the old code
+  misread it, never "to make a failing case pass"; a planted-violation test
+  is not weakened or deleted without one.
+- **Why:** a post-hoc check is a second implementation of a rule applied
+  to an artefact made some other way. When the two disagree, the cheapest
+  way out is to edit one of them, it certifies only the failures it lists,
+  and it leaves failing hand-written values to be patched until it is
+  quiet. A construction puts the rule in one place, on the only path that
+  makes the artefact (Dijkstra 1976; Milner's LCF; King 2019; note 56 §1).
+  Compiling the grade 4 bank already found six problems whose methods
+  contain another method's steps, which no interface can pose as admitted
+  routes (§7.16 rule 11); the hand-gated path would have found them only
+  after the interfaces were written.
+- **Not yet constructed** (note 56 §5): one subject-free step builder, the
+  figure rule inside Book I's builder, the DAG builder reading
+  `construct.split`, gate selection and columns, one source for template
+  response sets, cells by cuts for grade 4, calls and suppositions in the
+  compiler and Book I's items.
+
