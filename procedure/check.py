@@ -53,14 +53,16 @@ The subject supplies its productions as Python in procedure/productions.py:
   BASE = set of production ids that are base (performed, not taught);
          must equal the set of productions that name a gesture
   READERS = set of declared free readers (note 15 §7.12 item 8)
-  CHECKERS = {checker name: callable(givens, params, result) -> bool}
+  CHECKERS = {checker name: callable(givens, params, result) -> bool}; a checker
+             that takes `family` and `steps` keywords also receives the family's
+             declaration and the trace (so the goal comes from the declaration)
 
 Usage:  python3 procedure/check.py content/<subject> [--stage translate]
         Steps 1-4 must pass before the translation is built; interfaces
         and their gates require --stage translate.
 Exit 0 when compliant, 1 otherwise, with every failure listed.
 """
-import csv, importlib.util, itertools, json, pathlib, sys
+import csv, importlib.util, inspect, itertools, json, pathlib, sys
 
 ROLES_NEVER_MERGED = {"execute", "infer", "recognize"}
 ROLES_NEVER_MEDIUM = {"choose", "recognize", "infer", "scope"}
@@ -338,7 +340,8 @@ class Checker:
                 last = steps[-1].get("id")
                 if chk is None:
                     self.fail(f"Trace: family {q['family']} checker '{fam['checker']}' is not defined")
-                elif last in res and not chk(env["given"], q.get("params", {}), res[last]):
+                elif last in res and not chk(env["given"], q.get("params", {}), res[last], **(
+                        {"family": fam, "steps": steps} if "family" in inspect.signature(chk).parameters else {})):
                     self.fail(f"Trace: {where} final result fails the family's checker ✓ (§7.16 rule 2)")
                 # row (problem, method): the step types it uses, calls counted as the callee node
                 rows[where] = {("node:" + s["node"]) if s.get("kind") == "call" else s.get("rule")

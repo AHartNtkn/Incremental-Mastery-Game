@@ -126,19 +126,6 @@
    [
     "s:DH"
    ]
-  ],
-  "goal": [
-   "=",
-   [
-    "S:EF",
-    "S:EH",
-    "S:FG",
-    "S:GH"
-   ],
-   [
-    "q:ABCD",
-    "q:ABCD"
-   ]
   ]
  },
  "traces": [
@@ -522,32 +509,135 @@
     },
     {
      "id": "s21",
-     "rule": "def.parallelogram",
+     "rule": "def.square",
      "inputs": [
       "given:h1"
      ],
      "result": [
-      "par",
-      "AB",
-      "CD"
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BAD"
+      ]
      ],
-     "reason": "the opposite sides of the square are parallel: AB is parallel to DC"
+     "reason": "a square has all its angles right angles: DAB is right"
     },
     {
      "id": "s22",
-     "rule": "def.parallelogram",
+     "rule": "def.square",
      "inputs": [
       "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ABC"
+      ]
+     ],
+     "reason": "ABC is right"
+    },
+    {
+     "id": "s23",
+     "rule": "def.square",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BCD"
+      ]
+     ],
+     "reason": "BCD is right"
+    },
+    {
+     "id": "s24",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s21",
+      "step:s22"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABC",
+       "a:BAD"
+      ]
+     ],
+     "reason": "so the angles DAB and ABC together make two right angles"
+    },
+    {
+     "id": "s25",
+     "rule": "I.28.int",
+     "inputs": [
+      "step:s24",
+      "given:A",
+      "given:D",
+      "given:B",
+      "given:C",
+      "given:A",
+      "given:B"
      ],
      "result": [
       "par",
       "AD",
       "BC"
      ],
-     "reason": "AD is parallel to BC"
+     "reason": "AB falls on AD and BC making the interior angles on one side equal to two right angles, so AD is parallel to BC"
     },
     {
-     "id": "s23",
+     "id": "s26",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s22",
+      "step:s23"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABC",
+       "a:BCD"
+      ]
+     ],
+     "reason": "the angles ABC and BCD together make two right angles"
+    },
+    {
+     "id": "s27",
+     "rule": "I.28.int",
+     "inputs": [
+      "step:s26",
+      "given:B",
+      "given:A",
+      "given:C",
+      "given:D",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      "par",
+      "AB",
+      "CD"
+     ],
+     "reason": "BC falls on BA and CD making the interior angles on one side equal to two right angles, so AB is parallel to DC"
+    },
+    {
+     "id": "s28",
      "rule": "g.join",
      "inputs": [
       "given:E",
@@ -559,7 +649,7 @@
      "reason": "join EG"
     },
     {
-     "id": "s24",
+     "id": "s29",
      "rule": "g.join",
      "inputs": [
       "given:H",
@@ -571,11 +661,11 @@
      "reason": "join HF"
     },
     {
-     "id": "s25",
+     "id": "s30",
      "rule": "I.33",
      "inputs": [
       "step:s14",
-      "step:s21",
+      "step:s27",
       "given:A",
       "given:E",
       "given:D",
@@ -602,11 +692,11 @@
      "reason": "AE and DG are equal and parallel, so AD and EG, which join their ends, are equal and parallel"
     },
     {
-     "id": "s26",
+     "id": "s31",
      "rule": "I.33",
      "inputs": [
       "step:s20",
-      "step:s22",
+      "step:s25",
       "given:A",
       "given:H",
       "given:B",
@@ -633,11 +723,11 @@
      "reason": "AH and BF are equal and parallel, so AB and HF, which join their ends, are equal and parallel"
     },
     {
-     "id": "s27",
+     "id": "s32",
      "rule": "I.30",
      "inputs": [
-      "step:s25#1",
-      "step:s22",
+      "step:s30#1",
+      "step:s25",
       "given:A",
       "given:D",
       "given:E",
@@ -653,11 +743,11 @@
      "reason": "EG and BC are both parallel to AD, so EG is parallel to BC"
     },
     {
-     "id": "s28",
+     "id": "s33",
      "rule": "I.30",
      "inputs": [
-      "step:s26#1",
-      "step:s21",
+      "step:s31#1",
+      "step:s27",
       "given:A",
       "given:B",
       "given:H",
@@ -673,11 +763,11 @@
      "reason": "HF and DC are both parallel to AB, so HF is parallel to DC"
     },
     {
-     "id": "s29",
+     "id": "s34",
      "rule": "g.mark",
      "inputs": [
-      "step:s23",
-      "step:s24",
+      "step:s28",
+      "step:s29",
       "given:E",
       "given:G",
       "given:H",
@@ -693,15 +783,15 @@
      "reason": "mark O where EG and HF cross"
     },
     {
-     "id": "s30",
+     "id": "s35",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:A",
       "given:E",
-      "step:s29",
+      "step:s34",
       "given:H",
-      "step:s26#1",
-      "step:s25#1",
+      "step:s31#1",
+      "step:s30#1",
       "given:B",
       "given:F",
       "given:D",
@@ -714,15 +804,15 @@
      "reason": "AEOH has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s31",
+     "id": "s36",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:E",
       "given:B",
       "given:F",
-      "step:s29",
-      "step:s26#1",
-      "step:s27",
+      "step:s34",
+      "step:s31#1",
+      "step:s32",
       "given:A",
       "given:H",
       "given:G",
@@ -735,15 +825,15 @@
      "reason": "EBFO has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s32",
+     "id": "s37",
      "rule": "def.parallelogram_from",
      "inputs": [
-      "step:s29",
+      "step:s34",
       "given:F",
       "given:C",
       "given:G",
-      "step:s28",
-      "step:s27",
+      "step:s33",
+      "step:s32",
       "given:H",
       "given:D",
       "given:E",
@@ -756,15 +846,15 @@
      "reason": "OFCG has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s33",
+     "id": "s38",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:H",
-      "step:s29",
+      "step:s34",
       "given:G",
       "given:D",
-      "step:s28",
-      "step:s25#1",
+      "step:s33",
+      "step:s30#1",
       "given:F",
       "given:C",
       "given:E",
@@ -777,10 +867,10 @@
      "reason": "HOGD has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s34",
+     "id": "s39",
      "rule": "I.34",
      "inputs": [
-      "step:s30"
+      "step:s35"
      ],
      "result": [
       [
@@ -841,24 +931,7 @@
      "reason": "the opposite sides and angles of the parallelogram AEOH are equal"
     },
     {
-     "id": "s35",
-     "rule": "def.square",
-     "inputs": [
-      "given:h1"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:BAD"
-      ]
-     ],
-     "reason": "the angle DAB of the square is right"
-    },
-    {
-     "id": "s36",
+     "id": "s40",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
@@ -878,11 +951,11 @@
      "reason": "E is on AB, so the angle DAE is the angle DAB"
     },
     {
-     "id": "s37",
+     "id": "s41",
      "rule": "ax.trans",
      "inputs": [
-      "step:s35",
-      "step:s36"
+      "step:s21",
+      "step:s40"
      ],
      "result": [
       "=",
@@ -896,7 +969,7 @@
      "reason": "so the angle DAE is a right angle"
     },
     {
-     "id": "s38",
+     "id": "s42",
      "rule": "fig.same_angle",
      "inputs": [
       "given:D",
@@ -916,11 +989,11 @@
      "reason": "H is on AD, so the angle HAE is the angle DAE"
     },
     {
-     "id": "s39",
+     "id": "s43",
      "rule": "ax.trans",
      "inputs": [
-      "step:s37",
-      "step:s38"
+      "step:s41",
+      "step:s42"
      ],
      "result": [
       "=",
@@ -934,14 +1007,14 @@
      "reason": "so the angle HAE is a right angle"
     },
     {
-     "id": "s40",
+     "id": "s44",
      "rule": "I.29.int",
      "inputs": [
-      "step:s25#1",
+      "step:s30#1",
       "given:D",
       "given:H",
       "given:G",
-      "step:s29",
+      "step:s34",
       "given:A",
       "given:E"
      ],
@@ -959,11 +1032,11 @@
      "reason": "AE falls on the parallels AD and EG: the interior angles HAE and AEO together equal two right angles"
     },
     {
-     "id": "s41",
+     "id": "s45",
      "rule": "ax.subst",
      "inputs": [
-      "step:s40",
-      "step:s39"
+      "step:s44",
+      "step:s43"
      ],
      "result": [
       "=",
@@ -979,10 +1052,10 @@
      "reason": "the angle HAE is a right angle"
     },
     {
-     "id": "s42",
+     "id": "s46",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s41"
+      "step:s45"
      ],
      "result": [
       "=",
@@ -996,11 +1069,11 @@
      "reason": "take one right angle from both: the angle AEO is a right angle"
     },
     {
-     "id": "s43",
+     "id": "s47",
      "rule": "ax.trans",
      "inputs": [
-      "step:s42",
-      "step:s34#3"
+      "step:s46",
+      "step:s39#3"
      ],
      "result": [
       "=",
@@ -1014,11 +1087,11 @@
      "reason": "the opposite angle OHA equals it, so it is a right angle"
     },
     {
-     "id": "s44",
+     "id": "s48",
      "rule": "ax.trans",
      "inputs": [
-      "step:s39",
-      "step:s34#2"
+      "step:s43",
+      "step:s39#2"
      ],
      "result": [
       "=",
@@ -1032,20 +1105,20 @@
      "reason": "the opposite angle EOH equals HAE, so it is a right angle"
     },
     {
-     "id": "s45",
+     "id": "s49",
      "rule": "def.square_from",
      "inputs": [
       "given:A",
       "given:E",
-      "step:s29",
+      "step:s34",
       "given:H",
-      "step:s34#0",
-      "step:s34#1",
+      "step:s39#0",
+      "step:s39#1",
       "step:s17",
-      "step:s39",
-      "step:s42",
-      "step:s44",
-      "step:s43"
+      "step:s43",
+      "step:s46",
+      "step:s48",
+      "step:s47"
      ],
      "result": [
       "sq",
@@ -1054,10 +1127,10 @@
      "reason": "AEOH has its four sides equal and its four angles right angles: it is a square"
     },
     {
-     "id": "s46",
+     "id": "s50",
      "rule": "lem.square_figure",
      "inputs": [
-      "step:s45",
+      "step:s49",
       "given:A",
       "given:E"
      ],
@@ -1073,21 +1146,21 @@
      "reason": "so the figure AEOH is the square on AE"
     },
     {
-     "id": "s47",
+     "id": "s51",
      "rule": "I.36",
      "inputs": [
       "given:h2",
-      "step:s26#1",
-      "step:s30",
-      "step:s31",
+      "step:s31#1",
+      "step:s35",
+      "step:s36",
       "given:A",
       "given:E",
-      "step:s29",
+      "step:s34",
       "given:H",
       "given:E",
       "given:B",
       "given:F",
-      "step:s29",
+      "step:s34",
       "given:H",
       "given:F"
      ],
@@ -1103,21 +1176,21 @@
      "reason": "AEOH and EBFO stand on the equal bases AE, EB between the parallels AB, HF: they are equal"
     },
     {
-     "id": "s48",
+     "id": "s52",
      "rule": "I.36",
      "inputs": [
       "given:h3",
-      "step:s27",
-      "step:s31",
       "step:s32",
+      "step:s36",
+      "step:s37",
       "given:B",
       "given:F",
-      "step:s29",
+      "step:s34",
       "given:E",
       "given:F",
       "given:C",
       "given:G",
-      "step:s29",
+      "step:s34",
       "given:E",
       "given:G"
      ],
@@ -1133,20 +1206,20 @@
      "reason": "EBFO and OFCG stand on the equal bases BF, FC between the parallels BC, EG: they are equal"
     },
     {
-     "id": "s49",
+     "id": "s53",
      "rule": "I.36",
      "inputs": [
       "given:h5",
-      "step:s25#1",
-      "step:s30",
-      "step:s33",
+      "step:s30#1",
+      "step:s35",
+      "step:s38",
       "given:H",
       "given:A",
       "given:E",
-      "step:s29",
+      "step:s34",
       "given:D",
       "given:H",
-      "step:s29",
+      "step:s34",
       "given:G",
       "given:E",
       "given:G"
@@ -1163,11 +1236,11 @@
      "reason": "AEOH and HOGD stand on the equal bases HA, DH between the parallels AD, EG: they are equal"
     },
     {
-     "id": "s50",
+     "id": "s54",
      "rule": "ax.trans",
      "inputs": [
-      "step:s47",
-      "step:s48"
+      "step:s51",
+      "step:s52"
      ],
      "result": [
       "=",
@@ -1181,7 +1254,7 @@
      "reason": "both equal EBFO, so OFCG equals AEOH"
     },
     {
-     "id": "s51",
+     "id": "s55",
      "rule": "fig.area_split",
      "inputs": [
       "given:A",
@@ -1204,7 +1277,7 @@
      "reason": "EG divides ABCD into EBCG and GDAE"
     },
     {
-     "id": "s52",
+     "id": "s56",
      "rule": "fig.area_split",
      "inputs": [
       "given:E",
@@ -1212,7 +1285,7 @@
       "given:C",
       "given:G",
       "given:F",
-      "step:s29"
+      "step:s34"
      ],
      "result": [
       "=",
@@ -1227,7 +1300,7 @@
      "reason": "OF divides EBCG into EBFO and OFCG"
     },
     {
-     "id": "s53",
+     "id": "s57",
      "rule": "fig.area_split",
      "inputs": [
       "given:G",
@@ -1235,7 +1308,7 @@
       "given:A",
       "given:E",
       "given:H",
-      "step:s29"
+      "step:s34"
      ],
      "result": [
       "=",
@@ -1250,11 +1323,11 @@
      "reason": "OH divides GDAE into HOGD and AEOH"
     },
     {
-     "id": "s54",
+     "id": "s58",
      "rule": "ax.subst",
      "inputs": [
-      "step:s51",
-      "step:s52"
+      "step:s55",
+      "step:s56"
      ],
      "result": [
       "=",
@@ -1270,11 +1343,11 @@
      "reason": "put EBFO and OFCG for EBCG"
     },
     {
-     "id": "s55",
+     "id": "s59",
      "rule": "ax.subst",
      "inputs": [
-      "step:s54",
-      "step:s53"
+      "step:s58",
+      "step:s57"
      ],
      "result": [
       "=",
@@ -1291,11 +1364,11 @@
      "reason": "put HOGD and AEOH for GDAE"
     },
     {
-     "id": "s56",
+     "id": "s60",
      "rule": "ax.subst",
      "inputs": [
-      "step:s55",
-      "step:s47"
+      "step:s59",
+      "step:s51"
      ],
      "result": [
       "=",
@@ -1312,11 +1385,11 @@
      "reason": "put AEOH for its equal EBFO"
     },
     {
-     "id": "s57",
+     "id": "s61",
      "rule": "ax.subst",
      "inputs": [
-      "step:s56",
-      "step:s50"
+      "step:s60",
+      "step:s54"
      ],
      "result": [
       "=",
@@ -1333,11 +1406,11 @@
      "reason": "put AEOH for its equal OFCG"
     },
     {
-     "id": "s58",
+     "id": "s62",
      "rule": "ax.subst",
      "inputs": [
-      "step:s57",
-      "step:s49"
+      "step:s61",
+      "step:s53"
      ],
      "result": [
       "=",
@@ -1354,11 +1427,11 @@
      "reason": "put AEOH for its equal HOGD"
     },
     {
-     "id": "s59",
+     "id": "s63",
      "rule": "ax.subst",
      "inputs": [
-      "step:s58",
-      "step:s46"
+      "step:s62",
+      "step:s50"
      ],
      "result": [
       "=",
@@ -1375,11 +1448,11 @@
      "reason": "put the square on AE for its equal AEOH"
     },
     {
-     "id": "s60",
+     "id": "s64",
      "rule": "ax.subst",
      "inputs": [
-      "step:s59",
-      "step:s46"
+      "step:s63",
+      "step:s50"
      ],
      "result": [
       "=",
@@ -1396,11 +1469,11 @@
      "reason": "put the square on AE for its equal AEOH"
     },
     {
-     "id": "s61",
+     "id": "s65",
      "rule": "ax.subst",
      "inputs": [
-      "step:s60",
-      "step:s46"
+      "step:s64",
+      "step:s50"
      ],
      "result": [
       "=",
@@ -1417,11 +1490,11 @@
      "reason": "put the square on AE for its equal AEOH"
     },
     {
-     "id": "s62",
+     "id": "s66",
      "rule": "ax.subst",
      "inputs": [
-      "step:s61",
-      "step:s46"
+      "step:s65",
+      "step:s50"
      ],
      "result": [
       "=",
@@ -1438,10 +1511,10 @@
      "reason": "put the square on AE for its equal AEOH"
     },
     {
-     "id": "s63",
+     "id": "s67",
      "rule": "ax.doubles",
      "inputs": [
-      "step:s62"
+      "step:s66"
      ],
      "result": [
       "=",
@@ -1463,7 +1536,7 @@
      "reason": "twice the square ABCD is eight times the square on AE"
     },
     {
-     "id": "s64",
+     "id": "s68",
      "rule": "ax.trans",
      "inputs": [
       "step:s17",
@@ -1481,10 +1554,10 @@
      "reason": "BF equals AH, which equals AE"
     },
     {
-     "id": "s65",
+     "id": "s69",
      "rule": "ax.trans",
      "inputs": [
-      "step:s64",
+      "step:s68",
       "given:h3"
      ],
      "result": [
@@ -1499,7 +1572,7 @@
      "reason": "FC equals BF, which equals AE"
     },
     {
-     "id": "s66",
+     "id": "s70",
      "rule": "ax.trans",
      "inputs": [
       "step:s14",
@@ -1517,7 +1590,7 @@
      "reason": "CG equals GD, which equals AE"
     },
     {
-     "id": "s67",
+     "id": "s71",
      "rule": "ax.trans",
      "inputs": [
       "step:s17",
@@ -1535,7 +1608,7 @@
      "reason": "DH equals HA, which equals AE"
     },
     {
-     "id": "s68",
+     "id": "s72",
      "rule": "lem.sq_of_equal",
      "inputs": [
       "step:s17"
@@ -1552,7 +1625,7 @@
      "reason": "AH equals AE, so the squares on them are equal"
     },
     {
-     "id": "s69",
+     "id": "s73",
      "rule": "lem.sq_of_equal",
      "inputs": [
       "given:h2"
@@ -1569,10 +1642,10 @@
      "reason": "BE equals AE, so the squares on them are equal"
     },
     {
-     "id": "s70",
+     "id": "s74",
      "rule": "lem.sq_of_equal",
      "inputs": [
-      "step:s64"
+      "step:s68"
      ],
      "result": [
       "=",
@@ -1586,10 +1659,10 @@
      "reason": "BF equals AE, so the squares on them are equal"
     },
     {
-     "id": "s71",
+     "id": "s75",
      "rule": "lem.sq_of_equal",
      "inputs": [
-      "step:s65"
+      "step:s69"
      ],
      "result": [
       "=",
@@ -1603,7 +1676,7 @@
      "reason": "CF equals AE, so the squares on them are equal"
     },
     {
-     "id": "s72",
+     "id": "s76",
      "rule": "lem.sq_of_equal",
      "inputs": [
       "step:s14"
@@ -1620,10 +1693,10 @@
      "reason": "DG equals AE, so the squares on them are equal"
     },
     {
-     "id": "s73",
+     "id": "s77",
      "rule": "lem.sq_of_equal",
      "inputs": [
-      "step:s66"
+      "step:s70"
      ],
      "result": [
       "=",
@@ -1637,10 +1710,10 @@
      "reason": "CG equals AE, so the squares on them are equal"
     },
     {
-     "id": "s74",
+     "id": "s78",
      "rule": "lem.sq_of_equal",
      "inputs": [
-      "step:s67"
+      "step:s71"
      ],
      "result": [
       "=",
@@ -1654,24 +1727,7 @@
      "reason": "DH equals AE, so the squares on them are equal"
     },
     {
-     "id": "s75",
-     "rule": "def.square",
-     "inputs": [
-      "given:h1"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:ABC"
-      ]
-     ],
-     "reason": "the angle ABC of the square is right"
-    },
-    {
-     "id": "s76",
+     "id": "s79",
      "rule": "fig.same_angle",
      "inputs": [
       "given:A",
@@ -1691,11 +1747,11 @@
      "reason": "E is on BA, so the angle EBC is the angle ABC"
     },
     {
-     "id": "s77",
+     "id": "s80",
      "rule": "ax.trans",
      "inputs": [
-      "step:s75",
-      "step:s76"
+      "step:s22",
+      "step:s79"
      ],
      "result": [
       "=",
@@ -1709,7 +1765,7 @@
      "reason": "so the angle EBC is a right angle"
     },
     {
-     "id": "s78",
+     "id": "s81",
      "rule": "fig.same_angle",
      "inputs": [
       "given:C",
@@ -1729,11 +1785,11 @@
      "reason": "F is on BC, so the angle EBF is the angle EBC"
     },
     {
-     "id": "s79",
+     "id": "s82",
      "rule": "ax.trans",
      "inputs": [
-      "step:s77",
-      "step:s78"
+      "step:s80",
+      "step:s81"
      ],
      "result": [
       "=",
@@ -1747,10 +1803,10 @@
      "reason": "so the angle EBF is a right angle"
     },
     {
-     "id": "s80",
+     "id": "s83",
      "rule": "I.47",
      "inputs": [
-      "step:s79"
+      "step:s82"
      ],
      "result": [
       "=",
@@ -1765,11 +1821,11 @@
      "reason": "EBF is right-angled at B: the square on EF equals the squares on BE and BF"
     },
     {
-     "id": "s81",
+     "id": "s84",
      "rule": "ax.subst",
      "inputs": [
-      "step:s80",
-      "step:s69"
+      "step:s83",
+      "step:s73"
      ],
      "result": [
       "=",
@@ -1784,11 +1840,11 @@
      "reason": "put the square on AE for its equal"
     },
     {
-     "id": "s82",
+     "id": "s85",
      "rule": "ax.subst",
      "inputs": [
-      "step:s81",
-      "step:s70"
+      "step:s84",
+      "step:s74"
      ],
      "result": [
       "=",
@@ -1803,24 +1859,7 @@
      "reason": "put the square on AE for its equal"
     },
     {
-     "id": "s83",
-     "rule": "def.square",
-     "inputs": [
-      "given:h1"
-     ],
-     "result": [
-      "=",
-      [
-       "R"
-      ],
-      [
-       "a:BCD"
-      ]
-     ],
-     "reason": "the angle BCD of the square is right"
-    },
-    {
-     "id": "s84",
+     "id": "s86",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
@@ -1840,11 +1879,11 @@
      "reason": "F is on CB, so the angle FCD is the angle BCD"
     },
     {
-     "id": "s85",
+     "id": "s87",
      "rule": "ax.trans",
      "inputs": [
-      "step:s83",
-      "step:s84"
+      "step:s23",
+      "step:s86"
      ],
      "result": [
       "=",
@@ -1858,7 +1897,7 @@
      "reason": "so the angle FCD is a right angle"
     },
     {
-     "id": "s86",
+     "id": "s88",
      "rule": "fig.same_angle",
      "inputs": [
       "given:D",
@@ -1878,11 +1917,11 @@
      "reason": "G is on CD, so the angle FCG is the angle FCD"
     },
     {
-     "id": "s87",
+     "id": "s89",
      "rule": "ax.trans",
      "inputs": [
-      "step:s85",
-      "step:s86"
+      "step:s87",
+      "step:s88"
      ],
      "result": [
       "=",
@@ -1896,10 +1935,10 @@
      "reason": "so the angle FCG is a right angle"
     },
     {
-     "id": "s88",
+     "id": "s90",
      "rule": "I.47",
      "inputs": [
-      "step:s87"
+      "step:s89"
      ],
      "result": [
       "=",
@@ -1914,11 +1953,11 @@
      "reason": "FCG is right-angled at C: the square on FG equals the squares on CF and CG"
     },
     {
-     "id": "s89",
+     "id": "s91",
      "rule": "ax.subst",
      "inputs": [
-      "step:s88",
-      "step:s71"
+      "step:s90",
+      "step:s75"
      ],
      "result": [
       "=",
@@ -1933,11 +1972,11 @@
      "reason": "put the square on AE for its equal"
     },
     {
-     "id": "s90",
+     "id": "s92",
      "rule": "ax.subst",
      "inputs": [
-      "step:s89",
-      "step:s73"
+      "step:s91",
+      "step:s77"
      ],
      "result": [
       "=",
@@ -1952,7 +1991,7 @@
      "reason": "put the square on AE for its equal"
     },
     {
-     "id": "s91",
+     "id": "s93",
      "rule": "def.square",
      "inputs": [
       "given:h1"
@@ -1969,7 +2008,7 @@
      "reason": "the angle CDA of the square is right"
     },
     {
-     "id": "s92",
+     "id": "s94",
      "rule": "fig.same_angle",
      "inputs": [
       "given:C",
@@ -1989,11 +2028,11 @@
      "reason": "G is on DC, so the angle GDA is the angle CDA"
     },
     {
-     "id": "s93",
+     "id": "s95",
      "rule": "ax.trans",
      "inputs": [
-      "step:s91",
-      "step:s92"
+      "step:s93",
+      "step:s94"
      ],
      "result": [
       "=",
@@ -2007,7 +2046,7 @@
      "reason": "so the angle GDA is a right angle"
     },
     {
-     "id": "s94",
+     "id": "s96",
      "rule": "fig.same_angle",
      "inputs": [
       "given:A",
@@ -2027,11 +2066,11 @@
      "reason": "H is on DA, so the angle GDH is the angle GDA"
     },
     {
-     "id": "s95",
+     "id": "s97",
      "rule": "ax.trans",
      "inputs": [
-      "step:s93",
-      "step:s94"
+      "step:s95",
+      "step:s96"
      ],
      "result": [
       "=",
@@ -2045,10 +2084,10 @@
      "reason": "so the angle GDH is a right angle"
     },
     {
-     "id": "s96",
+     "id": "s98",
      "rule": "I.47",
      "inputs": [
-      "step:s95"
+      "step:s97"
      ],
      "result": [
       "=",
@@ -2063,11 +2102,11 @@
      "reason": "GDH is right-angled at D: the square on GH equals the squares on DG and DH"
     },
     {
-     "id": "s97",
+     "id": "s99",
      "rule": "ax.subst",
      "inputs": [
-      "step:s96",
-      "step:s72"
+      "step:s98",
+      "step:s76"
      ],
      "result": [
       "=",
@@ -2082,11 +2121,11 @@
      "reason": "put the square on AE for its equal"
     },
     {
-     "id": "s98",
+     "id": "s100",
      "rule": "ax.subst",
      "inputs": [
-      "step:s97",
-      "step:s74"
+      "step:s99",
+      "step:s78"
      ],
      "result": [
       "=",
@@ -2101,10 +2140,10 @@
      "reason": "put the square on AE for its equal"
     },
     {
-     "id": "s99",
+     "id": "s101",
      "rule": "I.47",
      "inputs": [
-      "step:s39"
+      "step:s43"
      ],
      "result": [
       "=",
@@ -2119,11 +2158,11 @@
      "reason": "HAE is right-angled at A: the square on HE equals the squares on AH and AE"
     },
     {
-     "id": "s100",
+     "id": "s102",
      "rule": "ax.subst",
      "inputs": [
-      "step:s99",
-      "step:s68"
+      "step:s101",
+      "step:s72"
      ],
      "result": [
       "=",
@@ -2138,11 +2177,11 @@
      "reason": "put the square on AE for its equal"
     },
     {
-     "id": "s101",
+     "id": "s103",
      "rule": "ax.add",
      "inputs": [
-      "step:s82",
-      "step:s90"
+      "step:s85",
+      "step:s92"
      ],
      "result": [
       "=",
@@ -2160,11 +2199,11 @@
      "reason": "add: the squares on EF and FG"
     },
     {
-     "id": "s102",
+     "id": "s104",
      "rule": "ax.add",
      "inputs": [
-      "step:s101",
-      "step:s98"
+      "step:s103",
+      "step:s100"
      ],
      "result": [
       "=",
@@ -2185,11 +2224,11 @@
      "reason": "add the square on GH"
     },
     {
-     "id": "s103",
+     "id": "s105",
      "rule": "ax.add",
      "inputs": [
-      "step:s102",
-      "step:s100"
+      "step:s104",
+      "step:s102"
      ],
      "result": [
       "=",
@@ -2213,11 +2252,11 @@
      "reason": "add the square on HE: the four squares are eight times the square on AE"
     },
     {
-     "id": "s104",
+     "id": "s106",
      "rule": "ax.trans",
      "inputs": [
-      "step:s103",
-      "step:s63"
+      "step:s105",
+      "step:s67"
      ],
      "result": [
       "=",

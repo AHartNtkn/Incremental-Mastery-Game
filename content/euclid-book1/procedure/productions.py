@@ -34,6 +34,7 @@ whose hypotheses are facts checks their form. Facts are never assumed true
 because the drawing makes them look true: equalities come only from
 givens, constructions, definitions and propositions.
 """
+import math
 from itertools import permutations
 
 EPS = 1e-7
@@ -607,9 +608,13 @@ def _def_square_check(v, r):
 
 
 def _def_parallelogram_check(v, r):
-    """A parallelogram is a four-sided figure whose opposite sides are parallel."""
+    """A parallelogram is a four-sided figure whose opposite sides are parallel.
+    A figure kind carries only what its own definition says: a square (Def. 30)
+    or a rhombus (Def. 32) is not a parallelogram by definition (that a square's
+    opposite sides are parallel is a theorem). A rectangle is, in Simson's text
+    a right-angled parallelogram (Book II Def. 1)."""
     f = one_fact(v[0])
-    if not (f and f[0] in ("pg", "sq", "rect", "rh")):
+    if not (f and f[0] in ("pg", "rect")):
         return False
     a, b, c, d = f[1]
     return r in (par(a + b, c + d), par(a + d, b + c))
@@ -961,7 +966,7 @@ def _I34(v):
     """I.34: the opposite sides and angles of a parallelogram are equal, and the
     diameter bisects it. Input the parallelogram; result all of these."""
     f = one_fact(v[0])
-    assert f[0] in ("pg", "sq", "rect", "rh")
+    assert f[0] in ("pg", "rect")
     a, b, c, d = f[1]
     return [eq([seg(a, b)], [seg(c, d)]), eq([seg(a, d)], [seg(b, c)]),
             eq([ang(d, a, b)], [ang(b, c, d)]), eq([ang(a, b, c)], [ang(c, d, a)]),
@@ -1301,10 +1306,26 @@ def _want_I11_meet(v, n):
     return at, [eq([ang(other, m_["pt"], n)], ["R"])]
 
 
-WANT = {"c.I10": _want_I10, "c.I12": _want_I12, "c.I31": _want_I31_meet, "c.I3": _want_I3,
+def _want_I9(v, n):
+    """I.9: bisect the rectilineal angle BAC (inputs B, A, C). The new point lies
+    on the bisector, at half the shorter arm from A. The fact: the angle BAn
+    equals the angle nAC."""
+    b, a, c = v
+    assert triangle(xy(b), xy(a), xy(c))
+    A_ = xy(a)
+    u1, u2 = sub(xy(b), A_), sub(xy(c), A_)
+    d1, d2 = dist(xy(b), A_), dist(xy(c), A_)
+    w = (u1[0] / d1 + u2[0] / d2, u1[1] / d1 + u2[1] / d2)
+    k = 0.5 * min(d1, d2) / math.hypot(*w)
+    B, A, C = names(v)
+    return (A_[0] + k * w[0], A_[1] + k * w[1]), [eq([ang(B, A, n)], [ang(n, A, C)])]
+
+
+WANT = {"c.I9": _want_I9, "c.I10": _want_I10, "c.I12": _want_I12, "c.I31": _want_I31_meet, "c.I3": _want_I3,
         "c.I3.on": _want_I3_on, "c.I11": _want_I11_meet, "c.I1": _want_I1,
         "c.I31.line": _want_I31_line}
 
+reg("c.I9", "execute", arity=3, check=lambda v, r: _tool_point(v, r, _want_I9))
 reg("c.I10", "execute", arity=2, check=lambda v, r: _tool_point(v, r, _want_I10))
 reg("c.I12", "execute", arity=3, check=lambda v, r: _tool_point(v, r, _want_I12))
 reg("c.I31", "execute", arity=5, check=lambda v, r: _tool_point(v, r, _want_I31_meet))
@@ -1339,7 +1360,7 @@ def _I35_36(v):
     then their vertices in the parallelograms' order, then any points the
     parallel is written with. Each parallelogram's first two vertices are its base."""
     fb, fp, p1, p2 = (one_fact(x) for x in v[:4])
-    assert p1[0] in ("pg", "sq", "rect", "rh") and p2[0] in ("pg", "sq", "rect", "rh")
+    assert p1[0] in ("pg", "rect") and p2[0] in ("pg", "rect")
     q1, q2 = v[4:8], v[8:12]
     n1, n2 = names(q1), names(q2)
     assert fig_name("pg", n1) == p1[1] and fig_name("pg", n2) == p2[1]
@@ -1415,16 +1436,105 @@ BASE = {k for k, p in PRODUCTIONS.items() if "gesture" in p}
 READERS = set()
 
 
-def _goal(g, p, r):
-    """The last step states what was asked: every fact of the goal is among its facts."""
-    goal = g["goal"]
-    want = [goal] if is_fact(goal) else list(goal)
+def norm(f):
+    """A fact written by hand in families.json, put in the form the productions write."""
+    k = f[0]
+    if k == "=":
+        return eq(f[1], f[2])
+    if k == ">":
+        return gt(f[1], f[2])
+    if k == "par":
+        return par(f[1], f[2])
+    if k in ("sq", "pg", "rh", "rect"):
+        return [k, fig_name(k, f[1])]
+    return f
+
+
+def _case(spec, params):
+    """A hand-written list of facts, or {"by": param, "cases": {value: list}}."""
+    if isinstance(spec, dict) and "by" in spec:
+        return spec["cases"][str(params[spec["by"]]).lower()]
+    return spec
+
+
+def _area(ns, m):
+    P_ = [m[n] for n in ns]
+    return abs(sum(cross(P_[i], P_[(i + 1) % len(P_)]) for i in range(len(P_)))) / 2
+
+
+def _divides_through(have, m, fig, through):
+    """Some fact of the result says two figures are equal, and they are the two
+    pieces of the figure `fig` cut by one straight line through the point
+    `through` (read on the coordinates of the named points)."""
+    whole = _area(fig, m)
+    for f in have:
+        e = eq_sides(f)
+        if not e or len(e[0]) != 1 or len(e[1]) != 1:
+            continue
+        x, y = letters(e[0][0]), letters(e[1][0])
+        if not all(k in m for k in x + y) or e[0][0][0] not in "tq" or e[1][0][0] not in "tq":
+            continue
+        cut = sorted(set(x) & set(y))
+        if len(cut) != 2 or abs(_area(x, m) + _area(y, m) - whole) > 1e-6 or abs(_area(x, m) - _area(y, m)) > 1e-6:
+            continue
+        if not set(fig) <= set(x) | set(y):
+            continue
+        if collinear(m[cut[0]], m[cut[1]], m[through]):
+            return True
+    return False
+
+
+def _where(kind, args, m):
+    """Where a point the trace constructs must be (families.json "construct")."""
+    if kind == "made":            # any point a step produces
+        return True
+    q = m[args[0]]
+    a = [m[k] for k in args[1:]]
+    if kind == "mid":
+        return dist(q, ((a[0][0] + a[1][0]) / 2, (a[0][1] + a[1][1]) / 2)) < 1e-6
+    if kind == "meet":            # on the straight lines a0a1 and a2a3
+        return collinear(a[0], a[1], q) and collinear(a[2], a[3], q)
+    if kind == "foot":            # foot of the perpendicular from a0 on the straight line a1a2
+        return collinear(a[1], a[2], q) and abs(dot(sub(a[0], q), sub(a[2], a[1]))) < 1e-6
+    if kind == "bisectors_meet":  # on the bisectors of the angles a0 a1 a2 and a3 a4 a5
+        def on_bis(x, v, z):
+            u1, u2, w = sub(x, v), sub(z, v), sub(q, v)
+            c1 = dot(u1, w) / (dist(x, v) * math.hypot(*w))
+            c2 = dot(u2, w) / (dist(z, v) * math.hypot(*w))
+            return abs(c1 - c2) < 1e-6 and inside_angle(q, x, v, z)
+        return on_bis(a[0], a[1], a[2]) and on_bis(a[3], a[4], a[5])
+    raise ValueError(kind)
+
+
+def _family_check(g, params, r, family=None, steps=None):
+    """Trace review 1, B4: the goal and the hypotheses come from the family's
+    declaration (families.json "hyp", "goal", "construct", "forbid_rules"),
+    never from the solver. The givens' facts must be exactly the declared
+    hypotheses; the last result must state every declared goal fact (or pass
+    the declared predicate); every point the goal names that is not given must
+    be produced by a step, at the declared place; forbidden rules are unused."""
+    if family is None or steps is None or "goal" in g:
+        return False
+    hyp = sorted(map(str, (norm(f) for f in _case(family.get("hyp", []), params))))
+    given = sorted(str(v) for v in g.values() if is_fact(v) or (isinstance(v, list) and v and is_fact(v[0])))
+    if hyp != given:
+        return False
+    m = coords(list(g.values()))
+    for st in steps:
+        m.update(coords([st.get("result")]))
+        if isinstance(st.get("result"), dict) and "pt" in st["result"]:
+            m[st["result"]["pt"]] = tuple(st["result"]["at"])
+    made = {st["result"]["pt"] for st in steps if isinstance(st.get("result"), dict) and "pt" in st["result"]}
+    for name, (kind, *args) in family.get("construct", {}).items():
+        if name not in made or not _where(kind, [name, *args], m):
+            return False
+    if any(st.get("rule") in family.get("forbid_rules", []) for st in steps):
+        return False
     have = facts_of(r)
-    return bool(have) and all(f in have for f in want)
+    goal = _case(family["goal"], params)
+    if isinstance(goal, dict):
+        return goal["pred"] == "divides_through" and _divides_through(have, m, *goal["args"])
+    return bool(have) and all(norm(f) in have for f in goal)
 
 
-CHECKERS = {
-    "proof": _goal,
-    "construction": _goal,
-    "value_with_proof": _goal,
-}
+CHECKERS = {"family": _family_check}

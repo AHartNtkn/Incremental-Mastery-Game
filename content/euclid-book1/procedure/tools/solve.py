@@ -462,28 +462,31 @@ def square_secant(params):
 @solver("quad_bisectors_angle")
 def quad_bisectors(params):
     m = {k: (params[k + "x"], params[k + "y"]) for k in "ABCD"}
-
-    def unit(p, q):
-        d = math.dist(p, q)
-        return ((q[0] - p[0]) / d, (q[1] - p[1]) / d)
-    ua = [x + y for x, y in zip(unit(m["A"], m["D"]), unit(m["A"], m["B"]))]
-    ub = [x + y for x, y in zip(unit(m["B"], m["A"]), unit(m["B"], m["C"]))]
-    den = P.cross(ua, ub)
-    k = P.cross(P.sub(m["B"], m["A"]), ub) / den
-    O = (m["A"][0] + k * ua[0], m["A"][1] + k * ua[1])
     g = {k_: pt(k_, *v) for k_, v in m.items()}
-    g["O"] = pt("O", *O)
-    g.update(segs("AB", "BC", "CD", "DA", "AO", "BO"))
-    g.update(h1=eq([ang("D", "A", "O")], [ang("O", "A", "B")]), h2=eq([ang("A", "B", "O")], [ang("O", "B", "C")]),
-             goal=eq([ang("A", "O", "B"), ang("A", "O", "B")], [ang("B", "C", "D"), ang("C", "D", "A")]))
-    t, (A, B, C, D, O) = setup(g, "A", "B", "C", "D", "O")
+    g.update(segs("AB", "BC", "CD", "DA"))
+    g.update(goal=eq([ang("A", "O", "B"), ang("A", "O", "B")], [ang("B", "C", "D"), ang("C", "D", "A")]))
+    t, (A, B, C, D) = setup(g, "A", "B", "C", "D")
+    Pa = t.tool("c.I9", [D, A, B], "K", "bisect the angle DAB: AK is its bisector")
+    Pb = t.tool("c.I9", [A, B, C], "L", "bisect the angle ABC: BL is its bisector")
+    ra = t.step("g.produce", [A, Pa], "draw the bisector from A and produce it")
+    rb = t.step("g.produce", [B, Pb], "draw the bisector from B and produce it")
+    O = t.step("g.mark", [ra, rb, A, Pa, B, Pb], "mark O where the two bisectors meet",
+               result=pt("O", *_meet(t, "A", "K", "B", "L")))
+    def on_bisector(V, X, Y, K, Kn, Vn, Xn, Yn, tool):
+        f = pick(tool, eq([ang(Xn, Vn, Kn)], [ang(Kn, Vn, Yn)]))
+        x1 = t.step("fig.same_angle", [K, V, X, O], f"O is on {Vn}{Kn}, so the angle {Xn}{Vn}O is the angle {Xn}{Vn}{Kn}")
+        x2 = t.step("fig.same_angle", [K, V, Y, O], f"and the angle O{Vn}{Yn} is the angle {Kn}{Vn}{Yn}")
+        f = t.step("ax.subst", [f, x1], f"put {Xn}{Vn}O for {Xn}{Vn}{Kn}", out=ang(Xn, Vn, Kn))
+        return t.step("ax.subst", [f, x2], f"put O{Vn}{Yn} for {Kn}{Vn}{Yn}: the angles {Xn}{Vn}O and O{Vn}{Yn} are equal", out=ang(Kn, Vn, Yn))
+    hA = on_bisector(A, D, B, Pa, "K", "A", "D", "B", Pa)
+    hB = on_bisector(B, A, C, Pb, "L", "B", "A", "C", Pb)
     s1 = t.step("fig.ang_sum", [D, A, B, O], "AO lies inside the angle DAB, so that angle is made up of DAO and OAB")
     s2 = t.step("ax.common", [O, A, B], "the angle OAB")
-    s3 = t.step("ax.add", [t.g("h1"), s2], "add the angle OAB to the equal angles DAO and OAB")
+    s3 = t.step("ax.add", [hA, s2], "add the angle OAB to the equal angles DAO and OAB")
     s4 = t.step("ax.trans", [s1, s3], "so the angle DAB is twice the angle OAB")
     s5 = t.step("fig.ang_sum", [A, B, C, O], "BO lies inside the angle ABC, so that angle is made up of ABO and OBC")
     s6 = t.step("ax.common", [A, B, O], "the angle ABO")
-    s7 = t.step("ax.add", [t.g("h2"), s6], "add the angle ABO to the equal angles ABO and OBC")
+    s7 = t.step("ax.add", [hB, s6], "add the angle ABO to the equal angles ABO and OBC")
     s8 = t.step("ax.trans", [s5, s7], "so the angle ABC is twice the angle ABO")
     s9 = t.step("I.32.quad", [A, B, C, D], "the four angles of the four-sided figure ABCD together equal four right angles")
     s10 = t.step("ax.subst", [s9, s4], "put twice OAB for the angle DAB")
@@ -998,8 +1001,15 @@ def square_midpoints(params):
     eAE_AH = equal_halves(hAB, sAB_AD, hAD, "halves of equals are equal: AE equals AH")
     eAH_BF = equal_halves(hAD, sAD_BC, hBC, "halves of equals are equal: AH equals BF")
     # the lines through the midpoints
-    pAB_CD = t.step("def.parallelogram", [sqr], "the opposite sides of the square are parallel: AB is parallel to DC", result=P.par("AB", "CD"))
-    pAD_BC = t.step("def.parallelogram", [sqr], "AD is parallel to BC", result=P.par("AD", "BC"))
+    # the opposite sides of the square are parallel (I.28 twice)
+    rA = t.step("def.square", [sqr], "a square has all its angles right angles: DAB is right", result=eq([ang("D", "A", "B")], ["R"]))
+    rB = t.step("def.square", [sqr], "ABC is right", result=eq([ang("A", "B", "C")], ["R"]))
+    rC = t.step("def.square", [sqr], "BCD is right", result=eq([ang("B", "C", "D")], ["R"]))
+    x = t.step("ax.add", [rA, rB], "so the angles DAB and ABC together make two right angles",
+               result=eq(["R", "R"], [ang("A", "B", "C"), ang("B", "A", "D")]))
+    pAD_BC = t.step("I.28.int", [x, A, D, B, C, A, B], "AB falls on AD and BC making the interior angles on one side equal to two right angles, so AD is parallel to BC")
+    x = t.step("ax.add", [rB, rC], "the angles ABC and BCD together make two right angles", side=["R", "R"])
+    pAB_CD = t.step("I.28.int", [x, B, A, C, D, B, C], "BC falls on BA and CD making the interior angles on one side equal to two right angles, so AB is parallel to DC")
     jEG = t.step("g.join", [Ee, G], "join EG")
     jHF = t.step("g.join", [H, F], "join HF")
     k1 = t.step("I.33", [eAE_DG, pAB_CD, A, Ee, D, G, B, C], "AE and DG are equal and parallel, so AD and EG, which join their ends, are equal and parallel")
@@ -1016,9 +1026,8 @@ def square_midpoints(params):
     pg4 = t.step("def.parallelogram_from", [H, O, G, D, pHF_DC, pAD_EG, F, C, Ee, A], "HOGD has its opposite sides parallel, so it is a parallelogram")
     # AEOH is the square on AE
     o34 = t.step("I.34", [pg1], "the opposite sides and angles of the parallelogram AEOH are equal")
-    rDAB = t.step("def.square", [sqr], "the angle DAB of the square is right", result=eq([ang("D", "A", "B")], ["R"]))
     x = t.step("fig.same_angle", [B, A, D, Ee], "E is on AB, so the angle DAE is the angle DAB")
-    x = t.step("ax.trans", [rDAB, x], "so the angle DAE is a right angle")
+    x = t.step("ax.trans", [rA, x], "so the angle DAE is a right angle")
     y = t.step("fig.same_angle", [D, A, Ee, H], "H is on AD, so the angle HAE is the angle DAE")
     rHAE = t.step("ax.trans", [x, y], "so the angle HAE is a right angle")
     x = t.step("I.29.int", [pAD_EG, D, H, G, O, A, Ee], "AE falls on the parallels AD and EG: the interior angles HAE and AEO together equal two right angles")
@@ -1065,15 +1074,14 @@ def square_midpoints(params):
                 continue
             q = t.step("ax.subst", [q, sqs[k]], "put the square on AE for its equal", out=P.sq(*k))
         return q
-    def right_at(X0, V, Y0, X, Y, reason0):
-        r = t.step("def.square", [sqr], reason0, result=eq([ang(X0, V, Y0)], ["R"]))
+    def right_at(X0, V, Y0, X, Y, r):
         x = t.step("fig.same_angle", [t.g(X0), t.g(V), t.g(Y0), t.g(X)], f"{X} is on {V}{X0}, so the angle {X}{V}{Y0} is the angle {X0}{V}{Y0}")
         r = t.step("ax.trans", [r, x], f"so the angle {X}{V}{Y0} is a right angle")
         x = t.step("fig.same_angle", [t.g(Y0), t.g(V), t.g(X), t.g(Y)], f"{Y} is on {V}{Y0}, so the angle {X}{V}{Y} is the angle {X}{V}{Y0}")
         return t.step("ax.trans", [r, x], f"so the angle {X}{V}{Y} is a right angle")
-    cB = corner("B", "E", "F", right_at("A", "B", "C", "E", "F", "the angle ABC of the square is right"), "BE", "BF")
-    cC = corner("C", "F", "G", right_at("B", "C", "D", "F", "G", "the angle BCD of the square is right"), "CF", "CG")
-    cD = corner("D", "G", "H", right_at("C", "D", "A", "G", "H", "the angle CDA of the square is right"), "DG", "DH")
+    cB = corner("B", "E", "F", right_at("A", "B", "C", "E", "F", rB), "BE", "BF")
+    cC = corner("C", "F", "G", right_at("B", "C", "D", "F", "G", rC), "CF", "CG")
+    cD = corner("D", "G", "H", right_at("C", "D", "A", "G", "H", t.step("def.square", [sqr], "the angle CDA of the square is right", result=eq([ang("C", "D", "A")], ["R"]))), "DG", "DH")
     cA = corner("A", "H", "E", rHAE, "AH", None)
     x = t.step("ax.add", [cB, cC], "add: the squares on EF and FG", side=[P.sq("E", "F"), P.sq("F", "G")])
     x = t.step("ax.add", [x, cD], "add the square on GH", side=[P.sq("E", "F"), P.sq("F", "G"), P.sq("G", "H")])
@@ -1096,9 +1104,11 @@ def main():
             print("no solver yet:", fid)
             continue
         givens, traces = SOLVERS[fid](spec["params"])
+        givens.pop("goal", None)   # the goal is the family's declaration (trace review 1, B4)
         for m, t in traces:
             last = t.steps[-1]["result"]
-            assert P.CHECKERS[fams[fid]["checker"]](givens, spec["params"], last), f"{qid} {m}: the last step does not state the goal"
+            assert P.CHECKERS[fams[fid]["checker"]](givens, spec["params"], last, family=fams[fid], steps=t.steps), \
+                f"{qid} {m}: the givens are not the family's hypotheses, or the last step does not state its goal"
         q = {"id": qid, "family": fid, "item": spec["item"], "params": spec["params"], "givens": givens,
              "traces": [{"method": m, "steps": t.steps} for m, t in traces]}
         (outdir / f"{qid}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")

@@ -37,8 +37,23 @@
    "distinct(A,C)"
   ],
   "fixed": {},
-  "checker": "construction",
-  "method": null
+  "checker": "family",
+  "method": null,
+  "hyp": [],
+  "goal": [
+   [
+    "sq",
+    "ABCD"
+   ]
+  ],
+  "construct": {
+   "B": [
+    "made"
+   ],
+   "D": [
+    "made"
+   ]
+  }
  },
  {
   "id": "quad_sides_exceed_diagonals",
@@ -104,8 +119,24 @@
    "simple_quadrilateral(A,B,C,D)"
   ],
   "fixed": {},
-  "checker": "proof",
-  "method": null
+  "checker": "family",
+  "method": null,
+  "hyp": [],
+  "goal": [
+   [
+    ">",
+    [
+     "s:AB",
+     "s:AD",
+     "s:BC",
+     "s:CD"
+    ],
+    [
+     "s:AC",
+     "s:BD"
+    ]
+   ]
+  ]
  },
  {
   "id": "rhombus_opposite_angles",
@@ -141,8 +172,34 @@
    "angle_A_deg != 90 (Simson's rhombus is not right-angled)"
   ],
   "fixed": {},
-  "checker": "proof",
-  "method": null
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "rh",
+    "ABCD"
+   ]
+  ],
+  "goal": [
+   [
+    "=",
+    [
+     "a:BAD"
+    ],
+    [
+     "a:BCD"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:ABC"
+    ],
+    [
+     "a:ADC"
+    ]
+   ]
+  ]
  },
  {
   "id": "square_secant_exceeds_diagonal",
@@ -187,8 +244,25 @@
    "mirror = true: the line cuts DC and meets BC produced (the item's 'one of the opposite sides'); the two cases are mirror images"
   ],
   "fixed": {},
-  "checker": "proof",
-  "method": null
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "sq",
+    "ABCD"
+   ]
+  ],
+  "goal": [
+   [
+    ">",
+    [
+     "s:AF"
+    ],
+    [
+     "s:AC"
+    ]
+   ]
+  ]
  },
  {
   "id": "quad_bisectors_angle",
@@ -199,7 +273,7 @@
    "C",
    "D"
   ],
-  "requested": "the bisectors of angles A and B of the quadrilateral ABCD meet at a point O, and angle AOB is half the sum of angles C and D",
+  "requested": "with the bisectors of angles A and B of the quadrilateral ABCD meeting at O, angle AOB is half the sum of angles C and D",
   "params": {
    "Ax": {
     "range": [
@@ -251,11 +325,37 @@
    }
   },
   "constraints": [
-   "simple_quadrilateral(A,B,C,D): convex or re-entrant (Simson Def. 22: any figure contained by four straight lines)"
+   "convex(A,B,C,D): restricted from 'convex or re-entrant'. At a re-entrant C or D, 'half the sum of the angles C and D' names an angle of two right angles or more, which Book I does not have (Defs. 10-12), so the item's words apply only to convex figures (trace review 1, B3)."
   ],
   "fixed": {},
-  "checker": "proof",
-  "method": null
+  "checker": "family",
+  "method": null,
+  "requested_note": "The item speaks of 'the angle between the bisectors', so their meeting is presupposed by the item, not asked (trace review 1, B2). The learner still draws the bisectors (I.9) and marks O.",
+  "hyp": [],
+  "goal": [
+   [
+    "=",
+    [
+     "a:ADC",
+     "a:BCD"
+    ],
+    [
+     "a:AOB",
+     "a:AOB"
+    ]
+   ]
+  ],
+  "construct": {
+   "O": [
+    "bisectors_meet",
+    "D",
+    "A",
+    "B",
+    "A",
+    "B",
+    "C"
+   ]
+  }
  },
  {
   "id": "rectangle_point_squares",
@@ -304,8 +404,27 @@
    "P = A + u*AB + v*AD in the rectangle's own frame: inside, outside, on a side or at a vertex are all included (u, v in [-1, 2] reach one rectangle-width beyond every side)"
   ],
   "fixed": {},
-  "checker": "proof",
-  "method": null
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "rect",
+    "ABCD"
+   ]
+  ],
+  "goal": [
+   [
+    "=",
+    [
+     "S:AP",
+     "S:CP"
+    ],
+    [
+     "S:BP",
+     "S:DP"
+    ]
+   ]
+  ]
  },
  {
   "id": "kite_right_angles",
@@ -341,8 +460,48 @@
    "AC > AB (the right angles at B and D exist)"
   ],
   "fixed": {},
-  "checker": "proof",
-  "method": null
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "=",
+    [
+     "s:AB"
+    ],
+    [
+     "s:AD"
+    ]
+   ],
+   [
+    "=",
+    [
+     "R"
+    ],
+    [
+     "a:ABC"
+    ]
+   ],
+   [
+    "=",
+    [
+     "R"
+    ],
+    [
+     "a:ADC"
+    ]
+   ]
+  ],
+  "goal": [
+   [
+    "=",
+    [
+     "s:BC"
+    ],
+    [
+     "s:CD"
+    ]
+   ]
+  ]
  },
  {
   "id": "trapezium_midline_halves",
@@ -390,8 +549,38 @@
    "ABCD is a simple quadrilateral with AB and CD on the same side order (D above A's side, C above B's side)"
   ],
   "fixed": {},
-  "checker": "proof",
-  "method": null
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "par",
+    "AB",
+    "CD"
+   ]
+  ],
+  "goal": [
+   [
+    "=",
+    [
+     "q:ADNM"
+    ],
+    [
+     "q:BCNM"
+    ]
+   ]
+  ],
+  "construct": {
+   "M": [
+    "mid",
+    "A",
+    "B"
+   ],
+   "N": [
+    "mid",
+    "D",
+    "C"
+   ]
+  }
  },
  {
   "id": "midpoints_line_parallel",
@@ -446,8 +635,35 @@
    "triangle(A,B,C)"
   ],
   "fixed": {},
-  "checker": "proof",
-  "method": null
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "=",
+    [
+     "s:AD"
+    ],
+    [
+     "s:BD"
+    ]
+   ],
+   [
+    "=",
+    [
+     "s:AE"
+    ],
+    [
+     "s:CE"
+    ]
+   ]
+  ],
+  "goal": [
+   [
+    "par",
+    "BC",
+    "DE"
+   ]
+  ]
  },
  {
   "id": "isosceles_perpendiculars_sum",
@@ -491,8 +707,57 @@
    "0 < AD_over_AB < 1 (D strictly inside the base)"
   ],
   "fixed": {},
-  "checker": "proof",
-  "method": null
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "=",
+    [
+     "s:AC"
+    ],
+    [
+     "s:BC"
+    ]
+   ],
+   [
+    "=",
+    [
+     "R"
+    ],
+    [
+     "a:AED"
+    ]
+   ],
+   [
+    "=",
+    [
+     "R"
+    ],
+    [
+     "a:BFD"
+    ]
+   ]
+  ],
+  "goal": [
+   [
+    "=",
+    [
+     "s:AG"
+    ],
+    [
+     "s:DE",
+     "s:DF"
+    ]
+   ]
+  ],
+  "construct": {
+   "G": [
+    "foot",
+    "A",
+    "B",
+    "C"
+   ]
+  }
  },
  {
   "id": "bisect_parallelogram_from_point",
@@ -548,8 +813,21 @@
    "when E is the centre, every straight line through it is an answer; the item's 'a given point' includes it"
   ],
   "fixed": {},
-  "checker": "construction",
-  "method": null
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "pg",
+    "ABCD"
+   ]
+  ],
+  "goal": {
+   "pred": "divides_through",
+   "args": [
+    "ABCD",
+    "E"
+   ]
+  }
  },
  {
   "id": "two_isosceles_same_base",
@@ -591,8 +869,57 @@
    "hC != hD"
   ],
   "fixed": {},
-  "checker": "proof",
-  "method": null
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "=",
+    [
+     "s:AC"
+    ],
+    [
+     "s:BC"
+    ]
+   ],
+   [
+    "=",
+    [
+     "s:AD"
+    ],
+    [
+     "s:BD"
+    ]
+   ]
+  ],
+  "goal": [
+   [
+    "=",
+    [
+     "R"
+    ],
+    [
+     "a:AEC"
+    ]
+   ],
+   [
+    "=",
+    [
+     "R"
+    ],
+    [
+     "a:BEC"
+    ]
+   ]
+  ],
+  "construct": {
+   "E": [
+    "meet",
+    "C",
+    "D",
+    "A",
+    "B"
+   ]
+  }
  },
  {
   "id": "right_triangle_cut_off",
@@ -626,8 +953,40 @@
   },
   "constraints": [],
   "fixed": {},
-  "checker": "proof",
-  "method": null
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "=",
+    [
+     "R"
+    ],
+    [
+     "a:ABC"
+    ]
+   ],
+   [
+    "=",
+    [
+     "s:AB"
+    ],
+    [
+     "s:AD"
+    ]
+   ]
+  ],
+  "goal": [
+   [
+    "=",
+    [
+     "a:BAC"
+    ],
+    [
+     "a:CBD",
+     "a:CBD"
+    ]
+   ]
+  ]
  },
  {
   "id": "parallel_bisects_other_side",
@@ -682,8 +1041,35 @@
    "triangle(A,B,C)"
   ],
   "fixed": {},
-  "checker": "proof",
-  "method": null
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "=",
+    [
+     "s:AD"
+    ],
+    [
+     "s:BD"
+    ]
+   ],
+   [
+    "par",
+    "BC",
+    "DE"
+   ]
+  ],
+  "goal": [
+   [
+    "=",
+    [
+     "s:AE"
+    ],
+    [
+     "s:CE"
+    ]
+   ]
+  ]
  },
  {
   "id": "isosceles_least_perimeter",
@@ -725,8 +1111,37 @@
    "D_offset != 0 (D is not B)"
   ],
   "fixed": {},
-  "checker": "proof",
-  "method": null
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "=",
+    [
+     "s:AB"
+    ],
+    [
+     "s:BC"
+    ]
+   ],
+   [
+    "par",
+    "AC",
+    "BD"
+   ]
+  ],
+  "goal": [
+   [
+    ">",
+    [
+     "s:AD",
+     "s:CD"
+    ],
+    [
+     "s:AB",
+     "s:BC"
+    ]
+   ]
+  ]
  },
  {
   "id": "parallels_equal_inclinations",
@@ -775,8 +1190,31 @@
    "Ax": 0.5,
    "Ay": 0.5
   },
-  "checker": "proof",
-  "method": null
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "par",
+    "AB",
+    "CD"
+   ],
+   [
+    "=",
+    [
+     "a:BAP"
+    ],
+    [
+     "a:DCQ"
+    ]
+   ]
+  ],
+  "goal": [
+   [
+    "par",
+    "AP",
+    "CQ"
+   ]
+  ]
  },
  {
   "id": "square_on_hypotenuse_angles",
@@ -811,8 +1249,35 @@
   },
   "constraints": [],
   "fixed": {},
-  "checker": "proof",
-  "method": null
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "=",
+    [
+     "R"
+    ],
+    [
+     "a:BAC"
+    ]
+   ],
+   [
+    "sq",
+    "BCED"
+   ]
+  ],
+  "goal": [
+   [
+    "=",
+    [
+     "a:ACB"
+    ],
+    [
+     "a:ADB",
+     "a:BAD"
+    ]
+   ]
+  ]
  },
  {
   "id": "sss_equal_in_every_respect",
@@ -866,8 +1331,66 @@
   },
   "constraints": [],
   "fixed": {},
-  "checker": "proof",
-  "method": null
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "=",
+    [
+     "s:AB"
+    ],
+    [
+     "s:DE"
+    ]
+   ],
+   [
+    "=",
+    [
+     "s:AC"
+    ],
+    [
+     "s:DF"
+    ]
+   ],
+   [
+    "=",
+    [
+     "s:BC"
+    ],
+    [
+     "s:EF"
+    ]
+   ]
+  ],
+  "goal": [
+   [
+    "=",
+    [
+     "a:ABC"
+    ],
+    [
+     "a:DEF"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:ACB"
+    ],
+    [
+     "a:DFE"
+    ]
+   ],
+   [
+    "=",
+    [
+     "t:ABC"
+    ],
+    [
+     "t:DEF"
+    ]
+   ]
+  ]
  },
  {
   "id": "perpendicular_shortest",
@@ -905,8 +1428,30 @@
    "QR != 0"
   ],
   "fixed": {},
-  "checker": "proof",
-  "method": null
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "=",
+    [
+     "R"
+    ],
+    [
+     "a:PQR"
+    ]
+   ]
+  ],
+  "goal": [
+   [
+    ">",
+    [
+     "s:PR"
+    ],
+    [
+     "s:PQ"
+    ]
+   ]
+  ]
  },
  {
   "id": "square_opposite_sides_parallel",
@@ -934,8 +1479,26 @@
   },
   "constraints": [],
   "fixed": {},
-  "checker": "proof",
-  "method": null
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "sq",
+    "ABCD"
+   ]
+  ],
+  "goal": [
+   [
+    "par",
+    "AB",
+    "CD"
+   ],
+   [
+    "par",
+    "AD",
+    "BC"
+   ]
+  ]
  },
  {
   "id": "isosceles_equal_to_triangle",
@@ -989,8 +1552,34 @@
    "scalene(A,B,C)"
   ],
   "fixed": {},
-  "checker": "construction",
-  "method": null
+  "checker": "family",
+  "method": null,
+  "hyp": [],
+  "goal": [
+   [
+    "=",
+    [
+     "s:BE"
+    ],
+    [
+     "s:CE"
+    ]
+   ],
+   [
+    "=",
+    [
+     "t:ABC"
+    ],
+    [
+     "t:BCE"
+    ]
+   ]
+  ],
+  "construct": {
+   "E": [
+    "made"
+   ]
+  }
  },
  {
   "id": "bisecting_diagonals_parallelogram",
@@ -1031,8 +1620,34 @@
   },
   "constraints": [],
   "fixed": {},
-  "checker": "proof",
-  "method": null
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "=",
+    [
+     "s:AO"
+    ],
+    [
+     "s:CO"
+    ]
+   ],
+   [
+    "=",
+    [
+     "s:BO"
+    ],
+    [
+     "s:DO"
+    ]
+   ]
+  ],
+  "goal": [
+   [
+    "pg",
+    "ABCD"
+   ]
+  ]
  },
  {
   "id": "square_midpoint_squares",
@@ -1064,8 +1679,65 @@
   },
   "constraints": [],
   "fixed": {},
-  "checker": "value_with_proof",
-  "method": null
+  "checker": "family",
+  "method": null,
+  "hyp": [
+   [
+    "sq",
+    "ABCD"
+   ],
+   [
+    "=",
+    [
+     "s:AE"
+    ],
+    [
+     "s:BE"
+    ]
+   ],
+   [
+    "=",
+    [
+     "s:BF"
+    ],
+    [
+     "s:CF"
+    ]
+   ],
+   [
+    "=",
+    [
+     "s:CG"
+    ],
+    [
+     "s:DG"
+    ]
+   ],
+   [
+    "=",
+    [
+     "s:AH"
+    ],
+    [
+     "s:DH"
+    ]
+   ]
+  ],
+  "goal": [
+   [
+    "=",
+    [
+     "S:EF",
+     "S:EH",
+     "S:FG",
+     "S:GH"
+    ],
+    [
+     "q:ABCD",
+     "q:ABCD"
+    ]
+   ]
+  ]
  },
  {
   "id": "equiangular_is_equilateral",
@@ -1094,8 +1766,51 @@
    "the shape is fixed by the givens (equal angles); only size and turn vary"
   ],
   "fixed": {},
-  "checker": "proof",
-  "method": "indirect: the argument of I.6 applied to the pairs of equal angles"
+  "checker": "family",
+  "method": "indirect: the argument of I.6 applied to the pairs of equal angles",
+  "hyp": [
+   [
+    "=",
+    [
+     "a:ABC"
+    ],
+    [
+     "a:ACB"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:ACB"
+    ],
+    [
+     "a:BAC"
+    ]
+   ]
+  ],
+  "goal": [
+   [
+    "=",
+    [
+     "s:AB"
+    ],
+    [
+     "s:AC"
+    ]
+   ],
+   [
+    "=",
+    [
+     "s:AB"
+    ],
+    [
+     "s:BC"
+    ]
+   ]
+  ],
+  "forbid_rules": [
+   "I.6"
+  ]
  },
  {
   "id": "supplements_of_same_angle_equal",
@@ -1142,7 +1857,69 @@
    "for 'complementary' the given angle is acute (in [1, 89]); for 'supplementary' it may be any angle less than two right angles, so angle_deg is read on [1, 179]"
   ],
   "fixed": {},
-  "checker": "proof",
-  "method": null
+  "checker": "family",
+  "method": null,
+  "hyp": {
+   "by": "kind",
+   "cases": {
+    "supplementary": [
+     [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABC",
+       "a:GHK"
+      ]
+     ],
+     [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:DEF",
+       "a:GHK"
+      ]
+     ]
+    ],
+    "complementary": [
+     [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ABC",
+       "a:GHK"
+      ]
+     ],
+     [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:DEF",
+       "a:GHK"
+      ]
+     ]
+    ]
+   }
+  },
+  "goal": [
+   [
+    "=",
+    [
+     "a:ABC"
+    ],
+    [
+     "a:DEF"
+    ]
+   ]
+  ]
  }
 ]
