@@ -16,7 +16,8 @@ import type { Session } from "../engine/session";
 import type { Carrier, Move } from "../engine/types";
 
 export type Law = { pick: { binds: "ports" | "one"; state: "any" | "unplaced" }; drop: null | { on: string; among: string } };
-export type Instrument = { laws: Record<string, Law>; board: number };
+/** `fields`: each field template's parse, from the record's conventions.field_templates. */
+export type Instrument = { laws: Record<string, Law>; board: number; fields?: Record<string, { parse: string }> };
 
 const canon = (v: unknown) => JSON.stringify(v);
 /** A carrier's value as the move language writes it: canonical JSON. A whole given's display value
@@ -153,11 +154,16 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
     const law = lawOf(t);
     if (!law) return <p key={t} className="msg bad">No pick and drop law for template {t} in the record.</p>;
     if (!law.drop) {
-      const go = () => tryCommit(act(t, picked, fieldValue(typed[t] ?? "")), picked.length ? "Nothing happened: no step takes those cards with that." : "Pick the cards first.");
+      const parse = instrument.fields?.[t]?.parse ?? "string";
+      const boxes = boxesOf(parse);
+      const val = (k: number) => typed[`${t}#${k}`] ?? "";
+      const go = () => tryCommit(act(t, picked, fieldResponse(parse, boxes.map((_, k) => val(k)))), picked.length ? "Nothing happened: no step takes those cards with that." : "Pick the cards first.");
       return (
-        <div key={t} className="field" data-template={t}>
-          <input aria-label={t} inputMode="numeric" value={typed[t] ?? ""} onChange={(e) => setTyped({ ...typed, [t]: e.target.value })}
-            onKeyDown={(e) => { if (e.key === "Enter") go(); }} disabled={disabled} />
+        <div key={t} className={`field f-${t}`} data-template={t}>
+          {boxes.map((b, k) => b.keys
+            ? <span key={k} className="seg">{b.keys.map((w) => <button key={w} type="button" className={val(k) === w ? "on" : ""} onClick={() => setTyped({ ...typed, [`${t}#${k}`]: w })} disabled={disabled}>{w}</button>)}</span>
+            : <input key={k} aria-label={`${t} ${b.label}`} placeholder={b.label} className={b.cell ? "cell" : ""} inputMode={b.numeric ? "numeric" : "text"} maxLength={b.cell ? 1 : undefined}
+                value={val(k)} onChange={(e) => setTyped({ ...typed, [`${t}#${k}`]: e.target.value })} onKeyDown={(e) => { if (e.key === "Enter") go(); }} disabled={disabled} />)}
           <button type="button" onClick={go} disabled={disabled}>Enter</button>
         </div>
       );
@@ -202,6 +208,36 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
       {drag && <div className="ghost" style={{ left: drag.x + 8, top: drag.y + 8 }}>{drag.ids.map((id) => label(display.find((c) => c.id === id)?.value)).join(" · ")}</div>}
     </div>
   );
+}
+
+type Box = { label: string; numeric?: boolean; cell?: boolean; keys?: string[] };
+const PLACES = 7; // the chart's places: a number field's longest numeral (the record's field languages)
+/** The boxes a field's editor shows, by the record's parse of the field template. */
+export function boxesOf(parse: string): Box[] {
+  switch (parse) {
+    case "integer": return [{ label: "number", numeric: true }];
+    case "digits, lowest place first": return Array.from({ length: PLACES }, (_, k) => ({ label: `place ${PLACES - k}`, numeric: true, cell: true }));
+    case "[n, d]": return [{ label: "numerator", numeric: true }, { label: "denominator", numeric: true }];
+    case "[a, b]": return [{ label: "first", numeric: true }, { label: "second", numeric: true }];
+    case "[n, unit]": return [{ label: "count", numeric: true }, { label: "unit", keys: ["tenths", "hundredths"] }];
+    case "decimal string": return [{ label: "decimal", numeric: true }];
+    default: return [{ label: parse }];
+  }
+}
+/** What a field's boxes say, in the move language, by the field's parse. */
+export function fieldResponse(parse: string, v: string[]): string {
+  const int = (x: string) => (/^\d+$/.test(x.trim()) ? Number(x.trim()) : x.trim());
+  switch (parse) {
+    case "integer": return fieldValue(v[0]);
+    case "digits, lowest place first": { // boxes are highest place first; empty high places are not written
+      const ds = v.map((x) => x.trim());
+      const first = ds.findIndex((x) => x !== "");
+      return canon(first < 0 ? [] : ds.slice(first).reverse().map(int));
+    }
+    case "[n, d]": case "[a, b]": case "[n, unit]": return canon(v.map(int));
+    case "decimal string": case "equation string": case "string": return canon(v[0].trim());
+    default: return fieldValue(v[0]); // the role list, the list of parts: typed as JSON
+  }
 }
 
 /** A typed string as the move language writes it: a number as a number, anything else as JSON text. */

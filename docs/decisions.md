@@ -2384,3 +2384,15 @@ Residual (W9): a tool cannot judge whether a finding listed on the question real
 **Governs:** game/pipeline.json (constants-review)
 
 **Licenses:** `game/pipeline.json`
+
+## 2026-11-26. A compiled field's editor follows the record's parse
+
+**Who:** Claude (thread: Build the item compiler and gates stages)
+
+**What.** The interfaces stage also copies each used field template's parse (conventions.field_templates[t].parse) into the instrument, and it refuses a field template with none. The renderer draws a field's boxes by that parse: one box for an integer, decimal or string; a chart of 7 place cells, written lowest place first; two boxes for [n, d] and [a, b]; a count box and two unit keys for [n, unit]. The role list and the list of parts are typed as JSON until those editors are built.
+
+**Why.** add_multi uses chart-field (grade 4 thread). A single text box would make the player write a list in the move language, not the chart the record publishes (§7.18 rule 6: the field's editor is a published convention).
+
+**Governs:** interfaces/scripts/compile_items.ts; interfaces/src/render/ItemView.tsx
+
+**Licenses:** `interfaces/scripts/compile_items.ts`
