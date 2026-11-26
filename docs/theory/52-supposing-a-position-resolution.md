@@ -1,5 +1,7 @@
 # Supposing a position in an indirect proof
 
+> A positional fact is also an input where the item states it as a given (note 61 F2); see the decision "Book I: trace review 8 applied".
+
 2026-11-26. Claude's research. Procedure only: no subject content. It
 extends [note 51](51-indirect-proofs-in-traces-resolution.md), which says
 how a worked solution that argues by contradiction is stored and checked.

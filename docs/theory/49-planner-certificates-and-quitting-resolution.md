@@ -8,7 +8,7 @@ Over the unrestricted class of finite regime-H courses and all allowed initial s
 |---|---|
 | Q1(a–c) | [Hold-budget bounds, benchmark ratios and summed planner slack](#hold-bounds) |
 | Q2(a) | [Feasible maintenance rule and certified gain gaps](#maintenance) |
-| Q2(b) | [Finite-bias existence](#finite-bias), [the first successful lesson](#first-pass-bias), [the adversarial admission test](#admission-test), [the reporting-date calculation](#reporting-dates), [the loss of a finite prefix from empty](#prefix-bias), [attainment of an unbounded surplus](#bias-fraction), [review-age bounds](#review-ages), [sensitivity during daily practice](#rotating-continuity), [unrestricted growth bound](#unrestricted-rate), [long daily runs after a confirmed cap](#confirmed-cap), [private cap repairs](#root-log-bound), [difficulty at near-threshold cap returns](#cap-threshold-difficulty), [iterated-logarithm bound for independent roots](#precision-after-daily-reviews), [five-root gain comparison](#five-root-gain), [the cost of an omitted review](#critical-omission-price), [the hard daily constraint and an extra capped root](#hard-budget-comparison), [using the fifth root during predictable omissions](#predictable-omissions), [a test using observed omission costs](#omission-tail), [bounds on exceptional-review frequency](#cap-exchange-tail), [bias sensitivity after a lapse](#post-lapse-sensitivity), [the strict three-root gain comparison](#two-root-bias-range), [the two-root bias maximum and joint review frequencies](#two-root-review-price), [stationary support](#support-preparation), [the capped-root excursion test](#capped-excursions), [paired capped tests and exact preparation](#paired-cap-tests), [periodic all-Good witnesses](#periodic-cap-tests), [sharing review slots between two roots](#shared-review-slots), [joint preparation at the Good anchor](#full-slot-support), [exact replay from the empty-start history](#exact-replay), [recurrence of physical states from empty](#physical-recurrence), [calendars that permit exact difficulty resets](#clamp-calendars), [difficulty at capped lapses](#difficulty-at-cap-lapses), [finite-controller attainment](#finite-controller), [unrestricted attainment at stationary starts](#stationary-bias-maximum), [optimal bias from empty at recurrent memory states](#recurrent-bias), [the discounted limit without exact returns](#selected-bias), [the attaining states under all grade successors](#attaining-states) and [the remaining attainment question](#bias-attainment) |
+| Q2(b) | [Finite-bias existence](#finite-bias), [the first successful lesson](#first-pass-bias), [the adversarial admission test](#admission-test), [the reporting-date calculation](#reporting-dates), [the loss of a finite prefix from empty](#prefix-bias), [attainment of an unbounded surplus](#bias-fraction), [review-age bounds](#review-ages), [sensitivity during daily practice](#rotating-continuity), [unrestricted growth bound](#unrestricted-rate), [long daily runs after a confirmed cap](#confirmed-cap), [private cap repairs](#root-log-bound), [difficulty at near-threshold cap returns](#cap-threshold-difficulty), [iterated-logarithm bound for independent roots](#precision-after-daily-reviews), [five-root gain comparison](#five-root-gain), [the cost of an omitted review](#critical-omission-price), [the hard daily constraint and an extra capped root](#hard-budget-comparison), [using the fifth root during predictable omissions](#predictable-omissions), [a test using observed omission costs](#omission-tail), [bounds on exceptional-review frequency](#cap-exchange-tail), [bias sensitivity after a lapse](#post-lapse-sensitivity), [the strict three-root gain comparison](#two-root-bias-range), [the two-root bias maximum and joint review frequencies](#two-root-review-price), [stationary support](#support-preparation), [the capped-root excursion test](#capped-excursions), [paired capped tests and exact preparation](#paired-cap-tests), [periodic all-Good witnesses](#periodic-cap-tests), [sharing review slots between two roots](#shared-review-slots), [joint preparation at the Good anchor](#full-slot-support), [exact replay from the empty-start history](#exact-replay), [recurrence of physical states from empty](#physical-recurrence), [calendars that permit exact difficulty resets](#clamp-calendars), [difficulty at capped lapses](#difficulty-at-cap-lapses), [cooling between cap losses and peer lapses during long omissions](#cap-recovery-omissions), [isolated capped omissions in full-slot windows](#isolated-cap-omissions), [two recently reviewed caps near maximum bias](#recent-cap-pair), [an explicit three-root gain advantage](#priced-cap-loss), [stopping at the first isolated lapse](#first-isolated-lapse), [returns with four strong peers](#strong-peers), [the longest gap between those lapses](#lapse-windows), [the calendar-day attainment test at their endpoints](#marked-clock), [the price of its two grades](#isolated-grade-price), [finite-controller attainment](#finite-controller), [unrestricted attainment at stationary starts](#stationary-bias-maximum), [optimal bias from empty at recurrent memory states](#recurrent-bias), [the discounted limit without exact returns](#selected-bias), [the attaining states under all grade successors](#attaining-states) and [the remaining attainment question](#bias-attainment) |
 | Q3 | [Explicit one-root witness](#quit-witness), [full-class minimax proof](#quit-minimax) and [continuing-player benchmark costs](#perpetual) |
 
 <a id="hold-bounds"></a>
@@ -2207,6 +2207,493 @@ $$
  \qquad L\ge20500.
 $$
 A strict lower bound would prove finiteness of the unrestricted bias supremum on L1. The required difficulty distribution of the actual optimizer, and attainment from empty, have yet to be determined. [Outward numerical checks](certificates/49-course-bounds.py)
+
+<a id="cap-recovery-omissions"></a>
+
+### Cooling the spare root between consecutive cap losses
+
+A cap lapse on one C2 root requires **more than 2485 subsequent omissions of that very root** before it can reach the cap again. This lets the fifth-root comparison collect a difficulty advantage on successive capped lapses. It yields a more restrictive necessary condition for a tie. In every maximizing four-root law the mean pre-test difficulty offset, sampled at capped lapses, must be below $7.2\times10^{-29}$. Moreover some long omissions must end in a potentially order-reversing lapse **after at least twelve actual lapses of the other roots and at least 79 days with a vacant slot**. The cap-phase calculation gives a positive rate for these endings. Retaining the charges at individual capped tests strengthens its lower bound to $10^{-1535}$ per day. The same rates test for a strict gain advantage when the law is known. [Strengthened rate bound](#priced-cap-loss)
+
+**How many omissions recovery needs.** Immediately after the cap lapse the fresh strength is below 121. Compare with a fresh root starting at 121 that takes every subsequent exercise at the easiest difficulty $D_0$ and always receives Good. The Good output is increasing in incoming strength at fixed age, and a lapse never increases strength. Thus the comparison dominates along all choices of exercise dates. Put $w=0.1367$, $h=1.0461$, $A=e^{1.6474}(11-D_0)$. At a positive age $a$ of the comparison root, write $q=a/(9s+a)$. Before clipping the Good multiplies $s$ by $1+A s^{-w}(e^{hq}-1)$. By the mean-value bound for the power $1+w$, the increase in $s^{1+w}$ per unit of $a$ is at most
+$$
+ \frac{(1+w)A}{9}
+ \left[1+A\,121^{-w}(e^{hq}-1)\right]^w
+ \frac{e^{hq}-1}{q}(1-q).
+$$
+A fresh Good contributes zero. On intervals of width $0.001$ in $q$, upper-bound the two increasing factors at the right endpoint and $1-q$ at the left. The exponential quotient is increasing by its power series. The difference $C^{1+w}-121^{1+w}$ divided by the largest cell upper bound exceeds 2485. The ages at successive exercises count disjoint preceding omissions. This proves the spacing for an individual unit on any C2 course from empty, even with intervening subcap lapses. In particular, on any finite prefix of a course with $n$ units and $N_C$ positive-age capped lapses, there are at least $2485(N_C-n)$ omitted unit-days with that unit already below the cap. Between two successive capped lapses of the same unit its recovery supplies that many omissions, and at most one final recovery per unit is unfinished. Thus every four- or five-root maximizing stationary law spends more than $0.0140$ omitted unit-days per day below the cap, using the isolated capped-lapse rate below. [Outward calculation](certificates/49-course-bounds.py)
+
+**Exchanging once per cap phase.** Fix a rotating tag in a stationary maximizing four-root law. Copy its three peers exactly, giving the physical tag an ordered representative and one spare root as in [(HT)](#difficulty-at-cap-lapses). During ordinary comparison with a ready spare, both physical roots are fresh caps on the first fresh capped omission of the virtual tag after its recovery. Use the easier of the two as representative and the other for daily service. Keep these roles through the next virtual cap lapse, subject to the interruptions accounted for below. Before that lapse the tagged grades agree, since both tagged copies are capped and have the same ages. At the lapse itself both copies receive Again. If $Y$ and $X$ are the virtual and real pre-lapse offsets from $D_0$, the real tag earns at least $10^{-6}(Y-X)$ extra reward on its next fresh morning, by the cap-lapse derivative in (BT).
+
+Consider an uninterrupted stretch in which the spare is ready. Ignore its first capped lapse to give the next phase a complete recovery interval. For successive capped lapses in the stretch let $B_i$ be the spare's pre-test offset. Put $M=10-D_0$ and $\theta=\kappa^{2480}$. At each later exchange the incoming spare offset is at most $\theta B_{i-1}$ by the omission count and daily service. The incoming representative is no harder than the virtual tag. After the exchange the spare makes at least as many Goods before the lapse as the virtual tag: every day on which the latter exercises is also a daily Good for the spare. Consequently
+$$
+       X_i\le\theta B_{i-1},\qquad B_i\le Y_i+\theta B_{i-1}.
+$$
+With $B_1\le M$, summation bounds $\sum_{i\ge2}X_i$ on any such finite stretch by $\gamma(M+\sum_{i\ge2}Y_i)$, where $\gamma=\theta/(1-\theta)<10^{-33}$. Thus the fraction lost to incomplete cooling is uniformly bounded even when the virtual offsets themselves are arbitrarily small.
+
+The spare earns exactly $G$ while held at a fresh cap. Carry zero potential on it during those holds, so exchanging two fresh caps incurs no repeated difficulty charge. To put it back into alternation cheaply, use the (SP) potential unchanged below the cap and use $0.00042y$ at the cap for offset $y$. This is below $P(y)$, so reaching the cap on a subcap Good preserves the required drift inequality. On an age-one cap block the subcap potential after Again exceeds its anchor upper bound by at most $\kappa y\max_{[0,M]} P'$ in the difficulty term (use the same strength floor 23 at every difficulty). On Good the new cap potential is $0.00042\kappa y$. Since $0.00042(1-\kappa)>q_C\kappa\max P'$, the expected drift covers that extra charge and the original block price $e$ still works. A fresh cap review decreases the potential. Define its positive-age version by the same one-step review expectation as in (SP); it is no larger than the original $W$. Enrolling a previously held cap now costs less than $0.00204$, once on entering the intervention. Dropping its potential upon returning to daily service can only help.
+
+**Which interruptions need to be paid for.** Use the intervention and recovery of (HT), with one additional way to start it. On a virtual omission at aged morning $j\ge1$ let its credit be $[G-F(s,j)-e]_+$, where $e<0.000064921$ is the one-slot price in (SP). Consider only intervals starting at strength $s>121$. Count credit up to and including its first crossing of 398, through at most age 8192, ending before the tagged test if earlier. Call an interval *long* here if this crossing occurs. Every test on which a common lapse can reverse strength order ends a long interval by the [omission estimate](#omission-tail).
+
+Presample the virtual controller's private action randomness for this finite window. At a positive-credit omission morning before or on the crossing, compute the expected remaining counted credit, including today's, conditional on the observed history, action and seeds. Launch the alternating pair if this exceeds five, at most once per interval. Actual future grades remain random. The accumulated prior credit at launch is at most 398. Thus the (HT) entry bound $2.970$ applies, including if a launch interrupts enrollment. Alternate through the virtual test and prepare the pair there. All credits from the launch onward are nonnegative and the first at most 8192 days already earn more than five in conditional expectation per launch. For finite-horizon accounting one can omit the last 8192 days' launches from this lower credit bound and charge their costs normally, at bounded total endpoint expense.
+
+If ordinary comparison instead first loses its order on an unanticipated common lapse, start preparation on the following morning. The representative is fresh with strength greater than six: its incoming strength exceeded 121, and even the difficulty-10 raw lapse at 121 and zero miss gives more than six. Its entry potential $U_1(6,10)$ is below $2.205$. The spare's potential is already carried during subcap recovery; allow the cap enrollment charge if it was held daily. Start the alternating phase by testing the spare if aged and omitting the fresh representative; the same choice fits when both are fresh. The preparation price $0.661$, possible enrollment price $1.225$, retry cost at most three, and retry probability at most $q_C$ are exactly those in (HT). Before the cap enrollment allowance, forecasts cost at most $2.970+(0.661+1.225+3q_C)/(1-q_C)<4.86$ each, and unanticipated reversals at most $2.205+(0.661+1.225+3q_C)/(1-q_C)<4.092$ each. A lapse during enrollment is handled by its existing return rule. An ordinary reversal during spare recovery can start preparation with its still-carried spare potential as above.
+
+Here is an allowance for the capped-lapse bonuses missed during interruptions. Each forecast interval through its tagged test contains at most one capped lapse. Each preparation attempt has mean duration at most 20500 days, including an interrupted prefix. Its enrollment through the first virtual lapse contains at most one capped lapse after its initial alignment day; also allow one on the alignment day. Subsequent separate spare recovery has mean duration at most 20500 days. In any interval of length $l$ the tag has at most $1+l/2480$ capped lapses, by the deterministic spacing. Each return to ready comparison can lose its first capped lapse. Allowing these endpoints and a further boundary day, the count lost per external start in expectation is at most
+$$
+                   1+(6+41000/2480)/(1-q_C)<32
+$$
+up to an initial and terminal constant. Indeed an attempt is externally started or retried after a first spare-test failure; its conditional failure probability is at most $q_C$. Counting attempts truncated at the reporting date gives the same geometric multiplier. Each new ready stretch likewise belongs to an attempt or the initial stretch. Multiplying the count allowance by $10^{-6}M(1+\gamma)$ covers both the missing bonuses and the initial $\gamma M$ per ready stretch. Including both this allowance and the $0.00204$ cap enrollment charge, the two prices are strictly below $4.861$ and $4.10$.
+
+**What the other three roots have to do.** At a long interval write $S=\sum_j(1-p_j)$ through its first crossing, starting at age one. Here $p_j$ is the pre-draw probability of the actual peer grade vector on that day. On a long interval with no forecast launch, the bounded forecasts along the positive-credit suffix give
+$$
+                          398<5(1+S).
+$$
+Indeed write $Y_j^{\rm fore}$ for the forecast. On this suffix each credit is at most $Y_j^{\rm fore}-p_jY_{j+1}^{\rm fore}$ by conditioning and nonnegativity, with zero continuation at the crossing. The unlaunched forecasts are at most five. Summing proves the inequality. In particular there must be at least 79 distinct days with an uncertain peer grade. On the day before each, some such peer was omitted along with the tag, leaving a vacant slot in the four-root schedule.
+
+Let $N$ count realized peer lapses during this same window. The [peer strength integral](#omission-tail) bounds
+$$
+ S\le\sum_{i=1}^r\big[1+8192/(9C)+V(s_i)\big]+5.04N ,
+$$
+where the $r\le3$ rotating peers start the window at strengths $s_i\ge1/20$. This pathwise bound is valid also for a prefix stopped at its crossing: the Good increments telescope, with at most one clipped Good per lapse-free stretch, and cap-test ages are charged to disjoint omissions. Substitution gives $N\ge12$. If there are only two rotating peers, $N\ge13$; if all rotating peers start above 1215, $N\ge15$. These implications use actual peer lapses. A low-probability Good can also contribute to $S$ but the strength integral limits their total contribution.
+
+For a tag let $P_u$ be the rate of long intervals that fail at least one of the applicable vacancy and lapse-count requirements. Let $R_u$ be the rate of virtual lapses that pass the requirements and at which some stronger incoming strength at the virtual difficulty could reverse order on a common lapse. Easier real difficulty only increases its outgoing lapse strength. Thus every $P_u$ interval launches, and only $R_u$ can require the unanticipated-reversal price. Write $I_u$ for the stationary sum per day of the virtual pre-test difficulty offsets at capped lapses. The preceding comparison earns the following bound, with $\Delta=g_{5,4}-G-g_{4,3}$:
+$$
+              \Delta\ge 10^{-6}(1-\gamma)I_u+0.139P_u-4.10R_u.               \tag{CP}
+$$
+The proof sums disjoint bonus mornings and conditional net credits up to day $T$, then divides by $T$. The virtual law remains stationary. The physical reward has the stationary gain upper bound even if its own policy uses private memory. A permanently daily label contributes zero. Summing (CP) over labels gives a strict-separation test using these rates from a four-root maximizer. For instance, a tie permits fewer than 29.5 long intervals failing the requirements per counted reversal ending, since the cap difficulty term is positive.
+
+**Numerical implications of a tie.** The aggregate $R=\sum_u R_u$ is bounded above by the rate of high-cost gaps in (HF). Writing $\bar y=E[D-D_0\mid\text{capped lapse}]$, the sum of the $I_u$ is $l_C\bar y$. Use $l_C>0.00000564$ from the [isolated test bound](#isolated-cap-omissions). Inequality (CP) then gives $\bar y<7.2\times10^{-29}$. A previous tagged lapse leaves offset at least $1.795\kappa$, so fewer than $0.4\%$ of capped lapses can have at most 1900 intervening exercises since their previous tagged lapse.
+
+There is a positive lower bound specifically on the clustered reversals counted by $R$. In each tag's stationary cap phase take the first positive-age cap test after its last cap loss. These first tests have the same aggregate rate $l_C$ as cap losses by counting the alternating endpoints. Every rotating tag has earlier and later lapses at its positive-age cap tests almost surely under the event-sampled law, by stationarity and the lower conditional lapse probability $q_C$. At the first test let $J+1$ count tagged exercises since the most recent lapse, including the current test. These intervals are disjoint on their label and contain none of the other positive-age cap tests. Their entry and $J$ are determined before the current grade. Hence
+$$
+  l_C E_{\rm first}(J+1)\le 3-f_C+l_C,\qquad
+  l_C\bar y\ge q_C l_C\,1.795\,\kappa^{1+(3-f_C)/l_C}.
+$$
+The second inequality counts only first tests that lapse and applies Jensen to the surviving difficulty offset. The upper bound on $l_C\bar y$ has a corresponding implication observable **before the test grade**. If $J\le1500$, the first test offers at least $1.795\kappa^{1501}$ offset and lapses with probability at least $q_C$. Consequently fewer than $0.0444\%$ of first positive-age cap tests can occur this soon after the most recent lapse in tagged exercise count. These counts allow the return time to depend on all intervening grades. Using $f_C>0.1854$, the same lower bound on $l_C$, and (CP) gives $R>10^{-6842}$ per day under a tie. Both stationary rate bounds can hold simultaneously. The argument does not determine the clustered rate of the actual maximizing law or the maximum bias from empty. [Interval certificate](certificates/49-course-bounds.py)
+
+<a id="isolated-cap-omissions"></a>
+
+### How often an optimal scheduler omits a single capped root for one day
+
+On L1, and on the four-root, three-slot comparison course, every stationary maximizing maintenance law has **more than 0.1854 occurrences per day** of the following three-day pattern. All slots are used on each of the three days. The sole root omitted on the middle day is fresh at the cap, and is tested the next morning at age one. Every peer tested that morning is fresh, so the capped root supplies the only uncertain grade. More than 0.00000564 of these tests per day are lapses. These bounds use ordinary grades and require no five-root gain separation.
+
+**Deficit of the alternating pair.** Write $D_n=nG-g_{n,n-1}$, $q_C=1/(9C+1)$, and let $e$ be the [one-slot price](#shared-review-slots). Hold $n-2$ caps daily and alternate the last two labels, one test and one omission each day. In a stationary limit let $p$ be the fraction of tests at the cap. A capped test lapses at rate $p q_C$. By the [2787-Good recovery bound](#difficulty-at-cap-lapses), every such lapse is followed by at least 2787 subcap tests of that label before its next capped test. These charged tests are disjoint between successive capped lapses, including when the label lapses again during recovery. Stationarity gives $1-p\ge2787p q_C$. Equivalently charge the first 2787 subsequent tests to each capped lapse and count over both labels. The two-day potential of (SP) charges at most $e$ to a cap block and at most zero to a subcap block. Stationary averaging therefore gives
+$$
+              D_n\le e_{\rm alt}=\frac{e}{1+2787q_C}<0.000059844.                \tag{IA}
+$$
+The cap fraction here concerns the specified alternating schedule. Formula (SP) continues to use $e$ when the number of slots is selected adaptively.
+
+**A lower bound that counts strong age-one tests.** Let $O$ be the stationary mean number of omissions per day, and $F_1$ the mean number of age-one tests starting at strength at least 3000 per day. For any stationary schedule with deficit $D$ on the protected independent-root domain,
+$$
+ D\ge 0.0000494\,O,\qquad
+ D\ge v O-\gamma F_1,\qquad v=0.0000634,\quad\gamma=0.0000155.                 \tag{IB}
+$$
+Here is the potential construction and its numerical certificate. For a block starting fresh at strength $s$, omitting $a\ge1$ times and then testing, put $q=a/(9s+a)$, $u=1-G$, $w=0.1367$ and $k=e^{1.6474}(11-D_0)1.0461$. For either price $v'$ in (IB), the exact deficit $l_a(s)$ from (P1) satisfies, on a strength cell $[l,r]$,
+$$
+ \frac{l_a(s)-v'a}{q}\ge B_a(l,r)=
+ \frac{(a+1)^2}{2a}\frac{9l+a}{9l+a+1}
+ -(a+1)u-av'-9r\big[(1+1/a)u+v'\big].
+$$
+Indeed the integrated miss probability through day $a+1$ is at least $(a+1)^2/[2(9s+a+1)]$, by bounding the denominator in the integral. The bound $B_a$ increases with positive integer $a$. The first factor $(a+1)^2/(2a)$ increases by at least $1/4$ per step and its multiplier is increasing and exceeds $1/2$. The linear subtraction grows by $u+v'<1/8$ and the final term increases.
+
+Construct $V(s)=\int_s^C h(z)\,dz$ with nonnegative, nonincreasing cell densities. Starting at $1/20$, end each cell at $1.02$ times its left endpoint, rounded to the certificate's decimal precision and cut at 3000 for the second price and at $C$ for both. Suppose $h$ has been set through $l$. For $1\le a\le8$ let
+$$
+ L_a=2.1072D_0^{-0.0793}[(1+r)^{0.3246}-1]\exp(1.587a/(9l+a)).
+$$
+The capped lapse always weakens or preserves strength and its output is at most $L_a$. A lower bound on the potential gained on a lapse is the integral of the already constructed density from $\max(1/20,L_a)$ to $l$, taken as zero if that lower endpoint exceeds $l$. Add this gain to $B_a$. For the second price only, add $\gamma(1+9l)$ at $a=1$ in cells beginning at or above 3000. Include $B_9$ as one more candidate, which covers every $a\ge9$. Take the least of the nine lower bounds, divide by $k r^{1-w}$, and cap the resulting density by the preceding cell's density. Directed bounds certify a positive minimum on every cell for both prices and $0\le V<3$. The calculation constructs the coefficients from the block inequalities. [Outward interval calculation](certificates/49-course-bounds.py)
+
+The Good branch's expected positive strength increment is at most $k s^{1-w}q$ by (P1). Its expected potential drop is at most this increment times the current cell density, including an increment crossing later cells or reaching the cap. Multiplication by $q$ now proves
+$$
+ l_a(s)-v'a+\gamma'\mathbf1_{a=1,\ s\ge3000}+E V(S')-V(s)\ge0,
+$$
+with $\gamma'=0$ at the smaller price. At a cell boundary either adjoining bound valid for the actual credit suffices. At $a=0$ the grade is sure, strength is unchanged and deficit is nonnegative. The inequalities hold conditional on the joint history at the test, since a root has no intervening draws during its omissions. Summing over completed blocks telescopes the potential. Up to a finite horizon, the initial and unfinished intervals each lose less than one node-day of net credit per label, since $G-F(C,6)>0.000142$ and the age increases each omitted day. Thus both inequalities in (IB) hold for expected totals through $T$ with an additive subtraction of $5n$ on the right. Stationary averaging gives (IB), including components with permanently unreviewed labels.
+
+In particular $v_*\ge0.0000494$ for the critical singleton price. On the five-root comparison,
+$$
+  0\le g_{5,4}-G-g_{4,3}=D_4-D_5<0.000010444 .
+$$
+Under equality, summing (SQ) gives $D_m\le e P(\text{all slots used})$ on the residual course. Since $O\ge 2-P(\text{all slots used})$, (IB) raises the necessary full-slot frequency there to **more than 86.42%**.
+
+**From strong tests to the three-day pattern.** Starting at strength 3000 and difficulty 10, 586 consecutive age-one Goods reach the cap. The interval calculation uses the lower strength and upper difficulty after each Good, as in the 2823-test proof. A larger age or easier difficulty only accelerates this crossing. Between consecutive positive-age lapses there are therefore at most 586 positive-age tests starting at strengths in $[3000,C)$, including a final lapse if the cap has yet to be reached. Each morning test's miss probability is at most its day's deficit plus $u$. There are at most $O$ positive-age tests per day on average, by assigning to each its preceding omission. The stationary lapse rate is consequently at most $D+uO$. It follows that $F_1-586(D+uO)$ bounds the capped age-one test rate from below.
+
+On the middle day write $j\ge1$ for the number of omitted roots. If $j\ge2$, at most $j\le2(j-1)$ tests on the next day count toward the preceding bound. On a sole-omission day at most one test counts. A vacancy on either neighboring day can therefore disqualify at most one such center per neighbor. Subtracting at most $4(O-1)$ in total leaves the three-day pattern rate at least
+$$
+ \frac{vO-D}{\gamma}-586(D+uO)-4(O-1)
+ \ \ge\ \frac{v-e_{\rm alt}}{\gamma}-586(e_{\rm alt}+u)>0.1854.                \tag{IC}
+$$
+The coefficient of $O$ on the left is positive, $O\ge1$, and every maximizing law satisfies (IA). The entire pattern is known after the last morning's action and before its grades. Its capped lapse rate is exactly $q_C$ times its rate.
+
+The lower limiting expected frequency in (IC) also holds for **every gain-optimal L1 policy from empty**, against each player. Full acquisition occurs almost surely by the [acquisition bound](#admission-test), so the expected fraction of days before it tends to zero by bounded convergence. Apply the finite-prefix inequalities after acquisition. The expected deficit divided by the horizon tends to $D_5$, by the optimal gain and the cooperative gain upper bound, and all count and reward boundary allowances divided by that horizon tend to zero. This argument permits nonstationary policies and infinite mean acquisition time.
+
+**Waiting from a given calibrated history.** On a residual course with bounded Bellman bias $b_m$, every policy taking calibrated actions has a uniform geometric tail, in blocks of a fixed length, for the time until this pattern. Indeed its expected total deficit to day $T$ is at most $T e_{\rm alt}+\operatorname{osc} b_m$, by calibration. For the finite-horizon count the proof of (IB) costs at most $5m/\gamma$ in (IC). The initial partial lapse interval contributes at most $586m$ strong subcap tests and at most $m$ positive-age tests lack their preceding in-horizon omission. Discarding centers at the two endpoints costs at most $2m$ more. Thus the expected pattern count is at least $0.1854T-K$, with
+$$
+ K=(1/\gamma+586)\operatorname{osc} b_m + 5m/\gamma+586m(1+u)+2m .
+$$
+For integer $T>2K/0.1854$ the chance of at least one occurrence exceeds 0.0927, since the count is at most $T$. The conditional bound holds at every block start, including after a past grade-dependent choice of calibrated actions. Iteration gives the geometric tail. It also gives a geometric bound for reaching a lapse on such a test, by applying the conditional probability $q_C$ at the first qualifying action in each block.
+
+**Testing bias attainment just after these lapses.** Suppose the five-root gain separation is strict, so the [selected bias](#selected-bias) is bounded and continuous. From any physical maintenance state, within the calibrated policies, stop just after the first lapse in this pattern. Its mean time is uniformly finite by the preceding bound. At the stop exactly one peer has age one, every other root is fresh, and the lapsed root's fresh strength and difficulty are the two prescribed C2 Again updates from $(C,D,1)$ for a single parameter $D$. Its strength is between 23 and 25. The other exercises on that day were sure Goods.
+
+The bias supremum at a physical maintenance start is attained if and only if some calibrated policy up to this stop has an attaining continuation at **every positive-probability endpoint**. For sufficiency, append one attaining policy per endpoint. The resulting policy uses only calibrated actions. Its expected terminal Cesàro mean of the selected bias tends to zero by conditioning on the countably many finite stopping histories and using bounded convergence. For necessity, an attaining policy is calibrated and its terminal Cesàro mean tends to zero by (M). At any fixed positive-probability stopping history, its continuation is calibrated and hence gain-optimal. Its terminal mean has nonnegative lower limit by (M), as does the conditional continuation on every other history of that same length. There are only finitely many state-action histories at that length from the given start. A strictly positive upper limit on the specified branch would therefore give a strictly positive upper limit from the start. Each of these continuations attains. Randomized controllers may use their conditional internal law at the endpoint.
+
+Thus if the L1 maximum fails at empty **despite strict gain separation**, every calibrated acquiring selector followed by calibrated maintenance until this lapse has some physical post-lapse endpoint on the stated set where attainment fails. Otherwise the optimal acquisition comparison and the stopping construction would attain at empty. Which of those endpoints admit an attaining continuation, and the strictness of the gain separation itself, remain undetermined.
+
+<a id="recent-cap-pair"></a>
+
+### Two recently reviewed caps near the maximum residual bias
+
+On L1, every gain-optimal scheduler from empty spends more than **0.29% of mornings**, in lower limiting expected frequency, with two distinct roots at the stability cap, one fresh and the other fresh or aged one. Call this set of mornings $P$. For the minimal residual course of $n=3$ or $4$ roots, some state in $P$ lies within **2.82 or 3.76 node-days**, respectively, of the maximum of the selected bias $b_n$. This latter bound holds regardless of the unknown size of its oscillation. Both results use the C2 grades at their actual test ages.
+
+**Paying for subcap omissions.** Consider $n$ fully learned independent roots with $n-1$ review slots. For root $i$, let $K_i(t)$ equal one if its strength is $C$ and its morning age is zero or one. Write $K(t)=\sum_i K_i(t)$, $O_t$ for the number of roots omitted that day, and $d_t=nG-r_t$ for the total day deficit. For any controller and bounded stopping time $\sigma$,
+$$
+ E\sum_{t<\sigma}d_t
+ \ \ge\ E\sum_{t<\sigma}\big[p O_t-z K(t)\big]-n A,
+ \qquad p=0.0000913,\quad z=0.00003074,\quad A=0.938.                 \tag{RCap}
+$$
+
+To prove this, partition one label's history into blocks of $a$ omissions from fresh strength $s$ followed by its test. Write $l_a(s)=(a+1)G-9s\log(1+(a+1)/(9s))$ for the block deficit and $q_a(s)=a/(9s+a)$ for its lapse probability. An age-zero test is included as a one-day block. Apply the [cell construction for (IB)](#isolated-cap-omissions) at price $p$, with no exceptional-test credit and upper integration endpoint 2200. Its decreasing nonnegative potential $V$, extended by zero above 2200, obeys
+$$
+ l_a(s)-pa+E V(S')-V(s)\ge0\quad(s<2200),\qquad
+ V(0.05)<0.901,\quad V(25)>0.525,\quad V(121)>0.035 .
+$$
+On a test starting at $s\ge2200$, a lapse leaves strength below 121, and below 25 for $1\le a\le6$. These bounds follow by substituting $C,D_0$ in the strength and difficulty factors of the lapse update, and bounding its miss argument by one or $6/(9\cdot2200+6)$, respectively. For $a\ge7$, already $l_a(s)\ge pa$ at every strength. Check this at $C,a=7$ and use the increasing first differences of $l_a(C)$ thereafter.
+
+Put $J=0.035$. For $1\le a\le6$ define
+$$
+ e_a(s)=[pa-l_a(s)-0.49 q_a(s)]_+ ,
+ \qquad f(s)=\max_{1\le a\le6} e_a(s)/a .
+$$
+Set $e_a=0$ at all other ages. Each $e_a$ increases weakly with $s$. For every high-starting block the adjusted cost $l_a-pa+E V(S')-V(s)$ is at least $q_a J-e_a(s)$. Indeed the Good stays above 2200, and a short lapse returns at least $0.49+J$ in potential. At the cap, $e_a(C)\le z\min(2,a+1)$ for every $a$. Each complete capped block supplies exactly $\min(2,a+1)$ recent-cap mornings. At subcap strengths the following pathwise bound pays the remaining $e_a$.
+
+Start a stretch at the first high subcap block and keep it through the next lapse on a block starting at or above 2200, including a capped lapse if the label reaches $C$ first. After such a lapse count again at the next high subcap entry. During the high part, up to its ending lapse, successes only increase or preserve strength. After $j$ high tests with Good grades the difficulty offset is at most $(10-D_0)\kappa^j$. An unclipped Good at $1\le a\le6$ increases strength by at least
+$$
+ v a(1-\omega\kappa^j),\qquad
+ v=\frac{e^{1.6474}C^{-0.1367}(11-D_0)1.0461}{9+6/2200},
+ \qquad \omega=\frac{10-D_0}{11-D_0}.
+$$
+This uses $e^u-1\ge u$ in the success update. The fraction $1-\omega\kappa^j$ of the charge $e_a(s)$ is thus at most the integral of $f/v$ over the strength increase, since $f$ is nondecreasing. These integration intervals are disjoint. The complementary charges sum to at most $e_*\omega/(1-\kappa)$, where $e_*=\max_a e_a(C)$. At most one subcap test in the stretch can first clip at $C$ or end it by a lapse. Charge at most $e_*$ there. The resulting bound per stretch, including a terminal part of a stretch, is
+$$
+             v^{-1}\int_{2200}^C f(s)\,ds+e_*[1+\omega/(1-\kappa)]<J .
+$$
+The outward check uses right-endpoint rectangles of width ten and all six integer ages. Together with the cell construction this is a fixed offline calculation. Detecting $P$ on a morning takes one pass over the roots. [Interval certificate](certificates/49-course-bounds.py)
+
+The number of stretches per label is at most one plus its number of high-starting lapses. The conditional $q_aJ$ credits at high tests pay for these realized lapses in expectation. Whether a completed test counts is known before its grade, even at a bounded stopping time. Summing the adjusted costs telescopes $V$, at cost at most $V(0.05)$ per label. An initial nonfresh fragment and an unfinished final wait each forgo less than $0.001$ of omission credit. Indeed $a\ge1$ omitted mornings from any initial age have deficit at least $l_{a-1}(C)$, and $p+\max_{b\ge0}(pb-l_b(C))<0.001$. A counted initial test only adds nonnegative deficit. Thus $V(0.05)+J+0.002<A$ using the unrounded cell total. This proves (RCap) uniformly in the starting ages, strengths on the protected domain, and difficulties.
+
+**Frequency and stopping.** Put $D_n=nG-g_{n,n-1}$. The alternating schedule in (IA) gives $D_n<0.000059844$ for every $n\ge2$. Since $O_t\ge1$, the stationary maximizing mean of $K$ is at least $(p-D_n)/z>1.02329$. The same lower limit holds for expected time averages from empty on L1. Full acquisition occurs almost surely under every gain-optimal policy, the expected fraction of prior days vanishes, and the mean deficit on the fully learned part, divided by the full horizon, tends to $D_5$. Apply (RCap) at acquisition. Whenever $K(t)\ge2$, either a counted label is fresh or two counted labels are both aged one. In the second case both were fresh caps the previous morning. Hence $(K(t)-1)_+\le(n-1)(\mathbf1_P(t)+\mathbf1_P(t-1))$ apart from the initial boundary. Dividing the excess mean count by $2(n-1)$ gives the stated L1 frequency.
+
+Let $\tau$ be the first morning in $P$. Until that morning $K\le1$, except possibly on the initial morning with no available past. For any bounded $\sigma\le\tau$, (RCap) yields
+$$
+ E\sum_{t<\sigma}(r_t-g_{n,n-1})
+       \le 0.94n-0.00000071\, E\sigma.                                      \tag{RP}
+$$
+Here $A+z<0.94$. Before full acquisition reward is at most $(n-1)G$, so the same bound holds from empty, counting $P$ only after acquisition. In particular a gain-optimal L1 policy must enter $P$ after every fixed date almost surely. Indeed if the wait had positive probability of being infinite, (RP) up to that wait or day $T$ would lose order $T$ in expectation. The uniform sublinear upper bound on unrestricted continuation excess after the hit cannot cover that loss.
+
+On a residual course with bounded selected bias, calibration up to $\tau\wedge T$ gives expected excess $b_n(x)-E b_n(X_{\tau\wedge T})$. Consequently every calibrated policy satisfies
+$$
+ E_x\tau\le [0.94n+\max b_n-b_n(x)]/0.00000071 .
+$$
+This gives a uniform geometric tail by conditioning on successive blocks of twice the uniform mean bound, rounded up. From a maximizer, let $T\to\infty$ in the stopped inequality. Some reachable state in $P$ has bias at least $\max b_n-0.94n$. For $n=5$ under strict gain separation the same reasoning gives 4.70 node-days. In each bounded-bias case, attainment at a physical start is equivalent to a calibrated policy reaching $P$ with an attaining continuation at every positive-probability entry history. This follows by pasting at the almost surely finite time and by the [conditional attainment criterion](#attaining-states). The two capped strengths and their age configurations are specified at these entries. The continuation values at their remaining memories have yet to be determined.
+
+<a id="priced-cap-loss"></a>
+
+### An explicit gain advantage for a third rotating root
+
+On the independent-root C2 courses write $g_n=g_{n,n-1}$. Then
+$$
+               g_3-G-g_2>7.9\times10^{-238}\quad\text{nodes}.                 \tag{TG}
+$$
+This is a lower bound on the advantage of the third rotating root. Its small size comes from pricing improvements even when a cap has already received thousands of easy reviews. In particular every gain-optimal L1 scheduler reviews **each prescribed pair** together with lower limiting expected frequency above $1.57\times10^{-239}$ per day, by (PP). For the four-root comparison, the same count strengthens the five-root gain-tie condition in (CP).
+
+**Counting the exercises between a lapse and the return to the cap.** In the [recent-cap proof](#recent-cap-pair) keep the actual charge $e_a(C)$ at each complete positive-age capped test, in place of its allowance of $z$ per recent-cap morning. Thus expected total deficit on any bounded prefix is at least $p$ times expected omissions minus the expected sum of these charges and the same $0.938n$ boundary allowance. This also holds when a fresh capped label is replaced at an omission by a fresh cap of different difficulty. The age, strength, and zero value of $V$ agree there. The subcap stretches used to pay their charges contain no such replacement before they reach the cap.
+
+Set $d=p-0.000059844$. For $a\ge1$, with $q_a=a/(9C+a)$, the six nonzero-candidate ages of that proof give
+$$
+ e_a(C)\le1.51q_a,\qquad j e_a(C)\le d(1+B_jq_a),
+ \qquad B_1=15664,\quad B_3=111096\qquad(j=1,3).
+$$
+For $a\ge7$ the charge vanishes. Consider $n=j+1$ labels with $j$ slots and limiting upper mean deficit at most $0.000059844$. Let $F_T$ and $L_T$ be the expected numbers of positive-age capped tests and their realized lapses through $T$ days. The test inclusion is determined before its grade. At most $n$ initial tests need be excluded to count complete blocks. There is at least one omission daily, so the preceding bounds imply
+$$
+ \liminf_T L_T/T\ge d/1.51>0.00002083,\qquad
+ \liminf_T(F_T+B_jL_T)/T\ge j.                                                \tag{CT}
+$$
+In particular this gives the bounds on actual lapses even for a nonstationary controller meeting the deficit condition.
+
+**Price of exchanging two fresh caps.** In the two-root residual system let a calibrated action omit a fresh cap with difficulty $D$. Give the residual role to a fresh cap of difficulty $D'\le D$ and execute that same first action. Its one-day Bellman score, with boundary $b_2$, exceeds or equals the previous score plus
+$$
+                    q_C\,10^{-6}(D-D'),\qquad q_C=(9C+1)^{-1}.
+$$
+To see this, follow the original calibrated choices up to the first test of the tag. The peer grades and the two cap ages agree, with the nominal policy simulated from the original difficulty. After the first omission the wait has uniformly bounded mean by the [1900-day first-review bound](#two-root-review-price). The tagged difficulties stay fixed before the test and its two grades can be coupled identically. On Good the easier fresh cap has at least the nominal continuation value. On Again it has both an easier difficulty and a stronger fresh memory. The fresh-start comparison for $b_2$ gives it **at least its immediate fresh reward improvement** in continuation value. Indeed the discounted proof of that comparison charges log-strength corrections only against omission mornings starting at age one. The initial fresh reward difference is available in full. Passing to (V) preserves this inequality. The derivative bound in [(BT)](#cap-exchange-tail) prices that fresh reward improvement at $10^{-6}(D-D')$ at every cap test age. The tag was omitted at least once, so its Again probability is at least $q_C$. Telescoping the calibrated choices through this integrable wait proves the price, since the best continuation after the prescribed first action is at least the replay's score. This comparison needs no prediction of the test date when the exchange is made.
+
+**A three-root schedule.** Hold one fresh cap as a spare. On the two residual roles propose a calibrated one-slot action at every state. After each capped lapse on a role, mark the first morning on which it has recovered to a fresh cap and the proposal would omit it. Ignore the initial phase before the first capped lapse of each role. A mark is eligible if at most $J=15700$ exercises of that role occurred strictly between the lapse and this omission. Its difficulty offset is then at least $\xi=1.795\kappa^{J+1}$, since each lapse sets offset at least $1.795\kappa$ and every later update preserves at least $\kappa$ times the previous offset. No exchange intervenes on this role. After $H=15760$ complete days of spare service its offset is at most $(10-D_0)\kappa^H<\xi/2$. On an eligible mark with the spare cooled, exchange roles, using either label if both qualify. Always execute the proposal on the resulting roles and exercise the outgoing spare on this date. Its fresh cap is maintained. Start the cooling count anew at each exchange. The two slots suffice on every day.
+
+The previous price shows that the expected residual reward plus expected change of $b_2$ is at least $g_2$, with an additional $q_C10^{-6}\xi/2$ on each exchange. Boundedness of $b_2$ gives limiting upper residual deficit at most $2G-g_2<0.000059844$ by (IA), so (CT) applies to this very schedule. In particular this count needs no invariant distribution for its modified difficulties. Through $T$ days at least the number of capped lapses minus two marks have occurred, since two consecutive capped lapses of a role include a fresh capped omission between them. Each ineligible mark used at least $J+1$ intervening exercises. These sets of tagged exercises are disjoint and contain no positive-age capped test. There are at most $T$ residual exercises. Hence the lower expected rate of eligible marks is at least
+$$
+  \liminf_T [L_T-2-(T-F_T)/(J+1)]/T
+       \ \ge\ 0.00002083\,[1-15664/(J+1)] .
+$$
+There are at most two marks on any day. All eligible marks are on an exchange date or in its cooling period, apart from an initial bounded count. Dividing the last rate by $2(H+1)$ therefore bounds the lower exchange rate. Multiply by its Bellman price and add the spare's daily $G$ to prove (TG). The invariant gain bound applies from a protected prepared start by the finite-horizon occupation argument. The two slots here are maintenance slots. On L1, full acquisition occurs at the actual L1 budget, and two additional held caps embed the three-root maintenance comparison in its four review slots. All constants in (TG) and (CT) are verified with outward arithmetic. [Numerical certificate](certificates/49-course-bounds.py)
+
+**Consequences for the residual bias and the five-root tie.** On three roots, let $T_i$ count days through the next positive-age test of any specified tag under a calibrated policy. Before that test there can be a run of fresh tagged reviews followed by a run of omissions. On the first run the peers have just one slot, so their expected excess over $g_2$ is at most $\operatorname{osc}b_2<50$, including at a bounded adaptive cutoff. Whether a fresh review is taken is known before the day's grades. On $l$ consecutive omissions the sum of tagged rewards is at most $c\log(1+l/c)$, $c=9C$, even at a fresh-cap start. The peers earn at most $2G$ daily. The maximum over $l\ge0$ of $c\log(1+l/c)-(g_2-G)l$ is below $0.001$ by (IA). The final test day earns at most $2G-g_2$ above $G+g_2$. Thus for a start $x$, telescope $b_3$ up to $T_i\wedge t$ and send $t$ to infinity to get
+$$
+ (7.9\times10^{-238}) E_x T_i
+      \le 50.002+\max b_3-b_3(x).
+$$
+This bound is uniform in the other coordinates from a maximizer and from the two-cap states within 2.82 node-days of its value. It applies also if the tag is daily on a long initial run.
+
+Under a five-root gain tie use $j=3$ in (CT) on a stationary maximizing four-root law. Write $f_C,l_C$ for the rates of positive-age capped tests and their lapses. Then $(3-f_C)/l_C\le111096$. On the first positive-age cap test after each recovery, the disjoint exercise count in the [cap-phase proof](#cap-recovery-omissions) gives aggregate pre-lapse offset per day at least $q_C l_C\,1.795\kappa^{111097}$. In (CP) sum over the four labels and discard the nonnegative launch term. The rate of potentially order-reversing lapse endings satisfying its vacancy and peer-lapse requirements must exceed **$10^{-1535}$ per day**. This is a necessary condition on the actual maximizing four-root law. Neither the numerical strict three-root comparison nor this condition decides whether $g_5>G+g_4$.
+
+**An explicit span bound for the three-root residual.** The gain margin also gives a finite upper bound on $A_3=\max b_3-\min b_3$ from the C2 parameters alone. This matters in the five-root tie case $m=3$, where the [periodic witness](#periodic-cap-tests) and the [strength slope test](#post-lapse-sensitivity) involve the range of this residual bias. The bound below is very large. It also gives a horizon for approximating $g_3$ to any fixed positive absolute error.
+
+Put $\delta=7.9\times10^{-238}$, $d_0=1/20$, $k=2824$ and $c_0=1400$. For a specified tag, $k$ consecutive positive-age Goods, allowing intervening fresh reviews, include a positive-age Good **starting** at the cap by the [2823-test bound](#difficulty-at-cap-lapses). Define $v_0=0$ and
+$$
+ a_j=\lceil4(v_j+c_0)\rceil,\qquad v_{j+1}=(v_j+c_0)/R(d_0,a_j)
+        \quad(0\le j<k),\qquad V=2c_0+v_k .
+$$
+Until that cap test, every calibrated controller has expected waiting time at most $(V+A_3)/\delta$. To prove it, charge days at rate $r-g_3+\delta\le r-G-g_2$. In each run preceding a positive-age test the fresh reviews cost at most 50 in expected excess by the preceding pair comparison. On $l$ omissions the excess plus $l/4$ is at most $c[-\log t-1+t]$, with $t=G-0.000059844-1/4>0$, by maximizing the passive integral bound. Adding 50 and the test-day excess gives less than $c_0$. This holds also for initial and unfinished runs. Thus through a bounded stop with $N$ positive-age tagged tests the expected excess at this rate is at most $c_0(1+EN)$ minus a quarter of the expected number of omissions. At streak length $j<k$ the potential $v_k-v_j$ drops in conditional expectation at the next test of age $a$ by at least $c_0-a/4$. Indeed its drop is $R(s,a)v_{j+1}-v_j$, which is at least $c_0$ for $a\le a_j$ and at least $-v_j$ otherwise. After the first test the test ages count disjoint in-horizon omissions. Charge the first test separately and start a blank streak there. Telescoping leaves expected excess at most $V$ before or at the desired cap test. This argument works at any bounded earlier stop. Calibrated telescoping and truncation give the waiting-time bound.
+
+The [single-coordinate comparison](#post-lapse-sensitivity) consequently bounds the log-strength Lipschitz constant, with the age and all other memories fixed, by
+$$
+ L_s\le 9.5 A_3+(1-G+3G-g_3)(V+A_3)/\delta
+       \le (11+1/\delta)A_3+V/\delta .
+$$
+The derivative, mismatch and reward estimates of that comparison hold throughout the protected strength range. Its required terminal event is precisely the cap test just bounded. They also hold at a common nonzero initial age, since the coupled test derivatives are at equal ages. Changing one initial difficulty at equal strengths and ages costs at most $L_s/(1-\kappa)$ times its change. After each common exercise the difficulty discrepancy contracts by $\kappa$, and correcting the two updated strengths costs at most $L_s$ times the incoming difficulty discrepancy, by the unit log-strength derivative bound in difficulty. Replay the calibrated actions with these corrections; the terminal discrepancy in difficulty tends to zero by repeated positive-age tests and continuity, as in the two-root comparison. Interchanging starts gives the absolute bound.
+
+The following finite recursion bounds $A_3$ itself. Set $K=18000$, $m=3(K+1)$, $u_0=N_0=0$. For $i=1,\ldots,m$ set
+$$
+ h_i=\lceil2(51+u_{i-1})/\delta\rceil,\qquad
+ p_i=R(d_0,h_i)/2,\qquad
+ u_i=(u_{i-1}+h_i)/p_i,\qquad N_i=N_{i-1}+h_i .
+$$
+Starting at a maximizer, select one possible finite history of a deterministic calibrated controller. For each tag in turn select its next positive-age test with unrestricted grade, then $K$ successive positive-age Goods of that tag. Leave other grades unrestricted when selecting the history. Inductively, the current state's gap below the maximum is at most $u_{i-1}$. The preceding $50.002$ estimate puts the next required test within $h_i$ days with probability at least $1/2$. Whenever a Good is prescribed the tag starts this step fresh, so its pre-test age on that event is at most $h_i$ and the full event has probability at least $p_i$. At the test or the timeout the expected gap below the maximum is at most $u_{i-1}+h_i$ by calibration and $3G-g_3<1$. The gap is nonnegative. At least one history in the prescribed event therefore ends with gap at most $u_i$. This chooses a single word of length at most $N=N_m$ ending at a state $y$ with $b_3(y)\ge\max b_3-u_m$. It bounds time on the selected histories without requiring an all-Good trajectory of the other tags.
+
+From any fully learned state try to replay that word. Before each trial exercise each label once in three days and rest for one day. First recorded grades on all labels then have positive probability, even if the virtual start had an infinite age. After each label's first recorded exercise its two ages agree. Every requested grade has conditional probability at least $q=\min\{1/(9C+1),R(d_0,N+4)\}$, including sure Goods. There are at most $2N$ draws, so restarting on failure gives mean duration at most $(N+4)q^{-2N}$ until success. At the end of its own stage each label has reached the cap in both copies and its difficulty discrepancy is at most $e=(10-D_0)\kappa^K$. The subsequent recorded exercises have the same grades and aligned ages. Nonexpansion in log strength and the geometric sum of difficulty perturbations keep the final log-strength discrepancy below or equal to $e/(1-\kappa)$ on each label. The final difficulties differ by at most $e$. Thus the successful replay endpoint has bias at least $b_3(y)-wL_s$, where $w=6e/(1-\kappa)$.
+
+Use the Bellman inequality from a minimizer through this finite-mean preparation at daily centered cost at most three. It gives $A_3\le u_m+3(N+4)q^{-2N}+wL_s$. The scalar check $w(11+1/\delta)<1/2$ absorbs the only unknown range on the right, proving
+$$
+ A_3\le A_{\rm up}=2\,[u_m+3(N+4)q^{-2N}+wV/\delta] .
+$$
+This expression uses only fixed finite recursions, with all growing values retained symbolically if desired. For any protected start the optimal $T$-day reward divided by $T$ then differs from $g_3$ by at most $A_{\rm up}/T$, by the Bellman inequality and a calibrated selector. On a single-varying-label periodic witness for $m=3$, its $a$ deterministic omission days raise $b_3$ by at least $a(G-0.000059844)$, since at least one peer stays infinitely old. Thus its test age is bounded above by $A_{\rm up}/(G-0.000059844)$ as well as bounded below in the periodic-witness proof. The explicit span bound does not reach the slope needed to settle the four- or five-root gain comparison. [Scalar checks and FSRS bounds](certificates/49-course-bounds.py)
+
+<a id="first-isolated-lapse"></a>
+
+### The stopped reward before an isolated lapse, without a gain separation hypothesis
+
+On L1, starting even at empty, every scheduler and bounded reporting rule up to and including the first [isolated capped lapse](#isolated-cap-omissions) has expected excess over optimal gain **below 5.312 node-days**. There is also a strictly positive time cost in this bound. Consequently finiteness of the supremal bias from empty can be tested on the countable set of physical states *just after* such lapses, even if $g_{5,4}=G+g_{4,3}$. Both the detection rule and the bound allow the scheduler to react to every grade.
+
+**A bound at arbitrary reporting dates.** Let $L_\sigma$ count completed three-day patterns with a lapse on their last morning, through a bounded integer stopping time $\sigma$. Start the pattern register blank, begin counting after full acquisition, and put $g=g_{5,4}$. Then
+$$
+ E\sum_{t<\sigma}(r_t-g)
+ \ \le\ 4.807+0.505\,E L_\sigma-0.000002847\,E\sigma .                     \tag{IL}
+$$
+Here the last grade in a completed pattern has already been observed by the reporting date. First start fully learned, write $W_\sigma$ for the count with either last grade, and use the notation of (IB)–(IC). At the time of choosing the last action, both its inclusion before the stop and its eligibility are known. Thus $E L_\sigma=q_C E W_\sigma$, even if the reporting or later action depends on that grade.
+
+For the full count set $b=1/\gamma+586$ and $K_0=n[0.961/\gamma+586(1+u)+2]$ with $n=5$. The stronger density in (IB), at price $v$, has maximum potential less than $0.961-12v$. Each initial or unfinished omission interval has at most six days with negative deficit after crediting $v$ per omission. Thus the endpoint subtraction for (IB) is at most $0.961n$. All completed test blocks are counted on decisions made before their grades. The realized potentials telescope and the conditional grade errors have zero expected sum up to the bounded stop. The other endpoint terms from (IC) are $586n(1+u)$ for the initial strong-test and omission counts and $2n$ for boundary centers. Let $D_\sigma=\sum_{t<\sigma}(nG-r_t)$. The same counting gives
+$$
+ E W_\sigma \ge (v/\gamma-586u-4) E O_\sigma + 4E\sigma-b E D_\sigma-K_0,
+$$
+where $O_\sigma\ge\sigma$ counts all omissions. Since its coefficient is positive and $D_5\le e_{\rm alt}$, this is at least $0.1854 E\sigma+b E\sum_{t<\sigma}(r_t-g)-K_0$. Outward arithmetic gives $K_0/b<4.807$, $1/(b q_C)<0.505$ and $0.1854/b>0.000002847$. Before full acquisition the day reward is at most $4G$, and $g-4G$ exceeds the time price. Conditioning when acquisition completes proves (IL) from empty as well. [Numerical bounds](certificates/49-course-bounds.py)
+
+Write $\tau$ for the first such lapse, detected on its successor morning. If $\sigma\le\tau$, at most one lapse counts in (IL). Hence the upper bound becomes $5.312-0.000002847 E\sigma$. A register with a valid partial pattern at the start can only bring the first detection forward. Applying the blank-register inequality up to that earlier stop proves the same bound.
+
+**Every optimal-gain policy sees infinitely many of the lapses almost surely.** Restart the register blank at each detection to obtain disjoint patterns. For the $j$th detection time $\tau_j$, summing the first-hit estimate over at most $j$ excursions bounds the expected excess through $\tau_j\wedge T$ above by $5.312j-0.000002847 E(\tau_j\wedge T)$. The remaining conditional expected surplus to day $T$ is at most the [uniform horizon bound](#precision-after-daily-reviews) $A(T)=O((1+\log^*(T+2))^p)$, with the constant acquisition allowance. Optimal gain makes the lower limit of the full expected excess divided by $T$ zero. Hence $E(\tau_j\wedge T)/T\to0$ for every fixed $j$, so $\tau_j<\infty$ almost surely. This proves recurrence against each player and permits a nonstationary scheduler. In fact, read the last grades of *all* detected review patterns, without requiring a lapse and with a blank restart after each read. They are independent Bernoulli grades with lapse probability $q_C$. Each next read is almost surely finite by the same avoidance bound after any fixed number of reads (each excursion contains at most one isolated lapse). Its last grade has the constant conditional law $q_C$ given the history and action immediately before it. Induction gives the joint law. Calendar waiting times can depend on the previously observed grades.
+
+There is a time estimate for a policy of bias greater than $-\infty$. Its expected Cesàro mean of centered partial sums has a fixed lower bound for all sufficiently large horizons. Apply the preceding split for each reporting day through $2T$ and average. At least half of those dates exceed or equal $T$, and $A$ can be taken nondecreasing. This gives $E(\tau_j\wedge T)=O(j+1+A(2T))$, with an additive constant depending on the policy's lower bias bound. An unbounded $A$ still permits infinite mean return time.
+
+**An exact recursion at the observed lapses.** Let $E$ now denote the possible post-lapse endpoints of these patterns on finite positive-probability histories from empty. At each endpoint one peer is aged one and all other roots are fresh. The tag's strength and difficulty come from the Again update of $(C,D,1)$. Restart with a blank register. For a nonnegative terminal payment $f$ on $E$, define $Kf(x)$ as the supremum of the expected centered reward until a voluntary stop or the first detection, with payment $f$ at detection and zero at a preceding stop. Use a finite deterministic timeout with zero payment if neither has happened, then take the supremum over timeouts. The start $x$ may be empty or a post-lapse endpoint. Acquisition-order relabeling on L1 gives this same recursion against every player. The return value is finite when $f$ is bounded, and obeys
+$$
+                        0\le K f(x)\le5.312+\|f\|_\infty .
+$$
+
+For fixed bounded $f$ this single excursion has an attaining policy with uniformly finite mean duration. Here are details including the deadline error. On the register before detection take $w$ to be the optimal stopped reward at rate $r-g+\epsilon$, paying zero at detection, with $\epsilon=0.000002847$. The avoidance bound gives $0\le w\le5.312$ and $w=0$ on the detected boundary. For an ordinary action the transformed cost $w-(r-g)-P w$ is at least $\epsilon$. Give stopping cost $w+M$ on a voluntary stop and $M-f$ at detection, where $M=\|f\|_\infty$. All costs are nonnegative. A finite-mean terminating policy's expected total cost is $w(x)+M$ minus its expected payoff by telescoping. Finite-horizon total-cost iteration from zero increases to a finite limit bounded by the cost of stopping immediately. Finite branching gives a selector minimizing its Bellman equation. Telescoping proves this selector attains the least cost and its expected number of ordinary steps is at most $(5.312+M)/\epsilon$ at every outstanding state. A tail truncation of this selector therefore recovers its full payoff, while every competing bounded tree has cost at least this minimum. In particular it realizes $Kf$.
+
+Set $h=\lceil2(5.312+M)/\epsilon\rceil$. Conditional Markov bounds on successive $h$-day blocks give probability at most $2^{-j}$ of still running after $jh$ days. Stopping the selector at this date sacrifices at most $(5.312+M)2^{-j}$ in expectation by the uniform remaining-value bound. Thus for each bounded endpoint payment this excursion backup has an explicit finite-tree deadline for any requested error.
+
+Put $f_0=0$ on $E$ and $f_{j+1}=(Kf_j)|_E$. The full stopped value on L1 satisfies
+$$
+                   H(\varnothing)=\sup_{j\ge0}K f_j(\varnothing).             \tag{IR}
+$$
+Indeed each $f_j$ is bounded by $5.312j$. Any finite ordinary tree can be cut at the detections, using at most its length many cuts. Conversely a finite-deadline excursion tree has finitely many endpoints, where finite near-optimal remaining trees can be pasted with a common finite deadline. Induction and monotone approximation prove (IR), counting the last incomplete excursion as well. In particular the iterates at empty are bounded exactly when the supremum of gain-optimal biases there is finite, by the [finite-prefix equivalence](#reporting-dates). Equivalently one can exhibit a finite nonnegative $f$ on reachable endpoints with $Kf\le f$ there and $Kf(\varnothing)<\infty$. Sufficiency follows by iteration. For necessity use $H|_E$ and the stopped Bellman inequality on finite excursion trees; finite $H$ at empty propagates to each reachable endpoint. This test permits unbounded $f$ across endpoints. The timeout error above applies to each *bounded iterate*; no uniform bound in the number of excursions has been proved. Even boundedness of (IR) would leave exact bias attainment to establish.
+
+<a id="strong-peers"></a>
+
+### Returns at which four roots are strong and the fifth has just lapsed
+
+On the five-root benchmark there is an age-one capped lapse that **every gain-optimal policy from empty encounters with four strong peers**. The rate in lower limiting expectation exceeds $0.00000032$ per day. All four peers were fresh at the test, have strengths above 1215 days and supply only sure Goods if exercised. After the lapse the tested root is fresh at strength between 18 and 25 days. Each peer is fresh or aged one. The statements below require neither stationarity of the scheduler nor strict gain separation.
+
+More precisely, call a fully learned morning eligible when its reward $r$ is at least $5G-0.0000608$. Count a mark when the unique aged root on an eligible morning is **already capped**, is exercised that day and lapses. If $N_\sigma$ is the number of marks observed by any bounded reporting time $\sigma$, then
+$$
+ E\sum_{t<\sigma}(r_t-g)\le 0.93+0.492\,E N_\sigma-0.00000016\,E\sigma .       \tag{MP}
+$$
+Moreover, starting from empty the optimal stopped excess with **at most 31 marks** is exactly zero. Thus a tree with strictly positive expected excess must admit a path to its 32nd mark. These are statements about finite-tree optimization at the true gain, not estimates from sampled play.
+
+**Which days can earn a surplus.** Write $D=5G-g\le e_{\rm alt}$, $\eta=0.0000006$, $D'=e_{\rm alt}+\eta$, and $d_a=G-F(C,a)$. At least one label is aged on every reachable fully learned morning. This includes first full acquisition, since a lesson fills that day's budget. Both $d_2$ and $2d_1$ exceed $0.0000608>D'$. Hence on an eligible morning exactly one label is aged, and its age is one. The inequalities $G-F(2190,1)>0.0000608$ and $d_1+G-F(1215,0)>0.0000608$ give the claimed strength floors, including strength above 2190 on the aged tag. Every ineligible day pays nonpositive $r-g+\eta$.
+
+From each eligible morning follow this tag through its next test, unless reporting intervenes. A further eligible morning cannot occur during its wait, since the tag then has age at least two. If its test age is $a$, the whole trial earns at most $aD'-\sum_{j=1}^{a}d_j$ at rate $r-g+\eta$. For $a\ge3$ this is negative since the first three deficits average more than $D'$ and subsequent deficits increase. The corresponding upper bounds at $a=1,2$ are $D'-d_1$ and $2D'-d_1-d_2$. Without a completed test the last trial can earn at most $D'-d_1$, since all days after its first lose reward.
+
+**Cost of recovering from the short tests.** A lapse at either $a=1$ or $a=2$ in such a trial leaves fresh strength below 25. For $a=1$ it leaves strength above 18 by the initial strength floor. Follow that label until its strength first reaches 1215 or the report occurs. All mornings in this recovery interval are ineligible. There is a nonnegative potential $V$, zero above 1215, with
+$$
+             V(1/20)<0.866,\quad V(25)>0.49,\quad V(3.7145)>0.659 .
+$$
+During recovery the expected cost at rate $g-r-\eta$, through any bounded stop, is at least the initial $V$ less its expected terminal $V$.
+
+For the construction use the [cell density in (IB)](#isolated-cap-omissions) at omission price $v'=0.0000913$, zero exceptional-test credit, and upper integration endpoint 1215. Extend the density by zero thereafter. The same decreasing-density proof certifies $l_a(s)-v'a+E V(S')-V(s)\ge0$ for $s<1215$ and $a\ge1$. On the first fresh morning of each such review block at least one peer is aged, costing the course a further $d_1$. Since $v'\ge2D'-d_1$ and $D'>d_1$, the course cost at rate $g-r-\eta$ is at least $l_a(s)-(a+1)D'+d_1\ge l_a(s)-v'a$. A fresh review changes no strength and its day is ineligible. An unfinished wait consists of ineligible days and keeps the same strength. Summing the conditional bounds proves the cost estimate. Separate recovery intervals are disjoint, since the next eligible morning requires every root above 1215. The same proof can start immediately after the final lesson with the newly learned fresh label already in recovery. [Outward interval construction](certificates/49-course-bounds.py)
+
+Let $q_a(s)=a/(9s+a)$ and put $V_{25}=V(25)$. At a completed age-two test the expected recovery charge covers the **entire** two-day credit, since $(2D'-d_1-d_2)/q_2(C)<V_{25}$. At age one the uncovered credit per test at strength $s$ is at most
+$$
+       e(s)=[D'-(G-F(s,1))-V_{25}q_1(s)]_+ .
+$$
+This uses the actual chance of a lapse conditional on the test. On capped trials charge $e(C)/q_C$ to their observed lapses in expectation, where $q_C=1/(9C+1)$. The upper bound $v_c=(D'-d_1)/q_C-V_{25}$ is positive and below $0.497$. A report in the middle of recovery costs at most one terminal allowance $V(1/20)$, including when it follows the triggering lapse immediately. The sum of that allowance and the unfinished-trial bound is less than $0.8661$.
+
+**How much subcap tests can contribute.** The function $e$ increases weakly and is zero through strength 2800. Between two successive lapses of the same label, its strength increases weakly on Goods. At strength $s\ge2800$, after $j$ Goods since the last lapse, an uncapped positive-age Good increases strength by at least
+$$
+        v_g(1-\omega\kappa^j),\quad
+        v_g=\frac{e^{1.6474}(11-D_0)C^{-0.1367}1.0461}{9+1/2800},
+        \qquad \omega=\frac{10-D_0}{11-D_0}.
+$$
+This follows from the age-one Good increment using $e^x-1\ge x$ and the difficulty after those Goods. The same estimate starts with $j=0$ at an initial partial interval. For an immediate eligible subcap test whose Good remains below $C$, charge $e(s)(1-\omega\kappa^j)$ to the integral of $e/v_g$ over the strength increment. These intervals of integration are disjoint between lapses. The rest of those credits sum to at most $e(C)\omega/(1-\kappa)$. At most one further subcap test in the interval either clips to $C$ or ends the interval with a lapse. Thus all the subcap credits per label per interval total at most
+$$
+     J=\left(1+\frac{\omega}{1-\kappa}\right)e(C)+\frac1{v_g}\int_{2800}^C e(s)\,ds
+      <0.00559 .
+$$
+The code uses increasing-function upper sums on cells of width five. This estimate holds pathwise even when the scheduler selects test ages from all previous grades.
+
+For a fully learned prefix write $B_\sigma=E\sum_{t<\sigma}(r_t-g)$, let $l$ be the expected number of all positive-age lapses and put $u=1-G$, $v_1=0.0000494$, $n=5$. The preceding estimates give
+$$
+ B_\sigma+\eta E\sigma
+ \le V(1/20)+D'-d_1+J(n+l)+v_c E N_\sigma.
+$$
+At a designated initial recovery subtract its initial $V$ on the right. For the lapse count use the finite-prefix version of (IB) and assign each positive-age test to a preceding omission with at most $n$ initial exceptions. Its conditional miss probability is at most its day's tagged deficit plus $u$. Consequently
+$$
+ l\le A(D\,E\sigma-B_\sigma)+n u(1+5/v_1),\qquad A=1+u/v_1 .
+$$
+Substitute this bound. Before rounding, the factor multiplying $B_\sigma$ is $1+JA$, the time price on the left is at least $t_0=\eta-J A e_{\rm alt}>0$, and the constant on the right is
+$$
+ C_0=V(1/20)+D'-d_1+Jn[1+u(1+5/v_1)].
+$$
+For numerical substitution use the outward upper sum for $J$ throughout (increasing the nonnegative bound $J(n+l)$). Dividing gives (MP). The unrounded $t_0/v_c$ exceeds $0.00000032$, giving the stated frequency at optimal gain. Conditioning at full acquisition extends (MP) to empty because each preceding day loses at least $g-4G$, more than the time price.
+
+For the 31-mark conclusion, after full acquisition $E N_\sigma\le q_C E\sigma$ for every remaining bounded report, since only an eligible capped test with this fixed lapse probability counts. Hence the post-admission gain through a report allowing at most 31 marks is at most
+$$
+             [C_0-V(3.7145)+31(v_c-t_0/q_C)]/(1+JA),
+$$
+where the coefficient of the count is positive. Before admission at least one day is spent with each learned count $0,\ldots,4$, costing at least $5g-10G$. An extra day before admission costs at least $g-4G$. On the fastest five-day path no reviews fit and the pre-admission reward is exactly $\sum_{a=0}^3(4-a)F(3.7145,a)$. Taking the smaller of these two extra costs yields a pathwise admission loss strictly greater than the post-admission upper bound. Condition on each finite admission history; paths stopping before admission have nonpositive excess as well. Stopping at empty earns zero, proving the claim.
+
+**Consequence for the unresolved maximum.** Apply the [first-lapse recursion](#first-isolated-lapse) with the present mark and first-hit upper bound $1.422-0.00000016 E\sigma$. The mark is recognized by the current morning state, action and grade, so successive excursions need no preceding calendar register. Its times recur almost surely under every gain-optimal policy by the same truncation and sublinear suffix bound. Formula (IR), its bounded-payoff optimal selector, and its explicit deadline error apply with these new constants. The first 31 backups from the zero payment give zero at empty. Under strict gain separation every calibrated continuation reaches this boundary in uniformly finite mean by (MP) and bounded Bellman bias. Conditioning on its finite first-hit histories as in the [attainment proof](#isolated-cap-omissions) shows that an attaining policy from empty exists if some calibrated acquiring and first-hit policy has attaining continuations at all its positive-probability endpoints. The converse holds by conditional calibration and the nonnegative lower limiting terminal means. The bounds determine the peer strengths and ages needed at these endpoints. They leave the growth of the unrestricted return iterates and attainment across infinitely many returns unresolved.
+
+<a id="lapse-windows"></a>
+
+### How long a policy with finite bias can go without a marked lapse
+
+On L1 let $L_T$ be the longest consecutive interval without a [strong-peer lapse](#strong-peers) in days $0,\ldots,T-1$, counting the initial and final incomplete intervals. For every gain-optimal policy from empty with bias greater than $-\infty$, and against each player, almost surely
+$$
+ \frac{1}{-\log(1-q_C)}\ \le\ \liminf_{T\to\infty}\frac{L_T}{\log T},
+ \qquad L_T=O\!\left(\log T\,[1+\log^*(T+2)]^{p_4}\right).                  \tag{LW}
+$$
+Here $q_C=1/32851$ and $p_4$ is the four-slot exponent of (C2a). In particular $\log L_T/\log\log T\to1$. This applies to a putative policy of bias $+\infty$ as well. If stopped surplus is uniformly bounded on the physical descendants, the upper bound improves to $O(\log T)$. Strict five-root gain separation suffices for this improvement by (V). No separation hypothesis enters (LW).
+
+**Why a long gap has enough opportunities to end.** Let $H_n$ be the maximum expected centered reward when reporting is allowed on any morning through day $n$. Take $A(T)$ nondecreasing and bounding $H_n$ over all physical descendants and $n\le T$, including incomplete states. One can use the right side of [(C2a)](#precision-after-daily-reviews) plus a course constant by stopping at full acquisition. Throughout the proof one can condition on the actions actually selected, including the player's choices. Define the nonnegative day charge for a fixed deadline $T$ by
+$$
+ d_t=H_{T-t}(X_t)-(r_t-g)-P_{a_t}H_{T-t-1}(X_t),\qquad 0\le t<T .
+$$
+It is bounded by $A(T)+5$. Put $s_j=E\sum_{t<j}(r_t-g)$. The bias hypothesis supplies $K\ge0$ with $\sum_{j=1}^{2T}s_j\ge-2TK$ for every $T$, increasing $K$ on finitely many initial dates. Each of the first $T$ terms is at most $A(T)$ and each of the last $T$ at most $s_T+A(T)$ by conditioning at $T$. Thus $s_T\ge-2K-2A(T)$. Telescoping to $H_0=0$ gives
+$$
+                   E\sum_{t<T}d_t\le 2K+3A(T).                                  \tag{LC}
+$$
+This bounds actual policy charges even if the supremum over policies is infinite.
+
+Start a block at a fixed morning. Stop at its deadline, at its first mark, or as soon as its accumulated charge is at least one, whichever comes first. Its total charge is at most $1+A(T)+5$, including the overshoot. If its length through stopping is $\sigma$, telescoping $H$ conditionally bounds the expected excess below by $-1-2A(T)-5$. By (MP) the same excess is at most $1.422-\epsilon E\sigma$ with $\epsilon=0.00000016$. Consequently in a full block of length
+$$
+                   l=\left\lceil 2(7.422+2A(T))/\epsilon\right\rceil
+$$
+the conditional probability of seeing a mark or spending at least one unit of charge is at least $1/2$. This holds at every block start. On the event that neither occurs the stopping time equals $l$.
+
+Partition the first $T$ days into such blocks. Let $I_i$ indicate the event just described in the full $i$th block. For any $m$ consecutive full blocks, conditioning successively gives $E[2^{-\sum I_i}]\le(3/4)^m$. Hence the probability that fewer than $m/4$ indicators are one is at most $(2^{1/4}3/4)^m$. Take $m=\lceil32\log(T+2)\rceil$ and sum over at most $T$ starting blocks. The resulting failure probability is summable at $T_j=2^{2^j}$. At these same horizons (LC), Markov's inequality and (C2a) give $\sum_{t<T_j}d_t=o(\log T_j)$ almost surely: for each positive rational tolerance the exceptional probabilities sum to at most a constant times $\sum_j(1+A(T_j))/2^j<\infty$. Eventually each run of $m$ blocks has a mark, since spending one charge in $m/4$ separate blocks exceeds the entire available charge on that path. Any interval of length $(m+2)l$ contains such a run, even at the final incomplete block. This proves the upper bound along $T_j$. Monotonicity of $L_T$, $\log T_{j+1}=2\log T_j$ and $\log^*(T^2+2)\le\log^*(T+2)+O(1)$ give it for all $T$.
+
+**The lower bound holds under every strategy.** The conditional chance of a mark on any day is at most $q_C$. A block of $k$ days is therefore mark-free with conditional probability at least $(1-q_C)^k$. For $0<c<1/[-\log(1-q_C)]$ set $k=\lfloor c\log T\rfloor$. The probability all $\lfloor T/k\rfloor$ disjoint blocks have a mark is at most
+$$
+             \exp\{-\lfloor T/k\rfloor(1-q_C)^k\}.
+$$
+This is summable at dyadic horizons. Interpolation now keeps the leading constant because $\log(2T)/\log T\to1$. Let $c$ increase to the stated endpoint. The long gaps arise even under a calibrated policy. A fixed deterministic upper bound on gaps would exclude every policy from an infinite play almost surely.
+
+**Local gain on every finite regime-L course.** There is also a consequence for the general DAG in Q2(b). Choose a deterministic majorant $a(T)\ge1+\sup_{n\le T,x}H_n(x)$ from the [full-course logarithmic bound](#unrestricted-rate), so $a(T)=1+C(1+\log(T+2))^p$ for a finite course exponent $p$. On independent roots the smaller iterated-logarithm majorant is available. For a gain-optimal policy of bias above $-\infty$ from empty, almost surely **every** sequence of intervals $I\subset[0,T)$ with
+$$
+                    |I|/[a(T)^2\log(T+2)]\longrightarrow\infty
+$$
+has empirical mean reward tending to $g$. Every subsequential limit of the state and executed-action occupations in these intervals is a maximizing invariant occupation. Thus in every such sequence of windows each unit is exercised at a frequency bounded below by a strictly positive course constant. These conclusions allow the intervals to be chosen after observing the grades. In particular a source of infinite bias, if it exists, must be compatible with near-optimal reward on all these windows.
+
+For the proof use cooperative stopped values $H_n$ and fix the player. Inequality (LC) holds with $A(T)$ replaced by $a(T)$ and the number of nodes in place of five in the single-day charge bound. At $T_j=2^{2^j}$ the total charge is $o(a(T_j)\log T_j)$ almost surely by Markov and summability of $1/\log T_j$. Write $H^t=H_{T_j-t}$. On an interval $[s,u)$ the realized excess equals
+$$
+ H^s(X_s)-H^u(X_u)-\sum_{s\le t<u}d_t+
+ \sum_{s\le t<u}\big[H^{t+1}(X_{t+1})-P_{a_t}H^{t+1}(X_t)\big].
+$$
+The last sum is a martingale increment with differences bounded by $a(T_j)$. By the bounded-difference inequality, the probability that its absolute value exceeds $4a(T_j)\sqrt{|I|\log(T_j+2)}$ on **any** interval is at most $2T_j^2(T_j+2)^{-8}$. Borel–Cantelli gives the claimed uniform gain estimate after division by $|I|$. For interpolation $a(T_{j+1})=O(a(T))$ for $T_j\le T\le T_{j+1}$ with either displayed majorant.
+
+For each of a countable uniformly dense family of continuous state tests $f$, apply the same interval estimate to $f(X_{t+1})-P_{a_t}f(X_t)$, now bounded by $2\|f\|_\infty$. The endpoint difference divided by $|I|$ vanishes. Compactness and weak continuity therefore give the stationary flow identity for every limiting occupation, and continuity of the reward gives its mean $g$. Every maximizing ergodic law [exercises every unit](#finite-bias). The indicator that a given unit is exercised is continuous on the discrete flags and actions. Its minimum mean over the compact set of maximizing occupations is consequently positive, proving the frequency assertion.
+
+On L1 the frequency of the strong-peer mark itself has lower limit at least $0.00000016/0.492$ on every such sequence. This uses (MP) directly and also covers equality at the eligibility threshold. Let $w$ be the supremum over bounded stops of expected excess at rate $r-g+\epsilon$ less $0.492$ per observed mark. Then $0\le w\le0.93$ and one-step continuation gives $w(x)\ge r-g+\epsilon+E[w(X')-0.492\,\mathbf1_{\rm mark}]$. Along a realized interval telescope this inequality, with martingale differences from the bounded variable $w(X')-0.492\,\mathbf1_{\rm mark}$ minus its conditional expectation. The same simultaneous interval bound makes that martingale divided by $|I|$ vanish. The local gain limit gives the stated mark frequency.
+
+**A finite calculation for the stopped-value test.** For a given $T$ and $0<\eta<1$, evaluation of $H_T$ to additive error $\eta$ may force voluntary reporting at the end of any
+$$
+ \left\lceil2(1.422+A(T))/\epsilon\right\rceil
+ \left\lceil\log_2\!\big((T+1)(1+A(T))/\eta\big)\right\rceil
+$$
+consecutive days without a mark. Indeed the optimal finite stopped tree has zero $d_t$ until its own report and zero remaining $H$ there. Stop also at the first mark. Its residual conditional mean duration is at most $(1.422+A(T))/\epsilon$ by the same telescoping. Iterating the conditional half-tail estimate from any live start and taking a union over at most $T+1$ starts bounds the probability of an early forced report by $\eta/(1+A(T))$. At that report the expected continuation surrendered is at most $A(T)$. This gives a finite-calendar cutoff once an upper envelope is supplied; (LW) concerns unmodified infinite policies.
+
+<a id="marked-clock"></a>
+
+### Testing calendar-day bias using only the states after marked lapses
+
+Suppose $g_{5,4}>G+g_{4,3}$ on L1. The [selected bias (V)](#selected-bias) then exists. Use acquisition-order relabeling from empty and denote its bounded extension there and in maintenance by $b$. An action is calibrated if it attains $b=r-g+P_a b$. Independent roots allow the scheduler to implement each relabeled action against every player. Conversely one can fix a player to test necessity. For a calibrated policy the whole attainment question is whether $T^{-1}\sum_{t=1}^T E b(X_t)\to0$, by telescoping and (M).
+
+The following countable-state control problem has **exactly the same attainable limiting calendar averages**, with simultaneous error $O(T^{-1/2})$ in the two expected averages at every date under paired policies. Its states are empty and the physical [post-lapse endpoints](#strong-peers). At each state $x$ use as an action any law $e$ of a calibrated course excursion up to the next mark. For duration $L$, terminal endpoint $Y$, and cost $Z=\sum_{t=1}^L b(X_t)$, set $t_e=E_e L$, $c_e=E_e Z$, $p_e=\mathop{\rm law}_e(Y)$. One step of the countable model costs $c_e/t_e$. With probability $1/t_e$ draw the next state from $p_e$, and otherwise stay at $x$. The controller can choose again on every step. In particular, the value sought at empty is attained exactly when this model admits one policy whose expected average cost tends to zero. This use of deterministic reporting dates matters: even for successive excursions of lengths one and three with costs one and minus one, repeated in alternation, the mean of the two cost rates is $1/3$ while the calendar average is zero. The distinction between time-average and ratio-average objectives is discussed by [Feinberg (1994)](https://researchconnect.stonybrook.edu/en/publications/constrained-semi-markov-decision-processes-with-average-rewards/).
+
+**Excursion actions.** Write $B=\|b\|_\infty$ and $M=(1.422+\sup b-\inf b)/\epsilon$, with $\epsilon$ as in (LW). Through a bounded stop before or at the next mark, calibration bounds the expected excess below by $\inf b-\sup b$. Thus (MP) gives $E L\le M$ by truncation, also conditionally after any still-running history. With $h=\lceil2M\rceil$, $\Pr(L>jh)\le2^{-j}$. From a fixed $x$ there are finitely many action and grade paths of any given length. Diagonal limits of their calibrated prefix flows implement a calibrated policy by conditionalizing at each positive-mass prefix. The uniform tail implies convergence of the resulting stopped-word laws in total variation weighted by $1+L$: restrict first to a finite depth, then bound the tails by the geometric estimate. Consequently the action data $(t_e,c_e,p_e)$ form a compact set, taking total variation on the countable endpoint space. Mixing at the start makes this set convex. In particular, matching all decisions through depth $jh$ and appending any calibrated rule changes the endpoint law in total variation by at most $2^{-j}$ and the expected costs and times by at most $2B M2^{-j}$ and $2M2^{-j}$, respectively. This estimate uses the residual mean at the cutoff, since all earlier costs match.
+
+**Matching arbitrary policies in both directions.** To transfer a course policy, retain its past as private memory. Its conditional policy until the next mark specifies $e$. Keep choosing $e$ at the countable state until the move with probability $1/t_e$ succeeds. Given the endpoint of that move, sample a course excursion conditional on this same endpoint, then continue with its history. This gives both timelines their prescribed laws. A success that returns to $x$ can be recorded privately: if the observed next state is $x$, the conditional probability of success is $(p_e(x)/t_e)/(1-1/t_e+p_e(x)/t_e)$ whenever the denominator is positive.
+
+Conversely, to implement any countable-model policy, simulate its choices and its independent acceptance coins at the current state until the first acceptance. Only the failures are fed back to the simulated policy before that acceptance. Run the accepted excursion in the physical course, using its calibrated conditional actions as actual grades arrive. Feed its actual endpoint back as the accepted transition. This reconstructs the countable-model history with the correct law. Conditional on the joint past at entry, write $e_i$ for the action on a simulated attempt $i$ if reached. The real excursion has mean length
+$$
+ E\sum_{i\ {\rm reached}}(1/t_{e_i})t_{e_i}
+       =E\#\{i\ {\rm reached}\}.
+$$
+Its expected cost is $E\sum_{i\ {\rm reached}}c_{e_i}/t_{e_i}$, the expected simulated cost through acceptance. The same two equalities hold in the forward construction with a constant $e$. These are joint-history conditional identities; the duration, endpoint and cost of a physical excursion can be correlated.
+
+For clarity, let $S_j,\widetilde S_j$ be elapsed days on the two timelines after $j$ accepted moves and $U_j,\widetilde U_j$ their accumulated costs. The two differences are martingales in the joint excursion history by these identities. All physical lengths have uniformly bounded conditional second moment by the geometric tail. Simulated lengths have that bound as well, since every conditional acceptance probability is at least $1/M$. Each excursion cost is at most $B$ times its length in absolute value. Hence the expected maxima of the absolute differences through $T$ moves are $O(\sqrt T)$ by the square-integrable martingale maximal inequality. The expected largest physical length among the first $T+1$ excursions is also $O(\sqrt T)$ by summing second moments. At day $T$ let $j$ be the last completed physical excursion. Then $j\le T$, and $T-S_j$ is bounded by that largest length. The two accumulated costs at calendar day $T$ differ by at most
+$$
+ |U_j-\widetilde U_j|+B\big(2(T-S_j)+|S_j-\widetilde S_j|\big).
+$$
+Taking expectations and dividing by $T$ proves the simultaneous estimate. No policy is chosen afresh at the reporting date.
+
+**What must be solved on the endpoints.** Equivalently, look for probabilities $m_i$ on these countable states, $m_0=\delta_{\varnothing}$, and actions $e_i(x)$ such that for every $y$
+$$
+ m_{i+1}(y)=m_i(y)+\sum_x m_i(x)\frac{p_{e_i(x)}(y)-\mathbf1_{x=y}}{t_{e_i(x)}},
+ \qquad
+ \lim_{T\to\infty}\frac1T\sum_{i<T}\sum_x m_i(x)\frac{c_{e_i(x)}}{t_{e_i(x)}}=0.       \tag{MF}
+$$
+This needs only the three excursion statistics. To see why a single action per state and date suffices, disintegrate any policy's action law $\nu$ there. Mix physical excursions with weights proportional to $\nu(de)/t_e$. The mixed action has $1/t=\int\nu(de)/t_e$, $c/t=\int(c_e/t_e)\nu(de)$, and $p/t=\int(p_e/t_e)\nu(de)$. It therefore reproduces both the next marginal and that day's expected cost. Conversely each flow in (MF) gives a policy through those very actions. There is a sufficient certificate on the unscaled excursion data. Take a set of these states containing empty. Suppose for every $\alpha>0$ there is a finite nonnegative function $u_\alpha$ on the set, and at each of its states a calibrated excursion supported at return inside the set, satisfying
+$$
+                 c_e+E_e u_\alpha(Y)\le u_\alpha(x)+\alpha t_e .                    \tag{MC}
+$$
+Choosing these excursions in the countable model gives expected cost through $T$ at most $T\alpha+u_\alpha(x)$ by division by $t_e$ and telescoping. Integrability at each date follows inductively from (MC), $u_\alpha\ge0$ and the bounded step cost. Starting anywhere in the set, these policies thus have upper limiting mean at most $\alpha$. A single policy with mean tending to zero follows by the [staggered switching proof](#attaining-states), applied to the bounded countable-model step cost. At a fixed switch date the state distribution can now have countably many atoms. Conditional limiting upper bounds still mix by bounded reverse Fatou, since all daily costs lie in $[-B,B]$. The lower limiting mean is nonnegative for every such policy by the calendar comparison and (M). Hence (MC) at arbitrarily small tolerances suffices for **exact** physical attainment even with unbounded $u_\alpha$ and different selectors at successive tolerances. Countable states and compact local action data alone do not verify (MF) or (MC) on L1. Under gain equality the unconditional bounds (LW) and (IR) continue to apply.
+
+<a id="isolated-grade-price"></a>
+
+### How much can a calibrated scheduler value a lapse at an isolated test?
+
+Suppose the five-root gain comparison is a tie. Use a maximizing calibrated residual law on the set $Z$ in the [excursion comparison](#capped-excursions), with $m=3$ or $4$ rotating roots. The following bounds hold on more than **0.1773 tests per day**. They compare actual residual continuations using the grade of a spare capped root. Write $p=1-q_C$, $d_1=G-F(C,1)$ and let $b_i^D$ denote the residual bias after testing the nominal cap of difficulty $D$ at age one with grade $i\in\{+,-\}$, with the specified test action and the actual peer successors. Write $b_i^0$ for the same quantity using the anchor difficulty $D_0$. At the indicated tests,
+$$
+                    b_-^0-b_+^D < 1.024,\qquad b_+^0-b_-^D < 1.225            \tag{IG}
+$$
+in node-days, and $D-D_0\le10^{-18}$. In particular, if $\omega_m$ is a modulus of the bounded continuous $b_m$ for changes of one fresh label in the sum of log-strength and difficulty distances, the actual signed value $b_-^D-b_+^D$ lies between $-1.225-\omega_m(10^{-18})$ and $1.024+\omega_m(10^{-18})$. This last comparison uses the modulus at the stated distance.
+
+To see the prices, fix a middle-day state in $Z$ and a calibrated sole omission of a fresh cap. Suppose the specified peer outcome has probability $P_0$ and leads to a calibrated last action completing the three-day pattern. All last-day peer grades are then sure Goods. Alongside the nominal omission, omit one held anchor cap for one day and test it on the last day in its own slot. Continue the nominal calibrated policy. Only on the specified middle-day outcome and the joint last grades (nominal Good, spare Again), assign the spare to the residual and the nominal Good to daily service. The outgoing root is already a fresh cap. On every other branch keep the nominal assignment and repair the spare if it lapsed. The spare incurs the one age-one deficit $d_1$ and requires repair with probability $q_C(1-P_0p)$. Its expected repair deficit in its reserved slot after this lapse is bounded by $L_0<1.225$ by (SP) and the post-cap bound at difficulty at most $D_0+1$ before the lapse. Residual calibration telescopes until return and (EX) bounds the improvement above by zero. Thus
+$$
+                   P_0p q_C (b_-^0-b_+^D)\le d_1+q_C(1-P_0p)L_0 .
+$$
+For $P_0\ge0.99$ the right side divided by $P_0p q_C$ is below 1.024. For the second inequality in (IG), start in $Z$ just after the nominal lapse and exchange its fresh weak root with an anchored cap. Repair the outgoing root in its own slot. If its difficulty before the lapse was at most $D_0+1$, the same bound is below 1.225. The payment only concerns the case in which repair is needed. The experiments allow either grade to have the greater residual bias.
+
+For the rate, embed an $m=3$ law in four roots with a daily anchor if necessary, preserving its optimal gain under the tie. The aggregate ordinary lapse rate is at most $D_4+uO<0.000079$ by (IA)–(IB). For a middle-day action let $p_{\rm miss}$ be the conditional probability of any lapse. Middle days with $p_{\rm miss}>0.01$ have frequency at most $100(0.000079)$, and actual middle-day lapses cost at most another $0.000079$. At the remaining pattern centers use the all-Good middle outcome, of probability $P_0\ge0.99$. If the final action was randomized, choose the indicated calibrated action on that branch for the experiment. By (DC), capped age-one tests with $D-D_0>10^{-18}$ have frequency at most $(2.3\times10^{-23}/10^{-18})(0.000079/q_C)$, since each lapses with probability $q_C$. Subtracting both exceptional rates from (IC) leaves more than 0.1773. The Good successor changes only in difficulty when $D$ is replaced by $D_0$; the sum of the two coordinate changes on Again is at most $(\kappa+0.0793/D_0)|D-D_0|<|D-D_0|$. This proves the stated modulus estimate. The cross-grade prices constrain a tied maximizer at frequent ordinary states. They do not settle its gain at the exceptional long omissions.
+
+The same two price bounds apply with **all peers above 1215** on more than 0.0025 tests per day in the tied residual law. Embed the residual law by appending the daily anchor caps to obtain a maximizing five-root law. By (MP) its eligible capped tests have rate above $0.00000032/q_C$. On the preceding day only that fresh cap was omitted. Every peer exercised then must have received Good, since a lapse at any C2 age leaves strength below 121. Discard dates whose conditional probability of any lapse on that preceding batch exceeds 0.01, costing at most $0.000079/0.01$ in rate. The difficulty exception costs the same $(2.3\times10^{-23}/10^{-18})(0.000079/q_C)$ as above, using the four-root embedding for (DC). The remaining rate exceeds 0.0025. The spare experiment needs the nominal tag's planned test and the sure peer grades there; it also fits when that test action leaves other slots vacant. This places (IG) on the return states used by (MP).
 
 <a id="finite-controller"></a>
 

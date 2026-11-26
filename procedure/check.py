@@ -57,7 +57,8 @@ The subject supplies its productions as Python in procedure/productions.py:
              that takes `family` and `steps` keywords also receives the family's
              declaration and the trace (so the goal comes from the declaration)
   POSITIONAL_FACTS = optional set of fact kinds that state positions (note 52);
-             such a fact may be an input only as a scope's supposition (arg:0)
+             such a fact may be an input only as a scope's supposition (arg:0) or as a
+             given, a datum the problem states (note 61 F2)
 
 Usage:  python3 procedure/check.py content/<subject> [--stage translate]
         Steps 1-4 must pass before the translation is built; interfaces
@@ -178,10 +179,12 @@ class Checker:
                         vals[-1] = None
                 v = vals[-1] if len(vals) > n0 else None
                 if isinstance(v, list) and v and isinstance(v[0], str) and v[0] in getattr(P, "POSITIONAL_FACTS", ()) \
-                        and not (kind == "arg" and name == "0" and scope_figure is not None):
+                        and not (kind == "arg" and name == "0" and scope_figure is not None) \
+                        and not (kind == "given" and scope_figure is None):
                     # note 52 P2-P3: a fact about positions stands for the figure only as
-                    # the supposition of a scope; everywhere else positions are read
-                    self.fail(f"Trace: {at} takes the positional fact {v} as an input; only a scope's supposition (arg:0) may stand for the figure (note 52)")
+                    # the supposition of a scope, or as a datum the problem states
+                    # (note 61 F2); everywhere else positions are read
+                    self.fail(f"Trace: {at} takes the positional fact {v} as an input; only a scope's supposition (arg:0) or a stated datum (a given) may stand for the figure (note 52, note 61 F2)")
             kind = st.get("kind", "op")
             if kind == "suppose":
                 exp, fig, sup = st.get("expansion"), st.get("figure"), st.get("supposed")
@@ -268,10 +271,13 @@ class Checker:
                     self.fail(f"Trace: {where} has no steps")
                     continue
                 res = self.steps_ok(where, steps, env, P)
-                # a subject whose rules read a figure declares what a step must have drawn
-                for msg in dict.fromkeys(getattr(P, "figure_findings", lambda g, s: [])(env["given"], steps)):
-                    self.fail(f"Trace: {where} {msg} (§7.16 rule 1: what a step speaks of is on the figure, and drawing it is a step)")
                 fam = fams[q["family"]]
+                # a subject whose rules read a figure declares what a step must have drawn;
+                # its figure checks may read the family's box (note 62 G2)
+                ff = getattr(P, "figure_findings", lambda g, s: [])
+                args = (env["given"], steps) + ((fam,) if ff.__code__.co_argcount >= 3 else ())
+                for msg in dict.fromkeys(ff(*args)):
+                    self.fail(f"Trace: {where} {msg} (§7.16 rule 1: what a step speaks of is on the figure, and drawing it is a step)")
                 chk = P.CHECKERS.get(fam["checker"])
                 last = steps[-1].get("id")
                 if chk is None:

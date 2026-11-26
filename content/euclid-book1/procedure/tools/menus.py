@@ -212,7 +212,15 @@ def search(rule, sig, a, goal, budget):
         if used[0] > budget:
             raise TimeoutError
         try:
-            return any(goal <= kinds_of(r) for r in try_rule(rule, tup, a["pt"]))
+            # a rival is held to what the trace's own step is held to: no
+            # reading within the margin, no exact incidence without a datum
+            # (note 62 G2, note 64 J6, note 61 F2)
+            if P.READING.get("known") is not None:
+                P.READING["log"] = []
+            rs = try_rule(rule, tup, a["pt"])
+            if P.READING.get("log") and any(P.within_margin(d) for _, d, _ in P.READING["log"]):
+                return False
+            return any(goal <= kinds_of(r) for r in rs)
         except NeedPoint as e:
             i = e.args[0]
             if sig[i] == "pt":
@@ -265,6 +273,17 @@ def menus_for_trace(steps, givens, palette, read_last):
     """Compute the pick of every taught step. read_last: the positions of the
     facts of the last step's result that the family's check reads (note 58)."""
     flat = list(walk(steps, givens))
+    old = dict(P.READING)
+    try:
+        return _menus_for_trace(flat, steps, givens, palette, read_last)
+    finally:
+        P.READING.update(old)
+
+
+def _menus_for_trace(flat, steps, givens, palette, read_last):
+    P.READING.update(scale=P.figure_scale(givens), log=None, known=None)
+    m = {k: tuple(v["at"]) for k, v in givens.items() if P.is_point(v)}
+    lines = P.given_lines(givens)
     used = {}                    # (scope, step id) -> the components later steps of the scope read
     for st, _, scope in flat:
         for ref in st["inputs"]:
@@ -291,6 +310,9 @@ def menus_for_trace(steps, givens, palette, read_last):
                 a["fact"].extend(f for f in P.facts_of(v) if f not in a["fact"])
         rule = st["rule"]
         st.pop("pick", None)
+        # the figure as the trace stands before the step (the outer figure only:
+        # a supposition's figure is not read, note 51)
+        P.READING.update(log=None, known=(dict(m), lines) if scope == 0 else None)
         taught = (rule not in P.BASE and st.get("kind") not in ("decision", "suppose")
                   and P.PRODUCTIONS[rule]["role"] in ("infer", "recognize", "execute"))
         if taught:
@@ -332,7 +354,13 @@ def menus_for_trace(steps, givens, palette, read_last):
                 if incomplete:
                     st["pick"]["complete"] = False
                     n_inc += 1
+        P.READING.update(log=None, known=None)
         r = st["result"]
+        if scope == 0 and st.get("kind") != "suppose":
+            if P.is_point(r):
+                m[r["pt"]] = tuple(r["at"])
+            for L in P.step_lines(rule, [x for x in (vals or []) if x is not None], r):
+                P.add_line(lines, L)
         if P.is_point(r):
             a["pt"][r["pt"]] = {k: r[k] for k in ("pt", "at")}
         elif value_type(r) == "obj":

@@ -918,9 +918,11 @@ For problem 49, Codex proved that the three- and four-root optimal review calend
     stated datum, with case-dependent hypotheses where it adds one
     (`_case` with "else"). A degenerate set is left out with its margin.
     Rule implemented: note 61 F2, F4.
-  - *Only a construction names a drawn point once.* A mark or a point
+  - ~~*Only a construction names a drawn point once.*~~ A mark or a point
     taken is refused at any drawn place, in the builder and the replay.
-    Rule implemented: note 60 and the decision after review 6.
+    Rule implemented: note 60 and the decision after review 6. *(Since
+    review 8 no step names a drawn point once: see "trace review 8
+    applied".)*
   - *The replay checks inside suppositions* the refusals the builder makes
     there (`_builder_refusals`). Rule implemented: note 56.
 - **Why:** each change implements the named rule. The bands the review
@@ -960,6 +962,119 @@ For problem 49, Codex proved that a finite bias supremum on L1 or L2 permits a p
 
 For problem 49, Codex proved that every four-root maximizer with three review slots has more than 0.00000478 capped lapses per day. If adding the fifth root and fourth slot earns exactly one additional daily cap, the mean difficulty offset at those lapses must be below $2.3\times10^{-23}$. The tail estimate charges preparation only on days a fresh cap is omitted and permits review dates to depend on the grades. The actual maximizing law's mean and the existence of a finite bias maximum from empty are still open. [Proof and interval certificate](theory/49-planner-certificates-and-quitting-resolution.md#difficulty-at-cap-lapses)
 
+## 2026-11-26. Count isolated capped omissions on the five-root benchmark
+
+For problem 49, Codex bounded the cost per omitted review by integrating the recovery cost after a lapse on strength intervals. Combining that lower bound with the time the alternating pair spends below the cap proves that every gain-optimal L1 scheduler from empty, against each player, has more than 0.1854 isolated age-one cap tests per day in lower limiting expectation. Each occurs in three days of full slot use. On a course with a bounded Bellman bias, the waiting estimate applies from each calibrated history of this one-slot-short independent-root model. If the five-root gain comparison is strict, attainment can be tested at the physical states just after a lapse in this pattern. Attainment there remains open. [Proof and arithmetic certificate](theory/49-planner-certificates-and-quitting-resolution.md#isolated-cap-omissions)
+
+## 2026-11-26. Bound stopped surplus through the first isolated capped lapse
+
+On L1, Codex bounded expected reward above optimal gain by 5.312 node-days through any bounded stop up to the first isolated capped lapse, with an additional cost proportional to elapsed time. Every gain-optimal policy from empty sees these lapses infinitely often almost surely. The first-lapse recursion tests finiteness on physical post-lapse states and gives an explicit deadline error for each bounded terminal payment. The full bias maximum still depends on behavior across repeated returns. The interval check reproduces the endpoint, time and cross-grade price bounds from the C2 recovery calculation. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#first-isolated-lapse)
+
+## 2026-11-26. Locate capped lapses with four strong peers on L1
+
+For problem 49, Codex proved that every gain-optimal L1 scheduler from empty revisits a state with one newly lapsed capped root and four peers of strength above 1215 days. The interval certificate prices the recovery of the lapsed root and sums the available reward on tests below the cap between consecutive lapses. A bounded reporting tree needs a positive-probability path to at least 32 such marks to earn positive expected excess from empty. This localizes the return calculation for maximum bias; the unrestricted limit remains open. [Proof and numerical bounds](theory/49-planner-certificates-and-quitting-resolution.md#strong-peers)
+
+## 2026-11-26. Book I: trace review 8 applied
+
+- **Who:** Claude, applying notes 61–63 to trace review 8
+  (`content/euclid-book1/reviews/trace-review-8.md`, Response).
+- **What:**
+  - *Stated data* (`productions._case` "stated", `incident`,
+    `_split_data`; `solve.stated`; `procedure/check.py`). A snapped
+    incidence is a parameter of the problem ("on", written by the snap) and
+    a given fact ["line", "AEB"]. `rec.on_line`, `rec.meets`, `rec.foot`
+    and `rec.sector` read an exact relation only from such a datum (or the
+    letters) and refuse a figure that shows one with no datum. `check.py`
+    admits a positional fact as an input when it is a given. Rule
+    implemented: note 61 F1–F2.
+  - *Joint snaps* (`solve._frame_snap`, `OutsideBox`). Within the margin of
+    two lines, the figure moves to their meeting only if it is within the
+    margin; otherwise, or where the meeting is degenerate, the box leaves
+    the configuration out. Rule implemented: note 62 G4.
+  - *Witnesses* (`solve._bp_witness`, the perpendiculars' snap, the
+    scalene margin measured on E). A relation is measured on every point
+    a reading shows it through. ~~A narrow triangle of three drawn points
+    shows the relation whose gap is its shortest side, so a reading counts
+    for a relation only when that relation's gap is the side that makes it
+    narrow.~~ Withdrawn: see "Book I: trace review 9 applied" (note 64
+    J2–J3). Rule implemented: note 62 G3.
+  - *Collapses* (families.json "collapse", `productions.collapse_gap`,
+    `box_check`, `collapse_reading`). A family names the points whose
+    falling on one line is its degenerate collapse; the box leaves out its
+    margin by note 61 F4's measure, and a reading within the margin of a
+    declared collapse, which no free choice avoids, leaves the
+    configuration out. Rule implemented: note 60 E1, note 61 F4, note 63
+    H4.
+  - *Scale* (families.json "scale", `figure_scale`; `figure_findings`
+    takes the family). Rule implemented: note 63 H5.
+  - *No point named once* (`productions.new_place` replaces
+    `named_once`; `Trace.tool` refuses a free point not placed by
+    `free_point`). Rule implemented: note 61 F3.
+  - Tests changed: the drawn-point tests now expect refusal, the meeting
+    at a drawn point reads a datum, and the snaps' test covers the stated
+    data, the foot at C and G4. Each change states the rule above.
+- **Why:** each change implements the named rule. The reading check (note
+  62 G2), run on sweeps of every family, found the relations and bands
+  these declare.
+
+## 2026-11-26. Compare the fifth root at consecutive cap losses
+
+For problem 49, Codex certified the minimum recovery time in omitted unit-days. A cap lapse needs more than 2485 such days before the unit can cap again, even with the easiest difficulty and all subsequent grades Good. The five-root comparison uses that time to cool the spare. A gain tie now requires long four-root omissions with at least twelve realized peer lapses and 79 vacant-slot days before a potentially order-reversing lapse. The arithmetic check covers the recovery bound, the two intervention prices and the resulting frequency and difficulty bounds. The maximizing law's rates and the maximum bias from empty remain open. [Proof and certificate](theory/49-planner-certificates-and-quitting-resolution.md#cap-recovery-omissions)
+
+## 2026-11-26. Count recent simultaneous caps in the low-budget bias comparison
+
+For problem 49, Codex bounded the gain earned before two recently reviewed roots reach maximum stability together. The certificate charges each omitted review against the strength gained on success and the cost of recovery after a lapse. On L1 every gain-optimal schedule from empty has a fresh cap alongside a fresh or age-one cap on more than 0.29% of mornings in lower limiting expectation. The same stopping bound locates near-maximal bias states on the three- and four-root residual courses. [Proof and numerical certificate](theory/49-planner-certificates-and-quitting-resolution.md#recent-cap-pair)
+
+## 2026-11-26. Book I: trace review 9 applied
+
+- **Who:** Claude, applying note 64 to trace review 9
+  (`content/euclid-book1/reviews/trace-review-9.md`, Response).
+- **What:**
+  - *One measure per form* (`productions.apart_deg`, `off_line_deg`,
+    `bend_deg`; `collinear`, `side`, `collapse_gap`). Three points on one
+    line are measured by the bend at the middle point, read on the shorter
+    arm; a point on a line by its gap; two points by their distance. Nothing
+    drawn enters a measure, so the drawn-line bookkeeping and
+    `collapse_reading` are removed. The narrow-triangle rule of the review-8
+    entry is withdrawn: note 64 J2–J3 replace it. Rule implemented: note 64
+    J1–J3.
+  - *Snaps* (`solve._frame_snap`, `_snap_iso`). A relation is measured by
+    its own form, the point moves to the foot of its perpendicular in the
+    figure, and a move over the margin, or a reading of points the statement
+    fixes within the margin of a relation the figure is not near, leaves the
+    configuration out. Rule implemented: note 64 J3–J4.
+  - *Scale* (`figure_scale`, `scale_of`; families.json "scale" removed).
+    Rule implemented: note 64 J5.
+  - *No cut for a method* (`Trace.step`: every reading within the margin
+    is refused; `no_common_segment` takes E off AC at right angles, and its
+    box cut is withdrawn). Rule implemented: note 64 J6.
+  - *The statement's incidences* (families.json hyp "lines";
+    `Trace.__init__` states them as givens; `productions.given_lines`,
+    `step_lines`, `add_line`; `collinear` refuses three named points on one
+    line that no given, stated or constructed straight line holds;
+    `incident` accepts a constructed line; `_family_check` compares
+    straight lines by their points, their order being co-exact). Rule
+    implemented: note 61 F1–F2.
+  - *Menus* (`menus.search`): a rival is held to the trace's own checks, the
+    reading check and the incidence check included. `ax.subst` refuses a
+    positional fact. Rule implemented: note 62 G2, note 64 J6, note 57 R2.
+  - *Unlogged readings* (`_I32_cor1` reads each corner's turn by `side`;
+    `_meets` logs the angle between the two lines). A point's place on a
+    circle is a construction's own check, not a reading. Rule implemented:
+    note 64 J2.
+  - *Recognitions settled by data*: a recognition opens a case split
+    wherever the learner finds the case from the figure or the data (the
+    diagonal, the centre, the secant's side). Where the statement's own
+    names settle it (the vertex, which has the point's one name), none
+    opens it. Rule implemented: §7.12 item 3, note 60 E2.
+  - Tests: `test_one_measure_per_form`, `test_snap_moves_in_the_figure`,
+    `test_incidence_needs_a_datum`; the corner test uses the scale of note
+    64 J5. Each states the rule above.
+- **Why:** each change implements the named rule.
+
+## 2026-11-26. Quantify the gain from a third rotating root
+
+For problem 49, Codex used the two-root bias to price an exchange of fresh caps before a proposed omission. Counting the exercises between cap losses gives a certified three-root gain advantage above $7.9\times10^{-238}$ nodes. This supplies a finite bound from the model parameters on the three-root bias range and strengthens the necessary clustered-lapse rate for a five-root gain tie. The five-root maximum bias from empty remains open. [Proof, recursions and numerical certificate](theory/49-planner-certificates-and-quitting-resolution.md#priced-cap-loss)
 ## 2026-11-26: Grade 4 certificates: what the checks implement
 
 - **Decided by:** Claude (grade 4 DAG thread), after translation reviews

@@ -46,9 +46,9 @@ line not drawn through it) are never read off the figure: they come from
 the data or a proof, and a recognition reads only co-exact features or
 stated data (note 61 F1-F2). A construction whose point only names its
 line takes that point where the method chooses, away from the figure
-(`FREE_ON`, note 61 F3); a construction whose fixed point lands on a drawn
-point, as a stated datum makes it, names that point once (`named_once`,
-note 60). A family's box leaves out only configurations where the item's
+(`FREE_ON`, note 61 F3). No step puts a point at a drawn place
+(`new_place`): no method names a point once, and a fixed point's
+coincidence would need a stated datum (note 61 F3; trace review 8 M3). A family's box leaves out only configurations where the item's
 statement no longer describes a figure, with the angle margin, and snaps
 to every other exact relation it comes within the margin of (notes 60 E1,
 61 F4).
@@ -69,13 +69,10 @@ def place_of(at, m):
     return next((k for k, c in m.items() if same_place(c, at)), None)
 
 
-def named_once(name, at, m):
-    """A point named `name` at `at` keeps one name for one place among the
-    points m: it is a point of m under its own name, or a new name at a new
-    place (note 60)."""
-    if name in m:
-        return same_place(m[name], at)
-    return place_of(at, m) is None
+def new_place(name, at, m):
+    """A point a step makes is a new name at a new place among the points m
+    (one name, one place; note 61 F3, trace review 8 M3)."""
+    return name not in m and place_of(at, m) is None
 
 # ---------------------------------------------------------------- terms
 
@@ -255,19 +252,27 @@ def dist(p, q):
 # measure: a gap against the figure's shortest given length, or an angle
 # itself. The step builder and the replay refuse a reading within the margin.
 MARGIN_DEG = 1.0                       # DOMAIN.md's angle margin
-READING = {"scale": None, "log": None, "lines": None}
+READING = {"scale": None, "log": None, "known": None}
 
 
 def figure_scale(givens):
-    """The figure's shortest given length (note 61 F4): the shortest given
-    segment, else the least distance between two given points."""
+    """The figure's scale (note 64 J5): the shortest given segment, but never
+    less than a fifth of the longest, the domain's bound on ratios of given
+    lengths; with no given segment, the same over the distances between
+    given points."""
     m = {k: tuple(v["at"]) for k, v in givens.items() if is_point(v)}
     segs_ = [dist(m[v["seg"][0]], m[v["seg"][1]]) for v in givens.values()
              if isinstance(v, dict) and "seg" in v and all(c in m for c in v["seg"])]
-    if segs_:
-        return min(segs_)
-    ks = list(m)
-    return min((dist(m[a], m[b]) for i, a in enumerate(ks) for b in ks[:i]), default=1.0)
+    if not segs_:
+        ks = list(m)
+        segs_ = [dist(m[a], m[b]) for i, a in enumerate(ks) for b in ks[:i]]
+    return scale_of(segs_)
+
+
+def scale_of(lengths):
+    """Note 64 J5 over the given lengths `lengths`."""
+    lengths = [x for x in lengths if x > 0]
+    return max(min(lengths), max(lengths) / 5) if lengths else 1.0
 
 
 def gap_deg(gap, scale):
@@ -277,13 +282,78 @@ def gap_deg(gap, scale):
     return math.degrees(math.asin(min(1.0, gap / scale)))
 
 
+def within_margin(deg):
+    """A reading or a relation less than the margin from its boundary. The box
+    keeps the margin's own edge ("at least 1°", DOMAIN.md)."""
+    return deg < MARGIN_DEG - 1e-6
+
+
+class OutsideBox(ValueError):
+    """A configuration the family's box leaves out (note 61 F4, note 62 G4):
+    the sampler draws again."""
+
+
+BOX = {"collapse": None, "lines": None}
+
+
+def collapse_gap(givens, points):
+    """How far the given figure is from a collapse of the points `points` onto
+    one straight line (note 60 E1), by note 64 J1: the least bend over the
+    triples of them not stated on one line. Returns degrees."""
+    m = {k: tuple(v["at"]) for k, v in givens.items() if is_point(v) and (k in points or "*" in points)}
+    s_ = figure_scale(givens)
+    ks = sorted(m)
+    out = 180.0
+    for i, a in enumerate(ks):
+        for j, b in enumerate(ks[:i]):
+            for c in ks[:j]:
+                p, q, r = m[a], m[b], m[c]
+                if abs(cross(sub(q, p), sub(r, p))) < EPS * max(1.0, dist(p, q) * dist(p, r)):
+                    continue                    # on one line by the statement
+                out = min(out, bend_deg(p, q, r, s_))
+    return out
+
+
+def box_check(givens):
+    """Leave out a configuration within the margin of a collapse the family
+    declares (families.json "collapse"; note 60 E1, note 61 F4)."""
+    for pts_ in BOX.get("collapse") or []:
+        d = collapse_gap(givens, pts_)
+        if within_margin(d):
+            raise OutsideBox(f"{''.join(pts_)} {d:.3f}° from one straight line, within the margin (note 61 F4)")
+    # the given figure itself is read: two given points within the margin of
+    # one place, or a given point within the margin of a given straight line
+    # it is not on, where the line is drawn, cannot be shown (note 64 J2-J4)
+    m = {k: tuple(v["at"]) for k, v in givens.items() if is_point(v)}
+    s_ = figure_scale(givens)
+    ks = sorted(m)
+    for i, a in enumerate(ks):
+        for b in ks[:i]:
+            if within_margin(apart_deg(m[a], m[b], s_)):
+                raise OutsideBox(f"the given points {b} and {a} are within the margin of one place (note 64 J2)")
+    for L in given_lines(givens):
+        L = sorted(c for c in L if c in m)
+        if len(L) < 2:
+            continue
+        a, b = max(((x, y) for x in L for y in L if x < y), key=lambda xy_: dist(m[xy_[0]], m[xy_[1]]))
+        u = sub(m[b], m[a])
+        for X in ks:
+            if X in L:
+                continue
+            t_ = dot(sub(m[X], m[a]), u) / dot(u, u)
+            if 0 < t_ < 1 and within_margin(off_line_deg(m[X], m[a], m[b], s_)):
+                raise OutsideBox(f"the given point {X} is within the margin of the straight line {a}{b}, which it is not on (note 64 J3-J4)")
+
+
 def _gap_deg(gap):
     return gap_deg(gap, READING["scale"] or 1.0)
 
 
-def _read(kind, deg):
+def _read(kind, deg, at=()):
+    """Log a co-exact reading, its distance from its boundary in degrees, and
+    the places of the points it reads."""
     if READING["log"] is not None:
-        READING["log"].append((kind, deg))
+        READING["log"].append((kind, deg, tuple(at)))
 
 
 def _off_line(p, q, r):
@@ -292,43 +362,137 @@ def _off_line(p, q, r):
     return abs(cross(sub(q, p), sub(r, p))) / d if d > 0 else dist(p, r)
 
 
-def _on_drawn_line(p, q):
-    """Whether a straight line drawn in the figure contains p and q."""
-    for a, b in READING.get("lines") or []:
-        d = dist(a, b)
-        if d > 0 and all(abs(cross(sub(b, a), sub(x, a))) / d < EPS for x in (p, q)):
-            return True
-    return False
+# The measures of note 64 J1-J2, one function for each form of relation or
+# reading, in degrees at the scale s. Nothing drawn enters them.
+
+def apart_deg(p, q, s):
+    """A point at a point: F4 on their distance."""
+    return gap_deg(dist(p, q), s)
 
 
-def _three_gap(p, q, r):
-    """Three points' failure to lie on one line: a point's gap from a drawn
-    line through the other two, the least over such choices; all three
-    choices where none is drawn (note 63 H1)."""
-    ch = [(a, b, c) for a, b, c in ((p, q, r), (q, r, p), (r, p, q))]
-    drawn = [_off_line(a, b, c) for a, b, c in ch if _on_drawn_line(a, b)]
-    return min(drawn or [_off_line(a, b, c) for a, b, c in ch])
+def off_line_deg(p, a, b, s):
+    """A point on a line: F4 on the point p's gap from the straight line ab."""
+    return gap_deg(_off_line(a, b, p), s)
+
+
+def bend_deg(p, q, r, s):
+    """Three points on one line, none of them named as on the line of the
+    other two: the bend θ at the middle point (the vertex of the largest
+    angle), read on the shorter arm a: asin(a·sin θ / s)."""
+    pts = (p, q, r)
+    best = None
+    for i in range(3):
+        v, u, w = pts[i], pts[(i + 1) % 3], pts[(i + 2) % 3]
+        a, b = dist(v, u), dist(v, w)
+        if a == 0 or b == 0:
+            return 0.0
+        c = max(-1.0, min(1.0, dot(sub(u, v), sub(w, v)) / (a * b)))
+        ang = math.degrees(math.acos(c))
+        if best is None or ang > best[0]:
+            best = (ang, min(a, b))
+    theta = 180.0 - best[0]
+    return gap_deg(best[1] * math.sin(math.radians(theta)), s)
 
 
 def collinear(p, q, r):
     on = abs(cross(sub(q, p), sub(r, p))) < EPS * max(1.0, dist(p, q) * dist(p, r))
     if not on and READING["log"] is not None:
-        _read("off a line", _gap_deg(_three_gap(p, q, r)))
+        _read("off a line", bend_deg(p, q, r, READING["scale"] or 1.0), (p, q, r))
+    if on and READING["log"] is not None and READING.get("known") is not None:
+        # three named points on one line: an exact relation, so it must be a
+        # datum, a construction's or a proved fact (note 61 F1-F2; trace
+        # review 9 S6); one read off the figure is refused
+        m, lines = READING["known"]
+        ns = {place_of(x, m) for x in (p, q, r)}
+        if None not in ns and len(ns) == 3 and not any(ns <= L for L in lines):
+            _read("an exact incidence with no datum", 0.0, (p, q, r))
     return on
+
+
+# The straight lines the trace knows its points to lie on (note 61 F2): the
+# given segments and stated lines, and the lines each construction puts its
+# point on. A set of point names on one straight line; two sets that share two
+# points are one line.
+
+def add_line(lines, names):
+    s_ = set(names)
+    if len(s_) < 2:
+        return
+    lines.append(s_)
+    merged = True
+    while merged:
+        merged = False
+        for i in range(len(lines)):
+            for j in range(i):
+                if len(lines[i] & lines[j]) >= 2:
+                    lines[j] |= lines.pop(i)
+                    merged = True
+                    break
+            if merged:
+                break
+
+
+def given_lines(givens):
+    lines = []
+    for v in givens.values():
+        if isinstance(v, dict) and "seg" in v:
+            add_line(lines, v["seg"])
+        elif is_fact(v) and v[0] == "line":
+            add_line(lines, v[1])
+    return lines
+
+
+def step_lines(rule, vals, result):
+    """The straight lines a step puts points on: a line it draws, and the
+    lines its new point lies on by construction."""
+    out = []
+    if isinstance(result, dict) and ("seg" in result or "ray" in result):
+        out.append(set(result.get("seg") or result.get("ray")))
+    if not is_point(result):
+        return out
+    n = result["pt"]
+    for o in result.get("on") or []:
+        if isinstance(o, dict) and ("seg" in o or "ray" in o):
+            out.append(set(o.get("seg") or o.get("ray")) | {n})
+    names_ = [v["pt"] for v in vals if is_point(v)]
+    if rule == "c.I10":
+        out.append({names_[0], names_[1], n})
+    elif rule == "c.I12":
+        out.append({names_[1], names_[2], n})
+    elif rule in ("c.I3", "c.I3.on"):
+        out.append({names_[0], names_[1], n})
+    elif rule in FREE_ON:
+        out.append({vals[FREE_ON[rule][0]]["pt"], n})
+    return out
+
+
+def order_on_line(names_, m):
+    """Points on one straight line, in the order they lie along it."""
+    a = m[names_[0]]
+    far = max(names_, key=lambda n: dist(m[n], a))
+    u = sub(m[far], a)
+    ordered = sorted(names_, key=lambda n: dot(sub(m[n], a), u))
+    return "".join(ordered)
+
+
+def known_on(X, A, B):
+    """Whether the trace knows X, A and B to lie on one straight line."""
+    k = READING.get("known")
+    return k is not None and any({X, A, B} <= L for L in k[1])
 
 
 def between(p, b, q):
     """b strictly between p and q on one straight line."""
     on = collinear(p, b, q)
     if on:
-        _read("order on a line", _gap_deg(min(dist(p, b), dist(q, b))))
+        _read("order on a line", _gap_deg(min(dist(p, b), dist(q, b))), (p, b, q))
     return on and dot(sub(p, b), sub(q, b)) < -EPS
 
 
 def side(p, a, b):
     c = cross(sub(b, a), sub(p, a))
     if abs(c) >= EPS:
-        _read("side of a line", _gap_deg(_off_line(a, b, p)))
+        _read("side of a line", _gap_deg(_off_line(a, b, p)), (a, b, p))
     return 0 if abs(c) < EPS else (1 if c > 0 else -1)
 
 
@@ -343,8 +507,8 @@ def opposite_sides(p, q, a, b):
 
 
 def triangle(p, q, r):
-    # its boundary is the three points on one line, measured as note 61 F4
-    # measures a point off a line
+    # its boundary is the three points on one line, measured by the bend
+    # (note 64 J2)
     return not collinear(p, q, r)
 
 
@@ -357,7 +521,7 @@ def on_ray(e, v, a):
     """E on the ray from V through A (E != V)."""
     on = collinear(v, a, e)
     if on:
-        _read("side of a point", _gap_deg(dist(e, v)))
+        _read("side of a point", _gap_deg(dist(e, v)), (e, v, a))
     return on and dot(sub(a, v), sub(e, v)) > EPS
 
 
@@ -368,14 +532,14 @@ def reading_findings(givens, steps):
     import copy
     vals_of = {f"given:{k}": v for k, v in givens.items()}
     m = {k: tuple(v["at"]) for k, v in givens.items() if is_point(v)}
-    lines = [v["seg"] for v in givens.values() if isinstance(v, dict) and "seg" in v]
+    lines = given_lines(givens)
     out = []
     old = dict(READING)
     READING["scale"] = figure_scale(givens)
     try:
         for st in steps:
-            # the straight lines drawn before the step (note 63 H1)
-            READING["lines"] = [(m[a], m[b]) for a, b in lines if a in m and b in m]
+            vals = None
+            READING["known"] = (dict(m), lines)
             if st.get("kind") != "suppose" and st["rule"] in PRODUCTIONS:
                 vals = []
                 for ref in st["inputs"]:
@@ -394,16 +558,16 @@ def reading_findings(givens, steps):
                             prod["options"](copy.deepcopy(vals))
                     except Exception:
                         pass                           # the replay's other checks report it
-                    for kind, deg in READING["log"]:
-                        if deg < MARGIN_DEG:
+                    for kind, deg, _ in READING["log"]:
+                        if within_margin(deg):
                             out.append(f"step {st['id']} ({st['rule']}) reads {kind} {deg:.3f}° from its boundary")
                     READING["log"] = None
             vals_of[f"step:{st['id']}"] = r = st["result"]
             if st.get("kind") != "suppose":
                 if is_point(r):
                     m[r["pt"]] = tuple(r["at"])
-                if isinstance(r, dict) and ("seg" in r or "ray" in r):
-                    lines.append(r.get("seg") or r.get("ray"))
+                for L in step_lines(st["rule"], [v for v in (vals or []) if v is not None], r):
+                    add_line(lines, L)
     finally:
         READING.update(old)
     return out
@@ -623,7 +787,18 @@ def _area_split_quad(v):
     # a cut joins two points of the boundary that are not on one side: its
     # middle lies strictly inside the (convex) figure
     mid = ((xy(p)[0] + xy(q)[0]) / 2, (xy(p)[1] + xy(q)[1]) / 2)
-    assert {side(mid, P[i], P[(i + 1) % n]) for i in range(n)} == sgn, "the cut lies along a side"
+    # the reading is that the cut runs inside the figure; its boundary is the
+    # cut along a side, both ends on that side's line, so it is measured by
+    # the end farther from the line (the midpoint is only the test)
+    log, READING["log"] = READING["log"], None
+    try:
+        inside = {side(mid, P[i], P[(i + 1) % n]) for i in range(n)} == sgn
+    finally:
+        READING["log"] = log
+    for i in range(n):
+        a, b = P[i], P[(i + 1) % n]
+        _read("a cut inside the figure", _gap_deg(max(_off_line(a, b, xy(p)), _off_line(a, b, xy(q)))), (a, b, xy(p), xy(q)))
+    assert inside, "the cut lies along a side"
     # walk the boundary from p to q and back
     def walk(w1, pt1, w2, pt2):
         out = [pt1["pt"]]
@@ -765,6 +940,7 @@ def _subst_options(v):
     of the second fact may be the one put out, so the learner says which by the
     result written; every reading that applies is an option."""
     f, g = one_fact(v[0]), one_fact(v[1])
+    assert f is not None and f[0] in ("=", ">"), "equals stand for equals in an equation or an inequality"
     x, y = eq_sides_of(g)
     opts = []
     for X, Y in ((x, y), (y, x)):
@@ -1043,7 +1219,8 @@ def _I8(v):
 
 def line_fact(c, b, d):
     """A positional fact: C, B, D in one straight line, B between C and D
-    (note 52). Only ever an input as a supposed fact inside a scope."""
+    (note 52). An input as a supposed fact inside a scope, or as a given:
+    the statement's or the snap's stated straight line (note 61 F2)."""
     return ["line", c + b + d]
 
 
@@ -1052,9 +1229,10 @@ POSITIONAL_FACTS = {"line"}
 
 def _I13(v):
     """I.13: AB standing on CD at B (C, B, D in one straight line): the angles
-    ABC, ABD together equal two right angles. A fifth input, the supposed fact
-    that C, B, D are in one straight line, stands for reading it off the figure
-    (note 52; check.py admits it only as a scope's supposition)."""
+    ABC, ABD together equal two right angles. A fifth input, the fact that C,
+    B, D are in one straight line, is a scope's supposition (note 52) or a
+    given; without it the straight line is one the trace knows (a given or a
+    construction's, note 61 F2) and its order is read off the figure."""
     a, b, c, d = v[:4]
     A, B, C, D = names(v[:4])
     if len(v) == 5:
@@ -1597,12 +1775,17 @@ reg("g.state", "execute", arity=None, run=_state, gesture="state")
 def _sector(v):
     """Where a straight line BY from B falls among the straight lines BX1, ...,
     BXk drawn from B in order round it: on one of them ("BXj") or inside the
-    angle of two in turn ("XjBXj+1", the last with the first). Inputs B, Y, X1..Xk."""
-    B, Y, *X = v
-    assert len(X) >= 2 and all(is_point(p) for p in v)
+    angle of two in turn ("XjBXj+1", the last with the first). Inputs B, Y,
+    X1..Xk, then the stated data: BY is on BXj only by a datum (note 61
+    F1-F2)."""
+    pts_, data = _split_data(v)
+    B, Y, *X = pts_
+    assert len(X) >= 2
     b, y = xy(B), xy(Y)
     for i, x in enumerate(X):
         if on_ray(y, b, xy(x)):
+            assert _stated_on(data, x["pt"], B["pt"], Y["pt"]), \
+                f"B{Y['pt']} on B{x['pt']} is an exact relation: it is read only from a stated datum (note 61 F1)"
             return B["pt"] + x["pt"]
     for i, x in enumerate(X):
         z = X[(i + 1) % len(X)]
@@ -1618,8 +1801,10 @@ def _I32_cor1(v):
     n = len(v)
     assert n >= 3 and all(is_point(p) for p in v)
     m = [xy(p) for p in v]
-    turns = [cross(sub(m[(i + 1) % n], m[i]), sub(m[(i + 2) % n], m[(i + 1) % n])) for i in range(n)]
-    assert all(t > EPS for t in turns) or all(t < -EPS for t in turns), "not a figure without re-entrant angles"
+    # each corner turns the same way: a side of a line, read with its measure
+    # (note 64 J2; trace review 9 M4)
+    turns = [side(m[(i + 2) % n], m[i], m[(i + 1) % n]) for i in range(n)]
+    assert all(t > 0 for t in turns) or all(t < 0 for t in turns), "not a figure without re-entrant angles"
     N = names(v)
     inner = [ang(N[i - 1], N[i], N[(i + 1) % n]) for i in range(n)]
     return eq(inner + ["R"] * 4, ["R"] * (2 * n))
@@ -1638,14 +1823,52 @@ def _between(v):
     raise AssertionError("no line lies between the other two")
 
 
+def _split_data(v):
+    """A recognition's inputs: its points, then the stated data it reads (note
+    61 F2), which are facts."""
+    k = next((i for i, x in enumerate(v) if not is_point(x)), len(v))
+    data = v[k:]
+    assert all(is_fact(f) for f in data), "a recognition's data are facts"
+    return v[:k], data
+
+
+def _stated_on(data, X, A, B):
+    """Whether a stated datum puts the point X on the straight line AB."""
+    return any(f[0] == "line" and {X, A, B} <= set(f[1]) for f in data)
+
+
+def incident(data, X, A, B, read=True):
+    """Whether the point X lies on the straight line AB. An exact relation, so
+    it is read only from a stated datum or the letters (note 61 F1-F2): a
+    figure that shows it with no datum stating it is refused, and a datum the
+    figure does not bear out is false."""
+    if X["pt"] in (A["pt"], B["pt"]):
+        return True
+    st = _stated_on(data, X["pt"], A["pt"], B["pt"]) or known_on(X["pt"], A["pt"], B["pt"])
+    # where the answer is the incidence itself, its distance from the line is
+    # the reading; where another reading has it for its boundary (`read`
+    # false: the order of a meeting point), that one is measured
+    log, READING["log"] = READING["log"], (READING["log"] if read else None)
+    try:
+        on = collinear(xy(A), xy(B), xy(X))
+    finally:
+        READING["log"] = log
+    if st:
+        assert on, f"the datum puts {X['pt']} on {A['pt']}{B['pt']}, false in the figure"
+    else:
+        assert not on, f"{X['pt']} on {A['pt']}{B['pt']} is an exact relation: it is read only from a stated datum (note 61 F1)"
+    return st
+
+
 def _on_line(v):
     """Which of the listed straight lines a point X lies on. Inputs X, then
-    the two ends of each line; result the line, e.g. "AB", the lines joined
-    by "+" when X is on several, or "none"."""
-    X, *ends = v
-    assert is_point(X) and ends and len(ends) % 2 == 0 and all(is_point(p) for p in ends)
-    on = [a["pt"] + b["pt"] for a, b in zip(ends[::2], ends[1::2])
-          if collinear(tuple(a["at"]), tuple(b["at"]), tuple(X["at"]))]
+    the two ends of each line, then the stated data; result the line, e.g.
+    "AB", the lines joined by "+" when X is on several, or "none". X is on a
+    line only by a stated datum or by its letters (note 61 F1-F2)."""
+    pts_, data = _split_data(v)
+    X, *ends = pts_
+    assert is_point(X) and ends and len(ends) % 2 == 0
+    on = [a["pt"] + b["pt"] for a, b in zip(ends[::2], ends[1::2]) if incident(data, X, a, b)]
     return "+".join(on) if on else "none"
 
 
@@ -1715,20 +1938,26 @@ def _meets(v):
     """Where the straight line through P and K, drawn as far as need be, meets
     the straight line CD: between P and K, beyond K, beyond P, or at P or K
     itself; and between C and D, beyond D, beyond C, or at C or D. Inputs P,
-    K, C, D; result e.g. "beyond K, between C and D". A meeting at a point
-    already drawn is that point, named once (note 59 D3, note 60)."""
-    P_, K, C, D = v
-    assert all(is_point(p) for p in v)
-    p, k, c, d = (xy(x) for x in v)
+    K, C, D, then the stated data; result e.g. "beyond K, between C and D". A
+    meeting at a point already drawn is that point, named once (note 59 D3,
+    note 60), and is read only from a datum that puts it on the other line
+    (note 61 F1-F2)."""
+    pts_, data = _split_data(v)
+    P_, K, C, D = pts_
+    p, k, c, d = (xy(x) for x in pts_)
     u, w = sub(k, p), sub(d, c)
     den = cross(u, w)
     assert abs(den) > EPS, "the lines are parallel"
+    # where the lines meet turns on whether they are parallel: the angle
+    # between them is the reading's distance from that boundary (note 64 J2)
+    _read("two lines meet", math.degrees(math.asin(min(1.0, abs(den) / (math.hypot(*u) * math.hypot(*w))))), (p, k, c, d))
     s_ = cross(sub(c, p), w) / den
     at = (p[0] + s_ * u[0], p[1] + s_ * u[1])
     # a meeting at an end is read from the end lying on the other line, which
     # holds where the lines cross at a small angle (trace review 6 S1)
-    return (f"{_place_on(at, p, k, P_['pt'], K['pt'], collinear(c, d, p), collinear(c, d, k))}, "
-            f"{_place_on(at, c, d, C['pt'], D['pt'], collinear(p, k, c), collinear(p, k, d))}")
+    on = lambda X, A, B: incident(data, X, A, B, read=False)
+    return (f"{_place_on(at, p, k, P_['pt'], K['pt'], on(P_, C, D), on(K, C, D))}, "
+            f"{_place_on(at, c, d, C['pt'], D['pt'], on(C, P_, K), on(D, P_, K))}")
 
 
 def _places(A, B):
@@ -1742,24 +1971,34 @@ def meets_options(Pn, Kn, Cn, Dn):
             if not (a.startswith("at ") and b.startswith("at ") and a != b)]
 
 
-reg("rec.meets", "recognize", arity=4, run=_meets)
+reg("rec.meets", "recognize", arity=None, run=_meets)
 
 
 def _foot_place(v):
     """Where the perpendicular from P on the straight line AB will fall: between
     A and B, beyond B, beyond A, or at A or B itself (note 60: a foot at a
-    point already drawn is that point, named once). Inputs P, A, B."""
-    p, a, b = v
-    assert all(is_point(x) for x in v)
+    point already drawn is that point, named once). Inputs P, A, B, then the
+    stated data. The foot is at A only where a datum gives the angle PAB right
+    (note 61 F1-F2)."""
+    pts_, data = _split_data(v)
+    p, a, b = pts_
     assert not collinear(xy(p), xy(a), xy(b)), "the point is on the line"
-    return _place_on(_foot(xy(p), xy(a), xy(b)), xy(a), xy(b), a["pt"], b["pt"])
+    given = [norm(f) for f in data]
+    at = {}
+    for x, y in ((a, b), (b, a)):
+        st = eq([ang(p["pt"], x["pt"], y["pt"])], ["R"]) in given
+        f = _foot(xy(p), xy(a), xy(b))
+        assert st == same_place(f, xy(x)), (f"the datum gives the angle at {x['pt']} right, false in the figure" if st else
+                                             f"a foot at {x['pt']} is an exact relation: it is read only from a stated datum (note 61 F1)")
+        at[x["pt"]] = st
+    return _place_on(_foot(xy(p), xy(a), xy(b)), xy(a), xy(b), a["pt"], b["pt"], at[a["pt"]], at[b["pt"]])
 
 
 def foot_options(An, Bn):
     return _places(An, Bn)
 
 
-reg("rec.foot", "recognize", arity=3, run=_foot_place)
+reg("rec.foot", "recognize", arity=None, run=_foot_place)
 reg("rec.sector", "recognize", arity=None, run=_sector)
 
 
@@ -1805,8 +2044,8 @@ def _tool_point(v, r, want, rule=None):
         at, facts = want(v, r["pt"])
     except AssertionError:
         return False
-    if not named_once(r["pt"], tuple(r["at"]), m):
-        return False                         # one name, one place (note 60)
+    if not new_place(r["pt"], tuple(r["at"]), m):
+        return False                         # one name, one place (note 61 F3)
     placed = free_place_ok(rule, v, at, tuple(r["at"])) if rule in FREE_ON else dist(tuple(r["at"]), at) < 1e-6
     return placed and sorted(map(str, r["facts"])) == sorted(map(str, facts))
 
@@ -1833,7 +2072,6 @@ def _want_I12(v, n):
     assert not collinear(xy(p), xy(a), xy(b)), "I.12: the point is off the line"
     at = _foot(xy(p), xy(a), xy(b))
     P_, A, B = p["pt"], a["pt"], b["pt"]
-    # a foot at A or B is that point, named once (note 60; named_once)
     return at, [eq([ang(P_, n, B if same_place(at, xy(a)) else A)], ["R"])]
 
 
@@ -2304,8 +2542,8 @@ def _held(rule, fn, many=False):
 
 def _held_want(rule, fn):
     """A construction held to its ports. Where its point may stand is one
-    rule, `named_once`, which the step builder, the tools' check, the replay
-    and the search apply alike (trace review 6 M2; note 60)."""
+    rule, `new_place`, which the step builder, the tools' check, the replay
+    and the search apply alike (trace review 6 M2; note 61 F3)."""
     def want(vals, name):
         out = {}
 
@@ -2351,11 +2589,25 @@ def norm(f):
         return par(f[1], f[2])
     if k in ("sq", "pg", "rh"):
         return [k, fig_name(k, f[1])]
+    if k == "line":
+        c, b, d = f[1]
+        c, d = sorted((c, d))
+        return line_fact(c, b, d)
     return f
 
 
 def _case(spec, params):
-    """A hand-written list of facts, or {"by": param, "cases": {value: list}}."""
+    """A hand-written list of facts, or {"by": param, "cases": {value: list}},
+    or {"base": spec, "stated": param}: the base facts and, for each entry of
+    the parameter, the straight line it names ("AEB": A, E, B in one straight
+    line, E between them). The snap writes that parameter: it is the datum
+    the problem states where the figure is on an exact relation (note 61 F2,
+    F4)."""
+    if isinstance(spec, dict) and ("stated" in spec or "lines" in spec):
+        # "lines": the points the statement puts on one straight line (note 61
+        # F2: a given point on a given line is a datum, trace review 9 S6)
+        return (list(_case(spec.get("base", []), params)) + [["line", x] for x in params.get(spec.get("stated"), [])]
+                + [["line", x] for x in _case(spec.get("lines", []), params)])
     if isinstance(spec, dict) and "by" in spec:
         v = params[spec["by"]]
         keys = [str(v).lower()] + ([str(int(v))] if isinstance(v, float) and v.is_integer() else [])
@@ -2484,7 +2736,7 @@ def _renamed(f, ren):
         return [f[0], [_renamed_term(t, ren) for t in f[1]], [_renamed_term(t, ren) for t in f[2]]]
     if isinstance(f, list) and f and f[0] == "par":
         return ["par", "".join(ren.get(c, c) for c in f[1]), "".join(ren.get(c, c) for c in f[2])]
-    if isinstance(f, list) and f and f[0] in ("sq", "pg", "rh"):
+    if isinstance(f, list) and f and f[0] in ("sq", "pg", "rh", "line"):
         return [f[0], "".join(ren.get(c, c) for c in f[1])]
     if isinstance(f, list):
         return [_renamed(x, ren) for x in f]
@@ -2542,8 +2794,13 @@ def _family_check(g, params, r, family=None, steps=None):
     if family is None or steps is None or "goal" in g:
         return False
     gren = _given_names(family, g)
-    hyp = sorted(map(str, (norm(f) for f in _renamed(_case(family.get("hyp", []), params), gren))))
-    given = sorted(str(v) for v in g.values() if is_fact(v) or (isinstance(v, list) and v and is_fact(v[0])))
+    def key(f):
+        # a straight line's points are its datum; their order along it is
+        # co-exact, read off the figure (note 61 F1)
+        return str(["line", "".join(sorted(f[1]))]) if is_fact(f) and f[0] == "line" else str(f)
+    hyp = sorted(key(norm(f)) for f in _renamed(_case(family.get("hyp", []), params), gren)
+                 if not (is_fact(f) and f[0] == "line" and len(set(norm(f)[1])) < len(norm(f)[1])))
+    given = sorted(key(v) for v in g.values() if is_fact(v) or (isinstance(v, list) and v and is_fact(v[0])))
     if hyp != given:
         return False
     named = _constructed_names(family, g, steps)
@@ -2744,8 +3001,7 @@ def _figure_findings(givens, steps):
             # a step a learner does not take (trace review 5 S1, review 6 M3)
             out.append(f"step {st['id']} joins {r['seg']}, which is already drawn")
         if is_point(r):
-            ok = named_once(r["pt"], tuple(r["at"]), m) if st["rule"] in WANT else \
-                r["pt"] not in m and place_of(tuple(r["at"]), m) is None
+            ok = new_place(r["pt"], tuple(r["at"]), m)
             if not ok:
                 out.append(f"step {st['id']} ({st['rule']}) puts {r['pt']} at the place of {place_of(tuple(r['at']), m) or r['pt']}")
             m[r["pt"]] = tuple(r["at"])
@@ -2789,7 +3045,7 @@ def dead_produces(givens, steps):
     return out
 
 
-def figure_findings(givens, steps):
+def figure_findings(givens, steps, family=None):
     """The replay's figure checks: the lines facts speak of are drawn, one
     name for one place, no join of a line already drawn, and no line produced
     that nothing uses beyond its end. The step builder refuses the same, so
@@ -2797,8 +3053,14 @@ def figure_findings(givens, steps):
     out = _figure_findings(givens, steps) + [
         f"step {k} produces a straight line nothing uses beyond its end" for k in dead_produces(givens, steps)]
     # no reading within the margin of its boundary (note 62 G2), as the
-    # builder refuses
-    out += reading_findings(givens, steps)
+    # builder refuses, at the scale the family's box sets (note 63 H5)
+    old = dict(BOX)
+    if family is not None:
+        BOX.update(scale=family.get("scale"))
+    try:
+        out += reading_findings(givens, steps)
+    finally:
+        BOX.update(old)
     # a supposition's argument has its own figure: the builder's refusals hold
     # there too (trace review 7 M2)
     for st in steps:
@@ -2820,8 +3082,7 @@ def _builder_refusals(givens, steps):
                 and _covered(m, objs, *r["seg"]):
             out.append(f"step {st['id']} joins {r['seg']}, which is already drawn")
         if is_point(r):
-            ok = named_once(r["pt"], tuple(r["at"]), m) if st["rule"] in WANT else \
-                r["pt"] not in m and place_of(tuple(r["at"]), m) is None
+            ok = new_place(r["pt"], tuple(r["at"]), m)
             if not ok:
                 out.append(f"step {st['id']} ({st['rule']}) puts {r['pt']} at the place of {place_of(tuple(r['at']), m) or r['pt']}")
             m[r["pt"]] = tuple(r["at"])
