@@ -39,6 +39,9 @@ export const HOLD_CAP_POWER_LOWER = 0.25;
 /** sourced: Note 49 rotation bound: the per-incidence gain loss is at most 1/100 for every review interval the certificate covers; the generator checks it against the game curve's certified values in the 49-course-bounds transcript. Source: docs/theory/49-planner-certificates-and-quitting-resolution.md. */
 export const ROTATE_INCIDENCE_BOUND = 0.01;
 
+/** sourced: Note 49 'Which courses can use the continuation': every initially learned memory needs stability at least 1/20 for the prefix continuation; the game-curve check starts its cells at a = 0.05. Source: docs/theory/49-planner-certificates-and-quitting-resolution.md. */
+export const PREFIX_STABILITY_FLOOR = 0.05;
+
 /** provisional: PROVISIONAL (game/README.md choice 5). Discount per day, chosen so the mean horizon 1/delta equals note 10's 180-day evaluation; no result derives it (note 45 open; decision 'Lesson offers, pass rules, the base and standard durations follow notes 41–44': provisional). Source: docs/decisions.md. */
 export const DELTA = 1 / 180;
 
@@ -110,6 +113,18 @@ export const ROTATE_CERTIFIED_PERIOD = 6;
 
 /** derived: note 49 rotation bound: 1 / the per-incidence bound. From ROTATE_INCIDENCE_BOUND. */
 export const ROTATE_INCIDENCE_SCALE = 100;
+
+/** derived: note 49 Q1 prefix continuation, game curve: price per capped frame (node-days), upper bound, asserted and printed by verify_prefix_table (docs/theory/certificates/runs/49-course-bounds.out). */
+export const PREFIX_FRAME_COST = 6.683586744148243e-05;
+
+/** derived: note 49 Q1 prefix continuation, game curve: mean number of frames, upper bound, asserted and printed by verify_prefix_table (docs/theory/certificates/runs/49-course-bounds.out). */
+export const PREFIX_MEAN_FRAMES = 4359.862605720502;
+
+/** derived: note 49 Q1 prefix continuation, game curve: initial potential from the floor, upper bound, asserted and printed by verify_prefix_table (docs/theory/certificates/runs/49-course-bounds.out). */
+export const PREFIX_V_FLOOR = 9.774253254717213;
+
+/** derived: note 49 Q1 prefix continuation, game curve: initial potential from a lesson, upper bound, asserted and printed by verify_prefix_table (docs/theory/certificates/runs/49-course-bounds.out). */
+export const PREFIX_V_LESSON = 1.7629188051228863;
 
 export const TUNING = {
   /** provisional: PROVISIONAL (derived from provisional TUNING.storeBuildings). theory/13: a full storehouse plus the freed share covers exactly a second building. From TUNING.storeBuildings. */
