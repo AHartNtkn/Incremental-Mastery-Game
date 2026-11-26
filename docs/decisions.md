@@ -1869,3 +1869,15 @@ Residual (W9): a runner image change could break 1.10.14 the same way. That show
 **Governs:** interfaces/src/engine/gates.ts
 
 **Licenses:** `interfaces/src/engine/gates.ts`, `interfaces/src/engine/gates.test.ts`
+
+## 2026-11-26. Compiled items take their offers from the display; until then the gate report says so
+
+**Who:** Claude (thread: Build the item compiler and gates stages), by theory/69 on tool review 1 F3
+
+**What.** Theory 69 §4 is the rule for compiled items. Offers come from the display: every legal binding of visible carriers to a step type's ports, each with every response of its template. The verdict alone uses the traces, and an untraced but production-correct act is refused there (§7.16 rule 11). A wrong act sets the product it expresses: kept in a test, shown then refused in a lesson. The counts and the route search cover that space. The compiler follows it once port sorts, a production evaluator and the templates' pick and drop laws exist as data (theory 69 §5). Until then the gates stage's report.md states that G10, G12 and G14 ran on the trace-restricted move space.
+
+**Why.** Review 1 F3: the compiled item bound each offer's operands to a trace step and set no product on a wrong act, against §7.18 rule 7(b) and (c). Theory 69 settles the apparent conflict with §7.16 rule 11 (refusal is a verdict, not a guard on the offer) and finds the inputs the construction needs. Reporting the residual where each gate reports is W9.
+
+**Governs:** interfaces/scripts/run_gates.ts
+
+**Licenses:** `interfaces/scripts/run_gates.ts`

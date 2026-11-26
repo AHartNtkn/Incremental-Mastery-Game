@@ -100,9 +100,14 @@ family's carriers and run on one catalog":
   `Session` or quoted mode name. gates.test.ts plants each leak, including
   review 3's destructured and computed `mode:` keys. Measured: 40 of 40
   grade 4 items pass G2 on the merged catalog.
-- F3 (wrong acts make no product; offers name the trace step), F4
-  (direction text, `args[0]` carries the result) and F5 (not yet run
-  through the pipeline) are still open.
+- F3: settled in [theory 69](../theory/69-compiled-offers-and-wrong-acts-resolution.md).
+  Offers must come from the display: every legal binding, with every
+  response. The verdict alone uses the traces, and a wrong act sets the
+  product it expresses. The compiler follows it once three inputs exist:
+  port sorts per production, a production evaluator, and the pick and drop
+  laws as data (§5). Until then report.md states that G10, G12 and G14 ran
+  on the trace-restricted move space.
+- F5 (not yet run through the pipeline) is still open.
 
 ## 2. Governing text
 
