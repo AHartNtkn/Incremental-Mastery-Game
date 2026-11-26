@@ -2161,6 +2161,10 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
     lower worst-case count of inspected items at every required commit
     (the durations box's shared operators, a positive search slope);
     (v) a chart cell's tray offers the cell's declared language, 0–9.*
+    *Amended by [note 81](81-learning-cost-in-template-selection-resolution.md)
+    (adopted 2026-11-26): (vi) the last criterion before the canonical
+    tie-break is the smallest number of distinct response carriers in
+    the whole build, each counted once.*
 12. **Certify the whole declared parameter set.** Sampled seeds prove
     nothing about Θ. Enumerate a finite Θ; for an infinite Θ give finitely
     many cells covering Θ with a bidirectional replay correspondence per

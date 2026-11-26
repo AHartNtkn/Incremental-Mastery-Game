@@ -2578,3 +2578,13 @@ Residual (W9), added to that of "A review answers its declared question; other f
 **Why.** Note 80 (docs/theory/80-response-carriers-per-item-resolution.md): under note 79 the zero types were typed in all 12 families (177 bank commits) inside otherwise dragged charts, and tray against board tied under rule 11. Passed theory review 3 (docs/reviews/theory/80-response-carriers-review-3.md). Implementation: grade4-tools (tray language in TRANSLATE.md §1 and the record; rule 6 in the selection). Open: whether rule 11 counts interface rules to learn (note 81), which decides the carry case.
 
 **Governs:** note 15 §7.18 rule 11; content/grade4/TRANSLATE.md §1; the grade 4 record's template selection
+
+## 2026-11-26. Template selection breaks remaining ties by the fewest response carriers in the build
+
+**Who:** Claude (common-sense review thread), from note 81 after theory reviews 1-2
+
+**What.** Note 81's rule 7 is adopted (pointer under note 15 §7.18 rule 11 (vi)). The last criterion of rule 11, before the canonical tie-break, is the smallest C, the number of distinct response carriers in the whole build, each counted once (an interface rule is learned once). Under it the carry case is pv.ones on the 0-9 tray and pv.tens on its board (rule 6 still decides pv.tens). A per-rule learning time that could place the criterion above rule 6 is an optional ask, which exits at A2 until the course plan counts carrying-column commits.
+
+**Why.** Note 81 (docs/theory/81-learning-cost-in-template-selection-resolution.md): under notes 78-80 tray and board tied for pv.ones and the canonical tie-break decided it; cognitive complexity theory (Bovair, Kieras and Polson 1990) gives the direction that each distinct rule costs learning time before practice. Passed theory review 2 (docs/reviews/theory/81-learning-cost-review-2.md). Implementation: grade4-tools (rule 7 in the record's template selection).
+
+**Governs:** note 15 §7.18 rule 11; the grade 4 record's template selection

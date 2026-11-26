@@ -1,6 +1,6 @@
 # 81. Learning cost in template selection: time before practice
 
-**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/81-learning-cost-review-1.md) (JJ1–JJ3), awaiting re-review. Governs: whether and where note 15 §7.18 rule 11 counts the interface rules a player must learn (notes 78 §6, 79 §6, 80 §3.3). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** adopted rule (decision 2026-11-26 "Template selection breaks remaining ties by the fewest response carriers in the build", after [review 1](../reviews/theory/81-learning-cost-review-1.md) and [review 2](../reviews/theory/81-learning-cost-review-2.md)). Governs: whether and where note 15 §7.18 rule 11 counts the interface rules a player must learn (notes 78 §6, 79 §6, 80 §3.3).
 
 2026-11-26. Claude's research. Procedure only. Opened from note 80
 §3.3. Notes 78 §6 item 4 and 79 §6 point here for time before practice.
@@ -106,7 +106,7 @@ search as faster, a time advantage the box does price.
 
 ## 4. Result
 
-1. **Proposed rule 7.** As the last criterion of rule 11, before the
+1. **Rule 7.** As the last criterion of rule 11, before the
    canonical tie-break: the smallest C, the number of distinct response
    carriers in the whole build.
 2. **The carry case under it:** `pv.ones` on the tray, `pv.tens` on its
@@ -131,5 +131,7 @@ search as faster, a time advantage the box does price.
 
 ## 5. Status
 
-Ready for re-review: proposed rule 7, counted over the build (§3), and
-the carry case under it, with `pv.ones` on the tray (§4).
+Adopted 2026-11-26 after review 2: rule 7, counted over the build (§3),
+and the carry case under it, with `pv.ones` on the tray (§4). The
+pointer is under note 15 §7.18 rule 11 (vi). The optional ask stays at
+its A2 exit until the course plan can count carrying columns.
