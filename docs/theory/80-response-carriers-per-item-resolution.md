@@ -69,15 +69,17 @@ the cell's place is the method's own object, named by the trace's
 reasons ("keep the 0 in the tens", "goes to the hundreds"). So the table
 at each cell implements exactly the cell's production.
 
-**Where this stands.** If it holds, it makes the board build infeasible
-under rule 7(b) for any family with more than one board type in its
-chart, and the tray wins without a new criterion. Its weak point is
-what counts as "the alternatives at a commit". Read per board, each
-board's table is exact, and the board choice is only an act that
-decodes to another production, like a tile dropped in the wrong cell. The
-argument needs the resolution of problem 38's definition of the
-alternative table at a context (§3 there) checked against both readings.
-That is the next step here.
+**Checked against the source: this route fails.** The resolution of
+problem 38 §3 item 2 defines the table per binding: "On each legal
+binding the correct acts must implement exactly the registered
+production …; wrong acts must set the product they express and receive
+the registered error treatment." Read that way, the correct acts at a
+binding are the drops on the step's own board, and each implements
+exactly its production. A drop on another board is a wrong act that
+expresses another production, which the text allows. A tile dropped in
+the wrong cell is the same kind of act. So the board build passes rule
+7(b), and choosing a board poses no decision the rule counts. The extra
+choice is real, but rule 7 does not price it. Routes in §3 remain.
 
 ## 3. The other two routes, if §2 fails
 
@@ -90,12 +92,27 @@ That is the next step here.
   extraneous material, and every board here is functional, so it does
   not apply as stated. A source is to be found, or this becomes an ask
   by `procedure/ask.py`.
-- **The tray's declaration (§1).** A reason to declare the tray as a
-  chart cell's language, 0–9, rather than the union of R_T, would come
-  from rule 6's own grounds: the instrument offers what the writing
-  surface accepts. Whether that ground is sourced is open.
+- **The tray's declaration (§1), worked.** Grade 4 already declares a
+  chart cell's language: the chart-field holds "one digit per place"
+  (TRANSLATE.md §1), so a cell accepts 0 to 9. A field's response set is
+  its declared language, not R_T (TRANSLATE.md §1, the blind law). The
+  tray places a value into the same cell, so by the same convention its
+  tiles are the cell's language, 0 to 9. The union of R_T in note 79
+  §2.1 had no rule-6 ground of its own. This is a reason that does not
+  depend on the result, and rule 6 allows it.
+
+  Consequences: the zero types become feasible on the tray in every
+  family, and rule 11's "most target types assigned a drag" selects it
+  for them, so no 0 is typed. `pv.add_ten` (10 to 19) does not fit a
+  one-digit cell and keeps its board. For `pv.ones`, `pv.tens` and
+  `pv.digit_up` the tie with the board remains, so the canonical
+  tie-break still decides there. Ranking e on the 0–9 tray is unchanged
+  (note 78 rule 4 counts only R_T). Feasibility under the declared law
+  becomes 1 − 1/10 = 0.9.
 
 ## 4. Status
 
-In progress. §1 is measured, and §2's argument is stated with its weak
-point.
+In progress. §1 is measured. §2's route fails under the resolution of
+problem 38 §3. §3 gives the tray a declared 0–9 language, which settles
+FF1's failing case. The tie for `pv.ones`, `pv.tens` and `pv.digit_up`
+waits on a source that prices the number of response carriers.
