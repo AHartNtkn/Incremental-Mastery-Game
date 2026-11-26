@@ -1,0 +1,431 @@
+{
+ "id": "ont1875_7",
+ "family": "isosceles_least_perimeter",
+ "item": "ONT-2C 1875 7",
+ "params": {
+  "AC": 0.5,
+  "height": 0.3,
+  "D_offset": 0.25,
+  "turn_deg": 0
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.1875,
+    0.35
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.6875,
+    0.35
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.4375,
+    0.65
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.6875,
+    0.65
+   ]
+  },
+  "sAC": {
+   "seg": "AC"
+  },
+  "sAB": {
+   "seg": "AB"
+  },
+  "sBC": {
+   "seg": "BC"
+  },
+  "sAD": {
+   "seg": "AD"
+  },
+  "sDC": {
+   "seg": "CD"
+  },
+  "sBD": {
+   "seg": "BD"
+  },
+  "h1": [
+   "=",
+   [
+    "s:AB"
+   ],
+   [
+    "s:BC"
+   ]
+  ],
+  "h2": [
+   "par",
+   "AC",
+   "BD"
+  ],
+  "goal": [
+   ">",
+   [
+    "s:AD",
+    "s:CD"
+   ],
+   [
+    "s:AB",
+    "s:BC"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "reflect",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.produce",
+     "inputs": [
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "ray": [
+       "A",
+       "B"
+      ]
+     },
+     "reason": "produce AB beyond B"
+    },
+    {
+     "id": "s2",
+     "rule": "c.I3",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:A",
+      "given:B"
+     ],
+     "result": {
+      "pt": "E",
+      "at": [
+       0.6875,
+       0.95
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:AB"
+        ],
+        [
+         "s:BE"
+        ]
+       ]
+      ]
+     },
+     "reason": "from AB produced cut off BE equal to AB"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "given:D",
+      "step:s2"
+     ],
+     "result": {
+      "seg": "DE"
+     },
+     "reason": "join DE"
+    },
+    {
+     "id": "s4",
+     "rule": "I.29.ext",
+     "inputs": [
+      "given:h2",
+      "given:B",
+      "given:D",
+      "given:A",
+      "given:C",
+      "given:B",
+      "given:A",
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAC"
+      ],
+      [
+       "a:DBE"
+      ]
+     ],
+     "reason": "BD is parallel to AC and AE falls on them: the exterior angle EBD equals the interior opposite angle BAC"
+    },
+    {
+     "id": "s5",
+     "rule": "I.29.alt",
+     "inputs": [
+      "given:h2",
+      "given:D",
+      "given:B",
+      "given:C",
+      "given:A",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ACB"
+      ],
+      [
+       "a:CBD"
+      ]
+     ],
+     "reason": "BD is parallel to AC and BC falls on them: the alternate angles DBC and BCA are equal"
+    },
+    {
+     "id": "s6",
+     "rule": "I.5",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ACB"
+      ],
+      [
+       "a:BAC"
+      ]
+     ],
+     "reason": "AB equals BC, so the angles at the base AC of the triangle ABC are equal"
+    },
+    {
+     "id": "s7",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s4",
+      "step:s6"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ACB"
+      ],
+      [
+       "a:DBE"
+      ]
+     ],
+     "reason": "so the angle EBD equals the angle BCA"
+    },
+    {
+     "id": "s8",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s7",
+      "step:s5"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CBD"
+      ],
+      [
+       "a:DBE"
+      ]
+     ],
+     "reason": "and so the angle EBD equals the angle DBC"
+    },
+    {
+     "id": "s9",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s2",
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BC"
+      ],
+      [
+       "s:BE"
+      ]
+     ],
+     "reason": "BE equals AB, which equals BC: so BE equals BC"
+    },
+    {
+     "id": "s10",
+     "rule": "ax.common",
+     "inputs": [
+      "given:B",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BD"
+      ],
+      [
+       "s:BD"
+      ]
+     ],
+     "reason": "BD is a side of both triangles EBD and CBD"
+    },
+    {
+     "id": "s11",
+     "rule": "I.4",
+     "inputs": [
+      "step:s9",
+      "step:s10",
+      "step:s8"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:CD"
+       ],
+       [
+        "s:DE"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BCD"
+       ],
+       [
+        "a:BED"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BDC"
+       ],
+       [
+        "a:BDE"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:BCD"
+       ],
+       [
+        "t:BDE"
+       ]
+      ]
+     ],
+     "reason": "the triangles EBD and CBD have two sides and the included angle equal, so DE equals DC"
+    },
+    {
+     "id": "s12",
+     "rule": "I.20",
+     "inputs": [
+      "given:A",
+      "given:D",
+      "step:s2"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AD",
+       "s:DE"
+      ],
+      [
+       "s:AE"
+      ]
+     ],
+     "reason": "in the triangle ADE, AD and DE together are greater than AE"
+    },
+    {
+     "id": "s13",
+     "rule": "fig.seg_sum",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB",
+       "s:BE"
+      ],
+      [
+       "s:AE"
+      ]
+     ],
+     "reason": "AE is made up of AB and BE"
+    },
+    {
+     "id": "s14",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s12",
+      "step:s13"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AD",
+       "s:DE"
+      ],
+      [
+       "s:AB",
+       "s:BE"
+      ]
+     ],
+     "reason": "so AD and DE together are greater than AB and BE"
+    },
+    {
+     "id": "s15",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s14",
+      "step:s9"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AD",
+       "s:DE"
+      ],
+      [
+       "s:AB",
+       "s:BC"
+      ]
+     ],
+     "reason": "put BC for its equal BE"
+    },
+    {
+     "id": "s16",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s15",
+      "step:s11#0"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AD",
+       "s:CD"
+      ],
+      [
+       "s:AB",
+       "s:BC"
+      ]
+     ],
+     "reason": "put DC for its equal DE: AD and DC together are greater than AB and BC"
+    }
+   ]
+  }
+ ]
+}

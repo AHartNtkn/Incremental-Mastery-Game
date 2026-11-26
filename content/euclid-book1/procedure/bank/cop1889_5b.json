@@ -1,0 +1,174 @@
+{
+ "id": "cop1889_5b",
+ "family": "perpendicular_shortest",
+ "item": "COP-2C 1889-12 Certificate 5b",
+ "params": {
+  "dist": 0.35,
+  "QR": 0.6,
+  "turn_deg": 0
+ },
+ "givens": {
+  "B": {
+   "pt": "B",
+   "at": [
+    -0.01,
+    0.43
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.89,
+    0.43
+   ]
+  },
+  "Q": {
+   "pt": "Q",
+   "at": [
+    0.44,
+    0.43
+   ]
+  },
+  "R": {
+   "pt": "R",
+   "at": [
+    0.74,
+    0.43
+   ]
+  },
+  "P": {
+   "pt": "P",
+   "at": [
+    0.44,
+    0.78
+   ]
+  },
+  "sBC": {
+   "seg": "BC"
+  },
+  "sPQ": {
+   "seg": "PQ"
+  },
+  "sPR": {
+   "seg": "PR"
+  },
+  "h1": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:PQR"
+   ]
+  ],
+  "goal": [
+   ">",
+   [
+    "s:PR"
+   ],
+   [
+    "s:PQ"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "angles",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "I.17",
+     "inputs": [
+      "given:P",
+      "given:Q",
+      "given:R"
+     ],
+     "result": [
+      ">",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:PQR",
+       "a:PRQ"
+      ]
+     ],
+     "reason": "the angles PQR and PRQ of the triangle PQR are together less than two right angles"
+    },
+    {
+     "id": "s2",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s1",
+      "given:h1"
+     ],
+     "result": [
+      ">",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:PRQ"
+      ]
+     ],
+     "reason": "the angle PQR is a right angle"
+    },
+    {
+     "id": "s3",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      ">",
+      [
+       "R"
+      ],
+      [
+       "a:PRQ"
+      ]
+     ],
+     "reason": "take one right angle from both: the angle PRQ is less than a right angle"
+    },
+    {
+     "id": "s4",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s3",
+      "given:h1"
+     ],
+     "result": [
+      ">",
+      [
+       "a:PQR"
+      ],
+      [
+       "a:PRQ"
+      ]
+     ],
+     "reason": "so the angle PQR, a right angle, is greater than the angle PRQ"
+    },
+    {
+     "id": "s5",
+     "rule": "I.19",
+     "inputs": [
+      "step:s4"
+     ],
+     "result": [
+      ">",
+      [
+       "s:PR"
+      ],
+      [
+       "s:PQ"
+      ]
+     ],
+     "reason": "the greater angle has the greater side opposite it: PR is greater than PQ"
+    }
+   ]
+  }
+ ]
+}

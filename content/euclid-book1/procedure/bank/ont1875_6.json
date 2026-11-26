@@ -1,0 +1,456 @@
+{
+ "id": "ont1875_6",
+ "family": "parallel_bisects_other_side",
+ "item": "ONT-2C 1875 6",
+ "params": {
+  "Ax": 0.4,
+  "Ay": 0.15,
+  "Bx": 0.15,
+  "By": 0.8,
+  "Cx": 0.85,
+  "Cy": 0.8
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.4,
+    0.15
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.15,
+    0.8
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.85,
+    0.8
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.275,
+    0.475
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.625,
+    0.475
+   ]
+  },
+  "h1": [
+   "=",
+   [
+    "s:AD"
+   ],
+   [
+    "s:BD"
+   ]
+  ],
+  "h2": [
+   "par",
+   "BC",
+   "DE"
+  ],
+  "goal": [
+   "=",
+   [
+    "s:AE"
+   ],
+   [
+    "s:CE"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "parallelogram",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I31",
+     "inputs": [
+      "given:E",
+      "given:A",
+      "given:B",
+      "given:B",
+      "given:C"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       0.5,
+       0.8
+      ],
+      "facts": [
+       [
+        "par",
+        "AB",
+        "EF"
+       ]
+      ]
+     },
+     "reason": "through E draw EF parallel to AB, meeting BC at F"
+    },
+    {
+     "id": "s2",
+     "rule": "def.parallelogram_from",
+     "inputs": [
+      "given:D",
+      "given:B",
+      "step:s1",
+      "given:E",
+      "step:s1",
+      "given:h2",
+      "given:A",
+      "given:C"
+     ],
+     "result": [
+      "pg",
+      "BDEF"
+     ],
+     "reason": "DBFE has its opposite sides parallel, so it is a parallelogram"
+    },
+    {
+     "id": "s3",
+     "rule": "I.34",
+     "inputs": [
+      "step:s2"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:BD"
+       ],
+       [
+        "s:EF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:BF"
+       ],
+       [
+        "s:DE"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:DBF"
+       ],
+       [
+        "a:DEF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BDE"
+       ],
+       [
+        "a:BFE"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:BDE"
+       ],
+       [
+        "t:BEF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:BDF"
+       ],
+       [
+        "t:DEF"
+       ]
+      ]
+     ],
+     "reason": "the opposite sides of the parallelogram DBFE are equal"
+    },
+    {
+     "id": "s4",
+     "rule": "ax.trans",
+     "inputs": [
+      "given:h1",
+      "step:s3#0"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AD"
+      ],
+      [
+       "s:EF"
+      ]
+     ],
+     "reason": "AD and EF both equal DB, so AD equals EF"
+    },
+    {
+     "id": "s5",
+     "rule": "I.29.ext",
+     "inputs": [
+      "step:s1",
+      "given:E",
+      "step:s1",
+      "given:A",
+      "given:B",
+      "given:E",
+      "given:A",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAE"
+      ],
+      [
+       "a:CEF"
+      ]
+     ],
+     "reason": "EF is parallel to AB and AC falls on them: the exterior angle CEF equals the interior opposite angle EAB"
+    },
+    {
+     "id": "s6",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:B",
+      "given:A",
+      "given:E",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAE"
+      ],
+      [
+       "a:DAE"
+      ]
+     ],
+     "reason": "the angle BAE is the angle DAE, since D is on AB"
+    },
+    {
+     "id": "s7",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s5",
+      "step:s6"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CEF"
+      ],
+      [
+       "a:DAE"
+      ]
+     ],
+     "reason": "so the angle CEF equals the angle DAE"
+    },
+    {
+     "id": "s8",
+     "rule": "I.29.ext",
+     "inputs": [
+      "given:h2",
+      "given:D",
+      "given:E",
+      "given:B",
+      "given:C",
+      "given:D",
+      "given:B",
+      "given:A"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ADE"
+      ],
+      [
+       "a:CBD"
+      ]
+     ],
+     "reason": "DE is parallel to BC and AB falls on them: the exterior angle ADE equals the interior opposite angle DBC"
+    },
+    {
+     "id": "s9",
+     "rule": "I.29.ext",
+     "inputs": [
+      "step:s1",
+      "step:s1",
+      "given:E",
+      "given:B",
+      "given:A",
+      "step:s1",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABF"
+      ],
+      [
+       "a:CFE"
+      ]
+     ],
+     "reason": "EF is parallel to AB and BC falls on them: the exterior angle CFE equals the interior opposite angle FBA"
+    },
+    {
+     "id": "s10",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABC"
+      ],
+      [
+       "a:CBD"
+      ]
+     ],
+     "reason": "the angle DBC is the angle ABC, since D is on BA"
+    },
+    {
+     "id": "s11",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "given:C",
+      "given:B",
+      "given:A",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABC"
+      ],
+      [
+       "a:ABF"
+      ]
+     ],
+     "reason": "the angle FBA is the angle CBA, since F is on BC"
+    },
+    {
+     "id": "s12",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s8",
+      "step:s10"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABC"
+      ],
+      [
+       "a:ADE"
+      ]
+     ],
+     "reason": "so the angle ADE equals the angle ABC"
+    },
+    {
+     "id": "s13",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s12",
+      "step:s11"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABF"
+      ],
+      [
+       "a:ADE"
+      ]
+     ],
+     "reason": "and so the angle ADE equals the angle FBA"
+    },
+    {
+     "id": "s14",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s13",
+      "step:s9"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ADE"
+      ],
+      [
+       "a:CFE"
+      ]
+     ],
+     "reason": "and so the angle ADE equals the angle CFE"
+    },
+    {
+     "id": "s15",
+     "rule": "I.26",
+     "inputs": [
+      "step:s7",
+      "step:s14",
+      "step:s4",
+      "given:A",
+      "given:D",
+      "given:E",
+      "given:E",
+      "step:s1",
+      "given:C"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:CF"
+       ],
+       [
+        "s:DE"
+       ]
+      ],
+      [
+       "=",
+       [
+        "s:AE"
+       ],
+       [
+        "s:CE"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:AED"
+       ],
+       [
+        "a:ECF"
+       ]
+      ]
+     ],
+     "reason": "the triangles ADE and EFC have the angles at A and E equal, the angles at D and F equal, and AD equal to EF, the sides opposite equal angles: so AE equals EC"
+    }
+   ]
+  }
+ ]
+}

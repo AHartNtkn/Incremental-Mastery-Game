@@ -1,0 +1,242 @@
+{
+ "id": "ont1873a_8",
+ "family": "midpoints_line_parallel",
+ "item": "ONT-2C 1873 (a) 8",
+ "params": {
+  "Ax": 0.45,
+  "Ay": 0.15,
+  "Bx": 0.15,
+  "By": 0.8,
+  "Cx": 0.85,
+  "Cy": 0.75
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.45,
+    0.15
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.15,
+    0.8
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.85,
+    0.75
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.3,
+    0.475
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.65,
+    0.45
+   ]
+  },
+  "h1": [
+   "=",
+   [
+    "s:AD"
+   ],
+   [
+    "s:BD"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "s:AE"
+   ],
+   [
+    "s:CE"
+   ]
+  ],
+  "goal": [
+   "par",
+   "BC",
+   "DE"
+  ]
+ },
+ "traces": [
+  {
+   "method": "equal_triangles",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "given:E"
+     ],
+     "result": {
+      "seg": "BE"
+     },
+     "reason": "join BE: the triangles ADE and DBE now stand on the halves of AB"
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:C",
+      "given:D"
+     ],
+     "result": {
+      "seg": "CD"
+     },
+     "reason": "join CD: the triangles ADE and EDC now stand on the halves of AC"
+    },
+    {
+     "id": "s3",
+     "rule": "c.I31",
+     "inputs": [
+      "given:E",
+      "given:A",
+      "given:B",
+      "given:B",
+      "given:C"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       0.5,
+       0.775
+      ],
+      "facts": [
+       [
+        "par",
+        "AB",
+        "EF"
+       ]
+      ]
+     },
+     "reason": "through E draw a straight line parallel to AB, meeting BC at F, so that ADE and DBE lie between the same parallels"
+    },
+    {
+     "id": "s4",
+     "rule": "c.I31",
+     "inputs": [
+      "given:D",
+      "given:A",
+      "given:C",
+      "given:B",
+      "given:C"
+     ],
+     "result": {
+      "pt": "G",
+      "at": [
+       0.5,
+       0.775
+      ],
+      "facts": [
+       [
+        "par",
+        "AC",
+        "DG"
+       ]
+      ]
+     },
+     "reason": "through D draw a straight line parallel to AC, meeting BC at G, so that ADE and EDC lie between the same parallels"
+    },
+    {
+     "id": "s5",
+     "rule": "I.38",
+     "inputs": [
+      "given:h1",
+      "step:s3",
+      "given:A",
+      "given:D",
+      "given:D",
+      "given:B",
+      "given:E",
+      "given:E"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ADE"
+      ],
+      [
+       "t:BDE"
+      ]
+     ],
+     "reason": "AD equals DB, on one straight line, and E is on the parallel to AB: the triangles ADE and DBE are equal"
+    },
+    {
+     "id": "s6",
+     "rule": "I.38",
+     "inputs": [
+      "given:h2",
+      "step:s4",
+      "given:A",
+      "given:E",
+      "given:E",
+      "given:C",
+      "given:D",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "t:ADE"
+      ],
+      [
+       "t:CDE"
+      ]
+     ],
+     "reason": "AE equals EC, on one straight line, and D is on the parallel to AC: the triangles ADE and EDC are equal"
+    },
+    {
+     "id": "s7",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s5",
+      "step:s6"
+     ],
+     "result": [
+      "=",
+      [
+       "t:BDE"
+      ],
+      [
+       "t:CDE"
+      ]
+     ],
+     "reason": "both equal the triangle ADE, so the triangles DBE and EDC are equal"
+    },
+    {
+     "id": "s8",
+     "rule": "I.39",
+     "inputs": [
+      "step:s7",
+      "step:s7",
+      "given:D",
+      "given:E",
+      "given:D",
+      "given:E",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      "par",
+      "BC",
+      "DE"
+     ],
+     "reason": "the equal triangles DBE and DCE stand on the same base DE on the same side of it, so they are between the same parallels: DE is parallel to BC"
+    }
+   ]
+  }
+ ]
+}

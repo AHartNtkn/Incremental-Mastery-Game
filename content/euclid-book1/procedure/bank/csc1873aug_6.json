@@ -1,0 +1,302 @@
+{
+ "id": "csc1873aug_6",
+ "family": "square_secant_exceeds_diagonal",
+ "item": "CSC-FA 1873-08 6",
+ "params": {
+  "side": 0.4,
+  "turn_deg": 0,
+  "BE_over_side": 0.6
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.266666667,
+    0.32
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.566666667,
+    0.32
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.566666667,
+    0.62
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.266666667,
+    0.62
+   ]
+  },
+  "E": {
+   "pt": "E",
+   "at": [
+    0.566666667,
+    0.5
+   ]
+  },
+  "F": {
+   "pt": "F",
+   "at": [
+    0.766666667,
+    0.62
+   ]
+  },
+  "sAB": {
+   "seg": "AB"
+  },
+  "sBC": {
+   "seg": "BC"
+  },
+  "sCD": {
+   "seg": "CD"
+  },
+  "sDA": {
+   "seg": "AD"
+  },
+  "sAF": {
+   "seg": "AF"
+  },
+  "sCF": {
+   "seg": "CF"
+  },
+  "h1": [
+   "sq",
+   "ABCD"
+  ],
+  "goal": [
+   ">",
+   [
+    "s:AF"
+   ],
+   [
+    "s:AC"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "angles",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "seg": "AC"
+     },
+     "reason": "join the diagonal AC"
+    },
+    {
+     "id": "s2",
+     "rule": "I.16",
+     "inputs": [
+      "given:A",
+      "given:D",
+      "given:C",
+      "given:F"
+     ],
+     "result": [
+      [
+       ">",
+       [
+        "a:ACF"
+       ],
+       [
+        "a:CAD"
+       ]
+      ],
+      [
+       ">",
+       [
+        "a:ACF"
+       ],
+       [
+        "a:ADC"
+       ]
+      ]
+     ],
+     "reason": "DC of the triangle ADC is produced to F, so the exterior angle ACF is greater than the interior opposite angle ADC"
+    },
+    {
+     "id": "s3",
+     "rule": "def.square",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ADC"
+      ]
+     ],
+     "reason": "ADC is an angle of the square, a right angle"
+    },
+    {
+     "id": "s4",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s2#1",
+      "step:s3"
+     ],
+     "result": [
+      ">",
+      [
+       "a:ACF"
+      ],
+      [
+       "R"
+      ]
+     ],
+     "reason": "so the angle ACF is greater than a right angle"
+    },
+    {
+     "id": "s5",
+     "rule": "I.17",
+     "inputs": [
+      "given:A",
+      "given:C",
+      "given:F"
+     ],
+     "result": [
+      ">",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ACF",
+       "a:AFC"
+      ]
+     ],
+     "reason": "the angles ACF and AFC of the triangle ACF are together less than two right angles"
+    },
+    {
+     "id": "s6",
+     "rule": "ax.common",
+     "inputs": [
+      "given:A",
+      "given:F",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AFC"
+      ],
+      [
+       "a:AFC"
+      ]
+     ],
+     "reason": "the angle AFC"
+    },
+    {
+     "id": "s7",
+     "rule": "ax.add_unequal",
+     "inputs": [
+      "step:s4",
+      "step:s6"
+     ],
+     "result": [
+      ">",
+      [
+       "a:ACF",
+       "a:AFC"
+      ],
+      [
+       "R",
+       "a:AFC"
+      ]
+     ],
+     "reason": "add the angle AFC to both: ACF and AFC together are greater than a right angle and AFC"
+    },
+    {
+     "id": "s8",
+     "rule": "ax.trans_unequal",
+     "inputs": [
+      "step:s5",
+      "step:s7"
+     ],
+     "result": [
+      ">",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:AFC"
+      ]
+     ],
+     "reason": "so two right angles are greater than a right angle and the angle AFC"
+    },
+    {
+     "id": "s9",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      ">",
+      [
+       "R"
+      ],
+      [
+       "a:AFC"
+      ]
+     ],
+     "reason": "take a right angle from both: the angle AFC is less than a right angle"
+    },
+    {
+     "id": "s10",
+     "rule": "ax.trans_unequal",
+     "inputs": [
+      "step:s4",
+      "step:s9"
+     ],
+     "result": [
+      ">",
+      [
+       "a:ACF"
+      ],
+      [
+       "a:AFC"
+      ]
+     ],
+     "reason": "so the angle ACF, greater than a right angle, is greater than the angle AFC"
+    },
+    {
+     "id": "s11",
+     "rule": "I.19",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AF"
+      ],
+      [
+       "s:AC"
+      ]
+     ],
+     "reason": "the greater angle has the greater side opposite it: AF is greater than AC"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,435 @@
+{
+ "id": "csc1874jan_4",
+ "family": "quad_bisectors_angle",
+ "item": "CSC-FA 1874-01 4",
+ "params": {
+  "Ax": 0.15,
+  "Ay": 0.2,
+  "Bx": 0.85,
+  "By": 0.2,
+  "Cx": 0.75,
+  "Cy": 0.75,
+  "Dx": 0.3,
+  "Dy": 0.8
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.15,
+    0.2
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.85,
+    0.2
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.75,
+    0.75
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.3,
+    0.8
+   ]
+  },
+  "O": {
+   "pt": "O",
+   "at": [
+    0.511656885,
+    0.482373163
+   ]
+  },
+  "sAB": {
+   "seg": "AB"
+  },
+  "sBC": {
+   "seg": "BC"
+  },
+  "sCD": {
+   "seg": "CD"
+  },
+  "sDA": {
+   "seg": "AD"
+  },
+  "sAO": {
+   "seg": "AO"
+  },
+  "sBO": {
+   "seg": "BO"
+  },
+  "h1": [
+   "=",
+   [
+    "a:BAO"
+   ],
+   [
+    "a:DAO"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "a:ABO"
+   ],
+   [
+    "a:CBO"
+   ]
+  ],
+  "goal": [
+   "=",
+   [
+    "a:ADC",
+    "a:BCD"
+   ],
+   [
+    "a:AOB",
+    "a:AOB"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "angle_sums",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:D",
+      "given:A",
+      "given:B",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAD"
+      ],
+      [
+       "a:BAO",
+       "a:DAO"
+      ]
+     ],
+     "reason": "AO lies inside the angle DAB, so that angle is made up of DAO and OAB"
+    },
+    {
+     "id": "s2",
+     "rule": "ax.common",
+     "inputs": [
+      "given:O",
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAO"
+      ],
+      [
+       "a:BAO"
+      ]
+     ],
+     "reason": "the angle OAB"
+    },
+    {
+     "id": "s3",
+     "rule": "ax.add",
+     "inputs": [
+      "given:h1",
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAO",
+       "a:BAO"
+      ],
+      [
+       "a:BAO",
+       "a:DAO"
+      ]
+     ],
+     "reason": "add the angle OAB to the equal angles DAO and OAB"
+    },
+    {
+     "id": "s4",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s1",
+      "step:s3"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAD"
+      ],
+      [
+       "a:BAO",
+       "a:BAO"
+      ]
+     ],
+     "reason": "so the angle DAB is twice the angle OAB"
+    },
+    {
+     "id": "s5",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABC"
+      ],
+      [
+       "a:ABO",
+       "a:CBO"
+      ]
+     ],
+     "reason": "BO lies inside the angle ABC, so that angle is made up of ABO and OBC"
+    },
+    {
+     "id": "s6",
+     "rule": "ax.common",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:O"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABO"
+      ],
+      [
+       "a:ABO"
+      ]
+     ],
+     "reason": "the angle ABO"
+    },
+    {
+     "id": "s7",
+     "rule": "ax.add",
+     "inputs": [
+      "given:h2",
+      "step:s6"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABO",
+       "a:ABO"
+      ],
+      [
+       "a:ABO",
+       "a:CBO"
+      ]
+     ],
+     "reason": "add the angle ABO to the equal angles ABO and OBC"
+    },
+    {
+     "id": "s8",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s5",
+      "step:s7"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABC"
+      ],
+      [
+       "a:ABO",
+       "a:ABO"
+      ]
+     ],
+     "reason": "so the angle ABC is twice the angle ABO"
+    },
+    {
+     "id": "s9",
+     "rule": "I.32.quad",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R"
+      ],
+      [
+       "a:ABC",
+       "a:ADC",
+       "a:BAD",
+       "a:BCD"
+      ]
+     ],
+     "reason": "the four angles of the four-sided figure ABCD together equal four right angles"
+    },
+    {
+     "id": "s10",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s9",
+      "step:s4"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R"
+      ],
+      [
+       "a:ABC",
+       "a:ADC",
+       "a:BAO",
+       "a:BAO",
+       "a:BCD"
+      ]
+     ],
+     "reason": "put twice OAB for the angle DAB"
+    },
+    {
+     "id": "s11",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s10",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R"
+      ],
+      [
+       "a:ABO",
+       "a:ABO",
+       "a:ADC",
+       "a:BAO",
+       "a:BAO",
+       "a:BCD"
+      ]
+     ],
+     "reason": "put twice ABO for the angle ABC"
+    },
+    {
+     "id": "s12",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:O",
+      "given:A",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABO",
+       "a:AOB",
+       "a:BAO"
+      ]
+     ],
+     "reason": "the three angles of the triangle AOB together equal two right angles"
+    },
+    {
+     "id": "s13",
+     "rule": "ax.doubles",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R",
+       "R",
+       "R"
+      ],
+      [
+       "a:ABO",
+       "a:ABO",
+       "a:AOB",
+       "a:AOB",
+       "a:BAO",
+       "a:BAO"
+      ]
+     ],
+     "reason": "doubling: twice these three angles equal four right angles"
+    },
+    {
+     "id": "s14",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s11",
+      "step:s13"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABO",
+       "a:ABO",
+       "a:ADC",
+       "a:BAO",
+       "a:BAO",
+       "a:BCD"
+      ],
+      [
+       "a:ABO",
+       "a:ABO",
+       "a:AOB",
+       "a:AOB",
+       "a:BAO",
+       "a:BAO"
+      ]
+     ],
+     "reason": "both equal four right angles"
+    },
+    {
+     "id": "s15",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ADC",
+       "a:BCD"
+      ],
+      [
+       "a:AOB",
+       "a:AOB"
+      ]
+     ],
+     "reason": "take twice OAB and twice ABO from both: twice the angle AOB equals the angles BCD and CDA together"
+    }
+   ]
+  }
+ ]
+}

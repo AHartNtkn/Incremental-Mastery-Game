@@ -1,0 +1,278 @@
+{
+ "id": "csc1873aug_5b",
+ "family": "rhombus_opposite_angles",
+ "item": "CSC-FA 1873-08 5b",
+ "params": {
+  "side": 0.35,
+  "angle_A_deg": 60,
+  "turn_deg": 0
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.2375,
+    0.348445554
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.5875,
+    0.348445554
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.7625,
+    0.651554446
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.4125,
+    0.651554446
+   ]
+  },
+  "sAB": {
+   "seg": "AB"
+  },
+  "sBC": {
+   "seg": "BC"
+  },
+  "sCD": {
+   "seg": "CD"
+  },
+  "sDA": {
+   "seg": "AD"
+  },
+  "h1": [
+   "rh",
+   "ABCD"
+  ],
+  "goal": [
+   [
+    "=",
+    [
+     "a:BAD"
+    ],
+    [
+     "a:BCD"
+    ]
+   ],
+   [
+    "=",
+    [
+     "a:ABC"
+    ],
+    [
+     "a:ADC"
+    ]
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "diagonals",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "given:D"
+     ],
+     "result": {
+      "seg": "BD"
+     },
+     "reason": "join BD, making the triangles ABD and CBD"
+    },
+    {
+     "id": "s2",
+     "rule": "def.rhombus",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB"
+      ],
+      [
+       "s:BC"
+      ]
+     ],
+     "reason": "a rhombus has all its sides equal: AB equals BC"
+    },
+    {
+     "id": "s3",
+     "rule": "def.rhombus",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AD"
+      ],
+      [
+       "s:CD"
+      ]
+     ],
+     "reason": "AD equals DC"
+    },
+    {
+     "id": "s4",
+     "rule": "ax.common",
+     "inputs": [
+      "given:B",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BD"
+      ],
+      [
+       "s:BD"
+      ]
+     ],
+     "reason": "BD is a side of both triangles"
+    },
+    {
+     "id": "s5",
+     "rule": "I.8",
+     "inputs": [
+      "step:s2",
+      "step:s3",
+      "step:s4"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAD"
+      ],
+      [
+       "a:BCD"
+      ]
+     ],
+     "reason": "the triangles ABD and CBD have their three sides equal, so the angles BAD and BCD are equal"
+    },
+    {
+     "id": "s6",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "seg": "AC"
+     },
+     "reason": "join AC, making the triangles BAC and DAC"
+    },
+    {
+     "id": "s7",
+     "rule": "def.rhombus",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AB"
+      ],
+      [
+       "s:AD"
+      ]
+     ],
+     "reason": "BA equals AD"
+    },
+    {
+     "id": "s8",
+     "rule": "def.rhombus",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BC"
+      ],
+      [
+       "s:CD"
+      ]
+     ],
+     "reason": "BC equals CD"
+    },
+    {
+     "id": "s9",
+     "rule": "ax.common",
+     "inputs": [
+      "given:A",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AC"
+      ],
+      [
+       "s:AC"
+      ]
+     ],
+     "reason": "AC is a side of both triangles"
+    },
+    {
+     "id": "s10",
+     "rule": "I.8",
+     "inputs": [
+      "step:s7",
+      "step:s8",
+      "step:s9"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABC"
+      ],
+      [
+       "a:ADC"
+      ]
+     ],
+     "reason": "the triangles BAC and DAC have their three sides equal, so the angles ABC and ADC are equal"
+    },
+    {
+     "id": "s11",
+     "rule": "g.state",
+     "inputs": [
+      "step:s5",
+      "step:s10"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "a:BAD"
+       ],
+       [
+        "a:BCD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ABC"
+       ],
+       [
+        "a:ADC"
+       ]
+      ]
+     ],
+     "reason": "both pairs of opposite angles are equal"
+    }
+   ]
+  }
+ ]
+}

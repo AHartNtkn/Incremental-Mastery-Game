@@ -1,0 +1,274 @@
+{
+ "id": "csc1873may_6",
+ "family": "quad_sides_exceed_diagonals",
+ "item": "CSC-FA 1873-05 6",
+ "params": {
+  "Ax": 0.15,
+  "Ay": 0.2,
+  "Bx": 0.8,
+  "By": 0.15,
+  "Cx": 0.85,
+  "Cy": 0.7,
+  "Dx": 0.3,
+  "Dy": 0.85
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.15,
+    0.2
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.8,
+    0.15
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.85,
+    0.7
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.3,
+    0.85
+   ]
+  },
+  "sAB": {
+   "seg": "AB"
+  },
+  "sBC": {
+   "seg": "BC"
+  },
+  "sCD": {
+   "seg": "CD"
+  },
+  "sDA": {
+   "seg": "AD"
+  },
+  "goal": [
+   ">",
+   [
+    "s:AB",
+    "s:AD",
+    "s:BC",
+    "s:CD"
+   ],
+   [
+    "s:AC",
+    "s:BD"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "triangles",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "seg": "AC"
+     },
+     "reason": "join the diagonal AC"
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "given:D"
+     ],
+     "result": {
+      "seg": "BD"
+     },
+     "reason": "join the diagonal BD"
+    },
+    {
+     "id": "s3",
+     "rule": "I.20",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AB",
+       "s:BC"
+      ],
+      [
+       "s:AC"
+      ]
+     ],
+     "reason": "in the triangle ABC, AB and BC together are greater than AC"
+    },
+    {
+     "id": "s4",
+     "rule": "I.20",
+     "inputs": [
+      "given:A",
+      "given:D",
+      "given:C"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AD",
+       "s:CD"
+      ],
+      [
+       "s:AC"
+      ]
+     ],
+     "reason": "in the triangle ADC, AD and DC together are greater than AC"
+    },
+    {
+     "id": "s5",
+     "rule": "I.20",
+     "inputs": [
+      "given:B",
+      "given:A",
+      "given:D"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AB",
+       "s:AD"
+      ],
+      [
+       "s:BD"
+      ]
+     ],
+     "reason": "in the triangle BAD, BA and AD together are greater than BD"
+    },
+    {
+     "id": "s6",
+     "rule": "I.20",
+     "inputs": [
+      "given:B",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      ">",
+      [
+       "s:BC",
+       "s:CD"
+      ],
+      [
+       "s:BD"
+      ]
+     ],
+     "reason": "in the triangle BCD, BC and CD together are greater than BD"
+    },
+    {
+     "id": "s7",
+     "rule": "ax.add_unequal",
+     "inputs": [
+      "step:s3",
+      "step:s4"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AB",
+       "s:AD",
+       "s:BC",
+       "s:CD"
+      ],
+      [
+       "s:AC",
+       "s:AC"
+      ]
+     ],
+     "reason": "adding: the four sides are together greater than twice AC"
+    },
+    {
+     "id": "s8",
+     "rule": "ax.add_unequal",
+     "inputs": [
+      "step:s5",
+      "step:s6"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AB",
+       "s:AD",
+       "s:BC",
+       "s:CD"
+      ],
+      [
+       "s:BD",
+       "s:BD"
+      ]
+     ],
+     "reason": "adding: the four sides are together greater than twice BD"
+    },
+    {
+     "id": "s9",
+     "rule": "ax.add_unequal",
+     "inputs": [
+      "step:s7",
+      "step:s8"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AB",
+       "s:AB",
+       "s:AD",
+       "s:AD",
+       "s:BC",
+       "s:BC",
+       "s:CD",
+       "s:CD"
+      ],
+      [
+       "s:AC",
+       "s:AC",
+       "s:BD",
+       "s:BD"
+      ]
+     ],
+     "reason": "adding: twice the four sides are greater than twice AC and BD together"
+    },
+    {
+     "id": "s10",
+     "rule": "ax.halves",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      ">",
+      [
+       "s:AB",
+       "s:AD",
+       "s:BC",
+       "s:CD"
+      ],
+      [
+       "s:AC",
+       "s:BD"
+      ]
+     ],
+     "reason": "halving: the four sides are together greater than the two diagonals"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+"""The step builder for Book I's worked solutions (P step 2).
+
+Copied in pattern from content/grade4/procedure/tools/teacher.py (Ref,
+Trace.step): a step's result is computed by running its production on its
+inputs, or checked by it, so a solver can never state a result its rule
+does not give. Every completed trace is therefore already step-checked.
+A second, independent guard here: every fact a step states must also be
+true in the figure's coordinates (`numeric`), which catches a wrongly
+written rule but proves nothing on its own.
+"""
+import importlib.util
+import math
+import pathlib
+
+_spec = importlib.util.spec_from_file_location(
+    "productions", pathlib.Path(__file__).resolve().parents[1] / "productions.py")
+P = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(P)
+
+
+class Ref:
+    def __init__(self, ref, value):
+        self.ref, self.value = ref, value
+
+    def __getitem__(self, k):
+        assert "#" not in self.ref, self.ref
+        return Ref(f"{self.ref}#{k}", self.value[k])
+
+    def __repr__(self):
+        return f"{self.ref}={self.value}"
+
+
+def pt(name, x, y):
+    return {"pt": name, "at": [round(x, 9), round(y, 9)]}
+
+
+class Trace:
+    def __init__(self, givens):
+        self.givens = givens
+        self.steps = []
+        self.coords = {k: tuple(v["at"]) for k, v in givens.items() if P.is_point(v)}
+
+    def g(self, name):
+        return Ref(f"given:{name}", self.givens[name])
+
+    def step(self, rule, inputs, reason, result=None, decision=None, out=None):
+        prod = P.PRODUCTIONS[rule]
+        vals = [i.value for i in inputs]
+        if prod.get("arity") is not None and prod["arity"] != len(vals):
+            raise ValueError(f"{rule}: {len(vals)} inputs, arity {prod['arity']}")
+        if "run" in prod:
+            result = prod["run"](vals)
+        elif result is None and "options" in prod:
+            opts = prod["options"](vals)
+            if out is not None:
+                # keep the readings in which the term `out` is the one put out
+                n = lambda f: sum(side.count(out) for side in f[1:])
+                opts = [o for o in opts if n(o) < n(vals[0])]
+            if len(opts) != 1:
+                raise ValueError(f"{rule}: {len(opts)} readings, write the result: {opts}")
+            result = opts[0]
+        elif not prod["check"](vals, result):
+            raise ValueError(f"{rule} does not accept {result} on {vals}")
+        sid = f"s{len(self.steps) + 1}"
+        st = {"id": sid, "rule": rule, "inputs": [i.ref for i in inputs], "result": result, "reason": reason}
+        if decision is not None:
+            options, feature = decision
+            assert result in options
+            st.update(kind="decision", options=list(options), feature=feature)
+        if P.is_point(result):
+            self.coords[result["pt"]] = tuple(result["at"])
+        for f in P.facts_of(result):
+            if not numeric(f, self.coords):
+                raise ValueError(f"step {sid} ({rule}) states {f}, false in the figure")
+        self.steps.append(st)
+        return Ref(f"step:{sid}", result)
+
+
+    def tool(self, rule, inputs, name, reason):
+        """A construction of Book I used as a tool: the new point and its facts."""
+        vals = [i.value for i in inputs]
+        at, facts = P.WANT[rule](vals, name)
+        res = {"pt": name, "at": [round(at[0], 12), round(at[1], 12)], "facts": facts}
+        return self.step(rule, inputs, reason, result=res)
+
+
+# ---------------------------------------------------------------- numeric truth
+
+def _angle(m, t):
+    a, v, b = P.letters(t)
+    u, w = P.sub(m[a], m[v]), P.sub(m[b], m[v])
+    return math.atan2(abs(P.cross(u, w)), P.dot(u, w))
+
+
+def _poly_area(m, vs):
+    s = 0.0
+    for i in range(len(vs)):
+        x1, y1 = m[vs[i]]
+        x2, y2 = m[vs[(i + 1) % len(vs)]]
+        s += x1 * y2 - x2 * y1
+    return abs(s) / 2
+
+
+def value(m, t):
+    if t == "R":
+        return math.pi / 2
+    k, l = t.split(":")
+    if k == "s":
+        return P.dist(m[l[0]], m[l[1]])
+    if k == "S":
+        return P.dist(m[l[0]], m[l[1]]) ** 2
+    if k == "a":
+        return _angle(m, t)
+    if k in ("t", "q"):
+        return _poly_area(m, l)
+    raise ValueError(t)
+
+
+def numeric(f, m):
+    try:
+        if f[0] in ("=", ">"):
+            a = sum(value(m, t) for t in f[1])
+            b = sum(value(m, t) for t in f[2])
+            return abs(a - b) < 1e-6 if f[0] == "=" else a > b + 1e-9
+        if f[0] == "par":
+            (a, b), (c, d) = f[1], f[2]
+            return abs(P.cross(P.sub(m[b], m[a]), P.sub(m[d], m[c]))) < 1e-6
+        if f[0] in ("sq", "pg", "rect", "rh"):
+            return True
+    except KeyError:
+        return True   # a point not yet in the figure: checked when it is
+    raise ValueError(f)

@@ -1,0 +1,371 @@
+{
+ "id": "ont1873a_6",
+ "family": "kite_right_angles",
+ "item": "ONT-2C 1873 (a) 6",
+ "params": {
+  "AB": 0.3,
+  "AC": 0.5,
+  "turn_deg": 20
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.297966087,
+    0.426465669
+   ]
+  },
+  "B": {
+   "pt": "B",
+   "at": [
+    0.385025924,
+    0.713555524
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.767812397,
+    0.597475741
+   ]
+  },
+  "D": {
+   "pt": "D",
+   "at": [
+    0.549195593,
+    0.262503066
+   ]
+  },
+  "h1": [
+   "=",
+   [
+    "s:AB"
+   ],
+   [
+    "s:AD"
+   ]
+  ],
+  "h2": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:ABC"
+   ]
+  ],
+  "h3": [
+   "=",
+   [
+    "R"
+   ],
+   [
+    "a:ADC"
+   ]
+  ],
+  "goal": [
+   "=",
+   [
+    "s:BC"
+   ],
+   [
+    "s:CD"
+   ]
+  ]
+ },
+ "traces": [
+  {
+   "method": "isosceles",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.join",
+     "inputs": [
+      "given:B",
+      "given:D"
+     ],
+     "result": {
+      "seg": "BD"
+     },
+     "reason": "join BD, so that ABD is a triangle with two equal sides"
+    },
+    {
+     "id": "s2",
+     "rule": "I.5",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABD"
+      ],
+      [
+       "a:ADB"
+      ]
+     ],
+     "reason": "AB equals AD, so the angles at the base BD of the triangle ABD are equal"
+    },
+    {
+     "id": "s3",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:A",
+      "given:B",
+      "given:C",
+      "given:D"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABC"
+      ],
+      [
+       "a:ABD",
+       "a:CBD"
+      ]
+     ],
+     "reason": "BD lies inside the angle ABC, so that angle is made up of the angles ABD and DBC"
+    },
+    {
+     "id": "s4",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:A",
+      "given:D",
+      "given:C",
+      "given:B"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ADB",
+       "a:BDC"
+      ],
+      [
+       "a:ADC"
+      ]
+     ],
+     "reason": "DB lies inside the angle ADC, so that angle is made up of the angles ADB and BDC"
+    },
+    {
+     "id": "s5",
+     "rule": "ax.trans",
+     "inputs": [
+      "given:h2",
+      "given:h3"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABC"
+      ],
+      [
+       "a:ADC"
+      ]
+     ],
+     "reason": "both are right angles, so the angles ABC and ADC are equal"
+    },
+    {
+     "id": "s6",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s5",
+      "step:s3"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABD",
+       "a:CBD"
+      ],
+      [
+       "a:ADC"
+      ]
+     ],
+     "reason": "write the angle ABC as its two parts"
+    },
+    {
+     "id": "s7",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s6",
+      "step:s4"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABD",
+       "a:CBD"
+      ],
+      [
+       "a:ADB",
+       "a:BDC"
+      ]
+     ],
+     "reason": "write the angle ADC as its two parts"
+    },
+    {
+     "id": "s8",
+     "rule": "ax.subtract",
+     "inputs": [
+      "step:s7",
+      "step:s2"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BDC"
+      ],
+      [
+       "a:CBD"
+      ]
+     ],
+     "reason": "take the equal angles ABD and ADB from the equal wholes: the remainders DBC and BDC are equal"
+    },
+    {
+     "id": "s9",
+     "rule": "I.6",
+     "inputs": [
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BC"
+      ],
+      [
+       "s:CD"
+      ]
+     ],
+     "reason": "the angles DBC and BDC of the triangle BCD are equal, so the sides opposite them, CD and CB, are equal"
+    }
+   ]
+  },
+  {
+   "method": "squares",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "seg": "AC"
+     },
+     "reason": "join AC, the side opposite both right angles"
+    },
+    {
+     "id": "s2",
+     "rule": "I.47",
+     "inputs": [
+      "given:h2"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AB",
+       "S:BC"
+      ],
+      [
+       "S:AC"
+      ]
+     ],
+     "reason": "ABC is right-angled at B, so the square on AC equals the squares on AB and BC"
+    },
+    {
+     "id": "s3",
+     "rule": "I.47",
+     "inputs": [
+      "given:h3"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AC"
+      ],
+      [
+       "S:AD",
+       "S:CD"
+      ]
+     ],
+     "reason": "ADC is right-angled at D, so the square on AC equals the squares on AD and DC"
+    },
+    {
+     "id": "s4",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s2",
+      "step:s3"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AB",
+       "S:BC"
+      ],
+      [
+       "S:AD",
+       "S:CD"
+      ]
+     ],
+     "reason": "both equal the square on AC, so the squares on AB, BC together equal the squares on AD, DC"
+    },
+    {
+     "id": "s5",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "given:h1"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AB"
+      ],
+      [
+       "S:AD"
+      ]
+     ],
+     "reason": "AB equals AD, so the squares on them are equal"
+    },
+    {
+     "id": "s6",
+     "rule": "ax.subtract",
+     "inputs": [
+      "step:s4",
+      "step:s5"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BC"
+      ],
+      [
+       "S:CD"
+      ]
+     ],
+     "reason": "take the equal squares on AB and AD away: the squares on BC and DC are equal"
+    },
+    {
+     "id": "s7",
+     "rule": "lem.equal_squares",
+     "inputs": [
+      "step:s6"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BC"
+      ],
+      [
+       "s:CD"
+      ]
+     ],
+     "reason": "equal squares stand on equal straight lines, so CB equals CD"
+    }
+   ]
+  }
+ ]
+}
