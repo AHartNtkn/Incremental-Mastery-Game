@@ -1,9 +1,10 @@
 # 88. The puzzle budget, the level factor and monument sizes, from the objectives
 
-**Status:** research (Claude, 2026-11-26); in progress. §1 is a result:
-the puzzle budget is computed from k, which replaces note 85's κ and
-equal-step split. §2 is open: k and the monument sizes D_j. Until §2
-settles them, nothing types a value for either (Anthony, 2026-11-26
+**Status:** research (Claude, 2026-11-26); awaiting independent review.
+§1 computes the puzzle budget from k, replacing note 85's κ and
+equal-step split. §2 computes k from the incentive to build up and the
+monuments' share from the "several upgrades" requirement, each as the
+Pareto limit of note 11's vector. Nothing types a value for any of them (Anthony, 2026-11-26
 23:08: a number that comes from a calculation is implemented as the
 calculation; trial and error is not a calculation). Governs: Rule B's
 budget and split, the level factor k, monument sizes D_j (note 85).
@@ -50,39 +51,80 @@ best level at its tightest moment and beats it everywhere else, which is
 note 85's k* condition read the other way: k* was the k that made a
 chosen budget tight, and B̄ is now the budget that makes a given k tight.
 
-## 2. Open: k and the monument sizes
+## 2. k and the monument sizes
 
-**What moves them.** Every measured quantity prefers a smaller k: growth
-γ rises with k, the budget of §1 rises with k (and with it puzzlers' β
-and α), and so does note 76 Prop. 6's compounding. The stated aim that
-pushes k up is "always some incentive to build up" (note 85 adopted it in
-place of θ): a frontier level shortens the wait to an open monument iff
-k − 1 > n·δ₋/D, with D the monument's distance in days of income. Read at
-each monument's opening on the reference path, that gives the lower bound
+**The objective.** Note 11 §1.4 measures an economy over its class by a
+vector: blocking β and abundance α (sup over the class), growth γ, and
+the rest. Read on coins (note 85), β is the share of returns where no
+open item is affordable (O1 fails) and α the share where every open item
+is affordable or bought (O2 fails). Note 12 shows that the front of this
+vector is not one point in general. Here no scalarisation is needed: each
+change below lowers some coordinates and raises none, so it is a Pareto
+improvement, and it is taken until a stated requirement binds.
 
-  k ≥ 1 + max_j n(t_j)·δ₋ / D_j.
+**Proposition 2 (k is the least value at which a level pays for itself
+within its round).** Lowering k lowers the budget of §1 (Rule B′ is
+monotone in k), and with it the income of members who solve puzzles. At
+a fixed content that can only delay their ceilings, so their β and α fall
+weakly. It lowers γ. It changes nothing for members without puzzles,
+because Rule S prices levels in income. So k falls until a requirement
+binds. The requirement is Anthony's "always some incentive to build them
+up … regardless of what state they might be in" (2026-11-26 21:42,
+note 82). A level is an incentive to build up when it returns its price
+before the next level on its building falls due, one round n·δ₋ later on
+the reference path. Its added income over the round is (k − 1)·x_i·n·δ₋,
+and its price is δ₋·Y. So the least k is
 
-Larger monuments lower that bound and cover more of the richer members'
-full ceilings (note 85 Prop. 8). They cost levels per building (ℓ_max
-falls with the share of the reference's income that monuments take, and
-Anthony asked to buy "several" of a new building's levels at once), and
-they delay the monument puzzles for the reference by D_j.
+  k = 1 + max over frontier purchases on the reference path of Y/(n·x_i) = 1 + max m̄/m_i,
 
-**What is not yet found.** Note 85 does not require levels to pay toward
-late monuments (it accepts late levels as producing flourishes), so the
-lower bound binds only where that requirement is made. None of note 11's
-measures, note 76's D1–D5 or Anthony's words gives the exchange between
-levels per building, monument puzzle delay and the richer members'
-ceilings. The next step is to find whether the sources fix that exchange.
-If they do, k and D_j follow and are computed. If the remaining input is
-mathematical rather than an objective, it becomes an ask built with
-`procedure/ask.py`. An ask cannot be built while the objective itself is
-open (`docs/research-asks.md`, A2).
+since frontier buildings share a level and differ only in memory. With
+equal memory that is k = 2. It is computed from the reference path, and
+it does not depend on k itself. ∎
+
+If this k breaks Rule B′'s condition (k − 1)·s_max(t)·(P(t) − 1) < 1 at
+some t, "every puzzle the best upgrade" and "always an incentive to
+build up" cannot both hold there with one k. The construction then
+refuses and reports the moments, and that conflict is what an ask would
+be built on. With s_max ≈ 1/n late in the course it can bind only while
+the town is small and several puzzles are open.
+
+**Proposition 3 (the monuments' share is the largest that leaves a new
+building several levels to catch up).** Let φ be the share of the
+reference's income that goes to monuments. Raising φ moves spending from
+levels to monuments. For a member richer than the reference, it turns
+some returns with everything bought (O1 and O2 fail) into returns with a
+monument open and unaffordable (only O1 fails), so α falls. Nothing else
+in the vector rises: the reference keeps an affordable level at every
+return, and gates still run δ₊ ahead. Raising φ also lowers ℓ_max, which
+falls about in proportion to 1 − φ. So φ rises until a requirement binds.
+That requirement is Anthony's "when I buy a new building … I should be
+able to immediately buy several of its upgrades" (22:20). A new
+building's levels below the frontier cost about p(ℓ_max)/(g − 1) in
+all, with g ≥ 2 on the reference path (note 85 Prop. 4), so all of them
+are affordable at once. "Several" means more than two. So φ is the
+largest value at which ℓ_max − 1 ≥ 3 on the reference path, computed by
+the simulator. ∎
+
+**The split among monuments.** To first order the split does not move
+the vector. A richer member saves for monument j for about
+D_j·Y_ref/Y_member, and that ratio changes slowly along the course, so
+the covered time depends on the total. The rule that keeps the
+reference's monument share at φ throughout, and so its level frontier
+climbing evenly, is D_j = φ·(t_{j+1} − t_j), with t_{J+1} = t_c. It
+also meets Rule M's refusal by construction. The simulator reports the
+second-order differences.
+
+**Costs, stated.** A larger φ delays the monument puzzles for the
+reference by D_j each. k = 2 makes late levels flourishes that also
+produce, as note 85 said, and not investments toward monuments. Neither
+cost is a coordinate of note 11's vector, and no stated aim prices it.
 
 ## 3. What this changes now
 
 - Note 85's κ ≈ 3.3 and r ≈ 6% are withdrawn as inputs. The budget is
   Rule B′'s output.
-- No value of k or D_j is typed, as a stand-in or otherwise. The
-  constants tool computes Rule S, Rule B′ and Rule M from the reference
-  path and refuses while k or D_j has no derivation.
+- k (Prop. 2), φ (Prop. 3) and D_j (the split) are computed from the
+  reference path, with Rule S, Rule B′ and Rule M, by one function each
+  in `game/src/core` that takes the reference path as data. None is typed.
+  The figures here (k = 2 at equal memory, "more than two" levels) are
+  illustrations and readings of the sources, not inputs.
