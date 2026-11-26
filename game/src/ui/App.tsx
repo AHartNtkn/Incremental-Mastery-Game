@@ -10,7 +10,8 @@ import {
 import { Town, plotPositions, wonderPosition, type Bubble, type PlotView } from "./Town";
 import { Card, inspiration } from "./Card";
 import { BuildingCoins, CoinHud, coins, flourishOf } from "./CoinShop";
-import type { CoinItem } from "../core/coins";
+import { canBuy, setCoinSchedule, type CoinItem } from "../core/coins";
+import { coinSchedule } from "../core/coin-schedule";
 import { countdown, dayBar, inflowForecast, researchBar, untilRipe } from "./clock";
 
 const saveKey = (pkg: ContentPackage) => `mastery-town:${pkg.dag.subject}`;
@@ -34,6 +35,8 @@ const ICON = { research: "🔬", build: "🔨", day: "☀", incoming: "⏳" } as
 type Open = { id: string; kind: "build" | "research"; first: boolean } | null;
 
 export function App({ pkg }: { pkg: ContentPackage }) {
+  // The coin schedule is computed from the package's coin inputs before anything reads a price (note 85).
+  useMemo(() => setCoinSchedule(coinSchedule(pkg.coins ?? {})), [pkg]);
   const nodes = useMemo(() => normalize(pkg), [pkg]);
   const model = useMemo(() => new Model(nodes), [nodes]);
   const byId = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
@@ -114,6 +117,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       fill: bubble ? 1 : bar?.fill ?? 0, barLabel: bar ? `${ICON.research} ${countdown(bar.left)}` : site === "built" && !bubble && forecastDone ? `${ICON.research} –` : undefined,
       growth: m ? Math.min(4, Math.log2(1 + m.s / 4)) : 0,
       flourishes: Array.from({ length: g.coins.levels[n.id] ?? 0 }, (_, k) => flourishOf(k + 1).icon),
+      buyable: site === "built" && canBuy(g.coins, n.id),
     }];
   });
 

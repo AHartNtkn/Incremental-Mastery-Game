@@ -1,12 +1,13 @@
 // Coins (note 85; README choice 14). Each test is an independent oracle, not a copy of coins.ts:
 // fine numerical integration of the model's recall for the closed-form production and for
 // collected node-days, and Rule S's and the line's closed forms.
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { recall, S0, TARGET, type Memory } from "./memory";
 import {
-  MAX_LEVEL, accrue, buildingIncome, buyItem, collectKnowledge, income, newCoins, price, startKnowledge, threshold, unlocked, type Coins,
+  accrue, buildingIncome, buyItem, canBuy, collectKnowledge, income, maxLevel, newCoins, price, setCoinSchedule, startKnowledge, threshold, unlocked, type Coins,
 } from "./coins";
-import { COIN_BASE_PRODUCTION, COIN_LEVEL_FACTOR } from "./constants.generated";
+import { coinSchedule } from "./coin-schedule";
+import { COIN_BASE_PRODUCTION } from "./constants.generated";
 import { DAY_MS, finishLesson, finishReview, newGame, type GameState } from "./game";
 import { normalize } from "../content/schema";
 import { STUB } from "../content/stub";
@@ -14,6 +15,14 @@ import { STUB } from "../content/stub";
 const one = [{ ...normalize(STUB)[0], prereqs: [] }].map((n) => ({ ...n, components: [n.unit] }));
 const n = one[0];
 const built = () => true;
+
+// A schedule computed on a synthetic reference path at a test k (k itself is open, note 88 §2).
+const K = 1.5;
+const MAX_LEVEL = 8;
+beforeAll(() => setCoinSchedule(coinSchedule({
+  path: { returns: Array.from({ length: MAX_LEVEL }, (_, j) => ({ mbar: 1, L: j })), buildings: [{ id: n.id, at: 0 }], monuments: [], puzzles: [] },
+  k: K,
+})));
 
 /** Midpoint rule with many cells: the oracle for an integral over [a, b]. */
 const fine = (f: (t: number) => number, a: number, b: number, cells = 200_000) => {
@@ -29,7 +38,7 @@ describe("coin production", () => {
     expect(accrue(c, mem, one, 30).m).toBeCloseTo(fine((t) => income(c, mem, one, t), 9.5, 30), 4);
     // the review falls due at age S = 4: before it production is held, after it sags
     expect(income(c, mem, one, 13.9)).toBeCloseTo(income(c, mem, one, 10), 12);
-    expect(income(c, mem, one, 20)).toBeCloseTo(COIN_BASE_PRODUCTION * COIN_LEVEL_FACTOR ** 2 * Math.log1p(4) * recall(4, 10) / TARGET, 9);
+    expect(income(c, mem, one, 20)).toBeCloseTo(COIN_BASE_PRODUCTION * K ** 2 * Math.log1p(4) * recall(4, 10) / TARGET, 9);
   });
 
   it("is zero until level 1 opens the workshop, and each level multiplies the building's production by k", () => {
@@ -38,12 +47,21 @@ describe("coin production", () => {
     for (let l = 1; l < MAX_LEVEL; l++) {
       const a = buildingIncome({ ...newCoins(0), levels: { [n.id]: l } }, mem, n, 2);
       const b = buildingIncome({ ...newCoins(0), levels: { [n.id]: l + 1 } }, mem, n, 2);
-      expect(b / a).toBeCloseTo(COIN_LEVEL_FACTOR, 12);
+      expect(b / a).toBeCloseTo(K, 12);
     }
   });
 });
 
 describe("levels (Rule S)", () => {
+  it("offers only the free opening while the schedule's inputs are missing", () => {
+    setCoinSchedule(coinSchedule({}));
+    expect(maxLevel()).toBe(1);
+    expect(canBuy({ ...newCoins(0), levels: {} }, n.id)).toBe(true);
+    expect(canBuy({ ...newCoins(0), levels: { [n.id]: 1 } }, n.id)).toBe(false);
+    setCoinSchedule(coinSchedule({ path: { returns: Array.from({ length: MAX_LEVEL }, (_, j) => ({ mbar: 1, L: j })), buildings: [{ id: n.id, at: 0 }], monuments: [], puzzles: [] }, k: K }));
+    expect(maxLevel()).toBe(MAX_LEVEL);
+  });
+
   it("opens every workshop free (p(1) = δ₋ · Y_ref(t₁) = 0) with no knowledge needed", () => {
     expect(price({ node: n.id, level: 1 })).toBe(0);
     expect(threshold({ node: n.id, level: 1 })).toBe(0);

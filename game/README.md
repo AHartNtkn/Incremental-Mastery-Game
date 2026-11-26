@@ -58,9 +58,11 @@ design is in [`docs/brainstorm/09-the-screen.md`](../docs/brainstorm/09-the-scre
   lost). Finishing a construction inspires the next one with a little of
   its price, at once.
 - **Coins** (🪙, choice 14) come in all the time from the buildings whose
-  workshop you open, more from buildings whose research is up to date. Each
-  building's next level is a flourish that also makes it produce more.
-  Knowledge (what lessons and research add up to) opens each next level.
+  workshop you open, more from buildings whose research is up to date. A
+  coin over a building means it has something to buy now. For now the
+  only thing to buy is opening each workshop, which is free; the further
+  levels (each a flourish that makes the building produce more, opened by
+  knowledge) come once their prices can be computed.
 - **Tapping a building** gives its research countdown; tapping the town
   hall says when the next day starts and that it brings the day's plots and
   research.
@@ -187,7 +189,8 @@ These fill gaps no decision covers yet. None is settled design.
 14. **Coins** (notes 76 and 85; decisions "A second currency for
     interactions besides learning, gated by knowledge held" and "Coin
     levels per building, priced on the reference path, and puzzle bonuses
-    summed"). Coins come in all the time, with no collection step.
+    summed", as amended by note 88). Coins come in all the time, with no
+    collection step.
     - *Levels.* Every built building has the same line of levels
       1..ℓ_max. Level 1 opens its workshop; each level is the building's
       next flourish and multiplies its production by k:
@@ -200,16 +203,24 @@ These fill gaps no decision covers yet. None is settled design.
       node's daily node recall, by the planner's own undiscounted daily
       integral (`nodeDayFlat` in `src/core/value.ts`), collected at the
       day stamp of a practice of any of its units.
-    - *Stand-ins.* Rule S computes p, τ, ℓ_max and the level factor k from
-      the planner simulator's reference path. Until that run exists the
-      game-constants stage computes COIN_LEVEL_PRICES and
-      COIN_LEVEL_GATES from a toy reference path (one lesson a day for
-      COIN_TOY_DAYS days), and COIN_LEVEL_FACTOR is a stand-in for k*.
-      COIN_LEVEL_FACTOR and COIN_TOY_DAYS are stopgaps; the prices and
-      gates are toy stand-ins, labelled as such there. p(1) = 0 comes
-      from the rule itself, since the reference has no income when its
-      first workshop opens.
-    - *What the player sees.* A level's button shows its price, what it
+    - *Computed, never typed* (Anthony, 2026-11-26 23:08). One function
+      per rule in `src/core/coin-schedule.ts` takes the reference path as
+      data: `referenceRun` plays the reference town's purchases (Rule S
+      and Rule M), `ruleS` gives p(ℓ) = δ₋·Y_ref(t_ℓ), τ(ℓ) =
+      L_ref(t_ℓ − δ₊) and ℓ_max, and `ruleBPrime` gives note 88's puzzle
+      steps B̄_p by fixed-point iteration, refusing a k with no finite
+      budget. The file's header states how it reads the path (returns
+      δ₋ apart, the mean amplifier m̄, cheapest level first, saving for
+      monuments in the order they open). The inputs arrive with the
+      content package (`coins` in `ContentPackage`): the planner
+      simulator's reference path, the level factor k and the monument
+      sizes D_j. None exists yet: there is no simulator run of note 11's
+      class, and k and D_j are open research (note 88 §2). Until all
+      three exist, `coinSchedule` offers level 1 alone, which Rule S
+      prices without any input (due before any income, so p(1) = 0, and
+      before δ₊, so τ(1) = 0), and lists what is missing.
+    - *What the player sees.* A coin over a building marks a next level
+      that is open and affordable now (principle 13). A level's button shows its price, what it
       adds to production an hour, and when it can be bought: the wait for
       the coins at today's income, or the knowledge it still needs and
       that research and lessons add it. A building shows what its next

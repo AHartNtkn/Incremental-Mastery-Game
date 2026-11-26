@@ -9,12 +9,15 @@
 // - Income is Y = X · F, F = 1 + Σ_p B_p over puzzles (rule B). No price depends on F. There are no
 //   puzzles until puzzle content exists, so F = 1.
 // - Level ℓ costs p(ℓ) and needs the town's knowledge L ≥ τ(ℓ), the same on every building (Rule S).
-//   A price depends on the level bought and nothing else, so no action changes it.
+//   A price depends on the level bought and nothing else, so no action changes it. p, τ, ℓ_max and k
+//   are computed by coin-schedule.ts from the content's coin inputs; none is typed. Until those inputs
+//   exist only level 1 is offered, which the rule itself makes free and ungated.
 // - L (note 76 §3): node-days of each built node's recall, by the planner's own daily node integral
 //   (value.ts nodeDayFlat), collected at the day stamp of any practice of one of its units.
 // - Nothing here touches inspiration, prices of buildings, memory or the planner (D1).
 
-import { COIN_BASE_PRODUCTION, COIN_LEVEL_FACTOR, COIN_LEVEL_GATES, COIN_LEVEL_PRICES } from "./constants.generated";
+import { COIN_BASE_PRODUCTION } from "./constants.generated";
+import { coinSchedule, type CoinSchedule } from "./coin-schedule";
 import { TARGET, recall, recallIntegral, type Memory } from "./memory";
 import { nodeDayFlat } from "./value";
 import type { Node } from "../content/schema";
@@ -37,8 +40,16 @@ export const newCoins = (t: number): Coins => ({ m: 0, t, levels: {}, L: 0, from
 /** Building `node`'s level `level`. */
 export type CoinItem = { node: string; level: number };
 
+/** The schedule in force: computed from the content package's coin inputs when it loads. */
+let schedule: CoinSchedule = coinSchedule({});
+
+/** Put the content's computed schedule in force (once, when a content package loads). */
+export const setCoinSchedule = (s: CoinSchedule) => { schedule = s; };
+
+export const currentSchedule = () => schedule;
+
 /** ℓ_max: the levels of every building's line. */
-export const MAX_LEVEL = COIN_LEVEL_PRICES.length;
+export const maxLevel = () => schedule.levels.length;
 
 export const levelOf = (c: Coins, id: string) => c.levels[id] ?? 0;
 
@@ -48,7 +59,10 @@ export const puzzleFactor = (_c: Coins) => 1;
 /** A building's bought base production u · k^(ℓ − 1), 0 before level 1. */
 const base = (c: Coins, id: string) => {
   const l = levelOf(c, id);
-  return l === 0 ? 0 : COIN_BASE_PRODUCTION * Math.pow(COIN_LEVEL_FACTOR, l - 1);
+  if (l === 0) return 0;
+  if (l === 1) return COIN_BASE_PRODUCTION;
+  if (schedule.k === undefined) throw new Error("no level factor k");
+  return COIN_BASE_PRODUCTION * Math.pow(schedule.k, l - 1);
 };
 
 /** The memory amplifier m of a building's unit at lattice time t (note 76 Prop. 7). */
@@ -107,22 +121,28 @@ export function collectKnowledge(c: Coins, mem: Memory, nodes: Node[], built: (i
 export const startKnowledge = (c: Coins, id: string, stamp: number): Coins => ({ ...c, from: { ...c.from, [id]: stamp } });
 
 /** Price p(ℓ) of a level (Rule S). */
-export const price = (item: CoinItem) => COIN_LEVEL_PRICES[item.level - 1];
+export const price = (item: CoinItem) => schedule.levels[item.level - 1].price;
 
 /** Knowledge τ(ℓ) a level needs (Rule S). */
-export const threshold = (item: CoinItem) => COIN_LEVEL_GATES[item.level - 1];
+export const threshold = (item: CoinItem) => schedule.levels[item.level - 1].gate;
 
 export const unlocked = (item: CoinItem, c: Coins) => c.L >= threshold(item);
 
 /** A built building's next level, or undefined at ℓ_max. */
 export function nextLevel(c: Coins, id: string): CoinItem | undefined {
   const level = levelOf(c, id) + 1;
-  return level <= MAX_LEVEL ? { node: id, level } : undefined;
+  return level <= maxLevel() ? { node: id, level } : undefined;
+}
+
+/** Whether building `id`'s next level is open and affordable now. */
+export function canBuy(c: Coins, id: string): boolean {
+  const item = nextLevel(c, id);
+  return !!item && unlocked(item, c) && c.m >= price(item);
 }
 
 /** Buy a level. Production must have been accrued to now first. */
 export function buyItem(c: Coins, item: CoinItem, built: (id: string) => boolean): Coins {
-  if (!built(item.node) || item.level !== levelOf(c, item.node) + 1 || item.level > MAX_LEVEL) throw new Error("not open");
+  if (!built(item.node) || item.level !== levelOf(c, item.node) + 1 || item.level > maxLevel()) throw new Error("not open");
   if (!unlocked(item, c)) throw new Error("locked");
   const p = price(item);
   if (c.m < p) throw new Error("cannot afford");

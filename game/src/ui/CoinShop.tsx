@@ -6,7 +6,7 @@
 // through the buy callback.
 
 import { DAY_MS, nowLattice, type GameState } from "../core/game";
-import { MAX_LEVEL, buildingIncome, income, levelGain, nextLevel, price, threshold, unlocked, type CoinItem } from "../core/coins";
+import { buildingIncome, maxLevel, income, levelGain, nextLevel, price, threshold, unlocked, type CoinItem } from "../core/coins";
 import type { Node } from "../content/schema";
 import { countdown } from "./clock";
 
@@ -80,7 +80,7 @@ export function BuildingCoins({ g, nodes, n, researchAdds, onBuy }: { g: GameSta
   return (
     <div className="shop">
       {own > 0 && <span>{`🏭 +${coins(perHour(own))} an hour${researchAdds && perHour(researchAdds) >= 0.5 ? `, next research adds +${coins(perHour(researchAdds))}` : ""}`}</span>}
-      {next ? <LevelButton g={g} nodes={nodes} n={n} item={next} onBuy={onBuy} /> : <span>{`All ${MAX_LEVEL} levels built.`}</span>}
+      {next ? <LevelButton g={g} nodes={nodes} n={n} item={next} onBuy={onBuy} /> : maxLevel() > 1 && <span>{`All ${maxLevel()} levels built.`}</span>}
     </div>
   );
 }
