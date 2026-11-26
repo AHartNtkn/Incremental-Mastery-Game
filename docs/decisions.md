@@ -2287,3 +2287,15 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 **Governs:** game/src/core/value.ts; game/src/core/planner.ts; DELTA in regime L
 
 **Supersedes:** in `docs/decisions.md#2026-11-26. No research ask for the planner's leaf value below the hold budget: the objective ties there (A4 exit one)`, its clause on delta in regime L and its bias-against-g\* reading; the no-ask outcome stands.
+
+## 2026-11-26. dag.py refuses a graph that drops or renames an id a saved town uses, unless a fresh start is declared (rule 15; note 67 C12)
+
+**Who:** Claude (dag-builder thread), on rule-15 review 1 F1 relayed by the coordinator
+
+**What.** Before writing dag.json, procedure/dag.py compares the new graph with the previous one (the stored dag.json, else the hash the ledger recorded for it). It refuses when a node id or unit id of the previous graph is dropped or renamed, or a kept node's components change. Only content/<subject>/procedure/fresh-start.json lifts the refusal: {"abandons": "<sha256 of the previous dag.json>", "why": "..."}, which covers that one previous graph and lapses after it. Grade 4's dag stage takes fresh-start.json as an input.
+
+**Why.** CLAUDE.md rule 15 keeps a town's progress only for growth that keeps every node id, unit id and node's components; a rename loads silently and the node is never taught again (rule-15 review 1 F1), and no game code may repair it. The decision 'No backwards compatibility for mechanic changes' names this refusal as the dag-builder's residual. What it cannot enforce: a graph that never reached the working tree, or a ledger entry deleted with dag.json (note 67 §6).
+
+**Governs:** procedure/dag.py; note 67 C12; CLAUDE.md rule 15
+
+**Licenses:** `procedure/dag.py`, `procedure/tests/test_dag.py`, `content/grade4/procedure/pipeline.json`

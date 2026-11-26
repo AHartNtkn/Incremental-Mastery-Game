@@ -10,6 +10,8 @@ It calls guard.require_procedure_p first (C11), then builds from:
   content/<subject>/procedure/split.json     the atoms (construct.split)
   content/<subject>/procedure/productions.py the base (construct.base_of) and roles
   content/<subject>/procedure/durations.out.json  per-item minutes (procedure/durations.py)
+  content/<subject>/procedure/translation.json  declared registry equivalences (families[F].same_task)
+  content/<subject>/procedure/fresh-start.json  optional: a declared fresh start (C12)
 and writes content/<subject>/dag.json in schema mastery-dag/1 (game/src/content/schema.ts).
 
 The construction, by note 67's clauses:
@@ -23,7 +25,11 @@ The construction, by note 67's clauses:
   C6 components: the union over gate items of the units on every route;
   C7 at most one new unit on the witness route (a reproduction: C3-C4 make it hold);
   C8 every gate item has a route doable with the predecessors' units plus the new one;
-  C9 provisional marks; C10 minutes from durations.node_minutes.
+  C9 provisional marks; C10 minutes from durations.node_minutes;
+  C12 no publish drops or renames a node id or unit id, or changes a node's components, that the
+     previous graph had (CLAUDE.md rule 15), unless procedure/fresh-start.json declares a fresh
+     start: {"abandons": "<sha256 of the previous dag.json>", "why": "..."}, which covers only that
+     one previous graph.
 Every refusal is collected and reported together; nothing is written on a refusal.
 """
 import graphlib, json, pathlib, sys
@@ -420,6 +426,41 @@ def build(items_record, split_record, P, routes_record=None, minutes=None, subje
             "base": sorted(base), "units": unit_rows, "nodes": out_nodes, "items": dict(sorted(item_rows.items()))}
 
 
+def continuity(prev, new):
+    """What publishing `new` takes from towns built on `prev`: every node id, unit id or node's components that
+    `prev` had and `new` drops, renames or changes (CLAUDE.md rule 15; rule-15 review 1 F1; note 67 C12)."""
+    lost = []
+    pn = {n["id"]: n for n in prev.get("nodes") or []}
+    nn = {n["id"]: n for n in new["nodes"]}
+    lost += [f"node {v} is dropped or renamed" for v in sorted(set(pn) - set(nn))]
+    lost += [f"unit {u} is dropped or renamed" for u in sorted(set(prev.get("units") or {}) - set(new["units"]))]
+    for v in sorted(set(pn) & set(nn)):
+        a, b = sorted(pn[v].get("components") or []), sorted(nn[v].get("components") or [])
+        if a != b:
+            lost.append(f"node {v}'s components change from {a} to {b}")
+    return lost
+
+
+def publish_check(prev, prev_hash, new, decl):
+    """Refuse a publish that loses an id a saved town uses, unless `decl` declares a fresh start that abandons
+    exactly the previous graph (its sha256) with a reason (note 67 C12). prev is None when the previous graph
+    recorded in the ledger is no longer stored; prev_hash is None when there is no previous graph."""
+    if prev_hash is None:
+        return
+    lost = ["the previous graph recorded in the ledger is no longer stored, so nothing shows which ids towns keep"] \
+        if prev is None else continuity(prev, new)
+    if not lost:
+        return
+    decl = decl or {}
+    if decl.get("abandons") == prev_hash and str(decl.get("why") or "").strip():
+        return
+    why = "" if not decl else (" (fresh-start.json abandons another graph, " + str(decl.get("abandons"))[:12] + "…, so it does "
+                               "not cover this one)" if decl.get("abandons") != prev_hash else " (fresh-start.json gives no why)")
+    raise DagError([f"this graph would strand saved towns{why}: {'; '.join(lost)}. Growth must keep every node id, unit id "
+                    f"and node's components (CLAUDE.md rule 15). If this rebuild is meant to start towns over, declare it in "
+                    f"procedure/fresh-start.json as {{\"abandons\": \"{prev_hash}\", \"why\": \"...\"}} (note 67 C12)"])
+
+
 def run(subject):
     subject = pathlib.Path(subject)
     from guard import require_procedure_p
@@ -444,7 +485,16 @@ def run(subject):
         if not str(tr["families"][F].get("why") or "").strip():
             raise DagError([f"translation.json: families[{F!r}] declares same_task without a 'why' (note 67 C5)"])
     dag = build(rec, json.loads((proc / "split.json").read_text()), P, routes_rec, mins, name, eq)
-    (subject / "dag.json").write_text(json.dumps(dag, indent=1) + "\n")
+    out = subject / "dag.json"                                     # C12: the previous graph, stored or recorded
+    import verify as V
+    if out.exists():
+        prev, prev_hash = json.loads(out.read_text()), V.sha(out)
+    else:
+        rec_out = ((V.ledger(name).get("stages") or {}).get("dag") or {}).get("outputs") or {}
+        prev, prev_hash = None, rec_out.get(V.rel(out))
+    fs = proc / "fresh-start.json"
+    publish_check(prev, prev_hash, dag, json.loads(fs.read_text()) if fs.exists() else None)
+    out.write_text(json.dumps(dag, indent=1) + "\n")
     return dag
 
 

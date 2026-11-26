@@ -229,6 +229,21 @@ falls back to its stopgap.
 
 **C11. Guard.** `dag.py` calls `guard.require_procedure_p` first.
 
+**C12. Id stability** (CLAUDE.md rule 15; rule-15 review 1 F1). A saved
+town holds progress keyed by node and unit ids, and only growth that keeps
+every existing node id, unit id and node's components keeps a town
+working. A renamed unit loads silently and is never taught again. So
+`dag.py` compares the new graph with the previous one before it writes.
+The previous graph is the stored `dag.json`, or, if that file is gone,
+the hash the ledger recorded for it. The builder refuses a publish that
+drops or renames a node id or unit id the previous graph had, or that
+changes a kept node's components. A refusal is lifted only when
+`procedure/fresh-start.json` declares a fresh start,
+`{"abandons": "<sha256 of the previous dag.json>", "why": "..."}`. The
+declaration covers that one previous graph, so it lapses on the next
+publish. A previous graph that is recorded but no longer stored also
+needs the declaration. Nothing in the game handles a rename (rule 15).
+
 Not derived here, and left as stated gaps:
 
 - **Topics:** the packaging of §7.3 step 6 by the lesson-grain criterion of
@@ -330,6 +345,9 @@ DAG.
 - The sentence count assumes one presentation per displayed line. A
   reading-time model finer than that is a declared feature the box would
   add.
+- C12 compares against the previous graph in this working tree and its
+  ledger. A town saved from a graph that never reached `main`, or a
+  ledger entry removed together with `dag.json`, escapes the comparison.
 - Both tools are kernel files. A builder could still edit them to pass
   (note 66 §4). The blessing and the reviewer named in `owners.json` are
   what stand against that.
