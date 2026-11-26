@@ -2670,3 +2670,15 @@ objective has a source.
 **Governs:** procedure/construct.py decision_units; note 77 rule 3
 
 **Licenses:** `procedure/construct.py`, `procedure/tests/test_construct.py`
+
+## 2026-11-26. Game constants: the coin economy's stopgaps and its two R2/R4 derivations
+
+**Who:** Claude (the "Generate game constants from research" thread, builder of game-constants), at the request of the game builder implementing coins (notes 76 and 82)
+
+**What.** constants.inputs.json gains ten provisional coin inputs under game/README.md choice 14 (COIN_PRICE_EXPONENT beta, COIN_LADDER_FACTOR k, COIN_INCENTIVE_THETA theta, COIN_INVEST_GOAL_RATIO b_c/b_G, COIN_GOAL_LADDER_RATIO r, COIN_GOAL_HOURS h, COIN_BASE_PRODUCTION, COIN_FLOURISH_LEVELS, COIN_THRESHOLD_FIRST, COIN_THRESHOLD_RATIO). game/tools/constants.py derives COIN_GOAL_BASE = (h/24) Î^(1-beta) ln(1+S0) (note 82 R4, S0 from the FSRS weights) and COIN_INVEST_BASE = (b_c/b_G) COIN_GOAL_BASE, both provisional by propagation, and refuses unless 0 <= beta < 1 (R1), k^(1-beta) > 1/theta and b_c/b_G <= theta - k^(beta-1) (R2). Irrational derived values are computed as 50-digit Decimals and written as the nearest double.
+
+**Why.** Decision 'Coin prices scale with bought production, and puzzles pay on a bounded log gap scale' makes beta, theta, h, the ladder ratios and the threshold spacing playtest stopgaps, and R1, R2 and R4 the rules their values must satisfy. CLAUDE.md rule 12: the bases a rule determines from those choices are computed by the function implementing it, and a construction refuses inputs that break the rule. What it cannot enforce: R2 for per-building lines at their actual shares (note 82), and R4's income model (one opened building, income Î ln(1+S0) a day), which is the game builder's reading of note 76 and is reviewed with coins.ts.
+
+**Governs:** game/tools/constants.py (coin_ladder_admissible, coin_goal_base); game/constants.inputs.json (COIN_*)
+
+**Licenses:** `game/tools/*.py`
