@@ -210,9 +210,32 @@ def verify_reserved_root():
     initial_good = recall(cap, cutoff_age+one, False)
     completion = initial_good*initial_good/(one+initial_good)
     assert initial_good.lo > Decimal("0.79") and completion.lo > Decimal("0.34")
-    assert (I(49)/completion).hi < 145
+    retry_loss = I(49)/completion
+    assert retry_loss.hi < 138
+    assert (I(47)+retry_loss).hi < 185
     print("C2 pair reset deficit <", pair_reset_loss.hi,
-          "and recovery-attempt completion probability >", completion.lo)
+          "and recovery-attempt completion probability >", completion.lo,
+          "giving expected retry cost <", retry_loss.hi)
+
+    # Pool adjacent alternating days even across changes in the virtual plan.
+    # At a retry the representative has just lapsed from C and is fresh.
+    weak_u = log_cost + difficulty_cost*(I(10)-anchor)
+    bank_u = difficulty_cost + miss*weak_u
+    external_start = I(5)+max_u+bank_u
+    retry_start = I(5)+weak_u+bank_u
+    nonfailure = (one-miss)/I(2)
+    preparation_days = I(2)+I(2)*pair_frames
+    charge = external_start+(retry_start*(one-nonfailure)+one
+                             +alternating*preparation_days)/nonfailure
+    assert initial_good.lo > Decimal("0.5")
+    assert external_start.hi < 26 and retry_start.hi < 10
+    assert charge.hi < 43
+    # A tie forces the integrated omission tail to decay through level 398.
+    trigger_cost = I(43)
+    tail_rate = alternating/trigger_cost * (one-I(398)/trigger_cost).exp()
+    assert tail_rate.hi < Decimal("0.00000000086")
+    print("C2 pooled intervention charge <", charge.hi,
+          "and total flagged reviews/day at a four/five-root tie <", tail_rate.hi)
 
     outside_margin = alternating + I("0.00000009")
     assert (fresh - I(9)*I(354)*(one+one/(I(9)*I(354))).ln()).lo > outside_margin.hi
