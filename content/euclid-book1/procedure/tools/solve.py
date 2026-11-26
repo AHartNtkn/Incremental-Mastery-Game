@@ -56,7 +56,8 @@ def rot(points, turn_deg, cx=0.5, cy=0.5):
 
 SOLVERS = {}
 SNAP = {}          # family id -> its snap of the parameters (note 61 F4)
-MARGIN_DEG = 1.0   # the domain's angle margin (DOMAIN.md; note 61 F4)
+MARGIN_DEG = P.MARGIN_DEG   # the domain's angle margin (DOMAIN.md; note 61 F4)
+FAMILIES = {f["id"]: f for f in json.loads((HERE.parent / "domain" / "families.json").read_text())}
 
 
 def solver(fid):
@@ -70,7 +71,13 @@ def solver(fid):
             # parameters (note 61 F4)
             if fid in SNAP:
                 params.update(SNAP[fid](dict(params)))
-            g, traces = f(params)
+            # the collapses the box leaves out with their margin, tested where
+            # the given figure is made (Trace)
+            P.BOX.update(collapse=FAMILIES.get(fid, {}).get("collapse"), scale=FAMILIES.get(fid, {}).get("scale"))
+            try:
+                g, traces = f(params)
+            finally:
+                P.BOX.update(collapse=None, scale=None)
             for m, t in traces:
                 dead = t.dead_produces()
                 if dead:
@@ -95,54 +102,177 @@ def _line_gap(p, x, y):
     return abs(u[0] * w[1] - u[1] * w[0]) / math.hypot(*w)
 
 
-def _frame_snap(params, frame, lines, scale):
-    """Snap a point given by (u, v) in a frame (A + u*AB + v*AD) onto the lines
-    of the frame it is within the margin of (note 61 F4). A line is (x, y,
-    (a, b, c)): through the frame points x, y, and a*u + b*v = c. Onto one
-    line the point moves to the nearest place of it in the frame's
-    coordinates; within the margin of two that cross, to where they meet."""
+OutsideBox = P.OutsideBox
+
+
+_CORNERS = {"A": (0, 0), "B": (1, 0), "C": (1, 1), "D": (0, 1)}
+# the straight lines of a frame A + u*AB + v*AD: (name, a, b, c) with a*u + b*v = c
+_SIDES = [("AB", 0, 1, 0), ("DC", 0, 1, 1), ("AD", 1, 0, 0), ("BC", 1, 0, 1)]
+_DIAGONALS = [("AC", 1, -1, 0), ("BD", 1, 1, 1)]
+
+
+def _on(u, v, x, y, e="E"):
+    """The point (u, v) of the frame on the straight line xy, as a stated
+    straight line in order: "XEY", "EXY" or "XYE" (note 61 F2)."""
+    (x0, y0), (x1, y1) = _CORNERS[x], _CORNERS[y]
+    d = (x1 - x0, y1 - y0)
+    s_ = ((u - x0) * d[0] + (v - y0) * d[1]) / (d[0] ** 2 + d[1] ** 2)
+    return x + e + y if 0 < s_ < 1 else (e + x + y if s_ < 0 else x + y + e)
+
+
+def _relation_gap(p, x, y, drawn, scale):
+    """The point p on the straight line xy, measured as the reading check
+    measures it (note 63 H1): from the drawn straight lines `drawn`."""
+    old = dict(P.READING)
+    P.READING["lines"] = drawn
+    try:
+        return _gap_deg(P._three_gap(p, x, y), scale)
+    finally:
+        P.READING.update(old)
+
+
+def _frame_snap(params, frame, lines, scale0, witness=None, crossing_ok=True, e="E", drawn=()):
+    """Snap the point E = A + u*AB + v*AD onto the straight lines of the frame
+    it is within the margin of (note 61 F4), measured on E and on every
+    point the trace reads the relation through (`witness`, note 62 G3). Onto
+    one line E moves to the nearest place of it in the frame's coordinates.
+    Within the margin of two lines that cross, E moves to where they meet
+    only if that place is itself within the margin (note 62 G4); otherwise,
+    or where the meeting is degenerate (`crossing_ok` false), the box leaves
+    the configuration out. Writes the stated straight lines to "on".
+    `drawn`: the given straight lines, as pairs of letters ("E" the point),
+    which the measure reads (note 63 H1)."""
     for _ in range(3):
         u, v = params["u"], params["v"]
         p = frame(u, v)
-        hit = sorted((_gap_deg(_line_gap(p, frame(*x), frame(*y)), scale), abc) for x, y, abc in lines)
-        hit = [abc for d, abc in hit if d < MARGIN_DEG]
+        at = {k: frame(*c) for k, c in _CORNERS.items()}
+        at[e] = p
+        lines_drawn = [(at[a], at[b]) for a, b in drawn]
+        # the figure's scale: the shortest of the frame's sides, the lengths
+        # the box bounds (note 63 H5)
+        scale = scale0
+        hit = []
+        for name, a, b, c in lines:
+            d = _relation_gap(p, at[name[0]], at[name[1]], lines_drawn, scale)
+            if witness is not None:
+                d = min(d, witness(u, v, name))
+            if P.within_margin(d):
+                hit.append((d, (a, b, c)))
         if not hit:
             break
-        cross = [h for h in hit[1:] if abs(hit[0][0] * h[1] - h[0] * hit[0][1]) > 1e-12]
+        hit.sort()
+        (a1, b1, c1) = hit[0][1]
+        cross = [h for _, h in hit[1:] if abs(a1 * h[1] - h[0] * b1) > 1e-12]
         if not cross:
-            (a, b, c) = hit[0]
-            k = (a * u + b * v - c) / (a * a + b * b)
-            nu, nv = u - k * a, v - k * b
+            k = (a1 * u + b1 * v - c1) / (a1 * a1 + b1 * b1)
+            nu, nv = u - k * a1, v - k * b1
         else:
-            (a1, b1, c1), (a2, b2, c2) = hit[0], cross[0]
+            (a2, b2, c2) = cross[0]
             det = a1 * b2 - a2 * b1
             nu, nv = (c1 * b2 - c2 * b1) / det, (a1 * c2 - a2 * c1) / det
+            q = frame(nu, nv)
+            if not crossing_ok or not P.within_margin(_gap_deg(math.dist(p, q), scale)):
+                raise OutsideBox(f"E is within the margin of two straight lines, and {'their meeting is degenerate' if not crossing_ok else 'not of where they meet'} (note 62 G4)")
         nu, nv = round(nu, 12), round(nv, 12)
         if (nu, nv) == (u, v):
             break
         params["u"], params["v"] = nu, nv
+    u, v = params["u"], params["v"]
+    on = [_on(u, v, *name, e=e) for name, a, b, c in lines if abs(a * u + b * v - c) < 1e-9]
+    if on and (u, v) not in _CORNERS.values():
+        params["on"] = on
+    else:
+        params.pop("on", None)
     return params
-
-
-_SIDES = [((0, 0), (1, 0), (0, 1, 0)), ((0, 1), (1, 1), (0, 1, 1)), ((0, 0), (0, 1), (1, 0, 0)), ((1, 0), (1, 1), (1, 0, 1))]
-_DIAGONALS = [((0, 0), (1, 1), (1, -1, 0)), ((1, 0), (0, 1), (1, 1, 1))]
 
 
 def _snap_rect(p):
     w, h = p["width"], p["height"]
-    return _frame_snap(p, lambda u, v: (u * w, v * h), _SIDES, min(w, h))
+    frame = lambda u, v: (u * w, v * h)
+    scale = min(w, h)
+
+    def witness(u, v, name):
+        # the foot G of the perpendicular from P on the side's line, which the
+        # trace draws and reads with P and an end of the side (note 62 G3)
+        q, x, y = frame(u, v), frame(*_CORNERS[name[0]]), frame(*_CORNERS[name[1]])
+        g_ = P._foot(q, x, y)
+        if P.same_place(g_, q):
+            return 0.0
+        # with each end of the side. The right triangle P, G, end is narrow by
+        # its shorter leg; it shows P off the side only when that leg is PG.
+        # When G is nearer the end than P is to G, it shows G at the end (P on
+        # the side through that end), which that side's own measure takes.
+        ends = [c for c in (x, y) if math.dist(c, g_) >= math.dist(q, g_)]
+        return min([_relation_gap(q, g_, c, [(q, g_), (q, x), (q, y), (x, y)], scale) for c in ends] or [180.0])
+    # a corner is degenerate: P at a corner is left out with its margin
+    return _frame_snap(p, frame, _SIDES, scale, witness=witness, crossing_ok=False, e="P",
+                       drawn=["AB", "BC", "CD", "DA", "PA", "PB", "PC", "PD"])
+
+
+def _bp_witness(ab, ad, th):
+    """The points the trace reads E on a diagonal through: where EO meets the
+    sides, against the ends of that diagonal (note 62 G3)."""
+    B0, D0 = (ab, 0), (ad * math.cos(th), ad * math.sin(th))
+    frame = lambda u, v: (u * B0[0] + v * D0[0], u * B0[1] + v * D0[1])
+    O = frame(0.5, 0.5)
+    scale = min(ab, ad)
+
+    def w(u, v, name):
+        if name not in ("AC", "BD"):
+            return 180.0
+        e = frame(u, v)
+        if P.same_place(e, O):
+            return 0.0
+        # E, O and an end of the diagonal, as the reading of where OE falls
+        # measures them (note 63 H1: no line through two of them need be drawn)
+        out = min(_gap_deg(P._three_gap(e, O, frame(*_CORNERS[end])), scale) for end in name)
+        for side in ("AB", "DC", "AD", "BC"):
+            x, y = frame(*_CORNERS[side[0]]), frame(*_CORNERS[side[1]])
+            hit, _ = _line_meet(e, O, x, y)
+            if hit is None:
+                continue
+            for end in name:
+                if end in side:
+                    out = min(out, _gap_deg(math.dist(hit, frame(*_CORNERS[end])), scale))
+                    # and against the other straight lines through that end
+                    # (the other side, the diagonal), as the readings of the
+                    # parts cut off measure it
+                    for other in ("AB", "DC", "AD", "BC", name):
+                        if end in other and other != side:
+                            out = min(out, _gap_deg(_line_gap(hit, frame(*_CORNERS[other[0]]), frame(*_CORNERS[other[1]])), scale))
+        return out
+    return frame, w
 
 
 def _snap_bp(p):
     ab, ad, th = p["AB"], p["AD"], math.radians(p["angle_A_deg"])
-    B0, D0 = (ab, 0), (ad * math.cos(th), ad * math.sin(th))
-    return _frame_snap(p, lambda u, v: (u * B0[0] + v * D0[0], u * B0[1] + v * D0[1]), _SIDES + _DIAGONALS, min(ab, ad))
+    frame, w = _bp_witness(ab, ad, th)
+    return _frame_snap(p, frame, _SIDES + _DIAGONALS, min(ab, ad), witness=w, drawn=["AB", "BC", "CD", "DA"])
+
+
+def _iso_points(params):
+    """The given points of isosceles_perpendiculars_sum, before any is named
+    once: E, F the feet of the perpendiculars from D on AC, BC."""
+    b, th, r = params["base"], math.radians(params["base_angle_deg"]), params["AD_over_AB"]
+    A0, B0, C0, D0 = (0, 0), (b, 0), (b / 2, b / 2 * math.tan(th)), (r * b, 0)
+    return {"A": A0, "B": B0, "C": C0, "D": D0, "E": _foot(D0, A0, C0), "F": _foot(D0, B0, C0)}
 
 
 def _snap_iso(p):
     # the angle C, 180° less twice the base angle, within the margin of right
-    if abs((180 - 2 * p["base_angle_deg"]) - 90) < MARGIN_DEG:
+    if P.within_margin(abs((180 - 2 * p["base_angle_deg"]) - 90)):
         p["base_angle_deg"] = 45
+    # a foot of a perpendicular from D within the margin of C is at C (trace
+    # review 8 S1): DC is then at right angles to AC (or BC), so that
+    # AD/AB = (1 + tan²θ)/2 (or (1 - tan²θ)/2); measured against the
+    # figure's shortest given length, which DE, DF, AB and the sides bound
+    m = _iso_points(p)
+    scale = min(math.dist(m["A"], m["B"]), math.dist(m["D"], m["E"]), math.dist(m["D"], m["F"]),
+                max(math.dist(m["A"], m["E"]), math.dist(m["A"], m["C"])), max(math.dist(m["B"], m["F"]), math.dist(m["B"], m["C"])))
+    t2 = math.tan(math.radians(p["base_angle_deg"])) ** 2
+    for foot, r in (("E", (1 + t2) / 2), ("F", (1 - t2) / 2)):
+        if P.within_margin(_gap_deg(math.dist(m[foot], m["C"]), scale)):
+            p["AD_over_AB"] = r
     return p
 
 
@@ -257,13 +387,27 @@ def ray_side(t, R, V, A, X):
     return r.value
 
 
-def line_meet(t, Pr, K, Cr, Dr, name, side_key=None, rays=None):
+def stated(g, params):
+    """The straight lines the problem states (the snap's "on", note 61 F2), as
+    givens d1, d2, ...; returns their names."""
+    keys = []
+    for i, x in enumerate(params.get("on", [])):
+        g[f"d{i + 1}"] = P.norm(["line", x])
+        keys.append(f"d{i + 1}")
+    return keys
+
+
+def line_meet(t, Pr, K, Cr, Dr, name, side_key=None, rays=None, data=()):
     """The straight line through P and K (drawn by a construction) meets the
     straight line CD: see where (a recognition), draw each line only as far
-    as that needs, and mark the meeting point (a base step). Returns the point."""
+    as that needs, and mark the meeting point (a base step). Returns the point.
+    `data`: the stated straight lines; the recognition reads those that put
+    an end of one line on the other (note 61 F2)."""
     m = t.coords
     Pn, Kn, Cn, Dn = (x.value["pt"] for x in (Pr, K, Cr, Dr))
-    where = t.step("rec.meets", [Pr, K, Cr, Dr], "",
+    reads = [d for d in data if any({x, *o} <= set(d.value[1]) for x, o in
+                                    ((Pn, (Cn, Dn)), (Kn, (Cn, Dn)), (Cn, (Pn, Kn)), (Dn, (Pn, Kn))))]
+    where = t.step("rec.meets", [Pr, K, Cr, Dr] + reads, "",
                    decision=(P.meets_options(Pn, Kn, Cn, Dn),
                              f"where the straight line {Pn}{Kn} meets the straight line {Cn}{Dn}: between {Pn} and {Kn}, beyond {Kn}, beyond {Pn} or at either, and between {Cn} and {Dn}, beyond either end or at either")).value
     t.steps[-1]["reason"] = f"the straight line {Pn}{Kn} meets {Cn}{Dn} {where.split(', ')[0]}, {where.split(', ')[1]}"
@@ -308,7 +452,7 @@ def parallel_meet(t, Pr, Ar, Br, Cr, Dr, name, side_key, line=None, line_reason=
         k0 = P.WANT["c.I31.line"]([Pr.value, Ar.value, Br.value], aux)[0]
         hit = _line_meet(m[Pn], k0, m[Cn], m[Dn])[0]
         K = free_point(t, "c.I31.line", [Pr, Ar, Br], aux, line_reason or f"through {Pn} draw a straight line parallel to {An}{Bn}",
-                       avoid=[hit], free=free)
+                       avoid=[hit], free=free, avoid_lines=[(m[Cn], m[Dn])])
         line = {"K": K, "aux": aux, "fact": pick(K, P.par(Pn + aux, An + Bn)), "rays": {}}
     K, aux = line["K"], line["aux"]
     E = line_meet(t, Pr, K, Cr, Dr, name, side_key, rays=line["rays"])
@@ -321,10 +465,10 @@ def _apart(t, k, x):
     """Whether the places k and x are at least the margin apart, by note 61
     F4's measure: their gap against the figure's shortest given length (the
     measure the snap and the reading check use; trace review 8 S3)."""
-    return P.gap_deg(P.dist(k, x), t.scale) >= MARGIN_DEG
+    return not P.within_margin(P.gap_deg(P.dist(k, x), t.scale))
 
 
-def free_point(t, rule, inputs, name, reason, avoid=(), free=None):
+def free_point(t, rule, inputs, name, reason, avoid=(), free=None, avoid_lines=()):
     """A construction whose point only names its line (P.FREE_ON): the point is
     taken where the learner chooses on that line (note 61 F3), at the default
     place when that is apart from every drawn point and every point in `avoid`
@@ -337,9 +481,12 @@ def free_point(t, rule, inputs, name, reason, avoid=(), free=None):
     d = P.sub(at0, O)
     ks = [1, 0.5, 1.5, 0.75, 1.25, 0.6, 2] + ([] if ray else [-1, -0.5, -1.5])
     others = [c for c in list(t.coords.values()) + [a for a in avoid if a is not None]]
+    # and away from the straight lines the method will read it against (note
+    # 63 H4): its gap from each, by the one measure
+    off = lambda at: all(not P.within_margin(_gap_deg(_line_gap(at, x, y), t.scale)) for x, y in avoid_lines)
     for k in ks:
         at = (O[0] + k * d[0], O[1] + k * d[1])
-        if all(_apart(t, at, x) for x in others):
+        if all(_apart(t, at, x) for x in others) and off(at):
             return t.tool(rule, inputs, name, reason, free=free, at=at)
     raise AssertionError(f"{rule}: no place on the line apart from the figure")
 
@@ -399,8 +546,8 @@ def _midpoints(g, method):
         return t
     t.step("g.join", [B, Ee], "join BE: the triangles ADE and DBE now stand on the halves of AB")
     t.step("g.join", [C, D], "join CD: the triangles ADE and EDC now stand on the halves of AC")
-    K = t.tool("c.I31.line", [Ee, A, B], "K", "through E draw a straight line parallel to AB, so that ADE and DBE lie between the same parallels")
-    L_ = t.tool("c.I31.line", [D, A, C], "L", "through D draw a straight line parallel to AC, so that ADE and EDC lie between the same parallels")
+    K = free_point(t, "c.I31.line", [Ee, A, B], "K", "through E draw a straight line parallel to AB, so that ADE and DBE lie between the same parallels")
+    L_ = free_point(t, "c.I31.line", [D, A, C], "L", "through D draw a straight line parallel to AC, so that ADE and EDC lie between the same parallels")
     t.step("g.join", [Ee, K], "draw the parallel EK")
     t.step("g.join", [D, L_], "draw the parallel DL")
     fK, fL = pick(K, P.par("EK", "AB")), pick(L_, P.par("DL", "AC"))
@@ -898,9 +1045,11 @@ def square_secant(params):
     pts_ = [("A", (0, 0)), ("B", (sd, 0)), ("C", (sd, sd)), ("D", (0, sd)), ("E", E0), ("F", F0)]
     g = place(pts_, turn, 0.75)
     g.update(segs("AB", "BC", "CD", "DA", "AF", "CF"))
-    g.update(h1=["sq", "ABCD"])
+    # the straight line through A meets the side produced beyond C at F: a
+    # datum of the problem (note 61 F2), which the recognition reads
+    g.update(h1=["sq", "ABCD"], h2=P.norm(["line", X + "CF"]))
     t, (A, B, C, D, Ee, F) = setup(g, "A", "B", "C", "D", "E", "F")
-    on = t.step("rec.on_line", [F, D, C, B, C], "",
+    on = t.step("rec.on_line", [F, D, C, B, C, t.g("h2")], "",
                 decision=(["DC", "BC"], "which side of the square, produced beyond C, the point F lies on"))
     X = on.value[0]
     t.steps[-1]["reason"] = f"F is on the straight line {X}C"
@@ -934,8 +1083,8 @@ def quad_bisectors(params):
     ka = P.WANT["c.I9"]([D.value, A.value, B.value], "K")[0]
     kb = P.WANT["c.I9"]([A.value, B.value, C.value], "L")[0]
     at = _line_meet(m["A"], ka, m["B"], kb)[0]
-    Pa = free_point(t, "c.I9", [D, A, B], "K", "bisect the angle DAB: AK is its bisector", avoid=[at])
-    Pb = free_point(t, "c.I9", [A, B, C], "L", "bisect the angle ABC: BL is its bisector", avoid=[at])
+    Pa = free_point(t, "c.I9", [D, A, B], "K", "bisect the angle DAB: AK is its bisector", avoid=[at], avoid_lines=[(m["B"], kb)])
+    Pb = free_point(t, "c.I9", [A, B, C], "L", "bisect the angle ABC: BL is its bisector", avoid=[at], avoid_lines=[(m["A"], ka)])
     # where the bisectors meet, recognized before either is drawn (trace
     # review 6 S2)
     O = line_meet(t, A, Pa, B, Pb, "O")
@@ -998,7 +1147,13 @@ def _square_on_diagonal(g, method):
            {"I.1_and_I.8": "make the right angles at O from an equilateral triangle on AC",
             "I.11": "draw the perpendicular to AC at O"}[method])
     if method == "I.11":
-        F = t.tool("c.I11", [O, A, C], "F", "at O draw OF at right angles to AC", free="either side of AC: the same argument")
+        # F only names the perpendicular: it is taken away from B and D, which
+        # the circle will mark on it (note 61 F3)
+        o, a = t.coords["O"], t.coords["A"]
+        f0 = P.WANT["c.I11"]([O.value, A.value, C.value], "F")[0]
+        r = P.dist(o, a)
+        marks = [P.add_at(o, P.sub(f0, o), r), P.add_at(o, P.sub(o, f0), r)]
+        F = free_point(t, "c.I11", [O, A, C], "F", "at O draw OF at right angles to AC", avoid=marks, free="either side of AC: the same argument")
         t.step("g.join", [O, F], "draw OF")
         rAOF = pick(F, eq([ang("A", "O", "F")], ["R"]))
         u1 = t.step("I.13", [F, O, A, C], "FO stands on the straight line AC: the angles AOF and COF together equal two right angles")
@@ -1081,26 +1236,29 @@ def _foot(p, a, b):
 
 @solver("isosceles_perpendiculars_sum")
 def isosceles_perps(params):
-    b, th, r, turn = params["base"], math.radians(params["base_angle_deg"]), params["AD_over_AB"], params["turn_deg"]
-    A0, B0, C0 = (0, 0), (b, 0), (b / 2, b / 2 * math.tan(th))
-    D0 = (r * b, 0)
+    turn = params["turn_deg"]
     # at a base angle of 45° (snapped to, note 61 F4) the angle C is right, a
     # datum of the problem (F2); the foot of the perpendicular from A is then C
     # and keeps that one name (note 60; families.json construct G)
     right_C = params["base_angle_deg"] == 45
     Gn = "C" if right_C else "G"
-    g = place([("A", A0), ("B", B0), ("C", C0), ("D", D0), ("E", _foot(D0, A0, C0)), ("F", _foot(D0, B0, C0))], turn)
+    m0 = _iso_points(params)
+    # a foot from D snapped onto C is C, named once (families.json one_name;
+    # note 60 E2): the given right angle at it is then at C
+    En = "C" if P.same_place(m0["E"], m0["C"]) else "E"
+    Fn = "C" if P.same_place(m0["F"], m0["C"]) else "F"
+    g = place([(k, m0[k]) for k in "ABCD"] + [(x, m0[x]) for x, n in (("E", En), ("F", Fn)) if n == x], turn)
     # a perpendicular the hypothesis lets fall is part of the given figure, and
     # so is the side it falls on, produced beyond C when the foot lies there
-    m0 = {k: g[k]["at"] for k in "ABCEF"}
-    beyond = lambda X, Y: P.dist(tuple(m0[X]), tuple(m0[Y])) > P.dist(tuple(m0[X]), tuple(m0["C"])) + 1e-9
-    g.update(segs("AB", "AE" if beyond("A", "E") else "CA", "BF" if beyond("B", "F") else "BC", "DE", "DF"))
-    g.update(h1=eq([seg("C", "A")], [seg("C", "B")]), h2=eq([ang("D", "E", "A")], ["R"]), h3=eq([ang("D", "F", "B")], ["R"]),
-             goal=eq([seg("A", Gn)], [seg("D", "E"), seg("D", "F")]))
+    beyond = lambda X, Y: math.dist(m0[X], m0[Y]) > math.dist(m0[X], m0["C"]) + 1e-9
+    g.update(segs("AB", "A" + En if beyond("A", "E") else "CA", "B" + Fn if beyond("B", "F") else "BC", "D" + En, "D" + Fn))
+    g.update(h1=eq([seg("C", "A")], [seg("C", "B")]), h2=eq([ang("D", En, "A")], ["R"]), h3=eq([ang("D", Fn, "B")], ["R"]),
+             goal=eq([seg("A", Gn)], [seg("D", En), seg("D", Fn)]))
     if right_C:
         g.update(h4=eq([ang("A", "C", "B")], ["R"]))
-    t, (A, B, C, D, Ee, F) = setup(g, "A", "B", "C", "D", "E", "F")
-    on = t.step("rec.foot", [A, B, C], "",
+    t, (A, B, C, D) = setup(g, "A", "B", "C", "D")
+    Ee, F = t.g(En), t.g(Fn)
+    on = t.step("rec.foot", [A, B, C] + ([t.g("h4")] if right_C else []), "",
                 decision=(P.foot_options("B", "C"), "where the perpendicular from A on BC will fall: between B and C, at C, or on BC produced beyond C")).value
     t.steps[-1]["reason"] = {"between B and C": "the perpendicular from A falls between B and C",
                              "beyond C": "the perpendicular from A falls on BC produced beyond C",
@@ -1130,36 +1288,37 @@ def isosceles_perps(params):
         x2 = t.step("fig.same_angle", [A, G, B, H], f"H is on {Gn}A, so the angle H{Gn}B is the angle A{Gn}B")
         x3 = t.step("ax.trans", [x1, x2], f"so the angle AHD equals the angle A{Gn}B")
         rAHD = t.step("ax.trans", [x3, rAGB], f"the angle A{Gn}B is right, so the angle AHD is right")
-        e1 = t.step("ax.trans", [t.g("h2"), rAHD], "both are right angles, so the angles DEA and AHD are equal")
+        e1 = t.step("ax.trans", [t.g("h2"), rAHD], f"both are right angles, so the angles D{En}A and AHD are equal")
     y1 = t.step("I.29.ext", [pDH, D, H, B, C, D, B, A], f"AB falls on the parallels D{Hn} and BC: the exterior angle AD{Hn} equals the interior opposite angle DBC")
     y2 = t.step("fig.same_angle", [A, B, C, D], "D is on BA, so the angle DBC is the angle ABC")
     y3 = t.step("I.5", [t.g("h1")], "CA equals CB, so the angles CAB and CBA at the base are equal")
     y4 = t.step("fig.same_angle", [B, A, C, D], "D is on AB, so the angle DAC is the angle BAC")
-    y5 = t.step("fig.same_angle", [C, A, D, Ee], "E is on AC, so the angle DAE is the angle DAC")
     y6 = t.step("ax.trans", [y1, y2], f"so the angle AD{Hn} equals the angle ABC")
     y7 = t.step("ax.trans", [y6, y3], "and so equals the angle CAB")
-    y8 = t.step("ax.trans", [y7, y4], "and so equals the angle DAC")
-    e2 = t.step("ax.trans", [y8, y5], "and so equals the angle DAE")
+    e2 = y8 = t.step("ax.trans", [y7, y4], "and so equals the angle DAC")
+    if En == "E":
+        y5 = t.step("fig.same_angle", [C, A, D, Ee], "E is on AC, so the angle DAE is the angle DAC")
+        e2 = t.step("ax.trans", [y8, y5], "and so equals the angle DAE")
     if Hn == "H":
-        k1 = t.step("I.26", [e1, e2, t.step("ax.common", [A, D], f"AD is common to the triangles DEA and A{Hn}D"), D, Ee, A, A, H, D],
-                    f"the triangles DEA and A{Hn}D have two angles equal and the side AD, opposite equal angles, common: DE equals A{Hn}")
-        eDE_AH = pick(k1, eq([seg("D", "E")], [seg("A", Hn)]))
+        k1 = t.step("I.26", [e1, e2, t.step("ax.common", [A, D], f"AD is common to the triangles D{En}A and A{Hn}D"), D, Ee, A, A, H, D],
+                    f"the triangles D{En}A and A{Hn}D have two angles equal and the side AD, opposite equal angles, common: D{En} equals A{Hn}")
+        eDE_AH = pick(k1, eq([seg("D", En)], [seg("A", Hn)]))
     else:
         eDE_AH = t.step("I.6", [e2], "the angles ADE and DAE of the triangle ADE are equal, so the sides opposite them, AE and DE, are equal")
     # HG equals DF (I.34)
-    z2 = t.step("fig.same_angle", [B, G, A, F], f"F is on {Gn}B, so the angle A{Gn}F is the angle A{Gn}B")
-    rAGF = t.step("ax.trans", [z2, rAGB], f"so the angle A{Gn}F is a right angle")
-    z5 = t.step("I.13", [D, F, G, B], f"DF stands on the straight line {Gn}B: the angles DF{Gn} and DFB together equal two right angles")
-    z6 = t.step("ax.subst", [z5, t.g("h3")], "the angle DFB is a right angle", out=ang("D", "F", "B"))
-    rDFG = t.step("ax.cancel", [z6], f"take one right angle from both: the angle DF{Gn} is a right angle")
-    z8 = t.step("ax.add", [rAGF, rDFG], f"the interior angles A{Gn}F and {Gn}FD together make two right angles", side=["R", "R"])
-    pAH_FD = t.step("I.28.int", [z8, H, A, F, D, G, F], f"so A{Gn} is parallel to FD")
-    pg = t.step("def.parallelogram_from", [D, H, G, F, pDH, pAH_FD, B, C, A], f"D{Hn}{Gn}F has its opposite sides parallel, so it is a parallelogram")
-    k2 = t.step("I.34", [pg], f"the opposite sides of the parallelogram D{Hn}{Gn}F are equal")
-    eHG_DF = pick(k2, eq([seg(Gn, Hn)], [seg("D", "F")]))
+    z2 = t.step("fig.same_angle", [B, G, A, F], f"{Fn} is on {Gn}B, so the angle A{Gn}{Fn} is the angle A{Gn}B")
+    rAGF = t.step("ax.trans", [z2, rAGB], f"so the angle A{Gn}{Fn} is a right angle")
+    z5 = t.step("I.13", [D, F, G, B], f"D{Fn} stands on the straight line {Gn}B: the angles D{Fn}{Gn} and D{Fn}B together equal two right angles")
+    z6 = t.step("ax.subst", [z5, t.g("h3")], f"the angle D{Fn}B is a right angle", out=ang("D", Fn, "B"))
+    rDFG = t.step("ax.cancel", [z6], f"take one right angle from both: the angle D{Fn}{Gn} is a right angle")
+    z8 = t.step("ax.add", [rAGF, rDFG], f"the interior angles A{Gn}{Fn} and {Gn}{Fn}D together make two right angles", side=["R", "R"])
+    pAH_FD = t.step("I.28.int", [z8, H, A, F, D, G, F], f"so A{Gn} is parallel to {Fn}D")
+    pg = t.step("def.parallelogram_from", [D, H, G, F, pDH, pAH_FD, B, C, A], f"D{Hn}{Gn}{Fn} has its opposite sides parallel, so it is a parallelogram")
+    k2 = t.step("I.34", [pg], f"the opposite sides of the parallelogram D{Hn}{Gn}{Fn} are equal")
+    eHG_DF = pick(k2, eq([seg(Gn, Hn)], [seg("D", Fn)]))
     w1 = t.step("fig.seg_sum", [A, H, G], f"{Hn} is on A{Gn}, so A{Gn} is made up of A{Hn} and {Hn}{Gn}")
-    w2 = t.step("ax.subst", [w1, eDE_AH], f"put DE for its equal A{Hn}", out=seg("A", Hn))
-    t.step("ax.subst", [w2, eHG_DF], f"put DF for its equal {Hn}{Gn}: A{Gn} equals DE and DF together", out=seg(Gn, Hn))
+    w2 = t.step("ax.subst", [w1, eDE_AH], f"put D{En} for its equal A{Hn}", out=seg("A", Hn))
+    t.step("ax.subst", [w2, eHG_DF], f"put D{Fn} for its equal {Hn}{Gn}: A{Gn} equals D{En} and D{Fn} together", out=seg(Gn, Hn))
     return g, [("parallel_through_foot", t)]
 
 
@@ -1292,6 +1451,7 @@ def _rectangle_point(params, reading):
     w, h, turn, u, v = params["width"], params["height"], params["turn_deg"], params["u"], params["v"]
     g = place([("A", (0, 0)), ("B", (w, 0)), ("C", (w, h)), ("D", (0, h)), ("P", (u * w, v * h))], turn)
     g.update(segs("AB", "BC", "CD", "DA", "PA", "PB", "PC", "PD"))
+    data = stated(g, params)
     if reading == "parallelogram":
         g.update(h1=["pg", P.fig_name("pg", "ABCD")], h_A=eq([ang("D", "A", "B")], ["R"]))
     else:
@@ -1301,7 +1461,7 @@ def _rectangle_point(params, reading):
     m = t.coords
     rp = RectParts(t, R, reading)
     lines = ["AB", "BC", "CD", "DA"]
-    where = t.step("rec.on_line", [Pp] + [R[k] for l in lines for k in l],
+    where = t.step("rec.on_line", [Pp] + [R[k] for l in lines for k in l] + [t.g(k) for k in data],
                    "see whether P lies on the straight line of a side",
                    decision=(lines + ["none"], "whether P lies on the straight line of a side, and which")).value
     on = lambda X, Y: where == X + Y
@@ -1389,7 +1549,7 @@ def bisect_parallelogram(params):
     C0 = (B0[0] + D0[0], B0[1] + D0[1])
     E0 = (u * B0[0] + v * D0[0], u * B0[1] + v * D0[1])
     corners = [(0, 0), B0, C0, D0]
-    vx = next((i for i, c in enumerate(corners) if P.same_place(c, E0)), None)
+    vx = next((i for i, c in enumerate(corners) if (u, v) == _CORNERS["ABCD"[i]]), None)
     if vx is not None:
         # E is a vertex: that place has one name, E (families.json one_name;
         # note 60 E2), and the diagonal through it is the line (I.34)
@@ -1399,12 +1559,9 @@ def bisect_parallelogram(params):
         g.update(h1=["pg", P.fig_name("pg", "".join(vn))])
         t = Trace(g)
         Z = vn[(vx + 2) % 4]
-        d1, d2 = vn[0] + vn[2], vn[1] + vn[3]
-        # the same recognition as every other case: E, a vertex, is on a
-        # diagonal (trace review 7 M3)
-        where = t.step("rec.on_line", [t.g(k) for k in ("E", vn[0], vn[2], vn[1], vn[3])], "see whether E lies on a diagonal: E is a vertex, so on the diagonal through it",
-                       decision=([d1, d2, f"{d1}+{d2}", "none"], "whether E lies on a diagonal, and which")).value
-        assert "E" in where and "+" not in where
+        # E is a vertex by the problem's letters (a stated datum, note 61 F2),
+        # so the diagonal through it is the line: nothing is read off the
+        # figure (trace review 8 M4)
         t.step("g.join", [t.g("E"), t.g(Z)], f"join the diagonal E{Z}, the straight line through E")
         k = t.step("I.34", [t.g("h1")], "the opposite sides and angles of the parallelogram are equal, and each diagonal bisects it")
         half = next(f for f in P.facts_of(k.value) if f[0] == "=" and all(x.startswith("t:") for sd in f[1:] for x in sd)
@@ -1414,6 +1571,7 @@ def bisect_parallelogram(params):
         return g, [("through_the_centre", t)]
     g = place([("A", (0, 0)), ("B", B0), ("C", C0), ("D", D0), ("E", E0)], turn)
     g.update(segs("AB", "BC", "CD", "DA"))
+    data = stated(g, params)
     m = {k: tuple(g[k]["at"]) for k in "ABCDE"}
     O0 = ((m["A"][0] + m["C"][0]) / 2, (m["A"][1] + m["C"][1]) / 2)
     _, s_ab = _line_meet(m["E"], O0, m["A"], m["B"])
@@ -1423,7 +1581,9 @@ def bisect_parallelogram(params):
     t, (A, B, C, D, Ee) = setup(g, "A", "B", "C", "D", "E")
     pts = {"A": A, "B": B, "C": C, "D": D}
     # E on a diagonal (the centre included): that diagonal is the line (I.34)
-    where = t.step("rec.on_line", [Ee, A, C, B, D], "see whether E lies on a diagonal",
+    dref = [t.g(k) for k in data]
+    where = t.step("rec.on_line", [Ee, A, C, B, D] + [d for d in dref if "E" in d.value[1] and ({"A", "C"} <= set(d.value[1]) or {"B", "D"} <= set(d.value[1]))],
+                   "see whether E lies on a diagonal",
                    decision=(["AC", "BD", "AC+BD", "none"], "whether E lies on a diagonal, and which")).value
     for X, Z in (("A", "C"), ("B", "D")):
         if X + Z in where.split("+"):
@@ -1444,9 +1604,9 @@ def bisect_parallelogram(params):
     t.steps[-1]["reason"] = f"OE falls in the angle {sec}"
     # where the line EO meets each side, recognized before it is drawn (trace
     # review 6 S2): at E itself when E is on that side (note 60)
-    X = line_meet(t, Ee, O, A, pts[P2], "X")
+    X = line_meet(t, Ee, O, A, pts[P2], "X", data=dref)
     wX = next(st for st in reversed(t.steps) if st["rule"] == "rec.meets")["result"]
-    Y = line_meet(t, Ee, O, C, pts[P4], "Y")
+    Y = line_meet(t, Ee, O, C, pts[P4], "Y", data=dref)
     wY = next(st for st in reversed(t.steps) if st["rule"] == "rec.meets")["result"]
     x_, y_ = X.value["pt"], Y.value["pt"]
     pg = t.g("h1")
@@ -1563,8 +1723,12 @@ def isosceles_equal(params):
     f0 = P.WANT["c.I31.line"]([A.value, B.value, C.value], "F")[0]
     k0 = P.WANT["c.I11"]([D.value, B.value, C.value], "K")[0]
     hit = _line_meet(m["D"], k0, m["A"], f0)[0]
-    F = free_point(t, "c.I31.line", [A, B, C], "F", "through A draw the straight line AF parallel to BC", avoid=[hit])
-    K = free_point(t, "c.I11", [D, B, C], "K", "at D draw DK at right angles to BC", avoid=[hit])
+    # E, fixed by the givens, at A is AB equal to AC (note 61 F3): the
+    # isosceles triangle the box leaves out, measured on E as well (note 62 G3)
+    if P.within_margin(_gap_deg(math.dist(hit, m["A"]), t.scale)):
+        raise OutsideBox("E within the margin of A: AB and AC equal within the margin (note 62 G3)")
+    F = free_point(t, "c.I31.line", [A, B, C], "F", "through A draw the straight line AF parallel to BC", avoid=[hit], avoid_lines=[(m["D"], k0)])
+    K = free_point(t, "c.I11", [D, B, C], "K", "at D draw DK at right angles to BC", avoid=[hit], avoid_lines=[(m["A"], f0)])
     Ee = line_meet(t, D, K, A, F, "E", None)
     Y0 = "B"
     R_ = {"B": B, "C": C, "D": D, "K": K, "E": Ee}
@@ -1910,10 +2074,11 @@ def produced_point(t, A, B, name, k=0.12, free=None):
                   result=pt(name, b[0] + k * (b[0] - a[0]) / d, b[1] + k * (b[1] - a[1]) / d))
 
 
-def chain_one_side(t, first, B, C, D, Xs, X_names, c_, d_):
+def chain_one_side(t, first, B, C, D, Xs, X_names, c_, d_, datum=None):
     """I.13 on the first line, then each later line splits the angle beyond it:
-    the angles C B X1, X1 B X2, ..., Xk B D together equal two right angles."""
-    s = t.step("I.13", [first, B, C, D], f"B{X_names[0]} stands on the straight line {c_}{d_}: the angles {c_}B{X_names[0]} and {X_names[0]}B{d_} together equal two right angles")
+    the angles C B X1, X1 B X2, ..., Xk B D together equal two right angles.
+    `datum`: the stated fact that C, B, D are one straight line (note 61 F2)."""
+    s = t.step("I.13", [first, B, C, D] + ([datum] if datum is not None else []), f"B{X_names[0]} stands on the straight line {c_}{d_}: the angles {c_}B{X_names[0]} and {X_names[0]}B{d_} together equal two right angles")
     for j in range(len(Xs) - 1):
         a, b = X_names[j], X_names[j + 1]
         sp = t.step("fig.ang_sum", [Xs[j], B, D, Xs[j + 1]], f"B{b} lies inside the angle {a}B{d_}, so that angle is made up of {a}B{b} and {b}B{d_}")
@@ -1957,37 +2122,85 @@ def intersecting(params):
     return g, [("adjacent_angles", t)]
 
 
+def _about_names(params):
+    """The lines' letters in order round B (POOL), and their directions."""
+    k = params["k"]
+    th = sorted(params[f"th{i + 1}"] % 360 for i in range(k))
+    return list(POOL[:k]), th
+
+
+def _opposite_gap(th, i, j):
+    """How far, in degrees, the line j is from the line i produced through B:
+    with every line as long as the figure's scale, note 61 F4's measure is
+    this angle (note 63 H3)."""
+    d = (th[j] - th[i] - 180) % 360
+    return min(d, 360 - d)
+
+
+def _about_produced(th):
+    """The line the method produces (a free choice, note 63 H4): the first
+    whose part produced falls at least the margin from every other line; None
+    when none does."""
+    n = len(th)
+    return next((i for i in range(n) if all(not P.within_margin(_opposite_gap(th, i, j)) for j in range(n) if j != i)), None)
+
+
+def _snap_about(p):
+    """Where no line produced falls clear of the others, the first line and
+    the line nearest its part produced are in one straight line (note 61 F4):
+    that line moves onto it, and the problem states it (note 61 F2)."""
+    names_, th = _about_names(p)
+    if "on" not in p and _about_produced(th) is None:
+        j = min(range(1, len(th)), key=lambda j: _opposite_gap(th, 0, j))
+        key = next(f"th{i + 1}" for i in range(p["k"]) if p[f"th{i + 1}"] % 360 == th[j])
+        p[key] = (th[0] + 180) % 360
+        p["on"] = [names_[0] + "B" + names_[j]]
+    return p
+
+
+SNAP["angles_about_point_four_right"] = _snap_about
+
+
 @solver("angles_about_point_four_right")
 def about_point(params):
-    k = params["k"]
-    th = sorted(params[f"th{i + 1}"] for i in range(k))
-    names_ = list(POOL[:k])
+    names_, th = _about_names(params)
+    k = len(names_)
     L = 0.3
     g = place([("B", (0, 0))] + [(n, (L * math.cos(math.radians(a)), L * math.sin(math.radians(a)))) for n, a in zip(names_, th)],
               params["turn_deg"])
     g.update(segs(*("B" + n for n in names_)))
+    for i, x in enumerate(params.get("on", [])):
+        g[f"h{i + 1}"] = P.norm(["line", x])
     t = Trace(g)
     B = t.g("B")
     X = {n: t.g(n) for n in names_}
-    Y = produced_point(t, X[names_[0]], B, "D", free="any one of the straight lines from B: the same argument with the letters moved round")
-    # (X1B produced cannot fall in either angle next to X1B: each angle between lines in turn is under two right angles)
-    where = t.step("rec.sector", [B, Y] + [X[n] for n in names_], f"see where {names_[0]}B produced falls among the other lines",
-                   decision=(["B" + n for n in names_[1:]] + [names_[j] + "B" + names_[j + 1] for j in range(1, k - 1)],
-                             f"where {names_[0]}B produced falls: on one of the lines, or between two of them")).value
-    x1 = names_[0]
-    if where.startswith("B"):
-        # X1 B produced falls on the line BXj: X1 B Xj is one straight line
-        j = names_.index(where[1])
-        left, right, far = names_[1:j], names_[j + 1:], where[1]
-        s1 = chain_one_side(t, X[left[0]], B, X[x1], X[far], [X[n] for n in left], left, x1, far)
-        s2 = chain_one_side(t, X[right[0]], B, X[far], X[x1], [X[n] for n in right], right, far, x1)
+    if params.get("on"):
+        # two of the lines are stated to be one straight line (note 61 F2):
+        # it is the straight line the angles stand on
+        x1, _, far = params["on"][0]
+        j = names_.index(far)
+        left, right = names_[1:j], names_[j + 1:]
+        s1 = chain_one_side(t, X[left[0]], B, X[x1], X[far], [X[n] for n in left], left, x1, far, datum=t.g("h1"))
+        s2 = chain_one_side(t, X[right[0]], B, X[far], X[x1], [X[n] for n in right], right, far, x1, datum=t.g("h1"))
         t.step("ax.add", [s1, s2], "add: the angles on both sides of the straight line together equal four right angles",
                side=sorted([ang(p, "B", q) for p, q in zip(names_, names_[1:] + [x1])]))
-        t.case = "on a line"
+        t.case = "two lines in one straight line (stated)"
         return g, [("produce_one_line", t)]
-    j = names_.index(where[0])
-    left = names_[1:j + 1]           # the lines on one side of X1 D, in order from X1
-    right = names_[j + 1:]            # the lines on the other side, in order from D
+    c = _about_produced(th)
+    order = names_[c:] + names_[:c]          # round B from the line produced
+    x1 = order[0]
+    Y = produced_point(t, X[x1], B, "D", free="any one of the straight lines from B: the same argument with the letters moved round")
+    if k == 3:
+        # each angle in turn is less than two right angles, so the line
+        # produced falls between the other two: nothing to decide
+        where = order[1] + "B" + order[2]
+    else:
+        where = t.step("rec.sector", [B, Y] + [X[n] for n in order], f"see where {x1}B produced falls among the other lines",
+                       decision=([order[j] + "B" + order[j + 1] for j in range(1, k - 1)],
+                                 f"where {x1}B produced falls: between which two of the other lines")).value
+    j = order.index(where[0])
+    left = order[1:j + 1]           # the lines on one side of X1 D, in order from X1
+    right = order[j + 1:]            # the lines on the other side, in order from D
     s1 = chain_one_side(t, X[left[0]], B, X[x1], Y, [X[n] for n in left], left, x1, "D")
     s2 = chain_one_side(t, X[right[0]], B, Y, X[x1], [X[n] for n in right], right, "D", x1)
     a, b = left[-1], right[0]
@@ -2151,6 +2364,11 @@ def no_common_segment(params):
     # against the figure's scale
     w = math.pi - a
     R = max(0.2, 1.5 * t.scale * math.tan(math.radians(P.MARGIN_DEG)) / math.sin(w / 2))
+    # A and D are read against the line BE at the angle w/2 at best, whatever
+    # E is taken: where that is within the margin, no free choice keeps the
+    # method's readings readable, and the band is the item's (note 63 H4)
+    if any(P.within_margin(_gap_deg(math.sin(w / 2) * math.dist(b, t.coords[x]), t.scale)) for x in "AD"):
+        raise OutsideBox("the angle DBA leaves no place for E out of the margin of BA and BD (note 63 H4)")
     E = t.step("g.point", [], "take a point E",
                result=pt("E", b[0] + R * math.cos(r + e), b[1] + R * math.sin(r + e)),
                free="any point E for which BD lies inside the angle EBC: the same argument")

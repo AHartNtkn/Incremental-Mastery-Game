@@ -46,6 +46,8 @@ class Trace:
                 # name (note 60 E2; trace review 6 M3)
                 assert not P.same_place(self.coords[x], self.coords[y]), f"the given points {y} and {x} are at one place"
         self.scope = scope    # inside a supposition (note 51): no numeric guard
+        if not scope:
+            P.box_check(givens)
         self.scale = P.figure_scale(givens)
         self.points = {k: self.g(k) for k in self.coords}   # name -> the ref that put it there
         self.segs = {v["seg"]: self.g(k) for k, v in givens.items() if isinstance(v, dict) and "seg" in v}
@@ -107,7 +109,10 @@ class Trace:
             result = self._run(rule, prod, vals, result, out, side)
         finally:
             log, P.READING["log"], P.READING["lines"] = P.READING["log"], None, None
-        near = [f"{k} {d:.3f}°" for k, d in (log or []) if d < P.MARGIN_DEG]
+        near = [(f"{k} {d:.3f}°", at) for k, d, at in (log or []) if P.within_margin(d)]
+        if near and all(P.collapse_reading(at, self.coords, [k for k, v in self.givens.items() if P.is_point(v)]) for _, at in near):
+            raise P.OutsideBox(f"{rule}: reads {near[0][0]} from a collapse the box leaves out (note 63 H4)")
+        near = [x for x, _ in near]
         if near:
             raise ValueError(f"{rule}: reads {near[0]} from its boundary, within the margin")
         return self._record(rule, inputs, vals, result, reason, decision, free)
@@ -147,11 +152,9 @@ class Trace:
             st.update(kind="decision", options=list(options), feature=feature)
         if P.is_point(result):
             # one name, one place (productions.py): a point is never put where
-            # another is; a construction landing on a drawn point names it
-            # once, by its own name (note 60)
+            # another is (note 61 F3; trace review 8 M3)
             at = tuple(result["at"])
-            ok = P.named_once(result["pt"], at, self.coords) if rule in P.WANT else \
-                result["pt"] not in self.coords and P.place_of(at, self.coords) is None
+            ok = P.new_place(result["pt"], at, self.coords)
             if not ok:
                 raise ValueError(f"{rule}: {result['pt']} would be at the place of {P.place_of(at, self.coords) or result['pt']}")
             self.coords[result["pt"]] = at
@@ -196,6 +199,8 @@ class Trace:
         vals = [i.value for i in inputs]
         at0, facts = P.WANT[rule](vals, name)
         assert at is None or rule in P.FREE_ON, f"{rule}: its point is fixed"
+        # a free point is placed by the one rule (note 61 F3; trace review 8 M2)
+        assert at is not None or rule not in P.FREE_ON, f"{rule}: its point is free; place it by solve.free_point"
         at = at0 if at is None else at
         res = {"pt": name, "at": [round(at[0], 12), round(at[1], 12)], "facts": facts}
         return self.step(rule, inputs, reason, result=res, free=free)

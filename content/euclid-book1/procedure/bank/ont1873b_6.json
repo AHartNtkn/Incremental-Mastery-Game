@@ -704,6 +704,132 @@
     },
     {
      "id": "s18",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s14",
+      "step:s15"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABC"
+      ],
+      [
+       "a:ADH"
+      ]
+     ],
+     "reason": "so the angle ADH equals the angle ABC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s19",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s18",
+      "step:s16"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ADH"
+      ],
+      [
+       "a:BAC"
+      ]
+     ],
+     "reason": "and so equals the angle CAB",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s20",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s19",
+      "step:s17"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ADH"
+      ],
+      [
+       "a:CAD"
+      ]
+     ],
+     "reason": "and so equals the angle DAC",
+     "pick": {
+      "goal": "=:a",
+      "menu": [
+       "I.13",
+       "I.15",
+       "I.29.alt",
+       "I.29.ext",
+       "I.29.int",
+       "I.32.cor1",
+       "I.32.ext",
+       "I.32.sum",
+       "I.5",
+       "ax.add",
+       "ax.common",
+       "ax.doubles",
+       "ax.subst",
+       "ax.trans",
+       "c.I11",
+       "c.I12",
+       "c.I9",
+       "fig.ang_sum",
+       "fig.same_angle"
+      ]
+     }
+    },
+    {
+     "id": "s21",
      "rule": "fig.same_angle",
      "inputs": [
       "given:C",
@@ -747,137 +873,11 @@
      }
     },
     {
-     "id": "s19",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s14",
-      "step:s15"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ABC"
-      ],
-      [
-       "a:ADH"
-      ]
-     ],
-     "reason": "so the angle ADH equals the angle ABC",
-     "pick": {
-      "goal": "=:a",
-      "menu": [
-       "I.13",
-       "I.15",
-       "I.29.alt",
-       "I.29.ext",
-       "I.29.int",
-       "I.32.cor1",
-       "I.32.ext",
-       "I.32.sum",
-       "I.5",
-       "ax.add",
-       "ax.common",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I11",
-       "c.I12",
-       "c.I9",
-       "fig.ang_sum",
-       "fig.same_angle"
-      ]
-     }
-    },
-    {
-     "id": "s20",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s19",
-      "step:s16"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ADH"
-      ],
-      [
-       "a:BAC"
-      ]
-     ],
-     "reason": "and so equals the angle CAB",
-     "pick": {
-      "goal": "=:a",
-      "menu": [
-       "I.13",
-       "I.15",
-       "I.29.alt",
-       "I.29.ext",
-       "I.29.int",
-       "I.32.cor1",
-       "I.32.ext",
-       "I.32.sum",
-       "I.5",
-       "ax.add",
-       "ax.common",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I11",
-       "c.I12",
-       "c.I9",
-       "fig.ang_sum",
-       "fig.same_angle"
-      ]
-     }
-    },
-    {
-     "id": "s21",
-     "rule": "ax.trans",
-     "inputs": [
-      "step:s20",
-      "step:s17"
-     ],
-     "result": [
-      "=",
-      [
-       "a:ADH"
-      ],
-      [
-       "a:CAD"
-      ]
-     ],
-     "reason": "and so equals the angle DAC",
-     "pick": {
-      "goal": "=:a",
-      "menu": [
-       "I.13",
-       "I.15",
-       "I.29.alt",
-       "I.29.ext",
-       "I.29.int",
-       "I.32.cor1",
-       "I.32.ext",
-       "I.32.sum",
-       "I.5",
-       "ax.add",
-       "ax.common",
-       "ax.doubles",
-       "ax.subst",
-       "ax.trans",
-       "c.I11",
-       "c.I12",
-       "c.I9",
-       "fig.ang_sum",
-       "fig.same_angle"
-      ]
-     }
-    },
-    {
      "id": "s22",
      "rule": "ax.trans",
      "inputs": [
-      "step:s21",
-      "step:s18"
+      "step:s20",
+      "step:s21"
      ],
      "result": [
       "=",

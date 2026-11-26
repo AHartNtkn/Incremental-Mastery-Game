@@ -918,9 +918,11 @@ For problem 49, Codex proved that the three- and four-root optimal review calend
     stated datum, with case-dependent hypotheses where it adds one
     (`_case` with "else"). A degenerate set is left out with its margin.
     Rule implemented: note 61 F2, F4.
-  - *Only a construction names a drawn point once.* A mark or a point
+  - ~~*Only a construction names a drawn point once.*~~ A mark or a point
     taken is refused at any drawn place, in the builder and the replay.
-    Rule implemented: note 60 and the decision after review 6.
+    Rule implemented: note 60 and the decision after review 6. *(Since
+    review 8 no step names a drawn point once: see "trace review 8
+    applied".)*
   - *The replay checks inside suppositions* the refusals the builder makes
     there (`_builder_refusals`). Rule implemented: note 56.
 - **Why:** each change implements the named rule. The bands the review
@@ -971,3 +973,45 @@ On L1, Codex bounded expected reward above optimal gain by 5.312 node-days throu
 ## 2026-11-26. Locate capped lapses with four strong peers on L1
 
 For problem 49, Codex proved that every gain-optimal L1 scheduler from empty revisits a state with one newly lapsed capped root and four peers of strength above 1215 days. The interval certificate prices the recovery of the lapsed root and sums the available reward on tests below the cap between consecutive lapses. A bounded reporting tree needs a positive-probability path to at least 32 such marks to earn positive expected excess from empty. This localizes the return calculation for maximum bias; the unrestricted limit remains open. [Proof and numerical bounds](theory/49-planner-certificates-and-quitting-resolution.md#strong-peers)
+
+## 2026-11-26. Book I: trace review 8 applied
+
+- **Who:** Claude, applying notes 61–63 to trace review 8
+  (`content/euclid-book1/reviews/trace-review-8.md`, Response).
+- **What:**
+  - *Stated data* (`productions._case` "stated", `incident`,
+    `_split_data`; `solve.stated`; `procedure/check.py`). A snapped
+    incidence is a parameter of the problem ("on", written by the snap) and
+    a given fact ["line", "AEB"]. `rec.on_line`, `rec.meets`, `rec.foot`
+    and `rec.sector` read an exact relation only from such a datum (or the
+    letters) and refuse a figure that shows one with no datum. `check.py`
+    admits a positional fact as an input when it is a given. Rule
+    implemented: note 61 F1–F2.
+  - *Joint snaps* (`solve._frame_snap`, `OutsideBox`). Within the margin of
+    two lines, the figure moves to their meeting only if it is within the
+    margin; otherwise, or where the meeting is degenerate, the box leaves
+    the configuration out. Rule implemented: note 62 G4.
+  - *Witnesses* (`solve._bp_witness`, the perpendiculars' snap, the
+    scalene margin measured on E). A relation is measured on every point
+    a reading shows it through. A narrow triangle of three drawn points
+    shows the relation whose gap is its shortest side, so a reading counts
+    for a relation only when that relation's gap is the side that makes it
+    narrow. Rule implemented: note 62 G3.
+  - *Collapses* (families.json "collapse", `productions.collapse_gap`,
+    `box_check`, `collapse_reading`). A family names the points whose
+    falling on one line is its degenerate collapse; the box leaves out its
+    margin by note 61 F4's measure, and a reading within the margin of a
+    declared collapse, which no free choice avoids, leaves the
+    configuration out. Rule implemented: note 60 E1, note 61 F4, note 63
+    H4.
+  - *Scale* (families.json "scale", `figure_scale`; `figure_findings`
+    takes the family). Rule implemented: note 63 H5.
+  - *No point named once* (`productions.new_place` replaces
+    `named_once`; `Trace.tool` refuses a free point not placed by
+    `free_point`). Rule implemented: note 61 F3.
+  - Tests changed: the drawn-point tests now expect refusal, the meeting
+    at a drawn point reads a datum, and the snaps' test covers the stated
+    data, the foot at C and G4. Each change states the rule above.
+- **Why:** each change implements the named rule. The reading check (note
+  62 G2), run on sweeps of every family, found the relations and bands
+  these declare.

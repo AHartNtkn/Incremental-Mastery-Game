@@ -669,3 +669,23 @@ are review 7's, rechecked, and the new verdicts concern generated cases.
 5. **M1–M4**, then rerun `solve.py`, the edge grids (with E or F at C,
    lines in one straight line, the corner square and thin
    parallelograms), and review again before Split.
+
+## Response (2026-11-26)
+
+| Finding | What was done |
+|---|---|
+| S1(a) | The foot E or F at C is declared (`one_name` {"C": ["E", "F"]}) and snapped within the margin. At C the trace names the foot C and reads the right angle at C from the stated hypothesis, which `rec.foot` now requires. |
+| S1(b) | The produced line along a given line is a stated datum ("on", hypothesis by case). The stated case draws no produced line; otherwise the method produces a line clear of the given ones by note 63 H4. |
+| S2 | Note 61 F1–F2: a snapped relation is a parameter ("on") and a given fact `["line", ...]`. `rec.on_line`, `rec.meets`, `rec.foot` and `rec.sector` read an exact relation only from such a datum and refuse a figure that shows one without it. `check.py` admits a given positional fact as an input. Tests: the meeting at a drawn point reads a datum, and refuses without one. |
+| S3(a) | One measure of "apart", F4's as fixed by note 63 H3 (asin of gap over scale), used by the snap, `free_point` and the reading check. |
+| S3(b) | Note 62 G3: a relation is measured on every point a reading shows it through (`_bp_witness`, the rectangle's foot witness, the perpendiculars' snap). A narrow triangle shows the relation whose gap is its shortest side, which settles which line a witness near a corner counts for. |
+| S3(c) | Note 63 H4: a method's free extents (produced lengths, points taken) are free choices kept out of the margin. Midpoints taken and the square's F go through `free_point`; a reading no free choice can avoid is the item's and leaves the configuration out. |
+| S4(a) | Note 62 G4: within the margin of two lines, the snap moves to their meeting only if the meeting is within the margin; at the rectangle's corner it leaves the configuration out (`OutsideBox`). |
+| S4(b) | Families declare their collapses (`collapse` in families.json); the box leaves out the margin of a declared collapse by F4's measure, and a reading within the margin of one leaves the configuration out. |
+| M1 | Margins are measured by F4 as note 63 H3 reads it; the constraint texts are restated. The scale is a length the box bounds (note 63 H5, `scale`). |
+| M2 | `Trace.tool` refuses a free point not placed by `free_point`. |
+| M3 | `new_place` replaces `named_once`: no step puts a new point at a drawn place. |
+| M4 | The vertex case opens without the recognition. |
+| O1 | Note 62 G1–G2: a family declares the relations its readings depend on, and the reading check (every reading held to the margin, in `Trace.step` and the replay) finds any it misses. Note 63 settles the measure of three points on one line (H1, H2). |
+| O2 | Note 62 G4. |
+| Rerun | Sweeps of 500 per family with the reading check: 0 failures in every family. Edge grids iso 15,120, bp 8,748, rect 3,773, ends 1,520: 0 failures. 34 problems, 860 picks; 23 menu tests and 70 procedure tests pass; `check.py` fails only on Split and Anchor. |

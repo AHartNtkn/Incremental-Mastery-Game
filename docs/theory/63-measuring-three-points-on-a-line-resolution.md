@@ -56,6 +56,16 @@ line is produced, and where on a line a point is taken, are the method's
 choices. The method takes them so that no reading it makes is within the
 margin, wherever the box allows such a choice. A reading the free choices
 cannot keep out of the margin is the item's, and note 62 G1–G4 apply.
+This narrows note 59 D3 only where no free choice is left: there the
+configuration, not the method, makes every placement unreadable.
+
+**H5. The scale is a length the box bounds.** F4's "shortest given
+length" is taken over the given lengths that the box keeps away from
+nothing (the domain's rule that ratios of lengths stay within bounds). A
+given length the box lets shrink, such as a line drawn from a free given
+point to a corner, is a gap the relation measures, not the scale it is
+measured against. A family names those lengths where its given figure has
+others.
 
 *Why.* H1 is F4 applied to what is drawn: F4 measures what a reader can
 see, and a reader judges a point on a line by the line on the page. With
@@ -64,7 +74,10 @@ no constant added. For a point near a drawn segment between its ends, H1
 measures the point's gap from that segment, which is what the snap
 measures, so the snap and the check agree. H4 follows from note 59 D3
 and note 61 F3: an extent the method chose is the method's doing, so a
-reading made unreadable by it is the method's fault, not the item's.
+reading made unreadable by it is the method's fault, not the item's. H5
+holds because a scale that shrinks with the gap measures every gap as
+large: a point drawn next to a corner would never be within the margin of
+it, and the figure would show two places the reader cannot tell apart.
 
 ## What this changes
 
