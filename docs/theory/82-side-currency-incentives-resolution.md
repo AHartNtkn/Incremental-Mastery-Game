@@ -1,9 +1,9 @@
 # 82. Keeping coin investments worth making in every state
 
-**Status:** research (Claude, 2026-11-26); review 1 failed
-(`docs/reviews/theory/82-side-currency-incentives-review-1.md`), its
-findings KK1–KK4 and LL1–LL3 applied; awaiting review 2 before it is
-carried into `docs/decisions.md`. Governs: prices,
+**Status:** research (Claude, 2026-11-26); reviews 1 and 2 failed
+(`docs/reviews/theory/82-side-currency-incentives-review-1.md`,
+`…-review-2.md`), their findings KK1–KK4, LL1–LL3 and MM1–MM3 applied;
+awaiting review 3 before it is carried into `docs/decisions.md`. Governs: prices,
 returns and unlock cadence of the second currency (coins).
 
 **The question.** Anthony (2026-11-26 21:42, project chat): the rewards
@@ -46,8 +46,10 @@ when W'/W < 1.
    (b) some open investment gives W'/W ≤ θ, for a fixed θ < 1, so building
    up shortens the wait by a fixed fraction at least;
    (c) at most a fraction η < 1 of the goal's price remains to be earned,
-   (G − M)/G ≤ η, so the wait left is the short end of one already mostly
-   covered and waiting it out is the right play.
+   (G − M)/G ≤ η, and waiting it out is the play. η is derived from the
+   ladder (R2) and is not small: it covers at least the last half of
+   every goal at the example parameters, so a player partway to a goal
+   waits, as in any idle game (review 2 MM1).
    Case (c) is needed: as a goal nears affordability, any purchase that
    raises prices (R1) costs more wait than it saves, so no investment can
    meet θ there (review 1 KK2).
@@ -60,7 +62,8 @@ that is reached as rarely as the design can arrange (§4).
 
 The states the property must survive: early (little bought), deep (much
 bought, high income), after neglect (memory multipliers sagged), after
-absence (coins piled up), and with some puzzles solved to their best.
+absence (coins piled up), and with some puzzles solved past the curated
+best.
 
 ## 2. What breaks the property, and the rules that prevent it
 
@@ -130,7 +133,17 @@ and beyond M̃* the remaining fraction is (b_G − M̃*)/b_G. Setting
 η = 1 − M̃*/b_G makes case (c) cover every stock past M̃*, so a ladder that
 meets the condition above meets I(θ, η) at every stock. Example (review 1):
 β = 0.5, k = 2, θ = 0.9 allow b_c/b_G ≤ 0.193; at b_c = 0.1·b_G,
-M̃* = 0.357·b_G and η = 0.643. Because R1 already raises every price with
+M̃* = 0.357·b_G and η = 0.643.
+
+What case (c) covers, plainly (review 2 MM1). η = (k^β − 1 + b_c/b_G)/(θk − 1),
+whose floor as b_c → 0 is (k^β − 1)/(θk − 1): 0.518 at β = 0.5, k = 2,
+θ = 0.9. So (c) always covers at least the last ~52% of every goal's price
+at these parameters, and 64% in the example. Case (b) carries the
+property's content from a purchase up to M̃*. Between M̃* and
+(k − k^β − b_c/b_G)/(k − 1)·b_G (0.486·b_G in the example) an investment
+still shortens the wait, by less than the fraction θ; past that point it
+lengthens it, which is why (c) says to wait. A larger k or a smaller β
+raises M̃* and lowers η. Because R1 already raises every price with
 Î, successive levels need not grow their bases: a ladder with constant k
 and constant base ratio meets I at every level, and the geometric growth
 familiar from idle games (§5) comes from the index instead of being
@@ -153,17 +166,26 @@ g, and for monotone f the only solutions are f(g) = −a log g + const
 (Cauchy's equation in log g). The constant is fixed per puzzle at the
 reference point, g₀ = 1, never at the player's own first attempt, which
 would pay more for a worse first solution and break note 76 D2 (review 1
-KK4). The cap at the best known gap g_best (from the curation, note 76 §5)
-is what keeps the logarithm bounded, as note 76 Prop. 8 requires:
+KK4). The pure logarithm is unbounded at the ideal point (g → 0), and
+note 76 Prop. 8 needs the rate both bounded by the ideal point and strict
+for every new non-dominated solution, so exact scale invariance cannot
+hold all the way down. It is kept wherever g is well above a small ε:
 
-  rate = a · Î · m̄ · min(log(1/g), log(1/g_best)),
+  rate = a · Î · m̄ · log((1 + ε)/(g + ε)),  0 < ε ≤ g_best,
 
-zero until a solution dominates the reference point. Quoting it in units of
+with g_best the best known gap from the curation (note 76 §5). The rate is
+zero at the reference point (g = 1) and until a solution dominates it,
+strictly increasing as g falls, and bounded by a · Î · m̄ · log((1 + ε)/ε)
+at the ideal point. A halving of the gap pays log((g + ε)/(g/2 + ε)), which
+is log 2 to within the ratio ε/g, so it is the same per halving across the
+range the curation reached and still pays for beating the curated best,
+by less per halving as g nears ε. A cap at g_best would pay nothing for
+beating the designers, which Prop. 8 excludes (review 2 MM2). Quoting it in units of
 Î keeps puzzles the same share of income at every depth (Prop. 4), so they
 never fade into irrelevance. m̄ is the puzzle's memory amplifier (note 76
-Prop. 8 condition 5). When a puzzle reaches g_best its incentive ends, by
-design; the hint of note 76 (real solutions) tells the player where that
-is.
+Prop. 8 condition 5). A puzzle's incentive ends only at the ideal point,
+which is note 76's bound; the hint of note 76 (real solutions) keeps
+telling the player where the known best is.
 
 **Rule R4 (a cheap rung is always open).** Within every goal tier, the open
 unbought goals form a geometric ladder from cheap to dear, so that until a
@@ -193,8 +215,9 @@ between study sessions (note 76's purpose) and removes early starvation.
 - **After absence.** Coins piled up, so W = 0 for many goals: buying them is
   the interaction. If the pile exceeds everything open, the player is at
   the ceiling (part 2).
-- **Puzzle solved to its best.** That puzzle's incentive ends (bounded, by
-  design); others and production remain.
+- **Puzzle solved past the curated best.** It still pays, strictly, for
+  every further improvement (R3), by less per halving as the gap nears ε;
+  it stops only at the ideal point. Others and production remain.
 
 ## 4. What cannot be had: the ceiling trade-off
 
@@ -263,8 +286,11 @@ Under R1, buying an upgrade raises every goal's price by k^β. A player who
 sees a goal's price jump will read it as a penalty unless the screen says
 what it buys (principle 13; review 1, common-sense look). So the buy
 button of every investment shows the wait to the goal it is aimed at
-before and after the purchase, W and W', and a ceiling says which learning
-reopens what.
+before and after the purchase, W and W', both at the current income, so
+the numbers are a function of the present state: what happens if nothing
+else changes (principle 13; review 2 MM3). Income moves with the memory
+multipliers before the goal is reached, and the button does not forecast
+that. A ceiling says which learning reopens what.
 
 ## 6. What this cannot enforce
 
