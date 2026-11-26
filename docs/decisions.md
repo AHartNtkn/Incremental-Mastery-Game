@@ -891,3 +891,7 @@ For problem 49, Codex proved that failure of joint preparation under a five-root
 - **Why:** each change implements the named rule. The coincidences the
   review found are now cases each method meets, inside the box.
 
+
+## 2026-11-26. Price a shared pair of review slots on L1
+
+For problem 49, Codex bounded the expected cost of keeping two roots when their joint allocation changes between one and two slots. Each one-slot day costs at most 0.00008050 node-days after accounting for recovery. The C2 five-root gain exceeds 4.9998434 nodes. A tie with the residual three- or four-root schedule requires every maximizing residual law to fill its slots on more than 62.37% of days. The five-root bias maximum from empty remains open. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#shared-review-slots) · [Certificate](theory/certificates/49-course-bounds.py)

@@ -136,6 +136,11 @@ def verify_reserved_root():
     difficulty_cost, cap_bonus = I("0.2"), I("0.01")
     minimum = Decimal("Infinity")
     minimum_time_drift = Decimal("Infinity")
+    share_margin = Decimal("Infinity")
+    share_knots = [(I(1), I("1.16")), (I(5), I("0.20")), (I(20), I("0.37"))]
+    share_slope, share_difficulty, share_bonus = I("0.29"), I("0.10"), I("0.001")
+    scale = I(9)*cap
+    fresh = scale*(one+one/scale).ln()
     left = Decimal("0.05")
     while left < cap.lo:
         right = min(cap.lo, left * Decimal("1.015"))
@@ -145,6 +150,9 @@ def verify_reserved_root():
         lapse_factor = I("2.1072")*((one+a).power(I("0.3246"))-one)*(I("1.587")*miss).exp()/b
         below_break = I(max(0, (breakpoint/b).ln().lo))
         above_break = I(max(0, (a/breakpoint).ln().lo))
+        share_distances = [(weight, I(max(0, (knot/b).ln().lo)), I(max(0, (a/knot).ln().lo)))
+                           for knot, weight in share_knots]
+        block_cost = (I(2)*fresh-I(9)*a*(one+I(2)/(I(9)*a)).ln())*(one+I(9)*b)
         low_d = anchor.lo
         while low_d < 10:
             high_d = min(Decimal(10), low_d + Decimal("0.25"))
@@ -157,6 +165,11 @@ def verify_reserved_root():
             d_drop = (one-contraction)*(I(low_d)-anchor)*(one+I(9)*a) - contraction*shift
             scaled_drop = I(9)*a*good_drop + again_drop + difficulty_cost*d_drop
             minimum = min(minimum, scaled_drop.lo)
+            share_drop = share_slope*(I(9)*a*log_good+log_again)+share_difficulty*d_drop
+            for weight, below, above in share_distances:
+                share_drop += weight*(I(9)*a*log_good.minimum(below)
+                                      +I(0).minimum(log_again+above))
+            share_margin = min(share_margin, (share_drop-block_cost).lo)
             # Lower bound on the absolute growth of strength on either branch.
             good_time = I("1.1")*a*good_increment + I(50)*log_good
             again_time = I("1.1")*b*(again_ratio-one) + I(50)*log_again
@@ -165,23 +178,29 @@ def verify_reserved_root():
             low_d = high_d
         left = right
     assert minimum > 2
+    assert share_margin > Decimal("0.05")
     assert minimum_time_drift > Decimal("1.05")
     miss = one / (one + I(9)*cap)
     overshoot = I(10)*growth*cap.power(I("-0.1367"))*((I("1.0461")*miss).exp()-one)
     assert (slope*(one+overshoot).ln()).hi < cap_bonus.lo
+    assert (share_slope*(one+overshoot).ln()).hi < share_bonus.lo
     assert (I("1.1")*cap*overshoot + I(50)*(one+overshoot).ln()).hi < 3
     strength = I("2.1072")*((one+cap).power(I("0.3246"))-one)*(I("1.587")*miss).exp()
     assert (strength*I(10).power(I("-0.0793"))).lo > 23
     log_cost = slope*(cap/I(23)).ln()+cap_bonus
-    fresh = I(9)*cap*(one + one/(I(9)*cap)).ln()
     aged = I(9)*cap*(one + miss).ln()
     missed_day = fresh-aged
     loan_cost = missed_day + miss*(log_cost+difficulty_cost*(I(10)-anchor))
     alternating = missed_day + miss*(log_cost+difficulty_cost*contraction*shift)
+    sharing = missed_day + miss*(share_slope*(cap/I(23)).ln()+share_bonus+share_difficulty*contraction*shift)
+    assert sharing.hi < Decimal("0.00008050")
+    assert (I(5)*fresh-sharing).lo > Decimal("4.9998434")
+    assert (scale*(fresh-sharing)/sharing).lo > 408000000
+    print("C2 cost per day with only one pair slot <=", sharing.hi,
+          "and scaled subcap drift margin >", share_margin)
     assert loan_cost.hi < Decimal("0.000161")
     assert alternating.hi < Decimal("0.000142")
     # Whole burst, including its test day, followed by age-one cap repair.
-    scale = I(9)*cap
     for days, upper in ((1, "0.000142"), (7, "0.001631"), (30, "0.017478")):
         duration = I(days+1)
         passive_deficit = duration*fresh - scale*(one+duration/scale).ln()
@@ -333,10 +352,10 @@ def verify_reserved_root():
     suffix_cost = I(25)*I(5)/(I(9)*cap)
     suffix_success = recall(cap, I(5), False).power(I(5))
     assert ((deficit+suffix_cost)/suffix_success).hi < 143
-    return alternating
+    return alternating, sharing
 
 
-def verify_omission_price(alternating):
+def verify_omission_price(alternating, sharing):
     # The potential is integrated only over the interval where its density is positive.
     scale = I(9)*cap
     fresh = scale*(one+one/scale).ln()
@@ -357,6 +376,20 @@ def verify_omission_price(alternating):
                 /(one+exponent))/factor
     price = fresh-age_one+miss*recovery
     assert Decimal("0.00003647") < price.lo < price.hi < base.lo
+    full_fraction = I(2)*price/(sharing+price)
+    sole_fraction = price/sharing
+    assert full_fraction.lo > Decimal("0.6237") and sole_fraction.lo > Decimal("0.4531")
+    assert (sharing-price).hi < Decimal("0.00004402")
+    assert (I(408000000)*fresh-I(21)).lo > 407000000
+    # Four labels give the largest endpoint allowances among the residual systems.
+    horizon = I(145000000)
+    initial_deficit = I(4*21+4)
+    span = initial_deficit+I(4*22)+(sharing-price)*horizon
+    horizon_slope = I("8.5")*span+initial_deficit+(sharing+one-fresh)*horizon
+    assert horizon_slope.hi < 70000
+    print("C2 residual full-slot frequency at a gain tie >", full_fraction.lo,
+          "and sole-omission share for each omitted label >", sole_fraction.lo)
+    print("C2 maximum finite-horizon log-strength slope at 145 million days <", horizon_slope.hi)
     assert (I(5)*fresh-alternating).lo > Decimal("4.9997823")
     assert (I(5)*fresh-price).hi < Decimal("4.9998875")
     # Until the sixth report the best L1 prefix attempts a new lesson daily.
@@ -926,14 +959,14 @@ def verify_hold(game):
 if __name__ == "__main__":
     verify_first_cap_probability()
     verify_review_order()
-    alternating = verify_reserved_root()
+    alternating, sharing = verify_reserved_root()
     verify_lapse_reversal_cost()
     verify_lapse_strength_price()
     verify_strength_sensitivity()
     verify_two_root_bias_range()
     verify_omission_forecast()
     verify_bank_comparison()
-    verify_omission_price(alternating)
+    verify_omission_price(alternating, sharing)
     verify_hold_comparison()
     verify_difficulty_preparation()
     verify_reachable_lapse_reversal()
