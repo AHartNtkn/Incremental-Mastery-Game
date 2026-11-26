@@ -45,6 +45,8 @@ input.wide { width: 14em; }
 .stakes path { stroke: var(--hall-roof); stroke-width: 2.2; fill: none; stroke-linecap: round; }
 .plot.laid .stakes path { stroke-dasharray: 3 4; }
 .bar-bg { fill: var(--shadow); } .bar-fg { fill: var(--research); }
+.count { font: 700 10px var(--font); fill: var(--ink); opacity: .75; font-variant-numeric: tabular-nums; pointer-events: none; }
+.hall { cursor: pointer; }
 .wonder { cursor: pointer; } .wonder-shape { fill: none; stroke: var(--hall-roof); stroke-width: 2; stroke-dasharray: 6 5; }
 .wonder.open .wonder-shape { stroke: var(--gold); fill: rgba(200, 144, 31, .15); stroke-width: 3; }
 
@@ -62,7 +64,8 @@ input.wide { width: 14em; }
 
 .hud { position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 4px; padding: 10px 14px; border-radius: 16px; background: color-mix(in srgb, var(--paper) 88%, transparent); min-width: 170px; }
 .purse { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.meter { height: 6px; border-radius: 3px; background: var(--well); overflow: hidden; } .meter i { display: block; height: 100%; background: var(--gold); }
+.meter { position: relative; height: 6px; border-radius: 3px; background: var(--well); overflow: hidden; } .meter i, .meter b { position: absolute; left: 0; top: 0; height: 100%; } .meter i { background: var(--gold); } .meter b { background: var(--gold); opacity: .3; }
+.daybar { display: grid; gap: 2px; margin-top: 4px; } .daybar .meter { height: 3px; } .daybar .meter i { background: var(--muted); opacity: .5; }
 .rate { font-size: 13px; color: var(--muted); min-height: 1.2em; }
 .gain { position: absolute; left: calc(100% + 10px); top: 10px; white-space: nowrap; font-size: 20px; font-weight: 800; color: var(--gold); animation: rise 1.8s ease-out forwards; }
 @keyframes rise { from { transform: translateY(14px); opacity: 0; } 15% { opacity: 1; transform: translateY(0); } 70% { opacity: 1; } to { transform: translateY(-10px); opacity: 0; } }
@@ -81,6 +84,9 @@ input.wide { width: 14em; }
 .runner { display: grid; gap: 10px; }
 .prompt { margin: 0; font-size: 18px; font-weight: 600; }
 .guide { margin: 0; color: var(--accent); font-weight: 600; }
+.guide .goal { color: var(--ink); }
+.stage { margin: -6px 0 0; font-size: 13px; color: var(--muted); }
+.hint { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); } .hint i { flex: 1; height: 4px; border-radius: 2px; background: var(--well); overflow: hidden; } .hint i b { display: block; height: 100%; background: var(--accent); }
 .runner .say { color: var(--bad); }
 
 /* Problem views */

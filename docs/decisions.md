@@ -309,6 +309,9 @@ From [`prototype-blockers.md`](prototype-blockers.md).
   as unaided; only unaided moves count, they can speed a player along, and a
   gate still certifies mastery. How to weigh the timing is
   [`theory/23`](theory/23-open-problem-interface-composition.md) C6.)
+  *(2026-11-26: the delay's length is set by note 25 C6b; in the game it is
+  zero until something reads guide timing, and any positive delay shows a
+  countdown. See "The game's guide shows each direction at once".)*
 - **Details (Claude, in
   [`brainstorm/07`](brainstorm/07-composing-skill-interfaces.md) §8):**
   default marking comes from the graph (a stage's own and integrative units
@@ -2084,6 +2087,31 @@ Grade 4 writes no such file and is unchanged: its check passes.
 **Governs:** audit item 14; sweep S6
 
 **Licenses:** `procedure/coverage.json`
+
+## 2026-11-26. The screen has only essential text, and every bar counts down
+
+**Who:** Anthony (2026-11-26 16:01, after playing the prototype)
+
+**What.** - Text on the game's screen is **only essential text**, replacing "minimize text". What is essential is set by one test: if the player can't predict what will happen, an indicator is missing.
+- Every bar shows a ticking countdown and the icon of what comes when it fills (`docs/brainstorm/09-the-screen.md`, "Every bar counts down"). Applied in `game/src/ui/`: research bars, the harvest meter and granary, and a day bar.
+- Audit of the whole screen against the test, applied the same day: task rewards are marked as harvest (🌾), which ripens into coins (◆); the counter says when the harvest fills or stops, what to do when it is full, when the next day starts, and how many offered plots can be built today; an unaffordable plot says when it will be affordable; the task card says whether the current problem counts; a miss says when the next try comes; the town hall and the wonder say what they are waiting for.
+
+**Why.** Anthony, 2026-11-26 16:01, after playing the prototype (`docs/vision/gameplay-in-anthonys-words.md`): a filling bar alone doesn't show it is moving, there was no indication of what happens when bars fill, and "'Minimal text' should have been phrased 'only essential text'. If the player can't predict what will happen, there's missing indicators." It also follows from his 2026-11-25 rule that the player is told rewards beforehand and that information relevant to attention is available. Recorded as principle 13 in `docs/principles.md`.
+
+**Governs:** What the player sees: docs/brainstorm/09-the-screen.md, game/src/ui/
+
+## 2026-11-26. The game's guide shows each direction at once
+
+**Who:** Claude, from note 25 C6b, on Anthony's report of 2026-11-26 16:01
+
+**What.** - The game passes a guide delay of 0 to the engine's Session (`game/src/ui/ItemRunner.tsx`), in the first walkthrough and in the explanation after a miss ("Show me how"). Each step shows its goal and direction together.
+- Whenever a positive delay is used later, the game shows a countdown bar to the direction, so the pacing is visible.
+- The engine (`interfaces/src/engine/guide.ts`, `session.ts`) is unchanged and still supports any delay.
+- This applies the 2026-11-24 entry "Every problem carries an annotated solution" (goal first, direction after a short delay) with the delay set by note 25 C6b; that entry's text points here.
+
+**Why.** The delay exists only for the commit-before-reveal race, which makes fast guides evidence. Note 25 C6b sets it by maximizing the information the race gives about a declared target, minus a price on waiting; when the record gives no information, any positive price makes zero optimal (its worked example: below the retrieval time the record has zero information, and the optimum is zero when the price outweighs the gain). In the game nothing reads guide timing: Card discards the walkthrough's and the explanation's logs, and `game/README.md` choice 11 records that fast guides don't move the schedule. The explanation after a miss is also the same problem the player just failed, and note 25 C6a says its timing needs a model of how the failure and exposure changed the player's state before it can be evidence; no such model exists. So both delays are zero. Anthony observed (2026-11-26 16:01) that the hidden delay made each step a surprise and felt condescending, which a zero delay removes, and asked that any pacing be visible, which the countdown provides.
+
+**Governs:** Guide pacing in the game (game/src/ui/ItemRunner.tsx, Card.tsx)
 
 ## 2026-11-26. Book I: an anchor problem carries its source's figure
 

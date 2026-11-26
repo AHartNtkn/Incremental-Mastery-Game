@@ -20,14 +20,20 @@ by an hour, six hours, a day or a week.
 
 ## How it plays
 
-The screen is the town and one counter (coins, the harvest meter, and how
-fast it fills). There is no menu, panel or log. Anything to do shows as a
+The screen is the town and one counter (coins, the harvest meter, how fast
+it fills and when it fills or stops, when the next day starts, and how many
+of the offered plots can be built today). There is no menu, panel or log.
+Text is only what is essential, and the test is that the player can always
+predict what happens next ([principle 13](../docs/principles.md)): every bar
+shows a ticking countdown and the icon of what comes when it fills. Anything to do shows as a
 bubble over the town; tapping a bubble is the only way into a task. The
 design is in [`docs/brainstorm/09-the-screen.md`](../docs/brainstorm/09-the-screen.md).
 
 - **Bubbles.** Research over a built building (a review), build over a plot
   (a lesson, showing its price and what it pays), and harvest over the
   granary. Each shows what it pays before you start; one tap starts it.
+  Task rewards are harvest (🌾) and ripen into coins (◆); a build bubble you
+  can't pay for yet says, when tapped, when the harvest will cover it.
 - **Today.** At the first visit of each day the planner plans the day for
   the study time of your recent days (15 minutes at first): which buildings
   get research (reviews) and how many plots (lessons). One build bubble
@@ -37,17 +43,20 @@ design is in [`docs/brainstorm/09-the-screen.md`](../docs/brainstorm/09-the-scre
 - **A task** opens in a card over the town straight from its bubble and
   closes when it is over. Building costs the day's posted price
   and is the lesson: a worked example you walk through with the guide (you
-  make every move; the goal shows first and the direction after four
-  seconds), one with hints, then one that counts, on fresh numbers. Three
-  dots show where you are. A miss leaves the plot laid out; trying again is
-  free. Research is one problem that counts; after a miss the guide can
-  walk you through that same problem.
+  make every move; each step shows its goal and direction together), one
+  with hints, then the ones that count, on fresh numbers. Three dots and one
+  short line show where you are and whether it counts. A miss leaves the
+  plot laid out and says when trying again (free) comes. Research is one
+  problem that counts; after a miss the guide walks you through that same
+  problem, every direction showing at once.
 - **Harvest.** Passed lessons and all research fund the fields at their
   standard minutes × the town rate; the harvest ripens over a day and the
   granary bubble collects it. The granary holds just under two buildings'
   worth; while it is full, ripening waits (nothing is lost). Starting a
   construction frees a little of its price for the next one.
-- **Tapping a building** says when its research is due, in plain words.
+- **Tapping a building** gives its research countdown; tapping the town
+  hall says when the next day starts and that it brings the day's plots and
+  research.
 - **The wonder** appears once a few buildings stand and opens when every
   building stands. Its capstone is not built yet.
 
@@ -98,9 +107,14 @@ These fill gaps no decision covers yet. None is settled design.
    town starts with a full storehouse.
 4. **A full storehouse pauses ripening** rather than discarding the harvest.
 5. **The planner** evaluates at most seven candidates with ten-day, eight-sample rollouts. It scores discounted daily integrals with the terminal value from theory/41 §3. The lesson offer uses theory/41 §5 and theory/47. The discount δ = 1/180 remains provisional. When every lesson fits, each candidate first action and each continuation day must satisfy the course guarantee. Above the hold budget the rule acquires the course, trains every unit to cap and keeps it fresh. Below it the rule acquires the course, then cycles through affordable baskets with a rest day between them. The saved day event states the model gain and bias guarantees at that fixed budget. At budgets outside those regimes the multi-node planner uses its Math Academy-style continuation. The isolated unit uses the certified rule of theory/48. [Course guarantees](../docs/theory/49-planner-certificates-and-quitting-resolution.md) · [Singleton proof](../docs/theory/48-bias-terminal-value-resolution.md)
-6. **The research bar** fills over the unit's interval (full at the 90%
-   recall target) and shows full whenever the planner has scheduled that
-   building's research, which can be earlier.
+6. **The research bar** fills from the unit's last practice to the first
+   midnight at or after its due time (its interval at the 90% recall
+   target), because research is planned only when a day starts, and shows
+   full whenever the planner has scheduled that building's research. Its
+   countdown is a forecast: the planner can pick a building earlier or
+   later. An exact countdown needs the core to expose the planner
+   continuation's next review day per node (reported to the coordinator,
+   2026-11-26).
 7. **Blame**: a passed scored problem is success on every unit of K(node);
    a failed one is failure on each unit with a wrong commit, success on
    units whose commits were all right, failure on the node's own unit if no
@@ -134,5 +148,9 @@ These fill gaps no decision covers yet. None is settled design.
     decision set and policy families are this implementation's choice
     within the resolution, not part of it. They are uses of the δ above,
     so they are provisional with it.
-11. **Guide delay** 4 seconds; fast guides are logged by the engine but
-    don't yet move the schedule (theory/23 C6 is open).
+11. **Guide delay** 0: every direction shows at once, in walkthroughs and
+    in "Show me how" (decision 2026-11-26, "The game's guide shows each
+    direction at once", from note 25 C6b). Fast guides are logged by the
+    engine but nothing reads them yet, so a hold would buy no information.
+    A positive delay, once something reads guide timing, shows a countdown
+    bar to the direction (`src/ui/ItemRunner.tsx`).

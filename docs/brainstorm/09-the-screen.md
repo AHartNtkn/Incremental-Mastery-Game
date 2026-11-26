@@ -8,6 +8,14 @@ and [`vision/writing-style-references.md`](../vision/writing-style-references.md
 The tested rules (memory model, planner, harvest) stay as they are. Only the
 part the player sees changes.
 
+> **Amended 2026-11-26** after Anthony played the prototype
+> ([his words](../vision/gameplay-in-anthonys-words.md#bars-text-and-walkthroughs-after-playing-the-prototype);
+> [principle 13](../principles.md#13-only-essential-text-the-player-can-always-predict-what-happens-next)).
+> The rule is **only essential text**, not minimal text: if the player
+> can't predict what will happen, an indicator is missing. Every bar counts
+> down and shows what comes when it fills; walkthroughs never pace their
+> steps without showing it. The sections below are amended to match.
+
 ## What went wrong
 
 The first screen was built like a study dashboard. It had a "Today" task
@@ -23,7 +31,12 @@ the systems stay underneath.
 The whole screen is the town. The only other thing on it is one small
 counter: coins in the storehouse, and how full the harvest is. Anthony said
 "the maximum size of the harvest and the rate at which money accumulates can
-still be visible", so the harvest shows as a meter with its cap.
+still be visible", so the harvest shows as a meter with its cap. The counter
+also says where the harvest is heading (its hourly rate, and when it fills
+or stops, with a faint mark where it will stop), what to do when it is full
+(build, which makes room), when the next day starts (that is when the day's
+plots and research are chosen), and, when there is a choice of plots, how
+many of them can be built today.
 
 There is no task list, no menu bar and no side panel.
 
@@ -34,12 +47,32 @@ have an intuitive sensation of cleaning up the bubbles from the town."
 
 | Bubble | Where | When | What it says |
 |---|---|---|---|
-| Research | Above a built building | The planner scheduled its review today | What doing it pays |
-| Build | Above an empty plot | The planner offers a lesson today and the plot's skill is ready | Its price and what it pays ("93 ◆ → +217"); dimmed while it can't be paid for |
-| Harvest | Above the granary | Some of the harvest is ripe | How much it holds |
+| Research | Above a built building | The planner scheduled its review today | 🔬 and what doing it adds to the harvest ("🔬 +45 🌾") |
+| Build | Above an empty plot | The planner offers a lesson today and the plot's skill is ready | 🔨, its price and what it adds to the harvest ("🔨 93 ◆ → +217 🌾"); dimmed while it can't be paid for, and tapping it then says when it can be |
+| Harvest | Above the granary | Some of the harvest is ripe | The coins it holds ("+120 ◆") |
 
 A bubble only appears when there is something to do. A town with no bubbles
-is a finished day, and that is the message, so no text says so.
+is a finished day; the bars say when the next things come.
+
+Task rewards are harvest (🌾): they ripen into coins (◆) over a day, so they
+are not shown as coins.
+
+## Every bar counts down
+
+A bar alone does not show that it is moving, and does not say what happens
+when it is full. Each bar carries a ticking countdown (with seconds, so it
+visibly moves even when the bar fills over days) and the icon of what it
+leads to.
+
+| Bar | Fills to | Shows |
+|---|---|---|
+| Research, under a built building | The first midnight at or after the building's research is due: the day planner picks research only when a day starts | "🔬 1d 4:07:09" |
+| Harvest, in the counter and on the granary | The cap, or where ripening stops if the fields run out first | "full in 9:14:19" or "stops at 308 ◆ in 14:45:40" |
+| Day, in the counter | Local midnight, when the next day's plots and research are chosen | "☀ New day in 7:49:46" |
+
+The research countdown is a forecast. The planner decides each morning and
+can pick a building earlier or later than its due day; an exact countdown
+needs the core to expose the planner's next planned review per building.
 
 Rewards come first: "The player *should* be told beforehand which rewards
 they will get prior to reviews, buildings, harvesting, etc." Every bubble
@@ -58,7 +91,16 @@ the prototype has a plain fast-forward button for testing instead (Anthony,
 town interface. And it closes when the problem is over."
 
 - The card holds the problem and at most two sentences: the prompt, and the
-  guide's current line when there is one.
+  guide's current line when there is one. Under the title, one short line
+  says whether the current problem counts ("Follow the guide. This one
+  doesn't count.", "Your turn. Mistakes here don't count.", "This one
+  counts.").
+- The guide shows each step's goal and its direction together. It never
+  holds a direction back without a visible countdown to it. In the game the
+  hold is zero, for walkthroughs and for "Show me how" alike: note 25 C6b
+  sets it from what the commit-before-reveal race tells us, and nothing in
+  the game reads guide timing yet (decision 2026-11-26, "The game's guide
+  shows each direction at once").
 - A construction runs as one card that moves through three stages: the guided
   walkthrough, one try with hints when a move is wrong, then one try that
   counts. Each stage is marked by a row of three dots, not by labels.
@@ -72,8 +114,8 @@ town interface. And it closes when the problem is over."
 upcoming things." "Information relevant to player attention should be
 available to the player, but it should be presented diagnostically."
 
-- Every built building has a thin research bar. Tapping a building shows its
-  name and when its next research is due, such as "Research due tomorrow".
+- Every built building has a thin research bar with its countdown. Tapping a
+  building shows its name and when its next research comes.
   That is what the player needs to plan their attention. Recall, stability
   and the planner's reasoning stay out of sight.
 - A building that did well in a review grows a little. A missed review shows
@@ -98,9 +140,9 @@ words such as "lesson", "review", "gate", "scheduler" or "mastery" on screen.
 |---|---|
 | Building bubble opened | "Build the Column Adder? It earns about 60 ◆ a day." |
 | Research bubble opened | "The researchers have something. Solve it to earn 45 ◆." |
-| Walkthrough | The step's goal, then its direction. |
+| Walkthrough | The step's goal and its direction, together. |
 | Passed | "Done. The Column Adder is up." |
-| Missed | "Not quite. Want to see how it goes?" |
+| Missed | "Not quite." and when the next try comes ("Trying again is free on a later day.") |
 | Harvest | "+120 ◆" (no sentence) |
 
 ## The problem interfaces themselves

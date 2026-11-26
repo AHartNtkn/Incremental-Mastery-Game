@@ -125,6 +125,16 @@ come first") turned out to be a heuristic that finished last in every
 simulated condition ([`theory/10`](theory/10-simulation-results.md)). Math
 Academy is now a comparison baseline, not the reference.
 
+## 13. Only essential text: the player can always predict what happens next
+
+Added 2026-11-26. Text is kept to what is essential, and what is essential is
+set by one test: if the player can't predict what will happen, an indicator
+is missing. Every bar shows a countdown, so it visibly moves, and shows what
+happens when it fills. Explanations never make the player wait without
+showing why or for how long. (Anthony, 2026-11-26, in
+[`vision/gameplay-in-anthonys-words.md`](vision/gameplay-in-anthonys-words.md).)
+This replaces "minimize text".
+
 ## Working notes
 
 - Anthony shared his own ideas in round 2:

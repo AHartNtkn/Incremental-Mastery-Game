@@ -3,7 +3,15 @@
 // Building (theory/42): walk through one with the guide (the worked example),
 // try one with feedback (practice), then scored items: two, and a third only
 // if they disagree; the majority decides. Research: one that counts. Stages
-// show as dots, never as labels.
+// show as dots, with one short line saying whether the current one counts
+// (the player must be able to tell what happens next).
+//
+// Guide pacing: the guide's direction shows at once (delay 0), both in the
+// walkthrough and in "Show me how". Note 25 C6b sets the delay by the
+// information the commit-before-reveal race buys, less the waiting it costs;
+// nothing in the game reads guide timing yet (game/README.md choice 11), so
+// the race buys nothing and the delay is zero. Any later positive delay shows
+// its countdown (ItemRunner).
 
 import { useMemo, useState } from "react";
 import { resolveItem, type ContentPackage, type Node } from "../content/schema";
@@ -27,6 +35,8 @@ export function Card(props: {
   onScored: (out: Outcome | Outcome[]) => void;
   /** Research: the review's item tree (theory/42 Q3). */
   reviewTree?: ReviewTree;
+  /** One kind sentence for a miss that says what happens next. */
+  missedText: string;
   onClose: () => void;
 }) {
   const { pkg, node, kind } = props;
@@ -53,6 +63,7 @@ export function Card(props: {
         return;
       }
       pass = v === "pass";
+      props.onScored(mergeOutcomes(pass, all.map((x) => outcomeOf(node, x.verdict.ok, x.log))));
     } else {
       const outs = all.map((x) => outcomeOf(node, x.verdict.ok, x.log));
       const sound = outs.map((o) => o.pass && Object.values(o.units).every(Boolean));
@@ -71,6 +82,10 @@ export function Card(props: {
     else setStage("missed");
   };
   const busy = stage === "walk" || stage === "try" || stage === "count";
+  const caption = stage === "walk" ? "Follow the guide. This one doesn't count."
+    : stage === "try" ? "Your turn. Mistakes here don't count."
+    : stage === "count" ? (scoredSeeds.length > 1 ? "One more to decide. This one counts." : "This one counts.")
+    : stage === "show" ? "Here's how it goes." : "";
 
   return (
     <div className="veil" onClick={() => !busy && props.onClose()}>
@@ -80,6 +95,7 @@ export function Card(props: {
           {busy && stages.length > 1 && <span className="dots" aria-hidden="true">{stages.map((s) => <i key={s} className={s === stage ? "on" : stages.indexOf(s) < stages.indexOf(stage) ? "done" : ""} />)}</span>}
           {!busy && <button className="ghost close" aria-label="Close" onClick={props.onClose}>×</button>}
         </header>
+        {caption && <p className="stage">{caption}</p>}
         {stage === "walk" && lesson && (
           <ItemRunner key="walk" catalog={lesson.catalog} item={lesson.item} mode="guide" seed={seeds.walk} widget={widget(lesson.item.id)} show={show(lesson.item.id)} dev={props.dev} submitLabel="Next" onDone={() => setStage("try")} />
         )}
@@ -91,7 +107,7 @@ export function Card(props: {
         )}
         {stage === "missed" && (
           <>
-            <p className="say">{kind === "build" ? "Not quite. The plot will wait for you." : "Not quite. The researchers will be back soon."}</p>
+            <p className="say">{props.missedText}</p>
             <div className="actions">
               <button className="ghost" onClick={props.onClose}>Later</button>
               {scored && scriptOf(scored.item, countSeed).length > 0 && <button className="primary" onClick={() => setStage("show")}>Show me how</button>}

@@ -65,7 +65,7 @@
    "note": "Assigned by the coordinator 2026-11-26 16:01 UTC. Not a workflow tool: the game's screen. The engine files it calls (interfaces/src/engine/session.ts, guide.ts, annotate.ts) stay with the session tool."},
   {"id": "game", "files": ["game/src/core/*", "game/src/content/*", "game/src/main.tsx"],
    "governs": "game/README.md; decision 'The scheduler is derived'; CLAUDE.md rows for the scheduler, economy and game code", "status": "partial",
-   "builder": null, "reviewer": null,
-   "note": "game/src/ui/* and game/src/style.css are under game-ui. Not a workflow tool: the prototype that consumes a subject's DAG and items (docs/audit-workflow-tools.md §4.2). Until a builder is assigned, the game-constants builder changes core modules only to replace typed constants with imports from constants.generated.ts (W10 migration); other changes go through the coordinator."}
+   "builder": "Fix game interface timers and walkthroughs (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVRzLrHdpXLvZyc8BFsMt3wP)", "reviewer": null,
+   "note": "Builder assigned by the coordinator 2026-11-26 16:12 UTC; constants.generated.ts stays with the game-constants stage. game/src/ui/* and game/src/style.css are under game-ui. Not a workflow tool: the prototype that consumes a subject's DAG and items (docs/audit-workflow-tools.md §4.2). Until a builder is assigned, the game-constants builder changes core modules only to replace typed constants with imports from constants.generated.ts (W10 migration); other changes go through the coordinator."}
  ]
 }

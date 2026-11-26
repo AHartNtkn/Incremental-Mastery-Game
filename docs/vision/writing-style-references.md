@@ -1,6 +1,12 @@
 # Writing style references
 
-Anthony, 2026-11-25 15:00: "minimize text. There can be some text, but ALL
+**The rule is only essential text** (Anthony, 2026-11-26 16:01: "'Minimal
+text' should have been phrased 'only essential text'. If the player can't
+predict what will happen, there's missing indicators."). Text that lets the
+player predict what happens next is essential and stays; anything else goes.
+What text there is stays short, as below.
+
+Anthony, 2026-11-25 15:00 (restated by the rule above): "minimize text. There can be some text, but ALL
 text should be short and sweet. Two sentences at once *at most*. Use writing
 for humans for all of it. It may be good to collect references for the style
 of writing I'm talking about."
@@ -36,7 +42,8 @@ These are references for that style. Each has a line on what to take from it.
   almost no text.
 - **Islanders**, **Dorfromantik** and **Townscaper**. These are town and
   building games that run on almost no text. The world itself shows what is
-  happening.
+  happening. Take the short lines, not the absence of indicators: where the
+  world alone can't tell the player what comes next, the screen says it.
 - **Unpacking**. It has no dialogue at all. Everything the player needs comes
   from the objects themselves.
 
