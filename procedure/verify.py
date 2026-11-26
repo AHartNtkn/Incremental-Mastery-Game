@@ -598,7 +598,7 @@ def main(argv):
             if last:
                 for sid, diff in reproduce(s, last[-1]).items():
                     if diff is None:
-                        warns.append(f"{s}/{sid}: not rebuilt, needs {missing_tools(next(x for x in spec['stages'] if x['id'] == sid))}; "
+                        (errs if os.environ.get("VERIFY_REQUIRE_ALL") else warns).append(f"{s}/{sid}: not rebuilt, needs {missing_tools(next(x for x in spec['stages'] if x['id'] == sid))}; "
                                      f"it and the stages after it are unchecked by --full here")
                     elif diff:
                         errs.append(f"{s}/{sid}: a clean rebuild differs from the stored outputs in {len(diff)} file(s), e.g. {diff[:3]}")
