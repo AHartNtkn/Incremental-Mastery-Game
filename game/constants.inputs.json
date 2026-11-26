@@ -87,6 +87,18 @@
    "value": "1/20",
    "source": "docs/theory/75-planner-objective-below-hold-resolution.md",
    "why": "Note 75 §3 (from note 49 Q2(a) 'A common floor for maintenance'): under the basket rule every unit's stability stays at or above the protected floor 1/20; note 75 §5 tabulates each unit's chain on [1/20, C]."
+  },
+  {
+   "name": "COIN_RETURN_DAYS",
+   "value": 1,
+   "source": "2026-11-26. Coin levels per building, priced on the reference path, and puzzle bonuses summed",
+   "why": "delta_- of Rule S: each level costs one day of the reference town's income when it is due (note 85 §2)."
+  },
+  {
+   "name": "COIN_GATE_LEAD_DAYS",
+   "value": 7,
+   "source": "2026-11-26. Coin levels per building, priced on the reference path, and puzzle bonuses summed",
+   "why": "delta_+ of Rule S: each level's knowledge gate opens a week of reference time before the reference reaches it (note 85 §2)."
   }
  ],
  "provisional": [
@@ -245,74 +257,25 @@
    "why": "Stopgap minutes per unit of K in both durations."
   },
   {
-   "name": "COIN_PRICE_EXPONENT",
-   "value": "1/2",
-   "readme_choice": 14,
-   "source": "docs/theory/82-side-currency-incentives-resolution.md",
-   "why": "beta of note 82 R1 (every coin price is b Î^beta), the R2 example value; a playtest stopgap (decision 'Coin prices scale with bought production, and puzzles pay on a bounded log gap scale')."
-  },
-  {
-   "name": "COIN_LADDER_FACTOR",
-   "value": 2,
-   "readme_choice": 14,
-   "source": "docs/theory/82-side-currency-incentives-resolution.md",
-   "why": "k of note 82 R2, the constant factor of multiplicative upgrade ladders, the R2 example value; a playtest stopgap."
-  },
-  {
-   "name": "COIN_INCENTIVE_THETA",
-   "value": "9/10",
-   "readme_choice": 14,
-   "source": "docs/theory/82-side-currency-incentives-resolution.md",
-   "why": "theta of note 82 R2, the fraction by which an investment must shorten the wait to the next goal, the R2 example value; used only by the generator's R2 refusal; a playtest stopgap."
-  },
-  {
-   "name": "COIN_INVEST_GOAL_RATIO",
-   "value": "1/10",
-   "readme_choice": 14,
-   "source": "docs/theory/82-side-currency-incentives-resolution.md",
-   "why": "b_c/b_G of note 82 R2, the R2 example value; must satisfy b_c/b_G <= theta - k^(beta - 1) (refused otherwise)."
-  },
-  {
-   "name": "COIN_GOAL_LADDER_RATIO",
-   "value": 2,
-   "readme_choice": 14,
-   "source": "docs/theory/82-side-currency-incentives-resolution.md",
-   "why": "r of note 82 R4, the ratio of each goal tier's geometric ladder; a playtest stopgap."
-  },
-  {
-   "name": "COIN_GOAL_HOURS",
-   "value": 2,
-   "readme_choice": 14,
-   "source": "docs/theory/82-side-currency-incentives-resolution.md",
-   "why": "h of note 82 R4: the cheapest open rung costs at most h hours of income at the start with full memory; a playtest stopgap."
-  },
-  {
    "name": "COIN_BASE_PRODUCTION",
    "value": 240,
    "readme_choice": 14,
-   "source": "game/README.md",
-   "why": "Coins per day of one opened building per unit of memory amplifier at workshop level 1 (display scale)."
+   "source": "docs/theory/85-coin-parameters-from-the-balance-objective-resolution.md",
+   "why": "u in note 85's x_i = u k^(l_i - 1) m_i: coins per day of one building at level 1 per unit of amplifier (display scale)."
   },
   {
-   "name": "COIN_FLOURISH_LEVELS",
-   "value": 5,
+   "name": "COIN_LEVEL_FACTOR",
+   "value": "7/5",
    "readme_choice": 14,
-   "source": "docs/theory/76-side-currency-gated-by-learning-resolution.md",
-   "why": "Flourish levels per building, equal room per building (note 76)."
+   "source": "docs/theory/85-coin-parameters-from-the-balance-objective-resolution.md",
+   "why": "k, the factor each level multiplies its building's base production by; a stand-in at note 85 §2's worked case, since k* needs the puzzles' bonuses on the reference path (decision 'Coin levels per building, priced on the reference path, and puzzle bonuses summed')."
   },
   {
-   "name": "COIN_THRESHOLD_FIRST",
-   "value": 1,
+   "name": "COIN_TOY_DAYS",
+   "value": 200,
    "readme_choice": 14,
-   "source": "docs/theory/76-side-currency-gated-by-learning-resolution.md",
-   "why": "Node-days of knowledge L at the first threshold step (note 76 thresholds)."
-  },
-  {
-   "name": "COIN_THRESHOLD_RATIO",
-   "value": 2,
-   "readme_choice": 14,
-   "source": "docs/theory/76-side-currency-gated-by-learning-resolution.md",
-   "why": "q, the spacing ratio of note 76's thresholds; a playtest stopgap."
+   "source": "docs/theory/85-coin-parameters-from-the-balance-objective-resolution.md",
+   "why": "Length of the toy reference path that stands in for the planner simulator's class run in Rule S: the fastest member's one lesson a day over about 200 days (note 85 §2, 'What the schedule implies')."
   }
  ]
 }

@@ -2675,6 +2675,8 @@ objective has a source.
 
 ## 2026-11-26. Game constants: the coin economy's stopgaps and its two R2/R4 derivations
 
+> **Superseded** by [decisions.md, "2026-11-26. Game constants: coin levels by note 85 Rule S, on a toy reference path until the simulator's class run"](decisions.md#2026-11-26-game-constants-coin-levels-by-note-85-rule-s-on-a-toy-reference-path-until-the-simulators-class-run) (2026-11-26). The text below no longer applies; follow the pointer.
+
 **Who:** Claude (the "Generate game constants from research" thread, builder of game-constants), at the request of the game builder implementing coins (notes 76 and 82)
 
 **What.** constants.inputs.json gains ten provisional coin inputs under game/README.md choice 14 (COIN_PRICE_EXPONENT beta, COIN_LADDER_FACTOR k, COIN_INCENTIVE_THETA theta, COIN_INVEST_GOAL_RATIO b_c/b_G, COIN_GOAL_LADDER_RATIO r, COIN_GOAL_HOURS h, COIN_BASE_PRODUCTION, COIN_FLOURISH_LEVELS, COIN_THRESHOLD_FIRST, COIN_THRESHOLD_RATIO). game/tools/constants.py derives COIN_GOAL_BASE = (h/24) Î^(1-beta) ln(1+S0) (note 82 R4, S0 from the FSRS weights) and COIN_INVEST_BASE = (b_c/b_G) COIN_GOAL_BASE, both provisional by propagation, and refuses unless 0 <= beta < 1 (R1), k^(1-beta) > 1/theta and b_c/b_G <= theta - k^(beta-1) (R2). Irrational derived values are computed as 50-digit Decimals and written as the nearest double.
@@ -2883,3 +2885,15 @@ objective has a source.
 **Governs:** the puzzle bonus form, coin prices, knowledge gates of coin items, monument prices, the level factor k
 
 **Supersedes:** `docs/decisions.md#2026-11-26. Coin prices scale with bought production, and puzzles pay on a bounded log gap scale`
+
+## 2026-11-26. Game constants: coin levels by note 85 Rule S, on a toy reference path until the simulator's class run
+
+**Who:** Claude (the "Generate game constants from research" thread, builder of game-constants), at the request of the game builder implementing note 85
+
+**What.** The coin inputs of note 82 (beta, theta, b_c/b_G, the goal ladder ratio and hours, flourish levels, threshold spacing) and its two derived bases are removed. COIN_RETURN_DAYS = 1 and COIN_GATE_LEAD_DAYS = 7 are sourced from the decision 'Coin levels per building, priced on the reference path, and puzzle bonuses summed'. COIN_LEVEL_FACTOR = 7/5 (a stand-in for k*, which needs puzzles) and COIN_TOY_DAYS = 200 are provisional under game/README.md choice 14; COIN_BASE_PRODUCTION stays. game/tools/constants.py derives COIN_LEVEL_PRICES and COIN_LEVEL_GATES by Rule S (coin_reference_schedule) on a toy reference path, labelled as a stand-in: one lesson a day, new buildings at m = ln(1 + S0), F = 1, no monuments, the cheapest affordable level bought first (oldest building on ties), the frontier's next level priced at delta_- Y_ref when the reference first buys it; tau(l) = L_ref(t_l - delta_+). The path is exact in units of u m. l_max is the toy frontier at its last day (6 at these inputs). p(1) = tau(1) = 0 come out of the rule. It refuses k <= 1 and decreasing prices.
+
+**Why.** The decision says every value a rule determines is computed from the simulator's reference path, never typed, and that until that run exists the game's values are labelled stand-ins; Rule S is the rule, so the stand-ins are computed by it on a toy path rather than typed (CLAUDE.md rule 12). What it cannot enforce: that the toy resembles the class's lower envelope (it has no reviews, monuments or puzzles, and one lesson a day); the toy is replaced when the planner simulator's class run is declared as a research stage.
+
+**Governs:** game/tools/constants.py (coin_reference_schedule); game/constants.inputs.json (COIN_*)
+
+**Licenses:** `game/tools/*.py`
