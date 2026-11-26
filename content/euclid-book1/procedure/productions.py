@@ -144,6 +144,12 @@ def coords(vals):
     return m
 
 
+def add_at(p, d, k):
+    """The point at distance k from p in the direction d."""
+    n = (d[0] ** 2 + d[1] ** 2) ** 0.5
+    return (p[0] + k * d[0] / n, p[1] + k * d[1] / n)
+
+
 def sub(p, q):
     return (p[0] - q[0], p[1] - q[1])
 
@@ -1269,14 +1275,17 @@ def _want_I3(v, n, towards=False):
     L = dist(xy(c), xy(d))
     u = sub(xy(b), xy(a)) if not towards else sub(xy(a), xy(b))
     k = L / (dot(u, u) ** 0.5)
-    if towards:
-        assert k < 1, "I.3 cuts the less from the greater"
     at = (b["at"][0] + k * u[0], b["at"][1] + k * u[1])
     return at, [eq([seg(b["pt"], n)], [seg(c["pt"], d["pt"])])]
 
 
 def _want_I3_on(v, n):
-    return _want_I3(v, n, towards=True)
+    """I.3 proper: from the greater of two straight lines cut off a part equal to
+    the less. Inputs A, B, C, D and the fact that BA is greater than CD."""
+    f = one_fact(v[4])
+    B, A, C, D = (x["pt"] for x in (v[1], v[0], v[2], v[3]))
+    assert f == gt([seg(B, A)], [seg(C, D)]), "I.3 needs BA greater than CD as a fact"
+    return _want_I3(v[:4], n, towards=True)
 
 
 def _want_I1(v, n):
@@ -1330,7 +1339,7 @@ reg("c.I10", "execute", arity=2, check=lambda v, r: _tool_point(v, r, _want_I10)
 reg("c.I12", "execute", arity=3, check=lambda v, r: _tool_point(v, r, _want_I12))
 reg("c.I31", "execute", arity=5, check=lambda v, r: _tool_point(v, r, _want_I31_meet))
 reg("c.I3", "execute", arity=4, check=lambda v, r: _tool_point(v, r, _want_I3))
-reg("c.I3.on", "execute", arity=4, check=lambda v, r: _tool_point(v, r, _want_I3_on))
+reg("c.I3.on", "execute", arity=5, check=lambda v, r: _tool_point(v, r, _want_I3_on))
 reg("c.I1", "execute", arity=2, check=lambda v, r: _tool_point(v, r, _want_I1))
 reg("c.I31.line", "execute", arity=3, check=lambda v, r: _tool_point(v, r, _want_I31_line))
 reg("c.I11", "execute", arity=5, check=lambda v, r: _tool_point(v, r, _want_I11_meet))
@@ -1532,6 +1541,8 @@ def _family_check(g, params, r, family=None, steps=None):
         return False
     have = facts_of(r)
     goal = _case(family["goal"], params)
+    if isinstance(goal, dict) and "any" in goal:      # equivalent statements of the one result
+        return bool(have) and any(all(norm(f) in have for f in alt) for alt in goal["any"])
     if isinstance(goal, dict):
         return goal["pred"] == "divides_through" and _divides_through(have, m, *goal["args"])
     return bool(have) and all(norm(f) in have for f in goal)

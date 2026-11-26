@@ -401,7 +401,8 @@
    }
   },
   "constraints": [
-   "P = A + u*AB + v*AD in the rectangle's own frame: inside, outside, on a side or at a vertex are all included (u, v in [-1, 2] reach one rectangle-width beyond every side)"
+   "P = A + u*AB + v*AD in the rectangle's own frame: inside, outside or on a side (u, v in [-1, 2] reach one rectangle-width beyond every side)",
+   "P is not a corner: the item joins P to the four corners, and a straight line joins two different points (Post. 1); at a corner one of PA, PB, PC, PD is no line (trace review 1, B3)"
   ],
   "fixed": {},
   "checker": "family",
@@ -891,26 +892,51 @@
     ]
    ]
   ],
-  "goal": [
-   [
-    "=",
+  "goal": {
+   "any": [
     [
-     "R"
+     [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:AEC"
+      ]
+     ],
+     [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BEC"
+      ]
+     ]
     ],
     [
-     "a:AEC"
+     [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:AED"
+      ]
+     ],
+     [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BED"
+      ]
+     ]
     ]
    ],
-   [
-    "=",
-    [
-     "R"
-    ],
-    [
-     "a:BEC"
-    ]
-   ]
-  ],
+   "note": "E is where CD produced meets AB; the right angles at E are named by whichever of C, D lies on the produced side's far end, the same straight line either way"
+  },
   "construct": {
    "E": [
     "meet",

@@ -76,7 +76,8 @@
  },
  "traces": [
   {
-   "method": "perpendicular_feet",
+   "method": "right_angled_triangles",
+   "case": "P off the straight lines of the sides",
    "steps": [
     {
      "id": "s1",
@@ -102,7 +103,7 @@
        ]
       ]
      },
-     "reason": "through P draw a straight line parallel to AD, meeting AB at E"
+     "reason": "through P draw a straight line parallel to AD, meeting AB (produced if need be) at E"
     },
     {
      "id": "s2",
@@ -128,62 +129,10 @@
        ]
       ]
      },
-     "reason": "and meeting DC at G"
+     "reason": "and meeting DC (produced if need be) at G"
     },
     {
      "id": "s3",
-     "rule": "c.I31",
-     "inputs": [
-      "given:P",
-      "given:A",
-      "given:B",
-      "given:A",
-      "given:D"
-     ],
-     "result": {
-      "pt": "H",
-      "at": [
-       0.247,
-       0.548
-      ],
-      "facts": [
-       [
-        "par",
-        "AB",
-        "HP"
-       ]
-      ]
-     },
-     "reason": "through P draw a straight line parallel to AB, meeting AD at H"
-    },
-    {
-     "id": "s4",
-     "rule": "c.I31",
-     "inputs": [
-      "given:P",
-      "given:A",
-      "given:B",
-      "given:B",
-      "given:C"
-     ],
-     "result": {
-      "pt": "F",
-      "at": [
-       0.797,
-       0.548
-      ],
-      "facts": [
-       [
-        "par",
-        "AB",
-        "FP"
-       ]
-      ]
-     },
-     "reason": "and meeting BC at F"
-    },
-    {
-     "id": "s5",
      "rule": "def.parallelogram",
      "inputs": [
       "given:h1"
@@ -196,7 +145,7 @@
      "reason": "a rectangle is a parallelogram: AB is parallel to DC"
     },
     {
-     "id": "s6",
+     "id": "s4",
      "rule": "def.parallelogram",
      "inputs": [
       "given:h1"
@@ -209,7 +158,7 @@
      "reason": "and AD is parallel to BC"
     },
     {
-     "id": "s7",
+     "id": "s5",
      "rule": "def.rectangle",
      "inputs": [
       "given:h1"
@@ -226,7 +175,7 @@
      "reason": "the angle DAB of the rectangle is right"
     },
     {
-     "id": "s8",
+     "id": "s6",
      "rule": "def.rectangle",
      "inputs": [
       "given:h1"
@@ -243,112 +192,7 @@
      "reason": "the angle CDA of the rectangle is right"
     },
     {
-     "id": "s9",
-     "rule": "I.30",
-     "inputs": [
-      "step:s1#0",
-      "step:s6",
-      "given:P",
-      "step:s1",
-      "given:A",
-      "given:D",
-      "given:B",
-      "given:C"
-     ],
-     "result": [
-      "par",
-      "BC",
-      "EP"
-     ],
-     "reason": "PE and BC are both parallel to AD, so PE is parallel to BC"
-    },
-    {
-     "id": "s10",
-     "rule": "I.30",
-     "inputs": [
-      "step:s4#0",
-      "step:s5",
-      "given:P",
-      "step:s4",
-      "given:A",
-      "given:B",
-      "given:C",
-      "given:D"
-     ],
-     "result": [
-      "par",
-      "CD",
-      "FP"
-     ],
-     "reason": "PF and DC are both parallel to AB, so PF is parallel to DC"
-    },
-    {
-     "id": "s11",
-     "rule": "I.30",
-     "inputs": [
-      "step:s2#0",
-      "step:s6",
-      "given:P",
-      "step:s2",
-      "given:A",
-      "given:D",
-      "given:B",
-      "given:C"
-     ],
-     "result": [
-      "par",
-      "BC",
-      "GP"
-     ],
-     "reason": "PG and BC are both parallel to AD, so PG is parallel to BC"
-    },
-    {
-     "id": "s12",
-     "rule": "I.30",
-     "inputs": [
-      "step:s3#0",
-      "step:s5",
-      "given:P",
-      "step:s3",
-      "given:A",
-      "given:B",
-      "given:C",
-      "given:D"
-     ],
-     "result": [
-      "par",
-      "CD",
-      "HP"
-     ],
-     "reason": "PH and DC are both parallel to AB, so PH is parallel to DC"
-    },
-    {
-     "id": "s13",
-     "rule": "I.29.int",
-     "inputs": [
-      "step:s1#0",
-      "given:A",
-      "given:D",
-      "step:s1",
-      "given:P",
-      "given:A",
-      "step:s1"
-     ],
-     "result": [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "a:AEP",
-       "a:DAE"
-      ]
-     ],
-     "reason": "AE falls on the parallels AD and EP: the interior angles DAE and AEP together equal two right angles"
-    },
-    {
-     "id": "s14",
+     "id": "s7",
      "rule": "fig.same_angle",
      "inputs": [
       "given:B",
@@ -365,13 +209,13 @@
        "a:DAE"
       ]
      ],
-     "reason": "E is on AB, so the angle DAE is the angle DAB"
+     "reason": "E is on AB, so the angle EAD is the angle BAD"
     },
     {
-     "id": "s15",
+     "id": "s8",
      "rule": "ax.trans",
      "inputs": [
-      "step:s14",
+      "step:s5",
       "step:s7"
      ],
      "result": [
@@ -383,14 +227,40 @@
        "a:DAE"
       ]
      ],
-     "reason": "so the angle DAE is a right angle"
+     "reason": "so the angle EAD is a right angle"
     },
     {
-     "id": "s16",
+     "id": "s9",
+     "rule": "I.29.int",
+     "inputs": [
+      "step:s1#0",
+      "given:A",
+      "given:D",
+      "step:s1",
+      "step:s2",
+      "given:A",
+      "step:s1",
+      "given:P"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AEG",
+       "a:DAE"
+      ]
+     ],
+     "reason": "AE falls on the parallels AD and EG: the interior angles DAE and AEG together equal two right angles"
+    },
+    {
+     "id": "s10",
      "rule": "ax.subst",
      "inputs": [
-      "step:s13",
-      "step:s15"
+      "step:s9",
+      "step:s8"
      ],
      "result": [
       "=",
@@ -400,16 +270,54 @@
       ],
       [
        "R",
-       "a:AEP"
+       "a:AEG"
       ]
      ],
      "reason": "the angle DAE is a right angle"
     },
     {
-     "id": "s17",
+     "id": "s11",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s16"
+      "step:s10"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:AEG"
+      ]
+     ],
+     "reason": "take one right angle from both: the angle AEG is a right angle"
+    },
+    {
+     "id": "s12",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s2",
+      "step:s1",
+      "given:A",
+      "given:P"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AEG"
+      ],
+      [
+       "a:AEP"
+      ]
+     ],
+     "reason": "P is on EG, so the angle PEA is the angle GEA"
+    },
+    {
+     "id": "s13",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s11",
+      "step:s12"
      ],
      "result": [
       "=",
@@ -420,10 +328,10 @@
        "a:AEP"
       ]
      ],
-     "reason": "take one right angle from both: the angle AEP is a right angle"
+     "reason": "so the angle PEA is a right angle"
     },
     {
-     "id": "s18",
+     "id": "s14",
      "rule": "I.13",
      "inputs": [
       "given:P",
@@ -445,11 +353,11 @@
      "reason": "PE stands on the straight line AB: the angles PEA and PEB together equal two right angles"
     },
     {
-     "id": "s19",
+     "id": "s15",
      "rule": "ax.subst",
      "inputs": [
-      "step:s18",
-      "step:s17"
+      "step:s14",
+      "step:s13"
      ],
      "result": [
       "=",
@@ -462,13 +370,13 @@
        "a:BEP"
       ]
      ],
-     "reason": "the angle PEA is a right angle"
+     "reason": "the angle AEP is a right angle"
     },
     {
-     "id": "s20",
+     "id": "s16",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s19"
+      "step:s15"
      ],
      "result": [
       "=",
@@ -479,35 +387,10 @@
        "a:BEP"
       ]
      ],
-     "reason": "take one right angle from both: the angle PEB is a right angle"
+     "reason": "take one right angle from both: the angle BEP is a right angle"
     },
     {
-     "id": "s21",
-     "rule": "I.29.int",
-     "inputs": [
-      "step:s2#0",
-      "given:D",
-      "given:A",
-      "step:s2",
-      "given:P",
-      "given:D",
-      "step:s2"
-     ],
-     "result": [
-      "=",
-      [
-       "R",
-       "R"
-      ],
-      [
-       "a:ADG",
-       "a:DGP"
-      ]
-     ],
-     "reason": "DG falls on the parallels DA and GP: the interior angles ADG and DGP together equal two right angles"
-    },
-    {
-     "id": "s22",
+     "id": "s17",
      "rule": "fig.same_angle",
      "inputs": [
       "given:C",
@@ -527,11 +410,11 @@
      "reason": "G is on DC, so the angle GDA is the angle CDA"
     },
     {
-     "id": "s23",
+     "id": "s18",
      "rule": "ax.trans",
      "inputs": [
-      "step:s22",
-      "step:s8"
+      "step:s6",
+      "step:s17"
      ],
      "result": [
       "=",
@@ -542,14 +425,40 @@
        "a:ADG"
       ]
      ],
-     "reason": "so the angle ADG is a right angle"
+     "reason": "so the angle GDA is a right angle"
     },
     {
-     "id": "s24",
+     "id": "s19",
+     "rule": "I.29.int",
+     "inputs": [
+      "step:s2#0",
+      "given:D",
+      "given:A",
+      "step:s2",
+      "step:s1",
+      "given:D",
+      "step:s2",
+      "given:P"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ADG",
+       "a:DGE"
+      ]
+     ],
+     "reason": "DG falls on the parallels DA and GE: the interior angles ADG and DGE together equal two right angles"
+    },
+    {
+     "id": "s20",
      "rule": "ax.subst",
      "inputs": [
-      "step:s21",
-      "step:s23"
+      "step:s19",
+      "step:s18"
      ],
      "result": [
       "=",
@@ -559,16 +468,54 @@
       ],
       [
        "R",
-       "a:DGP"
+       "a:DGE"
       ]
      ],
      "reason": "the angle ADG is a right angle"
     },
     {
-     "id": "s25",
+     "id": "s21",
      "rule": "ax.cancel",
      "inputs": [
-      "step:s24"
+      "step:s20"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:DGE"
+      ]
+     ],
+     "reason": "take one right angle from both: the angle DGE is a right angle"
+    },
+    {
+     "id": "s22",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s1",
+      "step:s2",
+      "given:D",
+      "given:P"
+     ],
+     "result": [
+      "=",
+      [
+       "a:DGE"
+      ],
+      [
+       "a:DGP"
+      ]
+     ],
+     "reason": "P is on GE, so the angle PGD is the angle EGD"
+    },
+    {
+     "id": "s23",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s21",
+      "step:s22"
      ],
      "result": [
       "=",
@@ -579,10 +526,10 @@
        "a:DGP"
       ]
      ],
-     "reason": "take one right angle from both: the angle DGP is a right angle"
+     "reason": "so the angle PGD is a right angle"
     },
     {
-     "id": "s26",
+     "id": "s24",
      "rule": "I.13",
      "inputs": [
       "given:P",
@@ -604,379 +551,235 @@
      "reason": "PG stands on the straight line DC: the angles PGD and PGC together equal two right angles"
     },
     {
-     "id": "s27",
+     "id": "s25",
      "rule": "ax.subst",
      "inputs": [
-      "step:s26",
+      "step:s24",
+      "step:s23"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:CGP"
+      ]
+     ],
+     "reason": "the angle DGP is a right angle"
+    },
+    {
+     "id": "s26",
+     "rule": "ax.cancel",
+     "inputs": [
       "step:s25"
      ],
      "result": [
       "=",
       [
-       "R",
-       "R"
-      ],
-      [
-       "R",
-       "a:CGP"
-      ]
-     ],
-     "reason": "the angle PGD is a right angle"
-    },
-    {
-     "id": "s28",
-     "rule": "ax.cancel",
-     "inputs": [
-      "step:s27"
-     ],
-     "result": [
-      "=",
-      [
        "R"
       ],
       [
        "a:CGP"
       ]
      ],
-     "reason": "take one right angle from both: the angle PGC is a right angle"
+     "reason": "take one right angle from both: the angle CGP is a right angle"
     },
     {
-     "id": "s29",
+     "id": "s27",
      "rule": "def.parallelogram_from",
      "inputs": [
       "given:A",
       "step:s1",
-      "given:P",
+      "step:s2",
+      "given:D",
       "step:s3",
-      "step:s3#0",
       "step:s1#0",
       "given:B",
-      "given:D"
+      "given:C",
+      "given:P"
      ],
      "result": [
       "pg",
-      "AEPH"
+      "ADGE"
      ],
-     "reason": "AEPH has its opposite sides parallel, so it is a parallelogram"
+     "reason": "AEGD has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s30",
+     "id": "s28",
      "rule": "I.34",
      "inputs": [
-      "step:s29"
+      "step:s27"
      ],
      "result": [
+      [
+       "=",
+       [
+        "s:AD"
+       ],
+       [
+        "s:EG"
+       ]
+      ],
       [
        "=",
        [
         "s:AE"
        ],
        [
-        "s:HP"
+        "s:DG"
        ]
       ],
       [
        "=",
        [
-        "s:AH"
+        "a:DAE"
        ],
        [
-        "s:EP"
+        "a:DGE"
        ]
       ],
       [
        "=",
        [
-        "a:EAH"
+        "a:ADG"
        ],
        [
-        "a:EPH"
+        "a:AEG"
        ]
       ],
       [
        "=",
        [
-        "a:AEP"
+        "t:ADG"
        ],
        [
-        "a:AHP"
+        "t:AEG"
        ]
       ],
       [
        "=",
        [
-        "t:AEP"
+        "t:ADE"
        ],
        [
-        "t:AHP"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:AEH"
-       ],
-       [
-        "t:EHP"
+        "t:DEG"
        ]
       ]
      ],
      "reason": "its opposite sides are equal"
     },
     {
-     "id": "s31",
+     "id": "s29",
+     "rule": "I.30",
+     "inputs": [
+      "step:s1#0",
+      "step:s4",
+      "given:P",
+      "step:s1",
+      "given:A",
+      "given:D",
+      "given:B",
+      "given:C"
+     ],
+     "result": [
+      "par",
+      "BC",
+      "EP"
+     ],
+     "reason": "EG and BC are both parallel to AD, so EG is parallel to BC"
+    },
+    {
+     "id": "s30",
      "rule": "def.parallelogram_from",
      "inputs": [
       "step:s1",
       "given:B",
-      "step:s4",
-      "given:P",
-      "step:s4#0",
-      "step:s9",
+      "given:C",
+      "step:s2",
+      "step:s3",
+      "step:s29",
       "given:A",
-      "given:C"
+      "given:D",
+      "given:P"
      ],
      "result": [
       "pg",
-      "BEPF"
+      "BCGE"
      ],
-     "reason": "EBFP has its opposite sides parallel, so it is a parallelogram"
+     "reason": "EBCG has its opposite sides parallel, so it is a parallelogram"
     },
     {
-     "id": "s32",
+     "id": "s31",
      "rule": "I.34",
      "inputs": [
-      "step:s31"
+      "step:s30"
      ],
      "result": [
+      [
+       "=",
+       [
+        "s:BC"
+       ],
+       [
+        "s:EG"
+       ]
+      ],
       [
        "=",
        [
         "s:BE"
        ],
        [
-        "s:FP"
-       ]
-      ],
-      [
-       "=",
-       [
-        "s:BF"
-       ],
-       [
-        "s:EP"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:EBF"
-       ],
-       [
-        "a:EPF"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:BEP"
-       ],
-       [
-        "a:BFP"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:BEP"
-       ],
-       [
-        "t:BFP"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:BEF"
-       ],
-       [
-        "t:EFP"
-       ]
-      ]
-     ],
-     "reason": "its opposite sides are equal"
-    },
-    {
-     "id": "s33",
-     "rule": "def.parallelogram_from",
-     "inputs": [
-      "given:P",
-      "step:s4",
-      "given:C",
-      "step:s2",
-      "step:s10",
-      "step:s11",
-      "given:B",
-      "given:D"
-     ],
-     "result": [
-      "pg",
-      "CFPG"
-     ],
-     "reason": "PFCG has its opposite sides parallel, so it is a parallelogram"
-    },
-    {
-     "id": "s34",
-     "rule": "I.34",
-     "inputs": [
-      "step:s33"
-     ],
-     "result": [
-      [
-       "=",
-       [
-        "s:CF"
-       ],
-       [
-        "s:GP"
-       ]
-      ],
-      [
-       "=",
-       [
         "s:CG"
-       ],
-       [
-        "s:FP"
        ]
       ],
       [
        "=",
        [
-        "a:FCG"
+        "a:CBE"
        ],
        [
-        "a:FPG"
+        "a:CGE"
        ]
       ],
       [
        "=",
        [
-        "a:CFP"
+        "a:BCG"
        ],
        [
-        "a:CGP"
+        "a:BEG"
        ]
       ],
       [
        "=",
        [
-        "t:CFP"
+        "t:BCG"
        ],
        [
-        "t:CGP"
+        "t:BEG"
        ]
       ],
       [
        "=",
        [
-        "t:CFG"
+        "t:BCE"
        ],
        [
-        "t:FGP"
+        "t:CEG"
        ]
       ]
      ],
      "reason": "its opposite sides are equal"
     },
     {
-     "id": "s35",
-     "rule": "def.parallelogram_from",
-     "inputs": [
-      "step:s3",
-      "given:P",
-      "step:s2",
-      "given:D",
-      "step:s12",
-      "step:s2#0",
-      "given:A",
-      "given:C"
-     ],
-     "result": [
-      "pg",
-      "DGPH"
-     ],
-     "reason": "HPGD has its opposite sides parallel, so it is a parallelogram"
-    },
-    {
-     "id": "s36",
-     "rule": "I.34",
-     "inputs": [
-      "step:s35"
-     ],
-     "result": [
-      [
-       "=",
-       [
-        "s:DG"
-       ],
-       [
-        "s:HP"
-       ]
-      ],
-      [
-       "=",
-       [
-        "s:DH"
-       ],
-       [
-        "s:GP"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:GDH"
-       ],
-       [
-        "a:GPH"
-       ]
-      ],
-      [
-       "=",
-       [
-        "a:DGP"
-       ],
-       [
-        "a:DHP"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:DGP"
-       ],
-       [
-        "t:DHP"
-       ]
-      ],
-      [
-       "=",
-       [
-        "t:DGH"
-       ],
-       [
-        "t:GHP"
-       ]
-      ]
-     ],
-     "reason": "its opposite sides are equal"
-    },
-    {
-     "id": "s37",
+     "id": "s32",
      "rule": "I.47",
      "inputs": [
-      "step:s17"
+      "step:s13"
      ],
      "result": [
       "=",
@@ -991,46 +794,10 @@
      "reason": "AEP is right-angled at E: the square on PA equals the squares on PE and EA"
     },
     {
-     "id": "s38",
-     "rule": "lem.sq_of_equal",
-     "inputs": [
-      "step:s30#0"
-     ],
-     "result": [
-      "=",
-      [
-       "S:AE"
-      ],
-      [
-       "S:HP"
-      ]
-     ],
-     "reason": "equal straight lines have equal squares"
-    },
-    {
-     "id": "s39",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s37",
-      "step:s38"
-     ],
-     "result": [
-      "=",
-      [
-       "S:AP"
-      ],
-      [
-       "S:EP",
-       "S:HP"
-      ]
-     ],
-     "reason": "put the square on its equal"
-    },
-    {
-     "id": "s40",
+     "id": "s33",
      "rule": "I.47",
      "inputs": [
-      "step:s20"
+      "step:s16"
      ],
      "result": [
       "=",
@@ -1045,46 +812,10 @@
      "reason": "BEP is right-angled at E: the square on PB equals the squares on PE and EB"
     },
     {
-     "id": "s41",
-     "rule": "lem.sq_of_equal",
-     "inputs": [
-      "step:s32#0"
-     ],
-     "result": [
-      "=",
-      [
-       "S:BE"
-      ],
-      [
-       "S:FP"
-      ]
-     ],
-     "reason": "equal straight lines have equal squares"
-    },
-    {
-     "id": "s42",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s40",
-      "step:s41"
-     ],
-     "result": [
-      "=",
-      [
-       "S:BP"
-      ],
-      [
-       "S:EP",
-       "S:FP"
-      ]
-     ],
-     "reason": "put the square on its equal"
-    },
-    {
-     "id": "s43",
+     "id": "s34",
      "rule": "I.47",
      "inputs": [
-      "step:s28"
+      "step:s26"
      ],
      "result": [
       "=",
@@ -1099,46 +830,10 @@
      "reason": "CGP is right-angled at G: the square on PC equals the squares on PG and GC"
     },
     {
-     "id": "s44",
-     "rule": "lem.sq_of_equal",
-     "inputs": [
-      "step:s34#1"
-     ],
-     "result": [
-      "=",
-      [
-       "S:CG"
-      ],
-      [
-       "S:FP"
-      ]
-     ],
-     "reason": "equal straight lines have equal squares"
-    },
-    {
-     "id": "s45",
-     "rule": "ax.subst",
-     "inputs": [
-      "step:s43",
-      "step:s44"
-     ],
-     "result": [
-      "=",
-      [
-       "S:CP"
-      ],
-      [
-       "S:FP",
-       "S:GP"
-      ]
-     ],
-     "reason": "put the square on its equal"
-    },
-    {
-     "id": "s46",
+     "id": "s35",
      "rule": "I.47",
      "inputs": [
-      "step:s25"
+      "step:s23"
      ],
      "result": [
       "=",
@@ -1153,91 +848,133 @@
      "reason": "DGP is right-angled at G: the square on PD equals the squares on PG and GD"
     },
     {
-     "id": "s47",
+     "id": "s36",
      "rule": "lem.sq_of_equal",
      "inputs": [
-      "step:s36#0"
+      "step:s28#1"
      ],
      "result": [
       "=",
+      [
+       "S:AE"
+      ],
       [
        "S:DG"
-      ],
-      [
-       "S:HP"
       ]
      ],
-     "reason": "equal straight lines have equal squares"
+     "reason": "AE equals DG, so the squares on them are equal"
     },
     {
-     "id": "s48",
+     "id": "s37",
+     "rule": "lem.sq_of_equal",
+     "inputs": [
+      "step:s31#1"
+     ],
+     "result": [
+      "=",
+      [
+       "S:BE"
+      ],
+      [
+       "S:CG"
+      ]
+     ],
+     "reason": "EB equals GC, so the squares on them are equal"
+    },
+    {
+     "id": "s38",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s32",
+      "step:s34"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AE",
+       "S:CG",
+       "S:EP",
+       "S:GP"
+      ],
+      [
+       "S:AP",
+       "S:CP"
+      ]
+     ],
+     "reason": "add: the squares on PA and PC equal the squares on PE, EA, PG and GC"
+    },
+    {
+     "id": "s39",
      "rule": "ax.subst",
      "inputs": [
-      "step:s46",
-      "step:s47"
+      "step:s38",
+      "step:s37"
      ],
      "result": [
       "=",
       [
-       "S:DP"
+       "S:AE",
+       "S:BE",
+       "S:EP",
+       "S:GP"
       ],
-      [
-       "S:GP",
-       "S:HP"
-      ]
-     ],
-     "reason": "put the square on its equal"
-    },
-    {
-     "id": "s49",
-     "rule": "ax.add",
-     "inputs": [
-      "step:s39",
-      "step:s45"
-     ],
-     "result": [
-      "=",
       [
        "S:AP",
        "S:CP"
-      ],
-      [
-       "S:EP",
-       "S:FP",
-       "S:GP",
-       "S:HP"
       ]
      ],
-     "reason": "add: the squares on PA and PC equal the squares on PE, PH, PG and PF"
+     "reason": "put the square on EB for its equal, the square on GC"
     },
     {
-     "id": "s50",
+     "id": "s40",
      "rule": "ax.add",
      "inputs": [
-      "step:s42",
-      "step:s48"
+      "step:s33",
+      "step:s35"
      ],
      "result": [
       "=",
       [
-       "S:BP",
-       "S:DP"
+       "S:BE",
+       "S:DG",
+       "S:EP",
+       "S:GP"
       ],
       [
-       "S:EP",
-       "S:FP",
-       "S:GP",
-       "S:HP"
+       "S:BP",
+       "S:DP"
       ]
      ],
-     "reason": "add: the squares on PB and PD equal the squares on PE, PF, PG and PH"
+     "reason": "add: the squares on PB and PD equal the squares on PE, EB, PG and GD"
     },
     {
-     "id": "s51",
+     "id": "s41",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s40",
+      "step:s36"
+     ],
+     "result": [
+      "=",
+      [
+       "S:AE",
+       "S:BE",
+       "S:EP",
+       "S:GP"
+      ],
+      [
+       "S:BP",
+       "S:DP"
+      ]
+     ],
+     "reason": "put the square on AE for its equal, the square on DG"
+    },
+    {
+     "id": "s42",
      "rule": "ax.trans",
      "inputs": [
-      "step:s49",
-      "step:s50"
+      "step:s39",
+      "step:s41"
      ],
      "result": [
       "=",
@@ -1250,7 +987,7 @@
        "S:DP"
       ]
      ],
-     "reason": "both equal the same four squares: the squares on PA and PC together equal the squares on PB and PD"
+     "reason": "both equal the squares on PE, PG, AE and EB: the squares on PA and PC together equal the squares on PB and PD"
     }
    ]
   }

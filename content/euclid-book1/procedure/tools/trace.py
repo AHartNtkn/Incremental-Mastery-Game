@@ -141,7 +141,12 @@ def numeric(f, m):
         if f[0] in ("=", ">"):
             a = sum(value(m, t) for t in f[1])
             b = sum(value(m, t) for t in f[2])
-            return abs(a - b) < 1e-6 if f[0] == "=" else a > b + 1e-9
+            # points are stored to 1e-9, so an angle between short lines carries an
+            # error of about 1e-9 over their length: scale the tolerance by it
+            short = min([P.dist(m[l[i]], m[l[i + 1]]) for t in f[1] + f[2] if ":" in t
+                         for l in [P.letters(t)] for i in range(len(l) - 1)] or [1.0])
+            tol = 1e-6 * max(1.0, 1e-3 / max(short, 1e-12))
+            return abs(a - b) < tol if f[0] == "=" else a > b + 1e-9
         if f[0] == "par":
             (a, b), (c, d) = f[1], f[2]
             return abs(P.cross(P.sub(m[b], m[a]), P.sub(m[d], m[c]))) < 1e-6
