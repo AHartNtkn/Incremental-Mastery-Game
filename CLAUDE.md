@@ -140,6 +140,16 @@ is a pointer to it.
     flight, state what it cannot enforce, and grade the change later in
     `docs/reviews/workflow-changes.md`. Never change a tool another thread
     builds.
+15. **No backwards compatibility** (2026-11-26, Anthony's standing rule,
+    until the game is more or less final). A mechanic change assumes every
+    town is deleted and play starts from scratch. Never write save
+    migration or conversion, save version fields or checks, legacy
+    fallbacks for an older save shape, or tests for them; change the state
+    and let old towns be erased. Content growth (new DAG nodes, items,
+    buildings) keeps a town's progress because the design is data-driven:
+    the save holds only progress keyed by ids and the content is read from
+    the package on load, so no code handles that case either. Keep it that
+    way: put nothing in the save that can be derived from the content.
 
 ## Find what governs your task
 
