@@ -775,3 +775,7 @@ For note 49, Codex used the C2 probabilities of the grades actually observed to 
 ## 2026-11-26. Require at least three rotating roots in the five-root gain comparison
 
 Codex proved that two fully learned roots sharing one slot have a bias range below 1120 node-days. The certificate tracks the probability of each successful review as the roots reach the stability cap, then bounds the cost of matching the ages and the bias error from the remaining difficulty differences. Combined with the gain comparison in note 49, this rules out a maximizing five-root stationary component with only two rotating roots. The remaining comparisons must allow three or more roots to rotate. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#two-root-bias-range) · [Certificate](theory/certificates/49-course-bounds.py)
+
+## 2026-11-26. Use the one-slot pair bias to price joint reviews
+
+Codex located the maximum two-root bias at two fresh capped roots of anchor difficulty. The certificate bounds the expected deficit of reaching the age-zero, age-one pair and the effect of its residual difficulty, giving a bias range below 50 node-days. Charging a simultaneous review against this one-slot value proves that every pair must share review dates at positive lower expected frequency on L1. The certificate also checks the maximum surplus over a run of such reviews on three roots. [Proof](theory/49-planner-certificates-and-quitting-resolution.md#two-root-review-price) · [Numerical certificate](theory/certificates/49-course-bounds.py)

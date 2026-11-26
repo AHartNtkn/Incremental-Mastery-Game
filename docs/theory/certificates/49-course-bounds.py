@@ -635,6 +635,28 @@ def verify_two_root_bias_range():
     print("C2 two-root bias: joint cap weight <", capped_weight.hi,
           "cooled weight <", weight.hi, "and absolute range < 1120")
 
+    # Compare the best ordered fresh memory with an arbitrary first age.
+    old_slope = I("9.681")*I(1120) + I(986)
+    assert old_slope.hi < 12000 and (I("1.587")*I(12000)).hi < c.lo
+    preparation = (I(48)+I(1000)*d1)*(one+one/c).power(I(1000))
+    range_bound = preparation + eta + I(2)*contraction.power(I(500))*old_slope/(one-contraction)
+    assert range_bound.hi < 50
+    assert (I("9.681")*I(50)+I(986)).hi < 1471
+    floor_scale = I(9)*I("0.05")
+    age_credit = ((one+floor_scale)/(I(2)+floor_scale)).power(I(2))
+    assert age_credit.lo > Decimal("0.35") > (I("1.587")*I(1500)/c).hi
+
+    # Total pair surplus on a run, after charging the missed third root.
+    v = gain-eta
+    run = I(1900)
+    assert (I(50)-v*run+c*(one+run/c).ln()).hi < 0
+    assert (c/(c+run)).hi < v.lo  # decreasing for every longer run
+    assert (c*(v-one-v.ln())).hi < Decimal("0.001")
+    assert (run/c+I(50)/(c+one)).hi < Decimal("0.060")
+    assert (I(9)*v-c*(one+I(9)/(c+one)).ln()).lo > 0
+    print("C2 ordered two-root maximum: full bias range <", range_bound.hi,
+          "and each pair needs joint-review runs shorter than 1900 on three roots")
+
     q = I("0.1")
     x = q/(one-q)
     price = exponent(q)
