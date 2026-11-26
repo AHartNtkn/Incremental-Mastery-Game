@@ -244,6 +244,10 @@ class Checker:
                     v = vals[-1]
                     if comp.isdigit() and isinstance(v, list) and int(comp) < len(v):
                         vals[-1] = v[int(comp)]
+                    elif comp.isdigit() and isinstance(v, dict) and isinstance(v.get("facts"), list) \
+                            and int(comp) < len(v["facts"]):
+                        # a construction's result: a new point with the facts it carries
+                        vals[-1] = v["facts"][int(comp)]
                     else:
                         self.fail(f"Trace: {at} input '{ref}#{comp}' names no component of that value")
                         vals[-1] = None

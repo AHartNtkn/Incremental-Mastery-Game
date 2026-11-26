@@ -59,16 +59,26 @@ evidence:
 - `CSC-FA`: the papers cite nothing; their enunciations are Simson's words.
   Every R part on them is an enunciation or definition, which reads the
   same in every edition of Simson's text.
-- `COP-2C`: the 1888 paper asks for I.13 "and its corollaries". Simson's
-  I.13 has no corollary (nor have Layng's or Todhunter's); Mackay's has
-  two and Hall and Stevens's one, so the College's candidates used an
-  edition of that kind and no single edition is fixed. That part is
-  classed by clause (d), which needs no edition. The 1889 request to prove
-  the I.6 corollary "after the manner of Euclid's sixth proposition" asks
-  for a proof that Simson, Layng, Mackay and Hall and Stevens all leave
-  unprinted, so it is using or new under clause (c) and has the family
-  `equiangular_is_equilateral`. The other R parts are enunciations of
-  propositions or meanings of terms, which match in all these editions.
+- `COP-2C`: the 1888 paper asks for I.13 "and its corollaries", so the
+  College's admissible editions are those, published by the administration,
+  that print corollaries to I.13. Simson's, Todhunter's and Layng's do not,
+  so they are not admissible. Two that do were examined: Mackay (1887;
+  `b1t3elementsofeuclid00mack`) prints two corollaries with their proofs,
+  and Hall and Stevens (first edition 1888, preface dated July 1888;
+  read in the 1892 reprint `elementseuclidv01simsgoog`) prints one,
+  "angles which are complementary or supplementary to the same angle are
+  equal to one another", with no proof. Read by clause (d) in each, the
+  1888 part is reproducing in Mackay and not in Hall and Stevens, so it is
+  using or new, read as Hall and Stevens's corollary (family
+  `supplements_of_same_angle_equal`). The 1889 request to prove the I.6
+  corollary "after the manner of Euclid's sixth proposition" asks for a
+  proof neither admissible edition prints (Mackay states the corollary
+  alone; Hall and Stevens gives "Hence"), so it is using or new under
+  clause (c) (family `equiangular_is_equilateral`). Every other R part on
+  these papers is an enunciation of a proposition, a definition, or the
+  meaning of a term; enunciations and their numbering are common to every
+  edition, and meanings need no edition (H4 (b)). The COP `ref` values
+  name the clause, not an edition's numbering.
 
 **Left out, with the reason** (one row per form in
 `procedure/domain/dropped.csv`, 99 rows, with the document, the tag as
@@ -104,30 +114,35 @@ Rerunnable from `procedure/domain/search/`:
 
 3,490 documents were listed; 53 have no usable OCR text
 (`search/no_ocr.txt`; an empty file or an archive error page counts as
-none) and 3,437 were searched. The 121 flagged lines (`search/flags_raw.tsv`)
-fall in 22 documents and are all reprints of the nine forms above, or the
-Third Class paper left out under H2. `search/fetch.py` reruns the listing
-and the fetch.
+none) and 3,437 were searched. `search/fetch.py` reruns the listing and the
+fetch.
 
-The flag rule was widened after domain review 1 to the heading forms the
-first rule missed ("Euclid. Book I. (Two hours.)", "Geometry.—Euclid, Book
-I.", "EUCLID I.", "First Book of Euclid.", "with easy deductions",
-proposition ranges written with "to", and the rubric "who take Book I.
-only"). Its recall check is `python3 -I search/flag.py --test`: 22 known
-headings and rubrics, the kept forms' own and the review's variants, each
-classed right. Rerun on all 3,437 documents, the widened rule flags the
-same 121 lines: no new form.
+The flag rule has had three versions. The first flagged 121 lines in 22
+documents. Revision 3 (after domain review 2) is written over the parts of
+a heading rather than a list of known headings: a short line that refers
+to Book I ("Book I", "Bk. I", "Book 1", "Euclid I", "First Book") and to no
+other book, after an examination header, or a line that says "only" of
+Book I. Its recall check (`python3 -I search/flag.py --test`) has 29 known
+headings and rubrics, 6 of them held out (written by the reviewer, not
+used to write the rule), all classed right. On the 3,437 documents it flags
+249 lines in 59 documents (`search/flags_raw.tsv`), including all 121
+earlier lines. Every line is decided in `search/hits.csv`: all are reprints
+of the nine kept forms, the College of Preceptors Third Class paper (H2),
+the Ontario July 1876 paper (its rubric names Book II), Deakin's practice
+papers (S1), or lines that are not paper headings at all. No new form.
 
 ## Classes and weights (note 50 H4, §7.9 item 7)
 
 Anthony's target sets the weight of *reproducing* to zero and keeps *using*
-and *new* problems at the frequencies the forms give. Each item part is
-classed by matching its requested result against Simson's text, the
-edition whose numbering the papers' own references follow ("(26, I.)",
-"Proposition XXXII.", "the 12th Axiom", "(5, II.)"). The class and, for
+and *new* problems at the frequencies the forms give (decision of
+2026-11-26 in `docs/decisions.md`). Each item part is classed by matching
+its requested result against its publisher's edition or admissible
+editions, as set out under "Editions" above. The class and, for
 reproducing parts, the statement matched are in `items.csv` (`class`,
-`ref`). Reproducing parts stay in `items.csv` with weight 0 and
-`in_scope = no`. Every other part has weight 1 and a family.
+`ref`); where a part's class needed an argument beyond a match, it is in
+`class_reason`. Reproducing parts stay in `items.csv` with weight 0 and
+`in_scope = no`. Every other part has weight 1, or ½ for each of two
+alternatives, and a family.
 
 The source's format is not the problem (S5). Every item here is a written
 answer, so there are no options to drop. Two items on one form were set as
@@ -145,21 +160,20 @@ the one slot's weight, ½ each (H4, as amended).
   with declared ranges, constraints, and its checker (`proof`,
   `construction` or `value_with_proof`, defined in `productions.py` at P
   step 2). Parameters range over declared
-  boxes. Angles run over the item's whole admissible range, stopping 1°
-  short of a degenerate figure. Ratios of lengths are bounded by the length
-  boxes (sides in [0.1, 0.5] give ratios from 1/5 to 5), which is narrower
-  than the wording; step 4 records those bounds as `restricted`. Points the
-  item calls "any" or "given" are placed in the figure's own frame, with a
-  range reaching beyond the figure on every side and including its sides
-  and vertices. Position and scale are free, and the canvas fixes them at
+  boxes, each narrower than the wording, and step 4 records every one of
+  them as `restricted`: angles stop 1° short of a degenerate figure; ratios
+  of lengths are bounded by the length boxes (sides in [0.1, 0.5] give
+  ratios from 1/5 to 5); points the item calls "any" or "given" are placed
+  in the figure's own frame, with a range reaching one figure-width beyond
+  every side and including its sides and vertices. Position and scale are free, and the canvas fixes them at
   translation.
 - `procedure/domain/dropped.csv`: every form seen and left out, with the
   rule.
 
 ## Counts
 
-9 forms, 82 item parts under a kept tag: 58 reproducing (weight 0) and 24
-using or new, in 24 families (22 at weight 1, 2 alternatives at ½). 12
+9 forms, 82 item parts under a kept tag: 57 reproducing (weight 0) and 25
+using or new, in 25 families (23 at weight 1, 2 alternatives at ½). 12
 further rows are the Ontario questions outside the Book I run
 (`tag_kept = no`).
 
@@ -169,3 +183,11 @@ further rows are the Ontario questions outside the Book I run
   (2 blocking, 6 should fix, 10 minor). Addressed: note 50 H3 and H4
   amended (versions, editions per publisher, corollary proofs, pointer-only
   requests, alternatives); findings 4–18 applied as described above.
+- [Domain review 2](reviews/domain-review-2.md), 2026-11-26: not accepted
+  (1 blocking, 4 should fix, 4 minor). Addressed: H4 (d) corrected to read
+  a pointer in each admissible edition, and admissible editions defined;
+  H3's wording narrowed to tags covering the declared scope; COP 1888 3b
+  reclassed; flag rule revision 3 with held-out recall cases; the Simson
+  paragraph replaced; `dropped.csv` completed; every bound recorded as
+  restricted; the decision entry explains the scope of weight 0;
+  `class_reason` split from `ref`.

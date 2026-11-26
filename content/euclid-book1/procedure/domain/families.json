@@ -1096,5 +1096,53 @@
   "fixed": {},
   "checker": "proof",
   "method": "indirect: the argument of I.6 applied to the pairs of equal angles"
+ },
+ {
+  "id": "supplements_of_same_angle_equal",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "K"
+  ],
+  "requested": "angles which are complementary to the same angle, or supplementary to the same angle, are equal: with ABC and GHK together equal to one right angle (or two), and DEF and GHK together equal to the same, ABC equals DEF",
+  "params": {
+   "kind": {
+    "values": [
+     "complementary",
+     "supplementary"
+    ]
+   },
+   "angle_deg": {
+    "range": [
+     1,
+     89
+    ]
+   },
+   "turn1_deg": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "turn2_deg": {
+    "range": [
+     0,
+     360
+    ]
+   }
+  },
+  "constraints": [
+   "for 'complementary' the given angle is acute (in [1, 89]); for 'supplementary' it may be any angle less than two right angles, so angle_deg is read on [1, 179]"
+  ],
+  "fixed": {},
+  "checker": "proof",
+  "method": null
  }
 ]

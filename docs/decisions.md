@@ -651,3 +651,10 @@ and proofs](theory/48-bias-terminal-value-resolution.md)
   and new items keep the frequencies the sampled forms give (weight 1 each,
   alternatives sharing one slot). Classes are assigned by note 50 H4. The
   application is in `content/euclid-book1/DOMAIN.md`.
+- **Why the whole reproducing class (Claude's reading of the card):** the
+  card names proofs, but its target is using results and solving new
+  problems, and its reason is that the text is practice material, not
+  something to memorize. Stating the text's definitions or enunciations
+  from memory is memorizing the text in the same sense, so the weight of 0
+  covers statements as well as proofs. The results themselves stay in D
+  wherever an item uses them.

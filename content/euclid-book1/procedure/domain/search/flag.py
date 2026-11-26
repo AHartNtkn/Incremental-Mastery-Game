@@ -17,6 +17,10 @@ accepts the heading forms "Euclid. Book I. (Two hours.)", "Geometry.--Euclid,
 Book I.", "EUCLID I.", "First Book of Euclid.", "Book I., with easy
 deductions" and proposition ranges written with "to"; the rubric pattern
 accepts "who take Book I. only". KNOWN holds the recall check.
+
+Revision 3 (domain review 2, finding 4): the syllabus rule is written over
+the parts of a heading (a reference to Book I and none to another book),
+not over a list of known headings; KNOWN gains held-out cases.
 """
 import os
 import re
@@ -27,43 +31,28 @@ HEADER = re.compile(
     r"COMMISSION|APPOINTMENTS|PRELIMINARY|RESPONSIONS|ADMISSION|ENTRANCE|"
     r"CADET|SCHOLARSHIP")
 
-# The core of a Book I syllabus line, after any subject word.
-CORE = re.compile(
-    r"^(?:(?:first|second|third|junior|senior)\s+class\W*)?(?:(?:geometry|mathematics)\W*)?"
-    r"(?:euclid\W*book\s+I|book\s+I|euclid\W+I|first\s+book\s+of\s+euclid|euclid\W*first\s+book)"
-    r"(?![A-Za-z])", re.I)
-# What may follow the core on the same line without widening the scope.
-TAIL = re.compile(
-    r"\(?\s*(?:\d+\s*[½¼¾]?|one|two|three|an?|half|and|a\s+half|\s)*\s*hours?\.?\s*\)?"
-    r"|\(?\s*\d+\s*[½¼¾]?\s*hrs?\.?\s*\)?"
-    r"|[l1I]\W*hrs?\.?"  # OCR of "1½ hr." in the CSC headings
-    r"|(?:with\s+)?(?:easy\s+)?(?:deductions|riders|exercises)"
-    r"|props?\.?\s*\d+\s*(?:to|-|–|—)\s*\d+(?:\s*inclusive)?"
-    r"|props?\.?\s*[IVXL]+\s*(?:to|-|–|—)\s*[IVXL]+"
-    r"|\W+", re.I)
-WIDER = re.compile(r"\bbooks\b|\bII\b|\bIII\b|\bIV\b|\bV\b|\bVI\b|\band\s+II|\bto\s+(?:II|IV|VI)\b", re.I)
+# Revision 3 (domain review 2, finding 4): the rule is written over the parts
+# of a heading, not over a list of known headings. A syllabus line is a short
+# line that refers to Book I and to no other book. A reference to Book I is
+# "Book I", "Bk. I", "Book 1", "Euclid I", "Euclid 1" or "First Book";
+# another book is any other book numeral or the plural "Books".
+BOOK1_REF = re.compile(
+    r"\b(?:book|bk)\.?\s*(?:I|1)\b(?![\s.,]*(?:[-–—]|to\b|and\b|&)\s*(?:book\s*)?(?:[IVX]+|\d+)\b)"
+    r"|\beuclid\W+(?:I|1)\b(?![\s.,]*(?:[-–—]|to\b|and\b|&)\s*(?:[IVX]+|\d+)\b)"
+    r"|\bfirst\s+book\b", re.I)
+OTHER_BOOK = re.compile(
+    r"\bbooks\b|\b(?:book|bk)\.?\s*(?:II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|[2-9]|1[0-3])\b"
+    r"|\beuclid\W+(?:II|III|IV|V|VI|XI|[2-9])\b|\b(?:second|third|fourth|sixth)\s+book\b", re.I)
 RUBRIC = re.compile(
-    r"(?:take|taking)\s+only\s+Book\s+I\b|(?:take|taking)\s+Book\s+I\b\W*only", re.I)
+    r"\bonly\s+(?:book|bk)\.?\s*(?:I|1)\b|\b(?:book|bk)\.?\s*(?:I|1)\b\W*only\b"
+    r"|\bfor\s+(?:book|bk)\.?\s*(?:I|1)\b\W*only\b", re.I)
 
 
 def book1_line(l):
-    """A line naming Book I alone (or part of it), with nothing that widens it."""
+    """A short line naming Book I (or part of it) and no other book."""
     if len(l) > 90:
         return False
-    m = CORE.match(re.sub(r"^\W+", "", l))
-    if not m:
-        return False
-    rest = re.sub(r"^\W+", "", l)[m.end():]
-    # strip the allowed tails; what is left must be empty
-    prev = None
-    while rest and rest != prev:
-        prev = rest
-        t = TAIL.match(rest)
-        if t and t.end() > 0:
-            rest = rest[t.end():]
-    if rest.strip():
-        return False
-    return not WIDER.search(re.sub(r"props?\.?[^A-Za-z]*(?:to|-|–|—)[^A-Za-z]*", "", l, flags=re.I))
+    return bool(BOOK1_REF.search(l)) and not OTHER_BOOK.search(l)
 
 
 def lines(path):
@@ -105,11 +94,19 @@ KNOWN = [
     ("Euclid, Book I. to Book IV.", False),
     ("Euclid I.—VI.", False),
     ("Book II.", False),
+    # held out: written after revision 2 by domain review 2, not used to write the rule
+    ("Book 1.", True),
+    ("Bk. I.", True),
+    ("Book I. of Euclid.", True),
+    ("Euclid, Book I. (Time, 2 hours.)", True),
+    ("Euclid, Books 1 and 2.", False),
+    ("Euclid, Book I. and Book II.", False),
 ]
 KNOWN_RUBRIC = [
     ("Candidates who take only Book I. will confine themselves to the first seven questions", True),
     ("Candidates who take Book I. only will answer the first seven questions", True),
     ("Candidates who take Books I. and II. will omit questions 3 and 5", False),
+    ("Candidates for Book I. only will answer questions 1-6", True),
 ]
 
 

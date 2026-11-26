@@ -361,7 +361,7 @@ def _area_split_quad(v):
     *poly, p, q = v
     P = [xy(x) for x in poly]
     n = len(P)
-    assert n >= 4
+    assert n >= 3
     # convexity and the cut's ends on the boundary
     sgn = {side(P[(i + 2) % n], P[i], P[(i + 1) % n]) for i in range(n)}
     assert sgn in ({1}, {-1})
@@ -396,7 +396,7 @@ def _area_split_quad(v):
 
     def area(ns):
         return tri(*ns) if len(ns) == 3 else quad(*ns)
-    return eq([quad(*names_)], [area(side1), area(side2)])
+    return eq([area(names_)], [area(side1), area(side2)])
 
 
 reg("fig.seg_sum", "recognize", arity=3, run=_seg_sum)
@@ -889,6 +889,23 @@ def _I27(v):
     return par(A + B, C + D)
 
 
+def _I30(v):
+    """I.30: straight lines parallel to the same straight line are parallel to one
+    another. Inputs: the two parallels, then any points they are written with."""
+    f, g = one_fact(v[0]), one_fact(v[1])
+    assert f[0] == "par" and g[0] == "par"
+    m = coords(v)
+    assert all(k in m for k in f[1] + f[2] + g[1] + g[2])
+
+    def same_line(L, M):
+        return all(collinear(m[L[0]], m[L[1]], m[k]) for k in M)
+    for x, y in ((f[1], f[2]), (f[2], f[1])):
+        for z, w in ((g[1], g[2]), (g[2], g[1])):
+            if same_line(y, z) and not same_line(x, w):
+                return par(x, w)
+    raise AssertionError("no common straight line")
+
+
 def _I29(v):
     """I.29: EF falls on the parallels AB, CD: the alternate angles AEF, EFD are equal."""
     f = one_fact(v[0])
@@ -1006,6 +1023,7 @@ reg("I.26", "infer", arity=9, run=_I26)
 reg("I.27", "infer", arity=7, run=_I27)
 reg("I.28.int", "infer", arity=7, run=_I28_int)
 reg("I.29.alt", "infer", arity=None, run=_I29)
+reg("I.30", "infer", arity=None, run=_I30)
 reg("I.29.int", "infer", arity=None, run=_I29_int)
 reg("I.32.ext", "infer", arity=4, run=_I32_ext)
 reg("I.32.sum", "infer", arity=3, run=_I32_sum)
@@ -1089,6 +1107,14 @@ def _I37_38(v):
     return eq([tri(X1, Y1, V1)], [tri(X2, Y2, V2)])
 
 
+def _I37_one(v):
+    """I.37: triangles on the same base and between the same parallels are equal.
+    Inputs: the parallel, the base's ends X, Y, the vertices V1, V2, then any
+    points the parallel is written with that are not among them."""
+    f = one_fact(v[0])
+    return _I37_38([f, f] + list(v[1:3]) + list(v[1:3]) + list(v[3:]))
+
+
 def _I39_40(v):
     """I.39/I.40: equal triangles on the same base (or equal bases in one straight
     line), on the same side, are between the same parallels. Inputs: the triangles'
@@ -1157,7 +1183,7 @@ reg("I.17", "infer", arity=3, run=_I17)
 reg("I.28.ext", "infer", arity=8, run=_I28_ext)
 reg("I.29.ext", "infer", arity=None, run=_I29_ext)
 reg("I.32.quad", "infer", arity=4, run=_I32_quad)
-reg("I.37", "infer", arity=None, run=_I37_38)
+reg("I.37", "infer", arity=None, run=_I37_one)
 reg("I.38", "infer", arity=None, run=_I37_38)
 reg("I.39", "infer", arity=8, run=_I39_40)
 reg("I.40", "infer", arity=8, run=_I39_40)
@@ -1221,6 +1247,15 @@ def _want_I31_meet(v, n):
     return at, [par(p["pt"] + n, a["pt"] + b["pt"])]
 
 
+def _want_I31_line(v, n):
+    """I.31: through P draw a straight line parallel to AB; the new point is on it,
+    at the distance AB from P in the direction from A to B."""
+    p, a, b = v
+    u = sub(xy(b), xy(a))
+    at = (p["at"][0] + u[0], p["at"][1] + u[1])
+    return at, [par(p["pt"] + n, a["pt"] + b["pt"])]
+
+
 def _want_I3(v, n, towards=False):
     """I.3: from the straight line AB produced beyond B cut off BX equal to CD
     (c.I3), or from B along BA cut off BX equal to CD (c.I3.on, BA the greater).
@@ -1267,7 +1302,8 @@ def _want_I11_meet(v, n):
 
 
 WANT = {"c.I10": _want_I10, "c.I12": _want_I12, "c.I31": _want_I31_meet, "c.I3": _want_I3,
-        "c.I3.on": _want_I3_on, "c.I11": _want_I11_meet, "c.I1": _want_I1}
+        "c.I3.on": _want_I3_on, "c.I11": _want_I11_meet, "c.I1": _want_I1,
+        "c.I31.line": _want_I31_line}
 
 reg("c.I10", "execute", arity=2, check=lambda v, r: _tool_point(v, r, _want_I10))
 reg("c.I12", "execute", arity=3, check=lambda v, r: _tool_point(v, r, _want_I12))
@@ -1275,6 +1311,7 @@ reg("c.I31", "execute", arity=5, check=lambda v, r: _tool_point(v, r, _want_I31_
 reg("c.I3", "execute", arity=4, check=lambda v, r: _tool_point(v, r, _want_I3))
 reg("c.I3.on", "execute", arity=4, check=lambda v, r: _tool_point(v, r, _want_I3_on))
 reg("c.I1", "execute", arity=2, check=lambda v, r: _tool_point(v, r, _want_I1))
+reg("c.I31.line", "execute", arity=3, check=lambda v, r: _tool_point(v, r, _want_I31_line))
 reg("c.I11", "execute", arity=5, check=lambda v, r: _tool_point(v, r, _want_I11_meet))
 
 

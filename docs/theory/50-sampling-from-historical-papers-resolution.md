@@ -56,10 +56,10 @@ last.** For each publisher, take the administrations given under the last
 version of the specification whose tags include the declared scope, as far
 as forms of it can be found. A version is fixed by the paper's own headings
 and rubrics, and it changes only when what they declare about the target
-changes: the set of tags the publisher uses, or the scope a tag names. A
-change in how many questions a run holds, in the wording of a heading or
-rubric, or in a tag outside the declared scope does not start a new
-version. (Amended 2026-11-26 after domain review 1 of Book I: the first
+changes: which of its tags cover the declared scope, or the scope such a
+tag names. A change in how many questions a run holds, in the wording of a
+heading or rubric, or in a tag that does not cover the declared scope does
+not start a new version. (Amended 2026-11-26 after domain review 1 of Book I: the first
 text, "a change in a rubric that defines the in-scope run", read literally
 made every paper its own version.) "Can be found" is made reproducible by
 storing the search: the archive, the exact queries, the number of
@@ -88,24 +88,31 @@ one class.
   the edition states the meaning. (c) The proof or construction of one of
   the text's statements (enunciations and corollaries alike) as the edition
   prints it. A proof the edition does not print, including one asked "after
-  the manner of" a printed proof, is not under (c). (d) A result the item
-  names only by pointing at the text ("its corollaries", "Euclid's
-  proof"), with no content of its own: whatever the edition prints there
-  is the requested result. A number or other value counts under (a) when
+  the manner of" a printed proof, is not under (c). (d) A request that names its result
+  only by pointing at the text ("its corollaries", "Euclid's proof") is
+  read in each admissible edition as what that edition prints there, and
+  that reading is then classed by (a) to (c). A number or other value counts under (a) when
   it is the content of one of the text's statements.
 - *Using or new:* everything else. These two are told apart only when a
   declaration weights them differently. Otherwise they are kept together,
   at the frequencies the forms give.
 
 The text is fixed per publisher: the edition that publisher's syllabus
-names, or, where it names none, the editions consistent with that
-publisher's papers (their references, and anything the papers' own words
-presuppose the text contains). Each publisher's edition, or set of
-editions, is declared in the domain declaration with that evidence.
-Publishers may follow different editions; each item is classed against its
-own publisher's. When the evidence leaves several editions and they class a
-part differently, the part is reproducing only if it matches in every one of
-them; otherwise it is using or new. Clause (d) needs no edition. The class
+names, or, where it names none, the admissible editions: editions of the
+text published on or before the administration whose content is consistent
+with that publisher's papers (their references, and anything the papers'
+own words presuppose the text contains). Each publisher's edition, or the
+editions examined and the evidence that admits them, is declared in the
+domain declaration. Publishers may follow different editions; each item is
+classed against its own publisher's. A part is reproducing only if it
+matches in every admissible edition; one admissible edition in which it does
+not match makes it using or new, and its requested result is then the
+reading of the editions in which it does not match (when those readings
+differ, each is its own problem, and they share the part's weight equally).
+The enunciations of the text's propositions and their numbering are common
+to every edition, so a match against an enunciation holds in all of them;
+only corollaries, printed proofs and pointer requests need editions
+examined. The class
 is recorded on the item row. The declared weights then apply per class.
 Within a class, each item keeps weight 1 (S1, S2), except that items a form
 sets as alternatives ("answer either 8 or 9") share the weight of the one
@@ -135,9 +142,14 @@ some admissible edition is not established, and H4 classes by an
 established match. Clause (c) covers corollaries because a corollary the
 edition proves is text to recall exactly as an enunciation is; a proof the
 edition does not print is a proof the candidate has to find, which is what
-the using-or-new class means. Clause (d) holds in every edition: a request
-whose only content is a pointer into the text asks for that text, whichever
-text it is. Alternatives share a slot because the form asks each candidate
+the using-or-new class means. Clause (d) reads a pointer in each edition
+because the pointer has no content of its own: what the candidate was asked
+for is what the candidate's text printed there, and that reading is classed
+like any other request. When the readings differ, the parts read as new are
+the ones a candidate of the publisher could have met as new problems, so
+they are the problems D samples. (Clause (d) was first written as needing no
+edition; domain review 2 showed that contradicts (c) and the every-edition
+rule, and it was corrected the same day.) Alternatives share a slot because the form asks each candidate
 for one of them: weight 1 each would give that slot twice the share the
 form gives it, against S1's rule that the forms set the frequencies.
 

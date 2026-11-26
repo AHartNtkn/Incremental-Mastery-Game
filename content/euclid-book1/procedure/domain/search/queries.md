@@ -20,7 +20,7 @@ OCR (`no_ocr.txt`) and 3,437 were searched. (The first count, 57, was made
 by hand before the rule was stored.) Every document with text was run
 through `flag.py`; its raw output is `flags_raw.tsv`.
 
-Result (first rule and the widened rule of revision 2 alike): 121 flagged lines in 22 documents (`hits.csv`). Every one was read.
+Result of the first rule and of revision 2: 121 flagged lines in 22 documents (`hits.csv`). Every one was read.
 All are reprints of the nine forms in `../forms.json` or the College of
 Preceptors Third Class paper (left out under note 50 H2). Two label
 variants were checked against the questions: later reprints of the Ontario
@@ -31,3 +31,7 @@ Also read by hand while designing the flag rule, before the sets were run:
 the Woolwich admission papers 1885–1894 (`cu31924031287737`) and the
 Sandhurst papers 1881–1889 (`sandhurstmathema00sanduoft`), both papers on
 several books with no finer tag.
+
+Revision 3 of `flag.py` (after domain review 2) flags 249 lines in 59
+documents, a superset of the 121. Every line is decided in `hits.csv`; no
+new form was found.
