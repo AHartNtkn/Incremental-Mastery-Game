@@ -101,12 +101,15 @@ for (const q of bank) {
 }
 // the instrument the renderer draws (src/render/ItemView.tsx): each used template's pick and drop law
 // and the number board's detents, from the record's published conventions (§7.18 rule 6; note 69 §5)
-const conv = (tr.conventions ?? {}) as { laws?: Record<string, unknown>; canvas?: { board_detents?: number } };
+const conv = (tr.conventions ?? {}) as { laws?: Record<string, unknown>; canvas?: { board_detents?: number }; field_templates?: Record<string, { parse?: string }> };
 const used = [...new Set(Object.values(items).flatMap((it) => Object.values((it as { types: Record<string, { template: string }> }).types).map((t) => t.template)))].sort();
 for (const t of used) if (!conv.laws?.[t]) refusals.push(`template ${t} has no pick and drop law in the translation record (conventions.laws; note 69 §5)`);
 if (used.some((t) => (conv.laws?.[t] as { drop?: { among?: string } } | undefined)?.drop?.among === "board") && !conv.canvas?.board_detents)
   refusals.push("the number board is used but the record declares no conventions.canvas.board_detents");
-const instrument = { laws: Object.fromEntries(used.map((t) => [t, conv.laws?.[t]])), board: conv.canvas?.board_detents ?? 0 };
+for (const t of used) if ((conv.laws?.[t] as { drop?: unknown } | undefined)?.drop === null && !conv.field_templates?.[t]?.parse)
+  refusals.push(`field template ${t} has no parse in the translation record (conventions.field_templates)`);
+const fields = Object.fromEntries(used.filter((t) => conv.field_templates?.[t]?.parse).map((t) => [t, { parse: conv.field_templates![t].parse! }]));
+const instrument = { laws: Object.fromEntries(used.map((t) => [t, conv.laws?.[t]])), board: conv.canvas?.board_detents ?? 0, fields };
 
 if (refusals.length) {
   console.error(`compile_items ${subject}: ${refusals.length} of ${bank.length} problems do not compile; nothing written. Fix the inputs (note 56 §6):`);

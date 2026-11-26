@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fieldValue } from "./ItemView";
+import { boxesOf, fieldResponse, fieldValue } from "./ItemView";
 
 describe("a typed response in the move language", () => {
   it("writes numbers as numbers and anything else as JSON text", () => {
@@ -7,5 +7,18 @@ describe("a typed response in the move language", () => {
     expect(fieldValue("[3, 4]")).toBe("[3,4]");
     expect(fieldValue("0.25")).toBe("0.25");
     expect(fieldValue("tenths")).toBe('"tenths"');
+  });
+});
+
+describe("field editors follow the record's parse", () => {
+  it("writes a chart lowest place first, without empty high places", () => {
+    expect(boxesOf("digits, lowest place first").length).toBe(7);
+    expect(fieldResponse("digits, lowest place first", ["", "", "", "1", "2", "3", "4"])).toBe("[4,3,2,1]");
+  });
+  it("writes pairs, fractions and counts with units as lists", () => {
+    expect(fieldResponse("[n, d]", ["3", "4"])).toBe("[3,4]");
+    expect(fieldResponse("[n, unit]", ["7", "tenths"])).toBe('[7,"tenths"]');
+    expect(fieldResponse("decimal string", ["0.25"])).toBe('"0.25"');
+    expect(fieldResponse("integer", ["72"])).toBe("72");
   });
 });
