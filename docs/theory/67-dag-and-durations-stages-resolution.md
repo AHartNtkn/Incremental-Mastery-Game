@@ -185,6 +185,14 @@ which L1 allows only under a declared registry equivalence. Two families
 that are one task are an equivalence the subject declares; the tool never
 infers it. On grade 4's stand-in, one such pair is refused: the families
 asking for a missing numerator and a missing denominator.
+The subject declares an equivalence in its translation record as
+`families[F].same_task = G` with a non-empty `why`, G being the class's
+one canonical family. The builder then takes F and G as one problem
+class: one node, whose realizations are both families' compiled items
+(C2 picks among them), with both families listed on the node. An
+equivalence that names a family with no compiled item, names the family
+itself, or points at a family that is itself declared equivalent to
+another is refused.
 The published `prereqs` are the transitive reduction.
 
 **C6. Components.** K(v) is the union over v's gate items of the units on
