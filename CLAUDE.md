@@ -249,10 +249,10 @@ Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
 
 Tools (procedure/owners.json):
 
-- `pipeline`: built; builder assigned, reviewer none; no review recorded.
-- `ask-builder`: built; builder assigned, reviewer none; no review recorded.
-- `theory-notes`: built; builder assigned, reviewer none; no review recorded.
-- `decisions`: built; builder assigned, reviewer none; no review recorded.
+- `pipeline`: built; builder assigned, reviewer assigned; no review recorded.
+- `ask-builder`: built; builder assigned, reviewer assigned; no review recorded.
+- `theory-notes`: built; builder assigned, reviewer assigned; no review recorded.
+- `decisions`: built; builder assigned, reviewer assigned; no review recorded.
 - `procedure-p`: built; builder assigned, reviewer none; no review recorded.
 - `grade4-tools`: partial; builder assigned, reviewer none; no review recorded.
 - `book1-tools`: partial; builder assigned, reviewer none; no review recorded.
