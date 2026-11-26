@@ -331,6 +331,47 @@ class Menus(unittest.TestCase):
         g["E"] = pt("E", -1, 0)
         self.assertFalse(any(P.within_margin(d) for d, _ in P.item_readings(g)))
 
+    def test_the_items_figure_and_closed_snaps(self):
+        """The item's figure holds the points the conclusion names, built from
+        the family's declared construction, with the lines it names through
+        them; a snapped figure snaps to itself (note 70 L1, L2)."""
+        import solve
+        fam = FAMS["quad_bisectors_angle"]
+        g, _ = solve.SOLVERS["quad_bisectors_angle"]({"Ax": 0.3, "Ay": 0.3, "Bx": 0.7, "By": 0.3,
+                                                     "Cx": 0.75, "Cy": 0.7, "Dx": 0.25, "Dy": 0.65})
+        sf = P.statement_figure(g, fam)
+        self.assertEqual(list(sf["pts"]), ["O"])
+        self.assertEqual(sorted(sf["segs"]), [("A", "O"), ("B", "O")])
+        p = {"k": 4, "th1": 10, "th2": 100, "th3": 189.2, "th4": 300, "turn_deg": 0}
+        for i in range(5, 23):
+            p[f"th{i}"] = 0
+        q = solve._snap_about(dict(p))
+        self.assertEqual(solve._snap_about(dict(q)), q)
+
+    def test_a_figures_inside_is_read(self):
+        """A figure the statement speaks of by its area is read by its depth:
+        a parallelogram too thin for any point to be read inside it is left
+        out, though its corners pass the angle stop; a wider one is kept
+        (note 71 N1)."""
+        import solve
+        fam = FAMS["bisect_parallelogram_from_point"]
+        self.assertEqual(P.area_regions(fam), ["ABCD"])
+        self.assertAlmostEqual(P.depth([(0, 0), (2, 0), (2.1, 0.1), (0.1, 0.1)]), 0.05)
+        thin = {"AB": 0.221, "AD": 0.5204, "angle_A_deg": 1.56, "turn_deg": 270, "u": 2.0783, "v": 0.0, "on": ["ABE"]}
+        with self.assertRaises(solve.OutsideBox):
+            solve.SOLVERS["bisect_parallelogram_from_point"](dict(thin))
+        wide = dict(thin, angle_A_deg=30)
+        solve.SOLVERS["bisect_parallelogram_from_point"](dict(wide))
+
+    def test_a_placement_is_checked_by_position(self):
+        """The check places a constructed point by its distance from where
+        the family declares it, as for a midpoint, so that coordinates
+        rounded near a corner are not refused (note 56; decisions,
+        trace review 11 applied)."""
+        m = {"D": (0.483135983, 0.485360606), "A": (0.57253811, 0.555150518), "B": (0.519401685, 0.516056126),
+             "C": (0.44154174, 0.456495832), "O": (0.519965978, 0.515303986)}
+        self.assertTrue(P._where("bisectors_meet", ["O", "D", "A", "B", "A", "B", "C"], m))
+
     def test_one_move_measure(self):
         """A snap's move is measured on the points after the best similarity,
         whatever the relation: a whole-figure turn or scaling is no move, and

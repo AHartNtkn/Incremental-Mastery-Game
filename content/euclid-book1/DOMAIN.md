@@ -214,7 +214,9 @@ the one slot's weight, ½ each (H4, as amended).
   by the readings of note 65 K1: a configuration where two of its points
   are within the margin of one place, a point is within the margin of a
   drawn segment the statement does not put it on, or two drawn segments
-  through a point are within the margin of one straight line, is left out
+  through a point are within the margin of one straight line, or a figure
+  the statement speaks of by its area has no point at least the margin
+  inside every side ([note 71](../../docs/theory/71-a-figures-inside-resolution.md) N1), is left out
   (`productions.box_check`, `item_readings`), unless a family's snap puts
   the figure on that relation and states it. The item's figure is the
   given points and lines with the construction the statement fixes, never

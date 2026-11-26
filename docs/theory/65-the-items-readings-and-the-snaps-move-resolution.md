@@ -1,5 +1,7 @@
 # The item's readings, the measure of a snap's move, and short arms
 
+> Note 70 amends K1's first bullet (the item's figure is note 59 D1's, L1), closes every snap (L2), names the figure K2 measures (L3), and says which form governs a relation with two (L4). Note 71 adds reading (d), a figure's inside, to K1 (N1).
+
 2026-11-26. Claude's research. Procedure only: no subject content. An
 independent trace review of note 64 left three questions open:
 

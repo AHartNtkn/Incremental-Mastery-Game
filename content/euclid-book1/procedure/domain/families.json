@@ -35,7 +35,7 @@
   },
   "constraints": [
    "distinct(A,C), with |AC| at least 0.1: position and scale are free and the canvas fixes them at translation (DOMAIN.md), so a smaller figure is the same problem at another scale; the box takes the scale of every other family's length box (trace review 7, coincidence search)",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -58,7 +58,8 @@
   "palette": {
    "full": true,
    "mask": []
-  }
+  },
+  "figure": {}
  },
  {
   "id": "quad_sides_exceed_diagonals",
@@ -124,7 +125,7 @@
    "simple_quadrilateral(A,B,C,D)",
    "every angle of the figure at least 1° (DOMAIN.md: angles stop 1° short of a degenerate figure; trace review 2 S5), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
    "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -156,7 +157,12 @@
     "C",
     "D"
    ]
-  ]
+  ],
+  "figure": {
+   "named": [
+    "ABCD"
+   ]
+  }
  },
  {
   "id": "rhombus_opposite_angles",
@@ -191,7 +197,7 @@
   "constraints": [
    "|angle_A_deg - 90| >= 1: Simson's rhombus is not right-angled, so the square is left out with the 1° margin (note 61 F4)",
    "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -233,7 +239,12 @@
     "C",
     "D"
    ]
-  ]
+  ],
+  "figure": {
+   "named": [
+    "ABCD"
+   ]
+  }
  },
  {
   "id": "square_secant_exceeds_diagonal",
@@ -276,7 +287,7 @@
   "constraints": [
    "BE_over_side in [1/5, 4/5]: E strictly between B and C, and BE, EC and CF each at least 1/5 of the side (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
    "mirror = true: the line cuts DC and meets BC produced (the item's 'one of the opposite sides'); the two cases are mirror images",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -335,6 +346,11 @@
   "palette": {
    "full": true,
    "mask": []
+  },
+  "figure": {
+   "named": [
+    "ABCD"
+   ]
   }
  },
  {
@@ -401,7 +417,7 @@
    "convex(A,B,C,D): restricted from 'convex or re-entrant'. At a re-entrant C or D, 'half the sum of the angles C and D' names an angle of two right angles or more, which Book I does not have (Defs. 10-12), so the item's words apply only to convex figures (trace review 1, B3).",
    "every angle of the figure at least 1° (DOMAIN.md: angles stop 1° short of a degenerate figure; trace review 2 S5), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
    "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -443,7 +459,16 @@
     "C",
     "D"
    ]
-  ]
+  ],
+  "figure": {
+   "named": [
+    "ABCD"
+   ],
+   "draws": [
+    "AO",
+    "BO"
+   ]
+  }
  },
  {
   "id": "rectangle_point_squares",
@@ -493,7 +518,7 @@
    "P is not a corner, nor within the margin of one: the item joins P to the four corners, and a straight line joins two different points (Post. 1); at a corner one of PA, PB, PC, PD is no line (trace review 1, B3). The corner is degenerate, so P within the margin of both straight lines through a corner is left out, never snapped (note 62 G4; solve.py OutsideBox)",
    "snap: P within the 1° margin of the straight line of a side or of a diagonal is on it (the item joins P to the corners, so two of PA, PB, PC, PD may be one straight line; note 62 G1), measured by note 64 J1 (P's gap from the line at the figure's scale, J5) and moved in the figure to the foot of its perpendicular (J4). Within the margin of both diagonals P moves to the centre where that move is within the margin (note 62 G4). The line is stated with the problem (parameter \"on\", e.g. \"APB\"; note 61 F2). solve.py SNAP",
    "collapse: the item draws the triangles PAB, PBC, PCD and PDA. P within the 1° margin of one straight line with two corners is left out, unless the snap has put P on that line, where the statement states it (note 60 E1, note 64 J1: the bend at the middle point, read on the shorter arm, at the figure's scale; productions.collapse_gap)",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -555,7 +580,12 @@
     "D",
     "A"
    ]
-  ]
+  ],
+  "figure": {
+   "named": [
+    "ABCD"
+   ]
+  }
  },
  {
   "id": "rectangle_point_squares_oblong",
@@ -606,7 +636,7 @@
    "width != height, with the margin: an oblong has not all its sides equal, so the square is left out with its margin. Note 61 F4 measures two unequal lengths by the difference of the base angles of the triangle they make: here 2·|atan(height/width) − 45°| ≥ 1° (trace review 8 M1)",
    "snap: P within the 1° margin of the straight line of a side or of a diagonal is on it (the item joins P to the corners, so two of PA, PB, PC, PD may be one straight line; note 62 G1), measured by note 64 J1 (P's gap from the line at the figure's scale, J5) and moved in the figure to the foot of its perpendicular (J4). Within the margin of both diagonals P moves to the centre where that move is within the margin (note 62 G4). The line is stated with the problem (parameter \"on\", e.g. \"APB\"; note 61 F2). solve.py SNAP",
    "collapse: the item draws the triangles PAB, PBC, PCD and PDA. P within the 1° margin of one straight line with two corners is left out, unless the snap has put P on that line, where the statement states it (note 60 E1, note 64 J1: the bend at the middle point, read on the shorter arm, at the figure's scale; productions.collapse_gap)",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -691,7 +721,12 @@
     "D",
     "A"
    ]
-  ]
+  ],
+  "figure": {
+   "named": [
+    "ABCD"
+   ]
+  }
  },
  {
   "id": "kite_right_angles",
@@ -725,7 +760,7 @@
   },
   "constraints": [
    "AC > AB, with BC = sqrt(AC^2 - AB^2) at least AB/5, i.e. AB/AC <= 5/sqrt(26) (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -773,6 +808,11 @@
   "palette": {
    "full": true,
    "mask": []
+  },
+  "figure": {
+   "named": [
+    "ABCD"
+   ]
   }
  },
  {
@@ -820,7 +860,7 @@
   "constraints": [
    "ABCD is a simple quadrilateral with AB and CD on the same side order (D above A's side, C above B's side)",
    "every ratio of AB, CD and the height within [1/5, 5] (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 3 M5)",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -858,6 +898,14 @@
   "palette": {
    "full": true,
    "mask": []
+  },
+  "figure": {
+   "named": [
+    "ABCD"
+   ],
+   "draws": [
+    "MN"
+   ]
   }
  },
  {
@@ -912,7 +960,7 @@
   "constraints": [
    "triangle(A,B,C)",
    "every angle of the figure at least 1° (DOMAIN.md: angles stop 1° short of a degenerate figure; trace review 2 S5), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -953,6 +1001,11 @@
   "palette": {
    "full": true,
    "mask": []
+  },
+  "figure": {
+   "named": [
+    "ABC"
+   ]
   }
  },
  {
@@ -998,7 +1051,7 @@
    "base_angle_deg <= 84.26: CA/AB = 1/(2 cos base_angle) stays at most 5 (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 4 B1)",
    "snap: a base angle within 1/2° of 45° is 45° (the angle C within the 1° margin of a right angle; note 61 F4). There the angle ACB is right, a datum of the problem (hyp, note 61 F2), and the foot of the perpendicular from A is C, named once (note 60 E2). The move is measured on the points (note 65 K2): where it exceeds the margin, the box leaves the configuration out",
    "snap: a foot E or F within the 1° margin of C (note 61 F4 on the distance, at the figure's scale, note 64 J5; where the move onto C, measured on the points after the best similarity, exceeds the margin, the box leaves the configuration out, J4, note 65 K2) is at C: AD/AB = (1 + tan²θ)/2 for E, (1 − tan²θ)/2 for F. The statement still describes its figure there (note 60 E1), so it is a case of the item; that place has one name, C (one_name; note 60 E2), and the given right angle DEA (or DFB) is then the angle DCA (DCB), the datum (note 61 F2; trace review 8 S1)",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -1111,6 +1164,15 @@
     "E",
     "F"
    ]
+  },
+  "figure": {
+   "named": [
+    "ABC"
+   ],
+   "draws": [
+    "AG",
+    "BG"
+   ]
   }
  },
  {
@@ -1167,7 +1229,7 @@
    "when E is the centre, every straight line through it is an answer; the item's 'a given point' includes it",
    "snap: E within the 1° margin of the straight line of a side or of a diagonal is on it, measured by note 64 J1 (E's gap from the line at the figure's scale, J5) and moved in the figure to the foot of its perpendicular (J4). Within the margin of two such lines, E moves to where they meet (a vertex or the centre) only if that move is itself within the margin; otherwise the box leaves the configuration out (note 62 G4). The lines E is then on are stated with the problem (parameter \"on\", e.g. \"AEC\"; note 61 F2). solve.py SNAP",
    "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, with the answer the statement fixes: the straight line through E and the centre, drawn across the figure and to E, and the points X, Y where it meets the sides (none where E is the centre; solve.py ANSWER). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1), with the answer the statement fixes: the straight line through E and the centre, drawn across the figure and to E, and the points X, Y where it meets the sides (none where E is the centre; solve.py ANSWER). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -1207,7 +1269,12 @@
     "C",
     "D"
    ]
-  ]
+  ],
+  "figure": {
+   "named": [
+    "ABCD"
+   ]
+  }
  },
  {
   "id": "two_isosceles_same_base",
@@ -1247,7 +1314,7 @@
   },
   "constraints": [
    "|hC - hD| >= AB/5: CD at least a fifth of AB (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -1329,6 +1396,16 @@
   "palette": {
    "full": true,
    "mask": []
+  },
+  "figure": {
+   "named": [
+    "ABC",
+    "ABD"
+   ],
+   "draws": [
+    "CE",
+    "DE"
+   ]
   }
  },
  {
@@ -1362,7 +1439,7 @@
   },
   "constraints": [
    "AB/BC within [1/5, 5] (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 3 M5)",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -1408,6 +1485,14 @@
   "palette": {
    "full": true,
    "mask": []
+  },
+  "figure": {
+   "named": [
+    "ABC"
+   ],
+   "draws": [
+    "BD"
+   ]
   }
  },
  {
@@ -1462,7 +1547,7 @@
   "constraints": [
    "triangle(A,B,C)",
    "every angle of the figure at least 1° (DOMAIN.md: angles stop 1° short of a degenerate figure; trace review 2 S5), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -1503,6 +1588,11 @@
   "palette": {
    "full": true,
    "mask": []
+  },
+  "figure": {
+   "named": [
+    "ABC"
+   ]
   }
  },
  {
@@ -1543,7 +1633,7 @@
   },
   "constraints": [
    "|D_offset| >= AC/5: D is not B, and BD is at least 1/5 of the base (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -1580,6 +1670,12 @@
   "palette": {
    "full": true,
    "mask": []
+  },
+  "figure": {
+   "named": [
+    "ABC",
+    "ADC"
+   ]
   }
  },
  {
@@ -1626,7 +1722,7 @@
    "C is not on the line AP (else CQ falls on AP and there are not two lines)",
    "AC between AB/5 and 5*AB (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
    "C on the straight line AB or AP is left out with its margin: the lines AB and CD, or AP and CQ, which the statement requires to differ, fall into one there (note 60 E1). The margin is note 64 J1 (\"collapse\"; productions.collapse_gap), which replaces the angles CAB and CAP measured at A wherever the two differ",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {
    "Ax": 0.5,
@@ -1674,7 +1770,8 @@
     "C",
     "Q"
    ]
-  ]
+  ],
+  "figure": {}
  },
  {
   "id": "square_on_hypotenuse_angles",
@@ -1708,7 +1805,7 @@
    }
   },
   "constraints": [
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -1743,6 +1840,12 @@
   "palette": {
    "full": true,
    "mask": []
+  },
+  "figure": {
+   "named": [
+    "ABC",
+    "BDEC"
+   ]
   }
  },
  {
@@ -1797,7 +1900,7 @@
   },
   "constraints": [
    "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -1875,7 +1978,13 @@
     "E",
     "F"
    ]
-  ]
+  ],
+  "figure": {
+   "named": [
+    "ABC",
+    "DEF"
+   ]
+  }
  },
  {
   "id": "perpendicular_shortest",
@@ -1911,7 +2020,7 @@
   "constraints": [
    "R is on BC at signed distance QR from Q",
    "dist/5 <= |QR| <= 5*dist: R is not Q, and QR stays comparable with PQ (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -1957,6 +2066,11 @@
   "palette": {
    "full": true,
    "mask": []
+  },
+  "figure": {
+   "named": [
+    "PQR"
+   ]
   }
  },
  {
@@ -1984,7 +2098,7 @@
    }
   },
   "constraints": [
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -2010,6 +2124,11 @@
   "palette": {
    "full": true,
    "mask": []
+  },
+  "figure": {
+   "named": [
+    "ABCD"
+   ]
   }
  },
  {
@@ -2064,32 +2183,77 @@
    "scalene(A,B,C), with the margin: no two angles within 1° of each other, since two equal sides (equal base angles) are not the item's scalene triangle (note 61 F4)",
    "every angle of the figure at least 1° (DOMAIN.md: angles stop 1° short of a degenerate figure; trace review 2 S5), and every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5], as the length boxes bound them; trace review 2 S5)",
    "the apex E of the answer is the method's free choice, not the item's (every isosceles triangle of that area answers; note 65 K1): the method takes as its base the first of BC, CA, AB whose apex falls apart from the opposite corner (note 64 J6)",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
   "method": null,
   "hyp": [],
-  "goal": [
-   [
-    "=",
+  "goal": {
+   "any": [
     [
-     "s:BE"
+     [
+      "=",
+      [
+       "s:BE"
+      ],
+      [
+       "s:CE"
+      ]
+     ],
+     [
+      "=",
+      [
+       "t:ABC"
+      ],
+      [
+       "t:BCE"
+      ]
+     ]
     ],
     [
-     "s:CE"
+     [
+      "=",
+      [
+       "s:AE"
+      ],
+      [
+       "s:CE"
+      ]
+     ],
+     [
+      "=",
+      [
+       "t:ABC"
+      ],
+      [
+       "t:ACE"
+      ]
+     ]
+    ],
+    [
+     [
+      "=",
+      [
+       "s:AE"
+      ],
+      [
+       "s:BE"
+      ]
+     ],
+     [
+      "=",
+      [
+       "t:ABC"
+      ],
+      [
+       "t:ABE"
+      ]
+     ]
     ]
    ],
-   [
-    "=",
-    [
-     "t:ABC"
-    ],
-    [
-     "t:BCE"
-    ]
-   ]
-  ],
+   "note": "the answer is any isosceles triangle of that area; on whichever side the method takes as its base (note 65 K1, note 70 L1; trace review 11 S3)"
+  },
   "construct": {
    "E": [
     "made"
@@ -2098,6 +2262,11 @@
   "palette": {
    "full": true,
    "mask": []
+  },
+  "figure": {
+   "named": [
+    "ABC"
+   ]
   }
  },
  {
@@ -2139,7 +2308,7 @@
   },
   "constraints": [
    "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -2188,7 +2357,12 @@
     "D",
     "O"
    ]
-  ]
+  ],
+  "figure": {
+   "named": [
+    "ABCD"
+   ]
+  }
  },
  {
   "id": "square_midpoint_squares",
@@ -2219,7 +2393,7 @@
    }
   },
   "constraints": [
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -2292,6 +2466,11 @@
   "palette": {
    "full": true,
    "mask": []
+  },
+  "figure": {
+   "named": [
+    "ABCD"
+   ]
   }
  },
  {
@@ -2319,7 +2498,7 @@
   },
   "constraints": [
    "the shape is fixed by the givens (equal angles); only size and turn vary",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -2373,6 +2552,11 @@
     "I.6"
    ],
    "why": "the item asks for I.6's manner (an absurdity from supposing two sides unequal, reached by I.6's construction); I.6 is withheld, and so is I.26, which with a triangle paired with itself answers the item by citation (trace review 3 S2; note 55 G2); I.18 and I.19 are withheld because with them the supposition reaches its absurdity by I.18's or I.19's manner, not I.6's (trace review 4 S4; note 55 G2)"
+  },
+  "figure": {
+   "named": [
+    "ABC"
+   ]
   }
  },
  {
@@ -2553,7 +2737,7 @@
   "constraints": [
    "only th1..thk are read; the k directions (degrees from BD) differ pairwise by at least 1 degree (no angle of the figure less than 1 degree, the box rule of DOMAIN.md)",
    "k is bounded by the letters of the figure: one capital per line, C, B, D and R being taken; the wording allows any number",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -2582,7 +2766,8 @@
     "I.13"
    ],
    "words": "Having proved this proposition, prove also its corollaries (note 55 G1)"
-  }
+  },
+  "figure": {}
  },
  {
   "id": "intersecting_lines_four_right",
@@ -2635,7 +2820,7 @@
   },
   "constraints": [
    "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -2682,7 +2867,8 @@
     "D",
     "E"
    ]
-  ]
+  ],
+  "figure": {}
  },
  {
   "id": "angles_about_point_four_right",
@@ -2860,7 +3046,7 @@
    "only th1..thk are read; taken in order round B, each angle between one line and the next is between 1 and 179 degrees (the box rule of DOMAIN.md; an angle is less than two right angles)",
    "k is bounded by the letters of the figure: one capital per line, B, C, D and R being taken; the wording allows any number",
    "snap: two of the lines within the 1° margin of one straight line through B (note 64 J1: the bend at B, read on the shorter arm at the figure's scale) are one straight line, whatever the method (note 65 K1): the later line in order round B moves onto the earlier one produced, and the problem states it (parameter \"on\", e.g. \"ABH\"; note 61 F2; solve.py SNAP). Two such pairs snap together; a line within the margin of the parts produced of two others is left out (note 62 G4). Where no line is stated, the method produces a line whose part produced falls clear of the others, which one always does (note 63 H4)",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -2887,7 +3073,8 @@
     "I.13"
    ],
    "words": "Having proved this proposition, prove also its corollaries (note 55 G1)"
-  }
+  },
+  "figure": {}
  },
  {
   "id": "exterior_angles_four_right",
@@ -3068,7 +3255,7 @@
    "every side at least 1/5 of the longest (DOMAIN.md: ratios of lengths stay within [1/5, 5]; note 65 K4: the ratio rule binds the sides of the figure the item names; trace review 10 M2)",
    "n is bounded by the letters of the figure: a corner and a point on each produced side, two capitals per side, R left out; the wording allows any number of sides",
    "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -3096,7 +3283,13 @@
    [
     "*"
    ]
-  ]
+  ],
+  "figure": {
+   "named": [
+    "corners"
+   ],
+   "extents": "corners"
+  }
  },
  {
   "id": "supplemental_angles_two_right",
@@ -3142,7 +3335,7 @@
   },
   "constraints": [
    "collapse: the box leaves out every configuration within the 1° margin of the listed points falling on one straight line (\"collapse\"; \"*\" is every given point), where the statement no longer describes its figure (note 60 E1). The margin is note 64 J1: for each three of the points, the bend at the middle point read on the shorter arm, at the figure's scale (the shortest given length, never under a fifth of the longest; note 64 J5; productions.collapse_gap). It replaces the angle stated above wherever the two differ",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -3183,7 +3376,8 @@
     "C",
     "D"
    ]
-  ]
+  ],
+  "figure": {}
  },
  {
   "id": "bisector_bisects_reentrant",
@@ -3211,7 +3405,7 @@
   },
   "constraints": [
    "angle_deg is the angle BAC; each half is at least 1 degree (the box rule of DOMAIN.md)",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -3253,6 +3447,14 @@
     "I.13"
    ],
    "words": "Having proved this proposition, prove also its corollaries (note 55 G1)"
+  },
+  "figure": {
+   "extents": [
+    [
+     "D",
+     "A"
+    ]
+   ]
   }
  },
  {
@@ -3283,7 +3485,7 @@
   },
   "constraints": [
    "angle_deg is the angle ABC; each half of either angle is at least 1 degree",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -3333,7 +3535,8 @@
     "I.13"
    ],
    "words": "Having proved this proposition, prove also its corollaries (note 55 G1)"
-  }
+  },
+  "figure": {}
  },
  {
   "id": "half_difference_of_supplements",
@@ -3362,7 +3565,7 @@
   },
   "constraints": [
    "angle_deg is the angle EBA, with A lettered on the side of BE towards D; ABD is at least 1 degree",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -3416,7 +3619,8 @@
     "I.13"
    ],
    "words": "Having proved this proposition, prove also its corollaries (note 55 G1)"
-  }
+  },
+  "figure": {}
  },
  {
   "id": "no_common_segment",
@@ -3450,7 +3654,7 @@
   },
   "constraints": [
    "angle_deg is the angle CBD; D is on one side of AC (the other side is the same figure turned over)",
-   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines. A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2)"
+   "readings: the box leaves out a configuration where one of the item's readings is within the 1° margin and no declared relation holds it: two points of the item's figure at one place, a point on a drawn segment the figure does not put it on, or two drawn segments through a point making one straight line (note 65 K1, J2's measures at the figure's scale; productions.item_readings). The item's figure is the given points and lines, the points the statement fixes and the lines it names (families.json construct and figure; note 70 L1). A snap whose move, measured on the points after the best similarity, exceeds the margin is not a snap, and the box leaves that configuration out (note 65 K2). The figure the item names (figure \"named\") keeps every side at least a fifth of the longest (DOMAIN.md; note 65 K4); the box leaves out the rest. A snap is closed: every declared relation is measured again after it, and snaps jointly or is left out (note 70 L2)"
   ],
   "fixed": {},
   "checker": "family",
@@ -3479,6 +3683,7 @@
     "I.13"
    ],
    "words": "Having proved this proposition, prove also its corollaries (note 55 G1)"
-  }
+  },
+  "figure": {}
  }
 ]

@@ -1881,3 +1881,23 @@ Residual (W9): a runner image change could break 1.10.14 the same way. That show
 **Governs:** interfaces/scripts/run_gates.ts
 
 **Licenses:** `interfaces/scripts/run_gates.ts`
+
+## 2026-11-26. Book I: trace review 11 applied
+
+**Who:** Claude, applying notes 70 and 71 to trace review 11 (content/euclid-book1/reviews/trace-review-11.md, Response)
+
+**What.** - *The item's figure* (`productions.statement_figure`, `construct_point`; every family declares `figure` with `named`, `draws` and `extents`): the box reads the givens, the points the conclusion names built from the family's `construct` entries with the lines the statement names through them, free extents drawn as far as the scale, and a unique answer (`solve.ANSWER`, now also for `square_on_diagonal` and `right_triangle_cut_off`). Rule implemented: note 70 L1.
+- *Closed snaps* (`solve._frame_snap`, `solve._snap_about`): after a snap every declared relation is measured again, snapped jointly or left out. Rule implemented: note 70 L2, note 62 G4.
+- *The move's figure*: the snap's move is measured on the given figure (`solve.FIGURE`). Rule implemented: note 70 L3.
+- *The ratio stop in every family* (`productions.named_figures`, `side_ratio` in `box_check`). Rule implemented: note 65 K4.
+- *A figure's inside* (`productions.area_regions`, `depth`; reading (d) in `item_readings`): a figure the goal speaks of by its area is left out where no point can be read inside it. Rule implemented: note 71 N1-N2.
+- *Readings by what they ask*: `collinear(..., ask=)` in `_on`, I.13, I.15, `_foot_place`, `_want_I12` and the point-on-line check. Rule implemented: note 64 J2 (trace review 11 M2).
+- *A placement by position* (`productions._where`, `bisectors_meet`): a constructed point on a bisector is checked by its distance from the bisector, as midpoints and feet are, not by an angle compared at a point near the vertex. Rule implemented: note 61 F1 (an exact relation is checked, not read; the check's tolerance is the coordinates' precision).
+- *Free choices that remove a method's failure*: a free point is placed up to four times the scale along its line (`solve.free_point`); the parallelogram method tries its second diagonal when the first fails; the isosceles goal is stated over every base. Rule implemented: note 65 K1, note 61 F3.
+- Tests: `test_the_items_figure_and_closed_snaps`, `test_a_figures_inside_is_read`, `test_a_placement_is_checked_by_position`.
+
+**Why.** Trace review 11 found the item's figure missing the statement's points, snaps that were not closed, and failures in narrow bands at the box's stated bounds; notes 70 and 71 settle them, and the stop grids of note 70 L5 check the result.
+
+**Governs:** notes 64, 65, 70, 71
+
+**Licenses:** `content/euclid-book1/procedure/productions.py`
