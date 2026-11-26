@@ -383,10 +383,11 @@ def bless(path, because, remove=False):
         if because in V.headings(dec) and fresh and not V.licenses(because, p, dec):
             sys.exit(f"'{because}' does not name {p} on its **Licenses:** line. The entry that licenses a kernel change "
                      f"names the files it governs: python3 procedure/decide.py add ... --licenses {p}")
-        if cls == "procedure" and because in V.headings(V.git("show", "HEAD:docs/decisions.md")):
+        if cls == "procedure" and not fresh and not V.licenses(because, p, V.git("show", "HEAD:docs/decisions.md") or ""):
             sys.exit(f"{p} is procedure: changing it changes what counts as correct, so it needs a decisions.md "
-                     f"entry added in this commit that names the rule it implements (CLAUDE.md rule 12). "
-                     f"'{because}' is already in HEAD")
+                     f"entry added in this commit that names the rule it implements (CLAUDE.md rule 12), or, when the "
+                     f"change only carries out an existing entry's text, that entry with {p} on its **Licenses:** line "
+                     f"(note 87 R3). '{because}' is already in HEAD and does not license {p}")
         k["files"][p] = {"sha256": V.sha(ROOT / p), "because": because, "class": cls, "blessed": now()}
     write_json(ROOT / V.KERNEL, k)
     print(f"{p}: {'removed from' if remove else 'blessed in'} the kernel")
@@ -487,10 +488,9 @@ def preview(subject, family, out=None):
 
     with '{family}' and '{out}' substituted ('{out}' is an empty folder for the images). They run in a
     scratch copy of the working tree (tracked and untracked files, node_modules linked). The real tree's
-    changed and untracked files are compared around each command, and a change there is listed and
-    refused (never undone: it may be someone's edit made meanwhile, so a preview does not run alongside
-    edits to the same tree). Residual: a write inside a git-ignored path (an installed node_modules) is
-    not seen. The images
+    changed and untracked files are compared around each command, and a change there is printed, never
+    undone and not refused (note 87 R4: the commit gate stays the gate for derived files). Residual: a
+    write inside a git-ignored path (an installed node_modules) is not seen. The images
     are copied to `out` (default a new temporary folder) with preview.json: the subject, family, HEAD,
     whether the tree differed from HEAD, and each image's hash. Refuses when nothing was rendered."""
     import shutil, tempfile
@@ -529,11 +529,11 @@ def preview(subject, family, out=None):
             after = real_tree()
             stray = sorted(f for f in set(before) | set(after) if before.get(f) != after.get(f))
             if stray:
-                # pipeline review 13: these may be the command's or anyone's edits made meanwhile, so they are
-                # listed, never undone; a preview does not run alongside edits to the same tree
-                sys.exit(f"{subject} preview {family}: the repository changed while {' '.join(cmd)} ran: {stray[:8]}. "
-                         "A preview writes nothing there. If the command wrote them, fix it and undo them; if they are "
-                         "your own edits made meanwhile, run the preview when the tree is quiet. Nothing was touched.")
+                # note 87 R4: listed, never undone and not refused; the commit gate stays the gate for derived files
+                print(f"{subject} preview {family}: the repository changed while {' '.join(cmd)} ran: {stray[:8]}. "
+                      "If the command wrote them, fix it and undo them; edits of your own made meanwhile need nothing. "
+                      "Nothing was touched.", file=sys.stderr)
+                before = after
             if r.returncode != 0:
                 sys.exit(f"{subject} preview {family}: {' '.join(cmd)} exited {r.returncode}; nothing was rendered")
         got = sorted(p for p in imgs.rglob("*") if p.is_file() and any(p.read_bytes()[:12].startswith(m) for m in IMAGE_MAGIC))

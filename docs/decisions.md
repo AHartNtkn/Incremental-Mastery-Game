@@ -2827,3 +2827,15 @@ objective has a source.
 **Governs:** procedure/verify.py kernel_findings; procedure/pipeline.py preview; CLAUDE.md rule 13
 
 **Supersedes:** `docs/decisions.md#2026-11-26. A preview lists changes to the real tree and never undoes them`
+
+## 2026-11-26. verify and pipeline carry out note 87 R3 and R4
+
+**Who:** Claude (pipeline builder), implementing '2026-11-26. A blessing may cite the existing decision whose text the change implements'
+
+**What.** verify.py's commit check and pipeline.py bless accept, for a procedure-class kernel file, a blessing that cites an entry already in HEAD when that entry's **Licenses:** line, as it stands in HEAD, names the file; otherwise a new entry is still needed. A Licenses line added to an old entry in the same commit does not count. pipeline.py preview prints the changes it sees in the real tree and does not refuse for them. pipeline.py run keeps refusing a run whose tools changed files the stage does not own: that refusal is the stage's provenance (rule 13), not a duplicate of the commit gate, and R4 does not name it.
+
+**Why.** The entry it implements has no Licenses line, so this one licenses the files. Reading the cited entry's Licenses from HEAD closes the hole R3 would otherwise open: any old entry could be made to license any file by editing its Licenses line in the blessing commit.
+
+**Governs:** procedure/verify.py check_kernel; procedure/pipeline.py bless, preview
+
+**Licenses:** `procedure/verify.py`, `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`
