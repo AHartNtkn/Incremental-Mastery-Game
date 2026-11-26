@@ -263,11 +263,11 @@ Tools (procedure/owners.json):
 - `grade4-tools`: partial; builder assigned, reviewer none; no review recorded.
 - `book1-tools`: partial; builder assigned, reviewer none; no review recorded.
 - `book1-translate`: missing; builder none, reviewer none; no review recorded.
-- `item-compiler`: partial; builder assigned, reviewer none; no review recorded.
+- `item-compiler`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/item-compiler-and-gates-review-1.md).
 - `session`: partial; builder assigned, reviewer none; no review recorded.
-- `gates`: partial; builder assigned, reviewer none; no review recorded.
-- `dag-builder`: missing; builder assigned, reviewer none; no review recorded.
-- `durations`: missing; builder assigned, reviewer none; no review recorded.
+- `gates`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/item-compiler-and-gates-review-1.md).
+- `dag-builder`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-and-durations-review-1.md).
+- `durations`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-and-durations-review-1.md).
 - `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `game-constants`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `game`: partial; builder none, reviewer none; no review recorded.
