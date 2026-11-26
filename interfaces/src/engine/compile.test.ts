@@ -153,6 +153,20 @@ describe("compiled items (note 56 §4)", () => {
     expect(t.submitted).toBeUndefined();
   });
 
+  it("logs each act's inputs and mark; after a wrong commit in a test, acts are graded on their actual inputs (theory/79 §2.2)", () => {
+    const t = new Session(catalog, item, "test", () => 0);
+    const tens = t.offers().find((m) => m.kind === "add.tens" && m.args[1] === JSON.stringify(60))!;
+    t.commit(t.offers().find((m) => m.kind === "add.ones" && m.args[1] === JSON.stringify(13))!); // wrong, kept
+    t.commit(tens);
+    const [wrong, after] = t.log;
+    expect(wrong).toMatchObject({ accepted: true, right: false, unscored: false, inputs: [7, 5] });
+    expect(after).toMatchObject({ right: true, unscored: false, inputs: [2, 4] });
+    // undo past the wrong commit: acts are marked by the verdict again
+    t.undo(); t.undo();
+    t.commit(tens);
+    expect(t.log[t.log.length - 1]).toMatchObject({ right: true, unscored: false });
+  });
+
   it("accepts only the step's result; a wrong response makes no product", () => {
     const s0 = item.givens(0);
     const sp = catalog.spec("add.ones");

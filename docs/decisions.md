@@ -2520,3 +2520,15 @@ Residual (W9), added to that of "A review answers its declared question; other f
 **Why.** Note 79 (docs/theory/79-column-digits-and-slips-resolution.md): the traces give every column digit a place, but all 108 grade 4 families took the neutral rack, so 503 bank commits put answer digits on a board apart from the numbers, failing rule 10. Passed theory review 9 (docs/reviews/theory/79-column-digits-and-slips-review-9.md) with EE1 applied. Owners: grade4-tools (chart layout, rows and counts, tray, bounds table, copy steps via the trace review), item-compiler and session (tray template, unscored and grading on actual inputs), game (blame.ts skips unscored). Open: the physical-size premise of the slip bound, put-back, long-division bring-down, time before practice.
 
 **Governs:** note 15 §7.18 rule 10; content/grade4 translation layouts; interfaces/src/engine/session.ts log marks; game/src/core/blame.ts
+
+## 2026-11-26. The session log marks each act on its actual inputs after a wrong commit in a test
+
+**Who:** Claude (item-compiler and session builder)
+
+**What.** Each session log entry carries the act's operand values (inputs), its mark for its unit (right) and unscored. The mark is the verdict until a wrong commit is kept in a test. After one, it is the item's gradeAct: the response against the production's run on the act's actual inputs, unscored when those inputs are outside the production's bounds. Undo restores the state before the wrong commit. A compiled item's gradeAct reads the operands' values from the state. While its offers bind each step to its trace inputs (theory 69 §4 not yet compiled), those are the trace step's inputs, so right is the trace verdict and unscored is false, as note 79 §2.2 states for that case.
+
+**Why.** Note 79 §2.2 (rule of review 8 DD1), adopted 2026-11-26: blame.ts reads each entry's mark and skips unscored entries, and the grading belongs in the session log.
+
+**Governs:** interfaces/src/engine/session.ts; interfaces/src/engine/compile.ts
+
+**Licenses:** `interfaces/src/engine/session.ts`, `interfaces/src/engine/types.ts`, `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`

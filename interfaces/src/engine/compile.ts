@@ -314,6 +314,21 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     refusedCap: opts.refusedCap,
     refusedPerSite: REFUSED_PER_SITE,
     site: (_s, m) => String(m.args[0]), // the trace step the commit tries
+    // the act on its actual inputs (theory/79 §2.2). While offers bind each step to its trace inputs
+    // (theory/69 §4 not yet compiled), the actual inputs are the trace step's, which are in bounds,
+    // and `run` on them is the step's result: so right is the trace verdict and nothing is unscored
+    gradeAct: (s, m) => {
+      const st = steps.get(S(m))!;
+      const inputs = st.inputs.map((i) => {
+        if (components.has(i)) return components.get(i);
+        if (i.startsWith("given:")) return problem.givens[i.slice(6)];
+        const base = i.replace(/^product:/, ""), sig = base in s.done ? base : base.replace(/#\d+$/, "");
+        const v = JSON.parse(s.done[sig]);
+        const k = Number(base.slice(sig.length + 1));
+        return sig === base ? v : Array.isArray(v) ? v[k] : String(v)[k];
+      });
+      return { inputs, right: String(m.args[1]) === st.result, unscored: false };
+    },
     stateKey: (s) => Object.keys(s.done).map((k) => stepIndex.get(k)!).sort((x, y) => x - y).join(","),
     family: problem.family,
     problem: problem.id,

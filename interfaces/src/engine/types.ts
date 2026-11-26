@@ -177,6 +177,11 @@ export interface Item<S> {
   /** The commit site a move tries (one trace step), for refusedPerSite; in a guided session the site
    *  is the directed step. */
   site?(s: S, m: Move): string;
+  /** The act graded on its actual inputs (theory/79 §2.2, rule of review 8 DD1): `inputs` are the
+   *  values the act's operands hold, `right` is whether the response is its production's `run` on
+   *  them, and `unscored` is set when they are outside the production's bounds. The session uses it
+   *  for every act after a wrong commit kept in a test. */
+  gradeAct?(s: S, m: Move): { inputs: unknown[]; right: boolean; unscored: boolean };
   /** A key such that two states with equal keys have the same offers, effects and grade from here on
    *  (the play tree below them is the same). Lets the guess rate of §7.18 rule 11 be counted exactly
    *  over a play tree too large to walk. */
@@ -226,6 +231,14 @@ export type LogEntry = {
   /** Units filled compactly inside this commit (MoveSpec.holes). */
   holes?: UnitId[];
   guide?: { step: number; revealAt: number; directed: boolean };
+  /** The values the act's operands held (theory/79 §2.2), when the item states them. */
+  inputs?: unknown[];
+  /** The act's mark for its unit (theory/79 §2.2): the verdict until a wrong commit is kept in a
+   *  test; after one, the act graded on its actual inputs (Item.gradeAct). Unset on glue entries. */
+  right?: boolean;
+  /** After a wrong commit kept in a test, the act's inputs are outside its production's bounds: it
+   *  carries no evidence for its unit, and blame skips it (theory/79 §2.2). */
+  unscored?: boolean;
 };
 
 export type Frame = {

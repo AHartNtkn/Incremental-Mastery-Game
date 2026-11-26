@@ -60,6 +60,9 @@ export class Session<S> {
   readonly log: LogEntry[] = [];
   readonly frames: Frame[] = [];
   private history: S[] = [];
+  /** Whether a wrong commit is kept in the current state (test mode), parallel to history. */
+  private afterWrong = false;
+  private afterWrongHistory: boolean[] = [];
   private frameStack: number[] = [0];
   private lastOnset: number;
   readonly guide?: Guide;
@@ -129,9 +132,17 @@ export class Session<S> {
       accepted = false;
       explanation = this.catalog.modules.get(spec.unit)?.explain?.(this.state, m, verdict) ?? verdict.error;
     }
+    // the act's mark for its unit (theory/79 §2.2): the verdict, until a wrong commit is kept in a
+    // test; from then on, graded on the act's actual inputs, and unscored outside its bounds
+    const graded = this.item.gradeAct?.(this.state, m);
+    const right = this.afterWrong ? graded?.right : verdict.ok;
+    if (this.afterWrong && !graded) throw new Error(`${this.item.id}: a wrong commit is kept, and the item cannot grade ${m.kind} on its actual inputs (theory/79 §2.2)`);
+    const unscored = this.afterWrong ? graded!.unscored : false;
     let effects: LogEntry["effects"] = [];
     if (accepted) {
       const r = spec.apply(this.state, m);
+      this.afterWrongHistory.push(this.afterWrong);
+      if (!verdict.ok) this.afterWrong = true;
       this.history.push(this.state);
       this.state = r.state;
       effects = r.effects;
@@ -140,6 +151,7 @@ export class Session<S> {
     this.log.push({
       seq: this.log.length, move: m, unit: spec.unit, step: spec.step, frame: this.frame, accepted, verdict, effects,
       onset: this.lastOnset, dragStart: timing.dragStart, release: now, offered, menu, bindings, recognition, holes, guide: guideRec,
+      inputs: graded?.inputs, right, unscored,
     });
     if (accepted) this.lastOnset = now;
     else {
@@ -166,6 +178,7 @@ export class Session<S> {
     const prev = this.history.pop();
     if (!prev) return false;
     this.state = prev;
+    this.afterWrong = this.afterWrongHistory.pop() ?? false;
     if (this.guide) this.guide.back(this.clock());
     this.log.push({
       seq: this.log.length, move: { kind: "undo", args: [] }, unit: "glue", step: "undo", frame: this.frame, accepted: true,
