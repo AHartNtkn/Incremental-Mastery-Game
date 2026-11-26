@@ -10,7 +10,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s15",
+   "answer": "step:s17",
    "steps": [
     {
      "id": "s1",
@@ -100,9 +100,19 @@
     },
     {
      "id": "s8",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s7",
+      "step:s1#1"
+     ],
+     "result": 4,
+     "reason": "nothing left over, so the tens are just the 4 tens"
+    },
+    {
+     "id": "s9",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s1#1",
+      "step:s8",
       "given:b"
      ],
      "result": "divide",
@@ -115,40 +125,50 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s1#1",
+      "step:s8",
       "given:b"
      ],
      "result": 1,
      "reason": "how many 4s fit in 4 tens? 1, so 1 in the tens of the quotient"
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "mul.one",
      "inputs": [
       "given:b",
-      "step:s9"
+      "step:s10"
      ],
      "result": 4,
      "reason": "1 × 4 is 4 tens used"
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "sub.self",
      "inputs": [
-      "step:s1#1",
-      "step:s10"
+      "step:s8",
+      "step:s11"
      ],
      "result": 0,
      "reason": "4 − 4: nothing is left"
     },
     {
-     "id": "s12",
+     "id": "s13",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s12",
+      "step:s1#0"
+     ],
+     "result": 2,
+     "reason": "nothing left over, so the ones are just the 2 ones"
+    },
+    {
+     "id": "s14",
      "rule": "div.decide_zero",
      "inputs": [
-      "step:s1#0",
+      "step:s13",
       "given:b"
      ],
      "result": "zero in this place",
@@ -161,32 +181,32 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s13",
+     "id": "s15",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s1#0",
+      "step:s13",
       "given:b"
      ],
      "result": 0,
      "reason": "so 0 in the ones of the quotient"
     },
     {
-     "id": "s14",
+     "id": "s16",
      "rule": "pv.compose",
      "inputs": [
       "step:s5",
-      "step:s9",
-      "step:s13"
+      "step:s10",
+      "step:s15"
      ],
      "result": 910,
      "reason": "read the quotient: the groups from each place off the chart: 910"
     },
     {
-     "id": "s15",
+     "id": "s17",
      "rule": "ans.state",
      "inputs": [
-      "step:s14",
-      "step:s1#0"
+      "step:s16",
+      "step:s13"
      ],
      "result": [
       910,

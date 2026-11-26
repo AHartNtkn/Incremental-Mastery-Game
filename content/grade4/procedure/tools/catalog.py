@@ -25,7 +25,7 @@ import itertools
 from teacher import (Ref, times_one, Trace, missing_part_of, choose_checked, ans, against_half, range_method, RANGE_METHODS, mix_method, MIX_METHODS, setup, unknown, make_wholes, chart, compose, as_number, term, expanded, column_add, column_sub,
                      add_any, sub_any, sub_many, add_many, multiply, divide, quotient, divides, partner, pair_decision, factor_pairs, compare_big, count_places,
                      round_to, common_scale, frac_compare, to_improper, compare_mixed, mixed_add, mixed_sub,
-                     mixed_answer, read_dec, PLACE, P, REL_WHY, unit_counts, of_parts, read_rel, TERM)
+                     mixed_answer, read_dec, PLACE, P, REL_WHY, unit_counts, of_parts, read_rel, TERM, missing_part_fact)
 
 FAMILIES = {}
 
@@ -100,6 +100,19 @@ def tenths_as_hundredths(t, n, ten, hundred):
         return t.step("pv.times10", [n], f"each tenth is ten hundredths: {n.value} tenths = {n.value * 10} hundredths")
     k = quotient(t, hundred, ten, "the hundredths")
     return multiply(t, n, k, "the numerator", "the scale")
+
+
+def hundredths_as_tenths(t, h, ten, hundred):
+    """A count of hundredths (a multiple of ten) written as tenths: item 76's two methods in reverse (LOG item 77):
+    find the scale (100 ÷ 10) and divide by it, or ten hundredths make a tenth."""
+    ms = ["find the scale", "each tenth is ten hundredths"]
+    m = t.pick(f"tenths/{h.ref}", ms, f"{h.value} hundredths as tenths")
+    t.step("frac.meth_find_scale" if m == ms[0] else "frac.meth_tenths", [h, ten, hundred], m,
+           (ms, "either works when hundredths are written as tenths"), result=m)
+    if m == ms[1]:
+        return t.step("pv.div10", [h], f"ten hundredths make a tenth: {h.value} hundredths = {h.value // 10} tenths")
+    k = quotient(t, hundred, ten, "the hundredths in a tenth")
+    return quotient(t, h, k, "the hundredths")
 
 
 def rel_div(t, sit, total, k, why, what):
@@ -934,10 +947,10 @@ class MixedMissing:
         m = mix_method(t, [*xs, d])
         xs[1], xs[3] = unit_counts(t, [xs[1], xs[3]], d)
         if m == MIX_METHODS[0]:
-            w, n = mixed_sub(t, xs[0], xs[1], xs[2], xs[3], d)
+            w, n = mixed_sub(t, xs[0], xs[1], xs[2], xs[3], d, missing=True)
         else:
             a, b = to_improper(t, xs[0], xs[1], d), to_improper(t, xs[2], xs[3], d)
-            w, n = make_wholes(t, sub_any(t, a, b, "the parts in all", "the parts walked"), d)
+            w, n = make_wholes(t, missing_part_fact(t, a, b, "the parts in all", "the parts known"), d)
         return mixed_answer(t, w, n, d)
 
 
@@ -1286,7 +1299,7 @@ class THMissing:
         t.step("frac.decide_same", [t.g("hundredths"), t.g("hundredths")], "the total and the part given are both in hundredths: the parts are the same size", TH_OPTS)
         h = unknown(t, o.value, xs, lambda w, k: sub_any(t, w, k, "the total hundredths", "the hundredths given"))
         t.step("frac.decide_scale_one", [t.g("tenths"), t.g("hundredths")], "the box is in tenths and the rest in hundredths: write the hundredths found as tenths", TH_OPTS)
-        return ans(t, [quotient(t, h, t.g("tenths"), "the hundredths")])      # the divide-or-recall choice first (review 16 M-1)
+        return ans(t, [hundredths_as_tenths(t, h, t.g("tenths"), t.g("hundredths"))])
 
 
 @family("decimal_write", ["n", "d"], "n/d written as a decimal", {"d": {"values": [10, 100]}, "n": {"range": [1, 99]}}, "decimal")
@@ -1851,7 +1864,7 @@ class AngleMissing:
         o, xs = setup(t, t.g("story")[0])
 
         if len(xs) > 2:
-            return ans(t, [missing_part_of(t, xs[0], xs[1:])])
+            return ans(t, [missing_part_of(t, xs[0], xs[1:], missing=True)])
         return ans(t, [unknown(t, o.value, xs, lambda w, k: sub_any(t, w, k, "the whole", "the known part"))])
 
 
@@ -2237,7 +2250,7 @@ class ClosestLeft:
     def solve(t):
         o, xs = setup(t, t.g("story")[0])
         # rounding first is refused (LOG item 62): whether it picks the right option cannot be read before it is done
-        left = missing_part_of(t, xs[0], xs[1:], "the pieces put in")
+        left = missing_part_of(t, xs[0], xs[1:], "the pieces put in", missing=True)
         return ans(t, [closest_of(t, left, items(t, "cands"), "pieces")])
 
 

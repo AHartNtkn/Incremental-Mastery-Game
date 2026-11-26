@@ -391,8 +391,8 @@ one severe and three medium findings.
     is recalled within the facts and found by dividing beyond them (item
     30); NYSTP-2026-19 rounds every number its story gives, as its item
     does. **Refused** (§7.16 rule 11): comparing decimals place by place;
-    the bank compares them as counts of one unit (item 36), and the
-    interface asks for those counts.
+    the bank compares them as counts of one unit (item 36)~~, and the
+    interface asks for those counts~~ (reason replaced by item 77).
 
 ## Trace rework after review 6 (P step 2)
 
@@ -839,7 +839,7 @@ Review: [`reviews/trace-review-17.md`](reviews/trace-review-17.md).
     fact (`div.fact` is a recalled fact, item 28), so the route differs
     from "recall a times fact" in what is chosen first (a side, then its
     test), which is the option's point; the label stays the item 39
-    wording. A subtraction that a method performs within the facts (a
+    wording. ~~A subtraction that a method performs within the facts (a
     gap to a whole, the parts of mixed numbers after the wholes route,
     the rest after adding the known parts) is a subtraction fact, with no
     missing-addend recall offered (L-4): the recall method is posed where
@@ -848,6 +848,39 @@ Review: [`reviews/trace-review-17.md`](reviews/trace-review-17.md).
     and recalling the times fact are different facts (÷ against ×),
     whereas a subtraction fact within 20 and its addition fact are taught
     as one fact family (1.OA.4, 2.OA.2), so the learner's recall is the
-    same either way. The product of the denominators stays a taught
+    same either way.~~ (withdrawn by item 77.) The product of the denominators stays a taught
     common denominator where neither is a multiple of the other (L-5;
     item 53): 4.NF.1–2 do not ask for the least.
+
+## Trace rework after review 17 (P step 2), continued: review 18
+
+Review: [`reviews/trace-review-18.md`](reviews/trace-review-18.md).
+
+77. **Rules from review 18.** *A missing part found within the facts poses
+    subtract-or-recall wherever it is found* (M-2; withdraws the item 76
+    reason). 1.OA.4 and 3.OA.6 are parallel ("subtraction as an
+    unknown-addend problem", "division as an unknown-factor problem"),
+    so a missing part is treated as item 73 treats a missing factor:
+    the two keys stay apart (whether they are one recognition is not
+    decidable from the bank, note 15 §7.8 table, and over-splitting is
+    harmless, Theorem 2a), and the choice is posed wherever a missing
+    part is found, not only after a clause: what each fraction is short
+    of a whole, the counts of a mixed-number missing part (both routes),
+    and the rest after adding the known parts of a missing-part clause
+    (`missing_part_fact`). An amount left after taking away stays a
+    subtraction. *Hundredths as tenths* (M-1): item 76's two methods run
+    in reverse in `th_missing` (find the scale, 100 ÷ 10, and divide by
+    it; or ten hundredths make a tenth). *A 0 left over is an input*
+    (L-4; item 57): when nothing is left from the place above, the next
+    place's count is `pv.count_units` of that 0 and the digit, so a
+    remainder of 0 in the ones is produced by a step. *Place-by-place
+    comparison of decimals is refused* (L-1; replaces the item 51
+    reason) because comparing decimals by the meaning of the digits in
+    each place is 5.NBT.3b; grade 4 compares them by reasoning about
+    their size as counts of tenths or hundredths (4.NF.5–7). **Kept:**
+    the product of the denominators (L-2, item 76; judgment);
+    `test.relation` checks a stated relation symbol against the one
+    found, while `test.is_*` answer a yes-or-no question about one
+    relation, so they are different checks of different givens (L-5,
+    judgment). L-3 (adding up a mixed missing addend) is answered by
+    this item: recalling each count's addition fact is now traced.

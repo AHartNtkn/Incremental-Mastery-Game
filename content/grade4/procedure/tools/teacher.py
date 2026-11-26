@@ -548,8 +548,11 @@ def divide(t, a, b, what="the number being divided", need_q=True):
     qdigits, left = [], None
     opts = (["divide", "zero in this place"], "the number of these units is less than the divisor")
     for k in range(len(D) - 1, -1, -1):
-        if left is None or left.value == 0:
+        if left is None:
             part = D[k]
+        elif left.value == 0:
+            # nothing left from the place above: that 0 licenses taking this place's digit as it is (LOG items 57, 77)
+            part = t.step("pv.count_units", [left, D[k]], f"nothing left over, so the {PLACE[k]} are just the {D[k].value} {PLACE[k]}")
         else:
             part = t.step("pv.count_units", [left, D[k]], f"{left.value} {PLACE[k + 1]} left and {D[k].value} {PLACE[k]} make {left.value}{D[k].value} {PLACE[k]}")
             if left.value <= 9:
@@ -860,8 +863,8 @@ def frac_compare(t, a_n, a_d, c_n, c_d):
             return t.step("frac.via_benchmark", [r1, r2], "where each falls against one whole settles it")
         if m == "compare what each is short of a whole":
             t.step("frac.meth_gap", [a_n, a_d, c_n, c_d], "compare what each is short of a whole", opts, result=m)
-            g1 = sub_any(t, a_d, a_n, "the parts in a whole", "the first fraction's parts")
-            g2 = sub_any(t, c_d, c_n, "the parts in a whole", "the second fraction's parts")
+            g1 = missing_part_fact(t, a_d, a_n, "the parts in a whole", "the first fraction's parts")
+            g2 = missing_part_fact(t, c_d, c_n, "the parts in a whole", "the second fraction's parts")
             r = t.step("frac.via_numerators", [g1, a_d, g2, c_d], f"each is {g1.value} {'part' if g1.value == 1 else 'parts'} short of a whole: "
                        f"{parts_name(a_d.value)} are {'larger' if a_d.value < c_d.value else 'smaller'} than {parts_name(c_d.value)}, "
                        f"so the first piece missing is {'larger' if a_d.value < c_d.value else 'smaller'}")
@@ -903,7 +906,7 @@ def mixed_add(t, w1, n1, w2, n2, d):
     return w, n
 
 
-def mixed_sub(t, w1, n1, w2, n2, d):
+def mixed_sub(t, w1, n1, w2, n2, d, missing=False):
     opts = (["trade a whole", "subtract as is"], "the first fraction's parts are fewer than the second's")
     if n1.value < n2.value:
         t.step("mix.decide_trade", [n1, n2], f"{n1.value} parts are fewer than {n2.value}: trade one whole for parts", opts)
@@ -912,6 +915,8 @@ def mixed_sub(t, w1, n1, w2, n2, d):
         n1 = add_any(t, n1, one, "the parts", "one whole's parts")
     else:
         t.step("mix.decide_no_trade", [n1, n2], f"{n1.value} parts are enough to take {n2.value} away", opts)
+    if missing:      # a missing part: each count is what is added to make the total (LOG item 77)
+        return missing_part_fact(t, w1, w2, "the wholes", "the wholes known"), missing_part_fact(t, n1, n2, "the parts", "the parts known")
     w = sub_any(t, w1, w2, "the wholes", "the wholes taken away")
     n = sub_any(t, n1, n2, "the parts", "the parts taken away")
     return w, n
@@ -927,16 +932,33 @@ def make_wholes(t, n, d):
     return divide(t, n, d, "the parts")
 
 
-def missing_part_of(t, w, ks, what="the known parts"):
+def missing_part_fact(t, total, k, wa="the whole", wb="the known part"):
+    """A missing part found where no clause poses it (LOG item 77): within the facts, subtract or recall the
+    addition fact, as a missing factor is divided or recalled (item 73); otherwise subtract."""
+    if not getattr(t, "chosen", False) and P._missing_add(k.value, total.value):
+        ms = ["−", "+"]
+        sym = t.pick(f"part/{total.ref}/{k.ref}", ms, f"the part from {total.value} and {k.value}")
+        t.step(METHOD[sym], [total, k], METHOD_WHY[sym]([total.value, k.value]), (ms, FEATURE["part"]), result=sym)
+        if sym == "+":
+            return t.step("add.missing_fact", [k, total], f"{k.value} + what is {total.value}? {total.value - k.value}")
+    return sub_any(t, total, k, wa, wb)
+
+
+def missing_part_of(t, w, ks, what="the known parts", missing=False):
     """A whole less several known parts (review 6 M-3): take each away in turn, or add the known parts
-    first and take their sum away; either always works (LOG item 52)."""
+    first and take their sum away; either always works (LOG item 52). missing: the whole is a total and
+    the result a missing part (not an amount left after taking away), so the last subtraction poses the
+    subtract-or-recall choice (LOG item 77)."""
     ms = ["take each away in turn", "add the known parts first"]
     m = t.pick("missing_part", ms, "the known parts")
     t.step("meth.subtract_each" if m == ms[0] else "meth.add_known_first", [w, *ks], m,
            (ms, "either works: taking the parts away one by one or together leaves the same"), result=m)
     if m == ms[0]:
         return sub_many(t, w, ks, what)
-    return sub_any(t, w, add_many(t, list(ks), what), "the whole", "the known parts together")
+    s = add_many(t, list(ks), what)
+    if missing:
+        return missing_part_fact(t, w, s, "the whole", "the known parts together")
+    return sub_any(t, w, s, "the whole", "the known parts together")
 
 
 RANGE_METHODS = ["count one past the bound", "choose a number and check it"]

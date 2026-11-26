@@ -12,7 +12,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s17",
+   "answer": "step:s19",
    "steps": [
     {
      "id": "s1",
@@ -76,9 +76,19 @@
     },
     {
      "id": "s6",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s5",
+      "step:s1#2"
+     ],
+     "result": 1,
+     "reason": "nothing left over, so the hundreds are just the 1 hundred"
+    },
+    {
+     "id": "s7",
      "rule": "div.decide_zero",
      "inputs": [
-      "step:s1#2",
+      "step:s6",
       "given:b"
      ],
      "result": "zero in this place",
@@ -91,30 +101,30 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s7",
+     "id": "s8",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s1#2",
+      "step:s6",
       "given:b"
      ],
      "result": 0,
      "reason": "so 0 in the hundreds of the quotient"
     },
     {
-     "id": "s8",
+     "id": "s9",
      "rule": "pv.count_units",
      "inputs": [
-      "step:s1#2",
+      "step:s6",
       "step:s1#1"
      ],
      "result": 12,
      "reason": "1 hundred left and 2 tens make 12 tens"
     },
     {
-     "id": "s9",
+     "id": "s10",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s8",
+      "step:s9",
       "given:b"
      ],
      "result": "divide",
@@ -127,40 +137,50 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s10",
+     "id": "s11",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s8",
+      "step:s9",
       "given:b"
      ],
      "result": 3,
      "reason": "how many 4s fit in 12 tens? 3, so 3 in the tens of the quotient"
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "mul.fact",
      "inputs": [
-      "step:s10",
+      "step:s11",
       "given:b"
      ],
      "result": 12,
      "reason": "3 × 4 = 12 tens used"
     },
     {
-     "id": "s12",
+     "id": "s13",
      "rule": "sub.self",
      "inputs": [
-      "step:s8",
-      "step:s11"
+      "step:s9",
+      "step:s12"
      ],
      "result": 0,
      "reason": "12 − 12: nothing is left"
     },
     {
-     "id": "s13",
+     "id": "s14",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s13",
+      "step:s1#0"
+     ],
+     "result": 8,
+     "reason": "nothing left over, so the ones are just the 8 ones"
+    },
+    {
+     "id": "s15",
      "rule": "div.decide_divide",
      "inputs": [
-      "step:s1#0",
+      "step:s14",
       "given:b"
      ],
      "result": "divide",
@@ -173,43 +193,43 @@
      "feature": "the number of these units is less than the divisor"
     },
     {
-     "id": "s14",
+     "id": "s16",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s1#0",
+      "step:s14",
       "given:b"
      ],
      "result": 2,
      "reason": "how many 4s fit in 8 ones? 2, so 2 in the ones of the quotient"
     },
     {
-     "id": "s15",
+     "id": "s17",
      "rule": "mul.fact",
      "inputs": [
-      "step:s14",
+      "step:s16",
       "given:b"
      ],
      "result": 8,
      "reason": "2 × 4 = 8 ones used"
     },
     {
-     "id": "s16",
+     "id": "s18",
      "rule": "sub.self",
      "inputs": [
-      "step:s1#0",
-      "step:s15"
+      "step:s14",
+      "step:s17"
      ],
      "result": 0,
      "reason": "8 − 8: nothing is left"
     },
     {
-     "id": "s17",
+     "id": "s19",
      "rule": "pv.compose",
      "inputs": [
       "step:s3",
-      "step:s7",
-      "step:s10",
-      "step:s14"
+      "step:s8",
+      "step:s11",
+      "step:s16"
      ],
      "result": 1032,
      "reason": "read the quotient: the groups from each place off the chart: 1032"

@@ -24,7 +24,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s11",
+   "answer": "step:s12",
    "steps": [
     {
      "id": "s1",
@@ -135,20 +135,30 @@
     },
     {
      "id": "s10",
+     "rule": "pv.count_units",
+     "inputs": [
+      "step:s9",
+      "step:s3#0"
+     ],
+     "result": 0,
+     "reason": "nothing left over, so the ones are just the 0 ones"
+    },
+    {
+     "id": "s11",
      "rule": "div.qdigit",
      "inputs": [
-      "step:s3#0",
+      "step:s10",
       "step:s2#1"
      ],
      "result": 0,
      "reason": "so 0 in the ones of the quotient"
     },
     {
-     "id": "s11",
+     "id": "s12",
      "rule": "pv.compose",
      "inputs": [
       "step:s7",
-      "step:s10"
+      "step:s11"
      ],
      "result": 30,
      "reason": "read the quotient: the groups from each place off the chart: 30"

@@ -1,13 +1,11 @@
 {
  "id": "anchor-meth.recall_part",
  "family": "step:meth.recall_part",
- "numbers": "written (the inputs of NYSTP-2024-11 step s4)",
+ "numbers": "written (the inputs of MCAS-2026-38 step s9)",
  "params": {},
  "givens": {
-  "in0": [
-   12,
-   4
-  ]
+  "in0": 2,
+  "in1": 1
  },
  "traces": [
   {
@@ -18,10 +16,11 @@
      "id": "s1",
      "rule": "meth.recall_part",
      "inputs": [
-      "given:in0"
+      "given:in0",
+      "given:in1"
      ],
      "result": "+",
-     "reason": "recall the fact: 4 + ? = 12",
+     "reason": "recall the fact: 1 + ? = 2",
      "kind": "decision",
      "options": [
       "−",
