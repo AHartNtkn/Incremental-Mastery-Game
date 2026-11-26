@@ -140,7 +140,15 @@ class PipelineTest(unittest.TestCase):
         r = self.record(self.form("Accepted.") + "## What I saw\n\nIt looks fine.\n\n" + proud.replace("No.", "Yes."), "pass")
         self.assertIn("holds no rendered image", r.stderr)
         (self.t / "docs" / "img").mkdir()
-        (self.t / "docs" / "img" / "a.png").write_bytes(b"\x89PNG fake")
+        (self.t / "docs" / "img" / "a.png").write_bytes(b"")
+        (self.t / "game").mkdir(exist_ok=True)
+        (self.t / "game" / "x.png").write_bytes(b"\x89PNG\r\n\x1a\nfar")
+        # pipeline review 10 F1, F2: an empty file, a file outside the review's folder, an absolute path elsewhere
+        for p, why in (("img/a.png", "not an image file"), ("../game/x.png", "not next to the review"),
+                       ("/etc/hostname", "not next to the review")):
+            r = self.record(self.form("Accepted.") + "## What I saw\n\n![x](" + p + ")" + seen + "\n" + proud, "fail")
+            self.assertIn(why, r.stderr, p)
+        (self.t / "docs" / "img" / "a.png").write_bytes(b"\x89PNG\r\n\x1a\nimage a")
         look = "## What I saw\n\n![item a, lesson](img/a.png)" + seen + "\n" + proud
         r = self.record(self.form("Accepted.") + look, "pass")
         self.assertIn("a 'No' here is a fail", r.stderr)
@@ -152,6 +160,10 @@ class PipelineTest(unittest.TestCase):
         self.assertIn("docs/img/a.png", led["reviews"]["rev"]["looked"])
         self.git_commit()
         r = self.record(self.form("Not accepted.", "- F1. the board has 435 detents") + look, "fail")
+        self.assertIn("already committed", r.stderr)
+        # pipeline review 10 F3: a committed screenshot copied under a new name is the same look
+        (self.t / "docs" / "img" / "b.png").write_bytes((self.t / "docs" / "img" / "a.png").read_bytes())
+        r = self.record(self.form("Not accepted.", "- F1. the board has 435 detents") + look.replace("a.png", "b.png"), "fail")
         self.assertIn("already committed", r.stderr)
         self.assertIn("## What I saw", sh(self.t, sys.executable, "procedure/pipeline.py", "review-form", "toy", "rev").stdout)
 

@@ -2476,3 +2476,15 @@ Residual (W9), added to that of "A review answers its declared question; other f
 **Governs:** content/grade4/procedure/pipeline.json
 
 **Licenses:** `content/grade4/procedure/pipeline.json`
+
+## 2026-11-26. The look's screenshot is a new image file under the review's folder
+
+**Who:** Claude (pipeline builder), from pipeline review 10
+
+**What.** Implements three clauses of 'Reviews of what a player handles look at it rendered' that review 10 found unenforced: an image file is recognised by its PNG, JPEG or WebP signature, not its name (F1); the path resolves under the review's folder, and one outside it is refused rather than crashing (F2); an image whose content is a blob already in HEAD is refused under any name (F3).
+
+**Why.** Pipeline review 10 (docs/reviews/tools/pipeline-review-10.md) showed a 0-byte empty.png, ../../../../game/x.png and a renamed committed screenshot all passed. Residual unchanged: the pride answer is read from its first word (F5), and the tool cannot judge the description.
+
+**Governs:** procedure/pipeline.py look_errors
+
+**Licenses:** `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`
