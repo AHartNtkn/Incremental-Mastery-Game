@@ -114,7 +114,7 @@ class PipelineTest(unittest.TestCase):
         r = self.record(self.form("Not accepted.", handed="- `make`: a margin the rendered figure should hold"), "fail")
         self.assertIn("a fail needs at least one finding", r.stderr)
         r = self.record(self.form("Not accepted.", "- F1. step 3 skips a step", "- `translate`: margins"), "fail")
-        self.assertIn("names no stage of toy", r.stderr)
+        self.assertIn("is an item naming a stage of toy", r.stderr)
         r = self.record(self.form("Accepted."), "fail")
         self.assertIn("the file's verdict is Accepted", r.stderr)
         r = self.record(self.form("Accepted.").replace("Would a careful teacher accept this?", "Is it good?"), "pass")
@@ -122,6 +122,11 @@ class PipelineTest(unittest.TestCase):
         r = self.record(self.form("Not accepted.", "- F1. step 3 skips a step", "- `dag`: margins"), "fail")
         self.assertEqual(r.returncode, 0, r.stderr)
         r = self.record(self.form("Accepted.", handed="- `dag`: margins"), "pass")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        # pipeline review 8 F1, F2: prose under Handed on is refused; an indented sub-bullet belongs to its item
+        r = self.record(self.form("Accepted.", handed="Margins are off in the figure."), "pass")
+        self.assertIn("is an item naming a stage", r.stderr)
+        r = self.record(self.form("Accepted.", handed="- `dag`: margins\n  - at the third corner"), "pass")
         self.assertEqual(r.returncode, 0, r.stderr)
 
     def test_review_without_a_question_is_refused(self):
