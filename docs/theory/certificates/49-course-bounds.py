@@ -158,6 +158,13 @@ def verify_reserved_root():
     assert alternating.hi < Decimal("0.000142")
     assert missed_day.lo > Decimal("0.0000304")
     assert (alternating-missed_day).hi < Decimal("0.000112")
+    full_slot_rise = I(400)-I(82125)*(alternating-missed_day)-one/(I(18)*I(121))
+    assert full_slot_rise.lo > 390
+    anchor_l1 = I(9)*cap*(fresh-alternating)/I(4)
+    anchor_l2 = I(9)*cap*(I("19.80")-I(19)*fresh)/I(19)
+    assert anchor_l1.lo > 8211 and anchor_l2.lo > 1383
+    print("C2 joint-anchor thresholds exceed", anchor_l1.lo, "on L1 and", anchor_l2.lo, "on L2")
+    print("C2 full-slot potential increase before an order-risky test >", full_slot_rise.lo)
     print("C2 released slot: expected loss <=", loan_cost.hi)
     print("C2 alternating pair: daily deficit <=", alternating.hi)
 
