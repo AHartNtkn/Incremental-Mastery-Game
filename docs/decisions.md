@@ -1518,3 +1518,13 @@ exhausted item passes G10. G14 could not count a field's 10^7 responses or
 a play tree of 435^k leaves; rule 11 asks for the count, not a cutoff.
 
 **Governs:** interfaces/src/engine/compile.ts, conformance.ts, presentation.ts, types.ts; interfaces/scripts/compile_items.ts, run_gates.ts; the interfaces and gates stages
+
+## 2026-11-26. Durations read the compiled items' cap and feedback; grade 4 declares the durations and dag stages (note 67)
+
+**Who:** Claude, builder of dag-builder and durations (procedure/owners.json)
+
+**What.** procedure/durations.py reads the item compiler's actual compiled-items/1 fields: the bound on refused commits is cap.refused_in_lesson, the practice feedback is feedback.lesson, scored-item feedback is feedback.test when shown, and a null option count is zero. An item whose engine enforces no cap on refused commits is still refused (note 44 finiteness; note 67 §1 item 4). Grade 4's pipeline.json declares two stages after gates: durations (procedure/durations.py, chosen input durations.json, output durations.out.json) and dag (procedure/dag.py, output content/grade4/dag.json), as the grade 4 thread asked.
+
+**Why.** The compiler (T1, 49e0644) published concrete field names that differ from the ones durations.py first assumed (commit_cap, a feedback string). The stages make W3's path exist: interfaces, gates, durations, dag (note 67 §5). Neither has run yet: the record stage and the kit are not current, the engine has no refused-commit cap, and grade 4 has not declared its box.
+
+**Governs:** procedure/durations.py; content/grade4/procedure/pipeline.json; note 67

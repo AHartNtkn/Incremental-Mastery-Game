@@ -246,7 +246,7 @@ Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
 
 - **euclid-book1:** · sample, ✓ trace, ○ split-anchor, ○ check, · translate, · interfaces, · dag. Reviews: trace-review: none recorded.
 - **game:** ✓ constants, ✓ literals. Reviews: constants-review: none recorded.
-- **grade4:** · sample, ✓ trace, ✓ check, ✓ types, ○ certify, ○ record, ○ check-translate, · interfaces, · dag. Reviews: trace-review: none recorded; translation-review: none recorded.
+- **grade4:** · sample, ✓ trace, ✓ check, ✓ types, ○ certify, ○ record, ○ check-translate, ○ interfaces, ○ gates, ○ durations, ○ dag. Reviews: trace-review: none recorded; translation-review: none recorded.
 - **research:** ✓ 49-course-bounds, ✓ exponential, ✓ euclid-line-riders, ✓ fsrs, ✓ fsrs-average-gain, ✓ fsrs-average-gain-upper, ✓ fsrs-average-secants, ✓ fsrs-gain-comparison, ✓ fsrs-high-price, ✓ fsrs-stability-band, ✓ fsrs-stopped-comparison.
 
 Tools (procedure/owners.json):
@@ -259,7 +259,7 @@ Tools (procedure/owners.json):
 - `grade4-tools`: partial; builder assigned, reviewer none; no review recorded.
 - `book1-tools`: partial; builder assigned, reviewer none; no review recorded.
 - `book1-translate`: missing; builder none, reviewer none; no review recorded.
-- `item-compiler`: missing; builder assigned, reviewer none; no review recorded.
+- `item-compiler`: partial; builder assigned, reviewer none; no review recorded.
 - `gates`: partial; builder assigned, reviewer none; no review recorded.
 - `dag-builder`: missing; builder assigned, reviewer none; no review recorded.
 - `durations`: missing; builder assigned, reviewer none; no review recorded.

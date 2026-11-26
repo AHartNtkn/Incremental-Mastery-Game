@@ -34,10 +34,12 @@ Features (note 44 item 2; note 67 §4), all counted, none declared:
                      each feedback line shown after a refused commit
 
 Executions of one item run from the shortest passing one (one method's
-commits, none refused) to the longest the engine accepts: commit_cap commits,
-the extra ones at the dearest step, with feedback after each refused commit
-in practice. An item with no enforced cap has no finite longest execution and
-is refused (note 44: unrestricted retries support no hard guarantee).
+commits, none refused) to the longest the engine accepts: a method's commits
+plus cap.refused_in_lesson refused ones at the dearest step, with the lesson
+feedback (feedback.lesson) after each refused commit in practice, and
+feedback.test in scored items when it is shown. An item whose engine enforces
+no cap on refused commits has no finite longest execution and is refused
+(note 44: unrestricted retries support no hard guarantee).
 
 durations.json, the chosen inputs (note 44 item 3; this tool supplies no
 default numbers):
@@ -69,7 +71,7 @@ def _commit_key(step, box):
 def _step_cost(step, box, end):
     c = box[_commit_key(step, box)][end]
     if step.get("kind") == "decision":
-        opts = step.get("options", 0)
+        opts = step.get("options") or 0
         opts = len(opts) if isinstance(opts, list) else int(opts)
         if opts > 1:
             if "extra_options" not in box:
@@ -85,23 +87,22 @@ def item_row(iid, it, box):
     methods = it.get("methods") or []
     if not methods or not all(m.get("steps") for m in methods):
         raise DurationsError(f"{iid}: no compiled method with steps")
-    cap = it.get("commit_cap")
-    if not isinstance(cap, int):
-        raise DurationsError(f"{iid}: the engine enforces no cap on commits in one item, so its longest execution "
-                             f"is unbounded and note 44 gives no finite τ or H (note 67 §1 item 4)")
+    refused = (it.get("cap") or {}).get("refused_in_lesson")
+    if not isinstance(refused, int) or refused < 0:
+        raise DurationsError(f"{iid}: the engine enforces no cap on refused commits in one item (cap.refused_in_lesson "
+                             f"is {refused!r}), so its longest execution is unbounded and note 44 gives no finite τ or H "
+                             f"(note 67 §1 item 4)")
     lens = [len(m["steps"]) for m in methods]
-    if cap < max(lens):
-        raise DurationsError(f"{iid}: commit_cap {cap} is below a method's {max(lens)} commits")
     sl, sh = box["sentences"]
     prompt = it.get("prompt_sentences", 0)
     lo = min(sum(_step_cost(s, box, 0) for s in m["steps"]) for m in methods) + sl * prompt
     dearest = max(_step_cost(s, box, 1) for m in methods for s in m["steps"])
-    hi = max(sum(_step_cost(s, box, 1) for s in m["steps"]) + (cap - n) * dearest
-             for m, n in zip(methods, lens)) + sh * prompt
+    hi = max(sum(_step_cost(s, box, 1) for s in m["steps"]) for m in methods) + refused * dearest + sh * prompt
     ex_lines = prompt + sum(_lines(s.get("goal")) + _lines(s.get("direction")) for s in it.get("script") or [])
-    fb_lines = _lines(it.get("feedback"))
-    in_practice = "practice" in (it.get("feedback_in") or ["practice"])
-    fb_hi = sh * fb_lines * (cap - min(lens)) if in_practice else 0.0
+    fb = it.get("feedback") or {}
+    fb_hi = sh * refused * _lines(fb.get("lesson"))   # practice: a feedback line after each refused commit
+    if fb.get("test"):
+        hi += sh * refused * _lines(fb.get("test"))    # scored items that show feedback read it too
     return {"item": [lo, hi], "example": [sl * ex_lines, sh * ex_lines], "feedback": [0.0, fb_hi]}
 
 

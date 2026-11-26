@@ -17,7 +17,7 @@ def st(sig, rule, ins, kind="op", after=()):
 
 
 def item(fam, *methods):
-    return {"family": fam, "layout_id": "L", "prompt_sentences": 1, "commit_cap": 10, "feedback": "No.",
+    return {"family": fam, "layout_id": "L", "prompt_sentences": 1, "cap": {"kept": 9, "refused_in_lesson": 0}, "feedback": {"lesson": "No."},
             "methods": [{"method": f"m{k}", "steps": m} for k, m in enumerate(methods)], "script": []}
 
 
@@ -86,7 +86,7 @@ class Build(unittest.TestCase):
         items = {"pa": item("FA", A)}
         tab = durations.table({"items": items}, {"box": {"commit:entry": [1, 2], "sentences": [0, 0], "extra_options": [0, 0]}, "speed": [1, 1]})
         d = dag.build({"items": items}, SPLIT, P, None, tab, "fx")
-        self.assertEqual(d["nodes"][0]["minutes"], {"lesson": 4 * 20, "review": 20})
+        self.assertEqual(d["nodes"][0]["minutes"], {"lesson": 4 * 4, "review": 4})   # two commits (a, base ans) at 2 each
 
 
 if __name__ == "__main__":

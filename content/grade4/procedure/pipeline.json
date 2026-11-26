@@ -2,56 +2,287 @@
  "subject": "grade4",
  "about": "Procedure P's order of work for grade 4 (CLAUDE.md 'Order of work for a subject'; note 15 §7.16; note 66). Each stage's outputs are written only by its commands, run from this folder by procedure/pipeline.py. This file is in the kernel (procedure/kernel.json): changing what a stage reads or writes is blessed like a check.",
  "stages": [
-  {"id": "sample", "governs": "note 39 S1-S5; content/grade4/DOMAIN.md",
+  {
+   "id": "sample",
+   "governs": "note 39 S1-S5; content/grade4/DOMAIN.md",
    "note": "Chosen inputs, written from sources: domain/sources.csv, domain/items.csv, tools/mapping.py; domain/extend.json is written by tools/extend.py FAMILY:TYPE (note 15 §7.3 step 1).",
-   "outputs": []},
-  {"id": "trace", "governs": "note 15 §7.16 rules 1-3, 8-12; §7.3 steps 3-4 (construct.split, construct.anchor_order)",
-   "run": [["python3", "tools/build.py"], ["python3", "tools/split_anchor.py"]],
-   "inputs": ["domain/items.csv", "domain/sources.csv", "domain/extend.json", "productions.py",
-              "tools/build.py", "tools/catalog.py", "tools/teacher.py", "tools/mapping.py", "tools/split_anchor.py",
-              "/procedure/construct.py"],
-   "outputs": ["domain/families.json", "domain/families.md", "bank/*.json", "split.json", "anchors.json"]},
-  {"id": "check", "gate": true, "governs": "procedure/check.py: steps 1-4 must pass before step 5",
-   "run": [["python3", "../../../procedure/check.py", "../../grade4"]],
-   "inputs": ["domain/*", "bank/*.json", "split.json", "anchors.json", "productions.py", "/procedure/check.py", "/procedure/construct.py"],
-   "outputs": []},
-  {"id": "types", "governs": "note 15 §7.18 rules 6-9 (conventions, candidates, evidence)",
-   "run": [["python3", "tools/translate.py"]],
-   "inputs": ["bank/*.json", "productions.py", "tools/translate.py"],
-   "outputs": ["translation_types.json"]},
-  {"id": "certify", "governs": "note 15 §7.18 rule 12 (parameter certificates); content/grade4/TRANSLATE.md",
-   "run": [["python3", "tools/certify.py"], ["python3", "tools/prove.py"]],
-   "reproducible": false, "why_not_reproducible": "certificates record their run time in seconds",
-   "inputs": ["bank/*.json", "domain/items.csv", "productions.py", "tools/*.py", "/content/grade4/proofs/*.md"],
-   "outputs": ["certificates/*.json"]},
-  {"id": "record", "governs": "note 15 §7.18 rules 11, 14 (joint selection, the build record)",
-   "run": [["python3", "tools/translate.py", "--record"]],
-   "inputs": ["certificates/*.json", "bank/*.json", "domain/items.csv", "productions.py", "tools/translate.py", "tools/catalog.py",
-              "/procedure/check.py", "/procedure/construct.py"],
-   "outputs": ["translation.json"]},
-  {"id": "check-translate", "gate": true, "governs": "procedure/check.py --stage translate: must pass before step 5 (interfaces)",
-   "run": [["python3", "../../../procedure/check.py", "../../grade4", "--stage", "translate"]],
-   "inputs": ["domain/*", "bank/*.json", "split.json", "anchors.json", "translation.json", "certificates/*.json", "productions.py",
-              "/procedure/check.py", "/procedure/construct.py"],
-   "outputs": []},
-  {"id": "interfaces", "governs": "note 56 §4; note 15 §7.16 rules 4-6, §7.18 rules 7-10; docs/tools/item-compiler-and-gates.md",
-   "run": [["npm", "--prefix", "../../../interfaces", "run", "-s", "compile", "--", "grade4"]],
+   "outputs": []
+  },
+  {
+   "id": "trace",
+   "governs": "note 15 §7.16 rules 1-3, 8-12; §7.3 steps 3-4 (construct.split, construct.anchor_order)",
+   "run": [
+    [
+     "python3",
+     "tools/build.py"
+    ],
+    [
+     "python3",
+     "tools/split_anchor.py"
+    ]
+   ],
+   "inputs": [
+    "domain/items.csv",
+    "domain/sources.csv",
+    "domain/extend.json",
+    "productions.py",
+    "tools/build.py",
+    "tools/catalog.py",
+    "tools/teacher.py",
+    "tools/mapping.py",
+    "tools/split_anchor.py",
+    "/procedure/construct.py"
+   ],
+   "outputs": [
+    "domain/families.json",
+    "domain/families.md",
+    "bank/*.json",
+    "split.json",
+    "anchors.json"
+   ]
+  },
+  {
+   "id": "check",
+   "gate": true,
+   "governs": "procedure/check.py: steps 1-4 must pass before step 5",
+   "run": [
+    [
+     "python3",
+     "../../../procedure/check.py",
+     "../../grade4"
+    ]
+   ],
+   "inputs": [
+    "domain/*",
+    "bank/*.json",
+    "split.json",
+    "anchors.json",
+    "productions.py",
+    "/procedure/check.py",
+    "/procedure/construct.py"
+   ],
+   "outputs": []
+  },
+  {
+   "id": "types",
+   "governs": "note 15 §7.18 rules 6-9 (conventions, candidates, evidence)",
+   "run": [
+    [
+     "python3",
+     "tools/translate.py"
+    ]
+   ],
+   "inputs": [
+    "bank/*.json",
+    "productions.py",
+    "tools/translate.py"
+   ],
+   "outputs": [
+    "translation_types.json"
+   ]
+  },
+  {
+   "id": "certify",
+   "governs": "note 15 §7.18 rule 12 (parameter certificates); content/grade4/TRANSLATE.md",
+   "run": [
+    [
+     "python3",
+     "tools/certify.py"
+    ],
+    [
+     "python3",
+     "tools/prove.py"
+    ]
+   ],
+   "reproducible": false,
+   "why_not_reproducible": "certificates record their run time in seconds",
+   "inputs": [
+    "bank/*.json",
+    "domain/items.csv",
+    "productions.py",
+    "tools/*.py",
+    "/content/grade4/proofs/*.md"
+   ],
+   "outputs": [
+    "certificates/*.json"
+   ]
+  },
+  {
+   "id": "record",
+   "governs": "note 15 §7.18 rules 11, 14 (joint selection, the build record)",
+   "run": [
+    [
+     "python3",
+     "tools/translate.py",
+     "--record"
+    ]
+   ],
+   "inputs": [
+    "certificates/*.json",
+    "bank/*.json",
+    "domain/items.csv",
+    "productions.py",
+    "tools/translate.py",
+    "tools/catalog.py",
+    "/procedure/check.py",
+    "/procedure/construct.py"
+   ],
+   "outputs": [
+    "translation.json"
+   ]
+  },
+  {
+   "id": "check-translate",
+   "gate": true,
+   "governs": "procedure/check.py --stage translate: must pass before step 5 (interfaces)",
+   "run": [
+    [
+     "python3",
+     "../../../procedure/check.py",
+     "../../grade4",
+     "--stage",
+     "translate"
+    ]
+   ],
+   "inputs": [
+    "domain/*",
+    "bank/*.json",
+    "split.json",
+    "anchors.json",
+    "translation.json",
+    "certificates/*.json",
+    "productions.py",
+    "/procedure/check.py",
+    "/procedure/construct.py"
+   ],
+   "outputs": []
+  },
+  {
+   "id": "interfaces",
+   "governs": "note 56 §4; note 15 §7.16 rules 4-6, §7.18 rules 7-10; docs/tools/item-compiler-and-gates.md",
+   "run": [
+    [
+     "npm",
+     "--prefix",
+     "../../../interfaces",
+     "run",
+     "-s",
+     "compile",
+     "--",
+     "grade4"
+    ]
+   ],
    "note": "Every bank problem compiled by compileItem; refuses, writing nothing, if any does not compile. The kit (interfaces/src/kits/grade4/) is a chosen input written by the grade 4 thread.",
-   "inputs": ["bank/*.json", "translation.json", "domain/families.json", "productions.py",
-              "/interfaces/src/kits/grade4/**/*", "/interfaces/scripts/compile_items.ts", "/interfaces/src/engine/*.ts", "/procedure/construct.py"],
-   "outputs": ["/interfaces/src/grade4/items.json", "/interfaces/src/grade4/index.ts"]},
-  {"id": "gates", "governs": "note 15 §7.16 rule 5, §7.18 rule 13; brainstorm 08 §§2-5; docs/tools/item-compiler-and-gates.md",
-   "run": [["npm", "--prefix", "../../../interfaces", "run", "-s", "gates:subject", "--", "grade4"]],
+   "inputs": [
+    "bank/*.json",
+    "translation.json",
+    "domain/families.json",
+    "productions.py",
+    "/interfaces/src/kits/grade4/**/*",
+    "/interfaces/scripts/compile_items.ts",
+    "/interfaces/src/engine/*.ts",
+    "/procedure/construct.py"
+   ],
+   "outputs": [
+    "/interfaces/src/grade4/items.json",
+    "/interfaces/src/grade4/index.ts"
+   ]
+  },
+  {
+   "id": "gates",
+   "governs": "note 15 §7.16 rule 5, §7.18 rule 13; brainstorm 08 §§2-5; docs/tools/item-compiler-and-gates.md",
+   "run": [
+    [
+     "npm",
+     "--prefix",
+     "../../../interfaces",
+     "run",
+     "-s",
+     "gates:subject",
+     "--",
+     "grade4"
+    ]
+   ],
    "note": "Item gates P, G1-G5, G8-G14, G16 on the compiled items; routes.json is what the dag stage reads. G6, G7 and G15 read the DAG and run after it.",
-   "inputs": ["bank/*.json", "translation.json", "productions.py", "/interfaces/src/grade4/items.json", "/interfaces/src/grade4/index.ts",
-              "/interfaces/src/kits/grade4/**/*", "/interfaces/scripts/run_gates.ts", "/interfaces/src/engine/*.ts", "/procedure/check.py", "/procedure/construct.py"],
-   "outputs": ["gates/report.md", "gates/routes.json"]},
-  {"id": "dag", "governs": "note 15 §7.13 (containment); procedure/guard.py",
-   "note": "No tool yet: the DAG builder takes atoms from construct.split and calls guard.require_procedure_p first.",
-   "outputs": ["/content/grade4/dag.json"]}
+   "inputs": [
+    "bank/*.json",
+    "translation.json",
+    "productions.py",
+    "/interfaces/src/grade4/items.json",
+    "/interfaces/src/grade4/index.ts",
+    "/interfaces/src/kits/grade4/**/*",
+    "/interfaces/scripts/run_gates.ts",
+    "/interfaces/src/engine/*.ts",
+    "/procedure/check.py",
+    "/procedure/construct.py"
+   ],
+   "outputs": [
+    "gates/report.md",
+    "gates/routes.json"
+   ]
+  },
+  {
+   "id": "durations",
+   "governs": "note 44; note 42 Q2-Q3; note 67 §4",
+   "run": [
+    [
+     "python3",
+     "../../../procedure/durations.py",
+     "../../grade4"
+    ]
+   ],
+   "note": "durations.json (box per feature and speed, note 44 item 3) is a chosen input the grade 4 thread declares from a source; until it exists this stage refuses.",
+   "inputs": [
+    "durations.json",
+    "/interfaces/src/grade4/items.json",
+    "/procedure/durations.py"
+   ],
+   "outputs": [
+    "durations.out.json"
+   ]
+  },
+  {
+   "id": "dag",
+   "governs": "note 15 §§7.13-7.15; note 35; note 67 §3; procedure/guard.py",
+   "run": [
+    [
+     "python3",
+     "../../../procedure/dag.py",
+     "../../grade4"
+    ]
+   ],
+   "inputs": [
+    "/interfaces/src/grade4/items.json",
+    "gates/routes.json",
+    "split.json",
+    "productions.py",
+    "durations.out.json",
+    "/procedure/dag.py",
+    "/procedure/durations.py",
+    "/procedure/construct.py",
+    "/procedure/guard.py"
+   ],
+   "outputs": [
+    "/content/grade4/dag.json"
+   ]
+  }
  ],
  "reviews": [
-  {"id": "trace-review", "of": ["trace"], "governs": "note 15 §7.16 rule 2; brainstorm 08 §5 (reviewer brief)"},
-  {"id": "translation-review", "of": ["types", "certify", "record"], "governs": "note 15 §7.18; brainstorm 08 §5"}
+  {
+   "id": "trace-review",
+   "of": [
+    "trace"
+   ],
+   "governs": "note 15 §7.16 rule 2; brainstorm 08 §5 (reviewer brief)"
+  },
+  {
+   "id": "translation-review",
+   "of": [
+    "types",
+    "certify",
+    "record"
+   ],
+   "governs": "note 15 §7.18; brainstorm 08 §5"
+  }
  ]
 }
