@@ -1,7 +1,9 @@
 # 82. Keeping coin investments worth making in every state
 
-**Status:** research (Claude, 2026-11-26); derived, awaiting independent
-review before it is carried into `docs/decisions.md`. Governs: prices,
+**Status:** research (Claude, 2026-11-26); review 1 failed
+(`docs/reviews/theory/82-side-currency-incentives-review-1.md`), its
+findings KK1–KK4 and LL1–LL3 applied; awaiting review 2 before it is
+carried into `docs/decisions.md`. Governs: prices,
 returns and unlock cadence of the second currency (coins).
 
 **The question.** Anthony (2026-11-26 21:42, project chat): the rewards
@@ -37,12 +39,18 @@ computed with the income and the goal price after the purchase (under R1
 below, prices move with what is bought). The investment is worth making
 when W'/W < 1.
 
-**Incentive property I(θ).** In every reachable state, one of:
+**Incentive property I(θ, η).** In every reachable state, one of:
 
-1. **Below the ceiling** (an open goal is unbought): either the goal is
-   affordable now (W = 0, so buying it is the interaction), or some open
-   investment gives W'/W ≤ θ, for a fixed θ < 1, so building up shortens
-   the wait by a fixed fraction at least.
+1. **Below the ceiling** (an open goal is unbought), one of:
+   (a) the goal is affordable now (buying it is the interaction);
+   (b) some open investment gives W'/W ≤ θ, for a fixed θ < 1, so building
+   up shortens the wait by a fixed fraction at least;
+   (c) at most a fraction η < 1 of the goal's price remains to be earned,
+   (G − M)/G ≤ η, so the wait left is the short end of one already mostly
+   covered and waiting it out is the right play.
+   Case (c) is needed: as a goal nears affordability, any purchase that
+   raises prices (R1) costs more wait than it saves, so no investment can
+   meet θ there (review 1 KK2).
 2. **At the ceiling** (every open goal bought): a learning action is what
    reopens the side (note 76 D3), and nothing else does.
 
@@ -70,15 +78,22 @@ and Î is the **high-water mark of base production**, Σ_i U_i over what was
 bought, excluding the memory multipliers and the puzzles.
 
 - **Proposition 2 (β = 1 voids investment).** Write prices relative to the
-  index, b = price/Î^β, and M̃ = M/Î^β. For an investment of base cost b_c
-  that multiplies all base production by k (a global line), Î and Y both
-  scale by k and the goal price by k^β, so
+  index, b = price/Î^β, and M̃ = M/Î^β. Take an investment of base cost
+  b_c that multiplies all base production by k (a global line): Î and Y
+  both scale by k (puzzle rates follow Î under R3) and the goal price by
+  k^β. If it is affordable now (M̃ ≥ b_c),
 
     W'/W = (k^β·b_G − M̃ + b_c) / (k·(b_G − M̃)).
 
-  With β = 1 this is 1 + (b_c + (k − 1)M̃)/(k(b_G − M̃)) > 1: the purchase
-  always lengthens the wait. With β < 1 and b_c small it is about
-  k^(β−1) < 1. ∎
+  If it is not (M̃ < b_c), the player first earns the rest of its price at
+  the old income, then the goal at the new one:
+
+    W'/W = ((b_c − M̃) + k^(β−1)·b_G) / (b_G − M̃).
+
+  The two agree at M̃ = b_c. With β = 1 the first is
+  1 + (b_c + (k − 1)M̃)/(k(b_G − M̃)) > 1 and the second
+  1 + (b_c − M̃)/(b_G − M̃) > 1: the purchase always lengthens the wait.
+  With β < 1 and b_c small both are about k^(β−1) < 1. ∎
 - **Proposition 3 (the index must not fall, and must not see memory).** If
   the index could fall with something the player controls, there is a
   state where lowering it before a purchase pays. If it included m_i, the
@@ -99,52 +114,82 @@ that multiplies one building's production, Y and Î scale by
 of income and of base production; uneven sag moves s, so per-building lines
 must be checked at their actual shares, and global lines are exact. ∎
 
-**Rule R2 (ladders that meet I).** From Prop. 2 with M̃ = 0, a global line's
-next level meets W'/W ≤ θ against the cheapest open goal exactly when
+**Rule R2 (ladders that meet I).** On M̃ < b_c the second formula is
+(A − M̃)/(b_G − M̃) with A = b_c + k^(β−1)·b_G, which falls as M̃ grows when
+A < b_G; on M̃ ≥ b_c the first rises with M̃. So W'/W is largest at M̃ = 0
+on the first stretch, and the line meets (b) from just after a purchase
+(M̃ = 0) through M̃ = b_c exactly when
 
-  b_c / b_G ≤ θ·k − k^β,
+  b_c / b_G ≤ θ − k^(β−1),
 
-which needs k^(1−β) > 1/θ. Because R1 already raises every price with Î,
-the bases of successive levels need not grow: a ladder with a constant
-factor k and constant base ratio meets I at every level, and the geometric
-growth familiar from idle games (§5) comes from the index instead of being
+which needs k^(1−β) > 1/θ. Past b_c it keeps meeting (b) up to
+
+  M̃* = (θk·b_G − k^β·b_G − b_c) / (θk − 1),
+
+and beyond M̃* the remaining fraction is (b_G − M̃*)/b_G. Setting
+η = 1 − M̃*/b_G makes case (c) cover every stock past M̃*, so a ladder that
+meets the condition above meets I(θ, η) at every stock. Example (review 1):
+β = 0.5, k = 2, θ = 0.9 allow b_c/b_G ≤ 0.193; at b_c = 0.1·b_G,
+M̃* = 0.357·b_G and η = 0.643. Because R1 already raises every price with
+Î, successive levels need not grow their bases: a ladder with constant k
+and constant base ratio meets I at every level, and the geometric growth
+familiar from idle games (§5) comes from the index instead of being
 authored into each item. Additive effects (+ΔU per level) fail: their
-factor k = 1 + ΔU/U falls toward 1 as U grows, so θk − k^β turns negative
-and I fails deep in the line.
+factor k = 1 + ΔU/U falls toward 1 as U grows, θ − k^(β−1) turns negative,
+and I fails deep in the line. *(Review 1 KK1: the first version used the
+affordable formula at M̃ = 0 and gave θk − k^β, which admits investments
+that lengthen the wait.)*
 
 **Rule R3 (puzzle rates on a logarithmic gap scale).** Let a puzzle's
-hypervolume gap be g = 1 − H/H*, with H* the hypervolume at the ideal point.
-Anthony's requirement is that improving a solution is always worth
-something; stated without reference to how good the player already is, it
-says improving the gap by a factor λ adds the same rate at every level:
-f(λg) − f(g) = φ(λ) for all g. For monotone f the only solutions are
-f(g) = −a log g + const (Cauchy's equation in log g). So each halving of
-the gap adds the same rate. Bounded as note 76 Prop. 8 requires, it is
-capped at the gap g_best of the best known solution from the curation
-(note 76 §5): rate = a · Î · m̄ · min(log(g_0/g), log(g_0/g_best)), with g_0
-the gap of the first solution counted. Quoting it in units of Î keeps
-puzzles the same share of income at every depth (Prop. 4 again), so they
+hypervolume gap be g = 1 − H/H*, with H* the hypervolume at the ideal point;
+g = 1 at the reference point, before any solution counts. Anthony's
+requirement, that improving is always worth something, is met by any
+strictly decreasing rate in g, which note 76's hypervolume already gives
+(review 1 LL1). This rule adds one premise, declared here as a choice:
+**each halving of the gap pays the same**, because improvements near the
+front get harder and a scale-free reward keeps the last ones as worth
+chasing as the first. Stated for every level, f(λg) − f(g) = φ(λ) for all
+g, and for monotone f the only solutions are f(g) = −a log g + const
+(Cauchy's equation in log g). The constant is fixed per puzzle at the
+reference point, g₀ = 1, never at the player's own first attempt, which
+would pay more for a worse first solution and break note 76 D2 (review 1
+KK4). The cap at the best known gap g_best (from the curation, note 76 §5)
+is what keeps the logarithm bounded, as note 76 Prop. 8 requires:
+
+  rate = a · Î · m̄ · min(log(1/g), log(1/g_best)),
+
+zero until a solution dominates the reference point. Quoting it in units of
+Î keeps puzzles the same share of income at every depth (Prop. 4), so they
 never fade into irrelevance. m̄ is the puzzle's memory amplifier (note 76
 Prop. 8 condition 5). When a puzzle reaches g_best its incentive ends, by
-design (bounded rate); the hint of note 76 (real solutions) tells the
-player where that is.
+design; the hint of note 76 (real solutions) tells the player where that
+is.
 
 **Rule R4 (a cheap rung is always open).** Within every goal tier, the open
 unbought goals form a geometric ladder from cheap to dear, so that until a
 tier is nearly bought out its cheapest open goal costs at most h hours of
-current income. With R1 that bound is again independent of Î. This is
-what keeps interaction frequent between study sessions (note 76's purpose)
-and removes early starvation.
+income. Absolute waits are not scale-free: with Y ≈ Î·m̄ and prices b·Î^β,
+the wait for a rung is (b_G − M̃)·Î^(β−1)/m̄ (in units of 1/U). It is longest
+where Î is smallest, so h is set at the start of the game with full memory;
+deeper, the same rung is reached faster. Neglect lengthens it by the factor
+1/m̄, which a review restores (review 1 KK3). This keeps interaction frequent
+between study sessions (note 76's purpose) and removes early starvation.
 
 ## 3. The states
 
-- **Early.** Î is small, so prices are small (R1), and the cheap rung of R4
-  is affordable within h. I holds by Prop. 4.
-- **Deep.** Î is large; prices grew as Î^β, so W does not collapse to zero
-  (Prop. 1 avoided), and W'/W is unchanged (Prop. 4).
-- **After neglect.** m_i sagged: income fell, every wait grew by the same
-  factor, and W'/W is unchanged (Prop. 4), so investment is still worth it, and a review
-  restores income without changing any price (Prop. 3).
+- **Early.** Î is small, so prices are small (R1); waits are longest here,
+  which is where R4's h is set. I holds by R2 and Prop. 4.
+- **Deep.** Î is large. Waits shrink as Î^(β−1): slower than with fixed
+  prices, but still toward Prop. 1's one-tap state, and only β = 1 would
+  hold them level, which Prop. 2 rules out. This is Prop. 5's trade-off
+  seen from below the ceiling; the ceilings bound Î, so the collapse is
+  partial and β sets how far it goes. W'/W is unchanged (Prop. 4), so
+  investing stays worth it. Whether late tiers feel flat is where β's
+  playtest setting should look (review 1 KK3).
+- **After neglect.** m_i sagged: income fell and every wait grew by the
+  factor 1/m̄, but W'/W is unchanged (Prop. 4), so investment is still
+  worth it, and a review restores income without changing any price
+  (Prop. 3). It feels slower, not punished.
 - **After absence.** Coins piled up, so W = 0 for many goals: buying them is
   the interaction. If the pile exceeds everything open, the player is at
   the ceiling (part 2).
@@ -171,22 +216,33 @@ study day; neither is fixed by any objective the project has stated. They
 are playtest parameters, labelled as stopgaps like note 76's cadence and
 prices, with the constraint 0 ≤ β < 1 and the rules above. No research ask
 is built: the ask construction stops at A2, because the objective that
-would weigh incentive strength against time at the ceiling is not given
-(docs/research-asks.md).
+would weigh incentive strength against time at the ceiling is not given.
+The trail is the draft `docs/ask-drafts/coin-incentive-strength.json` (A1
+stored; `ask.py set … A2` refused with the A2 exit, the objective having
+no source). That missing objective is itself the pending decision, and it
+belongs with the economy row's open question in CLAUDE.md, the pacing
+question note 14 leaves "unposed until a playtest": β and the threshold
+spacing are set at that playtest, as recorded stopgaps (review 1 LL3).
 
 ## 5. The standard approaches, checked
 
 - **Geometric costs against production** (Pecorella, "The Math of Idle
-  Games", parts I–III, Kongregate, 2016; Cookie Clicker's 1.15 cost growth
-  per building is the familiar instance). Whether waits grow or shrink is
+  Games", Part I, 13 October 2016, and Part II, 14 December 2016, Game
+  Developer, from Kongregate's blog). Part I: "idle games are a seesaw
+  between production rates and costs", with costs growing exponentially
+  while production grows at a linear or polynomial rate, until the wait for
+  the next generator "gets prohibitively long"; its example cost growth is
+  AdVenture Capitalist's 1.07 per purchase. Whether waits grow or shrink is
   decided by comparing the growth of costs with the growth of production.
   R1 and R2 move that geometric growth into the price index. Taken alone, it keeps
   waits steady only on the designer's intended path, not off it (neglect,
   absence), which Prop. 4 adds.
 - **Milestone multipliers** (a large factor at certain levels). They are
   multiplicative investments and fit R2 if their levels are L-gated.
-- **Prestige** (reset side progress for a permanent multiplier). It exists
-  to escape the stagnation of unbounded geometric costs. Here ceilings stop
+- **Prestige** (Pecorella Part I: "a reset … gaining … persistent
+  multipliers to accelerate the next time through", placed "once things
+  really start to slow down"). It exists to escape the stagnation of
+  unbounded geometric costs. Here ceilings stop
   progress before stagnation, and learning reopens it, so learning plays
   prestige's role. A reset would also have to be voluntary to respect D5,
   and its multiplier would let side progress grow without learning, against
@@ -200,6 +256,15 @@ would weigh incentive strength against time at the ceiling is not given
   Games", CHI 2018). Idle games are built around waiting as the
   interaction. Note 76 constrains the waiting so that learning, not idling,
   is what ends the long waits; this note keeps the short waits short.
+
+## 5a. What the player must see
+
+Under R1, buying an upgrade raises every goal's price by k^β. A player who
+sees a goal's price jump will read it as a penalty unless the screen says
+what it buys (principle 13; review 1, common-sense look). So the buy
+button of every investment shows the wait to the goal it is aimed at
+before and after the purchase, W and W', and a ceiling says which learning
+reopens what.
 
 ## 6. What this cannot enforce
 
