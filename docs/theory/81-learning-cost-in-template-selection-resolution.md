@@ -1,6 +1,6 @@
 # 81. Learning cost in template selection: time before practice
 
-**Status:** research (Claude, 2026-11-26); in progress. Governs: whether and where note 15 §7.18 rule 11 counts the interface rules a player must learn (notes 78 §6, 79 §6, 80 §3.3). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/81-learning-cost-review-1.md) (JJ1–JJ3), awaiting re-review. Governs: whether and where note 15 §7.18 rule 11 counts the interface rules a player must learn (notes 78 §6, 79 §6, 80 §3.3). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-11-26. Claude's research. Procedure only. Opened from note 80
 §3.3. Notes 78 §6 item 4 and 79 §6 point here for time before practice.
@@ -65,72 +65,71 @@ existing criterion makes, and it replaces an arbitrary order with one
 grounded in study time. It is the least-change placement, and the only
 one the source supports.
 
-**What is counted, computably.** A player learns one identification rule
-for each response carrier on an item's screen: which board, tray, option
-set or field takes which act. A carrier shared by several step types is
-one rule. A carrier's place on the method's own object (a chart cell) is
-the skill's knowledge, not an interface rule, and is not counted. So the
-count is:
+**What is counted, computably (review 1 JJ1).** The source counts rules
+a learner must acquire, and a rule learned once is not learned again in
+the next family. A player learns one identification rule per response
+carrier: which board, tray, option set or field takes which act. A
+carrier shared by several step types is one rule, and so is a carrier
+that appears in many families. A carrier's place on the method's own
+object (a chart cell) is the skill's knowledge, not an interface rule. So
+the count is over the whole build:
 
-> **C(f)** = the number of distinct response carriers in family f's
-> selected layout: each board, each tray, each option set, each field.
+> **C** = the number of distinct response carriers in the selected
+> build, each board, tray, option set and field counted once, however
+> many families show it.
 
-It is read off the build record, which already lists the carriers per
-family (the canvas report, note 80 FF3), so it is a construction (note
-56). The criterion has the same form as rule 11's other per-family
-counts: the **smallest maximum over families of C(f)**.
+It is read off the build record (note 56). An earlier draft counted the
+carriers on one family's screen and took the maximum over families. That
+measures screen clutter, which the source does not speak to, and it
+counts a board learned once in every family that shows it. It is
+withdrawn.
 
-**The carry case.** In `add_multi` the board build shows the `add.fact`
-board, the `pv.ones` board, the `pv.tens` board and the carry decision's
-options: C = 4. The tray build shows the `add.fact` board, one tray (for
-`pv.ones` and `pv.tens`) and the options: C = 3. The two builds are tied
-up to this criterion only if `pv.tens` can take the tray, and rule 6
-(note 80) makes the tray infeasible for `pv.tens`. So the joint
+**The carry case.** Rule 6 keeps `pv.tens` on its board, so the
 comparison is between:
 
-- (a) boards for both, C = 4;
-- (b) tray for `pv.ones` and board for `pv.tens`, C = 4 (`add.fact`
-  board, tray, `pv.tens` board, options).
+- (a) boards for `pv.ones` and `pv.tens`: two identification rules, one
+  for each board;
+- (b) the tray for `pv.ones` and the board for `pv.tens`: one rule, the
+  `pv.tens` board. The tray is in the build anyway, because the zero
+  types take it in 12 families (note 80 §3), so `pv.ones` joining it adds
+  no carrier.
 
-These tie again. The criterion does not reach the carry case while rule
-6 holds `pv.tens` on its board. Rule 6 gives the board to `pv.tens`
-because, at r = 2, its two-detent board is searched faster than a ten-
-tile tray. That is a time term the box prices, and it outranks a
-learning term the box does not.
+C is smaller for (b), so the criterion separates the two builds that
+rule 6 leaves tied, and **`pv.ones` takes the tray**. On a single
+family's screen the two can look alike (in `add_multi` both show 4
+carriers), but that per-family claim is not what C counts (review 1 JJ2).
+
+In 47 + 38 the child drops a 5 tile into the answer cell and drags 15
+onto the two-detent carry board. That is half of what a teacher would
+draw. The carry stays a board because rule 6 prices its two-detent
+search as faster, a time advantage the box does price.
 
 ## 4. Result
 
 1. **Proposed rule 7.** As the last criterion of rule 11, before the
-   canonical tie-break: the smallest maximum over families of C(f), the
-   number of distinct response carriers in a family's selected layout.
-2. **The carry case is not changed by it.** Rule 6 keeps `pv.tens` on
-   its board, and then `pv.ones` ties at C = 4 either way. "Write the 5,
-   carry the 1" stays as two boards. That follows from the time
-   advantage of a two-detent carry board, which the durations box
-   prices. Overriding it would need a learning cost per rule for
-   children, set against the commit time saved. No repo source gives
-   that cost.
-3. **Whether to ask for that cost.** It would be an ask with an objective
-   (study minutes), a model (the durations box plus a per-rule learning
-   time), and one unknown, the per-rule learning time for 9- to 10-year-
-   olds. Its cut is derived from rule 6's time difference, (11 − n_t − r)
-   inspected items times the slope per commit, against one rule's
-   learning time spread over the commits of a course. I started it
-   with `procedure/ask.py` (`docs/ask-drafts/carry-learning-cost.json`).
-   It exits at A2. The operating point, the number of carrying-column
-   commits a player makes over the grade 4 course, has no source. It
-   comes from the course the planner runs on the grade 4 DAG, and the
-   DAG and durations stages have not run. Per commit, the tray build
-   inspects 6 more items in a carrying column (−1 for `pv.ones`, +7 for
-   `pv.tens`), 0.12 to 0.6 s at the declared slopes. Against one fewer
-   rule to learn, the break-even is that rule's learning time divided by
-   that loss, so the decision turns on the course's count. The ask
-   resumes at A2 once the planner can count it.
-4. **Where rule 7 does act.** Any tie the existing criteria leave between
-   builds with different carrier counts, for example a tray against
-   boards for types with r = 10 that share a family's tray.
+   canonical tie-break: the smallest C, the number of distinct response
+   carriers in the whole build.
+2. **The carry case under it:** `pv.ones` on the tray, `pv.tens` on its
+   board.
+3. **An optional ask (review 1 JJ3).** A learning time per rule for 9- to
+   10-year-olds is needed only to place the criterion above rule 6, so
+   that learning cost could outweigh `pv.tens`'s commit-time advantage
+   and put the carry digit on the tray too. It is optional. It makes
+   sense only if the project wants that. I started it with
+   `procedure/ask.py` (`docs/ask-drafts/carry-learning-cost.json`), and
+   it exits at A2. Its operating point is the number of carrying-column
+   commits over the grade 4 course. That number is computed from the
+   course plan, not asked, and the DAG and durations stages that give it
+   have not run. Per carrying column, the tray build would inspect 6 more
+   items (−1 for `pv.ones`, +7 for `pv.tens`), 0.12 to 0.6 s at the
+   declared slopes. So the one unknown would be the per-rule learning
+   time. The tie-break trail for (a) against (b) is
+   `docs/ask-drafts/carrier-per-act.json`, relabelled to the options A4
+   compared.
+4. **Where else rule 7 acts.** Any tie the existing criteria leave
+   between builds with different carrier counts.
 
 ## 5. Status
 
-Ready for review: proposed rule 7 and its placement (§3), and the carry
-case's outcome under it (§4).
+Ready for re-review: proposed rule 7, counted over the build (§3), and
+the carry case under it, with `pv.ones` on the tray (§4).
