@@ -65,7 +65,10 @@ goes back to the tray and commits nothing. A filled cell is not refilled,
 because the commit is final.
 
 **Field templates** (typed, committed with enter): number-field,
-chart-field (one digit per place), fraction-field, decimal-field,
+chart-field (one digit per place, its places labelled ones, tens, hundreds,
+thousands, ten-thousands, hundred-thousands, millions, lowest first: the words
+the stored reasons use, `tools/teacher.py` `PLACE`; the chart layout draws the
+same labels as its column headings, note 79 §3), fraction-field, decimal-field,
 count-unit-field, pair-field, equation-field, relation-field (a relation
 word and its quantities in role boxes), answer-field (one box per part of
 the answer), word-field.

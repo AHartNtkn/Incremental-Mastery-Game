@@ -269,14 +269,14 @@ Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
 
 Tools (procedure/owners.json):
 
-- `pipeline`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `pipeline`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/pipeline-review-11.md): ['procedure/pipeline.py', 'procedure/tests/test_pipeline.py'].
 - `ask-builder`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `theory-notes`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `decisions`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `procedure-p`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `grade4-tools`: partial; builder assigned, reviewer none; no review recorded.
 - `book1-tools`: partial; builder assigned, reviewer none; no review recorded.
-- `book1-translate`: missing; builder none, reviewer none; no review recorded.
+- `book1-translate`: missing; builder assigned, reviewer assigned; no review recorded.
 - `item-compiler`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/item-compiler-and-gates-review-3.md).
 - `session`: partial; builder assigned, reviewer none; no review recorded.
 - `gates`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/item-compiler-and-gates-review-3.md).

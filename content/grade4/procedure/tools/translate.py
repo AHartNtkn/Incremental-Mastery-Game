@@ -17,6 +17,7 @@ sys.path.insert(0, str(HERE))
 import productions as P  # noqa: E402
 sys.path.insert(0, str(HERE / "tools"))
 import chart as CH  # noqa: E402
+from teacher import PLACE as _PLACE  # noqa: E402
 
 # ---------------------------------------------------------------- the instrument (rule 6)
 CANVAS = {"width": 1280, "height": 720, "unit": "CSS px", "pointer": "mouse"}
@@ -55,7 +56,10 @@ CONVENTIONS = {
     },
     "field_templates": {
         "number-field": {"language": f"whole numbers written with at most {DIGITS} digits", "editor": "keypad 0-9, backspace, enter", "parse": "integer"},
-        "chart-field": {"language": "one digit 0-9 in each place of the chart", "editor": "keypad per cell, enter", "parse": "digits, lowest place first"},
+        # the place labels are part of the declared chart (note 79 §3), lowest place first, in the words the
+        # stored reasons use (tools/teacher.py PLACE)
+        "chart-field": {"language": "one digit 0-9 in each place of the chart", "editor": "keypad per cell, enter", "parse": "digits, lowest place first",
+                        "places": list(_PLACE)},
         "fraction-field": {"language": f"numerator over denominator, each at most {DIGITS} digits", "editor": "keypad per box, enter", "parse": "[n, d]"},
         "decimal-field": {"language": "0 or more digits, a point, one or two digits", "editor": "keypad with point, enter", "parse": "decimal string"},
         "count-unit-field": {"language": f"a count of at most {DIGITS} digits and the unit word tenths or hundredths", "editor": "keypad and two unit keys", "parse": "[n, unit]"},
