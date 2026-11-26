@@ -344,7 +344,8 @@ evaluated against those requirements:
 
 **Collected node-days.** For each learned node i let f_i(t) be the
 scheduler's own node recall: the product of its units' recalls, exactly as
-`nodeInt` in `game/src/core/value.ts` integrates it, undiscounted. Node i's
+`nodeInt` in `game/src/core/value.ts` integrates it, undiscounted (implemented by
+`nodeDayFlat` in that file, the planner's undiscounted daily node integral, which `rDayFlat` also calls). Node i's
 node-days accrue continuously and are **collected** at the day stamp of any
 day on which a task practised one of its units (a review of it, a review or
 lesson of a node containing it, its own lesson). L(t) is the total

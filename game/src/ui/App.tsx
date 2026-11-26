@@ -11,6 +11,7 @@ import { Town, plotPositions, wonderPosition, type Bubble, type PlotView } from 
 import { Card, inspiration } from "./Card";
 import { BuildingCoins, CoinHud, coins, flourishOf } from "./CoinShop";
 import type { CoinItem } from "../core/coins";
+import { COIN_LADDER_FACTOR } from "../core/constants.generated";
 import { countdown, dayBar, inflowForecast, researchBar, untilRipe } from "./clock";
 
 const saveKey = (pkg: ContentPackage) => `mastery-town:${pkg.dag.subject}`;
@@ -144,7 +145,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
 
   const buyCoin = (item: CoinItem) => {
     setG((x) => buyCoins(x, nodes, item));
-    setGain({ text: item.kind === "flourish" ? flourishOf(item.level).icon : item.kind === "open" ? "🏭" : "🏭 ×2", k: Date.now() });
+    setGain({ text: item.kind === "flourish" ? flourishOf(item.level).icon : item.kind === "open" ? "🏭" : `🏭 ×${COIN_LADDER_FACTOR}`, k: Date.now() });
   };
 
   const peekText = (id: string) => {

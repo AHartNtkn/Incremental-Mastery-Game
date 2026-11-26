@@ -8,7 +8,7 @@ import { DAY_MS, nowLattice, type GameState } from "../core/game";
 import {
   buildingIncome, income, investmentWaits, price, threshold, unlocked, type CoinItem,
 } from "../core/coins";
-import { COIN_FLOURISH_LEVELS } from "../core/constants.generated";
+import { COIN_FLOURISH_LEVELS, COIN_LADDER_FACTOR } from "../core/constants.generated";
 import type { Node } from "../content/schema";
 import { countdown } from "./clock";
 
@@ -30,7 +30,7 @@ const wait = (days: number) => (days === 0 ? "now" : Number.isFinite(days) ? cou
 
 function label(item: CoinItem, g: GameState): string {
   if (item.kind === "open") return "🏭 Open the workshop";
-  if (item.kind === "workshop") return `🏭 Workshops ×2 (level ${g.coins.level + 1})`;
+  if (item.kind === "workshop") return `🏭 Workshops ×${COIN_LADDER_FACTOR} (level ${g.coins.level + 1})`;
   const f = flourishOf(item.level);
   return `${f.icon} ${f.name}`;
 }
@@ -45,7 +45,7 @@ export function BuyButton({ g, nodes, item, onBuy }: { g: GameState; nodes: Node
     return (
       <button className="buy locked" disabled>
         <span>{label(item, g)}</span>
-        <small>{`🔒 ${need.toLocaleString()} more ${KNOWLEDGE}`}</small>
+        <small>{`🔒 ${need.toLocaleString()} more ${KNOWLEDGE}, from research and lessons on any building`}</small>
       </button>
     );
   }

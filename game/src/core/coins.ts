@@ -117,9 +117,17 @@ export const threshold = (item: CoinItem, c: Coins) => {
   return j === 0 ? 0 : COIN_THRESHOLD_FIRST * Math.pow(COIN_THRESHOLD_RATIO, j - 1);
 };
 
+/** An investment's base: COIN_INVEST_BASE · ln f / ln k for the factor f it multiplies Î by (note 84 R6).
+ *  A workshop level multiplies by k; an opening by (n + 1)/n with n open, and the town's first is free (Î = 0, R1). */
+function investBase(item: CoinItem, c: Coins): number {
+  if (item.kind === "workshop") return COIN_INVEST_BASE;
+  const n = c.open.length;
+  return n === 0 ? 0 : (COIN_INVEST_BASE * Math.log1p(1 / n)) / Math.log(COIN_LADDER_FACTOR);
+}
+
 /** An item's price now: its base times Î^β (note 82 R1). */
 export function price(item: CoinItem, c: Coins): number {
-  const base = item.kind === "flourish" ? COIN_GOAL_BASE * Math.pow(COIN_GOAL_LADDER_RATIO, item.level - 1) : COIN_INVEST_BASE;
+  const base = item.kind === "flourish" ? COIN_GOAL_BASE * Math.pow(COIN_GOAL_LADDER_RATIO, item.level - 1) : investBase(item, c);
   return base * Math.pow(priceIndex(c), COIN_PRICE_EXPONENT);
 }
 
