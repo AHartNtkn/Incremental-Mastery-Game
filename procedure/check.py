@@ -102,10 +102,12 @@ class Checker:
     # ---- step 1: the domain (note 39 S4)
     def domain(self):
         d = self.proc / "domain"
+        missing = False
         for f in ("sources.csv", "items.csv", "families.json"):
             if not (d / f).exists():
                 self.fail(f"Sample: {d / f} is missing (note 39 S4: the domain is stored before any trace)")
-        if self.errors:
+                missing = True
+        if missing:   # only this step's own findings stop it (procedure-p review 1 F1)
             return {}
         fams = json.loads((d / "families.json").read_text())
         fams = {f["id"]: f for f in fams}

@@ -121,6 +121,15 @@ class PlantedViolations(unittest.TestCase):
         self.prod_edit('"u.carry": [["number"]]', '"u.carry": [["digit"]]')   # s3 gives it 12
         self.assertFails("do not fit the port sorts of 'u.carry'")
 
+    def test_port_finding_keeps_the_rest_of_the_check(self):
+        # procedure-p review 1 F1: a port finding emptied the domain, so no trace was replayed
+        self.prod_edit('"u.write_ones": [["number"]]', '"u.write_ones": [["tally"]]')
+        self.edit("bank/p1.json", lambda d: d["traces"][0]["steps"][1].update(result=3))
+        e = self.errs()
+        self.assertTrue(any("not in SORTS" in x for x in e), e)
+        self.assertTrue(any("does not follow from its inputs" in x for x in e), e)
+        self.assertFalse(any("names no family" in x for x in e), e)
+
     def test_port_sort_undeclared(self):
         self.prod_edit('"u.write_ones": [["number"]]', '"u.write_ones": [["tally"]]')
         self.assertFails("port sort 'tally' is not in SORTS")

@@ -30,6 +30,7 @@ valid artefact; it never writes a partial or failing one.
 import importlib.util, itertools, json, pathlib
 
 ROLES_NEVER_MERGED = {"execute", "infer", "recognize"}
+ROLES_MERGEABLE = {"choose", "scope"}   # §7.17 item 2: only choices and scopes merge
 
 
 class ConstructionError(Exception):
@@ -243,8 +244,9 @@ def split(rws, P, merges=()):
                 raise ConstructionError(f"Split: step type {s} is in two merges ({seen[s]}, {a})")
             seen[s] = a
         roles = {P.PRODUCTIONS.get(s, {}).get("role") for s in steps}
-        if roles & ROLES_NEVER_MERGED:
-            raise ConstructionError(f"Split: merge {a} merges an execution, inference or recognition (§7.15 item 9, §7.17 item 2)")
+        if roles - ROLES_MERGEABLE:
+            raise ConstructionError(f"Split: merge {a} merges a step whose role is not choose or scope "
+                                    f"({sorted(map(str, roles - ROLES_MERGEABLE))}); only choices and scopes merge (§7.15 item 9, §7.17 item 2)")
         supports = {frozenset(r for r, ts in rws.items() if s in ts) for s in steps}
         if len(supports) > 1:
             raise ConstructionError(f"Split: merge {a} merges step types the bank already separates")
@@ -343,7 +345,7 @@ def _score(tys, lays):
     drags = sum(1 for c in tys.values() if c["mode"] == "drag")
     fields = sum(1 for c in tys.values() if c["mode"] == "entry")
     return (sum(l.get("auxiliary_families", 0) for l in lays.values()), -drags, fields,
-            -min(c["e"] for c in tys.values()),
+            -min((c["e"] for c in tys.values()), default=0),
             max((l.get("medium_commits", 0) for l in lays.values()), default=0),
             max((l.get("sentences", 0) for l in lays.values()), default=0),
             sum(l.get("cert_cost", 0) for l in lays.values()))
@@ -482,6 +484,11 @@ def cells_from_cuts(fam, cuts):
             raise ConstructionError(f"Translate: cuts for {k} must be strictly increasing")
         if vals is None:
             lo, hi = fam["params"][k]["range"]
+            if lo is not None and any(c <= lo for c in cs) or hi is not None and any(c > hi for c in cs):
+                raise ConstructionError(f"Translate: cut {cs} for {k} is not an inner value of its range [{lo}, {hi}] "
+                                        "(each cut starts a new cell, so lo < cut <= hi)")
+            if lo is None:
+                raise ConstructionError(f"Translate: {k} has no least value, so no cell has a least corner to represent it (§7.18 rule 12)")
             pts = [lo] + cs + [None]
             axes.append([(pts[i], (pts[i + 1] - 1) if pts[i + 1] is not None else hi) for i in range(len(pts) - 1)])
         else:
