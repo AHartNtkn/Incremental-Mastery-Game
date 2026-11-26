@@ -234,18 +234,47 @@ choice carries a real decision, the operation. Four carriers in
 `sub_multi` are the price of that, and the case is acceptable. The one
 avoidable piece is the tray shown for a single `pv.all_zero` digit.
 
-### 3.3 What remains
+### 3.3 What remains: two boards to write 5 and carry 1
 
-**Two boards to write 5 and carry 1.** In a column that carries, the
-child drags 15 onto the `pv.ones` board and again onto the `pv.tens`
-board. By hand they write two digits in two places, and the tray build
-draws exactly that. Rule 6 ties `pv.ones` and makes `pv.tens` a board.
-What would separate them is a criterion that counts response carriers
-per act, or that prices locating a carrier differently from locating a
-value. A source is sought next (§5). If none settles it, the question
-becomes a research ask built by `procedure/ask.py`. Its pending decision
-is tray against board for `pv.ones` and `pv.tens`, and its status quo is
-boards for both.
+In a column that carries, the child drags 15 onto the `pv.ones` board
+and again onto the `pv.tens` board. By hand they write two digits in two
+places, which is what the tray build draws. Rule 6 ties `pv.ones` and
+makes `pv.tens` a board.
+
+**The ask construction stops.** I started the ask with `procedure/ask.py`
+(A1: tray against board for `pv.ones` and `pv.tens`; status quo, boards).
+A2 needs the binding objective, which for template selection is rule
+11's order with proposed rule 6, under the durations box. A4 then
+evaluates both options under it and finds a **tie**. That is the exit
+"infinite_or_tie": no ask can separate options that the binding
+objective ranks equal, so research is written instead. The draft was
+discarded unsent.
+
+**What would separate them is a criterion rule 11 does not have:
+learning cost, or time before practice.** Notes 78 §6 item 4 and 79 §6
+already list it as open. A source prices it. In cognitive complexity
+theory, training time grows roughly linearly with the number of new
+production rules the user must learn (Bovair, Kieras & Polson 1990, "The
+acquisition and performance of text-editing skill: a cognitive
+complexity analysis", *Human-Computer Interaction* 5(1)). Counted that
+way:
+
+- the board build adds an interface rule per board type, "the `pv.ones`
+  result goes on this board, the carry on that one". That knowledge is
+  in no trace;
+- the tray build's cell choice (answer row against carry row) is the
+  written method's own knowledge, which the trace's reasons name, plus
+  one tray rule shared by every tray type.
+
+So under that source the tray costs fewer new interface rules wherever
+the family has two or more tray-feasible types, or `pv.ones` with
+`pv.tens`. This is the right route. But it is a new criterion in rule
+11 (where in the order, and how to count rules), not a reading of the
+present rules. It belongs with "time before practice" as one research
+question, and that question now has a source to work from.
+
+**Until it settles,** the sourced rules give boards for `pv.ones` and
+`pv.tens`, by rule 11's tie-break, and that is what grade 4 builds.
 
 ## 4. Status
 
@@ -253,4 +282,6 @@ In progress. The tray takes a chart cell's language 0–9, which removes
 the typed 0. `pv.add_ten` and `pv.digit_up` keep their boards. Proposed
 rule 6 (drag against drag, on a worst-case bound) gives boards for both
 `pv.ones` and `pv.tens`. `sub_multi` is acceptable under rule 7(d). The
-open case is "write the 5, carry the 1" (§3.3).
+open case, "write the 5, carry the 1", reduces to a learning-cost
+criterion for rule 11, which Bovair, Kieras & Polson (1990) can price
+(§3.3). The ask construction stops at a tie.
