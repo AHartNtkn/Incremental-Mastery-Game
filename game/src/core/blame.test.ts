@@ -5,7 +5,7 @@ import type { Node } from "../content/schema";
 
 const node = { id: "n", unit: "col.add", components: ["col.add", "add.fact", "pv.ones", "pv.tens"] } as unknown as Node;
 const entry = (unit: string, ok: boolean, unscored = false) =>
-  ({ accepted: true, unit, verdict: { ok }, unscored } as unknown as LogEntry);
+  ({ accepted: true, unit, verdict: { ok }, right: ok, unscored } as unknown as LogEntry);
 
 describe("blame after a wrong commit (note 79 §2.2)", () => {
   it("fails only the wrong commit when later acts are graded right on their actual inputs", () => {
