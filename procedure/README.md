@@ -106,7 +106,7 @@ command's output is written there) and `"requires": ["<program>"]`.
 | `python3 procedure/verify.py [--commit] [--full]` | The small checker: outputs equal their stage's last run, kernel hashes blessed; `--full` rebuilds in a clean export and compares |
 | `python3 procedure/pipeline.py tools` | Each tool of `owners.json`: status, builder, reviewer, whether its review covers its current files |
 | `python3 procedure/pipeline.py review-tool <tool> --verdict pass\|fail --file <review> --by '<reviewer>'` | Binds the named reviewer's verdict to the hashes of the tool's files (W8) |
-| `python3 procedure/pipeline.py status --write-claude` | Regenerates the status block in CLAUDE.md (run, adopt and reviews also do) |
+| `python3 procedure/pipeline.py status --write` | Regenerates docs/status.md, the status of every pipeline and tool (run, adopt and reviews also do; note 87 R6) |
 | `python3 procedure/pipeline.py classify <class> <glob> --because '<new heading>'` | Adds a glob to a kernel class |
 | `python3 procedure/ask.py new\|next\|set\|render\|send\|grade` | Builds a research ask by A1–A7 of `docs/research-asks.md`; `send` also writes the researchers' snapshot; `grade` files an answered ask in the grade table (C and D need the amended step) |
 | `python3 procedure/note.py new <slug> --title … --section … --governs … [--kind …\|--resolves NN]` | The one allocator of theory-note numbers: skeleton, index row, counter |
@@ -119,7 +119,7 @@ command's output is written there) and `"requires": ["<program>"]`.
 declared outputs, ledgers, `kernel.json`, `tool-reviews.json` and ask drafts;
 refuses creating a numbered theory note other than by `note.py` or `ask.py
 send`; refuses hand changes to the index counter, a decisions.md heading, the
-grade table's rows and CLAUDE.md's status block. It binds only sessions
+grade table's rows and docs/status.md's status block. It binds only sessions
 started in the repository. The commit gate is git's own: `githooks/`
 (installed by every procedure tool through `core.hooksPath`) runs
 `hooks/git_gate.py`, which verifies the staged tree at commit and merge with

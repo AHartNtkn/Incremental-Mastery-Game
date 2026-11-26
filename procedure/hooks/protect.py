@@ -10,7 +10,7 @@ Edit, Write, MultiEdit, NotebookEdit:
     only by procedure/pipeline.py);
   - refuses creating a numbered theory note (docs/theory/NN-*.md) and changing the index's "Next free
     number" (procedure/note.py new, or ask.py send, allocate numbers);
-  - refuses changing the generated status block of CLAUDE.md (pipeline.py status --write-claude), a
+  - refuses changing the generated status block of docs/status.md (pipeline.py status --write), a
     research-ask grade row of docs/reviews/research-question-quality.md (ask.py grade), and an
     added, changed or removed docs/decisions.md heading (entries: procedure/decide.py add);
   - refuses editing a research-ask draft (docs/ask-drafts/*.json: ask.py set) and creating a research ask (docs/theory/NN-open-problem-*.md): asks are made only by
@@ -57,8 +57,8 @@ def regions(text, pattern):
 GENERATED = [
     ("docs/theory/README.md", r"Next free number: \*\*\d+\*\*",
      "the counter moves only when a number is allocated: python3 procedure/note.py new <slug> ... (or ask.py send)"),
-    ("CLAUDE.md", r"<!-- status:begin.*?<!-- status:end -->",
-     "the block is generated: python3 procedure/pipeline.py status --write-claude (run, adopt and review also refresh it)"),
+    ("docs/status.md", r"<!-- status:begin.*?<!-- status:end -->",
+     "the block is generated: python3 procedure/pipeline.py status --write (run, adopt and review also refresh it)"),
     ("docs/reviews/research-question-quality.md", r"^\| [A-D] \| .*$",
      "the grade table is written by: python3 procedure/ask.py grade <note> --grade A-D [--amends <changed step file>]"),
 ]

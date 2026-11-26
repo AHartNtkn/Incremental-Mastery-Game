@@ -9,7 +9,7 @@ what each read and wrote, and show where the work stands.
     python3 procedure/pipeline.py review <subject> <review> --verdict pass|fail --file <review file> --by '<thread>'
     python3 procedure/pipeline.py tools                      # each tool: status, builder, reviewer, review state
     python3 procedure/pipeline.py review-tool <tool> --verdict pass|fail --file <review> --by '<reviewer thread>'
-    python3 procedure/pipeline.py status --write-claude      # regenerate the status block in CLAUDE.md
+    python3 procedure/pipeline.py status --write             # regenerate docs/status.md
     python3 procedure/pipeline.py bless <path> --because '<decisions.md heading or file>'   [--remove]
     python3 procedure/pipeline.py classify <class> <glob> --because '<decisions.md heading new in this commit>' [--remove]
 
@@ -132,7 +132,7 @@ def run(subject, target, force=False):
                 out.write_text(r.stdout)
         after = snapshot(base)
         changed = sorted(p for p in set(before) | set(after) if before.get(p) != after.get(p))
-        stray = [p for p in changed if not V.owns(base, st, p) and p not in (V.rel(ledger_path(subject)), "CLAUDE.md")]
+        stray = [p for p in changed if not V.owns(base, st, p) and p not in (V.rel(ledger_path(subject)), V.STATUS)]
         if stray:
             # pipeline review 14: a change outside the stage's outputs may be the tool's or anyone's edit made
             # meanwhile, so it is listed, never undone (as for preview); a stage does not run alongside edits
@@ -258,38 +258,42 @@ Yes. | No. <why, in a few sentences: would a careful teacher and a careful desig
 
 
 def look_errors(text, verdict, review_file):
-    """What keeps a look from counting: no rendered image, an image already committed before this review, an
-    image with no description of what was seen, no yes or no on pride, or 'No' with a pass."""
+    """What keeps a look from counting: no rendered image on file, an image with no description of what was
+    seen, no yes or no on pride, or 'No' with a pass. Returns (errors, {image: sha256}, warnings): an image
+    that is not a PNG, JPEG or WebP by its signature, not under the review's folder, or a blob already in
+    HEAD is a warning printed and kept in the record, not a refusal (note 87 R5)."""
     import re
-    sec, errs = sections(text), []
+    sec, errs, warns = sections(text), [], []
     saw = sec.get(SEC_SAW, [])
     imgs = [(i, m.group(1)) for i, l in enumerate(saw) for m in re.finditer(r"!\[[^\]]*\]\(([^)\s]+)\)", l)]
-    if not imgs:
-        errs.append(f"'{SEC_SAW}' holds no rendered image (![...](path)): a look is of the thing rendered, not of its code")
     looked = {}
     here = (ROOT / review_file).parent.resolve()
     committed = None
     for k, (i, path) in enumerate(imgs):
         f = (here / path).resolve()
-        if here not in f.parents:  # pipeline review 10 F2: next to the review means under its folder
-            errs.append(f"{path}: not next to the review (save it under {V.rel(here)}/)")
+        if not f.is_file():
+            errs.append(f"{path}: no such file; save the screenshot and link it")
             continue
-        rel = V.rel(f)
-        head = f.read_bytes()[:12] if f.is_file() else b""
+        if here not in f.parents:
+            warns.append(f"{path}: not under the review's folder ({V.rel(here) if ROOT in here.parents or here == ROOT else here}/)")
+        head = f.read_bytes()[:12]
         if not any(head.startswith(m) for m in IMAGE_MAGIC) or not (head[:4] != b"RIFF" or head[8:12] == b"WEBP"):
-            # pipeline review 10 F1: an image file, by its signature, not by its name
-            errs.append(f"{path}: not an image file next to the review (PNG, JPEG or WebP)")
-            continue
-        if committed is None:  # pipeline review 10 F3: the content, not the path, must be new with this review
+            warns.append(f"{path}: not a PNG, JPEG or WebP by its signature")
+        if committed is None:
             tree = V.git("ls-tree", "-r", "HEAD") or ""
             committed = {l.split()[2] for l in tree.splitlines() if l.split()[1:2] == ["blob"]}
         if (V.git("hash-object", str(f)) or "").strip() in committed:
-            errs.append(f"{path} is already committed: render what is there now and save a new image with this review")
+            warns.append(f"{path}: the same image is already committed; is it of what is there now?")
         end = imgs[k + 1][0] if k + 1 < len(imgs) else len(saw)
         words = len(" ".join(re.sub(r"!\[[^\]]*\]\([^)]*\)", "", l) for l in saw[i:end]).split())
         if words < 12:
             errs.append(f"{path}: say what you saw in it, in at least a sentence or two ({words} words)")
-        looked[rel] = V.sha(f)
+        try:
+            looked[V.rel(f)] = V.sha(f)
+        except ValueError:
+            looked[str(f)] = V.sha(f)
+    if not looked and not any("no such file" in e for e in errs):
+        errs.append(f"'{SEC_SAW}' holds no rendered image (![...](path)): a look is of the thing rendered, not of its code")
     proud = " ".join(sec.get(SEC_PROUD, [])).strip()
     ans = proud.split()[0].strip(".,:;").lower() if proud else ""
     if ans not in ("yes", "no"):
@@ -298,7 +302,9 @@ def look_errors(text, verdict, review_file):
         errs.append(f"'{SEC_PROUD}': give the reason, not only {ans}")
     elif ans == "no" and verdict == "pass":
         errs.append("not proud of it is not accepted: a 'No' here is a fail")
-    return errs, looked
+    for w in warns:
+        print(f"look warning: {w}", file=sys.stderr)
+    return errs, looked, warns
 
 
 def review_form(subject, rid):
@@ -345,9 +351,9 @@ def review(subject, rid, verdict, file, by):
     if not (ROOT / file).is_file():
         sys.exit(f"{file}: the review must be a file in the repository")
     errs = review_form_errors(subject, rv, (ROOT / file).read_text(), verdict, {s["id"] for s in spec["stages"]})
-    looked = {}
+    looked, lwarn = {}, []
     if rv.get("look"):
-        le, looked = look_errors((ROOT / file).read_text(), verdict, file)
+        le, looked, lwarn = look_errors((ROOT / file).read_text(), verdict, file)
         errs += le
     if errs:
         sys.exit(f"{subject}/{rid}: not recorded (python3 procedure/pipeline.py review-form {subject} {rid}):\n  - "
@@ -360,7 +366,7 @@ def review(subject, rid, verdict, file, by):
             sys.exit(f"{subject}/{s} is {state}: a verdict binds to outputs the pipeline made; run it first")
     outs = sorted({p for s in rv["of"] for p in V.expand(base, stages[s]["outputs"])})
     led.setdefault("reviews", {})[rid] = {"verdict": verdict, "file": file, "by": by, "recorded": now(), "outputs": V.hashes(outs),
-                                          **({"looked": looked} if looked else {})}
+                                          **({"looked": looked} if looked else {}), **({"look_warnings": lwarn} if lwarn else {})}
     write_json(ledger_path(subject), led)
     print(f"{subject}/{rid}: {verdict} recorded against {len(outs)} outputs")
     refresh_block()
@@ -416,9 +422,9 @@ def review_tool(tid, verdict, file, by):
         sys.exit(f"{tid}: the builder cannot review its own tool (W8)")
     if not (ROOT / file).is_file():
         sys.exit(f"{file}: the review must be a file in the repository")
-    looked = {}
+    looked, lwarn = {}, []
     if t.get("look"):
-        errs, looked = look_errors((ROOT / file).read_text(), verdict, file)
+        errs, looked, lwarn = look_errors((ROOT / file).read_text(), verdict, file)
         if errs:
             sys.exit(f"{tid}: not recorded; owners.json asks this tool's reviews to look at what the player sees:\n  - "
                      + "\n  - ".join(errs) + "\n\nThe form:\n\n" + LOOK_FORM)
@@ -431,31 +437,23 @@ def review_tool(tid, verdict, file, by):
         sys.exit(f"{tid}: {unblessed[:3]} changed since blessed; a verdict binds to blessed files")
     recs = V.tool_reviews()
     recs[tid] = {"verdict": verdict, "file": file, "by": by, "recorded": now(), "files": V.hashes(files),
-                 **({"looked": looked} if looked else {})}
+                 **({"looked": looked} if looked else {}), **({"look_warnings": lwarn} if lwarn else {})}
     write_json(ROOT / V.TOOL_REVIEWS, recs)
     print(f"{tid}: {verdict} recorded against {len(files)} files")
     refresh_block()
 
 
 def refresh_block(force=False):
-    """Rewrite CLAUDE.md's generated status block, if it has one (or force: append it to 'Status of the work')."""
-    p = ROOT / "CLAUDE.md"
-    if not p.is_file():
+    """Rewrite docs/status.md, the generated status of every pipeline and tool (note 87 R6), when it exists
+    (or force: create it)."""
+    p = ROOT / V.STATUS
+    if not (p.is_file() or force):
         return
-    text = p.read_text()
-    block = V.status_block()
-    if V.BLOCK.search(text):
-        new = V.BLOCK.sub(lambda m: block, text, count=1)
-    elif force:
-        h = text.index("## Status of the work")
-        nxt = text.find("\n## ", h + 1)
-        nxt = len(text) if nxt < 0 else nxt
-        new = text[:nxt].rstrip("\n") + "\n\n" + block + "\n" + text[nxt:]
-    else:
-        return
-    if new != text:
+    new = V.status_text()
+    if not p.is_file() or p.read_text() != new:
+        p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(new)
-        print("CLAUDE.md: status block regenerated")
+        print(f"{V.STATUS}: regenerated")
 
 
 def classify(cls, pattern, because, remove=False):
@@ -566,7 +564,7 @@ def main(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("status"); a.add_argument("subject", nargs="?")
-    a.add_argument("--write-claude", action="store_true", help="regenerate the status block in CLAUDE.md")
+    a.add_argument("--write", action="store_true", help="regenerate docs/status.md")
     sub.add_parser("tools")
     a = sub.add_parser("review-tool"); a.add_argument("tool")
     a.add_argument("--verdict", choices=["pass", "fail"], required=True); a.add_argument("--file", required=True)
@@ -585,7 +583,7 @@ def main(argv):
     a.add_argument("--because", required=True); a.add_argument("--remove", action="store_true")
     o = ap.parse_args(argv)
     if o.cmd == "status":
-        if o.write_claude:
+        if o.write:
             refresh_block(force=True)
             return
         for s in ([o.subject] if o.subject else V.subjects()):
