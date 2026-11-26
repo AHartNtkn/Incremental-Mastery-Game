@@ -38,3 +38,7 @@ I checked the tabulated values against the planner's own simulator (`applyDay`'s
 **F2. Measured grid error.** On the stub this is 0.01 to 0.04 node-days per leaf, matching note 75 §5's statement that the grid and truncation errors are uncertified. Candidates whose scores differ by less than that are ranked by the grid, not by Q. π's tie rule makes the default π's day, so this costs nothing against §4's gain bound. It is recorded as a measured, uncertified ε, not as a defect.
 
 No other finding.
+
+## Update: F1 taken (82994b77)
+
+The builder added a 40,000-day simulation of the basket rule to `relative-value.test.ts`. It is written out from the model's rules and shares neither μ_φ(r) nor c_φ. The test asserts that the simulated mean matches `relativeTable(...).g` within 1e-3. The Poisson test's comment now states what that test checks, and the commit corrects 17dcfc0's label. The new test passes, with 6 of 6 in the file. As the builder notes, g sits near the ceiling on the stub, so this oracle catches stationary-law errors only above about 1e-3. The tool's recorded files are unchanged, so the pass stands.
