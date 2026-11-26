@@ -1,6 +1,6 @@
 # 79. Where a column digit is committed, and what a mis-drop costs
 
-**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/79-column-digits-and-slips-review-1.md) (W1–W5) and [review 2](../reviews/theory/79-column-digits-and-slips-review-2.md) (X1–X3) and [review 3](../reviews/theory/79-column-digits-and-slips-review-3.md) (Y1–Y2) and [review 4](../reviews/theory/79-column-digits-and-slips-review-4.md) (Z1–Z2) and [review 5](../reviews/theory/79-column-digits-and-slips-review-5.md) (AA1–AA2) and [review 6](../reviews/theory/79-column-digits-and-slips-review-6.md) (BB1–BB2) and [review 7](../reviews/theory/79-column-digits-and-slips-review-7.md) (CC1–CC2) and [review 8](../reviews/theory/79-column-digits-and-slips-review-8.md) (DD1). The results in §§2–5 await re-review. Governs: the template and layout for a step whose product the written method writes at a place (note 15 §7.18 rules 8, 10, 11); the slip term s of drag against entry. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** adopted rule (decision 2026-11-26 "Column digits are committed at their chart cell; acts after a wrong commit are graded on their actual inputs"), after [review 1](../reviews/theory/79-column-digits-and-slips-review-1.md) (W1–W5) and [review 2](../reviews/theory/79-column-digits-and-slips-review-2.md) (X1–X3) and [review 3](../reviews/theory/79-column-digits-and-slips-review-3.md) (Y1–Y2) and [review 4](../reviews/theory/79-column-digits-and-slips-review-4.md) (Z1–Z2) and [review 5](../reviews/theory/79-column-digits-and-slips-review-5.md) (AA1–AA2) and [review 6](../reviews/theory/79-column-digits-and-slips-review-6.md) (BB1–BB2) and [review 7](../reviews/theory/79-column-digits-and-slips-review-7.md) (CC1–CC2) and [review 8](../reviews/theory/79-column-digits-and-slips-review-8.md) (DD1) and [review 9](../reviews/theory/79-column-digits-and-slips-review-9.md) (pass; EE1 applied). §6 stays open. Governs: the template and layout for a step whose product the written method writes at a place (note 15 §7.18 rules 8, 10, 11); the slip term s of drag against entry.
 
 2026-11-26. Claude's research. Procedure only. Opened from note 78 §8
 (review 5 U6) so that the two questions note 78 cannot settle have an
@@ -344,7 +344,17 @@ item the inputs an act can take are finite: given values, and the values
 of the item's trays and boards, which are R_T sets. So the subject's
 record stage evaluates `in_bounds` and `run` over those values and writes
 the table into the translation record, for the compiler to pass on
-(grade4-tools, item-compiler). Until that table exists, and until the
+(grade4-tools, item-compiler). **The table covers drag-carried inputs
+only (review 9 EE1).** A field accepts anything its language expresses,
+so once offers come from every legal binding, a wrong typed product can
+be the input of a later act. On the bank, products of entry-mode types
+are inputs of later steps 1,939 times in 79 families. For an act that
+can bind a typed product, the session needs `in_bounds` and `run` as
+code, for example generated from `productions.py` for the item compiler.
+The alternative is a declared bound on each field's language (rule 6)
+that makes the table finite. An input missing from the table is never
+defaulted either way: an in-bounds wrong value would be wrongly
+unscored, and an out-of-bounds one wrongly graded. Until one of these exists, and until the
 compiler makes offers from every legal binding (theory 69 §4), the
 actual inputs equal the trace's and `unscored` is always false. These are changes
 for their owners, the session tool and the game tool, and this note does

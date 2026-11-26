@@ -2120,6 +2120,17 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
     act requires establishing the relation; otherwise it is a declared
     transport. "Some wrong arrangement is rejected" is not a valid test
     (§4).
+    *Applied by [note 79](79-column-digits-and-slips-resolution.md)
+    (adopted 2026-11-26): where a trace writes numbers into a chart
+    (`pv.split`) and reads the answer off it (`pv.compose`), each
+    product with a computed place goes in a chart cell whose row and
+    count per column are maxima over the certified Θ, drawn from the
+    start; types whose every occurrence has a cell take one shared tray
+    (tile-to-cell, decoded by the cell); an answer cell waiting on a
+    carry decision takes the gesture of the committed outcome. In a
+    test, acts after any wrong commit stay available, unscored when
+    their inputs are out of bounds and graded on their actual inputs
+    otherwise (resolution of problem 38 §3).*
 11. **Selecting the build, jointly.** Families sharing a step type share its
     template (rule 7d), so choose over joint tuples, not family by family,
     unless the joint selection is checked directly. Feasibility first: rules
