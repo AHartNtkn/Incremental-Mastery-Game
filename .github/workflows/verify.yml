@@ -1,0 +1,38 @@
+# The gate that does not depend on a clone's hooks (tool review 2 of pipeline, R1; note 66 §4).
+# Every push to main is verified twice:
+#   1. with the verifier as it was before the push, --commit against the commit before the push
+#      (the same judgment as procedure/githooks/pre-push, for pushes made where no hook ran);
+#   2. with procedure/verify.py --full: every recorded stage rebuilt in a clean export and compared.
+# A failure marks the pushed commit red; it cannot unpush it (residual, stated in decisions.md).
+name: verify
+on:
+  push:
+    branches: [main]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install the interfaces' packages (the interfaces and gates stages run npm)
+        run: npm ci --prefix interfaces
+      - name: Verify the push with the verifier from before it
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null \
+             && git show "$BEFORE:procedure/verify.py" > "$RUNNER_TEMP/verify_before.py" 2>/dev/null; then
+            VERIFY_BASE="$BEFORE" python3 - --commit < "$RUNNER_TEMP/verify_before.py"
+          else
+            VERIFY_BASE="HEAD^" python3 procedure/verify.py --commit
+          fi
+      - name: Rebuild every recorded stage in a clean export and compare
+        run: python3 procedure/verify.py --full

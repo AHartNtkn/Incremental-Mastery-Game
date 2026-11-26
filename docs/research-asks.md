@@ -46,7 +46,10 @@ allocator of theory numbers) and the researchers' snapshot in
 `/mnt/project-files/theory/`. After the answer, `ask.py grade <note>
 --grade A-D [--amends A<n>]` files it in the grade table of
 `reviews/research-question-quality.md`, and refuses C or D until the
-named step is amended in the same commit. It parses each step's artefact against the
+named step is amended in the same commit (it checks that the change lies
+inside that step's section or parser, not that it is an amendment: a comment
+placed there passes, so whether the step was repaired is the grader's and the
+reviewer's judgment). It parses each step's artefact against the
 step below, builds the not-determined rows and the question text itself,
 and is the only way the edit guard lets an ask be created. Drafts live in
 `docs/ask-drafts/` and are not sent.

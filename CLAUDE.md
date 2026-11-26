@@ -249,16 +249,16 @@ pipeline and tool; the prose above it is kept by hand.
 Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
 
 - **euclid-book1:** · sample, ✓ trace, ○ split-anchor, ○ check, · translate, · interfaces, · dag. Reviews: trace-review: none recorded.
-- **game:** ✓ constants, ✓ literals. Reviews: constants-review: none recorded.
+- **game:** ✱ constants, ✓ literals. Reviews: constants-review: none recorded.
 - **grade4:** · sample, ✓ trace, ✓ check, ✓ types, ○ certify, ○ record, ○ check-translate, ○ interfaces, ○ gates, ○ durations, ○ dag. Reviews: trace-review: none recorded; translation-review: none recorded.
 - **research:** ✓ 49-course-bounds, ✓ exponential, ✓ euclid-line-riders, ✓ fsrs, ✓ fsrs-average-gain, ✓ fsrs-average-gain-upper, ✓ fsrs-average-secants, ✓ fsrs-gain-comparison, ✓ fsrs-high-price, ✓ fsrs-stability-band, ✓ fsrs-stopped-comparison.
 
 Tools (procedure/owners.json):
 
-- `pipeline`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `pipeline`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/pipeline-review-2.md): ['procedure/verify.py'].
 - `ask-builder`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `theory-notes`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `decisions`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `decisions`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/decisions-review-2.md): ['procedure/decide.py', 'procedure/tests/test_decide.py'].
 - `procedure-p`: built; builder assigned, reviewer none; no review recorded.
 - `grade4-tools`: partial; builder assigned, reviewer none; no review recorded.
 - `book1-tools`: partial; builder assigned, reviewer none; no review recorded.

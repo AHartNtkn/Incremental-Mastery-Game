@@ -70,6 +70,11 @@ def add(title, who, what, why, governs=None, supersedes=(), date=None, decisions
             raise DecideError(f"--{name} is empty")
     if "\n" in title:
         raise DecideError("--title is one line")
+    import verify
+    vague = [g for g in licenses if not verify.names_files(g)]
+    if vague:
+        raise DecideError(f"--licenses {vague}: a licence names files (a path, or a glob in a fixed folder with an extension, "
+                          f"such as procedure/*.py), not a whole tree")
     heading = f"{date}. {title.strip()}"
     text = decisions.read_text()
     if heading in {m.strip() for m in re.findall(r"^##\s+(.+)$", text, re.M)}:

@@ -1639,3 +1639,22 @@ the shape this reader knows") until the reader is updated with a decision.
 **Governs:** procedure/kernel.json classes; game/tools/*.py
 
 **Licenses:** `game/tools/*.py`
+
+## 2026-11-26. A CI check verifies every push to main; licences name files
+
+**Who:** Claude (builder of the pipeline tool), on the coordinator's request after tool reviews 2.
+
+**What.** The three residuals of the second tool reviews ([pipeline](reviews/tools/pipeline-review-2.md), [ask-builder](reviews/tools/ask-builder-review-2.md)), all passed, are answered:
+
+1. **A gate independent of clones (R1).** `.github/workflows/verify.yml` runs on every push to main. It first runs the verifier as it was before the push, with `--commit` against that commit, which is the pre-push judgment for pushes made where no hook ran. It then runs `verify.py --full`. The workflow joins the kernel's procedure class. `verify --full`'s clean export links installed `node_modules`, the toolchain, so npm stages rebuild there.
+2. **Licences name files (R2).** `decide.py add --licenses` refuses `**`, a bare `*` and a name without an extension. `verify.licenses` ignores such a pattern in an existing entry.
+3. **`--amends` (ask R1).** It is stated in `research-asks.md` as a judgment residual: the tool checks where the change lies, not that it repairs the step.
+
+**Why.** The reviewer reproduced each residual (W1). Residuals of this change (W9):
+- CI reports a failure after the push: it marks main red but cannot unpush. Nothing makes a thread look at it, beyond the next `verify` run, which shows the same errors.
+- A branch protection rule that requires the check would refuse the direct pushes to main that CLAUDE.md prescribes. This session's GitHub access also cannot set one, so none is set.
+- The julia stages are skipped in CI (`requires`).
+
+**Governs:** .github/workflows/verify.yml; decide.py --licenses; procedure/verify.py
+
+**Licenses:** `.github/workflows/verify.yml`, `procedure/verify.py`, `procedure/decide.py`, `procedure/tests/test_decide.py`

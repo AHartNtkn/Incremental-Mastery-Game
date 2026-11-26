@@ -15,7 +15,8 @@
    "procedure/coverage.json",
    "procedure/githooks/*",
    "interfaces/scripts/*.ts",
-   "interfaces/src/engine/*.ts"
+   "interfaces/src/engine/*.ts",
+   ".github/workflows/*.yml"
   ],
   "subject": [
    "content/*/procedure/productions.py",
@@ -25,13 +26,19 @@
    "game/tools/*.py"
   ]
  },
- "classes_because": "2026-11-26. game/tools constructors and gates are kernel (subject class)",
+ "classes_because": "2026-11-26. A CI check verifies every push to main; licences name files",
  "files": {
   ".claude/settings.json": {
    "because": "2026-11-26. Tools are the only write path (note 66)",
    "blessed": "2026-11-26T14:04:00Z",
    "class": "procedure",
    "sha256": "533903b4081769b938429233bec05c1b6b39403137310a473383dee73729ba97"
+  },
+  ".github/workflows/verify.yml": {
+   "because": "2026-11-26. A CI check verifies every push to main; licences name files",
+   "blessed": "2026-11-26T14:58:09Z",
+   "class": "procedure",
+   "sha256": "e4c812a165a5d7cc0ba9c50b4089a7707e045f0feb41fceb2721b9ba93a79d15"
   },
   "content/euclid-book1/procedure/pipeline.json": {
    "because": "2026-11-26. Tools are the only write path (note 66)",
@@ -220,10 +227,10 @@
    "sha256": "58a55fe47eec0bb237bea078cf18c0fbe3b21541ce9181a877a735be56c724cb"
   },
   "procedure/decide.py": {
-   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
-   "blessed": "2026-11-26T14:51:35Z",
+   "because": "2026-11-26. A CI check verifies every push to main; licences name files",
+   "blessed": "2026-11-26T14:58:09Z",
    "class": "procedure",
-   "sha256": "4ff7c49f496a1807b6edcdc8091ddda832b223651102f8bfd61bf99eef097a5e"
+   "sha256": "4cd858b123e19048ccf850c7e7d920a555ae9636c768e149dbe8ca807b6fcbf3"
   },
   "procedure/durations.py": {
    "because": "2026-11-26. Durations read the compiled items' cap and feedback; grade 4 declares the durations and dag stages (note 67)",
@@ -322,10 +329,10 @@
    "sha256": "4c5d9d2755da26b6eef3caa8e6fb1ee43ed7e6e0b0b84ce5103a450a7233a1ab"
   },
   "procedure/tests/test_decide.py": {
-   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
-   "blessed": "2026-11-26T14:51:36Z",
+   "because": "2026-11-26. A CI check verifies every push to main; licences name files",
+   "blessed": "2026-11-26T14:58:09Z",
    "class": "procedure",
-   "sha256": "0d9dbca381305fee495e892537cff0cb5cda06201b4d944e40b6525fff93a24f"
+   "sha256": "6a25442f2bde3b5f2d79edfc7e88b95ebd6a0a4afaf2049e8d23788e58ccd3b7"
   },
   "procedure/tests/test_durations.py": {
    "because": "2026-11-26. Durations read the compiled items' cap and feedback; grade 4 declares the durations and dag stages (note 67)",
@@ -358,10 +365,10 @@
    "sha256": "75a7222399f0c237fb2e911577dc7b9fd2e67dc34bb494bf83a13fec09dd740b"
   },
   "procedure/verify.py": {
-   "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
-   "blessed": "2026-11-26T14:51:36Z",
+   "because": "2026-11-26. A CI check verifies every push to main; licences name files",
+   "blessed": "2026-11-26T14:58:09Z",
    "class": "procedure",
-   "sha256": "30209452b81bbbd489a576fc9758a8b42353791835672b2d71fa03f31d802c81"
+   "sha256": "0bed79e587445bab9e55f26d9549d4c25b22f2bfcc81c9bf09f2f89d0c659754"
   }
  }
 }

@@ -208,7 +208,15 @@ def licenses(heading, path, text):
     (procedure/decide.py add --licenses), so a blessing is tied to the entry that licenses it."""
     body = entry(heading, text)
     m = re.search(r"^\*\*Licenses:\*\* (.+)$", body or "", re.M)
-    return bool(m) and any(fnmatch.fnmatch(path, g) for g in re.findall(r"`([^`]+)`", m.group(1)))
+    return bool(m) and any(fnmatch.fnmatch(path, g) for g in re.findall(r"`([^`]+)`", m.group(1)) if names_files(g))
+
+
+def names_files(g):
+    """A licence names files: a path, or a glob of one folder level per segment whose file name keeps
+    an extension (procedure/*.py, content/*/procedure/pipeline.json; not **, procedure/* or *).
+    Tool review 2 of pipeline, R2."""
+    d, _, name = g.rpartition("/")
+    return "**" not in g and bool(d) and bool(re.search(r"\.[A-Za-z0-9]+$", name)) and name.replace("*", "") not in ("", ".")
 
 
 def check_kernel(commit, root=ROOT):
@@ -481,13 +489,17 @@ def block_findings(root=ROOT):
 # ---------------------------------------------------------------- reproduction in a clean export
 
 def export_head(dest, root=ROOT):
-    """The working tree as it stands, without untracked files, copied to dest (tracked files only)."""
+    """The working tree as it stands, without untracked files, copied to dest (tracked files only).
+    Installed packages (node_modules beside a tracked package.json) are linked, not copied: they are
+    the toolchain, like python3, not a stage's input."""
     files = (git("ls-files", "-z", root=root) or "").split("\0")
     for f in filter(None, files):
         src = root / f
         if src.is_file():
             (dest / f).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, dest / f)
+        if f.endswith("package.json") and (src.parent / "node_modules").is_dir() and not (dest / f).parent.joinpath("node_modules").exists():
+            (dest / f).parent.joinpath("node_modules").symlink_to(src.parent / "node_modules")
 
 
 def stdout_target(base, stage, root=ROOT):

@@ -60,6 +60,10 @@ class DecideTest(unittest.TestCase):
         self.assertIn("**Licenses:** `procedure/x.py`", text)
         self.assertTrue(verify.licenses("2026-02-04. L", "procedure/x.py", text))
         self.assertFalse(verify.licenses("2026-02-04. L", "procedure/y.py", text))
+        for g in ("**", "procedure/**", "*.py", "procedure/*", "procedure/**/x.py"):
+            with self.assertRaises(decide.DecideError):
+                decide.add("V" + g, "Claude", "w", "y", licenses=[g], date="2026-02-05")
+        self.assertTrue(verify.names_files("procedure/*.py") and verify.names_files("game/pipeline.json"))
         plan = self.root / "docs" / "plan.md"           # move the banner under another heading
         t = plan.read_text()
         b = next(l for l in t.split("\n") if l.startswith("> **Superseded**"))
