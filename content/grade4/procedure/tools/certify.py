@@ -36,6 +36,10 @@ import translate as TR       # noqa: E402
 
 OUT = PROC / "certificates"
 LIMIT = 2_000_000            # choice paths enumerated per family before it is handed to a symbolic proof
+# Families whose supports are enumerated in full past the default limit (proofs/README.md lists them);
+# the limit is a bound on the run, not on Θ: the enumeration still visits every choice path.
+LARGER = {"dec_compare_test": 8_000_000, "mixed_sum_test": 8_000_000, "add_missing": 40_000_000,
+          "round_test": 40_000_000, "frac_sum_test": 40_000_000, "between_test": 300_000_000}
 
 
 class TooBig(Exception):
@@ -332,10 +336,15 @@ def main(argv):
     if "--no-dedupe" in argv:
         argv = [a for a in argv if a != "--no-dedupe"]
         dedupe = False
-    fams = argv or in_scope()
+    given = "--limit" in sys.argv
+    if argv:
+        fams = argv
+    else:
+        import prove           # families certified by proof are prove.py's (proofs/README.md)
+        fams = [f for f in in_scope() if f not in prove.PROOFS]
     for fid in fams:
         try:
-            rec = certify(fid, limit=limit, dedupe=dedupe)
+            rec = certify(fid, limit=limit if given else LARGER.get(fid, limit), dedupe=dedupe)
             print(f"{fid:28} {rec['instances']:>9} instances  {rec['failures']} failed  {rec['seconds']}s", flush=True)
         except TooBig as e:
             print(f"{fid:28} support beyond {limit:,} choice paths: symbolic proof", flush=True)
