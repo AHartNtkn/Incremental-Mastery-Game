@@ -58,9 +58,13 @@
    "governs": "CLAUDE.md rule 12; game/README.md 'Choices made here'; notes 13, 41-44, 48, 49; docs/audit-workflow-tools.md T8", "status": "built",
    "builder": "Generate game constants from research (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVXQ54U2KLsdV9Y49PwgAkJR)", "reviewer": "Review the pipeline and records tools (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVBeyJctbp5hEXeeV5x3LL1c)",
    "note": "Assigned by the coordinator (T8). Writes game/src/core/constants.generated.ts. Depends on T7."},
+  {"id": "game-ui", "files": ["game/src/ui/*", "game/src/style.css"],
+   "governs": "docs/vision/gameplay-in-anthonys-words.md; docs/brainstorm/09-the-screen.md; docs/principles.md; game/README.md", "status": "partial",
+   "builder": "Fix game interface timers and walkthroughs (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVRzLrHdpXLvZyc8BFsMt3wP)", "reviewer": null,
+   "note": "Assigned by the coordinator 2026-11-26 16:01 UTC. Not a workflow tool: the game's screen. The engine files it calls (interfaces/src/engine/session.ts, guide.ts, annotate.ts) stay with the session tool."},
   {"id": "game", "files": ["game/src/**"],
    "governs": "game/README.md; decision 'The scheduler is derived'; CLAUDE.md rows for the scheduler, economy and game code", "status": "partial",
    "builder": null, "reviewer": null,
-   "note": "Not a workflow tool: the prototype that consumes a subject's DAG and items (docs/audit-workflow-tools.md §4.2). Until a builder is assigned, the game-constants builder changes core modules only to replace typed constants with imports from constants.generated.ts (W10 migration); other changes go through the coordinator."}
+   "note": "game/src/ui/* and game/src/style.css are under game-ui. Not a workflow tool: the prototype that consumes a subject's DAG and items (docs/audit-workflow-tools.md §4.2). Until a builder is assigned, the game-constants builder changes core modules only to replace typed constants with imports from constants.generated.ts (W10 migration); other changes go through the coordinator."}
  ]
 }
