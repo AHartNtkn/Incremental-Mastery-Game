@@ -35,13 +35,30 @@ def pt(name, x, y):
 
 
 class Trace:
-    def __init__(self, givens):
+    def __init__(self, givens, scope=False):
         self.givens = givens
         self.steps = []
         self.coords = {k: tuple(v["at"]) for k, v in givens.items() if P.is_point(v)}
+        self.scope = scope    # inside a supposition (note 51): no numeric guard
 
     def g(self, name):
-        return Ref(f"given:{name}", self.givens[name])
+        return Ref(f"{'fig' if self.scope else 'given'}:{name}", self.givens[name])
+
+    def suppose(self, supposed, figure, carried, reason, argue):
+        """A supposition (note 51): `figure` is the supposed figure's points,
+        `carried` the outside facts the argument uses; `argue(sub, sup, args)`
+        writes the argument in the sub-trace and must end in a contradiction."""
+        sub = Trace(figure, scope=True)
+        sup = Ref("arg:0", supposed)
+        args = [Ref(f"arg:{k + 1}", c.value) for k, c in enumerate(carried)]
+        argue(sub, sup, args)
+        assert P.PRODUCTIONS[sub.steps[-1]["rule"]].get("contradiction"), "a supposition ends in a contradiction"
+        sid = f"s{len(self.steps) + 1}"
+        result = ["not", supposed]
+        self.steps.append({"id": sid, "rule": "suppose", "kind": "suppose", "inputs": [c.ref for c in carried],
+                           "supposed": supposed, "figure": figure, "expansion": sub.steps,
+                           "result": result, "reason": reason})
+        return Ref(f"step:{sid}", result)
 
     def step(self, rule, inputs, reason, result=None, decision=None, out=None, side=None):
         prod = P.PRODUCTIONS[rule]
@@ -72,7 +89,7 @@ class Trace:
             st.update(kind="decision", options=list(options), feature=feature)
         if P.is_point(result):
             self.coords[result["pt"]] = tuple(result["at"])
-        for f in P.facts_of(result):
+        for f in ([] if self.scope else P.facts_of(result)):
             if not numeric(f, self.coords):
                 raise ValueError(f"step {sid} ({rule}) states {f}, false in the figure")
         self.steps.append(st)

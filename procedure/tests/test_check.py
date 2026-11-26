@@ -53,6 +53,25 @@ class PlantedViolations(unittest.TestCase):
         self.edit("bank/p1.json", lambda d: d["traces"][0]["steps"][1].pop("reason"))
         self.assertFails("has no 'reason'")
 
+    # note 51: suppositions
+    def _suppose(self, d, last_rule="base.add_digits", inputs=None, result=None):
+        exp = [{"id": "t1", "rule": last_rule, "inputs": inputs or ["arg:1", "arg:1"], "result": 14, "reason": "argue from the supposition"}]
+        d["traces"][0]["steps"].insert(0, {"id": "s0", "rule": "suppose", "kind": "suppose", "inputs": ["given:a1"],
+                                           "supposed": ["x"], "figure": {}, "expansion": exp,
+                                           "result": result or ["not", ["x"]], "reason": "suppose the contrary"})
+
+    def test_supposition_without_contradiction(self):
+        self.edit("bank/p1.json", lambda d: self._suppose(d))
+        self.assertFails("does not end in a contradiction rule")
+
+    def test_supposition_reads_outside(self):
+        self.edit("bank/p1.json", lambda d: self._suppose(d, inputs=["given:a1", "arg:1"]))
+        self.assertFails("comes from outside the supposition")
+
+    def test_supposition_wrong_result(self):
+        self.edit("bank/p1.json", lambda d: self._suppose(d, result=["x"]))
+        self.assertFails("not the negation of the supposed fact")
+
     def prod_edit(self, old, new):
         f = self.p / "productions.py"
         src = f.read_text()

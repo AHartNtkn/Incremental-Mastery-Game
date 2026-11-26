@@ -917,6 +917,50 @@ def supplements_equal(params):
     return g, [(kind, t)]
 
 
+# ---------------------------------------------------------------- equiangular_is_equilateral
+
+def _after_I6(t, hyp, V, W, U, reason_pair):
+    """The angles at W and U of the triangle VWU are equal (hyp: WVU... given as
+    the angle VWU equal to the angle VUW). After the manner of I.6: suppose VW
+    greater than VU, and then VU greater than VW; each leads to the less equal to
+    the greater. Returns the step stating VW equals VU."""
+    out = []
+    for big, small in ((W, U), (U, W)):
+        # the supposed figure: the same lettering, the side V-big drawn longer
+        fig = {V: pt(V, 0.5, 0.85), big: pt(big, 0.1, 0.15), small: pt(small, 0.75, 0.3)}
+        sup = gt([seg(V, big)], [seg(V, small)])
+
+        def argue(sub, s_, args, big=big, small=small):
+            Vp, Bp, Sp = sub.g(V), sub.g(big), sub.g(small)
+            D = sub.tool("c.I3.on", [Vp, Bp, Sp, Vp], "D", f"from {big}{V}, the greater, cut off {big}D equal to {small}{V}, the less")
+            sub.step("g.join", [D, Sp], f"join D{small}")
+            a1 = sub.step("fig.same_angle", [Vp, Bp, Sp, D], f"D is on {big}{V}, so the angle D{big}{small} is the angle {V}{big}{small}")
+            a2 = sub.step("ax.trans", [a1, args[0]], f"and so equals the angle {V}{small}{big}")
+            c1 = sub.step("ax.common", [Bp, Sp], f"{big}{small} is common to the triangles D{big}{small} and {V}{small}{big}")
+            k = sub.step("I.4", [pick(D, eq([seg(big, "D")], [seg(small, V)])), c1, a2],
+                         f"D{big}, {big}{small} equal {V}{small}, {small}{big} and contain equal angles: the triangle D{big}{small} equals the triangle {V}{small}{big}")
+            w = sub.step("fig.area_split_tri", [Sp, Vp, Bp, D], f"D is on {V}{big}: the triangle {V}{big}{small} is made up of {small}{V}D and {small}D{big}")
+            w2 = sub.step("ax.whole_part_sum", [w], f"the whole triangle {V}{big}{small} is greater than its part D{big}{small}")
+            sub.step("ax.absurd", [pick(k, eq([tri("D", big, small)], [tri(V, small, big)])), pick(w2, gt([tri(V, big, small)], [tri(small, "D", big)]))],
+                     "the less equal to the greater, which is impossible")
+        out.append(t.suppose(sup, fig, [hyp], f"suppose {V}{big} greater than {V}{small}", argue))
+    return t.step("ax.not_unequal", out, f"{V}{W} is neither greater nor less than {V}{U}: they are equal ({reason_pair})")
+
+
+@solver("equiangular_is_equilateral")
+def equiangular(params):
+    sd, turn = params["side"], params["turn_deg"]
+    g = place([("A", (0, sd * math.sqrt(3) / 2)), ("B", (-sd / 2, 0)), ("C", (sd / 2, 0))], turn)
+    g.update(segs("AB", "BC", "CA"))
+    g.update(h1=eq([ang("A", "B", "C")], [ang("A", "C", "B")]), h2=eq([ang("B", "A", "C")], [ang("A", "C", "B")]),
+             goal=[eq([seg("A", "B")], [seg("A", "C")]), eq([seg("A", "B")], [seg("B", "C")])])
+    t = Trace(g)
+    e1 = _after_I6(t, t.g("h1"), "A", "B", "C", "the angles at B and C are equal")
+    e2 = _after_I6(t, t.g("h2"), "B", "A", "C", "the angles at A and C are equal")
+    t.step("g.state", [e1, e2], "AB equals AC and BA equals BC: the triangle is equilateral")
+    return g, [("after_I6", t)]
+
+
 def main():
     dom = HERE.parent / "domain"
     fams = {f["id"]: f for f in json.loads((dom / "families.json").read_text())}

@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **51**.
+Next free number: **52**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -53,6 +53,7 @@ Next free number: **51**.
 | [38 resolution](38-hands-on-task-resolution.md) | Answer | Applied | Note 15 §7.18 (P's *Translate* step; §7.16 rule 4 and order of work point to it); `procedure/` step 5 (`translation.json`, `check.py --stage translate`); gates G11–G16. What code cannot check is in the audit. |
 | [39](39-sampling-the-domain-resolution.md) | Claude's research | Applied | Sampling the domain (S1–S5); `procedure/` step 1 artefacts; `content/grade4/DOMAIN.md`. |
 | [50](50-sampling-from-historical-papers-resolution.md) | Claude's research | Applied | Sampling when the instruments are historical papers (H1–H4); `content/euclid-book1/DOMAIN.md`. |
+| [51](51-indirect-proofs-in-traces-resolution.md) | Answer | Applied | How a worked solution that argues by contradiction is stored and checked: `kind: "suppose"` scopes in `procedure/check.py` and `procedure/README.md`. |
 | [40](40-worked-solution-rules-review.md) | Claude's review | Applied | §7.16 rules 8–13; `procedure/check.py`, gate G10. |
 | [43](43-open-problem-declaring-the-base.md) | Question | Answered | Common base and placement without learner data. |
 | [43 resolution](43-declaring-the-base-resolution.md) | Answer | Applied | Note 15 §7.15 item 6 and §7.8 item 4; `procedure/check.py` (B = direct gesture primitives). Placement (Q3) not built. |

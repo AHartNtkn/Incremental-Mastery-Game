@@ -201,8 +201,10 @@ class Checker:
         return fams
 
     # ---- step 2: traces (§7.16 rules 1, 2, 8–12)
-    def steps_ok(self, where, steps, env, P, scope_inputs=None):
-        """Check a list of steps. env: values visible by reference. Returns the step results by id."""
+    def steps_ok(self, where, steps, env, P, scope_inputs=None, scope_figure=None):
+        """Check a list of steps. env: values visible by reference. Returns the step results by id.
+        scope_figure: inside a supposition (note 51 N1), the scope's own figure; then only
+        arg:, fig: and earlier steps of the same expansion may be inputs."""
         res = {}
         for i, st in enumerate(steps):
             sid = st.get("id", f"#{i}")
@@ -219,7 +221,12 @@ class Checker:
                 ref, _, comp = str(ref).partition("#")
                 kind, _, name = ref.partition(":")
                 n0 = len(vals)
-                if kind == "given" and name in env["given"]:
+                if scope_figure is not None and kind not in ("arg", "fig", "step"):
+                    self.fail(f"Trace: {at} input '{ref}' comes from outside the supposition; carry it in as an input of the scope (note 51 N1)")
+                    vals.append(None)
+                elif kind == "fig" and scope_figure is not None and name in scope_figure:
+                    vals.append(scope_figure[name])
+                elif kind == "given" and name in env["given"]:
                     vals.append(env["given"][name])
                 elif kind == "step" and name in res:
                     vals.append(res[name])
@@ -252,6 +259,19 @@ class Checker:
                         self.fail(f"Trace: {at} input '{ref}#{comp}' names no component of that value")
                         vals[-1] = None
             kind = st.get("kind", "op")
+            if kind == "suppose":
+                exp, fig, sup = st.get("expansion"), st.get("figure"), st.get("supposed")
+                if not isinstance(exp, list) or not exp or not isinstance(fig, dict) or sup is None:
+                    self.fail(f"Trace: {at} is a supposition without its supposed fact, figure and expansion (note 51 N1)")
+                else:
+                    sub = self.steps_ok(f"{at} supposition", exp, env, P, scope_inputs=[sup] + vals, scope_figure=fig)
+                    lastp = P.PRODUCTIONS.get(exp[-1].get("rule"), {})
+                    if not lastp.get("contradiction"):
+                        self.fail(f"Trace: {at} supposition does not end in a contradiction rule (note 51 N2)")
+                    if st["result"] != ["not", sup]:
+                        self.fail(f"Trace: {at} result is not the negation of the supposed fact (note 51 N3)")
+                res[st["id"]] = st["result"]
+                continue
             if kind == "call":
                 exp = st.get("expansion")
                 if not st.get("node") or not isinstance(exp, list) or not exp:

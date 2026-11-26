@@ -41,6 +41,13 @@ A trace step (§7.16 rules 1, 8–12):
 - `kind: "call"` adds `node` (the callee) and `expansion` (the callee's
   trace on these inputs); the call's result must equal the expansion's last
   result (rule 8).
+- `kind: "suppose"` (an indirect proof, [note 51](../docs/theory/51-indirect-proofs-in-traces-resolution.md))
+  adds `supposed` (the fact supposed), `figure` (named points at which the
+  supposition and the argument's recognitions hold) and `expansion` (the
+  argument). Inside it, `arg:0` is the supposed fact, `arg:k` the step's
+  k-th input and `fig:<name>` a point of the figure; nothing else from
+  outside may be an input. The expansion ends in a production registered
+  with `contradiction=True`, and the step's result is `["not", supposed]`.
 
 ## The checks
 

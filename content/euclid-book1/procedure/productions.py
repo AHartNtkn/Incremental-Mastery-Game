@@ -1315,6 +1315,43 @@ reg("c.I31.line", "execute", arity=3, check=lambda v, r: _tool_point(v, r, _want
 reg("c.I11", "execute", arity=5, check=lambda v, r: _tool_point(v, r, _want_I11_meet))
 
 
+
+# ---- indirect proof (note 51): contradiction and the denial of unequals
+
+def _whole_part_sum(v):
+    """Axiom 9, read on a sum: a whole made up of parts is greater than any one part.
+    Input: the whole equal to its parts (at least two); the part named second."""
+    f = one_fact(v[0])
+    a, b = eq_sides(f)
+    whole, parts = (a, b) if len(a) == 1 else (b, a)
+    assert len(whole) == 1 and len(parts) >= 2
+    return [gt(whole, [p]) for p in parts]
+
+
+def _absurd(v):
+    """Two facts that cannot both hold: X equal to Y and X greater than Y (or Y than X)."""
+    f, g = one_fact(v[0]), one_fact(v[1])
+    for e, u in ((f, g), (g, f)):
+        if e[0] == "=" and u[0] == ">" and sorted([u[1], u[2]]) == sorted([e[1], e[2]]):
+            return ["absurd"]
+        if e[0] == ">" and u[0] == ">" and e[1] == u[2] and e[2] == u[1]:
+            return ["absurd"]
+    raise AssertionError("the facts are not incompatible")
+
+
+def _not_unequal(v):
+    """Of two magnitudes, if neither is greater than the other, they are equal."""
+    f, g = v[0], v[1]
+    assert f[0] == "not" and g[0] == "not"
+    x, y = f[1], g[1]
+    assert x[0] == ">" and y[0] == ">" and x[1] == y[2] and x[2] == y[1]
+    return eq(x[1], x[2])
+
+
+reg("ax.whole_part_sum", "infer", arity=1, run=_whole_part_sum)
+reg("ax.absurd", "infer", arity=2, run=_absurd, contradiction=True)
+reg("ax.not_unequal", "infer", arity=2, run=_not_unequal)
+
 # ---------------------------------------------------------------- base, readers, checkers
 
 BASE = {k for k, p in PRODUCTIONS.items() if "gesture" in p}
