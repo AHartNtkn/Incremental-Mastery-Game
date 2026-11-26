@@ -86,7 +86,7 @@ def solver(fid):
 def _gap_deg(gap, scale):
     """A gap in the figure as the angle it subtends from as far away as the
     figure's shortest given length (note 61 F4)."""
-    return math.degrees(math.atan2(gap, scale))
+    return P.gap_deg(gap, scale)
 
 
 def _line_gap(p, x, y):
@@ -318,15 +318,10 @@ def parallel_meet(t, Pr, Ar, Br, Cr, Dr, name, side_key, line=None, line_reason=
 
 
 def _apart(t, k, x):
-    """Whether the places k and x are told apart by the angle margin: some drawn
-    point sees them at least the margin apart (note 61 F4)."""
-    best = 0.0
-    for y in t.coords.values():
-        if P.same_place(y, k) or P.same_place(y, x):
-            continue
-        u, w = P.sub(k, y), P.sub(x, y)
-        best = max(best, math.degrees(math.atan2(abs(P.cross(u, w)), P.dot(u, w))))
-    return best >= MARGIN_DEG
+    """Whether the places k and x are at least the margin apart, by note 61
+    F4's measure: their gap against the figure's shortest given length (the
+    measure the snap and the reading check use; trace review 8 S3)."""
+    return P.gap_deg(P.dist(k, x), t.scale) >= MARGIN_DEG
 
 
 def free_point(t, rule, inputs, name, reason, avoid=(), free=None):
@@ -1533,7 +1528,7 @@ def parallels_inclinations(params):
     else:
         # the joining line lies inside the angle BAP: produce it beyond C to E
         r = t.produce(A, C, f"produce {a_}{c_} beyond {c_}")
-        k = 0.15 / math.dist(mm[a_], mm[c_])
+        k = max(0.15, t.scale) / math.dist(mm[a_], mm[c_])   # note 63 H4
         Ee = t.step("g.point", [r, A, C], f"take a point E on {a_}{c_} produced",
                     result=pt("E", mm[c_][0] + k * (mm[c_][0] - mm[a_][0]), mm[c_][1] + k * (mm[c_][1] - mm[a_][1])))
         s2 = t.step("fig.ang_sum", [B, A, Pp, C], f"{a_}{c_} lies inside the angle {b_}{a_}{p_}, so that angle is made up of {b_}{a_}{c_} and {c_}{a_}{p_}")
@@ -1904,9 +1899,12 @@ def _inner_square(t, v):
 # ---------------------------------------------------------------- corollaries read in editions that print them without proof
 
 def produced_point(t, A, B, name, k=0.12, free=None):
-    """Produce AB beyond B and take a point `name` on the part produced."""
+    """Produce AB beyond B and take a point `name` on the part produced, at
+    least the figure's scale beyond B, so that a reading of the point against
+    a line through B is measured as the angle there (note 63 H4)."""
     a, b = t.coords[A.value["pt"]], t.coords[B.value["pt"]]
     d = math.dist(a, b)
+    k = max(k, t.scale)
     r = t.produce(A, B, f"produce {A.value['pt']}{B.value['pt']} beyond {B.value['pt']}", free=free)
     return t.step("g.point", [r, A, B], f"take a point {name} on {A.value['pt']}{B.value['pt']} produced",
                   result=pt(name, b[0] + k * (b[0] - a[0]) / d, b[1] + k * (b[1] - a[1]) / d))
@@ -2148,8 +2146,13 @@ def no_common_segment(params):
     e = (a + math.pi) / 2                       # between BD and BA
     u = (t.coords["C"][0] - b[0], t.coords["C"][1] - b[1])
     r = math.atan2(u[1], u[0])
+    # E is taken on the bisector of the angle DBA, far enough from B to be
+    # more than the margin from both lines (note 63 H4): the gap R sin(w/2)
+    # against the figure's scale
+    w = math.pi - a
+    R = max(0.2, 1.5 * t.scale * math.tan(math.radians(P.MARGIN_DEG)) / math.sin(w / 2))
     E = t.step("g.point", [], "take a point E",
-               result=pt("E", b[0] + 0.2 * math.cos(r + e), b[1] + 0.2 * math.sin(r + e)),
+               result=pt("E", b[0] + R * math.cos(r + e), b[1] + R * math.sin(r + e)),
                free="any point E for which BD lies inside the angle EBC: the same argument")
     t.step("g.join", [B, E], "join BE")
     s0 = t.step("I.13", [E, B, A, C], "EB stands on the straight line AC: the angles EBA and EBC together equal two right angles")

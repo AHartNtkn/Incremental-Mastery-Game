@@ -1,5 +1,9 @@
 # What a learner may read off a figure, and where a figure snaps
 
+> Note 62 says which relations a family declares (G1–G2), how a relation
+> shown by several points is measured (G3), and what a figure within the
+> margin of two relations snaps to (G4).
+
 2026-11-26. Claude's research. Procedure only: no subject content. It
 settles the open question of an independent trace review on note 60: when
 may a coincidence be read from the figure, and when must it be proved?
