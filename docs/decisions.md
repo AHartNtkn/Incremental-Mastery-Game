@@ -2252,16 +2252,16 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **Who:** Claude, from note 76, on Anthony's question and his suggested direction (2026-11-26)
 
-**What.** - Interactions besides lessons and reviews use **a second currency**, never convertible to or from timber (the learning currency), with no effect on prices, harvest, storehouse, planner, research timers or task content.
+**What.** - Interactions besides lessons and reviews use **a second currency**, never convertible to or from inspiration (the learning currency), with no effect on prices, harvest, storehouse, planner, research timers or task content.
 - It runs in **real time**, with no bubbles, ripening, granary or collection step (the harvest machinery serves learning's incentives and is not needed here). It is spent on shallow upgrades (buildings' production of it, decoration, materials). A building's production is **what was bought with coins, amplified by memory**: U × log(1 + S) × min(1, R/0.9), the skill's review interval held while its review is not overdue. With no upgrades bought it is zero; reviews never pay coins by themselves. Anthony first objected to coins following memory as making the currencies one mechanic, and approved it framed as amplifying upgrades (2026-11-26 19:46–19:49; note 76 Prop. 7).
 - **Open-ended puzzles** around the map earn it: a declarative-dragging slot whose moves are learned units, chosen from many candidates as a set (fewer than skills, after the subject's DAG and interfaces are complete; the set-level standard is open), scored on several metrics by functions, whose rate is a bounded increasing function of the hypervolume all the player's solutions dominate (so no solution undoes progress and every non-dominated one pays), amplified by the memory of the skills it uses. A puzzle opens when the units its moves use are learned (derived by the compiler); playing it updates no memory and earns no harvest credit (note 76 Prop. 8).
 - **Every level of every line has a threshold** on one whole-town index, the collected node-days of the scheduler's own node recall (undiscounted, collected on a day a task practises the node's units). Every line bottoms out; only lessons and reviews get past a threshold; thresholds are never lost.
 - Nothing timed: no boosts for a period, no expiring offers, no streaks; nothing decays except an overdue building's amplifier, which the review restores.
-- **Most purchases are aesthetic flourishes** (gardens, trees, road upgrades, materials) attached to buildings, roads and plots that timber built, with equal room per building; new buildings and essential infrastructure are never bought with it (Anthony's advice, 2026-11-26 19:29; note 76 Prop. 9).
+- **Most purchases are aesthetic flourishes** (gardens, trees, road upgrades, materials) attached to buildings, roads and plots that learning built, with equal room per building; new buildings and essential infrastructure are never bought with it (Anthony's advice, 2026-11-26 19:29; note 76 Prop. 9).
 - **Monuments, the wonder included, are bought with the second currency** and hold puzzles under the conditions above, never graded tasks: a graded task behind the side currency would make learning depend on side play (note 76 Prop. 9).
 - Cadence, threshold spacing, production rates and costs are prototype stopgaps, tuned by playtest. Code waits for an implementation thread.
 
-**Why.** Note 76 defines 'learning dominates' (separation of money and time, a learning-only ceiling, an index that ranks policies like gain-then-bias, nothing breaks) and derives: timber cannot fund a side sink without blocking offered lessons (Prop. 1); timber multipliers are void or break non-abundance (Prop. 2); side progress without a learning ceiling is decoupled from learning (Prop. 3); a separate currency leaves every economy and planner guarantee unchanged (Prop. 4); per-topic upgrade thresholds distort the lesson choice, while a puzzle's necessary per-topic unlock costs at most the offer's certified loss (Prop. 5); an interval-only multiplier gives no reason to review on time in real-time production and recall alone does not reward building memory, so memory amplifies what coins bought (interval held while current), never paying an income of its own, which keeps the two currencies distinct mechanics (Prop. 7); puzzles keep dominance under five conditions (Prop. 8). Of five candidate indices only collected node-days never falls, moves for reviews and lessons, and orders policies by the scheduler's objective. Residual: compounding side growth weights earlier node-days where a ceiling binds (Prop. 6), a simulator measurement. [Note 76](theory/76-side-currency-gated-by-learning-resolution.md)
+**Why.** Note 76 defines 'learning dominates' (separation of money and time, a learning-only ceiling, an index that ranks policies like gain-then-bias, nothing breaks) and derives: inspiration cannot fund a side sink without blocking offered lessons (Prop. 1); inspiration multipliers are void or break non-abundance (Prop. 2); side progress without a learning ceiling is decoupled from learning (Prop. 3); a separate currency leaves every economy and planner guarantee unchanged (Prop. 4); per-topic upgrade thresholds distort the lesson choice, while a puzzle's necessary per-topic unlock costs at most the offer's certified loss (Prop. 5); an interval-only multiplier gives no reason to review on time in real-time production and recall alone does not reward building memory, so memory amplifies what coins bought (interval held while current), never paying an income of its own, which keeps the two currencies distinct mechanics (Prop. 7); puzzles keep dominance under five conditions (Prop. 8). Of five candidate indices only collected node-days never falls, moves for reviews and lessons, and orders policies by the scheduler's objective. Residual: compounding side growth weights earlier node-days where a ceiling binds (Prop. 6), a simulator measurement. [Note 76](theory/76-side-currency-gated-by-learning-resolution.md)
 
 **Governs:** Any outer-loop mechanism other than lessons and reviews
 
@@ -2308,6 +2308,8 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 ## 2026-11-26. The learning currency is timber; the second currency is coins
 
+> **Superseded** by [decisions.md, "2026-11-26. The learning currency is inspiration, not timber"](decisions.md#2026-11-26-the-learning-currency-is-inspiration-not-timber) (2026-11-26). The text below no longer applies; follow the pointer.
+
 **Who:** Claude, on Anthony's naming advice (2026-11-26 19:45)
 
 **What.** - The currency study funds, that ripens over the day, is stored with a cap and buys buildings is **timber**: it grows, ripens and is harvested, constructions are built from it, and the resources freed when a construction finishes are timber.
@@ -2318,3 +2320,18 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 **Why.** Anthony: coins fit the side currency, which is bought with outright and grows steadily, and the learning currency needs another name, though vague points would jar with constructing buildings. Timber satisfies every role the learning currency already has (study plants it, it ripens over about a day under a cap, it is spent on construction, construction frees it), so its name predicts its behaviour, which is principle 13's test. [Note 76](theory/76-side-currency-gated-by-learning-resolution.md), Names.
 
 **Governs:** Player-facing names of the two currencies
+
+## 2026-11-26. The learning currency is inspiration, not timber
+
+**Who:** Claude, on Anthony's objection to timber (2026-11-26 19:52)
+
+**What.** - The currency study funds, that comes in over the following day, is held up to a cap and buys buildings is **inspiration**. The second currency stays **coins** (from the superseded entry, unchanged).
+- No physical resource and no dedicated producing building: no timber, woodland, timber yard or granary. Study inspires the town, inspiration comes in over the day, the town holds only so much at once, enough of it expands the town, and finishing a construction inspires the next one.
+- No mechanic changes. Every player-facing mention of the learning currency becomes inspiration; icon and wording are the game-ui builder's, under the only-essential-text rule.
+- Older text that says money, coins or timber for the learning currency (notes 11–14, the economy decisions, game/README) means inspiration.
+
+**Why.** Anthony: most buildings are skill buildings that look like ordinary households and workshops, so a physical good with its own yard fits a small minority of the town and none of the rest; an abstract quantity such as inspiration or ambition, which expands the town once enough is collected, fits. Inspiration is the one of his suggestions that learning naturally produces and building naturally spends, and it makes the freed share read as a reward (decision 2026-11-24). [Note 76](theory/76-side-currency-gated-by-learning-resolution.md), Names.
+
+**Governs:** Player-facing name of the learning currency
+
+**Supersedes:** `docs/decisions.md#2026-11-26. The learning currency is timber; the second currency is coins`
