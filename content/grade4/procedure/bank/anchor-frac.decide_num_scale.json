@@ -1,0 +1,36 @@
+{
+ "id": "anchor-frac.decide_num_scale",
+ "family": "step:frac.decide_num_scale",
+ "numbers": "written (the inputs of MCAS-2024-25 step s6)",
+ "params": {},
+ "givens": {
+  "in0": 1,
+  "in1": 2
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s1",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_num_scale",
+     "inputs": [
+      "given:in0",
+      "given:in1"
+     ],
+     "result": "scale one fraction",
+     "reason": "2 is a multiple of 1: scale the fraction with fewer parts",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the numerators"
+     ],
+     "feature": "the numerators are equal, or one is a multiple of the other"
+    }
+   ]
+  }
+ ],
+ "written_anchor": "frac.decide_num_scale"
+}

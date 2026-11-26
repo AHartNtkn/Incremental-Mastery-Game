@@ -1,0 +1,503 @@
+{
+ "id": "GEN-sum_times-gate",
+ "family": "sum_times",
+ "numbers": "generated as a gate realization (note 15 §7.14 items 1 and 4): a method adds at most one unit to the shared ones",
+ "params": {},
+ "givens": {
+  "nums": [
+   3,
+   3,
+   2
+  ],
+  "d": 4,
+  "days": 3,
+  "story": [
+   {
+    "text": "Each day a runner runs 3/4 mile, then 3/4 mile, then 2/4 mile.",
+    "asks": [
+     {
+      "situation": "join",
+      "q": [
+       3,
+       3,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "text": "How many miles does the runner run in 3 days?",
+    "asks": [
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       3,
+       8
+      ]
+     },
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       3,
+       3
+      ]
+     },
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       3,
+       3
+      ]
+     },
+     {
+      "situation": "equal_groups_total",
+      "q": [
+       3,
+       2
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s15",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:d",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "all are in fourths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#0",
+      "given:d"
+     ],
+     "result": 3,
+     "reason": "3/4 is 3 parts of size 1/4",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#1",
+      "given:d"
+     ],
+     "result": 3,
+     "reason": "3/4 is 3 parts of size 1/4"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#2",
+      "given:d"
+     ],
+     "result": 2,
+     "reason": "2/4 is 2 parts of size 1/4"
+    },
+    {
+     "id": "s5",
+     "rule": "rel.join",
+     "inputs": [
+      "given:story#0",
+      "step:s2",
+      "step:s3",
+      "step:s4"
+     ],
+     "result": [
+      3,
+      3,
+      2
+     ],
+     "reason": "3 and 3 and 2 are put together: the total is their sum (3/4 + 3/4 + 2/4)"
+    },
+    {
+     "id": "s6",
+     "rule": "meth.sum_first",
+     "inputs": [
+      "given:story#1",
+      "step:s5#0",
+      "step:s5#1",
+      "step:s5#2"
+     ],
+     "result": "add them, then multiply",
+     "reason": "add them, then multiply",
+     "kind": "decision",
+     "options": [
+      "add them, then multiply",
+      "multiply each, then add"
+     ],
+     "feature": "either works: the same number of days times each run"
+    },
+    {
+     "id": "s7",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s5#0",
+      "step:s5#1"
+     ],
+     "result": 6,
+     "reason": "3 + 3",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s7",
+      "step:s5#2"
+     ],
+     "result": 8,
+     "reason": "6 + 2"
+    },
+    {
+     "id": "s9",
+     "rule": "rel.equal_groups_total",
+     "inputs": [
+      "given:story#1",
+      "given:story#0",
+      "step:s8"
+     ],
+     "result": [
+      3,
+      8
+     ],
+     "reason": "equal groups, 3 and 8, and the total is wanted: it is the product of the two (3 × 8/4)"
+    },
+    {
+     "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s9#0",
+      "step:s9#1"
+     ],
+     "result": 24,
+     "reason": "3 × 8"
+    },
+    {
+     "id": "s11",
+     "rule": "mix.decide_make_whole",
+     "inputs": [
+      "step:s10",
+      "given:d"
+     ],
+     "result": "make a whole",
+     "reason": "24 parts are at least 4: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole"
+    },
+    {
+     "id": "s12",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s10",
+      "given:d"
+     ],
+     "result": 6,
+     "reason": "how many 4s fit in 24? 6",
+     "after": [
+      "step:s11"
+     ]
+    },
+    {
+     "id": "s13",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s12",
+      "given:d"
+     ],
+     "result": 24,
+     "reason": "6 groups of 4 use up 24"
+    },
+    {
+     "id": "s14",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s10",
+      "step:s13"
+     ],
+     "result": 0,
+     "reason": "24 − 24: nothing is left"
+    },
+    {
+     "id": "s15",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 6,
+     "reason": "6 wholes and no parts over: 6"
+    }
+   ]
+  },
+  {
+   "method": "taught: the total by multiply each, then add",
+   "answer": "step:s19",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_same",
+     "inputs": [
+      "given:d",
+      "given:d"
+     ],
+     "result": "already the same",
+     "reason": "all are in fourths: the parts are the same size, so the counts can be worked",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#0",
+      "given:d"
+     ],
+     "result": 3,
+     "reason": "3/4 is 3 parts of size 1/4",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#1",
+      "given:d"
+     ],
+     "result": 3,
+     "reason": "3/4 is 3 parts of size 1/4"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.unit_count",
+     "inputs": [
+      "given:nums#2",
+      "given:d"
+     ],
+     "result": 2,
+     "reason": "2/4 is 2 parts of size 1/4"
+    },
+    {
+     "id": "s5",
+     "rule": "rel.join",
+     "inputs": [
+      "given:story#0",
+      "step:s2",
+      "step:s3",
+      "step:s4"
+     ],
+     "result": [
+      3,
+      3,
+      2
+     ],
+     "reason": "3 and 3 and 2 are put together: the total is their sum (3/4 + 3/4 + 2/4)"
+    },
+    {
+     "id": "s6",
+     "rule": "meth.times_each",
+     "inputs": [
+      "given:story#1",
+      "step:s5#0",
+      "step:s5#1",
+      "step:s5#2"
+     ],
+     "result": "multiply each, then add",
+     "reason": "multiply each, then add",
+     "kind": "decision",
+     "options": [
+      "add them, then multiply",
+      "multiply each, then add"
+     ],
+     "feature": "either works: the same number of days times each run"
+    },
+    {
+     "id": "s7",
+     "rule": "rel.equal_groups_total",
+     "inputs": [
+      "given:story#1",
+      "given:story#0",
+      "step:s5#0"
+     ],
+     "result": [
+      3,
+      3
+     ],
+     "reason": "equal groups, 3 and 3, and the total is wanted: it is the product of the two (3 × 3/4)",
+     "after": [
+      "step:s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s7#0",
+      "step:s7#1"
+     ],
+     "result": 9,
+     "reason": "3 × 3"
+    },
+    {
+     "id": "s9",
+     "rule": "rel.equal_groups_total",
+     "inputs": [
+      "given:story#1",
+      "given:story#0",
+      "step:s5#1"
+     ],
+     "result": [
+      3,
+      3
+     ],
+     "reason": "equal groups, 3 and 3, and the total is wanted: it is the product of the two (3 × 3/4)"
+    },
+    {
+     "id": "s10",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s9#0",
+      "step:s9#1"
+     ],
+     "result": 9,
+     "reason": "3 × 3"
+    },
+    {
+     "id": "s11",
+     "rule": "rel.equal_groups_total",
+     "inputs": [
+      "given:story#1",
+      "given:story#0",
+      "step:s5#2"
+     ],
+     "result": [
+      3,
+      2
+     ],
+     "reason": "equal groups, 3 and 2, and the total is wanted: it is the product of the two (3 × 2/4)"
+    },
+    {
+     "id": "s12",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s11#0",
+      "step:s11#1"
+     ],
+     "result": 6,
+     "reason": "3 × 2"
+    },
+    {
+     "id": "s13",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s8",
+      "step:s10"
+     ],
+     "result": 18,
+     "reason": "9 + 9"
+    },
+    {
+     "id": "s14",
+     "rule": "add.digit_on",
+     "inputs": [
+      "step:s13",
+      "step:s12"
+     ],
+     "result": 24,
+     "reason": "18 + 6"
+    },
+    {
+     "id": "s15",
+     "rule": "mix.decide_make_whole",
+     "inputs": [
+      "step:s14",
+      "given:d"
+     ],
+     "result": "make a whole",
+     "reason": "24 parts are at least 4: they make wholes",
+     "kind": "decision",
+     "options": [
+      "make a whole",
+      "keep the fraction"
+     ],
+     "feature": "the parts make at least one whole"
+    },
+    {
+     "id": "s16",
+     "rule": "div.qdigit",
+     "inputs": [
+      "step:s14",
+      "given:d"
+     ],
+     "result": 6,
+     "reason": "how many 4s fit in 24? 6",
+     "after": [
+      "step:s15"
+     ]
+    },
+    {
+     "id": "s17",
+     "rule": "mul.fact",
+     "inputs": [
+      "step:s16",
+      "given:d"
+     ],
+     "result": 24,
+     "reason": "6 groups of 4 use up 24"
+    },
+    {
+     "id": "s18",
+     "rule": "sub.self",
+     "inputs": [
+      "step:s14",
+      "step:s17"
+     ],
+     "result": 0,
+     "reason": "24 − 24: nothing is left"
+    },
+    {
+     "id": "s19",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s16"
+     ],
+     "result": 6,
+     "reason": "6 wholes and no parts over: 6"
+    }
+   ]
+  }
+ ]
+}

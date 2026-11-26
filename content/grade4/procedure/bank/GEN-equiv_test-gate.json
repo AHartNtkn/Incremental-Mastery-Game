@@ -1,0 +1,311 @@
+{
+ "id": "GEN-equiv_test-gate",
+ "family": "equiv_test",
+ "numbers": "generated as a gate realization (note 15 §7.14 items 1 and 4): a method adds at most one unit to the shared ones",
+ "params": {
+  "over1": true
+ },
+ "givens": {
+  "a_n": 11,
+  "a_d": 10,
+  "c_n": 22,
+  "c_d": 12
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s26",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "frac.decide_scale_both",
+     "inputs": [
+      "given:a_d",
+      "given:c_d"
+     ],
+     "result": "use the product of the denominators",
+     "reason": "neither 10 nor 12 is a multiple of the other: use 10 × 12",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s2",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:c_d",
+      "given:a_d"
+     ],
+     "result": 120,
+     "reason": "12 × 10: each digit moves 1 place up",
+     "after": [
+      "step:s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "rule": "pv.split",
+     "inputs": [
+      "given:a_n"
+     ],
+     "result": [
+      1,
+      1
+     ],
+     "reason": "write the first numerator, 11, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s4",
+     "rule": "pv.split",
+     "inputs": [
+      "given:c_d"
+     ],
+     "result": [
+      2,
+      1
+     ],
+     "reason": "write the second denominator, 12, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s5",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s4#1",
+      "step:s3#1"
+     ],
+     "result": 1,
+     "reason": "1 × 1 is 1"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s3#1"
+     ],
+     "result": 10,
+     "reason": "1 ten is 10"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s4#1"
+     ],
+     "result": 10,
+     "reason": "1 ten is 10"
+    },
+    {
+     "id": "s8",
+     "rule": "pv.unit_product",
+     "inputs": [
+      "step:s6",
+      "step:s7"
+     ],
+     "result": 100,
+     "reason": "tens times tens make hundreds"
+    },
+    {
+     "id": "s9",
+     "rule": "pv.term_hundreds",
+     "inputs": [
+      "step:s5",
+      "step:s8"
+     ],
+     "result": 100,
+     "reason": "1 hundred: 10 × 10 = 100"
+    },
+    {
+     "id": "s10",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s4#0",
+      "step:s3#1"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2"
+    },
+    {
+     "id": "s11",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s10"
+     ],
+     "result": 20,
+     "reason": "1 ten × 2 = 2 tens, which is 20"
+    },
+    {
+     "id": "s12",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s4#1",
+      "step:s3#0"
+     ],
+     "result": 1,
+     "reason": "1 × 1 is 1"
+    },
+    {
+     "id": "s13",
+     "rule": "pv.term_tens",
+     "inputs": [
+      "step:s12"
+     ],
+     "result": 10,
+     "reason": "1 × 1 ten = 1 ten, which is 10"
+    },
+    {
+     "id": "s14",
+     "rule": "mul.one",
+     "inputs": [
+      "step:s4#0",
+      "step:s3#0"
+     ],
+     "result": 2,
+     "reason": "1 × 2 is 2"
+    },
+    {
+     "id": "s15",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s9"
+     ],
+     "result": [
+      0,
+      0,
+      1
+     ],
+     "reason": "write one of the partial products, 100, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s16",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s11"
+     ],
+     "result": [
+      0,
+      2
+     ],
+     "reason": "write one of the partial products, 20, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s17",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s13"
+     ],
+     "result": [
+      0,
+      1
+     ],
+     "reason": "write one of the partial products, 10, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s18",
+     "rule": "pv.split",
+     "inputs": [
+      "step:s14"
+     ],
+     "result": [
+      2
+     ],
+     "reason": "write one of the partial products, 2, in the place-value chart, one digit per place"
+    },
+    {
+     "id": "s19",
+     "rule": "pv.bring_down",
+     "inputs": [
+      "step:s18#0",
+      "step:s15#0",
+      "step:s16#0",
+      "step:s17#0"
+     ],
+     "result": 2,
+     "reason": "2 and only 0s in the ones: bring the 2 down"
+    },
+    {
+     "id": "s20",
+     "rule": "add.fact",
+     "inputs": [
+      "step:s16#1",
+      "step:s17#1"
+     ],
+     "result": 3,
+     "reason": "add the tens digits: 2 + 1"
+    },
+    {
+     "id": "s21",
+     "rule": "add.decide_no_carry",
+     "inputs": [
+      "step:s20"
+     ],
+     "result": "no carry",
+     "reason": "3 is less than 10: it stays in the tens",
+     "kind": "decision",
+     "options": [
+      "carry",
+      "no carry"
+     ],
+     "feature": "the sum in this column is 10 or more"
+    },
+    {
+     "id": "s22",
+     "rule": "copy",
+     "inputs": [
+      "step:s15#2"
+     ],
+     "result": 1,
+     "reason": "nothing else in the hundreds: bring the 1 down",
+     "after": [
+      "step:s21"
+     ]
+    },
+    {
+     "id": "s23",
+     "rule": "pv.compose",
+     "inputs": [
+      "step:s22",
+      "step:s20",
+      "step:s19"
+     ],
+     "result": 132,
+     "reason": "read the sum off the chart: 132"
+    },
+    {
+     "id": "s24",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "given:c_n",
+      "given:a_d"
+     ],
+     "result": 220,
+     "reason": "22 × 10: each digit moves 1 place up"
+    },
+    {
+     "id": "s25",
+     "rule": "frac.cmp_like",
+     "inputs": [
+      "step:s23",
+      "step:s2",
+      "step:s24",
+      "step:s2"
+     ],
+     "result": "<",
+     "reason": "both in parts of size 1/120: compare how many, 132 and 220"
+    },
+    {
+     "id": "s26",
+     "rule": "test.is_equal",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": false,
+     "reason": "the fractions are equivalent only if the relation is =: it is <, so they are not"
+    }
+   ]
+  }
+ ]
+}

@@ -119,7 +119,7 @@ def contexts_of(problems):
     occ = collections.defaultdict(list)
     for q in problems:
         g = q.get("givens", {})
-        for t in q.get("traces") or []:
+        for ti, t in enumerate(q.get("traces") or []):
             steps = []
             walk(t["steps"], steps, q)
             results, placed, row, taken = {}, [], 0, 0
@@ -127,7 +127,7 @@ def contexts_of(problems):
             flat_ints(g, shown)
             for s, _ in steps:
                 ins = [resolve(r, g, results) for r in s["inputs"]]
-                ctx = {"problem": q["id"], "givens": g, "inputs": ins, "placed": list(placed), "row": row, "taken": taken, "shown": set(shown)}
+                ctx = {"problem": q["id"], "trace": ti, "id": s["id"], "givens": g, "inputs": ins, "placed": list(placed), "row": row, "taken": taken, "shown": set(shown)}
                 occ[s["rule"]].append((s, ctx))
                 results[s["id"]] = s["result"]
                 flat_ints(s["result"], shown)
@@ -301,6 +301,98 @@ if __name__ == "__main__" and "--record" not in sys.argv:
 
 
 # ---------------------------------------------------------------- the record (rule 14)
+# Families that are one task under another name: declared, with the reason (note 35 L1).
+SAME_TASK = {
+    "equiv_denominator": ("equiv_numerator",
+                          "a/b = c/? is a/b = ?/D read the other way: every method of each finds the factor between the "
+                          "known pair (by dividing, or by recalling the missing factor) and multiplies the other term, "
+                          "with the same step types in the same wiring, so every route of each executes the other's "
+                          "whole contract (the containment cycle dag.py reports)"),
+}
+
+
+def _js(v):
+    """A value as the item compiler keys it: JSON.stringify (no spaces, unicode kept)."""
+    return json.dumps(v, separators=(",", ":"), ensure_ascii=False)
+
+
+def _nudge(v):
+    """Values near v of the same shape: a whole number moved by one, a numeral in text moved by one,
+    a list with one part moved."""
+    if isinstance(v, bool):
+        return [not v]
+    if _ints(v):
+        return [v + 1, v - 1, v + 2, 0, 10 * v + 1]
+    if isinstance(v, str):
+        m = re.search(r"\d+", v)
+        if m:
+            return [v[:m.start()] + str(int(m.group()) + d) + v[m.end():] for d in (1, 2)]
+        return []
+    if isinstance(v, list):
+        out = [[*v[:i], w, *v[i + 1:]] for i, x in enumerate(v) for w in _nudge(x)]
+        return out + ([[v[1], v[0], *v[2:]]] if len(v) > 1 else [])      # two parts in the wrong order
+    return []
+
+
+def _right(rule, s, ins, v):
+    pr = P.PRODUCTIONS[rule]
+    if "check" in pr:
+        try:
+            return bool(pr["check"](ins, v))
+        except Exception:
+            return False
+    return _js(v) == _js(s["result"])
+
+
+def listed(rule, tpl, s, c):
+    """The responses an item offers at this commit: every option of a choice or a vocabulary, else the
+    right response and wrong ones a player can make with the template (other cards, gaps, places or shown
+    values for a drag; a neighbouring value for a field). Each wrong one is refused by the production."""
+    ins = c["inputs"]
+    if s.get("options"):
+        return [_js(o) for o in s["options"]]
+    if rule in VOCAB:
+        return [_js(w) for w in VOCAB[rule]]
+    pool = []
+    if tpl == "card-drop":
+        cards = P._card_left(ins) if rule == "card.put" else [x for x in ins if _ints(x)]
+        pool = [[x, *s["result"][1:]] if rule == "card.put" else x for x in cards]
+    elif tpl in ("gap-drop", "place-drop") and _ints(s["result"]):
+        pool = list(range(max(2, s["result"] + 2)))
+    elif tpl == "gap-drop" and rule == "name.periods":
+        words = str(ins[0]).replace(",", " ").split()
+        pool = [[" ".join(words[:k]), " ".join(words[k:])] for k in range(1, len(words))]
+    elif tpl == "slot-fill":
+        pool = sorted((x for x in c["shown"] if _ints(x)), key=lambda x: (x != s["result"], x))
+    pool += _nudge(s["result"])
+    out = [_js(s["result"])]
+    for w in pool:
+        if _js(w) not in out and not _right(rule, s, ins, w):
+            out.append(_js(w))
+            break
+    return out
+
+
+def commits(occ, types):
+    """[problem][trace][step id] -> {size, listed}: the template's number of distinct responses at that
+    commit, as the evidence counts it (candidates), and the responses an item lists (§7.18 rules 8, 9)."""
+    out = {}
+    for rule, rows in occ.items():
+        t = types.get(rule)
+        if not t:
+            continue
+        for s, c in rows:
+            got = [x for x in candidates(rule, [(s, c)]) if x[1] == t["template"] and len(x) == 3 and x[2]]
+            if not got:
+                raise SystemExit(f"translate: {c['problem']} {s['id']}: template {t['template']} has no count at {rule}")
+            m, _a = got[0][2][0]
+            ls = listed(rule, t["template"], s, c)
+            if len(ls) < 2 or len(ls) > m:
+                raise SystemExit(f"translate: {c['problem']} {s['id']} ({rule}, {t['template']}): no wrong response to list, or more listed than m")
+            out.setdefault(c["problem"], {}).setdefault(str(c["trace"]), {})[s["id"]] = {"size": m, "listed": ls}
+    return out
+
+
 def record():
     """translation.json: the conventions, every type's candidates with their evidence over the whole
     of every family's Θ (the certificates), the selection by procedure/check.py's own joint rule,
@@ -396,14 +488,39 @@ def record():
             "support": {"status": status, "covers": "rule 12: totality, correctness, evidence and largest results over Θ; "
                         "route conformance is gates G10 and G16 (P step 6)", **support},
         }
+    # The written anchors (§7.3 step 4; tools/split_anchor.py): family step:<production>, one problem
+    # each, the single step with the inputs it had on a sampled trace. Θ is that one instance, so the
+    # support is enumerated by the bank's own step-checked trace, and its (type, template) evidence is
+    # already in the source family's certificate, which counts the same step on the same inputs.
+    for p in sorted((HERE / "bank").glob("anchor-*.json")):
+        q = json.loads(p.read_text())
+        fid = q["family"]
+        layouts[fid] = [
+            {"id": "rack", "requires": {}, "medium_commits": 0, "sentences": 1, "cert_cost": 1, "auxiliary_families": 0},
+            {"id": "statement-with-fields", "feasible": False, "why": "its givens are tokens of text and every commit a result field (§7.18 rule 13)"},
+        ]
+        families[fid] = {
+            "layout": "the givens in their public order on a neutral rack: numbers as number-cards; the goal as one sentence; "
+                      "an empty, unlabelled place for the product",
+            "layout_id": "rack",
+            "success": "the one step committed and accepted by its production",
+            "support": {"status": "certified", "method": "enumerated", "instances": 1, "anchor": q["id"],
+                        "certificate": f"procedure/bank/{p.name} (its one instance, step-checked when written)",
+                        "covers": "rule 12 over a one-instance Θ: the stored trace is step-checked (totality, correctness); "
+                                  "its evidence and result occur at the same step of the sampled problem it was written from"},
+        }
+    # Registry equivalences (note 35 L1: aliases only under declared equivalences), read by procedure/dag.py
+    for fid, (canon, why) in SAME_TASK.items():
+        families[fid]["same_task"] = canon
+        families[fid]["why"] = why
     rules = sorted(occ)
-    best = chk.joint_best(ct, layouts, rules, fams)
+    best = chk.joint_best(ct, layouts, rules, list(fams) + sorted(f for f in families if f.startswith("step:")))
     types = {}
     if best and best != "too many":
         _, bt, _ = best
         types = {r: {"mode": bt[r]["mode"], "template": bt[r]["template"], "min_evidence": bt[r]["e"]} for r in rules}
     rec = {"conventions": CONVENTIONS, "media": [], "types": types, "families": families,
-           "candidates": {"types": ct, "layouts": layouts}, "columns": {}}
+           "candidates": {"types": ct, "layouts": layouts}, "columns": {}, "commits": commits(occ, types)}
     (HERE / "translation.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False, default=str) + "\n")
     entry = sorted(r for r, t in types.items() if t["mode"] == "entry")
     print(f"{len(types)} types: {len(types) - len(entry)} drag, {len(entry)} entry; "

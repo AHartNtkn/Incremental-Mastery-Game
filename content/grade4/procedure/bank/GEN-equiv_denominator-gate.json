@@ -1,0 +1,52 @@
+{
+ "id": "GEN-equiv_denominator-gate",
+ "family": "equiv_denominator",
+ "numbers": "generated as a gate realization (note 15 §7.14 items 1 and 4): a method adds at most one unit to the shared ones",
+ "params": {},
+ "givens": {
+  "a_n": 1,
+  "a_d": 6,
+  "c_n": 3
+ },
+ "traces": [
+  {
+   "method": "taught",
+   "answer": "step:s3",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "div.one",
+     "inputs": [
+      "given:c_n",
+      "given:a_n"
+     ],
+     "result": 3,
+     "reason": "3 ÷ 1 is 3"
+    },
+    {
+     "id": "s2",
+     "rule": "mul.fact",
+     "inputs": [
+      "given:a_d",
+      "step:s1"
+     ],
+     "result": 18,
+     "reason": "6 × 3"
+    },
+    {
+     "id": "s3",
+     "rule": "ans.state",
+     "inputs": [
+      "given:c_n",
+      "step:s2"
+     ],
+     "result": [
+      3,
+      18
+     ],
+     "reason": "the top was multiplied by 3, so the bottom is too: 3/18"
+    }
+   ]
+  }
+ ]
+}

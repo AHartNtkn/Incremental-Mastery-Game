@@ -1,10 +1,11 @@
 {
  "id": "anchor-cnt.meth_next",
  "family": "step:cnt.meth_next",
- "numbers": "written (the inputs of MCAS-2025-13 step s2)",
+ "numbers": "written (the inputs of MCAS-2024-28b step s4)",
  "params": {},
  "givens": {
-  "in0": 9
+  "in0": 17,
+  "in1": 49
  },
  "traces": [
   {
@@ -15,7 +16,8 @@
      "id": "s1",
      "rule": "cnt.meth_next",
      "inputs": [
-      "given:in0"
+      "given:in0",
+      "given:in1"
      ],
      "result": "count one past the bound",
      "reason": "find a number in the range by counting one past the bound",
