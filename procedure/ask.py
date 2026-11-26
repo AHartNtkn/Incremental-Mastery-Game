@@ -6,6 +6,7 @@
     python3 procedure/ask.py set <slug> A<n> <file.json> # store step n's artefact (refused if it does not parse)
     python3 procedure/ask.py render <slug>               # the note as it would be sent
     python3 procedure/ask.py send <slug> --title '<title>' --section '<theory index heading>'
+    python3 procedure/ask.py grade <note> --grade A|B|C|D [--amends A<n>]   # after the answer (rule 11)
 
 The tool owns the order and the derived parts; the author writes only the judgments.
 
@@ -25,13 +26,18 @@ The tool owns the order and the derived parts; the author writes only the judgme
     No free text enters a question.
   - send numbers the note from the theory index, writes it, adds its index row, runs
     procedure/check_ask.py on the result (a reproduction: it should never fail here) and deletes the
-    draft. Committing it sends it (A8); after that only its banner and dated addenda change.
+    draft, numbering through procedure/note.py's allocator (the one allocator of theory numbers). It also
+    writes the snapshot the researchers read to /mnt/project-files/theory/ when that folder exists.
+    Committing it sends it (A8); after that only its banner and dated addenda change.
+  - grade files an answered ask in the grade table of docs/reviews/research-question-quality.md; C
+    and D are refused unless the step that let the ask through is amended in the same commit.
 """
 import argparse, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DRAFTS = ROOT / "docs" / "ask-drafts"
 THEORY = ROOT / "docs" / "theory"
+SNAPSHOTS = pathlib.Path("/mnt/project-files/theory")  # snapshots as sent (CLAUDE.md "Repo conventions")
 STEPS = ["A1", "A2", "A3", "A4", "A5", "A6", "A7"]
 
 SHAPES = {
@@ -282,38 +288,69 @@ def cmd_set(slug, step, file):
     cmd_next(slug)
 
 
-def next_number():
-    m = re.search(r"Next free number: \*\*(\d+)\*\*", (THEORY / "README.md").read_text())
-    need(m, "docs/theory/README.md has no 'Next free number'")
-    n = int(m.group(1))
-    need(not list(THEORY.glob(f"{n}-*")), f"note {n} exists although the index says it is free")
-    return n
-
-
-def cmd_send(slug, title, section):
+def cmd_send(slug, title, section, snapshot_dir=None):
     d = load(slug)
     missing = [k for k in STEPS if k not in d["steps"]]
     need(not missing, f"steps not done: {missing}")
-    idx = (THEORY / "README.md").read_text()
-    secs = re.findall(r"^## (.+)$", idx, re.M)
-    need(section in secs, f"--section must be one of the index's headings: {secs}")
-    n = next_number()
-    path = THEORY / f"{n}-open-problem-{slug}.md"
-    text = render(d, n, title)
     sys.path.insert(0, str(ROOT / "procedure"))
-    import check_ask
-    errs = check_ask.check_text(text, path)
+    import check_ask, note
+    note.THEORY, note.INDEX = THEORY, THEORY / "README.md"
+    try:
+        n = note.counter()
+    except note.NoteError as e:
+        die(str(e))
+    text = render(d, n, title)
+    fname = lambda k: f"{k}-open-problem-{slug}.md"
+    errs = check_ask.check_text(text, THEORY / fname(n))
     need(not errs, "the construction's output fails check_ask (a defect of ask.py, not of the draft): " + "; ".join(errs))
+    row = lambda k: f"| [{k}]({fname(k)}) | Question | Open | {cell(d['steps']['A1']['decided'])} |"
+    try:
+        k, path = note.allocate(fname, row, section)   # the one allocator of note numbers (T5)
+    except note.NoteError as e:
+        die(str(e))
+    need(k == n, f"the index moved while sending ({n} -> {k}); run send again")
     path.write_text(text)
-    lines = idx.split("\n")
-    start = next(i for i, l in enumerate(lines) if l == f"## {section}")
-    last = max(i for i in range(start, len(lines)) if lines[i].startswith("| [") and
-               all(not lines[j].startswith("## ") for j in range(start + 1, i + 1)))
-    lines.insert(last + 1, f"| [{n}]({path.name}) | Question | Open | {cell(d['steps']['A1']['decided'])} |")
-    new = "\n".join(lines).replace(f"Next free number: **{n}**", f"Next free number: **{n + 1}**")
-    (THEORY / "README.md").write_text(new)
     draft_path(slug).unlink()
-    print(f"wrote {path.relative_to(ROOT)} and its index row. Committing it sends it; after that it is frozen (A8).")
+    print(f"wrote {path.relative_to(ROOT) if path.is_relative_to(ROOT) else path} and its index row. Committing it sends it; after that it is frozen (A8).")
+    snap = pathlib.Path(snapshot_dir) if snapshot_dir else SNAPSHOTS
+    if snap.parent.is_dir():
+        snap.mkdir(exist_ok=True)
+        (snap / path.name).write_text(text)
+        print(f"snapshot for the researchers: {snap / path.name}")
+    else:
+        print(f"no project folder at {snap.parent}: copy {path.name} to the researchers' folder by hand")
+
+
+QUALITY = ROOT / "docs" / "reviews" / "research-question-quality.md"
+STEP_FILES = ("docs/research-asks.md", "procedure/ask.py")
+
+
+def cmd_grade(note, grade, amends=None, quality=None, diff=None):
+    """Put an answered ask in its grade's row of the grade table (rule 11). A C or D grade says the ask
+    was ill-posed, so it is refused unless --amends names the step (A1-A9) that let it through and that
+    step's text changed in research-asks.md or ask.py since HEAD (the amendment rides in the same commit)."""
+    q = pathlib.Path(quality) if quality else QUALITY
+    need(grade in "ABCD" and len(grade) == 1, "--grade is one of A, B, C, D")
+    need(re.fullmatch(r"\d+", note), "the note is its number, e.g. 49")
+    if grade in "CD":
+        need(amends and re.fullmatch(r"A[1-9]", amends), f"a {grade} grade needs --amends A<n>: the step that let the ask through")
+        if diff is None:
+            import subprocess
+            diff = subprocess.run(["git", "diff", "HEAD", "--", *STEP_FILES], cwd=ROOT, capture_output=True, text=True).stdout
+        changed = [l for l in diff.splitlines() if l[:1] in "+-" and not l.startswith(("+++", "---"))]
+        need(any(re.search(rf"\b{amends}\b", l) for l in changed),
+             f"--amends {amends}: no changed line of {' or '.join(STEP_FILES)} mentions {amends}; amend that step first, in this commit")
+    text = q.read_text()
+    rows = {g: re.search(rf"^\| {g} \| (.*?) \| (.*?) \|$", text, re.M) for g in "ABCD"}
+    need(all(rows.values()), f"{q.name} has no grade table with rows A-D")
+    for g, m in rows.items():
+        notes = [x.strip() for x in m.group(2).split(",") if x.strip()]
+        notes = [x for x in notes if x != note] + ([note] if g == grade else [])
+        notes.sort(key=lambda x: int(re.match(r"\d+", x).group()) if re.match(r"\d+", x) else 0)
+        text = text.replace(m.group(0), f"| {g} | {m.group(1)} | {', '.join(notes)} |", 1)
+    q.write_text(text)
+    print(f"note {note}: grade {grade} recorded in {q.relative_to(ROOT) if q.is_relative_to(ROOT) else q}. "
+          f"Write its finding in the per-note table by hand (that part is judgment).")
 
 
 def main(argv):
@@ -323,6 +360,7 @@ def main(argv):
         sub.add_parser(c).add_argument("slug")
     a = sub.add_parser("set"); a.add_argument("slug"); a.add_argument("step"); a.add_argument("file")
     a = sub.add_parser("send"); a.add_argument("slug"); a.add_argument("--title", required=True); a.add_argument("--section", required=True)
+    a = sub.add_parser("grade"); a.add_argument("note"); a.add_argument("--grade", required=True); a.add_argument("--amends")
     o = ap.parse_args(argv)
     if o.cmd == "new":
         cmd_new(o.slug)
@@ -337,6 +375,8 @@ def main(argv):
         sys.stdout.write(render(d))
     elif o.cmd == "send":
         cmd_send(o.slug, o.title, o.section)
+    elif o.cmd == "grade":
+        cmd_grade(o.note, o.grade.upper(), o.amends)
 
 
 if __name__ == "__main__":

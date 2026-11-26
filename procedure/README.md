@@ -92,6 +92,9 @@ and needs a `docs/decisions.md` entry (rule 12 of `CLAUDE.md`).
 
 Each subject declares its stages in `content/<subject>/procedure/pipeline.json`
 (commands, the files each reads, the files it alone writes, the governing text).
+Pipelines that are not a subject's (research certificates, the game) are folders
+named in `pipelines.json`. A stage may declare `"stdout": "<output>"` (its one
+command's output is written there) and `"requires": ["<program>"]`.
 
 | Command | What it does |
 |---|---|
@@ -101,15 +104,26 @@ Each subject declares its stages in `content/<subject>/procedure/pipeline.json`
 | `python3 procedure/pipeline.py review <subject> <review> --verdict pass\|fail --file <review>` | Binds a reviewer's verdict to the reviewed outputs' hashes |
 | `python3 procedure/pipeline.py bless <file> --because '<heading>'` | Accepts a changed kernel file (`kernel.json`): a procedure file needs a decisions.md heading added in this commit |
 | `python3 procedure/verify.py [--commit] [--full]` | The small checker: outputs equal their stage's last run, kernel hashes blessed; `--full` rebuilds in a clean export and compares |
-| `python3 procedure/ask.py new\|next\|set\|render\|send` | Builds a research ask by A1–A7 of `docs/research-asks.md` |
+| `python3 procedure/pipeline.py tools` | Each tool of `owners.json`: status, builder, reviewer, whether its review covers its current files |
+| `python3 procedure/pipeline.py review-tool <tool> --verdict pass\|fail --file <review> --by '<reviewer>'` | Binds the named reviewer's verdict to the hashes of the tool's files (W8) |
+| `python3 procedure/pipeline.py status --write-claude` | Regenerates the status block in CLAUDE.md (run, adopt and reviews also do) |
+| `python3 procedure/pipeline.py classify <class> <glob> --because '<new heading>'` | Adds a glob to a kernel class |
+| `python3 procedure/ask.py new\|next\|set\|render\|send\|grade` | Builds a research ask by A1–A7 of `docs/research-asks.md`; `send` also writes the researchers' snapshot; `grade` files an answered ask in the grade table (C and D need the amended step) |
+| `python3 procedure/note.py new <slug> --title … --section … --governs … [--kind …\|--resolves NN]` | The one allocator of theory-note numbers: skeleton, index row, counter |
+| `python3 procedure/decide.py add --title … --who … --what … --why … [--supersedes <file#heading>]` | Writes a decisions.md entry in one format and the banner on each superseded text |
 
 `owners.json` names each tool's single builder thread and its separate reviewer
 (`docs/workflow-correction.md` W8); `status` prints them and `verify.py` parses it.
 
 `hooks/protect.py`, wired in `.claude/settings.json`, refuses editor edits of
-declared outputs, ledgers, `kernel.json` and ask drafts, refuses creating an
-ask other than by `ask.py send`, and runs HEAD's `verify.py --commit` before
-every `git commit`.
+declared outputs, ledgers, `kernel.json`, `tool-reviews.json` and ask drafts;
+refuses creating a numbered theory note other than by `note.py` or `ask.py
+send`; refuses hand changes to the index counter, a decisions.md heading, the
+grade table's rows and CLAUDE.md's status block; and runs HEAD's
+`verify.py --commit` before every `git commit`. `verify.py` also re-derives the
+theory index, checks every Supersedes target has its banner, and warns about
+files nothing claims (`coverage.json`), stale status blocks and built tools
+without a covering review.
 
 ## The checks
 

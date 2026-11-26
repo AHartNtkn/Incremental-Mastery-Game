@@ -1,0 +1,9 @@
+{
+ "about": "Coverage (T9 of docs/audit-workflow-tools.md; note 66 §3, W4): every tracked file under the roots must be claimed by a stage's output or input, a kernel class, or one of the globs below. procedure/verify.py warns about the rest. documents: hand-written prose (logs, reviews, plans). code: hand-written tools and engine code that no stage declares. chosen: chosen inputs (the sample stage's domain, which no tool makes yet). frozen: legacy kept for reference and read by nothing on the path; each entry is the owner's call (Book I legacy: the Book I thread, sweep S6; research certificates: T7; game content: T8).",
+ "roots": ["content/", "interfaces/src/", "game/content/", "docs/theory/certificates/"],
+ "documents": ["content/*/*.md", "content/*/reviews/*", "content/*/reviews/**/*"],
+ "code": ["content/*/procedure/tools/*.py", "content/*/procedure/domain/build.py", "content/*/procedure/domain/search/*.py",
+          "interfaces/src/engine/*.ts", "interfaces/src/main.tsx", "interfaces/src/style.css"],
+ "chosen": ["content/*/procedure/domain/*", "content/*/procedure/domain/**/*"],
+ "frozen": []
+}

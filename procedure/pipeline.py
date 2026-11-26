@@ -6,7 +6,16 @@ what each read and wrote, and show where the work stands.
     python3 procedure/pipeline.py run <subject> <stage>|all  # run the stage (and any stale stage before it)
     python3 procedure/pipeline.py adopt <subject> <stage>    # record outputs already stored, if a clean rebuild reproduces them
     python3 procedure/pipeline.py review <subject> <review> --verdict pass|fail --file <review file>
+    python3 procedure/pipeline.py tools                      # each tool: status, builder, reviewer, review state
+    python3 procedure/pipeline.py review-tool <tool> --verdict pass|fail --file <review> --by '<reviewer thread>'
+    python3 procedure/pipeline.py status --write-claude      # regenerate the status block in CLAUDE.md
     python3 procedure/pipeline.py bless <path> --because '<decisions.md heading or file>'   [--remove]
+    python3 procedure/pipeline.py classify <class> <glob> --because '<decisions.md heading new in this commit>' [--remove]
+
+Pipelines: every content/<subject>/procedure/pipeline.json, and each folder named in
+procedure/pipelines.json (pipelines that are not a subject's: research certificates, the game). A
+stage may declare "stdout": "<output>" (one command; run writes its stdout there) and
+"requires": ["<program>"] (status and run say when it is missing; verify --full skips it).
 
 A stage is declared in content/<subject>/procedure/pipeline.json: its commands, the files it reads and
 the files it alone writes. `run` executes the commands from the subject's procedure folder in the
@@ -34,11 +43,12 @@ def write_json(p, obj):
 
 
 def ledger_path(subject):
-    return ROOT / "content" / subject / "procedure" / "ledger.json"
+    return V.base_dir(subject) / "ledger.json"
 
 
 def snapshot(base):
-    return {V.rel(p): V.sha(p) for p in base.rglob("*") if p.is_file() and "__pycache__" not in p.parts}
+    return {V.rel(p): V.sha(p) for p in base.rglob("*")
+            if p.is_file() and "__pycache__" not in p.parts and "node_modules" not in p.parts}
 
 
 # ---------------------------------------------------------------- status: the lever frame
@@ -51,7 +61,8 @@ def status(subject):
     for i, st in enumerate(spec["stages"], 1):
         state, files = V.stage_state(subject, st, led)
         mark = {"current": "✓", "stale": "✱", "hand-edited": "✗", "not run": "○", "no tool": "·"}[state]
-        print(f" {mark} {i}. {st['id']:14} {state:12} {st.get('governs', '')}")
+        need = V.missing_tools(st) if st.get("run") else []
+        print(f" {mark} {i}. {st['id']:14} {state:12} {st.get('governs', '')}" + (f"   (needs {', '.join(need)})" if need else ""))
         own = V.owner_of_stage(subject, st["id"])
         if own is not None:
             print(f"      tool {own['id']} ({own['status']}): builder {own.get('builder') or 'unassigned'}; "
@@ -60,7 +71,7 @@ def status(subject):
             print(f"      {', '.join(files[:4])}{' …' if len(files) > 4 else ''}")
         if state == "no tool" and st.get("note"):
             print(f"      {st['note']}")
-        if nxt is None and state in ("stale", "hand-edited", "not run"):
+        if nxt is None and state in ("stale", "hand-edited", "not run") and not need:
             nxt = st
     for rv in spec.get("reviews", []):
         print(f"   review {rv['id']:14} {V.review_state(subject, rv, led)}   ({rv.get('governs', '')})")
@@ -87,14 +98,25 @@ def run(subject, target, force=False):
         state, files = V.stage_state(subject, st, led)
         if state == "current" and not (force and st["id"] == target):
             continue
+        need = V.missing_tools(st)
+        if need:
+            sys.exit(f"{subject}/{st['id']}: needs {', '.join(need)}, which is not installed here; the ledger is unchanged")
+        try:
+            out = V.stdout_target(base, st)
+        except ValueError as e:
+            sys.exit(f"{subject}/{e}; fix pipeline.json (a kernel change)")
         if state == "hand-edited":
             print(f"{subject}/{st['id']}: overwriting outputs that differ from its last run: {files[:5]}")
         before = snapshot(base)
-        print(f"{subject}/{st['id']}: running {' ; '.join(' '.join(c) for c in st['run'])}", flush=True)
+        print(f"{subject}/{st['id']}: running {' ; '.join(' '.join(c) for c in st['run'])}"
+              + (f" > {V.rel(out)}" if out else ""), flush=True)
         for cmd in st["run"]:
-            r = subprocess.run(cmd, cwd=base)
+            r = subprocess.run(cmd, cwd=base, stdout=subprocess.PIPE if out else None, text=True)
             if r.returncode != 0:
                 sys.exit(f"{subject}/{st['id']}: {' '.join(cmd)} exited {r.returncode}; the ledger is unchanged")
+            if out is not None:
+                out.parent.mkdir(parents=True, exist_ok=True)
+                out.write_text(r.stdout)
         after = snapshot(base)
         changed = sorted(p for p in set(before) | set(after) if before.get(p) != after.get(p))
         stray = [p for p in changed if not V.owns(base, st, p)]
@@ -108,6 +130,7 @@ def run(subject, target, force=False):
                                   "inputs": V.hashes(V.expand(base, st["inputs"])), "outputs": V.hashes(outs)}
         write_json(ledger_path(subject), led)
         print(f"{subject}/{st['id']}: recorded {len(outs)} outputs ({len(changed)} changed)")
+    refresh_block()
 
 
 def adopt(subject, target):
@@ -124,7 +147,9 @@ def adopt(subject, target):
             sys.exit(f"{subject}/{target}: adopt {prev['id']} first (stages are recorded in order)")
     diff = V.reproduce(subject, target).get(target)
     if diff is None:
-        sys.exit(f"{subject}/{target}: not reproducible by declaration; run it instead")
+        need = V.missing_tools(st)
+        sys.exit(f"{subject}/{target}: " + (f"needs {', '.join(need)} to be rebuilt" if need else
+                 "not reproducible by declaration; run it instead"))
     if diff:
         sys.exit(f"{subject}/{target}: a clean rebuild differs in {len(diff)} file(s), e.g. {diff[:5]}; "
                  f"the stored outputs are not what the tools make. Run the stage instead")
@@ -133,6 +158,7 @@ def adopt(subject, target):
                              "outputs": V.hashes(V.expand(base, st["outputs"]))}
     write_json(ledger_path(subject), led)
     print(f"{subject}/{target}: reproduced byte for byte in a clean export; recorded")
+    refresh_block()
 
 
 def review(subject, rid, verdict, file):
@@ -152,6 +178,7 @@ def review(subject, rid, verdict, file):
     led.setdefault("reviews", {})[rid] = {"verdict": verdict, "file": file, "recorded": now(), "outputs": V.hashes(outs)}
     write_json(ledger_path(subject), led)
     print(f"{subject}/{rid}: {verdict} recorded against {len(outs)} outputs")
+    refresh_block()
 
 
 def bless(path, because, remove=False):
@@ -174,20 +201,114 @@ def bless(path, because, remove=False):
     print(f"{p}: {'removed from' if remove else 'blessed in'} the kernel")
 
 
+def tools():
+    """Each tool of procedure/owners.json: status, builder, reviewer, and whether its review is current."""
+    for t in V.owners():
+        print(f"{t['id']:16} {t['status']:8} builder {t.get('builder') or 'unassigned'}")
+        print(f"{'':16} {'':8} reviewer {t.get('reviewer') or 'unassigned'}; {V.tool_review_state(t)}")
+        for w in t.get("work", []):
+            print(f"{'':16} {'':8} work: {w}")
+
+
+def review_tool(tid, verdict, file, by):
+    """Bind a tool reviewer's verdict to the hashes of the tool's files (W8). The reviewer is the thread
+    owners.json names, never the builder; a change to any of the files afterwards shows in status."""
+    t = next((x for x in V.owners() if x["id"] == tid), None)
+    if t is None:
+        sys.exit(f"procedure/owners.json has no tool {tid}")
+    if not t.get("reviewer"):
+        sys.exit(f"{tid} has no reviewer in procedure/owners.json; the coordinator assigns one (W8)")
+    if by != t["reviewer"]:
+        sys.exit(f"--by must be {tid}'s reviewer as owners.json names it: {t['reviewer']!r}")
+    if by == t.get("builder"):
+        sys.exit(f"{tid}: the builder cannot review its own tool (W8)")
+    if not (ROOT / file).is_file():
+        sys.exit(f"{file}: the review must be a file in the repository")
+    files = V.tool_files(t)
+    if not files:
+        sys.exit(f"{tid} has no files yet; there is nothing to review")
+    k = V.kernel()["files"]
+    unblessed = [f for f in files if f in k and k[f]["sha256"] != V.sha(ROOT / f)]
+    if unblessed:
+        sys.exit(f"{tid}: {unblessed[:3]} changed since blessed; a verdict binds to blessed files")
+    recs = V.tool_reviews()
+    recs[tid] = {"verdict": verdict, "file": file, "by": by, "recorded": now(), "files": V.hashes(files)}
+    write_json(ROOT / V.TOOL_REVIEWS, recs)
+    print(f"{tid}: {verdict} recorded against {len(files)} files")
+    refresh_block()
+
+
+def refresh_block(force=False):
+    """Rewrite CLAUDE.md's generated status block, if it has one (or force: append it to 'Status of the work')."""
+    p = ROOT / "CLAUDE.md"
+    if not p.is_file():
+        return
+    text = p.read_text()
+    block = V.status_block()
+    if V.BLOCK.search(text):
+        new = V.BLOCK.sub(lambda m: block, text, count=1)
+    elif force:
+        h = text.index("## Status of the work")
+        nxt = text.find("\n## ", h + 1)
+        nxt = len(text) if nxt < 0 else nxt
+        new = text[:nxt].rstrip("\n") + "\n\n" + block + "\n" + text[nxt:]
+    else:
+        return
+    if new != text:
+        p.write_text(new)
+        print("CLAUDE.md: status block regenerated")
+
+
+def classify(cls, pattern, because, remove=False):
+    """Add or remove a glob in a kernel class. Changing the classes changes what counts as correct, so
+    it needs a decisions.md heading added in this commit (verify --commit checks classes_because)."""
+    k = V.kernel()
+    if cls not in k["classes"]:
+        sys.exit(f"no kernel class {cls}; classes: {sorted(k['classes'])}")
+    if because in V.headings(V.git("show", "HEAD:docs/decisions.md")) or because not in V.headings((ROOT / "docs" / "decisions.md").read_text()):
+        sys.exit(f"'{because}' must be a '## ' heading of docs/decisions.md added in this commit")
+    globs = k["classes"][cls]
+    if remove:
+        if pattern not in globs:
+            sys.exit(f"{pattern} is not in class {cls}")
+        globs.remove(pattern)
+    elif pattern not in globs:
+        globs.append(pattern)
+    k["classes_because"] = because
+    write_json(ROOT / V.KERNEL, k)
+    new = [f for f in V.kernel_files(k)[cls] if f not in k["files"]]
+    print(f"class {cls}: {'removed' if remove else 'added'} {pattern}" +
+          (f"; now bless {new}" if new and not remove else ""))
+
+
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("status"); a.add_argument("subject", nargs="?")
+    a.add_argument("--write-claude", action="store_true", help="regenerate the status block in CLAUDE.md")
+    sub.add_parser("tools")
+    a = sub.add_parser("review-tool"); a.add_argument("tool")
+    a.add_argument("--verdict", choices=["pass", "fail"], required=True); a.add_argument("--file", required=True)
+    a.add_argument("--by", required=True, help="the reviewer thread, exactly as owners.json names it")
     a = sub.add_parser("run"); a.add_argument("subject"); a.add_argument("stage"); a.add_argument("--force", action="store_true")
     a = sub.add_parser("adopt"); a.add_argument("subject"); a.add_argument("stage")
     a = sub.add_parser("review"); a.add_argument("subject"); a.add_argument("review")
     a.add_argument("--verdict", choices=["pass", "fail"], required=True); a.add_argument("--file", required=True)
     a = sub.add_parser("bless"); a.add_argument("path"); a.add_argument("--because", default="")
     a.add_argument("--remove", action="store_true")
+    a = sub.add_parser("classify"); a.add_argument("cls"); a.add_argument("pattern")
+    a.add_argument("--because", required=True); a.add_argument("--remove", action="store_true")
     o = ap.parse_args(argv)
     if o.cmd == "status":
+        if o.write_claude:
+            refresh_block(force=True)
+            return
         for s in ([o.subject] if o.subject else V.subjects()):
             status(s)
+    elif o.cmd == "tools":
+        tools()
+    elif o.cmd == "review-tool":
+        review_tool(o.tool, o.verdict, o.file, o.by)
     elif o.cmd == "run":
         run(o.subject, o.stage, o.force)
     elif o.cmd == "adopt":
@@ -198,6 +319,8 @@ def main(argv):
         if not o.remove and not o.because:
             sys.exit("--because '<decisions.md heading or file>' is required")
         bless(o.path, o.because, o.remove)
+    elif o.cmd == "classify":
+        classify(o.cls, o.pattern, o.because, o.remove)
 
 
 if __name__ == "__main__":

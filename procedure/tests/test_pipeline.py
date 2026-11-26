@@ -97,6 +97,98 @@ class PipelineTest(unittest.TestCase):
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")
         self.assertIn("outputs changed since the pass", self.verify().stdout)
 
+    def git_commit(self):
+        sh(self.t, "git", "add", "-A"); sh(self.t, "git", "-c", "user.email=a@b", "-c", "user.name=t", "commit", "-q", "-m", "x")
+
+    def test_registry_pipeline_with_stdout_and_requires(self):
+        t = self.t
+        (t / "procedure" / "pipelines.json").write_text(json.dumps({"pipelines": {"res": "docs/certs"}}))
+        d = t / "docs" / "certs"
+        d.mkdir()
+        (d / "cert.py").write_text("print('verified 42')\n")
+        (d / "pipeline.json").write_text(json.dumps({"stages": [
+            {"id": "cert", "run": [["python3", "cert.py"]], "stdout": "cert.out", "inputs": ["cert.py"], "outputs": ["cert.out"]},
+            {"id": "jl", "run": [["no-such-program-xyz", "a.jl"]], "requires": ["no-such-program-xyz"], "inputs": [], "outputs": ["a.out"]}]}))
+        st = sh(t, sys.executable, "procedure/pipeline.py", "status", "res").stdout
+        self.assertIn("next: python3 procedure/pipeline.py run res cert", st)
+        self.assertIn("needs no-such-program-xyz", st)
+        sh(t, sys.executable, "procedure/pipeline.py", "run", "res", "cert")
+        self.assertEqual((d / "cert.out").read_text(), "verified 42\n")
+        self.assertTrue((d / "ledger.json").exists())
+        r = sh(t, sys.executable, "procedure/pipeline.py", "run", "res", "jl", ok=False)
+        self.assertIn("needs no-such-program-xyz", r.stderr)
+        self.assertEqual(self.verify().returncode, 0)
+        (d / "cert.out").write_text("verified 41\n")
+        self.assertIn("res/cert", self.verify().stdout)
+        self.assertEqual(self.verify().returncode, 1)
+
+    def test_stdout_must_be_a_declared_output(self):
+        (self.base / "pipeline.json").write_text(json.dumps({"stages": [
+            {"id": "make", "run": [["python3", "-c", "print(1)"]], "stdout": "elsewhere.txt", "inputs": [], "outputs": ["out/*.txt"]}]}))
+        r = sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make", ok=False)
+        self.assertIn("not one of the stage's outputs", r.stderr)
+
+    def test_tool_review_binds_to_tool_files(self):
+        t = self.t
+        (t / "procedure" / "owners.json").write_text(json.dumps({"tools": [
+            {"id": "maker", "files": ["content/toy/procedure/tools/make.py"], "status": "built", "builder": "B", "reviewer": "R"}]}))
+        (t / "docs" / "toolrev.md").write_text("pass")
+        self.assertIn("tool maker: built, no review recorded", self.verify().stdout)
+        r = sh(t, sys.executable, "procedure/pipeline.py", "review-tool", "maker", "--verdict", "pass", "--file", "docs/toolrev.md", "--by", "B", ok=False)
+        self.assertIn("--by must be", r.stderr)
+        sh(t, sys.executable, "procedure/pipeline.py", "review-tool", "maker", "--verdict", "pass", "--file", "docs/toolrev.md", "--by", "R")
+        self.assertNotIn("tool maker", self.verify().stdout)
+        p = self.base / "tools" / "make.py"
+        p.write_text(p.read_text() + "# changed\n")
+        self.assertIn("files changed since the pass", self.verify().stdout)
+
+    def test_status_block_is_generated_and_checked(self):
+        (self.t / "CLAUDE.md").write_text("# X\n\n## Status of the work\n\nProse.\n\n## Next\n")
+        self.assertIn("no generated status block", self.verify().stdout)
+        sh(self.t, sys.executable, "procedure/pipeline.py", "status", "--write-claude")
+        text = (self.t / "CLAUDE.md").read_text()
+        self.assertIn("<!-- status:begin", text)
+        self.assertLess(text.index("status:end"), text.index("## Next"))
+        self.assertIn("○ make", text)
+        self.assertNotIn("status block", self.verify().stdout)
+        sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")     # run refreshes it
+        self.assertIn("✓ make", (self.t / "CLAUDE.md").read_text())
+        self.assertNotIn("status block", self.verify().stdout)
+
+    def test_classify_needs_a_new_decision(self):
+        r = sh(self.t, sys.executable, "procedure/pipeline.py", "classify", "subject", "game/pipeline.json",
+               "--because", "2026-01-01. Old rule", ok=False)
+        self.assertIn("added in this commit", r.stderr)
+        with open(self.t / "docs" / "decisions.md", "a") as f:
+            f.write("\n## 2026-02-02. Game pipeline is kernel\n")
+        sh(self.t, sys.executable, "procedure/pipeline.py", "classify", "subject", "game/pipeline.json",
+           "--because", "2026-02-02. Game pipeline is kernel")
+        k = json.loads((self.t / "procedure" / "kernel.json").read_text())
+        self.assertIn("game/pipeline.json", k["classes"]["subject"])
+        self.assertEqual(self.verify("--commit").returncode, 0)
+
+    def test_coverage_warns_about_unclaimed_files(self):
+        (self.t / "procedure" / "coverage.json").write_text(json.dumps({"roots": ["content/"], "documents": ["content/*/*.md"]}))
+        (self.base.parent / "LOG.md").write_text("log")
+        (self.base / "loose.json").write_text("{}")
+        self.git_commit()
+        out = self.verify().stdout
+        self.assertIn("coverage: 1 file(s) under content/", out)
+        self.assertIn("loose.json", out)
+
+
+    def test_owners_stages_may_be_globs_and_a_missing_tool_may_name_a_future_stage(self):
+        (self.t / "procedure" / "owners.json").write_text(json.dumps({"tools": [
+            {"id": "a", "stages": ["toy/*"], "status": "partial", "builder": "B"},
+            {"id": "b", "stages": ["toy/later"], "status": "missing", "builder": "C"},
+            {"id": "c", "stages": ["toy/nowhere"], "status": "built", "builder": "D"}]}))
+        out = self.verify().stdout
+        self.assertIn("c names stage toy/nowhere", out)
+        self.assertNotIn("b names stage", out)
+        (self.t / "procedure" / "owners.json").write_text(json.dumps({"tools": [
+            {"id": "a", "stages": ["toy/*"], "status": "partial"}, {"id": "b", "stages": ["toy/make"], "status": "partial"}]}))
+        self.assertIn("belongs to both a and b", self.verify().stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -10,14 +10,18 @@
    "interfaces/src/engine/gates.ts",
    "interfaces/src/engine/conformance.ts",
    "interfaces/src/engine/presentation.ts",
-   "interfaces/scripts/gates.ts"
+   "interfaces/scripts/gates.ts",
+   "procedure/pipelines.json",
+   "procedure/coverage.json"
   ],
   "subject": [
    "content/*/procedure/productions.py",
-   "content/*/procedure/pipeline.json"
+   "content/*/procedure/pipeline.json",
+   "docs/theory/certificates/pipeline.json",
+   "game/pipeline.json"
   ]
  },
- "classes_because": "2026-11-26. Tools are the only write path (note 66)",
+ "classes_because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
  "files": {
   ".claude/settings.json": {
    "because": "2026-11-26. Tools are the only write path (note 66)",
@@ -80,10 +84,10 @@
    "sha256": "f126aaa8ea17095be2f52b2fd79c654368d4c89006a0352fd182d0cbe4c4c65f"
   },
   "procedure/ask.py": {
-   "because": "2026-11-26. Tools are the only write path (note 66)",
-   "blessed": "2026-11-26T14:04:00Z",
+   "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
+   "blessed": "2026-11-26T14:33:07Z",
    "class": "procedure",
-   "sha256": "5e8a7ee8731a729d59c404006cc7cf91baa7d7d23376df5daafc0d4d451c34e1"
+   "sha256": "c1b2aec6f205315ca92af08a978d5bae1524ab4e7186ee12acae02cb131ff766"
   },
   "procedure/check.py": {
    "because": "2026-11-26. Tools are the only write path (note 66)",
@@ -103,6 +107,18 @@
    "class": "procedure",
    "sha256": "3587746e49d23dcfc0f51012ab3a20a975f1e235c81b4a2f0b3dfb7290e076f9"
   },
+  "procedure/coverage.json": {
+   "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
+   "blessed": "2026-11-26T14:33:08Z",
+   "class": "procedure",
+   "sha256": "7c1595d50de187deb84c553241343e570bb403457145a4f90819f018f6df01f0"
+  },
+  "procedure/decide.py": {
+   "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
+   "blessed": "2026-11-26T14:33:08Z",
+   "class": "procedure",
+   "sha256": "c139627aa3a0ca568ec23552f3731150c628c3d10f2d073619b15c9470efdb2a"
+  },
   "procedure/durations.py": {
    "because": "2026-11-26. Tools are the only write path (note 66)",
    "blessed": "2026-11-26T14:04:00Z",
@@ -116,22 +132,34 @@
    "sha256": "ab7cd937a3b1944436e7334213b99d590fd3fa0f0188f9de53cafaae61742b26"
   },
   "procedure/hooks/protect.py": {
-   "because": "2026-11-26. Tools are the only write path (note 66)",
-   "blessed": "2026-11-26T14:04:00Z",
+   "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
+   "blessed": "2026-11-26T14:33:07Z",
    "class": "procedure",
-   "sha256": "5586187e1d77a141f4bf33862c0b04bb2511b63119b8169946fca4a6c1506faf"
+   "sha256": "ac3aab43195a99629adc7995d7ce99095b63e6060102aa26b0c0a0873137131c"
+  },
+  "procedure/note.py": {
+   "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
+   "blessed": "2026-11-26T14:33:08Z",
+   "class": "procedure",
+   "sha256": "541843dfedb7e7f3bc4824a1a633aa6ef940e1178dc18698c2f65d33518c9c6d"
   },
   "procedure/pipeline.py": {
-   "because": "2026-11-26. Workflow changes follow docs/workflow-correction.md; one builder per tool",
-   "blessed": "2026-11-26T14:18:43Z",
+   "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
+   "blessed": "2026-11-26T14:33:08Z",
    "class": "procedure",
-   "sha256": "3dd87b301c692b8caf346d5ef20a55b7e91e27cd70774c8458b45ffb49b0a415"
+   "sha256": "3785db99d31e20a3df47c8849c4d74a54eefabd0528270f83f38426e40a1af9c"
+  },
+  "procedure/pipelines.json": {
+   "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
+   "blessed": "2026-11-26T14:33:08Z",
+   "class": "procedure",
+   "sha256": "76a4ec31b1cf8faa5f662016520f26f999c48f7767ae4c92129982e5ea28f2e2"
   },
   "procedure/tests/test_ask.py": {
-   "because": "2026-11-26. Tools are the only write path (note 66)",
-   "blessed": "2026-11-26T14:04:01Z",
+   "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
+   "blessed": "2026-11-26T14:33:08Z",
    "class": "procedure",
-   "sha256": "f716fba0e778c879a5923e413f2ee073c1094fe1c15061fece6583be516dd10f"
+   "sha256": "8f6787a4ed415babdded47df288da67d56241bc4adac0769bbc1f5151036b230"
   },
   "procedure/tests/test_check.py": {
    "because": "2026-11-26. Tools are the only write path (note 66)",
@@ -151,29 +179,41 @@
    "class": "procedure",
    "sha256": "6dfece1a03d6319f1b14a419606834c3f285986b5a96d2b7b304b41d772dfc45"
   },
+  "procedure/tests/test_decide.py": {
+   "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
+   "blessed": "2026-11-26T14:33:08Z",
+   "class": "procedure",
+   "sha256": "92b3fa9fda265f1e0e0e8d2c473319a1a10c5e63fa4819563046a075b764fef8"
+  },
   "procedure/tests/test_durations.py": {
    "because": "2026-11-26. Tools are the only write path (note 66)",
    "blessed": "2026-11-26T14:04:01Z",
    "class": "procedure",
    "sha256": "e5c80cbb50d990fc3f47565d4993f70168d3f9ab47fe7d5fc95a3eefcb66a24b"
   },
-  "procedure/tests/test_pipeline.py": {
-   "because": "2026-11-26. Tools are the only write path (note 66)",
-   "blessed": "2026-11-26T14:04:01Z",
+  "procedure/tests/test_note.py": {
+   "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
+   "blessed": "2026-11-26T14:33:08Z",
    "class": "procedure",
-   "sha256": "0d57d3b1c1b7345d6c84b14b7bb02cdad00988115cdc996d107aee5aa4d0a324"
+   "sha256": "1e834542f7a2e71935d505f51c6fcde3979e65c70d36dfeeaf3c9e05fec2d96a"
+  },
+  "procedure/tests/test_pipeline.py": {
+   "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
+   "blessed": "2026-11-26T14:33:08Z",
+   "class": "procedure",
+   "sha256": "faf868ff5ccc33fbc02b5eba3c0f90e5d1830801ccc7726c5c92eb9f9af8a278"
   },
   "procedure/tests/test_protect.py": {
-   "because": "2026-11-26. Tools are the only write path (note 66)",
-   "blessed": "2026-11-26T14:04:01Z",
+   "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
+   "blessed": "2026-11-26T14:33:08Z",
    "class": "procedure",
-   "sha256": "07407318b4b123cf2be4c753b2db419ae1825f3e33c34fd715581ea1031a3b63"
+   "sha256": "75a7222399f0c237fb2e911577dc7b9fd2e67dc34bb494bf83a13fec09dd740b"
   },
   "procedure/verify.py": {
-   "because": "2026-11-26. Workflow changes follow docs/workflow-correction.md; one builder per tool",
-   "blessed": "2026-11-26T14:18:43Z",
+   "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
+   "blessed": "2026-11-26T14:33:08Z",
    "class": "procedure",
-   "sha256": "f3d43627aed82f2f7e6f4ca71d18d12d4f74490dd89b617f7d6c15b0d3f781a7"
+   "sha256": "2516614abf78033e194fd085e2c3ae212f2ca8030b5a2c8a3007ac3bb2a715dc"
   }
  }
 }

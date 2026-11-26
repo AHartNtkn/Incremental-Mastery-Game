@@ -8,7 +8,8 @@ Usage:
 
 It knows only four things, and implements no rule of procedure P:
 
-  1. A subject's pipeline (content/<s>/procedure/pipeline.json) declares, per stage, the commands
+  1. A pipeline (content/<s>/procedure/pipeline.json, or a folder named in procedure/pipelines.json)
+     declares, per stage, the commands
      that make it, the files it reads (inputs) and the files it alone writes (outputs).
   2. The ledger (content/<s>/procedure/ledger.json) records, for the last run of each stage through
      procedure/pipeline.py, the hash of every input and every output.
@@ -59,12 +60,34 @@ def git(*args, root=ROOT):
 
 # ---------------------------------------------------------------- what a stage owns (one implementation)
 
+REGISTRY = "procedure/pipelines.json"
+
+
+def registry(root=ROOT):
+    """Pipelines that are not a subject's: {name: folder holding pipeline.json and ledger.json}."""
+    p = root / REGISTRY
+    return json.loads(p.read_text())["pipelines"] if p.exists() else {}
+
+
 def subjects(root=ROOT):
-    return sorted(p.parent.parent.name for p in (root / "content").glob("*/procedure/pipeline.json"))
+    """Every pipeline's name: the subjects (content/<s>/procedure/pipeline.json) and the registry's."""
+    subj = {p.parent.parent.name for p in (root / "content").glob("*/procedure/pipeline.json")}
+    return sorted(subj | {n for n, d in registry(root).items() if (root / d / "pipeline.json").is_file()})
+
+
+def base_dir(subject, root=ROOT):
+    """The folder a pipeline's commands run in, its relative globs start from, and its ledger sits in."""
+    reg = registry(root)
+    return root / reg[subject] if subject in reg else root / "content" / subject / "procedure"
+
+
+def missing_tools(stage):
+    """Programs a stage 'requires' that are not on PATH (status says so; verify --full skips it)."""
+    return [t for t in stage.get("requires", []) if shutil.which(t) is None]
 
 
 def pipeline(subject, root=ROOT):
-    base = root / "content" / subject / "procedure"
+    base = base_dir(subject, root)
     return base, json.loads((base / "pipeline.json").read_text())
 
 
@@ -99,13 +122,13 @@ def hashes(paths, root=ROOT):
 
 
 def ledger(subject, root=ROOT):
-    p = root / "content" / subject / "procedure" / "ledger.json"
+    p = base_dir(subject, root) / "ledger.json"
     return json.loads(p.read_text()) if p.exists() else {"stages": {}, "reviews": {}}
 
 
 def stage_state(subject, stage, led, root=ROOT):
     """'no tool' | 'not run' | 'hand-edited' | 'stale' | 'current', and the differing files."""
-    base = root / "content" / subject / "procedure"
+    base = base_dir(subject, root)
     if not stage.get("run"):
         outs = expand(base, stage.get("outputs", []), root)
         return ("no tool", outs) if outs else ("no tool", [])
@@ -207,17 +230,168 @@ def check_owners(root=ROOT):
     for t in owners(root):
         if t.get("builder") and t.get("builder") == t.get("reviewer"):
             errs.append(f"owners: {t['id']} has the same thread as builder and reviewer (W8)")
-        for st in t.get("stages", []):
-            if st not in stages:
-                errs.append(f"owners: {t['id']} names stage {st}, which no pipeline declares")
-            if st in by_stage:
-                errs.append(f"owners: stage {st} belongs to both {by_stage[st]} and {t['id']} (one tool per stage)")
-            by_stage[st] = t["id"]
+        for pat in t.get("stages", []):
+            hits = sorted(x for x in stages if fnmatch.fnmatch(x, pat))
+            if not hits and t.get("status") != "missing":
+                errs.append(f"owners: {t['id']} names stage {pat}, which no pipeline declares")
+            for st in hits:
+                if st in by_stage:
+                    errs.append(f"owners: stage {st} belongs to both {by_stage[st]} and {t['id']} (one tool per stage)")
+                by_stage[st] = t["id"]
         for f in expand(root, ["/" + g for g in t.get("files", [])], root):
             if f in by_file:
                 errs.append(f"owners: {f} belongs to both {by_file[f]} and {t['id']} (one builder per file, W8)")
             by_file[f] = t["id"]
     return errs
+
+
+# ---------------------------------------------------------------- tool reviews (W8; owners.json)
+
+TOOL_REVIEWS = "procedure/tool-reviews.json"
+
+
+def tool_files(tool, root=ROOT):
+    return expand(root, ["/" + g for g in tool.get("files", [])], root)
+
+
+def tool_reviews(root=ROOT):
+    p = root / TOOL_REVIEWS
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
+def tool_review_state(tool, root=ROOT):
+    """Whether the tool's last review passed and covers its files as they are now."""
+    rec = tool_reviews(root).get(tool["id"])
+    if rec is None:
+        return "no review recorded"
+    if rec["verdict"] != "pass":
+        return f"last verdict {rec['verdict']} ({rec['file']})"
+    cur = hashes(tool_files(tool, root), root)
+    changed = sorted(k for k in set(cur) | set(rec["files"]) if cur.get(k) != rec["files"].get(k))
+    return "reviewed; covers the current files" if not changed else \
+        f"files changed since the pass ({rec['file']}): {changed[:3]}"
+
+
+# ---------------------------------------------------------------- theory notes (the index and the files agree)
+
+def theory_findings(root=ROOT):
+    """docs/theory/README.md and the numbered notes agree: every note has a row and every row a file,
+    a number is used once (an open problem and its resolution may share one), and the counter is above
+    every number in use. procedure/note.py and ask.py send are the allocator; this re-derives it."""
+    th = root / "docs" / "theory"
+    if not (th / "README.md").is_file():
+        return []
+    idx = (th / "README.md").read_text()
+    m = re.search(r"Next free number: \*\*(\d+)\*\*", idx)
+    errs = [] if m else ["notes: docs/theory/README.md has no 'Next free number: **N**'"]
+    rows = set(re.findall(r"\]\(([0-9][^)/#]*\.md)\)", idx))
+    by = {}
+    for f in th.glob("[0-9]*.md"):
+        by.setdefault(int(f.name.split("-")[0]), []).append(f.name)
+    files = {n for ns in by.values() for n in ns}
+    errs += [f"notes: {f} has no row in docs/theory/README.md" for f in sorted(files - rows)]
+    errs += [f"notes: the index links {f}, which does not exist" for f in sorted(rows - files)]
+    for n, names in sorted(by.items()):
+        if len(names) > 1 and not (len(names) == 2 and sum("-open-problem-" in x for x in names) == 1
+                                   and sum(x.endswith("-resolution.md") for x in names) == 1):
+            errs.append(f"notes: number {n} is used by {sorted(names)}; only an open problem and its resolution share a number")
+    if m and by and int(m.group(1)) <= max(by):
+        errs.append(f"notes: the index's next free number {m.group(1)} is not above the highest note, {max(by)}")
+    return errs
+
+
+# ---------------------------------------------------------------- decisions (supersession banners)
+
+def banner(heading):
+    """The line procedure/decide.py writes into a superseded text, and the one verify looks for."""
+    return f'**Superseded** by [decisions.md, "{heading}"]'
+
+
+def decision_findings(root=ROOT):
+    """Every target an entry's '**Supersedes:**' line names carries that entry's banner."""
+    errs = []
+    if not (root / "docs" / "decisions.md").is_file():
+        return []
+    dec = (root / "docs" / "decisions.md").read_text()
+    for m in re.finditer(r"^## (.+?)\n(.*?)(?=^## |\Z)", dec, re.M | re.S):
+        sup = re.search(r"^\*\*Supersedes:\*\* (.+)$", m.group(2), re.M)
+        if not sup:
+            continue
+        for t in re.findall(r"`([^`]+)`", sup.group(1)):
+            f = root / t.split("#")[0]
+            if not f.is_file():
+                errs.append(f"decisions: '{m.group(1)}' supersedes {t}, which does not exist")
+            elif banner(m.group(1)) not in f.read_text():
+                errs.append(f"decisions: '{m.group(1)}' supersedes {t}, which has no banner pointing back")
+    return errs
+
+
+# ---------------------------------------------------------------- coverage (every file is claimed)
+
+COVERAGE = "procedure/coverage.json"
+
+
+def coverage_findings(root=ROOT):
+    """Files under the coverage roots that nothing claims: no stage's output or input, no kernel class,
+    and no glob of procedure/coverage.json ('documents', 'code', 'chosen', 'frozen'). Returns
+    {root: [files]}."""
+    p = root / COVERAGE
+    if not p.exists():
+        return {}
+    cov = json.loads(p.read_text())
+    claimed = set()
+    for s in subjects(root):
+        base, spec = pipeline(s, root)
+        claimed |= {rel(base / f, root) for f in ("pipeline.json", "ledger.json")}
+        for st in spec["stages"]:
+            claimed |= set(expand(base, st.get("outputs", []), root)) | set(expand(base, st.get("inputs", []), root))
+    for fs in kernel_files(kernel(root), root).values():
+        claimed |= set(fs)
+    for kind in ("documents", "code", "chosen", "frozen"):
+        claimed |= set(expand(root, ["/" + g for g in cov.get(kind, [])], root))
+    tracked = set(filter(None, (git("ls-files", "-z", root=root) or "").split("\0")))
+    out = {}
+    for r in cov["roots"]:
+        left = sorted(f for f in tracked if f.startswith(r) and f not in claimed)
+        if left:
+            out[r] = left
+    return out
+
+
+# ---------------------------------------------------------------- the generated status block (CLAUDE.md)
+
+BLOCK = re.compile(r"<!-- status:begin.*?<!-- status:end -->", re.S)
+MARK = {"current": "✓", "stale": "✱", "hand-edited": "✗", "not run": "○", "no tool": "·"}
+
+
+def status_block(root=ROOT):
+    """The block between the markers in CLAUDE.md 'Status of the work': each pipeline's stages and
+    reviews, and each tool's review state. Generated by pipeline.py; verify compares it."""
+    out = ["<!-- status:begin: generated by `python3 procedure/pipeline.py status --write-claude`; do not edit -->",
+           "", "Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):", ""]
+    for s in subjects(root):
+        _, spec = pipeline(s, root)
+        led = ledger(s, root)
+        st = ", ".join(f"{MARK[stage_state(s, x, led, root)[0]]} {x['id']}" for x in spec["stages"])
+        rv = "; ".join(f"{r['id']}: {review_state(s, r, led, root)}" for r in spec.get("reviews", []))
+        out.append(f"- **{s}:** {st}." + (f" Reviews: {rv}." if rv else ""))
+    out += ["", "Tools (procedure/owners.json):", ""]
+    for t in owners(root):
+        out.append(f"- `{t['id']}`: {t['status']}; builder {'assigned' if t.get('builder') else 'none'}, "
+                   f"reviewer {'assigned' if t.get('reviewer') else 'none'}; {tool_review_state(t, root)}.")
+    out += ["", "<!-- status:end -->"]
+    return "\n".join(out)
+
+
+def block_findings(root=ROOT):
+    if not (root / "CLAUDE.md").is_file():
+        return []
+    text = (root / "CLAUDE.md").read_text()
+    m = BLOCK.search(text)
+    if not m:
+        return ["CLAUDE.md has no generated status block (python3 procedure/pipeline.py status --write-claude)"]
+    return [] if m.group(0) == status_block(root) else \
+        ["CLAUDE.md's status block is out of date: python3 procedure/pipeline.py status --write-claude"]
 
 
 # ---------------------------------------------------------------- reproduction in a clean export
@@ -232,12 +406,35 @@ def export_head(dest, root=ROOT):
             shutil.copy2(src, dest / f)
 
 
+def stdout_target(base, stage, root=ROOT):
+    """The declared output a single-command stage's stdout is written to, or None. Refuses a target
+    that is not one of the stage's outputs, or a stage with more than one command."""
+    t = stage.get("stdout")
+    if t is None:
+        return None
+    if len(stage.get("run", [])) != 1:
+        raise ValueError(f"{stage['id']}: 'stdout' is allowed only on a stage with one command")
+    path = (root / t.lstrip("/")) if t.startswith("/") else (base / t)
+    r = rel(path.parent, root) + "/" + path.name
+    if not owns(base, stage, r, root):
+        raise ValueError(f"{stage['id']}: 'stdout' target {t} is not one of the stage's outputs")
+    return path
+
+
 def run_stage(subject, stage, root):
-    base = root / "content" / subject / "procedure"
+    """Run a stage's commands in its pipeline's folder under root; the one way a command is executed
+    (pipeline.py run and the clean rebuild both call it). Raises RuntimeError on a failing command."""
+    base = base_dir(subject, root)
+    out = stdout_target(base, stage, root)
     for cmd in stage["run"]:
         r = subprocess.run(cmd, cwd=base, capture_output=True, text=True)
         if r.returncode != 0:
-            raise RuntimeError(f"{subject}/{stage['id']}: {' '.join(cmd)} exited {r.returncode}:\n{r.stderr[-2000:]}")
+            raise RuntimeError(f"{subject}/{stage['id']}: {' '.join(cmd)} exited {r.returncode}:\n{(r.stdout + r.stderr)[-2000:]}")
+        if out is not None:
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(r.stdout)
+        elif r.stdout:
+            sys.stdout.write(r.stdout)
 
 
 def reproduce(subject, upto, root=ROOT):
@@ -247,10 +444,13 @@ def reproduce(subject, upto, root=ROOT):
     with tempfile.TemporaryDirectory() as tmp:
         t = pathlib.Path(tmp)
         export_head(t, root)
-        base_t, base = t / "content" / subject / "procedure", root / "content" / subject / "procedure"
+        base_t, base = base_dir(subject, t), base_dir(subject, root)
         for st in spec["stages"]:
             if not st.get("run"):
                 continue
+            if missing_tools(st):
+                out[st["id"]] = None   # cannot be rebuilt here; later stages may read its outputs
+                break
             run_stage(subject, st, t)
             if st.get("reproducible", True):
                 a = hashes(expand(base_t, st["outputs"], t), t)
@@ -266,7 +466,14 @@ def reproduce(subject, upto, root=ROOT):
 def main(argv):
     commit, full = "--commit" in argv, "--full" in argv
     errs, warns = [], []
-    errs += check_kernel(commit) + check_owners()
+    errs += check_kernel(commit) + check_owners() + theory_findings() + decision_findings()
+    warns += block_findings()
+    for r, left in coverage_findings().items():
+        warns.append(f"coverage: {len(left)} file(s) under {r} claimed by no stage, kernel class or procedure/coverage.json, "
+                     f"e.g. {left[:3]}")
+    for t in owners():
+        if t["status"] == "built" and tool_review_state(t) != "reviewed; covers the current files":
+            warns.append(f"tool {t['id']}: built, {tool_review_state(t)} (python3 procedure/pipeline.py review-tool)")
     for s in subjects():
         _, spec = pipeline(s)
         led = ledger(s)
@@ -288,7 +495,10 @@ def main(argv):
             last = [st["id"] for st in spec["stages"] if st.get("run") and led["stages"].get(st["id"])]
             if last:
                 for sid, diff in reproduce(s, last[-1]).items():
-                    if diff:
+                    if diff is None:
+                        warns.append(f"{s}/{sid}: not rebuilt, needs {missing_tools(next(x for x in spec['stages'] if x['id'] == sid))}; "
+                                     f"it and the stages after it are unchecked by --full here")
+                    elif diff:
                         errs.append(f"{s}/{sid}: a clean rebuild differs from the stored outputs in {len(diff)} file(s), e.g. {diff[:3]}")
     for w in warns:
         print("warn ", w)
