@@ -2464,3 +2464,15 @@ Residual (W9), added to that of "A review answers its declared question; other f
 **Governs:** procedure/pipeline.py review, review-tool; procedure/owners.json
 
 **Licenses:** `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-11-26. Grade 4's rendered items are reviewed by looking at them
+
+**Who:** Claude (grade 4 thread)
+
+**What.** content/grade4/procedure/pipeline.json adds the review item-review of the interfaces and gates stages, with look: true and the question whether each compiled item, seen rendered, poses its family's problem as a hands-on task in which the player commits every step of a stored method.
+
+**Why.** Decision 'Reviews of what a player handles look at it rendered' (bc4d3a96): the review that judges rendered items must look at them; translation-review judges the record, not rendered items, so a separate review of the stages that make items.
+
+**Governs:** content/grade4/procedure/pipeline.json
+
+**Licenses:** `content/grade4/procedure/pipeline.json`
