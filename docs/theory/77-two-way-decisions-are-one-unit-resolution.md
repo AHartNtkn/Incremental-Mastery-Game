@@ -1,6 +1,6 @@
 # 77. A two-way test on one feature is one unit
 
-**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/77-two-way-decisions-review-1.md) (F1–F7) [review 2](../reviews/theory/77-two-way-decisions-review-2.md) (N1–N5) and [review 3](../reviews/theory/77-two-way-decisions-review-3.md) (O1). The proposed rule in §4 awaits re-review before it is adopted (CLAUDE.md rule 3). Governs: the unit of a decision step whose correct option is a function of its inputs (note 15 §7.9 rule 3, §7.15 item 13). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/77-two-way-decisions-review-1.md) (F1–F7), [review 2](../reviews/theory/77-two-way-decisions-review-2.md) (N1–N5), [review 3](../reviews/theory/77-two-way-decisions-review-3.md) (O1) and [review 4](../reviews/theory/77-two-way-decisions-review-4.md) (S1–S3). The proposed rule in §4 awaits re-review before it is adopted (CLAUDE.md rule 3). Governs: the unit of a decision step whose correct option is a function of its inputs (note 15 §7.9 rule 3, §7.15 item 13). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-11-26. Claude's research. Procedure only: no subject content beyond
 the grade 4 rule names used as measurements.
@@ -121,19 +121,35 @@ outcome.
       its family's certified support (§7.18 rule 12), restricted to the
       parameters where the trace's atoms are the unit plus earlier ones,
       still gives every option the unit's `run` returns on the bank;
-      otherwise it moves on to the next row;
+      otherwise it moves on to the next row. This step applies where the
+      certificate enumerates Θ, or where a proof's cells state the
+      trace's atoms; for a family certified by proof without that, no
+      function computes the restriction, so the construction moves on to
+      the next row (review 4 S3);
    2. where no sampled row qualifies, writes the family
       `step:<production>` whose Θ is the set of input tuples the decision
-      takes on the bank's traces. That set is finite, computed from the
-      stored traces, and by definition gives every outcome on the bank.
+      takes on the bank's traces, together with every input within the
+      production's bounds when those bounds are finite. That set is
+      finite and computed from what is stored;
+   3. where the bounds are not finite and the bank shows the decision
+      with one outcome only, the decision is constant on the sampled
+      domain: it stays on the trace and is committed (rule 4), but it is
+      not a unit, as §7.15 item 13 treats a choice no admissible state
+      can give a rival. (Review 4 S1. Of the two units with one outcome
+      on the bank, `cnt.decide_keep` and `card.decide_places_free`, both
+      have finite bounds, comparison signs, so step 2 gives them every
+      outcome their `run` can return and they keep a separating anchor.
+      Step 3 is chosen over dropping finite-bounded units because there
+      the test can vary on admissible inputs, which is what C4 asks the
+      anchor to show.)
       This amends, for these units only, the 2026-11-26 decision that a
       written anchor has a one-instance Θ.
 
-   Both steps compute on what is stored, so the property is made by
-   construction (note 56). Measured (review 3): of the 10 sampled
-   one-outcome anchors under the proposed key, only 3 (`sub_then_div`,
-   `dec_closest`, `estimate_total`) pass step 1; the other 7 move on and
-   end at step 2 unless a later row qualifies. The restricted support in
+   These steps compute on what is stored, so the property is made by
+   construction (note 56). Measured (review 4 S2): of the 10 sampled
+   one-outcome anchors under the proposed key, 4 pass step 1
+   (`sub_then_div`, `dec_closest`, `estimate_total`, `factors`) and 6 move
+   on, ending at step 2 unless a later row qualifies. The restricted support in
    step 1 is a Θ′ in rule 12's sense, and its lost cases are recorded
    there. `anchor_order` is in `procedure/construct.py`, the kernel file
    the procedure-p change licenses.
