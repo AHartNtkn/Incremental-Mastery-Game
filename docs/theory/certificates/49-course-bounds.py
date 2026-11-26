@@ -479,6 +479,142 @@ def verify_reserved_root():
     return alternating, sharing
 
 
+class LogStrengthIntegral:
+    """Increasing integral of the listed slopes in log strength, starting at the floor."""
+
+    def __init__(self, knots, slopes):
+        self.ends = [Decimal(t) for t in knots]
+        self.logs = [I(t).ln() for t in self.ends]
+        self.ends_hi = [t.hi for t in self.logs]
+        self.slopes = [I(w) for w in slopes]
+        assert len(self.logs) == len(self.slopes) and all(w.lo >= 0 for w in self.slopes)
+        assert self.ends == sorted(set(self.ends)) and self.ends[-1] < cap.lo
+        self.prefix = [I(0)]
+        for left, right, weight in zip(self.logs, self.logs[1:], self.slopes):
+            self.prefix.append(self.prefix[-1]+weight*(right-left))
+
+    def at_log(self, x):
+        # Evaluate at log strength. Select a segment only at a certified boundary.
+        index = bisect_right(self.ends_hi, x.lo)-1
+        index = max(0, index)
+        value = self.prefix[index]+self.slopes[index]*(x-self.logs[index])
+        for j in range(index+1, len(self.logs)):
+            if self.logs[j].lo >= x.hi:
+                break
+            value += (self.slopes[j]-self.slopes[j-1])*(x-self.logs[j]).maximum(I(0))
+        return value
+
+    def cells(self):
+        left = self.ends[0]
+        for knot in self.ends[1:] + [cap.lo]:
+            while left < knot:
+                right = min(knot, left*Decimal("1.012"))
+                yield I(left), I(right)
+                left = right
+
+    def good_range(self, a, b, step):
+        # The change is affine between knots of either translated integral.
+        points = [a, b]
+        for knot in self.logs[1:]:
+            shifted = knot-step
+            if a.lo <= shifted.hi and shifted.lo <= b.hi:
+                points.append(shifted)
+        changes = [self.at_log(x+step)-self.at_log(x) for x in points]
+        return I(min(v.lo for v in changes), max(v.hi for v in changes))
+
+
+def verify_l2_rotation():
+    anchor, k, j = I("5.1618"), I("0.969"), I("1.795")
+    scale = I(9)*cap
+    fresh = scale*(one+one/scale).ln()
+    price = I("0.0001695")
+    upper = LogStrengthIntegral(
+        [".05", ".25", "1", "4", "10", "24", "75", "200", "800", "1600", "2400", "3000", "3400"],
+        ["10.082188", "2.186444", "1.347075", ".914724", ".435151", ".271588", ".236826",
+         ".234495", ".226368", ".182130", ".121960", ".068064", ".028378"])
+    poly = [I(".001453"), I(".018804"), I(".006501")]
+    k_powers = [k, k*k, k*k*k]
+
+    def difficulty_drop(low, high, odds):
+        # Divide the expected drop by the lapse probability.
+        yl, yh = low-anchor, high-anchor
+        good_powers = [yl, yl*yl, yl*yl*yl]
+        lapse_increases = [j, j*(I(2)*yh+j), j*(I(3)*yh*yh+I(3)*j*yh+j*j)]
+        return sum((w*((one+odds)*(one-kp)*yp-kp*inc)
+                    for w, kp, yp, inc in zip(poly, k_powers, good_powers, lapse_increases)), I(0))
+
+    for a, b in upper.cells():
+        la, lb = a.ln(), b.ln()
+        odds = I(9)*a/I(2)
+        miss = one/(one+I(9)*b/I(2))
+        good = growth*b.power(I("-.1367"))*((I("1.0461")*miss).exp()-one)
+        again = I("2.1072")*((one+a).power(I(".3246"))-one)*(I("1.587")*miss).exp()
+        cost = I(3)*fresh-I(9)*a*(one+I(3)/(I(9)*a)).ln()
+        low = anchor.lo
+        while low < 10:
+            high = min(Decimal(10), low+Decimal(".12"))
+            step = (one+(I(11)-I(high))*good).ln()
+            fall = a.minimum(again*I(high).power(I("-.0793")))
+            drift = odds*I(upper.good_range(la, lb, step).lo) - (upper.at_log(lb)-upper.at_log(fall.ln()))
+            drift += difficulty_drop(I(low), I(high), odds)
+            assert (drift+(one+odds)*price-cost/miss).lo > 0, (a.lo, low)
+            low = high
+
+    # A raw Good can cross the cap by at most this absolute increment.
+    increment = (growth*(I(11)-anchor)*I(".05").power(I("-.1367"))
+                 *I("1.0461")*I("1.0461").exp()*I(2)/I(9))
+    bonus = I(".001")
+    assert (upper.slopes[-1]*(one+increment/cap).ln()).hi < bonus.lo
+    odds = scale/I(2)
+    cap_miss = one/(one+odds)
+    cap_lapse = lapse*((one+cap).power(I(".3246"))-one)*(I("1.587")*cap_miss).exp()
+    assert cap_lapse.lo > 23
+    reentry = upper.at_log(cap.ln())-upper.at_log(I(23).ln())+bonus
+    cost = I(3)*fresh-scale*(one+I(3)/scale).ln()
+    low = anchor.lo
+    while low < 10:
+        high = min(Decimal(10), low+Decimal(".025"))
+        assert (cost+cap_miss*(reentry-difficulty_drop(I(low), I(high), odds))).hi < price.lo
+        low = high
+
+    rate, fee = I(".00014086"), I(".00032390")
+    lower = LogStrengthIntegral(
+        [".05", "2", "20", "75", "200", "450", "800", "1200", "1600", "2200", "2800", "3200", "3450"],
+        [".208647", ".102281", ".108035", ".129220", ".152740", ".171902", ".166489",
+         ".153905", ".115806", ".071721", ".038504", ".017275", "0"])
+    bands = [(i, i) for i in range(1, 13)] + [
+        (13, 15), (16, 20), (21, 27), (28, 38), (39, 55), (56, 80),
+        (81, 120), (121, 200), (201, 320), (321, 511)]
+    assert [age for a, b in bands for age in range(a, b+1)] == list(range(1, 512))
+    for a, b in lower.cells():
+        la, lb = a.ln(), b.ln()
+        good = growth*(I(11)-anchor)*a.power(I("-.1367"))
+        again = I("2.1072")*anchor.power(I("-.0793"))*((one+b).power(I(".3246"))-one)
+        for start, end in bands:
+            qlo = I(start)/(I(start)+I(9)*b)
+            qhi = I(end)/(I(end)+I(9)*a)
+            step = (one+good*((I("1.0461")*qhi).exp()-one)).ln()
+            fall = b.minimum(again*(I("1.587")*qhi).exp())
+            rise = (lower.at_log(la)-lower.at_log(fall.ln())).maximum(I(0))
+            drop = (one-qlo)*I(lower.good_range(la, lb, step).hi)-qlo*rise
+            days = I(start+1)
+            cost = days*fresh-I(9)*b*(one+days/(I(9)*b)).ln()
+            assert (cost-drop-I(end+1)*rate+fee).lo > 0, (a.lo, start)
+    span = lower.at_log(cap.ln())-lower.at_log(I(".05").ln())
+    assert rate.hi < fee.lo
+    assert (I(513)*(fresh-rate)-scale*(one+I(513)/scale).ln()-span+fee).lo > 0
+    assert (fresh-scale*(one+one/(scale+I(513))).ln()).lo > rate.hi
+    feasible = I(6)*price+I(".000059844")
+    gap = I(17)*rate-I(4)*fee-feasible
+    assert gap.lo > Decimal(".000022")
+    assert (gap/fee).lo > Decimal(".0684")
+    old = fresh-scale*(one+one/(scale+I(2000))).ln()
+    assert ((gap-fee*feasible/old)/(one+fee/old)).lo > Decimal(".000015")
+    assert (I(2000)*fee).hi < 1
+    print("C2 L2 deficit <=", feasible.hi, "three held roots lose >", gap.lo,
+          "and their aggregate omission rate exceeds", (gap/fee).lo)
+
+
 def verify_omission_price(alternating, sharing):
     # The potential is integrated only over the interval where its density is positive.
     scale = I(9)*cap
@@ -1500,6 +1636,7 @@ def verify_hold(game):
 
 
 if __name__ == "__main__":
+    verify_l2_rotation()
     verify_first_cap_probability()
     verify_review_order()
     alternating, sharing = verify_reserved_root()

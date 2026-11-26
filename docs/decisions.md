@@ -1186,3 +1186,7 @@ For problem 49, Codex derived the exact gain loss of an optimal independent-root
 - **Why:** the reviews showed routes that skip scored work, decisions
   made after the fact, placements whose check could not fail, and a
   support narrowed by the accident of which problems were sampled.
+
+## 2026-11-26 — At most two roots can stay on daily review on L2
+
+For problem 49, Codex compared a feasible seven-slot rotation with a bound on what seventeen roots can earn in four slots. Holding the other three daily loses at least 0.000022176 nodes of gain. The outward interval certificate covers every protected strength, difficulty and integer review age. It supplies an explicit positive lower frequency for intervals in which eighteen distinct roots reach the cap under a gain-optimal policy from empty. Whether some policy attains a finite maximum bias remains open. [Proof and numerical certificate](theory/49-planner-certificates-and-quitting-resolution.md#twenty-root-rotation)
