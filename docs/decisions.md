@@ -746,3 +746,7 @@ and proofs](theory/48-bias-terminal-value-resolution.md)
   response sets, cells by cuts for grade 4, calls and suppositions in the
   compiler and Book I's items.
 
+
+## 2026-11-26. Reproduce the first-cap probability bounds from the C2 updates
+
+For note 49's physical recurrence calculation, the numerical certificate multiplies the age-one Good probabilities until the first capped successor. It encloses the upper probability by the strength-growth inequality proved for every review age. Outward rounding on both calculations certifies the probability bounds used for L1 and L2. [Derivation](theory/49-planner-certificates-and-quitting-resolution.md#physical-recurrence) · [Certificate](theory/certificates/49-course-bounds.py)
