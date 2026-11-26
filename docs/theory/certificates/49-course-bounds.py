@@ -8,7 +8,7 @@ The cap, grid cell ends, FSRS parameters and comparisons are exact decimals.
 from bisect import bisect_right
 from decimal import Decimal, ROUND_CEILING, getcontext
 from fractions import Fraction
-from math import ceil
+from math import ceil, comb
 
 getcontext().prec = 36
 
@@ -127,6 +127,87 @@ def verify_first_cap_probability():
         else:
             assert strength.hi < 2555
     print("First cap before a lapse, C2: probability between", probability.lo, "and", upper.hi)
+
+
+def verify_anchor_trial():
+    """Bound the best first-cap script, including every possible integer test age."""
+    initial, w, b = I("3.7145"), I("0.1367"), I("1.0461")
+    coefficient = growth * (I(11) - I("5.1618"))
+    scale = w * coefficient * b
+    cap_power = cap.power(w)
+
+    def test(s, age):
+        miss = I(age) / (I(9)*s + I(age))
+        raw = s + coefficient*s.power(one-w)*((b*miss).exp()-one)
+        return one-miss, raw.minimum(cap)
+
+    def relaxed(s):
+        return ((s.power(w)-cap_power)/scale).exp()
+
+    # Lower bounds on hazard cost per increment of S^w / scale.
+    edges = [initial.lo]
+    weights = []
+    while edges[-1] < cap.lo:
+        left = I(edges[-1])
+        right = I(min(cap.lo, left.lo*Decimal("1.005")))
+        q_lo = one/(one+I(9)*right)
+        q_hi = one/(one+I(9)*left)
+        x_lo = coefficient*right.power(I(0)-w)*((b*q_lo).exp()-one)
+        weight = ((one/(one-q_lo)).ln()/q_lo) * (b*q_hi/((b*q_hi).exp()-one))
+        weight *= w*x_lo/((one+x_lo).power(w)-one)
+        weight = weight.maximum(one)
+        if weights:
+            weight = weight.minimum(weights[-1])
+        weights.append(I(weight.lo))
+        edges.append(right.lo)
+
+    powers = [I(edge).power(w) for edge in edges]
+    remaining = [I(0)] * len(edges)
+    for i in reversed(range(len(weights))):
+        remaining[i] = remaining[i+1] + weights[i]*(powers[i+1]-powers[i])/scale
+
+    def survival_upper(s):
+        strength = I(s.hi)
+        i = min(bisect_right(edges, strength.hi)-1, len(weights)-1)
+        integral = remaining[i+1] + weights[i]*(powers[i+1]-strength.power(w))/scale
+        return (I(0)-integral).exp()
+
+    cutoff = Decimal("0.63996938")
+    cutoff_upper = Decimal("0.63998")
+    strength, probability = initial, one
+    early_departure = Decimal(0)
+    upper = Decimal(0)
+    prefix = 0
+    while strength.lo < cap.lo:
+        assert strength.hi < cap.lo
+        coarse = (probability*relaxed(strength)).hi
+        if prefix >= 32 and coarse < cutoff_upper:
+            upper = max(upper, coarse)
+        else:
+            # The relaxed bound is decreasing in age beyond the last age tested.
+            age = 2
+            while True:
+                success, successor = test(strength, age)
+                tail = (probability*success*relaxed(successor)).hi
+                bound = tail if tail < cutoff else (probability*success*survival_upper(successor)).hi
+                upper = max(upper, bound)
+                if prefix < 32:
+                    early_departure = max(early_departure, bound)
+                if tail < cutoff or successor.lo == cap.lo:
+                    break
+                age += 1
+        success, strength = test(strength, 1)
+        probability *= success
+        prefix += 1
+
+    assert prefix == 2795 and early_departure < cutoff < probability.lo
+    assert max(upper, probability.hi) < cutoff_upper
+    # Probability of at most three passes in 24 independent attempts.
+    tail = sum(Fraction(comb(24, j)*9**j, 10**24) for j in range(4))
+    assert tail == Fraction(1498069, 10**24)
+    print("Virgin cap trial: age-one prefix of 32 forced; probability between",
+          probability.lo, "and", max(upper, probability.hi),
+          "; L1 concurrent training timeout", tail)
 
 
 def verify_review_order():
@@ -1677,6 +1758,7 @@ def verify_hold(game):
 if __name__ == "__main__":
     verify_l2_rotation()
     verify_first_cap_probability()
+    verify_anchor_trial()
     verify_review_order()
     alternating, sharing = verify_reserved_root()
     verify_lapse_reversal_cost()
