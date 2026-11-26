@@ -93,6 +93,13 @@ describe("a chart family (theory/79 §2)", () => {
     expect(shown.find((x) => x.at === "row:1")?.template).toBe("answer-slot"); // a number written in keeps the kit's carrier
   });
 
+  it("writes each number into the chart's next free row, in the order the player writes them", () => {
+    const ses = new Session(catalog, item, "lesson", () => 0);
+    const split = ses.offers().filter((m) => m.kind === "pv.split" && catalog.spec(m.kind).verdict(ses.state, m).ok);
+    ses.commit(split.find((m) => m.args[1] === "[8,3]")!);
+    expect(item.display!(ses.state).find((c) => c.at === "row:0")?.value).toBe("[8,3]");
+  });
+
   it("passes G10", () => {
     expect(g10Conformance(item, enumerateRoutes(catalog, item), { c1: problem }).pass).toBe(true);
   });

@@ -2789,3 +2789,15 @@ objective has a source.
 **Governs:** procedure/pipeline.py run
 
 **Licenses:** `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-11-26. A number written into the chart is typed into the chart's next free row
+
+**Who:** Claude (item-compiler builder)
+
+**What.** In a chart family, a step whose product is a digit list that the chart does not place (pv.split's) is shown on the chart's next free given row, in the order the player writes the numbers. The rows are no longer bound to the trace's order, so two traces that order the rows differently no longer conflict. The renderer types a field with the parse 'digits, lowest place first' into that free row: one box per column under the place labels, with an Enter. It draws no separate field for it.
+
+**Why.** Note 79 §2 and §3: the method writes each number into the chart, and the chart's place structure is the declared field template. Typing the digits in a box row away from the chart broke the fit to the written form, as the add_multi preview showed. The order of the given rows is not a step on any trace, so following the player's order poses nothing the trace lacks.
+
+**Governs:** interfaces/src/engine/compile.ts; interfaces/src/render/ItemView.tsx
+
+**Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/chart.test.ts`
