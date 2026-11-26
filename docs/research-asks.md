@@ -39,6 +39,13 @@ artefact is in the note where anyone can see and redo it.
 
 ## The construction
 
+**The tool.** `procedure/ask.py` walks these steps (note 66 §5): `new <slug>`,
+then `next` and `set` for A1–A7 in order, `render`, and `send`, which is
+A8's numbering and index row. It parses each step's artefact against the
+step below, builds the not-determined rows and the question text itself,
+and is the only way the edit guard lets an ask be created. Drafts live in
+`docs/ask-drafts/` and are not sent.
+
 Work in the scratchpad, not in `docs/theory/` (the committed note is
 frozen, A8). Each step writes one section of the note. If a step cannot
 be completed, its exit says what to do. None of the exits is "write the

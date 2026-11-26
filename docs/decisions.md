@@ -1194,3 +1194,48 @@ For problem 49, Codex compared a feasible seven-slot rotation with a bound on wh
 ## 2026-11-26 — Pricing forecast errors during long omissions on five roots
 
 For problem 49, Codex bounded unrestricted stopped reward on L1 by a finite constant plus any positive price times the expected number of wrong forecasts on three selected roots. The forecast asks whether one long omission will last through a specified age. Its answer can be recorded without altering the scheduler's actions. The certificate checks the trigger ages over the protected stability range. Any policy with bias above negative infinity at the optimal gain and summable expected forecast errors must produce cap-reaching strings on all five physical roots at positive lower frequency. Whether the unrestricted bias ceiling stays finite as the error price tends to zero, and whether the greatest bias is attained, remain open. [Proof and arithmetic](theory/49-planner-certificates-and-quitting-resolution.md#long-gap-forecast)
+
+## 2026-11-26. Tools are the only write path (note 66)
+
+**Who:** Claude, on Anthony's advice (offered as advice, not a ruling) that a
+design should make the right thing easy and the wrong thing hard at once.
+
+**What.** [Note 66](theory/66-tools-as-the-only-write-path-resolution.md)
+audited rule 12 and found it mostly a rule about checks: the item compiler
+is unused, no file says which tool runs when, a stale derived file
+(`content/grade4/procedure/translation_types.json`) sits on main
+unnoticed, and the "edits to checks need a decision" clause is enforced by
+nothing. Decided:
+
+1. Every derived artefact has one write path: a stage of the subject's
+   `procedure/pipeline.json`, run by `python3 procedure/pipeline.py run`,
+   which records every input and output hash in the subject's
+   `ledger.json`. Stages without a tool are declared with their outputs,
+   and nothing in them is written by hand.
+2. The edit guard (`procedure/hooks/protect.py`, wired in
+   `.claude/settings.json`) refuses editor edits to declared outputs, to
+   ledgers and to `procedure/kernel.json`, refuses creating a research ask
+   except through `procedure/ask.py`, and refuses a commit that HEAD's
+   `procedure/verify.py --commit` rejects.
+3. The kernel (`procedure/kernel.json`) lists the files whose edits change
+   what counts as correct. A procedure-class change is accepted only when
+   blessed with a decisions.md heading added in the same commit; a
+   subject-class change (productions, pipeline declarations) with a
+   decision heading or a governing file. This is the enforcement of rule
+   12's clause.
+4. Reviews are recorded with `pipeline.py review`, which binds the
+   verdict to the reviewed outputs' hashes.
+5. Research asks are built with `procedure/ask.py` (A1–A7 in order; the
+   not-determined row and the question text generated) and sent with
+   `ask.py send`.
+6. `procedure/guard.py` (a check) now also refuses a DAG build unless every
+   stage with a tool is current in its ledger. The rule it implements:
+   "done means the governing procedure produced the work" (2026-11-25);
+   an output with no provenance was not shown to be produced by it.
+
+**Why.** Rail interlocking, jigs, poka-yoke, pin-indexed connectors, LCF
+kernels, double-entry books and hermetic builds each put the guide and the
+block in one object; checklists guide only and tests block only (note 66
+§2). The tools stay editable; the design keeps the trusted part small,
+ties each change of it to governing text, has the verifier before a change
+judge the change, and leaves the record in git (note 66 §4).

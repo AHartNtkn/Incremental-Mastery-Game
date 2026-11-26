@@ -97,7 +97,29 @@ is a pointer to it.
     editing, and neither do constructors: a refusal or failure is fixed in
     the inputs, and changing a constructor, check, test or gate needs a
     `decisions.md` entry naming the rule it implements, never "to make it
-    pass".
+    pass". That clause is enforced by the kernel blessing of rule 13.
+13. **Tools are the only write path** (2026-11-26,
+    [note 66](docs/theory/66-tools-as-the-only-write-path-resolution.md)).
+    Start every piece of subject work with
+    `python3 procedure/pipeline.py status <subject>`: it shows the order
+    of work, where each stage stands and the next command. Derived
+    artefacts (bank traces, split, anchors, translation records,
+    certificates, items, the DAG) are written only by
+    `python3 procedure/pipeline.py run <subject> <stage>`, which records
+    their provenance in the subject's `ledger.json`; change their inputs,
+    never the outputs. A stage with no tool yet means build the tool and
+    declare it in `pipeline.json`, never write its outputs by hand.
+    Reviews are recorded with `pipeline.py review` (bound to the reviewed
+    outputs). Research asks are built with `procedure/ask.py` and sent
+    with `ask.py send`. A file listed in `procedure/kernel.json`
+    (constructors, checks, tests, gates, productions, pipelines, the
+    guard, the verifier) is changed only together with
+    `python3 procedure/pipeline.py bless <file> --because '<heading>'`:
+    a procedure file needs a `decisions.md` entry added in the same
+    commit. The edit guard (`.claude/settings.json`) refuses hand edits
+    of derived files and any commit that HEAD's `procedure/verify.py`
+    rejects. Never work around it with a shell write; if the guard is
+    wrong, that is a kernel change with a decision.
 
 ## Find what governs your task
 
@@ -107,17 +129,17 @@ and "Superseded" banners mark what no longer applies; follow the pointer.
 
 | Task | Governing documents | Open questions you must not settle by invention |
 |---|---|---|
-| Identify a subject's skills, build its DAG | [Note 56](docs/theory/56-correct-by-construction-resolution.md) (constructions, `procedure/construct.py`); note 15 §7 (§7.3 procedure, §7.16 order of work and rules 1–13, §§7.9–7.15 rules, §7.17 conflict resolutions, §7.18 translation into hands-on items); [`procedure/README.md`](procedure/README.md); notes 38 (tasks), 39 (sampling the domain), 43 (the base); decisions of 2026-11-25 | — |
+| Identify a subject's skills, build its DAG | [Note 66](docs/theory/66-tools-as-the-only-write-path-resolution.md) (`procedure/pipeline.py`, the subject's `pipeline.json`); [note 56](docs/theory/56-correct-by-construction-resolution.md) (constructions, `procedure/construct.py`); note 15 §7 (§7.3 procedure, §7.16 order of work and rules 1–13, §§7.9–7.15 rules, §7.17 conflict resolutions, §7.18 translation into hands-on items); [`procedure/README.md`](procedure/README.md); notes 38 (tasks), 39 (sampling the domain), 43 (the base); decisions of 2026-11-25 | — |
 | Sample the domain | Note 39 (S1–S5); note 50 (H1–H4, historical papers); note 15 §7.2; for grade 4, [`content/grade4/DOMAIN.md`](content/grade4/DOMAIN.md); for Book I, [`content/euclid-book1/DOMAIN.md`](content/euclid-book1/DOMAIN.md) | — |
 | Write worked solutions (traces) | Note 15 §7.16 rules 1–3, 8–12; `procedure/README.md` (step format) | — |
 | Choose gates, generators, pricing of open choices | Note 15 §§7.11–7.15 (notes 28, 31, 32, 34, 35, 37) | — |
-| Build a teaching interface or skill module | [Note 56](docs/theory/56-correct-by-construction-resolution.md) §4 (items are compiled, `interfaces/src/engine/compile.ts`); note 15 §7.16 rules 4–6, 13; [brainstorm 08](docs/brainstorm/08-building-teaching-interfaces.md) §§2–5 as amended by its banner; [brainstorm 07](docs/brainstorm/07-composing-skill-interfaces.md); note 25 (adopted in decisions 2026-11-24); [`interfaces/README.md`](interfaces/README.md) | — |
+| Build a teaching interface or skill module | [Note 66](docs/theory/66-tools-as-the-only-write-path-resolution.md) (the `interfaces` stage); [note 56](docs/theory/56-correct-by-construction-resolution.md) §4 (items are compiled, `interfaces/src/engine/compile.ts`); note 15 §7.16 rules 4–6, 13; [brainstorm 08](docs/brainstorm/08-building-teaching-interfaces.md) §§2–5 as amended by its banner; [brainstorm 07](docs/brainstorm/07-composing-skill-interfaces.md); note 25 (adopted in decisions 2026-11-24); [`interfaces/README.md`](interfaces/README.md) | — |
 | Turn sampled problems into game tasks | Decision "problems are hands-on tasks"; note 15 §7.18 (rules from the [resolution of problem 38](docs/theory/38-hands-on-task-resolution.md), which holds the exact tests); `procedure/README.md` step 5 | — |
 | Scheduler, memory model, lesson offers | Notes 01, 09, 10, 46 (objective), 47 (lesson offer) and the resolutions of 41 (value), 42 (pass rules) and 44 (durations); decision "The scheduler is derived"; [`game/src/core/`](game/src/core/) | [48](docs/theory/48-bias-terminal-value-resolution.md) governs the singleton. [49](docs/theory/49-planner-certificates-and-quitting-resolution.md) gives the high-budget continuation, low-budget maintenance rule, day-log guarantees and class-wide quitting result. The multi-node discount remains provisional. Finiteness and attainment of the maximum bias below the hold budget remain open. |
 | Economy and pacing | Notes 11–14; decisions on income, completion, failed lessons | Note 14's ungameable-pacing question (unposed until a playtest) |
 | What the player sees, any player-facing text | [`docs/vision/gameplay-in-anthonys-words.md`](docs/vision/gameplay-in-anthonys-words.md), [`docs/vision/writing-style-references.md`](docs/vision/writing-style-references.md), [brainstorm 09](docs/brainstorm/09-the-screen.md), [`docs/principles.md`](docs/principles.md) | — |
 | Game prototype code | [`game/README.md`](game/README.md) (its "choices made here" are labelled stopgaps, not derivations) plus the rows above | — |
-| Write a research ask (an open problem for the researchers) | [`docs/research-asks.md`](docs/research-asks.md) (the construction A1–A9, the note's sections, what it guarantees); decisions "Research asks are about procedure only", "Research questions go straight into the docs" and "Research asks are constructed, not checked" | — |
+| Write a research ask (an open problem for the researchers) | [`docs/research-asks.md`](docs/research-asks.md) (the construction A1–A9, the note's sections, what it guarantees), built with `procedure/ask.py` (note 66 §5); decisions "Research asks are about procedure only", "Research questions go straight into the docs" and "Research asks are constructed, not checked" | — |
 | Review someone else's work | The rows above for that work; brainstorm 08 §5 (reviewer brief) | — |
 
 The full map of theory notes, with each one's status and what it governs,
@@ -150,6 +172,8 @@ familiar.
 ## Order of work for a subject
 
 From note 15 §7.16. A run that skips or reorders these is not following P.
+Each subject's `procedure/pipeline.json` declares these steps as stages,
+and `python3 procedure/pipeline.py status <subject>` walks them (rule 13).
 
 1. **Sample** the domain (note 39) into `content/<subject>/procedure/domain/`.
 2. **Trace** every bank problem as a stored worked solution, step-checked,
@@ -169,7 +193,9 @@ From note 15 §7.16. A run that skips or reorders these is not following P.
 
 `python3 procedure/check.py content/<subject>` must pass before step 4,
 and `python3 procedure/check.py content/<subject> --stage translate`
-before step 5.
+before step 5 (the pipeline's `check` and `check-translate` stages).
+`python3 procedure/verify.py` shows whether what is stored is what the
+declared tools made; `--full` rebuilds in a clean export and compares.
 
 ## Status of the work (keep this current)
 
@@ -185,6 +211,10 @@ before step 5.
   57–65) (trace reviews 1–10 applied; review 11 next), then Split and
   anchor.
 - **Game:** runs its built-in stub until a DAG produced by P exists.
+- **Tools (note 66):** both subjects' traces have recorded provenance
+  (`pipeline.py status`); grade 4's translation stages have not yet run
+  through the pipeline, and the interface and DAG stages have no tool yet
+  (note 66 §6).
 - **Research:** resolutions for problems 38 and 41–44 are in the
   [theory index](docs/theory/README.md).
 

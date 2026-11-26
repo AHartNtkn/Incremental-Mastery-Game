@@ -7,6 +7,8 @@ construction"), rule 12 of [`CLAUDE.md`](../../CLAUDE.md),
 [`procedure/README.md`](../../procedure/README.md) and
 [`interfaces/src/engine/compile.ts`](../../interfaces/src/engine/compile.ts).
 
+**Extended by [note 66](66-tools-as-the-only-write-path-resolution.md):** its audit found the constructions here unconnected (no declared order, no record of what made what, nothing enforcing §6). Note 66 makes each subject's stages the only write path, records provenance, and enforces §6 by kernel blessing.
+
 **The question (Anthony, 2026-11-26).** "Are checks really the best way to
 do this? This seems like a lazy way to appear rigorous when the right thing
 is to *construct* things in such a way they are correct. The reality is,

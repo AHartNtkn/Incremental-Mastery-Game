@@ -1,0 +1,117 @@
+{
+ "subject": "euclid-book1",
+ "about": "Procedure P's order of work for Book I (CLAUDE.md 'Order of work for a subject'; note 15 §7.16; note 66). Each stage's outputs are written only by its commands, run from this folder by procedure/pipeline.py. This file is in the kernel (procedure/kernel.json).",
+ "stages": [
+  {
+   "id": "sample",
+   "governs": "note 39 S1-S5; note 50 H1-H4; content/euclid-book1/DOMAIN.md",
+   "note": "Chosen inputs, written from sources: domain/sources.csv, domain/items.csv, domain/families.json (the family declarations), tools/bank_params.json.",
+   "outputs": []
+  },
+  {
+   "id": "trace",
+   "governs": "note 15 §7.16 rules 1-3, 8-12; notes 51-65 (menus at inference sites: note 54)",
+   "run": [
+    [
+     "python3",
+     "tools/solve.py"
+    ]
+   ],
+   "inputs": [
+    "domain/families.json",
+    "tools/bank_params.json",
+    "productions.py",
+    "tools/solve.py",
+    "tools/trace.py",
+    "tools/menus.py"
+   ],
+   "outputs": [
+    "bank/*.json",
+    "!bank/anchor.*.json"
+   ]
+  },
+  {
+   "id": "split-anchor",
+   "governs": "note 15 §7.3 steps 3-4 (construct.split, construct.anchor_order)",
+   "note": "tools/anchors.py also appends the anchor families to domain/families.json, a chosen input that this stage does not own, so the pipeline refuses the run until those rows move to a file of their own (note 66 §6 item 4).",
+   "outputs": [
+    "split.json",
+    "anchors.json",
+    "bank/anchor.*.json"
+   ],
+   "run": [
+    [
+     "python3",
+     "tools/anchors.py"
+    ]
+   ],
+   "inputs": [
+    "bank/*.json",
+    "!bank/anchor.*.json",
+    "domain/families.json",
+    "productions.py",
+    "tools/anchors.py",
+    "tools/trace.py",
+    "/procedure/construct.py"
+   ]
+  },
+  {
+   "id": "check",
+   "gate": true,
+   "governs": "procedure/check.py: steps 1-4 must pass before step 5",
+   "run": [
+    [
+     "python3",
+     "../../../procedure/check.py",
+     "../../euclid-book1"
+    ]
+   ],
+   "inputs": [
+    "domain/families.json",
+    "domain/items.csv",
+    "domain/sources.csv",
+    "bank/*.json",
+    "split.json",
+    "anchors.json",
+    "productions.py",
+    "/procedure/check.py",
+    "/procedure/construct.py"
+   ],
+   "outputs": []
+  },
+  {
+   "id": "translate",
+   "governs": "note 15 §7.18; resolution of problem 38",
+   "note": "No tool yet for Book I.",
+   "outputs": [
+    "translation.json",
+    "translation_types.json"
+   ]
+  },
+  {
+   "id": "interfaces",
+   "governs": "note 56 §4; interfaces/src/engine/compile.ts",
+   "note": "No tool yet: Book I's hand-written modules (interfaces/src/euclid/skills) are the blocked old build; items are to be compiled (note 56 §5 item 7).",
+   "outputs": [
+    "/interfaces/src/euclid/skills/*"
+   ]
+  },
+  {
+   "id": "dag",
+   "governs": "note 15 §7.13 (containment); procedure/guard.py",
+   "note": "No tool yet. The old builders (content/euclid-book1/*.py) refuse to run.",
+   "outputs": [
+    "/content/euclid-book1/dag.json"
+   ]
+  }
+ ],
+ "reviews": [
+  {
+   "id": "trace-review",
+   "of": [
+    "trace"
+   ],
+   "governs": "note 15 §7.16 rule 2; brainstorm 08 §5 (reviewer brief)"
+  }
+ ]
+}

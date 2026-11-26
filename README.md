@@ -20,7 +20,7 @@ rules, and which documents govern which task.
 | [`CLAUDE.md`](CLAUDE.md) | The binding rules, the task-to-governing-documents map, the order of work, and the current status. |
 | [`docs/decisions.md`](docs/decisions.md) | Everything agreed, with dates and reasons. Struck text is superseded. |
 | [`docs/theory/`](docs/theory/) | Research notes. [`README.md`](docs/theory/README.md) indexes every note with its status and what it governs. Note 15 §7 is the rulebook for building skill DAGs. |
-| [`procedure/`](procedure/) | Procedure P made binding: the artefacts every subject must store and the check every DAG build and the interface gates run first. |
+| [`procedure/`](procedure/) | Procedure P made binding: the artefacts every subject must store, the constructions, the check every DAG build and the interface gates run first, and the write path of [note 66](docs/theory/66-tools-as-the-only-write-path-resolution.md) (`pipeline.py status` shows where a subject stands). |
 | [`docs/audit-research-vs-workflow.md`](docs/audit-research-vs-workflow.md) | Which research results are enforced by gates, code, procedure or decisions, and which are not yet. |
 | [`docs/research-asks.md`](docs/research-asks.md) | How a research ask (an open problem for the researchers) is constructed, step by step, and what each step guarantees. |
 | [`docs/principles.md`](docs/principles.md) | Anthony's founding motivations and design principles. |

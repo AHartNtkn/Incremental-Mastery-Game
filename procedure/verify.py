@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""The small independent checker (note 66 §4): did the declared tools make what is stored?
+
+Usage:
+    python3 procedure/verify.py            # every subject's ledger and the kernel
+    python3 procedure/verify.py --commit   # the same, plus: kernel changes since HEAD carry a new decision
+    python3 procedure/verify.py --full     # also rebuild every reproducible stage in a clean export and compare
+
+It knows only four things, and implements no rule of procedure P:
+
+  1. A subject's pipeline (content/<s>/procedure/pipeline.json) declares, per stage, the commands
+     that make it, the files it reads (inputs) and the files it alone writes (outputs).
+  2. The ledger (content/<s>/procedure/ledger.json) records, for the last run of each stage through
+     procedure/pipeline.py, the hash of every input and every output.
+  3. The kernel (procedure/kernel.json) lists the files whose edits change what counts as correct
+     (constructors, checks, gates, productions, pipelines, this file) and, for each, the hash that was
+     blessed and the governing text that blessed it.
+  4. HEAD, through git.
+
+Findings:
+  error   an output differs from what its stage's last run wrote (edited by hand, or written by
+          running a tool outside the pipeline); a kernel file whose hash was not blessed; a blessing
+          whose reason does not resolve; with --commit, a kernel file changed since HEAD whose
+          blessing is not a decisions.md heading added since HEAD (procedure class).
+  warn    a stage whose inputs changed since it ran (stale: rerun it), or never run through the
+          pipeline, or a review that does not cover the stage's current outputs.
+
+This file is in the kernel. The commit hook runs HEAD's copy of it, not the working tree's, so an
+edit to it is judged by the version before the edit.
+Exit 0 with no errors, 1 otherwise.
+"""
+import fnmatch, hashlib, json, pathlib, re, shutil, subprocess, sys, tempfile
+
+def _root():
+    """The repository: this file's, or, when HEAD's copy is piped to python (the commit hook), the cwd's."""
+    f = pathlib.Path(globals().get("__file__", "<stdin>"))
+    if f.is_file():
+        return f.resolve().parent.parent
+    top = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
+    return pathlib.Path(top or ".").resolve()
+
+
+ROOT = _root()
+KERNEL = "procedure/kernel.json"
+
+
+def sha(p):
+    return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+
+
+def rel(p, root=ROOT):
+    return pathlib.Path(p).resolve().relative_to(root.resolve()).as_posix()
+
+
+def git(*args, root=ROOT):
+    r = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+# ---------------------------------------------------------------- what a stage owns (one implementation)
+
+def subjects(root=ROOT):
+    return sorted(p.parent.parent.name for p in (root / "content").glob("*/procedure/pipeline.json"))
+
+
+def pipeline(subject, root=ROOT):
+    base = root / "content" / subject / "procedure"
+    return base, json.loads((base / "pipeline.json").read_text())
+
+
+def expand(base, patterns, root=ROOT):
+    """Repo-relative paths of the existing files the patterns name. A pattern starting with '/' is
+    relative to the repository root, any other to the subject's procedure folder. '!pat' excludes."""
+    inc, exc = [], []
+    for pat in patterns:
+        (exc if pat.startswith("!") else inc).append(pat.lstrip("!"))
+
+    def files(pat):
+        b = root if pat.startswith("/") else base
+        return {rel(p, root) for p in b.glob(pat.lstrip("/")) if p.is_file()}
+    out = set().union(*(files(p) for p in inc)) if inc else set()
+    for p in exc:
+        out -= files(p)
+    return sorted(out)
+
+
+def owns(base, stage, path, root=ROOT):
+    """Whether repo-relative path is one of the stage's outputs (it need not exist)."""
+    def match(pat):
+        full = (root.as_posix() + pat) if pat.startswith("/") else (base / pat).as_posix()
+        return fnmatch.fnmatch((root / path).as_posix(), full)
+    pats = stage.get("outputs", [])
+    return any(match(p) for p in pats if not p.startswith("!")) and \
+        not any(match(p[1:]) for p in pats if p.startswith("!"))
+
+
+def hashes(paths, root=ROOT):
+    return {p: sha(root / p) for p in paths}
+
+
+def ledger(subject, root=ROOT):
+    p = root / "content" / subject / "procedure" / "ledger.json"
+    return json.loads(p.read_text()) if p.exists() else {"stages": {}, "reviews": {}}
+
+
+def stage_state(subject, stage, led, root=ROOT):
+    """'no tool' | 'not run' | 'hand-edited' | 'stale' | 'current', and the differing files."""
+    base = root / "content" / subject / "procedure"
+    if not stage.get("run"):
+        outs = expand(base, stage.get("outputs", []), root)
+        return ("no tool", outs) if outs else ("no tool", [])
+    rec = led["stages"].get(stage["id"])
+    if rec is None:
+        return "not run", []
+    now_out = hashes(expand(base, stage["outputs"], root), root)
+    diff = sorted(k for k in set(now_out) | set(rec["outputs"]) if now_out.get(k) != rec["outputs"].get(k))
+    if diff:
+        return "hand-edited", diff
+    now_in = hashes(expand(base, stage["inputs"], root), root)
+    diff = sorted(k for k in set(now_in) | set(rec["inputs"]) if now_in.get(k) != rec["inputs"].get(k))
+    if diff:
+        return "stale", diff
+    return "current", []
+
+
+def review_state(subject, rv, led, root=ROOT):
+    """Whether the last passing review covers the current outputs of the stages it reviews."""
+    base, spec = pipeline(subject, root)
+    stages = {s["id"]: s for s in spec["stages"]}
+    rec = led.get("reviews", {}).get(rv["id"])
+    cur = hashes(sorted({p for s in rv["of"] for p in expand(base, stages[s]["outputs"], root)}), root)
+    if rec is None:
+        return "none recorded"
+    if rec["verdict"] != "pass":
+        return f"last verdict {rec['verdict']} ({rec['file']})"
+    return "covers the current outputs" if rec["outputs"] == cur else f"outputs changed since the pass ({rec['file']})"
+
+
+# ---------------------------------------------------------------- the kernel
+
+def kernel(root=ROOT):
+    return json.loads((root / KERNEL).read_text())
+
+
+def kernel_files(k, root=ROOT):
+    return {c: expand(root, ["/" + g.lstrip("/") for g in k["classes"][c]], root) for c in k["classes"]}
+
+
+def headings(text):
+    return {m.strip() for m in re.findall(r"^##\s+(.+)$", text or "", re.M)}
+
+
+def resolves(because, root=ROOT):
+    """A reason resolves if it is a '## ' heading of docs/decisions.md or an existing repo path."""
+    dec = (root / "docs" / "decisions.md").read_text()
+    return because in headings(dec) or (root / because.split("#")[0]).is_file()
+
+
+def check_kernel(commit, root=ROOT):
+    errs = []
+    k = kernel(root)
+    blessed = k["files"]
+    head = json.loads(git("show", f"HEAD:{KERNEL}", root=root) or '{"files": {}}')
+    head_k = head["files"]
+    head_dec = headings(git("show", "HEAD:docs/decisions.md", root=root))
+    if commit and head.get("classes") is not None and head["classes"] != k["classes"] \
+            and (k.get("classes_because") in head_dec or not resolves(k.get("classes_because", ""), root)):
+        errs.append("kernel: the kernel's classes changed; set classes_because to a decisions.md heading added in this commit")
+    seen = set()
+    for cls, files in kernel_files(k, root).items():
+        for f in files:
+            seen.add(f)
+            b = blessed.get(f)
+            if b is None:
+                errs.append(f"kernel: {f} is not blessed (python3 procedure/pipeline.py bless {f} --because '<decision heading>')")
+                continue
+            if b["sha256"] != sha(root / f):
+                errs.append(f"kernel: {f} changed since it was blessed ({b['because']}); bless the change with its governing text")
+                continue
+            if not resolves(b["because"], root):
+                errs.append(f"kernel: {f}'s blessing '{b['because']}' is neither a decisions.md heading nor a file")
+            if commit and cls == "procedure" and head_k.get(f, {}).get("sha256") != b["sha256"] \
+                    and b["because"] in head_dec:
+                errs.append(f"kernel: {f} is procedure; its change needs a decisions.md entry added in this commit "
+                                f"('{b['because']}' was already in HEAD)")
+    for f in blessed:
+        if f not in seen:
+            errs.append(f"kernel: {f} is blessed but no longer exists or is no longer kernel (bless --remove it)")
+    return errs
+
+
+# ---------------------------------------------------------------- reproduction in a clean export
+
+def export_head(dest, root=ROOT):
+    """The working tree as it stands, without untracked files, copied to dest (tracked files only)."""
+    files = (git("ls-files", "-z", root=root) or "").split("\0")
+    for f in filter(None, files):
+        src = root / f
+        if src.is_file():
+            (dest / f).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dest / f)
+
+
+def run_stage(subject, stage, root):
+    base = root / "content" / subject / "procedure"
+    for cmd in stage["run"]:
+        r = subprocess.run(cmd, cwd=base, capture_output=True, text=True)
+        if r.returncode != 0:
+            raise RuntimeError(f"{subject}/{stage['id']}: {' '.join(cmd)} exited {r.returncode}:\n{r.stderr[-2000:]}")
+
+
+def reproduce(subject, upto, root=ROOT):
+    """Run the stages up to and including `upto` in a clean copy; return {stage: (differing files)}."""
+    _, spec = pipeline(subject, root)
+    out = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        t = pathlib.Path(tmp)
+        export_head(t, root)
+        base_t, base = t / "content" / subject / "procedure", root / "content" / subject / "procedure"
+        for st in spec["stages"]:
+            if not st.get("run"):
+                continue
+            run_stage(subject, st, t)
+            if st.get("reproducible", True):
+                a = hashes(expand(base_t, st["outputs"], t), t)
+                b = hashes(expand(base, st["outputs"], root), root)
+                out[st["id"]] = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
+            if st["id"] == upto:
+                break
+    return out
+
+
+# ---------------------------------------------------------------- main
+
+def main(argv):
+    commit, full = "--commit" in argv, "--full" in argv
+    errs, warns = [], []
+    errs += check_kernel(commit)
+    for s in subjects():
+        _, spec = pipeline(s)
+        led = ledger(s)
+        for st in spec["stages"]:
+            state, files = stage_state(s, st, led)
+            where = f"{s}/{st['id']}"
+            if state == "hand-edited":
+                errs.append(f"{where}: {len(files)} output(s) differ from what the stage's last run wrote, e.g. {files[:3]}; "
+                            f"rerun it: python3 procedure/pipeline.py run {s} {st['id']}")
+            elif state == "stale":
+                warns.append(f"{where}: stale ({len(files)} input(s) changed, e.g. {files[:3]}); python3 procedure/pipeline.py run {s} {st['id']}")
+            elif state == "not run":
+                warns.append(f"{where}: never run through the pipeline; its outputs have no provenance")
+        for rv in spec.get("reviews", []):
+            r = review_state(s, rv, led)
+            if r != "covers the current outputs":
+                warns.append(f"{s}/{rv['id']}: {r}")
+        if full:
+            last = [st["id"] for st in spec["stages"] if st.get("run") and led["stages"].get(st["id"])]
+            if last:
+                for sid, diff in reproduce(s, last[-1]).items():
+                    if diff:
+                        errs.append(f"{s}/{sid}: a clean rebuild differs from the stored outputs in {len(diff)} file(s), e.g. {diff[:3]}")
+    for w in warns:
+        print("warn ", w)
+    for e in errs:
+        print("ERROR", e)
+    print(f"verify: {len(errs)} error(s), {len(warns)} warning(s)")
+    return 1 if errs else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -88,6 +88,26 @@ A refusal or a failing reproduction is fixed in the inputs or in the tool
 that made them. Changing a constructor or a check is a change of procedure
 and needs a `docs/decisions.md` entry (rule 12 of `CLAUDE.md`).
 
+## The write path ([note 66](../docs/theory/66-tools-as-the-only-write-path-resolution.md))
+
+Each subject declares its stages in `content/<subject>/procedure/pipeline.json`
+(commands, the files each reads, the files it alone writes, the governing text).
+
+| Command | What it does |
+|---|---|
+| `python3 procedure/pipeline.py status [subject]` | The order of work, each stage's state (current, stale, hand-edited, not run, no tool), the reviews, the next command |
+| `python3 procedure/pipeline.py run <subject> <stage>\|all` | Runs the stage from the subject's procedure folder, rerunning stale stages before it; refuses a run that writes outside the stage's outputs; records input and output hashes in `ledger.json` |
+| `python3 procedure/pipeline.py adopt <subject> <stage>` | Records stored outputs only if a clean rebuild reproduces them byte for byte |
+| `python3 procedure/pipeline.py review <subject> <review> --verdict pass\|fail --file <review>` | Binds a reviewer's verdict to the reviewed outputs' hashes |
+| `python3 procedure/pipeline.py bless <file> --because '<heading>'` | Accepts a changed kernel file (`kernel.json`): a procedure file needs a decisions.md heading added in this commit |
+| `python3 procedure/verify.py [--commit] [--full]` | The small checker: outputs equal their stage's last run, kernel hashes blessed; `--full` rebuilds in a clean export and compares |
+| `python3 procedure/ask.py new\|next\|set\|render\|send` | Builds a research ask by A1–A7 of `docs/research-asks.md` |
+
+`hooks/protect.py`, wired in `.claude/settings.json`, refuses editor edits of
+declared outputs, ledgers, `kernel.json` and ask drafts, refuses creating an
+ask other than by `ask.py send`, and runs HEAD's `verify.py --commit` before
+every `git commit`.
+
 ## The checks
 
 - `python3 procedure/check.py content/<subject>`: reproduces the
