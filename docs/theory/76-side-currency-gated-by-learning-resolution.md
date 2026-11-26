@@ -26,7 +26,7 @@ slot whose moves are the tools being learned, solvable many ways, whose
 score sets the currency's rate. At 19:29 he added that monuments and their
 problems should be bought only with the second currency, and that most
 side purchases should be small aesthetic flourishes (gardens, trees, road
-upgrades) on what timber builds, while new buildings and essential
+upgrades) on what inspiration builds, while new buildings and essential
 infrastructure stay tied to learning. §2 (Props. 7–9) and §4 test these
 against the same definition. Revised 2026-11-26.
 
@@ -46,21 +46,27 @@ economy as implemented (`game/src/core/economy.ts`, `game.ts`, `memory.ts`,
 `value.ts`).
 
 **Names (2026-11-26).** The learning currency, the harvest that study
-funds and that buys buildings, is **timber**; the second currency is
+funds and that buys buildings, is **inspiration**; the second currency is
 **coins**. Anthony pointed out that coins fit the side currency (bought
 with outright, growing steadily) and that the learning currency needed
-another name, but that vague "points" would jar with constructing
-buildings. Timber removes both mismatches: it grows (study plants it, it
-ripens over the day, as the harvest does), it is stored with a cap, a
-construction is built from it, and the materials freed when a construction
-finishes are timber (decision 2026-11-24, "Finishing a construction frees
-resources for the next"). Coins are what a town earns by trade and spends
-on finishing touches. Throughout this note, "timber" is the currency the
-adopted economy (notes 11–14, `economy.ts`) calls money or coins.
+another name. A first choice, timber, was dropped the same day: most
+buildings are skill buildings that look like ordinary households and
+workshops, so a physical good, with a granary or timber yard and woodland
+to make it, would belong to a small minority of the town and fit none of
+the rest. An abstract quantity fits every role the learning currency has:
+study inspires the town, the inspiration comes in over the following day,
+the town can hold only so much at once (the cap), enough of it expands the
+town (buys a building), and finishing a construction inspires the next
+one (the freed share, which then reads as a reward, never a refund, as the
+2026-11-24 decision asks). Of Anthony's suggestions (growth points,
+inspiration, ambition), inspiration is the one that is naturally produced
+by learning and naturally spent on building something new. Throughout this
+note, "inspiration" is the currency the adopted economy (notes 11–14,
+`economy.ts`) calls money or coins.
 
 ## 1. What "learning dominates" means
 
-The outer-loop state is the timber purse (store, ripe, fields), the posted
+The outer-loop state is the inspiration purse (store, ripe, fields), the posted
 price P, the memory, the built set, and whatever the new mechanism adds
 (its state Σ). At any moment the player has learning tasks A_L (the
 planner's reviews and offered lessons) and side actions A_S. A player
@@ -69,7 +75,7 @@ which offered lesson to build, and which side actions to take.
 
 A mechanism **keeps learning dominant** if it has all five properties:
 
-- **D1. Money separation.** No side action changes the timber purse, the
+- **D1. Money separation.** No side action changes the inspiration purse, the
   posted price, the harvest credit, the memory, the planner's inputs, or
   which tasks exist and what they contain. Then every payoff a learning
   task already has is untouched, along every path.
@@ -101,7 +107,7 @@ merely toward more activity.
 
 ## 2. What the adopted economy rules out
 
-**Proposition 1 (timber cannot fund side purchases).** Spending timber on
+**Proposition 1 (inspiration cannot fund side purchases).** Spending inspiration on
 anything but buildings weakly increases, on every path, the set of offered
 lessons that cannot be paid for, and strictly increases it on some path.
 
@@ -109,8 +115,8 @@ lessons that cannot be paid for, and strictly increases it on some path.
 is what the fields could release in the elapsed time; with a pause instead
 of a discard, F does not shrink when there is more room. Spending x first
 gives min(cap, store − x + ripe + F) ≤ min(cap, store + ripe + F), so the
-timber at every later moment are weakly lower, and purchase feasibility is
-monotone in timber. Strictness: the burst construction adopted on
+inspiration at every later moment are weakly lower, and purchase feasibility is
+monotone in inspiration. Strictness: the burst construction adopted on
 2026-11-24 (note 13, "One currency attains the literal target") clears a
 two-lesson day only from an arrival wallet of at least 2P − e = 1.92P,
 which is the cap itself. Any side spending that is not refilled before a
@@ -121,14 +127,14 @@ So the second currency is not redundant here: it is required. Note 13
 found extra currencies unnecessary *for pacing* (one currency with a cap
 and a refund attains the target), and brainstorm 03 B1 rejected an idle
 "gold" because it could buy nothing that matters. Neither applies: this
-currency exists because timber has no room for a second sink (Prop. 1), and
+currency exists because inspiration has no room for a second sink (Prop. 1), and
 the ceiling of D3 is what keeps it from becoming money that does not
 matter.
 
-**Proposition 2 (timber multipliers are void or break pacing).** The price
+**Proposition 2 (inspiration multipliers are void or break pacing).** The price
 is posted as one mean lesson's minutes × the rate (`priceAt`). An upgrade
-that multiplies timber income by m either also multiplies the posted price,
-and then changes nothing timber can buy, or it does not, and then each
+that multiplies inspiration income by m either also multiplies the posted price,
+and then changes nothing inspiration can buy, or it does not, and then each
 study minute buys m times as much building, which breaks the
 non-abundance half of the 2026-11-23 balance target (the player can
 afford every offered lesson and more). ∎
@@ -142,7 +148,7 @@ requirement and not a balancing choice. ∎
 
 **Proposition 4 (separation preserves every guarantee).** If the side
 currency satisfies D1, then for any fixed sequence of learning actions and
-outcomes, the timber purse, prices, memory, planner days and offers are the
+outcomes, the inspiration purse, prices, memory, planner days and offers are the
 same with or without the mechanism. Every result already established for
 the economy and the scheduler (the pacing construction of notes 12–13, the
 planner certificates of notes 48–49) holds unchanged. *Proof:* those
@@ -187,7 +193,7 @@ the modelled probability of recall now, which is 1 just after practice,
 0.9 on the day the review is due, and keeps falling while it is overdue.
 Worked numbers below use the game's constants (W, DIFF = 5, S_MAX = 3650).
 
-- *Interval alone*, g(S) = log(1 + S), as the timber rate uses. A review
+- *Interval alone*, g(S) = log(1 + S), as the inspiration rate uses. A review
   done when due pays in expectation: at S = 30 a pass gives S ≈ 95 and a
   lapse S ≈ 4.5, so g goes from 3.43 to an expected 0.9·4.55 + 0.1·1.70 =
   4.28. But production in real time has no per-review credit, so S, and
@@ -207,7 +213,7 @@ Worked numbers below use the game's constants (W, DIFF = 5, S_MAX = 3650).
   second factor is exactly 1 until the review falls due (R ≥ 0.9 ⇔ age ≤ S)
   and then follows the model's recall: 0.92 at twice the interval, 0.75 at
   five times. Building memory up pays through g(S), a failed review lowers
-  it honestly as in the timber rate (decision 2026-11-24), and a review left
+  it honestly as in the inspiration rate (decision 2026-11-24), and a review left
   overdue now costs production. Nothing stops or breaks (D5): the slide
   is gradual and the review restores it.
 
@@ -216,10 +222,10 @@ Worked numbers below use the game's constants (W, DIFF = 5, S_MAX = 3650).
 from upgrades bought with coins (zero if none were bought), and m_i
 multiplies how effective they are. Reviews pay nothing out by themselves,
 and memory with no upgrades yields nothing. This is what keeps the two
-currencies distinct mechanics: timber is paid per task at the rate of the
+currencies distinct mechanics: inspiration is paid per task at the rate of the
 town's knowledge; coins come from what the player bought, and memory only
 amplifies it. Anthony first rejected tying coins to memory at all, because
-a description of it as review-driven income made it sound like timber's
+a description of it as review-driven income made it sound like inspiration's
 mechanic; he approved it once it was framed as amplifying upgrades. With
 U_i ≥ 0 bought and fixed, every property of m_i above carries over
 unchanged: building memory up pays, a review left overdue sags production
@@ -297,7 +303,7 @@ player commits every move (decision 2026-11-24). ∎
 
 **Proposition 9 (flourishes on foundations, and monuments).**
 
-*Flourishes.* If every side purchase attaches to something timber built (a
+*Flourishes.* If every side purchase attaches to something learning built (a
 building, a road, a plot), the set of things the second currency can buy
 is bounded by the built town, which only passed lessons enlarge. That is a
 second ceiling of the D3 kind. On its own it fails D4 the way "buildings
@@ -332,7 +338,7 @@ evaluated against those requirements:
 |---|---|---|
 | Buildings built | D4, and "or reviewing" | Reviews never move it; at a ceiling, skipping every review costs nothing on the side. |
 | Credited standard minutes | D4 | A deliberately failed review on a day the planner leaves unfilled (the rest days below the hold budget, note 49) buys several relearning reviews, each credited; failing on purpose raises L. |
-| Current timber rate Σ log(1 + S) | D5 | A failed review lowers S (`observe`, `sLapse`), so a passed threshold would be lost. |
+| Current inspiration rate Σ log(1 + S) | D5 | A failed review lowers S (`observe`, `sLapse`), so a passed threshold would be lost. |
 | Record rate (high-water mark of each unit's S) | D4 | A maintenance review at the stability cap S_MAX never sets a record, so at a ceiling it is worth nothing, although the scheduler's objective values it. |
 | **Collected node-days** (below) | none | — |
 
@@ -367,18 +373,18 @@ It meets each requirement:
   were done, not their order, and uncollected node-days wait for the next
   practice, so stopping early forfeits nothing.
 
-It also closes a gap the timber rate leaves open. With g(I) = log(1 + I) over
-stability, skipping a review never lowers the timber rate while a failed one
+It also closes a gap the inspiration rate leaves open. With g(I) = log(1 + I) over
+stability, skipping a review never lowers the inspiration rate while a failed one
 does, and at the cap a review's expected rate change is negative (note 13
-Q5(a)); the only timber reward for a maintenance review is its credit, which
+Q5(a)); the only inspiration reward for a maintenance review is its credit, which
 waits in the fields while the storehouse is full. Under collected
 node-days, the maintenance review the scheduler plans is worth what it
-contributes to the objective. That timber-side gap is unchanged by this note.
+contributes to the objective. That inspiration-side gap is unchanged by this note.
 
 ## 4. The mechanism
 
-1. **A second currency**, separate from timber, never convertible to or from
-   timber, and with no effect on prices, harvest, storehouse, planner,
+1. **A second currency**, separate from inspiration, never convertible to or from
+   inspiration, and with no effect on prices, harvest, storehouse, planner,
    research timers, task content, hints or walkthroughs (D1; Props. 1, 2, 4).
 2. **Real time, its own look.** It accrues continuously from production in
    the town and from puzzles, with no bubbles, no ripening, no granary and
@@ -392,7 +398,7 @@ contributes to the objective. That timber-side gap is unchanged by this note.
    building's memory m_i = g(S_i) · min(1, R_i/0.9), its review interval
    held while the review is not overdue. No upgrades, no production
    (Prop. 7).
-4. **Most purchases are aesthetic flourishes on timber-built foundations**
+4. **Most purchases are aesthetic flourishes on learning-built foundations**
    (gardens, trees, road upgrades, building materials): each attaches to a
    building, road or plot that learning paid for, with the same room on
    every building (Prop. 9). New buildings and essential infrastructure are
@@ -457,10 +463,10 @@ goal; what its puzzles look like remains the open question of brainstorm 05.
   spacing, production rates and costs are player-experience parameters the
   learning objective does not determine. They are prototype stopgaps
   (game/README "choices made here"), tuned by playtest. By Prop. 4, no
-  value of them can touch the timber economy or the scheduler.
+  value of them can touch the inspiration economy or the scheduler.
 - **Honesty of the model.** L rises only through modelled recall, which
   rises only by passing tasks. Help from outside the game is outside every
-  economic guarantee, as it already is for timber.
+  economic guarantee, as it already is for inspiration.
 - **Session time.** Dominance here is about returns: every side activity
   pays more after the day's tasks than before them. A player who spends a
   session on puzzles and skips the tasks is choosing that; no economic rule
