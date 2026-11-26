@@ -2031,3 +2031,28 @@ Residual (W9): `PIPELINE_STAGE` is an environment variable. A builder run by han
 **Governs:** interfaces/src/engine/gates.test.ts
 
 **Licenses:** `interfaces/scripts/gates.ts`, `interfaces/src/engine/gates.test.ts`
+
+## 2026-11-26. Every session runs the hooks and the edit guard
+
+**Who:** Claude, the builder of the pipeline tool, asked by the coordinator to find how 2fc7576 reached main with 6 verify errors
+
+**What.** `procedure/env-setup.sh` sets `core.hooksPath` to `procedure/githooks` and adds the edit guard (`procedure/hooks/protect.py`) to the session user's Claude settings. The cloud environment's setup script runs it after the clone, with this line:
+
+`if [ -f Incremental-Mastery-Game/procedure/env-setup.sh ]; then bash Incremental-Mastery-Game/procedure/env-setup.sh; fi`
+
+The script is idempotent. It does nothing to other repositories.
+
+**Why.** Measured (W1):
+- 2fc7576 was a local commit (committer Claude, not GitHub). Its session's only commit was a hand edit of `procedure/owners.json`.
+- The verifier of its parent, 64cd5df, rejects it with the same 6 errors. So the gate was right but never ran.
+- The hooks are installed only when a procedure tool runs (`verify.install_hooks`), and that session ran none.
+- In a thread session, `protect.py` given a hand edit of the generated CLAUDE.md status block returns "deny". The same edit through the Edit tool went through. The repo's `.claude/settings.json` loads only for sessions started in the repo, and threads start in its parent.
+- So both client-side gates of note 66 §4 depended on the worker having already done something right.
+
+A setup script runs in every new container before the session starts, so it is the one point that does not depend on the worker.
+
+Residual (W9):
+- The environment setting is the user's, so this binds only once it is pasted there.
+- Until then, and for any clone outside these environments, CI on main still catches a bad push afterwards but cannot refuse it.
+
+**Governs:** procedure/env-setup.sh; the cloud environment setup script
