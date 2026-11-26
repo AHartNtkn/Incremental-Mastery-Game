@@ -85,7 +85,7 @@ and "Superseded" banners mark what no longer applies; follow the pointer.
 | Task | Governing documents | Open questions you must not settle by invention |
 |---|---|---|
 | Identify a subject's skills, build its DAG | Note 15 §7 (§7.3 procedure, §7.16 order of work and rules 1–13, §§7.9–7.15 rules, §7.17 conflict resolutions, §7.18 translation into hands-on items); [`procedure/README.md`](procedure/README.md); notes 38 (tasks), 39 (sampling the domain), 43 (the base); decisions of 2026-11-25 | — |
-| Sample the domain | Note 39 (S1–S5); note 15 §7.2; for grade 4, [`content/grade4/DOMAIN.md`](content/grade4/DOMAIN.md) | — |
+| Sample the domain | Note 39 (S1–S5); note 50 (H1–H4, historical papers); note 15 §7.2; for grade 4, [`content/grade4/DOMAIN.md`](content/grade4/DOMAIN.md); for Book I, [`content/euclid-book1/DOMAIN.md`](content/euclid-book1/DOMAIN.md) | — |
 | Write worked solutions (traces) | Note 15 §7.16 rules 1–3, 8–12; `procedure/README.md` (step format) | — |
 | Choose gates, generators, pricing of open choices | Note 15 §§7.11–7.15 (notes 28, 31, 32, 34, 35, 37) | — |
 | Build a teaching interface or skill module | Note 15 §7.16 rules 4–6, 13; [brainstorm 08](docs/brainstorm/08-building-teaching-interfaces.md) §§2–5 as amended by its banner; [brainstorm 07](docs/brainstorm/07-composing-skill-interfaces.md); note 25 (adopted in decisions 2026-11-24); [`interfaces/README.md`](interfaces/README.md) | — |
@@ -151,9 +151,11 @@ before step 5.
 - **Grade 4:** the earlier DAG was deleted on 2026-11-25 for skipping
   procedure P. The restart has its domain plan (`content/grade4/DOMAIN.md`);
   the bank is pending; its tasks are built by note 15 §7.18.
-- **Euclid Book I:** blocked. Its traces are unit-id lists, not worked
-  solutions, so its builders refuse to run and gates P and G10 fail until
-  it is rebuilt under §7.16. Do not build on it.
+- **Euclid Book I:** restarting under P. The old build is blocked (its
+  traces are unit-id lists), so its builders refuse to run and gates P and
+  G10 fail. The domain is stored (`content/euclid-book1/DOMAIN.md`, note
+  50); productions and traces are in progress in
+  `content/euclid-book1/procedure/`.
 - **Game:** runs its built-in stub until a DAG produced by P exists.
 - **Research:** resolutions for problems 38 and 41–44 are in the
   [theory index](docs/theory/README.md).

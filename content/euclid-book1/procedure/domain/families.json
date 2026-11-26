@@ -1,0 +1,1059 @@
+[
+ {
+  "id": "square_on_diagonal",
+  "kind": "construction",
+  "givens": [
+   "A",
+   "C"
+  ],
+  "requested": "a square ABCD having the given segment AC as a diagonal, with its construction justified",
+  "params": {
+   "Ax": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Ay": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Cx": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Cy": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "constraints": [
+   "distinct(A,C)"
+  ],
+  "fixed": {},
+  "checker": "construction",
+  "method": null
+ },
+ {
+  "id": "quad_sides_exceed_diagonals",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "requested": "AB + BC + CD + DA is greater than AC + BD",
+  "params": {
+   "Ax": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Ay": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Bx": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "By": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Cx": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Cy": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Dx": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Dy": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "constraints": [
+   "simple_quadrilateral(A,B,C,D)"
+  ],
+  "fixed": {},
+  "checker": "proof",
+  "method": null
+ },
+ {
+  "id": "rhombus_opposite_angles",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "requested": "in the rhombus ABCD, angle DAB equals angle BCD and angle ABC equals angle CDA",
+  "params": {
+   "side": {
+    "range": [
+     0.2,
+     0.6
+    ]
+   },
+   "angle_A_deg": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   }
+  },
+  "constraints": [
+   "angle_A_deg != 90 (Simson's rhombus is not right-angled)"
+  ],
+  "fixed": {},
+  "checker": "proof",
+  "method": null
+ },
+ {
+  "id": "square_secant_exceeds_diagonal",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "requested": "with ABCD a square, a straight line through A cutting BC at E and meeting DC produced at F, AF is greater than AC",
+  "params": {
+   "side": {
+    "range": [
+     0.2,
+     0.5
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "BE_over_side": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "constraints": [
+   "0 < BE_over_side < 1 (E strictly between B and C, so F exists beyond C)"
+  ],
+  "fixed": {},
+  "checker": "proof",
+  "method": null
+ },
+ {
+  "id": "quad_bisectors_angle",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "requested": "the bisectors of angles A and B of the quadrilateral ABCD meet at a point O, and angle AOB is half the sum of angles C and D",
+  "params": {
+   "Ax": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Ay": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Bx": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "By": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Cx": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Cy": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Dx": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Dy": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "constraints": [
+   "convex_quadrilateral(A,B,C,D)",
+   "angle(A) + angle(B) < 360 (the bisectors meet)"
+  ],
+  "fixed": {},
+  "checker": "proof",
+  "method": null
+ },
+ {
+  "id": "rectangle_point_squares",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "P"
+  ],
+  "requested": "with ABCD a rectangle and P any point, the squares on PA and PC together equal the squares on PB and PD",
+  "params": {
+   "width": {
+    "range": [
+     0.2,
+     0.6
+    ]
+   },
+   "height": {
+    "range": [
+     0.2,
+     0.6
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "Px": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Py": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "constraints": [],
+  "fixed": {},
+  "checker": "proof",
+  "method": null
+ },
+ {
+  "id": "kite_right_angles",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "requested": "in the quadrilateral ABCD with angles ABC and ADC right and AB equal to AD, CB equals CD",
+  "params": {
+   "AB": {
+    "range": [
+     0.15,
+     0.5
+    ]
+   },
+   "AC": {
+    "range": [
+     0.2,
+     0.7
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   }
+  },
+  "constraints": [
+   "AC > AB (the right angles at B and D exist)"
+  ],
+  "fixed": {},
+  "checker": "proof",
+  "method": null
+ },
+ {
+  "id": "trapezium_midline_halves",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "requested": "with AB parallel to CD, the straight line joining the midpoints of AB and DC divides the quadrilateral ABCD into two equal areas",
+  "params": {
+   "AB": {
+    "range": [
+     0.1,
+     0.8
+    ]
+   },
+   "CD": {
+    "range": [
+     0.1,
+     0.8
+    ]
+   },
+   "height": {
+    "range": [
+     0.1,
+     0.6
+    ]
+   },
+   "shift": {
+    "range": [
+     -0.5,
+     0.5
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   }
+  },
+  "constraints": [
+   "ABCD is a simple quadrilateral with AB and CD on the same side order (D above A's side, C above B's side)"
+  ],
+  "fixed": {},
+  "checker": "proof",
+  "method": null
+ },
+ {
+  "id": "midpoints_line_parallel",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "requested": "with D and E the midpoints of AB and AC, DE is parallel to BC",
+  "params": {
+   "Ax": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Ay": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Bx": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "By": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Cx": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Cy": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "constraints": [
+   "triangle(A,B,C)"
+  ],
+  "fixed": {},
+  "checker": "proof",
+  "method": null
+ },
+ {
+  "id": "isosceles_perpendiculars_sum",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "requested": "with CA equal to CB, D on the base AB, and DE, DF perpendicular to AC, BC, DE + DF equals the perpendicular from A to BC",
+  "params": {
+   "base": {
+    "range": [
+     0.2,
+     0.8
+    ]
+   },
+   "base_angle_deg": {
+    "range": [
+     1,
+     89
+    ]
+   },
+   "AD_over_AB": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   }
+  },
+  "constraints": [
+   "0 < AD_over_AB < 1 (D strictly inside the base)"
+  ],
+  "fixed": {},
+  "checker": "proof",
+  "method": null
+ },
+ {
+  "id": "bisect_parallelogram_from_point",
+  "kind": "construction",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "requested": "a straight line through the given point E dividing the parallelogram ABCD into two equal areas, with its construction justified",
+  "params": {
+   "AB": {
+    "range": [
+     0.2,
+     0.6
+    ]
+   },
+   "AD": {
+    "range": [
+     0.2,
+     0.6
+    ]
+   },
+   "angle_A_deg": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "Ex": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Ey": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "constraints": [
+   "E is any point of the plane"
+  ],
+  "fixed": {},
+  "checker": "construction",
+  "method": null
+ },
+ {
+  "id": "two_isosceles_same_base",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "requested": "with CA = CB and DA = DB, C and D on the same side of AB, the straight line CD produced cuts AB at right angles",
+  "params": {
+   "AB": {
+    "range": [
+     0.2,
+     0.8
+    ]
+   },
+   "hC": {
+    "range": [
+     0.05,
+     0.8
+    ]
+   },
+   "hD": {
+    "range": [
+     0.05,
+     0.8
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   }
+  },
+  "constraints": [
+   "hC != hD"
+  ],
+  "fixed": {},
+  "checker": "proof",
+  "method": null
+ },
+ {
+  "id": "right_triangle_cut_off",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "requested": "with angle ABC right and AD cut off from AC equal to AB, angle BAC is twice angle CBD",
+  "params": {
+   "AB": {
+    "range": [
+     0.1,
+     0.6
+    ]
+   },
+   "BC": {
+    "range": [
+     0.1,
+     0.6
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   }
+  },
+  "constraints": [],
+  "fixed": {},
+  "checker": "proof",
+  "method": null
+ },
+ {
+  "id": "parallel_bisects_other_side",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "requested": "with D the midpoint of AB and DE parallel to BC meeting AC at E, E is the midpoint of AC",
+  "params": {
+   "Ax": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Ay": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Bx": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "By": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Cx": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Cy": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "constraints": [
+   "triangle(A,B,C)"
+  ],
+  "fixed": {},
+  "checker": "proof",
+  "method": null
+ },
+ {
+  "id": "isosceles_least_perimeter",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "requested": "with triangles ABC and ADC on the base AC between the parallels AC and BD, and AB equal to BC, AB + BC is less than AD + DC",
+  "params": {
+   "AC": {
+    "range": [
+     0.2,
+     0.8
+    ]
+   },
+   "height": {
+    "range": [
+     0.05,
+     0.6
+    ]
+   },
+   "D_offset": {
+    "range": [
+     -0.8,
+     0.8
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   }
+  },
+  "constraints": [
+   "D_offset != 0 (D is not B)"
+  ],
+  "fixed": {},
+  "checker": "proof",
+  "method": null
+ },
+ {
+  "id": "parallels_equal_inclinations",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "P",
+   "Q"
+  ],
+  "requested": "with AB parallel to CD towards the same parts, and AP, CQ towards the same parts making equal acute angles BAP and DCQ, AP is parallel to CQ",
+  "params": {
+   "dir_deg": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "incline_deg": {
+    "range": [
+     1,
+     89
+    ]
+   },
+   "Cx": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Cy": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "constraints": [
+   "C is not on the line AB",
+   "P and Q on the same side of their lines"
+  ],
+  "fixed": {
+   "Ax": 0.5,
+   "Ay": 0.5
+  },
+  "checker": "proof",
+  "method": null
+ },
+ {
+  "id": "square_on_hypotenuse_angles",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "requested": "with angle BAC right and BDEC the square on BC on the side away from A, angle BAD + angle BDA equals angle BCA",
+  "params": {
+   "AB": {
+    "range": [
+     0.1,
+     0.5
+    ]
+   },
+   "AC": {
+    "range": [
+     0.1,
+     0.5
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   }
+  },
+  "constraints": [],
+  "fixed": {},
+  "checker": "proof",
+  "method": null
+ },
+ {
+  "id": "sss_equal_in_every_respect",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "requested": "with AB = DE, AC = DF and BC = EF, the triangles ABC and DEF have their remaining angles equal each to each and are equal in area",
+  "params": {
+   "AB": {
+    "range": [
+     0.1,
+     0.5
+    ]
+   },
+   "AC": {
+    "range": [
+     0.1,
+     0.5
+    ]
+   },
+   "angle_A_deg": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "turn1_deg": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "turn2_deg": {
+    "range": [
+     0,
+     360
+    ]
+   },
+   "mirror": {
+    "values": [
+     false,
+     true
+    ]
+   }
+  },
+  "constraints": [],
+  "fixed": {},
+  "checker": "proof",
+  "method": null
+ },
+ {
+  "id": "perpendicular_shortest",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "P",
+   "Q"
+  ],
+  "requested": "with PQ perpendicular from P to the line BC and R any other point of BC, PQ is less than PR",
+  "params": {
+   "dist": {
+    "range": [
+     0.1,
+     0.6
+    ]
+   },
+   "QR": {
+    "range": [
+     -0.8,
+     0.8
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   }
+  },
+  "constraints": [
+   "QR != 0"
+  ],
+  "fixed": {},
+  "checker": "proof",
+  "method": null
+ },
+ {
+  "id": "square_opposite_sides_parallel",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "requested": "in the square ABCD, AB is parallel to DC and AD is parallel to BC",
+  "params": {
+   "side": {
+    "range": [
+     0.2,
+     0.6
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   }
+  },
+  "constraints": [],
+  "fixed": {},
+  "checker": "proof",
+  "method": null
+ },
+ {
+  "id": "isosceles_equal_to_triangle",
+  "kind": "construction",
+  "givens": [
+   "A",
+   "B",
+   "C"
+  ],
+  "requested": "an isosceles triangle equal in area to the given scalene triangle ABC, with its construction justified",
+  "params": {
+   "Ax": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Ay": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Bx": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "By": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Cx": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   },
+   "Cy": {
+    "range": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "constraints": [
+   "triangle(A,B,C)",
+   "scalene(A,B,C)"
+  ],
+  "fixed": {},
+  "checker": "construction",
+  "method": null
+ },
+ {
+  "id": "bisecting_diagonals_parallelogram",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "O"
+  ],
+  "requested": "if the diagonals AC and BD of the quadrilateral ABCD bisect each other at O, ABCD is a parallelogram",
+  "params": {
+   "half_AC": {
+    "range": [
+     0.1,
+     0.4
+    ]
+   },
+   "half_BD": {
+    "range": [
+     0.1,
+     0.4
+    ]
+   },
+   "angle_deg": {
+    "range": [
+     1,
+     179
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   }
+  },
+  "constraints": [],
+  "fixed": {},
+  "checker": "proof",
+  "method": null
+ },
+ {
+  "id": "square_midpoint_squares",
+  "kind": "value",
+  "givens": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H"
+  ],
+  "requested": "with E, F, G, H the midpoints of the sides of the square ABCD, the sum of the squares on EF, FG, GH, HE, as a multiple of the square ABCD, with the reasoning",
+  "params": {
+   "side": {
+    "range": [
+     0.2,
+     0.6
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   }
+  },
+  "constraints": [],
+  "fixed": {},
+  "checker": "value_with_proof",
+  "method": null
+ }
+]

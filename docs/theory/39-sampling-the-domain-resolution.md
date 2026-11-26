@@ -107,6 +107,11 @@ instance). Then the weights of D are a design input, declared and stored
 under S4, as §7.9 item 7 already says for how much D weighs using,
 reproducing and new problems.
 
+**Where the instruments are historical papers.** Tags on a whole paper or a
+run of questions, papers on part of the scope, discontinued specifications
+and classing items for §7.9 item 7's weights: see
+[note 50](50-sampling-from-historical-papers-resolution.md) (H1–H4).
+
 ## What this changes in note 15
 
 §7.2 gains a pointer to S1–S5. Nothing in §7.3 changes: step 1 still
