@@ -89,6 +89,19 @@ def Pt(text, *asks):
     return {"text": text, "asks": list(asks)}
 
 
+def tenths_as_hundredths(t, n, ten, hundred):
+    """A count of tenths written as hundredths: two taught methods (4.NF.5; LOG items 75, 76), finding the scale
+    (100 ÷ 10, then times the count) or each tenth is ten hundredths. ten, hundred: the denominators (Refs)."""
+    ms = ["find the scale", "each tenth is ten hundredths"]
+    m = t.pick(f"tenths/{n.ref}", ms, f"{n.value} tenths as hundredths")
+    t.step("frac.meth_find_scale" if m == ms[0] else "frac.meth_tenths", [n, ten, hundred], m,
+           (ms, "either works when tenths are written as hundredths"), result=m)
+    if m == ms[1]:
+        return t.step("pv.times10", [n], f"each tenth is ten hundredths: {n.value} tenths = {n.value * 10} hundredths")
+    k = quotient(t, hundred, ten, "the hundredths")
+    return multiply(t, n, k, "the numerator", "the scale")
+
+
 def rel_div(t, sit, total, k, why, what):
     """A quotient whose relation is read from a figure or from quantities found (review 13 S-2)."""
     o, xs = read_rel(t, sit, [total, k], why)
@@ -488,8 +501,6 @@ class RegroupUnits:
         else:
             # the place-value fact alone, then how many groups of it the count makes (review 13 L-4, S-2)
             k = t.step("pv.units_in", [to, f], f"how many {f.value:,}s make one {to.value:,}? {to.value // f.value}")
-            if c.value == k.value:      # exactly the count that makes one: nothing more to work out (review 16 M-1)
-                return ans(t, [t.step("div.self", [c, k], f"{c.value} {f.value:,}s are exactly the {k.value} that make one {to.value:,}: 1")])
             res = rel_div(t, "how_many_groups", c, k, f"{c.value} {f.value:,}s in groups of {k.value}: each group makes one {to.value:,}", "the count")
         return ans(t, [res])
 
@@ -588,14 +599,9 @@ class EquivNumerator:
 
     def solve(t):
         if t.givens["a_d"] == 10 and t.givens["D"] == 100:
-            # tenths to hundredths: two taught methods (4.NF.5; LOG item 75)
-            ms = ["find the scale", "each tenth is ten hundredths"]
-            m = t.pick("tenths", ms, "tenths as hundredths")
-            t.step("frac.meth_find_scale" if m == ms[0] else "frac.meth_tenths", [t.g("a_n"), t.g("a_d"), t.g("D")], m,
-                   (ms, "either works when tenths are written as hundredths"), result=m)
-            if m == ms[1]:
-                h = t.step("pv.times10", [t.g("a_n")], f"each tenth is ten hundredths: {t.givens['a_n']} tenths = {t.givens['a_n'] * 10} hundredths")
-                return ans(t, [h, t.g("D")], f"{h.value}/100")
+            # tenths to hundredths: two taught methods (4.NF.5; LOG items 75, 76)
+            h = tenths_as_hundredths(t, t.g("a_n"), t.g("a_d"), t.g("D"))
+            return ans(t, [h, t.g("D")], f"{h.value}/100")
         k = quotient(t, t.g("D"), t.g("a_d"))
         n = multiply(t, t.g("a_n"), k, "the numerator", "the scale")
         return ans(t, [n, t.g("D")], f"each part split into {k.value}: {n.value}/{t.givens['D']}")
@@ -815,7 +821,7 @@ class FracFromWholeStory:
     def tell(g):
         d, ns = g["d"], g["nums"]
         return {**g, "story": [Pt(f"A bag holds 1 pound of flour. A baker uses {ns[0]}/{d} pound and then {ns[1]}/{d} pound. How much flour is left?",
-                                  A("missing_part", [d, *ns]))]}
+                                  A("take_away", [d, *ns]))]}      # amounts removed from what is there (LOG item 50; review 17 M-2)
 
     def solve(t):
         d = t.givens["d"]
@@ -1245,7 +1251,7 @@ class THExpr:
     def solve(t):
         # whether the parts match is decided before converting (review 11 M-1)
         t.step("frac.decide_scale_one", [t.g("tenths"), t.g("hundredths")], "100 is a multiple of 10: write the tenths as hundredths", TH_OPTS)
-        h = t.step("pv.times10", [t.g("a")], f"each tenth is ten hundredths: {t.givens['a']} tenths = {t.givens['a'] * 10} hundredths")
+        h = tenths_as_hundredths(t, t.g("a"), t.g("tenths"), t.g("hundredths"))
         return ans(t, [h, t.g("b")], f"{h.value}/100 + {t.givens['b']}/100")
 
 
@@ -1259,7 +1265,7 @@ class THExprModel:
         a = t.step("dec.read_model", [m[0]], "the first model is cut into 10 equal parts: count the shaded ones")
         b = t.step("dec.read_model", [m[1]], "the second model is cut into 100 equal parts: count the shaded ones")
         t.step("frac.decide_scale_one", [a[1], b[1]], "100 is a multiple of 10: write the tenths as hundredths", TH_OPTS)
-        h = t.step("pv.times10", [a[0]], f"each tenth is ten hundredths: {a.value[0]} tenths = {a.value[0] * 10} hundredths")
+        h = tenths_as_hundredths(t, a[0], a[1], b[1])
         return ans(t, [h, b[0]], f"{h.value}/100 + {b.value[0]}/100")
 
 
@@ -1319,10 +1325,10 @@ def dec_rel(t):
     else:
         t.step("frac.decide_scale_one", [xd, yd], "one is in tenths and one in hundredths: write the tenths as hundredths", opts)
         if xd.value == 10:
-            xn = t.step("pv.times10", [xn], f"{xn.value} tenths is {xn.value * 10} hundredths")
+            xn = tenths_as_hundredths(t, xn, xd, yd)
             xd = yd
         else:
-            yn = t.step("pv.times10", [yn], f"{yn.value} tenths is {yn.value * 10} hundredths")
+            yn = tenths_as_hundredths(t, yn, yd, xd)
             yd = xd
     # the same unit read off both is what lets the counts be compared (review 9 L-1)
     return t.step("frac.cmp_like", [xn, xd, yn, yd], f"same-size parts, so compare how many: {xn.value} and {yn.value}")
@@ -1999,9 +2005,9 @@ class CountDegrees:
 
 @family("straight_test", ["figure"], "whether the angle between two rays (their directions in degrees) is a straight angle", {"dir": {"range": [0, 359]}}, "straight_test")
 class StraightTest:
-    def draw(r):
+    def draw(r, holds=None):
         a = 10 * r.randint(0, 17)
-        return {"figure": [a, a + r.choice([180, 180, 90, 135, 170])]}
+        return {"figure": [a, a + (180 if holds else r.choice([180, 180, 90, 135, 170]))]}
 
     def solve(t):
         return ans(t, [t.step("ang.is_straight", [t.g("figure")], "a straight angle's rays point in opposite directions, along one line")])

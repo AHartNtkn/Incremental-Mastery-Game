@@ -34,7 +34,7 @@ MAP = {
     "MCAS-2024-15": ("equiv_numerator", G, {}),
     "MCAS-2024-16": ("sub_multi", G, {"a_digits": 4, "b_digits": 4}),
     "MCAS-2024-18": ("convert", G, {}),
-    "MCAS-2024-20": ("straight_test", G, {}),
+    "MCAS-2024-20": ("straight_test", G, {"holds": True}),
     "MCAS-2024-22": ("equiv_numerator", G, {}),
     "MCAS-2024-25": ("frac_compare_model", G, {}),
     "MCAS-2024-26": ("angle_measure", G, {}),

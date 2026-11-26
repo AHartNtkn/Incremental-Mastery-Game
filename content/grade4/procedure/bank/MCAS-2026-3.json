@@ -18,7 +18,7 @@
  "traces": [
   {
    "method": "taught",
-   "answer": "step:s5",
+   "answer": "step:s8",
    "steps": [
     {
      "id": "s1",
@@ -63,6 +63,249 @@
     },
     {
      "id": "s4",
+     "rule": "frac.meth_find_scale",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "find the scale",
+     "reason": "find the scale",
+     "kind": "decision",
+     "options": [
+      "find the scale",
+      "each tenth is ten hundredths"
+     ],
+     "feature": "either works when tenths are written as hundredths"
+    },
+    {
+     "id": "s5",
+     "rule": "meth.divide",
+     "inputs": [
+      "step:s2#1",
+      "step:s1#1"
+     ],
+     "result": "÷",
+     "reason": "divide: 100 ÷ 10",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s6",
+     "rule": "pv.div10",
+     "inputs": [
+      "step:s2#1",
+      "step:s1#1"
+     ],
+     "result": 10,
+     "reason": "100 ÷ 10: each digit moves one place down, 10"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s1#0",
+      "step:s6"
+     ],
+     "result": 40,
+     "reason": "4 × 10: each digit moves 1 place up"
+    },
+    {
+     "id": "s8",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s7",
+      "step:s2#0"
+     ],
+     "result": [
+      40,
+      37
+     ],
+     "reason": "40/100 + 37/100"
+    }
+   ]
+  },
+  {
+   "method": "taught: the factor from 100 and 10 by ×",
+   "answer": "step:s8",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read_model",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": [
+      4,
+      10
+     ],
+     "reason": "the first model is cut into 10 equal parts: count the shaded ones"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.read_model",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": [
+      37,
+      100
+     ],
+     "reason": "the second model is cut into 100 equal parts: count the shaded ones"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.decide_scale_one",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "100 is a multiple of 10: write the tenths as hundredths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.meth_find_scale",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "find the scale",
+     "reason": "find the scale",
+     "kind": "decision",
+     "options": [
+      "find the scale",
+      "each tenth is ten hundredths"
+     ],
+     "feature": "either works when tenths are written as hundredths"
+    },
+    {
+     "id": "s5",
+     "rule": "meth.recall_factor",
+     "inputs": [
+      "step:s2#1",
+      "step:s1#1"
+     ],
+     "result": "×",
+     "reason": "recall the fact: 10 × ? = 100",
+     "kind": "decision",
+     "options": [
+      "÷",
+      "×"
+     ],
+     "feature": "either finds the missing factor: dividing, or recalling the times fact, which is one the learner knows"
+    },
+    {
+     "id": "s6",
+     "rule": "mul.missing_fact",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": 10,
+     "reason": "10 × what is 100? 10"
+    },
+    {
+     "id": "s7",
+     "rule": "pv.times_pow10",
+     "inputs": [
+      "step:s1#0",
+      "step:s6"
+     ],
+     "result": 40,
+     "reason": "4 × 10: each digit moves 1 place up"
+    },
+    {
+     "id": "s8",
+     "rule": "ans.state",
+     "inputs": [
+      "step:s7",
+      "step:s2#0"
+     ],
+     "result": [
+      40,
+      37
+     ],
+     "reason": "40/100 + 37/100"
+    }
+   ]
+  },
+  {
+   "method": "taught: 4 tenths as hundredths by each tenth is ten hundredths",
+   "answer": "step:s6",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "dec.read_model",
+     "inputs": [
+      "given:models#0"
+     ],
+     "result": [
+      4,
+      10
+     ],
+     "reason": "the first model is cut into 10 equal parts: count the shaded ones"
+    },
+    {
+     "id": "s2",
+     "rule": "dec.read_model",
+     "inputs": [
+      "given:models#1"
+     ],
+     "result": [
+      37,
+      100
+     ],
+     "reason": "the second model is cut into 100 equal parts: count the shaded ones"
+    },
+    {
+     "id": "s3",
+     "rule": "frac.decide_scale_one",
+     "inputs": [
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "scale one fraction",
+     "reason": "100 is a multiple of 10: write the tenths as hundredths",
+     "kind": "decision",
+     "options": [
+      "already the same",
+      "scale one fraction",
+      "use the product of the denominators"
+     ],
+     "feature": "the denominators are equal, or one is a multiple of the other"
+    },
+    {
+     "id": "s4",
+     "rule": "frac.meth_tenths",
+     "inputs": [
+      "step:s1#0",
+      "step:s1#1",
+      "step:s2#1"
+     ],
+     "result": "each tenth is ten hundredths",
+     "reason": "each tenth is ten hundredths",
+     "kind": "decision",
+     "options": [
+      "find the scale",
+      "each tenth is ten hundredths"
+     ],
+     "feature": "either works when tenths are written as hundredths"
+    },
+    {
+     "id": "s5",
      "rule": "pv.times10",
      "inputs": [
       "step:s1#0"
@@ -71,10 +314,10 @@
      "reason": "each tenth is ten hundredths: 4 tenths = 40 hundredths"
     },
     {
-     "id": "s5",
+     "id": "s6",
      "rule": "ans.state",
      "inputs": [
-      "step:s4",
+      "step:s5",
       "step:s2#0"
      ],
      "result": [

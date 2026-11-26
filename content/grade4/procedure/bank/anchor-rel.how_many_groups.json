@@ -1,21 +1,11 @@
 {
  "id": "anchor-rel.how_many_groups",
  "family": "step:rel.how_many_groups",
- "numbers": "written (the inputs of MCAS-2025-29b step s1)",
+ "numbers": "written (the inputs of NYSTP-2026-17 step s2)",
  "params": {},
  "givens": {
-  "in0": {
-   "text": "Pens cost $7 each, and Sam spends $14 on pens. Write an equation with the letter n for the number of pens, and solve it.",
-   "asks": [
-    {
-     "situation": "how_many_groups",
-     "q": [
-      14,
-      7
-     ]
-    }
-   ]
-  }
+  "in0": 10,
+  "in1": 10
  },
  "traces": [
   {
@@ -26,13 +16,14 @@
      "id": "s1",
      "rule": "rel.how_many_groups",
      "inputs": [
-      "given:in0"
+      "given:in0",
+      "given:in1"
      ],
      "result": [
-      14,
-      7
+      10,
+      10
      ],
-     "reason": "the clause reads: 14 in groups of 7: 7 times the number of groups makes 14, so that number is the missing factor"
+     "reason": "the clause reads: 10 in groups of 10: 10 times the number of groups makes 10, so that number is the missing factor"
     }
    ]
   }

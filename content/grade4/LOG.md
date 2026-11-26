@@ -797,7 +797,8 @@ Review: [`reviews/trace-review-16.md`](reviews/trace-review-16.md).
     quotient offers the choice there (item 74). `th_missing` finds its
     tenths through the quotient, so its ÷ 10 gets the choice. Where the
     count is exactly the units that make one larger unit, the answer is 1
-    by `div.self`, with no relation read (NYSTP-2026-17). *The divide
+    by `div.self`~~, with no relation read~~ (NYSTP-2026-17; the relation
+    is read, item 76). *The divide
     route of `other_rectangle` within the facts* recalls the partner from
     the fact it tested (`partner`, as the factor search does; M-2).
     *Tenths as hundredths* (M-3): an equivalent fraction from tenths to
@@ -816,3 +817,37 @@ Review: [`reviews/trace-review-16.md`](reviews/trace-review-16.md).
     the closest option worked by its distances (item 62), adding shaded
     parts where the item asks for a sum, and a missing addend beyond the
     facts by subtraction.
+
+## Trace rework after review 17 (P step 2)
+
+Review: [`reviews/trace-review-17.md`](reviews/trace-review-17.md).
+
+76. **Rules from review 17.** *Tenths as hundredths* (item 75) is one
+    helper wherever a count of tenths is written as hundredths
+    (`th_expr`, `th_expr_model`, the decimal comparisons, and
+    `equiv_numerator` from tenths to hundredths): the choice
+    `frac.meth_find_scale` / `frac.meth_tenths` is posed each time (M-1).
+    *Amounts used up from a whole are taken away* (item 50; M-2):
+    `frac_from_whole_story` reads its clause as `rel.take_away`, as
+    MCAS-2024-34 does. *Test items drawn true* (item 75) include
+    MCAS-2024-20 (`straight_test`, L-1). *A count of units in a larger
+    unit is read as how many groups* even when the count makes exactly
+    one (NYSTP-2026-17, item 71; L-2): the relation step stays and the
+    quotient is `div.self`, with no method choice (item 75). **Kept:**
+    "choose a side and divide" within the facts tests the side and
+    recalls its partner (L-3): dividing within the facts is recalling the
+    fact (`div.fact` is a recalled fact, item 28), so the route differs
+    from "recall a times fact" in what is chosen first (a side, then its
+    test), which is the option's point; the label stays the item 39
+    wording. A subtraction that a method performs within the facts (a
+    gap to a whole, the parts of mixed numbers after the wholes route,
+    the rest after adding the known parts) is a subtraction fact, with no
+    missing-addend recall offered (L-4): the recall method is posed where
+    a clause is read as a missing part with two quantities (item 28),
+    and a missing factor is posed everywhere (item 73) because dividing
+    and recalling the times fact are different facts (÷ against ×),
+    whereas a subtraction fact within 20 and its addition fact are taught
+    as one fact family (1.OA.4, 2.OA.2), so the learner's recall is the
+    same either way. The product of the denominators stays a taught
+    common denominator where neither is a multiple of the other (L-5;
+    item 53): 4.NF.1–2 do not ask for the least.
