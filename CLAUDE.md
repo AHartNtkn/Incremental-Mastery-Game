@@ -255,10 +255,10 @@ Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
 
 Tools (procedure/owners.json):
 
-- `pipeline`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/pipeline-review-2.md): ['procedure/pipeline.py', 'procedure/tests/test_pipeline.py', 'procedure/verify.py'].
+- `pipeline`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `ask-builder`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `theory-notes`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `decisions`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/decisions-review-2.md): ['procedure/decide.py', 'procedure/tests/test_decide.py'].
+- `decisions`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `procedure-p`: built; builder assigned, reviewer none; no review recorded.
 - `grade4-tools`: partial; builder assigned, reviewer none; no review recorded.
 - `book1-tools`: partial; builder assigned, reviewer none; no review recorded.
