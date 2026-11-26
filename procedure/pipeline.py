@@ -52,6 +52,10 @@ def status(subject):
         state, files = V.stage_state(subject, st, led)
         mark = {"current": "✓", "stale": "✱", "hand-edited": "✗", "not run": "○", "no tool": "·"}[state]
         print(f" {mark} {i}. {st['id']:14} {state:12} {st.get('governs', '')}")
+        own = V.owner_of_stage(subject, st["id"])
+        if own is not None:
+            print(f"      tool {own['id']} ({own['status']}): builder {own.get('builder') or 'unassigned'}; "
+                  f"reviewer {own.get('reviewer') or 'unassigned'}")
         if files and state in ("stale", "hand-edited"):
             print(f"      {', '.join(files[:4])}{' …' if len(files) > 4 else ''}")
         if state == "no tool" and st.get("note"):

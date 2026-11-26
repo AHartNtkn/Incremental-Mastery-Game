@@ -1,0 +1,32 @@
+{
+ "about": "Who may change each workflow tool, and who reviews it (docs/workflow-correction.md W8). One builder per tool at a time; the reviewer is another thread. A thread changes a tool's files only while it is that tool's builder. The coordinator assigns and reassigns; a reassignment is an edit of this file in its own commit. Threads are named by their title and thread id. 'status': built (on the path, W3), partial (on the path with known gaps), missing (no tool: the stage refuses hand-written outputs).",
+ "tools": [
+  {"id": "pipeline", "files": ["procedure/pipeline.py", "procedure/verify.py", "procedure/kernel.json", "procedure/hooks/protect.py", ".claude/settings.json", "procedure/tests/test_pipeline.py", "procedure/tests/test_protect.py"],
+   "governs": "note 66 §§3-4; docs/workflow-correction.md", "status": "built",
+   "builder": "Build tools that make right work easy (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hV5RAX8N1Ac1sAn3GFZW2B58)", "reviewer": null},
+  {"id": "ask-builder", "files": ["procedure/ask.py", "procedure/check_ask.py", "procedure/tests/test_ask.py", "procedure/tests/test_check_ask.py"],
+   "governs": "docs/research-asks.md; note 66 §5", "status": "built",
+   "builder": "Build tools that make right work easy (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hV5RAX8N1Ac1sAn3GFZW2B58)", "reviewer": null},
+  {"id": "procedure-p", "files": ["procedure/construct.py", "procedure/check.py", "procedure/guard.py", "procedure/durations.py", "procedure/tests/test_check.py", "procedure/tests/test_construct.py", "procedure/tests/test_durations.py"],
+   "governs": "note 15 §7.3, §7.16, §7.18; note 56", "status": "built", "builder": null, "reviewer": null,
+   "note": "Shared by both subjects; until a builder is assigned, a subject thread that needs a change asks the coordinator."},
+  {"id": "grade4-tools", "stages": ["grade4/trace", "grade4/types", "grade4/certify", "grade4/record"],
+   "files": ["content/grade4/procedure/tools/*.py", "content/grade4/procedure/productions.py", "content/grade4/procedure/pipeline.json"],
+   "governs": "note 15 §7.16, §7.18; content/grade4/TRANSLATE.md", "status": "partial",
+   "builder": "Build the 4th-grade skill DAG (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVYBFxt5EDg9GxriMdYX8xC4)", "reviewer": null},
+  {"id": "book1-tools", "stages": ["euclid-book1/trace", "euclid-book1/split-anchor"],
+   "files": ["content/euclid-book1/procedure/tools/*.py", "content/euclid-book1/procedure/productions.py", "content/euclid-book1/procedure/pipeline.json"],
+   "governs": "note 15 §7.16; notes 51-65", "status": "partial",
+   "builder": "Build teaching interfaces for each skill (cmsg_01Uy7FbGdKCpYuMgNMUbQ1hV2xfV51sqQjrFyp3GLJF2HJ)", "reviewer": null,
+   "note": "split-anchor refuses until anchors.py stops writing domain/families.json (note 66 §6 item 4)."},
+  {"id": "book1-translate", "stages": ["euclid-book1/translate"], "files": [], "governs": "note 15 §7.18", "status": "missing", "builder": null, "reviewer": null},
+  {"id": "item-compiler", "stages": ["grade4/interfaces", "euclid-book1/interfaces"],
+   "files": ["interfaces/src/engine/compile.ts", "interfaces/src/engine/compile.test.ts"],
+   "governs": "note 56 §4; note 66 §6 item 1", "status": "missing", "builder": null, "reviewer": null,
+   "note": "compileItem exists; the stage command that writes a subject's items from bank, translation and kit does not."},
+  {"id": "gates", "files": ["interfaces/scripts/gates.ts", "interfaces/src/engine/gates.ts", "interfaces/src/engine/conformance.ts", "interfaces/src/engine/presentation.ts"],
+   "governs": "brainstorm 08 §§2-5; note 56 §2", "status": "built", "builder": null, "reviewer": null},
+  {"id": "dag-builder", "stages": ["grade4/dag", "euclid-book1/dag"], "files": [], "governs": "note 15 §7.13; procedure/guard.py; note 66 §6 item 2",
+   "status": "missing", "builder": null, "reviewer": null}
+ ]
+}

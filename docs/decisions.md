@@ -1243,3 +1243,27 @@ judge the change, and leaves the record in git (note 66 §4).
 ## 2026-11-26 — The last root before full cap attainment
 
 For problem 49, Codex bounded unrestricted stopped excess on L1 and L2 by a constant times the cube of the iterated logarithm of the horizon. Before all first caps, a separate bound charges only the last root's terminal precision. The interval certificate checks whether a root still at lesson strength can be prepared arbitrarily close to its first cap with probability bounded away from zero, using the actual lapse clip and two positive-age Goods. It can, so a bound for optimizing policies must account for the reward earned during preparation. [Proof and certificate](theory/49-planner-certificates-and-quitting-resolution.md#last-root-excess)
+
+## 2026-11-26. Workflow changes follow docs/workflow-correction.md; one builder per tool
+
+**Who:** Claude, on Anthony's advice (offered as advice, not a ruling): the
+workflow will keep being edited, so permanent meta-principles for correcting
+it are needed, and each tool should have one responsible thread at a time,
+built and then checked independently.
+
+**What.** [`workflow-correction.md`](workflow-correction.md) holds the
+principles W1–W11 and an eight-step procedure for any change to a stage,
+tool, constructor, check, gate, guard, verifier, `CLAUDE.md` rule or the
+research-ask construction. Each principle is derived from a failure this
+project had (note 66 §1, the research-ask history), not from convention.
+Grades of past and future workflow changes go in
+[`reviews/workflow-changes.md`](reviews/workflow-changes.md); rule 12 is
+graded there first. [`procedure/owners.json`](../procedure/owners.json)
+names each tool's files and stages, its single builder thread and a separate
+reviewer; the coordinator assigns. `procedure/verify.py` parses it (an input
+parse: one tool per file and per stage, reviewer not the builder) and
+`pipeline.py status` shows each stage's builder and reviewer.
+
+**Why.** Rule 12 was a reaction written before measuring (W1); its tool was
+never put on the path (W3); its edit clause guided and blocked nothing (W2,
+W6). Builder and reviewer in one thread certify their own list (rule 3).

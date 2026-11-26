@@ -103,6 +103,9 @@ Each subject declares its stages in `content/<subject>/procedure/pipeline.json`
 | `python3 procedure/verify.py [--commit] [--full]` | The small checker: outputs equal their stage's last run, kernel hashes blessed; `--full` rebuilds in a clean export and compares |
 | `python3 procedure/ask.py new\|next\|set\|render\|send` | Builds a research ask by A1–A7 of `docs/research-asks.md` |
 
+`owners.json` names each tool's single builder thread and its separate reviewer
+(`docs/workflow-correction.md` W8); `status` prints them and `verify.py` parses it.
+
 `hooks/protect.py`, wired in `.claude/settings.json`, refuses editor edits of
 declared outputs, ledgers, `kernel.json` and ask drafts, refuses creating an
 ask other than by `ask.py send`, and runs HEAD's `verify.py --commit` before
