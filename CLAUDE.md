@@ -263,8 +263,8 @@ Tools (procedure/owners.json):
 - `gates`: partial; builder assigned, reviewer none; no review recorded.
 - `dag-builder`: missing; builder assigned, reviewer none; no review recorded.
 - `durations`: missing; builder assigned, reviewer none; no review recorded.
-- `research-certificates`: built; builder assigned, reviewer none; no review recorded.
-- `game-constants`: built; builder assigned, reviewer none; no review recorded.
+- `research-certificates`: built; builder assigned, reviewer assigned; no review recorded.
+- `game-constants`: built; builder assigned, reviewer assigned; no review recorded.
 - `game`: partial; builder none, reviewer none; no review recorded.
 
 <!-- status:end -->
