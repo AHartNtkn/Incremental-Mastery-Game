@@ -41,11 +41,11 @@ export function researchBar(g: GameState, last: number, day: number): { fill: nu
 }
 
 /**
- * Where the woodland is going: each planting ripens into timber at total / ripenDays until it
+ * Where the inspiration coming in is going: each task's share comes in at total / ripenDays until it
  * is used up, and everything stops when store + ripe reaches the cap
- * (core/economy.ts ripen). Exact for the woodland planted so far.
+ * (core/economy.ts ripen). Exact for the tasks credited so far.
  */
-export function woodlandForecast(p: Purse, cap: number): { left: number; end: number; full: boolean } {
+export function inflowForecast(p: Purse, cap: number): { left: number; end: number; full: boolean } {
   let held = p.store + p.ripe;
   if (held >= cap - 1e-6) return { left: 0, end: held, full: true };
   const fields = p.fields.filter((b) => b.left > 1e-9).map((b) => ({ rate: b.total / TUNING.ripenDays, left: b.left }));
@@ -63,11 +63,11 @@ export function woodlandForecast(p: Purse, cap: number): { left: number; end: nu
   return { left: t * DAY_MS, end: held, full: false };
 }
 
-/** Milliseconds until the ripe timber alone covers `need` more (Infinity if the woodland won't). */
+/** Milliseconds until the inspiration that has come in covers `need` more (Infinity if what is coming in won't). */
 export function untilRipe(p: Purse, cap: number, need: number): number {
   const ripe = p.ripe;
   if (ripe >= need) return 0;
-  const f = woodlandForecast(p, cap);
+  const f = inflowForecast(p, cap);
   if (f.end - p.store < need - 1e-6) return Infinity;
   // bisection on the exact forecast: the ripe pile grows monotonically
   let lo = 0, hi = f.left;

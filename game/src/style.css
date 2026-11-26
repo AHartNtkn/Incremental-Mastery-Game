@@ -1,4 +1,4 @@
-/* A town seen from above on a quiet day: grass, warm timber, a stacked yard. */
+/* A town seen from above on a quiet day: grass, warm roofs, a little gold. */
 :root {
   --grass: #cfe3b4; --grass-2: #bdd79d; --dirt: #d9c29a; --shadow: rgba(40, 50, 20, .16);
   --ink: #2b2f26; --muted: #6a7060; --paper: #fbfcf7; --line: #d7dccb; --well: #eef1e6;
@@ -40,7 +40,6 @@ input.wide { width: 14em; }
 .shadow { fill: var(--shadow); }
 .dirt { fill: var(--dirt); opacity: .8; }
 .hall-wall { fill: var(--hall); } .hall-roof { fill: var(--hall-roof); } .flag { fill: var(--gold); }
-.yard-wall { fill: var(--hall); } .yard-fill { fill: var(--gold); opacity: .55; }
 .plot { cursor: pointer; }
 .stakes path { stroke: var(--hall-roof); stroke-width: 2.2; fill: none; stroke-linecap: round; }
 .plot.laid .stakes path { stroke-dasharray: 3 4; }
@@ -55,7 +54,6 @@ input.wide { width: 14em; }
 .bubble text { font: 800 13px var(--font); fill: var(--ink); }
 .bubble.research path { stroke: var(--research); stroke-width: 2; }
 .bubble.build path { stroke: var(--build); stroke-width: 2; }
-.bubble.timber path { fill: var(--gold); stroke: var(--gold); } .bubble.timber text { fill: #fff; }
 .bubble.more text { fill: var(--muted); }
 .bubble.dim { opacity: .55; } .bubble.dim path { stroke: var(--line); }
 .bob { animation: bob 2.6s ease-in-out infinite; }
@@ -63,7 +61,8 @@ input.wide { width: 14em; }
 @media (prefers-reduced-motion: reduce) { .bob, .gain { animation: none !important; } }
 
 .hud { position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 4px; padding: 10px 14px; border-radius: 16px; background: color-mix(in srgb, var(--paper) 88%, transparent); min-width: 170px; }
-.purse { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.purse { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.collect { font: inherit; font-size: 14px; font-weight: 800; color: #fff; background: var(--gold); border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer; animation: bob 2.4s ease-in-out infinite; }
 .meter { position: relative; height: 6px; border-radius: 3px; background: var(--well); overflow: hidden; } .meter i, .meter b { position: absolute; left: 0; top: 0; height: 100%; } .meter i { background: var(--gold); } .meter b { background: var(--gold); opacity: .3; }
 .daybar { display: grid; gap: 2px; margin-top: 4px; } .daybar .meter { height: 3px; } .daybar .meter i { background: var(--muted); opacity: .5; }
 .rate { font-size: 13px; color: var(--muted); min-height: 1.2em; }

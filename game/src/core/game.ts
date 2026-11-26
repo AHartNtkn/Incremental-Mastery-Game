@@ -262,7 +262,7 @@ export function finishLesson(g: GameState, n: Node, out: Outcome, firstAttempt: 
     next = c.g;
     earned = c.earned;
   } else {
-    // Failed lessons earn no harvest credit, but the time still counts toward the assumed budget.
+    // Failed lessons earn no inspiration, but the time still counts toward the assumed budget.
     const key = dayKey(nowMs(g));
     next = { ...next, minutes: { ...next.minutes, [key]: (next.minutes[key] ?? 0) + n.lessonMin } };
   }
@@ -295,12 +295,12 @@ export function researchFill(g: GameState, n: Node): number {
 export const recallOf = (g: GameState, u: string) => unitRecall(g.mem, u, nowLattice(g));
 
 /** What a task pays if it goes well, shown before the player starts it (rewards are never opaque).
- *  timber: the woodland it plants; perDay: how much more a standard study day then earns. */
-export type Reward = { timber: number; perDay: number };
+ *  inspiration: what it earns, coming in over the day; perDay: how much more a standard study day then earns. */
+export type Reward = { inspiration: number; perDay: number };
 
 function rewardAfter(g: GameState, mem: Memory, minutes: number): Reward {
   const before = rateOf(g.mem), after = rateOf(mem);
-  return { timber: minutes * after, perDay: (after - before) * TUNING.standardDayMin };
+  return { inspiration: minutes * after, perDay: (after - before) * TUNING.standardDayMin };
 }
 
 export function buildReward(g: GameState, n: Node): Reward {
@@ -317,7 +317,7 @@ export function reviewReward(g: GameState, n: Node): Reward {
 const success = (n: Node): Outcome => ({ pass: true, units: Object.fromEntries(n.components.map((u) => [u, true])) });
 
 /** Finish what is left of today's plan on the forecast path: the player collects the
- *  harvest, does every pending research and builds the planner's lessons in its order,
+ *  inspiration, does every pending research and builds the planner's lessons in its order,
  *  and every task succeeds. */
 function completeToday(g: GameState, nodes: Node[]): GameState {
   const byId = new Map(nodes.map((n) => [n.id, n]));
@@ -336,7 +336,7 @@ function completeToday(g: GameState, nodes: Node[]): GameState {
  * When each building's research next comes, in day starts from now (1 = the
  * next midnight), on the forecast path: today's plan is finished with every
  * task succeeding, and so is each later day's, at the time of day it is now
- * (the hour decides how much harvest has ripened to pay for lessons; memory
+ * (the hour decides how much inspiration has come in to pay for lessons; memory
  * does not depend on it, practiceDay). The next PLANNER_HORIZON_DAYS
  * days are replayed with the game's own rules (advance plans each day as of its
  * midnight, so the replay is the plan the game will make on that path). Beyond
@@ -353,7 +353,7 @@ export function* researchForecast(g: GameState, nodes: Node[], model: Model): Ge
   let h = completeToday(g, nodes);
   for (let d = 1; d <= PLANNER_HORIZON_DAYS; d++) {
     yield;
-    // the same time of day tomorrow: the hour sets how much harvest has ripened to pay for lessons
+    // the same time of day tomorrow: the hour sets how much inspiration has come in to pay for lessons
     const now = nowMs(h);
     h = advance({ ...h, offsetMs: h.offsetMs + nextDayStartMs(now) + (now - dayStartMs(now)) - now }, nodes, model);
     for (const id of h.day?.reviews ?? []) if (!out.has(id)) out.set(id, d);

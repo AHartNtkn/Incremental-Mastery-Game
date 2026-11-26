@@ -16,7 +16,7 @@ describe("memory", () => {
   });
 });
 
-describe("harvest", () => {
+describe("inspiration coming in", () => {
   it("ripens over the window and never beyond what was funded", () => {
     const p = ripen({ store: 0, ripe: 0, fields: [{ total: 100, left: 100, start: 0 }] }, 0, 0.5, 1000);
     expect(p.ripe).toBeCloseTo(50);
@@ -92,7 +92,7 @@ describe("planner", () => {
 });
 
 describe("a few days of play", () => {
-  it("runs the loop: buy, build, harvest, review", () => {
+  it("runs the loop: buy, build, collect, review", () => {
     let g: GameState = newGame("stub", meanLessonMin(nodes));
     g = advance(g, nodes, model);
     expect(g.purse.store).toBeCloseTo(TUNING.startBuildings * priceAt(TIMBER_RATE_SCALE, meanLessonMin(nodes)));

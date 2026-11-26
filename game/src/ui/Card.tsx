@@ -24,8 +24,8 @@ import { reviewContinues, type ReviewTree } from "../core/review";
 
 type Stage = "walk" | "try" | "count" | "missed" | "show";
 const seed = () => 1 + Math.floor(Math.random() * 1_000_000);
-/** An amount of timber, the currency study funds (decision 2026-11-26 "The learning currency is timber"). */
-export const timber = (x: number) => `${(Math.round(x) || 0).toLocaleString()} 🪵`;
+/** An amount of inspiration, the currency study funds (decision 2026-11-26 "The learning currency is inspiration, not timber"). */
+export const inspiration = (x: number) => `${(Math.round(x) || 0).toLocaleString()} ✨`;
 
 export function Card(props: {
   pkg: ContentPackage;

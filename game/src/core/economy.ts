@@ -1,14 +1,14 @@
 // The outer-loop economy (decisions.md 2026-11-24 entries):
-// - Study funds timber: each credited task (passed lesson, any review)
+// - Study funds inspiration: each credited task (passed lesson, any review)
 //   adds standard minutes × the town's rate to the fields.
 // - The rate is TIMBER_RATE_SCALE × (1 + Σ over learned units of log(1 + I), I the full interval
 //   (days) assigned at the unit's last practice). Under the model's 90% target
 //   I equals the unit's stability. The 1 is the town hall, so a new town
 //   earns something (prototype choice, see game/README.md).
-// - The fields ripen into the storehouse over one town-wide window (~1 day).
-// - The storehouse holds a little under two buildings' worth at the posted
+// - Credited inspiration comes in over one town-wide window (~1 day).
+// - The town holds a little under two buildings' worth at the posted
 //   price. While it is full, ripening pauses: nothing is lost, and waiting
-//   never grows more timber than the study that funded it.
+//   never brings in more inspiration than the study that funded it.
 // - Each building's price is posted at the start of the day.
 // - Attempting a building's first lesson frees a small share of its price.
 // The tunable numbers are below, all marked "tune in playtest" in
@@ -17,14 +17,14 @@
 import type { Memory } from "./memory";
 import { TIMBER_RATE_SCALE, TUNING } from "./constants.generated";
 
-// TUNING (ripening window, price, storehouse, freed share, starting store, the assumed
+// TUNING (ripening window, price, cap, freed share, starting store, the assumed
 // study minutes) and TIMBER_RATE_SCALE (display scale) are provisional and written by the
 // game-constants stage; freedShare = 2 - storeBuildings is derived there.
 export { TIMBER_RATE_SCALE, TUNING };
 export const rateOf = (mem: Memory) => TIMBER_RATE_SCALE * (1 + Object.values(mem).reduce((a, m) => a + Math.log1p(m.s), 0));
 
 export type Batch = { total: number; left: number; start: number };
-/** store: timber to spend. ripe: timber ripened and waiting to be collected. fields: woodland still growing. */
+/** store: inspiration to spend. ripe: inspiration come in, waiting to be collected. fields: inspiration still coming in. */
 export type Purse = { store: number; ripe: number; fields: Batch[] };
 
 export const priceAt = (rate: number, lessonMin: number) => TUNING.priceLessons * lessonMin * rate;
@@ -54,10 +54,10 @@ export function ripen(p: Purse, t0: number, t1: number, cap: number): Purse {
   return { store: p.store, ripe: held - p.store, fields: fields.filter((b) => b.left > 1e-9) };
 }
 
-/** Collect the ripe timber into the storehouse. */
+/** Collect the inspiration that has come in. */
 export const collect = (p: Purse): Purse => ({ ...p, store: p.store + p.ripe, ripe: 0 });
 
-/** Timber ripening per day right now (zero while the storehouse is full). */
+/** Inspiration coming in per day right now (zero while the town holds all it can). */
 export const ripeningPerDay = (p: Purse, cap: number) => (p.store + p.ripe >= cap - 1e-6 ? 0 : p.fields.reduce((a, b) => a + b.total / TUNING.ripenDays, 0));
 
 export const unripe = (p: Purse) => p.fields.reduce((a, b) => a + b.left, 0);
