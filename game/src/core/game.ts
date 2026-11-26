@@ -148,7 +148,7 @@ function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameS
 /** The player keeps going after the day's plan: replan with one more standard day's minutes. */
 export function studyMore(g: GameState, nodes: Node[], model: Model): GameState {
   if (!g.day) return g;
-  const t = nowDays(g);
+  const t = dayStartMs(nowMs(g)) / DAY_MS;
   const st = SimState.from(model, g.mem, t);
   const plan = planDay(model, st, TUNING.standardDayMin, Math.floor(t * 1000) % 100000 + g.day.rounds);
   // A unit already practised today is not practised again today (as in the simulator).
@@ -172,7 +172,7 @@ export const lessonsLeft = (g: GameState) => Math.max(0, (g.day?.lessonSlots ?? 
 export function lessonChoices(g: GameState, nodes: Node[], model: Model): string[] {
   const left = lessonsLeft(g);
   if (!left || !g.day) return [];
-  const st = SimState.from(model, g.mem, nowDays(g));
+  const st = SimState.from(model, g.mem, practiceDay(g).at);
   const idx = new Map(nodes.map((n, i) => [n.id, i]));
   const reviews = g.day.reviews.map((r) => idx.get(r)!).filter((i) => i !== undefined);
   // the minutes planned so far today: the first plan's budget plus one standard day per round of study-more
@@ -201,12 +201,33 @@ export function buy(g: GameState, n: Node): GameState {
   return { ...g, purse: { ...g.purse, store: g.purse.store - price } };
 }
 
+/**
+ * The memory model's day lattice (planner.ts applyDay, sim/mastery_sim.py apply_day):
+ * practice on a day is judged by the recall at the day's start and stamped at the
+ * next day start, and a unit already practised today is not updated again. The game
+ * follows it, so the memory is the planner's whatever the hour the player works,
+ * and the research countdown's replay does not depend on it.
+ */
+function practiceDay(g: GameState): { at: number; stamp: number } {
+  return { at: dayStartMs(nowMs(g)) / DAY_MS, stamp: nextDayStartMs(nowMs(g)) / DAY_MS };
+}
+
+/** Apply one task's items to the units not yet practised today: in order, at their standard
+ *  spacing from the day start, then stamp every unit touched at the next day start. */
+function practise(mem: Memory, items: Outcome[], spacingDays: number, day: { at: number; stamp: number }, skip?: string): void {
+  const fresh = new Set(items.flatMap((o) => Object.keys(o.units)).filter((u) => u !== skip && mem[u] && mem[u].last <= day.at));
+  items.forEach((out, k) => {
+    for (const [u, ok] of Object.entries(out.units)) if (fresh.has(u)) observe(mem, u, ok, day.at + k * spacingDays);
+  });
+  for (const u of fresh) mem[u] = { ...mem[u], last: day.stamp };
+}
+
 export function finishLesson(g: GameState, n: Node, out: Outcome, firstAttempt: boolean): { g: GameState; freed: number; earned: number } {
-  const t = nowDays(g);
+  const t = nowDays(g), day = practiceDay(g);
   const mem = { ...g.mem };
   // Encompassed units exercised by the lesson's gate get their observed outcomes first.
-  for (const [u, ok] of Object.entries(out.units)) if (u !== n.unit) observe(mem, u, ok, t);
-  if (out.pass) mem[n.unit] = { s: S0, last: t };
+  practise(mem, [out], 0, day, n.unit);
+  if (out.pass) mem[n.unit] = { s: S0, last: day.stamp };
   let next: GameState = { ...g, mem, sites: { ...g.sites, [n.id]: out.pass ? "built" : "laid" }, lessonsDone: g.lessonsDone + 1 };
   // Resources freed on the attempt, pass or fail (decisions.md 2026-11-24).
   const freed = firstAttempt ? TUNING.freedShare * (g.day?.price ?? 0) : 0;
@@ -232,10 +253,7 @@ export function finishReview(g: GameState, n: Node, outs: Outcome | Outcome[]): 
   const items = Array.isArray(outs) ? outs : [outs];
   const t = nowDays(g);
   const mem = { ...g.mem };
-  items.forEach((out, k) => {
-    const tk = t - ((items.length - 1 - k) * n.reviewMin) / 1440;
-    for (const [u, ok] of Object.entries(out.units)) observe(mem, u, ok, tk);
-  });
+  practise(mem, items, n.reviewMin / 1440, practiceDay(g));
   const minutes = reviewMinutes(g, n);
   const pass = items.every((o) => o.pass);
   const c = credit({ ...g, mem, doneReviews: [...g.doneReviews, n.id] }, minutes);
@@ -247,7 +265,7 @@ export function finishReview(g: GameState, n: Node, outs: Outcome | Outcome[]): 
 export function researchFill(g: GameState, n: Node): number {
   const m = g.mem[n.unit];
   if (!m) return 0;
-  return Math.min(1, (nowDays(g) - m.last) / m.s);
+  return Math.min(1, Math.max(0, (nowDays(g) - m.last) / m.s));
 }
 
 export const recallOf = (g: GameState, u: string) => unitRecall(g.mem, u, nowDays(g));
@@ -262,12 +280,12 @@ function rewardAfter(g: GameState, mem: Memory, minutes: number): Reward {
 }
 
 export function buildReward(g: GameState, n: Node): Reward {
-  return rewardAfter(g, { ...g.mem, [n.unit]: { s: S0, last: nowDays(g) } }, n.lessonMin);
+  return rewardAfter(g, { ...g.mem, [n.unit]: { s: S0, last: practiceDay(g).stamp } }, n.lessonMin);
 }
 
 export function reviewReward(g: GameState, n: Node): Reward {
-  const mem = { ...g.mem }, t = nowDays(g);
-  for (const u of n.components) observe(mem, u, true, t);
+  const mem = { ...g.mem };
+  practise(mem, [{ pass: true, units: Object.fromEntries(n.components.map((u) => [u, true])) }], 0, practiceDay(g));
   return rewardAfter(g, mem, reviewMinutes(g, n));
 }
 
@@ -293,7 +311,9 @@ function completeToday(g: GameState, nodes: Node[]): GameState {
 /**
  * When each building's research next comes, in day starts from now (1 = the
  * next midnight), on the forecast path: today's plan is finished with every
- * task succeeding, and so is each later day's. The next PLANNER_HORIZON_DAYS
+ * task succeeding, and so is each later day's, at the time of day it is now
+ * (the hour decides how much harvest has ripened to pay for lessons; memory
+ * does not depend on it, practiceDay). The next PLANNER_HORIZON_DAYS
  * days are replayed with the game's own rules (advance plans each day as of its
  * midnight, so the replay is the plan the game will make on that path). Beyond
  * them, the planner's own continuation is run (planner.ts nextReviewDays), as
@@ -309,7 +329,9 @@ export function* researchForecast(g: GameState, nodes: Node[], model: Model): Ge
   let h = completeToday(g, nodes);
   for (let d = 1; d <= PLANNER_HORIZON_DAYS; d++) {
     yield;
-    h = advance({ ...h, offsetMs: h.offsetMs + nextDayStartMs(nowMs(h)) - nowMs(h) }, nodes, model);
+    // the same time of day tomorrow: the hour sets how much harvest has ripened to pay for lessons
+    const now = nowMs(h);
+    h = advance({ ...h, offsetMs: h.offsetMs + nextDayStartMs(now) + (now - dayStartMs(now)) - now }, nodes, model);
     for (const id of h.day?.reviews ?? []) if (!out.has(id)) out.set(id, d);
     if (nodes.every((n) => h.sites[n.id] !== "built" || out.has(n.id))) return out;
     h = completeToday(h, nodes);

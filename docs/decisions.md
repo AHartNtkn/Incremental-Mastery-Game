@@ -2139,3 +2139,14 @@ Grade 4 writes no such file and is unchanged: its check passes.
 **Governs:** procedure/check.py (bank: written anchors and D's support); procedure/kernel.json (procedure/env-setup.sh)
 
 **Licenses:** `procedure/check.py`, `procedure/tests/test_check.py`, `procedure/env-setup.sh`
+
+## 2026-11-26. The game stamps practice on the memory model's day lattice
+
+**Who:** Claude, on review game-review-1 F1
+
+**What.** - The game plans each day as of its local midnight, and practice follows the day lattice of the model the planner uses (planner.ts applyDay, sim/mastery_sim.py apply_day): a task is judged by the recall at the day's start, its units are stamped at the next day start, and a unit already practised today is not updated again. Implemented in game/src/core/game.ts (practiceDay, practise, startDay, studyMore, lessonChoices).
+- The research countdown (researchForecast) replays future days at the current time of day, which only sets how much harvest has ripened to pay for lessons.
+
+**Why.** The decision 'The scheduler is derived' makes the planner and its memory model the authority, and that model evaluates recall at integer day starts and stamps practice at the next day start. The game stamped practice at the real hour, so the memory the planner read depended on when in the day the player worked. Review game-review-1 F1 measured the consequence: forecasts two to ten days ahead were right 8 of 48 times for a player working at 14:00, against 28 of 28 at 00:00 or 01:00. With the lattice, the reproduction test game/src/core/forecast.test.ts names the planned day for every forecast up to ten days ahead at work hours 0:00, 14:00 and 23:00.
+
+**Governs:** game/src/core/game.ts memory updates; game/README.md choices 6 and 13

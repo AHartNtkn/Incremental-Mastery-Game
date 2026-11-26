@@ -72,7 +72,7 @@ function House({ topic, growth }: { topic: string; growth: number }) {
 export function Town(props: {
   plots: PlotView[];
   positions: Record<string, { x: number; y: number }>;
-  wonder: { x: number; y: number; open: boolean; show: boolean };
+  wonder: { x: number; y: number; open: boolean; show: boolean; label?: string };
   hall?: Bubble;
   granary: { fill: number; label?: string; bubble?: Bubble };
   onBubble: (id: string | "hall" | "granary" | "wonder") => void;
@@ -130,6 +130,7 @@ export function Town(props: {
         <g className={`wonder ${props.wonder.open ? "open" : ""}`} transform={`translate(${props.wonder.x},${props.wonder.y})`} onClick={(e) => { e.stopPropagation(); props.onBubble("wonder"); }}>
           <ellipse cy={24} rx={50} ry={12} className="dirt" />
           <path d="M-30 22 L-30 -20 L0 -64 L30 -20 L30 22 Z" className="wonder-shape" />
+          {props.wonder.label && <text y={48} textAnchor="middle" className="count">{props.wonder.label}</text>}
         </g>
       )}
     </svg>
