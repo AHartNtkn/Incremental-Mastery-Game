@@ -1,8 +1,11 @@
 // Runs one item in one mode on the engine's Session. The mode changes only
 // what happens after a commit (lesson: a wrong commit is refused with the
 // reason; test: kept, one submission; guide: only the directed move).
+// The guide shows each step's goal with its direction. When a positive guide
+// delay holds the direction back, a bar counts down to it, so its arrival is
+// never a surprise.
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Session, type Catalog, type Mode } from "../../../interfaces/src/engine/session";
 import { scriptOf } from "../../../interfaces/src/engine/annotate";
 import type { Item, LogEntry, Move, Verdict } from "../../../interfaces/src/engine/types";
@@ -19,10 +22,13 @@ export function ItemRunner(props: {
   show?: (s: any) => string;
   dev?: boolean;
   submitLabel?: string;
+  /** How long the guide holds back each step's direction (note 25 C6b). The game passes 0. */
+  guideDelayMs?: number;
   onDone: (r: RunResult) => void;
 }) {
   const { catalog, item, mode, seed } = props;
-  const session = useMemo(() => new Session(catalog, item, mode, () => Date.now(), seed, 4000), [catalog, item, mode, seed]);
+  const delay = props.guideDelayMs ?? 0;
+  const session = useMemo(() => new Session(catalog, item, mode, () => Date.now(), seed, delay), [catalog, item, mode, seed, delay]);
   const [, bump] = useState(0);
   const [msg, setMsg] = useState<{ text: string; tone?: "good" | "bad" } | null>(null);
   const [now, setNow] = useState(Date.now());
@@ -68,11 +74,21 @@ export function ItemRunner(props: {
   const directed = gv?.direction ? scriptOf(item, seed)[gv.step]?.move : undefined;
   const prompt = item.promptFor?.(seed) ?? item.prompt;
   const guideDone = !!session.guide?.done;
+  // The goal is left out when it only repeats the prompt (at most two lines of text).
+  const goal = gv?.goal && gv.goal.trim() !== prompt.trim() ? gv.goal : undefined;
+  // When the current step began, for the countdown to its direction.
+  const onset = useRef<{ step: number; t: number }>({ step: -1, t: 0 });
+  if (gv && onset.current.step !== gv.step) onset.current = { step: gv.step, t: now };
+  const waiting = delay > 0 && gv && !gv.direction && !guideDone && !!scriptOf(item, seed)[gv.step]?.instructional;
+  const hintLeft = waiting ? Math.max(0, onset.current.t + delay - now) : 0;
   // At most two lines of text: the prompt, and the guide's goal or (once shown) its direction.
   return (
     <div className="runner">
       <p className="prompt">{prompt}</p>
-      {session.guide && !guideDone && <p className="guide">{gv?.direction ?? gv?.goal}</p>}
+      {session.guide && !guideDone && (
+        <p className="guide">{goal && <span className="goal">{goal}</span>}{goal && gv?.direction ? " " : ""}{gv?.direction}</p>
+      )}
+      {waiting && <div className="hint"><i><b style={{ width: `${100 * (1 - hintLeft / delay)}%` }} /></i>Hint in {Math.ceil(hintLeft / 1000)}s</div>}
       <Widget session={session} commit={commit} disabled={!!session.submitted || guideDone} show={props.show} directed={directed} widget={props.widget} />
       {msg && <p className="say">{msg.text}</p>}
       <div className="actions">

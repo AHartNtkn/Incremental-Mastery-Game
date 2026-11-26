@@ -229,3 +229,16 @@ adds per second, as an example):
 
 The writing references he asked for are in
 [writing-style-references.md](writing-style-references.md).
+
+## Bars, text and walkthroughs, after playing the prototype
+
+2026-11-26 16:01, project chat, in full:
+
+> Some other notes on the game interface:
+> - a filling bar isn't enough, particularly for slowly filling bars. It's often not apparent that the bar is filling. A countdown is essential for communicating that the bar is moving.
+> - there's no indication of what will happen when the bars fill. "Minimal text" should have been phrased "only essential text". If the player can't predict what will happen, there's missing indicators.
+> - the way walkthroughs are implemented doesn't make much sense. When a failure is being explained, there's a delay between steps. Doesn't make sense. It makes a bit of sense for first explanation, but not for failed explanations. The delay also has no indicator, making the appearance of a step always a surprise to the player. This is annoying and feels condisending.
+
+**Correction from this message.** "Minimize text" (2026-11-25 15:00, above)
+is restated as **only essential text**. The test: if the player can't
+predict what will happen, an indicator is missing.

@@ -3,7 +3,9 @@
 // buildings and plots with work on them are drawn, so the town grows outward
 // as the player learns. No roads or graph: those are later polish.
 // Bubbles float above whatever has something to do; tapping one is the only
-// way into a task.
+// way into a task. Every bar carries its countdown and the mark of what
+// appears when it fills (the bubble's own icon), so the player can always
+// tell that it is moving and what comes next.
 
 import type { Node } from "../content/schema";
 
@@ -15,6 +17,8 @@ export type PlotView = {
   bubble?: Bubble;
   /** Research bar, 0..1. */
   fill: number;
+  /** Under the bar: the icon of what comes when it fills, and the countdown. */
+  barLabel?: string;
   /** Size step from how far its research has gone. */
   growth: number;
 };
@@ -70,7 +74,7 @@ export function Town(props: {
   positions: Record<string, { x: number; y: number }>;
   wonder: { x: number; y: number; open: boolean; show: boolean };
   hall?: Bubble;
-  granary: { fill: number; bubble?: Bubble };
+  granary: { fill: number; label?: string; bubble?: Bubble };
   onBubble: (id: string | "hall" | "granary" | "wonder") => void;
   onBuilding: (id: string, at: { x: number; y: number }) => void;
   onGround: () => void;
@@ -86,7 +90,7 @@ export function Town(props: {
   return (
     <svg className="town" viewBox={`${x0} ${y0} ${x1 - x0} ${y1 - y0}`} preserveAspectRatio="xMidYMid meet" onClick={props.onGround}>
       <rect x={x0 - 2000} y={y0 - 2000} width={x1 - x0 + 4000} height={y1 - y0 + 4000} className="ground" />
-      <g className="hall" transform={`translate(${HALL.x},${HALL.y})`}>
+      <g className="hall" transform={`translate(${HALL.x},${HALL.y})`} onClick={(e) => { e.stopPropagation(); props.onBubble("hall"); }}>
         <ellipse cy={22} rx={44} ry={11} className="shadow" />
         <rect x={-30} y={-16} width={60} height={38} rx={2} className="hall-wall" />
         <path d="M-36 -14 L0 -44 L36 -14 Z" className="hall-roof" />
@@ -99,6 +103,7 @@ export function Town(props: {
         <rect x={-18} y={-18} width={36} height={38} rx={14} className="granary-wall" />
         <rect x={-18} y={20 - 38 * props.granary.fill} width={36} height={38 * props.granary.fill} rx={4} className="granary-fill" />
         <path d="M-22 -14 Q0 -36 22 -14 Z" className="hall-roof" />
+        {props.granary.label && <text y={38} textAnchor="middle" className="count">{props.granary.label}</text>}
         {props.granary.bubble && <g transform="translate(0,-16)"><BubbleMark b={props.granary.bubble} onClick={() => props.onBubble("granary")} /></g>}
       </g>
       {props.plots.map((p) => {
@@ -116,6 +121,7 @@ export function Town(props: {
             {p.state === "built" && (
               <g transform="translate(-18,28)" className="bar"><rect width={36} height={4} rx={2} className="bar-bg" /><rect width={36 * p.fill} height={4} rx={2} className="bar-fg" /></g>
             )}
+            {p.state === "built" && p.barLabel && <text y={44} textAnchor="middle" className="count">{p.barLabel}</text>}
             {p.bubble && <g transform={p.state === "built" ? `translate(0,${-26 - 3 * p.growth})` : undefined}><BubbleMark b={p.bubble} onClick={() => props.onBubble(p.node.id)} /></g>}
           </g>
         );
