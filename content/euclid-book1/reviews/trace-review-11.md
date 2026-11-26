@@ -658,3 +658,25 @@ instance is a correct and complete proof, and a teacher accepts each.
 7. Rerun `solve.py`, the sweeps at 500 per family, the constraint grids,
    `bp_thin.py`, `thin_quads.py`, `bp_resnap.py`, `rect_resnap.py`,
    `ie_rate.py` and `k4_sides.py`. Then review again before Split.
+
+## Response (2026-11-26)
+
+Research notes 70 and 71 settle the open questions. The decisions entries
+"Book I: trace review 11 applied" and "Book I: port sorts for every
+production" name each rule the code implements.
+
+| Finding | What was done |
+|---|---|
+| S1 | Note 70 L1. The item's figure is note 59 D1's: the givens, what the hypothesis draws, the points the conclusion names with the lines it names through them, free extents drawn as far as the scale, and a unique answer. `productions.statement_figure` builds them from each family's `construct` entries and its declared `figure` (`named`, `draws`, `extents`). `square_on_diagonal` and `right_triangle_cut_off` declare their unique answers. `sfp.py 200 5`: the method fails in 0 of the kept draws in every family. The only readings its own construction reports within the margin are in `isosceles_perpendiculars_sum` at a base angle of exactly 45°, where the foot falls at C. L1's one-name rule names that point C, and the script does not apply that rule. |
+| S2 | Note 70 L2. Every snap is closed. After a move, every declared relation is measured again and either snaps jointly or is left out (`_frame_snap`, `_snap_about`). A snapped figure snaps to itself (`test_the_items_figure_and_closed_snaps`). `bp_resnap.py 300`: no kept figure is newly within the margin. `rect_resnap.py 300`: 0. |
+| S3 | The isosceles goal is stated over every base, with the three equivalent statements normalised. `ie_rate.py 500 3`: 500 pass. |
+| S4 | Note 65 K4 in every family. `box_check` applies the named figure's ratio stop (`named_figures`, `side_ratio`). `k4_sides.py 300`: 0 kept outside 1/5 to 5 in nine families. |
+| S5 | Note 70 L5 and note 71. Stop grids are built from the declarations on every stated bound: each parameter's range ends, and the named figure's angle and ratio stops. Each grid draws within three margins of its bound, 500 per strip. They found two kinds of failure. (1) A bisector's point near a vertex was checked by an angle compared at a short distance. It is now checked by its distance from the bisector, as midpoints and feet already are. (2) In parallelograms too thin to have a readable inside, the method read the centre against a side. Note 71 N1 adds reading (d): a figure the statement speaks of by its area is read by its depth, and the box leaves it out where that depth is within the margin. A free point is now placed up to four times the scale along its line, which removes the one thin-quadrilateral failure. Results: 198 strips in 32 families, 78,624 draws, 0 failures. 35 strips are bounds that the families' boxes never reach, such as a square's angle stops. `bp_thin.py 600 3`: 80 kept, all pass. `thin_quads.py 300 3`: 600 kept, all pass. `qb_thin.py 300`: 0 method failures. `bp_corner.py 3000 17`: every exclusion is one of the item's readings. |
+| O1 | Note 70 L3. A snap's move is measured on the given figure, the figure the reader is shown, not on the answer's points. |
+| O2 | Note 70 L4. A relation is snapped by the measure of the form its statement gives it, and the readings it bounds are charged to it. |
+| M1 | `square_on_diagonal`'s unique answer is declared (`_square_answer`). |
+| M2 | `collinear(..., ask=)` in `_on`, I.13, I.15, `_foot_place`, `_want_I12` and the point-on-line check. |
+| M3 | Covered by the stop grids under S5. |
+| M4 | The family texts state which reading bounds each declared relation, and that snaps are closed. |
+| Ports | Every production declares the sort of carrier each port takes (note 69 §5). `check.py`'s fit passes on every stored step. |
+| Rerun | 34 problems, 860 picks. The trace stage was rebuilt through `pipeline.py run euclid-book1 trace` with 0 outputs changed. 33 menu tests and 138 procedure tests pass. `check.py` fails only on Split and Anchor. Sweeps at 500 per family: 0 failures in 34 families. Box exclusions per 500 are 326 in all: bisected diagonals 57, perpendicular shortest 52, trapezium 41, parallelogram 37, two triangles 26, perpendiculars 24, intersecting lines 14, parallels 14, least perimeter 12, rectangle 10, oblong 10, angles about a point 7, quadrilateral 6, cut-off triangle 5, supplemental angles 3, and 2 each in four others. Most of the increase since review 10 comes from the ratio stop applied by the box, which the generators of those families had not applied. |
