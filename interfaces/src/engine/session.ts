@@ -65,6 +65,8 @@ export class Session<S> {
   readonly guide?: Guide;
   /** Set once a test is submitted: a test has exactly one submission (brainstorm 07 §5). */
   submitted?: Verdict;
+  /** Commits refused so far (lesson and guide modes). */
+  refused = 0;
 
   constructor(
     readonly catalog: Catalog<S>,
@@ -101,7 +103,7 @@ export class Session<S> {
   };
 
   commit(m: Move, timing: { dragStart?: number } = {}): CommitResult {
-    if (this.submitted) return { accepted: false, verdict: { ok: false, error: "submitted" }, explanation: "This test has been submitted." };
+    if (this.submitted) return { accepted: false, verdict: { ok: false, error: "submitted" }, explanation: this.mode === "test" ? "This test has been submitted." : "This item has ended." };
     const spec = this.catalog.spec(m.kind);
     const now = this.clock();
     const offered = this.offers().length;
@@ -138,6 +140,14 @@ export class Session<S> {
       onset: this.lastOnset, dragStart: timing.dragStart, release: now, offered, menu, bindings, recognition, holes, guide: guideRec,
     });
     if (accepted) this.lastOnset = now;
+    else if (++this.refused >= (this.item.refusedCap ?? Infinity)) {
+      // the declared bound on refusals is reached: the item ends, failed (note 44 item 4; theory/68 §3)
+      this.submitted = { ok: false, error: `${this.refused} refused commits; the bound is ${this.item.refusedCap}` };
+      this.log.push({
+        seq: this.log.length, move: { kind: "end", args: [] }, unit: "glue", step: "end", frame: this.frame, accepted: true,
+        verdict: this.submitted, effects: [], onset: this.lastOnset, release: now, offered: 0,
+      });
+    }
     return { accepted, verdict, explanation };
   }
 

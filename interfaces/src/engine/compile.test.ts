@@ -7,6 +7,7 @@ import { g10Conformance } from "./conformance";
 import { enumerateRoutes } from "./enumerate";
 import { g11Presentation } from "./gates";
 import { contextCounts, itemGuessRate } from "./presentation";
+import { Session } from "./session";
 import type { BankProblem, Translation } from "./types";
 
 // 27 + 45, two admitted methods: column addition with a carry decision, and add tens then ones.
@@ -117,6 +118,21 @@ describe("compiled items (note 56 §4)", () => {
     expect(itemGuessRate(c.catalog, c.item)!.g).toBeCloseTo(1 / 1001, 12);
     // a typed value the kit did not list is a wrong response of the field, not an illegal move
     expect(sp.accepts(s0, { kind: "add.tens", args: [sp.offers(s0)[0].args[0], JSON.stringify(55)] })).toBe(true);
+  });
+
+  it("ends a lesson item at the declared bound on refused commits (theory/68), and not before", () => {
+    const c = compileItem(problem, tr, kit, { ...opts, refusedCap: 2 });
+    const ses = new Session(c.catalog, c.item, "lesson", () => 0);
+    const wrong = () => ses.offers().find((m) => !c.catalog.spec(m.kind).verdict(ses.state, m).ok)!;
+    expect(ses.commit(wrong()).accepted).toBe(false);
+    expect(ses.submitted).toBeUndefined();
+    ses.commit(wrong());
+    expect(ses.submitted?.ok).toBe(false);
+    expect(ses.commit(ses.offers()[0]).accepted).toBe(false);
+    // undeclared: nothing ends the item (the status quo theory/68 leaves open)
+    const open = new Session(catalog, item, "lesson", () => 0);
+    for (let i = 0; i < 5; i++) open.commit(open.offers().find((m) => !catalog.spec(m.kind).verdict(open.state, m).ok)!);
+    expect(open.submitted).toBeUndefined();
   });
 
   it("accepts only the step's result; a wrong response makes no product", () => {

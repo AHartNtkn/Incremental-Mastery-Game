@@ -81,8 +81,8 @@ for (const q of bank) {
     budget: c.item.budget,
     goal_leaves: c.item.goalLeaves,
     // what the session enforces (interfaces/src/engine/session.ts): the cap counts kept commits and is
-    // checked at submit; a commit refused in a lesson is not kept and is not capped
-    cap: { kept: c.item.budget, refused_in_lesson: null },
+    // checked at submit; refused commits end the item at refusedCap, whose value theory/68 leaves open
+    cap: { kept: c.item.budget, refused_in_lesson: c.item.refusedCap ?? null }, // theory/68: undeclared until its value is settled
     // the text a refused commit shows: in a lesson only (a test keeps the commit and shows nothing)
     feedback: { lesson: "not the step's result", test: null },
     methods: c.methods.map((m) => ({

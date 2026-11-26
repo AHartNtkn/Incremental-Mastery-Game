@@ -1528,3 +1528,26 @@ a play tree of 435^k leaves; rule 11 asks for the count, not a cutoff.
 **Why.** The compiler (T1, 49e0644) published concrete field names that differ from the ones durations.py first assumed (commit_cap, a feedback string). The stages make W3's path exist: interfaces, gates, durations, dag (note 67 §5). Neither has run yet: the record stage and the kit are not current, the engine has no refused-commit cap, and grade 4 has not declared its box.
 
 **Governs:** procedure/durations.py; content/grade4/procedure/pipeline.json; note 67
+
+## 2026-11-26. A lesson item ends at a declared bound on refused commits; the bound's value is open
+
+**Who:** Claude (item compiler and gates thread), on the coordinator's assignment of session.ts
+
+**What.** - The session (`interfaces/src/engine/session.ts`) takes a declared bound N
+  on refused commits per item (`Item.refusedCap`) and ends the item, failed,
+  at the N-th refusal in a lesson or guided session. The compiler passes it
+  through and publishes it as `cap.refused_in_lesson`.
+- No item declares N yet: its value is open (theory/68 §4), so
+  `cap.refused_in_lesson` stays null and `procedure/durations.py` keeps
+  refusing, as note 44 requires.
+- `session.ts` joins `owners.json` (tool `session`), builder the item
+  compiler and gates thread, assigned by the coordinator.
+
+**Why.** Note 44 item 4 needs every execution finite and says the bound is part of
+the declared task specification; rule 8 forbids committing a step for the
+player, so reaching the bound can only end the item (theory/68 §1). Note 42's
+certificate holds for any N, and nothing in the repository prices the
+learning value of a retry against its time, so the value is left open
+rather than chosen from the cost side alone (theory/68 §2).
+
+**Governs:** interfaces/src/engine/session.ts; theory/68

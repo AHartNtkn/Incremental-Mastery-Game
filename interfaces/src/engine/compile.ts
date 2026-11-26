@@ -127,6 +127,8 @@ export type CompileOptions = {
   /** Step types that are base (B = G: derived from the gestures, procedure/construct.py base_of). */
   base: Set<string>;
   roles?: Record<string, Role>;
+  /** The declared bound on refused commits (theory/68); absent while undeclared. */
+  refusedCap?: number;
 };
 
 /** Compile one bank problem into an item and the catalog that runs it. */
@@ -245,6 +247,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     script: scriptOf(methods[0]),
     display,
     // the future of a state depends only on the accepted commits: refused ones make no product
+    refusedCap: opts.refusedCap,
     stateKey: (s) => Object.keys(s.done).map((k) => stepIndex.get(k)!).sort((x, y) => x - y).join(","),
     family: problem.family,
     problem: problem.id,

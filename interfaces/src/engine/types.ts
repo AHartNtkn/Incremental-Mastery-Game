@@ -167,6 +167,10 @@ export interface Item<S> {
   /** The sampled family this item realizes, and its instance at a parameter θ (G16). */
   family?: string;
   givensAt?(theta: Record<string, string | number>): S;
+  /** The declared bound on refused commits in a lesson or guided session of this item (note 44
+   *  item 4; theory/68): the session ends the item at the N-th refusal. Undefined while N is not
+   *  declared (theory/68 §4), in which case nothing bounds refusals. */
+  refusedCap?: number;
   /** A key such that two states with equal keys have the same offers, effects and grade from here on
    *  (the play tree below them is the same). Lets the guess rate of §7.18 rule 11 be counted exactly
    *  over a play tree too large to walk. */
