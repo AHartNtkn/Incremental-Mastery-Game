@@ -234,7 +234,7 @@ pipeline and tool; the prose above it is kept by hand.
   (`content/euclid-book1/DOMAIN.md`, note 50); 34 bank problems have
   stored, step-checked worked solutions in `content/euclid-book1/procedure/`,
   and complete menus of rival results at every inference step (notes 54,
-  57–65) (trace reviews 1–10 applied; review 11 next), then Split and
+  57–65) (trace reviews 1–11 applied; review 12 found 3 serious findings, being fixed), then Split and
   anchor.
 - **Game:** runs its built-in stub until a DAG produced by P exists.
 - **Tools (note 66):** both subjects' traces have recorded provenance
@@ -248,8 +248,8 @@ pipeline and tool; the prose above it is kept by hand.
 
 Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
 
-- **euclid-book1:** · sample, ✓ trace, ✓ split-anchor, ○ check, · translate, · interfaces, · dag. Reviews: trace-review: last verdict fail (content/euclid-book1/reviews/trace-review-11.md).
-- **game:** ✓ constants, ✓ literals. Reviews: constants-review: none recorded.
+- **euclid-book1:** · sample, ✓ trace, ✓ split-anchor, ✓ check, · translate, · interfaces, · dag. Reviews: trace-review: last verdict fail (content/euclid-book1/reviews/trace-review-12.md).
+- **game:** ✱ constants, ✓ literals. Reviews: constants-review: none recorded.
 - **grade4:** · sample, ✓ trace, ✓ check, ✓ types, ○ certify, ○ record, ○ check-translate, ○ interfaces, ○ gates, ○ durations, ○ dag. Reviews: trace-review: none recorded; translation-review: none recorded.
 - **research:** ✓ 49-course-bounds, ✓ exponential, ✓ euclid-line-riders, ✓ fsrs, ✓ fsrs-average-gain, ✓ fsrs-average-gain-upper, ✓ fsrs-average-secants, ✓ fsrs-gain-comparison, ✓ fsrs-high-price, ✓ fsrs-stability-band, ✓ fsrs-stopped-comparison.
 

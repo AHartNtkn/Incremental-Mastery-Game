@@ -2112,3 +2112,15 @@ Grade 4 writes no such file and is unchanged: its check passes.
 **Why.** The delay exists only for the commit-before-reveal race, which makes fast guides evidence. Note 25 C6b sets it by maximizing the information the race gives about a declared target, minus a price on waiting; when the record gives no information, any positive price makes zero optimal (its worked example: below the retrieval time the record has zero information, and the optimum is zero when the price outweighs the gain). In the game nothing reads guide timing: Card discards the walkthrough's and the explanation's logs, and `game/README.md` choice 11 records that fast guides don't move the schedule. The explanation after a miss is also the same problem the player just failed, and note 25 C6a says its timing needs a model of how the failure and exposure changed the player's state before it can be evidence; no such model exists. So both delays are zero. Anthony observed (2026-11-26 16:01) that the hidden delay made each step a surprise and felt condescending, which a zero delay removes, and asked that any pacing be visible, which the countdown provides.
 
 **Governs:** Guide pacing in the game (game/src/ui/ItemRunner.tsx, Card.tsx)
+
+## 2026-11-26. Book I: an anchor problem carries its source's figure
+
+**Who:** Claude, Book I thread, after the procedure check began replaying written anchors
+
+**What.** tools/anchors.py gives each written anchor the figure its step was made on in the source trace: the straight lines and circles drawn through two of its points (a drawn line passes through the points stated or marked on it), the stated lines through them, a produced line as a segment to the farthest point it reaches, and the source's exact incidences on those lines as stated lines. A straight line the step's result speaks of and that is not drawn is joined after it, which is base. Among the occurrences of the step (the row's first, then the bank's), the first whose anchor replays cleanly through procedure/check.py is written. productions._anchor_check accepts base steps after the atom's step and does not require a stated straight line to be an input. Rule implemented: §7.16 rule 1 (what a step speaks of is on the figure), note 61 F2 (an incidence is read only from a datum), P step 4.
+
+**Why.** Once check.py replayed the 124 written anchors, it reported 484 findings: lines a step speaks of that were not drawn, and incidences with no datum. They came from anchors that kept only their step's inputs. Now 0 remain.
+
+**Governs:** §7.3 step 4; §7.16 rule 1
+
+**Licenses:** `content/euclid-book1/procedure/productions.py`

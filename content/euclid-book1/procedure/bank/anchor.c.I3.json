@@ -26,6 +26,9 @@
     0.65,
     0.45
    ]
+  },
+  "d1": {
+   "seg": "DE"
   }
  },
  "traces": [
@@ -61,6 +64,18 @@
       ]
      },
      "reason": "from DE produced cut off EF equal to DE"
+    },
+    {
+     "id": "s2",
+     "rule": "g.join",
+     "inputs": [
+      "given:E",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "EF"
+     },
+     "reason": "join EF"
     }
    ]
   }
