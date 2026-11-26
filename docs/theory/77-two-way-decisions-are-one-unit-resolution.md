@@ -1,6 +1,6 @@
 # 77. A two-way test on one feature is one unit
 
-**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/77-two-way-decisions-review-1.md) (fail as written, core result holds: F1–F7). The proposed rule in §4 awaits re-review before it is adopted (CLAUDE.md rule 3). Governs: the unit of a decision step whose correct option is a function of its inputs (note 15 §7.9 rule 3, §7.15 item 13). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/77-two-way-decisions-review-1.md) (F1–F7) and [review 2](../reviews/theory/77-two-way-decisions-review-2.md) (N1–N5). The proposed rule in §4 awaits re-review before it is adopted (CLAUDE.md rule 3). Governs: the unit of a decision step whose correct option is a function of its inputs (note 15 §7.9 rule 3, §7.15 item 13). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-11-26. Claude's research. Procedure only: no subject content beyond
 the grade 4 rule names used as measurements.
@@ -15,12 +15,12 @@ Grade 4 keys it by the option picked and cites §7.15 item 13
 (`content/grade4/procedure/productions.py`, docstring line 7). A decision
 production there is `_decision(fn, picks, …)`: `fn` computes the option
 from the inputs and `picks` is the one option that production accepts.
-Measured on main, 2026-11-26 (review 1 F6 reproduces these): 57 decision
-productions are registered and 56 are used on the bank and are atoms in
-`split.json`. Grouped by identical feature-function source text, with
-the four `card.decide_*_binds/free` productions split into two pairs by
-their differing bounds, 54 of the 56 fall into 25 groups, each group
-differing only in `picks`. Each member is its own unit, so its own
+Measured on main, 2026-11-26 (reviews 1 and 2 reproduce these): 57
+decision productions are registered and 56 are used on the bank and are
+atoms in `split.json`. Grouped by identical feature-function source text,
+with the four `card.decide_*_binds/free` productions split into two pairs
+by their differing bounds, 54 of the 56 fall into 26 groups (24 pairs and
+two triples), each group differing only in `picks`. Each member is its own unit, so its own
 lesson.
 
 ## 1. What the texts fix, and where they pull apart
@@ -81,10 +81,16 @@ at MCAS-2024-7b), the anchor does test the feature, but under the
 later-taught outcome's node. The first-taught outcome's node is the
 vacuous one.
 
-Keyed by (goal, feature schema, option set), the family draws x over its
-support, and wherever the support has instances with different outcomes
-(it does for every group above, since every member is used on the bank),
-F succeeds at most at the largest outcome share.
+What the key alone gives is narrower (review 2 N1). It removes the
+node that is vacuous **by construction**: under the outcome key no anchor
+of the first-placed outcome can ever contain its sibling, since an anchor
+holds only earlier atoms. It does not by itself make every anchor
+separate. Simulated under the proposed key with the anchor construction
+unchanged (review 2), of 27 merged units 13 get a written single-step
+anchor, where F passes with certainty; 10 are anchored on a sampled
+problem whose trace shows one outcome; 4 show both. So separation at the
+lesson also needs a rule on what a decision unit's anchor contains:
+rule 3 below.
 
 ## 3. This is typing, not merging
 
@@ -94,7 +100,8 @@ item 2 restrict and which would need a separation certificate (review 1
 F7). No containment edge is lost: no outcome's execution contains
 another's. The order between outcome nodes that the anchor construction
 imposed goes away, and it was an artefact of the split. One new unit per
-lesson still holds, and the unit's lesson can show both outcomes.
+lesson still holds, and under rule 3 the unit's lesson must show every
+outcome.
 
 ## 4. Rule (proposed)
 
@@ -108,10 +115,20 @@ lesson still holds, and the unit's lesson can show both outcomes.
    choices among admitted methods (§7.11 item 3, note 54 C4), where
    options have separate applicability conditions or several are
    correct.
-3. **No rival, no decision.** A decision whose feature takes one value
-   over its family's whole support is not emitted at that site (as item
-   13's last paragraph says of a pick without a rival).
-4. On adoption, §7.15 item 13 gets a pointer to this note limiting it as
+3. **A decision unit's anchor separates.** The anchor of a unit typed by
+   rule 1 is a family over the decision's inputs whose certified support
+   (§7.18 rule 12) gives every option that its `run` returns on the bank.
+   Where `anchor_order` writes an anchor for such a unit, it writes that
+   family, not a single instance; this amends, for these units only, the
+   2026-11-26 decision that a written anchor has a one-instance Θ.
+4. **Constant outcome is not evidence; the step stays.** A decision step
+   stays on the stored trace and is committed wherever the method takes
+   it (§7.16 rule 5, §7.17 item 4). An item whose Θ gives that decision
+   one outcome is not evidence for the decision unit and cannot be its
+   gate (C4). This replaces review 1's "not emitted" wording, which item
+   13's last paragraph does not support: a computed decision's options
+   are always on its menu (review 2 N2).
+5. On adoption, §7.15 item 13 gets a pointer to this note limiting it as
    in 2, and §7.17 records the reading.
 
 ## 5. What computes the key (note 56)
@@ -119,13 +136,11 @@ lesson still holds, and the unit's lesson can show both outcomes.
 The key stays the production id, which `construct` already uses. What
 changes is what a decision production may be:
 
-- a `choose` production with a `run` accepts whatever its `run` returns
-  over its declared bounds, so one production stands for the whole test;
-- `construct` refuses a `choose` production whose accepted options are a
-  proper subset of the options its `run` returns over its declared
-  bounds. Grade 4's bounds are finite, so this is decidable by
-  enumeration, and it is exactly the condition that produced the 25
-  groups.
+- a `choose` production with a `run` declares no `picks`; its check is
+  `result == run(inputs)`, so one production stands for the whole test;
+- `construct` refuses a `choose` production that has both a `run` and a
+  `picks`. This is a syntactic test and needs no enumeration of the
+  bounds, several of which are unbounded (review 2 N3).
 
 So one production per test is the only form that passes (W2, W6). The
 refusal is a procedure-p change through `docs/workflow-correction.md`,
@@ -137,7 +152,15 @@ This note does not decide `pv.term_*`, one execute production indexed by
 place. That is §7.9 rule 3's lattice choice ("minimizing certification
 cost plus expected teaching cost"), which the grade 4 thread is pricing.
 
-Residual: whether two decisions with different features are one skill to
+Residual (what the construction cannot enforce, workflow-correction.md
+step 7): rule 1's scope is read off the syntactic form "a `choose`
+production with a `run`". A subject author can write a computed decision
+as a `check` with a condition, as method choices are written, and it then
+falls outside rule 1; no function decides whether a `check` admits exactly
+one option per input on an unbounded domain. The trace review catches
+that (review 2 N5).
+
+Also residual: whether two decisions with different features are one skill to
 a learner is a transfer question (§7.5, note 18 Q9) that no computation
 on traces settles. This rule only stops one test from being cut up by its
 outcomes.

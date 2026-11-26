@@ -1,6 +1,6 @@
 # 78. The time a gesture takes, in choosing drag or entry
 
-**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/78-gesture-time-review-1.md) (fail: F1–F7). The proposed rule in §4 awaits re-review before it is adopted (CLAUDE.md rule 3). Governs: which step types may take a drag template (note 15 §7.18 rules 6, 9, 11); which inputs of the declared commit-time model decide it. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-26); revised after [review 1](../reviews/theory/78-gesture-time-review-1.md) (F1–F7) and [review 2](../reviews/theory/78-gesture-time-review-2.md) (M1–M5). The proposed rule in §4 awaits re-review before it is adopted (CLAUDE.md rule 3). Governs: which step types may take a drag template (note 15 §7.18 rule 11; resolution of problem 38 §5); the locate term of the declared commit-time model. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-11-26. Claude's research. Procedure only.
 
@@ -16,97 +16,115 @@ Measured on main, 2026-11-26 (`content/grade4/procedure/translation.json`,
 `TRANSLATE.md` §1): of 214 grade 4 step types, 47 take the `number-board`
 drag, the detents 0 to 434 in a 29 × 15 grid of 44 px cells. Each could
 instead take a `number-field`, whose language (whole numbers of at most 7
-digits) gives e ≈ 0.999999 against the board's 1 − 1/435 ≈ 0.9977. The
+digits) gives e = 1 − 10⁻⁷ against the board's 1 − 1/435 ≈ 0.9977. The
 board wins only because the drag count is ranked before e.
 
 ## 1. What the texts already fix
 
-- **§7.18 rule 6**: the instrument declares its conventions (carriers,
-  templates, editors, laws, bounds), with no list of types. **Rule 9**:
-  bounds ε, N, d on a drag. **Rule 11**: the order above.
+- **Resolution of problem 38, §5**: the selection's priorities "are
+  declared design conventions". That is the text a new criterion amends
+  (review 2 M5), carried into §7.18 rule 11 on adoption.
 - **Decision 2026-11-24, "Skill tests use declarative dragging by
   default"**, and note 38 H1: drag is the default; its own wording kept
   typing "where the answer is a number".
 - **The declared commit-time model.** The durations stage (note 44,
-  `content/grade4/procedure/durations.json`) already declares, from Card,
-  Moran & Newell (1980, 1983) and Kieras (1993), the box
-  `commit:drag` = M + P + B + P + B and `commit:entry` from M + K + K up to
-  M + P + BB + (n+1)K, with M 0.6–1.35 s, P 0.8–1.5 s, B 0.1 s and K
-  0.12–1.2 s, plus `extra_options` (up to one M per option considered).
-  This note uses that model and declares no second one (review F2).
+  `content/grade4/procedure/durations.json`) declares, from Card, Moran &
+  Newell (1980, 1983) and Kieras (1993), `commit:drag` = M + P + B + P + B
+  and `commit:entry` from M + K + K up to M + P + BB + (n+1)K, with M
+  0.6–1.35 s, P 0.8–1.5 s, B 0.1 s, K 0.12–1.2 s, and `extra_options`
+  from 0 up to one M per option considered. This note uses that model and
+  no other.
 - **The course is planned in study minutes** (§7.6 Proposition 8, note
-  44, the game's day plan), so time is already the cost unit the
-  learning is bought with.
+  44, the game's day plan).
 
-## 2. What the declared model can and cannot decide
+## 2. Dominance with the player's operators shared
 
-For a two-digit result, the declared box gives the number-field
-0.84 to 6.65 s (M + K + K up to M + P + BB + 3K at K = 1.2) and the
-board drag 2.4 to 4.6 s before any cost of finding the target. The two
-intervals overlap, so the model as declared cannot say which is faster
-(review F1: the earlier comparison left out pointing at the field, which
-the declared entry model includes).
+A commit's time depends on the player's operators θ = (M, K, P values).
+The same player meets both templates, so M and K are shared, and only the
+pointing distances differ by target (review 2 M2). The field is better in
+every case the model admits when, for every θ in the box,
 
-Three inputs decide it, and none is declared for this instrument's user:
+  t_entry(θ) < t_drag(θ) and e_entry ≥ e_drag.
 
-1. **K for 9- to 10-year-olds** typing digits on the declared device.
-   KLM's 1.2 s is an adult value ("worst typist, unfamiliar with the
-   keyboard"); nothing shows a fourth-grader is inside KLM's range (F3).
-2. **Which keys are physical** (F6). The number-field's editor is
-   "keypad 0-9, backspace, enter" on a mouse-driven canvas. If the keypad
-   is on screen, each digit is P + BB, not K, and a two-digit entry costs
-   M + 3(P + BB), 3.6 to 6.45 s.
-3. **The cost of locating one detent among m.** The declared drag box has
-   no term growing with the number of destinations; `extra_options`
-   charges up to one M per option considered, which on 435 detents is
-   unbounded in practice. Choice-time laws (Hick 1952; Hyman 1953) were
-   fitted on small stimulus sets; no source in the repo covers an ordered
-   two-dimensional grid of 435 numbers (F4). The earlier b = 0.15 s per
-   bit is withdrawn.
+For a response of n characters, with the field focused by pointing,
+t_entry = M + P_f + BB + (n+1)K and t_drag = M + P₁ + B + P₂ + B + L,
+where L is the time to locate the destination. M cancels. Taking the
+worst case over the box (P_f and K high, P₁ and P₂ low, L at its least),
+the field dominates only if
 
-So whether the board is slower than the field for grade 4 is **not
-determined** by what is declared. The note does not assert it.
+  L_min > P_f,hi + BB + (n+1)K_hi − P₁,lo − P₂,lo − 2B
+        = 1.5 + 0.2 + 1.2(n+1) − 1.6 − 0.2 = 1.2(n+1) − 0.1 s,
 
-## 3. When a drag is dominated
+which is 2.3 s for one character, **3.5 s for two digits** and 4.7 s for
+three.
 
-Where, at a commit, the field's e is at least the drag's and the field's
-whole time interval lies below the drag's whole interval under the
-declared model, the drag costs the learner more of the study budget and
-separates less. Preferring it does not serve the drag default, which
-exists to make tasks hands-on, not slower (§1). Where the intervals
-overlap, nothing is shown and the default stands.
+## 3. Under the declared box, rule 2 keeps every drag
 
-This adds a constraint to rule 11's feasible set. It is not read out of
-the existing text: C1–C5 contain no time (F7). It is admissible as a
-declared instrument convention under rule 6 and C1, since it is computed
-from declared operators without learner data. It narrows the 2026-11-24
-default only where dominance is shown.
+The box sets the low end of `extra_options` (its only search term) to 0,
+so L_min = 0 and no drag is dominated (review 2 M1). Declaring a
+fourth-grader's K cannot change this, since a child's slowest K will not
+be below KLM's adult worst; nor can on-screen keys, which only raise the
+field's time. **The rule's content under KLM is entirely a locate-term
+rule.**
 
-## 4. Rule (proposed)
+The box's claim that "player variation is already in the box" means it
+declares K for this instrument's players from an adult source. That claim
+is unsourced for 9- to 10-year-olds (review 2 M4). It does not affect
+rule 2, and is recorded against the durations box (durations tool,
+`procedure/owners.json`).
 
-1. The instrument declares which inputs are physical keys and which are
-   on-screen targets, and the commit-time model is the durations stage's
-   box, with operators sourced for the instrument's user population where
-   a population source exists, and a sourced locate term for any template
-   whose destinations number more than the options a choice-time source
-   covers (F3, F4, F6).
-2. **New feasibility condition in rule 11** (not a bound N under rule 9,
-   F5): a drag template is infeasible at a step type when, at every
-   required commit of every instance, the type's entry template has e at
-   least the drag's and an upper time bound below the drag's lower time
-   bound, both from the declared box with that commit's response length.
+## 4. What the literature says about L for the board
+
+- **Scanning without order.** Serial visual search costs about 20 to 30 ms
+  per item when the target is present (Wolfe 1998, "What can 1 million
+  trials tell us about visual search?", *Psychological Science* 9(1)).
+  In menus selected with a mouse, the observed slope is about 100 ms per
+  item (Hornof & Kieras 1997, CHI '97). A self-terminating scan of 435
+  detents inspects about 218 on average: 4.4 to 6.5 s at Wolfe's slopes
+  and far more at Hornof and Kieras's. Both are above the 3.5 s
+  threshold.
+- **Using the order, or a learned layout.** For a list the user can
+  subdivide by its order, selection time grows with the logarithm of its
+  length (Hick's law as applied to ordered menus; Landauer & Nachbar
+  1985). For practised users of a fixed layout, search time is "nearly
+  constant (i.e., independent of n)" (UCI ICS 104 course notes, "Selection
+  time for menu items", https://ics.uci.edu/~kobsa/courses/ICS104/course-notes/selection-time.htm). No source in the repo
+  gives a coefficient for an ordered grid of 435 numbers.
+
+So L_min, taken over the whole population including a practised player
+who uses the order, is not shown to exceed 3.5 s. **Under rule 2 the
+board stays feasible.** This is the verdict, not an open question.
+
+The common-sense objection survives in a narrower and more useful form.
+The board's rows are 29 wide, so the order does not line up with place
+value: 12 is in the first row, 41 in the second at the same column, and
+finding a number by its order means dividing by 29. A fourth-grader who
+cannot do that falls back to scanning, which by Wolfe's slopes costs
+more than typing. A board whose rows hold ten numbers (tens down, ones
+across) would let place value guide the search. That is a property of
+the instrument's layout (§7.18 rules 6 and 10), which the grade 4 thread
+can change as a chosen input without any change to rule 11. It is not
+decided here.
+
+## 5. Rule (proposed)
+
+1. The commit-time model is the durations stage's box. Its locate term
+   L for a template whose destinations outnumber the options a
+   choice-time source covers is declared from a source, as a lower and an
+   upper bound.
+2. **New feasibility criterion in rule 11** (amending the resolution of
+   problem 38 §5): a drag template is infeasible at a step type when, at
+   every required commit of every instance, the entry template has e at
+   least the drag's and is faster for every operator vector of the box,
+   with the player's operators shared (§2).
 3. Rule 11's ordering is otherwise unchanged and runs on the feasible
    templates.
 
-## 5. What this leaves
+For grade 4 today, rule 2 removes no drag, the board included (§3–§4).
+It would remove a drag only where a sourced L_min exceeds the §2
+threshold.
 
-For grade 4 the rule changes nothing until inputs 1–3 of §2 are
-declared from sources, because the intervals overlap. Those inputs belong
-to the instrument (grade4-tools, `TRANSLATE.md` §1) and the durations box
-(durations stage). Once declared, the record stage (`tools/translate.py`),
-which already counts responses at every commit, can apply rule 2.
-
-Residual: KLM predicts error-free practised time, not a learner's first
-meeting with a layout. It says nothing about whether a layout shows the
-structure a method works on, such as columns for column addition. That is
-§7.18 rule 10's initial layout, left to the translation review.
+Residual: KLM predicts practised, error-free time. Rule 2 says nothing
+about a learner's first meeting with a layout, which is where the board's
+cost falls. That cost is reached through the layout (§4, last paragraph),
+not through rule 11.
