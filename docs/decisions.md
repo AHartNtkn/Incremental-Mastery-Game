@@ -2221,6 +2221,18 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 
 **Supersedes:** `docs/decisions.md#2026-11-26: Problem 49's draft results checked against its outcome table; nothing new applied`
 
+## 2026-11-26. Game constants: note 49 Q1 prefix-continuation bounds read from the certificate transcript
+
+**Who:** Claude (the "Generate game constants from research" thread, builder of game-constants in procedure/owners.json), at the request of the game builder implementing the regime-H leaf rule
+
+**What.** The game-constants stage now writes the note 49 Q1 prefix-continuation constants for the game curve to game/src/core/constants.generated.ts: PREFIX_FRAME_COST (price per capped frame), PREFIX_MEAN_FRAMES (mean-frames bound), PREFIX_V_FLOOR and PREFIX_V_LESSON (initial potentials from the floor and from a lesson). They are derived by one function, prefix_bounds in game/tools/constants.py, which parses the single 'game prefix capped-frame cost' line that verify_prefix_table asserts and prints in docs/theory/certificates/runs/49-course-bounds.out, and refuses unless research/49-course-bounds is current and exactly one such line with positive values is present. Being upper bounds, they are written as the smallest double at or above the certified decimal (ts_upper), so the game never uses a number below what the certificate allows. PREFIX_STABILITY_FLOOR = 1/20 is a sourced input in game/constants.inputs.json, from note 49 'Which courses can use the continuation'. Below the hold budget nothing changes: DELTA stays provisional.
+
+**Why.** Decision 'Problem 49 answered' (5fb604a) has the game score regime-H leaves with the certified prefix midpoint (L* + U)/2, whose terms use these bounds. CLAUDE.md rule 12: a value the procedure determines is computed by the function implementing its rule, never typed; the transcript is the recorded run of the certificate that proves them (decision 'Research certificates and game constants are written by stages (T7, T8)'). What it cannot enforce: the reader knows only the current shape of the transcript line, and a change of its wording refuses rather than adapts; whether the game applies the bounds as note 49 states is the game builder's and reviewer's to check.
+
+**Governs:** game/tools/constants.py, game/constants.inputs.json, game/src/core/constants.generated.ts
+
+**Licenses:** `game/tools/*.py`
+
 ## 2026-11-26. No research ask for the planner's leaf value below the hold budget: the objective ties there (A4 exit one)
 
 **Who:** Claude, building the follow-up that problem 49's O+ row called for
