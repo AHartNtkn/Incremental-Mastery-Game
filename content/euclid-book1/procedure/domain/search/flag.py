@@ -3,13 +3,20 @@
 Note 50 H3: the search that finds "every form available" is stored so that
 a second builder can rerun it. Usage:
 
-    python3 -I flag.py <dir of archive.org *_djvu.txt files> > flags.tsv
+    python3 -I flag.py <dir of OCR *.txt files, one per identifier> > flags_raw.tsv
+    python3 -I flag.py --test        # the recall check on known headings
 
-A hit is either (1) a syllabus line naming Book I alone within eight
-non-blank lines after an examination header line, or (2) a rubric naming
-the questions answered by candidates who take only Book I. Each hit is
-then inspected by hand and recorded in hits.csv as a form or as rejected,
-with the reason.
+A hit is either (1) a syllabus line naming Book I alone (or a range of its
+propositions) within eight non-blank lines after an examination header
+line, or (2) a rubric naming the questions answered by candidates who take
+only Book I. Each hit is then inspected by hand and recorded in hits.csv as
+a form or as rejected, with the reason.
+
+Revision 2 (2026-11-26, domain review 1, finding 6): the syllabus pattern
+accepts the heading forms "Euclid. Book I. (Two hours.)", "Geometry.--Euclid,
+Book I.", "EUCLID I.", "First Book of Euclid.", "Book I., with easy
+deductions" and proposition ranges written with "to"; the rubric pattern
+accepts "who take Book I. only". KNOWN holds the recall check.
 """
 import os
 import re
@@ -19,11 +26,44 @@ HEADER = re.compile(
     r"EXAMINATION|EXAMINERS|\bCLASS\b|CERTIFICATE|MATRICULATION|LOCAL|"
     r"COMMISSION|APPOINTMENTS|PRELIMINARY|RESPONSIONS|ADMISSION|ENTRANCE|"
     r"CADET|SCHOLARSHIP")
-BOOK1 = re.compile(
-    r"^\W*(Euclid[\W]*)?\(?\s*Book\s+I\b[\W]*\)?[\W]*"
-    r"(Prop[^\n]*|\d?\W*hrs?\W*|l\W*hrs?\W*)?$", re.I)
-NOT_ONLY = re.compile(r"Books|\bII\b|\bIII\b|\bIV\b|\bVI\b|and|to|&|-\s*I", re.I)
-RUBRIC = re.compile(r"(take|taking)\s+only\s+Book\s+I\b", re.I)
+
+# The core of a Book I syllabus line, after any subject word.
+CORE = re.compile(
+    r"^(?:(?:first|second|third|junior|senior)\s+class\W*)?(?:(?:geometry|mathematics)\W*)?"
+    r"(?:euclid\W*book\s+I|book\s+I|euclid\W+I|first\s+book\s+of\s+euclid|euclid\W*first\s+book)"
+    r"(?![A-Za-z])", re.I)
+# What may follow the core on the same line without widening the scope.
+TAIL = re.compile(
+    r"\(?\s*(?:\d+\s*[½¼¾]?|one|two|three|an?|half|and|a\s+half|\s)*\s*hours?\.?\s*\)?"
+    r"|\(?\s*\d+\s*[½¼¾]?\s*hrs?\.?\s*\)?"
+    r"|[l1I]\W*hrs?\.?"  # OCR of "1½ hr." in the CSC headings
+    r"|(?:with\s+)?(?:easy\s+)?(?:deductions|riders|exercises)"
+    r"|props?\.?\s*\d+\s*(?:to|-|–|—)\s*\d+(?:\s*inclusive)?"
+    r"|props?\.?\s*[IVXL]+\s*(?:to|-|–|—)\s*[IVXL]+"
+    r"|\W+", re.I)
+WIDER = re.compile(r"\bbooks\b|\bII\b|\bIII\b|\bIV\b|\bV\b|\bVI\b|\band\s+II|\bto\s+(?:II|IV|VI)\b", re.I)
+RUBRIC = re.compile(
+    r"(?:take|taking)\s+only\s+Book\s+I\b|(?:take|taking)\s+Book\s+I\b\W*only", re.I)
+
+
+def book1_line(l):
+    """A line naming Book I alone (or part of it), with nothing that widens it."""
+    if len(l) > 90:
+        return False
+    m = CORE.match(re.sub(r"^\W+", "", l))
+    if not m:
+        return False
+    rest = re.sub(r"^\W+", "", l)[m.end():]
+    # strip the allowed tails; what is left must be empty
+    prev = None
+    while rest and rest != prev:
+        prev = rest
+        t = TAIL.match(rest)
+        if t and t.end() > 0:
+            rest = rest[t.end():]
+    if rest.strip():
+        return False
+    return not WIDER.search(re.sub(r"props?\.?[^A-Za-z]*(?:to|-|–|—)[^A-Za-z]*", "", l, flags=re.I))
 
 
 def lines(path):
@@ -36,10 +76,50 @@ def flag(path):
     for i, l in enumerate(L):
         if RUBRIC.search(" ".join(L[i:i + 2])):
             yield i, "rubric", " | ".join(L[max(0, i - 3):i + 2])[:200]
-        if BOOK1.match(l) and not NOT_ONLY.search(l):
+        if book1_line(l):
             back = L[max(0, i - 8):i]
             if any(HEADER.search(b) for b in back):
                 yield i, "syllabus", " | ".join(back[-4:] + [l])[:200]
+
+
+# Recall check: headings and rubrics a Book I form may carry (true) and ones
+# that name a wider scope (false). Sources: the kept forms' own headings and
+# the variants listed in domain review 1, finding 6.
+KNOWN = [
+    ("Euclid (Book I.)", True),
+    ("Book I.", True),
+    ("Euclid. (Book I.) l^hr.", True),
+    ("Euclid. (Book i.). l^hr.", True),
+    ("Second Class. Book I.", True),
+    ("Euclid. Book I. (Two hours.)", True),
+    ("Euclid, Book I. 1½ hours", True),
+    ("Geometry.—Euclid, Book I.", True),
+    ("EUCLID I.", True),
+    ("First Book of Euclid.", True),
+    ("Euclid. Book I., with easy deductions.", True),
+    ("Book I. Props. 1 to 32.", True),
+    ("Book I. Prop. 1-26.", True),
+    ("Euclid, Books I. and II.", False),
+    ("Euclid, Books I.-IV.", False),
+    ("Euclid I. and II.", False),
+    ("Euclid, Book I. to Book IV.", False),
+    ("Euclid I.—VI.", False),
+    ("Book II.", False),
+]
+KNOWN_RUBRIC = [
+    ("Candidates who take only Book I. will confine themselves to the first seven questions", True),
+    ("Candidates who take Book I. only will answer the first seven questions", True),
+    ("Candidates who take Books I. and II. will omit questions 3 and 5", False),
+]
+
+
+def test():
+    bad = [(s, w) for s, w in KNOWN if book1_line(s) != w]
+    bad += [(s, w) for s, w in KNOWN_RUBRIC if bool(RUBRIC.search(s)) != w]
+    for s, w in bad:
+        print(f"FAIL: {s!r} expected {w}")
+    print(f"{len(KNOWN) + len(KNOWN_RUBRIC) - len(bad)} of {len(KNOWN) + len(KNOWN_RUBRIC)} known lines classed right")
+    return not bad
 
 
 def main(d):
@@ -56,4 +136,6 @@ def main(d):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--test"]:
+        sys.exit(0 if test() else 1)
     main(sys.argv[1])

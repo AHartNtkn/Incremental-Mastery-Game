@@ -14,11 +14,13 @@ fetched with the scrape API (`results_c.tsv`): 3351, of which 3267 were not
 already in a or b. For each of the 3,490 documents the OCR text
 `https://archive.org/download/<id>/<id>_djvu.txt` was fetched. For the 646
 where that path was empty, the item's file list was read and its own
-`*_djvu.txt` fetched instead (589 found). 57 documents have no OCR text on
-archive.org and were not searched. Every document with text was run
-through `flag.py`.
+`*_djvu.txt` fetched instead. Counted by the stored rule (`fetch.py`: an
+empty file or an archive error page is no text), 53 documents have no usable
+OCR (`no_ocr.txt`) and 3,437 were searched. (The first count, 57, was made
+by hand before the rule was stored.) Every document with text was run
+through `flag.py`; its raw output is `flags_raw.tsv`.
 
-Result: 121 flagged lines in 22 documents (`hits.csv`). Every one was read.
+Result (first rule and the widened rule of revision 2 alike): 121 flagged lines in 22 documents (`hits.csv`). Every one was read.
 All are reprints of the nine forms in `../forms.json` or the College of
 Preceptors Third Class paper (left out under note 50 H2). Two label
 variants were checked against the questions: later reprints of the Ontario

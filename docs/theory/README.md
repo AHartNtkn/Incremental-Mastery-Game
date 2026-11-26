@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **50**.
+Next free number: **51**.
 
 ## Skill structure and the DAG (governs content builds)
 

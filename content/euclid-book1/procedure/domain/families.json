@@ -155,7 +155,7 @@
    "E",
    "F"
   ],
-  "requested": "with ABCD a square, a straight line through A cutting BC at E and meeting DC produced at F, AF is greater than AC",
+  "requested": "with ABCD a square, a straight line through A cutting one of BC, DC at E and meeting the other produced at F, AF is greater than AC",
   "params": {
    "side": {
     "range": [
@@ -174,10 +174,17 @@
      0.0,
      1.0
     ]
+   },
+   "mirror": {
+    "values": [
+     false,
+     true
+    ]
    }
   },
   "constraints": [
-   "0 < BE_over_side < 1 (E strictly between B and C, so F exists beyond C)"
+   "0 < BE_over_side < 1 (E strictly between B and C, so F exists beyond C)",
+   "mirror = true: the line cuts DC and meets BC produced (the item's 'one of the opposite sides'); the two cases are mirror images"
   ],
   "fixed": {},
   "checker": "proof",
@@ -244,8 +251,7 @@
    }
   },
   "constraints": [
-   "convex_quadrilateral(A,B,C,D)",
-   "angle(A) + angle(B) < 360 (the bisectors meet)"
+   "simple_quadrilateral(A,B,C,D): convex or re-entrant (Simson Def. 22: any figure contained by four straight lines)"
   ],
   "fixed": {},
   "checker": "proof",
@@ -281,20 +287,22 @@
      360
     ]
    },
-   "Px": {
+   "u": {
     "range": [
-     0.0,
-     1.0
+     -1.0,
+     2.0
     ]
    },
-   "Py": {
+   "v": {
     "range": [
-     0.0,
-     1.0
+     -1.0,
+     2.0
     ]
    }
   },
-  "constraints": [],
+  "constraints": [
+   "P = A + u*AB + v*AD in the rectangle's own frame: inside, outside, on a side or at a vertex are all included (u, v in [-1, 2] reach one rectangle-width beyond every side)"
+  ],
   "fixed": {},
   "checker": "proof",
   "method": null
@@ -522,21 +530,22 @@
      360
     ]
    },
-   "Ex": {
+   "u": {
     "range": [
-     0.0,
-     1.0
+     -1.0,
+     2.0
     ]
    },
-   "Ey": {
+   "v": {
     "range": [
-     0.0,
-     1.0
+     -1.0,
+     2.0
     ]
    }
   },
   "constraints": [
-   "E is any point of the plane"
+   "E = A + u*AB + v*AD in the parallelogram's own frame: inside, outside, on a side or at a vertex are all included (u, v in [-1, 2])",
+   "when E is the centre, every straight line through it is an answer; the item's 'a given point' includes it"
   ],
   "fixed": {},
   "checker": "construction",
@@ -759,7 +768,8 @@
   },
   "constraints": [
    "C is not on the line AB",
-   "P and Q on the same side of their lines"
+   "P and Q on the same side of their lines",
+   "C is not on the line AP (else CQ falls on AP and there are not two lines)"
   ],
   "fixed": {
    "Ax": 0.5,
@@ -891,6 +901,7 @@
    }
   },
   "constraints": [
+   "R is on BC at signed distance QR from Q",
    "QR != 0"
   ],
   "fixed": {},
@@ -1055,5 +1066,35 @@
   "fixed": {},
   "checker": "value_with_proof",
   "method": null
+ },
+ {
+  "id": "equiangular_is_equilateral",
+  "kind": "proof",
+  "givens": [
+   "A",
+   "B",
+   "C"
+  ],
+  "requested": "a triangle ABC whose three angles are equal has its three sides equal, proved after the manner of I.6 (by supposing two sides unequal and reaching an absurdity), not by citing I.6",
+  "params": {
+   "side": {
+    "range": [
+     0.1,
+     0.6
+    ]
+   },
+   "turn_deg": {
+    "range": [
+     0,
+     360
+    ]
+   }
+  },
+  "constraints": [
+   "the shape is fixed by the givens (equal angles); only size and turn vary"
+  ],
+  "fixed": {},
+  "checker": "proof",
+  "method": "indirect: the argument of I.6 applied to the pairs of equal angles"
  }
 ]

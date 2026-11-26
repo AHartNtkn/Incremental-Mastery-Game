@@ -55,15 +55,25 @@ pooling it would over-weight that part by as many forms as were set on it.
 last.** For each publisher, take the administrations given under the last
 version of the specification whose tags include the declared scope, as far
 as forms of it can be found. A version is fixed by the paper's own headings
-and rubrics: a change in the syllabus line, or in a rubric that defines the
-in-scope run, starts a new version. "Can be found" is made reproducible by
+and rubrics, and it changes only when what they declare about the target
+changes: the set of tags the publisher uses, or the scope a tag names. A
+change in how many questions a run holds, in the wording of a heading or
+rubric, or in a tag outside the declared scope does not start a new
+version. (Amended 2026-11-26 after domain review 1 of Book I: the first
+text, "a change in a rubric that defines the in-scope run", read literally
+made every paper its own version.) "Can be found" is made reproducible by
 storing the search: the archive, the exact queries, the number of
 documents each returned, and the rule that flagged a document as holding a
 form. Every flagged form under the chosen version is taken.
 
 *Why.* S2 restricts forms to the current specification because only those
 estimate the current target. When no version is current, the last one is
-the publisher's final statement of the target. Storing the search turns
+the publisher's final statement of the target. A version is a statement of
+the target, so only a change in what is declared to be examined separates
+two versions. The number of questions in a run is the size of one form's
+sample of the target, not the target; counting it as a version change
+would split forms that sample the same target and shrink the pool S2 asks
+for. Storing the search turns
 "every form available" from a claim about the builder's diligence into a
 procedure a second builder can rerun and get the same forms.
 
@@ -72,21 +82,34 @@ Each item, or each part of an item that asks for its own result, gets
 one class.
 
 - *Reproducing:* the requested result is, up to lettering and wording, one
-  of three things. (a) A statement of the text: a definition, postulate,
+  of four things. (a) A statement of the text: a definition, postulate,
   axiom, enunciation or corollary. (b) The meaning of words the text uses:
   defining one of its terms, or telling two of them apart, whether or not
   the edition states the meaning. (c) The proof or construction of one of
-  the text's enunciations. A number or other value counts under (a) when
+  the text's statements (enunciations and corollaries alike) as the edition
+  prints it. A proof the edition does not print, including one asked "after
+  the manner of" a printed proof, is not under (c). (d) A result the item
+  names only by pointing at the text ("its corollaries", "Euclid's
+  proof"), with no content of its own: whatever the edition prints there
+  is the requested result. A number or other value counts under (a) when
   it is the content of one of the text's statements.
 - *Using or new:* everything else. These two are told apart only when a
   declaration weights them differently. Otherwise they are kept together,
   at the frequencies the forms give.
 
-The text is the edition the publisher's syllabus names. Where the syllabus
-names none, it is the edition whose numbering the papers' own references
-follow. The edition is declared in the domain declaration with that
-evidence. The class is recorded on the item row. The declared weights then
-apply per class. Within a class, each item keeps weight 1 (S1, S2).
+The text is fixed per publisher: the edition that publisher's syllabus
+names, or, where it names none, the editions consistent with that
+publisher's papers (their references, and anything the papers' own words
+presuppose the text contains). Each publisher's edition, or set of
+editions, is declared in the domain declaration with that evidence.
+Publishers may follow different editions; each item is classed against its
+own publisher's. When the evidence leaves several editions and they class a
+part differently, the part is reproducing only if it matches in every one of
+them; otherwise it is using or new. Clause (d) needs no edition. The class
+is recorded on the item row. The declared weights then apply per class.
+Within a class, each item keeps weight 1 (S1, S2), except that items a form
+sets as alternatives ("answer either 8 or 9") share the weight of the one
+slot equally. (Amended 2026-11-26 after domain review 1 of Book I.)
 
 *Why.* §7.9 item 7 makes the weights of the three classes a design input,
 so they cannot come from the forms. The forms still estimate the
@@ -103,6 +126,20 @@ is how the class itself is defined. A part with its own requested result
 is a separate problem (note 39 S4 stores one row per part), so it gets its
 own class: an item that asks to prove a proposition and then a new
 consequence of it has one reproducing part and one new part.
+
+*Why the amendments.* The edition is a fact about each publisher's
+candidates, so evidence from one publisher cannot fix another's. When the
+evidence leaves the edition open, the reproducing class claims that the
+requested result was printed in the candidate's text; a claim that fails in
+some admissible edition is not established, and H4 classes by an
+established match. Clause (c) covers corollaries because a corollary the
+edition proves is text to recall exactly as an enunciation is; a proof the
+edition does not print is a proof the candidate has to find, which is what
+the using-or-new class means. Clause (d) holds in every edition: a request
+whose only content is a pointer into the text asks for that text, whichever
+text it is. Alternatives share a slot because the form asks each candidate
+for one of them: weight 1 each would give that slot twice the share the
+form gives it, against S1's rule that the forms set the frequencies.
 
 ## What this changes
 

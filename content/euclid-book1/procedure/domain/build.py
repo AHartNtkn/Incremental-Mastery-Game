@@ -40,25 +40,33 @@ def main():
             "reprint": " ; ".join(REPRINTS[r][0] for r in reprints),
             "licence": "Public domain (published before 1900); item text stored",
         })
+        alts = {}
+        for it in form["items"]:
+            if it.get("choice"):
+                alts[it["choice"]] = alts.get(it["choice"], 0) + 1
         for it in form["items"]:
             cls = it["class"]
             fam = it.get("family", "")
+            kept = not it.get("out_of_run")
             if cls == "N":
-                assert fam in fams, (src, admin, it["item"], fam)
+                assert kept and fam in fams, (src, admin, it["item"], fam)
+            in_scope = kept and cls == "N"
+            # note 50 H4: weight 0 for reproducing; alternatives share one slot
+            weight = (1 / alts[it["choice"]] if it.get("choice") else 1) if in_scope else 0
             irows.append({
                 "source": src,
                 "year": admin,
                 "item": it["item"],
                 "part": it.get("part", ""),
-                "standard": form["tag"],
+                "standard": form["tag"] if kept else it["tag"],
                 "type": "written",
-                "tag_kept": "yes",
+                "tag_kept": "yes" if kept else "no",
                 "class": cls,
-                "ref": it.get("ref", ""),
-                "in_scope": "yes" if cls == "N" else "no",
+                "ref": it.get("ref", it.get("class_reason", "")),
+                "in_scope": "yes" if in_scope else "no",
                 "key": "",
                 "pvalue": "",
-                "weight": "1" if cls == "N" else "0",
+                "weight": f"{weight:g}",
                 "family": fam,
                 "choice": it.get("choice", ""),
                 "text": it["text"],
@@ -75,7 +83,10 @@ def main():
     unused = fams - used
     assert not unused, f"families with no item: {sorted(unused)}"
     n = sum(r["in_scope"] == "yes" for r in irows)
-    print(f"{len(srows)} forms, {len(irows)} item parts, {n} in the support of D, {len(used)} families")
+    k = sum(r["tag_kept"] == "yes" for r in irows)
+    r_ = sum(r["tag_kept"] == "yes" and r["class"] == "R" for r in irows)
+    print(f"{len(srows)} forms, {len(irows)} rows: {k} item parts under a kept tag "
+          f"({r_} reproducing, {n} in the support of D), {len(irows) - k} outside the run; {len(used)} families")
 
 
 if __name__ == "__main__":
