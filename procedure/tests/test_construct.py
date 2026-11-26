@@ -112,5 +112,56 @@ class Reproduction(unittest.TestCase):
             shutil.rmtree(tmp)
 
 
+class Ports(unittest.TestCase):
+    """note 69 §5: the sort of carrier each input port takes, declared as data."""
+    class S:
+        SORTS = {"pt": lambda x: isinstance(x, str), "fact": lambda x: isinstance(x, tuple), "n": lambda x: isinstance(x, int)}
+        REFINE = {"fact": lambda x: x[0]}
+        PRODUCTIONS = {
+            "two": {"role": "execute", "arity": 2, "ports": [["n", "n"]]},
+            "par": {"role": "infer", "arity": None, "ports": [["fact:par|pg", "pt{1,None}"]]},
+            "facts": {"role": "infer", "arity": None, "ports": [["pt", "fact*"]]},
+            "ex": {"role": "infer", "arity": None, "extras": 1, "ports": [["fact"]]},
+            "alt": {"role": "infer", "arity": None, "ports": [["n"], ["pt", "pt"]]},
+        }
+
+    def test_table_is_data(self):
+        t = construct.port_table(self.S)
+        self.assertEqual(t["sorts"], ["fact", "n", "pt"])
+        self.assertEqual(t["productions"]["par"], {"ports": [["fact:par|pg", "pt{1,None}"]], "extras": None})
+        json.dumps(t)
+
+    def test_fits(self):
+        f = lambda r, v: construct.fits(self.S, r, v)
+        self.assertTrue(f("two", [1, 2]))
+        self.assertFalse(f("two", [1, "A"]))
+        self.assertFalse(f("two", [1]))
+        self.assertTrue(f("par", [("pg",), "A", "B"]))
+        self.assertFalse(f("par", [("sq",), "A"]))
+        self.assertFalse(f("par", [("par",)]))
+        self.assertTrue(f("facts", ["A", ("x",), ("y",)]))
+        self.assertFalse(f("facts", ["A"]))
+        self.assertTrue(f("ex", [("x",), "anything", 3]))
+        self.assertTrue(f("alt", [3]) and f("alt", ["A", "B"]))
+        self.assertFalse(f("alt", [3, 4]))
+
+    def refuses(self, prods, needle, require_all=True):
+        S = type("S", (), {"SORTS": self.S.SORTS, "REFINE": {}, "PRODUCTIONS": prods})
+        with self.assertRaises(ConstructionError) as c:
+            construct.port_table(S, require_all)
+        self.assertIn(needle, str(c.exception))
+
+    def test_refusals(self):
+        self.refuses({"a": {"arity": 1}}, "'a' declares no ports")
+        self.refuses({"a": {"arity": 2, "ports": [["n"]]}}, "has arity 2")
+        self.refuses({"a": {"ports": [["n*", "n"]]}}, "before its last port")
+        self.refuses({"a": {"ports": [["q"]]}}, "'q' is not in SORTS")
+        self.refuses({"a": {"ports": [["fact:par"]]}}, "has no REFINE")
+        self.refuses({"a": {"ports": [["n{3,1}"]]}}, "at most fewer")
+        self.refuses({"a": {"ports": []}}, "non-empty list")
+        S = type("S", (), {"SORTS": self.S.SORTS, "PRODUCTIONS": {"a": {"arity": 1}}})
+        self.assertEqual(construct.port_table(S, require_all=False)["productions"], {})
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -134,6 +134,10 @@ exists (note 56 §6: a refusal is fixed in the inputs).
   the sorts of its inputs (its docstring), but stores no sorts as data,
   only `arity`. Legal bindings need, for each input port, the sort of
   carrier it takes. Owner: `procedure-p` with each subject's productions.
+  *(2026-11-26: the declaration exists. It is `ports`, `SORTS` and `REFINE`,
+  read by `construct.port_table` and checked by `check.py`; decision
+  "Productions declare their port sorts as data (note 69 §5)". Each
+  subject's productions still have to supply it.)*
 - **A production evaluator the item can call.** Rule 2's untraced-method
   check and rule 5's search apply a production to arbitrary bound
   operands. The productions are Python, and the session is TypeScript.

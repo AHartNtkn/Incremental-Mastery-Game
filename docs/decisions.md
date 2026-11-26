@@ -1891,3 +1891,36 @@ Residual (W9): a runner image change could break 1.10.14 the same way. That show
 **Why.** §7.18 rules 8-10 and 14 (every compiled family needs a layout and every commit its counts; the item compiler refused 89 problems without them); note 35 L1 (aliases only under declared registry equivalences; dag.py refuses the mutual-containment cycle otherwise); note 15 §7.14 items 1 and 4 and §7.15 item 1 (the gate bank is generated from the registry, and a family whose every bank realization adds two or more units needs another realization; sampling Θ found one for these nine).
 
 **Governs:** content/grade4/procedure/tools/translate.py, extend.py, build.py; interfaces/src/kits/grade4
+
+## 2026-11-26. Productions declare their port sorts as data (note 69 §5)
+
+**Who:** Claude, the builder of procedure-p ("Build tools that make right work easy"), at the coordinator's request, implementing note 69 §5
+
+**What.** Procedure P now has one declaration of the sort of carrier each input port of a production takes. It sits in `procedure/construct.py` under "port sorts".
+
+- A production carries `ports`, a list of signatures, each one token per input. A token is `<sort>`, `<sort>:<r1>|<r2>` (a refinement), `<sort>{lo,hi}` or `<sort>*` (last only). It may carry `extras = n`: the inputs after the first n are the step builder's, not ports a learner binds.
+- `productions.py` declares `SORTS = {sort: membership test}` and, for refined sorts, `REFINE = {sort: refinement of a value}`.
+- `construct.port_table(P)` returns the declaration as JSON-able data for the item compiler. It refuses a production without ports, an undeclared sort, a refinement without REFINE, a `*` before the last port, and a signature whose length cannot equal the arity.
+- `construct.fits(P, rule, values)` says whether a step's inputs fit one signature.
+- `check.py` reproduces both. Wherever ports are declared, every trace step must fit them. At `--stage translate`, every production must declare them.
+
+**Why.** Note 69 §4 rule 1 computes the offers from the display: every legal binding of visible carriers to a step type's input ports. That needs the sort of each port as data. §5 names this input as missing and gives it to procedure-p, with each subject's productions.
+
+Measured (W1) at 332c7f6:
+- grade 4 declares ports on 0 of its 224 productions, and keys productions by sort only in its docstring;
+- Book I declares ports on 74 of its 88 (note 57 R3), but not on its 5 gestures, 8 recognitions or `plan`, and has no membership test for its sorts.
+
+The grammar is Book I's stored one, made subject-free, so no new notation is invented and Book I's declaration carries over unchanged.
+
+Requiring the ports only at the translate stage keeps steps 1-4 unchanged. That stage is where the compiler needs them, and neither subject has passed it yet.
+
+W2: the refusal names each production that lacks ports and gives the form to write, so it both guides and refuses.
+
+Residual (W9):
+- Mapping a sort to the display's carriers belongs to each subject's translate stage and is not checked here.
+- The pick and drop law, and a production evaluator the item can call, are the other two inputs of §5. They belong to the translate stage and the item compiler.
+- Inputs after `extras` are not sort-checked.
+
+**Governs:** procedure/construct.py (port sorts); procedure/check.py; each subject's productions.py ports, SORTS and REFINE
+
+**Licenses:** `procedure/construct.py`, `procedure/check.py`, `procedure/tests/test_check.py`, `procedure/tests/test_construct.py`

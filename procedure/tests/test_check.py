@@ -109,6 +109,22 @@ class PlantedViolations(unittest.TestCase):
         assert old in src
         f.write_text(src.replace(old, new))
 
+    # ---- port sorts (note 69 §5)
+    def test_ports_required_for_translation(self):
+        self.prod_edit('"u.carry": [["number"]], ', '')
+        self.assertEqual(self.errs(), [])  # steps 1-4 do not need them
+        self.assertFails("'u.carry' declares no ports", "translate")
+
+    def test_inputs_outside_port_sorts(self):
+        self.prod_edit('"u.compose": [["digit", "digit"]]', '"u.compose": [["digit", "number"]]')
+        self.assertEqual(self.errs(), [])
+        self.prod_edit('"u.carry": [["number"]]', '"u.carry": [["digit"]]')   # s3 gives it 12
+        self.assertFails("do not fit the port sorts of 'u.carry'")
+
+    def test_port_sort_undeclared(self):
+        self.prod_edit('"u.write_ones": [["number"]]', '"u.write_ones": [["tally"]]')
+        self.assertFails("port sort 'tally' is not in SORTS")
+
     def test_base_without_gesture(self):
         self.prod_edit(', gesture="drop_sum_tile3"', "")
         self.assertFails("BASE is derived from the gestures")

@@ -9,6 +9,8 @@ implementing the rule a second time (note 56 §2).
 
   signature(proc)         the subject's productions, with B derived from the
                           gestures (B = G, note 43 Q1; note 15 §7.15 item 6)
+  port_table(P), fits(..) the sort of carrier each input port takes, as data
+                          the item compiler reads (note 69 §5)
   rows(bank, P)           each (problem, method)'s step types (Σ_D's sources)
   split(rows, P, merges)  the atoms: one per step type, plus only the merges
                           supplied with a stopping certificate (§7.3 step 3,
@@ -63,6 +65,126 @@ def signature(proc):
         if not hasattr(mod, name):
             setattr(mod, name, set() if name == "READERS" else {})
     return mod
+
+
+# ---------------------------------------------------------------- port sorts (note 69 §§4-5)
+#
+# Every production declares, as data, the sort of carrier each input port takes, so that the item
+# compiler can compute the legal bindings from the display (note 69 §4 rule 1) instead of from the
+# traces. The subject supplies
+#
+#   PRODUCTIONS[id]["ports"] = [signature, ...]     one or more; a step fits if it fits one
+#       signature = [token, ...]                    one per port, in input order
+#       token = "<sort>"                            one input of the sort
+#             | "<sort>:<r1>|<r2>..."               one input of the sort whose refinement is listed
+#             | "<sort>{lo,hi}"                     lo to hi inputs of the sort (hi None: any number)
+#             | "<sort>*"                           one or more, last token only
+#   PRODUCTIONS[id]["extras"] = n  (optional)       inputs after the first n are the step builder's,
+#                                                   not ports a learner binds
+#   SORTS = {sort: callable(value) -> bool}         membership of a value in a sort
+#   REFINE = {sort: callable(value) -> str}         a value's refinement, for sorts used with ":"
+#
+# The grammar is the one Book I's productions already stored (note 57 R3), made subject-free.
+
+import re as _re
+
+_TOKEN = _re.compile(r"^(?P<sort>[A-Za-z][\w.-]*)(?::(?P<ref>[^{}*]+))?(?P<rep>\*|\{(?P<lo>\d+),(?P<hi>\d+|None)\})?$")
+
+
+def parse_token(tok):
+    """(sort, refinements or None, lo, hi) for a port token; hi None is unbounded."""
+    m = _TOKEN.match(tok) if isinstance(tok, str) else None
+    if not m:
+        raise ConstructionError(f"Ports: {tok!r} is not a port token (<sort>, <sort>:<r>|..., <sort>{{lo,hi}} or <sort>*)")
+    ref = frozenset(m["ref"].split("|")) if m["ref"] else None
+    if m["rep"] == "*":
+        return m["sort"], ref, 1, None
+    if m["rep"]:
+        lo, hi = int(m["lo"]), (None if m["hi"] == "None" else int(m["hi"]))
+        if hi is not None and hi < lo:
+            raise ConstructionError(f"Ports: {tok!r} takes at most fewer than at least")
+        return m["sort"], ref, lo, hi
+    return m["sort"], ref, 1, 1
+
+
+def port_table(P, require_all=True):
+    """The port declaration as data: {'sorts': [...], 'productions': {id: {'ports': [[token...]...],
+    'extras': n or None}}}. Refuses a production without ports (when require_all), an undeclared sort,
+    a refinement on a sort with no REFINE, a '*' before the last token, and a signature whose length
+    cannot equal the production's arity. This is what the item compiler reads (note 69 §5)."""
+    sorts = getattr(P, "SORTS", None) or {}
+    refine = getattr(P, "REFINE", None) or {}
+    errs, out = [], {}
+    if not isinstance(sorts, dict) or not all(callable(v) for v in sorts.values()):
+        raise ConstructionError("Ports: SORTS must map each sort name to a membership test, callable(value) -> bool")
+    for k, p in sorted(P.PRODUCTIONS.items()):
+        sigs = p.get("ports")
+        if sigs is None:
+            if require_all:
+                errs.append(f"'{k}' declares no ports")
+            continue
+        if not isinstance(sigs, list) or not sigs or not all(isinstance(s, list) for s in sigs):
+            errs.append(f"'{k}' ports must be a non-empty list of signatures, each a list of tokens")
+            continue
+        ex = p.get("extras")
+        for sig in sigs:
+            try:
+                parsed = [parse_token(t) for t in sig]
+            except ConstructionError as e:
+                errs.append(f"'{k}': {e}")
+                continue
+            for i, (srt, ref, lo, hi) in enumerate(parsed):
+                if srt not in sorts:
+                    errs.append(f"'{k}' port sort '{srt}' is not in SORTS")
+                if ref is not None and srt not in refine:
+                    errs.append(f"'{k}' refines sort '{srt}', which has no REFINE")
+                if hi is None and lo == 1 and sig[i].endswith("*") and i != len(sig) - 1:
+                    errs.append(f"'{k}' has '{sig[i]}' before its last port")
+            ar = p.get("arity")
+            if ar is not None and ex is None:
+                lo_n = sum(t[2] for t in parsed)
+                hi_n = None if any(t[3] is None for t in parsed) else sum(t[3] for t in parsed)
+                if ar < lo_n or (hi_n is not None and ar > hi_n):
+                    errs.append(f"'{k}' has arity {ar}, but its signature {sig} takes {lo_n} to {hi_n} inputs")
+        out[k] = {"ports": sigs, "extras": ex}
+    if errs:
+        raise ConstructionError("Ports (note 69 §5: the sort of carrier each input port takes, as data): " + "; ".join(dict.fromkeys(errs))
+                                + ". Declare PRODUCTIONS[id]['ports'] = [[<sort token> per input]] and SORTS = {sort: membership test} "
+                                  "in productions.py (procedure/construct.py, 'port sorts').")
+    return {"sorts": sorted(sorts), "productions": out}
+
+
+def fits(P, rule, vals):
+    """Do the inputs vals fit one of the production's signatures (note 69 §4 rule 1)? The inputs after
+    the production's `extras` may be left to the step builder."""
+    p = P.PRODUCTIONS[rule]
+    sorts, refine, ex = getattr(P, "SORTS", {}), getattr(P, "REFINE", {}), p.get("extras")
+
+    def one(tok, x):
+        srt, ref, _, _ = tok
+        if not sorts[srt](x):
+            return False
+        return ref is None or refine[srt](x) in ref
+
+    def go(i, toks):
+        if not toks:
+            return i == len(vals) or (ex is not None and i == ex)
+        tok, rest = toks[0], toks[1:]
+        _, _, lo, hi = tok
+        top = len(vals) - i if hi is None else min(hi, len(vals) - i)
+        n = 0
+        while n < lo:
+            if i + n >= len(vals) or not one(tok, vals[i + n]):
+                return False
+            n += 1
+        while True:
+            if go(i + n, rest):
+                return True
+            if n >= top or not one(tok, vals[i + n]):
+                return False
+            n += 1
+
+    return any(go(0, [parse_token(t) for t in sig]) for sig in p.get("ports") or [])
 
 
 # ---------------------------------------------------------------- Σ_D and the split (§7.3 step 3)

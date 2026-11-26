@@ -56,6 +56,10 @@ The subject supplies its productions as Python in procedure/productions.py:
   CHECKERS = {checker name: callable(givens, params, result) -> bool}; a checker
              that takes `family` and `steps` keywords also receives the family's
              declaration and the trace (so the goal comes from the declaration)
+  SORTS = {sort: callable(value) -> bool}, REFINE = {sort: callable(value) -> str}, and on each
+         production ports=[[<sort token> per input], ...] (optionally extras=n): the sort of
+         carrier each input port takes (note 69 §5; the grammar is in construct.py, 'port
+         sorts'). Checked wherever declared; required for every production at --stage translate
   POSITIONAL_FACTS = optional set of fact kinds that state positions (note 52);
              such a fact may be an input only as a scope's supposition (arg:0) or as a
              given, a datum the problem states (note 61 F2)
@@ -120,6 +124,15 @@ class Checker:
         return fams
 
     # ---- step 2: traces (§7.16 rules 1, 2, 8–12)
+    ports_ok = False
+
+    @staticmethod
+    def fits(P, rule, vals):
+        try:
+            return construct.fits(P, rule, vals)
+        except Exception:   # a membership test that cannot read the value: the value is not of the sort
+            return False
+
     def steps_ok(self, where, steps, env, P, scope_inputs=None, scope_figure=None):
         """Check a list of steps. env: values visible by reference. Returns the step results by id.
         scope_figure: inside a supposition (note 51 N1), the scope's own figure; then only
@@ -234,6 +247,8 @@ class Checker:
                 ar = prod.get("arity")
                 if ar is not None and ar != len(vals):
                     self.fail(f"Trace: {at} gives {len(vals)} inputs to '{st['rule']}', whose ports take {ar} (§7.16 rule 12)")
+                elif self.ports_ok and "ports" in prod and not self.fits(P, st["rule"], vals):
+                    self.fail(f"Trace: {at} inputs do not fit the port sorts of '{st['rule']}' (note 69 §5; construct.fits)")
                 elif "in_bounds" in prod and not prod["in_bounds"](vals):
                     self.fail(f"Trace: {at} inputs are outside the bounds of '{st['rule']}' (§7.16 rule 12)")
                 elif "run" in prod:
@@ -554,6 +569,12 @@ class Checker:
         except ConstructionError as e:
             self.fail(str(e))
             return self.errors
+        try:   # note 69 §5: every production's port sorts, as data, before items are compiled
+            construct.port_table(P, require_all=self.stage == "translate")
+            self.ports_ok = True
+        except ConstructionError as e:
+            self.fail(str(e))
+            self.ports_ok = False
         fams = self.domain()
         rows = self.bank(fams, P)
         atom_of = self.split(rows, P)
