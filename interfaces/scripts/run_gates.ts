@@ -43,7 +43,7 @@ if (!existsSync(MOD)) { console.error(`run_gates ${subject}: no compiled items (
 // The gates run on CATALOG, the one catalog the game runs (game/src/content/load.ts), not on the
 // per-item catalogs it is merged from: what is certified is what the player gets.
 const { ITEMS, CATALOG } = (await import(pathToFileURL(MOD).href)) as { ITEMS: Record<string, Item<CState>>; CATALOG: Catalog<CState> };
-const compiled = JSON.parse(readFileSync(join(ROOT, "interfaces", "src", subject, "items.json"), "utf8")) as { items: Record<string, { methods: { method: string; steps: { sig: string }[] }[] }> };
+const compiled = JSON.parse(readFileSync(join(ROOT, "interfaces", "src", subject, "items.json"), "utf8")) as { items: Record<string, { methods: { method: string; steps: { sig: string; key: string }[] }[] }> };
 const tr: Translation | undefined = existsSync(join(PROC, "translation.json")) ? JSON.parse(readFileSync(join(PROC, "translation.json"), "utf8")) : undefined;
 const bank: Record<string, BankProblem> = {};
 for (const n of readdirSync(join(PROC, "bank"))) if (n.endsWith(".json")) { const q = JSON.parse(readFileSync(join(PROC, "bank", n), "utf8")); bank[q.id] = q; }
@@ -89,9 +89,10 @@ for (const [k, id] of ids.entries()) {
   ].map((r) => ({ ...r, item: id }));
   results.push(...itemResults);
   const methods = compiled.items[id].methods.map((m) => ({ method: m.method, sigs: m.steps.map((s) => s.sig).sort() }));
+  const sigOf = new Map(compiled.items[id].methods.flatMap((m) => m.steps.map((s) => [s.key, s.sig] as const))); // a move names its step by key
   routes[id] = e.exhausted && g10.pass
     ? { certified: true, depth: e.depthCompleted, states: e.states, routes: e.routes.map((r) => {
-        const sigs = (r.moveList ?? []).map((m) => String(m.args[0])).sort();
+        const sigs = (r.moveList ?? []).map((m) => sigOf.get(String(m.args[0]))!).sort();
         return { methods: methods.filter((m) => m.sigs.join("\n") === sigs.join("\n")).map((m) => m.method), sigs, rules: [...new Set(r.steps?.map((s) => s.rule))].sort() };
       }) }
     : { certified: false, depth: e.depthCompleted, states: e.states, reason: e.exhausted ? "G10 fails" : `search stopped at depth ${e.depthCompleted} of ${e.budget}` };

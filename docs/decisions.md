@@ -1756,3 +1756,15 @@ the shape this reader knows") until the reader is updated with a decision.
 **Governs:** interfaces/src/engine/compile.ts
 
 **Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`
+
+## 2026-11-26. A compiled move names its step by an opaque key
+
+**Who:** Claude (thread: Build the item compiler and gates stages), on tool review 1 F4
+
+**What.** A compiled item's moves carry the step as an opaque key (c0, c1, ...) in args[0], not the step's sig, which contains the step's result. The compiler maps the key back to the step; items.json records each step's key beside its sig, and the gates stage maps routes back to sigs for routes.json.
+
+**Why.** Review 1 F4: every offer's args[0] held the correct result before the commit, which a kit that rendered or keyed on it would preview, against §7.18 rule 7(c) (no preview of a product before commit). With an opaque key no offer carries the result. The direction text half of F4 stays open: no stored source gives a step's rule in player words for every production.
+
+**Governs:** interfaces/src/engine/compile.ts
+
+**Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`, `interfaces/scripts/compile_items.ts`, `interfaces/scripts/run_gates.ts`

@@ -36,6 +36,9 @@ export type StepAt = { problem: string; trace: number; id: string };
 
 export type CompiledStep = {
   sig: string;          // canonical id: rule, resolved inputs, result (shared by methods that take the same step)
+  /** The step's id in a move (args[0]): opaque, so an offer shows no result before its commit
+   *  (§7.18 rule 7c). Set by compileItem. */
+  key?: string;
   rule: string;
   kind: "op" | "decision";
   inputs: string[];     // carriers: "given:<name>[#k]" or "product:<sig>[#k]"
@@ -160,6 +163,11 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   const steps = new Map<string, CompiledStep>();
   for (const m of methods) for (const s of m.steps) steps.set(s.sig, s);
   const inMethod = new Map(methods.map((m) => [m.method, new Set(m.steps.map((s) => s.sig))]));
+  // a move names its step by an opaque key, never by the sig (which holds the result)
+  const keyOf = new Map([...steps.keys()].map((sig, i) => [sig, `c${i}`]));
+  const sigOfKey = new Map([...keyOf].map(([sig, k]) => [k, sig]));
+  for (const m of methods) for (const st of m.steps) st.key = keyOf.get(st.sig)!;
+  const S = (m: Move) => sigOfKey.get(String(m.args[0])) ?? "";
   // A route is admitted only if irredundant (no smaller success inside it). A method whose steps
   // contain another method's is never admitted, so §7.16 rule 11 cannot hold for it: refuse.
   for (const a of methods) for (const b of methods) {
@@ -243,31 +251,31 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     maxDeps,
     mode: tr.types[rule].mode,
     template: tr.types[rule].template,
-    offers: (s) => enabled(s).filter((st) => st.rule === rule).flatMap((st) => responses.get(st.sig)!.map((r) => ({ kind: rule, args: [st.sig, r] }))),
-    accepts: (s, m) => enabled(s).some((st) => st.sig === m.args[0] && st.rule === rule) && inLanguage(String(m.args[0]), String(m.args[1])),
-    counts: (_s, m) => ({ m: languages.get(String(m.args[0]))!.size, a: 1 }),
-    weight: (_s, m) => weightOf(String(m.args[0]), String(m.args[1])),
+    offers: (s) => enabled(s).filter((st) => st.rule === rule).flatMap((st) => responses.get(st.sig)!.map((r) => ({ kind: rule, args: [st.key!, r] }))),
+    accepts: (s, m) => enabled(s).some((st) => st.sig === S(m) && st.rule === rule) && inLanguage(S(m), String(m.args[1])),
+    counts: (_s, m) => ({ m: languages.get(S(m))!.size, a: 1 }),
+    weight: (_s, m) => weightOf(S(m), String(m.args[1])),
     apply: (s, m) => {
-      const st = steps.get(String(m.args[0]))!;
+      const st = steps.get(S(m))!;
       if (String(m.args[1]) !== st.result) return { state: { ...s, wrong: [...s.wrong, `${st.sig}=${m.args[1]}`] }, effects: [] };
       const alive = s.alive.filter((x) => inMethod.get(x)!.has(st.sig));
       return { state: { item: s.item, done: { ...s.done, [st.sig]: st.result }, alive, wrong: s.wrong }, effects: [{ kind: "product", unit: rule }] };
     },
-    verdict: (_s, m) => (String(m.args[1]) === steps.get(String(m.args[0]))!.result ? { ok: true } : { ok: false, error: "not the step's result" }),
-    deps: (_s, m) => steps.get(String(m.args[0]))!.deps,
-    products: (_b, after, m) => (String(m.args[0]) in after.done ? [String(m.args[0])] : []),
+    verdict: (_s, m) => (String(m.args[1]) === steps.get(S(m))!.result ? { ok: true } : { ok: false, error: "not the step's result" }),
+    deps: (_s, m) => steps.get(S(m))!.deps,
+    products: (_b, after, m) => (S(m) in after.done ? [S(m)] : []),
     key: (_s, m) => `${m.args[0]}<-${m.args[1]}`,
     describe: (_s, m) => `${rule}: ${m.args[1]}`,
     result: (_b, _a, m) => resultKey(JSON.parse(String(m.args[1]))), // as the trace stores it (G10)
-    operands: (_s, m) => steps.get(String(m.args[0]))!.inputs.map((i) => (i.startsWith("given:") ? i : i.replace(/#\d+$/, ""))), // a sig may itself contain "#"
-    productCarrier: (_b, _a, m) => `product:${m.args[0]}`,
+    operands: (_s, m) => steps.get(S(m))!.inputs.map((i) => (i.startsWith("given:") ? i : i.replace(/#\d+$/, ""))), // a sig may itself contain "#"
+    productCarrier: (_b, _a, m) => `product:${S(m)}`,
   });
   const role = (rule: string): Role => (opts.base.has(rule) ? "base" : opts.roles?.[rule] ?? "execute");
   const modules: SkillModule<CState>[] = rules.map((rule) => {
     const sp = spec(rule);
     return {
       unit: rule, role: role(rule), node: opts.node ?? "", moves: [sp], annotations: { commit: { goal: "", direction: "", why: "" } },
-      oracle: (s: CState) => enabled(s).filter((st) => st.rule === rule).map((st) => ({ kind: rule, args: [st.sig, st.result] })),
+      oracle: (s: CState) => enabled(s).filter((st) => st.rule === rule).map((st) => ({ kind: rule, args: [st.key!, st.result] })),
     };
   });
   // the state audit G3 reads: each new product is a step of the rule that made it, read off the states
@@ -277,7 +285,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   // commits whose results no later step consumes (decisions followed only by `after` included)
   const leaves = (m: CompiledMethod) => m.steps.filter((s) => !m.steps.some((t) => t.deps.includes(s.sig))).length;
   const scriptOf = (m: CompiledMethod): ScriptStep[] => m.steps.map((st) => ({
-    move: { kind: st.rule, args: [st.sig, st.result] } as Move,
+    move: { kind: st.rule, args: [st.key!, st.result] } as Move,
     instructional: true,
     goal: st.reason,                                                    // rule 6: the step's reason
     direction: `${st.rule} on ${st.inputs.join(", ") || "the givens"}`, // rule 6: the rule on its inputs

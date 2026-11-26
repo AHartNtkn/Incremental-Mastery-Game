@@ -50,8 +50,11 @@ describe("compiled items (note 56 §4)", () => {
     const e = enumerateRoutes(catalog, item);
     expect(e.exhausted).toBe(true);
     const got = new Set(e.routes.map((r) => (r.moveList ?? []).map((m) => String(m.args[0])).sort().join("|")));
-    const want = new Set(methods.map((m) => m.steps.map((s) => s.sig).sort().join("|")));
+    const want = new Set(methods.map((m) => m.steps.map((s) => s.key).sort().join("|")));
     expect(got).toEqual(want);
+    // an offer names its step by an opaque key: no result shows before the commit (§7.18 rule 7c)
+    const offered = catalog.visible(item.palette).flatMap((sp) => sp.offers(item.givens(0)));
+    expect(offered.every((m) => /^c\d+$/.test(String(m.args[0])))).toBe(true);
     // and every order of a method replays: the decision is a commit, made after the ones
     const cols = linearExtensions(methods[0]);
     expect(cols.length).toBe(1);

@@ -93,6 +93,11 @@ family's carriers and run on one catalog":
   the translation record. The refusal is right (§7.18 rule 10), and it
   blocks grade 4's whole interfaces stage until the translate stages
   record a layout for every family (grade 4 thread).
+- F4, offers: a move names its step by an opaque key, so no offer carries
+  the result (decision "A compiled move names its step by an opaque key").
+  F4, direction text: open. The worked example's direction is still
+  `<rule> on <inputs>`; productions declare a player-facing `gesture` for
+  only some rules, so no stored source covers every step yet.
 - F1, G2: open, above.
 - F3 (wrong acts make no product; offers name the trace step), F4
   (direction text, `args[0]` carries the result) and F5 (not yet run

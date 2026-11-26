@@ -67,7 +67,7 @@ for (const q of bank) {
   const lang = (sp: string, rule: string) => {
     const spec = c.catalog.spec(rule);
     const st = c.methods.flatMap((m) => m.steps).find((s) => s.sig === sp)!;
-    return spec.counts!(c.item.givens(0), { kind: rule, args: [sp, st.result] });
+    return spec.counts!(c.item.givens(0), { kind: rule, args: [st.key!, st.result] });
   };
   items[q.id] = {
     problem: q,
@@ -92,7 +92,7 @@ for (const q of bank) {
       steps: m.steps.map((s) => {
         const t = tr.types[s.rule];
         const { m: size, a } = lang(s.sig, s.rule);
-        return { sig: s.sig, rule: s.rule, kind: s.kind, inputs: s.inputs, deps: s.deps, after: s.after, result: s.result,
+        return { sig: s.sig, key: s.key, rule: s.rule, kind: s.kind, inputs: s.inputs, deps: s.deps, after: s.after, result: s.result,
           options: s.options?.length ?? null, mode: t.mode, template: t.template, responses: size, accepted: a, reason: s.reason };
       }),
     })),
