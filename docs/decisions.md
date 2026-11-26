@@ -1805,3 +1805,15 @@ this entry amended.
 **Governs:** docs/theory/certificates/pipeline.json
 
 **Licenses:** `docs/theory/certificates/pipeline.json`
+
+## 2026-11-26. dag.py reads declared registry equivalences from the translation record (note 35 L1; note 67 C5)
+
+**Who:** Claude (dag-builder thread)
+
+**What.** The dag stage reads translation.json families[F].same_task = G (with a non-empty why) as the subject's declared registry equivalence: F and G are one problem class, one node whose realizations are both families' compiled items, both families listed on it. Equivalences naming an absent family, the family itself, or a chain are refused. Grade 4's dag stage takes translation.json as an input.
+
+**Why.** Note 35 L1 allows aliases only under declared registry equivalences, and the builder refuses every cycle (review 1 F1). The grade 4 subject has a pair it judges one task and proposed this key; the builder needs a declared place to read it from so the alias is the subject's declaration, never the tool's inference.
+
+**Governs:** procedure/dag.py; note 67 C5
+
+**Licenses:** `procedure/dag.py`, `procedure/tests/test_dag.py`, `content/grade4/procedure/pipeline.json`

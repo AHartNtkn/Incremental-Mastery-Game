@@ -180,8 +180,11 @@ def _size_key(iid, it):
             json.dumps(sorted(s["sig"] for m in ms for s in m["steps"])), iid)
 
 
-def build(items_record, split_record, P, routes_record=None, minutes=None, subject="?"):
-    """The DAG dict, or DagError listing every refusal."""
+def build(items_record, split_record, P, routes_record=None, minutes=None, subject="?", equivalences=None):
+    """The DAG dict, or DagError listing every refusal.
+
+    `equivalences` is the declared registry equivalence (note 35 L1; note 67 C5): {family: family it is the same
+    task as}. Declared-equivalent families are one problem class: one node, whose realizations are both families'."""
     base = set(P.BASE)
     aof = construct.atom_of(split_record)
     atoms_steps = {a: blk["steps"] for a, blk in split_record["atoms"].items()}
@@ -198,11 +201,29 @@ def build(items_record, split_record, P, routes_record=None, minutes=None, subje
         raise DagError(errs)
     U = {i: [frozenset(aof[r] for _, r, *_ in rt if r not in base) for rt in rs] for i, rs in routes.items()}
 
-    # C2: realizations per family in L1 order, feasible (certified) ones first
+    # C5: declared registry equivalences name one class by its canonical family
+    eq = dict(equivalences or {})
+    fams = {it["family"] for it in items.values()}
+    for F, G in sorted(eq.items()):
+        if F not in fams or G not in fams:
+            errs.append(f"the registry equivalence {F} = {G} names a family with no compiled item (note 67 C5)")
+        elif F == G:
+            errs.append(f"the registry equivalence {F} = {G} names the family itself (note 67 C5)")
+        elif G in eq:
+            errs.append(f"the registry equivalence {F} = {G} points at {G}, itself declared equivalent to {eq[G]}; "
+                        f"declare each family against the class's one canonical family (note 67 C5)")
+    if errs:
+        raise DagError(errs)
+    cls = lambda F: eq.get(F, F)
+    members = {}
+    for F in sorted(fams):
+        members.setdefault(cls(F), []).append(F)
+
+    # C2: realizations per class in L1 order, feasible (certified) ones first
     cands = {}
     for i, it in items.items():
         if i in routes:
-            cands.setdefault(it["family"], []).append(i)
+            cands.setdefault(cls(it["family"]), []).append(i)
     for F in cands:
         cands[F].sort(key=lambda i: (certified is not None and i not in certified, _size_key(i, items[i])))
     for F in sorted(cands):
@@ -271,7 +292,7 @@ def build(items_record, split_record, P, routes_record=None, minutes=None, subje
         if cycles:
             raise DagError([f"containment cycle among {c}: every route of each gate executes the others' whole "
                             f"contracts, so the bank has a circular call, a construction error (§7.13 item 2; note 35 L2). "
-                            f"If they are one task, that is a registry equivalence for the subject to declare (L1)."
+                            f"If they are one task, the subject declares it: translation.json families[F].same_task = G with a why (L1; note 67 C5)."
                             for c in cycles])
         topo = list(graphlib.TopologicalSorter({v: pred[v] for v in sorted(nodes)}).static_order())
         closure = {}
@@ -382,7 +403,7 @@ def build(items_record, split_record, P, routes_record=None, minutes=None, subje
         if n["generated"]:
             node["generated_gate"] = {"forms": [{"rule": r[0][1], "kind": r[0][2], "arity": len(r[0][3])} for r in gen[v]]}
         if n["families"]:
-            node["families"] = n["families"]
+            node["families"] = sorted({G for F in n["families"] for G in members.get(F, [F])})
         if minutes is not None and n["items"]:
             mm = durations.node_minutes(n["items"], minutes)
             if mm:
@@ -416,7 +437,13 @@ def run(subject):
     mins_path = proc / "durations.out.json"
     mins = json.loads(mins_path.read_text()) if mins_path.exists() else None
     P = construct.signature(proc)
-    dag = build(rec, json.loads((proc / "split.json").read_text()), P, routes_rec, mins, name)
+    tr_path = proc / "translation.json"
+    tr = json.loads(tr_path.read_text()) if tr_path.exists() else {}
+    eq = {F: d["same_task"] for F, d in (tr.get("families") or {}).items() if isinstance(d, dict) and d.get("same_task")}
+    for F in eq:
+        if not str(tr["families"][F].get("why") or "").strip():
+            raise DagError([f"translation.json: families[{F!r}] declares same_task without a 'why' (note 67 C5)"])
+    dag = build(rec, json.loads((proc / "split.json").read_text()), P, routes_rec, mins, name, eq)
     (subject / "dag.json").write_text(json.dumps(dag, indent=1) + "\n")
     return dag
 

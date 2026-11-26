@@ -49,8 +49,8 @@ class Embedding(unittest.TestCase):
 
 
 class Build(unittest.TestCase):
-    def build(self, items, routes=None):
-        return dag.build({"schema": "compiled-items/1", "items": items}, SPLIT, P, routes, None, "fx")
+    def build(self, items, routes=None, eq=None):
+        return dag.build({"schema": "compiled-items/1", "items": items}, SPLIT, P, routes, None, "fx", eq)
 
     def test_containment(self):
         d = self.build({"pa": item("FA", A), "pab": item("FAB", AB), "pabb": item("FABB", ABB)})
@@ -83,6 +83,20 @@ class Build(unittest.TestCase):
         with self.assertRaises(dag.DagError) as e:
             self.build({"p": item("F1", AB), "q": item("F2", AB)})
         self.assertIn("containment cycle", e.exception.args[0][0])
+
+    def test_declared_equivalence_is_one_class(self):
+        # the subject declares the two families one task: one node, both families on it (note 35 L1; note 67 C5)
+        d = self.build({"p": item("F1", AB), "q": item("F2", AB)}, eq={"F2": "F1"})
+        comp = [n for n in d["nodes"] if n.get("families") and "F1" in n["families"]]
+        self.assertEqual(len(comp), 1)
+        self.assertEqual(comp[0]["families"], ["F1", "F2"])
+        self.assertEqual(comp[0]["gate"], ["p"])
+
+    def test_bad_equivalence_is_refused(self):
+        for eq in ({"F2": "F9"}, {"F2": "F2"}, {"F2": "F1", "F1": "F3"}):
+            with self.assertRaises(dag.DagError) as e:
+                self.build({"p": item("F1", AB), "q": item("F2", AB), "r": item("F3", A)}, eq=eq)
+            self.assertIn("registry equivalence", e.exception.args[0][0])
 
     def test_certified_only_with_routes(self):
         d = self.build({"pa": item("FA", A)}, {"items": {"pa": {"certified": True}}})
