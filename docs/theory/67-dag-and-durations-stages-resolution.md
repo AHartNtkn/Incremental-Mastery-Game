@@ -253,14 +253,30 @@ Not derived here, and left as stated gaps:
 
 A box with no range for a feature that occurs is refused.
 
-**Per item.** Executions run from the shortest passing one (some method's
-steps, no refused commit) to the longest one the engine accepts: `commit_cap`
-commits, the extra commits at the dearest mode, with feedback after each
-refused commit where the protocol shows it. The stage writes
-`procedure/durations.out.json`: per item, the unscaled minimum at a- and
-maximum at a+, for the item alone, its worked example and its practice
-feedback. If an item has no enforced cap, the stage refuses it, as note 44's
-finiteness condition requires.
+**Per item.** Executions run from the shortest passing one: some method's
+steps, with no refused commit. The longest one is set by the session's cap,
+decision "A lesson item allows three tries at each commit site" (theory 68
+§5).
+
+Along method m, the player can refuse each offered site up to
+`cap.refused_per_site` times, with `cap.refused_in_lesson` refusals in all.
+The offered sites are:
+
+- m's own steps;
+- a step t of another method A while A is still alive, i.e. when every
+  dependency of t is a step of both m and A.
+
+The maximum takes the dearest refusals first. One more refusal ends the
+item. That execution is bounded by completing m with the dearest site
+refused once more in place of m's cheapest commit. This bound is the one
+place the item's maximum is an upper bound rather than exact, and it can
+only raise τ and H. Feedback is read after each refused commit: the
+lesson line in practice, the test line in scored items when shown.
+
+The stage writes `procedure/durations.out.json`: per item, the unscaled
+minimum at a- and maximum at a+, for the item alone, its worked example
+and its practice feedback. If an item has no enforced cap, the stage
+refuses it, as note 44's finiteness condition requires.
 
 **Per node**, in `durations.node_minutes`, called by `dag.py`:
 

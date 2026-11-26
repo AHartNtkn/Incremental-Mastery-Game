@@ -1720,3 +1720,15 @@ the shape this reader knows") until the reader is updated with a decision.
 **Supersedes:** `docs/decisions.md#2026-11-26. A lesson item ends at a declared bound on refused commits; the bound's value is open`
 
 **Licenses:** `interfaces/src/engine/session.ts`, `interfaces/src/engine/types.ts`, `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`, `interfaces/scripts/compile_items.ts`
+
+## 2026-11-26. Durations price refusals at the sites the session offers, under its per-site cap (theory 68 §5; note 67 §4)
+
+**Who:** Claude, builder of durations (procedure/owners.json)
+
+**What.** procedure/durations.py reads cap.refused_per_site and cap.refused_in_lesson. An item's longest execution along method m refuses, up to the per-site cap each, the sites the session offers along m (m's steps, and another method's step whose dependencies are shared steps while that method is alive), dearest first, within refused_in_lesson; an item ended by one more refusal is bounded by completing m with the dearest site refused once more in place of m's cheapest commit. Feedback lines are counted per refusal. Note 67 §4 amended.
+
+**Why.** The session now enforces three tries per commit site (decision 'A lesson item allows three tries at each commit site', theory 68 §5). Pricing every refusal at the item's dearest step overstated U, which note 44 sets as the exact maximum payable time, and so widened every spread.
+
+**Governs:** procedure/durations.py; note 67 §4
+
+**Licenses:** `procedure/durations.py`, `procedure/tests/test_durations.py`, `procedure/tests/test_dag.py`

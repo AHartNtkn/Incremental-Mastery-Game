@@ -35,7 +35,8 @@ Features (note 44 item 2; note 67 §4), all counted, none declared:
 
 Executions of one item run from the shortest passing one (one method's
 commits, none refused) to the longest the engine accepts: a method's commits
-plus cap.refused_in_lesson refused ones at the dearest step, with the lesson
+plus up to cap.refused_per_site refusals at every site the session offers
+along that method (cap.refused_in_lesson in all), with the lesson
 feedback (feedback.lesson) after each refused commit in practice, and
 feedback.test in scored items when it is shown. An item whose engine enforces
 no cap on refused commits has no finite longest execution and is refused
@@ -87,22 +88,53 @@ def item_row(iid, it, box):
     methods = it.get("methods") or []
     if not methods or not all(m.get("steps") for m in methods):
         raise DurationsError(f"{iid}: no compiled method with steps")
-    refused = (it.get("cap") or {}).get("refused_in_lesson")
-    if not isinstance(refused, int) or refused < 0:
-        raise DurationsError(f"{iid}: the engine enforces no cap on refused commits in one item (cap.refused_in_lesson "
-                             f"is {refused!r}), so its longest execution is unbounded and note 44 gives no finite τ or H "
-                             f"(note 67 §1 item 4)")
-    lens = [len(m["steps"]) for m in methods]
+    cap = it.get("cap") or {}
+    per_site, refused = cap.get("refused_per_site"), cap.get("refused_in_lesson")
+    if not isinstance(per_site, int) or per_site < 0 or not isinstance(refused, int) or refused < 0:
+        raise DurationsError(f"{iid}: the engine enforces no cap on refused commits in one item (cap.refused_per_site "
+                             f"is {per_site!r}, cap.refused_in_lesson {refused!r}), so its longest execution is unbounded "
+                             f"and note 44 gives no finite τ or H (note 67 §1 item 4)")
     sl, sh = box["sentences"]
     prompt = it.get("prompt_sentences", 0)
-    lo = min(sum(_step_cost(s, box, 0) for s in m["steps"]) for m in methods) + sl * prompt
-    dearest = max(_step_cost(s, box, 1) for m in methods for s in m["steps"])
-    hi = max(sum(_step_cost(s, box, 1) for s in m["steps"]) for m in methods) + refused * dearest + sh * prompt
-    ex_lines = prompt + sum(_lines(s.get("goal")) + _lines(s.get("direction")) for s in it.get("script") or [])
     fb = it.get("feedback") or {}
-    fb_hi = sh * refused * _lines(fb.get("lesson"))   # practice: a feedback line after each refused commit
-    if fb.get("test"):
-        hi += sh * refused * _lines(fb.get("test"))    # scored items that show feedback read it too
+    fb_l, fb_t = _lines(fb.get("lesson")), _lines(fb.get("test"))
+    lo = min(sum(_step_cost(s, box, 0) for s in m["steps"]) for m in methods) + sl * prompt
+    # Longest executions (note 67 §4, theory 68 §5): along method m the player can refuse, up to per_site times
+    # each, every site the session offers at some state of m's route: m's own steps, and a step t of another
+    # method A while A is still alive, i.e. when t's dependencies are all steps of both m and A. One more refusal
+    # at a site ends the item: it is no longer than completing m with the dearest site refused once more in
+    # place of m's cheapest commit. The total never exceeds refused_in_lesson.
+    deps = {}
+    for mm in methods:
+        for st in mm["steps"]:
+            deps.setdefault(st["sig"], set()).update(st.get("deps") or [], st.get("after") or [])
+    def anc(sig, seen=None):
+        seen = set() if seen is None else seen
+        for d in deps.get(sig, ()):
+            if d not in seen:
+                seen.add(d); anc(d, seen)
+        return seen
+    cost = {st["sig"]: _step_cost(st, box, 1) for mm in methods for st in mm["steps"]}
+    hi_item, hi_refusals = 0.0, 0
+    for m in methods:
+        ms = {st["sig"] for st in m["steps"]}
+        sites = set(ms)
+        for a in methods:
+            as_ = {st["sig"] for st in a["steps"]}
+            sites |= {t for t in as_ - ms if anc(t) <= (ms & as_)}
+        costs = sorted((cost[t] for t in sites), reverse=True)
+        pool = [c for c in costs for _ in range(per_site)][:refused]
+        done = sum(cost[t] for t in ms) + sum(pool)
+        n_ref = len(pool)
+        if n_ref < refused:                                  # an item ended by one more refusal
+            done = max(done, done - min(cost[t] for t in ms) + costs[0])
+            n_ref += 1
+        if done > hi_item:
+            hi_item = done
+        hi_refusals = max(hi_refusals, n_ref)
+    hi = hi_item + sh * prompt + sh * hi_refusals * fb_t   # scored items that show feedback read it too
+    ex_lines = prompt + sum(_lines(s.get("goal")) + _lines(s.get("direction")) for s in it.get("script") or [])
+    fb_hi = sh * hi_refusals * fb_l                         # practice: a feedback line after each refused commit
     return {"item": [lo, hi], "example": [sl * ex_lines, sh * ex_lines], "feedback": [0.0, fb_hi]}
 
 

@@ -10,11 +10,11 @@ BOX = {"commit:entry": [0.1, 0.5], "commit:drag": [0.2, 0.4], "extra_options": [
 
 
 def it(steps, refused, script=(), feedback="Not the step's result.", prompt=1):
-    return {"methods": [{"method": "m", "steps": steps}], "cap": {"kept": len(steps), "refused_in_lesson": refused},
+    return {"methods": [{"method": "m", "steps": steps}], "cap": {"kept": len(steps), "refused_per_site": 1 if refused else 0, "refused_in_lesson": refused},
             "prompt_sentences": prompt, "script": list(script), "feedback": {"lesson": feedback, "test": None}}
 
 
-S1 = [{"kind": "op", "mode": "entry"}, {"kind": "decision", "mode": "drag", "options": 4}]
+S1 = [{"sig": "s1", "kind": "op", "mode": "entry"}, {"sig": "s2", "kind": "decision", "mode": "drag", "options": 4, "deps": ["s1"]}]
 
 
 class Durations(unittest.TestCase):
@@ -28,10 +28,21 @@ class Durations(unittest.TestCase):
 
     def test_kinds_need_a_box(self):
         with self.assertRaises(DurationsError):
-            item_row("q", it([{"kind": "op", "mode": "voice"}], 1), BOX)
+            item_row("q", it([{"sig": "v", "kind": "op", "mode": "voice"}], 1), BOX)
         box = dict(BOX, **{"commit:entry:keypad": [1, 1]})
-        r = item_row("q", it([{"kind": "op", "mode": "entry", "template": "keypad"}], 0, prompt=0), box)
+        r = item_row("q", it([{"sig": "k", "kind": "op", "mode": "entry", "template": "keypad"}], 0, prompt=0), box)
         self.assertEqual(r["item"], [1, 1])                           # the template box takes precedence
+
+    def test_refusals_at_offered_sites(self):
+        # two methods share s1; method B's s3 is offered along A's route while B is alive (after s1), so
+        # it can be refused there; each offered site at most once here, two refusals in all
+        a = [{"sig": "s1", "kind": "op", "mode": "entry"}, {"sig": "s2", "kind": "op", "mode": "entry", "deps": ["s1"]}]
+        b = [{"sig": "s1", "kind": "op", "mode": "entry"}, {"sig": "s3", "kind": "op", "mode": "drag", "deps": ["s1"]}]
+        q = {"methods": [{"method": "A", "steps": a}, {"method": "B", "steps": b}],
+             "cap": {"refused_per_site": 1, "refused_in_lesson": 2}, "prompt_sentences": 0, "feedback": {"lesson": "No."}}
+        r = item_row("q", q, BOX)
+        self.assertAlmostEqual(r["item"][1], 0.5 + 0.5 + 0.5 + 0.5)    # A's two commits + two refusals at entry sites (0.5 > drag 0.4)
+        self.assertAlmostEqual(r["feedback"][1], 0.2 * 2)
 
     def test_no_cap_refused(self):
         with self.assertRaises(DurationsError):
@@ -49,7 +60,7 @@ class Durations(unittest.TestCase):
         self.assertIsNone(node_minutes(["p", "missing"], tab))
 
     def test_zero_time_rejected(self):
-        tab = table({"items": {"p": it([{"kind": "op", "mode": "entry"}], 0, prompt=0)}},
+        tab = table({"items": {"p": it([{"sig": "e", "kind": "op", "mode": "entry"}], 0, prompt=0)}},
                     {"box": {"commit:entry": [0, 1], "sentences": [0, 1]}, "speed": [1, 1]})
         with self.assertRaises(DurationsError):
             node_minutes(["p"], tab)

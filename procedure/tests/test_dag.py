@@ -17,7 +17,7 @@ def st(sig, rule, ins, kind="op", after=()):
 
 
 def item(fam, *methods):
-    return {"family": fam, "layout_id": "L", "prompt_sentences": 1, "cap": {"kept": 9, "refused_in_lesson": 0}, "feedback": {"lesson": "No."},
+    return {"family": fam, "layout_id": "L", "prompt_sentences": 1, "cap": {"kept": 9, "refused_per_site": 0, "refused_in_lesson": 0}, "feedback": {"lesson": "No."},
             "methods": [{"method": f"m{k}", "steps": m} for k, m in enumerate(methods)], "script": []}
 
 
