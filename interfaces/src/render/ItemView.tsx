@@ -17,7 +17,10 @@ import { givenRows, type Carrier, type ChartCell, type ChartLayout, type Move } 
 
 export type Law = { pick: { binds: "ports" | "one"; state: "any" | "unplaced" }; drop: null | { on: string; among: string } };
 /** `fields`: each field template's parse, from the record's conventions.field_templates. */
-export type Instrument = { laws: Record<string, Law>; board: number; fields?: Record<string, { parse: string }> };
+/** `boards`: each number-board type's detents, its certified results R_T (note 78 rule 5); `fields`:
+ *  each field template's parse; `places`: the chart's place labels, lowest place first (note 79 §3),
+ *  all from the record's conventions. */
+export type Instrument = { laws: Record<string, Law>; boards: Record<string, number[]>; fields?: Record<string, { parse: string }>; places?: string[] };
 
 const canon = (v: unknown) => JSON.stringify(v);
 /** A carrier's value as the move language writes it: canonical JSON. A whole given's display value
@@ -79,9 +82,9 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
   const operands = (m: Move) => cat.spec(m.kind).operands?.(s, m) ?? [];
 
   /** The move a pick and a response make with a template, if the item has that step. */
-  function act(template: string, pick: string[], response: string, place?: string): Move | undefined {
+  function act(template: string, pick: string[], response: string, place?: string, kind?: string): Move | undefined {
     const law = lawOf(template);
-    const same = (byTemplate.get(template) ?? []).filter((o) => (place !== undefined ? String(o.args[0]) === place : law?.pick.binds === "one" || sameSet(operands(o), pick)));
+    const same = (byTemplate.get(template) ?? []).filter((o) => (kind === undefined || o.kind === kind) && (place !== undefined ? String(o.args[0]) === place : law?.pick.binds === "one" || sameSet(operands(o), pick)));
     const exact = same.find((o) => o.args[1] === response);
     if (exact) return exact;
     // a response of the template's language the offers do not list (a detent, a typed value)
@@ -109,13 +112,13 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
       }
       return setNote("Nothing happened: no step writes that cell now.");
     }
-    const t = target.dataset.template!, r = target.dataset.response, place = target.dataset.place;
+    const t = target.dataset.template!, r = target.dataset.response, place = target.dataset.place, kind = target.dataset.kind;
     if (place !== undefined) {
       const card = display.find((c) => c.id === ids[0]);
       if (!card || ids.length !== 1) return setNote("Drag one card into a place.");
       return tryCommit(act(t, ids, canonOf(card), place), "That card does not go there.");
     }
-    tryCommit(act(t, ids, r!), ids.length ? "Nothing happened: no step takes those cards there." : "Pick the cards first.");
+    tryCommit(act(t, ids, r!, undefined, kind), ids.length ? "Nothing happened: no step takes those cards there." : "Pick the cards first.");
   }
 
   // pointer handling: a press without movement toggles a carrier in the pick; a press that moves drags
@@ -185,11 +188,33 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
         </div>
       );
     }
-    if (law.drop.among === "board") return (
-      <div key={t} className="board" role="group" aria-label="number board">
-        {Array.from({ length: instrument.board }, (_, n) => <div key={n} className="detent" data-template={t} data-response={canon(n)} onClick={(e) => picked.length && drop(e.currentTarget, picked)}>{n}</div>)}
-      </div>
-    );
+    if (law.drop.among === "board") {
+      // one board per step type, its detents the type's results at hundred-chart places (note 78 rule 5):
+      // chart by hundreds, row by tens, column by ones; a place outside the results is left empty
+      const kinds = cat.visible(item.palette).filter((sp) => sp.template === t).map((sp) => sp.kind).sort();
+      return kinds.map((k) => {
+        const vals = new Set(instrument.boards[k] ?? []);
+        const charts = [...new Set([...vals].map((v) => Math.floor(v / 100)))].sort((a, b) => a - b);
+        return (
+          <div key={`${t}:${k}`} className="board" role="group" aria-label="number board">
+            {charts.map((c) => {
+              const rows = [...vals].filter((v) => Math.floor(v / 100) === c).map((v) => Math.floor((v % 100) / 10));
+              const [lo, hi] = [Math.min(...rows), Math.max(...rows)];
+              return (
+                <div key={c} className="hundred">
+                  {Array.from({ length: (hi - lo + 1) * 10 }, (_, i) => {
+                    const n = c * 100 + (lo + Math.floor(i / 10)) * 10 + (i % 10);
+                    return vals.has(n)
+                      ? <div key={n} className="detent" data-template={t} data-kind={k} data-response={canon(n)} onClick={(e) => picked.length && drop(e.currentTarget, picked)}>{n}</div>
+                      : <div key={n} className="detent empty" />;
+                  })}
+                </div>
+              );
+            })}
+          </div>
+        );
+      });
+    }
     if (law.drop.among === "vocabulary") {
       // the options of the step types this template poses now: public, the same whichever is right
       const opts = [...(vocab.get(t) ?? [])].sort();
@@ -220,7 +245,7 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
           </div>
         ))}
       </div>
-      {chart && <Chart chart={chart} display={display} carrier={carrier} onCell={(el) => picked.length && drop(el, picked)} />}
+      {chart && <Chart chart={chart} places={instrument.places} display={display} carrier={carrier} onCell={(el) => picked.length && drop(el, picked)} />}
       {chart && item.layout?.tray && templates.some((t) => lawOf(t)?.drop?.on === "chart-cell") && (
         <div className="tray" role="group" aria-label="digit tray">
           {item.layout.tray.map((v) => (
@@ -240,7 +265,7 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
 /** The chart (theory/79 §2), drawn in full from the start: one column per place, highest on the left;
  *  the carry and regroup rows above the numbers written in, the working and answer rows below. Every
  *  cell is a drop target, and none is marked by whether a step can write it now (§7.18 rule 7c). */
-function Chart({ chart, display, carrier, onCell }: { chart: ChartLayout; display: Carrier[]; carrier: (c: Carrier) => ReactElement; onCell: (el: HTMLElement) => void }) {
+function Chart({ chart, display, carrier, onCell, places }: { places?: string[]; chart: ChartLayout; display: Carrier[]; carrier: (c: Carrier) => ReactElement; onCell: (el: HTMLElement) => void }) {
   const cols = Array.from({ length: chart.columns }, (_, k) => chart.columns - 1 - k);
   const rowsOf = (row: Exclude<ChartCell["row"], "given">) => Math.max(0, ...chart.cells.filter((c) => c.row === row).map((c) => c.index + 1));
   const at = (id: string) => display.find((c) => c.at === id);
@@ -262,7 +287,9 @@ function Chart({ chart, display, carrier, onCell }: { chart: ChartLayout; displa
     return <tr key={`n${k}`} className="r-number">{cols.map((col) => { const c = part(col); return <td key={col} className="digit">{c ? carrier(c) : digits[col] === undefined ? "" : label(digits[col])}</td>; })}</tr>;
   };
   return (
-    <table className="chart" aria-label="place-value chart"><tbody>
+    <table className="chart" aria-label="place-value chart">
+      {places && <thead><tr>{cols.map((col) => <th key={col} scope="col">{places[col] ?? ""}</th>)}</tr></thead>}
+      <tbody>
       {(["carry", "regroup"] as const).flatMap((r) => Array.from({ length: rowsOf(r) }, (_, i) => cellRow(r, i)))}
       {Array.from({ length: givenRows(chart) }, (_, k) => numberRow(k))}
       {(["working", "answer"] as const).flatMap((r) => Array.from({ length: rowsOf(r) }, (_, i) => cellRow(r, i)))}
