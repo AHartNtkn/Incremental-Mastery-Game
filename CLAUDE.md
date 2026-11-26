@@ -269,9 +269,9 @@ Tools (procedure/owners.json):
 - `dag-builder`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-review-2.md).
 - `durations`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-and-durations-review-1.md).
 - `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `game-constants`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-constants-review-3.md): ['game/literals.allow.json'].
-- `game-ui`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-ui-review-2.md): ['game/src/ui/clock.ts'].
-- `game`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-review-3.md): ['game/src/core/game.ts', 'game/src/core/planner.ts', 'game/src/core/prefix.ts'].
+- `game-constants`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `game-ui`: partial; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `game`: partial; builder assigned, reviewer assigned; reviewed; covers the current files.
 
 <!-- status:end -->
 
