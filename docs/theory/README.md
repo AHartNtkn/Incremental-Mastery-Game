@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **53**.
+Next free number: **54**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -55,6 +55,7 @@ Next free number: **53**.
 | [50](50-sampling-from-historical-papers-resolution.md) | Claude's research | Applied | Sampling when the instruments are historical papers (H1–H4, H4 amended after domain review 3: a closed set of editions, every reproducing part matched in each); `content/euclid-book1/DOMAIN.md`, `content/euclid-book1/procedure/domain/search/editions.py`. |
 | [51](51-indirect-proofs-in-traces-resolution.md) | Claude's research | Applied | How a worked solution that argues by contradiction is stored and checked: `kind: "suppose"` scopes in `procedure/check.py` and `procedure/README.md`. |
 | [52](52-supposing-a-position-resolution.md) | Claude's research | Applied | An indirect proof that supposes a position the figure cannot show: the supposition alone stands for the figure (`POSITIONAL_FACTS`, `procedure/check.py`). |
+| [53](53-search-cost-of-long-items-resolution.md) | Claude's research | Answered | Search cost of long items, from note 37: with moves that read only their inputs, admitted routes use only relevant moves, forcing is a closure test, and the price grows with construction moves, not inferences. Applies at the Interfaces step. The build limit and note 37 Q3 costs are still unowned; the ask waits until an item's price exceeds a limit. |
 | [40](40-worked-solution-rules-review.md) | Claude's review | Applied | §7.16 rules 8–13; `procedure/check.py`, gate G10. |
 | [43](43-open-problem-declaring-the-base.md) | Question | Answered | Common base and placement without learner data. |
 | [43 resolution](43-declaring-the-base-resolution.md) | Answer | Applied | Note 15 §7.15 item 6 and §7.8 item 4; `procedure/check.py` (B = direct gesture primitives). Placement (Q3) not built. |
