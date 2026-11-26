@@ -2232,3 +2232,13 @@ Problem 49 is graded C in reviews/research-question-quality.md, and research-ask
 **Governs:** game/tools/constants.py, game/constants.inputs.json, game/src/core/constants.generated.ts
 
 **Licenses:** `game/tools/*.py`
+
+## 2026-11-26. No research ask for the planner's leaf value below the hold budget: the objective ties there (A4 exit one)
+
+**Who:** Claude, building the follow-up that problem 49's O+ row called for
+
+**What.** The construction of the follow-up ask (draft docs/ask-drafts/regime-l-terminal-value.json, steps A1 to A4) stops at A4's first exit. Below the hold budget the planner's first day and its rollout continuation observe the basket rule. The leaf value therefore changes only the lesson order, which is transient, and the basket-day extras. Those change gain only inside the shared free guarantee (0.05, 0.20 and 0.15 nodes on L1, L2 and L3). Bias relative to g* is minus infinity for both options unless the planner is gain-optimal, and nothing shows it is. So no ask is sent. The pending decision becomes the objective for the planner's own policy class below the hold budget, which is Claude's research note restarted at A1. delta = 1/180 stays provisional in regime L until that note decides. This replaces the clause 'a further research ask for bias terminal values in regime L follows' in the decision 'Problem 49 answered'.
+
+**Why.** research-asks.md A4: when the objective is infinite or ties for every option at the operating point, the objective for that regime is settled first by Claude's research note, and no ask is built.
+
+**Governs:** game/src/core/value.ts (delta in regime L); docs/ask-drafts/regime-l-terminal-value.json
