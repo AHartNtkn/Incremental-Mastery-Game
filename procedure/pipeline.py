@@ -248,6 +248,61 @@ def review_form_errors(subject, rv, text, verdict, stage_ids):
     return errs
 
 
+# A review of something a player handles (compiled items, interfaces, the game's screens) also looks at it
+# rendered and says whether it is acceptable: "Would you be proud of this?" (decisions.md, "Reviews of what a
+# player handles look at it rendered"). The articulated checks catch what their categories name; this step
+# catches what fits none of them. A review entry (pipeline.json) or tool (owners.json) asks for it with
+# "look": true.
+SEC_SAW, SEC_PROUD = "## What I saw", "## Would I be proud of it?"
+IMAGE_EXT = (".png", ".jpg", ".jpeg", ".webp")
+LOOK_FORM = f"""{SEC_SAW}
+
+![<what this is: item, mode, state>](<screenshot committed with this review, e.g. img/<name>.png>)
+
+<what is on the screen, in plain words: what the player sees, what they would do, what looks wrong or odd>
+
+(one image and one description per item or screen looked at; render them now, e.g. cd interfaces && npm run dev,
+then a Playwright page.screenshot; a screenshot already in the repository is refused)
+
+{SEC_PROUD}
+
+Yes. | No. <why, in a few sentences: would a careful teacher and a careful designer ship this as it stands?>"""
+
+
+def look_errors(text, verdict, review_file):
+    """What keeps a look from counting: no rendered image, an image already committed before this review, an
+    image with no description of what was seen, no yes or no on pride, or 'No' with a pass."""
+    import re
+    sec, errs = sections(text), []
+    saw = sec.get(SEC_SAW, [])
+    imgs = [(i, m.group(1)) for i, l in enumerate(saw) for m in re.finditer(r"!\[[^\]]*\]\(([^)\s]+)\)", l)]
+    if not imgs:
+        errs.append(f"'{SEC_SAW}' holds no rendered image (![...](path)): a look is of the thing rendered, not of its code")
+    looked = {}
+    for k, (i, path) in enumerate(imgs):
+        f = (ROOT / review_file).parent / path
+        rel = V.rel(f) if f.is_file() else path
+        if not f.is_file() or f.suffix.lower() not in IMAGE_EXT:
+            errs.append(f"{path}: not an image file next to the review ({', '.join(IMAGE_EXT)})")
+            continue
+        if V.git("cat-file", "-e", f"HEAD:{rel}") is not None:
+            errs.append(f"{path} is already committed: render what is there now and save a new image with this review")
+        end = imgs[k + 1][0] if k + 1 < len(imgs) else len(saw)
+        words = len(" ".join(re.sub(r"!\[[^\]]*\]\([^)]*\)", "", l) for l in saw[i:end]).split())
+        if words < 12:
+            errs.append(f"{path}: say what you saw in it, in at least a sentence or two ({words} words)")
+        looked[rel] = V.sha(f)
+    proud = " ".join(sec.get(SEC_PROUD, [])).strip()
+    ans = proud.split()[0].strip(".,:;").lower() if proud else ""
+    if ans not in ("yes", "no"):
+        errs.append(f"'{SEC_PROUD}' starts with Yes or No")
+    elif len(proud.split()) < 12:
+        errs.append(f"'{SEC_PROUD}': give the reason, not only {ans}")
+    elif ans == "no" and verdict == "pass":
+        errs.append("not proud of it is not accepted: a 'No' here is a fail")
+    return errs, looked
+
+
 def review_form(subject, rid):
     base, spec = V.pipeline(subject)
     rv = next((r for r in spec.get("reviews", []) if r["id"] == rid), None)
@@ -277,6 +332,8 @@ Accepted. | Not accepted.
   (stages: {stages})
 
 Record it: python3 procedure/pipeline.py review {subject} {rid} --verdict pass|fail --file <this file> --by '<thread>'""")
+    if rv.get("look"):
+        print("\n" + LOOK_FORM)
 
 
 def review(subject, rid, verdict, file, by):
@@ -290,6 +347,10 @@ def review(subject, rid, verdict, file, by):
     if not (ROOT / file).is_file():
         sys.exit(f"{file}: the review must be a file in the repository")
     errs = review_form_errors(subject, rv, (ROOT / file).read_text(), verdict, {s["id"] for s in spec["stages"]})
+    looked = {}
+    if rv.get("look"):
+        le, looked = look_errors((ROOT / file).read_text(), verdict, file)
+        errs += le
     if errs:
         sys.exit(f"{subject}/{rid}: not recorded (python3 procedure/pipeline.py review-form {subject} {rid}):\n  - "
                  + "\n  - ".join(errs))
@@ -300,7 +361,8 @@ def review(subject, rid, verdict, file, by):
         if state not in ("current", "no tool"):
             sys.exit(f"{subject}/{s} is {state}: a verdict binds to outputs the pipeline made; run it first")
     outs = sorted({p for s in rv["of"] for p in V.expand(base, stages[s]["outputs"])})
-    led.setdefault("reviews", {})[rid] = {"verdict": verdict, "file": file, "by": by, "recorded": now(), "outputs": V.hashes(outs)}
+    led.setdefault("reviews", {})[rid] = {"verdict": verdict, "file": file, "by": by, "recorded": now(), "outputs": V.hashes(outs),
+                                          **({"looked": looked} if looked else {})}
     write_json(ledger_path(subject), led)
     print(f"{subject}/{rid}: {verdict} recorded against {len(outs)} outputs")
     refresh_block()
@@ -355,6 +417,12 @@ def review_tool(tid, verdict, file, by):
         sys.exit(f"{tid}: the builder cannot review its own tool (W8)")
     if not (ROOT / file).is_file():
         sys.exit(f"{file}: the review must be a file in the repository")
+    looked = {}
+    if t.get("look"):
+        errs, looked = look_errors((ROOT / file).read_text(), verdict, file)
+        if errs:
+            sys.exit(f"{tid}: not recorded; owners.json asks this tool's reviews to look at what the player sees:\n  - "
+                     + "\n  - ".join(errs) + "\n\nThe form:\n\n" + LOOK_FORM)
     files = V.tool_files(t)
     if not files:
         sys.exit(f"{tid} has no files yet; there is nothing to review")
@@ -363,7 +431,8 @@ def review_tool(tid, verdict, file, by):
     if unblessed:
         sys.exit(f"{tid}: {unblessed[:3]} changed since blessed; a verdict binds to blessed files")
     recs = V.tool_reviews()
-    recs[tid] = {"verdict": verdict, "file": file, "by": by, "recorded": now(), "files": V.hashes(files)}
+    recs[tid] = {"verdict": verdict, "file": file, "by": by, "recorded": now(), "files": V.hashes(files),
+                 **({"looked": looked} if looked else {})}
     write_json(ROOT / V.TOOL_REVIEWS, recs)
     print(f"{tid}: {verdict} recorded against {len(files)} files")
     refresh_block()
