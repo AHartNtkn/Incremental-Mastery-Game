@@ -2155,6 +2155,12 @@ selected, and it produces the interfaces of §7.16 rule 4. Cited sections
     declared law where |R_T| = 1; (iii) a number board's detents are R_T
     at hundred-chart positions (rule 9's N is the range 0–199 on grade 4's
     canvas), infeasible outside that range or with one detent.*
+    *Amended by [note 80](80-response-carriers-per-item-resolution.md)
+    (adopted 2026-11-26): (iv) a drag template is infeasible where
+    another drag with the same drag count and ranking e no worse has the
+    lower worst-case count of inspected items at every required commit
+    (the durations box's shared operators, a positive search slope);
+    (v) a chart cell's tray offers the cell's declared language, 0–9.*
 12. **Certify the whole declared parameter set.** Sampled seeds prove
     nothing about Θ. Enumerate a finite Θ; for an infinite Θ give finitely
     many cells covering Θ with a bidirectional replay correspondence per

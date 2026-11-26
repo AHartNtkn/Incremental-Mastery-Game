@@ -1,6 +1,6 @@
 # 80. How many response carriers an item shows: one tray or a board per type
 
-**Status:** research (Claude, 2026-11-26); in progress, revised after [review 1](../reviews/theory/80-response-carriers-review-1.md) (GG1–GG4) and [review 2](../reviews/theory/80-response-carriers-review-2.md) (HH1–HH4). Governs: the choice between tile-to-cell and type-sized boards for chart digit types (note 15 §7.18 rules 6, 7, 10, 11; note 79 §2.1). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** adopted rule (decision 2026-11-26 "A chart cell's tray offers its digits, and a faster drag of equal evidence dominates"), after [review 1](../reviews/theory/80-response-carriers-review-1.md) (GG1–GG4) and [review 2](../reviews/theory/80-response-carriers-review-2.md) (HH1–HH4). Governs: the choice between tile-to-cell and type-sized boards for chart digit types (note 15 §7.18 rules 6, 7, 10, 11; note 79 §2.1) and [review 3](../reviews/theory/80-response-carriers-review-3.md) (pass; II1–II2 applied). Adopted: the tray's 0–9 language (§3) and rule 6 (§3.1). The carry case is worked in note 81.
 
 2026-11-26. Claude's research. Procedure only. Opened from note 79 §6
 (review 10 FF2).
@@ -247,8 +247,8 @@ A2 needs the binding objective, which for template selection is rule
 11's order with proposed rule 6, under the durations box. A4 then
 evaluates both options under it and finds a **tie**. That is the exit
 "infinite_or_tie": no ask can separate options that the binding
-objective ranks equal, so research is written instead. The draft was
-discarded unsent.
+objective ranks equal, so research is written instead. The tool's
+trail is kept in `docs/ask-drafts/carrier-per-act.json` (review 3 II1).
 
 **What would separate them is a criterion rule 11 does not have:
 learning cost, or time before practice.** Notes 78 §6 item 4 and 79 §6
@@ -256,7 +256,11 @@ already list it as open. A source prices it. In cognitive complexity
 theory, training time grows roughly linearly with the number of new
 production rules the user must learn (Bovair, Kieras & Polson 1990, "The
 acquisition and performance of text-editing skill: a cognitive
-complexity analysis", *Human-Computer Interaction* 5(1)). Counted that
+complexity analysis", *Human-Computer Interaction* 5(1)). Its subjects were
+adults learning text editors. It is used here for a direction, fewer new
+interface rules meaning less learning time, outside its population and
+task, as note 78 §4 uses search slopes measured on other displays. It
+is not a measured cost for these players (review 3 II2). Counted that
 way:
 
 - the board build adds an interface rule per board type, "the `pv.ones`

@@ -2568,3 +2568,13 @@ Residual (W9), added to that of "A review answers its declared question; other f
 **Governs:** interfaces/src/engine/compile.ts
 
 **Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/types.ts`, `interfaces/src/engine/chart.test.ts`
+
+## 2026-11-26. A chart cell's tray offers its digits, and a faster drag of equal evidence dominates
+
+**Who:** Claude (common-sense review thread), from note 80 after theory reviews 1-3
+
+**What.** Note 80's results are adopted (pointer under note 15 §7.18 rule 11). (1) The tile-to-cell tray of note 79 offers a chart cell's declared language, 0-9 (as the chart-field's one digit per place), not the union of R_T; a tray is a cell's response language shared by every type writing into the cell, unlike a type's board (note 78 rule 5). So pv.zero_out and pv.all_zero take the tray in every family; pv.add_ten and pv.digit_up keep boards. (2) Rule 6: a drag template A is infeasible at a step type when another drag template B with the same drag count and ranking e at least A's has the lower worst-case count of inspected items (carriers plus values, serial search) at every required commit of every instance; under the durations box with shared operators and a positive slope B is then faster for every operator vector. For the chart digit types the board's bound exceeds the tray's by n_t + r - 11, which gives boards for pv.ones and pv.tens jointly.
+
+**Why.** Note 80 (docs/theory/80-response-carriers-per-item-resolution.md): under note 79 the zero types were typed in all 12 families (177 bank commits) inside otherwise dragged charts, and tray against board tied under rule 11. Passed theory review 3 (docs/reviews/theory/80-response-carriers-review-3.md). Implementation: grade4-tools (tray language in TRANSLATE.md §1 and the record; rule 6 in the selection). Open: whether rule 11 counts interface rules to learn (note 81), which decides the carry case.
+
+**Governs:** note 15 §7.18 rule 11; content/grade4/TRANSLATE.md §1; the grade 4 record's template selection
