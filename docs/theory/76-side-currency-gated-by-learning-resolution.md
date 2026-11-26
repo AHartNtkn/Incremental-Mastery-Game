@@ -165,26 +165,42 @@ bounded multiplier leaves the gain unchanged). It can still reweight the
 bias. This is the one residual of §5.
 
 **Proposition 7 (what may make side returns respond to reviews).** Anthony
-asks that reviews unlock side upgrades or make them more effective. Two
-signals are available per building.
+asks that reviews unlock side upgrades or make them more effective. The
+game's memory model gives two per-unit quantities (`memory.ts`): the
+stability S (days), which changes only when the unit is practised and is
+the review interval, since a unit is due when its recall reaches the 90%
+target and that happens at age S; and the recall R(t) = (1 + (19/81)·age/S)^(−1/2),
+the modelled probability of recall now, which is 1 just after practice,
+0.9 on the day the review is due, and keeps falling while it is overdue.
+Worked numbers below use the game's constants (W, DIFF = 5, S_MAX = 3650).
 
-- *The review interval* (as the coin rate uses, g(I) = log(1 + I) over
-  stability): skipping a review never lowers it, a failed review does, and
-  at the stability cap a review's expected change is negative (note 13
-  Q5(a)). A side multiplier on it would make skipping a capped review
-  better in expectation than doing it, which breaks dominance.
-- *The node's current modelled recall* f_i(t), the scheduler's own
-  integrand: skipping lets it decay, a review restores it, failing on
-  purpose lowers the modelled recall that follows, and its time integral
-  is node i's node-days, the objective itself. A side rate proportional to
-  f_i therefore pays, over time, in proportion to what the scheduler
-  maximises.
+- *Interval alone*, g(S) = log(1 + S), as the coin rate uses. A review
+  done when due pays in expectation: at S = 30 a pass gives S ≈ 95 and a
+  lapse S ≈ 4.5, so g goes from 3.43 to an expected 0.9·4.55 + 0.1·1.70 =
+  4.28. But production in real time has no per-review credit, so S, and
+  with it production, stays the same however long a review is put off:
+  doing it late costs nothing, and the only loss from never doing it is the
+  forgone growth. At the cap a review can only lower it (8.20 to an
+  expected 7.72), so there skipping beats doing; with S_MAX = 3650 days
+  that case barely arises in play. *(Revised 2026-11-26: an earlier
+  version said this signal "would make skipping a capped review better",
+  which is true only at the cap and overstated the problem. The real gap
+  is the missing reason to review on time.)*
+- *Recall alone.* Skipping lets it fall and a review restores it, but on
+  schedule it averages about the same whether the interval is 2 days or
+  200, so it does not reward building memory up, which is the point of
+  the interval signal (Anthony, 2026-11-26).
+- *Interval, held while current:* m_i = g(S_i) · min(1, R_i(t)/0.9). The
+  second factor is exactly 1 until the review falls due (R ≥ 0.9 ⇔ age ≤ S)
+  and then follows the model's recall: 0.92 at twice the interval, 0.75 at
+  five times. Building memory up pays through g(S), a failed review lowers
+  it honestly as in the coin rate (decision 2026-11-24), and a review left
+  overdue now costs production. Nothing stops or breaks (D5): the slide
+  is gradual and the review restores it.
 
-So "more effective" uses f_i, and "unlocks" uses the collected index of
-§3. On schedule f_i stays near the retention target, so the strengthening
-reads as a neglected building's production slowing gradually and a review
-bringing it back; nothing stops or breaks (D5). The strong positive
-feedback comes from unlocks and from the new puzzles lessons open. ∎
+So "more effective" uses m_i, and "unlocks" uses the collected index of §3.
+The remaining gap is the cap, where any signal that follows the model
+makes a review worth little, as the scheduler's own objective does. ∎
 
 **Proposition 8 (open-ended puzzles keep learning dominant under five
 conditions).** A puzzle is a declarative-dragging slot whose moves are
@@ -241,8 +257,8 @@ ranking principle 2 excludes. Real sources are the solutions found while
 the puzzle set was chosen (see the authoring item of §5), shown for what
 they are, or other players' solutions once there are other players.
 Showing them changes no payoff, so it touches none of D1–D5.
-5. *Learning raises its return.* Its rate is multiplied by the current
-   recall of the nodes whose units it uses (Prop. 7), and its upgrade
+5. *Learning raises its return.* Its rate is multiplied by the mean of
+   m_i over the nodes whose units it uses (Prop. 7), and its upgrade
    levels are gated by L. Then the day's reviews make the puzzle pay more,
    so doing them first is better, not merely no worse.
 
@@ -346,8 +362,8 @@ contributes to the objective. That coin-side gap is unchanged by this note.
    harvest separates the two currencies in the player's mind.
 3. **Shallow upgrades.** Buildings' production of the second currency, its
    storage if any, and town decoration and materials, bought with it. Each
-   building's production is multiplied by that node's current recall f_i
-   (Prop. 7).
+   building's production is multiplied by m_i = g(S_i) · min(1, R_i/0.9):
+   its review interval, held while the review is not overdue (Prop. 7).
 4. **Most purchases are aesthetic flourishes on coin-built foundations**
    (gardens, trees, road upgrades, building materials): each attaches to a
    building, road or plot that learning paid for, with the same room on
@@ -355,8 +371,8 @@ contributes to the objective. That coin-side gap is unchanged by this note.
    never bought with the second currency.
 5. **Open-ended puzzles** placed around the map, under the five conditions
    of Prop. 8: unlocked by the units their moves use, not study, bounded
-   rate, best result persists, return multiplied by the recall of the nodes
-   they use. Puzzles are hand-authored, far fewer than skills and more
+   rate, best result persists, return multiplied by m_i of the nodes they
+   use. Puzzles are hand-authored, far fewer than skills and more
    involved than a skill's problems: like a sampled item or a taught
    method, a puzzle (its target, its move set, its metrics with reference
    and ideal points, its rate curve) is a chosen input (rule 12). What is
@@ -371,8 +387,8 @@ contributes to the objective. That coin-side gap is unchanged by this note.
    has finitely many levels below any threshold, so every line bottoms out
    (D3). Thresholds never move back (D5).
 8. **Nothing timed.** No boosts that run for a period, no offers that
-   expire, no streaks, nothing that decays except the recall multiplier,
-   which the next review restores (D2, D5).
+   expire, no streaks, nothing that decays except an overdue
+   building's factor, which the review restores (D2, D5).
 9. **What the player sees** follows [principle 13](../principles.md): a
    locked level shows how much knowledge it still needs; a building whose
    production a review would raise says so; a puzzle shows the rate its
@@ -426,7 +442,7 @@ goal; what its puzzles look like remains the open question of brainstorm 05.
   and the memory model ignores that (Prop. 8 condition 2). Its estimates
   correct through the scheduled reviews' observed outcomes.
 - **Production ordering on a short day.** Because a building's production
-  follows its own node's recall, a player who stops early may prefer the
+  follows its own node's m_i, a player who stops early may prefer the
   reviews of buildings with strong production over the planner's order.
   The size of that is the same kind of simulator measurement as Prop. 6.
 - **Engagement is not dominance.** Side play may bring a player back more
