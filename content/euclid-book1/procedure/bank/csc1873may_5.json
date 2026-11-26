@@ -1,0 +1,1608 @@
+{
+ "id": "csc1873may_5",
+ "family": "square_on_diagonal",
+ "item": "CSC-FA 1873-05 5",
+ "params": {
+  "Ax": 0.3,
+  "Ay": 0.55,
+  "Cx": 0.72,
+  "Cy": 0.4
+ },
+ "givens": {
+  "A": {
+   "pt": "A",
+   "at": [
+    0.3,
+    0.55
+   ]
+  },
+  "C": {
+   "pt": "C",
+   "at": [
+    0.72,
+    0.4
+   ]
+  },
+  "goal": [
+   "sq",
+   "ABCD"
+  ]
+ },
+ "traces": [
+  {
+   "method": "bisect_and_perpendicular",
+   "steps": [
+    {
+     "id": "s1",
+     "rule": "c.I10",
+     "inputs": [
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "pt": "O",
+      "at": [
+       0.51,
+       0.475
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:AO"
+        ],
+        [
+         "s:CO"
+        ]
+       ]
+      ]
+     },
+     "reason": "bisect AC at O"
+    },
+    {
+     "id": "s2",
+     "rule": "c.I1",
+     "inputs": [
+      "given:A",
+      "given:C"
+     ],
+     "result": {
+      "pt": "F",
+      "at": [
+       0.639903810568,
+       0.838730669589
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:AC"
+        ],
+        [
+         "s:AF"
+        ]
+       ],
+       [
+        "=",
+        [
+         "s:AC"
+        ],
+        [
+         "s:CF"
+        ]
+       ]
+      ]
+     },
+     "reason": "on AC describe the equilateral triangle AFC"
+    },
+    {
+     "id": "s3",
+     "rule": "g.join",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": {
+      "seg": "FO"
+     },
+     "reason": "join FO"
+    },
+    {
+     "id": "s4",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "result": [
+      "=",
+      [
+       "s:AF"
+      ],
+      [
+       "s:CF"
+      ]
+     ],
+     "reason": "FA and FC both equal AC, so FA equals FC"
+    },
+    {
+     "id": "s5",
+     "rule": "ax.common",
+     "inputs": [
+      "step:s2",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "s:FO"
+      ],
+      [
+       "s:FO"
+      ]
+     ],
+     "reason": "FO is common to the triangles AOF and COF"
+    },
+    {
+     "id": "s6",
+     "rule": "I.8",
+     "inputs": [
+      "step:s1#0",
+      "step:s5",
+      "step:s4"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AOF"
+      ],
+      [
+       "a:COF"
+      ]
+     ],
+     "reason": "AO, OF equal CO, OF, and the bases FA, FC are equal: the angles AOF and COF are equal"
+    },
+    {
+     "id": "s7",
+     "rule": "def.right",
+     "inputs": [
+      "step:s6",
+      "given:A",
+      "step:s1",
+      "given:C",
+      "step:s2"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "R"
+       ],
+       [
+        "a:AOF"
+       ]
+      ],
+      [
+       "=",
+       [
+        "R"
+       ],
+       [
+        "a:COF"
+       ]
+      ]
+     ],
+     "reason": "FO stands on AC making the adjacent angles equal, so each is a right angle"
+    },
+    {
+     "id": "s8",
+     "rule": "c.I3.on",
+     "inputs": [
+      "step:s2",
+      "step:s1",
+      "step:s1",
+      "given:A"
+     ],
+     "result": {
+      "pt": "B",
+      "at": [
+       0.585,
+       0.685
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:AO"
+        ],
+        [
+         "s:BO"
+        ]
+       ]
+      ]
+     },
+     "reason": "from OF cut off OB equal to OA"
+    },
+    {
+     "id": "s9",
+     "rule": "c.I3",
+     "inputs": [
+      "step:s2",
+      "step:s1",
+      "step:s1",
+      "given:A"
+     ],
+     "result": {
+      "pt": "D",
+      "at": [
+       0.435,
+       0.265
+      ],
+      "facts": [
+       [
+        "=",
+        [
+         "s:AO"
+        ],
+        [
+         "s:DO"
+        ]
+       ]
+      ]
+     },
+     "reason": "produce FO beyond O and cut off OD equal to OA"
+    },
+    {
+     "id": "s10",
+     "rule": "g.join",
+     "inputs": [
+      "given:A",
+      "step:s8"
+     ],
+     "result": {
+      "seg": "AB"
+     },
+     "reason": "join AB"
+    },
+    {
+     "id": "s11",
+     "rule": "g.join",
+     "inputs": [
+      "step:s8",
+      "given:C"
+     ],
+     "result": {
+      "seg": "BC"
+     },
+     "reason": "join BC"
+    },
+    {
+     "id": "s12",
+     "rule": "g.join",
+     "inputs": [
+      "given:C",
+      "step:s9"
+     ],
+     "result": {
+      "seg": "CD"
+     },
+     "reason": "join CD"
+    },
+    {
+     "id": "s13",
+     "rule": "g.join",
+     "inputs": [
+      "step:s9",
+      "given:A"
+     ],
+     "result": {
+      "seg": "AD"
+     },
+     "reason": "join DA"
+    },
+    {
+     "id": "s14",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s2",
+      "step:s1",
+      "given:A",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AOB"
+      ],
+      [
+       "a:AOF"
+      ]
+     ],
+     "reason": "B is on OF, so the angle AOB is the angle AOF"
+    },
+    {
+     "id": "s15",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s14",
+      "step:s7#0"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:AOB"
+      ]
+     ],
+     "reason": "so the angle AOB is a right angle"
+    },
+    {
+     "id": "s16",
+     "rule": "fig.same_angle",
+     "inputs": [
+      "step:s2",
+      "step:s1",
+      "given:C",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BOC"
+      ],
+      [
+       "a:COF"
+      ]
+     ],
+     "reason": "B is on OF, so the angle COB is the angle COF"
+    },
+    {
+     "id": "s17",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s16",
+      "step:s7#1"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BOC"
+      ]
+     ],
+     "reason": "so the angle COB is a right angle"
+    },
+    {
+     "id": "s18",
+     "rule": "I.13",
+     "inputs": [
+      "given:C",
+      "step:s1",
+      "step:s8",
+      "step:s9"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BOC",
+       "a:COD"
+      ]
+     ],
+     "reason": "CO stands on the straight line BD: the angles COB and COD together equal two right angles"
+    },
+    {
+     "id": "s19",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s18",
+      "step:s17"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:COD"
+      ]
+     ],
+     "reason": "the angle COB is a right angle"
+    },
+    {
+     "id": "s20",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s19"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:COD"
+      ]
+     ],
+     "reason": "take one right angle from both: the angle COD is a right angle"
+    },
+    {
+     "id": "s21",
+     "rule": "I.13",
+     "inputs": [
+      "given:A",
+      "step:s1",
+      "step:s8",
+      "step:s9"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:AOB",
+       "a:AOD"
+      ]
+     ],
+     "reason": "AO stands on the straight line BD: the angles AOB and AOD together equal two right angles"
+    },
+    {
+     "id": "s22",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s21",
+      "step:s15"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:AOD"
+      ]
+     ],
+     "reason": "the angle AOB is a right angle"
+    },
+    {
+     "id": "s23",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s22"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:AOD"
+      ]
+     ],
+     "reason": "take one right angle from both: the angle AOD is a right angle"
+    },
+    {
+     "id": "s24",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s8#0",
+      "step:s1#0"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BO"
+      ],
+      [
+       "s:CO"
+      ]
+     ],
+     "reason": "OB and OC both equal OA, so OB equals OC"
+    },
+    {
+     "id": "s25",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s9#0",
+      "step:s1#0"
+     ],
+     "result": [
+      "=",
+      [
+       "s:CO"
+      ],
+      [
+       "s:DO"
+      ]
+     ],
+     "reason": "OD and OC both equal OA, so OD equals OC"
+    },
+    {
+     "id": "s26",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s8#0",
+      "step:s9#0"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BO"
+      ],
+      [
+       "s:DO"
+      ]
+     ],
+     "reason": "OB and OD both equal OA, so OB equals OD"
+    },
+    {
+     "id": "s27",
+     "rule": "ax.common",
+     "inputs": [
+      "step:s1",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "s:BO"
+      ],
+      [
+       "s:BO"
+      ]
+     ],
+     "reason": "OB is common to the triangles AOB and COB"
+    },
+    {
+     "id": "s28",
+     "rule": "ax.common",
+     "inputs": [
+      "step:s1",
+      "given:C"
+     ],
+     "result": [
+      "=",
+      [
+       "s:CO"
+      ],
+      [
+       "s:CO"
+      ]
+     ],
+     "reason": "OC is common to the triangles BOC and DOC"
+    },
+    {
+     "id": "s29",
+     "rule": "ax.common",
+     "inputs": [
+      "step:s1",
+      "step:s9"
+     ],
+     "result": [
+      "=",
+      [
+       "s:DO"
+      ],
+      [
+       "s:DO"
+      ]
+     ],
+     "reason": "OD is common to the triangles COD and AOD"
+    },
+    {
+     "id": "s30",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s15",
+      "step:s17"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AOB"
+      ],
+      [
+       "a:BOC"
+      ]
+     ],
+     "reason": "both are right angles, so the angles AOB and COB are equal"
+    },
+    {
+     "id": "s31",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s17",
+      "step:s20"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BOC"
+      ],
+      [
+       "a:COD"
+      ]
+     ],
+     "reason": "both are right angles, so the angles BOC and DOC are equal"
+    },
+    {
+     "id": "s32",
+     "rule": "ax.trans",
+     "inputs": [
+      "step:s20",
+      "step:s23"
+     ],
+     "result": [
+      "=",
+      [
+       "a:AOD"
+      ],
+      [
+       "a:COD"
+      ]
+     ],
+     "reason": "both are right angles, so the angles COD and AOD are equal"
+    },
+    {
+     "id": "s33",
+     "rule": "I.4",
+     "inputs": [
+      "step:s1#0",
+      "step:s27",
+      "step:s30"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:AB"
+       ],
+       [
+        "s:BC"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BAO"
+       ],
+       [
+        "a:BCO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ABO"
+       ],
+       [
+        "a:CBO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ABO"
+       ],
+       [
+        "t:BCO"
+       ]
+      ]
+     ],
+     "reason": "AO, OB equal CO, OB and contain equal angles: AB equals CB"
+    },
+    {
+     "id": "s34",
+     "rule": "I.4",
+     "inputs": [
+      "step:s26",
+      "step:s28",
+      "step:s31"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:BC"
+       ],
+       [
+        "s:CD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:CBO"
+       ],
+       [
+        "a:CDO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:BCO"
+       ],
+       [
+        "a:DCO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:BCO"
+       ],
+       [
+        "t:CDO"
+       ]
+      ]
+     ],
+     "reason": "BO, OC equal DO, OC and contain equal angles: BC equals DC"
+    },
+    {
+     "id": "s35",
+     "rule": "I.4",
+     "inputs": [
+      "step:s1#0",
+      "step:s29",
+      "step:s32"
+     ],
+     "result": [
+      [
+       "=",
+       [
+        "s:AD"
+       ],
+       [
+        "s:CD"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:DAO"
+       ],
+       [
+        "a:DCO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "a:ADO"
+       ],
+       [
+        "a:CDO"
+       ]
+      ],
+      [
+       "=",
+       [
+        "t:ADO"
+       ],
+       [
+        "t:CDO"
+       ]
+      ]
+     ],
+     "reason": "CO, OD equal AO, OD and contain equal angles: CD equals AD"
+    },
+    {
+     "id": "s36",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:A",
+      "step:s1",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABO",
+       "a:AOB",
+       "a:BAO"
+      ]
+     ],
+     "reason": "the three angles of the triangle AOB together equal two right angles"
+    },
+    {
+     "id": "s37",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s36",
+      "step:s15"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:ABO",
+       "a:BAO"
+      ]
+     ],
+     "reason": "the angle AOB is a right angle"
+    },
+    {
+     "id": "s38",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s37"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ABO",
+       "a:BAO"
+      ]
+     ],
+     "reason": "take one right angle from both: the angles OAB and OBA together make one right angle"
+    },
+    {
+     "id": "s39",
+     "rule": "I.5",
+     "inputs": [
+      "step:s8#0"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABO"
+      ],
+      [
+       "a:BAO"
+      ]
+     ],
+     "reason": "OA equals OB, so the angles OAB and OBA at the base are equal"
+    },
+    {
+     "id": "s40",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s38",
+      "step:s39"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ABO",
+       "a:ABO"
+      ]
+     ],
+     "reason": "put the angle OBA for its equal OAB"
+    },
+    {
+     "id": "s41",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s38",
+      "step:s39"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BAO",
+       "a:BAO"
+      ]
+     ],
+     "reason": "put the angle OAB for its equal OBA"
+    },
+    {
+     "id": "s42",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:C",
+      "step:s1",
+      "step:s8"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BCO",
+       "a:BOC",
+       "a:CBO"
+      ]
+     ],
+     "reason": "the three angles of the triangle COB together equal two right angles"
+    },
+    {
+     "id": "s43",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s42",
+      "step:s17"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:BCO",
+       "a:CBO"
+      ]
+     ],
+     "reason": "the angle COB is a right angle"
+    },
+    {
+     "id": "s44",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s43"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BCO",
+       "a:CBO"
+      ]
+     ],
+     "reason": "take one right angle from both: the angles OCB and OBC together make one right angle"
+    },
+    {
+     "id": "s45",
+     "rule": "I.5",
+     "inputs": [
+      "step:s24"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCO"
+      ],
+      [
+       "a:CBO"
+      ]
+     ],
+     "reason": "OC equals OB, so the angles OCB and OBC at the base are equal"
+    },
+    {
+     "id": "s46",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s44",
+      "step:s45"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:CBO",
+       "a:CBO"
+      ]
+     ],
+     "reason": "put the angle OBC for its equal OCB"
+    },
+    {
+     "id": "s47",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s44",
+      "step:s45"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BCO",
+       "a:BCO"
+      ]
+     ],
+     "reason": "put the angle OCB for its equal OBC"
+    },
+    {
+     "id": "s48",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:C",
+      "step:s1",
+      "step:s9"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:CDO",
+       "a:COD",
+       "a:DCO"
+      ]
+     ],
+     "reason": "the three angles of the triangle COD together equal two right angles"
+    },
+    {
+     "id": "s49",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s48",
+      "step:s20"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:CDO",
+       "a:DCO"
+      ]
+     ],
+     "reason": "the angle COD is a right angle"
+    },
+    {
+     "id": "s50",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s49"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:CDO",
+       "a:DCO"
+      ]
+     ],
+     "reason": "take one right angle from both: the angles OCD and ODC together make one right angle"
+    },
+    {
+     "id": "s51",
+     "rule": "I.5",
+     "inputs": [
+      "step:s25"
+     ],
+     "result": [
+      "=",
+      [
+       "a:CDO"
+      ],
+      [
+       "a:DCO"
+      ]
+     ],
+     "reason": "OC equals OD, so the angles OCD and ODC at the base are equal"
+    },
+    {
+     "id": "s52",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s50",
+      "step:s51"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:CDO",
+       "a:CDO"
+      ]
+     ],
+     "reason": "put the angle ODC for its equal OCD"
+    },
+    {
+     "id": "s53",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s50",
+      "step:s51"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:DCO",
+       "a:DCO"
+      ]
+     ],
+     "reason": "put the angle OCD for its equal ODC"
+    },
+    {
+     "id": "s54",
+     "rule": "I.32.sum",
+     "inputs": [
+      "given:A",
+      "step:s1",
+      "step:s9"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ADO",
+       "a:AOD",
+       "a:DAO"
+      ]
+     ],
+     "reason": "the three angles of the triangle AOD together equal two right angles"
+    },
+    {
+     "id": "s55",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s54",
+      "step:s23"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "R",
+       "a:ADO",
+       "a:DAO"
+      ]
+     ],
+     "reason": "the angle AOD is a right angle"
+    },
+    {
+     "id": "s56",
+     "rule": "ax.cancel",
+     "inputs": [
+      "step:s55"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ADO",
+       "a:DAO"
+      ]
+     ],
+     "reason": "take one right angle from both: the angles OAD and ODA together make one right angle"
+    },
+    {
+     "id": "s57",
+     "rule": "I.5",
+     "inputs": [
+      "step:s9#0"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ADO"
+      ],
+      [
+       "a:DAO"
+      ]
+     ],
+     "reason": "OA equals OD, so the angles OAD and ODA at the base are equal"
+    },
+    {
+     "id": "s58",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s56",
+      "step:s57"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ADO",
+       "a:ADO"
+      ]
+     ],
+     "reason": "put the angle ODA for its equal OAD"
+    },
+    {
+     "id": "s59",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s56",
+      "step:s57"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:DAO",
+       "a:DAO"
+      ]
+     ],
+     "reason": "put the angle OAD for its equal ODA"
+    },
+    {
+     "id": "s60",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "step:s9",
+      "given:A",
+      "step:s8",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BAD"
+      ],
+      [
+       "a:BAO",
+       "a:DAO"
+      ]
+     ],
+     "reason": "O lies inside the angle DAB, so that angle is made up of DAO and OAB"
+    },
+    {
+     "id": "s61",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s59",
+      "step:s41"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BAO",
+       "a:BAO",
+       "a:DAO",
+       "a:DAO"
+      ]
+     ],
+     "reason": "twice OAD and twice OAB together make two right angles"
+    },
+    {
+     "id": "s62",
+     "rule": "ax.halves",
+     "inputs": [
+      "step:s61"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BAO",
+       "a:DAO"
+      ]
+     ],
+     "reason": "halving: the angles OAD and OAB together make one right angle"
+    },
+    {
+     "id": "s63",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s60",
+      "step:s62"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BAD"
+      ]
+     ],
+     "reason": "so the angle DAB is a right angle"
+    },
+    {
+     "id": "s64",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:A",
+      "step:s8",
+      "given:C",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ABC"
+      ],
+      [
+       "a:ABO",
+       "a:CBO"
+      ]
+     ],
+     "reason": "O lies inside the angle ABC, so that angle is made up of ABO and OBC"
+    },
+    {
+     "id": "s65",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s40",
+      "step:s46"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ABO",
+       "a:ABO",
+       "a:CBO",
+       "a:CBO"
+      ]
+     ],
+     "reason": "twice OBA and twice OBC together make two right angles"
+    },
+    {
+     "id": "s66",
+     "rule": "ax.halves",
+     "inputs": [
+      "step:s65"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ABO",
+       "a:CBO"
+      ]
+     ],
+     "reason": "halving: the angles OBA and OBC together make one right angle"
+    },
+    {
+     "id": "s67",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s64",
+      "step:s66"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ABC"
+      ]
+     ],
+     "reason": "so the angle ABC is a right angle"
+    },
+    {
+     "id": "s68",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "step:s8",
+      "given:C",
+      "step:s9",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:BCD"
+      ],
+      [
+       "a:BCO",
+       "a:DCO"
+      ]
+     ],
+     "reason": "O lies inside the angle BCD, so that angle is made up of BCO and OCD"
+    },
+    {
+     "id": "s69",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s47",
+      "step:s53"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:BCO",
+       "a:BCO",
+       "a:DCO",
+       "a:DCO"
+      ]
+     ],
+     "reason": "twice OCB and twice OCD together make two right angles"
+    },
+    {
+     "id": "s70",
+     "rule": "ax.halves",
+     "inputs": [
+      "step:s69"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BCO",
+       "a:DCO"
+      ]
+     ],
+     "reason": "halving: the angles OCB and OCD together make one right angle"
+    },
+    {
+     "id": "s71",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s68",
+      "step:s70"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:BCD"
+      ]
+     ],
+     "reason": "so the angle BCD is a right angle"
+    },
+    {
+     "id": "s72",
+     "rule": "fig.ang_sum",
+     "inputs": [
+      "given:C",
+      "step:s9",
+      "given:A",
+      "step:s1"
+     ],
+     "result": [
+      "=",
+      [
+       "a:ADC"
+      ],
+      [
+       "a:ADO",
+       "a:CDO"
+      ]
+     ],
+     "reason": "O lies inside the angle CDA, so that angle is made up of CDO and ODA"
+    },
+    {
+     "id": "s73",
+     "rule": "ax.add",
+     "inputs": [
+      "step:s52",
+      "step:s58"
+     ],
+     "result": [
+      "=",
+      [
+       "R",
+       "R"
+      ],
+      [
+       "a:ADO",
+       "a:ADO",
+       "a:CDO",
+       "a:CDO"
+      ]
+     ],
+     "reason": "twice ODC and twice ODA together make two right angles"
+    },
+    {
+     "id": "s74",
+     "rule": "ax.halves",
+     "inputs": [
+      "step:s73"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ADO",
+       "a:CDO"
+      ]
+     ],
+     "reason": "halving: the angles ODC and ODA together make one right angle"
+    },
+    {
+     "id": "s75",
+     "rule": "ax.subst",
+     "inputs": [
+      "step:s72",
+      "step:s74"
+     ],
+     "result": [
+      "=",
+      [
+       "R"
+      ],
+      [
+       "a:ADC"
+      ]
+     ],
+     "reason": "so the angle CDA is a right angle"
+    },
+    {
+     "id": "s76",
+     "rule": "def.square_from",
+     "inputs": [
+      "given:A",
+      "step:s8",
+      "given:C",
+      "step:s9",
+      "step:s33",
+      "step:s34",
+      "step:s35",
+      "step:s63",
+      "step:s67",
+      "step:s71",
+      "step:s75"
+     ],
+     "result": [
+      "sq",
+      "ABCD"
+     ],
+     "reason": "ABCD has its four sides equal and its four angles right angles, so it is a square on the diagonal AC"
+    }
+   ]
+  }
+ ]
+}

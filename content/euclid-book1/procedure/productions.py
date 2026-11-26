@@ -431,28 +431,38 @@ def _msub(a, b):
     return a
 
 
-def _add(v):
-    """Axiom 2: if equals be added to equals, the wholes are equal."""
+def _add_options(v):
+    """Axiom 2: if equals be added to equals, the wholes are equal. Either side
+    of the second equality may be added to either side of the first, so the
+    learner says which by the result written; every pairing is an option."""
     f, g = one_fact(v[0]), one_fact(v[1])
     a, b = eq_sides(f)
     c, d = eq_sides(g)
-    return eq(a + c, b + d)
+    opts = []
+    for x, y in ((c, d), (d, c)):
+        r = eq(a + x, b + y)
+        if r not in opts:
+            opts.append(r)
+    return opts
 
 
-def _subtract(v):
+def _subtract_options(v):
     """Axiom 3: if equals be taken from equals, the remainders are equal.
-    The first fact is the wholes, the second the parts taken away."""
+    The first fact is the wholes, the second the parts taken away; every way
+    of taking the parts from the wholes is an option."""
     f, g = one_fact(v[0]), one_fact(v[1])
     a, b = eq_sides(f)
     c, d = eq_sides(g)
+    opts = []
     for x, y in ((c, d), (d, c)):
         try:
             ra, rb = _msub(a, x), _msub(b, y)
         except ValueError:
             continue
-        if ra and rb:
-            return eq(ra, rb)
-    raise AssertionError("the parts are not in the wholes")
+        if ra and rb and eq(ra, rb) not in opts:
+            opts.append(eq(ra, rb))
+    assert opts, "the parts are not in the wholes"
+    return opts
 
 
 def _halves(v):
@@ -550,8 +560,9 @@ def _ineq_sub(v):
 
 
 reg("ax.trans", "infer", arity=2, run=_trans)
-reg("ax.add", "infer", arity=2, run=_add)
-reg("ax.subtract", "infer", arity=2, run=_subtract)
+reg("ax.add", "infer", arity=2, options=_add_options, check=lambda v, r: r in _add_options(v))
+reg("ax.subtract", "infer", arity=2, options=_subtract_options,
+    check=lambda v, r: r in _subtract_options(v))
 reg("ax.halves", "infer", arity=1, run=_halves)
 reg("ax.doubles", "infer", arity=1, run=_doubles)
 reg("ax.subst", "infer", arity=2, options=_subst_options,
@@ -1056,11 +1067,12 @@ def _I37_38(v):
     """I.37/I.38: triangles on equal bases (or the same base) in one straight line
     and between the same parallels are equal. Inputs: the bases' equality (or
     None for one base), the parallel, the bases' ends X1, Y1, X2, Y2, the vertices
-    V1, V2. The parallel must be the base line and a line through both vertices."""
+    V1, V2, then any points the parallel is written with that are not among them.
+    The parallel must be the base line and a line through both vertices."""
     fb, fp = one_fact(v[0]), one_fact(v[1])
-    x1, y1, x2, y2, v1, v2 = v[2:]
+    x1, y1, x2, y2, v1, v2 = v[2:8]
     m = coords(v)
-    X1, Y1, X2, Y2, V1, V2 = names(v[2:])
+    X1, Y1, X2, Y2, V1, V2 = names(v[2:8])
     for p_ in (x2, y2):
         assert collinear(xy(x1), xy(y1), xy(p_))
     assert fp[0] == "par"
@@ -1145,8 +1157,8 @@ reg("I.17", "infer", arity=3, run=_I17)
 reg("I.28.ext", "infer", arity=8, run=_I28_ext)
 reg("I.29.ext", "infer", arity=None, run=_I29_ext)
 reg("I.32.quad", "infer", arity=4, run=_I32_quad)
-reg("I.37", "infer", arity=8, run=_I37_38)
-reg("I.38", "infer", arity=8, run=_I37_38)
+reg("I.37", "infer", arity=None, run=_I37_38)
+reg("I.38", "infer", arity=None, run=_I37_38)
 reg("I.39", "infer", arity=8, run=_I39_40)
 reg("I.40", "infer", arity=8, run=_I39_40)
 reg("ax.common", "infer", arity=None, run=_common)
@@ -1209,16 +1221,33 @@ def _want_I31_meet(v, n):
     return at, [par(p["pt"] + n, a["pt"] + b["pt"])]
 
 
-def _want_I3(v, n):
-    """I.3: from AB produced beyond B (or from AB itself) cut off BX equal to CD:
-    inputs A, B (the ray from B away from A, or towards A with 'on'), C, D."""
-    a, b, c, d = v[:4]
-    towards = len(v) > 4
+def _want_I3(v, n, towards=False):
+    """I.3: from the straight line AB produced beyond B cut off BX equal to CD
+    (c.I3), or from B along BA cut off BX equal to CD (c.I3.on, BA the greater).
+    Inputs A, B, C, D."""
+    a, b, c, d = v
     L = dist(xy(c), xy(d))
     u = sub(xy(b), xy(a)) if not towards else sub(xy(a), xy(b))
     k = L / (dot(u, u) ** 0.5)
+    if towards:
+        assert k < 1, "I.3 cuts the less from the greater"
     at = (b["at"][0] + k * u[0], b["at"][1] + k * u[1])
     return at, [eq([seg(b["pt"], n)], [seg(c["pt"], d["pt"])])]
+
+
+def _want_I3_on(v, n):
+    return _want_I3(v, n, towards=True)
+
+
+def _want_I1(v, n):
+    """I.1: on the straight line AB describe an equilateral triangle; the new
+    vertex lies to the left of the direction A to B."""
+    a, b = v
+    A, B = xy(a), xy(b)
+    u = sub(B, A)
+    k = 3 ** 0.5 / 2
+    at = ((A[0] + B[0]) / 2 - k * u[1], (A[1] + B[1]) / 2 + k * u[0])
+    return at, [eq([seg(a["pt"], n)], [seg(a["pt"], b["pt"])]), eq([seg(b["pt"], n)], [seg(a["pt"], b["pt"])])]
 
 
 def _want_I11_meet(v, n):
@@ -1237,12 +1266,15 @@ def _want_I11_meet(v, n):
     return at, [eq([ang(other, m_["pt"], n)], ["R"])]
 
 
-WANT = {"c.I10": _want_I10, "c.I12": _want_I12, "c.I31": _want_I31_meet, "c.I3": _want_I3, "c.I11": _want_I11_meet}
+WANT = {"c.I10": _want_I10, "c.I12": _want_I12, "c.I31": _want_I31_meet, "c.I3": _want_I3,
+        "c.I3.on": _want_I3_on, "c.I11": _want_I11_meet, "c.I1": _want_I1}
 
 reg("c.I10", "execute", arity=2, check=lambda v, r: _tool_point(v, r, _want_I10))
 reg("c.I12", "execute", arity=3, check=lambda v, r: _tool_point(v, r, _want_I12))
 reg("c.I31", "execute", arity=5, check=lambda v, r: _tool_point(v, r, _want_I31_meet))
-reg("c.I3", "execute", arity=None, check=lambda v, r: _tool_point(v, r, _want_I3))
+reg("c.I3", "execute", arity=4, check=lambda v, r: _tool_point(v, r, _want_I3))
+reg("c.I3.on", "execute", arity=4, check=lambda v, r: _tool_point(v, r, _want_I3_on))
+reg("c.I1", "execute", arity=2, check=lambda v, r: _tool_point(v, r, _want_I1))
 reg("c.I11", "execute", arity=5, check=lambda v, r: _tool_point(v, r, _want_I11_meet))
 
 

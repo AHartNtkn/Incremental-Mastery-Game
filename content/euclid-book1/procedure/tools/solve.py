@@ -320,9 +320,10 @@ def square_parallel(params):
     s1 = t.step("def.square", [h], "a square has all its angles right angles: DAB is right", result=eq([ang("D", "A", "B")], ["R"]))
     s2 = t.step("def.square", [h], "ABC is right", result=eq([ang("A", "B", "C")], ["R"]))
     s3 = t.step("def.square", [h], "BCD is right", result=eq([ang("B", "C", "D")], ["R"]))
-    s4 = t.step("ax.add", [s1, s2], "so the angles DAB and ABC together make two right angles")
+    s4 = t.step("ax.add", [s1, s2], "so the angles DAB and ABC together make two right angles",
+                result=eq(["R", "R"], [ang("A", "B", "C"), ang("B", "A", "D")]))
     s5 = t.step("I.28.int", [s4, A, D, B, C, A, B], "AB falls on AD and BC making the interior angles on one side equal to two right angles, so AD is parallel to BC")
-    s6 = t.step("ax.add", [s2, s3], "the angles ABC and BCD together make two right angles")
+    s6 = t.step("ax.add", [s2, s3], "the angles ABC and BCD together make two right angles", side=["R", "R"])
     s7 = t.step("I.28.int", [s6, B, A, C, D, B, C], "BC falls on BA and CD making the interior angles on one side equal to two right angles, so AB is parallel to DC")
     t.step("g.state", [s7, s5], "both pairs of opposite sides are parallel")
     return g, [("interior_angles", t)]
@@ -495,6 +496,168 @@ def quad_bisectors(params):
 
 # ---------------------------------------------------------------- driver
 
+# ---------------------------------------------------------------- square_on_diagonal
+
+def _right_isosceles_halves(t, O, Xr, Vr, X, V, eqOX_OV, right_XOV):
+    """In the triangle XOV with OX = OV and the angle XOV right, each base angle
+    taken twice makes a right angle. Returns (OVX twice = R, OXV twice = R)."""
+    s1 = t.step("I.32.sum", [Xr, O, Vr], f"the three angles of the triangle {X}O{V} together equal two right angles")
+    s2 = t.step("ax.subst", [s1, right_XOV], f"the angle {X}O{V} is a right angle", out=ang(X, "O", V))
+    s3 = t.step("ax.cancel", [s2], f"take one right angle from both: the angles O{X}{V} and O{V}{X} together make one right angle")
+    s4 = t.step("I.5", [eqOX_OV], f"O{X} equals O{V}, so the angles O{X}{V} and O{V}{X} at the base are equal")
+    s5 = t.step("ax.subst", [s3, s4], f"put the angle O{V}{X} for its equal O{X}{V}", out=ang("O", X, V))
+    s6 = t.step("ax.subst", [s3, s4], f"put the angle O{X}{V} for its equal O{V}{X}", out=ang("O", V, X))
+    return s5, s6
+
+
+@solver("square_on_diagonal")
+def square_on_diagonal(params):
+    g = {k: pt(k, params[k + "x"], params[k + "y"]) for k in "AC"}
+    g.update(goal=["sq", P.fig_name("sq", "ABCD")])
+    t, (A, C) = setup(g, "A", "C")
+    O = t.tool("c.I10", [A, C], "O", "bisect AC at O")
+    eAO = pick(O, eq([seg("A", "O")], [seg("O", "C")]))
+    F = t.tool("c.I1", [A, C], "F", "on AC describe the equilateral triangle AFC")
+    t.step("g.join", [F, O], "join FO")
+    s4 = t.step("ax.trans", [pick(F, eq([seg("A", "F")], [seg("A", "C")])), pick(F, eq([seg("C", "F")], [seg("A", "C")]))],
+                "FA and FC both equal AC, so FA equals FC")
+    s5 = t.step("ax.common", [F, O], "FO is common to the triangles AOF and COF")
+    s6 = t.step("I.8", [eAO, s5, s4], "AO, OF equal CO, OF, and the bases FA, FC are equal: the angles AOF and COF are equal")
+    s7 = t.step("def.right", [s6, A, O, C, F], "FO stands on AC making the adjacent angles equal, so each is a right angle")
+    B = t.tool("c.I3.on", [F, O, O, A], "B", "from OF cut off OB equal to OA")
+    D = t.tool("c.I3", [F, O, O, A], "D", "produce FO beyond O and cut off OD equal to OA")
+    for a, b in ("AB", "BC", "CD", "DA"):
+        t.step("g.join", [t.g(a) if a in "AC" else {"B": B, "D": D}[a], t.g(b) if b in "AC" else {"B": B, "D": D}[b]], f"join {a}{b}")
+    eOB = pick(B, eq([seg("O", "B")], [seg("A", "O")]))
+    eOD = pick(D, eq([seg("O", "D")], [seg("A", "O")]))
+    # the four angles at O
+    rAOF, rCOF = pick(s7, eq([ang("A", "O", "F")], ["R"])), pick(s7, eq([ang("C", "O", "F")], ["R"]))
+    a1 = t.step("fig.same_angle", [F, O, A, B], "B is on OF, so the angle AOB is the angle AOF")
+    rAOB = t.step("ax.trans", [a1, rAOF], "so the angle AOB is a right angle")
+    a2 = t.step("fig.same_angle", [F, O, C, B], "B is on OF, so the angle COB is the angle COF")
+    rCOB = t.step("ax.trans", [a2, rCOF], "so the angle COB is a right angle")
+    a3 = t.step("I.13", [C, O, B, D], "CO stands on the straight line BD: the angles COB and COD together equal two right angles")
+    a4 = t.step("ax.subst", [a3, rCOB], "the angle COB is a right angle", out=ang("B", "O", "C"))
+    rCOD = t.step("ax.cancel", [a4], "take one right angle from both: the angle COD is a right angle")
+    a5 = t.step("I.13", [A, O, B, D], "AO stands on the straight line BD: the angles AOB and AOD together equal two right angles")
+    a6 = t.step("ax.subst", [a5, rAOB], "the angle AOB is a right angle", out=ang("A", "O", "B"))
+    rAOD = t.step("ax.cancel", [a6], "take one right angle from both: the angle AOD is a right angle")
+    # the four sides
+    eOB_OC = t.step("ax.trans", [eOB, eAO], "OB and OC both equal OA, so OB equals OC")
+    eOD_OC = t.step("ax.trans", [eOD, eAO], "OD and OC both equal OA, so OD equals OC")
+    eOB_OD = t.step("ax.trans", [eOB, eOD], "OB and OD both equal OA, so OB equals OD")
+    cOB = t.step("ax.common", [O, B], "OB is common to the triangles AOB and COB")
+    cOC = t.step("ax.common", [O, C], "OC is common to the triangles BOC and DOC")
+    cOD = t.step("ax.common", [O, D], "OD is common to the triangles COD and AOD")
+    q1 = t.step("ax.trans", [rAOB, rCOB], "both are right angles, so the angles AOB and COB are equal")
+    q2 = t.step("ax.trans", [rCOB, rCOD], "both are right angles, so the angles BOC and DOC are equal")
+    q3 = t.step("ax.trans", [rCOD, rAOD], "both are right angles, so the angles COD and AOD are equal")
+    k1 = t.step("I.4", [eAO, cOB, q1], "AO, OB equal CO, OB and contain equal angles: AB equals CB")
+    k2 = t.step("I.4", [eOB_OD, cOC, q2], "BO, OC equal DO, OC and contain equal angles: BC equals DC")
+    k3 = t.step("I.4", [eAO, cOD, q3], "CO, OD equal AO, OD and contain equal angles: CD equals AD")
+    # the four angles of ABCD
+    eOA_OB = eOB
+    h = {}
+    for X, V, e, r in (("A", "B", eOB, rAOB), ("C", "B", eOB_OC, rCOB), ("C", "D", eOD_OC, rCOD), ("A", "D", eOD, rAOD)):
+        h[(X, V)], h[(V, X)] = _right_isosceles_halves(t, O, t.g(X), {"B": B, "D": D}[V], X, V, e, r)
+    pts = {"A": A, "B": B, "C": C, "D": D}
+    rights = []
+    for X, V, Y in (("D", "A", "B"), ("A", "B", "C"), ("B", "C", "D"), ("C", "D", "A")):
+        w = t.step("fig.ang_sum", [pts[X], pts[V], pts[Y], O], f"O lies inside the angle {X}{V}{Y}, so that angle is made up of {X}{V}O and O{V}{Y}")
+        s_ = t.step("ax.add", [h[(X, V)], h[(Y, V)]], f"twice O{V}{X} and twice O{V}{Y} together make two right angles", side=["R", "R"])
+        hh = t.step("ax.halves", [s_], f"halving: the angles O{V}{X} and O{V}{Y} together make one right angle")
+        rights.append(t.step("ax.subst", [w, hh], f"so the angle {X}{V}{Y} is a right angle"))
+    t.step("def.square_from", [A, B, C, D, k1, k2, k3, *rights],
+           "ABCD has its four sides equal and its four angles right angles, so it is a square on the diagonal AC")
+    return g, [("bisect_and_perpendicular", t)]
+
+
+# ---------------------------------------------------------------- isosceles_perpendiculars_sum
+
+def _foot(p, a, b):
+    d = (b[0] - a[0], b[1] - a[1])
+    k = ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2)
+    return (a[0] + k * d[0], a[1] + k * d[1])
+
+
+@solver("isosceles_perpendiculars_sum")
+def isosceles_perps(params):
+    b, th, r, turn = params["base"], math.radians(params["base_angle_deg"]), params["AD_over_AB"], params["turn_deg"]
+    A0, B0, C0 = (0, 0), (b, 0), (b / 2, b / 2 * math.tan(th))
+    D0 = (r * b, 0)
+    g = place([("A", A0), ("B", B0), ("C", C0), ("D", D0), ("E", _foot(D0, A0, C0)), ("F", _foot(D0, B0, C0))], turn)
+    g.update(segs("AB", "BC", "CA", "DE", "DF"))
+    g.update(h1=eq([seg("C", "A")], [seg("C", "B")]), h2=eq([ang("D", "E", "A")], ["R"]), h3=eq([ang("D", "F", "B")], ["R"]),
+             goal=eq([seg("A", "G")], [seg("D", "E"), seg("D", "F")]))
+    t, (A, B, C, D, Ee, F) = setup(g, "A", "B", "C", "D", "E", "F")
+    G = t.tool("c.I12", [A, B, C], "G", "from A let fall AG perpendicular to BC")
+    H = t.tool("c.I31", [D, B, C, A, G], "H", "through D draw DH parallel to BC, meeting AG at H")
+    pDH = pick(H, P.par("DH", "BC"))
+    rAGB = pick(G, eq([ang("A", "G", "B")], ["R"]))
+    # DE equals AH (I.26)
+    x1 = t.step("I.29.ext", [pDH, H, D, C, B, H, G, A], "AG falls on the parallels DH and BC: the exterior angle AHD equals the interior opposite angle HGB")
+    x2 = t.step("fig.same_angle", [A, G, B, H], "H is on GA, so the angle HGB is the angle AGB")
+    x3 = t.step("ax.trans", [x1, x2], "so the angle AHD equals the angle AGB")
+    rAHD = t.step("ax.trans", [x3, rAGB], "the angle AGB is right, so the angle AHD is right")
+    e1 = t.step("ax.trans", [t.g("h2"), rAHD], "both are right angles, so the angles DEA and AHD are equal")
+    y1 = t.step("I.29.ext", [pDH, D, H, B, C, D, B, A], "AB falls on the parallels DH and BC: the exterior angle ADH equals the interior opposite angle DBC")
+    y2 = t.step("fig.same_angle", [A, B, C, D], "D is on BA, so the angle DBC is the angle ABC")
+    y3 = t.step("I.5", [t.g("h1")], "CA equals CB, so the angles CAB and CBA at the base are equal")
+    y4 = t.step("fig.same_angle", [B, A, C, D], "D is on AB, so the angle DAC is the angle BAC")
+    y5 = t.step("fig.same_angle", [C, A, D, Ee], "E is on AC, so the angle DAE is the angle DAC")
+    y6 = t.step("ax.trans", [y1, y2], "so the angle ADH equals the angle ABC")
+    y7 = t.step("ax.trans", [y6, y3], "and so equals the angle CAB")
+    y8 = t.step("ax.trans", [y7, y4], "and so equals the angle DAC")
+    e2 = t.step("ax.trans", [y8, y5], "and so equals the angle DAE")
+    k1 = t.step("I.26", [e1, e2, t.step("ax.common", [A, D], "AD is common to the triangles DEA and AHD"), D, Ee, A, A, H, D],
+                "the triangles DEA and AHD have two angles equal and the side AD, opposite equal angles, common: DE equals AH")
+    eDE_AH = pick(k1, eq([seg("D", "E")], [seg("A", "H")]))
+    # HG equals DF (I.34)
+    z1 = t.step("fig.same_angle", [A, G, F, H], "H is on GA, so the angle HGF is the angle AGF")
+    z2 = t.step("fig.same_angle", [B, G, A, F], "F is on GB, so the angle AGF is the angle AGB")
+    z3 = t.step("ax.trans", [z1, z2], "so the angle HGF equals the angle AGB")
+    rHGF = t.step("ax.trans", [z3, rAGB], "and is a right angle")
+    z5 = t.step("I.13", [D, F, G, B], "DF stands on the straight line GB: the angles DFG and DFB together equal two right angles")
+    z6 = t.step("ax.subst", [z5, t.g("h3")], "the angle DFB is a right angle", out=ang("D", "F", "B"))
+    rDFG = t.step("ax.cancel", [z6], "take one right angle from both: the angle DFG is a right angle")
+    z8 = t.step("ax.add", [rHGF, rDFG], "the interior angles HGF and GFD together make two right angles", side=["R", "R"])
+    pAH_FD = t.step("I.28.int", [z8, A, H, F, D, G, F], "so AG is parallel to FD")
+    pg = t.step("def.parallelogram_from", [D, H, G, F, pDH, pAH_FD, B, C, A], "DHGF has its opposite sides parallel, so it is a parallelogram")
+    k2 = t.step("I.34", [pg], "the opposite sides of the parallelogram DHGF are equal")
+    eHG_DF = pick(k2, eq([seg("G", "H")], [seg("D", "F")]))
+    w1 = t.step("fig.seg_sum", [A, H, G], "H is on AG, so AG is made up of AH and HG")
+    w2 = t.step("ax.subst", [w1, eDE_AH], "put DE for its equal AH", out=seg("A", "H"))
+    t.step("ax.subst", [w2, eHG_DF], "put DF for its equal HG: AG equals DE and DF together", out=seg("G", "H"))
+    return g, [("parallel_through_foot", t)]
+
+
+# ---------------------------------------------------------------- trapezium_midline_halves
+
+@solver("trapezium_midline_halves")
+def trapezium_midline(params):
+    ab, cd, h, sh, turn = params["AB"], params["CD"], params["height"], params["shift"], params["turn_deg"]
+    g = place([("A", (0, 0)), ("B", (ab, 0)), ("C", (sh + cd, h)), ("D", (sh, h))], turn)
+    g.update(segs("AB", "BC", "CD", "DA"))
+    g.update(h1=P.par("AB", "CD"), goal=eq([P.quad("A", "M", "N", "D")], [P.quad("M", "B", "C", "N")]))
+    t, (A, B, C, D) = setup(g, "A", "B", "C", "D")
+    M = t.tool("c.I10", [A, B], "M", "bisect AB at M")
+    N = t.tool("c.I10", [D, C], "N", "bisect DC at N")
+    t.step("g.join", [M, N], "join MN")
+    t.step("g.join", [M, D], "join MD, a diagonal of AMND")
+    t.step("g.join", [M, C], "join MC, a diagonal of MBCN")
+    s1 = t.step("I.38", [pick(M, eq([seg("A", "M")], [seg("B", "M")])), t.g("h1"), A, M, M, B, D, C],
+                "AM equals MB on the straight line AB, and D, C are on its parallel: the triangles AMD and MBC are equal")
+    s2 = t.step("I.38", [pick(N, eq([seg("D", "N")], [seg("C", "N")])), t.g("h1"), D, N, N, C, M, M, A, B],
+                "DN equals NC on the straight line DC, and M is on its parallel: the triangles DNM and NCM are equal")
+    s3 = t.step("ax.add", [s1, s2], "add the equals: AMD and DNM together equal MBC and NCM together",
+                side=[tri("A", "M", "D"), tri("D", "N", "M")])
+    s4 = t.step("fig.area_split", [A, M, N, D, M, D], "MD divides AMND into the triangles AMD and MND")
+    s5 = t.step("fig.area_split", [M, B, C, N, M, C], "MC divides MBCN into the triangles MBC and MCN")
+    s6 = t.step("ax.subst", [s3, s4], "AMD and MND together make AMND")
+    t.step("ax.subst", [s6, s5], "MBC and MCN together make MBCN: AMND equals MBCN")
+    return g, [("equal_triangles", t)]
+
+
 def main():
     dom = HERE.parent / "domain"
     fams = {f["id"]: f for f in json.loads((dom / "families.json").read_text())}
@@ -508,6 +671,9 @@ def main():
             print("no solver yet:", fid)
             continue
         givens, traces = SOLVERS[fid](spec["params"])
+        for m, t in traces:
+            last = t.steps[-1]["result"]
+            assert P.CHECKERS[fams[fid]["checker"]](givens, spec["params"], last), f"{qid} {m}: the last step does not state the goal"
         q = {"id": qid, "family": fid, "item": spec["item"], "params": spec["params"], "givens": givens,
              "traces": [{"method": m, "steps": t.steps} for m, t in traces]}
         (outdir / f"{qid}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")

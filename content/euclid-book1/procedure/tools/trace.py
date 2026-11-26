@@ -43,7 +43,7 @@ class Trace:
     def g(self, name):
         return Ref(f"given:{name}", self.givens[name])
 
-    def step(self, rule, inputs, reason, result=None, decision=None, out=None):
+    def step(self, rule, inputs, reason, result=None, decision=None, out=None, side=None):
         prod = P.PRODUCTIONS[rule]
         vals = [i.value for i in inputs]
         if prod.get("arity") is not None and prod["arity"] != len(vals):
@@ -56,6 +56,9 @@ class Trace:
                 # keep the readings in which the term `out` is the one put out
                 n = lambda f: sum(side.count(out) for side in f[1:])
                 opts = [o for o in opts if n(o) < n(vals[0])]
+            if side is not None:
+                # keep the readings with this whole side (the learner writes it)
+                opts = [o for o in opts if sorted(side) in o[1:]]
             if len(opts) != 1:
                 raise ValueError(f"{rule}: {len(opts)} readings, write the result: {opts}")
             result = opts[0]
