@@ -1,10 +1,10 @@
 # 88. The puzzle budget, the level factor and monument sizes, from the objectives
 
-**Status:** research (Claude, 2026-11-27). Reviews 1 and 2 failed
-(`docs/reviews/theory/88-puzzle-budget-and-monument-sizes-review-1.md`,
-`…-review-2.md`), and their findings are applied. Result: §4 computes k
+**Status:** research (Claude, 2026-11-27). Reviews 1–3 failed
+(`docs/reviews/theory/88-puzzle-budget-and-monument-sizes-review-1.md`
+to `…-review-3.md`), and their findings are applied. Result: §4 computes k
 and the puzzle budget from Anthony's 2026-11-27 rules by one stated
-calculation (Prop. 4), with h = δ₊. One question for Anthony remains,
+calculation (Prop. 4), with h = δ₊, the weakest reading. One question for Anthony remains,
 about puzzles that open near the end (§4). The monument share stays open
 (§2). §§1–2 are the earlier analysis, and §4 supplies statements 1 and
 2 of §2's list. Nothing types a value for any of them (Anthony,
@@ -219,27 +219,41 @@ a_p = h/(I_p + h), the least solution is
 **The horizon h.** A weekly player meets a wait of up to δ₊ = 7 days at
 a single return (Anthony, 00:12), so such a wait is reasonable, and (b)
 needs w_p > δ₊: h ≥ δ₊. The budget rises with h, and Prop. 1 (§1)
-prefers the least budget, so h = δ₊ is the value the sources fix: the
-least wait that is not reasonable. (a)'s "exceptionally long" is a
+prefers the least budget, so h = δ₊ is the weakest reading the sources
+support (review 3, YY3). Any longer reading of "reasonable" raises the
+budget. (a)'s "exceptionally long" is a
 different phrase about a different player, and the gates meet it
 outright.
 
-**Proposition 4 (the calculation; review 2, WW1).** On the reference
-path, ℓ(t) and ℓ_max do not depend on k or F: each level costs one day of
-the reference's income when due (Rule S), so the frontier climbs one
-level per round of n(t)·δ₋ days whatever k and F are, and n(t) comes from
-lessons, which coins never change (D1). I_p depends on k alone, through
-X(t) ∝ k^(ℓ(t) − 1)·Σ_i m_i(t), and decreases in k. So the conditions
-reduce to one equation in k,
+**Proposition 4 (the calculation; reviews 2 and 3, WW1, YY1).** The
+reference path depends on both unknowns: purchases within a round raise
+income, so a round takes about n·δ₋·ln k/(k − 1) days, and puzzles
+speed it further. So ℓ_max = ℓ_max(k, F) and I_p = I_p(k, F), both
+computed by running Rule S on the simulator's reference path. (Review
+3's toy gives ℓ_max = 8, 9, 10, 12, 14 for k from 1.2 to 4.) The
+conditions are the pair
 
-  k = G(k) := (1 / (1 − Σ_p h/(I_p(k) + h)))^(1/(ℓ_max − 1)),
+  F = Φ(k, F) := 1 / (1 − Σ_p h/(I_p(k, F) + h)),  k^(ℓ_max(k, F) − 1) = F.
 
-with G increasing in k. The calculation iterates k₀ = 1,
-k_{j+1} = G(k_j). The sequence increases, and it converges to the least
-fixed point when one exists (an increasing map on an interval). It
-refuses if Σ a_p reaches 1 or the iterates leave a bound. Then
-F_max = k^(ℓ_max − 1), B̄_p = a_p·F_max, and Rule B′ (§1) must still
-hold, so every puzzle stays the best upgrade. ∎
+The calculation solves them in two nested steps.
+
+1. *Inner, F given k.* Iterate F₀ = 1, F_{j+1} = Φ(k, F_j). If Φ is
+   increasing in F, which holds when a larger F lowers every I_p, the
+   iterates increase to the least fixed point F*(k). The calculation
+   does not assume that. It checks that the iterates increase and
+   settle within tolerance, and refuses otherwise, or when Σ a_p reaches 1.
+2. *Outer, k.* Let E(k) = (ℓ_max(k, F*(k)) − 1)·log k − log F*(k). Then
+   E(1) = −log F*(1) < 0. The calculation steps k upward on a stated
+   grid until E ≥ 0, then bisects on that bracket to the least k with
+   E(k) ≥ 0. The least root is taken because Prop. 1 (§1) prefers the
+   least budget. ℓ_max is an integer, so E can jump across zero, and
+   then (c) holds only to within the jump. The calculation reports the
+   remaining log-share gap. It refuses if F*(k) fails before E reaches 0.
+
+Then F_max = F*(k), B̄_p = a_p·F_max, and Rule B′ (§1) must still hold,
+so every puzzle stays the best upgrade. Neither uniqueness nor existence
+is proved. The calculation either returns the least solution it brackets
+or refuses with the reason. ∎
 
 **What is left (review 2, WW2): late puzzles.** I_p ≤ T_p, the days p is
 open before t_c. A puzzle that opens near t_c, a capstone using the last
@@ -257,8 +271,10 @@ does. It is one question for him:
 > applies only to puzzles open long enough, and the question becomes how
 > long.
 
-Until it is answered, the calculation runs on the puzzles it can satisfy
-and refuses with the list of puzzles whose a_p blocks it. The monument
+Until it is answered, the calculation refuses outright whenever any
+puzzle's a_p makes Σ a_p ≥ 1 (review 3, YY2). It names the puzzles in
+order of opening, latest first, with each one's a_p, and excludes none
+on its own. The monument
 share φ is not touched by (a)–(c), and stays open (§2).
 
 ## 5. What this changes now
