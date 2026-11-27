@@ -191,6 +191,11 @@ window of about a day*):
 
 > Okay, I see what you're going for. Yeah, I'll accept your recommendation. I think it makes sense. In the case of reviews and failures, I mean, reviews should be treated as kind of upgrades that increase the rate at which you gain things from a harvest. Failed reviews could actually do the opposite. They could, well, do two things. One, they shorten the time until the next review, obviously, but they might also decrease the amount you get per harvest. I think the amount you get per harvest should be explicitly tied to the amount of time until the next review. So that the longer the time, the more you harvest. I think that that link is really necessary for the system to be coherent as a whole. And that means failed reviews, which shorten review time, would lower the amount that gets harvested. Whereas reviews that lengthen the review time would increase the amount that gets harvested. And then the question of how much, there should be an objective answer to this based on something we're trying to optimize.
 
+**The longest absence the coin schedule serves.** 2026-11-27 00:12,
+project chat:
+
+> 7 days is perfectly fine. In fact, I think 7 days is kind of pessimistic about how often a player will return, assuming they're actually consistently playing the game. So if you can guarantee at least 7 days, that's better than I would actually ask for.
+
 **Harvest rate (decision card).** 2026-11-24 18:37, "Formalize economy pacing
 as a research problem": Anthony picked **"log(1 + interval)"**, described as
 "Longer intervals pay more, mildly; best at rewarding the right reviews, about

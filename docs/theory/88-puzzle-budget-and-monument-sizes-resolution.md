@@ -86,7 +86,7 @@ monuments are for, goals bought with coins (note 76, Anthony 19:29).
 No source says what a monument's price should achieve (whose saving, for
 how long), so the vector gives no interior φ.
 
-**What would fix them.** Four objective statements, each the kind of
+**What would fix them.** Four objective statements (the fourth now stated), each the kind of
 statement Anthony's balance target already is:
 
 1. *How large "outsized" is:* what a puzzle at the curated best should be
@@ -99,10 +99,11 @@ statement Anthony's balance target already is:
 3. *What a monument's price is for:* whom it should make save, and for
    how long, in the game's measures. With it, D_j follow on the reference
    path, under Rule M's refusal.
-4. *The longest absence the coin schedule must serve (δ₊).* Note 85
-   takes δ₊ = 7 days from note 11 §1.1's calibration, "a week away",
-   which no source derives or states as a target. It sets Rule S's gate
-   lead. δ₋ = 1 day is derived: the game plans and stamps practice on
+4. *The longest absence the coin schedule must serve (δ₊).* **Settled
+   2026-11-27:** Anthony stated it ("if you can guarantee at least 7
+   days, that's better than I would actually ask for",
+   `docs/vision/anthony-in-his-own-words.md` §6), so δ₊ = 7 days is a
+   sourced objective. It sets Rule S's gate lead. δ₋ = 1 day is derived: the game plans and stamps practice on
    whole days (decision 2026-11-26 "The game stamps practice on the
    memory model's day lattice"), so a return more often than daily finds
    no new work, and one day is the shortest gap that changes anything.
@@ -129,7 +130,7 @@ II; Tuts+), is already what Rule S gives: the price ratio exceeds the
 production ratio by the town's growth (note 85 Prop. 5). Nothing found
 fixes any of the four by an objective. Practice settles them by
 convention and playtest, which Anthony has ruled out as a calculation
-(2026-11-26 23:08). So §2's four remain open.
+(2026-11-26 23:08). So §2's first three remain open; the fourth was then stated by Anthony.
 
 Sources: Pecorella, "The Math of Idle Games" Parts I–III
 (gamedeveloper.com, 2016) and GDC Europe 2016 "Quest for Progress";
