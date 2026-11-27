@@ -6,7 +6,7 @@ import { recall, S0, TARGET, type Memory } from "./memory";
 import {
   accrue, buildingIncome, buyItem, canBuy, coinsShown, collectKnowledge, income, maxLevel, newCoins, price, setCoinSchedule, startKnowledge, threshold, unlocked, type Coins,
 } from "./coins";
-import { coinSchedule } from "./coin-schedule";
+import { coinSchedule, referenceRun, ruleS, type CoinSchedule, type ReferencePath } from "./coin-schedule";
 import { COIN_BASE_PRODUCTION } from "./constants.generated";
 import { DAY_MS, finishLesson, finishReview, newGame, type GameState } from "./game";
 import { normalize } from "../content/schema";
@@ -16,13 +16,13 @@ const one = [{ ...normalize(STUB)[0], prereqs: [] }].map((n) => ({ ...n, compone
 const n = one[0];
 const built = () => true;
 
-// A schedule computed on a synthetic reference path at a test k (k itself is open, note 88 §2).
+// A schedule from Rule S on a synthetic reference path at a test level factor K (the game's k comes out of
+// note 88 Prop. 4; these tests are about what a schedule does, whatever its k).
 const K = 1.5;
 const MAX_LEVEL = 8;
-beforeAll(() => setCoinSchedule(coinSchedule({
-  path: { returns: Array.from({ length: MAX_LEVEL }, (_, j) => ({ mbar: 1, L: j })), buildings: [{ id: n.id, at: 0 }], monuments: [], puzzles: [] },
-  k: K,
-})));
+const path: ReferencePath = { returns: Array.from({ length: MAX_LEVEL }, (_, j) => ({ mbar: 1, L: j })), buildings: [{ id: n.id, at: 0 }], monuments: [], puzzles: [] };
+const fixture = (): CoinSchedule => ({ levels: ruleS(path, referenceRun(path, K, {})), k: K, monuments: {}, bonuses: {}, notes: [], missing: [] });
+beforeAll(() => setCoinSchedule(fixture()));
 
 /** Midpoint rule with many cells: the oracle for an integral over [a, b]. */
 const fine = (f: (t: number) => number, a: number, b: number, cells = 200_000) => {
@@ -59,7 +59,7 @@ describe("levels (Rule S)", () => {
     expect(coinsShown()).toBe(false);
     expect(canBuy({ ...newCoins(0), levels: {} }, n.id)).toBe(true);
     expect(canBuy({ ...newCoins(0), levels: { [n.id]: 1 } }, n.id)).toBe(false);
-    setCoinSchedule(coinSchedule({ path: { returns: Array.from({ length: MAX_LEVEL }, (_, j) => ({ mbar: 1, L: j })), buildings: [{ id: n.id, at: 0 }], monuments: [], puzzles: [] }, k: K }));
+    setCoinSchedule(fixture());
     expect(maxLevel()).toBe(MAX_LEVEL);
     expect(coinsShown()).toBe(true);
   });
