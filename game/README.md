@@ -214,12 +214,12 @@ These fill gaps no decision covers yet. None is settled design.
       δ₋ apart, the mean amplifier m̄, cheapest level first, saving for
       monuments in the order they open). The inputs arrive with the
       content package (`coins` in `ContentPackage`): the planner
-      simulator's reference path, the level factor k, the monument sizes
-      D_j and the gate lead δ₊. None exists yet: there is no simulator run
-      of note 11's class, and k, D_j and δ₊ are open (note 88 §2). Until
-      all four exist, `coinSchedule` offers level 1 alone, which Rule S
+      simulator's reference path, the level factor k and the monument
+      sizes D_j; δ₊ is the sourced constant COIN_GATE_LEAD_DAYS. None of
+      the three exists yet: there is no simulator run of note 11's class,
+      and k and D_j are open (note 88 §2). Until all three exist, `coinSchedule` offers level 1 alone, which Rule S
       prices without any input (due before any income, so p(1) = 0, and
-      at t₁ = 0, before any positive δ₊, so τ(1) = 0), and lists what is missing. While ℓ_max = 1
+      at t₁ = 0, before δ₊, so τ(1) = 0), and lists what is missing. While ℓ_max = 1
       the game shows no coin side (`coinsShown`): with every workshop open
       the total would grow with nothing to spend it on (game-ui review 12).
     - *What the player sees.* A coin over a building marks a next level
