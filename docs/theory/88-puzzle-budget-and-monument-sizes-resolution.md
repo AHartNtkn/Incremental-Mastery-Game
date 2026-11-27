@@ -1,6 +1,6 @@
 # 88. The puzzle budget, the level factor and monument sizes, from the objectives
 
-**Status:** resolution, §§4–4b adopted (Claude, 2026-11-27; §§4a–4b review 5 passed, §4 review 4 passed,
+**Status:** resolution, §§4–4b adopted, §4c (one puzzle per monument) awaits review (Claude, 2026-11-27; §§4a–4b review 5 passed, §4 review 4 passed,
 decision 2026-11-27 "Coin budget and level factor from the completion,
 leave-one-out and balance rules"). Reviews 1–3 failed
 (`docs/reviews/theory/88-puzzle-budget-and-monument-sizes-review-1.md`
@@ -426,6 +426,49 @@ paths rise is for the simulator run to show.
 for the sake of completion"). The incentive to build up is the level
 itself, which is the next purchase (Property I part 1). That needs no
 size.
+
+## 4c. One puzzle per monument (2026-11-27 00:42)
+
+Anthony: each monument holds exactly one puzzle, and a monument is the
+puzzle's diegetic place, distinct from ordinary buildings
+(`docs/vision/anthony-in-his-own-words.md` §6). Monuments are still
+bought with coins (note 76 §4 item 6), and they open when the units
+their puzzle uses are learned. So a monument's purchase is when its
+puzzle opens, and the number of monuments is the number of puzzles.
+
+**What this does to the monuments' price.** A monument is no longer a
+saving goal in its own right (§2's φ, and note 85 Rule M's role of
+covering richer members' ceilings, which review 1 of this note found it
+barely did). Its price matters only through when it opens its puzzle,
+o_p. The leave-one-out budget F_max = 1/(1 − Σ a_p), with
+a_p = (h − δ₋)/(I_p + h), rises as any o_p moves later, since I_p
+shrinks. So Prop. 1 (§1), the least budget, pushes every monument's
+price down.
+
+**The interval the rules fix.** The reference buys only at returns
+(§4b). A monument whose price is at most what the reference can pay at
+the first return after it opens is bought at that return, and its
+puzzle opens then, whatever the price within that range. So every price
+up to one return of reference income, δ₋·Y_ref(t_j), gives the same o_p,
+the same I_p and the same budget. A higher price delays o_p and raises
+the budget. The rules therefore fix the price to that interval, and
+inside it they are indifferent.
+
+**Rule M′ (replaces note 85 Rule M's sizes).** A monument costs what a
+level due at the same time costs, p_j = d·Y_ref(t_j), with d the level
+spacing of §4b. Since d ≤ δ₋ wherever O1 holds, this lies inside the
+interval, so it costs the budget nothing. It is one price rule for every
+coin purchase, so it adds no input. Monuments open by their puzzle's
+units, the reference buys each at the first return it can, and Rule S's
+times are computed with them bought. The monuments' share of spending is
+then about one level's price per puzzle, a small fraction of the
+total. §2's φ and D_j are withdrawn as inputs: they came from treating
+monuments as saving goals, which Anthony's clarification removes.
+
+**What is left.** Nothing in the monument rule. A monument whose puzzle
+uses the last units still opens at the end. ZZ1's placement condition
+becomes a content fact, when that puzzle's units are learned, and the
+feasibility refusal of §4a still applies to it.
 
 ## 5. What this changes now
 
