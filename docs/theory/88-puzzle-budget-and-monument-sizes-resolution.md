@@ -1,8 +1,7 @@
 # 88. The puzzle budget, the level factor and monument sizes, from the objectives
 
-**Status:** resolution, §§4–4b adopted, §4c (one puzzle per monument)
-awaits review 7 (Claude, 2026-11-27; review 6 of §4c failed and its
-findings are applied; §§4a–4b review 5 passed, §4 review 4 passed,
+**Status:** resolution, §§4–4c adopted (Claude, 2026-11-27; §4c review 7
+passed after review 6 failed; §§4a–4b review 5 passed, §4 review 4 passed,
 decision 2026-11-27 "Coin budget and level factor from the completion,
 leave-one-out and balance rules"). Reviews 1–3 failed
 (`docs/reviews/theory/88-puzzle-budget-and-monument-sizes-review-1.md`
@@ -99,9 +98,10 @@ statement Anthony's balance target already is:
 2. *The horizon of "an incentive to build up":* within what span a level
    must repay its price. With it, k is the least value that meets it on
    the reference path, computed from the integral of x_i.
-3. *What a monument's price is for:* whom it should make save, and for
+3. ~~*What a monument's price is for:* whom it should make save, and for
    how long, in the game's measures. With it, D_j follow on the reference
-   path, under Rule M's refusal.
+   path, under Rule M's refusal.~~ Withdrawn (§4c): a monument holds one
+   puzzle and is priced by Prop. 5.
 4. *The longest absence the coin schedule must serve (δ₊).* **Settled
    2026-11-27:** Anthony stated it ("if you can guarantee at least 7
    days, that's better than I would actually ask for",
@@ -459,10 +459,13 @@ p_j = 0, the reference opens the monument at the first return after its
 units are learned, the earliest any price allows, and spends nothing on
 it, so d, X(t) and every I_q are those of the path without monument
 spending. A positive p_j can only delay o_j and divert coins from levels.
-Each I_q is computed on the path, and the calculation compares the
-budget at p_j = 0 with the budget at the prices it would otherwise use.
-It refuses if a positive price gives a smaller budget, so the claim is
-checked on each path rather than assumed. So Prop. 1 gives p_j = 0:
+That a positive price cannot lower the budget is
+not proved: a diversion lowers d, which could move some levels earlier.
+So the calculation checks it on each path. For each monument it compares
+the budget at p_j = 0 with the budget at two positive prices, one level's
+price due then (d·Y_ref(t_j)) and the reference's coins on hand at that
+return, and refuses if either gives a smaller budget (review 7, AC1).
+This finite comparison is a check, not a proof. So Prop. 1 gives p_j = 0:
 a monument opens free, as every building's first level does under Rule S
 (note 85 §3). ∎
 
