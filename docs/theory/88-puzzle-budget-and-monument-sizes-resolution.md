@@ -390,6 +390,15 @@ times ordered as their d (review 5, ZZ3). If any pair is out of order,
 the calculation refuses. One-day pricing survives only if the
 content happens to give d = δ₋.
 
+**Purchases fall on returns (implementation finding, 2026-11-27).** The
+reference buys only at returns, so its finish time moves in whole
+returns and is a step function of d. An exact d with the last purchase
+at t_c + δ₋ often does not exist. The rule is read as §4a states it,
+"buys everything by t_c + δ₋": d is the largest value whose finish is at
+or before t_c + δ₋. The ordering check of ZZ3 is then non-decreasing:
+equal finish times for different d are allowed, and a later d finishing
+earlier is a refusal.
+
 **O1 for the reference needs d ≤ δ₋.** A frontier level then costs at
 most a day of income, so one is affordable at every daily return. If
 the course is long enough that twelve levels at one a day would finish
@@ -406,7 +415,11 @@ iterates rise to the least fixed point. There are no breakpoints. For
 each trial (k, F), the path is computed with its own d. The checks and
 refusals of Prop. 4 stand: iterates must rise, Σ a_p < 1, and Rule B′'s
 ceiling holds. A course with no puzzles gives k = 1, and the calculation
-reports it.
+reports it. With F_ref in the prices, a larger F
+can change when frontier levels fall due, so Φ need not increase in F;
+the implementation's synthetic paths show a falling inner iterate for a
+mid-course puzzle. The refusal then applies, and whether real reference
+paths rise is for the simulator run to show.
 
 **The late levels.** With k fixed and n buildings, a late level adds
 (k − 1)/n of income. Anthony expects that and accepts it ("bought just
