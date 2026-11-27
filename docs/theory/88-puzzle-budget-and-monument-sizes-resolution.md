@@ -1,6 +1,8 @@
 # 88. The puzzle budget, the level factor and monument sizes, from the objectives
 
-**Status:** research (Claude, 2026-11-26). Review 1 failed
+**Status:** research (Claude, 2026-11-27); §4 awaits independent review.
+§4 derives the budget and k from Anthony's 2026-11-27 rules, given one
+horizon h. Before that: review 1 failed
 (`docs/reviews/theory/88-puzzle-budget-and-monument-sizes-review-1.md`)
 and its findings are applied. Result: the stated objectives do not fix
 the puzzle budget, k or the monuments' share. Each is pushed toward a
@@ -139,6 +141,91 @@ Sources: Pecorella, "The Math of Idle Games" Parts I–III
 (ericguan.substack.com, 2025); "Offline progression in Clicker Heroes"
 (blog.clickerheroes.com, 2025); Tideward, "Offline progression"
 (vendor page, other games' caps unverified).
+
+## 4. Anthony's three rules (2026-11-27 00:20)
+
+Anthony then stated what sets the puzzle and level rewards
+(`docs/vision/anthony-in-his-own-words.md` §6). Three rules:
+
+- **(a) Completion.** Everything is bought at about the time the content
+  is over, and not before without an exceptionally long wait. With his
+  22:20 words ("finishes mastering all of the skills and has decent
+  scores on all of the problems"), the player who finishes on time is one
+  with decent puzzle scores.
+- **(b) Leave one out.** A player with a really good score on every puzzle
+  but one, and everything else unlocked, cannot afford everything in a
+  reasonable time.
+- **(c) Balance in the limit.** With everything bought and every puzzle
+  at its best, the levels and the puzzles are of equal importance, and
+  the number of upgrades enters.
+
+**(c) has a coherent form.** With every building at ℓ_max, the levels
+multiply every building's output by the same k^(ℓ_max − 1). So in the
+limit they act on the whole town, as F does, and income is
+
+  Y = u · Σ_i m_i · k^(ℓ_max − 1) · F_max.
+
+Two factors of one product are equally important when removing either
+divides income by the same amount, that is when they have equal log
+shares. That is the only importance measure that does not depend on the
+order in which factors are counted. So
+
+  k^(ℓ_max − 1) = F_max,  k = F_max^(1/(ℓ_max − 1)).
+
+The number of levels ℓ_max − 1 enters, as Anthony expected. The
+per-building difference he worried about vanishes in the limit, because
+every building is then at the same level. Memory m_i is not an upgrade
+and stays out of the balance.
+
+**(a) moves the reference.** Rule S's reference becomes the fastest
+member following the planner with every open puzzle at the curated best
+(B_p = B̄_p, "decent"), not the member with F = 1. Prices p(ℓ) =
+δ₋·Y_ref(t_ℓ) then include F_ref(t). A member without puzzles faces
+prices up to F_ref times its income, so it cannot buy everything at
+completion. Improving its puzzles is what closes the gap, which is (a)'s
+"not before, without an exceptionally long wait". This replaces note 85
+Rule S's F = 1 reference and note 85 Prop. 1's role for F in prices:
+prices still never move with the player's own F (Prop. 1 holds), but
+they are set on a reference that has puzzles.
+
+**(b) fixes the budget, given a horizon h.** Let the leave-one-out
+member be the reference with B_p = 0. Over puzzle p's open time it earns
+less by B̄_p·X(t), with X the base production, so at t_c it is short
+Δ_p = B̄_p·∫_{o_p}^{t_c} X dt. After t_c it earns X_c·(F_max − B̄_p) a day.
+Its wait to buy everything is w_p = B̄_p·I_p/(F_max − B̄_p), with
+I_p = ∫_{o_p}^{t_c} X dt / X_c (days of final base income since p opened),
+computed on the reference path and independent of the budget. (b) asks
+w_p ≥ h for every p, that is B̄_p ≥ c_p·(1 + Σ_{q≠p} B̄_q) with c_p =
+h/I_p. The least solution (Prop. 1 still prefers the least budget) is
+closed form. With a_p = h/(I_p + h),
+
+  B̄_p = a_p · F_max,  F_max = 1 / (1 − Σ_p a_p),
+
+and it exists iff Σ_p h/(I_p + h) < 1. Each puzzle's share of final
+income must be at least a_p, and the shares sum to less than one. So the
+puzzle count enters too: many puzzles, or a puzzle that opens late (small
+I_p), can make (b) infeasible at a given h. The construction computes
+I_p on the reference path and refuses where the sum reaches one.
+
+**Proposition 4 (the budget and k from (a)–(c)).** Given h, the
+reference path gives I_p and ℓ_max, then F_max = 1/(1 − Σ a_p), each
+B̄_p = a_p·F_max, and k = F_max^(1/(ℓ_max − 1)). Rule B′ (§1) must still
+hold, so every puzzle stays the best upgrade. If it fails at some t, the
+construction refuses and reports it. ∎
+
+**What is left.** One input: h, the "reasonable amount of time" of (b)
+(equivalently the "exceptionally long period" of (a)). The game's stated
+time scales are δ₋ = 1 day (one return) and δ₊ = 7 days (the longest
+absence it serves, which Anthony called generous). "Exceptionally long"
+reads most directly as longer than the longest absence served, h = δ₊.
+That reading is the candidate, and the reviewer should test it. At h =
+δ₊ feasibility is a real constraint. If late in the course base
+production grows about 1–2% a day, I_p is at most about 50–100 days, so
+a_p is at least about 0.07–0.12, and Σ a_p < 1 allows only about 8–14
+puzzles that open early. If the course has more, or late ones, (b) at a
+week cannot hold for every puzzle, and the construction says so with the
+numbers. The monument share φ is not touched by (a)–(c), and stays open
+(§2).
 
 ## 3. What this changes now
 
