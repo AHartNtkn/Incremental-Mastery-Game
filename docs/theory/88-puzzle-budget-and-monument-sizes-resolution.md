@@ -1,6 +1,8 @@
 # 88. The puzzle budget, the level factor and monument sizes, from the objectives
 
-**Status:** research (Claude, 2026-11-27). Reviews 1–3 failed
+**Status:** resolution, §4 adopted (Claude, 2026-11-27; review 4 passed,
+decision 2026-11-27 "Coin budget and level factor from the completion,
+leave-one-out and balance rules"). Reviews 1–3 failed
 (`docs/reviews/theory/88-puzzle-budget-and-monument-sizes-review-1.md`
 to `…-review-3.md`), and their findings are applied. Result: §4 computes k
 and the puzzle budget from Anthony's 2026-11-27 rules by one stated
@@ -244,8 +246,12 @@ The calculation solves them in two nested steps.
    settle within tolerance, and refuses otherwise, or when Σ a_p reaches 1.
 2. *Outer, k.* Let E(k) = (ℓ_max(k, F*(k)) − 1)·log k − log F*(k). Then
    E(1) = −log F*(1) < 0. The calculation steps k upward on a stated
-   grid until E ≥ 0, then bisects on that bracket to the least k with
-   E(k) ≥ 0. The least root is taken because Prop. 1 (§1) prefers the
+   grid, capped at Rule B′'s ceiling 1 + min_t 1/(s_max(t)·(P(t) − 1)),
+   until E ≥ 0, then bisects on that bracket to the least k with
+   E(k) ≥ 0. Reaching the cap with E < 0 is a refusal. A course with no
+   puzzles has F*(k) = 1 and E(1) = 0, so k = 1: levels then produce
+   nothing, and the calculation reports that rather than returning it
+   silently. The least root is taken because Prop. 1 (§1) prefers the
    least budget. ℓ_max is an integer, so E can jump across zero, and
    then (c) holds only to within the jump. The calculation reports the
    remaining log-share gap. It refuses if F*(k) fails before E reaches 0.

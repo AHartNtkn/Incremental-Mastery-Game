@@ -2925,3 +2925,21 @@ objective has a source.
 **Governs:** interfaces/src/engine/compile.ts
 
 **Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`
+
+## 2026-11-27. Coin budget and level factor from the completion, leave-one-out and balance rules
+
+**Who:** Anthony's rules of 2026-11-27 00:20 and 00:12; note 88 §4 by Claude, review 4 passed
+
+**What.** The coin budget and the level factor k follow [note 88](theory/88-puzzle-budget-and-monument-sizes-resolution.md) §4, from Anthony's 2026-11-27 rules (completion, leave one out, balance in the limit; `docs/vision/anthony-in-his-own-words.md` §6):
+
+- **Reference.** Rule S's reference path is the fastest member following the planner with every open puzzle at the curated best (B_p = B̄_p). Members at least as rich keep all of note 85's guarantees. A member with F below F_ref waits up to F_ref/F_member returns for a level and has a post-content tail, both shortened by any puzzle improvement (note 88 §4 table).
+- **Balance (c).** Equal log shares in the limit: k^(ℓ_max − 1) = F_max.
+- **Leave one out (b).** With I_p = ∫_{o_p}^{t_c} X dt / X_c on the reference path and h = δ₊ = 7 days (the weakest reading the sources support), a_p = h/(I_p + h), B̄_p = a_p·F_max, F_max = 1/(1 − Σ_p a_p). This is first order and sufficient.
+- **The calculation (note 88 Prop. 4).** Inner: F*(k) by iterating F = Φ(k, F) from 1, checked to rise and settle, refusing otherwise or when Σ a_p ≥ 1. Outer: the least k with (ℓ_max(k, F*) − 1)·log k ≥ log F*(k), found by an upward grid capped at Rule B′'s ceiling 1 + min_t 1/(s_max(t)·(P(t) − 1)) and then bisection. It reports any log-share gap left by ℓ_max's integer jump, refuses at the cap, and reports k = 1 for a course with no puzzles. Rule B′ must hold at the result.
+- **Late puzzles.** While any puzzle makes Σ a_p ≥ 1, the calculation refuses and lists the puzzles latest-opening first with their a_p; none is excluded on its own. Whether the leave-one-out rule covers puzzles that open near the end is a question put to Anthony (note 88 §4).
+- **Where it runs.** One function per step in `game/src/core`, taking the simulator's reference path as data. Nothing is typed.
+- **Still open.** The monument share φ and sizes D_j (note 88 §2).
+
+**Why.** Anthony (2026-11-26 23:08) ruled that a number coming from a calculation is implemented as the calculation, never typed. On 2026-11-27 he stated the rules that set the puzzle and level rewards: everything bought at about content completion, a really good scorer missing one puzzle unable to buy everything in reasonable time, and levels and puzzles of equal importance in the limit. Note 88 §4 turns them into a calculation, and review 4 passed it. It supersedes note 85's chosen budget κ and k* as fixers of the budget and k. What it cannot enforce: the first-order leave-one-out wait understates the true wait (so the budget is sufficient, not least), existence and uniqueness of the solution are not proved (the calculation refuses when it cannot bracket one), and late-opening puzzles await Anthony's answer.
+
+**Governs:** the puzzle budget, the level factor k, Rule S's reference path
