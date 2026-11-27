@@ -7,7 +7,7 @@ import {
   accrue, buildingIncome, buyItem, canBuy, coinsShown, collectKnowledge, income, maxLevel, newCoins, price, setCoinSchedule, startKnowledge, threshold, unlocked, type Coins,
 } from "./coins";
 import { coinSchedule, referenceRun, ruleS, type CoinSchedule, type ReferencePath } from "./coin-schedule";
-import { COIN_BASE_PRODUCTION } from "./constants.generated";
+import { COIN_BASE_PRODUCTION, COIN_RETURN_DAYS } from "./constants.generated";
 import { DAY_MS, finishLesson, finishReview, newGame, type GameState } from "./game";
 import { normalize } from "../content/schema";
 import { STUB } from "../content/stub";
@@ -21,7 +21,7 @@ const built = () => true;
 const K = 1.5;
 const MAX_LEVEL = 8;
 const path: ReferencePath = { returns: Array.from({ length: MAX_LEVEL }, (_, j) => ({ mbar: 1, L: j })), buildings: [{ id: n.id, at: 0 }], monuments: [], puzzles: [] };
-const fixture = (): CoinSchedule => ({ levels: ruleS(path, referenceRun(path, K, {})), k: K, monuments: {}, bonuses: {}, notes: [], missing: [] });
+const fixture = (): CoinSchedule => ({ levels: ruleS(path, referenceRun(path, K, {}, {}, COIN_RETURN_DAYS, MAX_LEVEL)), k: K, monuments: {}, bonuses: {}, notes: [], missing: [] });
 beforeAll(() => setCoinSchedule(fixture()));
 
 /** Midpoint rule with many cells: the oracle for an integral over [a, b]. */
