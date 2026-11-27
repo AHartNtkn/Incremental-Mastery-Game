@@ -13,7 +13,8 @@ import { countdown } from "./clock";
 export const coins = (x: number) => `${(Math.round(x) || 0).toLocaleString()} 🪙`;
 export const KNOWLEDGE = "📚";
 
-/** Each level's flourish, in order (placeholder art, choice 1). Level 1 opens the workshop. */
+/** Level 1 opens the workshop (the first entry); every later level is one flourish of the building's set,
+ *  the rest of this list, picked by the player in any order (placeholder art, choice 1). */
 export const FLOURISHES = [
   { icon: "🏭", name: "Open the workshop" },
   { icon: "🌷", name: "Flowers" },
@@ -28,33 +29,39 @@ export const FLOURISHES = [
   { icon: "🗼", name: "A tower" },
   { icon: "🌈", name: "A rainbow arch" },
 ];
-export const flourishOf = (level: number) => FLOURISHES[level - 1] ?? { icon: "✿", name: `Flourish ${level}` };
+export const WORKSHOP = FLOURISHES[0];
+/** Flourish `i` of a building's set, i = 1..ℓ_max − 1. */
+export const lookOf = (i: number) => FLOURISHES[i] ?? { icon: "✿", name: `Flourish ${i}` };
+/** A building's flourishes on the town: the workshop once open, then the picked ones in the order bought. */
+export const flourishIcons = (c: { levels: Record<string, number>; looks: Record<string, number[]> }, id: string) =>
+  (c.levels[id] ?? 0) > 0 ? [WORKSHOP.icon, ...(c.looks[id] ?? []).map((i) => lookOf(i).icon)] : [];
 
 const perHour = (perDay: number) => perDay / 24;
 const wait = (days: number) => (Number.isFinite(days) ? countdown(days * DAY_MS) : "–");
 
-/** A building's next level as a button. */
+/** A building's next level: the opening as one button, then a choice of every flourish not yet picked, all
+ *  at the level's one price (only the count of levels matters; the player picks which). */
 export function LevelButton({ g, nodes, n, item, onBuy }: { g: GameState; nodes: Node[]; n: Node; item: CoinItem; onBuy: (item: CoinItem) => void }) {
   const t = nowLattice(g);
-  const f = flourishOf(item.level);
   const cost = price(item);
   const adds = perHour(levelGain(g.coins, g.mem, n, t));
-  if (!unlocked(item, g.coins)) {
-    const need = Math.ceil(threshold(item) - g.coins.L);
-    return (
-      <button className="buy locked" disabled>
-        <span>{`${f.icon} ${f.name}`}</span>
-        <small>{`🔒 ${need.toLocaleString()} more ${KNOWLEDGE}, from research and lessons on any building`}</small>
-      </button>
-    );
-  }
-  const y = income(g.coins, g.mem, nodes, t);
+  const picks = item.level === 1 ? [undefined] : Array.from({ length: maxLevel() - 1 }, (_, i) => i + 1).filter((i) => !(g.coins.looks[n.id] ?? []).includes(i));
+  const label = (look?: number) => { const f = look === undefined ? WORKSHOP : lookOf(look); return `${f.icon} ${f.name}`; };
+  const locked = !unlocked(item, g.coins);
   const short = g.coins.m < cost;
+  const y = income(g.coins, g.mem, nodes, t);
+  const head = locked
+    ? `🔒 ${Math.ceil(threshold(item) - g.coins.L).toLocaleString()} more ${KNOWLEDGE}, from research and lessons on any building`
+    : `${cost < 0.5 ? "free" : coins(cost)} · +${coins(adds)} an hour${short ? ` · in ${wait(y > 0 ? (cost - g.coins.m) / y : Infinity)}` : ""}`;
   return (
-    <button className="buy" disabled={short} onClick={() => onBuy(item)}>
-      <span>{`${f.icon} ${f.name} · ${cost < 0.5 ? "free" : coins(cost)}`}</span>
-      <small>{`+${coins(adds)} an hour${short ? ` · in ${wait(y > 0 ? (cost - g.coins.m) / y : Infinity)}` : ""}`}</small>
-    </button>
+    <div className="levels">
+      <small>{item.level === 1 ? head : `Next upgrade, pick one: ${head}`}</small>
+      <div className="picks">
+        {picks.map((look) => (
+          <button key={look ?? 0} className={`buy${locked ? " locked" : ""}`} disabled={locked || short} onClick={() => onBuy({ ...item, look })}>{label(look)}</button>
+        ))}
+      </div>
+    </div>
   );
 }
 

@@ -72,13 +72,28 @@ describe("levels (Rule S)", () => {
 
   it("sells levels in order, only past their knowledge gate and only when paid for", () => {
     const c: Coins = { ...newCoins(0), levels: { [n.id]: 1 }, m: 1e12 };
-    expect(() => buyItem(c, { node: n.id, level: 3 }, built)).toThrow();
-    if (MAX_LEVEL >= 2) {
-      const item = { node: n.id, level: 2 };
-      expect(unlocked(item, { ...c, L: threshold(item) })).toBe(true);
-      if (threshold(item) > 0) expect(() => buyItem({ ...c, L: 0 }, item, built)).toThrow();
-      if (price(item) > 0) expect(() => buyItem({ ...c, L: 1e12, m: price(item) / 2 }, item, built)).toThrow();
-    }
+    expect(() => buyItem({ ...c, L: 1e12 }, { node: n.id, level: 3, look: 1 }, built)).toThrow();
+    const item = { node: n.id, level: 2, look: 1 };
+    expect(buyItem({ ...c, L: 1e12 }, item, built).levels[n.id]).toBe(2);
+    expect(unlocked(item, { ...c, L: threshold(item) })).toBe(true);
+    if (threshold(item) > 0) expect(() => buyItem({ ...c, L: 0 }, item, built)).toThrow(/locked/);
+    if (price(item) > 0) expect(() => buyItem({ ...c, L: 1e12, m: price(item) / 2 }, item, built)).toThrow(/afford/);
+  });
+
+  it("lets the player pick the flourishes in any order; only their count sets price and production", () => {
+    const mem: Memory = { [n.unit]: { s: S0, last: 1 } };
+    const rich: Coins = { ...newCoins(0), levels: { [n.id]: 1 }, m: 1e15, L: 1e12 };
+    const buyAll = (order: number[]) => order.reduce((c, look, i) => buyItem(c, { node: n.id, level: i + 2, look }, built), rich);
+    const up = Array.from({ length: MAX_LEVEL - 1 }, (_, i) => i + 1);
+    const a = buyAll(up), b = buyAll([...up].reverse());
+    expect(a.looks[n.id]).toEqual(up);
+    expect(b.looks[n.id]).toEqual([...up].reverse());
+    expect(b.m).toBe(a.m);
+    expect(buildingIncome(b, mem, n, 2)).toBe(buildingIncome(a, mem, n, 2));
+    // a flourish is bought once, the opening has none, and the set is 1..ℓ_max − 1
+    expect(() => buyItem(buyAll([3]), { node: n.id, level: 3, look: 3 }, built)).toThrow(/no such flourish/);
+    expect(() => buyItem(rich, { node: n.id, level: 2, look: MAX_LEVEL }, built)).toThrow(/no such flourish/);
+    expect(() => buyItem(newCoins(0), { node: n.id, level: 1, look: 1 }, built)).toThrow(/no such flourish/);
   });
 
   it("a lesson changes no coin price", () => {

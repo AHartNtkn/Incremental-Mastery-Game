@@ -9,7 +9,7 @@ import {
 } from "../core/game";
 import { Town, plotPositions, wonderPosition, type Bubble, type PlotView } from "./Town";
 import { Card, inspiration } from "./Card";
-import { BuildingCoins, CoinHud, coins, flourishOf } from "./CoinShop";
+import { BuildingCoins, CoinHud, WORKSHOP, coins, flourishIcons, lookOf } from "./CoinShop";
 import { canBuy, coinsShown, setCoinSchedule, type CoinItem } from "../core/coins";
 import { coinSchedule } from "../core/coin-schedule";
 import { countdown, dayBar, inflowForecast, researchBar, untilRipe } from "./clock";
@@ -116,7 +116,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       node: n, state: site === "built" ? "built" : site === "laid" ? "laid" : "plot", bubble,
       fill: bubble ? 1 : bar?.fill ?? 0, barLabel: bar ? `${ICON.research} ${countdown(bar.left)}` : site === "built" && !bubble && forecastDone ? `${ICON.research} –` : undefined,
       growth: m ? Math.min(4, Math.log2(1 + m.s / 4)) : 0,
-      flourishes: Array.from({ length: g.coins.levels[n.id] ?? 0 }, (_, k) => flourishOf(k + 1).icon),
+      flourishes: flourishIcons(g.coins, n.id),
       buyable: coinsShown() && site === "built" && canBuy(g.coins, n.id),
     }];
   });
@@ -148,7 +148,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
 
   const buyCoin = (item: CoinItem) => {
     setG((x) => buyCoins(x, nodes, item));
-    setGain({ text: flourishOf(item.level).icon, k: Date.now() });
+    setGain({ text: (item.look === undefined ? WORKSHOP : lookOf(item.look)).icon, k: Date.now() });
   };
 
   const peekText = (id: string) => {

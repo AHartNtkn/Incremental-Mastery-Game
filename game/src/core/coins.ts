@@ -29,16 +29,19 @@ export type Coins = {
   t: number;
   /** Each building's level, by node id (absent = 0, workshop not open). */
   levels: Record<string, number>;
+  /** Each building's flourishes in the order the player chose them, as indices 1..ℓ_max − 1 into its set
+   *  (Anthony, 2026-11-27: the player picks the order; only the count matters, so this is look alone). */
+  looks: Record<string, number[]>;
   /** The town's knowledge L: collected node-days. */
   L: number;
   /** For each built node, the lattice day from which its node-days are not yet collected. */
   from: Record<string, number>;
 };
 
-export const newCoins = (t: number): Coins => ({ m: 0, t, levels: {}, L: 0, from: {} });
+export const newCoins = (t: number): Coins => ({ m: 0, t, levels: {}, looks: {}, L: 0, from: {} });
 
-/** Building `node`'s level `level`. */
-export type CoinItem = { node: string; level: number };
+/** Building `node`'s level `level`; past the opening, `look` is the flourish the player picked for it. */
+export type CoinItem = { node: string; level: number; look?: number };
 
 /** The schedule in force: computed from the content package's coin inputs when it loads. */
 let schedule: CoinSchedule = coinSchedule({});
@@ -150,7 +153,10 @@ export function buyItem(c: Coins, item: CoinItem, built: (id: string) => boolean
   if (!unlocked(item, c)) throw new Error("locked");
   const p = price(item);
   if (c.m < p) throw new Error("cannot afford");
-  return { ...c, m: c.m - p, levels: { ...c.levels, [item.node]: item.level } };
+  const had = c.looks[item.node] ?? [];
+  if (item.level === 1 ? item.look !== undefined : !(Number.isInteger(item.look) && item.look! >= 1 && item.look! < maxLevel() && !had.includes(item.look!))) throw new Error("no such flourish");
+  const looks = item.level === 1 ? c.looks : { ...c.looks, [item.node]: [...had, item.look!] };
+  return { ...c, m: c.m - p, levels: { ...c.levels, [item.node]: item.level }, looks };
 }
 
 /** What a level adds to income a day at today's memory: (k − 1) · x_i, or the whole first level's x_i. */
