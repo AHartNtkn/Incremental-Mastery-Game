@@ -12,7 +12,6 @@
 //   content with every open puzzle at the curated best, sampled at its daily returns (every δ₋), through
 //   one return past completion (t_c + δ₋, note 88 §4a's tail);
 // - ℓ_max, the levels per building: a content input (note 88 §4b), like the puzzles;
-// - D_j, each monument's size in days of reference income: open (note 88 §2).
 // δ₋ and δ₊ (= h, the leave-one-out horizon) are the sourced constants COIN_RETURN_DAYS and
 // COIN_GATE_LEAD_DAYS.
 //
@@ -22,10 +21,13 @@
 //   building's base production there is u·k^(ℓ−1)·m̄, its share of base production is k^(ℓ−1) / Σ k^(ℓ'−1),
 //   and income is Y = X·F with X the town's base production and F = 1 + Σ B̄_p over the puzzles open then.
 //   `L` is L_ref at the return.
-// - A puzzle opens at its return, or for a monument's puzzle when the reference buys the monument.
-// - At each return, while a monument is open and unbought (in the order they open) the reference saves:
-//   it buys only what costs nothing, and the monument when affordable (Rule M). Otherwise it buys the
-//   cheapest next level of any building, lowest level first, then earliest built, up to ℓ_max.
+// - Each monument holds one puzzle and costs nothing (note 88 §4c, Rule M as amended): it opens, and is
+//   bought, at the first return after its puzzle's units are learned (`opens`), and its puzzle opens then.
+//   A puzzle without a monument opens at its own return. Only `monumentCheck` prices a monument, to test
+//   that pricing it would not lower the budget; the reference then saves for it from its opening (buying
+//   only what costs nothing) and opens its puzzle when it buys it.
+// - Otherwise at each return the reference buys the cheapest next level of any building, lowest level
+//   first, then earliest built, up to ℓ_max.
 // - The frontier reaches level ℓ when the reference first buys a level ℓ. That level's price is fixed
 //   then, p(ℓ) = d·Y_ref, with Y_ref the income at that moment before the purchase; the reference buys it at
 //   the first moment its coins reach that. So every opening is free (Y = 0 before any level 1 exists).
@@ -56,8 +58,6 @@ export type CoinInputs = {
   path?: ReferencePath;
   /** ℓ_max, the levels each building has: authored with the flourishes (note 88 §4b). */
   levels?: number;
-  /** Each monument's size D_j in days of reference income (note 88 §2). */
-  sizes?: Record<string, number>;
 };
 
 export type Level = { price: number; gate: number };
@@ -71,8 +71,6 @@ export type CoinSchedule = {
   budget?: number;
   /** The price spacing d, in days of reference income. */
   spacing?: number;
-  /** Rule M's price of each monument. */
-  monuments: Record<string, number>;
   /** Each puzzle's full-score step B̄_p = a_p·F_max. */
   bonuses: Record<string, number>;
   /** What the calculation reports beside its result: d above δ₋, k = 1 for a course without puzzles. */
@@ -85,7 +83,6 @@ export type CoinSchedule = {
  *  p(1) = d · 0, and at t₁ = 0, before δ₊, so τ(1) = 0. This is what is offered while the schedule cannot run. */
 export const openingsOnly = (missing: string[]): CoinSchedule => ({
   levels: [{ price: 0, gate: 0 }],
-  monuments: {},
   bonuses: {},
   notes: [],
   missing,
@@ -101,8 +98,7 @@ export type ReferenceRun = {
   /** p(ℓ) and t_ℓ, by level. */
   prices: number[];
   times: number[];
-  /** Each monument's price and the time the reference buys it. */
-  monumentPrice: Record<string, number>;
+  /** When the reference buys each monument (and its puzzle opens). */
   monumentBought: Record<string, number>;
   returns: RunReturn[];
   /** When every building reached ℓ_max, or Infinity if it did not by the path's end. */
@@ -113,14 +109,17 @@ const timeOf = (j: number) => j * COIN_RETURN_DAYS;
 /** t_c: the return before the tail's one. */
 const completion = (path: ReferencePath) => timeOf(path.returns.length - 1 - 1);
 
+/** A monument priced for `monumentCheck`: at one level's price due at its opening, or at the reference's coins then. */
+export type MonumentProbe = { id: string; price: "level" | "coins" };
+
 /** The reference town's purchases along the path at level factor k, puzzle steps `bonus`, price spacing d
- *  and lmax levels per building (Rules S and M). Refuses a monument the reference would buy after t_c. */
-export function referenceRun(path: ReferencePath, k: number, sizes: Record<string, number>, bonus: Record<string, number>, d: number, lmax: number): ReferenceRun {
+ *  and lmax levels per building (Rules S and M), with every monument free unless `probe` prices one.
+ *  Refuses a monument the reference would buy after t_c. */
+export function referenceRun(path: ReferencePath, k: number, bonus: Record<string, number>, d: number, lmax: number, probe?: MonumentProbe): ReferenceRun {
   if (!(k >= 1)) throw new Refusal(`k must be at least 1 (got ${k})`);
   if (path.returns.length <= 1) throw new Refusal("the reference path needs its returns through t_c + δ₋");
   const order = [...path.buildings].sort((a, b) => a.at - b.at);
   const mons = [...path.monuments].sort((a, b) => a.opens - b.opens);
-  for (const m of mons) if (!(sizes[m.id] > 0)) throw new Refusal(`monument ${m.id} has no size D_j`);
   const level = new Map<string, number>();
   const prices: number[] = [], times: number[] = [];
   const monumentPrice: Record<string, number> = {}, monumentBought: Record<string, number> = {};
@@ -132,7 +131,7 @@ export function referenceRun(path: ReferencePath, k: number, sizes: Record<strin
     const open = () => path.puzzles.filter((p) => ("monument" in p ? monumentBought[p.monument] !== undefined : p.opens <= j));
     const base = () => COIN_BASE_PRODUCTION * mbar * weights().reduce((a, w) => a + w, 0);
     const income = () => base() * open().reduce((f, p) => f + (bonus[p.id] ?? 0), 1);
-    for (const m of mons) if (m.opens <= j && monumentPrice[m.id] === undefined) monumentPrice[m.id] = sizes[m.id] * income();
+    for (const m of mons) if (m.opens <= j && monumentPrice[m.id] === undefined) monumentPrice[m.id] = m.id !== probe?.id ? 0 : probe.price === "level" ? d * income() : coins;
     for (;;) {
       const saving = mons.find((m) => m.opens <= j && monumentBought[m.id] === undefined);
       if (saving && coins >= monumentPrice[saving.id]) {
@@ -159,7 +158,7 @@ export function referenceRun(path: ReferencePath, k: number, sizes: Record<strin
     coins += y * COIN_RETURN_DAYS;
   }
   for (const m of mons) if (!(monumentBought[m.id] <= completion(path))) throw new Refusal(`the reference would buy monument ${m.id} after completion (Rule M refuses it)`);
-  return { prices, times, monumentPrice, monumentBought, returns, finish };
+  return { prices, times, monumentBought, returns, finish };
 }
 
 /** Note 88 §4b: the spacing d, the largest at which the reference has bought every level by t_c + δ₋ ("buys
@@ -168,11 +167,11 @@ export function referenceRun(path: ReferencePath, k: number, sizes: Record<strin
  *  as the tail allows. Found by bisection to adjacent doubles, in log d (midpoint √(lo·hi)) so that no
  *  literal is needed. Every evaluation's finish must be ordered as its d, or it refuses. Returns d and the
  *  run at d. */
-export function spacing(path: ReferencePath, k: number, sizes: Record<string, number>, bonus: Record<string, number>, lmax: number): { d: number; run: ReferenceRun } {
+export function spacing(path: ReferencePath, k: number, bonus: Record<string, number>, lmax: number, probe?: MonumentProbe): { d: number; run: ReferenceRun } {
   const end = timeOf(path.returns.length - 1);
   const seen: { d: number; finish: number }[] = [];
   const at = (d: number) => {
-    const run = referenceRun(path, k, sizes, bonus, d, lmax);
+    const run = referenceRun(path, k, bonus, d, lmax, probe);
     for (const s of seen) if ((s.d < d && s.finish > run.finish) || (s.d > d && s.finish < run.finish)) throw new Refusal(`the reference's finish is not ordered as d (d = ${s.d} finishes at ${s.finish}, d = ${d} at ${run.finish})`);
     seen.push({ d, finish: run.finish });
     return run;
@@ -268,10 +267,10 @@ export type Inner = { F: number; a: Record<string, number>; d: number; run: Refe
  *  (k, F_j), each run at its own spacing d. Settled means F_{j+1} = F_j exactly: an increasing sequence of
  *  doubles stops changing or overflows in finitely many steps, so no tolerance is chosen. Refuses if an
  *  iterate falls or is not finite, or if Σ a_p reaches 1. The returned run is the one at F*. */
-export function innerBudget(path: ReferencePath, k: number, sizes: Record<string, number>, lmax: number): Inner {
+export function innerBudget(path: ReferencePath, k: number, lmax: number, probe?: MonumentProbe): Inner {
   let F = 1, bonus: Record<string, number> = {};
   for (;;) {
-    const { run } = spacing(path, k, sizes, bonus, lmax);
+    const { run } = spacing(path, k, bonus, lmax, probe);
     const opens = puzzleOpenings(path, run);
     const a = leaveOneOut(path, run, opens);
     const sum = Object.values(a).reduce((x, y) => x + y, 0);
@@ -280,7 +279,7 @@ export function innerBudget(path: ReferencePath, k: number, sizes: Record<string
     if (!Number.isFinite(next) || next < F) throw new Refusal(`at k = ${k} the budget iterates do not rise and settle (${F} then ${next}), so F*(k) is not reached from below`);
     bonus = Object.fromEntries(Object.entries(a).map(([p, x]) => [p, x * next]));
     if (next === F) {
-      const at = spacing(path, k, sizes, bonus, lmax);
+      const at = spacing(path, k, bonus, lmax, probe);
       return { F: next, a, d: at.d, run: at.run, opens: puzzleOpenings(path, at.run) };
     }
     F = next;
@@ -289,16 +288,26 @@ export function innerBudget(path: ReferencePath, k: number, sizes: Record<string
 
 /** Note 88 §4b, k: k₀ = 1, k_{j+1} = F*(k_j)^(1/(ℓ_max − 1)), until it stops changing. Refuses if the iterates do not
  *  rise, at Rule B′'s ceiling, or where the inner step refuses. A course with no puzzles gives k = 1. */
-export function levelFactor(path: ReferencePath, sizes: Record<string, number>, lmax: number): { k: number; inner: Inner } {
+export function levelFactor(path: ReferencePath, lmax: number, probe?: MonumentProbe): { k: number; inner: Inner } {
   if (!(Number.isInteger(lmax) && lmax > 1)) throw new Refusal(`ℓ_max must be a whole number above 1 (got ${lmax})`);
-  let k = 1, inner = innerBudget(path, k, sizes, lmax);
+  let k = 1, inner = innerBudget(path, k, lmax, probe);
   for (;;) {
     const next = Math.pow(inner.F, 1 / (lmax - 1));
     if (!Number.isFinite(next) || next < k) throw new Refusal(`the level-factor iterates do not rise (${k} then ${next})`);
     if (next === k) return { k, inner };
     if (next >= kCeiling(inner.run)) throw new Refusal(`k reached Rule B′'s ceiling ${kCeiling(inner.run)}`);
     k = next;
-    inner = innerBudget(path, k, sizes, lmax);
+    inner = innerBudget(path, k, lmax, probe);
+  }
+}
+
+/** Note 88 §4c's check on free monuments: for each monument, the budget with that monument priced at one
+ *  level's price due at its opening, and again at the reference's coins on hand then, must not come out
+ *  smaller than the budget F with every monument free. Refuses if either does. */
+export function monumentCheck(path: ReferencePath, lmax: number, F: number): void {
+  for (const m of path.monuments) for (const price of ["level", "coins"] as const) {
+    const priced = levelFactor(path, lmax, { id: m.id, price }).inner.F;
+    if (priced < F) throw new Refusal(`pricing monument ${m.id} at ${price === "level" ? "one level's price" : "the reference's coins on hand"} gives a smaller budget (${priced} against ${F} free), so free monuments are not the conservative choice`);
   }
 }
 
@@ -307,20 +316,18 @@ export function coinSchedule(inputs: CoinInputs): CoinSchedule {
   const missing: string[] = [];
   if (!inputs.path) missing.push("the reference path (the planner simulator's run of the fastest member over the content)");
   if (inputs.levels === undefined) missing.push("the number of levels per building (authored with the flourishes, note 88 §4b)");
-  const mons = inputs.path?.monuments ?? [];
-  const unsized = mons.filter((m) => inputs.sizes?.[m.id] === undefined).map((m) => m.id);
-  if (unsized.length) missing.push(`the sizes D_j of monuments ${unsized.join(", ")} (note 88 §2)`);
-  if (!inputs.path || inputs.levels === undefined || unsized.length) return openingsOnly(missing);
+  if (!inputs.path || inputs.levels === undefined) return openingsOnly(missing);
   try {
-    const { k, inner } = levelFactor(inputs.path, inputs.sizes ?? {}, inputs.levels);
+    const { k, inner } = levelFactor(inputs.path, inputs.levels);
     const bonuses = Object.fromEntries(Object.entries(inner.a).map(([p, a]) => [p, a * inner.F]));
     const floor = ruleBPrime(inner.run, inner.opens, k);
     const short = Object.keys(floor).filter((p) => bonuses[p] < floor[p]);
     if (short.length) throw new Refusal(`Rule B′ fails at k = ${k}: puzzles ${short.join(", ")} would not be the best upgrade`);
+    monumentCheck(inputs.path, inputs.levels, inner.F);
     const notes: string[] = [];
     if (!inputs.path.puzzles.length) notes.push("the course has no puzzles, so k = 1 and levels add no production");
     if (inner.d > COIN_RETURN_DAYS) notes.push(`levels cost d = ${inner.d} days of reference income, more than δ₋, so the reference waits more than a day for some (O1 fails for it; more levels per building would fix it)`);
-    return { levels: ruleS(inputs.path, inner.run), k, budget: inner.F, spacing: inner.d, monuments: inner.run.monumentPrice, bonuses, notes, missing: [] };
+    return { levels: ruleS(inputs.path, inner.run), k, budget: inner.F, spacing: inner.d, bonuses, notes, missing: [] };
   } catch (e) {
     if (e instanceof Refusal) return openingsOnly([e.message]);
     throw e;

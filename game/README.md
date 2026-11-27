@@ -214,6 +214,10 @@ These fill gaps no decision covers yet. None is settled design.
       by bisection in log d to adjacent doubles, refusing if finish times
       are not ordered as d. `ruleS` gives the prices and the gates τ(ℓ) =
       L_ref(t_ℓ − δ₊). `leaveOneOut` gives a_p = (δ₊ − δ₋)/(I_p + δ₊).
+      Monuments (note 88 §4c) hold one puzzle each, cost nothing and open
+      with their puzzle at the first return after its units are learned;
+      `monumentCheck` refuses if pricing any monument at one level's price
+      or at the reference's coins then would give a smaller budget.
       `innerBudget` iterates F = 1/(1 − Σ a_p) from 1 until it stops
       changing, refusing if it falls or Σ a_p reaches 1 (listing the
       puzzles latest-opening first with their a_p). `levelFactor` iterates
@@ -223,9 +227,8 @@ These fill gaps no decision covers yet. None is settled design.
       δ₋ is reported (O1 then fails for the reference). The file's header
       states how it reads the path. The inputs arrive with the content
       package (`coins` in `ContentPackage`): the planner simulator's
-      reference path through t_c + δ₋, ℓ_max (authored with the
-      flourishes, about a dozen) and the monument sizes D_j; δ₋ and δ₊ are
-      sourced constants. None exists yet. Until all do, or while the
+      reference path through t_c + δ₋ and ℓ_max (authored with the
+      flourishes, about a dozen); δ₋ and δ₊ are sourced constants. None exists yet. Until all do, or while the
       calculation refuses, `coinSchedule` offers level 1 alone, which Rule
       S prices without any input (due before any income, so p(1) = 0, and
       at t₁ = 0, before δ₊, so τ(1) = 0), and lists what is missing or why
