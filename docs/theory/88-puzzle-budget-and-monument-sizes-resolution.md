@@ -1,6 +1,6 @@
 # 88. The puzzle budget, the level factor and monument sizes, from the objectives
 
-**Status:** resolution, §§4–4c adopted; §4d (the calculation amended after game review 17) awaits review (Claude, 2026-11-27; §4c review 7
+**Status:** resolution, §§4–4d adopted (Claude, 2026-11-27; §4d review 8 passed; §4c review 7
 passed after review 6 failed; §§4a–4b review 5 passed, §4 review 4 passed,
 decision 2026-11-27 "Coin budget and level factor from the completion,
 leave-one-out and balance rules"). Reviews 1–3 failed
@@ -531,8 +531,11 @@ the least budget. Write D(v) = v − T(v). Then D(1) ≤ 0, since T(1) ≥ 1.
   so there is exactly one sign change in [1, T(1)]. D(T(1)) =
   T(1) − T(T(1)) ≥ 0 because T(1) ≥ 1. The answer is that crossing,
   the unique fixed point.
-- If T is nondecreasing, the least v with v ≥ T(v) is the least fixed
-  point (Tarski), which the upward iteration of Prop. 4 reaches.
+- If T is nondecreasing, the least v with v ≥ T(v) is the least
+  prefixed point. The upward iteration of Prop. 4 reaches Tarski's least
+  fixed point only if T is continuous from below. On a returns-based
+  path T is a step function, so the answer is taken as the least
+  evaluated v with v ≥ T(v) (review 8, AD3).
 - Otherwise the least sufficient value is still well defined, but
   nothing here shows a search finds it. ∎
 
@@ -542,7 +545,11 @@ with D ≥ 0. In the falling case it stops at v₁. Then bisect on that
 bracket, to adjacent doubles, and return the upper end: the least
 evaluated v at which the requirement holds. A step of a returns-based
 path can make D jump over zero, and the upper end is then "the least v
-at which the rule holds", with the jump reported. The calculation
+at which the rule holds", with the jump reported. At such an F, Σ a_p is
+below 1 − 1/F, so the B̄_p = a_p·F leave slack. The slack is split by
+one common factor: B̄_p = c·a_p·F with c = (F − 1)/(F·Σ a_p) ≥ 1. That
+keeps each puzzle's share in the ratio (b) sets and adds no input
+(review 8, AD1). The calculation
 refuses:
 
 - if the iterates neither reach D ≥ 0 nor keep rising;
@@ -551,7 +558,10 @@ refuses:
   that is a v with D ≥ 0 below an evaluated v with D < 0.
 
 The last refusal is a check on each path, not a proof. On review 17's
-paths it returns F* ≈ 1.72918 at k = 1.0486, the crossing.
+paths the inner step returns F* ≈ 1.72918 at the probe value k = 1.0486.
+That is the inner crossing at that k, not the joint answer:
+1.0486^11 ≈ 1.685 < 1.729, so the outer step moves on, to a joint k of
+about 1.051 (review 8, AD2).
 
 ## 5. What this changes now
 
