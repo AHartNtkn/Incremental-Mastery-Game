@@ -1,18 +1,15 @@
 # 88. The puzzle budget, the level factor and monument sizes, from the objectives
 
-**Status:** research (Claude, 2026-11-27); §4 awaits independent review.
-§4 derives the budget and k from Anthony's 2026-11-27 rules, given one
-horizon h. Before that: review 1 failed
-(`docs/reviews/theory/88-puzzle-budget-and-monument-sizes-review-1.md`)
-and its findings are applied. Result: the stated objectives do not fix
-the puzzle budget, k or the monuments' share. Each is pushed toward a
-limit (budget and k toward their floors, φ toward 0) that a stated aim
-forbids, and no source says how far short of that limit to stop. The
-missing inputs are objective statements, not mathematics, so no research
-ask can be built (`docs/research-asks.md` A2 and A4's first exit) and no
-value is computed until they exist. Nothing types a value for any of
-them (Anthony, 2026-11-26 23:08). Governs: Rule B's budget and split, the
-level factor k, monument sizes D_j (note 85).
+**Status:** research (Claude, 2026-11-27). Reviews 1 and 2 failed
+(`docs/reviews/theory/88-puzzle-budget-and-monument-sizes-review-1.md`,
+`…-review-2.md`), and their findings are applied. Result: §4 computes k
+and the puzzle budget from Anthony's 2026-11-27 rules by one stated
+calculation (Prop. 4), with h = δ₊. One question for Anthony remains,
+about puzzles that open near the end (§4). The monument share stays open
+(§2). §§1–2 are the earlier analysis, and §4 supplies statements 1 and
+2 of §2's list. Nothing types a value for any of them (Anthony,
+2026-11-26 23:08). Governs: Rule B's budget and split, the level factor
+k, monument sizes D_j (note 85).
 
 **The question.** Note 85 left two "stated choices": the puzzle budget
 F_max = κ and the monument sizes D_j. It derived k* from the budget. Can
@@ -88,7 +85,7 @@ monuments are for, goals bought with coins (note 76, Anthony 19:29).
 No source says what a monument's price should achieve (whose saving, for
 how long), so the vector gives no interior φ.
 
-**What would fix them.** Four objective statements (the fourth now stated), each the kind of
+**What would fix them.** Four objective statements (the fourth now stated; §4 supplies the first two from Anthony's 2026-11-27 rules), each the kind of
 statement Anthony's balance target already is:
 
 1. *How large "outsized" is:* what a puzzle at the curated best should be
@@ -148,90 +145,130 @@ Anthony then stated what sets the puzzle and level rewards
 (`docs/vision/anthony-in-his-own-words.md` §6). Three rules:
 
 - **(a) Completion.** Everything is bought at about the time the content
-  is over, and not before without an exceptionally long wait. With his
-  22:20 words ("finishes mastering all of the skills and has decent
-  scores on all of the problems"), the player who finishes on time is one
-  with decent puzzle scores.
-- **(b) Leave one out.** A player with a really good score on every puzzle
-  but one, and everything else unlocked, cannot afford everything in a
-  reasonable time.
-- **(c) Balance in the limit.** With everything bought and every puzzle
-  at its best, the levels and the puzzles are of equal importance, and
-  the number of upgrades enters.
+  is over, and "you generally cannot purchase everything before them, not
+  without waiting an exceptionally long period of time".
+- **(b) Leave one out.** "If you have a really good score on all but one
+  of the puzzles, you should not be able to afford everything in a
+  reasonable amount of time, even if you have everything else unlocked."
+- **(c) Balance in the limit.** "In the limit of purchasing everything
+  and getting a max score on the puzzles", the levels and the puzzles are
+  of equal importance, and the number of upgrades enters.
 
-**(c) has a coherent form.** With every building at ℓ_max, the levels
-multiply every building's output by the same k^(ℓ_max − 1). So in the
-limit they act on the whole town, as F does, and income is
+**The scores (review 2, WW4).** (b) makes the player who finishes on
+time the one with a really good score on every puzzle, which is later
+and more precise than 22:20's "decent scores on all of the problems", so
+(b) governs: the completion reference has every open puzzle at the
+curated best, B_p = B̄_p. For (c), "max score" is read as the best
+attainable score that is known, the curated best. The ideal point g = 0
+reaches every metric's best at once and is in general unattainable, so it
+is not a score a player gets. The pay beyond the curated best (up to the
+ideal-point factor of note 85 §1) stays a bounded reward outside the
+balance.
+
+**(c): equal log shares.** With every building at ℓ_max, the levels
+multiply every building's output by the same k^(ℓ_max − 1), so in the
+limit they act on the whole town, as F does:
 
   Y = u · Σ_i m_i · k^(ℓ_max − 1) · F_max.
 
-Two factors of one product are equally important when removing either
-divides income by the same amount, that is when they have equal log
-shares. That is the only importance measure that does not depend on the
-order in which factors are counted. So
+Equal importance is read as equal log shares: removing either factor
+divides income by the same amount, and a Shapley split of log Y gives
+the same answer. So k^(ℓ_max − 1) = F_max. The level count enters, as
+Anthony expected, and his worry about per-building versus town-wide
+effects vanishes in the limit, where every building is at the same level.
+Memory m_i is not an upgrade and stays out.
 
-  k^(ℓ_max − 1) = F_max,  k = F_max^(1/(ℓ_max − 1)).
+**(a): the reference, and what it costs (review 2, WW3).** Rule S's
+reference becomes the fastest member following the planner with every
+open puzzle at the curated best. Prices p(ℓ) = δ₋·Y_ref(t_ℓ) then include
+F_ref(t). Prices still never move with the player's own F (note 85 Prop.
+1 holds), but they are set on a reference with puzzles. "Not before
+without an exceptionally long wait" is met by the gates: τ(ℓ) on L opens
+nothing early, whatever a member's coins.
 
-The number of levels ℓ_max − 1 enters, as Anthony expected. The
-per-building difference he worried about vanishes in the limit, because
-every building is then at the same level. Memory m_i is not an upgrade
-and stays out of the balance.
+The reference is no longer the class's lower envelope, so note 85's
+guarantees hold only for members at least as rich as it at each content
+(puzzles at the curated best or better, any pace):
 
-**(a) moves the reference.** Rule S's reference becomes the fastest
-member following the planner with every open puzzle at the curated best
-(B_p = B̄_p, "decent"), not the member with F = 1. Prices p(ℓ) =
-δ₋·Y_ref(t_ℓ) then include F_ref(t). A member without puzzles faces
-prices up to F_ref times its income, so it cannot buy everything at
-completion. Improving its puzzles is what closes the gap, which is (a)'s
-"not before, without an exceptionally long wait". This replaces note 85
-Rule S's F = 1 reference and note 85 Prop. 1's role for F in prices:
-prices still never move with the player's own F (Prop. 1 holds), but
-they are set on a reference that has puzzles.
+| Guarantee | Members at least as rich as the reference | A member whose F is below F_ref |
+|---|---|---|
+| O1 at each daily return (note 85 Prop. 5) | Holds | A level costs F_ref/F_member of its days, so it waits up to that many returns |
+| Property I part 1 | Holds | Holds with "by the next daily return" replaced by "within F_ref/F_member returns" |
+| Rule M, no post-content tail | Holds | A tail, which each puzzle improvement shortens (note 85 Prop. 2) |
 
-**(b) fixes the budget, given a horizon h.** Let the leave-one-out
-member be the reference with B_p = 0. Over puzzle p's open time it earns
-less by B̄_p·X(t), with X the base production, so at t_c it is short
-Δ_p = B̄_p·∫_{o_p}^{t_c} X dt. After t_c it earns X_c·(F_max − B̄_p) a day.
-Its wait to buy everything is w_p = B̄_p·I_p/(F_max − B̄_p), with
-I_p = ∫_{o_p}^{t_c} X dt / X_c (days of final base income since p opened),
-computed on the reference path and independent of the budget. (b) asks
-w_p ≥ h for every p, that is B̄_p ≥ c_p·(1 + Σ_{q≠p} B̄_q) with c_p =
-h/I_p. The least solution (Prop. 1 still prefers the least budget) is
-closed form. With a_p = h/(I_p + h),
+That is the trade Anthony names, "a kind of trade-off between the minor
+rewards and the big rewards": a player who leaves puzzles undone buys
+levels more slowly through the course and finishes buying late, and the
+remedy is a puzzle, not waiting. Each of those waits is shortened by an
+action available now, so none is the artificial waiting O1 rules out.
 
-  B̄_p = a_p · F_max,  F_max = 1 / (1 − Σ_p a_p),
+**(b): the budget, given the horizon (corrections XX2, XX3).** Let the
+leave-one-out member be the reference with B_p = 0. To first order it
+earns B̄_p·X(t) less a day while p is open, so it is short
+B̄_p·∫_{o_p}^{t_c} X dt at completion, and afterwards earns
+X_c·(F_max − B̄_p) a day. Its wait to buy everything is at least
+w_p = B̄_p·I_p/(F_max − B̄_p), with I_p = ∫_{o_p}^{t_c} X dt / X_c. The
+true wait is longer, because the member also buys its levels later and
+its own X falls behind; so the budget below meets (b) with room to
+spare, and is sufficient, not least. (b) asks w_p > h for every p,
+that is B̄_p ≥ c_p·(1 + Σ_{q≠p} B̄_q) with c_p = h/I_p. With
+a_p = h/(I_p + h), the least solution is
 
-and it exists iff Σ_p h/(I_p + h) < 1. Each puzzle's share of final
-income must be at least a_p, and the shares sum to less than one. So the
-puzzle count enters too: many puzzles, or a puzzle that opens late (small
-I_p), can make (b) infeasible at a given h. The construction computes
-I_p on the reference path and refuses where the sum reaches one.
+  B̄_p = a_p · F_max,  F_max = 1 / (1 − Σ_p a_p),  if Σ_p a_p < 1.
 
-**Proposition 4 (the budget and k from (a)–(c)).** Given h, the
-reference path gives I_p and ℓ_max, then F_max = 1/(1 − Σ a_p), each
-B̄_p = a_p·F_max, and k = F_max^(1/(ℓ_max − 1)). Rule B′ (§1) must still
-hold, so every puzzle stays the best upgrade. If it fails at some t, the
-construction refuses and reports it. ∎
+**The horizon h.** A weekly player meets a wait of up to δ₊ = 7 days at
+a single return (Anthony, 00:12), so such a wait is reasonable, and (b)
+needs w_p > δ₊: h ≥ δ₊. The budget rises with h, and Prop. 1 (§1)
+prefers the least budget, so h = δ₊ is the value the sources fix: the
+least wait that is not reasonable. (a)'s "exceptionally long" is a
+different phrase about a different player, and the gates meet it
+outright.
 
-**What is left.** One input: h, the "reasonable amount of time" of (b)
-(equivalently the "exceptionally long period" of (a)). The game's stated
-time scales are δ₋ = 1 day (one return) and δ₊ = 7 days (the longest
-absence it serves, which Anthony called generous). "Exceptionally long"
-reads most directly as longer than the longest absence served, h = δ₊.
-That reading is the candidate, and the reviewer should test it. At h =
-δ₊ feasibility is a real constraint. If late in the course base
-production grows about 1–2% a day, I_p is at most about 50–100 days, so
-a_p is at least about 0.07–0.12, and Σ a_p < 1 allows only about 8–14
-puzzles that open early. If the course has more, or late ones, (b) at a
-week cannot hold for every puzzle, and the construction says so with the
-numbers. The monument share φ is not touched by (a)–(c), and stays open
-(§2).
+**Proposition 4 (the calculation; review 2, WW1).** On the reference
+path, ℓ(t) and ℓ_max do not depend on k or F: each level costs one day of
+the reference's income when due (Rule S), so the frontier climbs one
+level per round of n(t)·δ₋ days whatever k and F are, and n(t) comes from
+lessons, which coins never change (D1). I_p depends on k alone, through
+X(t) ∝ k^(ℓ(t) − 1)·Σ_i m_i(t), and decreases in k. So the conditions
+reduce to one equation in k,
 
-## 3. What this changes now
+  k = G(k) := (1 / (1 − Σ_p h/(I_p(k) + h)))^(1/(ℓ_max − 1)),
+
+with G increasing in k. The calculation iterates k₀ = 1,
+k_{j+1} = G(k_j). The sequence increases, and it converges to the least
+fixed point when one exists (an increasing map on an interval). It
+refuses if Σ a_p reaches 1 or the iterates leave a bound. Then
+F_max = k^(ℓ_max − 1), B̄_p = a_p·F_max, and Rule B′ (§1) must still
+hold, so every puzzle stays the best upgrade. ∎
+
+**What is left (review 2, WW2): late puzzles.** I_p ≤ T_p, the days p is
+open before t_c. A puzzle that opens near t_c, a capstone using the last
+skills or a monument bought near the end, has a_p near 1, and F_max is
+unbounded on its own. That is not a defect of the reading. A bonus that
+starts at the end cannot change what is affordable by the end, so (a)
+and (b) cannot both hold for such a puzzle. Either something stays for
+sale after the content ends, against (a), or (b) does not apply to it.
+Anthony's words do not decide which, and nothing else in the sources
+does. It is one question for him:
+
+> For a puzzle that only opens near the end of the course, should
+> leaving it out still stop a player from buying everything? If yes, some
+> purchase has to stay open after the content ends. If no, the rule
+> applies only to puzzles open long enough, and the question becomes how
+> long.
+
+Until it is answered, the calculation runs on the puzzles it can satisfy
+and refuses with the list of puzzles whose a_p blocks it. The monument
+share φ is not touched by (a)–(c), and stays open (§2).
+
+## 5. What this changes now
 
 - Note 85's κ ≈ 3.3, r ≈ 6% and k* are withdrawn as inputs. Rule B′ is
   the budget's floor, not the budget.
-- k, the budget and D_j are not determined. Nothing types a value for
-  any of them, as a stand-in or otherwise. The functions in
-  `game/src/core` that implement Rules S, B and M take them, once
-  determined, from the reference path, and refuse until then.
+- k and the budget are computed by §4 Prop. 4 on the reference path,
+  which now has every puzzle at the curated best. Puzzles that open too
+  late for (b) are refused by name until Anthony's answer to §4's
+  question. D_j stays undetermined (§2, statement 3).
+- Nothing types a value for any of them. The functions in
+  `game/src/core` that implement Rules S, B and M compute them, and
+  refuse where an input is missing.
