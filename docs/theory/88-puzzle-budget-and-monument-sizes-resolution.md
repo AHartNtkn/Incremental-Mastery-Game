@@ -1,14 +1,16 @@
 # 88. The puzzle budget, the level factor and monument sizes, from the objectives
 
-**Status:** resolution, §§4–4b adopted, §4c (one puzzle per monument) awaits review (Claude, 2026-11-27; §§4a–4b review 5 passed, §4 review 4 passed,
+**Status:** resolution, §§4–4b adopted, §4c (one puzzle per monument)
+awaits review 7 (Claude, 2026-11-27; review 6 of §4c failed and its
+findings are applied; §§4a–4b review 5 passed, §4 review 4 passed,
 decision 2026-11-27 "Coin budget and level factor from the completion,
 leave-one-out and balance rules"). Reviews 1–3 failed
 (`docs/reviews/theory/88-puzzle-budget-and-monument-sizes-review-1.md`
 to `…-review-3.md`), and their findings are applied. Result: §4 computes k
 and the puzzle budget from Anthony's 2026-11-27 rules by one stated
-calculation (Prop. 4), with h = δ₊, the weakest reading. One question for Anthony remains,
-about puzzles that open near the end (§4). The monument share stays open
-(§2). §§1–2 are the earlier analysis, and §4 supplies statements 1 and
+calculation (Prop. 4), with h = δ₊, the weakest reading. Anthony answered the late-puzzle question (§4a). Monuments hold one
+puzzle each and open free (§4c), so §2's monument share and sizes are
+withdrawn. §§1–2 are the earlier analysis, and §4 supplies statements 1 and
 2 of §2's list. Nothing types a value for any of them (Anthony,
 2026-11-26 23:08). Governs: Rule B's budget and split, the level factor
 k, monument sizes D_j (note 85).
@@ -292,8 +294,8 @@ does. It is one question for him:
 Until it is answered, the calculation refuses outright whenever any
 puzzle's a_p makes Σ a_p ≥ 1 (review 3, YY2). It names the puzzles in
 order of opening, latest first, with each one's a_p, and excludes none
-on its own. The monument
-share φ is not touched by (a)–(c), and stays open (§2).
+on its own. (§4a records
+Anthony's answer.)
 
 ## 4a. Anthony's answer (2026-11-27 00:31)
 
@@ -437,38 +439,48 @@ their puzzle uses are learned. So a monument's purchase is when its
 puzzle opens, and the number of monuments is the number of puzzles.
 
 **What this does to the monuments' price.** A monument is no longer a
-saving goal in its own right (§2's φ, and note 85 Rule M's role of
-covering richer members' ceilings, which review 1 of this note found it
-barely did). Its price matters only through when it opens its puzzle,
-o_p. The leave-one-out budget F_max = 1/(1 − Σ a_p), with
-a_p = (h − δ₋)/(I_p + h), rises as any o_p moves later, since I_p
-shrinks. So Prop. 1 (§1), the least budget, pushes every monument's
-price down.
+saving goal in its own right. That was §2's φ, and note 85 Rule M's
+role of covering richer members' ceilings, which review 1 of this note
+found it barely did. Rule M's other clauses stand: monuments open by
+their puzzle's units, the reference path saves for each open monument
+until it is bought, Rule S's times are computed with them bought, and a
+monument the reference would buy after t_c is refused (note 85 Rule M).
+Only its sizes D_j change.
 
-**The interval the rules fix.** The reference buys only at returns
-(§4b). A monument whose price is at most what the reference can pay at
-the first return after it opens is bought at that return, and its
-puzzle opens then, whatever the price within that range. So every price
-up to one return of reference income, δ₋·Y_ref(t_j), gives the same o_p,
-the same I_p and the same budget. A higher price delays o_p and raises
-the budget. The rules therefore fix the price to that interval, and
-inside it they are indifferent.
+A monument's price p_j is spent on the reference path. A larger p_j
+delays its own purchase, so its puzzle opens later and I_p falls. It also
+takes coins from levels, so d falls, which moves every level purchase,
+X(t), every I_q, F_max and k (review 6, AB1). So the budget is not
+indifferent to p_j, and the price must be computed by Prop. 1 (§1), the
+least budget.
 
-**Rule M′ (replaces note 85 Rule M's sizes).** A monument costs what a
-level due at the same time costs, p_j = d·Y_ref(t_j), with d the level
-spacing of §4b. Since d ≤ δ₋ wherever O1 holds, this lies inside the
-interval, so it costs the budget nothing. It is one price rule for every
-coin purchase, so it adds no input. Monuments open by their puzzle's
-units, the reference buys each at the first return it can, and Rule S's
-times are computed with them bought. The monuments' share of spending is
-then about one level's price per puzzle, a small fraction of the
-total. §2's φ and D_j are withdrawn as inputs: they came from treating
-monuments as saving goals, which Anthony's clarification removes.
+**Proposition 5 (the least budget prices monuments at zero).** At
+p_j = 0, the reference opens the monument at the first return after its
+units are learned, the earliest any price allows, and spends nothing on
+it, so d, X(t) and every I_q are those of the path without monument
+spending. A positive p_j can only delay o_j and divert coins from levels.
+Each I_q is computed on the path, and the calculation compares the
+budget at p_j = 0 with the budget at the prices it would otherwise use.
+It refuses if a positive price gives a smaller budget, so the claim is
+checked on each path rather than assumed. So Prop. 1 gives p_j = 0:
+a monument opens free, as every building's first level does under Rule S
+(note 85 §3). ∎
+
+**What a zero price means.** Note 76 §4 item 6 and Anthony's 19:29 words
+have monuments "bought with the second currency". Their purpose was to
+keep side play from gating learning (note 76 Prop. 9), and a free
+opening keeps it: the monument still opens only by its puzzle's units,
+and no learning waits on it. If "bought" must mean a positive price,
+then Prop. 1 has no least positive price (the budget falls toward its
+value at zero), and any positive price is a convention. Its effect on
+the budget is then reported as the difference from p_j = 0. The rule
+taken here is p_j = 0, Rule M′.
 
 **What is left.** Nothing in the monument rule. A monument whose puzzle
 uses the last units still opens at the end. ZZ1's placement condition
 becomes a content fact, when that puzzle's units are learned, and the
-feasibility refusal of §4a still applies to it.
+feasibility refusal of §4a still applies to it. §2's φ and D_j are
+withdrawn as inputs.
 
 ## 5. What this changes now
 
@@ -477,7 +489,9 @@ feasibility refusal of §4a still applies to it.
 - k and the budget are computed by §4 Prop. 4 on the reference path,
   which now has every puzzle at the curated best. (b) covers late
   puzzles (§4a), with a one-return tail after completion, and the
-  calculation refuses by name when the puzzles' shares cannot fit. D_j stays undetermined (§2, statement 3).
+  calculation refuses by name when the puzzles' shares cannot fit.
+- Monuments hold one puzzle each and open free (§4c, Rule M′). §2's φ
+  and D_j are withdrawn.
 - Nothing types a value for any of them. The functions in
   `game/src/core` that implement Rules S, B and M compute them, and
   refuse where an input is missing.
