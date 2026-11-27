@@ -1,6 +1,6 @@
 # 88. The puzzle budget, the level factor and monument sizes, from the objectives
 
-**Status:** resolution, §4 adopted; §§4a–4b (Anthony's 00:31 and 00:33 answers) await review (Claude, 2026-11-27; §4 review 4 passed,
+**Status:** resolution, §§4–4b adopted (Claude, 2026-11-27; §§4a–4b review 5 passed, §4 review 4 passed,
 decision 2026-11-27 "Coin budget and level factor from the completion,
 leave-one-out and balance rules"). Reviews 1–3 failed
 (`docs/reviews/theory/88-puzzle-budget-and-monument-sizes-review-1.md`
@@ -311,10 +311,14 @@ tail the game can tell apart from none is one return, τ = δ₋: a purchase
 made by the first return after completion is made at completion, as far
 as the player can see (δ₋ is derived from the day lattice, §2 item 4).
 So the reference buys everything by t_c + δ₋. Rule S's ℓ_max and Rule
-M's refusal move from t_c to t_c + δ₋. Concretely, the last purchase
-(the last monument, or the last levels) is priced so that the reference's
-cumulative coins reach the total price at t_c + δ₋, and nothing is
-priced later.
+M's refusal move from t_c to t_c + δ₋. Concretely, the last purchases are
+levels, priced so that the reference's cumulative coins reach the total
+price at t_c + δ₋, and nothing is priced later. A monument cannot be the
+last purchase (review 5, ZZ1). Its puzzles count from its purchase, so a
+monument bought in the tail would open puzzles that no leave-one-out
+could matter for. Rule M must place the last monument early enough that
+its puzzles meet (b), and the calculation refuses a monument placement
+that leaves one of its puzzles with a_p too large to fit.
 
 **(b) with the tail.** The leave-one-out member must then still be short
 after h, counted from completion. Its shortfall at t_c is B̄_p·I_p·X_c as
@@ -342,7 +346,13 @@ no tail longer than one return. If content makes the rules infeasible,
 the question for Anthony is how long after completion the strong
 puzzler may take to finish buying.
 
-**(d) Skills: holds by construction.** Every lesson builds a building
+**(d) Skills: holds by construction.** "Mastering every skill but one"
+is read as one lesson never passed (review 5, ZZ2). In this game a
+passed lesson is a mastered unit (note 42's pass rules). A unit that
+lapses afterwards is still mastered: its review restores it, and a
+lapse only lowers that building's amplifier m_i, which is one building's
+share of about 1/n. A lapse therefore cannot block "everything", and the
+rule is not read as covering it. Every lesson builds a building
 whose whole line is for sale, and buildings come only from lessons (note
 85 §2). A player missing one skill lacks that building and its line, so
 it cannot buy everything, at any wait. Monuments whose puzzles use that
@@ -372,8 +382,12 @@ fixed, the price of a level becomes d days of reference income,
 
 and d is computed: the value at which the reference, buying a level
 whenever one is affordable, buys its last level on its last building at
-t_c + δ₋ (§4a's tail). A larger d delays every purchase, so d is found by
-bisection to adjacent doubles. One-day pricing survives only if the
+t_c + δ₋ (§4a's tail). A larger d raises every price, and prices taken
+later rise by more, so the finish time is expected to increase with d.
+That is not proved, so the calculation checks it: d is found by
+bisection to adjacent doubles, and every evaluation must give finish
+times ordered as their d (review 5, ZZ3). If any pair is out of order,
+the calculation refuses. One-day pricing survives only if the
 content happens to give d = δ₋.
 
 **O1 for the reference needs d ≤ δ₋.** A frontier level then costs at
