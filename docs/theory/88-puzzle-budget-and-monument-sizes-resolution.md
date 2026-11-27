@@ -1,6 +1,6 @@
 # 88. The puzzle budget, the level factor and monument sizes, from the objectives
 
-**Status:** resolution, §4 adopted; §4a (Anthony's 00:31 answer) awaits review (Claude, 2026-11-27; §4 review 4 passed,
+**Status:** resolution, §4 adopted; §§4a–4b (Anthony's 00:31 and 00:33 answers) await review (Claude, 2026-11-27; §4 review 4 passed,
 decision 2026-11-27 "Coin budget and level factor from the completion,
 leave-one-out and balance rules"). Reviews 1–3 failed
 (`docs/reviews/theory/88-puzzle-budget-and-monument-sizes-review-1.md`
@@ -352,6 +352,52 @@ open to that player", it would need the last purchases to depend on
 each skill's income, which one building's share of about 1/n cannot
 carry. The words "sufficient for everything" are met by the literal
 reading.
+
+## 4b. A fixed number of levels (2026-11-27 00:33)
+
+Anthony: the levels need not follow the leave-one-out rule, "the last
+few can contribute marginally … they will be bought just for the sake of
+completion", and about a dozen per building is reasonable
+(`docs/vision/anthony-in-his-own-words.md` §6). Each level is a
+flourish to author, so ℓ_max = 12 is a content input, like the puzzles,
+not an output of the schedule. Nothing in §4 required the levels to
+satisfy (b), so that part changes nothing.
+
+**What changes in Rule S.** With one day of reference income per level,
+ℓ_max came out of the path (§4, review 3's toy: 8 to 14). With ℓ_max
+fixed, the price of a level becomes d days of reference income,
+
+  p(ℓ) = d · Y_ref(t_ℓ),  τ(ℓ) = L_ref(t_ℓ − δ₊),
+
+and d is computed: the value at which the reference, buying a level
+whenever one is affordable, buys its last level on its last building at
+t_c + δ₋ (§4a's tail). A larger d delays every purchase, so d is found by
+bisection to adjacent doubles. One-day pricing survives only if the
+content happens to give d = δ₋.
+
+**O1 for the reference needs d ≤ δ₋.** A frontier level then costs at
+most a day of income, so one is affordable at every daily return. If
+the course is long enough that twelve levels at one a day would finish
+early, d comes out above δ₋. The reference then waits more than a day
+for some levels, and O1 fails for it. The calculation reports d. If
+d > δ₋, the remedy is more levels per building, which is a content
+choice, and Anthony's "about a dozen" is the input until then.
+
+**(c) and Prop. 4 simplify.** With ℓ_max = 12 fixed, (c) is
+k = F_max^(1/11), and ℓ_max no longer depends on k or F. Prop. 4's
+outer step becomes the same monotone iteration as the inner one: k₀ = 1,
+k_{j+1} = F*(k_j)^(1/11). F* rises with k, because I_p falls, and the
+iterates rise to the least fixed point. There are no breakpoints. For
+each trial (k, F), the path is computed with its own d. The checks and
+refusals of Prop. 4 stand: iterates must rise, Σ a_p < 1, and Rule B′'s
+ceiling holds. A course with no puzzles gives k = 1, and the calculation
+reports it.
+
+**The late levels.** With k fixed and n buildings, a late level adds
+(k − 1)/n of income. Anthony expects that and accepts it ("bought just
+for the sake of completion"). The incentive to build up is the level
+itself, which is the next purchase (Property I part 1). That needs no
+size.
 
 ## 5. What this changes now
 

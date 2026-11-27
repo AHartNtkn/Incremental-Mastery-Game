@@ -207,6 +207,10 @@ still block buying everything:
 
 > Yes. Completing every puzzle but kne and mastering every skill but one shouldn't be sufficient for everything (without waiting an unreasonable amount of time).
 
+**How many levels per building.** 2026-11-27 00:33, project chat:
+
+> The minor upgrades don't need to follow that rule. The last few can contribute marginally; that's fine as they will be bought just for the sake of completion. This does mean the number of minor upgrades could be anything, but I'm thinking a dozen minor upgrades per building is reasonable? What do you think?
+
 **Harvest rate (decision card).** 2026-11-24 18:37, "Formalize economy pacing
 as a research problem": Anthony picked **"log(1 + interval)"**, described as
 "Longer intervals pay more, mildly; best at rewarding the right reviews, about
