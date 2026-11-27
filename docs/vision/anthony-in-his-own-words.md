@@ -227,6 +227,12 @@ still block buying everything:
 (Voice typing: "diabetic" and "diagetic" are "diegetic". A monument is
 the in-world place where its one puzzle lives.)
 
+**A monument costs more than an upgrade and is saved for, one per
+session at most.** 2026-11-27 01:09, project chat, answering whether
+monuments are only their puzzle's place or goals saved for:
+
+> It should be more expensive than a basic upgrade. Saving up for sounds right, but the player shouldn't have to save up excessively. Specifically, the player should be able to get one per gameplay session, if they desire. But it should be a meaningful cost.
+
 **Harvest rate (decision card).** 2026-11-24 18:37, "Formalize economy pacing
 as a research problem": Anthony picked **"log(1 + interval)"**, described as
 "Longer intervals pay more, mildly; best at rewarding the right reviews, about
