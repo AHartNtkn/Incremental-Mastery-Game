@@ -1,6 +1,6 @@
 # 88. The puzzle budget, the level factor and monument sizes, from the objectives
 
-**Status:** resolution, §§4–4c adopted (Claude, 2026-11-27; §4c review 7
+**Status:** resolution, §§4–4c adopted; §4d (the calculation amended after game review 17) awaits review (Claude, 2026-11-27; §4c review 7
 passed after review 6 failed; §§4a–4b review 5 passed, §4 review 4 passed,
 decision 2026-11-27 "Coin budget and level factor from the completion,
 leave-one-out and balance rules"). Reviews 1–3 failed
@@ -484,6 +484,58 @@ uses the last units still opens at the end. ZZ1's placement condition
 becomes a content fact, when that puzzle's units are learned, and the
 feasibility refusal of §4a still applies to it. §2's φ and D_j are
 withdrawn as inputs.
+
+## 4d. The calculation, amended (game review 17, 2026-11-27)
+
+Game review 17 (`docs/reviews/tools/game-review-17.md`) ran Prop. 4 on
+reference paths of the shape this note quantifies over. On every path
+whose puzzles fit, Φ falls in F: F₁ = 1.734511, F₂ = 1.729180, F₃ = F₂
+at k = 1.0486. So the iterates fall, the check "iterates rise" refuses,
+and no course with puzzles gets a schedule. Prop. 4's step 1 and §4b's
+outer iteration assumed the maps rise. They need not, because F_ref is
+in the prices (§4b). The rule below replaces both steps and does not
+depend on the direction.
+
+**The least sufficient value.** Both steps ask for a number v ≥ 1 that
+satisfies a requirement of the form v ≥ T(v), where T is computed on the
+path that v itself produces:
+
+- inner, v = F at a given k, T = Φ(k, ·). F ≥ Φ(F) says the budget F
+  lets every puzzle meet (b) on F's own path: Σ a_p ≤ 1 − 1/F, so
+  B̄_p ≥ a_p·F can be met with Σ B̄_p = F − 1;
+- outer, v = k, T(k) = F*(k)^(1/11). k ≥ T(k) says the levels' log share
+  is at least the puzzles', (c) with equality where the two meet.
+
+The answer is the least v ≥ 1 with v ≥ T(v), because Prop. 1 (§1) takes
+the least budget. Write D(v) = v − T(v). Then D(1) ≤ 0, since T(1) ≥ 1.
+
+**Proposition 6 (what the least sufficient value is).**
+
+- If T is nonincreasing, as review 17 measured for Φ, D is increasing,
+  so there is exactly one sign change in [1, T(1)]. D(T(1)) =
+  T(1) − T(T(1)) ≥ 0 because T(1) ≥ 1. The answer is that crossing,
+  the unique fixed point.
+- If T is nondecreasing, the least v with v ≥ T(v) is the least fixed
+  point (Tarski), which the upward iteration of Prop. 4 reaches.
+- Otherwise the least sufficient value is still well defined, but
+  nothing here shows a search finds it. ∎
+
+**The computation.** Iterate v₀ = 1, v_{j+1} = T(v_j) until D(v_j) ≥ 0.
+This brackets the answer between the last v with D < 0 and the first
+with D ≥ 0. In the falling case it stops at v₁. Then bisect on that
+bracket, to adjacent doubles, and return the upper end: the least
+evaluated v at which the requirement holds. A step of a returns-based
+path can make D jump over zero, and the upper end is then "the least v
+at which the rule holds", with the jump reported. The calculation
+refuses:
+
+- if the iterates neither reach D ≥ 0 nor keep rising;
+- if Σ a_p reaches 1, or v reaches Rule B′'s ceiling;
+- if the bisection's evaluations are inconsistent with one sign change,
+  that is a v with D ≥ 0 below an evaluated v with D < 0.
+
+The last refusal is a check on each path, not a proof. On review 17's
+paths it returns F* ≈ 1.72918 at k = 1.0486, the crossing.
 
 ## 5. What this changes now
 
