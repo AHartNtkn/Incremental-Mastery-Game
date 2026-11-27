@@ -1,0 +1,1904 @@
+{
+ "about": "Book I's step types: candidate templates and their evidence e = 1 - a/m at every commit of the bank (note 15 §7.18 rules 6-9; content/euclid-book1/TRANSLATE.md). Written by tools/translate.py; the selection (rule 11) is made by procedure/check.py on these candidates.",
+ "conventions": {
+  "carriers": [
+   "point",
+   "line",
+   "circle",
+   "angle-mark",
+   "fact-card",
+   "proposition-card",
+   "option-chip",
+   "goal-card",
+   "suppose-place"
+  ],
+  "readers": [],
+  "media": [],
+  "drag_templates": {
+   "point-to-point": {
+    "pick": "a point of the figure",
+    "drops": "a point other than the pick",
+    "snap": "the point whose hit target holds the release point",
+    "effects": "the gesture the step type names on the two points (join; produce the first through the second; a circle with the first as centre through the second)"
+   },
+   "place-on": {
+    "pick": "a point-maker from the tray",
+    "drops": "a place on a drawn line or circle, or a crossing of two",
+    "snap": "the nearest place at the hit target's spacing along the drawn object, a crossing taking precedence",
+    "effects": "a new point at the place, named by the step"
+   },
+   "cite": {
+    "pick": "one proposition-card of the palette",
+    "drops": "the operand group the player has selected on the figure and the cards, in the order selected",
+    "snap": "the group under the pointer at release",
+    "effects": "the card's production on the group: its product, or a refusal when the group gives none"
+   },
+   "option-drop": {
+    "pick": "the operand group the player has selected",
+    "drops": "one option-chip of the step",
+    "snap": "the chip under the pointer at release",
+    "effects": "the chip's option is the outcome"
+   },
+   "state": {
+    "pick": "the fact-cards the player has selected",
+    "drops": "the goal-card",
+    "snap": "the goal-card under the pointer at release",
+    "effects": "the selected facts are stated as the conclusion"
+   },
+   "suppose": {
+    "pick": "one fact-card or the goal-card",
+    "drops": "the suppose-place",
+    "snap": "the suppose-place under the pointer at release",
+    "effects": "its contrary is supposed, and the argument from it begins in its own figure"
+   }
+  },
+  "field_templates": {
+   "fact-field": {
+    "language": "a relation in Book I's words, its terms named by the figure's points",
+    "editor": "relation keys and the figure's point letters, enter",
+    "parse": "a fact"
+   }
+  },
+  "law_grammar": {
+   "pick.binds": {
+    "ports": "one visible carrier per input port of the step type, of the port's declared sort (productions.py ports, construct.fits), picked as one group",
+    "one": "one visible carrier"
+   },
+   "pick.state": {
+    "any": "any visible carrier",
+    "tray": "the point-maker of the tray (never used up)",
+    "palette": "a proposition-card of the family's palette"
+   },
+   "drop.on": "the carrier template every drop target is",
+   "drop.among": {
+    "vocabulary": "the option-chips of the step (the trace's options)",
+    "points": "the figure's visible points other than the pick",
+    "places": "the places of the drawn objects at the hit target's spacing, and their crossings",
+    "operands": "the operand group the player selected",
+    "goal": "the goal-card",
+    "suppose": "the suppose-place"
+   },
+   "field": "a field template has no drop: its pick binds the step type's ports; the response is typed"
+  },
+  "laws": {
+   "point-to-point": {
+    "pick": {
+     "binds": "one",
+     "state": "any"
+    },
+    "drop": {
+     "on": "point",
+     "among": "points"
+    }
+   },
+   "place-on": {
+    "pick": {
+     "binds": "one",
+     "state": "tray"
+    },
+    "drop": {
+     "on": "line",
+     "among": "places"
+    }
+   },
+   "cite": {
+    "pick": {
+     "binds": "one",
+     "state": "palette"
+    },
+    "drop": {
+     "on": "operands",
+     "among": "operands"
+    }
+   },
+   "option-drop": {
+    "pick": {
+     "binds": "ports",
+     "state": "any"
+    },
+    "drop": {
+     "on": "option-chip",
+     "among": "vocabulary"
+    }
+   },
+   "state": {
+    "pick": {
+     "binds": "ports",
+     "state": "any"
+    },
+    "drop": {
+     "on": "goal-card",
+     "among": "goal"
+    }
+   },
+   "suppose": {
+    "pick": {
+     "binds": "one",
+     "state": "any"
+    },
+    "drop": {
+     "on": "suppose-place",
+     "among": "suppose"
+    }
+   },
+   "fact-field": {
+    "pick": {
+     "binds": "ports",
+     "state": "any"
+    },
+    "drop": null
+   }
+  },
+  "canvas": {
+   "width": 1280,
+   "height": 720,
+   "unit": "CSS px",
+   "pointer": "mouse",
+   "figure_region": [
+    640,
+    640
+   ],
+   "min_target": 44
+  },
+  "error_model": "any legal response of the template: any pair of points, any place, any card on the operand group, any option, any set of fact-cards, any fact or goal supposed, any string of the field's language",
+  "able_law": "always a legal correct response",
+  "blind_law": "uniform on the distinct responses the template can produce at the commit, one target per response (at the step's own binding until the item compiler offers every legal binding: see `bindings`)",
+  "bounds": {}
+ },
+ "types": {
+  "I.13": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999855,
+    "carrier": "palette",
+    "contexts": 35,
+    "least_m": 13829,
+    "most_a": 2,
+    "bindings": [
+     512,
+     905418
+    ],
+    "e_at_binding": 0.5
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.15": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999939,
+    "carrier": "palette",
+    "contexts": 6,
+    "least_m": 65885,
+    "most_a": 4,
+    "bindings": [
+     3125,
+     32768
+    ],
+    "e_at_binding": 0.666667
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.16": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999988,
+    "carrier": "palette",
+    "contexts": 3,
+    "least_m": 82817,
+    "most_a": 1,
+    "bindings": [
+     625,
+     1296
+    ],
+    "e_at_binding": 0.875
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.17": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999976,
+    "carrier": "palette",
+    "contexts": 4,
+    "least_m": 82817,
+    "most_a": 2,
+    "bindings": [
+     125,
+     216
+    ],
+    "e_at_binding": 0.909091
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.19": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.99994,
+    "carrier": "palette",
+    "contexts": 5,
+    "least_m": 99767,
+    "most_a": 6,
+    "bindings": [
+     4,
+     14
+    ],
+    "e_at_binding": 0.8
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.20": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.998548,
+    "carrier": "palette",
+    "contexts": 8,
+    "least_m": 1377,
+    "most_a": 2,
+    "bindings": [
+     27,
+     125
+    ],
+    "e_at_binding": 0.909091
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.26": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999997,
+    "carrier": "palette",
+    "contexts": 5,
+    "least_m": 4345456,
+    "most_a": 12,
+    "bindings": [
+     470596,
+     307172898
+    ],
+    "e_at_binding": 0.0
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.27": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999942,
+    "carrier": "palette",
+    "contexts": 6,
+    "least_m": 34309,
+    "most_a": 2,
+    "bindings": [
+     4096,
+     326592
+    ],
+    "e_at_binding": 0.5
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.28.ext": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999994,
+    "carrier": "palette",
+    "contexts": 3,
+    "least_m": 159635,
+    "most_a": 1,
+    "bindings": [
+     78125,
+     3079296
+    ],
+    "e_at_binding": 0.0
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.28.int": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999942,
+    "carrier": "palette",
+    "contexts": 11,
+    "least_m": 34309,
+    "most_a": 2,
+    "bindings": [
+     4096,
+     17537553
+    ],
+    "e_at_binding": 0.5
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.29.alt": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999991,
+    "carrier": "palette",
+    "contexts": 6,
+    "least_m": 226701,
+    "most_a": 2,
+    "bindings": [
+     15625,
+     470596
+    ],
+    "e_at_binding": 0.75
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.29.ext": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999996,
+    "carrier": "palette",
+    "contexts": 8,
+    "least_m": 226701,
+    "most_a": 1,
+    "bindings": [
+     78125,
+     9565938
+    ],
+    "e_at_binding": 0.75
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.29.int": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999949,
+    "carrier": "palette",
+    "contexts": 10,
+    "least_m": 38982,
+    "most_a": 4,
+    "bindings": [
+     4096,
+     3188646
+    ],
+    "e_at_binding": 0.75
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.30": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999617,
+    "carrier": "palette",
+    "contexts": 8,
+    "least_m": 3757565,
+    "most_a": 1440,
+    "bindings": [
+     4,
+     25
+    ],
+    "e_at_binding": 0.0
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.32.cor1": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999106,
+    "carrier": "palette",
+    "contexts": 2,
+    "least_m": 8944,
+    "most_a": 8,
+    "bindings": [
+     320,
+     960743
+    ],
+    "e_at_binding": 0.875
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.32.sum": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.995643,
+    "carrier": "palette",
+    "contexts": 21,
+    "least_m": 1377,
+    "most_a": 6,
+    "bindings": [
+     27,
+     1000
+    ],
+    "e_at_binding": 0.9
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.33": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999996,
+    "carrier": "palette",
+    "contexts": 7,
+    "least_m": 898641,
+    "most_a": 8,
+    "bindings": [
+     2592,
+     307200
+    ],
+    "e_at_binding": 0.0
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.34": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.956522,
+    "carrier": "palette",
+    "contexts": 16,
+    "least_m": 23,
+    "most_a": 1,
+    "bindings": [
+     1,
+     4
+    ],
+    "e_at_binding": 0.888889
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.36": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.99939,
+    "carrier": "palette",
+    "contexts": 5,
+    "least_m": 792775647,
+    "most_a": 483840,
+    "bindings": [
+     172186884,
+     115709586048
+    ],
+    "e_at_binding": 0.5
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.37": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999977,
+    "carrier": "palette",
+    "contexts": 2,
+    "least_m": 176636,
+    "most_a": 4,
+    "bindings": [
+     625,
+     2401
+    ],
+    "e_at_binding": 0.0
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.38": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999984,
+    "carrier": "palette",
+    "contexts": 6,
+    "least_m": 750618,
+    "most_a": 16,
+    "bindings": [
+     46656,
+     470596
+    ],
+    "e_at_binding": 0.5
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.39": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999965,
+    "carrier": "palette",
+    "contexts": 2,
+    "least_m": 114067,
+    "most_a": 4,
+    "bindings": [
+     15625,
+     1058841
+    ],
+    "e_at_binding": 0.5
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.4": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.997221,
+    "carrier": "palette",
+    "contexts": 26,
+    "least_m": 51825,
+    "most_a": 144,
+    "bindings": [
+     4,
+     39701
+    ],
+    "e_at_binding": 0.0
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.47": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.998865,
+    "carrier": "palette",
+    "contexts": 16,
+    "least_m": 5286,
+    "most_a": 6,
+    "bindings": [
+     1,
+     113
+    ],
+    "e_at_binding": 0.8
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.5": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.997469,
+    "carrier": "palette",
+    "contexts": 19,
+    "least_m": 2371,
+    "most_a": 6,
+    "bindings": [
+     1,
+     108
+    ],
+    "e_at_binding": 0.8
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.6": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.998865,
+    "carrier": "palette",
+    "contexts": 2,
+    "least_m": 5286,
+    "most_a": 6,
+    "bindings": [
+     1,
+     10
+    ],
+    "e_at_binding": 0.8
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "I.8": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.993785,
+    "carrier": "palette",
+    "contexts": 7,
+    "least_m": 23168,
+    "most_a": 144,
+    "bindings": [
+     27,
+     216
+    ],
+    "e_at_binding": 0.0
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "ax.absurd": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.966667,
+    "carrier": "palette",
+    "contexts": 6,
+    "least_m": 60,
+    "most_a": 2,
+    "bindings": [
+     4,
+     169
+    ],
+    "e_at_binding": 0.888889
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "ax.add": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.966667,
+    "carrier": "palette",
+    "contexts": 44,
+    "least_m": 60,
+    "most_a": 2,
+    "bindings": [
+     4,
+     22201
+    ],
+    "e_at_binding": 0.888889
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "ax.add_unequal": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.966667,
+    "carrier": "palette",
+    "contexts": 7,
+    "least_m": 60,
+    "most_a": 2,
+    "bindings": [
+     4,
+     100
+    ],
+    "e_at_binding": 0.888889
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "ax.cancel": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.952381,
+    "carrier": "palette",
+    "contexts": 47,
+    "least_m": 21,
+    "most_a": 1,
+    "bindings": [
+     1,
+     141
+    ],
+    "e_at_binding": 0.857143
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "ax.common": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.991525,
+    "carrier": "palette",
+    "contexts": 22,
+    "least_m": 236,
+    "most_a": 2,
+    "bindings": [
+     12,
+     810
+    ],
+    "e_at_binding": 0.666667
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "ax.doubles": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.952381,
+    "carrier": "palette",
+    "contexts": 6,
+    "least_m": 21,
+    "most_a": 1,
+    "bindings": [
+     1,
+     194
+    ],
+    "e_at_binding": 0.857143
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "ax.halves": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.952381,
+    "carrier": "palette",
+    "contexts": 22,
+    "least_m": 21,
+    "most_a": 1,
+    "bindings": [
+     1,
+     136
+    ],
+    "e_at_binding": 0.857143
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "ax.halves_unequal": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.952381,
+    "carrier": "palette",
+    "contexts": 2,
+    "least_m": 21,
+    "most_a": 1,
+    "bindings": [
+     1,
+     7
+    ],
+    "e_at_binding": 0.857143
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "ax.not_unequal": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.966667,
+    "carrier": "palette",
+    "contexts": 3,
+    "least_m": 60,
+    "most_a": 2,
+    "bindings": [
+     4,
+     49
+    ],
+    "e_at_binding": 0.888889
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "ax.subst": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.933333,
+    "carrier": "palette",
+    "contexts": 175,
+    "least_m": 60,
+    "most_a": 4,
+    "bindings": [
+     4,
+     37249
+    ],
+    "e_at_binding": 0.777778
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "ax.subtract": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.983333,
+    "carrier": "palette",
+    "contexts": 5,
+    "least_m": 60,
+    "most_a": 1,
+    "bindings": [
+     4,
+     81
+    ],
+    "e_at_binding": 0.888889
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "ax.trans": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.933333,
+    "carrier": "palette",
+    "contexts": 142,
+    "least_m": 60,
+    "most_a": 4,
+    "bindings": [
+     4,
+     38025
+    ],
+    "e_at_binding": 0.777778
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "ax.trans_unequal": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.983333,
+    "carrier": "palette",
+    "contexts": 3,
+    "least_m": 60,
+    "most_a": 1,
+    "bindings": [
+     4,
+     169
+    ],
+    "e_at_binding": 0.888889
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "ax.whole_part_sum": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.952381,
+    "carrier": "palette",
+    "contexts": 8,
+    "least_m": 21,
+    "most_a": 1,
+    "bindings": [
+     1,
+     11
+    ],
+    "e_at_binding": 0.857143
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "c.I1": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.995763,
+    "carrier": "palette",
+    "contexts": 2,
+    "least_m": 236,
+    "most_a": 1,
+    "bindings": [
+     4,
+     9
+    ],
+    "e_at_binding": 0.666667
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "c.I10": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.995763,
+    "carrier": "palette",
+    "contexts": 8,
+    "least_m": 236,
+    "most_a": 1,
+    "bindings": [
+     4,
+     25
+    ],
+    "e_at_binding": 0.666667
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "c.I11": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999578,
+    "carrier": "palette",
+    "contexts": 4,
+    "least_m": 2371,
+    "most_a": 1,
+    "bindings": [
+     27,
+     125
+    ],
+    "e_at_binding": 0.909091
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "c.I12": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999996,
+    "carrier": "palette",
+    "contexts": 3,
+    "least_m": 278649,
+    "most_a": 1,
+    "bindings": [
+     216,
+     216
+    ],
+    "e_at_binding": 0.909091
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "c.I3": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.996032,
+    "carrier": "palette",
+    "contexts": 5,
+    "least_m": 252,
+    "most_a": 1,
+    "bindings": [
+     16,
+     625
+    ],
+    "e_at_binding": 0.0
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "c.I3.on": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999592,
+    "carrier": "palette",
+    "contexts": 7,
+    "least_m": 2451,
+    "most_a": 1,
+    "bindings": [
+     81,
+     81
+    ],
+    "e_at_binding": 0.666667
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "c.I31.line": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999928,
+    "carrier": "palette",
+    "contexts": 10,
+    "least_m": 13830,
+    "most_a": 1,
+    "bindings": [
+     64,
+     343
+    ],
+    "e_at_binding": 0.909091
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "c.I9": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999274,
+    "carrier": "palette",
+    "contexts": 4,
+    "least_m": 1377,
+    "most_a": 1,
+    "bindings": [
+     27,
+     125
+    ],
+    "e_at_binding": 0.909091
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "def.circle": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999946,
+    "carrier": "palette",
+    "contexts": 6,
+    "least_m": 18541,
+    "most_a": 1,
+    "bindings": [
+     64,
+     216
+    ],
+    "e_at_binding": 0.0
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "def.parallelogram": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.956522,
+    "carrier": "palette",
+    "contexts": 5,
+    "least_m": 23,
+    "most_a": 1,
+    "bindings": [
+     1,
+     1
+    ],
+    "e_at_binding": 0.888889
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "def.parallelogram_from": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999915,
+    "carrier": "palette",
+    "contexts": 16,
+    "least_m": 5436417,
+    "most_a": 80640,
+    "bindings": [
+     2500,
+     236196
+    ],
+    "e_at_binding": 0.0
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "def.rhombus": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.954545,
+    "carrier": "palette",
+    "contexts": 6,
+    "least_m": 22,
+    "most_a": 1,
+    "bindings": [
+     1,
+     1
+    ],
+    "e_at_binding": 0.875
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "def.right": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999987,
+    "carrier": "palette",
+    "contexts": 3,
+    "least_m": 78354,
+    "most_a": 1,
+    "bindings": [
+     1536,
+     8125
+    ],
+    "e_at_binding": 0.0
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "def.square": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.913043,
+    "carrier": "palette",
+    "contexts": 28,
+    "least_m": 23,
+    "most_a": 2,
+    "bindings": [
+     1,
+     2
+    ],
+    "e_at_binding": 0.777778
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "def.square_from": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999946,
+    "carrier": "palette",
+    "contexts": 4,
+    "least_m": 2249266824,
+    "most_a": 120960,
+    "bindings": [
+     1296,
+     6561
+    ],
+    "e_at_binding": 0.0
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "fig.ang_sum": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999959,
+    "carrier": "palette",
+    "contexts": 37,
+    "least_m": 48971,
+    "most_a": 2,
+    "bindings": [
+     256,
+     10000
+    ],
+    "e_at_binding": 0.857143
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "fig.area_split": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999134,
+    "carrier": "palette",
+    "contexts": 18,
+    "least_m": 18484,
+    "most_a": 16,
+    "bindings": [
+     5120,
+     590490
+    ],
+    "e_at_binding": 0.5
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "fig.area_split_tri": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999892,
+    "carrier": "palette",
+    "contexts": 8,
+    "least_m": 18477,
+    "most_a": 2,
+    "bindings": [
+     256,
+     6561
+    ],
+    "e_at_binding": 0.875
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "fig.par_on_line": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999888,
+    "carrier": "palette",
+    "contexts": 10,
+    "least_m": 8894,
+    "most_a": 1,
+    "bindings": [
+     27,
+     1029
+    ],
+    "e_at_binding": 0.833333
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "fig.same_angle": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999954,
+    "carrier": "palette",
+    "contexts": 66,
+    "least_m": 43870,
+    "most_a": 2,
+    "bindings": [
+     256,
+     6561
+    ],
+    "e_at_binding": 0.875
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "fig.seg_sum": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.999394,
+    "carrier": "palette",
+    "contexts": 13,
+    "least_m": 3301,
+    "most_a": 2,
+    "bindings": [
+     27,
+     729
+    ],
+    "e_at_binding": 0.909091
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "g.circle": [
+   {
+    "mode": "drag",
+    "template": "point-to-point",
+    "e": 0.916667,
+    "carrier": null,
+    "contexts": 2,
+    "least_m": 12,
+    "most_a": 1,
+    "bindings": [
+     16,
+     16
+    ]
+   }
+  ],
+  "g.join": [
+   {
+    "mode": "drag",
+    "template": "point-to-point",
+    "e": 0.666667,
+    "carrier": null,
+    "contexts": 75,
+    "least_m": 3,
+    "most_a": 1,
+    "bindings": [
+     9,
+     100
+    ]
+   }
+  ],
+  "g.mark": [
+   {
+    "mode": "drag",
+    "template": "place-on",
+    "e": 0.94,
+    "carrier": null,
+    "contexts": 18,
+    "least_m": 50,
+    "most_a": 5,
+    "bindings": [
+     5456,
+     1917396100
+    ]
+   }
+  ],
+  "g.point": [
+   {
+    "mode": "drag",
+    "template": "place-on",
+    "e": 0.0,
+    "carrier": null,
+    "contexts": 10,
+    "least_m": 19,
+    "most_a": 19,
+    "bindings": [
+     683,
+     4358480501
+    ],
+    "zero_at": [
+     "cop1888_3b_common_segment:0:s1"
+    ]
+   }
+  ],
+  "g.produce": [
+   {
+    "mode": "drag",
+    "template": "point-to-point",
+    "e": 0.916667,
+    "carrier": null,
+    "contexts": 21,
+    "least_m": 12,
+    "most_a": 1,
+    "bindings": [
+     32,
+     405
+    ]
+   }
+  ],
+  "g.state": [
+   {
+    "mode": "drag",
+    "template": "state",
+    "e": 0.996078,
+    "carrier": null,
+    "contexts": 6,
+    "least_m": 255,
+    "most_a": 1,
+    "bindings": [
+     1,
+     1
+    ]
+   }
+  ],
+  "lem.equal_squares": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.954545,
+    "carrier": "palette",
+    "contexts": 2,
+    "least_m": 22,
+    "most_a": 1,
+    "bindings": [
+     1,
+     8
+    ],
+    "e_at_binding": 0.857143
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "lem.sq_of_equal": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.954545,
+    "carrier": "palette",
+    "contexts": 14,
+    "least_m": 22,
+    "most_a": 1,
+    "bindings": [
+     1,
+     90
+    ],
+    "e_at_binding": 0.857143
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "lem.square_figure": [
+   {
+    "mode": "drag",
+    "template": "cite",
+    "e": 0.994667,
+    "carrier": "palette",
+    "contexts": 7,
+    "least_m": 375,
+    "most_a": 2,
+    "bindings": [
+     4,
+     162
+    ],
+    "e_at_binding": 0.0
+   },
+   {
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0,
+    "ineligible": "the step's assessed act is the citation: the trace's pick is between cards (note 54), and a typed fact gives no response to it",
+    "carrier": "fact-field"
+   }
+  ],
+  "plan": [
+   {
+    "mode": "drag",
+    "template": "option-drop",
+    "e": 0.5,
+    "carrier": "options:plan",
+    "contexts": 19,
+    "least_m": 2,
+    "most_a": 1,
+    "bindings": [
+     1,
+     1
+    ]
+   }
+  ],
+  "rec.between": [
+   {
+    "mode": "drag",
+    "template": "option-drop",
+    "e": 0.5,
+    "carrier": "options:rec.between",
+    "contexts": 2,
+    "least_m": 2,
+    "most_a": 1,
+    "bindings": [
+     256,
+     1296
+    ]
+   }
+  ],
+  "rec.foot": [
+   {
+    "mode": "drag",
+    "template": "option-drop",
+    "e": 0.8,
+    "carrier": "options:rec.foot",
+    "contexts": 2,
+    "least_m": 5,
+    "most_a": 1,
+    "bindings": [
+     0,
+     432
+    ]
+   }
+  ],
+  "rec.inside": [
+   {
+    "mode": "drag",
+    "template": "option-drop",
+    "e": 0.666667,
+    "carrier": "options:rec.inside",
+    "contexts": 2,
+    "least_m": 3,
+    "most_a": 1,
+    "bindings": [
+     256,
+     1296
+    ]
+   }
+  ],
+  "rec.meets": [
+   {
+    "mode": "drag",
+    "template": "option-drop",
+    "e": 0.952381,
+    "carrier": "options:rec.meets",
+    "contexts": 12,
+    "least_m": 21,
+    "most_a": 1,
+    "bindings": [
+     0,
+     12288
+    ]
+   }
+  ],
+  "rec.on_line": [
+   {
+    "mode": "drag",
+    "template": "option-drop",
+    "e": 0.5,
+    "carrier": "options:rec.on_line",
+    "contexts": 5,
+    "least_m": 2,
+    "most_a": 1,
+    "bindings": [
+     0,
+     87727745920925935656
+    ]
+   }
+  ],
+  "rec.ray": [
+   {
+    "mode": "drag",
+    "template": "option-drop",
+    "e": 0.5,
+    "carrier": "options:rec.ray",
+    "contexts": 4,
+    "least_m": 2,
+    "most_a": 1,
+    "bindings": [
+     64,
+     125
+    ]
+   }
+  ],
+  "rec.sector": [
+   {
+    "mode": "drag",
+    "template": "option-drop",
+    "e": 0.666667,
+    "carrier": "options:rec.sector",
+    "contexts": 2,
+    "least_m": 3,
+    "most_a": 1,
+    "bindings": [
+     0,
+     0
+    ]
+   }
+  ],
+  "rec.side": [
+   {
+    "mode": "drag",
+    "template": "option-drop",
+    "e": 0.5,
+    "carrier": "options:rec.side",
+    "contexts": 3,
+    "least_m": 2,
+    "most_a": 1,
+    "bindings": [
+     256,
+     625
+    ]
+   }
+  ],
+  "suppose": [
+   {
+    "mode": "drag",
+    "template": "suppose",
+    "e": 0.666667,
+    "carrier": "suppose-place",
+    "contexts": 5,
+    "least_m": 3,
+    "most_a": 1
+   }
+  ]
+ }
+}

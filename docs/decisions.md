@@ -2839,3 +2839,15 @@ objective has a source.
 **Governs:** procedure/verify.py check_kernel; procedure/pipeline.py bless, preview
 
 **Licenses:** `procedure/verify.py`, `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-11-26. Book I: the translate stage's first part, the step types (note 15 §7.18 rules 6-9; note 69 §4)
+
+**Who:** Build teaching interfaces for each skill
+
+**What.** Book I's translate work is two stages. The first, types, runs before the sweep (it reads none) and runs tools/translate.py, which publishes the instrument of content/euclid-book1/TRANSLATE.md §1 as data and writes translation_types.json: for each step type of the bank, its candidate templates and e at every commit. Decisions take option-drop, suppositions suppose, base gestures their gesture's template, every other step cite. Cite counts every palette card on every legal binding of the visible carriers (note 69 §4 rule 4) and records e at the trace step's own binding beside it (the compiler's present offers). The second, translate, is the record (translation.json: layouts, certificates from note 83 and the sweep, the joint selection) and has no tool yet; translate.py --preview builds one family's record for a look.
+
+**Why.** W3: the stage had no tool. The coordinator made this thread the stage's builder (2026-11-26 22:44 UTC). Measured on the bank: 81 step types, 1,215 commits; one type (g.point, at a free point, one commit) has no candidate with e > 0.
+
+**Governs:** note 15 §7.18; note 69 §§4-5
+
+**Licenses:** `content/euclid-book1/procedure/pipeline.json`
