@@ -1,7 +1,7 @@
 # 88. The puzzle budget, the level factor and monument sizes, from the objectives
 
-**Status:** resolution, §§4–4d adopted (Claude, 2026-11-27; §4d review 8 passed; §4c review 7
-passed after review 6 failed; §§4a–4b review 5 passed, §4 review 4 passed,
+**Status:** resolution, §§4–4d adopted (Claude, 2026-11-27; §4d review 8 passed; §4c revised after review 9 failed (AE1–AE3),
+review 7 passed after review 6 failed; §§4a–4b review 5 passed, §4 review 4 passed,
 decision 2026-11-27 "Coin budget and level factor from the completion,
 leave-one-out and balance rules"). Reviews 1–3 failed
 (`docs/reviews/theory/88-puzzle-budget-and-monument-sizes-review-1.md`
@@ -101,7 +101,7 @@ statement Anthony's balance target already is:
 3. ~~*What a monument's price is for:* whom it should make save, and for
    how long, in the game's measures. With it, D_j follow on the reference
    path, under Rule M's refusal.~~ Withdrawn (§4c): a monument holds one
-   puzzle and is priced by Prop. 5.
+   puzzle and is priced by Rule M′ (§4c, Prop. 7).
 4. *The longest absence the coin schedule must serve (δ₊).* **Settled
    2026-11-27:** Anthony stated it ("if you can guarantee at least 7
    days, that's better than I would actually ask for",
@@ -448,52 +448,88 @@ monument the reference would buy after t_c is refused (note 85 Rule M).
 Only its sizes D_j change.
 
 A monument's price p_j is spent on the reference path. A larger p_j
-delays its own purchase, so its puzzle opens later and I_p falls. It also
-takes coins from levels, so d falls, which moves every level purchase,
-X(t), every I_q, F_max and k (review 6, AB1). So the budget is not
-indifferent to p_j, and the price must be computed by Prop. 1 (§1), the
-least budget.
+can delay its own purchase, so its puzzle opens later and I_p falls. It
+also takes coins from levels, so d falls, which moves every level
+purchase, X(t), every I_q, F_max and k (review 6, AB1). So the budget is
+not indifferent to p_j.
 
-**Proposition 5 (withdrawn as a claim, kept as the convention below: the least budget prices monuments at zero).** At
-p_j = 0, the reference opens the monument at the first return after its
-units are learned, the earliest any price allows, and spends nothing on
-it, so d, X(t) and every I_q are those of the path without monument
-spending. A positive p_j can only delay o_j and divert coins from levels.
-That a positive price cannot lower the budget is
-not proved: a diversion lowers d, which could move some levels earlier.
-So the calculation checks it on each path. For each monument it compares
-the budget at p_j = 0 with the budget at two positive prices, one level's
-price due then (d·Y_ref(t_j)) and the reference's coins on hand at that
-return, and refuses if either gives a smaller budget (review 7, AC1).
-This finite comparison is a check, not a proof.
+~~**Proposition 5** (p_j = 0 gives the least budget).~~ Withdrawn: on the
+builder's test path (41 returns, 3 buildings, puzzle p at day 0,
+monument w with puzzle q at day 20), pricing w at one level's price gives
+F = 1.75018 against 1.75747 free. ~~The convention that replaced it~~
+(c1b9c2d) is withdrawn too, with the reason it gave: a stated search run
+by one function, with its refusals, is a calculation, as d's bisection
+and §4d's are, and Anthony's 23:08 rule does not exclude it (review 9,
+AE1).
 
-**Amended 2026-11-27 (implementation finding).** The check fails on a
-test path. With 41 returns, 3 buildings, puzzle p at day 0, and monument
-w with puzzle q at day 20, pricing w at one level's price gives
-F = 1.75018 against 1.75747 free. So zero is not always the least-budget
-price, and Prop. 5's claim is withdrawn. The least-budget price is then
-an argmin of F_max over p_j ≥ 0, on a path that moves in whole returns.
-No rule here finds it without a search, and a searched value is the
-kind of picked number Anthony ruled out (2026-11-26 23:08). So
-Rule M′ takes p_j = 0 as a convention: it adds no magnitude, it matches
-how every building opens, and it opens each puzzle at the earliest
-return. Its cost is reported, not refused. For each monument the
-calculation reports the budget at one level's price and at the coins on
-hand, beside the budget at zero. On the test path the convention costs
-0.4% of F_max. Whether monuments should cost coins at all is with
-Anthony. So Prop. 1 would give p_j = 0:
-a monument opens free, as every building's first level does under Rule S
-(note 85 §3). ∎ (See the amendment below.)
+**Measurement (review 9, AE1).** F_max at a fixed price p for w on the
+same test path, by §4d's calculation in a scratch copy of the builder's
+run (the slack split as §4d states it, rounded to six places; the
+builder's probes above recompute their price inside the iteration, so
+they do not appear on this grid):
 
-**What a zero price means.** Note 76 §4 item 6 and Anthony's 19:29 words
-have monuments "bought with the second currency". Their purpose was to
-keep side play from gating learning (note 76 Prop. 9), and a free
-opening keeps it: the monument still opens only by its puzzle's units,
-and no learning waits on it. If "bought" must mean a positive price,
-then Prop. 1 has no least positive price (the budget falls toward its
-value at zero), and any positive price is a convention. Its effect on
-the budget is then reported as the difference from p_j = 0. The rule
-taken here is p_j = 0, Rule M′.
+| p | 0 | 100 | 1000 | 1500 | 2000 | 2500 | 3000 | 4000 | 6000 | 10000 | 20000 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| F_max | 1.757469 | 1.758356 | 1.764643 | 1.748394 | 1.766753 | 1.791060 | 1.793008 | 1.792962 | 1.923509 | 1.999357 | refused (Rule M) |
+
+F_max is a step function of p that falls and rises again (1000 → 1500 →
+2000, and 3000 → 4000). Its least is therefore not found by bisection or
+any search that assumes a direction. A complete search exists in
+principle, because a path on whole returns has finitely many schedules.
+But it would need the breakpoints of three nested calculations (d, the
+inner budget, k) traced exactly in p, jointly over one price per puzzle.
+That is the open part of AE1's "compute it". The next paragraph shows it
+is not needed, because the least budget is not the rule for p_j.
+
+**Proposition 7 (Prop. 1 does not fix a monument's price).** Prop. 1's
+argument rests on its first sentence: a larger budget moves no price and
+opens nothing, so it only raises the income of members who solve
+puzzles, and every stated aim but "best" is served by less of it. A
+monument's price does not meet that premise. Raising p_j above 0 does
+three things at once:
+
+1. it lowers d, so every level of every building is cheaper for every
+   member;
+2. it makes every member pay p_j for the monument;
+3. above the coins the reference has on hand at o_j, it delays the
+   monument's purchase, and with it the puzzle's opening, and
+   during the saving no level is bought (Rule M).
+
+Item 1 moves full ceilings earlier for members who buy little at the
+monument's time, which is the direction Prop. 1 calls harmful (more
+blocking and abundance). Item 2 moves them later. Item 3 holds back the
+puzzle whose units the learner has already learned. Whether a budget
+0.5% lower is worth those moves is a comparison no stated objective
+makes. So minimizing F_max over p_j is not what Prop. 1 proves, and the
+measured argmin, near 1500 here, is a tuning of d to the path's return
+grid rather than a value any aim asks for. ∎
+
+**What fixes the price: the monument's stated role.** Anthony, 00:43:
+"Monuments were just a diegetic location for puzzles that's distinct
+from other kinds of buildings" (`docs/vision/anthony-in-his-own-words.md`
+§6). His later words give a monument one role, being the in-world place
+of its puzzle. They give it no role in the coin economy. The decision
+that monuments are "bought with the second currency" (note 76 §4 item 6)
+names the currency, so that no graded task sits behind side play (note
+76 Prop. 9). It states no amount. The price that gives a monument no
+role in the coin economy is fixed by that role:
+
+**Rule M′ (derived).** p_j = 0. It is the one price that leaves every
+member's coins, d, every level price and every puzzle opening exactly
+as they are on the same path without the monument. Every positive price
+changes at least the coins of every member who buys it (item 2). So the
+monument opens at the first return after its puzzle's units are
+learned, bought at no cost, as every building's first level is under
+Rule S (note 85 §3).
+
+This rests on reading "just a … location" as "no role but the place".
+If Anthony means a monument to be something the player saves for, that
+is a different role. It would need the saving length a monument should
+take, and §2 item 3 found no source for that. Asking him which role he
+means is a question about intent, which is his to state (review 9, AE3).
+The magnitude would then follow from his answer. The budget at the
+builder's two probe prices served only the withdrawn convention, and
+no rule uses it now, so the calculation does not compute it.
 
 **What is left.** Nothing in the monument rule. A monument whose puzzle
 uses the last units still opens at the end. ZZ1's placement condition
