@@ -1,6 +1,6 @@
 # 88. The puzzle budget, the level factor and monument sizes, from the objectives
 
-**Status:** resolution, §§4–4d adopted (Claude, 2026-11-27; §4d review 8 passed; §4c revised after review 9 failed (AE1–AE3),
+**Status:** resolution, §§4–4d adopted (Claude, 2026-11-27; §4d review 8 passed; §4c review 10 passed (AF1–AF2 applied) after review 9 failed,
 review 7 passed after review 6 failed; §§4a–4b review 5 passed, §4 review 4 passed,
 decision 2026-11-27 "Coin budget and level factor from the completion,
 leave-one-out and balance rules"). Reviews 1–3 failed
@@ -83,8 +83,12 @@ none of their returns. Raising φ instead removes L-gated levels, which
 are what those members buy ahead with. In review 1's toy the slowest
 member's everything-bought share rises from 39% at φ = 0 to 58% at
 φ = 0.6, and the monument-wait share stays at 0–1%. So the vector points
-to φ → 0, which makes a monument nearly free. That contradicts what
-monuments are for, goals bought with coins (note 76, Anthony 19:29).
+to φ → 0, which makes a monument nearly free. ~~That contradicts what
+monuments are for, goals bought with coins (note 76, Anthony 19:29).~~
+What monuments are for is now §4c's question: one reading of Anthony's
+00:43 words gives them no role but their puzzle's place, the other a
+saving goal, and the game runs on the first while he is asked (review
+10, AF1–AF2).
 No source says what a monument's price should achieve (whose saving, for
 how long), so the vector gives no interior φ.
 
@@ -504,17 +508,31 @@ makes. So minimizing F_max over p_j is not what Prop. 1 proves, and the
 measured argmin, near 1500 here, is a tuning of d to the path's return
 grid rather than a value any aim asks for. ∎
 
-**What fixes the price: the monument's stated role.** Anthony, 00:43:
-"Monuments were just a diegetic location for puzzles that's distinct
-from other kinds of buildings" (`docs/vision/anthony-in-his-own-words.md`
-§6). His later words give a monument one role, being the in-world place
-of its puzzle. They give it no role in the coin economy. The decision
-that monuments are "bought with the second currency" (note 76 §4 item 6)
-names the currency, so that no graded task sits behind side play (note
-76 Prop. 9). It states no amount. The price that gives a monument no
-role in the coin economy is fixed by that role:
+**What fixes the price: the monument's role, on a reading.** Anthony,
+00:43: "Monuments were just a diegetic location for puzzles that's
+distinct from other kinds of buildings"
+(`docs/vision/anthony-in-his-own-words.md` §6). The words answer his own
+question about how puzzles relate to monuments, so "just" may contrast
+only with that misunderstanding and say nothing about coins (review 10,
+AF1). Two readings follow:
 
-**Rule M′ (derived).** p_j = 0. It is the one price that leaves every
+- **No role but the place.** A monument is the in-world place of its
+  puzzle and has no role in the coin economy. This is the plainest
+  reading of "just a … location", and the decision that monuments are
+  "bought with the second currency" (note 76 §4 item 6) names a
+  currency, so that no graded task sits behind side play (note 76
+  Prop. 9), and states no amount (review 7).
+- **A goal saved for.** What this reading rests on: the decision of
+  2026-11-26, "Monuments, the wonder included, are bought with the
+  second currency", from Anthony's 19:29 advice; that decision's
+  striking of the 2026-11-24 sentence that the wonder "costs nothing";
+  and §2's struck sentence calling monuments "goals bought with coins".
+
+The sources do not settle which one he means, and that is intent, his
+to state (review 10, AF2). Until he answers, the game runs on the first
+reading, which fixes the price:
+
+**Rule M′ (on the reading "no role but the place").** p_j = 0. It is the one price that leaves every
 member's coins, d, every level price and every puzzle opening exactly
 as they are on the same path without the monument. Every positive price
 changes at least the coins of every member who buys it (item 2). So the
@@ -522,12 +540,11 @@ monument opens at the first return after its puzzle's units are
 learned, bought at no cost, as every building's first level is under
 Rule S (note 85 §3).
 
-This rests on reading "just a … location" as "no role but the place".
-If Anthony means a monument to be something the player saves for, that
-is a different role. It would need the saving length a monument should
-take, and §2 item 3 found no source for that. Asking him which role he
-means is a question about intent, which is his to state (review 9, AE3).
-The magnitude would then follow from his answer. The budget at the
+If Anthony means the second reading, a monument is something the
+player saves for. That role needs the saving length a monument should
+take, and §2 item 3 found no source for it, so his answer would also
+have to give it, or it becomes a research question. He is being asked
+which reading he means (review 9, AE3; review 10, AF2). The budget at the
 builder's two probe prices served only the withdrawn convention, and
 no rule uses it now, so the calculation does not compute it.
 
