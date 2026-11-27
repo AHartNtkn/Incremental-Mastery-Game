@@ -32,7 +32,7 @@ class ProtectTest(unittest.TestCase):
         self.assertEqual(decide("Edit", "docs/theory/66-tools-as-the-only-write-path-resolution.md", old_string="a", new_string="a"), "allow")
 
     def test_generated_parts_and_records(self):
-        self.assertEqual(decide("Edit", "CLAUDE.md", old_string="<!-- status:end -->", new_string="- hand line\n<!-- status:end -->"), "deny")
+        self.assertEqual(decide("Edit", "docs/status.md", old_string="<!-- status:end -->", new_string="- hand line\n<!-- status:end -->"), "deny")
         self.assertEqual(decide("Edit", "CLAUDE.md", old_string="## Repo conventions", new_string="## Repo conventions"), "allow")
         self.assertEqual(decide("Edit", "docs/reviews/research-question-quality.md", old_string="| A | Well-posed, and the answer set a decision | ",
                                 new_string="| A | Well-posed, and the answer set a decision | 99, "), "deny")

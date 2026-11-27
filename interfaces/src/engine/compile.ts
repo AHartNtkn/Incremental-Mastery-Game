@@ -73,6 +73,12 @@ export interface TemplateKit {
   givenCarrier(layoutId: string, name: string, value: unknown): string;
   /** The published carrier template a committed result sits on, by the step's commit template. */
   productCarrier(template: string, step: CompiledStep): string;
+  /** The product a response sets at a step, canonical (JSON), for a template whose response is not
+   *  the product (Book I's cite: the response is a proposition card, the product its result on the
+   *  step's inputs); undefined when it cannot be computed yet, so the commit sets no product. When
+   *  absent, a response is its own product. A response is right exactly when its product is the
+   *  step's result. */
+  product?(template: string, step: CompiledStep, response: string, at: StepAt): string | undefined;
 }
 
 export type CState = {
@@ -183,6 +189,9 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
 
   // responses per step, fixed at compile time: the template's language (§7.18 rules 7-9)
   const responses = new Map<string, string[]>();
+  // what each listed response sets, and the one response whose product is the step's result
+  const productOf = new Map<string, Map<string, string | undefined>>();
+  const rightOf = new Map<string, string>();
   const languages = new Map<string, Language>();
   for (const s of steps.values()) {
     const t = tr.types[s.rule];
@@ -192,7 +201,12 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     const same = (x: Language) => x.size === lang.size && [...new Set(x.listed)].sort().join("\n") === [...new Set(lang.listed)].sort().join("\n");
     if (!others.every(same)) throw new Error(`${problem.id}: ${s.rule} step ${s.sig} is one commit in several traces, but the kit gives it different responses there`);
     const rs = [...new Set(lang.listed)];
-    if (!rs.includes(s.result)) throw new Error(`${problem.id}: template ${t.template} cannot give ${s.rule}'s result ${s.result}`);
+    const at = occurs.get(s.sig)![0];
+    const prod = (r: string) => (kit.product ? kit.product(t.template, s, r, at) : r);
+    productOf.set(s.sig, new Map(rs.map((r) => [r, prod(r)])));
+    const rights = rs.filter((r) => productOf.get(s.sig)!.get(r) === s.result);
+    if (rights.length !== 1) throw new Error(`${problem.id}: template ${t.template} ${rights.length ? `gives ${s.rule}'s result ${s.result} by ${rights.length} responses` : `cannot give ${s.rule}'s result ${s.result}`}`);
+    rightOf.set(s.sig, rights[0]);
     if (lang.size < rs.length) throw new Error(`${problem.id}: template ${t.template} at ${s.rule} declares ${lang.size} responses but lists ${rs.length}`);
     if (lang.size < 2 || rs.length < 2) throw new Error(`${problem.id}: template ${t.template} offers only the right response at ${s.rule}: e = 0 (§7.18 rule 8)`);
     responses.set(s.sig, rs);
@@ -287,7 +301,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   // the listed wrong response that stands for the unlisted ones in the guess-rate count (rule 11)
   const weightOf = (sig: string, v: string) => {
     const rs = responses.get(sig)!, rest = languages.get(sig)!.size - rs.length;
-    return rest > 0 && v === rs.find((r) => r !== steps.get(sig)!.result) ? 1 + rest : 1;
+    return rest > 0 && v === rs.find((r) => r !== rightOf.get(sig)) ? 1 + rest : 1;
   };
 
   const enabled = (s: CState): CompiledStep[] => {
@@ -315,16 +329,17 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     weight: (_s, m) => weightOf(S(m), String(m.args[1])),
     apply: (s, m) => {
       const st = steps.get(S(m))!;
-      if (String(m.args[1]) !== st.result) return { state: { ...s, wrong: [...s.wrong, `${st.sig}=${m.args[1]}`] }, effects: [] };
+      if (String(m.args[1]) !== rightOf.get(st.sig)) return { state: { ...s, wrong: [...s.wrong, `${st.sig}=${m.args[1]}`] }, effects: [] };
       const alive = s.alive.filter((x) => inMethod.get(x)!.has(st.sig));
       return { state: { item: s.item, done: { ...s.done, [st.sig]: st.result }, alive, wrong: s.wrong }, effects: [{ kind: "product", unit: rule }] };
     },
-    verdict: (_s, m) => (String(m.args[1]) === steps.get(S(m))!.result ? { ok: true } : { ok: false, error: "not the step's result" }),
+    verdict: (_s, m) => (String(m.args[1]) === rightOf.get(S(m)) ? { ok: true } : { ok: false, error: "not the step's result" }),
     deps: (_s, m) => steps.get(S(m))!.deps,
     products: (_b, after, m) => (S(m) in after.done ? [S(m)] : []),
     key: (_s, m) => `${m.args[0]}<-${m.args[1]}`,
     describe: (_s, m) => `${rule}: ${m.args[1]}`,
-    result: (_b, _a, m) => resultKey(JSON.parse(String(m.args[1]))), // as the trace stores it (G10)
+    // the product the response sets, as the trace stores it (G10)
+    result: (_b, _a, m) => { const p = productOf.get(S(m))?.get(String(m.args[1])) ?? (kit.product ? undefined : String(m.args[1])); return p === undefined ? "" : resultKey(JSON.parse(p)); },
     operands: (_s, m) => steps.get(S(m))!.inputs, // a component a step reads is its own carrier (display)
     productCarrier: (_b, _a, m) => `product:${S(m)}`,
   });
@@ -333,7 +348,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     const sp = spec(rule);
     return {
       unit: rule, role: role(rule), node: opts.node ?? "", moves: [sp], annotations: { commit: { goal: "", direction: "", why: "" } },
-      oracle: (s: CState) => enabled(s).filter((st) => st.rule === rule).map((st) => ({ kind: rule, args: [st.key!, st.result] })),
+      oracle: (s: CState) => enabled(s).filter((st) => st.rule === rule).map((st) => ({ kind: rule, args: [st.key!, rightOf.get(st.sig)!] })),
     };
   });
   // the state audit G3 reads: each new product is a step of the rule that made it, read off the states
@@ -343,7 +358,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
   // commits whose results no later step consumes (decisions followed only by `after` included)
   const leaves = (m: CompiledMethod) => m.steps.filter((s) => !m.steps.some((t) => t.deps.includes(s.sig))).length;
   const scriptOf = (m: CompiledMethod): ScriptStep[] => m.steps.map((st) => ({
-    move: { kind: st.rule, args: [st.key!, st.result] } as Move,
+    move: { kind: st.rule, args: [st.key!, rightOf.get(st.sig)!] } as Move,
     instructional: true,
     goal: st.reason,                                                    // rule 6: the step's reason
     direction: `${st.rule} on ${st.inputs.join(", ") || "the givens"}`, // rule 6: the rule on its inputs
@@ -398,7 +413,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
         const k = Number(base.slice(sig.length + 1));
         return sig === base ? v : Array.isArray(v) ? v[k] : String(v)[k];
       });
-      return { inputs, right: String(m.args[1]) === st.result, unscored: false };
+      return { inputs, right: String(m.args[1]) === rightOf.get(st.sig), unscored: false };
     },
     stateKey: (s) => Object.keys(s.done).map((k) => stepIndex.get(k)!).sort((x, y) => x - y).join(","),
     family: problem.family,

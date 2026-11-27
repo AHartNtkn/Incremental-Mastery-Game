@@ -5,6 +5,7 @@
 
 import type { Catalog } from "../../../interfaces/src/engine/session";
 import type { Item } from "../../../interfaces/src/engine/types";
+import type { CoinInputs } from "../core/coin-schedule";
 import { STUB_LESSON_MIN, STUB_MIN_PER_UNIT, STUB_REVIEW_MIN } from "../core/constants.generated";
 
 export type UnitDecl = { title: string; role?: string };
@@ -57,6 +58,10 @@ export type ContentPackage = {
   dag: DagFile;
   catalog: Catalog<any>;
   items: Record<string, Item<any>>;
+  /** The inputs of the coin schedule (note 85 Rules S and M, note 88 Rule B′): the planner simulator's
+   *  reference path over this content, the level factor k and the monument sizes. Absent until they are
+   *  derived; then only workshop openings are offered. */
+  coins?: CoinInputs;
   /** Plain-text rendering of an item's state, for the generic view. */
   show?: (itemId: string, s: any) => string;
   /** Placeholder items for DAG items whose module hasn't landed (content/fallback.ts). */

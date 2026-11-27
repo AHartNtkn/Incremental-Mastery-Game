@@ -76,7 +76,10 @@ input.wide { width: 14em; }
 .shop { display: grid; gap: 6px; margin-top: 6px; }
 .buy { display: grid; gap: 1px; text-align: left; padding: 6px 12px; border-radius: 12px; font-variant-numeric: tabular-nums; }
 .buy small { color: var(--muted); font-size: 12px; } .buy.locked { opacity: .6; }
+.levels { display: grid; gap: 4px; } .levels > small { color: var(--muted); font-size: 12px; }
+.picks { display: flex; flex-wrap: wrap; gap: 4px; } .picks .buy { padding: 4px 10px; }
 .flourish { font-size: 13px; pointer-events: none; }
+.buyable { font-size: 14px; pointer-events: none; animation: bob 1.6s ease-in-out infinite; }
 
 .veil { position: absolute; inset: 0; background: rgba(20, 30, 15, .28); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
 .card { width: min(560px, 100%); max-height: 100%; overflow: auto; background: var(--paper); border-radius: 22px; padding: 18px 22px 16px; box-shadow: 0 10px 40px var(--shadow); display: grid; gap: 12px; }

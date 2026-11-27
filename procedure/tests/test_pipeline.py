@@ -158,11 +158,14 @@ class PipelineTest(unittest.TestCase):
         (self.t / "docs" / "img" / "a.png").write_bytes(b"")
         (self.t / "game").mkdir(exist_ok=True)
         (self.t / "game" / "x.png").write_bytes(b"\x89PNG\r\n\x1a\nfar")
-        # pipeline review 10 F1, F2: an empty file, a file outside the review's folder, an absolute path elsewhere
-        for p, why in (("img/a.png", "not an image file"), ("../game/x.png", "not next to the review"),
-                       ("/etc/hostname", "not next to the review")):
-            r = self.record(self.form("Accepted.") + "## What I saw\n\n![x](" + p + ")" + seen + "\n" + proud, "fail")
+        # note 87 R5: an empty file and a file outside the review's folder are recorded with a warning, not refused
+        for p, why in (("img/a.png", "not a PNG, JPEG or WebP"), ("../game/x.png", "not under the review's folder")):
+            r = self.record(self.form("Not accepted.", "- F1. the board") + "## What I saw\n\n![x](" + p + ")" + seen + "\n" + proud, "fail")
+            self.assertEqual(r.returncode, 0, r.stderr)
             self.assertIn(why, r.stderr, p)
+            self.assertIn(why, json.dumps(json.loads((self.base / "ledger.json").read_text())["reviews"]["rev"]["look_warnings"]))
+        r = self.record(self.form("Accepted.") + "## What I saw\n\n![x](img/none.png)" + seen + "\n" + proud.replace("No.", "Yes."), "pass")
+        self.assertIn("no such file", r.stderr)                    # the look itself still needs a screenshot
         (self.t / "docs" / "img" / "a.png").write_bytes(b"\x89PNG\r\n\x1a\nimage a")
         look = "## What I saw\n\n![item a, lesson](img/a.png)" + seen + "\n" + proud
         r = self.record(self.form("Accepted.") + look, "pass")
@@ -174,12 +177,10 @@ class PipelineTest(unittest.TestCase):
         led = json.loads((self.base / "ledger.json").read_text())
         self.assertIn("docs/img/a.png", led["reviews"]["rev"]["looked"])
         self.git_commit()
-        r = self.record(self.form("Not accepted.", "- F1. the board has 435 detents") + look, "fail")
-        self.assertIn("already committed", r.stderr)
-        # pipeline review 10 F3: a committed screenshot copied under a new name is the same look
         (self.t / "docs" / "img" / "b.png").write_bytes((self.t / "docs" / "img" / "a.png").read_bytes())
         r = self.record(self.form("Not accepted.", "- F1. the board has 435 detents") + look.replace("a.png", "b.png"), "fail")
-        self.assertIn("already committed", r.stderr)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("already committed", r.stderr)                 # note 87 R5: a warning, kept in the record
         self.assertIn("## What I saw", sh(self.t, sys.executable, "procedure/pipeline.py", "review-form", "toy", "rev").stdout)
 
     def test_preview_renders_in_a_copy_and_writes_nothing(self):
@@ -280,18 +281,18 @@ class PipelineTest(unittest.TestCase):
         self.assertIn("files changed since the pass", self.verify().stdout)
 
     def test_status_block_is_generated_and_checked(self):
-        (self.t / "CLAUDE.md").write_text("# X\n\n## Status of the work\n\nProse.\n\n## Next\n")
-        self.assertIn("no generated status block", self.verify().stdout)
-        sh(self.t, sys.executable, "procedure/pipeline.py", "status", "--write-claude")
-        text = (self.t / "CLAUDE.md").read_text()
+        # note 87 R6: the generated status lives in docs/status.md, not in CLAUDE.md
+        (self.t / "CLAUDE.md").write_text("# X\n\n## Status of the work\n\nSee docs/status.md.\n")
+        self.assertIn("docs/status.md is missing", self.verify().stdout)
+        sh(self.t, sys.executable, "procedure/pipeline.py", "status", "--write")
+        text = (self.t / "docs" / "status.md").read_text()
         self.assertIn("<!-- status:begin", text)
-        self.assertLess(text.index("status:end"), text.index("## Next"))
         self.assertIn("○ make", text)
-        self.assertNotIn("status block", self.verify().stdout)
+        self.assertNotIn("status:begin", (self.t / "CLAUDE.md").read_text())
+        self.assertNotIn("docs/status.md", self.verify().stdout)
         sh(self.t, sys.executable, "procedure/pipeline.py", "run", "toy", "make")     # run refreshes it
-        self.assertIn("✓ make", (self.t / "CLAUDE.md").read_text())
-        self.assertNotIn("status block", self.verify().stdout)
-
+        self.assertIn("✓ make", (self.t / "docs" / "status.md").read_text())
+        self.assertNotIn("docs/status.md", self.verify().stdout)
     def test_classify_needs_a_new_decision(self):
         r = sh(self.t, sys.executable, "procedure/pipeline.py", "classify", "subject", "game/pipeline.json",
                "--because", "2026-01-01. Old rule", ok=False)

@@ -2603,6 +2603,8 @@ Residual (W9), added to that of "A review answers its declared question; other f
 
 ## 2026-11-26. Coin prices scale with bought production, and puzzles pay on a bounded log gap scale
 
+> **Superseded** by [decisions.md, "2026-11-26. Coin levels per building, priced on the reference path, and puzzle bonuses summed"](decisions.md#2026-11-26-coin-levels-per-building-priced-on-the-reference-path-and-puzzle-bonuses-summed) (2026-11-26). The text below no longer applies; follow the pointer.
+
 **Who:** Claude, from Anthony's requirement (2026-11-26 project chat) that there always be an incentive to build up
 
 **What.** The coin economy follows note 82's rules R1–R4, so that below the ceiling
@@ -2672,6 +2674,8 @@ objective has a source.
 **Licenses:** `procedure/construct.py`, `procedure/tests/test_construct.py`
 
 ## 2026-11-26. Game constants: the coin economy's stopgaps and its two R2/R4 derivations
+
+> **Superseded** by [decisions.md, "2026-11-26. Game constants: coin levels by note 85 Rule S, on a toy reference path until the simulator's class run"](decisions.md#2026-11-26-game-constants-coin-levels-by-note-85-rule-s-on-a-toy-reference-path-until-the-simulators-class-run) (2026-11-26). The text below no longer applies; follow the pointer.
 
 **Who:** Claude (the "Generate game constants from research" thread, builder of game-constants), at the request of the game builder implementing coins (notes 76 and 82)
 
@@ -2808,10 +2812,10 @@ objective has a source.
 
 **Who:** Claude (thread: Find and cut overregulation in the workflow), from Anthony's remark of 22:50 UTC and note 87
 
-**What.** - A review fails, and a change starts, only on a defect shown on the stored work, on the work in flight, or on an input the tool's ordinary use produces. A failure the reviewer can produce only by planting an input no worker has produced is a residual line (W9), not a finding; if it later turns up in real work it is measured and W5 applies (note 87 R1; workflow-correction.md W1).
-- A rename, a comment or wording change, or an inputs-only rerun of a stage the ledger records, with the tool's tests unchanged and passing, needs no tool review round. The builder says so in the commit message; the next review of a behaviour change covers it and can challenge the claim (note 87 R2; workflow-correction.md W8).
+**What.** - A review fails, and a change starts, only on a defect shown on the stored work, on the work in flight, or on an input the tool's ordinary use produces, which includes any input the tool's own rules reach from a state ordinary use produces (a reachable game state, a parameter in a governing note's domain). A failure the reviewer can produce only with an input ordinary use cannot produce (a hand-made file, a path no command writes, a write no declared command makes) is a residual line (W9), not a finding; if it later turns up in real work it is measured and W5 applies (note 87 R1; workflow-correction.md W1).
+- A rename, a comment or wording change, or an inputs-only rerun of a stage the ledger records that changes no output value (only text such as a `why`), with the tool's tests unchanged and passing, needs no tool review round; a rerun that changes a value is reviewed. The builder says so in the commit message; the next review of a behaviour change covers it and can challenge the claim (note 87 R2; workflow-correction.md W8).
 
-**Why.** Measured (W1, note 87 §1): pipeline reviews 10, 12, 13 and 14 turned planted inputs no worker had produced (a 0-byte PNG, a ../ path, a renamed screenshot, a write through node_modules/..) into four decisions and three kernel changes, one of which, an undo, would have deleted a review written during a render; verify's commit gate already covered derived files. 8 of 72 tool review files reviewed renames or comments only and found nothing; nothing required those rounds (verify.py tool_review_state only reports). Residual (W9): what ordinary use produces, and whether behaviour is kept, stay judgments the next reviewer can challenge.
+**Why.** Measured (W1, note 87 §1): pipeline reviews 10, 12, 13 and 14 turned planted inputs no worker had produced (a 0-byte PNG, a ../ path, a renamed screenshot, a write through node_modules/..) into four decisions and three kernel changes, one of which, an undo, would have deleted a review written during a render; verify's commit gate already covered derived files. 7 of 72 tool review files reviewed renames, comments or a `why` text only and found nothing; nothing required those rounds (verify.py tool_review_state only reports). Residual (W9): what ordinary use produces, and whether behaviour is kept, stay judgments the next reviewer can challenge.
 
 **Governs:** docs/workflow-correction.md W1 and W8; every tool and theory review
 
@@ -2822,7 +2826,7 @@ objective has a source.
 **What.** - R3: a change to a procedure-class kernel file may be blessed by an existing decisions.md entry that already names the file on its **Licenses:** line, when the change brings the file into line with that entry's text (a review's fix, or a clause the entry states). The commit message says what the old code misread (W7). A new entry is needed only when the change alters the rule the file implements. verify.py's 'needs a decisions.md entry added in this commit' refusal is narrowed to that case; until the pipeline builder lands it, the verifier still asks for a new entry.
 - R4: pipeline.py preview prints the changes it sees in the real tree around a command and does not refuse for them; the clause 'a preview does not run alongside edits to the same tree' of '2026-11-26. A preview lists changes to the real tree and never undoes them' no longer applies. The commit gate (verify.py through the git hooks) stays the gate for derived files.
 
-**Why.** Measured (note 87 §1): 65 of 165 decisions.md entries (101 of 254 KB) exist to license a kernel change, and at least 22 restate text an earlier entry already decided (review fixes, clauses carried out, a pinned version bumped then superseded within the hour). Every thread reads the decisions that mention its task, so the restatements are a reading cost on all work. Subject-class kernel files may already cite a review or note; R3 gives procedure files a narrower form of the same. 'To make it pass' stays refused: the cited entry must state the behaviour produced, and the tool's reviewer checks the diff against it. R4: the preview's refusal duplicates the commit gate for derived files, and otherwise only refuses a 20-minute render because the worker edited something meanwhile. Residual (W9): a misdescribed fix can cite an old entry; the tool review catches it.
+**Why.** Measured (note 87 §1): 65 of 165 decisions.md entries (101 of 254 KB) exist to license a kernel change, and at least 19 restate text an earlier entry already decided (review fixes, clauses carried out, a pinned version bumped then superseded within the hour). Every thread reads the decisions that mention its task, so the restatements are a reading cost on all work. Subject-class kernel files may already cite a review or note; R3 gives procedure files a narrower form of the same. 'To make it pass' stays refused: the cited entry must state the behaviour produced, and the tool's reviewer checks the diff against it. R4: the preview's refusal duplicates the commit gate for derived files, and otherwise only refuses a 20-minute render because the worker edited something meanwhile. Residual (W9): a misdescribed fix can cite an old entry; the tool review catches it.
 
 **Governs:** procedure/verify.py kernel_findings; procedure/pipeline.py preview; CLAUDE.md rule 13
 
@@ -2839,6 +2843,107 @@ objective has a source.
 **Governs:** procedure/verify.py check_kernel; procedure/pipeline.py bless, preview
 
 **Licenses:** `procedure/verify.py`, `procedure/pipeline.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-11-26. The look's image checks warn, and the status block leaves CLAUDE.md
+
+**Who:** Claude (thread: Find and cut overregulation in the workflow), note 87 R5 and R6, from note 87 review 1 §3; implementation handed to the pipeline tool's builder (W8)
+
+**What.** - R5: pipeline.py look_errors' image checks (image signature, under the review's folder, not a blob in HEAD) print a warning and no longer refuse. The look itself (a screenshot, a description, and a Yes or No to 'Would I be proud of it?', where a No cannot pass) stays a refusal.
+- R6: pipeline.py status --write-claude writes the generated status block to docs/status.md; CLAUDE.md keeps one line linking it, and the edit guard's generated region moves with it. Until the builder lands it, the block stays in CLAUDE.md.
+
+**Why.** Note 87 review 1 §3. R5: the three checks came from pipeline review 10's planted inputs, which R1 makes residuals; the look they serve stays. R6: 84 of the last 400 first-parent commits on main touch CLAUDE.md, 43 of them review or status commits, and concurrent threads resolve conflicts there by hand; the block's one protection, current state on start, is kept by the linked file and by pipeline.py status, the first command rule 13 requires. Residual (W9): a reused or misplaced screenshot is no longer refused; the next reviewer sees the warning in the record.
+
+**Governs:** procedure/pipeline.py look_errors and status --write-claude; procedure/hooks/protect.py GENERATED; CLAUDE.md status section
+
+**Licenses:** `procedure/pipeline.py`, `procedure/verify.py`, `procedure/hooks/protect.py`, `procedure/tests/test_pipeline.py`, `procedure/tests/test_protect.py`
+
+## 2026-11-26. A look that finds a wrong template prompts a reading of the source's assessed act
+
+**Who:** Claude (thread: Re-inspect content generation with common sense), note 86, passed review 4
+
+**What.** Adopt note 86 §7. (1) A look that finds a step's template wrong, or an act already applied without a family source, prompts a reading of the family's checked method for the step's assessed act. A stated act is kept as a sourced chosen input, written before candidates, and applied by §3.1 as feasibility ahead of rule 11: its form under rule 8 and resolution §3 (c,d) (templates offering the string's full declared language pass, menus narrowed to results or finished values fail, rule 9 keeps multi-character strings in fields), its relation under rule 10, and a relation the registered signature lacks goes to the trace stage under rule 2. If no template survives, the family has a reportable obstruction unless the vocabulary is extended under rule 6 and re-certified. An unstated act changes nothing. (2) A finding the source does not settle becomes a rule 11 proposal only by derivation from the objective with sources in range. (3) A proposal, or a rerun after an act is recorded or removed, that changes what a player sees attaches before and after previews, and its review looks at them. Grade 4's assessed acts move from the WRITTEN constant in translate.py into a sourced input file read by the tool; that change is grade4-tools' through docs/workflow-correction.md and needs its own licensing decision.
+
+**Why.** A screen judged wrong was being answered by new rule 11 criteria built from sources outside their range (notes 78-81) and reviewed without a screen. The source's act is what rule 1 already says decides; this routes the look's finding there, adds no selection criterion, and makes two builders reading the same source reach the same build (C1). Reviews 1-4 of note 86.
+
+**Governs:** note 15 §7.18 rules 1, 8, 10, 11, 14; CLAUDE.md rule 5
+
+## 2026-11-26. Coin levels per building, priced on the reference path, and puzzle bonuses summed
+
+**Who:** Claude, from Anthony's 2026-11-26 requirements (22:10, 22:20) and the 2026-11-24 balance target; note 85 passed review 5
+
+**What.** The coin economy follows [note 85](theory/85-coin-parameters-from-the-balance-objective-resolution.md) (reviews 1–5; review 5 passed):
+
+- **Puzzle bonuses are summed, then multiply income (rule B).** Income is Y = X·F with X the base production and F = 1 + Σ_p B_p. No price depends on F. ~~The budget F_max = κ ≈ 3.3 (note 11's pace spread) is a stated choice. Each puzzle gets an equal relative step, B̄_p = r·(1 + Σ of puzzles opened earlier on the reference path), r = κ^(1/P_total) − 1; the construction may give the earliest puzzles larger steps within κ.~~ (Amended 2026-11-26, [note 88](theory/88-puzzle-budget-and-monument-sizes-resolution.md) §1.) Each puzzle's full-score step B̄_p is at least the floor of note 88's Rule B′ (the least vector with B̄_p ≥ (k − 1)·s_max(t)·(1 + Σ_{q≠p open at t} B̄_q) at every t on the reference path), which keeps it the best upgrade. Above that floor, the budget and k are computed by note 88 §4 Prop. 4 from Anthony's 2026-11-27 rules (completion, leave one out with horizon δ₊, equal log shares k^(ℓ_max−1) = F_max), on a reference path with every puzzle at the curated best; puzzles that open too late for the leave-one-out rule are refused by name pending the question in note 88 §4. B_p(g) = B̄_p·log((1+ε)/(g+ε))/log((1+ε)/(g_best+ε)), with 0 < ε ≤ g_best where g_best > 0. Monument puzzles count in P_total, ordered by the reference's purchase time.
+- **Each building has its own line of levels.** (Amended 2026-11-27, Anthony 00:36: a building's level is the count of its upgrades bought, not a specific item. The player chooses which of the building's flourishes each upgrade buys, in any order; they are mechanically identical, and price, gate and production depend only on the count.) Level ℓ multiplies that building's base production by k, is that building's flourish, costs p(ℓ) (the same on every building), and needs L ≥ τ(ℓ). Level 1 opens the building. There is no town-wide index.
+- **Rule S (the schedule).** On the reference path (amended 2026-11-27, note 88 §4: the fastest member following the planner with every open puzzle at the curated best, from the planner simulator; before, ~~the pointwise lower envelope of income and cumulative coins over note 11's class at each content state~~; note 88 §4 lists which guarantees then hold only for members at least as rich): p(ℓ) = δ₋·Y_ref(t_ℓ), τ(ℓ) = L_ref(t_ℓ − δ₊) (0 when t_ℓ < δ₊), ℓ_max = the reference frontier at completion t_c; δ₋ = 1 day (derived from the day lattice, decision "The game stamps practice on the memory model's day lattice"). δ₊ = 7 days (amended 2026-11-27: sourced from Anthony's statement of the longest absence to serve, `docs/vision/anthony-in-his-own-words.md` §6; note 88 §2 item 4). So every opening is free.
+- **Rule M (monuments).** Monuments open by the units their puzzles use (note 76 §4 item 6). A monument's size D_j is in days of reference income when it opens, and its price D_j·Y_ref(t_j) is computed. D_j is not a picked number, and the stated objectives do not yet determine it (note 88 §2). The reference path saves for each open monument until bought, and Rule S's times are computed with them bought. A monument the reference would buy after t_c is refused. No member has purchases left after its content is complete.
+- **k.** ~~k* = 1 + min over t and open p of [B̄_p/(1 + Σ_{q≠p, open} B̄_q)]/s_max(t) on the reference path. Conditional on rule B's split.~~ (Amended 2026-11-26, note 88.) The budget is now computed from k, so k* no longer fixes k. k is computed by note 88 §4 Prop. 4 (the least k solving its nested calculation in k and F_max), subject to Rule B′.
+- Every value above is computed from the class pace data on the planner simulator's reference path, by one function per rule in `game/src/core` that takes the reference path as data, never typed (rule 12; Anthony, 2026-11-26 23:08: a number that comes from a calculation is implemented as that calculation, and trial and error is not a calculation). Figures such as κ ≈ 3.3 or k* ≈ 1.4 in note 85 illustrate outputs; they are not inputs. Where an input has no derivation yet (k, D_j), the tool refuses rather than taking a stand-in.
+
+**Why.** Anthony (2026-11-26, 22:10 and 22:20) asked for puzzle bonuses that add and then multiply income, per-building upgrades with cheap catch-up for new buildings, and upgrades that finish when the content does with no busy work after; on 2026-11-24 he stated the balance target ("ride that edge"). Note 85 derives the schedule from that objective (O1 something affordable at each daily return, O2 not everything affordable, O3 nothing left after completion) and shows: a product of puzzle factors spreads income exponentially, so the sum is used; F outside prices makes every puzzle improvement shorten every wait; level ceilings for slower members are forced (Prop. 7); a goal at every ceiling and no post-content tail cannot both hold with shared prices (Prop. 8), and note 76 D3 with O3 choose no tail. It also fixes game review 15's dead zone (every level is both flourish and investment) and its openings that lengthened waits. What it cannot enforce: players outside note 11's class, the stated toy shares of full ceilings for slower members (up to about 39–46% of the slowest member's daily returns) until the simulator measures them, and k below k* if a bound on note 76 Prop. 6's compounding residual is adopted.
+
+**Governs:** the puzzle bonus form, coin prices, knowledge gates of coin items, monument prices, the level factor k
+
+**Supersedes:** `docs/decisions.md#2026-11-26. Coin prices scale with bought production, and puzzles pay on a bounded log gap scale`
+
+## 2026-11-26. Game constants: coin levels by note 85 Rule S, on a toy reference path until the simulator's class run
+
+> **Superseded** by [decisions.md, "2026-11-26. Game constants: no toy stand-ins for note 85's computed coin values"](decisions.md#2026-11-26-game-constants-no-toy-stand-ins-for-note-85s-computed-coin-values) (2026-11-26). The text below no longer applies; follow the pointer.
+
+**Who:** Claude (the "Generate game constants from research" thread, builder of game-constants), at the request of the game builder implementing note 85
+
+**What.** The coin inputs of note 82 (beta, theta, b_c/b_G, the goal ladder ratio and hours, flourish levels, threshold spacing) and its two derived bases are removed. COIN_RETURN_DAYS = 1 and COIN_GATE_LEAD_DAYS = 7 are sourced from the decision 'Coin levels per building, priced on the reference path, and puzzle bonuses summed'. COIN_LEVEL_FACTOR = 7/5 (a stand-in for k*, which needs puzzles) and COIN_TOY_DAYS = 200 are provisional under game/README.md choice 14; COIN_BASE_PRODUCTION stays. game/tools/constants.py derives COIN_LEVEL_PRICES and COIN_LEVEL_GATES by Rule S (coin_reference_schedule) on a toy reference path, labelled as a stand-in: one lesson a day, new buildings at m = ln(1 + S0), F = 1, no monuments, the cheapest affordable level bought first (oldest building on ties), the frontier's next level priced at delta_- Y_ref when the reference first buys it; tau(l) = L_ref(t_l - delta_+). The path is exact in units of u m. l_max is the toy frontier at its last day (6 at these inputs). p(1) = tau(1) = 0 come out of the rule. It refuses k <= 1 and decreasing prices.
+
+**Why.** The decision says every value a rule determines is computed from the simulator's reference path, never typed, and that until that run exists the game's values are labelled stand-ins; Rule S is the rule, so the stand-ins are computed by it on a toy path rather than typed (CLAUDE.md rule 12). What it cannot enforce: that the toy resembles the class's lower envelope (it has no reviews, monuments or puzzles, and one lesson a day); the toy is replaced when the planner simulator's class run is declared as a research stage.
+
+**Governs:** game/tools/constants.py (coin_reference_schedule); game/constants.inputs.json (COIN_*)
+
+**Licenses:** `game/tools/*.py`
+
+## 2026-11-26. Game constants: no toy stand-ins for note 85's computed coin values
+
+**Who:** Claude (the "Generate game constants from research" thread, builder of game-constants), at the request of the game builder after Anthony ruled out stand-ins
+
+**What.** COIN_LEVEL_PRICES, COIN_LEVEL_GATES, COIN_LEVEL_FACTOR and COIN_TOY_DAYS and the toy reference path in game/tools/constants.py (coin_reference_schedule) are removed. Note 85's computations (Rule S, rule B, k*) move into game/src/core, fed by the reference path as data, and the game offers no level whose numbers cannot yet be computed. The stage keeps COIN_RETURN_DAYS = 1 and COIN_GATE_LEAD_DAYS = 7 (sourced delta_- and delta_+) and COIN_BASE_PRODUCTION (u, the coin unit, provisional under choice 14).
+
+**Why.** Anthony (via the game builder, 2026-11-26): values that come from a calculation are computed by that calculation, not entered as constants, so a toy stand-in typed into the constants is ruled out; this is CLAUDE.md rule 12 applied to the decision 'Coin levels per building, priced on the reference path, and puzzle bonuses summed'. What it cannot enforce: that the core computes Rule S from a declared reference path; that is the game tool's to review.
+
+**Governs:** game/tools/constants.py; game/constants.inputs.json (COIN_*)
+
+**Supersedes:** `docs/decisions.md#2026-11-26. Game constants: coin levels by note 85 Rule S, on a toy reference path until the simulator's class run`
+
+**Licenses:** `game/tools/*.py`
+
+## 2026-11-26. A template's response may differ from its product: the kit's product() says what it sets
+
+**Who:** Claude (item-compiler builder)
+
+**What.** TemplateKit gets an optional product(template, step, response, at). It returns the product, as canonical JSON, that a response sets at a step, or undefined when that cannot be computed yet. The compiler offers the kit's responses as before. A response is right exactly when its product is the step's result, and the compiler refuses a step where no listed response, or more than one, gives the result. A right commit sets the step's result. A wrong one kept in a test sets nothing, as now. G10 reads the product a move sets, not its response. Without product(), a response is its own product, so nothing changes for grade 4.
+
+**Why.** Book I's cite template (content/euclid-book1/TRANSLATE.md §5, agreed with book1-translate): the player drops a proposition card, so the response is the card and the product is its result on the step's inputs. The trace stores the result, and §7.16 rule 4 makes the result the step's product. A wrong card's product waits on the production evaluator (theory 69 §5).
+
+**Governs:** interfaces/src/engine/compile.ts
+
+**Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/compile.test.ts`
+
+## 2026-11-27. Coin budget and level factor from the completion, leave-one-out and balance rules
+
+**Who:** Anthony's rules of 2026-11-27 00:20 and 00:12; note 88 §4 by Claude, review 4 passed
+
+**What.** The coin budget and the level factor k follow [note 88](theory/88-puzzle-budget-and-monument-sizes-resolution.md) §4, from Anthony's 2026-11-27 rules (completion, leave one out, balance in the limit; `docs/vision/anthony-in-his-own-words.md` §6):
+
+- **Reference.** Rule S's reference path is the fastest member following the planner with every open puzzle at the curated best (B_p = B̄_p). Members at least as rich keep all of note 85's guarantees. A member with F below F_ref waits up to F_ref/F_member returns for a level and has a post-content tail, both shortened by any puzzle improvement (note 88 §4 table).
+- **Balance (c).** Equal log shares in the limit: k^(ℓ_max − 1) = F_max. (Amended 2026-11-27, note 88 §4b, review 5 passed: ℓ_max = 12 is a content input from Anthony's 00:33 message; levels cost d days of reference income with d computed by bisection so the reference finishes at t_c + δ₋, refusing if finish times are not ordered as d, O1 needs d ≤ δ₋, and k = F_max^(1/11) by monotone iteration.)
+- **Leave one out (b).** With I_p = ∫_{o_p}^{t_c} X dt / X_c on the reference path and h = δ₊ = 7 days (the weakest reading the sources support), a_p = (h − δ₋)/(I_p + h) (amended 2026-11-27 for late puzzles, note 88 §4a, review 5 passed: the reference buys everything by t_c + δ₋, the last purchases are levels, and Rule M places the last monument early enough for its puzzles to meet the rule), B̄_p = a_p·F_max, F_max = 1/(1 − Σ_p a_p). This is first order and sufficient.
+- **The calculation (note 88 Prop. 4).** Inner: F*(k) by iterating F = Φ(k, F) from 1, checked to rise and settle, refusing otherwise or when Σ a_p ≥ 1. Outer: the least k with (ℓ_max(k, F*) − 1)·log k ≥ log F*(k), found by the monotone iteration k ← min(F*(k)^(1/(ℓ_max(k) − 1)), next breakpoint of ℓ_max), with breakpoints found by bisection to adjacent doubles (no chosen grid), capped at Rule B′'s ceiling 1 + min_t 1/(s_max(t)·(P(t) − 1)). It reports any log-share gap left by ℓ_max's integer jump, refuses at the cap, and reports k = 1 for a course with no puzzles. Rule B′ must hold at the result.
+- **Late puzzles.** While any puzzle makes Σ a_p ≥ 1, the calculation refuses and lists the puzzles latest-opening first with their a_p; none is excluded on its own. Whether the leave-one-out rule covers puzzles that open near the end is a question put to Anthony (note 88 §4).
+- **Skills (d).** "Mastering every skill but one" is one lesson never passed; it blocks everything by construction (no building, no line, no monuments using its units). A lapsed unit is still mastered (note 88 §4a).
+- **Where it runs.** One function per step in `game/src/core`, taking the simulator's reference path as data. Nothing is typed.
+- **Still open.** The monument share φ and sizes D_j (note 88 §2).
+
+**Why.** Anthony (2026-11-26 23:08) ruled that a number coming from a calculation is implemented as the calculation, never typed. On 2026-11-27 he stated the rules that set the puzzle and level rewards: everything bought at about content completion, a really good scorer missing one puzzle unable to buy everything in reasonable time, and levels and puzzles of equal importance in the limit. Note 88 §4 turns them into a calculation, and review 4 passed it. It supersedes note 85's chosen budget κ and k* as fixers of the budget and k. What it cannot enforce: the first-order leave-one-out wait understates the true wait (so the budget is sufficient, not least), existence and uniqueness of the solution are not proved (the calculation refuses when it cannot bracket one), and late-opening puzzles await Anthony's answer.
+
+**Governs:** the puzzle budget, the level factor k, Rule S's reference path
 
 ## 2026-11-26. Book I: the translate stage's first part, the step types (note 15 §7.18 rules 6-9; note 69 §4)
 

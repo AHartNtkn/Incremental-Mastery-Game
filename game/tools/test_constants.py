@@ -78,22 +78,6 @@ class Derivations(unittest.TestCase):
             self.assertGreaterEqual(F(float(C.ts_upper(x))), x)
             self.assertLess(float(C.ts_upper(x)) - float(x), 1e-12 * max(1, float(x)))
 
-    def test_coin_ladder_admissible(self):
-        C.coin_ladder_admissible(F(1, 2), F(2), F(9, 10), F(1, 10))  # note 82's example: b_c/b_G <= 0.193
-        C.coin_ladder_admissible(F(1, 2), F(2), F(9, 10), F(19, 100))
-        for bad in [(F(1), F(2), F(9, 10), F(1, 10)), (F(-1, 2), F(2), F(9, 10), F(1, 10)),
-                    (F(1, 2), F(2), F(9, 10), F(1, 5)), (F(1, 2), F(1), F(9, 10), F(0))]:
-            with self.assertRaises(C.Refuse):
-                C.coin_ladder_admissible(*bad)
-
-    def test_coin_goal_base(self):
-        import math
-        g = C.coin_goal_base(F(2), F(240), F(1, 2), F("3.7145"))
-        self.assertAlmostEqual(float(g), 2 / 24 * math.sqrt(240) * math.log(4.7145), places=12)
-        self.assertEqual(C.ts(g), repr(float(g)))
-        with self.assertRaises(C.Refuse):
-            C.coin_goal_base(F(0), F(240), F(1, 2), F("3.7145"))
-
     def test_ts_writes_exact_values(self):
         self.assertEqual(C.ts(F(1, 180)), "1 / 180")
         self.assertEqual(C.ts(F(48, 25)), "1.92")

@@ -37,6 +37,10 @@ is a pointer to it.
    rules of note 15 §7.18 (from the
    [resolution of problem 38](docs/theory/38-hands-on-task-resolution.md)).
    Which steps are typed is decided there by evidence, never declared.
+   A look that finds a step's template wrong prompts a reading of the
+   family's source for the step's assessed act, and only a stated act
+   changes the selection
+   ([note 86](docs/theory/86-menu-exclusions-judged-rendered-resolution.md)).
 6. **The worked solution comes first.** The stored trace (every step a
    learner takes, with inputs, rule, result and reason) is the primary
    artefact. Interfaces are derived from it, never the reverse. An
@@ -174,7 +178,7 @@ and "Superseded" banners mark what no longer applies; follow the pointer.
 | Build a teaching interface or skill module | [Note 66](docs/theory/66-tools-as-the-only-write-path-resolution.md) (the `interfaces` stage); [note 56](docs/theory/56-correct-by-construction-resolution.md) §4 (items are compiled, `interfaces/src/engine/compile.ts`); note 15 §7.16 rules 4–6, 13; [brainstorm 08](docs/brainstorm/08-building-teaching-interfaces.md) §§2–5 as amended by its banner; [brainstorm 07](docs/brainstorm/07-composing-skill-interfaces.md); note 25 (adopted in decisions 2026-11-24); [`interfaces/README.md`](interfaces/README.md) | — |
 | Turn sampled problems into game tasks | Decision "problems are hands-on tasks"; note 15 §7.18 (rules from the [resolution of problem 38](docs/theory/38-hands-on-task-resolution.md), which holds the exact tests); `procedure/README.md` step 5 | — |
 | Scheduler, memory model, lesson offers | Notes 01, 09, 10, 46 (objective), 47 (lesson offer) and the resolutions of 41 (value), 42 (pass rules) and 44 (durations); decision "The scheduler is derived"; [`game/src/core/`](game/src/core/) | [48](docs/theory/48-bias-terminal-value-resolution.md) governs the singleton. [49](docs/theory/49-planner-certificates-and-quitting-resolution.md) gives the high-budget continuation, low-budget maintenance rule, day-log guarantees and class-wide quitting result. 49 is answered (decision 2026-11-26 "Problem 49 answered"): above the hold budget the planner scores leaves with the certified prefix midpoint, with no discount there (implemented in `game/src/core/prefix.ts`). Below it, when every lesson fits, [note 75](docs/theory/75-planner-objective-below-hold-resolution.md) governs: rollouts are scored undiscounted with the basket rule's relative value at the leaf (implemented in `game/src/core/relative-value.ts`; the day log stays on the gain bound until a certified error for that value exists). The discount stays provisional only below B_lesson. Attainment of the maximum bias is open and decides nothing. |
-| Economy and pacing | Notes 11–14; decisions on income, completion, failed lessons; notes 76 and 82 for the second currency | Note 14's ungameable-pacing question (unposed until a playtest), and with it note 82's β and L-threshold spacing (incentive to build up against time at a ceiling; no stated objective weighs them, so they are playtest stopgaps) |
+| Economy and pacing | Notes 11–14; decisions on income, completion, failed lessons; notes 76, 82 and 85 for the second currency (note 85's Rules S, B, M and k*, decision 2026-11-26 "Coin levels per building, priced on the reference path, and puzzle bonuses summed") | Note 14's ungameable-pacing question (unposed until a playtest). [Note 88](docs/theory/88-puzzle-budget-and-monument-sizes-resolution.md) §4 computes the puzzle budget and k from Anthony's 2026-11-27 rules (decision 2026-11-27 "Coin budget and level factor from the completion, leave-one-out and balance rules"; δ₊ = 7 days sourced from him); twelve levels per building are content and their spacing d is computed (§4b); open: the monument sizes D_j (§2), and the tail's length if content makes the rules infeasible (§4a); never typed as stand-ins. Every other coin value is computed from the reference path |
 | What the player sees, any player-facing text | [`docs/vision/gameplay-in-anthonys-words.md`](docs/vision/gameplay-in-anthonys-words.md), [`docs/vision/writing-style-references.md`](docs/vision/writing-style-references.md), [brainstorm 09](docs/brainstorm/09-the-screen.md), [`docs/principles.md`](docs/principles.md) | — |
 | Game prototype code | [`game/README.md`](game/README.md) (its "choices made here" are labelled stopgaps, not derivations) plus the rows above | — |
 | Write a research ask (an open problem for the researchers) | [`docs/research-asks.md`](docs/research-asks.md) (the construction A1–A9, the note's sections, what it guarantees), built with `procedure/ask.py` (note 66 §5); decisions "Research asks are about procedure only", "Research questions go straight into the docs" and "Research asks are constructed, not checked" | — |
@@ -240,8 +244,9 @@ declared tools made; `--full` rebuilds in a clean export and compares.
 
 ## Status of the work (keep this current)
 
-The generated block at the end of this section is the state of every
-pipeline and tool; the prose above it is kept by hand.
+The state of every pipeline and tool is generated in
+[`docs/status.md`](docs/status.md) (`python3 procedure/pipeline.py status`
+prints it; note 87 R6); the prose below is kept by hand.
 
 - **Grade 4:** the earlier DAG was deleted on 2026-11-25 for skipping
   procedure P. The restart has its domain plan (`content/grade4/DOMAIN.md`);
@@ -261,37 +266,6 @@ pipeline and tool; the prose above it is kept by hand.
   (note 66 §6).
 - **Research:** resolutions for problems 38 and 41–44 are in the
   [theory index](docs/theory/README.md).
-
-<!-- status:begin: generated by `python3 procedure/pipeline.py status --write-claude`; do not edit -->
-
-Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
-
-- **euclid-book1:** · sample, ✓ trace, ✓ split-anchor, ✓ check, ✓ types, ✱ sweep, · translate, · interfaces, · dag. Reviews: trace-review: covers the current outputs.
-- **game:** ✱ constants, ✓ literals. Reviews: constants-review: covers the current outputs.
-- **grade4:** · sample, ✓ trace, ✓ check, ✓ types, ○ certify, ○ record, ○ check-translate, ○ interfaces, ○ gates, ○ durations, ○ dag. Reviews: trace-review: none recorded; translation-review: none recorded; item-review: none recorded.
-- **research:** ✓ 49-course-bounds, ✓ exponential, ✓ euclid-line-riders, ✓ fsrs, ✓ fsrs-average-gain, ✓ fsrs-average-gain-upper, ✓ fsrs-average-secants, ✓ fsrs-gain-comparison, ✓ fsrs-high-price, ✓ fsrs-stability-band, ✓ fsrs-stopped-comparison.
-
-Tools (procedure/owners.json):
-
-- `pipeline`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/pipeline-review-15.md): ['procedure/pipeline.py', 'procedure/tests/test_pipeline.py', 'procedure/verify.py'].
-- `ask-builder`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `theory-notes`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `decisions`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `procedure-p`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `grade4-tools`: partial; builder assigned, reviewer none; no review recorded.
-- `book1-tools`: partial; builder assigned, reviewer none; no review recorded.
-- `book1-translate`: partial; builder assigned, reviewer assigned; no review recorded.
-- `item-compiler`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/item-compiler-and-gates-review-3.md).
-- `session`: partial; builder assigned, reviewer none; no review recorded.
-- `gates`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/item-compiler-and-gates-review-3.md).
-- `dag-builder`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-review-3.md).
-- `durations`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-and-durations-review-1.md).
-- `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `game-constants`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `game-ui`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/game-ui-review-11.md).
-- `game`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/game-review-15.md).
-
-<!-- status:end -->
 
 ## Repo conventions
 

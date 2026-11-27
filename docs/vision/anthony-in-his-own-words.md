@@ -191,6 +191,30 @@ window of about a day*):
 
 > Okay, I see what you're going for. Yeah, I'll accept your recommendation. I think it makes sense. In the case of reviews and failures, I mean, reviews should be treated as kind of upgrades that increase the rate at which you gain things from a harvest. Failed reviews could actually do the opposite. They could, well, do two things. One, they shorten the time until the next review, obviously, but they might also decrease the amount you get per harvest. I think the amount you get per harvest should be explicitly tied to the amount of time until the next review. So that the longer the time, the more you harvest. I think that that link is really necessary for the system to be coherent as a whole. And that means failed reviews, which shorten review time, would lower the amount that gets harvested. Whereas reviews that lengthen the review time would increase the amount that gets harvested. And then the question of how much, there should be an objective answer to this based on something we're trying to optimize.
 
+**The longest absence the coin schedule serves.** 2026-11-27 00:12,
+project chat:
+
+> 7 days is perfectly fine. In fact, I think 7 days is kind of pessimistic about how often a player will return, assuming they're actually consistently playing the game. So if you can guarantee at least 7 days, that's better than I would actually ask for.
+
+**What sets the puzzle and upgrade rewards.** 2026-11-27 00:20, project
+chat:
+
+> the puzzle rewards and the minor upgrade rewards should ultimately be set by the curve that dictates that everything is bought approximately by the time it's over, and that you generally cannot purchase everything before them, not without waiting an exceptionally long period of time. That would, of course, implies a kind of trade-off between the minor rewards and the big rewards. I suppose it should be set such that if you have a really good score on all but one of the puzzles, you should not be able to afford everything in a reasonable amount of time, even if you have everything else unlocked. Some of this should end up being a function of how many upgrades exist. I think if we add a constraint that, in the limit of purchasing everything and getting a max score on the puzzles, there should be a sense in which the minor upgrades are of equal importance to the puzzles. I'm not entirely sure how that could be formulated coherently, though, since the minor upgrades don't contribute to the income formula the same way the puzzles do.
+
+**Late puzzles, and the skill-side rule.** 2026-11-27 00:31, project chat,
+answering whether leaving out a puzzle that opens near the end should
+still block buying everything:
+
+> Yes. Completing every puzzle but kne and mastering every skill but one shouldn't be sufficient for everything (without waiting an unreasonable amount of time).
+
+**How many levels per building.** 2026-11-27 00:33, project chat:
+
+> The minor upgrades don't need to follow that rule. The last few can contribute marginally; that's fine as they will be bought just for the sake of completion. This does mean the number of minor upgrades could be anything, but I'm thinking a dozen minor upgrades per building is reasonable? What do you think?
+
+**The player chooses the upgrade order.** 2026-11-27 00:36, project chat:
+
+> "bought in order" I actually like the idea of the player choosing the upgrade order. These would be mechanically identical, but it would allow the player an amount of control; choosing to upgrade a garden before a second floor, etc. either way, it's the number of upgrades that matter, mechanically.
+
 **Harvest rate (decision card).** 2026-11-24 18:37, "Formalize economy pacing
 as a research problem": Anthony picked **"log(1 + interval)"**, described as
 "Longer intervals pay more, mildly; best at rewarding the right reviews, about
