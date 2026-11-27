@@ -454,7 +454,7 @@ X(t), every I_q, F_max and k (review 6, AB1). So the budget is not
 indifferent to p_j, and the price must be computed by Prop. 1 (§1), the
 least budget.
 
-**Proposition 5 (the least budget prices monuments at zero).** At
+**Proposition 5 (withdrawn as a claim, kept as the convention below: the least budget prices monuments at zero).** At
 p_j = 0, the reference opens the monument at the first return after its
 units are learned, the earliest any price allows, and spends nothing on
 it, so d, X(t) and every I_q are those of the path without monument
@@ -465,9 +465,25 @@ So the calculation checks it on each path. For each monument it compares
 the budget at p_j = 0 with the budget at two positive prices, one level's
 price due then (d·Y_ref(t_j)) and the reference's coins on hand at that
 return, and refuses if either gives a smaller budget (review 7, AC1).
-This finite comparison is a check, not a proof. So Prop. 1 gives p_j = 0:
+This finite comparison is a check, not a proof.
+
+**Amended 2026-11-27 (implementation finding).** The check fails on a
+test path. With 41 returns, 3 buildings, puzzle p at day 0, and monument
+w with puzzle q at day 20, pricing w at one level's price gives
+F = 1.75018 against 1.75747 free. So zero is not always the least-budget
+price, and Prop. 5's claim is withdrawn. The least-budget price is then
+an argmin of F_max over p_j ≥ 0, on a path that moves in whole returns.
+No rule here finds it without a search, and a searched value is the
+kind of picked number Anthony ruled out (2026-11-26 23:08). So
+Rule M′ takes p_j = 0 as a convention: it adds no magnitude, it matches
+how every building opens, and it opens each puzzle at the earliest
+return. Its cost is reported, not refused. For each monument the
+calculation reports the budget at one level's price and at the coins on
+hand, beside the budget at zero. On the test path the convention costs
+0.4% of F_max. Whether monuments should cost coins at all is with
+Anthony. So Prop. 1 would give p_j = 0:
 a monument opens free, as every building's first level does under Rule S
-(note 85 §3). ∎
+(note 85 §3). ∎ (See the amendment below.)
 
 **What a zero price means.** Note 76 §4 item 6 and Anthony's 19:29 words
 have monuments "bought with the second currency". Their purpose was to
