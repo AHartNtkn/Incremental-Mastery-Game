@@ -111,6 +111,34 @@ Each is an objective, not an unknown about a fixed objective, so the
 research-ask construction stops at A2 and none is sent. Until they exist
 the coin economy has no valid k, budget or monument prices.
 
+## 2a. What idle-game practice says about the four (2026-11-27)
+
+Anthony asked whether these have standard answers in idle and
+incremental games. The published design write-ups were read for each.
+
+| Target | What practice does | Why, as stated | Adoptable? |
+|---|---|---|---|
+| 1. Size of "outsized" | Side-system and prestige multipliers vary widely: milestone ×2 stacks (AdVenture Capitalist), sub-prestige about ×5 (Egg, Inc.), ×16 at 500 generators (Realm Grinder). Prestige currency typically grows as about the square root of a run's earnings (Realm Grinder doubles at 4× earnings; AdVenture Capitalist 3–4×; Cookie Clicker 8×; Egg, Inc. 128×) | No source gives a reason for any size relative to ordinary upgrades | No: the range spans orders of magnitude, with no rule |
+| 2. Payback horizon of an upgrade | No source states a payback or return-on-investment target. Cost multipliers of 1.07–1.15 per purchase are common (Clicker Heroes 1.07, Cookie Clicker 1.15) | "The common appearance of the same multipliers across different games suggests that the curves … are balanced and satisfying" (Tuts+). One designer (Guan) picks cost ×1.15 against production ×1.1 "to slow down the rate of progression", with no test data | No: the stated basis is that other games used it, which is convention by trial and error |
+| 3. Monument saving time | No source gives a saving-length target for a large purchase. Timed sinks lengthen geometrically (Guan: 20 minutes, 5 hours, 2 days, matching check-ins "once an hour, then a couple times a day, and eventually once a week") | Re-engagement at the player's natural check-in rhythm | Partly: the shape (wait matched to the player's return gap) agrees with note 85's δ₋ pricing, but no length for a big goal |
+| 4. Longest absence served | Offline caps range from 2 hours (Egg, Inc.) through 10–24 hours (several idle RPGs, vendor-reported) to none (Clicker Heroes) | Daily check-in retention and simulation cost | No: practice ranges from 2 hours to unlimited, and our principles forbid punishing absence (note 11 §1.4), so a cap is not the same object as δ₊ |
+
+The one structural convention that is well supported, that costs grow
+exponentially while production grows more slowly (Pecorella, Part I and
+II; Tuts+), is already what Rule S gives: the price ratio exceeds the
+production ratio by the town's growth (note 85 Prop. 5). Nothing found
+fixes any of the four by an objective. Practice settles them by
+convention and playtest, which Anthony has ruled out as a calculation
+(2026-11-26 23:08). So §2's four remain open.
+
+Sources: Pecorella, "The Math of Idle Games" Parts I–III
+(gamedeveloper.com, 2016) and GDC Europe 2016 "Quest for Progress";
+"Numbers Getting Bigger: The Design and Math of Incremental Games"
+(code.tutsplus.com); Eric Guan, "Idle Game Design Principles"
+(ericguan.substack.com, 2025); "Offline progression in Clicker Heroes"
+(blog.clickerheroes.com, 2025); Tideward, "Offline progression"
+(vendor page, other games' caps unverified).
+
 ## 3. What this changes now
 
 - Note 85's κ ≈ 3.3, r ≈ 6% and k* are withdrawn as inputs. Rule B′ is
