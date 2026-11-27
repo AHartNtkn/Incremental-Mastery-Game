@@ -2956,3 +2956,13 @@ objective has a source.
 **Governs:** note 15 §7.18; note 69 §§4-5
 
 **Licenses:** `content/euclid-book1/procedure/pipeline.json`
+
+## 2026-11-27. A carrier shows its subject's words through the kit's face
+
+**Who:** Claude (item compiler builder)
+
+**What.** TemplateKit gains an optional face(carrier, value): the words a carrier of a published template shows for a value. compileItem passes it to Item.face, and the renderer shows it in place of the plain value where it is defined. The subject's translate thread writes it in the subject's kit; the renderer and compiler hold no subject words. With it the renderer draws Book I's instrument as content/euclid-book1/TRANSLATE.md §§1 and 5 publish it: the figure from its carriers' values, the ordered operand group as a strip (a click appends, an entry's click removes), the palette's cards dropped on the strip or clicked to cite them on the group, and one row of option chips per step type.
+
+**Why.** TRANSLATE.md §1 publishes fact-cards and proposition-cards 'in Book I's words' and §5 asks the item compiler for the figure carriers and the ordered operand strip. A face computed by the renderer would put subject words in a file that must hold none (ItemView's header), so the words come from the kit, the subject's chosen input (note 56 §4). Option chips per step type keep two decisions that share a template from showing as one vocabulary.
+
+**Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/src/engine/types.ts`
