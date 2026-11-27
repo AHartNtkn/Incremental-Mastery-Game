@@ -1,6 +1,6 @@
 # 88. The puzzle budget, the level factor and monument sizes, from the objectives
 
-**Status:** resolution, §4 adopted (Claude, 2026-11-27; review 4 passed,
+**Status:** resolution, §4 adopted; §4a (Anthony's 00:31 answer) awaits review (Claude, 2026-11-27; §4 review 4 passed,
 decision 2026-11-27 "Coin budget and level factor from the completion,
 leave-one-out and balance rules"). Reviews 1–3 failed
 (`docs/reviews/theory/88-puzzle-budget-and-monument-sizes-review-1.md`
@@ -244,17 +244,29 @@ The calculation solves them in two nested steps.
    iterates increase to the least fixed point F*(k). The calculation
    does not assume that. It checks that the iterates increase and
    settle within tolerance, and refuses otherwise, or when Σ a_p reaches 1.
-2. *Outer, k.* Let E(k) = (ℓ_max(k, F*(k)) − 1)·log k − log F*(k). Then
-   E(1) = −log F*(1) < 0. The calculation steps k upward on a stated
-   grid, capped at Rule B′'s ceiling 1 + min_t 1/(s_max(t)·(P(t) − 1)),
-   until E ≥ 0, then bisects on that bracket to the least k with
-   E(k) ≥ 0. Reaching the cap with E < 0 is a refusal. A course with no
-   puzzles has F*(k) = 1 and E(1) = 0, so k = 1: levels then produce
-   nothing, and the calculation reports that rather than returning it
-   silently. The least root is taken because Prop. 1 (§1) prefers the
-   least budget. ℓ_max is an integer, so E can jump across zero, and
-   then (c) holds only to within the jump. The calculation reports the
-   remaining log-share gap. It refuses if F*(k) fails before E reaches 0.
+2. *Outer, k (amended 2026-11-27: no grid).* (c) asks for the least k
+   with k ≥ g(k) := F*(k)^(1/(ℓ_max(k) − 1)), writing ℓ_max(k) for
+   ℓ_max(k, F*(k)). On a piece of k where ℓ_max is constant, g is
+   increasing when F* is, so the same monotone iteration as the inner
+   step finds the least fixed point. The pieces are found as the
+   iteration goes:
+   - start at k₀ = 1. A course with no puzzles has F* = 1, so g(1) = 1
+     and k = 1. The calculation reports that levels then produce nothing,
+     and does not return it silently;
+   - at k_j, with L = ℓ_max(k_j): if g(k_j) ≤ k_j, stop. The answer is
+     k_j, and when g(k_j) < k_j (a jump of ℓ_max overshot equality) the
+     calculation reports the log-share gap log k_j − log g(k_j);
+   - otherwise let b be the least k > k_j with ℓ_max(k) > L, found by
+     bisection on that predicate to adjacent doubles. Set
+     k_{j+1} = min(g(k_j), b). Within a piece g is increasing, so
+     no step passes the least root, and a step that reaches b moves to
+     the next piece.
+
+   The calculation checks that F* rises and ℓ_max never falls along the
+   iterates, and refuses otherwise. It also refuses at Rule B′'s ceiling
+   1 + min_t 1/(s_max(t)·(P(t) − 1)). Nothing in it is a chosen step
+   size: bisection runs to adjacent doubles, and the iterations stop
+   when they stop rising.
 
 Then F_max = F*(k), B̄_p = a_p·F_max, and Rule B′ (§1) must still hold,
 so every puzzle stays the best upgrade. Neither uniqueness nor existence
@@ -283,14 +295,72 @@ order of opening, latest first, with each one's a_p, and excludes none
 on its own. The monument
 share φ is not touched by (a)–(c), and stays open (§2).
 
+## 4a. Anthony's answer (2026-11-27 00:31)
+
+Anthony answered §4's question: "Yes. Completing every puzzle but one
+and mastering every skill but one shouldn't be sufficient for
+everything (without waiting an unreasonable amount of time)"
+(`docs/vision/anthony-in-his-own-words.md` §6). So (b) covers every
+puzzle, late ones included, and a second rule (d) covers skills.
+
+**What stays open after completion.** For a late puzzle to matter, some
+purchase must still be open after its bonus starts, so the reference
+cannot have bought everything at t_c exactly. (a) says "approximately",
+and 22:20 says "exactly at the point that you're finished". The shortest
+tail the game can tell apart from none is one return, τ = δ₋: a purchase
+made by the first return after completion is made at completion, as far
+as the player can see (δ₋ is derived from the day lattice, §2 item 4).
+So the reference buys everything by t_c + δ₋. Rule S's ℓ_max and Rule
+M's refusal move from t_c to t_c + δ₋. Concretely, the last purchase
+(the last monument, or the last levels) is priced so that the reference's
+cumulative coins reach the total price at t_c + δ₋, and nothing is
+priced later.
+
+**(b) with the tail.** The leave-one-out member must then still be short
+after h, counted from completion. Its shortfall at t_c is B̄_p·I_p·X_c as
+before, plus the tail's price δ₋·X_c·F_max, at income X_c·(F_max − B̄_p):
+
+  w_p = (B̄_p·I_p + δ₋·F_max)/(F_max − B̄_p) > h.
+
+That gives B̄_p·(I_p + h) ≥ (h − δ₋)·F_max, so
+
+  a_p = (h − δ₋)/(I_p + h),  B̄_p = a_p·F_max,  F_max = 1/(1 − Σ_p a_p).
+
+The tail keeps every a_p below (h − δ₋)/h = 6/7, even for a puzzle that
+opens at t_c (I_p = 0). So one late puzzle no longer makes the budget
+unbounded. Prop. 4's calculation is unchanged except for this a_p.
+
+**What still fails.** Feasibility needs Σ_p a_p < 1. A puzzle opening at
+the end takes a_p ≈ 6/7 on its own, so the rules can hold for at most
+one such puzzle. With two late puzzles, or one late puzzle and a few
+early ones, no budget meets (b) with a one-return tail. That is a
+property of the rules, not of the reading: each late puzzle must carry
+most of final income, and shares sum to one. The calculation refuses as
+before, naming the puzzles latest first with their a_p. A longer tail τ
+relaxes it (a_p = (h − τ)/(I_p + h)), but (a) and 22:20's "exactly" give
+no tail longer than one return. If content makes the rules infeasible,
+the question for Anthony is how long after completion the strong
+puzzler may take to finish buying.
+
+**(d) Skills: holds by construction.** Every lesson builds a building
+whose whole line is for sale, and buildings come only from lessons (note
+85 §2). A player missing one skill lacks that building and its line, so
+it cannot buy everything, at any wait. Monuments whose puzzles use that
+skill's units do not open either (note 76 §4 item 6). (d) therefore
+constrains neither prices nor gates. Read more strongly, "everything
+open to that player", it would need the last purchases to depend on
+each skill's income, which one building's share of about 1/n cannot
+carry. The words "sufficient for everything" are met by the literal
+reading.
+
 ## 5. What this changes now
 
 - Note 85's κ ≈ 3.3, r ≈ 6% and k* are withdrawn as inputs. Rule B′ is
   the budget's floor, not the budget.
 - k and the budget are computed by §4 Prop. 4 on the reference path,
-  which now has every puzzle at the curated best. Puzzles that open too
-  late for (b) are refused by name until Anthony's answer to §4's
-  question. D_j stays undetermined (§2, statement 3).
+  which now has every puzzle at the curated best. (b) covers late
+  puzzles (§4a), with a one-return tail after completion, and the
+  calculation refuses by name when the puzzles' shares cannot fit. D_j stays undetermined (§2, statement 3).
 - Nothing types a value for any of them. The functions in
   `game/src/core` that implement Rules S, B and M compute them, and
   refuse where an input is missing.

@@ -201,6 +201,12 @@ chat:
 
 > the puzzle rewards and the minor upgrade rewards should ultimately be set by the curve that dictates that everything is bought approximately by the time it's over, and that you generally cannot purchase everything before them, not without waiting an exceptionally long period of time. That would, of course, implies a kind of trade-off between the minor rewards and the big rewards. I suppose it should be set such that if you have a really good score on all but one of the puzzles, you should not be able to afford everything in a reasonable amount of time, even if you have everything else unlocked. Some of this should end up being a function of how many upgrades exist. I think if we add a constraint that, in the limit of purchasing everything and getting a max score on the puzzles, there should be a sense in which the minor upgrades are of equal importance to the puzzles. I'm not entirely sure how that could be formulated coherently, though, since the minor upgrades don't contribute to the income formula the same way the puzzles do.
 
+**Late puzzles, and the skill-side rule.** 2026-11-27 00:31, project chat,
+answering whether leaving out a puzzle that opens near the end should
+still block buying everything:
+
+> Yes. Completing every puzzle but kne and mastering every skill but one shouldn't be sufficient for everything (without waiting an unreasonable amount of time).
+
 **Harvest rate (decision card).** 2026-11-24 18:37, "Formalize economy pacing
 as a research problem": Anthony picked **"log(1 + interval)"**, described as
 "Longer intervals pay more, mildly; best at rewarding the right reviews, about
