@@ -63,9 +63,12 @@ export const levelOf = (c: Coins, id: string) => c.levels[id] ?? 0;
 /** The puzzle factor F = 1 + Σ_p B_p (rule B): no puzzles exist yet. */
 export const puzzleFactor = (_c: Coins) => 1;
 
-/** A building's bought base production u · k^(ℓ − 1), 0 before level 1. */
+/** A building's bought base production u · k^(ℓ − 1), 0 before level 1. Levels a town holds beyond the
+ *  schedule in force (content grew and the schedule now refuses or has fewer levels, rule 15 keeps the town)
+ *  produce as the schedule's top level: the content decides what a level is worth, and a refused schedule
+ *  has only the opening, so no k is used that the calculation did not give (game review 18 F2). */
 const base = (c: Coins, id: string) => {
-  const l = levelOf(c, id);
+  const l = Math.min(levelOf(c, id), maxLevel());
   if (l === 0) return 0;
   if (l === 1) return COIN_BASE_PRODUCTION;
   if (schedule.k === undefined) throw new Error("no level factor k");

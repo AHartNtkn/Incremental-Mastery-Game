@@ -50,6 +50,14 @@ describe("coin production", () => {
       expect(b / a).toBeCloseTo(K, 12);
     }
   });
+
+  it("produces at the schedule's top level for levels a town holds beyond it, e.g. after the schedule refuses (game review 18 F2)", () => {
+    const mem: Memory = { [n.unit]: { s: S0, last: 1 } };
+    const c: Coins = { ...newCoins(0), levels: { [n.id]: 7 } };
+    setCoinSchedule(coinSchedule({}));
+    expect(buildingIncome(c, mem, n, 2)).toBe(buildingIncome({ ...c, levels: { [n.id]: 1 } }, mem, n, 2));
+    setCoinSchedule(fixture());
+  });
 });
 
 describe("levels (Rule S)", () => {
