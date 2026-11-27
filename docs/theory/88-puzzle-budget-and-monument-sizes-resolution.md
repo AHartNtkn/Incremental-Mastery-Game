@@ -651,8 +651,24 @@ at which the rule holds", with the jump reported. At such an F, Σ a_p is
 below 1 − 1/F, so the B̄_p = a_p·F leave slack. The slack is split by
 one common factor: B̄_p = c·a_p·F with c = (F − 1)/(F·Σ a_p) ≥ 1. That
 keeps each puzzle's share in the ratio (b) sets and adds no input
-(review 8, AD1). The calculation
-refuses:
+(review 8, AD1).
+
+**Which a_p set the shares (builder's reading, 2026-11-27).** To build
+v's path, the bonuses must be known before that path's a_p are, so the
+shares cannot come from v's own path without a further fixed point. The
+shares are taken from the run with no bonuses: B̄_p = (v − 1)·a⁰_p/Σa⁰,
+with a⁰ from the no-bonus run at the same k. This is a construction
+with no extra input. T(v) is then 1/(1 − Σ a_p) with a_p on v's path.
+A share fixed from another run can leave one puzzle short even when the
+sum fits. So on the returned path the calculation checks (b) per
+puzzle, B̄_p ≥ a_p·F with that path's a_p, and refuses naming the
+puzzle that falls short. On the test town the split from the no-bonus
+run and a split iterated to a fixed share give the same F to six places
+(1.757469).
+
+The calculation refuses:
+
+- if a puzzle's step on the returned path is below a_p·F;
 
 - if the iterates neither reach D ≥ 0 nor keep rising;
 - if Σ a_p reaches 1, or v reaches Rule B′'s ceiling;
