@@ -211,6 +211,10 @@ still block buying everything:
 
 > The minor upgrades don't need to follow that rule. The last few can contribute marginally; that's fine as they will be bought just for the sake of completion. This does mean the number of minor upgrades could be anything, but I'm thinking a dozen minor upgrades per building is reasonable? What do you think?
 
+**The player chooses the upgrade order.** 2026-11-27 00:36, project chat:
+
+> "bought in order" I actually like the idea of the player choosing the upgrade order. These would be mechanically identical, but it would allow the player an amount of control; choosing to upgrade a garden before a second floor, etc. either way, it's the number of upgrades that matter, mechanically.
+
 **Harvest rate (decision card).** 2026-11-24 18:37, "Formalize economy pacing
 as a research problem": Anthony picked **"log(1 + interval)"**, described as
 "Longer intervals pay more, mildly; best at rewarding the right reviews, about

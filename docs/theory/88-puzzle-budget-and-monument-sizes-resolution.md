@@ -359,7 +359,8 @@ Anthony: the levels need not follow the leave-one-out rule, "the last
 few can contribute marginally … they will be bought just for the sake of
 completion", and about a dozen per building is reasonable
 (`docs/vision/anthony-in-his-own-words.md` §6). Each level is a
-flourish to author, so ℓ_max = 12 is a content input, like the puzzles,
+flourish to author (the player picks which flourish each level buys, in
+any order; only the count matters, Anthony 00:36), so ℓ_max = 12 is a content input, like the puzzles,
 not an output of the schedule. Nothing in §4 required the levels to
 satisfy (b), so that part changes nothing.
 
