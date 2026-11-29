@@ -8,9 +8,11 @@ const stub = JSON.parse(readFileSync(new URL("../content/stub-dag.json", import.
 
 describe("reference path (note 90 Rule R)", () => {
   const out = referencePath(stub);
-  it("builds one building a return, through t_c + δ₋", () => {
-    expect(out.path.buildings.map((b) => b.at)).toEqual(stub.nodes.map((_, j) => j));
-    expect(out.path.returns.length).toBe(stub.nodes.length + 1);
+  it("builds at most one building a return, each at the latest return any start builds its j-th, through t_c + δ₋", () => {
+    const at = out.path.buildings.map((b) => b.at);
+    at.forEach((a, j) => { if (j) expect(a).toBeGreaterThan(at[j - 1]); });
+    for (const s of out.starts) s.at.forEach((a, j) => expect(at[j]).toBeGreaterThanOrEqual(a));
+    expect(out.path.returns.length).toBe(at[at.length - 1] + 2);
   });
   it("is at or below every start at every return", () => {
     for (const s of out.starts) s.mbar.forEach((m, j) => {
@@ -25,7 +27,7 @@ describe("reference path (note 90 Rule R)", () => {
   it("is the same on a second run (no sampling outside the planner's seeded rollouts)", () => {
     expect(referencePath(stub).path).toEqual(out.path);
   });
-  it("refuses a course whose lessons the game's budget cannot hold one a day", () => {
+  it("refuses a course for which the planner plans no lesson at the game's budget", () => {
     const heavy = { ...stub, nodes: stub.nodes.map((n) => ({ ...n, minutes: { lesson: 1e6, review: 1 } })) } as DagFile;
     expect(() => referencePath(heavy)).toThrow(Refusal);
   });
