@@ -7,34 +7,22 @@
 
 import { DAY_MS, nowLattice, type GameState } from "../core/game";
 import { buildingIncome, maxLevel, income, levelGain, nextLevel, price, threshold, unlocked, type CoinItem } from "../core/coins";
-import type { Node } from "../content/schema";
+import type { Flourish, Node } from "../content/schema";
 import { countdown } from "./clock";
 
 export const coins = (x: number) => `${(Math.round(x) || 0).toLocaleString()} 🪙`;
 export const KNOWLEDGE = "📚";
 
-/** Level 1 opens the workshop (the first entry); every later level is one flourish of the building's set,
- *  the rest of this list, picked by the player in any order (placeholder art, choice 1). */
-export const FLOURISHES = [
-  { icon: "🏭", name: "Open the workshop" },
-  { icon: "🌷", name: "Flowers" },
-  { icon: "🌳", name: "A tree" },
-  { icon: "🪨", name: "A stone path" },
-  { icon: "🏮", name: "Lanterns" },
-  { icon: "⛲", name: "A fountain" },
-  { icon: "🪴", name: "Planters" },
-  { icon: "🎏", name: "Banners" },
-  { icon: "🐦", name: "A birdhouse" },
-  { icon: "🌉", name: "A footbridge" },
-  { icon: "🗼", name: "A tower" },
-  { icon: "🌈", name: "A rainbow arch" },
-];
-export const WORKSHOP = FLOURISHES[0];
-/** Flourish `i` of a building's set, i = 1..ℓ_max − 1. */
+/** The content's line of levels (`flourishes` in the DAG file): level 1 opens the workshop (the first entry);
+ *  every later level is one flourish, picked by the player in any order. Set when a content package loads. */
+let FLOURISHES: Flourish[] = [];
+export const setFlourishes = (f: Flourish[]) => { FLOURISHES = f; };
+const WORKSHOP_FALLBACK: Flourish = { icon: "🏭", name: "Open the workshop" };
+export const workshop = () => FLOURISHES[0] ?? WORKSHOP_FALLBACK;
 export const lookOf = (i: number) => FLOURISHES[i] ?? { icon: "✿", name: `Flourish ${i}` };
 /** A building's flourishes on the town: the workshop once open, then the picked ones in the order bought. */
 export const flourishIcons = (c: { levels: Record<string, number>; looks: Record<string, number[]> }, id: string) =>
-  (c.levels[id] ?? 0) > 0 ? [WORKSHOP.icon, ...(c.looks[id] ?? []).map((i) => lookOf(i).icon)] : [];
+  (c.levels[id] ?? 0) > 0 ? [workshop().icon, ...(c.looks[id] ?? []).map((i) => lookOf(i).icon)] : [];
 
 const perHour = (perDay: number) => perDay / 24;
 const wait = (days: number) => (Number.isFinite(days) ? countdown(days * DAY_MS) : "–");
@@ -46,7 +34,7 @@ export function LevelButton({ g, nodes, n, item, onBuy }: { g: GameState; nodes:
   const cost = price(item);
   const adds = perHour(levelGain(g.coins, g.mem, n, t));
   const picks = item.level === 1 ? [undefined] : Array.from({ length: maxLevel() - 1 }, (_, i) => i + 1).filter((i) => !(g.coins.looks[n.id] ?? []).includes(i));
-  const label = (look?: number) => { const f = look === undefined ? WORKSHOP : lookOf(look); return `${f.icon} ${f.name}`; };
+  const label = (look?: number) => { const f = look === undefined ? workshop() : lookOf(look); return `${f.icon} ${f.name}`; };
   const locked = !unlocked(item, g.coins);
   const short = g.coins.m < cost;
   const y = income(g.coins, g.mem, nodes, t);

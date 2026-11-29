@@ -9,7 +9,7 @@ import {
 } from "../core/game";
 import { Town, plotPositions, wonderPosition, type Bubble, type PlotView } from "./Town";
 import { Card, inspiration } from "./Card";
-import { BuildingCoins, CoinHud, WORKSHOP, coins, flourishIcons, lookOf } from "./CoinShop";
+import { BuildingCoins, CoinHud, coins, flourishIcons, lookOf, setFlourishes, workshop } from "./CoinShop";
 import { canBuy, coinsShown, setCoinSchedule, type CoinItem } from "../core/coins";
 import { coinSchedule } from "../core/coin-schedule";
 import { countdown, dayBar, inflowForecast, researchBar, untilRipe } from "./clock";
@@ -36,7 +36,11 @@ type Open = { id: string; kind: "build" | "research"; first: boolean } | null;
 
 export function App({ pkg }: { pkg: ContentPackage }) {
   // The coin schedule is computed from the package's coin inputs before anything reads a price (note 85).
-  useMemo(() => setCoinSchedule(coinSchedule(pkg.coins ?? {})), [pkg]);
+  // ℓ_max is the length of the content's line of levels (note 88 §4b).
+  useMemo(() => {
+    setFlourishes(pkg.dag.flourishes ?? []);
+    setCoinSchedule(coinSchedule({ ...pkg.coins, levels: pkg.dag.flourishes?.length }));
+  }, [pkg]);
   const nodes = useMemo(() => normalize(pkg), [pkg]);
   const model = useMemo(() => new Model(nodes), [nodes]);
   const byId = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
@@ -148,7 +152,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
 
   const buyCoin = (item: CoinItem) => {
     setG((x) => buyCoins(x, nodes, item));
-    setGain({ text: (item.look === undefined ? WORKSHOP : lookOf(item.look)).icon, k: Date.now() });
+    setGain({ text: (item.look === undefined ? workshop() : lookOf(item.look)).icon, k: Date.now() });
   };
 
   const peekText = (id: string) => {

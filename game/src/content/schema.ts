@@ -51,7 +51,12 @@ export type DagFile = {
   nodes: DagNode[];
   items?: Record<string, DagItem>;
   capstone?: unknown;
+  /** Each building's line of levels, authored with the content (note 88 §4b): level 1 opens the workshop (the
+   *  first entry), every later level is one flourish the player picks in any order. ℓ_max is its length. */
+  flourishes?: Flourish[];
 };
+
+export type Flourish = { icon: string; name: string };
 
 /** What the game needs from a content package. */
 export type ContentPackage = {

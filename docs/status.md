@@ -29,7 +29,7 @@ Tools (procedure/owners.json):
 - `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `game-constants`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-constants-review-13.md): ['game/pipeline.json'].
 - `reference-path`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/reference-path-review-1.md).
-- `game-ui`: partial; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `game-ui`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-ui-review-14.md): ['game/src/ui/App.tsx', 'game/src/ui/CoinShop.tsx'].
 - `game`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/game-review-19.md).
 
 <!-- status:end -->
