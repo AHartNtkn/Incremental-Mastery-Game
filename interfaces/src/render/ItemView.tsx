@@ -20,7 +20,7 @@
 // dragged onto an option chip. The point-maker of a place-on law is dropped on the figure and snaps to
 // the nearest place the step offers within the hit target, a crossing of two drawn objects first.
 // The figure's points, lines and circles are drawn from their values (TRANSLATE.md §5): a point at
-// `at` (y up, the frame fitted to every point the worked solution draws), a segment between its named
+// `at` (y up, in the frame of the points visible now, TRANSLATE.md §1), a segment between its named
 // points, a ray from its first point through its second to the frame's edge, a circle by centre and
 // a point on it. A carrier shows the subject's words for its value where the kit gives them (face).
 import { useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent, type ReactElement } from "react";
@@ -128,7 +128,7 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
   // not a step of it can be taken now, so the targets on screen never say what comes next. A
   // vocabulary's options are the step types' options, read once from the worked example's states.
   const item = session.item;
-  const { templates, vocab, final } = useMemo(() => {
+  const { templates, vocab } = useMemo(() => {
     const ts = [...new Set(cat.visible(item.palette).map((sp) => sp.template ?? ""))].filter(Boolean).sort();
     const v = new Map<string, Set<string>>();
     let st = item.givens(0);
@@ -140,7 +140,7 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
         }
       st = cat.spec(step.move.kind).apply(st, step.move).state;
     }
-    return { templates: ts, vocab: v, final: st };
+    return { templates: ts, vocab: v };
   }, [item, cat]);
   const operands = (m: Move) => cat.spec(m.kind).operands?.(s, m) ?? [];
 
@@ -268,17 +268,22 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
   };
   const products = display.filter((c) => c.origin.startsWith("product:") && !c.at && !isPart(c) && !FIGURE.has(c.template));
   const figure = display.filter((c) => FIGURE.has(c.template));
-  // the frame: every point the worked solution draws, fitted to the figure region, y up
+  // the frame (TRANSLATE.md §1 "The frame", tool review 2 R2-1): the box of the points visible now,
+  // widened on each side by a quarter of its larger extent and fitted to the square figure region,
+  // so it never reads a point the worked solutions draw later; with no point, the unit square about
+  // the origin; with every point at one spot, the unit square about it
   const frame = useMemo(() => {
-    const pts = (item.display?.(final) ?? []).map((c) => parsed(c.value)).filter(isPt).map((v) => v.at);
-    if (!pts.length) return undefined;
+    if (!figure.length) return undefined;
+    const pts = figure.map((c) => parsed(c.value)).filter(isPt).map((v) => v.at);
     const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
-    const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-    const k = (FRAME - 2 * MARGIN) / Math.max(x1 - x0, y1 - y0, 1e-9);
-    const h = (y1 - y0) * k + 2 * MARGIN; // the figure's own height, no taller than the region
-    const ox = (FRAME - (x1 - x0) * k) / 2;
-    return { h, at: (p: Xy): Xy => [ox + (p[0] - x0) * k, h - MARGIN - (p[1] - y0) * k] };
-  }, [item, final]);
+    let [x0, x1, y0, y1] = pts.length ? [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)] : [-0.5, 0.5, -0.5, 0.5];
+    const ext = Math.max(x1 - x0, y1 - y0);
+    if (ext > 0) { x0 -= ext / 4; x1 += ext / 4; y0 -= ext / 4; y1 += ext / 4; }
+    else if (pts.length) { [x0, x1, y0, y1] = [x0 - 0.5, x1 + 0.5, y0 - 0.5, y1 + 0.5]; }
+    const side = Math.max(x1 - x0, y1 - y0), k = FRAME / side;
+    const [cx, cy] = [(x0 + x1) / 2, (y0 + y1) / 2];
+    return { h: FRAME, at: (p: Xy): Xy => [FRAME / 2 + (p[0] - cx) * k, FRAME / 2 - (p[1] - cy) * k] };
+  }, [figure.map((c) => c.id).join("\n")]); // eslint-disable-line react-hooks/exhaustive-deps -- the visible points
   const chart = item.layout?.chart;
   // a field that writes a number into the chart, digit by place, is typed into the chart's next free row
   const rowField = chart ? templates.find((t) => !lawOf(t)?.drop && instrument.fields?.[t]?.parse === CHART_PARSE) : undefined;
