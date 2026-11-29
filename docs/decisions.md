@@ -2978,3 +2978,15 @@ objective has a source.
 **Governs:** note 83; content/euclid-book1/TRANSLATE.md §4
 
 **Licenses:** `content/euclid-book1/procedure/productions.py`
+
+## 2026-11-29. Book I types stage: tool review 1 answered (blind law, right acts, places, suppositions, a tool tray)
+
+**Who:** Build teaching interfaces for each skill (Book I translate builder)
+
+**What.** translate.py publishes the blind law it computes (every legal binding) and counts in a every act equal to an enabled step of an alive method (note 69 §4 rule 2), with the step's own act in every ordering within sorts. Decisions count bindings × options. place-on reaches the edge of the figure's frame, crosses circles too, counts a by the objects the point is on, and is ineligible where no place makes the step. Suppositions are typed in the fact-field. join, produce and circle take one template, tool: a tool-card of the tray dropped on two points. State lists only non-empty sets. Card faces are a chosen input, domain/faces.json, copied into conventions.faces.
+
+**Why.** Tool review 1 (docs/reviews/tools/book1-translate-review-1.md) failed the stage on F1-F5, each measured; the item compiler reported that one drop of a point on a point cannot say which of join, produce or circle is meant. Measured after the change: plan has e = 0 at the 5 commits where every option is a stored method (any choice is right under note 69 §4 rule 2), and the free point keeps e = 0; every other type has a candidate with e > 0.
+
+**Governs:** note 15 §7.18 rules 6-9; note 69 §4; content/euclid-book1/TRANSLATE.md
+
+**Licenses:** `content/euclid-book1/procedure/pipeline.json`

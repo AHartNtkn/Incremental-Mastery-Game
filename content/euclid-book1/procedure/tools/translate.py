@@ -9,12 +9,11 @@ template can produce at that commit (g = a/m). The selection (rule 11) is made b
 dragged or typed.
 
 The commit's binding. Note 69 §4 rule 4 counts every legal binding of visible carriers to a type's
-ports in m. The item compiler binds each commit to its trace step's inputs for now
-(interfaces/src/engine/compile.ts, "theory/69 §4 not yet compiled"), so m here counts the template's
-responses at the step's own binding; the number of legal bindings of the visible carriers is recorded
-beside it ("bindings") and enters m when the compiler offers them. This is the residual (W9): m at the
-step's binding is never larger than m over all bindings when, as here, one binding is right, so e is
-not overstated.
+ports in m, and rule 2 counts as right every act that equals an enabled step of an alive method: e here
+is computed so (tool review 1, F1-F2). The item compiler binds each commit to its trace step's inputs
+for now (interfaces/src/engine/compile.ts, "theory/69 §4 not yet compiled"); the evidence at that
+binding is recorded beside e as `e_at_binding`, the residual (W9) until the compiler offers every
+binding.
 
 Run from content/euclid-book1/procedure: python3 tools/translate.py  (writes translation_types.json; the
 pipeline's types stage runs it). `--out PATH` writes elsewhere, for a look before a run.
@@ -43,16 +42,19 @@ TARGET = 44                     # minimum hit target, CSS px (WCAG 2.2 SC 2.5.5)
 REGION = 640                    # the figure's square region, CSS px
 STATE_CAP = 10 ** 6             # a bound on the subsets counted for a statement (m is at least this when larger)
 
+TOOLS = ["join", "produce", "circle"]   # the tool tray (TRANSLATE.md §1): one tool-card per gesture of two points
+
 CONVENTIONS = {
-    "carriers": ["point", "line", "circle", "angle-mark", "fact-card", "proposition-card", "option-chip",
-                 "goal-card", "suppose-place"],
+    "carriers": ["point", "line", "circle", "angle-mark", "fact-card", "proposition-card", "tool-card", "option-chip",
+                 "goal-card"],
     "readers": [],
     "media": [],
     "drag_templates": {
-        "point-to-point": {"pick": "a point of the figure", "drops": "a point other than the pick",
-                           "snap": "the point whose hit target holds the release point",
-                           "effects": "the gesture the step type names on the two points (join; produce the first through the second; "
-                                      "a circle with the first as centre through the second)"},
+        "tool": {"pick": "one tool-card of the tray: join, produce or circle",
+                 "drops": "the operand group the player has selected (two points, in order)",
+                 "snap": "the group under the pointer at release",
+                 "effects": "the tool's gesture on the two points: join them; produce the first through the second; "
+                            "describe a circle with the first as centre through the second"},
         "place-on": {"pick": "a point-maker from the tray", "drops": "a place on a drawn line or circle, or a crossing of two",
                      "snap": "the nearest place at the hit target's spacing along the drawn object, a crossing taking precedence",
                      "effects": "a new point at the place, named by the step"},
@@ -64,13 +66,12 @@ CONVENTIONS = {
                         "snap": "the chip under the pointer at release", "effects": "the chip's option is the outcome"},
         "state": {"pick": "the fact-cards the player has selected", "drops": "the goal-card",
                   "snap": "the goal-card under the pointer at release", "effects": "the selected facts are stated as the conclusion"},
-        "suppose": {"pick": "one fact-card or the goal-card", "drops": "the suppose-place",
-                    "snap": "the suppose-place under the pointer at release",
-                    "effects": "its contrary is supposed, and the argument from it begins in its own figure"},
     },
     "field_templates": {
-        "fact-field": {"language": "a relation in Book I's words, its terms named by the figure's points",
-                       "editor": "relation keys and the figure's point letters, enter", "parse": "a fact"},
+        "fact-field": {"language": "a relation in Book I's words (equal to, greater than, parallel to, in one straight line), "
+                                   "its terms named by the figure's points",
+                       "editor": "relation keys and the figure's point letters, enter", "parse": "a fact",
+                       "effects": "a supposition: the fact typed is supposed, and the argument from it begins in its own figure"},
     },
     # each template's pick and drop law as data (note 69 §4 rule 1, §5)
     "law_grammar": {
@@ -78,34 +79,37 @@ CONVENTIONS = {
                                 "(productions.py ports, construct.fits), picked as one group",
                        "one": "one visible carrier"},
         "pick.state": {"any": "any visible carrier", "tray": "the point-maker of the tray (never used up)",
-                       "palette": "a proposition-card of the family's palette"},
+                       "palette": "a proposition-card of the family's palette", "tools": "a tool-card of the tool tray"},
         "drop.on": "the carrier template every drop target is",
         "drop.among": {"vocabulary": "the option-chips of the step (the trace's options)",
-                       "points": "the figure's visible points other than the pick",
                        "places": "the places of the drawn objects at the hit target's spacing, and their crossings",
                        "operands": "the operand group the player selected",
-                       "goal": "the goal-card", "suppose": "the suppose-place"},
+                       "goal": "the goal-card"},
         "field": "a field template has no drop: its pick binds the step type's ports; the response is typed",
     },
     "laws": {
-        "point-to-point": {"pick": {"binds": "one", "state": "any"}, "drop": {"on": "point", "among": "points"}},
+        "tool": {"pick": {"binds": "one", "state": "tools"}, "drop": {"on": "operands", "among": "operands"}},
         "place-on": {"pick": {"binds": "one", "state": "tray"}, "drop": {"on": "line", "among": "places"}},
         "cite": {"pick": {"binds": "one", "state": "palette"}, "drop": {"on": "operands", "among": "operands"}},
         "option-drop": {"pick": {"binds": "ports", "state": "any"}, "drop": {"on": "option-chip", "among": "vocabulary"}},
         "state": {"pick": {"binds": "ports", "state": "any"}, "drop": {"on": "goal-card", "among": "goal"}},
-        "suppose": {"pick": {"binds": "one", "state": "any"}, "drop": {"on": "suppose-place", "among": "suppose"}},
         "fact-field": {"pick": {"binds": "ports", "state": "any"}, "drop": None},
     },
     "canvas": {**CANVAS, "min_target": TARGET},
-    "error_model": "any legal response of the template: any pair of points, any place, any card on the operand group, any option, "
-                   "any set of fact-cards, any fact or goal supposed, any string of the field's language",
+    "error_model": "any legal response of the template: any tool on any two points, any place, any card on any operand group, "
+                   "any option, any set of fact-cards, any string of the field's language",
     "able_law": "always a legal correct response",
-    "blind_law": "uniform on the distinct responses the template can produce at the commit, one target per response "
-                 "(at the step's own binding until the item compiler offers every legal binding: see `bindings`)",
+    "blind_law": "uniform on the distinct responses the template can produce at the commit over every legal binding of the "
+                 "visible carriers (note 69 §4 rules 1, 4), one target per response; a field: uniform on its bounded language",
+    "right_acts": "every act equal to an enabled step of an alive method (note 69 §4 rule 2), counted with every ordering of "
+                  "its inputs within their sorts that the production treats alike (an upper bound, so e is not overstated)",
+    "residual": "the item compiler binds each commit to its trace step's inputs for now: e at that binding is each cite type's "
+                "e_at_binding (note 69 §5)",
     "bounds": {},
+    "faces": json.loads((HERE / "domain" / "faces.json").read_text())["cards"],
 }
 
-GESTURE_TEMPLATE = {"join": "point-to-point", "produce": "point-to-point", "circle": "point-to-point",
+GESTURE_TEMPLATE = {"join": "tool", "produce": "tool", "circle": "tool",
                     "point": "place-on", "mark": "place-on", "state": "state"}
 
 
@@ -121,15 +125,74 @@ def drawn(v):
     return None
 
 
+def sig_of(st, vals):
+    """A step as an act: its type, its inputs' values and its result (note 69 §4 rule 2 compares acts so)."""
+    rule = "suppose" if st.get("kind") == "suppose" else st["rule"]
+    return (rule, json.dumps(vals, sort_keys=True), json.dumps(st["result"], sort_keys=True))
+
+
+def scopes_of(flat):
+    """Each scope's steps in order, with each step's act and the indices of the steps it waits on (its step
+    inputs and its `after`), within its scope."""
+    out = collections.defaultdict(list)
+    for st, vals, scope in flat:
+        out[scope].append((st, vals))
+    rows = {}
+    for scope, xs in out.items():
+        idx = {st["id"]: k for k, (st, _) in enumerate(xs)}
+        rows[scope] = []
+        for st, vals in xs:
+            deps = {idx[r.split(":", 1)[1].split("#")[0]] for r in list(st["inputs"]) + list(st.get("after") or [])
+                    if str(r).startswith("step:") and r.split(":", 1)[1].split("#")[0] in idx}
+            rows[scope].append((st, vals, sig_of(st, vals), deps))
+    return rows
+
+
+def enabled_acts(methods, done):
+    """The acts enabled after the acts `done` (a set), over every method still alive: a method is alive when
+    every done act is one of its steps; a step is enabled when it is not done and every step it waits on is."""
+    out = {}
+    for rows in methods:
+        sigs = {r[2] for r in rows}
+        if not done <= sigs:
+            continue
+        for st, vals, sg, deps in rows:
+            if sg not in done and all(rows[d][2] in done for d in deps):
+                out[sg] = (st, vals)
+    return out
+
+
+def frame_of(q):
+    """The box of every point the problem's worked solutions draw (the renderer fits the figure to it)."""
+    pts = [tuple(v["at"]) for v in q["givens"].values() if P.is_point(v)]
+
+    def w(steps):
+        for st in steps:
+            if P.is_point(st.get("result")):
+                pts.append(tuple(st["result"]["at"]))
+            w(st.get("expansion") or [])
+    for t in q["traces"]:
+        w(t["steps"])
+    if not pts:
+        return (0.0, 0.0, 1.0, 1.0)              # no point drawn: the unit square
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    return (min(xs), min(ys), max(xs), max(ys))
+
+
 def contexts(problems, fams):
     """Every commit of every stored trace: (step, ctx). ctx has the step's input values, the points,
-    drawn objects and facts visible before it in its scope, the family's palette and the figure."""
+    drawn objects and facts visible before it in its scope, the family's palette, the figure's frame and
+    the other acts enabled at the commit (note 69 §4 rule 2)."""
     occ = collections.defaultdict(list)
     for q in problems:
         fam = fams[q["family"]]
         palette = M.palette_of(fam)
-        for ti, t in enumerate(q["traces"]):
-            flat = list(M.walk(t["steps"], q["givens"]))
+        frame = frame_of(q)
+        flats = [list(M.walk(t["steps"], q["givens"])) for t in q["traces"]]
+        top = [scopes_of(f).get(0, []) for f in flats]
+        for ti, flat in enumerate(flats):
+            sc = scopes_of(flat)
+            pos = {(scope, st["id"]): k for scope, rows in sc.items() for k, (st, _, _, _) in enumerate(rows)}
             acc = {}
             old = dict(P.READING)
             try:
@@ -145,9 +208,16 @@ def contexts(problems, fams):
                         src = q["givens"].items() if scope == 0 else list(M.CTX[scope][0].items()) + [(None, v) for v in M.CTX[scope][1]]
                         for _, v in src:
                             add(a, v)
+                    k = pos[(scope, st["id"])]
+                    rows = sc[scope]
+                    done = {r[2] for r in rows[:k]}
+                    # at the top, every method of the problem is a candidate; in a supposition's scope, its argument
+                    en = enabled_acts(top if scope == 0 else [rows], done)
+                    en.pop(rows[k][2], None)
                     ctx = {"problem": q["id"], "trace": ti, "scope": scope, "vals": vals, "palette": palette,
-                           "pts": dict(a["pt"]), "objs": list(a["obj"]), "facts": list(a["fact"]),
-                           "known": (dict(m), copy.deepcopy(lines)) if scope == 0 else None, "pars": list(pars)}
+                           "pts": dict(a["pt"]), "objs": list(a["obj"]), "facts": list(a["fact"]), "frame": frame,
+                           "known": (dict(m), copy.deepcopy(lines)) if scope == 0 else None, "pars": list(pars),
+                           "enabled": list(en.values())}
                     rule = "suppose" if st.get("kind") == "suppose" else st["rule"]
                     occ[rule].append((st, ctx))
                     r = st["result"]
@@ -302,100 +372,201 @@ def bindings(st, ctx):
     return legal_bindings(st["rule"], ctx)
 
 
-def at_px(ctx):
-    """The figure's points in CSS px: the visible points' box scaled into the square region."""
-    xs = [p["at"][0] for p in ctx["pts"].values()] or [0]
-    ys = [p["at"][1] for p in ctx["pts"].values()] or [0]
-    span = max(max(xs) - min(xs), max(ys) - min(ys), 1e-9)
-    s = REGION * 0.8 / span
-    return {k: ((p["at"][0] - min(xs)) * s, (p["at"][1] - min(ys)) * s) for k, p in ctx["pts"].items()}, s, (min(xs), min(ys))
+def scale_of(ctx):
+    """CSS px per unit: the problem's frame fitted into the square region, with a tenth left at each side."""
+    x0, y0, x1, y1 = ctx["frame"]
+    return REGION * 0.8 / max(x1 - x0, y1 - y0, 1e-9)
+
+
+def objects(ctx):
+    pts = {k: tuple(p["at"]) for k, p in ctx["pts"].items()}
+    out = []
+    for o in ctx["objs"]:
+        kind, names = drawn(o)
+        if all(n in pts for n in names):
+            out.append((kind, pts[names[0]], pts[names[-1]]))
+    return out
 
 
 def places(ctx):
-    """The places of place-on: along every drawn object at the hit target's spacing (a ray to the
-    region's edge), with every crossing of two drawn objects. Each place is (x, y) in unit coordinates."""
-    px, s, (x0, y0) = at_px(ctx)
-    pts = {k: tuple(p["at"]) for k, p in ctx["pts"].items()}
-    out = []
+    """The places of place-on (TRANSLATE.md §1): along every drawn object at the hit target's spacing, a ray
+    to the edge of the frame the figure is drawn in, and every crossing of two drawn objects (straight or
+    circular). Each place is (x, y) in the figure's units."""
+    s = scale_of(ctx)
+    x0, y0, x1, y1 = ctx["frame"]
+    pad = 0.125 * max(x1 - x0, y1 - y0)
     step = TARGET / s
-    for o in ctx["objs"]:
-        kind, names = drawn(o)
-        if any(n not in pts for n in names):
-            continue
-        if kind == "circle":
-            c, r = pts[names[0]], math.dist(pts[names[0]], pts[names[1]])
-            k = max(3, int(2 * math.pi * r / step))
-            out += [(c[0] + r * math.cos(2 * math.pi * i / k), c[1] + r * math.sin(2 * math.pi * i / k)) for i in range(k)]
-        else:
-            p0, p1 = pts[names[0]], pts[names[-1]]
-            L = math.dist(p0, p1)
-            if L == 0:
-                continue
-            reach = L if kind == "seg" else L + REGION * 0.5 / s
-            k = int(reach / step)
-            out += [(p0[0] + (p1[0] - p0[0]) * i * step / L, p0[1] + (p1[1] - p0[1]) * i * step / L) for i in range(k + 1)]
-    out += crossings(ctx, pts)
-    return out
-
-
-def crossings(ctx, pts):
-    segs = []
-    for o in ctx["objs"]:
-        kind, names = drawn(o)
-        if kind != "circle" and all(n in pts for n in names):
-            segs.append((kind, pts[names[0]], pts[names[-1]]))
     out = []
-    for (k1, a, b), (k2, c, d) in itertools.combinations(segs, 2):
-        den = (b[0] - a[0]) * (d[1] - c[1]) - (b[1] - a[1]) * (d[0] - c[0])
-        if abs(den) < 1e-12:
+    for kind, p0, p1 in objects(ctx):
+        if kind == "circle":
+            r = math.dist(p0, p1)
+            k = max(3, int(2 * math.pi * r / step))
+            out += [(p0[0] + r * math.cos(2 * math.pi * i / k), p0[1] + r * math.sin(2 * math.pi * i / k)) for i in range(k)]
             continue
-        t = ((c[0] - a[0]) * (d[1] - c[1]) - (c[1] - a[1]) * (d[0] - c[0])) / den
-        u = ((c[0] - a[0]) * (b[1] - a[1]) - (c[1] - a[1]) * (b[0] - a[0])) / den
-        if (t >= 0 and (k1 == "ray" or t <= 1)) and (u >= 0 and (k2 == "ray" or u <= 1)):
-            out.append((a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])))
+        L = math.dist(p0, p1)
+        if L == 0:
+            continue
+        ux, uy = (p1[0] - p0[0]) / L, (p1[1] - p0[1]) / L
+        reach = L
+        if kind == "ray":            # to the edge of the padded frame
+            ts = []
+            for c, u, lo, hi in ((p0[0], ux, x0 - pad, x1 + pad), (p0[1], uy, y0 - pad, y1 + pad)):
+                if abs(u) > 1e-12:
+                    ts.append(max((lo - c) / u, (hi - c) / u))
+            reach = max(L, min(ts) if ts else L)
+        n = int(reach / step)
+        out += [(p0[0] + ux * i * step, p0[1] + uy * i * step) for i in range(n + 1)]
+    # one response per place: a crossing that falls on a sampled place is that place
+    seen, uniq = set(), []
+    for p in out + crossings(ctx):
+        k = (round(p[0], 9), round(p[1], 9))
+        if k not in seen:
+            seen.add(k)
+            uniq.append(p)
+    return uniq
+
+
+def on_object(p, kind, a, b, tol=1e-7):
+    if kind == "circle":
+        return abs(math.dist(p, a) - math.dist(a, b)) <= tol * max(1.0, math.dist(a, b))
+    L = math.dist(a, b)
+    if L == 0:
+        return False
+    t = ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / L ** 2
+    off = abs((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])) / L
+    return off <= tol and t >= -tol and (kind != "seg" or t <= 1 + tol)
+
+
+def _line_circle(a, b, c, r):
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    fx, fy = a[0] - c[0], a[1] - c[1]
+    A, B, Cc = dx * dx + dy * dy, 2 * (fx * dx + fy * dy), fx * fx + fy * fy - r * r
+    disc = B * B - 4 * A * Cc
+    if A == 0 or disc < 0:
+        return []
+    return [(a[0] + t * dx, a[1] + t * dy) for t in {(-B - math.sqrt(disc)) / (2 * A), (-B + math.sqrt(disc)) / (2 * A)}]
+
+
+def _circle_circle(c1, r1, c2, r2):
+    d = math.dist(c1, c2)
+    if d == 0 or d > r1 + r2 or d < abs(r1 - r2):
+        return []
+    a = (r1 * r1 - r2 * r2 + d * d) / (2 * d)
+    h = math.sqrt(max(0.0, r1 * r1 - a * a))
+    mx, my = c1[0] + a * (c2[0] - c1[0]) / d, c1[1] + a * (c2[1] - c1[1]) / d
+    return [(mx + h * (c2[1] - c1[1]) / d, my - h * (c2[0] - c1[0]) / d), (mx - h * (c2[1] - c1[1]) / d, my + h * (c2[0] - c1[0]) / d)]
+
+
+def crossings(ctx):
+    """Every crossing of two drawn objects within their extents: two straight ones, a straight one and a
+    circle, two circles (tool review 1, F3)."""
+    out = []
+    for (k1, a, b), (k2, c, d) in itertools.combinations(objects(ctx), 2):
+        if k1 == "circle" and k2 == "circle":
+            cand = _circle_circle(a, math.dist(a, b), c, math.dist(c, d))
+        elif k1 == "circle" or k2 == "circle":
+            (kc, cc, cp), (kl, la, lb) = ((k1, a, b), (k2, c, d)) if k1 == "circle" else ((k2, c, d), (k1, a, b))
+            cand = _line_circle(la, lb, cc, math.dist(cc, cp))
+        else:
+            den = (b[0] - a[0]) * (d[1] - c[1]) - (b[1] - a[1]) * (d[0] - c[0])
+            if abs(den) < 1e-12:
+                continue
+            t = ((c[0] - a[0]) * (d[1] - c[1]) - (c[1] - a[1]) * (d[0] - c[0])) / den
+            cand = [(a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]))]
+        out += [p for p in cand if on_object(p, k1, a, b, 1e-6) and on_object(p, k2, c, d, 1e-6)]
     return out
+
+
+def object_of(o, pts):
+    kind, names = drawn(o)
+    return (kind, pts[names[0]], pts[names[-1]]) if all(n in pts for n in names) else None
+
+
+def right_places(st, ctx, ps):
+    """The places that make the step, by its production's check: a point on every object the result is
+    on (a crossing, or a point taken on an object); a point taken anywhere (no object): every place."""
+    r = st["result"]
+    if not P.is_point(r):
+        return []
+    pts = {k: tuple(p["at"]) for k, p in ctx["pts"].items()}
+    on = [object_of(o, pts) for o in r.get("on") or []]
+    if None in on:
+        return []
+    if not on:
+        if not st["inputs"]:
+            return list(ps)
+        s = scale_of(ctx)
+        return [p for p in ps if math.dist(p, tuple(r["at"])) * s <= TARGET / 2]
+    return [p for p in ps if all(on_object(p, *o, tol=1e-6) for o in on)]
 
 
 def place_counts(st, ctx):
-    """place-on: m is the number of places; a the places within one hit target of the step's point
-    (the snap takes the release to the nearest place, so a place nearer than that is the same response)."""
+    """place-on: m the places, a the places that make the step or another enabled point (note 69 §4 rule 2);
+    None where no place makes the step (rule 9's coverage)."""
     ps = places(ctx)
-    _, s, _ = at_px(ctx)
-    r = st["result"]
-    if not P.is_point(r) or not ps:
+    own = right_places(st, ctx, ps)
+    if not ps or not own:
         return None
-    on = r.get("on") or []
-    if not on and st["rule"] == "g.point" and not st["inputs"]:
-        # a free point: every place is a right response
-        return len(ps), len(ps)
-    target = tuple(r["at"])
-    a = sum(1 for p in ps if math.dist(p, target) * s <= TARGET / 2)
-    return len(ps), max(1, a)
+    right = {(round(x, 9), round(y, 9)) for x, y in own}
+    for o, _ in ctx["enabled"]:
+        if template_of(o) == "place-on":
+            right |= {(round(x, 9), round(y, 9)) for x, y in right_places(o, ctx, ps)}
+    return len(ps), len(right)
+
+
+def template_of(st):
+    if st.get("kind") == "decision":
+        return "option-drop"
+    if st.get("kind") == "suppose":
+        return "fact-field"
+    g = P.PRODUCTIONS[st["rule"]].get("gesture")
+    return GESTURE_TEMPLATE[g] if g else "cite"
+
+
+def others(ctx, tpl, acts):
+    """The right acts of the other enabled steps that use the template `tpl`: acts(step, vals) each."""
+    return sum(acts(o, v) for o, v in ctx["enabled"] if template_of(o) == tpl)
+
+
+def fact_language(ctx):
+    """A lower bound on the fact-field's language at the commit: ordered pairs of distinct straight lines and of
+    distinct angles named by the visible points, each with the two relation words, and the triples said to be
+    in one straight line."""
+    n = len(ctx["pts"])
+    segs, angs = n * (n - 1) // 2, n * (n - 1) * (n - 2) // 2
+    return 2 * segs * max(0, segs - 1) + 2 * angs * max(0, angs - 1) + n * (n - 1) * (n - 2) // 6
 
 
 def counts(rule, st, ctx):
     """(template, mode, m, a) candidates at one commit, or (template, mode, None, reason) where ineligible."""
+    one = lambda o, v: 1
     if st.get("kind") == "decision":
+        # every legal binding of the visible carriers to the decision's ports, with each option; another
+        # enabled decision of the same type is a right act in that space (its binding, its outcome)
         n = len(st.get("options") or [])
-        return [("option-drop", "drag", n, 1)]
+        b = max(1, legal_bindings(rule, ctx))
+        return [("option-drop", "drag", n * b, 1 + sum(1 for o, _ in ctx["enabled"] if o.get("kind") == "decision" and o["rule"] == rule))]
     if rule == "suppose":
-        return [("suppose", "drag", len(ctx["facts"]) + 1, 1)]
+        # the supposition is a statement the learner frames (it is not the contrary of a card: the bank
+        # supposes two different things from one card), so it is typed (tool review 1, F4)
+        return [("fact-field", "entry", fact_language(ctx), 1 + others(ctx, "fact-field", one))]
     prod = P.PRODUCTIONS[rule]
     g = prod.get("gesture")
     if g:
         t = GESTURE_TEMPLATE[g]
         n = len(ctx["pts"])
-        if g == "join":
-            return [(t, "drag", n * (n - 1) // 2, 1)]
-        if g in ("produce", "circle"):
-            return [(t, "drag", n * (n - 1), 1)]
-        if g == "state":
+        if t == "tool":
+            pair = lambda o, v: 2 if o["rule"] == "g.join" else 1
+            return [(t, "drag", len(TOOLS) * n * n, pair(st, None) + others(ctx, t, pair))]
+        if t == "state":
             k = len(ctx["facts"])
-            return [(t, "drag", min(STATE_CAP, 2 ** k - 1), 1)]
+            return [(t, "drag", min(STATE_CAP, 2 ** k - 1), 1 + others(ctx, t, one))]
         pc = place_counts(st, ctx)
-        return [(t, "drag", pc[0], pc[1]) if pc else (t, "drag", None, "no place of the figure holds the step's point")]
+        return [(t, "drag", pc[0], pc[1]) if pc else (t, "drag", None, "no place the template offers makes the step "
+                                                                      "(rule 9's coverage; tool review 1, F3)")]
     m, a, at = cite_counts(st, ctx)
     ctx["at_binding"] = at
+    a += others(ctx, "cite", lambda o, v: count_orderings(v))
     return [("cite", "drag", m, a),
             ("fact-field", "entry", None, "the step's assessed act is the citation: the trace's pick is between cards (note 54), "
                                           "and a typed fact gives no response to it")]
@@ -470,7 +641,7 @@ def carrier(rule, tpl):
     """The response carrier a candidate adds (note 81 rule 7; construct._carriers): the palette is one shelf
     every cite shares; a decision's chips are its own option set; a drop on the figure's own points and
     places, or on the goal-card, adds none."""
-    return {"cite": "palette", "option-drop": f"options:{rule}", "suppose": "suppose-place", "fact-field": "fact-field"}.get(tpl)
+    return {"cite": "palette", "option-drop": f"options:{rule}", "tool": "tools", "fact-field": "fact-field"}.get(tpl)
 
 
 def type_rows(occ):
@@ -501,22 +672,26 @@ def responses(tpl, rule, st, ctx, m):
         return [j(o) for o in st["options"]], m, j(st["result"])
     if tpl == "cite":
         return sorted(set(ctx["palette"]) | {rule}), m, rule
-    if tpl == "point-to-point":
+    if tpl == "tool":
         names = sorted(ctx["pts"])
         ins = [v["pt"] for v in ctx["vals"] if P.is_point(v)]
-        pairs = [f"{x}>{y}" for x in names for y in names if x != y and (rule != "g.join" or x < y)]
-        right = f"{ins[0]}>{ins[1]}" if rule != "g.join" else ">".join(sorted(ins[:2]))
-        return pairs, m, right
+        tool = P.PRODUCTIONS[rule]["gesture"]
+        listed = [f"{g}:{x}>{y}" for g in TOOLS for x in names for y in names]
+        return listed, m, f"{tool}:{ins[0]}>{ins[1]}"
     if tpl == "place-on":
         ps = places(ctx)
-        k = min(range(len(ps)), key=lambda i: math.dist(ps[i], tuple(st["result"]["at"])))
-        return [j([round(x, 4), round(y, 4)]) for x, y in ps], m, j([round(ps[k][0], 4), round(ps[k][1], 4)])
+        own = right_places(st, ctx, ps)
+        k = min(range(len(own)), key=lambda i: math.dist(own[i], tuple(st["result"]["at"])))
+        fmt = lambda p: j([round(p[0], 4), round(p[1], 4)])
+        return [fmt(p) for p in ps], m, fmt(own[k])
     if tpl == "state":
-        right = j(P.facts_of(st["result"]))
-        return [right, j([])], m, right
-    if tpl == "suppose":
-        cards = [j(f) for f in ctx["facts"]] + [j("goal")]
-        return cards, m, j(st["result"])
+        right = P.facts_of(st["result"])
+        other = next(([f] for f in ctx["facts"] if [f] != right), None)
+        return [j(right)] + ([j(other)] if other else []), m, j(right)
+    if tpl == "fact-field":
+        sup = st.get("supposed")
+        other = next((f for f in ctx["facts"] if f != sup), ["absurd"])
+        return [j(sup), j(other)], m, j(sup)
     raise SystemExit(f"translate: no responses for template {tpl}")
 
 
