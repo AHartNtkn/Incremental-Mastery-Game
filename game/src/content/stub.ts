@@ -8,6 +8,7 @@ import { Catalog } from "../../../interfaces/src/engine/session";
 import type { Item, MoveSpec, SkillModule } from "../../../interfaces/src/engine/types";
 import { mulberry32 } from "../core/planner";
 import dag from "../../content/stub-dag.json";
+import schedule from "./coin-schedule.generated.json";
 import type { ContentPackage, DagFile } from "./schema";
 
 /** Typed-number state: the question and the value entered (if any). */
@@ -148,5 +149,7 @@ const built = buildItems();
 
 export const STUB: ContentPackage = {
   dag: D, catalog: built.catalog, items: built.items, label: "stub (placeholder content)",
+  // The build's coin schedule for this content; never computed at load (game review 19 F2).
+  schedule: schedule.subject === D.subject ? schedule : undefined,
   show: (_id, s: S) => (s.widget === "number" ? `${s.q} = ${s.value ?? "?"}` : `${s.w} by ${s.h}`),
 };

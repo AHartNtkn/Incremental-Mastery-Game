@@ -35,11 +35,11 @@ const ICON = { research: "🔬", build: "🔨", day: "☀", incoming: "⏳" } as
 type Open = { id: string; kind: "build" | "research"; first: boolean } | null;
 
 export function App({ pkg }: { pkg: ContentPackage }) {
-  // The coin schedule is computed from the package's coin inputs before anything reads a price (note 85).
-  // ℓ_max is the length of the content's line of levels (note 88 §4b).
+  // The coin schedule comes with the package, computed at build time (note 85; the coin-schedule stage),
+  // before anything reads a price. Without one, coinSchedule({}) offers the openings and names what is missing.
   useMemo(() => {
     setFlourishes(pkg.dag.flourishes ?? []);
-    setCoinSchedule(coinSchedule({ ...pkg.coins, levels: pkg.dag.flourishes?.length }));
+    setCoinSchedule(pkg.schedule ?? coinSchedule({}));
   }, [pkg]);
   const nodes = useMemo(() => normalize(pkg), [pkg]);
   const model = useMemo(() => new Model(nodes), [nodes]);
