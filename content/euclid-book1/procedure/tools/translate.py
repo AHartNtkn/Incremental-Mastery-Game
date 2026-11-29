@@ -664,6 +664,17 @@ def type_rows(occ):
     return types, commits
 
 
+def book_order(card):
+    """The shelf in Book I's order: the propositions by number, then the constructions cited as tools, the
+    common notions, the definitions, the readings of the figure and the lemmas (the look of 2026-11-29: a
+    shelf sorted by name put I.4 after I.39)."""
+    import re
+    groups = ["I.", "c.", "ax.", "def.", "fig.", "lem."]
+    g = next((i for i, x in enumerate(groups) if card.startswith(x)), len(groups))
+    nums = [int(n) for n in re.findall(r"\d+", card)]
+    return (g, nums, card)
+
+
 def responses(tpl, rule, st, ctx, m):
     """The responses an item lists at a commit (TRANSLATE.md §5): (listed, size, right). `right` is the
     listed response whose product is the step's result."""
@@ -671,7 +682,7 @@ def responses(tpl, rule, st, ctx, m):
     if tpl == "option-drop":
         return [j(o) for o in st["options"]], m, j(st["result"])
     if tpl == "cite":
-        return sorted(set(ctx["palette"]) | {rule}), m, rule
+        return sorted(set(ctx["palette"]) | {rule}, key=book_order), m, rule
     if tpl == "tool":
         names = sorted(ctx["pts"])
         ins = [v["pt"] for v in ctx["vals"] if P.is_point(v)]
