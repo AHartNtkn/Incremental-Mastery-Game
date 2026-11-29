@@ -26,7 +26,8 @@ step types to be typed or dragged: that is an output of the selection
 | Snap | A drop snaps to the carrier whose hit target contains the release point; no snap selects by correctness | Resolution §3 test 3 |
 | ε, N | None declared | As grade 4: rule 9 then needs 1 ≤ a and e > 0 |
 | Able law | Always a legal correct response | Resolution §3 default |
-| Blind law | Uniform on the distinct responses the template can produce at that commit: every legal binding of visible carriers to the type's ports (note 69 §4 rule 4) with every response of the template, one target per response | Resolution §3 default; note 69 §4 |
+| Blind law | Uniform on the distinct responses the template can produce at that commit: every legal binding of visible carriers to the type's ports (note 69 §4 rule 4) with every response of the template, one target per response; a field, uniform on its bounded language | Resolution §3 default; note 69 §4 |
+| Right acts | Every act equal to an enabled step of an alive method, counted with every ordering of its inputs within their sorts | Note 69 §4 rule 2; tool review 1 (F2) |
 | Error model | Any legal response of the template | Resolution §3 |
 | Readers | None. Every value used is a given shown on a carrier or the product of a step | Note 43 Q1 |
 | Media | None. Every explicit operation is competence, base steps included | §7.18 rule 2, the conservative default |
@@ -41,33 +42,40 @@ step types to be typed or dragged: that is an output of the selection
 - *fact-card*: a stated relation (a given, or a product), in Book I's words.
 - *proposition-card*: one card of the family's palette (families.json
   "palette"): a proposition, definition, postulate or common notion, by its
-  name only.
+  name and its enunciation shortened (`domain/faces.json`, copied into the
+  record's `conventions.faces`).
+- *tool-card*: one tool of the tool tray: join, produce, circle.
 - *option-chip*: one option of a decision (the trace's `options`), or one
   method of a plan.
 - *goal-card*: the item's goal, as a statement.
-- *suppose-place*: the place where a supposition is put, beside the goal-card.
 
 **Drag templates** (one drag each: pick, drop, snap at release, the drop's
 effect). Each is a predicate on carriers (note 69 §5):
 
 | Template | Pick | Drop | Responses m |
 |---|---|---|---|
-| point-to-point | a point | a point other than the pick | ordered pairs of distinct visible points |
+| tool | one tool-card of the tray | the operand group the player has selected (two points, in order) | 3 tools × ordered pairs of visible points |
 | place-on | a point-maker from the tray | a place on a drawn line or circle, or a crossing of two | crossings and the line's free places, at the snap's resolution |
 | cite | one proposition-card of the palette | the operand group the player has selected on the figure and the cards, in the order selected | palette cards × legal ordered bindings to the card's ports |
 | option-drop | the operand group the player has selected | one option-chip of the step | legal bindings × options |
 | state | the fact-cards the player has selected | the goal-card | the non-empty sets of visible fact-cards |
-| suppose | one fact-card or the goal-card | the suppose-place | the visible fact-cards and the goal-card |
 
 The base gestures take these templates by the gesture they name: join, produce
-and circle take point-to-point (a join's pair unordered, the other two
-ordered); point and mark take place-on; state takes state.
+and circle take tool (the tool says which gesture: one drop of a point on
+another could not, item compiler, 2026-11-27); point and mark take place-on;
+state takes state. A join's two orders are the same act. A ray reaches the
+edge of the frame the figure is drawn in (every point the worked solutions
+draw), and the crossings are those of every two drawn objects, straight or
+circular.
 
 **Field templates** (typed, committed with enter):
 
 - *fact-field*: a relation in Book I's words, its terms named by their
   points (a language bounded by the figure's named points and the
-  relation words of the productions' facts).
+  relation words of the productions' facts). A supposition is typed here:
+  the bank supposes two different things from one card, so what is
+  supposed is a statement the learner frames, not the contrary of a card
+  (tool review 1, F4).
 
 **Selecting an operand group.** Clicking a point, line, angle-mark or card
 appends it to the group, in order, and a carrier may be appended more than
@@ -80,11 +88,12 @@ coloured or ordered by the interface.
 
 **The commit's binding, and the residual.** The item compiler binds each
 commit to its trace step's inputs for now (note 69 §5, "theory/69 §4 not
-yet compiled" in compile.ts). The evidence the translate stage records is
-counted over every legal binding, as the laws above say. Beside it, each
-cite type records `e_at_binding`, the evidence where the binding is the
-trace step's own. Until the compiler offers every legal binding, items run
-on that smaller space, and the gate report says so (note 69 §5).
+yet compiled" in compile.ts). The evidence the types stage records is e
+under the laws above: every legal binding in m, and every right act of
+every alive method in a. Beside it, each cite type records `e_at_binding`,
+the evidence where the binding is the trace step's own. Until the compiler
+offers every legal binding, items run on that smaller space, and the gate
+report says so (note 69 §5).
 
 ## 2. Which templates a step type may use (rules 7–9)
 
@@ -92,15 +101,23 @@ Computed by `tools/translate.py` (the types stage) from the bank's commits, with
 commit under the laws above, into `translation_types.json`:
 
 - a decision (a figure case, a plan) takes option-drop: m is its options;
-- a supposition takes suppose;
+- a supposition takes the fact-field;
 - a base gesture takes its gesture's template;
 - every other step (a proposition, definition, postulate, common notion,
   or construction cited as a tool) takes cite. m counts every card of the
-  palette on every legal binding. a counts the acts that make the trace's
-  step: its card on its inputs in every ordering within their sorts, and
-  any card that gives the same result on them. That is an upper bound on
-  note 69 §4 rule 2's correct acts, so e is not overstated. Past 50,000
-  orderings, a counts the orderings without running them.
+  palette on every legal binding.
+
+For every template, a counts the acts that make the trace's step and every
+other enabled step of an alive method that the template can make (note 69
+§4 rule 2). For cite, the step's own act is counted in every ordering of
+its inputs within their sorts that gives its result, with any card that
+gives the same result on them; another enabled step counts all its
+orderings without running them. Each of these over-counts, so e is not
+overstated. Past 50,000 orderings, a counts the orderings without running
+them. For place-on, the right places are those on every object the step's
+point is on (a crossing, or a point taken on a line); where no place the
+template offers makes the step, the template is ineligible (rule 9's
+coverage), never given a = 1.
 
 A typed fact (fact-field) is not eligible where the step cites a card: the
 assessed act is the citation (the trace's pick is between cards, note 54),
@@ -127,43 +144,28 @@ Measured on the family that declares it: the sweep's 8 failed draws, all
 with the named figure 1° to 2° from a collapse, are left out by the box
 instead, and the sweep has no failure there.
 
-## 5. The kit Book I's items need (proposal to the item compiler)
+## 5. The kit Book I's items need
 
-Book I's kit (`interfaces/src/kits/euclid-book1/index.ts`) is written by
-this thread; `compile.ts` is the item compiler's. Agreed shape, against
-`compile.ts` as it stands:
+Book I's kit is `interfaces/src/kits/euclid-book1/index.ts`, written by
+this thread; `compile.ts` is the item compiler's. It reads the record's
+`commits` (per problem, trace and step: `listed`, `size` = m, `right`):
 
-- **`responses(template, step, givens, at)`** returns a `Language`, read
-  from the record's `commits` (per problem, trace and step, as grade 4):
-  - cite: `listed` is the palette's cards (production ids); `size` is m,
-    every card on every legal binding;
-  - option-drop: the trace's options;
-  - point-to-point: the ordered pairs `"A>B"` of the points visible at
-    the step (a join lists each pair once);
-  - place-on: the place ids of the figure at the step, `size` the places;
-  - state: the visible fact-cards' sets, listed as the trace's set and
-    one other, `size` the non-empty sets;
-  - suppose: the visible fact-cards and the goal-card.
-- **`product(template, step, response, at)`** (new, optional): the product
-  the response sets on the step's inputs, or `undefined` when it cannot be
-  computed yet. A commit is right when its response's product equals the
-  step's result. For cite, the step's own card gives the result and any
-  other card gives `undefined` until the production evaluator exists
-  (note 69 §5); for option-drop the option is the product; for the
-  gestures, the trace's own pair, place, set or fact gives the result.
-- **`givenCarrier(layoutId, name, value)`**: point (`{pt, at}`), line
-  (`{seg}`, `{ray}`), circle (`{circle}`), fact-card (a fact or a list of
-  facts); a component of a list of facts is a fact-card.
-- **`productCarrier(template, step)`**: by the result's shape, as for a
-  given; option-drop's product sits on its option-chip.
+- **`responses`**: cite lists the palette's cards; option-drop the trace's
+  options; tool lists `"<tool>:A>B"` for each tool and ordered pair of
+  visible points; place-on the place coordinates; state the trace's set
+  and one other non-empty set; fact-field the supposed fact and one other.
+- **`product`**: the right response gives the step's result as the trace
+  stores it; any other gives no product until the production evaluator
+  exists (note 69 §5).
+- **`face`**: a fact in Book I's words, a card by its name and enunciation
+  (`conventions.faces`), an option by what it says.
+- **`givenCarrier`, `productCarrier`**: by the value's shape (point, line,
+  circle, fact-card); option-drop's product sits on its chip.
 
-The renderer needs the figure carriers drawn from their values (a point at
-`at`, a line through its named points, a circle by centre and point) and
-the ordered operand strip (a carrier may be in it twice). Those are the
-item compiler's.
-
-The kit as drafted (committed at `interfaces/src/kits/euclid-book1/index.ts`
-once Book I's `translation.json` exists, since it imports that file):
+The kit as drafted (it imports the record, so it is committed at
+`interfaces/src/kits/euclid-book1/index.ts` once Book I's
+`translation.json` exists; until then `translate.py --preview` writes a
+family's record for a preview copy):
 
 ```ts
 // Book I's template kit: a chosen input of the interfaces stage, written by Book I's translate thread
@@ -178,13 +180,56 @@ once Book I's `translation.json` exists, since it imports that file):
 // response gives the step's result; any other gives undefined (no product) until the production
 // evaluator exists. For option-drop the right response is the result itself.
 //
+// face: the words a carrier shows: a fact in Book I's words, a card by its name and enunciation (the
+// record's conventions.faces, from domain/faces.json), an option chip by what it says.
+//
 // givenCarrier / productCarrier: the carriers of TRANSLATE.md §1 by the value's shape: a point
 // ({pt, at}), a line ({seg}, {ray}), a circle ({circle}), a fact-card (a fact, or a list of facts).
 import type { CompiledStep, Language, StepAt, TemplateKit } from "../../engine/compile";
 import record from "../../../../content/euclid-book1/procedure/translation.json";
 
 type Commit = { size: number; listed: string[]; right: string };
-const COMMITS = (record as unknown as { commits: Record<string, Record<string, Record<string, Commit>>> }).commits;
+const REC = record as unknown as { commits: Record<string, Record<string, Record<string, Commit>>>; conventions: { faces?: Record<string, string> } };
+const COMMITS = REC.commits;
+const CARDS = REC.conventions?.faces ?? {};
+
+// ---- faces: a fact in Book I's words (TRANSLATE.md §1, fact-card)
+const COUNT = ["", "", "two", "three", "four", "five", "six"];
+function term(t: string): string {
+  if (t === "R") return "a right angle";
+  const [k, n] = [t.slice(0, t.indexOf(":")), t.slice(t.indexOf(":") + 1)];
+  if (k === "a") return `the angle ${n}`;
+  if (k === "s") return n;
+  if (k === "t") return `the triangle ${n}`;
+  if (k === "S") return `the square on ${n}`;
+  if (k === "q") return `the figure ${n}`;
+  return t;
+}
+function side(ts: string[]): string {
+  const rights = ts.filter((t) => t === "R").length, rest = ts.filter((t) => t !== "R").map(term);
+  if (!rest.length) return rights === 1 ? "a right angle" : `${COUNT[rights] ?? rights} right angles`;
+  const parts = [...rest, ...(rights === 1 ? ["a right angle"] : rights > 1 ? [`${COUNT[rights] ?? rights} right angles`] : [])];
+  return parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]} together`;
+}
+function sentence(f: unknown): string {
+  if (!Array.isArray(f)) return String(f);
+  const [k, a, b] = f as [string, unknown, unknown];
+  if (k === "=" || k === ">") {
+    const many = (a as string[]).length > 1;
+    const verb = k === "=" ? (many ? "are equal to" : "is equal to") : many ? "are greater than" : "is greater than";
+    return `${side(a as string[])} ${verb} ${side(b as string[])}`;
+  }
+  if (k === "par") return `${a} is parallel to ${b}`;
+  if (k === "line") return `${(a as string).split("").join(", ").replace(/, ([^,]*)$/, " and $1")} are in one straight line`;
+  if (k === "pg") return `${a} is a parallelogram`;
+  if (k === "sq") return `${a} is a square`;
+  if (k === "rh") return `${a} is a rhombus`;
+  if (k === "absurd") return "which is impossible";
+  if (k === "not") return `it is not so that ${sentence(a)}`;
+  return JSON.stringify(f);
+}
+const isFact = (v: unknown) => Array.isArray(v) && typeof v[0] === "string";
+const OPTION: Record<string, string> = { same: "on the same side", opposite: "on the other side" };
 
 function commitAt(at: StepAt, step: CompiledStep, template: string): Commit {
   const c = COMMITS?.[at.problem]?.[String(at.trace)]?.[at.id];
@@ -212,7 +257,7 @@ const PRODUCT: Record<string, string> = {
   suppose: "fact-card",
 };
 
-export const KIT: TemplateKit & { product(template: string, step: CompiledStep, response: string, at: StepAt): string | undefined } = {
+export const KIT: TemplateKit = {
   responses(template: string, step: CompiledStep, _givens: Record<string, unknown>, at: StepAt): Language {
     const c = commitAt(at, step, template);
     return { listed: c.listed, size: c.size };
@@ -222,6 +267,19 @@ export const KIT: TemplateKit & { product(template: string, step: CompiledStep, 
   },
   givenCarrier(_layoutId: string, _name: string, value: unknown): string {
     return carrierOf(value);
+  },
+  face(carrier: string, value: unknown): string | undefined {
+    if (carrier === "proposition-card") return CARDS[String(value)];
+    if (carrier === "option-chip") {
+      const v = String(value);
+      return OPTION[v] ?? (CARDS[v] ? `by ${CARDS[v].split(":")[0]}` : undefined);
+    }
+    if (carrier === "fact-card") {
+      if (isFact(value)) return sentence(value);
+      if (Array.isArray(value) && value.every(isFact)) return value.map(sentence).join("; and ");
+      if (isObj(value) && Array.isArray(value.facts)) return (value.facts as unknown[]).map(sentence).join("; and ");
+    }
+    return undefined;
   },
   productCarrier(template: string, step: CompiledStep): string {
     return PRODUCT[template] ?? carrierOf(JSON.parse(step.result));

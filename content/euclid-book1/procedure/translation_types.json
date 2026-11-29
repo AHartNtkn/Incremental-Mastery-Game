@@ -8,18 +8,18 @@
    "angle-mark",
    "fact-card",
    "proposition-card",
+   "tool-card",
    "option-chip",
-   "goal-card",
-   "suppose-place"
+   "goal-card"
   ],
   "readers": [],
   "media": [],
   "drag_templates": {
-   "point-to-point": {
-    "pick": "a point of the figure",
-    "drops": "a point other than the pick",
-    "snap": "the point whose hit target holds the release point",
-    "effects": "the gesture the step type names on the two points (join; produce the first through the second; a circle with the first as centre through the second)"
+   "tool": {
+    "pick": "one tool-card of the tray: join, produce or circle",
+    "drops": "the operand group the player has selected (two points, in order)",
+    "snap": "the group under the pointer at release",
+    "effects": "the tool's gesture on the two points: join them; produce the first through the second; describe a circle with the first as centre through the second"
    },
    "place-on": {
     "pick": "a point-maker from the tray",
@@ -44,19 +44,14 @@
     "drops": "the goal-card",
     "snap": "the goal-card under the pointer at release",
     "effects": "the selected facts are stated as the conclusion"
-   },
-   "suppose": {
-    "pick": "one fact-card or the goal-card",
-    "drops": "the suppose-place",
-    "snap": "the suppose-place under the pointer at release",
-    "effects": "its contrary is supposed, and the argument from it begins in its own figure"
    }
   },
   "field_templates": {
    "fact-field": {
-    "language": "a relation in Book I's words, its terms named by the figure's points",
+    "language": "a relation in Book I's words (equal to, greater than, parallel to, in one straight line), its terms named by the figure's points",
     "editor": "relation keys and the figure's point letters, enter",
-    "parse": "a fact"
+    "parse": "a fact",
+    "effects": "a supposition: the fact typed is supposed, and the argument from it begins in its own figure"
    }
   },
   "law_grammar": {
@@ -67,28 +62,27 @@
    "pick.state": {
     "any": "any visible carrier",
     "tray": "the point-maker of the tray (never used up)",
-    "palette": "a proposition-card of the family's palette"
+    "palette": "a proposition-card of the family's palette",
+    "tools": "a tool-card of the tool tray"
    },
    "drop.on": "the carrier template every drop target is",
    "drop.among": {
     "vocabulary": "the option-chips of the step (the trace's options)",
-    "points": "the figure's visible points other than the pick",
     "places": "the places of the drawn objects at the hit target's spacing, and their crossings",
     "operands": "the operand group the player selected",
-    "goal": "the goal-card",
-    "suppose": "the suppose-place"
+    "goal": "the goal-card"
    },
    "field": "a field template has no drop: its pick binds the step type's ports; the response is typed"
   },
   "laws": {
-   "point-to-point": {
+   "tool": {
     "pick": {
      "binds": "one",
-     "state": "any"
+     "state": "tools"
     },
     "drop": {
-     "on": "point",
-     "among": "points"
+     "on": "operands",
+     "among": "operands"
     }
    },
    "place-on": {
@@ -131,16 +125,6 @@
      "among": "goal"
     }
    },
-   "suppose": {
-    "pick": {
-     "binds": "one",
-     "state": "any"
-    },
-    "drop": {
-     "on": "suppose-place",
-     "among": "suppose"
-    }
-   },
    "fact-field": {
     "pick": {
      "binds": "ports",
@@ -160,21 +144,98 @@
    ],
    "min_target": 44
   },
-  "error_model": "any legal response of the template: any pair of points, any place, any card on the operand group, any option, any set of fact-cards, any fact or goal supposed, any string of the field's language",
+  "error_model": "any legal response of the template: any tool on any two points, any place, any card on any operand group, any option, any set of fact-cards, any string of the field's language",
   "able_law": "always a legal correct response",
-  "blind_law": "uniform on the distinct responses the template can produce at the commit, one target per response (at the step's own binding until the item compiler offers every legal binding: see `bindings`)",
-  "bounds": {}
+  "blind_law": "uniform on the distinct responses the template can produce at the commit over every legal binding of the visible carriers (note 69 §4 rules 1, 4), one target per response; a field: uniform on its bounded language",
+  "right_acts": "every act equal to an enabled step of an alive method (note 69 §4 rule 2), counted with every ordering of its inputs within their sorts that the production treats alike (an upper bound, so e is not overstated)",
+  "residual": "the item compiler binds each commit to its trace step's inputs for now: e at that binding is each cite type's e_at_binding (note 69 §5)",
+  "bounds": {},
+  "faces": {
+   "I.4": "I.4: two triangles with two sides and the angle between them equal are equal in all respects",
+   "I.5": "I.5: the angles at the base of an isosceles triangle are equal",
+   "I.6": "I.6: a triangle with two equal angles has the sides opposite them equal",
+   "I.8": "I.8: two triangles with the three sides equal have their angles equal",
+   "I.13": "I.13: a straight line set up on a straight line makes angles equal to two right angles",
+   "I.15": "I.15: two straight lines cutting one another make the vertical angles equal",
+   "I.16": "I.16: the exterior angle of a triangle is greater than either interior and opposite angle",
+   "I.17": "I.17: any two angles of a triangle are less than two right angles",
+   "I.18": "I.18: in a triangle the greater side subtends the greater angle",
+   "I.19": "I.19: in a triangle the greater angle is subtended by the greater side",
+   "I.20": "I.20: any two sides of a triangle are greater than the remaining one",
+   "I.26": "I.26: two triangles with two angles and a side equal are equal in all respects",
+   "I.27": "I.27: a straight line falling on two straight lines making the alternate angles equal makes them parallel",
+   "I.28.ext": "I.28: an exterior angle equal to the interior and opposite angle makes the lines parallel",
+   "I.28.int": "I.28: interior angles on the same side equal to two right angles make the lines parallel",
+   "I.29.alt": "I.29: a straight line falling on parallel lines makes the alternate angles equal",
+   "I.29.ext": "I.29: a straight line falling on parallel lines makes the exterior angle equal to the interior and opposite angle",
+   "I.29.int": "I.29: a straight line falling on parallel lines makes the interior angles on the same side equal to two right angles",
+   "I.30": "I.30: straight lines parallel to the same straight line are parallel to one another",
+   "I.32.cor1": "I.32, corollary: the interior angles of a rectilineal figure together with four right angles are twice as many right angles as the figure has sides",
+   "I.32.ext": "I.32: the exterior angle of a triangle is equal to the two interior and opposite angles",
+   "I.32.sum": "I.32: the three interior angles of a triangle are equal to two right angles",
+   "I.33": "I.33: the straight lines joining equal and parallel straight lines at the extremities on the same side are equal and parallel",
+   "I.34": "I.34: in a parallelogram the opposite sides and angles are equal, and the diameter bisects it",
+   "I.35": "I.35: parallelograms on the same base and in the same parallels are equal",
+   "I.36": "I.36: parallelograms on equal bases and in the same parallels are equal",
+   "I.37": "I.37: triangles on the same base and in the same parallels are equal",
+   "I.38": "I.38: triangles on equal bases and in the same parallels are equal",
+   "I.39": "I.39: equal triangles on the same base and on the same side are in the same parallels",
+   "I.40": "I.40: equal triangles on equal bases and on the same side are in the same parallels",
+   "I.47": "I.47: in a right-angled triangle the square on the side subtending the right angle is equal to the squares on the sides containing it",
+   "I.48": "I.48: if the square on one side is equal to the squares on the other two, the angle they contain is right",
+   "ax.trans": "Common notion 1: things equal to the same thing are equal to one another",
+   "ax.trans_unequal": "Greater than a thing that is greater than another is greater than that other",
+   "ax.subst": "Equals may be put for equals",
+   "ax.add": "Common notion 2: if equals be added to equals, the wholes are equal",
+   "ax.add_unequal": "If unequals be added to equals, the wholes are unequal",
+   "ax.subtract": "Common notion 3: if equals be subtracted from equals, the remainders are equal",
+   "ax.subtract_unequal": "If equals be subtracted from unequals, the remainders are unequal",
+   "ax.cancel": "Take what is common away from both sides",
+   "ax.common": "A thing is equal to itself: the common side or angle",
+   "ax.doubles": "Doubles of equals are equal",
+   "ax.halves": "Halves of equals are equal",
+   "ax.halves_unequal": "Halves of unequals are unequal",
+   "ax.not_unequal": "Neither greater nor less, therefore equal",
+   "ax.absurd": "The two cannot both hold, which is impossible",
+   "ax.whole_part_ang": "Common notion 5: the whole angle is greater than its part",
+   "ax.whole_part_seg": "Common notion 5: the whole straight line is greater than its part",
+   "ax.whole_part_sum": "Common notion 5: the whole is greater than each of its parts",
+   "c.I1": "I.1: on a given straight line describe an equilateral triangle",
+   "c.I3": "I.3: from the greater of two straight lines cut off a part equal to the less",
+   "c.I3.on": "I.3: from the greater straight line cut off, at its end, a part equal to the less",
+   "c.I9": "I.9: bisect a given angle",
+   "c.I10": "I.10: bisect a given straight line",
+   "c.I11": "I.11: draw a straight line at right angles to a given straight line from a point on it",
+   "c.I12": "I.12: draw a perpendicular to a given straight line from a point not on it",
+   "c.I31.line": "I.31: through a given point draw a straight line parallel to a given straight line",
+   "def.circle": "Definition 15: the radii of a circle are equal",
+   "def.right": "Definition 10: equal adjacent angles are right angles",
+   "def.parallelogram": "A parallelogram: its opposite sides are parallel",
+   "def.parallelogram_from": "A quadrilateral whose opposite sides are parallel is a parallelogram",
+   "def.rhombus": "Definition 22: a rhombus is equilateral",
+   "def.square": "Definition 22: a square is equilateral and right-angled",
+   "def.square_from": "An equilateral and right-angled quadrilateral is a square",
+   "fig.ang_sum": "The angle is made up of its two parts",
+   "fig.area_split": "The figure is made up of its parts",
+   "fig.area_split_tri": "The triangle is made up of its two parts",
+   "fig.par_on_line": "A straight line parallel to another is parallel to any part of it",
+   "fig.same_angle": "A point on the arm of an angle names the same angle",
+   "fig.seg_sum": "The straight line is made up of its two parts",
+   "lem.equal_squares": "Squares on equal straight lines are equal",
+   "lem.sq_of_equal": "Squares on equal straight lines are equal",
+   "lem.square_figure": "The square on a side is the square drawn on it"
+  }
  },
  "types": {
   "I.13": [
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999855,
+    "e": 0.99845,
     "carrier": "palette",
     "contexts": 35,
     "least_m": 13829,
-    "most_a": 2,
+    "most_a": 12860,
     "bindings": [
      512,
      905418
@@ -193,11 +254,11 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999939,
+    "e": 0.997795,
     "carrier": "palette",
     "contexts": 6,
     "least_m": 65885,
-    "most_a": 4,
+    "most_a": 965,
     "bindings": [
      3125,
      32768
@@ -216,11 +277,11 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999988,
+    "e": 0.999957,
     "carrier": "palette",
     "contexts": 3,
     "least_m": 82817,
-    "most_a": 1,
+    "most_a": 14,
     "bindings": [
      625,
      1296
@@ -243,7 +304,7 @@
     "carrier": "palette",
     "contexts": 4,
     "least_m": 82817,
-    "most_a": 2,
+    "most_a": 8,
     "bindings": [
      125,
      216
@@ -285,11 +346,11 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.998548,
+    "e": 0.997764,
     "carrier": "palette",
     "contexts": 8,
     "least_m": 1377,
-    "most_a": 2,
+    "most_a": 20,
     "bindings": [
      27,
      125
@@ -308,11 +369,11 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999997,
+    "e": 0.999988,
     "carrier": "palette",
     "contexts": 5,
     "least_m": 4345456,
-    "most_a": 12,
+    "most_a": 973,
     "bindings": [
      470596,
      307172898
@@ -331,11 +392,11 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999942,
+    "e": 0.999626,
     "carrier": "palette",
     "contexts": 6,
     "least_m": 34309,
-    "most_a": 2,
+    "most_a": 182,
     "bindings": [
      4096,
      326592
@@ -358,7 +419,7 @@
     "carrier": "palette",
     "contexts": 3,
     "least_m": 159635,
-    "most_a": 1,
+    "most_a": 2,
     "bindings": [
      78125,
      3079296
@@ -377,11 +438,11 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999942,
+    "e": 0.999729,
     "carrier": "palette",
     "contexts": 11,
     "least_m": 34309,
-    "most_a": 2,
+    "most_a": 12746,
     "bindings": [
      4096,
      17537553
@@ -400,11 +461,11 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999991,
+    "e": 0.998999,
     "carrier": "palette",
     "contexts": 6,
     "least_m": 226701,
-    "most_a": 2,
+    "most_a": 1131,
     "bindings": [
      15625,
      470596
@@ -423,11 +484,11 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999996,
+    "e": 0.999109,
     "carrier": "palette",
     "contexts": 8,
     "least_m": 226701,
-    "most_a": 1,
+    "most_a": 2593,
     "bindings": [
      78125,
      9565938
@@ -446,11 +507,11 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999949,
+    "e": 0.999617,
     "carrier": "palette",
     "contexts": 10,
     "least_m": 38982,
-    "most_a": 4,
+    "most_a": 728084,
     "bindings": [
      4096,
      3188646
@@ -473,7 +534,7 @@
     "carrier": "palette",
     "contexts": 8,
     "least_m": 3757565,
-    "most_a": 1440,
+    "most_a": 5334,
     "bindings": [
      4,
      25
@@ -496,7 +557,7 @@
     "carrier": "palette",
     "contexts": 2,
     "least_m": 8944,
-    "most_a": 8,
+    "most_a": 14,
     "bindings": [
      320,
      960743
@@ -519,7 +580,7 @@
     "carrier": "palette",
     "contexts": 21,
     "least_m": 1377,
-    "most_a": 6,
+    "most_a": 2254,
     "bindings": [
      27,
      1000
@@ -538,11 +599,11 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999996,
+    "e": 0.999982,
     "carrier": "palette",
     "contexts": 7,
     "least_m": 898641,
-    "most_a": 8,
+    "most_a": 3902,
     "bindings": [
      2592,
      307200
@@ -565,7 +626,7 @@
     "carrier": "palette",
     "contexts": 16,
     "least_m": 23,
-    "most_a": 1,
+    "most_a": 728843,
     "bindings": [
      1,
      4
@@ -588,7 +649,7 @@
     "carrier": "palette",
     "contexts": 5,
     "least_m": 792775647,
-    "most_a": 483840,
+    "most_a": 970000,
     "bindings": [
      172186884,
      115709586048
@@ -630,11 +691,11 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999984,
+    "e": 0.972652,
     "carrier": "palette",
     "contexts": 6,
     "least_m": 750618,
-    "most_a": 16,
+    "most_a": 20528,
     "bindings": [
      46656,
      470596
@@ -680,7 +741,7 @@
     "carrier": "palette",
     "contexts": 26,
     "least_m": 51825,
-    "most_a": 144,
+    "most_a": 2448,
     "bindings": [
      4,
      39701
@@ -703,7 +764,7 @@
     "carrier": "palette",
     "contexts": 16,
     "least_m": 5286,
-    "most_a": 6,
+    "most_a": 109,
     "bindings": [
      1,
      113
@@ -726,7 +787,7 @@
     "carrier": "palette",
     "contexts": 19,
     "least_m": 2371,
-    "most_a": 6,
+    "most_a": 2260,
     "bindings": [
      1,
      108
@@ -772,7 +833,7 @@
     "carrier": "palette",
     "contexts": 7,
     "least_m": 23168,
-    "most_a": 144,
+    "most_a": 148,
     "bindings": [
      27,
      216
@@ -818,7 +879,7 @@
     "carrier": "palette",
     "contexts": 44,
     "least_m": 60,
-    "most_a": 2,
+    "most_a": 12746,
     "bindings": [
      4,
      22201
@@ -841,7 +902,7 @@
     "carrier": "palette",
     "contexts": 7,
     "least_m": 60,
-    "most_a": 2,
+    "most_a": 4,
     "bindings": [
      4,
      100
@@ -864,7 +925,7 @@
     "carrier": "palette",
     "contexts": 47,
     "least_m": 21,
-    "most_a": 1,
+    "most_a": 728083,
     "bindings": [
      1,
      141
@@ -887,7 +948,7 @@
     "carrier": "palette",
     "contexts": 22,
     "least_m": 236,
-    "most_a": 2,
+    "most_a": 156,
     "bindings": [
      12,
      810
@@ -910,7 +971,7 @@
     "carrier": "palette",
     "contexts": 6,
     "least_m": 21,
-    "most_a": 1,
+    "most_a": 161,
     "bindings": [
      1,
      194
@@ -933,7 +994,7 @@
     "carrier": "palette",
     "contexts": 22,
     "least_m": 21,
-    "most_a": 1,
+    "most_a": 2456,
     "bindings": [
      1,
      136
@@ -1002,7 +1063,7 @@
     "carrier": "palette",
     "contexts": 175,
     "least_m": 60,
-    "most_a": 4,
+    "most_a": 728083,
     "bindings": [
      4,
      37249
@@ -1048,7 +1109,7 @@
     "carrier": "palette",
     "contexts": 142,
     "least_m": 60,
-    "most_a": 4,
+    "most_a": 728822,
     "bindings": [
      4,
      38025
@@ -1117,7 +1178,7 @@
     "carrier": "palette",
     "contexts": 2,
     "least_m": 236,
-    "most_a": 1,
+    "most_a": 3,
     "bindings": [
      4,
      9
@@ -1136,11 +1197,11 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.995763,
+    "e": 0.987288,
     "carrier": "palette",
     "contexts": 8,
     "least_m": 236,
-    "most_a": 1,
+    "most_a": 721,
     "bindings": [
      4,
      25
@@ -1159,11 +1220,11 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999578,
+    "e": 0.998735,
     "carrier": "palette",
     "contexts": 4,
     "least_m": 2371,
-    "most_a": 1,
+    "most_a": 3,
     "bindings": [
      27,
      125
@@ -1182,11 +1243,11 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999996,
+    "e": 0.999931,
     "carrier": "palette",
     "contexts": 3,
     "least_m": 278649,
-    "most_a": 1,
+    "most_a": 87,
     "bindings": [
      216,
      216
@@ -1205,11 +1266,11 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.996032,
+    "e": 0.99235,
     "carrier": "palette",
     "contexts": 5,
     "least_m": 252,
-    "most_a": 1,
+    "most_a": 369,
     "bindings": [
      16,
      625
@@ -1228,11 +1289,11 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999592,
+    "e": 0.999523,
     "carrier": "palette",
     "contexts": 7,
     "least_m": 2451,
-    "most_a": 1,
+    "most_a": 3,
     "bindings": [
      81,
      81
@@ -1251,11 +1312,11 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999928,
+    "e": 0.994228,
     "carrier": "palette",
     "contexts": 10,
     "least_m": 13830,
-    "most_a": 1,
+    "most_a": 2521,
     "bindings": [
      64,
      343
@@ -1274,11 +1335,11 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999274,
+    "e": 0.996534,
     "carrier": "palette",
     "contexts": 4,
     "least_m": 1377,
-    "most_a": 1,
+    "most_a": 31,
     "bindings": [
      27,
      125
@@ -1297,11 +1358,11 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999946,
+    "e": 0.999906,
     "carrier": "palette",
     "contexts": 6,
     "least_m": 18541,
-    "most_a": 1,
+    "most_a": 231,
     "bindings": [
      64,
      216
@@ -1324,7 +1385,7 @@
     "carrier": "palette",
     "contexts": 5,
     "least_m": 23,
-    "most_a": 1,
+    "most_a": 12925,
     "bindings": [
      1,
      1
@@ -1343,11 +1404,11 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999915,
+    "e": 0.999286,
     "carrier": "palette",
     "contexts": 16,
     "least_m": 5436417,
-    "most_a": 80640,
+    "most_a": 569145,
     "bindings": [
      2500,
      236196
@@ -1370,7 +1431,7 @@
     "carrier": "palette",
     "contexts": 6,
     "least_m": 22,
-    "most_a": 1,
+    "most_a": 8,
     "bindings": [
      1,
      1
@@ -1389,11 +1450,11 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999987,
+    "e": 0.999962,
     "carrier": "palette",
     "contexts": 3,
     "least_m": 78354,
-    "most_a": 1,
+    "most_a": 3,
     "bindings": [
      1536,
      8125
@@ -1416,7 +1477,7 @@
     "carrier": "palette",
     "contexts": 28,
     "least_m": 23,
-    "most_a": 2,
+    "most_a": 2463,
     "bindings": [
      1,
      2
@@ -1439,7 +1500,7 @@
     "carrier": "palette",
     "contexts": 4,
     "least_m": 2249266824,
-    "most_a": 120960,
+    "most_a": 849040,
     "bindings": [
      1296,
      6561
@@ -1458,11 +1519,11 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999959,
+    "e": 0.999778,
     "carrier": "palette",
     "contexts": 37,
     "least_m": 48971,
-    "most_a": 2,
+    "most_a": 2184,
     "bindings": [
      256,
      10000
@@ -1485,7 +1546,7 @@
     "carrier": "palette",
     "contexts": 18,
     "least_m": 18484,
-    "most_a": 16,
+    "most_a": 1864,
     "bindings": [
      5120,
      590490
@@ -1508,7 +1569,7 @@
     "carrier": "palette",
     "contexts": 8,
     "least_m": 18477,
-    "most_a": 2,
+    "most_a": 1826,
     "bindings": [
      256,
      6561
@@ -1527,11 +1588,11 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999888,
+    "e": 0.999676,
     "carrier": "palette",
     "contexts": 10,
     "least_m": 8894,
-    "most_a": 1,
+    "most_a": 1409,
     "bindings": [
      27,
      1029
@@ -1550,11 +1611,11 @@
    {
     "mode": "drag",
     "template": "cite",
-    "e": 0.999954,
+    "e": 0.999362,
     "carrier": "palette",
     "contexts": 66,
     "least_m": 43870,
-    "most_a": 2,
+    "most_a": 728820,
     "bindings": [
      256,
      6561
@@ -1577,7 +1638,7 @@
     "carrier": "palette",
     "contexts": 13,
     "least_m": 3301,
-    "most_a": 2,
+    "most_a": 2464,
     "bindings": [
      27,
      729
@@ -1595,12 +1656,12 @@
   "g.circle": [
    {
     "mode": "drag",
-    "template": "point-to-point",
-    "e": 0.916667,
-    "carrier": null,
+    "template": "tool",
+    "e": 0.958333,
+    "carrier": "tools",
     "contexts": 2,
-    "least_m": 12,
-    "most_a": 1,
+    "least_m": 48,
+    "most_a": 2,
     "bindings": [
      16,
      16
@@ -1610,12 +1671,12 @@
   "g.join": [
    {
     "mode": "drag",
-    "template": "point-to-point",
-    "e": 0.666667,
-    "carrier": null,
+    "template": "tool",
+    "e": 0.851852,
+    "carrier": "tools",
     "contexts": 75,
-    "least_m": 3,
-    "most_a": 1,
+    "least_m": 27,
+    "most_a": 8,
     "bindings": [
      9,
      100
@@ -1626,11 +1687,11 @@
    {
     "mode": "drag",
     "template": "place-on",
-    "e": 0.94,
+    "e": 0.961538,
     "carrier": null,
     "contexts": 18,
-    "least_m": 50,
-    "most_a": 5,
+    "least_m": 34,
+    "most_a": 2,
     "bindings": [
      5456,
      1917396100
@@ -1644,8 +1705,8 @@
     "e": 0.0,
     "carrier": null,
     "contexts": 10,
-    "least_m": 19,
-    "most_a": 19,
+    "least_m": 18,
+    "most_a": 22,
     "bindings": [
      683,
      4358480501
@@ -1658,12 +1719,12 @@
   "g.produce": [
    {
     "mode": "drag",
-    "template": "point-to-point",
-    "e": 0.916667,
-    "carrier": null,
+    "template": "tool",
+    "e": 0.88,
+    "carrier": "tools",
     "contexts": 21,
-    "least_m": 12,
-    "most_a": 1,
+    "least_m": 48,
+    "most_a": 9,
     "bindings": [
      32,
      405
@@ -1716,7 +1777,7 @@
     "carrier": "palette",
     "contexts": 14,
     "least_m": 22,
-    "most_a": 1,
+    "most_a": 158,
     "bindings": [
      1,
      90
@@ -1739,7 +1800,7 @@
     "carrier": "palette",
     "contexts": 7,
     "least_m": 375,
-    "most_a": 2,
+    "most_a": 728082,
     "bindings": [
      4,
      162
@@ -1758,14 +1819,21 @@
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.0,
     "carrier": "options:plan",
     "contexts": 19,
     "least_m": 2,
-    "most_a": 1,
+    "most_a": 3,
     "bindings": [
      1,
      1
+    ],
+    "zero_at": [
+     "cop1889_5b:0:s4",
+     "cop1889_5b:1:s4",
+     "cop1889_5b:2:s4",
+     "cop1889_6b:0:s1",
+     "cop1889_6b:1:s1"
     ]
    }
   ],
@@ -1773,10 +1841,10 @@
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.998047,
     "carrier": "options:rec.between",
     "contexts": 2,
-    "least_m": 2,
+    "least_m": 512,
     "most_a": 1,
     "bindings": [
      256,
@@ -1803,10 +1871,10 @@
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.666667,
+    "e": 0.998698,
     "carrier": "options:rec.inside",
     "contexts": 2,
-    "least_m": 3,
+    "least_m": 768,
     "most_a": 1,
     "bindings": [
      256,
@@ -1818,11 +1886,11 @@
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.952381,
+    "e": 0.904762,
     "carrier": "options:rec.meets",
     "contexts": 12,
     "least_m": 21,
-    "most_a": 1,
+    "most_a": 2,
     "bindings": [
      0,
      12288
@@ -1833,10 +1901,10 @@
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.75,
     "carrier": "options:rec.on_line",
     "contexts": 5,
-    "least_m": 2,
+    "least_m": 4,
     "most_a": 1,
     "bindings": [
      0,
@@ -1848,10 +1916,10 @@
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.992188,
     "carrier": "options:rec.ray",
     "contexts": 4,
-    "least_m": 2,
+    "least_m": 128,
     "most_a": 1,
     "bindings": [
      64,
@@ -1878,10 +1946,10 @@
    {
     "mode": "drag",
     "template": "option-drop",
-    "e": 0.5,
+    "e": 0.998047,
     "carrier": "options:rec.side",
     "contexts": 3,
-    "least_m": 2,
+    "least_m": 512,
     "most_a": 1,
     "bindings": [
      256,
@@ -1891,13 +1959,13 @@
   ],
   "suppose": [
    {
-    "mode": "drag",
-    "template": "suppose",
-    "e": 0.666667,
-    "carrier": "suppose-place",
+    "mode": "entry",
+    "template": "fact-field",
+    "e": 0.84,
+    "carrier": "fact-field",
     "contexts": 5,
-    "least_m": 3,
-    "most_a": 1
+    "least_m": 25,
+    "most_a": 4
    }
   ]
  }
