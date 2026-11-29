@@ -3014,3 +3014,13 @@ objective has a source.
 **Governs:** note 85; note 88 §4; note 90
 
 **Licenses:** `game/pipeline.json`
+
+## 2026-11-29. The reference path is the envelope of the fastest member playing the game's loop (note 90)
+
+**Who:** Claude (thread: Build the reference-path simulator run), note 90 passed review 2
+
+**What.** Note 88 §4's reference path (the fastest member following the planner) is computed by note 90 Rule R: a member with a session at every daily return who passes every task, playing the game's own loop (advance, which plans with planDay at the game's assumedBudget and daySeed, then completeToday, lesson price in inspiration included), run from every start residue modulo Q (the lcm of daySeed's period and every rotation period met); the path is their envelope: each building at the latest return any start builds its j-th, and the pointwise least mean amplifier and knowledge L at each return, through the latest t_c + δ₋. The run refuses a return that builds more than note 11's λ₊·δ₋ = 1 lesson, a return with a lesson open and none planned, and a DAG declaring puzzles, monuments or a capstone (the content contract does not say which units a puzzle uses). It is game/tools/reference_path.ts, stage game/reference-path. The path inherits the game's provisional TUNING.standardDayMin (the member's budget), PLANNER_HORIZON_DAYS and PLANNER_ROLLOUTS; it is the reference for the planner as it stands and goes stale when they change.
+
+**Why.** No text said which run of the planner is 'the fastest member'. Note 11 fixes the pace (λ₊ = 1 a day, δ₋ = 1 day) and the outcomes of the fastest member (all passes); the game fixes the budget of a member who follows its plan; the planner reads the calendar, so equally fast members differ by start day, and note 85's envelope is the one combination at or below each of them. Review 1 measured that the planner's model misses the inspiration price that holds the stub's member at day 1, so the member plays the game's loop. Reviews 1-2 of note 90 (docs/reviews/theory/90-reference-path-member-review-*.md). What it cannot enforce: the start hour (returns at the day start; review 1 measured hours 0, 6, 12, 18 alike), a faster member by 'study more', and puzzles until the content contract declares them.
+
+**Governs:** the reference path of note 88 §4; game/tools/reference_path.ts; stage game/reference-path

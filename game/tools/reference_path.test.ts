@@ -24,8 +24,9 @@ describe("reference path (note 90 Rule R)", () => {
     expect(out.starts.map((s) => s.start)).toEqual(Array.from({ length: out.Q }, (_, i) => i));
     expect(out.Q % out.seedPeriod).toBe(0);
   });
-  it("is the same on a second run (no sampling outside the planner's seeded rollouts)", () => {
-    expect(referencePath(stub).path).toEqual(out.path);
+  it("reproduces the stored stage output (the same on every run: no sampling outside the planner's seeded rollouts)", () => {
+    const stored = JSON.parse(readFileSync(new URL("../content/stub-reference.json", import.meta.url), "utf8"));
+    expect(JSON.parse(JSON.stringify(out.path))).toEqual(stored.path);
   });
   it("refuses a course for which the planner plans no lesson at the game's budget", () => {
     const heavy = { ...stub, nodes: stub.nodes.map((n) => ({ ...n, minutes: { lesson: 1e6, review: 1 } })) } as DagFile;
