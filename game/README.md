@@ -214,21 +214,26 @@ These fill gaps no decision covers yet. None is settled design.
       by bisection in log d to adjacent doubles, refusing if finish times
       are not ordered as d. `ruleS` gives the prices and the gates τ(ℓ) =
       L_ref(t_ℓ − δ₊). `leaveOneOut` gives a_p = (δ₊ − δ₋)/(I_p + δ₊).
-      Monuments (note 88 §4c, Rule M′, on the reading "no role but the
-      place") hold one puzzle each, cost nothing and open with their
-      puzzle at the first return after its units are learned. Both steps
-      take the least sufficient value (§4d, `leastSufficient`): the least v ≥ 1 with
-      v ≥ T(v), bracketed by iterating v ← T(v) from 1 until it meets the
-      requirement and bisected in log v to adjacent doubles, refusing if
-      the iterates neither meet it nor rise or the evaluations change sign
-      more than once, and reporting a jump. `innerBudget` takes
-      T(F) = 1/(1 − Σ a_p) on F's own path (the steps split F − 1 in the
-      shares of the a_p with no bonus), refusing when Σ a_p reaches 1
-      (listing the puzzles latest-opening first with their a_p);
-      `levelFactor` takes T(k) = F*(k)^(1/(ℓ_max − 1)), refusing at Rule
-      B′'s ceiling, and reports k = 1 for a course without puzzles.
-      `ruleBPrime` checks Rule B′'s floor at the result. B̄_p = c·a_p·F*
-      with c = (F* − 1)/(F*·Σ a_p), so the steps sum to F* − 1; d above
+      Monuments (note 88 §4c, Rule M″) hold one puzzle each and open at
+      the first return after its units are learned, priced then at C_j,
+      the reference's base production over the return after the opening;
+      the reference saves for it and its puzzle opens when it is bought.
+      `monumentRefusal` refuses, naming d, F_ref(o_j) and the monument,
+      when the level due at the opening costs C_j or more, and refuses a
+      monument bought later than one return after it opens. Both steps
+      take the least sufficient value (§4d, `leastSufficient`): the least
+      v ≥ 1 with v ≥ T(v), bracketed by iterating v ← T(v) from 1 until it
+      meets the requirement and bisected in log v to adjacent doubles,
+      refusing if the iterates neither meet it nor rise or the evaluations
+      change sign more than once, and reporting a jump. `innerBudget`
+      takes T(F) = max_p 1/(1 − a_p(F)/s_p) on F's own path, with the
+      steps B̄_p = (F − 1)·s_p, refusing when some a_p reaches s_p or Σ a_p
+      reaches 1 (listing the puzzles latest-opening first with their
+      a_p). The shares start from the run with no bonus and are iterated
+      to their fixed point s_p = a_p/Σ a on F*'s path, refusing on a
+      cycle. `levelFactor` takes T(k) = F*(k)^(1/(ℓ_max − 1)), refusing at
+      Rule B′'s ceiling, and reports k = 1 for a course without puzzles.
+      `ruleBPrime` checks Rule B′'s floor at the result. d above
       δ₋ is reported (O1 then fails for the reference). The file's header
       states how it reads the path. The inputs arrive with the content
       package (`coins` in `ContentPackage`): the planner simulator's

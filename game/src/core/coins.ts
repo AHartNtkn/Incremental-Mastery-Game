@@ -83,7 +83,7 @@ export function amplifier(mem: Memory, unit: string, t: number): number {
 }
 
 /** ∫ m dt from t0 to t1 for one unit, exactly: 1 while the review is not overdue (age ≤ S, so R ≥ TARGET), R / TARGET after. */
-function amplifierDays(mem: Memory, unit: string, t0: number, t1: number): number {
+export function amplifierDays(mem: Memory, unit: string, t0: number, t1: number): number {
   const u = mem[unit];
   if (!u) return 0;
   const a = t0 - u.last, b = t1 - u.last;

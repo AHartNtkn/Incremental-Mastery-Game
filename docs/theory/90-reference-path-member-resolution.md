@@ -1,7 +1,11 @@
 # 90. The reference member of the planner's class run
 
 **Status:** research (Claude, 2026-11-29; thread "Build the
-reference-path simulator run"); awaiting review. Governs: the reference
+reference-path simulator run"); awaiting review. Implemented by
+`game/tools/reference_path.ts` (tool `reference-path` in
+`procedure/owners.json`). On the stub course: Q = 100 (daySeed's period,
+no rotation period at the game's 15-minute budget), two lesson orders,
+50 starts each. Governs: the reference
 path of note 88 §4 (`ReferencePath` in `game/src/core/coin-schedule.ts`):
 which planner run it is and how it is read. Update this line and the index row when
 it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
@@ -148,8 +152,11 @@ above.
   `Model`, and plays each start's member: each day, `planDay` at the
   game's budget and seed, then `applyDay` on the all-pass path.
 - It refuses if, on any day of any start, the frontier is not empty and
-  the plan is not exactly one lesson. It names the start, the day, the
-  budget and the regime.
+  the plan does not hold exactly one lesson (reviews beside it do not
+  change the pace). It names the start, the day, the budget and the
+  regime. That one test covers §2's cases: a budget below a cost, or a
+  course without the course rule's shape, refuses only where it changes
+  the pace.
 - It refuses a DAG with puzzles or monuments (§3).
 - It writes the path as JSON in the shape of `ReferencePath`, with its
   provenance (the DAG, the inputs, Q).

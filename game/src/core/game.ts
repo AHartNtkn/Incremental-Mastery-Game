@@ -144,6 +144,9 @@ function sizeReviews(model: Model, st: SimState, nodes: Node[], reviews: number[
 /** A review's standard duration: its tree's longest execution (theory/44: τ = U). */
 export const reviewMinutes = (g: GameState, n: Node) => (g.day?.reviewTrees[n.id]?.cap ?? 1) * n.reviewMin;
 
+/** The planner's random seed for the day starting at lattice time t: t in thousandths of a day, kept in a small integer range. */
+export const daySeed = (t: number) => Math.floor(t * 1000) % 100000;
+
 function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameState {
   // The day is planned as of its start (local midnight), whenever the player
   // first opens it: the plan is then a function of the state and the day
@@ -152,7 +155,7 @@ function startDay(g: GameState, nodes: Node[], model: Model, key: string): GameS
   const budget = assumedBudget(g, key);
   const price = priceAt(rateOf(g.mem), meanLessonMin(nodes));
   const st = SimState.from(model, g.mem, t);
-  const plan = planDay(model, st, budget, Math.floor(t * 1000) % 100000);
+  const plan = planDay(model, st, budget, daySeed(t));
   const lessonMinutes = plan.actions.filter((a) => a.kind === "lesson").reduce((a, x) => a + model.lessonMin[x.node], 0);
   const sized = sizeReviews(model, st, nodes, plan.actions.filter((a) => a.kind === "review").map((a) => a.node), lessonMinutes, budget);
   const day: DayPlan = {
