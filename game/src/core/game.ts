@@ -345,7 +345,7 @@ const success = (n: Node): Outcome => ({ pass: true, units: Object.fromEntries(n
 /** Finish what is left of today's plan on the forecast path: the player collects the
  *  inspiration, does every pending research and builds the planner's lessons in its order,
  *  and every task succeeds. */
-function completeToday(g: GameState, nodes: Node[]): GameState {
+export function completeToday(g: GameState, nodes: Node[]): GameState {
   const byId = new Map(nodes.map((n) => [n.id, n]));
   let h: GameState = { ...g, purse: collect(g.purse) };
   for (const id of pendingReviews(h)) h = finishReview(h, byId.get(id)!, success(byId.get(id)!), nodes).g;
