@@ -127,20 +127,29 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
   // The instrument is drawn whole for the whole item: every template its step types use, whether or
   // not a step of it can be taken now, so the targets on screen never say what comes next. A
   // vocabulary's options are the step types' options, read once from the worked example's states.
+  // A step type whose steps all offer the same options has a vocabulary of its own (grade 4's signs,
+  // "the type's vocabulary"), drawn from the start; one whose steps offer different options poses
+  // each step's own (Book I's figure cases, "the option-chips of the step"), drawn only while that
+  // step is offered, since its options may name points the worked solution has not yet made.
   const item = session.item;
-  const { templates, vocab } = useMemo(() => {
+  const { templates, vocab, perStep } = useMemo(() => {
     const ts = [...new Set(cat.visible(item.palette).map((sp) => sp.template ?? ""))].filter(Boolean).sort();
     const v = new Map<string, Set<string>>();
+    const opts = new Map<string, Set<string>>(); // "<template> <kind>\n<step>" -> the step's options
     let st = item.givens(0);
     for (const step of item.script) {
       for (const o of cat.visible(item.palette).flatMap((sp) => (["vocabulary", "operands"].includes(lawOf(sp.template ?? "")?.drop?.among ?? "") ? sp.offers(st) : [])))
         { // a vocabulary per step type (its decision's options); one palette per template
           const t = cat.spec(o.kind).template!, k = lawOf(t)?.drop?.among === "vocabulary" ? `${t} ${o.kind}` : t;
           v.set(k, (v.get(k) ?? new Set()).add(String(o.args[1])));
+          if (k !== t) { const at = `${k}\n${String(o.args[0])}`; opts.set(at, (opts.get(at) ?? new Set()).add(String(o.args[1]))); }
         }
       st = cat.spec(step.move.kind).apply(st, step.move).state;
     }
-    return { templates: ts, vocab: v };
+    // the step types whose steps offer different options
+    const sets = new Map<string, Set<string>>();
+    for (const [at, os] of opts) { const k = at.slice(0, at.indexOf("\n")); sets.set(k, (sets.get(k) ?? new Set()).add([...os].sort().join("\n"))); }
+    return { templates: ts, vocab: v, perStep: new Set([...sets].filter(([, x]) => x.size > 1).map(([k]) => k)) };
   }, [item, cat]);
   const operands = (m: Move) => cat.spec(m.kind).operands?.(s, m) ?? [];
 
@@ -339,11 +348,14 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
       // the options of the step types this template poses now: public, the same whichever is right
       // one row of chips per step type, so that a decision's options are never mixed with another's
       const kinds = cat.visible(item.palette).filter((sp) => sp.template === t).map((sp) => sp.kind).sort();
-      return kinds.map((k) => (
-        <div key={`${t}:${k}`} className="chips">
-          {[...(vocab.get(`${t} ${k}`) ?? [])].sort().map((r) => <div key={r} className="chip" data-template={t} data-kind={k} data-response={r} onClick={(e) => (ordered || picked.length) && drop(e.currentTarget, picked)}>{face("option-chip", r)}</div>)}
-        </div>
-      ));
+      return kinds.map((k) => {
+        const rs = [...(perStep.has(`${t} ${k}`) ? new Set((byTemplate.get(t) ?? []).filter((o) => o.kind === k).map((o) => String(o.args[1]))) : vocab.get(`${t} ${k}`) ?? [])].sort();
+        return rs.length ? (
+          <div key={`${t}:${k}`} className="chips">
+            {rs.map((r) => <div key={r} className="chip" data-template={t} data-kind={k} data-response={r} onClick={(e) => (ordered || picked.length) && drop(e.currentTarget, picked)}>{face("option-chip", r)}</div>)}
+          </div>
+        ) : null;
+      }).filter((e): e is ReactElement => !!e);
     }
     if (law.drop.among === "operands") {
       // the palette, or the tool tray: the template's cards in the record's listed order, the same at

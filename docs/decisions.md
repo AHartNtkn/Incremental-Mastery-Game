@@ -3034,3 +3034,13 @@ objective has a source.
 **Why.** No text said which run of the planner is 'the fastest member'. Note 11 fixes the pace (λ₊ = 1 a day, δ₋ = 1 day) and the outcomes of the fastest member (all passes); the game fixes the budget of a member who follows its plan; the planner reads the calendar, so equally fast members differ by start day, and note 85's envelope is the one combination at or below each of them. Review 1 measured that the planner's model misses the inspiration price that holds the stub's member at day 1, so the member plays the game's loop. Reviews 1-2 of note 90 (docs/reviews/theory/90-reference-path-member-review-*.md). What it cannot enforce: the start hour (returns at the day start; review 1 measured hours 0, 6, 12, 18 alike), a faster member by 'study more', and puzzles until the content contract declares them.
 
 **Governs:** the reference path of note 88 §4; game/tools/reference_path.ts; stage game/reference-path
+
+## 2026-11-29. Previews are shot at the record's canvas; a step's own options show only at the step
+
+**Who:** Claude (item compiler builder)
+
+**What.** interfaces/scripts/preview.ts shoots every item at a 1280 x 720 CSS px viewport, the canvas both subjects' records publish (conventions.canvas), instead of 900 x 1200. In the renderer, a step type whose steps all offer the same options keeps them as the type's vocabulary, drawn from the start (grade 4's signs). A step type whose steps offer different options poses each step's own options (Book I's figure cases), drawn only while that step is offered.
+
+**Why.** Book I translate review 3 (content/euclid-book1/reviews/book1-translate-review-3.md) found two problems. At 900 px the canvas layout collapsed and the shelf stacked to about 4,450 px. Also 16 of 51 Book I decision commits name a point that the worked solution constructs later, so drawing their chips from the start showed part of the answer (note 15 §7.18 rule 7(c), rule 10, G13). The two records' laws read 'the option-chips of the type's vocabulary' (grade 4) and 'the option-chips of the step' (Book I). The renderer tells the two apart by the record's data, whether a type's steps offer the same options, and not by reading their prose.
+
+**Licenses:** `interfaces/scripts/preview.ts`
