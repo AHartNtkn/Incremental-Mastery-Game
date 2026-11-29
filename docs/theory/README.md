@@ -140,7 +140,7 @@ Next free number: **91**.
 | [84](84-coin-investment-ceiling-resolution.md) | Claude's research | Prop. 1 used by note 85; rest superseded by note 85 | Gating of coin investments against goals, opening prices and the goal ladder ratio (refines note 82) |
 | [85](85-coin-parameters-from-the-balance-objective-resolution.md) | Claude's research | Applied (review 5 passed; decision 2026-11-26) | Puzzle bonus form; per-building coin price schedule, knowledge thresholds of coin items, session gaps |
 | [88](88-puzzle-budget-and-monument-sizes-resolution.md) | Claude's research | Applied in part (reviews 4–5, 7, 8, 10 and 12 passed; §§4–4d adopted 2026-11-27) | Rule B's budget and split, the level factor k, monument sizes D_j (note 85) |
-| [90](90-reference-path-member-resolution.md) | Claude's research | In progress | the reference path of note 88 §4 (ReferencePath in game/src/core/coin-schedule.ts): which planner run it is and how it is read |
+| [90](90-reference-path-member-resolution.md) | Claude's research | Rule (decision 2026-11-29, review 2 passed) | the reference path of note 88 §4 (ReferencePath in game/src/core/coin-schedule.ts): which planner run it is and how it is read |
 
 ## Other files
 

@@ -1,11 +1,11 @@
 # 90. The reference member of the planner's class run
 
-**Status:** research (Claude, 2026-11-29; thread "Build the
-reference-path simulator run"); review 1 failed (F1: the planner's model has no inspiration, and on the
+**Status:** rule (decision 2026-11-29 "The reference path is the envelope of the fastest member playing the game's loop (note 90)"; review 2 passed). Research by Claude, 2026-11-29, thread "Build the
+reference-path simulator run"; review 1 failed (F1: the planner's model has no inspiration, and on the
 stub the lesson's price holds the fastest member back on day 1;
 `docs/reviews/theory/90-reference-path-member-review-1.md`); amended
 2026-11-29: the member plays the game's own loop (§1 "Amended after
-review 1", Rule R); awaiting review 2. Implemented by
+review 1", Rule R); review 2 passed (`docs/reviews/theory/90-reference-path-member-review-2.md`). Implemented by
 `game/tools/reference_path.ts` (tool `reference-path` in
 `procedure/owners.json`). On the stub course: Q = 100 (daySeed's period,
 no rotation period at the game's 15-minute budget); every start is held
