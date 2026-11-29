@@ -3014,3 +3014,13 @@ objective has a source.
 **Governs:** note 85; note 88 §4; note 90
 
 **Licenses:** `game/pipeline.json`
+
+## 2026-11-29. Book I types stage: tool review 2 answered (a frame read from the visible points, the suppose drag row, tools on distinct points)
+
+**Who:** the book1-translate builder, on tool review 2 (R2-1, R2-2) and the item compiler's report of same-point tool pairs
+
+**What.** The figure's frame at a commit is the box of the points visible at that commit, widened on each side by a quarter of its larger extent (PAD = 0.25 in tools/translate.py); place-on offers only places inside it and is ineligible where none makes the step. The supposition records a drag row as ineligible with its reason. A tool takes two distinct points, so its m is 3·n·(n−1). Published in content/euclid-book1/TRANSLATE.md §1.
+
+**Why.** The earlier frame was the box of every point the worked solutions draw, so the layout depended on the hidden answer (note 15 §7.18 rule 10). Rerun: no commit lost its place-on candidate; the tool rows' least m fell (27→18, 48→36) and e moved by at most 0.074. Same-point tool pairs make no object, so counting them inflated m.
+
+**Governs:** content/euclid-book1/procedure/tools/translate.py frame_of, places, counts

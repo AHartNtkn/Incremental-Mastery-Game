@@ -162,21 +162,25 @@ def enabled_acts(methods, done):
     return out
 
 
-def frame_of(q):
-    """The box of every point the problem's worked solutions draw (the renderer fits the figure to it)."""
-    pts = [tuple(v["at"]) for v in q["givens"].values() if P.is_point(v)]
+PAD = 0.25                     # the frame's margin, a fraction of the visible points' larger extent (TRANSLATE.md §1)
 
-    def w(steps):
-        for st in steps:
-            if P.is_point(st.get("result")):
-                pts.append(tuple(st["result"]["at"]))
-            w(st.get("expansion") or [])
-    for t in q["traces"]:
-        w(t["steps"])
+
+def frame_of(pts):
+    """The frame at a commit (tool review 2, R2-1): the box of the points visible at the commit, widened on
+    each side by PAD of its larger extent. It reads only what the player sees, never a trace's later points;
+    no point visible, or all at one spot: the unit square about them."""
     if not pts:
-        return (0.0, 0.0, 1.0, 1.0)              # no point drawn: the unit square
+        return (-0.5, -0.5, 0.5, 0.5)
     xs, ys = [p[0] for p in pts], [p[1] for p in pts]
-    return (min(xs), min(ys), max(xs), max(ys))
+    w = max(max(xs) - min(xs), max(ys) - min(ys))
+    if w < 1e-9:
+        return (xs[0] - 0.5, ys[0] - 0.5, xs[0] + 0.5, ys[0] + 0.5)
+    return (min(xs) - PAD * w, min(ys) - PAD * w, max(xs) + PAD * w, max(ys) + PAD * w)
+
+
+def in_frame(p, frame, tol=1e-9):
+    x0, y0, x1, y1 = frame
+    return x0 - tol <= p[0] <= x1 + tol and y0 - tol <= p[1] <= y1 + tol
 
 
 def contexts(problems, fams):
@@ -187,7 +191,6 @@ def contexts(problems, fams):
     for q in problems:
         fam = fams[q["family"]]
         palette = M.palette_of(fam)
-        frame = frame_of(q)
         flats = [list(M.walk(t["steps"], q["givens"])) for t in q["traces"]]
         top = [scopes_of(f).get(0, []) for f in flats]
         for ti, flat in enumerate(flats):
@@ -215,7 +218,8 @@ def contexts(problems, fams):
                     en = enabled_acts(top if scope == 0 else [rows], done)
                     en.pop(rows[k][2], None)
                     ctx = {"problem": q["id"], "trace": ti, "scope": scope, "vals": vals, "palette": palette,
-                           "pts": dict(a["pt"]), "objs": list(a["obj"]), "facts": list(a["fact"]), "frame": frame,
+                           "pts": dict(a["pt"]), "objs": list(a["obj"]), "facts": list(a["fact"]),
+                           "frame": frame_of([tuple(p["at"]) for p in a["pt"].values()]),
                            "known": (dict(m), copy.deepcopy(lines)) if scope == 0 else None, "pars": list(pars),
                            "enabled": list(en.values())}
                     rule = "suppose" if st.get("kind") == "suppose" else st["rule"]
@@ -373,9 +377,9 @@ def bindings(st, ctx):
 
 
 def scale_of(ctx):
-    """CSS px per unit: the problem's frame fitted into the square region, with a tenth left at each side."""
+    """CSS px per unit: the commit's frame (its margin included) fitted into the square region."""
     x0, y0, x1, y1 = ctx["frame"]
-    return REGION * 0.8 / max(x1 - x0, y1 - y0, 1e-9)
+    return REGION / max(x1 - x0, y1 - y0, 1e-9)
 
 
 def objects(ctx):
@@ -390,11 +394,11 @@ def objects(ctx):
 
 def places(ctx):
     """The places of place-on (TRANSLATE.md §1): along every drawn object at the hit target's spacing, a ray
-    to the edge of the frame the figure is drawn in, and every crossing of two drawn objects (straight or
-    circular). Each place is (x, y) in the figure's units."""
+    to the edge of the commit's frame, and every crossing of two drawn objects (straight or circular); only
+    places inside the frame (tool review 2, R2-1). Each place is (x, y) in the figure's units."""
     s = scale_of(ctx)
     x0, y0, x1, y1 = ctx["frame"]
-    pad = 0.125 * max(x1 - x0, y1 - y0)
+    pad = 0.0
     step = TARGET / s
     out = []
     for kind, p0, p1 in objects(ctx):
@@ -408,7 +412,7 @@ def places(ctx):
             continue
         ux, uy = (p1[0] - p0[0]) / L, (p1[1] - p0[1]) / L
         reach = L
-        if kind == "ray":            # to the edge of the padded frame
+        if kind == "ray":            # to the edge of the frame
             ts = []
             for c, u, lo, hi in ((p0[0], ux, x0 - pad, x1 + pad), (p0[1], uy, y0 - pad, y1 + pad)):
                 if abs(u) > 1e-12:
@@ -420,7 +424,7 @@ def places(ctx):
     seen, uniq = set(), []
     for p in out + crossings(ctx):
         k = (round(p[0], 9), round(p[1], 9))
-        if k not in seen:
+        if k not in seen and in_frame(p, ctx["frame"]):
             seen.add(k)
             uniq.append(p)
     return uniq
@@ -549,7 +553,10 @@ def counts(rule, st, ctx):
     if rule == "suppose":
         # the supposition is a statement the learner frames (it is not the contrary of a card: the bank
         # supposes two different things from one card), so it is typed (tool review 1, F4)
-        return [("fact-field", "entry", fact_language(ctx), 1 + others(ctx, "fact-field", one))]
+        return [("fact-field", "entry", fact_language(ctx), 1 + others(ctx, "fact-field", one)),
+                ("suppose-drag", "drag", None, "no card's contrary is what is supposed: the bank supposes two different "
+                                               "things from one card, so no drag offers the supposition (tool review 1, F4; "
+                                               "tool review 2, R2-2)")]
     prod = P.PRODUCTIONS[rule]
     g = prod.get("gesture")
     if g:
@@ -557,13 +564,14 @@ def counts(rule, st, ctx):
         n = len(ctx["pts"])
         if t == "tool":
             pair = lambda o, v: 2 if o["rule"] == "g.join" else 1
-            return [(t, "drag", len(TOOLS) * n * n, pair(st, None) + others(ctx, t, pair))]
+            return [(t, "drag", len(TOOLS) * n * (n - 1), pair(st, None) + others(ctx, t, pair))]
         if t == "state":
             k = len(ctx["facts"])
             return [(t, "drag", min(STATE_CAP, 2 ** k - 1), 1 + others(ctx, t, one))]
         pc = place_counts(st, ctx)
-        return [(t, "drag", pc[0], pc[1]) if pc else (t, "drag", None, "no place the template offers makes the step "
-                                                                      "(rule 9's coverage; tool review 1, F3)")]
+        return [(t, "drag", pc[0], pc[1]) if pc else (t, "drag", None, "no place the template offers makes the step, "
+                                                                      "within the commit's frame (rule 9's coverage; tool "
+                                                                      "review 1, F3; tool review 2, R2-1)")]
     m, a, at = cite_counts(st, ctx)
     ctx["at_binding"] = at
     a += others(ctx, "cite", lambda o, v: count_orderings(v))
@@ -687,7 +695,7 @@ def responses(tpl, rule, st, ctx, m):
         names = sorted(ctx["pts"])
         ins = [v["pt"] for v in ctx["vals"] if P.is_point(v)]
         tool = P.PRODUCTIONS[rule]["gesture"]
-        listed = [f"{g}:{x}>{y}" for g in TOOLS for x in names for y in names]
+        listed = [f"{g}:{x}>{y}" for g in TOOLS for x in names for y in names if x != y]
         return listed, m, f"{tool}:{ins[0]}>{ins[1]}"
     if tpl == "place-on":
         ps = places(ctx)

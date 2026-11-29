@@ -54,7 +54,7 @@ effect). Each is a predicate on carriers (note 69 §5):
 
 | Template | Pick | Drop | Responses m |
 |---|---|---|---|
-| tool | one tool-card of the tray | the operand group the player has selected (two points, in order) | 3 tools × ordered pairs of visible points |
+| tool | one tool-card of the tray | the operand group the player has selected (two points, in order) | 3 tools × ordered pairs of distinct visible points |
 | place-on | a point-maker from the tray | a place on a drawn line or circle, or a crossing of two | crossings and the line's free places, at the snap's resolution |
 | cite | one proposition-card of the palette | the operand group the player has selected on the figure and the cards, in the order selected | palette cards × legal ordered bindings to the card's ports |
 | option-drop | the operand group the player has selected | one option-chip of the step | legal bindings × options |
@@ -63,10 +63,16 @@ effect). Each is a predicate on carriers (note 69 §5):
 The base gestures take these templates by the gesture they name: join, produce
 and circle take tool (the tool says which gesture: one drop of a point on
 another could not, item compiler, 2026-11-27); point and mark take place-on;
-state takes state. A join's two orders are the same act. A ray reaches the
-edge of the frame the figure is drawn in (every point the worked solutions
-draw), and the crossings are those of every two drawn objects, straight or
-circular.
+state takes state. A tool takes two distinct points, and a join's two orders are the same act.
+
+**The frame** (tool review 2, R2-1). At each commit the figure is drawn in
+the box of the points visible at that commit, widened on each side by a
+quarter of its larger extent, and fitted to the figure's square region. It
+reads only what the player sees, never a point the worked solutions draw
+later, so the figure grows as points are made. A place of place-on lies in
+that frame: a ray reaches its edge, and the crossings are those of every two
+drawn objects, straight or circular, that fall inside it. Where no place in
+the frame makes the step, place-on is ineligible there.
 
 **Field templates** (typed, committed with enter):
 
@@ -75,7 +81,9 @@ circular.
   relation words of the productions' facts). A supposition is typed here:
   the bank supposes two different things from one card, so what is
   supposed is a statement the learner frames, not the contrary of a card
-  (tool review 1, F4).
+  (tool review 1, F4). No drag offers a supposition: the
+  types record carries that row as ineligible, with this reason (tool
+  review 2, R2-2).
 
 **Selecting an operand group.** Clicking a point, line, angle-mark or card
 appends it to the group, in order, and a carrier may be appended more than
