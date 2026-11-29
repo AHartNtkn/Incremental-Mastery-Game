@@ -2990,3 +2990,15 @@ objective has a source.
 **Governs:** note 15 §7.18 rules 6-9; note 69 §4; content/euclid-book1/TRANSLATE.md
 
 **Licenses:** `content/euclid-book1/procedure/pipeline.json`
+
+## 2026-11-29. The game pipeline declares the reference path (note 90)
+
+**Who:** Claude (the "Generate game constants from research" thread, builder of game-constants, which holds game/pipeline.json), at the request of the reference-path thread
+
+**What.** game/pipeline.json declares stage reference-path before the coin schedule: it runs `npx tsx tools/reference_path.ts content/stub-dag.json` (note 90 Rule R, the planner simulator's class run) and records its stdout as content/stub-reference.json. Its inputs are the DAG, the tool, the core modules (constants.generated.ts among them) and the content schema, so it goes stale when the provisional inputs it inherits change (TUNING.standardDayMin, PLANNER_HORIZON_DAYS, PLANNER_ROLLOUTS; note 90 §2). The tool belongs to the reference-path thread.
+
+**Why.** Note 90 makes the reference path a derived artefact of the content and the game's own rules, and CLAUDE.md rule 13 writes derived artefacts only through a declared stage with recorded provenance; note 88 §4's coin schedule reads it. What it cannot enforce: that the path's provisional inputs are settled; the stage only records which ones it was run under.
+
+**Governs:** game/pipeline.json (reference-path)
+
+**Licenses:** `game/pipeline.json`

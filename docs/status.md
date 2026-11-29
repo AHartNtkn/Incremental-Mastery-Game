@@ -7,7 +7,7 @@ Generated; CLAUDE.md 'Status of the work' links here and `python3 procedure/pipe
 Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
 
 - **euclid-book1:** · sample, ✓ trace, ✓ split-anchor, ✓ check, ✓ types, ✓ sweep, · translate, · interfaces, · dag. Reviews: trace-review: covers the current outputs.
-- **game:** ✓ constants, ✓ literals. Reviews: constants-review: covers the current outputs.
+- **game:** ✓ constants, ✓ reference-path, ✓ literals. Reviews: constants-review: covers the current outputs.
 - **grade4:** · sample, ✓ trace, ✓ check, ✓ types, ○ certify, ○ record, ○ check-translate, ○ interfaces, ○ gates, ○ durations, ○ dag. Reviews: trace-review: none recorded; translation-review: none recorded; item-review: none recorded.
 - **research:** ✓ 49-course-bounds, ✓ exponential, ✓ euclid-line-riders, ✓ fsrs, ✓ fsrs-average-gain, ✓ fsrs-average-gain-upper, ✓ fsrs-average-secants, ✓ fsrs-gain-comparison, ✓ fsrs-high-price, ✓ fsrs-stability-band, ✓ fsrs-stopped-comparison.
 
@@ -27,7 +27,8 @@ Tools (procedure/owners.json):
 - `dag-builder`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-review-3.md).
 - `durations`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-and-durations-review-1.md).
 - `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `game-constants`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `game-constants`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-constants-review-13.md): ['game/pipeline.json'].
+- `reference-path`: partial; builder assigned, reviewer assigned; no review recorded.
 - `game-ui`: partial; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `game`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/game-review-18.md).
 
