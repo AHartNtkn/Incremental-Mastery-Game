@@ -20,7 +20,7 @@ Tools (procedure/owners.json):
 - `procedure-p`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `grade4-tools`: partial; builder assigned, reviewer none; no review recorded.
 - `book1-tools`: partial; builder assigned, reviewer none; no review recorded.
-- `book1-translate`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/book1-translate-review-2.md).
+- `book1-translate`: partial; builder assigned, reviewer assigned; last verdict fail (content/euclid-book1/reviews/book1-translate-review-3.md).
 - `item-compiler`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/item-compiler-and-gates-review-3.md).
 - `session`: partial; builder assigned, reviewer none; no review recorded.
 - `gates`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/item-compiler-and-gates-review-3.md).
