@@ -2,7 +2,7 @@
 // independent oracle: a closed form worked by hand for a path simple enough to solve, or the defining
 // equations and inequalities checked directly on the result.
 import { describe, expect, it } from "vitest";
-import { coinSchedule, innerBudget, leastSufficient, leaveOneOut, levelFactor, puzzleOpenings, referenceRun, ruleBPrime, spacing, type ReferencePath, type ReferenceRun } from "./coin-schedule";
+import { coinSchedule, innerBudget, leastSufficient, leaveOneOut, levelFactor, monumentRefusal, puzzleOpenings, referenceRun, ruleBPrime, spacing, type ReferencePath, type ReferenceRun } from "./coin-schedule";
 import { COIN_BASE_PRODUCTION as u, COIN_GATE_LEAD_DAYS as h, COIN_RETURN_DAYS as dm } from "./constants.generated";
 
 const K = 1.5; // a test input to the reference run, not a value of k
@@ -76,26 +76,50 @@ describe("the spacing d (note 88 §4b)", () => {
   }, SLOW);
 });
 
-describe("Rule M′ (note 88 §4c)", () => {
+describe("Rule M″ (note 88 §4c)", () => {
   const withMon: ReferencePath = { ...town, monuments: [{ id: "w", opens: 20 }], puzzles: [{ id: "p", opens: 0 }, { id: "q", monument: "w" }] };
+  // base production at the start of return j, from the levels held after return j − 1: u·m̄·Σ k^(ℓ−1)
+  const baseAt = (run: ReferenceRun, j: number) => u * withMon.returns[j].mbar * run.returns[j - 1].levels.filter((l) => l > 0).reduce((x, l) => x + Math.pow(K, l - 1), 0);
 
-  it("opens each monument free at the return its puzzle's units are learned, and its puzzle with it", () => {
+  it("prices a monument at its opening at C_j, the base production over the return after it, and the reference saves for it", () => {
+    const d = dm / 4;
+    const run = referenceRun(withMon, K, {}, d, LMAX);
+    expect(run.monumentAt.w.price).toBeCloseTo(baseAt(run, 20) * dm, 9);
+    expect(run.monumentAt.w.F).toBe(1); // no bonus in this run
+    expect(run.monumentAt.w.level).toBeCloseTo(d * baseAt(run, 20), 9);
+    const bought = run.monumentBought.w;
+    expect(bought).toBeGreaterThanOrEqual(20 * dm);
+    expect(puzzleOpenings(withMon, run).q).toBe(bought);
+    // while saving, nothing that costs coins is bought: levels held stay as they were at the opening
+    for (let j = 20; j * dm < bought; j++) expect(run.returns[j].levels).toEqual(run.returns[19].levels);
+  });
+
+  it("accepts a monument bought within one return whose level costs less than its price", () => {
+    const run = referenceRun(withMon, K, {}, dm / 4, LMAX);
+    expect(run.monumentBought.w).toBeLessThanOrEqual(20 * dm + dm);
+    expect(() => monumentRefusal(withMon, run, dm / 4)).not.toThrow();
+  });
+
+  it("refuses, naming d, F_ref and the monument, when the level due at the opening costs C_j or more", () => {
     const run = referenceRun(withMon, K, {}, dm, LMAX);
-    expect(run.monumentBought.w).toBe(20 * dm);
-    expect(puzzleOpenings(withMon, run).q).toBe(20 * dm);
-    // free: the coins are those of the same town with no monument
-    const plain = referenceRun({ ...withMon, monuments: [], puzzles: [{ id: "p", opens: 0 }] }, K, {}, dm, LMAX);
-    expect(run.returns.map((r) => r.coins)).toEqual(plain.returns.map((r) => r.coins));
-  }, SLOW);
+    expect(run.monumentAt.w.level).toBeGreaterThanOrEqual(run.monumentAt.w.price);
+    expect(() => monumentRefusal(withMon, run, dm)).toThrow(/monument w: .*d = 1, F_ref = 1\)/);
+  });
+
+  it("refuses a monument the reference buys more than one return after its opening", () => {
+    const run = referenceRun(withMon, K, {}, dm / 4, LMAX);
+    const late = { ...run, monumentBought: { w: 20 * dm + dm + dm } };
+    expect(() => monumentRefusal(withMon, late, dm / 4)).toThrow(/after one return/);
+  });
 
   it("refuses a monument that opens after completion", () => {
     expect(() => referenceRun({ ...town, monuments: [{ id: "w", opens: town.returns.length - 1 }] }, K, {}, dm, LMAX)).toThrow(/after completion/);
-  }, SLOW);
+  });
 
-  it("gives a schedule for a course whose monument opens early (game review 18 F1)", () => {
-    const s = coinSchedule({ path: { ...withMon, monuments: [{ id: "w", opens: 3 }] }, levels: LMAX });
-    expect(s.missing).toEqual([]);
-    expect(s.levels).toHaveLength(LMAX);
+  it("refuses the test town's schedule: its d·F_ref(o_j) is above δ₋", () => {
+    const s = coinSchedule({ path: withMon, levels: LMAX });
+    expect(s.levels).toHaveLength(1);
+    expect(s.missing[0]).toMatch(/^monument w: .*\(d = [\d.]+, F_ref = [\d.]+\)/);
   }, SLOW);
 });
 
@@ -110,7 +134,7 @@ describe("the budget (note 88 §4a (b))", () => {
     }
   }, SLOW);
 
-  it("F* is the least F ≥ 1 with F ≥ Φ(F) on F's own path, and the steps B̄_p = c·a_p·F* sum to F* − 1", () => {
+  it("F* is the least F ≥ 1 with F ≥ Φ(F) on F's own path, and the steps B̄_p = (F* − 1)·s_p sum to F* − 1", () => {
     const inner = innerBudget(town, K, LMAX);
     const phi = (run: ReferenceRun) => 1 / (1 - Object.values(leaveOneOut(town, run, puzzleOpenings(town, run))).reduce((x, y) => x + y, 0));
     expect(inner.F).toBeGreaterThan(1);
@@ -120,6 +144,15 @@ describe("the budget (note 88 §4a (b))", () => {
     expect(below).toBeLessThan(phi(spacing(town, K, { p: below - 1 }, LMAX).run));
     const s = townSchedule();
     expect(Object.values(s.bonuses).reduce((x, y) => x + y, 0)).toBeCloseTo(s.budget! - 1, 12);
+  }, SLOW);
+
+  it("with two puzzles, settles the shares at a_p/Σa on F*'s own path, and every puzzle meets (b): B̄_p ≥ a_p·F*", () => {
+    const two: ReferencePath = { ...town, puzzles: [{ id: "p", opens: 0 }, { id: "q", opens: 10 }] };
+    const inner = innerBudget(two, K, LMAX);
+    const a = leaveOneOut(two, inner.run, puzzleOpenings(two, inner.run));
+    const sum = a.p + a.q;
+    expect(inner.shares).toEqual({ p: a.p / sum, q: a.q / sum });
+    for (const p of ["p", "q"] as const) expect((inner.F - 1) * inner.shares[p]).toBeGreaterThanOrEqual(a[p] * inner.F * (1 - 1e-12));
   }, SLOW);
 
   it("refuses while the puzzles' shares reach 1, naming every puzzle latest-opening first", () => {
@@ -180,7 +213,7 @@ describe("the level factor (note 88 §4 (c), §4b)", () => {
 
 describe("Rule B′", () => {
   const run = (shares: number[]): ReferenceRun => ({
-    prices: [], times: [], monumentBought: {}, finish: Infinity,
+    prices: [], times: [], monumentBought: {}, monumentAt: {}, finish: Infinity,
     returns: shares.map((s, j) => ({ t: j, income: 1, base: 1, puzzles: 0, coins: 0, shareMax: s, levels: [] })),
   });
 
