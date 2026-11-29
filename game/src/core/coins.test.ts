@@ -7,7 +7,7 @@ import {
   accrue, buildingIncome, buyItem, canBuy, coinsShown, collectKnowledge, income, maxLevel, newCoins, price, setCoinSchedule, startKnowledge, threshold, unlocked, type Coins,
 } from "./coins";
 import { coinSchedule, referenceRun, ruleS, type CoinSchedule, type ReferencePath } from "./coin-schedule";
-import { COIN_BASE_PRODUCTION } from "./constants.generated";
+import { COIN_BASE_PRODUCTION, COIN_RETURN_DAYS } from "./constants.generated";
 import { DAY_MS, finishLesson, finishReview, newGame, type GameState } from "./game";
 import { normalize } from "../content/schema";
 import { STUB } from "../content/stub";
@@ -21,7 +21,7 @@ const built = () => true;
 const K = 1.5;
 const MAX_LEVEL = 8;
 const path: ReferencePath = { returns: Array.from({ length: MAX_LEVEL }, (_, j) => ({ mbar: 1, L: j })), buildings: [{ id: n.id, at: 0 }], monuments: [], puzzles: [] };
-const fixture = (): CoinSchedule => ({ levels: ruleS(path, referenceRun(path, K, {})), k: K, monuments: {}, bonuses: {}, notes: [], missing: [] });
+const fixture = (): CoinSchedule => ({ levels: ruleS(path, referenceRun(path, K, {}, COIN_RETURN_DAYS, MAX_LEVEL)), k: K, bonuses: {}, notes: [], missing: [] });
 beforeAll(() => setCoinSchedule(fixture()));
 
 /** Midpoint rule with many cells: the oracle for an integral over [a, b]. */
@@ -49,6 +49,14 @@ describe("coin production", () => {
       const b = buildingIncome({ ...newCoins(0), levels: { [n.id]: l + 1 } }, mem, n, 2);
       expect(b / a).toBeCloseTo(K, 12);
     }
+  });
+
+  it("produces at the schedule's top level for levels a town holds beyond it, e.g. after the schedule refuses (game review 18 F2)", () => {
+    const mem: Memory = { [n.unit]: { s: S0, last: 1 } };
+    const c: Coins = { ...newCoins(0), levels: { [n.id]: 7 } };
+    setCoinSchedule(coinSchedule({}));
+    expect(buildingIncome(c, mem, n, 2)).toBe(buildingIncome({ ...c, levels: { [n.id]: 1 } }, mem, n, 2));
+    setCoinSchedule(fixture());
   });
 });
 

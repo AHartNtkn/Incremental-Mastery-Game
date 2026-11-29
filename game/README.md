@@ -205,32 +205,49 @@ These fill gaps no decision covers yet. None is settled design.
       integral (`nodeDayFlat` in `src/core/value.ts`), collected at the
       day stamp of a practice of any of its units.
     - *Computed, never typed* (Anthony, 2026-11-26 23:08; decisions
-      2026-11-26 and 2026-11-27 on coins, note 88 §4). One function per
-      step in `src/core/coin-schedule.ts` takes the reference path as
+      2026-11-26 and 2026-11-27 on coins, note 88 §§4–4b). One function
+      per step in `src/core/coin-schedule.ts` takes the reference path as
       data. `referenceRun` plays the reference town's purchases with every
-      open puzzle at the curated best (Rules S and M, prices including
-      F_ref). `ruleS` gives p(ℓ) = δ₋·Y_ref(t_ℓ), τ(ℓ) = L_ref(t_ℓ − δ₊)
-      and ℓ_max. `leaveOneOut` gives a_p = h/(I_p + h) with h = δ₊.
-      `innerBudget` iterates F = 1/(1 − Σ a_p) from 1 until it stops
-      changing, refusing if it falls or Σ a_p reaches 1 (listing the
-      puzzles latest-opening first). `levelFactor` finds the least k with
-      k ≥ F*(k)^(1/(ℓ_max − 1)) without a grid, stepping to ℓ_max's
-      breakpoints by bisection to adjacent doubles, and reports the
-      log-share gap and k = 1 for a course without puzzles. `ruleBPrime`
-      checks Rule B′'s floor at the result. B̄_p = a_p·F_max. The file's
-      header states how it reads the path (returns δ₋ apart, the mean
-      amplifier m̄, cheapest level first, saving for monuments in the
-      order they open, Φ's split from the previous iterate). The inputs
-      arrive with the content package (`coins` in `ContentPackage`): the
-      planner simulator's reference path and the monument sizes D_j; δ₋
-      and δ₊ are sourced constants. Neither input exists yet: there is no
-      simulator run, and D_j is open (note 88 §2). Until both exist, or
-      while the calculation refuses, `coinSchedule` offers level 1 alone,
-      which Rule S prices without any input (due before any income, so
-      p(1) = 0, and at t₁ = 0, before δ₊, so τ(1) = 0), and lists what is
-      missing or why it refused. While ℓ_max = 1 the game shows no coin
-      side (`coinsShown`): with every workshop open the total would grow
-      with nothing to spend it on (game-ui review 12).
+      open puzzle at the curated best (Rules S and M, prices p(ℓ) =
+      d·Y_ref(t_ℓ) including F_ref, up to ℓ_max). `spacing` finds d, the
+      largest at which the reference has bought every level by t_c + δ₋,
+      by bisection in log d to adjacent doubles, refusing if finish times
+      are not ordered as d. `ruleS` gives the prices and the gates τ(ℓ) =
+      L_ref(t_ℓ − δ₊). `leaveOneOut` gives a_p = (δ₊ − δ₋)/(I_p + δ₊).
+      Monuments (note 88 §4c, Rule M′, on the reading "no role but the
+      place") hold one puzzle each, cost nothing and open with their
+      puzzle at the first return after its units are learned. Both steps
+      take the least sufficient value (§4d, `leastSufficient`): the least v ≥ 1 with
+      v ≥ T(v), bracketed by iterating v ← T(v) from 1 until it meets the
+      requirement and bisected in log v to adjacent doubles, refusing if
+      the iterates neither meet it nor rise or the evaluations change sign
+      more than once, and reporting a jump. `innerBudget` takes
+      T(F) = 1/(1 − Σ a_p) on F's own path (the steps split F − 1 in the
+      shares of the a_p with no bonus), refusing when Σ a_p reaches 1
+      (listing the puzzles latest-opening first with their a_p);
+      `levelFactor` takes T(k) = F*(k)^(1/(ℓ_max − 1)), refusing at Rule
+      B′'s ceiling, and reports k = 1 for a course without puzzles.
+      `ruleBPrime` checks Rule B′'s floor at the result. B̄_p = c·a_p·F*
+      with c = (F* − 1)/(F*·Σ a_p), so the steps sum to F* − 1; d above
+      δ₋ is reported (O1 then fails for the reference). The file's header
+      states how it reads the path. The inputs arrive with the content
+      package (`coins` in `ContentPackage`): the planner simulator's
+      reference path through t_c + δ₋ and ℓ_max (authored with the
+      flourishes, about a dozen); δ₋ and δ₊ are sourced constants. None exists yet. Until all do, or while the
+      calculation refuses, `coinSchedule` offers level 1 alone, which Rule
+      S prices without any input (due before any income, so p(1) = 0, and
+      at t₁ = 0, before δ₊, so τ(1) = 0), and lists what is missing or why
+      it refused. A town keeps its levels when content grows (rule 15);
+      levels beyond the schedule in force produce at its top level, so a
+      refused schedule never blanks the game (game review 18 F2). While
+      ℓ_max = 1 the game shows no coin side
+      (`coinsShown`): with every workshop open the total would grow with
+      nothing to spend it on (game-ui review 12).
+    - *Picking flourishes* (Anthony, 2026-11-27 00:36). A level is a count.
+      Past the opening, each building offers every flourish of its set not
+      yet bought, all at the next level's price; the player picks which,
+      in any order (`looks` in the save holds the order for the town's
+      look; price and production depend only on the count).
     - *What the player sees.* A coin over a building marks a next level
       that is open and affordable now (principle 13). A level's button shows its price, what it
       adds to production an hour, and when it can be bought: the wait for

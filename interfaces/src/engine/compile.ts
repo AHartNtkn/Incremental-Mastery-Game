@@ -79,6 +79,10 @@ export interface TemplateKit {
    *  absent, a response is its own product. A response is right exactly when its product is the
    *  step's result. */
   product?(template: string, step: CompiledStep, response: string, at: StepAt): string | undefined;
+  /** The words a carrier of a published template shows for a value (Book I's fact-cards and
+   *  proposition-cards, TRANSLATE.md §1 "in Book I's words"); undefined, or no face at all, and the
+   *  renderer shows the value plainly. The subject writes it: the renderer holds no subject words. */
+  face?(carrier: string, value: unknown): string | undefined;
 }
 
 export type CState = {
@@ -395,6 +399,7 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     goalLeaves: Math.max(...methods.map(leaves)),
     script: scriptOf(methods[0]),
     display,
+    ...(kit.face ? { face: kit.face } : {}),
     ...(chart ? { layout: { chart, tray: fam?.tray?.map(canon) }, cellOf: (key: string) => { const c = cellOfSig.get(sigOfKey.get(key) ?? ""); return c?.startsWith("row:") ? undefined : c; } } : {}),
     // the future of a state depends only on the accepted commits: refused ones make no product
     refusedCap: opts.refusedCap,
