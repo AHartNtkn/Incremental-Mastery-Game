@@ -2956,3 +2956,15 @@ objective has a source.
 **Governs:** note 15 §7.18; note 69 §§4-5
 
 **Licenses:** `content/euclid-book1/procedure/pipeline.json`
+
+## 2026-11-27. Book I: a named figure whose centre the methods construct is read at half the bend (note 83's question left to translate)
+
+**Who:** Build teaching interfaces for each skill (Book I translate builder)
+
+**What.** A family may declare that its methods construct its named figure's centre (families.json figure.centre). The box then reads the named figure's corner triples at half the bend (productions.py declared_relations). bisect_parallelogram_from_point declares it. Recorded in content/euclid-book1/TRANSLATE.md §4.
+
+**Why.** Note 83 left one question to the translate stage: a reading of two points, one the midpoint of two others, is that pair's coincidence at half its measure. The instrument (TRANSLATE.md §1) guarantees legibility only at the margin, and the learner sees the midpoint at half the pair's distance, so the half measure must clear it. Measured (W1): the sweep failed 8 of 7,500 grid draws on bisect_parallelogram_from_point, every one with the named figure between 1° and 2° from a collapse, at readings through the centre O or the line through it. With the declaration the box leaves those draws out and the family's sweep has no failure; the stored problem's least relation measure is 7.8°. The old code read the stop at the full bend, which admitted figures whose centre readings fall within the margin.
+
+**Governs:** note 83; content/euclid-book1/TRANSLATE.md §4
+
+**Licenses:** `content/euclid-book1/procedure/productions.py`

@@ -407,7 +407,10 @@ def declared_relations(givens, fam):
     "on": a point and the two named points of a line it is put on), by the
     point's gap; then each corner of the named figure with its neighbours
     and each declared collapse, by the bend, read with the points the
-    statement constructs on their lines ("figure" "on_lines", note 83 R2)."""
+    statement constructs on their lines ("figure" "on_lines", note 83 R2).
+    Where the family declares that its methods construct the named figure's
+    centre ("figure" "centre"), the named figure's corners are read at half
+    the bend (TRANSLATE.md §4)."""
     given = {k for k, v in givens.items() if is_point(v)}
     ren = _given_names(fam, given)
     nm = lambda c: ren.get(c, c)
@@ -424,6 +427,7 @@ def declared_relations(givens, fam):
                                 lambda m_, X=X, a=a, b=b: off_line_deg(m_[X], m_[a], m_[b], s_), f"{X} on {a}{b}"))
     lines = given_lines(givens)
     on_lines = [nm(c) for c in (fam.get("figure") or {}).get("on_lines", []) if nm(c) in given]
+    centre = bool((fam.get("figure") or {}).get("centre"))
     trip = [{poly[i - 1], poly[i], poly[(i + 1) % len(poly)]} for poly in named_figures(givens, fam) for i in range(len(poly))]
     for pts_ in fam.get("collapse") or []:
         pts_ = given if "*" in pts_ else {nm(c) for c in pts_}
@@ -437,6 +441,15 @@ def declared_relations(givens, fam):
         rl = [L for L in lines if len(L & R) >= 2]
         with_ = {c for c in on_lines if any(c in L for L in rl)}
         a, b, c = sorted(R)
+        if centre and any(R <= set(poly) for poly in named_figures(givens, fam)):
+            # the family's methods construct the named figure's centre, the
+            # midpoint of each diagonal: a reading of the centre with a
+            # corner is the diagonal's coincidence at half its measure, so
+            # the figure's stop is read there (TRANSLATE.md §4, settling
+            # note 83's question left to the translate stage)
+            out.append((R, R | with_, lambda m_, a=a, b=b, c=c: bend_deg(m_[a], m_[b], m_[c], s_) / 2,
+                        f"the collapse of {a}{b}{c}, read at the centre"))
+            continue
         out.append((R, R | with_, lambda m_, a=a, b=b, c=c: bend_deg(m_[a], m_[b], m_[c], s_),
                     f"the collapse of {a}{b}{c}"))
     return out

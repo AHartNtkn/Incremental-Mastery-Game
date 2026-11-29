@@ -114,6 +114,19 @@ Not built yet.
 
 Not built yet. Input: note 83 and the sweep stage (`sweep.json`).
 
+**The centre's reading (note 83's question left to this stage).** A reading
+of two points, one constructed as the midpoint of two others, is that
+pair's coincidence at half its measure. The instrument guarantees a reading
+is legible only at the margin (§1: 1° is at least 2 px at the figure's
+scale), and the learner sees the midpoint at half the pair's distance. So
+the half measure is the one that must clear the margin. Where a family's
+methods construct its named figure's centre (the meet of the diagonals,
+the midpoint of each), the family declares it (families.json "figure"
+"centre"), and the box reads the named figure's corners at half the bend.
+Measured on the family that declares it: the sweep's 8 failed draws, all
+with the named figure 1° to 2° from a collapse, are left out by the box
+instead, and the sweep has no failure there.
+
 ## 5. The kit Book I's items need (proposal to the item compiler)
 
 Book I's kit (`interfaces/src/kits/euclid-book1/index.ts`) is written by
