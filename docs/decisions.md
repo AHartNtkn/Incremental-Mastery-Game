@@ -3002,3 +3002,15 @@ objective has a source.
 **Governs:** game/pipeline.json (reference-path)
 
 **Licenses:** `game/pipeline.json`
+
+## 2026-11-29. The game pipeline computes the coin schedule at build time (notes 85, 88)
+
+**Who:** Claude (game-constants builder), at the coordinator's request, agreed with the game builder
+
+**What.** game/pipeline.json declares stage coin-schedule after reference-path. It runs game/tools/coin_schedule.ts, which calls coinSchedule of game/src/core/coin-schedule.ts with path = content/stub-reference.json's `path` (note 90 Rule R) and levels = the length of content/stub-dag.json's `flourishes` (ℓ_max is content, note 88 §4b), and records stdout as game/src/content/coin-schedule.generated.json. Its inputs include the core modules, so it goes stale when the calculation or any constant changes. The stage belongs to game-constants (procedure/owners.json); the calculation stays with the game builder, who switches the game to read the generated file.
+
+**Why.** CLAUDE.md rule 12 and Anthony's ruling that a calculated value is implemented as the calculation: the schedule is a derived artefact, so it is written by a stage with recorded provenance (rule 13, note 66) instead of being recomputed at load, which review 19 measured at minutes on a course with puzzles.
+
+**Governs:** note 85; note 88 §4; note 90
+
+**Licenses:** `game/pipeline.json`
