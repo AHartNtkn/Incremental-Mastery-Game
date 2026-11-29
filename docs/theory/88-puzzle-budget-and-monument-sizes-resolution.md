@@ -1,6 +1,6 @@
 # 88. The puzzle budget, the level factor and monument sizes, from the objectives
 
-**Status:** resolution, §§4–4d adopted (Claude, 2026-11-27; §4d review 8 passed; §4c's Rule M″ from Anthony's 01:09 answer revised after review 11 failed (AG1–AG5), review 10 passed after review 9 failed,
+**Status:** resolution, §§4–4d adopted (Claude, 2026-11-27; §4d review 8 passed; §4c's Rule M″ from Anthony's 01:09 answer adopted after review 12 passed (AH1–AH3 applied) and review 11 failed, review 10 passed after review 9 failed,
 review 7 passed after review 6 failed; §§4a–4b review 5 passed, §4 review 4 passed,
 decision 2026-11-27 "Coin budget and level factor from the completion,
 leave-one-out and balance rules"). Reviews 1–3 failed
@@ -579,14 +579,23 @@ o_j on the reference path:
   the fastest member with every puzzle at the curated best (review 11,
   AG1). Anthony's 00:20 trade between the minor and the big rewards is
   about buying everything by the end, not about monuments, so it does
-  not cover them. Players with the reference's buildings and levels
-  differ in income only by their puzzle scores, through F ≥ 1 (Rule B),
-  and F = 1, no puzzle scored, is the least. So the bound is set on that
-  class, the reference's base production at any puzzle scores, and on
-  what the path actually earns (review 11, AG3): p_j ≤ C_j, the coins
-  the reference path's base production X_ref earns over the return
-  after o_j. On the daily path that is δ₋·X_ref(o_j), with the
-  amplifiers the path has at that return.
+  not cover them. The bound is set on the coins the reference path's
+  base production earns over the return after o_j,
+
+    C_j = ∫ from o_j to o_j + δ₋ of X_ref dt,
+
+  the integral the path gives, not a rate times δ₋, since an amplifier
+  min(1, R/0.9) can fall during the day (review 12, AH3). A member m
+  earns F_m·X_m over the same return, so it can buy one monument per
+  session when F_m(o_j)·X_m(o_j) ≥ X_ref(o_j), integrated over the
+  return: its puzzle bonus makes up for its lag behind the reference's
+  levels. That is the class the rule covers (review 12, AH2). It
+  includes most players who play the puzzles at all, because k is near
+  1, so a level lag costs little income. It does not include players who
+  skip puzzles: with k ≈ 1.05 and F_ref ≈ 1.7, a player at F = 1
+  throughout ends about 5 of 12 levels behind, earns about 0.79·C_j per
+  return, and needs about 1.3 sessions per monument. That is the cost of
+  skipping puzzles.
 - **Direction: "saving up for sounds right" and "a meaningful cost".**
   Below one return's coins a monument may be affordable at once, with
   no saving, and "meaningful" says a larger price means more; nothing
@@ -594,12 +603,12 @@ o_j on the reference path:
   the top of the interval, as Rule S takes the largest d that finishes
   in time (§4b).
 
-**Rule M″ (monument price).** p_j = C_j = δ₋·X_ref(o_j): one return of
-the reference's base income at the return its puzzle's units are
-learned, set then and fixed, as Rule S fixes a level's price when it
-falls due. Every player with the reference's buildings and levels earns
-at least that over the return, whatever their puzzle scores, so each
-can buy it at the next session. The reference saves for it (Rule M) and
+**Rule M″ (monument price).** p_j = C_j: the coins the reference's base
+production earns over the return after its puzzle's units are learned,
+computed from the path and fixed then, as Rule S fixes a level's price
+when it falls due. Every player whose puzzle bonus makes up for its
+level lag (above) earns at least that over the return, so each can buy
+it at the next session. The reference saves for it (Rule M) and
 earns F_ref·C_j ≥ C_j over the return, so it buys it at o_j or the next
 return, and its puzzle opens then. The calculation checks that each
 monument is bought by o_j + δ₋ and refuses otherwise. The rest of Rule
@@ -607,8 +616,9 @@ M stands: Rule S's times are computed with the monuments bought, so d
 is computed with these prices spent, and a monument bought after t_c is
 refused.
 
-**When the interval is empty.** The interval (d·F_ref(o_j)·X_ref(o_j),
-δ₋·X_ref(o_j)] holds a price only if d·F_ref(o_j) < δ₋: a level must
+**When the interval is empty.** The interval (d·F_ref(o_j)·X_ref(o_j), C_j]
+holds a price only if d·Y_ref(o_j) < C_j, which on a path whose X is
+steady over the return is d·F_ref(o_j) < δ₋: a level must
 cost less than one return of income for a player with no puzzle bonus,
 which is O1 for that player with a strict margin. Otherwise no price is
 both more than a level and one per session for the whole class. The
@@ -617,9 +627,10 @@ remedy is in the content, as for O1 (§4b): more levels per building
 lower d. On the builder's test town d ≈ 1.316 > δ₋ = 1, so that town is
 refused.
 
-**What it does not cover.** A player with fewer levels than the
-reference, or with overdue reviews that lower an amplifier, earns less
-than C_j and may need more than one session. Such a player is also
+**What it does not cover.** A player whose puzzle bonus does not make
+up for its level lag, such as one who skips puzzles (about 1.3 sessions
+per monument, above), or one with overdue reviews that lower an
+amplifier, earns less than C_j and needs more than one session. Such a player is also
 behind the reference's level purchases, which Rule S prices on the
 reference, so that player waits longer for levels as well (§4's table).
 
@@ -688,7 +699,7 @@ with a⁰ from the no-bonus run at the same k. This is a construction
 with no extra input.
 
 **One condition for the search and the rule (review 11, AG2).** With
-the shares s_p = a⁰_p/Σa⁰ fixed, (b) asks each puzzle for
+the shares s_p fixed, (b) asks each puzzle for
 B̄_p = (v − 1)·s_p ≥ a_p(v)·v, with a_p(v) on v's own path. That is
 v ≥ 1/(1 − a_p(v)/s_p) for every p. So the inner step's map is
 
@@ -703,8 +714,20 @@ returned v meets (b) for every puzzle by construction, and no separate
 per-puzzle check is needed. At a jump the slack is left where the split
 puts it, with every puzzle at or above its a_p·v.
 
+**The shares at their fixed point (review 12, AH1).** A split that
+differs from the shares on v's own path gives a larger least v, because
+some puzzle then needs more than its share, and Prop. 1 asks for the
+least budget. So the shares are iterated: s⁰ from the no-bonus run;
+v_i the least sufficient value under s^i; s^{i+1}_p = a_p(v_i)/Σa(v_i)
+on v_i's path. It stops when s^{i+1} = s^i exactly, and T then reduces
+to 1/(1 − Σ a_p). It refuses if a share vector recurs without settling
+(a cycle), naming the shares and the v at each. On the test town the
+no-bonus split and the settled split give the same F to six places
+(1.757469).
+
 The calculation refuses:
 
+- if the shares cycle without settling;
 - if some a_p(v) reaches its share s_p;
 
 - if the iterates neither reach D ≥ 0 nor keep rising;
@@ -726,7 +749,7 @@ about 1.051 (review 8, AD2).
   which now has every puzzle at the curated best. (b) covers late
   puzzles (§4a), with a one-return tail after completion, and the
   calculation refuses by name when the puzzles' shares cannot fit.
-- Monuments hold one puzzle each and cost one return of the reference's base income at their opening, δ₋·X_ref(o_j), refused when d·F_ref(o_j) ≥ δ₋ (§4c, Rule M″). §2's φ
+- Monuments hold one puzzle each and cost the coins the reference's base production earns over the return after their opening, C_j, refused when a level then costs as much (§4c, Rule M″). §2's φ
   and D_j are withdrawn.
 - Nothing types a value for any of them. The functions in
   `game/src/core` that implement Rules S, B and M compute them, and
