@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **91**.
+Next free number: **92**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -98,6 +98,7 @@ Next free number: **91**.
 | [80](80-response-carriers-per-item-resolution.md) | Claude's research | Adopted rule (decision 2026-11-26, after reviews 1-3): a chart cell's tray offers its declared language 0-9 (a cell's language, unlike a type-sized board), so the zero types take it and no 0 is typed; pv.add_ten and pv.digit_up keep boards; rule 6: a drag with equal drag count and ranking e no worse but a higher worst-case inspected-item bound at every commit is infeasible (board minus tray = n_t + r - 11), which gives boards for pv.ones and pv.tens; sub_multi accepted under rule 7(d); the carry case goes to note 81 | the choice between tile-to-cell and type-sized boards for chart digit types (note 15 §7.18 rules 6, 7, 10, 11; note 79 §2.1) |
 | [81](81-learning-cost-in-template-selection-resolution.md) | Claude's research | Adopted rule (decision 2026-11-26, after reviews 1-2): rule 7, the last rule 11 criterion before the canonical tie-break, is the smallest number of distinct response carriers in the whole build (rules learned once; cognitive complexity theory gives the direction); it puts pv.ones on the tray, pv.tens stays on its board by rule 6; an optional ask for a per-rule learning time (to override rule 6 for pv.tens) exits at A2 until the course plan counts carrying columns | whether and where note 15 §7.18 rule 11 counts the interface rules a player must learn (notes 78 §6, 79 §6, 80 §3.3) |
 | [86](86-menu-exclusions-judged-rendered-resolution.md) | Claude's research | **Adopted 2026-11-26** (passed review 4): a look that finds a template wrong prompts a reading of the family's checked method for the step's assessed act (rule 1); a stated act, kept as a sourced input, is applied by a test of its form (rule 8: language-complete templates pass, result-narrowed menus fail) and relation (rule 10), a relation missing from the signature goes to the trace stage (rule 2), an unstated act changes nothing; reruns and screen changes attach before and after previews | whether a subject may declare which templates a step type may take (CLAUDE.md rule 5, note 15 §7.18 rules 6, 8, 11), and how a selection rule that changes what a player sees is judged |
+| [91](91-free-commits-carry-no-evidence-resolution.md) | Claude's research | Proposed rule, for review | note 15 §7.18 rules 8-9 ("required commit context"); note 72 §5 second open item; the translate stage's selection over e |
 
 ## Scheduler and memory (governs `game/src/core/`)
 
