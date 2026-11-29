@@ -28,7 +28,8 @@ Tools (procedure/owners.json):
 - `durations`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-and-durations-review-1.md).
 - `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `game-constants`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `reference-path`: partial; builder assigned, reviewer assigned; no review recorded.
 - `game-ui`: partial; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `game`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/game-review-18.md).
+- `game`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/game-review-19.md).
 
 <!-- status:end -->
