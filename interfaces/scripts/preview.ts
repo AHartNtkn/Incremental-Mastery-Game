@@ -36,7 +36,7 @@ try {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- not a dependency of this package, so untyped here
   const { chromium } = createRequire(join(process.cwd(), "x.js"))("playwright") as { chromium: { launch(): Promise<any> } };
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 900, height: 1200 }, deviceScaleFactor: 2 });
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 2 });
   const errors: string[] = [];
   page.on("console", (m: { type(): string; text(): string }) => { if (m.type() === "error") errors.push(m.text()); });
   page.on("pageerror", (e: Error) => errors.push(String(e)));
