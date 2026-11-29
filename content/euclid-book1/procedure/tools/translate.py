@@ -624,7 +624,7 @@ def main():
                 # the residual (note 69 §5): e where every commit is bound to its trace step's inputs
                 r["e_at_binding"] = round(evidence(row["ms0"]), 6)
             if e <= 0:
-                r["zero_at"] = [row["at"][i] for i, (m, a) in enumerate(row["ms"]) if not m or 1 - a / m <= 0][:5]
+                r["zero_at"] = [row["at"][i] for i, (m, a) in enumerate(row["ms"]) if not m or 1 - a / m <= 0]
             out.append(r)
         types[rule] = out
     rec = {"about": "Book I's step types: candidate templates and their evidence e = 1 - a/m at every commit of the bank "
