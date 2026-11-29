@@ -15,7 +15,10 @@
 // Where the record has a law that drops among the operands (Book I's cite, TRANSLATE.md §1 "Selecting
 // an operand group"), the pick is an ordered group: a click appends a carrier, a carrier may be in it
 // twice, and the group is shown as a strip whose entries a click removes. A card of the palette is
-// dropped on the strip (or clicked) to cite it on the group; the group is dragged onto an option chip.
+// dropped on the strip (or clicked) to cite it on the group; a tool-card of the tool tray likewise
+// applies its gesture to the group's points (the response "<tool>:A>B", TRANSLATE.md §5); the group is
+// dragged onto an option chip. The point-maker of a place-on law is dropped on the figure and snaps to
+// the nearest place the step offers within the hit target, a crossing of two drawn objects first.
 // The figure's points, lines and circles are drawn from their values (TRANSLATE.md §5): a point at
 // `at` (y up, the frame fitted to every point the worked solution draws), a segment between its named
 // points, a ray from its first point through its second to the frame's edge, a circle by centre and
@@ -24,7 +27,7 @@ import { useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEven
 import type { Session } from "../engine/session";
 import { givenRows, type Carrier, type ChartCell, type ChartLayout, type Move } from "../engine/types";
 
-export type Law = { pick: { binds: "ports" | "one"; state: "any" | "unplaced" }; drop: null | { on: string; among: string } };
+export type Law = { pick: { binds: "ports" | "one"; state: string }; drop: null | { on: string; among: string } };
 /** `fields`: each field template's parse, from the record's conventions.field_templates. */
 /** `boards`: each number-board type's detents, its certified results R_T (note 78 rule 5); `fields`:
  *  each field template's parse; `places`: the chart's place labels, lowest place first (note 79 §3),
@@ -54,7 +57,43 @@ const FIGURE = new Set(["point", "line", "circle"]);
 type Xy = [number, number];
 const isPt = (v: unknown): v is { pt: string; at: Xy } => !!v && typeof v === "object" && "pt" in v && "at" in v;
 /** A carrier dragged alone, whatever the group holds: a digit tile, a palette card. */
-const solo = (id: string) => id.startsWith("tile:") || id.startsWith("card:");
+const solo = (id: string) => id.startsWith("tile:") || id.startsWith("card:") || id.startsWith("maker:");
+/** A palette or tool card's id: its template and its value. */
+const cardId = (t: string, r: string) => `card:${t}|${r}`;
+const cardOf = (id: string) => { const k = id.indexOf("|"); return { t: id.slice(5, k), r: id.slice(k + 1) }; };
+/** The figure's drawn objects in figure pixels, for drawing and for the place-on snap. */
+type Shape = { c: Carrier; seg?: [Xy, Xy]; ray?: [Xy, Xy, Xy]; circle?: [Xy, number] };
+function shapesOf(figure: Carrier[], at: (p: Xy) => Xy, height: number): { pts: Map<string, Xy>; shapes: Shape[] } {
+  const pts = new Map<string, Xy>();
+  for (const c of figure) { const v = parsed(c.value); if (isPt(v)) pts.set(v.pt, at(v.at)); }
+  const shapes: Shape[] = [];
+  for (const c of figure) {
+    const v = parsed(c.value) as Record<string, unknown>;
+    if (typeof v?.seg === "string") {
+      const [a, b] = [pts.get(v.seg[0]), pts.get(v.seg.slice(1))];
+      if (a && b) shapes.push({ c, seg: [a, b] });
+    } else if (Array.isArray(v?.ray)) { // the first point through the second, produced to the frame's edge
+      const [a, b] = [pts.get(String(v.ray[0])), pts.get(String(v.ray[1]))];
+      if (!a || !b) continue;
+      const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
+      const ts = [dx > 0 ? (FRAME - b[0]) / dx : dx < 0 ? -b[0] / dx : Infinity, dy > 0 ? (height - b[1]) / dy : dy < 0 ? -b[1] / dy : Infinity];
+      const t = Math.max(0, Math.min(...ts));
+      shapes.push({ c, ray: [a, b, [b[0] + t * dx, b[1] + t * dy]] });
+    } else if (Array.isArray(v?.circle)) {
+      const [o, q] = [pts.get(String(v.circle[0])), pts.get(String(v.circle[1]))];
+      if (o && q) shapes.push({ c, circle: [o, Math.hypot(q[0] - o[0], q[1] - o[1])] });
+    }
+  }
+  return { pts, shapes };
+}
+/** A point's distance from a drawn object, in figure pixels. */
+function distTo(p: Xy, s: Shape): number {
+  if (s.circle) return Math.abs(Math.hypot(p[0] - s.circle[0][0], p[1] - s.circle[0][1]) - s.circle[1]);
+  const [a, b] = s.seg ?? [s.ray![0], s.ray![2]];
+  const [dx, dy] = [b[0] - a[0], b[1] - a[1]], l2 = dx * dx + dy * dy || 1;
+  const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2));
+  return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy);
+}
 const FRAME = 640, MARGIN = 44; // the figure region and the minimum hit target (the record's canvas)
 
 type Props<S> = {
@@ -120,7 +159,7 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
     if (!m) { setNote(why); return; }
     setNote(undefined); setPicked([]); commit(m);
   }
-  function drop(target: HTMLElement | SVGElement, ids: string[], pressed?: string) {
+  function drop(target: HTMLElement | SVGElement, ids: string[], pressed?: string, xy?: Xy) {
     const cell = target.dataset.cell;
     if (cell !== undefined) {
       // a chart cell is the reserved place of one product (theory/79 §2): the offer whose step goes
@@ -138,16 +177,30 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
     }
     const t = target.dataset.template!, r = target.dataset.response, place = target.dataset.place, kind = target.dataset.kind;
     if (target.dataset.strip !== undefined) {
-      // a palette card dropped on the operand group cites it on the group, in the group's order
-      if (ids.length !== 1 || !ids[0].startsWith("card:")) return setNote("Drop one card of the palette on the group.");
-      return tryCommit(act(t, picked, ids[0].slice(5)), "Nothing happened: that card does not apply to that group.");
+      // a card dropped on the operand group: a palette card cites itself on the group, in the group's
+      // order; a tool-card's response is the tool and the group's points, in order
+      if (ids.length !== 1 || !ids[0].startsWith("card:")) return setNote("Drop one card on the group.");
+      const { t: ct, r: cr } = cardOf(ids[0]);
+      const tool = lawOf(ct)?.pick.state === "tools";
+      const names = picked.map((id) => { const c = display.find((x) => x.id === id); return c ? figureName(c) ?? "" : ""; });
+      return tryCommit(act(ct, picked, tool ? `${cr}:${names.join(">")}` : cr), tool ? "Nothing happened: that tool does nothing to that group." : "Nothing happened: that card does not apply to that group.");
     }
-    if (target.dataset.point !== undefined) {
-      // point to point: the pressed point, dropped on another (the response names the pair, pick first)
-      const from = parsed(display.find((c) => c.id === pressed)?.value);
-      if (!isPt(from)) return setNote("Drag a point onto another point.");
-      if (from.pt === target.dataset.point) return setNote("Drop it on a different point.");
-      return tryCommit(act(t, [pressed!], canon(`${from.pt}>${target.dataset.point}`), undefined, kind), "Nothing happened: no step joins those points that way.");
+    if (target.dataset.places !== undefined) {
+      // the point-maker dropped on the figure: the nearest place an offer of the template names within
+      // the hit target, a crossing of two drawn objects before any other
+      if (ids.length !== 1 || !ids[0].startsWith("maker:") || !xy || !frame) return setNote("Drop the point-maker on the figure.");
+      const pt = ids[0].slice(6);
+      const box = target.getBoundingClientRect(), scale = FRAME / box.width;
+      const p: Xy = [(xy[0] - box.left) * scale, (xy[1] - box.top) * scale];
+      const { shapes } = shapesOf(figure, frame.at, frame.h);
+      const near = [...new Set((byTemplate.get(pt) ?? []).map((o) => String(o.args[1])))].map((r) => {
+        const v = parsed(r);
+        const q = Array.isArray(v) && v.length === 2 ? frame.at(v as Xy) : undefined;
+        return q && { r, d: Math.hypot(q[0] - p[0], q[1] - p[1]), crossing: shapes.filter((sh) => distTo(q, sh) < 1).length >= 2 };
+      }).filter((x): x is { r: string; d: number; crossing: boolean } => !!x && x.d <= MARGIN / 2)
+        .sort((a, b) => Number(b.crossing) - Number(a.crossing) || a.d - b.d);
+      if (!near.length) return setNote("Nothing happened: no point can be put there.");
+      return tryCommit(act(pt, [], near[0].r), "Nothing happened: no point can be put there.");
     }
     if (place !== undefined) {
       const card = display.find((c) => c.id === ids[0]);
@@ -179,14 +232,15 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
       if (!p.moved) {
         if (p.id === "group:") return;
         if (ordered && p.id.startsWith("card:")) { const strip = document.querySelector<HTMLElement>("[data-strip]"); if (strip) drop(strip, [p.id]); return; }
+        if (p.id.startsWith("maker:")) return;
         if (ordered && !solo(p.id)) { setPicked((xs) => [...xs, p.id]); return; }
         setPicked((xs) => (xs.includes(p.id) ? xs.filter((x) => x !== p.id) : [...xs, p.id]));
         return;
       }
       const ids = carried(p.id);
       setDrag(undefined);
-      const el = (document.elementFromPoint(e.clientX, e.clientY) as Element | null)?.closest("[data-template],[data-cell]") as HTMLElement | SVGElement | null;
-      if (el) drop(el, ids, p.id); else if (!ordered) setPicked(ids);
+      const el = (document.elementFromPoint(e.clientX, e.clientY) as Element | null)?.closest("[data-template],[data-cell],[data-strip],[data-places]") as HTMLElement | SVGElement | null;
+      if (el) drop(el, ids, p.id, [e.clientX, e.clientY]); else if (!ordered) setPicked(ids);
     };
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
@@ -209,7 +263,7 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
     const members: unknown[] = Array.isArray(whole) ? whole : String(whole).split("");
     return <div key={g.id} className="parts">{members.map((v, i) => {
       const c = parts.find((x) => x.id === `${g.id}#${i}`);
-      return c ? carrier(c) : <span key={i} className="static">{label(v)}</span>;
+      return c ? carrier(c) : <span key={i} className="static">{face(g.template, v)}</span>;
     })}</div>;
   };
   const products = display.filter((c) => c.origin.startsWith("product:") && !c.at && !isPart(c) && !FIGURE.has(c.template));
@@ -229,7 +283,8 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
   // a field that writes a number into the chart, digit by place, is typed into the chart's next free row
   const rowField = chart ? templates.find((t) => !lawOf(t)?.drop && instrument.fields?.[t]?.parse === CHART_PARSE) : undefined;
 
-  const targets = templates.map((t) => {
+  const targets = templates.map((t): [string, ReactElement | ReactElement[] | null] => [t, target(t)]);
+  function target(t: string): ReactElement | ReactElement[] | null {
     const law = lawOf(t);
     if (!law) return <p key={t} className="msg bad">No pick and drop law for template {t} in the record.</p>;
     if (!law.drop && chart && instrument.fields?.[t]?.parse === CHART_PARSE) return null; // typed into the chart's own row
@@ -286,19 +341,24 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
       ));
     }
     if (law.drop.among === "operands") {
-      // the palette: the template's cards, the same at every step (the step types' listed responses)
-      const cards = [...(vocab.get(t) ?? [])].sort();
+      // the palette, or the tool tray: the template's cards in the record's listed order, the same at
+      // every step (the step types' listed responses; a tool's are "<tool>:A>B", one card per tool)
+      const tool = law.pick.state === "tools";
+      const cards = [...new Set([...(vocab.get(t) ?? [])].map((r) => (tool ? r.slice(0, r.indexOf(":")) : r)))];
+      const kind = tool ? "tool-card" : "proposition-card";
       return (
-        <div key={t} className="palette" role="group" aria-label="palette">
-          {cards.map((r) => <button key={r} type="button" className={`carrier c-proposition-card${picked.includes(`card:${r}`) ? " on" : ""}`} onPointerDown={pressOn(`card:${r}`)}>{face("proposition-card", r)}</button>)}
+        <div key={t} className={tool ? "palette tools" : "palette"} role="group" aria-label={tool ? "tools" : "palette"}>
+          {cards.map((r) => <button key={r} type="button" data-card={r} className={`carrier c-${kind}`} onPointerDown={pressOn(cardId(t, r))}>{face(kind, r)}</button>)}
         </div>
       );
     }
-    if (law.drop.among === "points") {
-      // drawn on the figure: each point is a target. The drop names the pair; the step type is the
-      // one that uses the template, so a template several step types use cannot be told apart here
-      const kinds = cat.visible(item.palette).filter((sp) => sp.template === t).map((sp) => sp.kind);
-      return kinds.length > 1 ? <p key={t} className="msg bad">Template {t} is used by {kinds.length} step types ({kinds.sort().join(", ")}), and the record gives no way to choose between them.</p> : null;
+    if (law.drop.among === "places") {
+      // the tray's point-maker, never used up; its targets are the figure's places
+      return (
+        <div key={t} className="tray" role="group" aria-label="point tray">
+          <button type="button" className="carrier c-point-maker" onPointerDown={pressOn(`maker:${t}`)}>● point</button>
+        </div>
+      );
     }
     if (chart && (law.drop.among === "empty-product" || law.drop.on === "chart-cell")) return null; // the chart's cells
     if (law.drop.among === "empty-product") {
@@ -310,31 +370,33 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
       );
     }
     return <p key={t} className="msg bad">Template {t}: drop among {law.drop.among} has no renderer yet.</p>;
-  });
+  }
+  // with a figure, the canvas is the record's: the figure, the group and the trays on the left, the
+  // cards on the right (TRANSLATE.md §1 "the rest for cards and the palette")
+  const onLeft = (t: string) => lawOf(t)?.pick.state === "tools" || lawOf(t)?.drop?.among === "places";
+  // a point made with facts shows them as a fact-card too: the same carrier, picked from either place
+  const pointFacts = figure.filter((c) => { const v = parsed(c.value) as { facts?: unknown }; return isPt(v) && Array.isArray(v.facts) && v.facts.length > 0; })
+    .map((c) => ({ ...c, template: "fact-card" }));
 
-  const p2p = templates.find((t) => lawOf(t)?.drop?.among === "points");
-  const p2pKinds = p2p ? cat.visible(item.palette).filter((sp) => sp.template === p2p).map((sp) => sp.kind) : [];
-  const stripT = templates.filter((t) => lawOf(t)?.drop?.among === "operands");
-  return (
-    <div className="item-view">
-      {frame && !!figure.length && <Figure figure={figure} at={frame.at} height={frame.h} picked={picked} pressOn={pressOn}
-        target={p2p && p2pKinds.length === 1 ? { template: p2p, kind: p2pKinds[0] } : undefined} />}
-      {ordered && (
-        <div className="strip" data-strip="" data-template={stripT.length === 1 ? stripT[0] : undefined} role="group" aria-label="operand group" onPointerDown={(e) => { if (e.target === e.currentTarget) pressOn("group:")(e); }}>
-          {stripT.length > 1 && <span className="msg bad">Several templates drop among the operands: {stripT.join(", ")}.</span>}
-          {picked.length ? picked.map((id, i) => {
-            const c = display.find((x) => x.id === id);
-            return <button key={i} type="button" className="entry" title="remove" onClick={() => setPicked((xs) => xs.filter((_, j) => j !== i))}>{c ? face(c.template, figureName(c) ?? c.value) : id}</button>;
-          }) : <span className="hint">Click points, lines and cards to put them here, in order.</span>}
-        </div>
-      )}
-      <div className="rack">
+  const placeT = templates.find((t) => lawOf(t)?.drop?.among === "places");
+  const hasFigure = !!frame && !!figure.length;
+  const strip = ordered && (
+    <div className="strip" data-strip="" role="group" aria-label="operand group" onPointerDown={(e) => { if (e.target === e.currentTarget) pressOn("group:")(e); }}>
+      {picked.length ? picked.map((id, i) => {
+        const c = display.find((x) => x.id === id);
+        return <button key={i} type="button" className="entry" title="remove" onClick={() => setPicked((xs) => xs.filter((_, j) => j !== i))}>{c ? face(c.template, figureName(c) ?? c.value) : id}</button>;
+      }) : <span className="hint">Click points, lines and cards to put them here, in order.</span>}
+    </div>
+  );
+  const cards = (
+    <>
+      {!!givens.length && <div className="rack">
         {givens.map((g) => (
           <div key={g.id} className="given">
             {laidOut(g)}
           </div>
         ))}
-      </div>
+      </div>}
       {chart && <Chart chart={chart} places={instrument.places} write={rowField && !disabled ? {
         value: (col) => typed[`${rowField}#${col}`] ?? "",
         set: (col, v) => setTyped({ ...typed, [`${rowField}#${col}`]: v }),
@@ -349,12 +411,29 @@ export function ItemView<S>({ session, instrument, commit, disabled }: Props<S>)
           ))}
         </div>
       )}
-      {!!products.length && <div className="rack products">{products.map(laidOut)}</div>}
-      <div className="targets">{targets}</div>
-      {note && <p className="msg bad">{note}</p>}
+      {!!(products.length + pointFacts.length) && <div className="rack products">{pointFacts.map(carrier)}{products.map(laidOut)}</div>}
+      <div className="targets">{targets.filter(([t]) => !hasFigure || !onLeft(t)).map(([, e]) => e)}</div>
+    </>
+  );
+  return (
+    <div className={`item-view${hasFigure ? " canvas" : ""}`}>
+      {hasFigure ? <>
+        <div className="side">
+          <Figure figure={figure} at={frame!.at} height={frame!.h} picked={picked} pressOn={pressOn} places={!!placeT} />
+          {strip}
+          <div className="targets">{targets.filter(([t]) => onLeft(t)).map(([, e]) => e)}</div>
+          {note && <p className="msg bad">{note}</p>}
+        </div>
+        <div className="cards">{cards}</div>
+      </> : <>
+        {strip}
+        {cards}
+        {note && <p className="msg bad">{note}</p>}
+      </>}
       {drag && <div className="ghost" style={{ left: drag.x + 8, top: drag.y + 8 }}>{drag.ids.map((id) => {
         if (id.startsWith("tile:")) return label(id.slice(5));
-        if (id.startsWith("card:")) return face("proposition-card", id.slice(5));
+        if (id.startsWith("card:")) { const { t, r } = cardOf(id); return face(lawOf(t)?.pick.state === "tools" ? "tool-card" : "proposition-card", r); }
+        if (id.startsWith("maker:")) return "● point";
         const c = display.find((x) => x.id === id);
         return c ? face(c.template, figureName(c) ?? c.value) : "";
       }).join(" · ")}</div>}
@@ -376,41 +455,17 @@ function figureName(c: Carrier): string | undefined {
 
 /** The figure (TRANSLATE.md §5), drawn from its carriers' values: lines and circles under the points,
  *  each a carrier a click appends to the group; with a point-to-point law, each point is a target. */
-function Figure({ figure, at, height, picked, pressOn, target }: {
+function Figure({ figure, at, height, picked, pressOn, places }: {
   figure: Carrier[]; at: (p: Xy) => Xy; height: number; picked: string[];
-  pressOn: (id: string) => (e: RPointerEvent) => void; target?: { template: string; kind: string };
+  pressOn: (id: string) => (e: RPointerEvent) => void; places: boolean;
 }) {
-  const pts = new Map<string, Xy>();
-  for (const c of figure) { const v = parsed(c.value); if (isPt(v)) pts.set(v.pt, at(v.at)); }
+  const { pts, shapes } = shapesOf(figure, at, height);
   const on = (c: Carrier) => (picked.includes(c.id) ? " on" : "");
-  const shape = (c: Carrier) => {
-    const v = parsed(c.value) as Record<string, unknown>;
-    if (typeof v?.seg === "string") {
-      const [a, b] = [pts.get(v.seg[0]), pts.get(v.seg.slice(1))];
-      return a && b ? <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} /> : undefined;
-    }
-    if (Array.isArray(v?.ray)) { // the first point through the second, produced to the frame's edge
-      const [a, b] = [pts.get(String(v.ray[0])), pts.get(String(v.ray[1]))];
-      if (!a || !b) return undefined;
-      const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
-      const ts = [dx > 0 ? (FRAME - b[0]) / dx : dx < 0 ? -b[0] / dx : Infinity, dy > 0 ? (FRAME - b[1]) / dy : dy < 0 ? -b[1] / dy : Infinity];
-      const t = Math.max(0, Math.min(...ts));
-      return <line x1={a[0]} y1={a[1]} x2={b[0] + t * dx} y2={b[1] + t * dy} />;
-    }
-    if (Array.isArray(v?.circle)) {
-      const [o, p] = [pts.get(String(v.circle[0])), pts.get(String(v.circle[1]))];
-      return o && p ? <circle cx={o[0]} cy={o[1]} r={Math.hypot(p[0] - o[0], p[1] - o[1])} fill="none" /> : undefined;
-    }
-    return undefined;
-  };
+  const draw = (s: Shape) => s.seg ? <line x1={s.seg[0][0]} y1={s.seg[0][1]} x2={s.seg[1][0]} y2={s.seg[1][1]} />
+    : s.ray ? <line x1={s.ray[0][0]} y1={s.ray[0][1]} x2={s.ray[2][0]} y2={s.ray[2][1]} />
+    : <circle cx={s.circle![0][0]} cy={s.circle![0][1]} r={s.circle![1]} fill="none" />;
   // a point's label goes in the direction of eight that is farthest from every drawn line at the point
-  const segs: [Xy, Xy][] = [];
-  for (const c of figure) {
-    const v = parsed(c.value) as Record<string, unknown>;
-    const ends = typeof v?.seg === "string" ? [v.seg[0], v.seg.slice(1)] : Array.isArray(v?.ray) ? v.ray.map(String) : undefined;
-    const [a, b] = ends ? [pts.get(ends[0]), pts.get(ends[1])] : [];
-    if (a && b) segs.push([a, b]);
-  }
+  const segs: [Xy, Xy][] = shapes.flatMap((s) => (s.seg ? [s.seg] : s.ray ? [[s.ray[0], s.ray[2]] as [Xy, Xy]] : []));
   const awayFrom = (p: Xy, q: Xy): Xy => { const d = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [(q[0] - p[0]) / d, (q[1] - p[1]) / d]; };
   const labelAt = (p: Xy): Xy => {
     const dirs: Xy[] = [];
@@ -422,6 +477,7 @@ function Figure({ figure, at, height, picked, pressOn, target }: {
         if (Math.abs((p[0] - a[0]) * dy - (p[1] - a[1]) * dx) / l < 1) dirs.push([dx / l, dy / l], [-dx / l, -dy / l]);
       }
     }
+    for (const q of pts.values()) { const d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d >= 1 && d < 40) dirs.push(awayFrom(p, q)); } // a near point and its label
     let best: Xy = [0, -1], score = -Infinity;
     for (let i = 0; i < 8; i++) {
       const u: Xy = [Math.cos((i * Math.PI) / 4 - Math.PI / 2), Math.sin((i * Math.PI) / 4 - Math.PI / 2)];
@@ -431,19 +487,15 @@ function Figure({ figure, at, height, picked, pressOn, target }: {
     return [p[0] + 18 * best[0], p[1] + 18 * best[1]];
   };
   return (
-    <svg className="figure" viewBox={`0 0 ${FRAME} ${height}`} width={FRAME} height={height} role="group" aria-label="figure">
-      {figure.filter((c) => c.template !== "point").map((c) => {
-        const s = shape(c);
-        return s && <g key={c.id} className={`fig-${c.template}${on(c)}`} onPointerDown={pressOn(c.id)}>{s}<g className="hit">{s}</g></g>;
-      })}
+    <svg className="figure" viewBox={`0 0 ${FRAME} ${height}`} width={FRAME} height={height} role="group" aria-label="figure" {...(places ? { "data-places": "" } : {})}>
+      {shapes.map((s) => <g key={s.c.id} className={`fig-${s.c.template}${on(s.c)}`} onPointerDown={pressOn(s.c.id)}>{draw(s)}<g className="hit">{draw(s)}</g></g>)}
       {figure.filter((c) => c.template === "point").map((c) => {
         const v = parsed(c.value);
         if (!isPt(v)) return null;
         const [x, y] = pts.get(v.pt)!;
         const [lx, ly] = labelAt([x, y]);
         return (
-          <g key={c.id} className={`fig-point${on(c)}`} onPointerDown={pressOn(c.id)}
-            {...(target ? { "data-template": target.template, "data-kind": target.kind, "data-point": v.pt } : {})}>
+          <g key={c.id} className={`fig-point${on(c)}`} onPointerDown={pressOn(c.id)}>
             <circle className="hit" cx={x} cy={y} r={MARGIN / 2} />
             <circle className="dot" cx={x} cy={y} r={4} />
             <text x={lx} y={ly} dominantBaseline="middle" textAnchor="middle">{v.pt}</text>
