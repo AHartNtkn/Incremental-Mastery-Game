@@ -308,6 +308,48 @@ class PlantedViolations(unittest.TestCase):
         self.edit("translation.json", f)
         self.assertFails("overlapping cells", "translate")
 
+    # real ranges: cells are construct.cells_from_cuts of the cuts, half-open on each real axis
+    def _real_add2(self, cuts):
+        import construct
+        def fam(d):
+            for f in d:
+                if f["id"] == "add2":
+                    f["params"]["a1"] = {"range": [0.0, 9.0], "real": True}
+        self.edit("domain/families.json", fam)
+        fams = json.loads((self.p / "domain" / "families.json").read_text())
+        built = construct.cells_from_cuts(next(f for f in fams if f["id"] == "add2"), cuts)
+        self.edit("translation.json", lambda d: d["families"]["add2"]["support"].update(
+            cuts=cuts, cells=[dict(c, proof="procedure/proofs/add2-all.md") for c in built]))
+        return built
+
+    def translate_findings(self):
+        return [x for x in self.errs("translate") if "add2" in x]
+
+    def test_real_cells_from_cuts_reproduce(self):
+        built = self._real_add2({"a1": [4.5]})
+        self.assertEqual([c.get("upper_open") for c in built], [["a1"], None])
+        self.assertEqual(self.translate_findings(), [])
+
+    def test_real_cells_tampered(self):
+        self._real_add2({"a1": [4.5]})
+        self.edit("translation.json", lambda d: d["families"]["add2"]["support"]["cells"][0].pop("upper_open"))
+        self.assertFails("not construct.cells_from_cuts", "translate")
+
+    def test_unmarked_real_range_refused(self):
+        def fam(d):
+            for f in d:
+                if f["id"] == "add2":
+                    f["params"]["a1"] = {"range": [0.0, 9.0]}
+        self.edit("domain/families.json", fam)
+        self.assertFails("non-integer endpoint", "translate")
+
+    def test_residual_half_open_cells_do_not_overlap(self):
+        built = self._real_add2({"a1": [4.5]})
+        self.edit("translation.json", lambda d: d["families"]["add2"]["support"].pop("cuts"))
+        self.assertEqual([x for x in self.translate_findings() if "overlapping" in x], [])
+        self.edit("translation.json", lambda d: d["families"]["add2"]["support"]["cells"][0].pop("upper_open"))
+        self.assertFails("overlapping cells", "translate")
+
 
 if __name__ == "__main__":
     unittest.main()

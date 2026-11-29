@@ -547,7 +547,7 @@ class Checker:
                 except ConstructionError as e:
                     self.fail(str(e))
                     return
-                strip = lambda cs: [{k: c.get(k) for k in ("id", "box", "representative")} for c in cs]
+                strip = lambda cs: [{k: c[k] for k in ("id", "box", "representative", "upper_open") if k in c} for c in cs]
                 if strip(cells) != built:
                     self.fail(f"Translate: family {fid} cells are not construct.cells_from_cuts of its cuts; rebuild them")
             else:
@@ -566,20 +566,23 @@ class Checker:
             if set(box) != set(names):
                 self.fail(f"Translate: family {fid} cell {c.get('id')} must bound every parameter {names}")
                 return
+            opn = set(c.get("upper_open") or [])  # a real axis's [lo, hi) (construct.cells_from_cuts)
             rep = c.get("representative") or {}
-            if any(not (box[k][0] <= rep.get(k, float('nan')) <= box[k][1]) for k in names):
+            if any(not (box[k][0] <= rep.get(k, float('nan')) <= box[k][1]) or (k in opn and not rep.get(k) < box[k][1])
+                   for k in names):
                 self.fail(f"Translate: family {fid} cell {c.get('id')} representative is outside its cell")
-            boxes.append(box)
+            boxes.append((box, opn))
+        meets = lambda a, b, k: a[0][k][0] <= b[0][k][1] and (k not in b[1] or a[0][k][0] < b[0][k][1])
         for a, b in itertools.combinations(boxes, 2):
-            if all(a[k][0] <= b[k][1] and b[k][0] <= a[k][1] for k in names):
+            if all(meets(a, b, k) and meets(b, a, k) for k in names):
                 self.fail(f"Translate: family {fid} has overlapping cells; give a partition or prove agreement on overlaps")
                 break
-        if all(dom[k] is not None for k in names):
+        if all(isinstance(dom[k], list) for k in names):
             total = 1
             for k in names:
                 total *= len(dom[k])
             covered = 0
-            for b in boxes:
+            for b, _ in boxes:
                 v = 1
                 for k in names:
                     v *= len([x for x in dom[k] if b[k][0] <= x <= b[k][1]])
