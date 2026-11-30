@@ -1,6 +1,6 @@
 # 98. Ranking evidence where every in-range response is correct
 
-**Status:** research (Claude, 2026-11-30); proposed rule, round 12 of its theory review (two independent reviewers, decision 2026-11-30 "Two independent reviewers read each review round of a theory note"). Round 1 failed ([review 1](../reviews/theory/98-ranking-degenerate-contexts-review-1.md) F1, F2; [review 2](../reviews/theory/98-ranking-degenerate-contexts-review-2.md) K1, K2); round 2 failed on [review 4](../reviews/theory/98-ranking-degenerate-contexts-review-4.md) L1, L2; round 3 failed on [review 5](../reviews/theory/98-ranking-degenerate-contexts-review-5.md) M1 (this status line) and [review 6](../reviews/theory/98-ranking-degenerate-contexts-review-6.md) M1, M2 ("accepted" is the item's verdict, note 91 §2); round 4 failed on [review 8](../reviews/theory/98-ranking-degenerate-contexts-review-8.md) N1 (under which template a context is required) and [review 7](../reviews/theory/98-ranking-degenerate-contexts-review-7.md) N1 (cnt.choose by the item's verdict); round 5 failed on [review 9](../reviews/theory/98-ranking-degenerate-contexts-review-9.md) and [review 10](../reviews/theory/98-ranking-degenerate-contexts-review-10.md) P1 (a grade 4 record cited that is not on main); round 6 failed on [review 11](../reviews/theory/98-ranking-degenerate-contexts-review-11.md) Q1 (a context is free under a template whose responses there all lie in R_T, so the exception is per template) and [review 12](../reviews/theory/98-ranking-degenerate-contexts-review-12.md) R1–R3 (the same point in §§2, 4; §3's stated condition; the table's cnt.choose cell); round 7 failed on [review 13](../reviews/theory/98-ranking-degenerate-contexts-review-13.md) S1 and [review 14](../reviews/theory/98-ranking-degenerate-contexts-review-14.md) S1 (a commit is free per commit over Θ with one binding, not per instance) and S2 (which steps read cnt.choose's result); round 8 failed on [review 15](../reviews/theory/98-ranking-degenerate-contexts-review-15.md) T1 (bindings count in e_h, so the condition is on acts) and T2, and on [review 16](../reviews/theory/98-ranking-degenerate-contexts-review-16.md) T1 (§4's two definitions of a free commit without one binding); round 9 failed on [review 17](../reviews/theory/98-ranking-degenerate-contexts-review-17.md) U1 and [review 18](../reviews/theory/98-ranking-degenerate-contexts-review-18.md) U1 (|R_T| = 1 read without bindings); round 10 failed on [review 19](../reviews/theory/98-ranking-degenerate-contexts-review-19.md) V1 (§7.2 quoted short; its third link, and option 2″, reason and consequence together), answered by rewriting §§2–5 and adopting 2″ (now option 4); [review 20](../reviews/theory/98-ranking-degenerate-contexts-review-20.md) passed, its residual answered in §7 by citing note 99; round 11 failed on [review 21](../reviews/theory/98-ranking-degenerate-contexts-review-21.md) X1 (the range condition belongs to a template and a context, since bindings follow the template's law) and [review 22](../reviews/theory/98-ranking-degenerate-contexts-review-22.md) Y1 (card-drop's 0 is the response-only count) and Y2 (the quotation's label); this revision answers them. Governs: note 78 rule 4; note 15 §7.18 rule 11 (largest least e). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** resolution (Claude, 2026-11-30); rule adopted (decision 2026-11-30 "Ranking e: the range exception for |R_T| ≥ 2 needs both §7.2's reason and its consequence (note 98)") after its theory review passed in round 19 ([review 35](../reviews/theory/98-ranking-degenerate-contexts-review-35.md), [review 36](../reviews/theory/98-ranking-degenerate-contexts-review-36.md); decision 2026-11-30 "Two independent reviewers read each review round of a theory note"). Rounds 1–18 failed; their findings, in [reviews 1–34](../reviews/theory/98-ranking-degenerate-contexts-review-1.md) (one file per review, numbered 1 to 34), are answered in the text where they are cited. Governs: note 78 rule 4; note 15 §7.18 rule 11 (largest least e).
 
 **The question.** Note 78 rule 4 ranks a template, for rule 11's "largest
 minimum of e over required contexts", under a blind responder uniform on
@@ -38,7 +38,7 @@ result, and the stored route takes one side per instance (grade 4's
 the item's verdict the correct response at a context is that one side:
 the field then ranks 1 − 1/3 > 0 and there is no zero, or item and
 production disagree, which note 91 §2 calls an obstruction (note 69 §5).
-Which of the two holds is the grade 4 thread's to measure. The item's
+The record decision cited below takes the obstruction branch for both types (review 30, W1). The item's
 verdict accepts a subset of what the check accepts, so reading by it can
 remove a zero the record shows but never create one: the check-based
 record bounds the instances from above (review 8). Either way no
@@ -51,15 +51,30 @@ number per instance (grade 4's `tools/teacher.py`, `choose_checked`) and
 later steps read it: the comparisons `compare(n)` writes (for example
 `frac.cmp_like`, `catalog.py`) and `dec.write`; `cnt.decide_keep` reads
 those comparisons, not n (review 14, S2). So by the item's verdict either one
-number is correct at each context (rule 8's e about 1 − 10⁻⁷, ranking e
-> 0, no zero) or item and production disagree, an obstruction (note 69
+number is correct at each context (rule 8's e about 1 − 10⁻⁷, ranking e above
+0, no zero) or item and production disagree, an obstruction (note 69
 §5); note 91 cannot apply, since a later step reads the result. The
-grade 4 thread reports (its message to this thread, 2026-11-30 07:42 UTC)
-that it has measured both types: at every sampled commit a later step
-reads the product while the check accepts more than one value, so it
-records both as note 69 §5 obstructions refused under rule 7(d). That
-record is not yet on main (grade 4's `translation.json` has no `refused`
-entry at 056c32e3); the argument above does not rest on it, since either
+grade 4 thread reports (decision 2026-11-30 "Grade 4's record refuses a
+type with no feasible template and its families, and selects over the
+rest", `tools/record.py`; review 24, O3) that a type is refused "where its check accepts more than one value at a
+commit whose product a later step reads"; `record.py` records one such
+commit per type as its witness, and computes one for both types. That a
+later step reads the product at every bank commit follows from the
+routes themselves: `choose_checked` always runs `compare(n)`, and in
+`OtherRectangle.solve` every `pick_side` is followed by `test.divides` or
+`divide`, which read K (review 26, QQ1). The anchor `anchor-cnt.choose`
+is the exception: its only step s1 gives 33 and nothing reads it (review
+32, P2). The check accepts every value there, but the item's verdict
+does not: an act that is production-correct but on no alive method is
+wrong (note 69 §4 rule 2), and the anchor's one stored method has
+s1 = 33, so the item accepts 33 only. Item and check disagree there too,
+the obstruction of note 91 §2, and the anchor is no instance of the
+exception (review 33, Z1). It would fail the range condition on bindings
+as well: number-field's law binds one visible carrier per port, and the
+anchor's givens 17 and 49 give more than one legal binding, of which only
+the stored one is on an alive method (review 34, G1). That
+record is not yet written (grade 4's `translation.json` has no `refused`
+entry at 8da3344f); the argument above does not rest on it, since either
 outcome of the measurement leaves no context accepting every value of R_T.
 Neither type is an instance of this note's exception. On grade 4's record, then, §5's exception reaches no type: it is
 stated for |R_T| ≥ 2 and no such type has an instance, and the types with
@@ -85,9 +100,12 @@ every act in W_h is accepted.
 a context alone, since legal bindings come from the template's pick and
 drop law (note 69 §4 rule 1; grade 4's `conventions.laws`: number-field
 and number-board bind ports from any carrier, tile-to-cell and card-drop
-from one; review 21, X1). A template T meets it at h when every act
-(b, v), b a legal binding at h under T's law and v ∈ R_T, is accepted by
-the item's verdict (review 15, T1). With one
+from one; review 21, X1). A template T meets it at h when, on every
+binding b legal at h under T's law, the item's verdict accepts every
+v ∈ R_T as the step's result, whether or not T can produce v on b (review
+15, T1). It is a property of the item on T's bindings, not of T's acts:
+card-drop at cards {0, 5} does not meet it, since the item accepts 5 and
+not every value of R_T (review 24, O2). With one
 legal binding this is every value of R_T. With more, it also asks that
 every value be accepted on each other binding; a binding on which no
 alive step takes the act fails it (note 69 §4 rule 2). Whether two
@@ -148,17 +166,26 @@ note 78's text (review 12, R2). Whether |R_T| = 1 itself meets (i) and
 
 With |R_T| ≥ 2, (i) holds for a template at a context where that
 template meets the range condition and the commit is required under it
-(§2). (ii) and (iii)
-hold only if every template the build could select for the type has
-least ranking e 0; then the type pins every build's minimum at 0, as
-§7.2 says. If some selectable template stays positive (a board free at
-that commit, §2 case (b)'s free branch, beside a number field), the type
-does not pin the builds, (iii) fails, and the field's zero is what rule 4
-reports: a responder who knows R_T is correct there, which is what rule 4
-measures, the same standing as card-drop's zero. The card types meet
-neither (i) nor (ii): no context makes knowing R_T knowing the answer,
-the number field separates, and card-drop's zero is rule 4's verdict on
-that template (round 1, F1/K2).
+(§2). (iii) is about the builds rule 11 compares, so it is read in rule
+11's order (review 32, P1): rule 11 ranks drag count before e, and
+`construct.joint_best` keeps only a type's drag templates when it has a
+feasible one. Call a template *selectable* for the type when rule 11 can
+select it: with a feasible drag template, the type's feasible eligible
+drag templates; otherwise its feasible eligible templates. (ii) and
+(iii) hold for the type exactly when every selectable template has least
+ranking e 0; then the type pins every build's minimum at 0, as §7.2
+says. If some selectable template stays positive (a feasible board, free
+at that commit by §2 case (b)'s free branch, beside a number field the
+range condition reaches), the type does not pin the builds, (iii) fails,
+and the field's zero is what rule 4 reports: a responder who knows R_T
+is correct there, which is what rule 4 measures, the same standing as
+card-drop's zero. Conversely, a tray (one binding) meeting the range
+condition, with the board infeasible and the field positive on its
+other bindings, is the type's only selectable template, and all three
+links hold. The card types meet (ii) and (iii) in this order, since
+card-drop is their only drag and is at 0, but not (i): no context makes
+knowing R_T knowing the answer, and card-drop's zero is rule 4's verdict
+on that template (round 1, F1/K2).
 
 ## 4. The options, evaluated
 
@@ -167,7 +194,7 @@ that template (round 1, F1/K2).
    the case §7.2 rejects. The card types rank 0 on card-drop.
 2. **Reason alone, per template** (a template with a required context
    at which it meets the range condition ranks under rule 8's law). Switches the
-   field beside a positive board, where (iii) fails: it overrides rule
+   field beside a positive feasible board, where (iii) fails: it overrides rule
    4's verdict with no link of §7.2 behind the override (review 19, V1).
 3. **Consequence alone** (2′ of earlier rounds: a type at which every
    selectable template's least ranking e is 0, however each zero
@@ -177,7 +204,8 @@ that template (round 1, F1/K2).
    template, which F1 showed is what rule 4 is for.
 4. **Reason and consequence together** (2″, review 19): when (a) some
    template of the type has a required context at which it meets the
-   range condition and (b) every selectable template's least ranking e is 0,
+   range condition and (b) every selectable template's (§3, in rule 11's order) least
+   ranking e is 0,
    the templates that have such a context rank under rule 8's law; the
    type's other templates keep rule 4. This follows all three links of
    §7.2 and switches nothing where one fails. The switch stays per
@@ -200,10 +228,19 @@ options 2 and 3 each switch where one link fails, overriding rule 4's
 verdict; options 5 and 6 add to or depart from the text. Separated so,
 no well-defined question is left for the researchers on this note's
 question (research-asks.md A4: the derivation decides). On grade 4's
-record options 2, 3 and 4 coincide: no template of a type with
-|R_T| ≥ 2 meets the range condition at any context (§1), and none with |R_T| ≥ 2 has every
-selectable template at 0 once `cnt.choose` and `fac.pick_side` are read
-by the item's verdict.
+record options 2 and 4 coincide, switching nothing: no template of a
+type with |R_T| ≥ 2 meets the range condition at any context (§1).
+Option 3 would switch the card types, whose only selectable template,
+card-drop, is at 0, lifting it to its declared 0.5 by the foil rule 4
+discounts; that is the override for which it is set aside. And
+`cnt.choose` and `fac.pick_side` leave none of the options anything to
+switch by §1's two branches: either one value is correct by the item's
+verdict and the field ranks above 0, or the type is an obstruction that
+`record.py` (at 2927084) refuses, and a refused type is not ranked. The
+stored record (53b6114d; `translation.json` changed at effa5120, but the rows read here are the same through 8da3344f; reviews 31 N2, 33 Z2) predates
+that and still ranks both fields at 0; on it option 3 would switch them too,
+which is why the record is read by the item's verdict here (reviews 25
+N1, 28 N1, 29 W1).
 
 This differs from note 91: a free commit (§2) carries no evidence under
 any law. A commit with a context at which a template meets the range condition
@@ -218,37 +255,43 @@ acts whose response lies in R_T, except when both (a) some template of
 the type has a context (an instance of a commit, §2), whose commit is
 required under that template (note 91 §2), at which the item accepts
 every value of R_T on every binding legal under that template's law (§2;
-by the item's verdict, note 91 §2), and (b) every template the build could select for the type
-(eligible, and feasible under rule 8) has least ranking e 0 under this
+by the item's verdict, note 91 §2), and (b) every template selectable for the type in rule 11's order (§3: with
+a feasible drag template, its drag templates; eligible, and feasible
+under rule 8; eligibility read, where note 80
+rule 6 (§7.18 rule 11, amendment (iv)) compares ranking e, under rule 4's law before any switch,
+since (b) asks whether that law pins every build; review 26) has least
+ranking e 0 under this
 law. Then each template that has such a context is ranked under rule 8's
 declared law at every context, as a type with |R_T| = 1 is under note 78
-§7.2; the type's other templates keep rule 4. Rule 8's feasibility is
-unchanged. Types with |R_T| = 1 stay under note 78 §7.2 (note 99).
+§7.2; the type's other templates keep rule 4. The selection then reads
+the switched e (review 30, N2). Rule 8's feasibility is unchanged. Types with |R_T| = 1 stay under note 78 §7.2 (note 99).
 
 ## 6. How it is applied, and what it changes on grade 4
 
-The ranking e is computed by the subject's rank stage (grade 4:
-`content/grade4/procedure/tools/translate.py` and `tools/rank.py`).
-`procedure/construct.py` reads `e` and is unchanged.
+The ranking e of each context is computed by the subject's rank stage
+(grade 4: `tools/rank.py`); the e that `procedure/construct.py` reads is
+written by the record stage (grade 4: `tools/record.py`), which is where
+conditions (a) and (b) of §5 will be evaluated, once it counts bindings
+(note 99 §2; reviews 30 W2, 31 N1).
+`procedure/construct.py` is unchanged.
 
 On grade 4's record the rule changes nothing beyond the |R_T| = 1 types
 note 78 already covers (§1). It does not change e* either. On the record as it counts today, which
 counts responses only, the card types keep card-drop's 0 (drag is ranked
 before e and card-drop is their only drag), so rule 11's fourth criterion
-ties every grade 4 build, by rule 4's verdict on card-drop. That is
-conditional on the binding count (note 99): card-drop ranks 0 at one bank
-context (GEN-round_cards, `card.decide_places_free`, step 32, cards
-{0, 5}), where two other number carriers in R_T are on the display
-(`cnt.items` 4, `pv.count_places` 5); if card-drop's law makes them legal
-picks, e_h there is 2/3 and the tie need not hold (reviews 21 and 22, Y1).
-It is measured again on the record that counts bindings. Either way the
-rule of §5 does not reach the card types, which fail its condition (a).
+ties every grade 4 build, by rule 4's verdict on card-drop. Whether the tie
+holds with bindings counted depends on card-drop's pick law, and three
+reviewers read that law three ways with three different counts (reviews
+22 Y1, 23 Z1, 24 O1); it is measured on the record that counts bindings
+(note 99), and this note makes no claim about it. Either way the rule of §5 does not reach the card types: no template of
+theirs meets the range condition (§2), so condition (a) fails, although
+(b) holds for them in rule 11's order (§3).
 
 ## 7. What this leaves open
 
 - **A minimum pinned by one template's honest zero.** With the card types
-  at 0 (on the response-only record; conditional on the binding count,
-  §6), rule 11's "largest minimum of e" separates no grade 4 build. That
+  at 0 (on the response-only record; with bindings counted it is
+  measured on note 99's record, §6), rule 11's "largest minimum of e" separates no grade 4 build. That
   follows from rule 11's order as written (drag count before e; a maximin
   over types), not from a misapplied convention, so it is not this note's
   question. Whether it decides anything that matters (which templates

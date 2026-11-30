@@ -264,6 +264,11 @@ not chosen per instance, so the board leaks nothing (rule 7(c), rule
    uniform over the template's responses in R_T. For |R_T| = 1 it uses
    rule 8's declared law. Rule 8's feasibility is unchanged. R_T is the
    union of the certificates' recorded `results` (§7.1).
+   *Amended* (decision 2026-11-30 "Ranking e: the range exception for
+   |R_T| ≥ 2 needs both §7.2's reason and its consequence (note 98)"):
+   for |R_T| ≥ 2, a template is ranked under rule 8's law where
+   [note 98](98-ranking-degenerate-contexts-resolution.md) §5's conditions
+   (a) and (b) hold.
 5. **A number board shows its type's results, at their place-value
    positions.** A number-board template for type T has one detent per
    value of R_T, laid out in hundred charts side by side (hundreds,
