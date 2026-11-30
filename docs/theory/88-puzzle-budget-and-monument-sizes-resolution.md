@@ -1,6 +1,6 @@
 # 88. The puzzle budget, the level factor and monument sizes, from the objectives
 
-**Status:** resolution, §§4–4d adopted (Claude, 2026-11-27; §4d review 8 passed; §4c's Rule M″ from Anthony's 01:09 answer adopted after review 12 passed (AH1–AH3 applied) and review 11 failed, review 10 passed after review 9 failed,
+**Status:** resolution, §§4–4d adopted (Claude, 2026-11-27; §4d review 8 passed; §4e review 14 passed after review 13 failed; §4c's Rule M″ from Anthony's 01:09 answer adopted after review 12 passed (AH1–AH3 applied) and review 11 failed, review 10 passed after review 9 failed,
 review 7 passed after review 6 failed; §§4a–4b review 5 passed, §4 review 4 passed,
 decision 2026-11-27 "Coin budget and level factor from the completion,
 leave-one-out and balance rules"). Reviews 1–3 failed
@@ -722,9 +722,9 @@ at the second monument, review 13):
 | 121 | 1/2 | 30, 60 | 0.494 | 1.274 | 0.63 | passes |
 | 81 | 1/2 | 10, 20, 30, 40 | 0.475 | 2.218 | 1.05 | refused (Rule M″; review 13) |
 | 41 | 1/2 | 5, 10, 15, 20 | — | — | — | refused (rule (b); review 13) |
-| 41 (test town) | 3/41 | 20 | 1.316 | 1.315 | 1.73 | refused |
+| 41 (test town) | 3/41 | 20, plus a puzzle on day 0 with no monument | 1.316 | 1.315 (F_ref at day 20, builder) | 1.73 | refused |
 
-Halving b doubles d (0.180 → 0.383 at 41 days). With two puzzles,
+The test-town row is the builder's town of review 9 (buildings on days 0, 5 and 12; `game/src/core/coin-schedule.test.ts`), not the stored probe, which places no monument-less puzzle. Halving b doubles d (0.180 → 0.383 at 41 days). With two puzzles,
 doubling or tripling the course moves d by 12–29% at a fixed b. With
 puzzles at a fixed density, a longer course is refused.
 
