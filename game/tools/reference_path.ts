@@ -1,6 +1,7 @@
 // The reference path of note 88 §4, by note 90's Rule R: the planner simulator's class run.
 //
-//   npx tsx tools/reference_path.ts <dag.json>      (writes the path as JSON on stdout)
+//   npx tsx tools/reference_path.ts      (writes game/content/<subject>/reference.json for every subject with a DAG,
+//                                          tools/subjects.ts)
 //
 // The member (note 90 §§1-2, as amended after review 1): a session at every daily return (note 11 δ₋ = 1),
 // at the start of each lattice day, every task passed on its first attempt, playing the game's own loop:
@@ -22,7 +23,9 @@
 
 process.env.TZ = "UTC";
 
-import { readFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { subjects } from "./subjects";
 import { Model } from "../src/core/planner";
 import { courseSchedule, rotationPeriod } from "../src/core/course-schedule";
 import { DAY_MS, advance, completeToday, daySeed, meanLessonMin, newGame, type GameState } from "../src/core/game";
@@ -136,14 +139,16 @@ export function referencePath(dag: DagFile): ReferenceOutput {
 }
 
 if (process.argv[1] && process.argv[1].endsWith("reference_path.ts")) {
-  const file = process.argv[2];
-  if (!file) { console.error("usage: npx tsx tools/reference_path.ts <dag.json>"); process.exit(2); }
   // normalize warns about items with no module yet; that is the game's concern, not the path's.
   console.warn = () => {};
-  try {
-    process.stdout.write(JSON.stringify(referencePath(JSON.parse(readFileSync(file, "utf8")) as DagFile), null, 1) + "\n");
-  } catch (e) {
-    if (e instanceof Refusal) { console.error(`refused: ${e.message}`); process.exit(1); }
-    throw e;
+  for (const { subject, dag, dir } of subjects()) {
+    try {
+      const out = referencePath(JSON.parse(readFileSync(dag, "utf8")) as DagFile);
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(join(dir, "reference.json"), JSON.stringify(out, null, 1) + "\n");
+    } catch (e) {
+      if (e instanceof Refusal) { console.error(`${subject}: refused: ${e.message}`); process.exit(1); }
+      throw e;
+    }
   }
 }

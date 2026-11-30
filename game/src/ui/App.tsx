@@ -7,7 +7,8 @@ import {
   DAY_MS, advance, buildReward, buy, buyCoins, canAfford, finishLesson, finishReview, lessonChoices, lessonsLeft, meanLessonMin, newGame, nowMs,
   pendingReviews, researchForecast, reviewReward, type GameState,
 } from "../core/game";
-import { Town, plotPositions, wonderPosition, type Bubble, type PlotView } from "./Town";
+import { Town, type Bubble, type PlotView } from "./Town";
+import { townOf } from "../content/town";
 import { Card, inspiration } from "./Card";
 import { BuildingCoins, CoinHud, coins, flourishIcons, lookOf, setFlourishes, workshop } from "./CoinShop";
 import { canBuy, coinsShown, setCoinSchedule, type CoinItem } from "../core/coins";
@@ -37,14 +38,15 @@ type Open = { id: string; kind: "build" | "research"; first: boolean } | null;
 export function App({ pkg }: { pkg: ContentPackage }) {
   // The coin schedule comes with the package, computed at build time (note 85; the coin-schedule stage),
   // before anything reads a price. Without one, coinSchedule({}) offers the openings and names what is missing.
-  useMemo(() => {
-    setFlourishes(pkg.dag.flourishes ?? []);
-    setCoinSchedule(pkg.schedule ?? coinSchedule({}));
-  }, [pkg]);
   const nodes = useMemo(() => normalize(pkg), [pkg]);
+  // The town is the subject's town file, with the stopgap for what it leaves out (src/content/town.ts).
+  const town = useMemo(() => townOf(nodes, pkg.town), [nodes, pkg]);
+  useMemo(() => {
+    setFlourishes(town.flourishes);
+    setCoinSchedule(pkg.schedule ?? coinSchedule({}));
+  }, [pkg, town]);
   const model = useMemo(() => new Model(nodes), [nodes]);
   const byId = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
-  const positions = useMemo(() => plotPositions(nodes), [nodes]);
   const dev = useMemo(() => new URLSearchParams(location.search).has("dev"), []);
   const [g, setG] = useState<GameState>(() => advance(load(pkg), nodes, model));
   const [open, setOpen] = useState<Open>(null);
@@ -175,8 +177,8 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     <main className="screen">
       <Town
         plots={plots}
-        positions={positions}
-        wonder={{ ...wonderPosition(nodes.length), open: allBuilt, show: built.length >= Math.min(3, nodes.length), label: `🏠 ${built.length} of ${nodes.length}` }}
+        town={town}
+        wonder={{ open: allBuilt, show: built.length >= Math.min(3, nodes.length), label: `🏠 ${built.length} of ${nodes.length}` }}
         onBubble={onBubble}
         onBuilding={(id) => { setNote(null); setPeek(peek?.id === id ? null : { id, x: 0, y: 0 }); }}
         onGround={() => { setPeek(null); setNote(null); }}

@@ -3001,6 +3001,8 @@ objective has a source.
 
 ## 2026-11-29. The game pipeline declares the reference path (note 90)
 
+> **Superseded** by [decisions.md, "2026-11-30. The town is a content file per subject, and the coin stages run for every subject with a DAG"](decisions.md#2026-11-30-the-town-is-a-content-file-per-subject-and-the-coin-stages-run-for-every-subject-with-a-dag) (2026-11-30) in its paths only: the stage now runs for every subject with a DAG and writes game/content/<subject>/reference.json. The rest below still applies.
+
 **Who:** Claude (the "Generate game constants from research" thread, builder of game-constants, which holds game/pipeline.json), at the request of the reference-path thread
 
 **What.** game/pipeline.json declares stage reference-path before the coin schedule: it runs `npx tsx tools/reference_path.ts content/stub-dag.json` (note 90 Rule R, the planner simulator's class run) and records its stdout as content/stub-reference.json. Its inputs are the DAG, the tool, the core modules (constants.generated.ts among them) and the content schema, so it goes stale when the provisional inputs it inherits change (TUNING.standardDayMin, PLANNER_HORIZON_DAYS, PLANNER_ROLLOUTS; note 90 §2). The tool belongs to the reference-path thread.
@@ -3012,6 +3014,8 @@ objective has a source.
 **Licenses:** `game/pipeline.json`
 
 ## 2026-11-29. The game pipeline computes the coin schedule at build time (notes 85, 88)
+
+> **Superseded** by [decisions.md, "2026-11-30. The town is a content file per subject, and the coin stages run for every subject with a DAG"](decisions.md#2026-11-30-the-town-is-a-content-file-per-subject-and-the-coin-stages-run-for-every-subject-with-a-dag) (2026-11-30) in its paths and its ℓ_max source only: the stage now runs for every subject with a DAG, writes game/content/<subject>/coin-schedule.json, and reads ℓ_max from the town file's flourishes. The rest below still applies.
 
 **Who:** Claude (game-constants builder), at the coordinator's request, agreed with the game builder
 
@@ -3387,3 +3391,27 @@ Residual (W9): `git push --no-verify` and a clone without the hooks push uncheck
 **Supersedes:** `docs/decisions.md#2026-11-26. A CI check verifies every push to main; licences name files`, `docs/decisions.md#2026-11-26. CI installs Julia and requires every recorded stage to rebuild`, `docs/decisions.md#2026-11-26. CI pins Julia 1.10.14, which runs on the runner and reproduces the transcripts`
 
 **Licenses:** `procedure/hooks/git_gate.py`, `procedure/tests/test_git_gate.py`
+
+## 2026-11-30. The town is a content file per subject, and the coin stages run for every subject with a DAG
+
+**Who:** Claude (thread "Make the DAG and town data-driven"), on Anthony's request of 2026-11-30 17:56 UTC and his messages of 2026-11-23 21:08 and 2026-11-24 19:55
+
+**What.** The game reads everything it shows about a subject from data, the town included, and the stages that price the coin economy run on every subject with a DAG.
+
+- **The town file.** Each subject's town is `game/content/<subject>/town.json` (schema `mastery-town/1`, `TownFile` in `game/src/content/schema.ts`): where the hall, the wonder and each node's plot stand, each building's look (shape, hue), the flourishes (each building's line of levels; ℓ_max is their number, note 88 §4b) and where they sit around a house. It is a chosen input, the authored art of decision 2026-11-23 "Fixed, authored town layout", and it is the adapter of decision 2026-11-24 "Prototype scope" that maps the content onto the game. `procedure/coverage.json` claims it as chosen. `game/src/content/town.ts` (`townOf`) reads it, and `game/src/ui/Town.tsx` draws only what `townOf` returns: no position, look or flourish spot is decided in the drawing code.
+- **What the file leaves out** is placed by game/README.md choice 1's stopgap and only that: a node with no plot stands on the spiral outside every authored plot, its look from a hash of its topic; with no file, the hall is at the origin, the wonder past the last building, and there are no flourishes. `townOf` refuses a plot for a node the DAG lacks and another schema. The loader's note says how many buildings stand on the stopgap, so a DAG drops in and plays before its town is authored.
+- **Flourishes move out of the DAG.** `flourishes` leaves `DagFile`; it is town content. The stub's twelve move to `game/content/stub/town.json`, whose plots are seeded from the stopgap layout so the stub looks as it did.
+- **The stub is a subject like any other.** Its DAG is `game/content/stub/dag.json`, its town, reference path and coin schedule sit beside it, and `game/src/content/package.ts` (`assemble`) builds every subject's package the same way, the stub included. A town or schedule written for another subject is not taken.
+- **Per-subject stages.** `game/pipeline.json` reference-path runs `tools/reference_path.ts` with no argument: for every subject with a DAG (`tools/subjects.ts`: each `content/<subject>/dag.json` and the stub's) it writes `game/content/<subject>/reference.json`. coin-schedule runs `tools/coin_schedule.ts` the same way and writes `game/content/<subject>/coin-schedule.json` from that subject's path and its town file's flourishes. Both read `/content/*/dag.json`, so a new or rebuilt subject DAG makes them stale and `pipeline.py status game` names the rerun. The loader takes each subject's town and schedule by folder (`import.meta.glob`), so no game code names a subject.
+
+Following the standing rule, no save needs converting: towns are keyed by subject and node id as before.
+
+**Why.** Anthony asked (2026-11-24 19:55, project chat) for the learning DAG to be disentangled from the game "with a separate component tethering these together", and (2026-11-23 21:08) for a fixed, hand-made town with full artistic control; decision 2026-11-26 "No backwards compatibility" rests on the design being data-driven. Measured first (W1), at ca73635f: the game read nodes, units, items and minutes from a subject's dag.json, but the town's layout was a spiral formula and its looks a hash in `game/src/ui/Town.tsx` (README choice 1, a stopgap), the flourishes lived in the stub's DAG file, which `procedure/dag.py` does not write, and the reference-path and coin-schedule stages named `content/stub-dag.json`, with the schedule attached only to the stub in `stub.ts`. So a real subject's dag.json would have loaded with no authored town, no levels beyond the workshop and no coin schedule, while the stub ran the full economy.
+
+W2: the town file both guides and refuses: the stage's status points a new DAG at the rerun, the loader's note names the buildings still on the stopgap, and `townOf` refuses plots that name no node. What it cannot enforce: whether a subject's town is authored at all (the stopgap stands in, and says so), or that its art is good; nor that a subject's town file carries its DAG's `subject` (a mismatched one is ignored and the note says no town is authored).
+
+**Governs:** game/content/<subject>/town.json; game/src/content/town.ts, package.ts, load.ts, schema.ts; game/src/ui/Town.tsx; game/pipeline.json reference-path and coin-schedule; game/README.md choice 1
+
+**Supersedes:** `docs/decisions.md#2026-11-29. The game pipeline declares the reference path (note 90)`, `docs/decisions.md#2026-11-29. The game pipeline computes the coin schedule at build time (notes 85, 88)`
+
+**Licenses:** `game/pipeline.json`, `procedure/coverage.json`
