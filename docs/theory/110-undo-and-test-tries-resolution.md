@@ -283,15 +283,17 @@ F1 at budget + 1, that is (ii) with the cap moved.
 *Acts are offered at kept = budget, on passing states.* Under 69 §4 item
 1 an act's binding is offered while its carriers are visible and its
 template's law allows it. Grade 4's laws are stored as data
-(`translation.json` `conventions.laws`). Eleven templates pick the
+(`translation.json` `conventions.laws`). Twelve templates pick the
 ports in any state and drop on no place that must be empty (the option
 chips, the number board and the fields). A script step of such a
 template keeps its own binding legal to the end, since its inputs are
-givens or committed products, which stay visible (item 3), and they fit
+givens or committed products, which stay visible (a right one by `display`, a wrong one by item 3), and they fit
 its ports. 172 of 179 compiled items have a script as long as their
 budget, so the script's end is a passing state at kept = budget. On 169
 of those 172, a script step's template is of that kind, so 69 §4 offers
-an act at a passing state at kept = budget ([m2](110-measurements/m2-display-offers-at-cap.ts)). The rule's forms are
+an act at a passing state at kept = budget ([m2](110-measurements/m2-display-offers-at-cap.ts)).
+169 is a lower bound: m2 counts only templates that pick the ports, and
+place-drop's binding also stays legal (review 15 E3). The rule's forms are
 therefore not idle in either mode.
 
 *A test.* Of the seven:

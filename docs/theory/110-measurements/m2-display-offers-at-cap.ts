@@ -8,7 +8,9 @@
 // (translation.json conventions.laws) picks the ports in any state ("binds": "ports", "state": "any")
 // and drops on no place that must be empty (drop null, or "among" other than empty-product and
 // cell-of-product). Such a step's own binding is its trace inputs: givens or committed products, which
-// stay visible (69 §4 item 3), and which fit its ports' sorts. So at the script's end that binding is
+// stay visible (a right product stays on the item's display by compile.ts `display`; 69 §4 item 3 is
+// about wrong ones), and which fit its ports' sorts. Only "ports" picks are counted, so the count is a
+// lower bound: place-drop (pick "one") keeps its binding legal too (review 15 E3). So at the script's end that binding is
 // still legal, and 69 §4 offers an act there.
 //
 // Run from the repository root:
