@@ -134,4 +134,10 @@ search as faster, a time advantage the box does price.
 Adopted 2026-11-26 after review 2: rule 7, counted over the build (§3),
 and the carry case under it, with `pv.ones` on the tray (§4). The
 pointer is under note 15 §7.18 rule 11 (vi). The optional ask stays at
-its A2 exit until the course plan can count carrying columns.
+its A2 exit until the course plan can count carrying columns. (2026-11-30:
+the draft was rebuilt under note 105's A1 and A2, as note 105 §7 asks. Its
+status quo is now what runs, `pv.ones` on the tray and `pv.tens` on its
+board; the one component is `pv.tens`'s carrier; A2 accounts for the 11
+governing units of its task row and stops, with its A2 artefact saved, on the
+operating-point row, whose source, the dag and durations stages, has not
+run.)

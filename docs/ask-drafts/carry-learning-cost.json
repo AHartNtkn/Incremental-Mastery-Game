@@ -2,16 +2,135 @@
  "slug": "carry-learning-cost",
  "steps": {
   "A1": {
-   "decided": "Whether pv.ones and pv.tens in grade 4's column families take the 0-9 tray (one carrier for writing the digit and the carry) or a board each, when the learning time of one interface rule is weighed against rule 6's commit-time difference over the course.",
+   "decided": "Whether pv.tens in grade 4's column families takes the 0-9 tray (one carrier for writing the digit and the carry, with pv.ones, which is on the tray by note 81 rule 7) or keeps its board, when the learning time of one interface rule is weighed against rule 6's commit-time difference over the course (note 81 §4 item 3)",
    "lands": [
     "docs/theory/80-response-carriers-per-item-resolution.md §3.3",
-    "content/grade4/TRANSLATE.md"
+    "content/grade4/TRANSLATE.md",
+    "content/grade4/procedure/translation.json"
+   ],
+   "rows": [
+    "Turn sampled problems into game tasks"
+   ],
+   "components": [
+    {
+     "name": "pv.tens carrier",
+     "values": [
+      "its board (number-board)",
+      "the 0-9 tray (tile-to-cell)"
+     ],
+     "excluded": [],
+     "scope": [
+      "grade 4's carrying columns"
+     ],
+     "family": null
+    }
    ],
    "options": [
-    "tray for pv.ones and pv.tens",
-    "board for pv.ones and pv.tens"
+    {
+     "label": "board",
+     "setting": {
+      "pv.tens carrier": "its board (number-board)"
+     }
+    },
+    {
+     "label": "tray",
+     "setting": {
+      "pv.tens carrier": "the 0-9 tray (tile-to-cell)"
+     }
+    }
    ],
-   "status_quo": "board for pv.ones and pv.tens"
+   "status_quo": "board"
+  },
+  "A2": {
+   "inputs": [
+    {
+     "name": "selection order",
+     "kind": "objective",
+     "quote": "Then, in order: fewest additional families for declared auxiliary obligations",
+     "source": "docs/theory/15-skill-structure-formulation.md#718-from-a-sampled-family-to-a-hands-on-item-rules-from-note-38"
+    },
+    {
+     "name": "carrier count",
+     "kind": "objective",
+     "quote": "the last criterion before the canonical tie-break is the smallest number of distinct response carriers in the whole build, each counted once",
+     "source": "docs/theory/15-skill-structure-formulation.md#718-from-a-sampled-family-to-a-hands-on-item-rules-from-note-38"
+    },
+    {
+     "name": "commit time",
+     "kind": "model",
+     "value": "rule 6's priced commit times per template at the declared slopes; per carrying column the tray build inspects 6 more items (0.12 to 0.6 s), note 81 §4 item 3",
+     "source": "content/grade4/procedure/tools/translate.py"
+    },
+    {
+     "name": "carrying-column commits",
+     "kind": "operating point",
+     "value": "the number of carrying-column commits over the grade 4 course",
+     "source": "the grade 4 course plan (the dag and durations stages, not run)"
+    }
+   ],
+   "disposal": [
+    {
+     "unit": "docs/decisions.md#2026-11-25-skills-come-only-from-procedure-p-problems-are-hands-on-tasks",
+     "does_not_bear": "both options are hands-on drags; the decision is which carrier, which rule 11 ranks"
+    },
+    {
+     "unit": "docs/theory/15-skill-structure-formulation.md#718-from-a-sampled-family-to-a-hands-on-item-rules-from-note-38",
+     "input": "selection order"
+    },
+    {
+     "unit": "docs/theory/38-hands-on-task-resolution.md#1-what-the-translation-preserves-t1",
+     "does_not_bear": "note 38's tests are carried into note 15 §7.18 rules 1-14, cited there; both carriers already pass its feasibility (note 80 §3)"
+    },
+    {
+     "unit": "docs/theory/38-hands-on-task-resolution.md#2-what-an-inverse-form-can-stand-for-t2",
+     "does_not_bear": "note 38's tests are carried into note 15 §7.18 rules 1-14, cited there; both carriers already pass its feasibility (note 80 §3)"
+    },
+    {
+     "unit": "docs/theory/38-hands-on-task-resolution.md#3-which-gesture-performs-a-step-t3",
+     "does_not_bear": "note 38's tests are carried into note 15 §7.18 rules 1-14, cited there; both carriers already pass its feasibility (note 80 §3)"
+    },
+    {
+     "unit": "docs/theory/38-hands-on-task-resolution.md#4-what-may-be-on-the-canvas-initially-t4",
+     "does_not_bear": "note 38's tests are carried into note 15 §7.18 rules 1-14, cited there; both carriers already pass its feasibility (note 80 §3)"
+    },
+    {
+     "unit": "docs/theory/38-hands-on-task-resolution.md#5-choosing-a-build-from-content-t5",
+     "does_not_bear": "note 38's tests are carried into note 15 §7.18 rules 1-14, cited there; both carriers already pass its feasibility (note 80 §3)"
+    },
+    {
+     "unit": "docs/theory/38-hands-on-task-resolution.md#6-certification-across-the-generator-t6",
+     "does_not_bear": "note 38's tests are carried into note 15 §7.18 rules 1-14, cited there; both carriers already pass its feasibility (note 80 §3)"
+    },
+    {
+     "unit": "docs/theory/38-hands-on-task-resolution.md#7-a-replay-gate-for-the-prose-exercise-t7",
+     "does_not_bear": "note 38's tests are carried into note 15 §7.18 rules 1-14, cited there; both carriers already pass its feasibility (note 80 §3)"
+    },
+    {
+     "unit": "docs/theory/38-hands-on-task-resolution.md#what-the-builder-records",
+     "does_not_bear": "note 38's tests are carried into note 15 §7.18 rules 1-14, cited there; both carriers already pass its feasibility (note 80 §3)"
+    },
+    {
+     "unit": "procedure/README.md#what-every-subject-must-store",
+     "does_not_bear": "says where translation.json's types are stored, not how a template is chosen"
+    }
+   ],
+   "search": {
+    "components": [
+     "content/grade4/TRANSLATE.md",
+     "docs/theory/80-response-carriers-per-item-resolution.md"
+    ],
+    "terms": [
+     "carrier",
+     "tray",
+     "learning",
+     "template selection"
+    ]
+   }
   }
+ },
+ "exit": {
+  "step": "A2",
+  "reason": "A2 exit: ['carrying-column commits'] have no source that resolves. Each is a pending decision: settle it first (CLAUDE.md 'How to settle an open question', or an ask of its own from A1). No ask is built on an open input",
+  "date": "2026-11-30"
  }
 }
