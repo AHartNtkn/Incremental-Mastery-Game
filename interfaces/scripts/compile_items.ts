@@ -51,8 +51,12 @@ const TR = join(PROC, "translation.json");
 if (!existsSync(TR)) refuse("no translation record (procedure/translation.json): run the translate stages first (§7.18 rule 14)");
 if (!existsSync(KIT)) refuse(`no template kit at ${KIT.slice(ROOT.length + 1)}: the subject's thread writes it (each published template's responses at a step, resolution of problem 38 §3)`);
 const tr: Translation = JSON.parse(readFileSync(TR, "utf8"));
-const families: { id: string; requested?: string }[] = JSON.parse(readFileSync(join(PROC, "domain", "families.json"), "utf8"));
-const goal = new Map(families.map((f) => [f.id, f.requested]));
+const families: { id: string; requested?: string | null; goal?: unknown }[] = JSON.parse(readFileSync(join(PROC, "domain", "families.json"), "utf8"));
+// a subject's anchor families (written by its split-anchor stage) state their requested result as a
+// value, `goal`, with `requested: null`; the kit's goal() gives its words (§7.18 rule 1)
+const ANCHORS = join(PROC, "anchor_families.json");
+if (existsSync(ANCHORS)) families.push(...JSON.parse(readFileSync(ANCHORS, "utf8")));
+const goal = new Map(families.map((f) => [f.id, f]));
 // B = G and each production's registered role, from productions.py through procedure/construct.py
 const sig: { base: string[]; roles: Record<string, Role> } = JSON.parse(execFileSync("python3", ["-c",
   "import json,sys; sys.path.insert(0, sys.argv[1]); import construct as C; P = C.signature(sys.argv[2]).PRODUCTIONS; " +
@@ -95,9 +99,12 @@ const notBuilt: { problem: string; family: string; reason: string }[] = [];
 for (const q of bank) {
   const refusedBy = (tr.families?.[q.family] as { refused?: unknown } | undefined)?.refused;
   if (refusedBy !== undefined) { notBuilt.push({ problem: q.id, family: q.family, reason: typeof refusedBy === "string" ? refusedBy : JSON.stringify(refusedBy) }); continue; }
-  const req = goal.get(q.family);
-  if (!req) { refusals.push(`${q.id}: family ${q.family} declares no requested result in domain/families.json (§7.18 rule 1)`); continue; }
-  const prompt = req; // the family's declared goal, verbatim: rewording it would be text with no source
+  const fam = goal.get(q.family);
+  // the family's declared goal, verbatim: rewording it would be text with no source; a goal stated as a
+  // value reads as the kit's sentence for it
+  const req = fam?.requested || (fam?.goal !== undefined ? kit.goal?.(fam.goal) : undefined);
+  if (!req) { refusals.push(`${q.id}: family ${q.family} declares no requested result in domain/families.json, and no goal the kit's goal() phrases in anchor_families.json (§7.18 rule 1)`); continue; }
+  const prompt = req;
   let c;
   const place = places[q.id] ? (at: { trace: number; id: string }) => places[q.id][at.trace]?.[at.id] : undefined;
   const writtenIn = written[q.id] ? (at: { trace: number; id: string }) => written[q.id][at.trace]?.includes(at.id) ?? false : undefined;

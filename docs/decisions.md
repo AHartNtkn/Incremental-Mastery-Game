@@ -3683,3 +3683,15 @@ Residual (W9): two entries with the same heading appended on both sides are both
 **Governs:** docs/research-asks.md A1, A2, A4's 2026-11-30 sentence and its evaluation of a family, A5, A6's cells and several-unknown sentence, A7, A8, A9; procedure/ask.py; procedure/check_ask.py; CLAUDE.md's table 'Find what governs your task' and rule 11
 
 **Licenses:** `procedure/ask.py`, `procedure/check_ask.py`, `procedure/tests/test_ask.py`, `procedure/tests/test_check_ask.py`
+
+## 2026-11-30. A family's goal stated as a value reads as the kit's sentence for it
+
+**Who:** Claude (interfaces builder), with the Book I thread
+
+**What.** The item compiler takes a family's prompt from its requested result (note 15 §7.18 rule 1). When a family states that result as a value instead of words (Book I's anchor families in anchor_families.json: requested null, goal the anchor step's result, or what a decision decides), the prompt is the subject kit's goal(value), a new optional TemplateKit field. compile_items reads anchor_families.json beside domain/families.json, and refuses a family with neither a requested sentence nor a goal the kit phrases.
+
+**Why.** Rule 1 preserves the givens and the requested result (resolution of problem 38 §1), not a publisher's wording. An anchor family has no source sentence; its requested result is the step's result, a value. Words for a value are the subject's (the kit's face() already holds them for carriers), so the kit phrases it and the compiler holds no subject words. Before this, all 124 Book I anchor families were refused for want of a sentence.
+
+**Governs:** interfaces/src/engine/compile.ts (TemplateKit.goal); interfaces/scripts/compile_items.ts (the prompt)
+
+**Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/scripts/compile_items.ts`

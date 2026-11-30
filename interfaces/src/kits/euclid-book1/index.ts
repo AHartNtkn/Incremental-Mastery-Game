@@ -147,6 +147,7 @@ export function goal(value: unknown): string | undefined {
 }
 
 export const KIT: TemplateKit = {
+  goal,
   responses(template: string, step: CompiledStep, _givens: Record<string, unknown>, at: StepAt): Language {
     const c = commitAt(at, step, template);
     return { listed: c.listed, size: c.size };

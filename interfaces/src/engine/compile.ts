@@ -83,6 +83,12 @@ export interface TemplateKit {
    *  proposition-cards, TRANSLATE.md §1 "in Book I's words"); undefined, or no face at all, and the
    *  renderer shows the value plainly. The subject writes it: the renderer holds no subject words. */
   face?(carrier: string, value: unknown): string | undefined;
+  /** The sentence a family's requested result reads as, when the family states it as a value, not
+   *  words (a Book I anchor family's `goal` in anchor_families.json: the step's result, or what a
+   *  decision decides); undefined: the kit has no sentence for it, and the item is refused. The
+   *  item compiler takes it as the prompt (note 15 §7.18 rule 1). The subject writes it: the
+   *  compiler holds no subject words. */
+  goal?(value: unknown): string | undefined;
 }
 
 export type CState = {
