@@ -1,6 +1,6 @@
 # 95. What ranks a course's number of puzzles
 
-**Status:** research (Claude, 2026-11-30). This settles the A2 exit of the ask draft `docs/ask-drafts/puzzle-set-standard.json`. The sources rank N = 0 below N ≥ 1, and say the first puzzle should open early. Above one puzzle, no sourced objective ranks the count. That is a matter of player experience, which an ask may not take up (decision "Research asks are about procedure only"), so the count is a playtest stopgap inside the feasible set, and no ask is sent. Governs: the puzzle set-level standard (decision 2026-11-26 on the second currency); docs/ask-drafts/puzzle-set-standard.json.
+**Status:** research (Claude, 2026-11-30). This settles the A2 exit of the ask draft `docs/ask-drafts/puzzle-set-standard.json`. The sources rank N = 0 below N ≥ 1, and say the first puzzle should open early. Above one puzzle, coverage (more puzzles, spread openings) and outsizedness (fewer puzzles) pull opposite ways. No source weighs them, and coverage needs player behaviour, which an ask may not take up. So the count is a chosen content input inside the feasible set, and no ask is sent. Governs: the puzzle set-level standard (decision 2026-11-26 on the second currency); docs/ask-drafts/puzzle-set-standard.json.
 
 2026-11-30. Claude's research. Asked by the coordinator to build the
 research ask for the set-level puzzle standard. The ask's A1 is stored.
@@ -41,36 +41,65 @@ settled first. This note settles it.
   the course the earlier that puzzle opens, and a puzzle opens when its
   units are learned (Prop. 8 condition 1).
 
-**Above one puzzle, the purpose does not separate the counts.**
-- More puzzles add variety, more ways to spend coins, and more
-  monuments (note 88 §4c: one puzzle each). They also bring the course
-  closer to refusal by rule (b) and Rule M″, and need more curated
-  content.
-- Whether that variety is worth it is how play feels to a player. No
-  source measures it, and an ask may not take learner data or
-  experiments (decision 2026-11-24 "Research asks are about procedure
-  only"). This is the first exit of A4 applied to the objective: the
-  sourced objective ties across N ≥ 1.
-- The decision of 2026-11-26 already names cadence, production rates and
-  costs of the second currency as "prototype stopgaps, tuned by
-  playtest". The count above one is of that kind.
+**Above one puzzle, the purpose ranks sets by coverage (review 1, AI1).**
+- A puzzle can be exhausted. Prop. 8 condition 3: "once they are solved
+  as well as the player can, only learning opens more". So one puzzle
+  does not fill the whole course.
+- The purpose ranks sets by coverage: the share of the course in which
+  some open puzzle is still below what the player can reach.
+- Let τ be the time a player takes to exhaust a puzzle. Puzzle p covers
+  about [o_p, o_p + τ]. Adding a puzzle never shrinks the union of
+  these intervals, so coverage never falls as puzzles are added. It
+  rises most when openings are spread over the course rather than
+  bunched.
+- τ is how players behave, and no source gives it. An ask may not take
+  up learner data or experiments (decision 2026-11-24 "Research asks are
+  about procedure only"). So coverage can be ranked in direction, but
+  not computed.
+
+**A sourced term pulls the other way.**
+- Rule (b) fixes the puzzles' total bonus budget F_max (note 88 §4a). So
+  the more puzzles, the smaller each one's share a_p.
+- Anthony asked that puzzles have "an outsized effect … the best
+  upgrades possible" (note 85 §1). That favours fewer, larger puzzles.
+  Note 88 §1 found "outsized" unmeasured.
+- So coverage favours more puzzles spread over the course, and
+  outsizedness favours fewer. No source says how to weigh one against
+  the other.
+
+**More puzzles also cost.** They bring more monuments (note 88 §4c: one
+puzzle each). They bring the course closer to refusal by rule (b) and
+Rule M″. And they need more curated content.
+
+**The result.** Every term is sourced, but the weighting is not, and
+the coverage term's input τ is player behaviour. The objective does not
+separate counts above one, and no ask can supply the missing pieces.
 
 ## 3. Rule
 
-**P1.** A course with puzzle content has at least one puzzle. Among the
-candidate puzzles, the set includes one that opens as early as its
-units allow.
+**P1.** A course with puzzle content has at least one puzzle, and the
+set includes the earliest-opening candidate in the pool.
 
-**P2.** Beyond P1, the count is a playtest stopgap. It must fit the
-feasible set:
+**P2.** Beyond P1, the count and the opening days are a chosen content
+input (CLAUDE.md rule 12: only chosen inputs are written), like the
+choice of which puzzles. They are chosen inside the feasible set:
 - fewer than skills;
 - every puzzle admissible under note 76 Prop. 8;
 - rule (b) and Rule M″ pass, computed by `game/src/core/coin-schedule.ts`
   on the course's real reference path (note 90 Rule R).
 
-The calculation refuses a set outside it. The stopgap is never typed as
-a derived number. It is recorded in `game/README.md`'s "choices made
-here", like the other stopgaps of the second currency.
+The calculation refuses a set outside the feasible set. The choice
+records its reason with the content, under two guides:
+- coverage favours openings spread over the course;
+- outsizedness favours fewer puzzles.
+
+Anthony's rule of 2026-11-26 23:08 says that a number coming from a
+calculation is implemented as that calculation, and trial and error is
+not a calculation. It does not bind here, because no calculation
+determines the count (§2). The count is a choice like the choice of
+puzzles, and a playtest may change it. A playtest that measured τ would
+also let coverage be computed. If that happens, the part coverage
+decides becomes a calculation, and 23:08 then applies to it.
 
 **P3.** None of this can be applied yet. Puzzles are chosen after the
 subject's DAG and interfaces are complete. The only reference path that
@@ -80,16 +109,18 @@ produced by procedure P exists.
 
 ## 4. The ask
 
-The ask draft stops at A2 for the count, because its objective ties
-above P1. No ask is sent. One question could still become a
-well-defined ask once a real reference path exists: the largest count
-the feasible set admits, as a function of b, ℓ_max and the opening
-days. But note 88 §4e already computes that on any given path, so it
-is a calculation, not research. The draft is kept with its A1, so that
-an objective which later gains a source can restart it at A2.
+The ask draft stops at A2 for the count, because its objective does not
+separate counts above P1. No ask is sent. Note 88's calculation passes
+or refuses a given set; it does not search for the largest admissible
+one (review 1, AI3). Such a search would itself be a calculation, built
+when a real reference path exists, if a chooser needs it. The draft is
+kept with its A1, so that an objective which later gains a source can
+restart it at A2.
 
 ## 5. Residual
 
 - If Anthony states what more puzzles should achieve, that statement
   is the objective's source, and the ask restarts at A2.
-- The worth of variety is unmeasured until a playtest.
+- If Anthony weighs coverage against outsizedness, that is the
+  objective's source, and the ask restarts at A2.
+- τ and the worth of variety are unmeasured until a playtest.

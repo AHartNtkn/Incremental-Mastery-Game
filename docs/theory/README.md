@@ -141,7 +141,7 @@ Next free number: **96**.
 | [85](85-coin-parameters-from-the-balance-objective-resolution.md) | Claude's research | Applied (review 5 passed; decision 2026-11-26) | Puzzle bonus form; per-building coin price schedule, knowledge thresholds of coin items, session gaps |
 | [88](88-puzzle-budget-and-monument-sizes-resolution.md) | Claude's research | Applied in part (reviews 4–5, 7, 8, 10 and 12 passed; §§4–4d adopted 2026-11-27) | Rule B's budget and split, the level factor k, monument sizes D_j (note 85) |
 | [90](90-reference-path-member-resolution.md) | Claude's research | Rule (decision 2026-11-29, review 2 passed) | the reference path of note 88 §4 (ReferencePath in game/src/core/coin-schedule.ts): which planner run it is and how it is read |
-| [95](95-puzzle-set-objective-resolution.md) | Claude's research | Rule (pending review) | What ranks a course's puzzle count: at least one, opening early (P1); above that a playtest stopgap inside rule (b), Rule M″ and "fewer than skills" (P2); applied once a DAG produced by P exists (P3). No ask. |
+| [95](95-puzzle-set-objective-resolution.md) | Claude's research | Rule (pending review) | What ranks a course's puzzle count: at least one, opening early (P1); above that a chosen content input inside rule (b), Rule M″ and "fewer than skills" (P2); applied once a DAG produced by P exists (P3). No ask. |
 
 ## Workflow and coordination (governs `procedure/`, `docs/workflow-correction.md`, CLAUDE.md)
 
