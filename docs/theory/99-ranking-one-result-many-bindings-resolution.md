@@ -1,89 +1,81 @@
 # 99. Ranking a one-result type where the operands can be bound more than one way
 
-**Status:** resolution (Claude, grade 4 thread, 2026-11-30); proposed rule, awaiting its two-reviewer theory review (decision "Two independent reviewers read each review round of a theory note"). Governs: note 78 §7.2 at contexts with more than one legal binding; grade 4's rank stage and record. Handed on by note 98 §7 (its reviews 17 and 18, U1).
+**Status:** research (Claude, grade 4 thread, 2026-11-30); open. Round 1 (reviews 1 and 2) failed it. Round 2, below, corrects its facts, adds the option it missed, and states what the decision waits on: grade 4's rank stage counting bindings (note 69 §4 rule 4), and then the evaluation of the options on that record (research-asks.md A4). Governs: note 78 §7.2 at contexts with more than one legal binding; grade 4's rank stage and record. Handed on by note 98 §7.
 
 **The question.** Note 78 §7.2 ranks every template of a type with |R_T| = 1 under rule 8's
-declared law, because "knowing the range is knowing the answer … every template's ranking e would
-be 0". Once note 69 §4 rule 4 counts binding alternatives, that premise holds only at a context
-with one legal binding: where the operands can be bound more than one way, a blind responder who
-knows the one value of R_T still has to bind the right operands, and rule 4's e at that context is
-above 0. Does a |R_T| = 1 type keep rule 8's law at those contexts?
+declared law. Once note 69 §4 rule 4 counts binding alternatives, its premise holds at some
+contexts and not at others. At which contexts, or for which templates, does a |R_T| = 1 type keep
+rule 8's law?
 
-## 1. What is measured
+## 1. What note 78 §7.2 says
 
-On grade 4's traces, `sub.self`, `div.self` and `frac.as_whole` have |R_T| = 1 (results {0}, {1}
-and the one whole). Of their 96 occurrences, 95 have another numeric carrier on the display, so
-more than one binding of the ports is legal there; one has no other carrier (note 98 reviews 17
-and 18, U1).
+> **Where |R_T| = 1 the convention does not apply.** There, knowing the range is knowing the
+> answer. For `ang.straight` the range {180} *is* the fact. A blind responder who knew it would
+> have the skill, and every template's ranking e would be 0. Under rule 11's "largest least e over
+> required contexts", that would give every grade 4 build a least ranking e of 0, and the criterion
+> would stop separating anything. So for these types the ranking uses rule 8's declared law
+> unchanged.
 
-Grade 4's evidence does not yet count bindings at all. Its candidates count the responses at each
-commit, and the drag templates' pick law is still prose ("the step's input carriers, as one
-group"). Note 69 §5 lists the pick and drop law as data as an input the translate stage owes;
-until it exists, every context counts as note 69 §4 rule 4's last sentence says ("a context whose
-only legal binding is the trace step's counts as it does now").
+The exception has a reason (knowing R_T is knowing the answer), a consequence for the type (every
+template's ranking e is 0), and a consequence for the build (every build's least is 0, and rule 11's
+criterion separates nothing). Its "So" follows the last of these (reviews 1 V4 and 2 V3).
 
-## 2. The options
+With bindings counted, the reason holds at a context exactly when the item accepts the one value of
+R_T on every legal binding, that is, when a = b: every legal binding is an enabled step of an alive
+method (note 69 §4 rule 2). A one-binding context is the common case of a = b, but not the
+definition (review 1 V5). At a context with a < b, a wrong binding with the right value is a wrong
+act, and rule 4's e there is 1 − a/b > 0.
 
-1. **Status quo, §7.2 as written.** Every template of a |R_T| = 1 type is ranked under rule 8's
-   law at every context, whatever the bindings.
-2. **§7.2's reason applied where it holds, per template** (note 98 §5's rule with "|R_T| ≥ 2"
-   dropped). A template that has a context, required under it, at which the item accepts every
-   value of R_T on every legal binding is ranked under rule 8's law at every context. Every other
-   template keeps rule 4's law, uniform over (binding, response in R_T) pairs.
-3. **Per context** (rule 8's law at the one-binding contexts, rule 4's at the others, inside one
-   template's least).
+## 2. What is measured, and what is not yet
 
-Evaluated:
+- **The types.** R_T from the certificates has eleven types with one value: `ang.full_turn`,
+  `ang.straight`, `dec.in_units`, `div.self`, `frac.as_whole`, `geo.side_count`, `pv.all_zero`,
+  `pv.unit_product`, `pv.units_in`, `pv.zero_out` and `sub.self` (reviews 1 V1 and 2 V2).
+- **Bindings per template.** Legal bindings are per template (note 69 §4 rule 1). The record's
+  conventions state each template's pick law as data (`conventions.laws`, `law_grammar`; decision
+  "Grade 4's productions declare their port sorts"), and the productions state their port sorts
+  (`PORTS`, `SORTS`). Counted under them, the reviewers find more than one legal binding at 303 of
+  312 bank occurrences of these types under `number-field` (which binds the ports), and one binding
+  everywhere under `tile-to-cell` (which binds one cell).
+- **Not yet counted by the tools.** Grade 4's rank stage and record count responses only, not
+  bindings. That is a gap against note 69 §4 rule 4, whose last sentence covers only contexts that
+  have one binding. It gives no interim in which a multi-binding context counts as one (reviews 1 V2
+  and 2 V1). Closing it is grade 4's rank stage's work, and it changes e for every type, not only
+  these eleven.
 
-- Option 3 mixes two laws inside one template's minimum. Note 98 §4 set it aside for that reason,
-  and nothing here differs.
-- Option 1 keeps the exception where its reason fails. At a context with b ≥ 2 legal bindings and
-  |R_T| = 1, the item accepts the value only on the trace's binding (note 69 §4 rule 2). A wrong
-  binding with the right value is a wrong act. So knowing R_T is not knowing the answer, and rule 4's
-  e there is 1 − a/b > 0, with a the bindings that are an enabled step of an alive method. §7.2's
-  stated consequence ("every template's ranking e would be 0") then fails for a template all of
-  whose required contexts have b ≥ 2, and nothing in note 78 ranks such a template by rule 8's law
-  except the premise that fails.
-- Option 2 keeps the exception exactly where its reason holds. At a required one-binding context of
-  a |R_T| = 1 type, the item accepts the one value on the one binding, so knowing R_T is knowing the
-  answer. That template's least under rule 4 is then 0, §7.2's consequence, and it is ranked under
-  rule 8's law at every context, as note 98 §4 option 2 argues for |R_T| ≥ 2 (one such context
-  suffices). A template without such a context keeps rule 4, which counts only functional foils:
-  here, the wrong bindings.
+## 3. The options
 
-Option 2 is note 78's own reason applied to the cases it reaches, and it makes one rule for every
-|R_T| (note 98 §5's condition, "the item accepts every value of R_T on every legal binding", already
-covers |R_T| = 1 once bindings are counted). The derivation decides, so no question is left for
-the researchers (research-asks.md A4).
+1. **§7.2 as written:** every template of a |R_T| = 1 type ranks under rule 8's law.
+2. **Per template, on §7.2's reason** (note 98 §5's condition for every |R_T|): a template with a
+   required context at which a = b ranks under rule 8's law. The others keep rule 4, counted over
+   (binding, response in R_T) pairs.
+3. **Per type, on the reason and its consequences:** the type ranks under rule 8's law only where
+   every one of its templates has such a context, so that every template is at 0 under rule 4.
+   Otherwise each template keeps rule 4.
+4. **Per context** (mixing both laws inside one template's least): set aside for the reason note 98
+   §4 gives.
 
-## 3. Rule
+Options 2 and 3 differ where a type's templates split. In `pv.zero_out` and `pv.all_zero`,
+`tile-to-cell` has a = b everywhere, so it ranks 0 under rule 4, while `number-field` has a < b at
+most contexts. Option 2 lifts `tile-to-cell` to rule 8's law (0.9 on the record). Option 3 leaves it
+at 0. Whether the difference changes any selection depends on e* and on which types bind it, and
+these can only be read once bindings are counted for every type: at the three bank contexts where a
+card type is at 0, another product in R_T is on the display, so note 98 §6's pin at e* = 0 is not
+shown to survive the count (review 1 V3).
 
-**Note 78 rule 4 and §7.2, amended (with note 98 §5).** For every type, rule 11's "largest least e"
-uses g under the blind law uniform over the template's (binding, response) pairs with the response
-in R_T, except for a template that has a context, required under it (note 91 §2), at which the item
-accepts every value of R_T on every legal binding. That template is ranked under rule 8's declared
-law at every context. A type with |R_T| = 1 is no longer an exception of its own: its templates
-fall under the exception exactly when they have a required one-binding context. Rule 8's
-feasibility is unchanged.
+## 4. What decides it
 
-## 4. How it is applied, and what it changes on grade 4
+Nothing in the text decides between options 2 and 3. Note 98 §4 chose the per-template reading for
+|R_T| ≥ 2, where the consequence for the build is not at stake in the same way, and it left |R_T| = 1
+to §7.2 (review 2 V4). The order is therefore:
 
-The rank stage applies it (grade 4: `tools/rank.py` and `tools/record.py`), and only once bindings
-are counted (note 69 §4 rule 4). That needs the pick and drop law as data and the legal bindings
-from the productions' port sorts (note 69 §5). Until then every grade 4 context counts as one
-binding, and the rule gives §7.2's result unchanged: every template of a |R_T| = 1 type has a
-required one-binding context, so it is ranked under rule 8's law.
+1. Grade 4's rank stage counts bindings under the recorded laws and port sorts, for every type.
+2. Evaluate options 1 to 3 on that record (A4). If they give the same selection, the comparison does
+   not decide anything that matters, and the note records that. If they differ, the question goes to
+   the researchers as an ask built by `procedure/ask.py`, with the measured types and selections as
+   its domain.
 
-Once bindings are counted, the rule would rank the templates of `sub.self`, `div.self` and
-`frac.as_whole` under rule 4 unless they have the one one-binding occurrence. It does not change
-grade 4's selection. Rule 11's fourth criterion is pinned at e* = 0 by the card types' card-drop
-(note 98 §6), so no build is separated by e, and these types' ranking e does not enter any
-comparison that decides.
+## 5. Handed on
 
-## 5. What this leaves open
-
-- **Counting bindings in grade 4's evidence** (note 69 §4 rule 4, §5): the pick and drop law as
-  data, and m and a over bindings for every type, not only these three. This is grade 4's
-  translate stage's owed work, and the rule above takes effect with it.
-- Whether rule 11's maximin should be compared otherwise when one template's honest zero pins it
-  (note 98 §7, first item) is not this note's question.
+- Note 69 §5's third bullet still lists the pick and drop law as owed, though grade 4 records it
+  (review 2, handed on). That is note 69's text to update.
