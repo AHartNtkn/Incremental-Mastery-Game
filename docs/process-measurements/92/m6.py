@@ -29,7 +29,7 @@ Residuals: a commit that fixed several findings of one tool gives each the
 same blame; a fix that adds a missing check blames the code beside it, which
 may not be where the defect was made.
 
-Usage: python3 docs/theory/92-measurements/m6.py [--repo PATH] [--csv OUT]
+Usage: python3 docs/process-measurements/92/m6.py [--repo PATH] [--csv OUT]
 """
 import argparse
 import csv

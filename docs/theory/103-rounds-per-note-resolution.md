@@ -1,5 +1,7 @@
 # 103. Why a theory note takes so many review rounds (note 92 C10)
 
+> **Superseded** by [decisions.md, "2026-11-30. Theory holds mathematics; workflow rules live in docs/workflow.md"](../decisions.md#2026-11-30-theory-holds-mathematics-workflow-rules-live-in-docsworkflowmd) (2026-11-30). The text below no longer applies; follow the pointer.
+
 **Status:** research (Claude, 2026-11-30). The cause is measured: fixes to defects breed most later findings. Answering side claims by deletion and labels in place (A1) is not separated from the status quo, which stands; the rate that decides it is measured from the record (M15). How to fix a defect is measured going forward (M14). No ask is sent. Round 1 findings (reviews 1 and 2) round 2 findings (reviews 3 and 4) and round 3 findings (reviews 5 and 6) and round 4 findings (reviews 7 and 8) and round 5 findings (review 9; review 10 passed) and round 6's (review 12; review 11 passed) are applied. Passed round 7 (reviews 13 and 14). Governs: how an author answers review findings on a theory note; docs/workflow-correction.md W5.
 
 2026-11-30. Claude's research. Procedure only. From Anthony's question

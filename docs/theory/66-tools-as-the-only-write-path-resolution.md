@@ -1,5 +1,7 @@
 # 66. Tools as the only write path: making the right work easy and the wrong work hard
 
+> **Superseded** by [decisions.md, "2026-11-30. Theory holds mathematics; workflow rules live in docs/workflow.md"](../decisions.md#2026-11-30-theory-holds-mathematics-workflow-rules-live-in-docsworkflowmd) (2026-11-30). The text below no longer applies; follow the pointer.
+
 **Status:** resolution (Claude, 2026-11-26). Carried into
 [`decisions.md`](../decisions.md) ("Tools are the only write path"),
 rules 12 and 13 of [`CLAUDE.md`](../../CLAUDE.md),

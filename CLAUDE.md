@@ -16,30 +16,23 @@ is a pointer to it.
 1. **Research, procedures and decisions are binding.** Find what governs a
    piece of work and follow it exactly. Never substitute a shortcut, a
    familiar convention or an invention, however standard it is elsewhere.
-2. **Unsettled means research, not asking.** When nothing settles a
-   question, or the governing text is unclear or contradicts itself, treat
-   it as a research question and work toward an objective answer. Do not
-   ask Anthony to rule on it; he has no special authority on what the
-   right answer is. Never ask him for permission to do the right thing.
-   **A decision or ambiguity that a well-defined question can clear up
-   goes to the outside researchers** as an open-problem note built by
-   `procedure/ask.py` (decision 2026-11-30 "A question a well-defined
-   question can settle goes to the researchers"): not to Anthony, not to
-   improvisation. Claude orchestrates that research: decompose the
-   question into the decisions it rests on, measure the inputs, derive
-   what can be derived (A4), send the rest as asks, apply each answer by
-   its outcome table, and send follow-ups until the decision is taken. A
-   question that spans many decisions is run as a program with an index
-   note (as [note 92](docs/theory/92-coordination-research-program-resolution.md)
-   does for how content work is coordinated).
+2. **Unsettled questions: mathematics is researched, everything else is
+   the organiser's call** (decision 2026-11-30 "Theory holds mathematics;
+   workflow rules live in docs/workflow.md"; [`docs/workflow.md`](docs/workflow.md)
+   Q1 to Q3). Do not ask Anthony to rule on either kind; he has no special
+   authority on what the right answer is, and never ask him for permission
+   to do the right thing. A **mathematical** question goes to a theory
+   note, or, when a well-defined question can settle it, to the outside
+   researchers as an ask built by `procedure/ask.py`. A **process, workflow
+   or design** question goes to the organiser (the project's coordinator),
+   who decides it from evidence and records it with `decide.py add`. It
+   never becomes a theory note or an ask.
    See [How to settle an open question](#how-to-settle-an-open-question).
 3. **Done means the governing procedure produced the work** and the work
    was checked against the governing documents. Passing your own checks is
    not done: certification against a hand-written list certifies the list.
-   Each review round of a theory note is read by two independent reviewer
-   threads, and passes only when both report nothing (decision 2026-11-30
-   "Two independent reviewers read each review round of a theory note
-   (note 96, note 92 C2)").
+   How reviews run, and what blocks, is [`docs/workflow.md`](docs/workflow.md)
+   V1 to V4.
 4. **Skills come only from procedure P** (note 15 §7.3, in the order of
    work of §7.16) run on stored, step-checked worked solutions of sampled
    problems. Never from topic lists, standards, syllabus headings, chapter
@@ -154,19 +147,13 @@ is a pointer to it.
     refuses hand edits of derived files in sessions started in the repo.
     Never work around either with a shell write or `--no-verify`; if a
     gate is wrong, that is a kernel change with a decision.
-14. **Change the workflow by its own procedure** (2026-11-26,
-    [`docs/workflow-correction.md`](docs/workflow-correction.md)). Before
-    changing a stage, tool, constructor, check, gate, the guard, the
-    verifier, a rule here or the research-ask construction, read
-    workflow-correction.md and follow its eight steps: measure the defect
-    first, implement a governing rule, change the tool (any thread may:
-    run its tests and tell its last builder in
-    [`procedure/owners.json`](procedure/owners.json) if that thread is
-    active; a different thread reviews; decision 2026-11-30 "Any thread
-    may change a tool (note 92 C4)"), make one object both
-    guide and refuse, put the tool on the path and migrate the work in
-    flight, state what it cannot enforce, and grade the change later in
-    `docs/reviews/workflow-changes.md`.
+14. **Workflow rules live in [`docs/workflow.md`](docs/workflow.md)**
+    (decision 2026-11-30 "Theory holds mathematics; workflow rules live in
+    docs/workflow.md"). Before changing a stage, tool, constructor, check,
+    gate, the guard, the verifier, a rule here or the research-ask
+    construction, follow its W1 to W10. The change edits workflow.md, or
+    the code that enforces the rule, in the same commit. Theory notes hold
+    no workflow rules.
 15. **No backwards compatibility** (2026-11-26, Anthony's standing rule,
     until the game is more or less final). A mechanic change assumes every
     town is deleted and play starts from scratch. Never write save
@@ -201,8 +188,8 @@ and "Superseded" banners mark what no longer applies; follow the pointer.
 | What the player sees, any player-facing text | [`docs/vision/gameplay-in-anthonys-words.md`](docs/vision/gameplay-in-anthonys-words.md), [`docs/vision/writing-style-references.md`](docs/vision/writing-style-references.md), [brainstorm 09](docs/brainstorm/09-the-screen.md), [`docs/principles.md`](docs/principles.md) | — |
 | Game prototype code | [`game/README.md`](game/README.md) (its "choices made here" are labelled stopgaps, not derivations) plus the rows above | — |
 | Write a research ask (an open problem for the researchers) | [`docs/research-asks.md`](docs/research-asks.md) (the construction A1–A9, the note's sections, what it guarantees), built with [`procedure/ask.py`](procedure/ask.py) ([note 66 §5](docs/theory/66-tools-as-the-only-write-path-resolution.md#5-research-asks-a-tool-for-a1a7)); decisions [“Research asks are about procedure only”](docs/decisions.md#2026-11-24-research-asks-are-about-procedure-only), [“Research questions go straight into the docs”](docs/decisions.md#2026-11-24-research-questions-go-straight-into-the-docs) and [“Research asks are constructed, not checked”](docs/decisions.md#2026-11-26-research-asks-are-constructed-not-checked) | — |
-| Change the workflow (a stage, tool, constructor, check, gate, guard, rule, or the ask construction) | [`docs/workflow-correction.md`](docs/workflow-correction.md) (W1–W11 and the procedure); [`procedure/owners.json`](procedure/owners.json) (each tool's files, last builder and reviewer; any thread may change a tool); [note 66](docs/theory/66-tools-as-the-only-write-path-resolution.md); note 56 [§3](docs/theory/56-correct-by-construction-resolution.md#3-what-stays-a-check-and-why), [§6](docs/theory/56-correct-by-construction-resolution.md#6-checks-constructors-and-their-editing) | — |
-| Review someone else's work | The rows above for that work; [brainstorm 08 §5](docs/brainstorm/08-building-teaching-interfaces.md#5-independent-review-and-playtest) (reviewer brief) | — |
+| Change the workflow (a stage, tool, constructor, check, gate, guard, rule, or the ask construction) | [`docs/workflow.md`](docs/workflow.md) (every workflow rule in force); [`procedure/owners.json`](procedure/owners.json) (each tool's files, last builder and reviewer; any thread may change a tool) | — |
+| Review someone else's work | [`docs/workflow.md`](docs/workflow.md) V1 to V4; the rows above for that work; [brainstorm 08 §5](docs/brainstorm/08-building-teaching-interfaces.md#5-independent-review-and-playtest) (reviewer brief) | — |
 
 The full map of theory notes, with each one's status and what it governs,
 is [`docs/theory/README.md`](docs/theory/README.md). What the research
@@ -219,20 +206,22 @@ violating them.
 2. If the texts conflict, settle it from the results themselves, not by
    recency, and record it where the conflict lives (as note 15 §7.17 did),
    editing the earlier text to point at the resolution.
-3. If nothing settles it, research it: create a theory note with
-   `python3 procedure/note.py new <slug> --title ... --section ... --governs ...`
-   (it takes the next free number and writes the index row), stating the question, works it out from the existing
-   results and literature, and gives a rule (notes 39 and 40 are examples).
-   If a well-defined question can clear it up, it goes to the outside
-   researchers: build it as an open problem by
-   [`docs/research-asks.md`](docs/research-asks.md) with `procedure/ask.py`
-   (rule 2). Do not settle by your own design what a researcher can
-   settle by a well-defined question; if it rests on several decisions,
-   open a program index note (note 92 is the pattern).
-4. When the note becomes a rule, update its index row and carry it into
-   note 15 §7, `procedure/`, or `docs/decisions.md` (`procedure/decide.py
-   add`), and into
-   a check where one can enforce it.
+3. If nothing settles it, decide which kind of question it is
+   ([`docs/workflow.md`](docs/workflow.md) Q1 to Q3).
+   - **Mathematical** (a model, a bound, a theorem the project needs):
+     create a theory note with `python3 procedure/note.py new <slug>
+     --title ... --section ... --governs ...` and work it out from the
+     existing results and literature. If a well-defined question can
+     settle it, send it to the outside researchers as an ask built by
+     [`docs/research-asks.md`](docs/research-asks.md) with `procedure/ask.py`.
+   - **Anything else** (process, workflow, design, organisation): the
+     organiser (the project's coordinator) decides it from evidence and
+     records it with `procedure/decide.py add`. A thread that meets one
+     asks the coordinator. It is not a theory note and not an ask.
+4. A rule that follows from a result is written where it is enforced: in
+   code or data with a test that cites it, or in `docs/workflow.md` for a
+   workflow rule. Record the decision with `procedure/decide.py add`. The
+   theory note keeps the mathematics and gets no "Rules" section.
 
 Do not stop to ask Anthony; do not pick a convention because it is
 familiar.

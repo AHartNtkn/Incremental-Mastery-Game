@@ -1,5 +1,7 @@
 # 87. Which workflow rules cost more than they protect
 
+> **Superseded** by [decisions.md, "2026-11-30. Theory holds mathematics; workflow rules live in docs/workflow.md"](../decisions.md#2026-11-30-theory-holds-mathematics-workflow-rules-live-in-docsworkflowmd) (2026-11-30). The text below no longer applies; follow the pointer.
+
 **Status:** research (Claude, 2026-11-26); R1 and R2 applied (docs/workflow-correction.md W1 and W8, decision 2026-11-26 "Review findings are measured defects, and behaviour-preserving changes need no review round"); R3 and R4 decided (decision 2026-11-26 "A blessing may cite the existing decision whose text the change implements") and landed by the pipeline tool's builder (c4229ea2); R5 and R6 decided (decision 2026-11-26 "The look's image checks warn, and the status block leaves CLAUDE.md") and landed by that builder (f4c62545); review 1 failed on wording (F1, F2, C1, C2, applied), awaiting review 2. Governs: the workflow's own rules: kernel scope, blessing licences, tool re-reviews, and what a review finding must show (docs/workflow-correction.md W1, W5, W7, W8; CLAUDE.md rules 12-14).
 
 2026-11-26. Claude's research. Procedure only. Opened from Anthony's

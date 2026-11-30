@@ -1,5 +1,7 @@
 # 56. Correct by construction: which checks become constructions
 
+> **Superseded** by [decisions.md, "2026-11-30. Theory holds mathematics; workflow rules live in docs/workflow.md"](../decisions.md#2026-11-30-theory-holds-mathematics-workflow-rules-live-in-docsworkflowmd) (2026-11-30). The text below no longer applies; follow the pointer.
+
 **Status:** resolution (Claude, 2026-11-26). Carried into
 [`decisions.md`](../decisions.md) ("The workflow is correct by
 construction"), rule 12 of [`CLAUDE.md`](../../CLAUDE.md),

@@ -18,7 +18,7 @@ A thread is identified by the Claude-Session trailer of its commits (one
 session per thread). Commits with no trailer are attributed to their author
 name. Merge commits are not changes; they are counted separately.
 
-Usage: python3 docs/theory/92-measurements/m4.py [--repo PATH] [--rev REV]
+Usage: python3 docs/process-measurements/92/m4.py [--repo PATH] [--rev REV]
 """
 import argparse
 import bisect

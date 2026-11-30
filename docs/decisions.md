@@ -478,11 +478,15 @@ build rules; details in
   procedures and decisions are binding. Find what governs a piece of work
   and follow it exactly, never substituting a shortcut, a familiar
   convention or an invention.
-- **When nothing settles a question, or the governing text is unclear,
+- ~~**When nothing settles a question, or the governing text is unclear,
   treat it as a research question** and work toward an objective answer by
   default, rather than asking Anthony to rule on it (Anthony, 2026-11-25:
   "treating it as a research question, trying to find an objective answer
-  is what should be done by default").
+  is what should be done by default").~~ Narrowed by decision 2026-11-30
+  "Theory holds mathematics; workflow rules live in docs/workflow.md": a
+  mathematical question is still researched (workflow.md Q1); a process or
+  design question is the organiser's to decide from evidence (Q2). Anthony
+  is still not asked to rule on either.
 - **Done means the governing procedure produced the work** and the work has
   been checked against the governing documents, not only that its own
   checks pass.
@@ -3083,6 +3087,8 @@ objective has a source.
 
 ## 2026-11-30. A question a well-defined question can settle goes to the researchers
 
+> **Superseded** by [decisions.md, "2026-11-30. Theory holds mathematics; workflow rules live in docs/workflow.md"](decisions.md#2026-11-30-theory-holds-mathematics-workflow-rules-live-in-docsworkflowmd) (2026-11-30). The text below no longer applies; follow the pointer.
+
 **Who:** Anthony (project chat, 2026-11-30 00:35 UTC)
 
 **What.** A decision or an ambiguity that a well-defined question can clear up is sent to the outside researchers as an open-problem note, built by [`research-asks.md`](research-asks.md) A1–A9 with `procedure/ask.py`. It is not put to Anthony, and it is not settled by improvisation or by a familiar convention. Claude's part is to orchestrate: decompose the question into the decisions it rests on, settle the inputs that are measurements, derive what can be derived (A4), send the rest as asks, apply each answer by its outcome table, and send follow-up questions until the decision is taken. A question that spans many decisions is run as a program with an index note, as [note 92](theory/92-coordination-research-program-resolution.md) does for how content work is coordinated. CLAUDE.md rule 2 and "How to settle an open question" carry this rule.
@@ -3104,6 +3110,8 @@ objective has a source.
 **Licenses:** `procedure/pipeline.py`, `procedure/verify.py`, `procedure/resume.py`, `procedure/tests/test_pipeline.py`
 
 ## 2026-11-30. Reviews run until clean (note 92 C1, status quo kept)
+
+> **Superseded** by [decisions.md, "2026-11-30. Theory holds mathematics; workflow rules live in docs/workflow.md"](decisions.md#2026-11-30-theory-holds-mathematics-workflow-rules-live-in-docsworkflowmd) (2026-11-30). The text below no longer applies; follow the pointer.
 
 **Who:** Claude, by derivation at the measured operating point (note 92 §4.2)
 
@@ -3173,6 +3181,8 @@ objective has a source.
 
 ## 2026-11-30. Recurring defect kinds stay with review; no new automated guard on the remaining work (note 94 §2, note 92 C3)
 
+> **Superseded** by [decisions.md, "2026-11-30. Theory holds mathematics; workflow rules live in docs/workflow.md"](decisions.md#2026-11-30-theory-holds-mathematics-workflow-rules-live-in-docsworkflowmd) (2026-11-30). The text below no longer applies; follow the pointer.
+
 **Who:** Claude, by derivation (note 94 §2, review 3 passed); approved by Anthony, 2026-11-30 03:18 UTC
 
 **What.** Note 92's decision C3 (construction against inspection) is applied per kind of defect. A construction that removes a kind is built when its build cost plus its per-use cost over the remaining uses is at most the kind's expected defect cost on the remaining work, c_k × E[F_k], at both ends of the rate's 95% interval, and not built when the reverse holds at both ends. On the current record no new automated guard is built: the function-decidable parts of choice-untraced and step-omitted need 21 or more content artefacts to pay, against 10 remaining stages; domain-range's construction (grade 4 certification) is already in flight; the other decidable kinds lack a per-use cost or a sourced comparison. Judgment-only kinds stay with review. The comparison reopens when a kind recurs, when a cheaper construction is shown, or when subjects are added.
@@ -3192,6 +3202,8 @@ objective has a source.
 **Governs:** docs/decisions.md#2026-11-26. A second currency for interactions besides learning, gated by knowledge held (its set-level standard); game/src/core/coin-schedule.ts; the ask draft `puzzle-set-standard` (withdrawn by note 105 §7 on 2026-11-30; kept in history at commit 02ff2f3d, `docs/ask-drafts/puzzle-set-standard.json`)
 
 ## 2026-11-30. Two independent reviewers read each review round of a theory note (note 96, note 92 C2)
+
+> **Superseded** by [decisions.md, "2026-11-30. Theory holds mathematics; workflow rules live in docs/workflow.md"](decisions.md#2026-11-30-theory-holds-mathematics-workflow-rules-live-in-docsworkflowmd) (2026-11-30). The text below no longer applies; follow the pointer.
 
 **Who:** Claude, by derivation (note 96, review 4 passed); adopted by Anthony on the decision card, 2026-11-30 03:19 UTC
 
@@ -3751,3 +3763,29 @@ This entry does not decide which member of the class runs. 110's restart takes U
 **Governs:** interfaces/src/engine/session.ts; items.json cap; procedure/durations.py
 
 **Licenses:** `interfaces/src/engine/session.ts`, `interfaces/scripts/compile_items.ts`, `interfaces/src/engine/gates.ts`, `interfaces/src/engine/compile.test.ts`
+
+## 2026-11-30. Theory holds mathematics; workflow rules live in docs/workflow.md
+
+**Who:** The coordinator as organiser (Anthony, 2026-11-30 22:33 UTC: "You're the organizer"), on Anthony's statement of what docs/theory is for; carried out by Claude (thread "Move rules out of theory notes")
+
+**What.** The project's rules are moved out of the theory notes into the places where they are enforced.
+
+1. **`docs/theory/` holds mathematics only.** It holds models, definitions, theorems and derivations, plus the asks to the outside researchers and their answers. Its purpose is to organise the mathematical theory the project needs. It is not a rulebook.
+2. **Workflow and process rules are stated once, in [`docs/workflow.md`](workflow.md)**, each as a rule with no derivation, and enforced by `procedure/` tools where possible. CLAUDE.md points there. `decisions.md` stays as the dated log of how rules came to be, and rules are not read from it.
+3. **Game and pipeline rules live in code and data with tests**, with a one-line pointer to the theory note that justifies them, where one exists. The rules in notes classed R (39, 40, 50 to 52, 54, 55, 57 to 65, 67, 69 to 74, 83, 86, 91) and note 15 §7 move there incrementally. §7 goes to `procedure/P.md`, and the tests cite rule ids.
+4. **Process notes are historical:** 56, 66, 87, 92 to 97, 103, 105, 107 to 109, 111 and 113. Their in-flight review series stop (111 at round 11, 113 at round 1, 109). Their measurement scripts move to `docs/process-measurements/` (with this classification). Their rules in force are restated in workflow.md. Dropped and not carried over: 92 C1's "review until clean" and 96's re-review of the whole note, 97, 103 R2 and R3, 94, 107, 108, 109 and 111. 113 R2 survives as V2's "states its live instance".
+5. **Theory review** (workflow.md V2) is two independent readers per round. A finding blocks only under V1 (note 87 R1's measured-defect test) and states its live instance. Other findings are recorded as follow-ups in the note. Once the blocking findings are fixed, one reader verifies the fixes, with no re-review of the whole note.
+6. **Open questions** (workflow.md Q1 to Q3). Only mathematical questions go to a theory note or to the researchers. Process and design questions are the organiser's (the coordinator's) to decide from evidence, recorded here. When a held decision blocks the build, the organiser places an undominated feasible interim and records it with its cost. CLAUDE.md rule 2 and "How to settle an open question" are rewritten to match.
+7. `procedure/note.py`'s skeleton no longer tells an author that a note "becomes a rule". It says that the note is mathematics and that rules using it live in code or in workflow.md.
+
+**Why.** Anthony, 2026-11-30 22:31 to 22:33 UTC: "Why are rules stored in notes, of all things?" The theory folder "was never meant to establish rules at all. It was to organize the development of the mathematical theory needed for any aspect of the project". It was also the outbox for external research and the place answers were posted. And "You're the organizer, not them." The coordinator, as organiser, set the structure (thread "Move rules out of theory notes").
+
+Measured at 0b28d3fe: 121 files in docs/theory. 39 are mathematics, 41 are mathematics that also state rules, 26 are game or pipeline rules with little mathematics, and 15 are process (docs/process-measurements/note-classification-2026-11-30.md). Every R and P note dates from note 39 (2026-11-25) on. The cause in the text was CLAUDE.md rule 2 and "How to settle" step 3, which sent every unsettled question to a theory note that "gives a rule". Since 2026-11-25, 770 of 1,152 non-merge commits touch theory, its reviews or ask drafts. Theory reviews fill 419 files (4.9 MB). Of 439 blocking findings on notes 85 to 111, 15% changed an act on stored work (M18). Grade 4's interfaces, gates, durations and dag stages have never run. The review rules (two readers, until clean) were enforced by no tool.
+
+Residual (W8): whether a new note is mathematics, and whether a finding has a live instance, stay judgment. Nothing refuses a process note. The R notes' rules are not yet all in code with tests citing them; that migration is incremental, with note 110's game rules (cap, undo, Done) moving to session.ts and the compile spec once its current readers finish.
+
+**Governs:** docs/theory/ (what it holds); docs/workflow.md; CLAUDE.md rules 2, 3, 11, 14 and "How to settle an open question"; theory review; procedure/note.py
+
+**Supersedes:** `docs/decisions.md#2026-11-30. Reviews run until clean (note 92 C1, status quo kept)`, `docs/decisions.md#2026-11-30. Two independent reviewers read each review round of a theory note (note 96, note 92 C2)`, `docs/decisions.md#2026-11-30. A question a well-defined question can settle goes to the researchers`, `docs/decisions.md#2026-11-30. Recurring defect kinds stay with review; no new automated guard on the remaining work (note 94 §2, note 92 C3)`, `docs/workflow-correction.md`, `docs/theory/56-correct-by-construction-resolution.md`, `docs/theory/66-tools-as-the-only-write-path-resolution.md`, `docs/theory/87-workflow-overregulation-audit-resolution.md`, `docs/theory/92-coordination-research-program-resolution.md`, `docs/theory/93-long-stage-runs-resolution.md`, `docs/theory/94-fixes-and-construction-resolution.md`, `docs/theory/96-review-detection-resolution.md`, `docs/theory/97-reviewer-focus-resolution.md`, `docs/theory/103-rounds-per-note-resolution.md`, `docs/theory/105-usable-answers-resolution.md`, `docs/theory/107-review-overhead-and-materiality-resolution.md`, `docs/theory/108-cap-and-decisions-split-resolution.md`, `docs/theory/109-held-status-quo-resolution.md`, `docs/theory/111-a4-comparison-exits-resolution.md`, `docs/theory/113-findings-with-no-live-instance-resolution.md`
+
+**Licenses:** `procedure/note.py`

@@ -2,7 +2,7 @@
 Prints (1) theory-only commits since a date, split into workflow notes (META) and the rest, and per note;
 (2) docs/decisions.md's entries, **Licenses:** entries and bytes; (3) M5's findings of kind misread-rule or
 two-versions (m5-kinds.csv) and which of them name a decisions.md entry in their text.
-Run from the repository root: `python3 docs/theory/92-measurements/m17.py [rev]` reads git at rev (default HEAD)."""
+Run from the repository root: `python3 docs/process-measurements/92/m17.py [rev]` reads git at rev (default HEAD)."""
 import collections, csv, glob, os, re, subprocess, sys
 
 META = {"87", "92", "93", "94", "96", "97", "103", "105", "107", "108"}  # notes on the workflow itself
@@ -32,7 +32,7 @@ def decisions(rev):
 
 def misreads():
     out = []
-    for r in csv.DictReader(open("docs/theory/92-measurements/m5-kinds.csv")):
+    for r in csv.DictReader(open("docs/process-measurements/92/m5-kinds.csv")):
         if r["kind"] not in ("misread-rule", "two-versions"):
             continue
         f = r["review_file"] if os.path.exists(r["review_file"]) else next(iter(glob.glob("**/" + os.path.basename(r["review_file"]), recursive=True)), None)

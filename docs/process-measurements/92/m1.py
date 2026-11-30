@@ -50,7 +50,7 @@ review). A defect introduced by a fix is attributed to the last commit that
 changed the artefact between the review that raised the fixed finding and the
 next review. Carried and non-defect rows are not attributed.
 
-Usage: python3 docs/theory/92-measurements/m1.py [--repo PATH] [--csv OUT]
+Usage: python3 docs/process-measurements/92/m1.py [--repo PATH] [--csv OUT]
   --csv OUT writes the findings table enriched with the computed columns.
 """
 import argparse

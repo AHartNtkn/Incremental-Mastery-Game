@@ -1,5 +1,7 @@
 # 96. What gets reviewed, and by how many reviewers (note 92 C2)
 
+> **Superseded** by [decisions.md, "2026-11-30. Theory holds mathematics; workflow rules live in docs/workflow.md"](../decisions.md#2026-11-30-theory-holds-mathematics-workflow-rules-live-in-docsworkflowmd) (2026-11-30). The text below no longer applies; follow the pointer.
+
 **Status:** research (Claude, 2026-11-30). A4 on measurement M9. Sampled review (C2's options 2 and 3) is separated against: full review stays. On how many independent reviewers read each round, theory notes: one reviewer (the status quo) is separated against on the rows that meet M9's independence assumption; two against three is not separated, and two is proposed with the paired reviews measuring d (M10); content is not separated. Review 1 applied. Governs: CLAUDE.md rule 3; the review procedure (`pipeline.py review`); docs/workflow-correction.md W8.
 
 2026-11-30. Claude's research. Procedure only. Decision C2 of

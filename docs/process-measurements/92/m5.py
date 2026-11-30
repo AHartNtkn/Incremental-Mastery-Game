@@ -26,7 +26,7 @@ Residual: a rederivation written in prose cannot be told from a text patch by
 the files changed, so prose rederivations count as text patches. The kind of
 each defect is a judgment (W9: no function decides it).
 
-Usage: python3 docs/theory/92-measurements/m5.py [--repo PATH] [--csv OUT]
+Usage: python3 docs/process-measurements/92/m5.py [--repo PATH] [--csv OUT]
 """
 import argparse
 import csv

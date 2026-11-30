@@ -1,5 +1,7 @@
 # Correcting the workflow
 
+> **Superseded** by [decisions.md, "2026-11-30. Theory holds mathematics; workflow rules live in docs/workflow.md"](decisions.md#2026-11-30-theory-holds-mathematics-workflow-rules-live-in-docsworkflowmd) (2026-11-30). The text below no longer applies; follow the pointer.
+
 Binding (`decisions.md`, 2026-11-26 "Workflow changes follow
 docs/workflow-correction.md"). `CLAUDE.md` routes here anyone who changes
 the workflow itself. That covers:

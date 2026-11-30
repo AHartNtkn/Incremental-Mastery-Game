@@ -32,7 +32,7 @@ Computed here, from m1.py's record:
   t_d/t_r, without the windows that hold one);
 - the check findings that are defects the record never found.
 
-Usage: python3 docs/theory/92-measurements/m7.py [--repo PATH] [--sets m7,m7b]
+Usage: python3 docs/process-measurements/92/m7.py [--repo PATH] [--sets m7,m7b]
 """
 import argparse
 import csv
