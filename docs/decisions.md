@@ -3066,3 +3066,15 @@ objective has a source.
 **Why.** Anthony, 2026-11-30 00:35 UTC: "You are the orchestrator; orchestrate the research. Just know that if a decision or ambiguity can be cleared up by a well-defined question, it can be sent to external researchers for clarification and possibly full resolution. You need to take note of how this is supposed to work." ([his words](vision/anthony-in-his-own-words.md#how-the-work-is-coordinated)). Project memory is off, so the rule lives in the repository's standing guidance, where every coordinator and thread reads it.
 
 **Governs:** CLAUDE.md rule 2 and "How to settle an open question"; every coordinator and thread
+
+## 2026-11-30. Long stages keep finished units and do not lock the tree (note 93)
+
+**Who:** Claude, by derivation (note 93), for note 92 C6
+
+**What.** Note 92's decision C6 is taken by derivation ([note 93](theory/93-long-stage-runs-resolution.md), research-asks.md A4 second exit; no ask): `procedure/pipeline.py run` records a stage's inputs as hashed before its commands run, passes their digest as `PIPELINE_INPUTS_DIGEST`, lists without refusing changes to files the stage does not own, and leaves the stage stale when an input changed during the run (R1). A unit-by-unit stage tool keeps each unit's output stamped with that digest and skips units already stamped, through a shared helper `procedure/resume.py` (R2). The pipeline tool's builder implements R1 and the helper; grade 4's builder wraps `tools/certify.py`. Until then the old behaviour runs.
+
+**Why.** Measured (note 92 §2.2): grade 4's certify stage (about 2.5 hours, 108 families) was cut off twice, by a 2-hour job limit and a stopped container, losing all progress each time, and the thread could not change its own inputs during runs because `run` refuses any other change in the tree. Note 93 §3 shows kept units strictly shorten the expected time to finish whenever runs can be cut off (and make a stage longer than a job limit finishable at all), keep the ledger's meaning, and that the tree lock protects nothing the edit guard and verify.py do not. Anthony asked for a setup where session length does not matter (2026-11-30 00:25).
+
+**Governs:** procedure/pipeline.py run; procedure/verify.py stage_state; unit-by-unit stage tools
+
+**Licenses:** `procedure/pipeline.py`, `procedure/verify.py`, `procedure/resume.py`, `procedure/tests/test_pipeline.py`

@@ -268,6 +268,6 @@ be built once M1 to M3 give the operating point.
 | C3 construction against inspection | M1, M2 | — | Waiting on M1, M2 |
 | C4 who may change a tool | M4 | — | Waiting on M4 |
 | C5 what one thread holds | C4, M4 | — | After C4 |
-| C6 how a long stage runs | — | none expected | Claude's derivation to write |
+| C6 how a long stage runs | I1, I2 | none (separated) | Decided by [note 93](93-long-stage-runs-resolution.md); implementation with the pipeline builder |
 | C7 what a change must carry | C1, M3 | — | After C1 |
 | C8 where an open question goes | — | — | Decided 2026-11-30 |
