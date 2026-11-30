@@ -1,6 +1,6 @@
 # 94. How a fix is made and when to construct (note 92 C9, C3)
 
-**Status:** research (Claude, 2026-11-30); A4 reached for both decisions, neither separated by derivation alone. C3 is applied to M8's measurements in §2: two constructions are decided, one kind is re-evaluated at its next occurrence, and the partly decidable kinds wait on M8b. Their unknowns are properties of this project's own process, which no outside researcher can supply, so each is an A2 exit: measurements M7 and M8 are commissioned, and each decision is applied by its cut below when they report. No ask is sent. Governs: docs/workflow-correction.md W5, W6; review procedure.
+**Status:** research (Claude, 2026-11-30); A4 reached for both decisions, neither separated by derivation alone. C3 is applied to M8's measurements in §2: no construction is decided. The status quo of inspection stands until each kind's per-use cost and a sourced remaining artefact count are measured, and the partly decidable kinds wait on M8b. Their unknowns are properties of this project's own process, which no outside researcher can supply, so each is an A2 exit: measurements M7 and M8 are commissioned, and each decision is applied by its cut below when they report. No ask is sent. Governs: docs/workflow-correction.md W5, W6; review procedure.
 
 2026-11-30. Claude's research. Procedure only. Decisions C9 and C3 of
 [note 92](92-coordination-research-program-resolution.md), on the
@@ -83,7 +83,7 @@ the running process untouched:
   content windows, each with at least one fix-made defect on the record,
   and 10 windows with none.
 - For each, a thread that has not read the later reviews is given only
-  the fix commit's diff and the artefact as it stood after it. It checks
+  the fix window's whole diff and the artefact as it stood at the window's end. It checks
   the diff and the text that depends on what changed, against the same
   declared question, and records the time taken and its findings.
 - d_f is the share of the record's fix-made defects in the sample that
@@ -176,23 +176,38 @@ class make building worth it:
 | domain-range | content (15.0) | 8.8 / 0.35 = 25 | ≥ 95 h (grade 4 certify, no pass yet) | ≥ 15 |
 | dag-rule | content (1.2) | no later review | — | — |
 
-Reading the table against the remaining work:
+Reading the table against the remaining work (review 2, G1 and G2):
 
-- **unreproducible.** Building is worth it from the next content
-  artefact on. Decided: build.
-- **count.** Theory notes have come at about 3 a day (notes 75–94 over
-  2026-11-25 to 30, note 92 §2.2), so 5 notes is under two days of the
-  measured pace. Decided: build.
-- **unconstructed.** The remaining content stages (grade 4 certify,
-  items, gates and DAG; Book I translate, items, gates and DAG, per
-  `pipeline.py status`) are about 8 against N* = 7. That straddles the
-  cut within the uncertainty of the rate. Re-evaluate at its next
-  occurrence, as the rule says.
+- **The cut needs the per-use cost.** C_k above is the one-time build
+  time only. A construction that runs at every use also costs u_k per
+  use. For example, rebuilding a content stage before each review costs
+  about 2.5 h for grade 4's certify, against about 10 minutes of
+  expected unreproducible defects per content artefact. So the cut is
+  C_k + u_k × uses ≤ c_k × E[F_k], and u_k is not measured. The
+  research-certificates comparable's pass was later overturned, so its
+  C_k is at best a lower bound.
+- **unreproducible.** It occurred in 2 of 5 content series. The exact
+  Poisson 95% interval for its rate is 0.048 to 1.45, so N* runs from
+  0.32 to 9.5 against about 8 remaining content stages. The interval
+  straddles the cut even before u_k is counted.
+- **count.** It occurred in 11 of 15 theory series, so N* runs from 2.8
+  to 9.9. The remaining number of notes has no source: a pace is not a
+  remaining count.
+- **unconstructed.** N* = 7 against about 8 remaining content stages,
+  which is within the rate's uncertainty.
 - **domain-range.** The construction is already in flight: grade 4's
   certification of ranges is the comparable construction. The decision
   is moot.
 - **dag-rule.** Legacy only: the DAG is now built by builders that call
   `guard.py`.
+
+**So no construction is decided.** Inspection, the status quo, stands
+for every decidable kind. Each comparison above needs two inputs first:
+u_k, and a sourced remaining count of artefacts per class. That is an
+A2 exit, so no ask is built yet. The stakes of these kinds are small: at
+the medians, together under 20 minutes of expected defect cost per
+content artefact and under 3 minutes per theory note. They are measured
+after M8b, which may show larger stakes in the high-rate content kinds.
 
 The partly decidable kinds (choice-untraced, step-omitted, unsourced,
 step-not-taken, production-unsound, two-versions) are split into a
@@ -201,19 +216,6 @@ split is the next measurement in this section (M8b, commissioned).
 Their c_k are 1 to 3 minutes against constructions of 0.1 to 21 hours,
 so only the high-rate content kinds (choice-untraced 13, step-omitted
 9.4 per artefact) can pass their cut.
-
-**What gets built.** Two constructions are decided:
-
-- **unreproducible:** every content stage's outputs are rebuilt from
-  their inputs and compared before a review is requested. This is
-  `verify.py --full` put on the stage's path, not left to CI.
-- **count:** every number a theory note reports is printed by a stored
-  script that the note names. The tool's builder decides how; the rule
-  is only that a number is never typed.
-
-Implementation is handed to the pipeline tool's builder thread or any
-thread (decision 2026-11-30 "Any thread may change a tool (note 92 C4)"),
-with a decision entry naming the files it licenses.
 
 **Application.** When M8 reports, build a construction for each
 decidable kind whose C_k ≤ c_k E[F_k] holds at both ends of E[F_k]'s

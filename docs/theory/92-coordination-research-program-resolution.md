@@ -379,7 +379,7 @@ as its unknown.
 |---|---|---|---|
 | C1 when a review stops | I1, I3, M1, M3 | none (separated) | Status quo stands: re-review until clean is best at the measured point (§4.2) |
 | C2 what gets reviewed | C1, rule 3 reading | — | After C1 |
-| C3 construction against inspection | M5, M8 | none (the unknowns are this project's own costs) | Applied to M8 in [note 94](94-fixes-and-construction-resolution.md) §2: constructions decided for unreproducible and count (pending review); unconstructed re-evaluated at its next occurrence; partly decidable kinds wait on M8b |
+| C3 construction against inspection | M5, M8 | none (the unknowns are this project's own costs) | Applied to M8 in [note 94](94-fixes-and-construction-resolution.md) §2: no construction decided (review 2: per-use costs and remaining counts unsourced, rates' intervals straddle); inspection stands; partly decidable kinds wait on M8b |
 | C4 who may change a tool | M4, M6 | — (quality term open) | Adopted by Anthony 2026-11-30 ("Any thread may change a tool (note 92 C4)"); M1's quality claim withdrawn after review 1 F2; M6 finds other threads' changes no more defective on the record; reopened if `m6.py` on later history shows them worse |
 | C5 what one thread holds | C4, M4 | — | After C4 |
 | C6 how a long stage runs | I1, I2 | none (separated) | Decided by [note 93](93-long-stage-runs-resolution.md); R1 and R2 on main (review 21, 3e1b8a42); grade 4's certify wrap pending |
