@@ -291,7 +291,14 @@ and `after`, as `compile.ts` does.
   200,000 states, or when undo is allowed, every site of the item is priced
   at its per-site bound, which is again an upper bound.
 - **Scored item (test mode).** Every commit is kept, right or wrong. There
-  are at most `budget` commits, plus `cap.undo.test` undos and redos.
+  are at most `budget` commits in all. A wrong commit leaves its step
+  undone (`compile.ts` `apply`), so the step stays on offer and can be
+  committed again, and no method dies (durations review 3, R3-1). The
+  maximum is exact, by search over the states (done steps, the dearest
+  step with a wrong response offered so far): along a path of right
+  commits, the rest of the budget goes to that step. Past 200,000 states,
+  the bound is `budget` times the dearest step. Undos and redos
+  (`cap.undo.test`) are added at the dearest step.
 - **Guided walk (guide mode).** This is the worked example, and "Show me
   how" after a miss. The player makes the script's directed commits. At
   each script step, up to `cap.refused_per_site` moves are refused, each
@@ -378,9 +385,6 @@ DAG.
 - The durations price a guided walk along the compiled script (seed 0).
   An item whose script depends on the seed (`scriptFor`) is priced on
   seed 0's walk.
-- The test bound takes the `budget` dearest steps of a method, which can
-  exceed the dearest order ideal of that size. It is an upper bound, exact
-  when the budget covers the method.
 - The sentence count assumes one presentation per displayed line. A
   reading-time model finer than that is a declared feature the box would
   add.
