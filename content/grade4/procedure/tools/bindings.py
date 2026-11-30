@@ -1,22 +1,20 @@
 """The binding alternatives at a context (note 69 §4 rules 1, 2 and 4; note 100).
 
-Not on the pipeline's path until note 100 round 4 passes review. A binding is a port function (note 100
-§2 item 3), and the pick law is (H) (§2 item 4): an ordered group, one display carrier per input
-occurrence, a carrier allowed at several ports and several times within a bounded port, but at most
-once within an unbounded `<sort>*` port; so a `*` port takes at most as many carriers as the display
-has of its sort, and no length limit is needed. The wiring into translate.candidates is kept beside the project's patches
-(grade4/translate-bindings.patch). A group is legal when it parses under one of the production's
-signatures (productions.PORTS) with distinct carriers in the variadic run. The display at a context is
-the givens, the route's earlier products, and each component of either that some step of the problem
-reads (compile.ts lays a read component on its own carrier). The accepted bindings are those of the
-enabled steps of the type on every method whose steps so far agree with the route (rule 2).
+Not on the pipeline's path until note 100 passes review. A binding is a port function, counted as a
+class under the productions' declared port symmetries (note 100 §2 item 3; construct.port_symmetries),
+and the pick law is (H-) (§2 item 4): an ordered group, one carrier allowed at several single-input
+ports, otherwise each carrier at most once; so no length limit is needed. count() also takes "H" for
+comparison. The wiring into translate.candidates is kept beside the project's patches
+(grade4/translate-bindings.patch). The display at a context is the givens, the route's earlier
+products, and each component of either that some step of the problem reads (compile.ts lays a read
+component on its own carrier). The accepted bindings are those of the enabled steps of the type on
+every method whose steps so far agree with the route (rule 2).
 
-Grade 4's sorts are disjoint, so the legal groups are counted by sort: for each word of sorts a
-signature parses, the groups are the fixed ports' carriers times the ordered selections of carriers
-for the variadic run (distinct in a `*` port, with repetition in a bounded one). A word that two signatures parse with different variadic runs would
-need inclusion-exclusion; the counter refuses it rather than guess.
+Grade 4's sorts are disjoint, so the legal groups are counted by sort, for each word of sorts a
+signature parses (count's docstring); a word two signatures parse differently is refused rather than
+guessed. Checked against enumeration (with and without symmetries, both laws).
 """
-import json, pathlib, re, sys
+import json, math, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
@@ -118,48 +116,123 @@ def _falling(n, k):
 _COUNT = {}
 
 
-def count(rule, sorts):
-    """How many ordered groups of display carriers are legal for the production under (H), with
-    sorts[s] carriers of each sort s on the display."""
-    key = (rule, tuple(sorted(sorts.items())))
+def _closure(gens, size):
+    """Every permutation of range(size) the generators make (the identity included)."""
+    ident = tuple(range(size))
+    out, todo = {ident}, [ident]
+    while todo:
+        g = todo.pop()
+        for h in gens:
+            gh = tuple(g[h[i]] for i in range(size))
+            if gh not in out:
+                out.add(gh)
+                todo.append(gh)
+    return out
+
+
+def _cycles(g):
+    seen, out = set(), []
+    for i in range(len(g)):
+        if i not in seen:
+            c, j = [], i
+            while j not in seen:
+                seen.add(j)
+                c.append(j)
+                j = g[j]
+            out.append(c)
+    return out
+
+
+def _stirling2(n, k):
+    if n == k:
+        return 1
+    if k == 0 or k > n:
+        return 0
+    return k * _stirling2(n - 1, k) + _stirling2(n - 1, k - 1)
+
+
+LAWS = ("H-", "H")
+
+
+def count(rule, sorts, syms=None, law="H-"):
+    """How many legal groups of display carriers the production has, with sorts[s] carriers of each sort
+    s on the display, counted as classes under the declared port symmetries (syms: one list of
+    generators per signature, construct.port_symmetries; None counts ordered groups).
+
+    law "H-" (note 100 §2 item 4): one carrier may fill several single-input ports; otherwise each
+    carrier is used at most once, so a variadic run takes carriers none of the single-input ports use.
+    law "H": a carrier may also be in the run and at single-input ports, and repeat within a bounded
+    port; distinct within a `*` port.
+
+    A single-input-port permutation group is counted by Burnside's lemma: a group fixed by g has one
+    carrier per cycle of g; under "H-" those cycles are counted by how many distinct carriers of the
+    run's sort they use (Stirling numbers), which the run then avoids. A symmetric run counts its
+    k-subsets (k-multisets where a bounded port repeats under "H")."""
+    if law not in LAWS:
+        raise SystemExit(f"bindings: law {law!r} is not one of {LAWS}")
+    key = (rule, tuple(sorted(sorts.items())), json.dumps(syms), law)
     if key in _COUNT:
         return _COUNT[key]
-    words = {}                                 # word of sorts -> (variadic positions, groups)
-    for toks in _sigs(rule):
+    words = {}                                 # word of sorts -> (variadic positions, classes, generators)
+    sigs = _sigs(rule)
+    for si, toks in enumerate(sigs):
+        gens = (syms or [[]] * len(sigs))[si]
+        run_sym = "run" in gens
+        G = _closure([tuple(g) for g in gens if g != "run"], len(toks))
         var = [i for i, t in enumerate(toks) if t[3] is None or t[3] > 1]
         if len(var) > 1:
-            raise SystemExit(f"bindings: {rule} has a signature with two variadic ports; (H)'s count by sort is not written for it")
-        fixed = [t for i, t in enumerate(toks) if i not in var]
-        if any(t[2] != 1 or t[3] != 1 for t in fixed):
-            raise SystemExit(f"bindings: {rule} has an optional port; (H)'s count by sort is not written for it")
-        base = 1
-        for t in fixed:
-            base *= sorts.get(t[0], 0)
-        lens = [None]
+            raise SystemExit(f"bindings: {rule} has a signature with two variadic ports; the count by sort is not written for it")
+        fixed_at = [i for i in range(len(toks)) if i not in var]
+        if any(toks[i][2] != 1 or toks[i][3] != 1 for i in fixed_at):
+            raise SystemExit(f"bindings: {rule} has an optional port; the count by sort is not written for it")
+        rs = toks[var[0]][0] if var else None
+        nr = sorts.get(rs, 0) if var else 0
+        # per g: (product over the cycles of other sorts, number of cycles of the run's sort)
+        per_g = []
+        for g in G:
+            f, cr = 1, 0
+            for c in _cycles(g):
+                if c[0] in fixed_at:
+                    if toks[c[0]][0] == rs:
+                        cr += 1
+                    else:
+                        f *= sorts.get(toks[c[0]][0], 0)
+            per_g.append((f, cr))
+        lens = [0]
         if var:
-            srt, _, lo, hi = toks[var[0]]
-            n = sorts.get(srt, 0)
-            lens = range(lo, (n if hi is None else hi) + 1)
+            lo, hi = toks[var[0]][2], toks[var[0]][3]
+            lens = range(lo, (nr if hi is None else hi) + 1)
         for k in lens:
             word, at = [], None
-            for i, t in enumerate(toks):
+            for i, tk in enumerate(toks):
                 if i in var:
                     at = (len(word), len(word) + k)
-                    word += [t[0]] * k
+                    word += [tk[0]] * k
                 else:
-                    word.append(t[0])
+                    word.append(tk[0])
             w = tuple(word)
-            if not var:
-                g = base
-            elif toks[var[0]][3] is None:      # an unbounded port: distinct carriers
-                g = base * _falling(sorts.get(toks[var[0]][0], 0), k)
-            else:                              # a bounded port: repetition allowed, finite by its bound
-                g = base * sorts.get(toks[var[0]][0], 0) ** k
+
+            def run(avail, repeat):
+                if not var:
+                    return 1
+                if repeat:
+                    return math.comb(avail + k - 1, k) if run_sym else avail ** k
+                return math.comb(avail, k) if run_sym else _falling(avail, k)
+            s = 0
+            for f, cr in per_g:
+                if law == "H-":
+                    s += f * sum(_stirling2(cr, d) * _falling(nr, d) * run(nr - d, False) for d in range(cr + 1))
+                else:
+                    s += f * nr ** cr * run(nr, var and toks[var[0]][3] is not None)
+            if s % len(G):
+                raise SystemExit(f"bindings: {rule}'s Burnside sum {s} is not a multiple of |G| = {len(G)}")
+            g_count = s // len(G)
+            if w in words and words[w][2] != gens:
+                raise SystemExit(f"bindings: {rule} parses {w} under two signatures with different symmetries; the classes need a union")
             if w in words and words[w][0] != at:
-                raise SystemExit(f"bindings: {rule} parses {w} with two different variadic runs; (H)'s count needs inclusion-exclusion there")
-            # same word, same run: one run's groups contain the other's (repetition allowed contains distinct)
-            words[w] = (at, max(g, words[w][1]) if w in words else g)
-    total = sum(g for _, g in words.values())
+                raise SystemExit(f"bindings: {rule} parses {w} with two different variadic runs; the count needs inclusion-exclusion there")
+            # same word, same run, same symmetries: one run's groups contain the other's
+            words[w] = (at, max(g_count, words[w][1]) if w in words else g_count, gens)
+    total = sum(x[1] for x in words.values())
     _COUNT[key] = total
     return total
-
