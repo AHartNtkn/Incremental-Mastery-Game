@@ -192,8 +192,7 @@ def run_instance(fid, g):
             if "check" in P.PRODUCTIONS[rule]:
                 chk_in[rule] = {json.dumps(ctx["inputs"], sort_keys=True, default=str) for _, ctx in os_}
     tally = CH.Tally()
-    for tr in traces:
-        tally.add(tr["steps"])
+    tally.add([tr["steps"] for tr in traces])      # one instance, all its worked solutions (note 101)
     return True, "", least, top, {"responses": resp, "check_inputs": chk_in, "chart": tally}
 
 

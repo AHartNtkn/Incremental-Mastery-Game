@@ -251,6 +251,23 @@ def _rows(rule, os_, certs, Rt, resp, ins, trays, ranks):
     return rows
 
 
+def _source_key(q, src, kind):
+    """A written anchor's step's key in the problem it was written from, under that family's kind of keys
+    (note 101 Rule K): the key its row is read by."""
+    sid = q["numbers"].rsplit(" step ", 1)[1].rstrip(")")
+    rule = q["traces"][0]["steps"][0]["rule"]
+    sq = json.loads((HERE / "bank" / f"{src}.json").read_text())
+    traces = []
+    for t in sq.get("traces") or []:
+        ss = []
+        TR.walk(t["steps"], ss, sq)
+        traces.append([x for x, _ in ss])
+    for st, keys in zip(traces, CH.place_of(traces, kind)):
+        if any(x["id"] == sid and x["rule"] == rule for x in st) and any(x["rule"] == "pv.compose" for x in st) and sid in keys:
+            return keys[sid]
+    return None
+
+
 def _carrier(rule, tpl, os_):
     """The response carrier a candidate shows, for note 81 rule 7's C (decision "Template selection breaks
     remaining ties by the fewest response carriers in the build"): each board, tray, option set and field
@@ -288,7 +305,7 @@ ANCHOR_CHARTS = {}            # a written anchor's one-column chart (filled by r
 def _chart_record(chart):
     """families[f].chart and .rows from the certificate's chart (note 79 §2.2): every cell drawn at every
     parameter, the given rows first, then per column its working, carry, regroup and answer cells. A
-    cell's index is its product's rank in its column and row, in trace order."""
+    cell's index is given per instance by note 101's Rule C″ under the family's kind of keys (Rule K)."""
     cells = []
     for c in range(chart["columns"]):
         for i in range(chart["given_rows"]):
@@ -517,7 +534,8 @@ def record(only=None, out=None):
         if sk:
             src = q["numbers"].split("the inputs of ", 1)[1].split(" step ", 1)[0]
             scert = certs.get(json.loads((HERE / "bank" / f"{src}.json").read_text())["family"]) or {}
-            row = (scert.get("chart") or {}).get("rows", {}).get(CH.key_str(sk)) or CH.FIXED_ROW.get(sk[1], "working")
+            row = (scert.get("chart") or {}).get("rows", {}).get(CH.key_str(_source_key(q, src, (scert.get("chart") or {}).get("keys", "trace")))) \
+                or CH.FIXED_ROW.get(sk[1], "working")
             ANCHOR_CHARTS[fid] = ({"given_rows": 1, "columns": 1, "cells": {f"0|{row}": 1}, "rows": {CH.key_str((0, sk[1], 0)): row}},
                                   {CH.key_str((0, sk[1], 0)): row})
             layouts[fid].append({"id": "chart", "requires": {}, "medium_commits": 0, "sentences": 1, "cert_cost": 1, "auxiliary_families": 0})
@@ -581,12 +599,14 @@ def record(only=None, out=None):
                 ch, rows_ = ANCHOR_CHARTS[f]
                 families[f]["layout"] = "one column of the place-value chart: the step's input written in, and the cell of its product; the family's tray"
                 families[f]["chart"], families[f]["rows"] = _chart_record(ch)[0], rows_
+                families[f]["keys"] = "trace"           # one product in one column: either kind gives it
                 families[f]["tray"] = TRAY if any(types[r]["template"] == "tile-to-cell" for r in fam_types.get(f, ())) else []
             elif l["id"] == "chart":
                 families[f]["layout"] = ("the place-value chart: a column per place, the givens written in as rows, a working, carry, "
                                          "regroup and answer cell per column as many as Θ needs, all drawn from the start; the "
                                          "family's tray of tiles; the goal as one sentence")
                 families[f]["chart"], families[f]["rows"] = _chart_record(certs[f]["chart"])
+                families[f]["keys"] = certs[f]["chart"].get("keys", "trace")     # note 101 Rule K
                 families[f]["tray"] = TRAY if any(types[r]["template"] == "tile-to-cell" for r in fam_types.get(f, ())) else []
         # what each family's selected build puts on the canvas, in 44-px cells (review 10 FF3): each board's
         # detents, the chart's cells, the tray's tiles and the option chips of its option-drop types. The

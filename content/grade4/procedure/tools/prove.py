@@ -305,7 +305,7 @@ PROOFS = {
         # note 78 §7.1: the results per type (proofs/estimate_total.md, "Results and chart")
         "results": {"add.digit_on": _rng(20, 27), "add.fact": _rng(2, 19), "copy": _rng(0, 9), "pv.all_zero": {0}, "pv.bring_down": _rng(1, 9), "pv.combine": _mult(50, 100, 3000), "pv.compose": _mult(100, 100, 3000), "pv.digit_up": _rng(1, 10), "pv.half_unit": {50}, "pv.ones": _rng(0, 9), "pv.tens": {1, 2}, "pv.zero_out": {0}},
         # note 79 §2.2: the chart the proof states (proofs/estimate_total.md, "Results and chart")
-        "chart": {"given_rows": 7, "columns": 4, "rows": {"0|pv.all_zero|0": "answer", "0|pv.all_zero|1": "answer", "0|pv.all_zero|2": "answer", "0|pv.all_zero|3": "answer", "0|pv.zero_out|0": "answer", "0|pv.zero_out|1": "answer", "0|pv.zero_out|2": "answer", "1|pv.all_zero|0": "answer", "1|pv.all_zero|1": "answer", "1|pv.all_zero|2": "answer", "1|pv.all_zero|3": "answer", "1|pv.zero_out|0": "answer", "1|pv.zero_out|1": "answer", "1|pv.zero_out|2": "answer", "2|add.digit_on|0": "working", "2|add.fact|0": "working", "2|add.fact|1": "working", "2|add.fact|2": "working", "2|add.fact|3": "working", "2|add.fact|4": "working", "2|copy|0": "answer", "2|copy|1": "answer", "2|copy|2": "answer", "2|pv.all_zero|0": "answer", "2|pv.bring_down|0": "answer", "2|pv.digit_up|0": "working", "2|pv.digit_up|1": "working", "2|pv.digit_up|2": "working", "2|pv.ones|0": "answer", "2|pv.ones|1": "answer", "2|pv.ones|2": "answer", "3|add.fact|0": "working", "3|add.fact|1": "answer", "3|copy|0": "answer", "3|copy|1": "answer", "3|copy|2": "answer", "3|pv.tens|0": "carry", "3|pv.tens|1": "carry", "3|pv.tens|2": "carry"}, "cells": {"0|answer": 7, "1|answer": 7, "2|answer": 7, "2|working": 5, "3|answer": 4, "3|carry": 3, "3|working": 1}},
+        "chart": {"keys": "instance", "given_rows": 7, "columns": 4, "rows": {"0|pv.all_zero|0": "answer", "0|pv.all_zero|1": "answer", "0|pv.all_zero|2": "answer", "0|pv.all_zero|3": "answer", "0|pv.all_zero|4": "answer", "0|pv.all_zero|5": "answer", "0|pv.all_zero|6": "answer", "0|pv.all_zero|7": "answer", "0|pv.all_zero|8": "answer", "0|pv.all_zero|9": "answer", "0|pv.all_zero|10": "answer", "0|pv.zero_out|0": "answer", "0|pv.zero_out|1": "answer", "0|pv.zero_out|2": "answer", "1|pv.all_zero|0": "answer", "1|pv.all_zero|1": "answer", "1|pv.all_zero|2": "answer", "1|pv.all_zero|3": "answer", "1|pv.all_zero|4": "answer", "1|pv.all_zero|5": "answer", "1|pv.all_zero|6": "answer", "1|pv.all_zero|7": "answer", "1|pv.all_zero|8": "answer", "1|pv.all_zero|9": "answer", "1|pv.all_zero|10": "answer", "1|pv.zero_out|0": "answer", "1|pv.zero_out|1": "answer", "1|pv.zero_out|2": "answer", "2|add.digit_on|0": "working", "2|add.digit_on|1": "working", "2|add.digit_on|2": "working", "2|add.digit_on|3": "working", "2|add.digit_on|4": "working", "2|add.digit_on|5": "working", "2|add.digit_on|6": "working", "2|add.digit_on|7": "working", "2|add.fact|0": "working", "2|add.fact|1": "working", "2|add.fact|2": "working", "2|add.fact|3": "working", "2|add.fact|4": "working", "2|add.fact|5": "working", "2|add.fact|6": "working", "2|add.fact|7": "working", "2|add.fact|8": "working", "2|add.fact|9": "working", "2|add.fact|10": "working", "2|add.fact|11": "working", "2|add.fact|12": "working", "2|add.fact|13": "working", "2|add.fact|14": "working", "2|add.fact|15": "working", "2|add.fact|16": "working", "2|add.fact|17": "working", "2|add.fact|18": "working", "2|copy|0": "answer", "2|copy|1": "answer", "2|copy|2": "answer", "2|pv.all_zero|0": "answer", "2|pv.all_zero|1": "answer", "2|pv.all_zero|2": "answer", "2|pv.all_zero|3": "answer", "2|pv.all_zero|4": "answer", "2|pv.all_zero|5": "answer", "2|pv.all_zero|6": "answer", "2|pv.all_zero|7": "answer", "2|pv.bring_down|0": "answer", "2|pv.bring_down|1": "answer", "2|pv.bring_down|2": "answer", "2|pv.bring_down|3": "answer", "2|pv.bring_down|4": "answer", "2|pv.bring_down|5": "answer", "2|pv.bring_down|6": "answer", "2|pv.bring_down|7": "answer", "2|pv.digit_up|0": "working", "2|pv.digit_up|1": "working", "2|pv.digit_up|2": "working", "2|pv.ones|0": "answer", "2|pv.ones|1": "answer", "2|pv.ones|2": "answer", "2|pv.ones|3": "answer", "2|pv.ones|4": "answer", "2|pv.ones|5": "answer", "2|pv.ones|6": "answer", "2|pv.ones|7": "answer", "2|pv.ones|8": "answer", "2|pv.ones|9": "answer", "3|add.fact|0": "working", "3|add.fact|1": "answer", "3|add.fact|2": "working", "3|add.fact|3": "answer", "3|add.fact|4": "working", "3|add.fact|5": "answer", "3|add.fact|6": "working", "3|add.fact|7": "answer", "3|add.fact|8": "working", "3|add.fact|9": "answer", "3|add.fact|10": "working", "3|add.fact|11": "answer", "3|add.fact|12": "working", "3|add.fact|13": "answer", "3|add.fact|14": "working", "3|add.fact|15": "answer", "3|copy|0": "answer", "3|copy|1": "answer", "3|copy|2": "answer", "3|copy|3": "answer", "3|copy|4": "answer", "3|copy|5": "answer", "3|copy|6": "answer", "3|copy|7": "answer", "3|copy|8": "answer", "3|pv.tens|0": "carry", "3|pv.tens|1": "carry", "3|pv.tens|2": "carry", "3|pv.tens|3": "carry", "3|pv.tens|4": "carry", "3|pv.tens|5": "carry", "3|pv.tens|6": "carry", "3|pv.tens|7": "carry", "3|pv.tens|8": "carry", "3|pv.tens|9": "carry"}, "cells": {"0|answer": 7, "1|answer": 7, "2|answer": 7, "2|working": 5, "3|answer": 4, "3|carry": 3, "3|working": 1}},
     },
     "compare_whole_test": {
         "cells": lambda: _grid_cells("compare_whole_test"),
@@ -428,6 +428,7 @@ def prove(fid):
     resp, chk_in, tally, bad_chart = {}, {}, CH.Tally(), set()
     sc = spec.get("chart") or {"given_rows": 0, "columns": 0, "rows": {}, "cells": {}}
     stated_rows, stated_cells = sc["rows"], sc["cells"]
+    kind = sc.get("keys", "trace")              # note 101 Rule K: the proof states its family's kind of keys
     # the sampled problems and the proof's own witnesses: each must be an instance of a cell, and is replayed there
     bank, covered, placed = CE.bank_of(fid), 0, []
     for f in sorted((PROC / "bank").glob("*.json")):
@@ -468,20 +469,22 @@ def prove(fid):
                 chk_in.setdefault(k, set()).update(v)
             # note 79 §2.2: the proof states each key's row and the cells per column and row; a replay
             # refuses a product under a key the proof does not state, or more cells than it states
-            o = more["chart"].derive()
+            # (under the proof's kind of keys; its cells by note 101's Rule C″ on the proof's rows)
+            o = more["chart"].derive(kind)
             if o:
                 tally.merge(more["chart"])
                 for k in o["rows"]:
                     if k not in stated_rows:
                         bad_chart.add(f"{k}: a product under a key the proof does not state")
-                for k in more["chart"].sets:
-                    n_ = {}
-                    for kk in k:
-                        ck = f"{kk[0]}|{stated_rows.get(CH.key_str(kk), '?')}"
-                        n_[ck] = n_.get(ck, 0) + 1
-                    for ck, v in n_.items():
+                for st in more["chart"].structs:
+                    rws = {kk: stated_rows.get(CH.key_str(kk), "?") for t in CH.Tally._per(st, kind) for _, kk, _ in t}
+                    n_, two = more["chart"].cells(kind, rws, st)
+                    if two:
+                        bad_chart.add("a commit whose worked solutions give it two rows (note 101 Rule C″)")
+                    for (c, r), v in n_.items():
+                        ck = f"{c}|{r}"
                         if v > stated_cells.get(ck, 0):
-                            bad_chart.add(f"{ck}: {v} products, more than the proof's {stated_cells.get(ck, 0)} cells")
+                            bad_chart.add(f"{ck}: {v} cells by Rule C″, more than the proof's {stated_cells.get(ck, 0)}")
                 if o["given_rows"] > sc["given_rows"] or o["columns"] > sc["columns"]:
                     bad_chart.add(f"{o['given_rows']} given rows and {o['columns']} columns, beyond the proof's")
             for rule, v in tp.items():
@@ -522,9 +525,11 @@ def prove(fid):
                     fails.append({"why": f"{key}: its least e differs within cell {i + 1} ({sorted(v)}), so the proof must bound it"})
             ev[key] = {"value": CE.floor6(lo), "kind": "exact"}
     # R_T: the proof declares each type's whole-number results; a replay may only refute them (note 78 §7.1)
-    for k in sorted(tally.occ):
+    if tally.structs and tally.keys_kind() != kind:
+        bad_chart.add(f"the proof states {kind} keys, but Rule K over its replays gives {tally.keys_kind()} keys (note 101)")
+    for k in sorted(tally.occ[kind]):
         st, ks = stated_rows.get(CH.key_str(k)), CH.key_str(k)
-        if st == "answer" and tally.read[k] < tally.occ[k]:
+        if st == "answer" and tally.read[kind][k] < tally.occ[kind][k]:
             bad_chart.add(f"{ks}: stated in the answer row, but a replay's pv.compose does not read it")
         elif st is not None and st != "answer" and st != CH.FIXED_ROW.get(k[1], "working"):
             bad_chart.add(f"{ks}: stated in the {st} row, which chart.py's rows do not give it")
@@ -550,7 +555,7 @@ def prove(fid):
            "responses": {f"{r}|{t}": sorted(v) for (r, t), v in sorted(resp.items())},
            "check_inputs": {k: [json.loads(x) for x in sorted(v)] for k, v in sorted(chk_in.items())},
            # the proof's stated chart (note 79 §2.2), checked by the replays above
-           "chart": ({"given_rows": sc["given_rows"], "columns": sc["columns"], "rows": dict(sorted(sc["rows"].items())),
+           "chart": ({"keys": kind, "given_rows": sc["given_rows"], "columns": sc["columns"], "rows": dict(sorted(sc["rows"].items())),
                       "cells": dict(sorted(sc["cells"].items()))} if sc["rows"] or sc["given_rows"] else None),
            "seconds": round(time.time() - t0, 1)}
     OUT.mkdir(exist_ok=True)

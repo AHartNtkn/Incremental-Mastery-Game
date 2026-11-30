@@ -185,7 +185,7 @@ def anchor_source_key(q):
                 walk(t["steps"], steps, sq)
                 st = [x for x, _ in steps]
                 if any(x["id"] == m.group(2) and x["rule"] == rule for x in st) and any(x["rule"] == "pv.compose" for x in st):
-                    key = CH.place_of(st).get(m.group(2))
+                    key = CH.place_of([st])[0].get(m.group(2))
                     if key:
                         break
     _SOURCE_KEY[q["id"]] = key
@@ -204,7 +204,7 @@ def contexts_of(problems):
             results, placed, row, taken, written = {}, [], 0, 0, []
             # the chart (note 79 §2): a trace that writes numbers into it and reads its answer off it
             chart = any(s["rule"] == "pv.split" for s, _ in steps) and any(s["rule"] == "pv.compose" for s, _ in steps)
-            keys = CH.place_of([s for s, _ in steps]) if chart else {}
+            keys = CH.place_of([[s for s, _ in steps]])[0] if chart else {}
             sk = anchor_source_key(q)
             if sk:                       # a written anchor of a chart step: one column, the step's own cell
                 chart, keys = True, {steps[0][0]["id"]: (0, sk[1], 0)}
