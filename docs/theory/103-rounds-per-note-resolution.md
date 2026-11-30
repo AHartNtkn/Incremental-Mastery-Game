@@ -1,6 +1,6 @@
 # 103. Why a theory note takes so many review rounds (note 92 C10)
 
-**Status:** research (Claude, 2026-11-30). The cause is measured: fixes to defects breed most later findings. Answering side claims by deletion and labels in place (A1) is not separated from the status quo, which stands; the rate that decides it is measured from the record (M15). How to fix a defect is measured going forward (M14). No ask is sent. Round 1 findings (reviews 1 and 2) round 2 findings (reviews 3 and 4) and round 3 findings (reviews 5 and 6) and round 4 findings (reviews 7 and 8) and round 5 findings (review 9; review 10 passed) are applied. Governs: how an author answers review findings on a theory note; docs/workflow-correction.md W5.
+**Status:** research (Claude, 2026-11-30). The cause is measured: fixes to defects breed most later findings. Answering side claims by deletion and labels in place (A1) is not separated from the status quo, which stands; the rate that decides it is measured from the record (M15). How to fix a defect is measured going forward (M14). No ask is sent. Round 1 findings (reviews 1 and 2) round 2 findings (reviews 3 and 4) and round 3 findings (reviews 5 and 6) and round 4 findings (reviews 7 and 8) and round 5 findings (review 9; review 10 passed) and round 6's (review 12; review 11 passed) are applied. Governs: how an author answers review findings on a theory note; docs/workflow-correction.md W5.
 
 2026-11-30. Claude's research. Procedure only. From Anthony's question
 of 2026-11-30 13:30 UTC: "Why so many rounds? I would not expect that
@@ -121,13 +121,16 @@ round that fixes defects and side items in one commit therefore cannot
 give s, which is why M13 left it at ±0.17, and the record has only 11
 items from side-only rounds (review 8, J2). So from now on, a round's
 fixes to side or citation items go in their own commit, separate from its
-defect fixes (R3). origin() returns only the round (fix:k), so before
-M15's first count m13.py is extended to group children by the commit that
+defect fixes (R3). m13.py groups and writes its counts only by round (fix:k), though
+origin() keeps the adding commit, so before M15's first count it is extended to group children by the commit that
 added their text, labelled side or defect (review 9, K1). A finding with
 no locating quote (20 of M13's 118 were attributed by hand, at round
 level) is counted against the round's defect commit for the decision,
-which can only lower s and so never adopts A1 on an unlocated finding;
-s's bound counting it against the side commit is reported beside it. The fix itself does not change. A1 is
+which can only lower s and so never adopts A1 on an unlocated finding.
+After a round that fixed only side or citation items, which has no defect
+commit, an unlocated finding is left out of the decision count (review 12,
+L1). The bound on s counting each unlocated finding against the side
+commit is reported beside it. The fix itself does not change. A1 is
 evaluated again if the 95% lower bound on s rises above 0.035, which
 takes about 600 side fixes if s is near 0.05; above that cut c* exceeds
 M3's 42 t_r at every t_p from 3 to 30 (c* falls as t_p rises, so t_p 30
