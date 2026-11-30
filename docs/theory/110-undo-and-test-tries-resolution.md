@@ -57,7 +57,7 @@ reader B):
 - The cap's form is derived per mode. The split F1/F2 breaks equal
   offers. F2 in a lesson fails a right act, against the 2026-11-23
   decision. So F1 holds in lessons and tests, and the field means
-  `budget` (A B1, B B1, A B3, B B4).
+  `budget` (A B1, B B1, A B3, B B4). (Withdrawn in round 6: 3c.)
 - The test is evaluated inside the class (channel, observations, time),
   and the guide's walks are too (A B2, B B2).
 - U1 joins the lesson's tie (B B3).
