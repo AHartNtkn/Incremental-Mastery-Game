@@ -1,6 +1,6 @@
 # 108. A cap on workflow notes, and splitting decisions.md (audit items)
 
-**Status:** research (Claude, 2026-11-30); in review. D3 (cap workflow notes until a subject ships) ties with the status quo at the operating point, so W1 stands and no cap is added. D4 (split decisions.md) has no measured defect, so W1 opens no change. Governs: docs/workflow-correction.md W1; docs/decisions.md's layout; procedure/decide.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-30); in review, round 2 (reviews 1 and 2 applied). D3 (cap workflow notes until a subject ships) ties with the status quo at the operating point, so W1 stands and no cap is added. D4 (split decisions.md) has no measured defect, so W1 opens no change. Governs: docs/workflow-correction.md W1; docs/decisions.md's layout; procedure/decide.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-11-30. Claude's research. Procedure only. Anthony's audit of
 2026-11-30 17:33 UTC proposed two more changes, and his 17:54 message
@@ -26,27 +26,37 @@ added this note, which it counts) prints:
 - **decisions.md.** 211 entries, 94 with a **Licenses:** line, 343,178
   bytes.
 - **Findings about a rule's text.** M5 classes 38 of its 623 findings as
-  misread-rule or two-versions. Read by hand, one of the 38 is a defect
-  located in `decisions.md`: trace review 6 of Book I, M4, a superseded
-  sentence left unstruck there and in `productions.py`. The other 37
-  misread or duplicate a note, `productions.py`, a stage file or a
-  note's own text. (The script's text match flags 4 rows; it flags
-  entries cited as sources read, so the hand reading is the count.)
+  misread-rule or two-versions. Read by hand (both readers of round 1;
+  `m17-decisions-rows.csv` lists the five rows and their classing), five
+  involve `decisions.md`:
+  - three are unstruck text in an entry: Book I trace review 6 M4, note
+    88 review 6 AB4, game review 17 H2;
+  - one misreads an entry's content (note 88 review 9 AE1), and one is
+    code that had not yet applied an entry in force (game review 19,
+    finding 1).
 
-Read from the threads' own reports at 17:40 to 17:53 UTC:
+  None of the five is a worker failing to find an entry. The other 33
+  misread or duplicate a note, `productions.py`, a stage file or a
+  note's own text. (The script's text match flags 4 rows and misses
+  rows whose label it cannot locate, so the hand reading is the count.)
+
+From `verify.py` and `procedure/owners.json` at 7c7dc210, with the
+threads' own reports at 17:40 to 17:53 UTC for the waits:
 
 - **The critical path's stages each have an owner, and each waits on an
-  input, not on a thread.** Grade 4's types, certify, rank and record
-  stages are stale and their rerun takes about 4 to 5 hours of compute
-  (the item compiler thread's report). The interfaces and gates stages
+  input, not on a thread.** `owners.json` names a builder for every tool
+  on the chain. `verify.py` shows grade 4's types, certify, rank and
+  record stale and interfaces, gates, durations and dag never run. The
+  rerun takes about 4 to 5 hours of compute (the item compiler thread's
+  report). The interfaces and gates stages
   wait on that record. Durations and dag wait on the interfaces'
   `items.json` and the gates' routes (the dag and durations thread's
   report).
-- **Workflow notes settled since 2026-11-26.** Eight decisions: note 92
+- **Workflow notes settled since 2026-11-26.** Nine decisions: note 92
   C1 (status quo), C2 by note 96 (two readers: changed), C4 (any thread
   may change a tool: changed), note 93 (long stages keep finished units:
-  changed), note 94 C3 (status quo), note 97 (status quo), note 103
-  (status quo), note 107 (status quo). Note 93's change is what lets
+  changed), note 94 C3 and C9 (status quo), note 97 (status quo), note
+  103 (status quo), note 107 (status quo). Note 93's change is what lets
   grade 4's 2.5-hour certify finish across 2-hour runs, a stage on the
   chain.
 
@@ -81,15 +91,18 @@ open.
 the entries that justify a kernel change in another, both read by
 `decide.py`, `verify.py` and `pipeline.py bless`.
 
-**Derivation.** W1: a change starts only on a measured defect. §1 finds
-one defect located in `decisions.md` among M5's 623 findings, and it is
-an unstruck sentence, which P would not change (it would move with its
-entry). The size of the file has no measured defect on the record. P
-also has no clean line to cut along: the 94 entries with a **Licenses:**
-line are mostly rules a worker must follow (for example "Long stages
-keep finished units and do not lock the tree"), so moving them by that
-line would put live rules in the file workers are told to skip. So W1
-opens no change, and S stands.
+**Derivation.** W1: a change starts only on a measured defect. Of M5's
+623 findings, five involve `decisions.md` (§1). Three are unstruck text,
+which P would move with its entry and not change. One misreads an
+entry that was found and cited, and one is code not yet brought in line
+with an entry in force; neither is a worker failing to find an entry
+in a large file, which is the defect P addresses. So the file's layout
+has no measured defect on the record. P also has no clean line to cut
+along: the 94 entries with a **Licenses:** line mix standing rules (for
+example "Long stages keep finished units and do not lock the tree") with
+one-off justifications (for example "CI pins Julia 1.10.5"), so cutting
+by that line would put live rules in the file workers are told to skip.
+So W1 opens no change, and S stands.
 
 ## 4. Rules
 
@@ -105,7 +118,7 @@ because of how the file is laid out.
   reports at one time. It can change within hours; the coordinator, not
   a rule, catches a stage whose inputs are ready and whose owner is busy
   elsewhere.
-- §1's one defect in `decisions.md` is one reader's hand classing of M5's
-  38 rows.
+- §1's classing of M5's 38 rows is a hand reading (W9: one judge per
+  row, checked by two readers).
 - The META set in `m17.py` is the author's list of notes about the
   workflow itself.
