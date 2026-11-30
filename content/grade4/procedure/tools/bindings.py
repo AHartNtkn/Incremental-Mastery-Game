@@ -2,9 +2,9 @@
 
 Not on the pipeline's path until note 100 round 4 passes review. A binding is a port function (note 100
 §2 item 3), and the pick law is (H) (§2 item 4): an ordered group, one display carrier per input
-occurrence, a carrier allowed at several fixed ports but at most once within a variadic port; so a
-variadic port takes at most as many carriers as the display has of its sort, and no length limit is
-needed. The wiring into translate.candidates is kept beside the project's patches
+occurrence, a carrier allowed at several ports and several times within a bounded port, but at most
+once within an unbounded `<sort>*` port; so a `*` port takes at most as many carriers as the display
+has of its sort, and no length limit is needed. The wiring into translate.candidates is kept beside the project's patches
 (grade4/translate-bindings.patch). A group is legal when it parses under one of the production's
 signatures (productions.PORTS) with distinct carriers in the variadic run. The display at a context is
 the givens, the route's earlier products, and each component of either that some step of the problem
@@ -12,8 +12,8 @@ reads (compile.ts lays a read component on its own carrier). The accepted bindin
 enabled steps of the type on every method whose steps so far agree with the route (rule 2).
 
 Grade 4's sorts are disjoint, so the legal groups are counted by sort: for each word of sorts a
-signature parses, the groups are the fixed ports' carriers times the ordered selections of distinct
-carriers for the variadic run. A word that two signatures parse with different variadic runs would
+signature parses, the groups are the fixed ports' carriers times the ordered selections of carriers
+for the variadic run (distinct in a `*` port, with repetition in a bounded one). A word that two signatures parse with different variadic runs would
 need inclusion-exclusion; the counter refuses it rather than guess.
 """
 import json, pathlib, re, sys
@@ -139,7 +139,7 @@ def count(rule, sorts):
         if var:
             srt, _, lo, hi = toks[var[0]]
             n = sorts.get(srt, 0)
-            lens = range(lo, min(n, hi if hi is not None else n) + 1)
+            lens = range(lo, (n if hi is None else hi) + 1)
         for k in lens:
             word, at = [], None
             for i, t in enumerate(toks):
@@ -149,10 +149,16 @@ def count(rule, sorts):
                 else:
                     word.append(t[0])
             w = tuple(word)
-            g = base * (_falling(sorts.get(toks[var[0]][0], 0), k) if var else 1)
+            if not var:
+                g = base
+            elif toks[var[0]][3] is None:      # an unbounded port: distinct carriers
+                g = base * _falling(sorts.get(toks[var[0]][0], 0), k)
+            else:                              # a bounded port: repetition allowed, finite by its bound
+                g = base * sorts.get(toks[var[0]][0], 0) ** k
             if w in words and words[w][0] != at:
                 raise SystemExit(f"bindings: {rule} parses {w} with two different variadic runs; (H)'s count needs inclusion-exclusion there")
-            words[w] = (at, g)
+            # same word, same run: one run's groups contain the other's (repetition allowed contains distinct)
+            words[w] = (at, max(g, words[w][1]) if w in words else g)
     total = sum(g for _, g in words.values())
     _COUNT[key] = total
     return total
