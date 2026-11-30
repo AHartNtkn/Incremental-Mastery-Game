@@ -304,7 +304,8 @@ So the tail of review rounds in §2.2 is driven by fixes that introduce
 defects (ι), not by reviewers reporting non-defects (λ). Evaluated at
 this point (λ = 0.5, d = 0.9, ι = 0.50 and 0.58, d·E[D₀] = 4.5, a fix
 of one item 0.3 t_r) for production times t_p = 3, 10 and 30 t_r (M2's
-range, not yet measured), the rate of I1 for K = 1, 2, 3, 4, 6, ∞ is:
+range, not yet measured), the rate of I1 for K = 1, 2, 3, 4, 6, ∞ is
+(`python3 docs/theory/92-measurements/c1-kcap.py`):
 
 | t_p | ι | K = 1 | 2 | 3 | 4 | 6 | ∞ (status quo) |
 |---|---|---|---|---|---|---|---|
@@ -326,7 +327,7 @@ stands.
 found 24 defects that no review on the record found (note 94 §1), so d ≈
 0.9 overstates detection: it counts only defects some review eventually
 found. Rerun with d = 0.7 and d = 0.5, ι = 0.55 and everything else as
-above, the status quo K = ∞ is still best for every t_p. At d = 0.5 the
+above (`c1-kcap.py --d 0.5 0.7`), the status quo K = ∞ is still best for every t_p. At d = 0.5 the
 rates are 0.0130, 0.0090 and 0.0048 for t_p = 3, 10 and 30, against at
 most 0.0090, 0.0056 and 0.0027 for any cap. C1's verdict does not
 depend on d in this range.
