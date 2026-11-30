@@ -116,6 +116,28 @@ was reported, but the record covers hours to days of each note's life, so
 it does not bound p over that life. p is this project's own process rate,
 so it is measured, not asked (A2): M19.
 
+**M19 on the history so far.** No C finding on the record has been
+reached after its note was accepted, so no late fix has a cost to compare
+with an early one. Two things bear on p:
+
+- **The multi-reading positions were reached within hours.** Note 111's
+  round 1 (18:57 UTC) and later readers wrote that no stored A4 has an
+  open fact or a ranging input. Note 106's thread then stored
+  `real-box-certificates-3` (20:21) and `-4` (20:35), whose A4s value
+  options on open facts per family. Round 10's readers found both drafts
+  outside the note's scope and sent to two cases (review 20 B1; review 19
+  B2), one of them a live act (the dominated O0 held where the stored
+  exits decide). About 58 of the 93 C findings of notes 105 and 111 are on
+  multi-reading positions (a keyword reading of their text, not a count of
+  positions those drafts reach).
+- **The label "no live instance" itself errs.** The statements of rounds 6
+  to 9 that no stored A4 has open facts were false after 20:35. Under F, a
+  mislabelled live finding is recorded instead of fixed, which F's model
+  above does not charge.
+
+Both point to a larger p than the 0 of 104 suggests, in the regime where
+threads are writing new drafts. They do not measure it.
+
 **M19 (prospective, commissioned).** Each blocking finding states whether
 it has a live instance, naming what stored and in-flight work was checked
 (the readers of notes 105 and 111 already do). `m18.py` counts, for every
@@ -123,8 +145,17 @@ C finding, whether a later stored draft, record or item reaches its
 position, and on each note reading past a round with no A, B or D
 finding, what the later rounds find. D1 is evaluated again when p's 95%
 upper bound falls below h*'s least value in the rows the record has not
-rejected, or when a series of a note shows e at or above 1 over five
-rounds (S then has no expected end there).
+rejected, or when the 95% lower bound on a note's e, taken over its last
+five round pairs, is at or above 1 (S then has no expected end there).
+
+**Note 111 does not meet that second condition.** Its C findings by
+round are 4, 4, 5, 6, 6, 8, 10, 8, 4, 5 (round 10: reviews 19 B1, B4, B5
+and 20 B2, B3). e over all nine pairs is 56/55 = 1.02, and over the last
+five 35/36 = 0.97. With about 36 items in the window, the ratio's 95%
+interval is about 0.6 to 1.5, so the series is not shown to have no end,
+and the comparison for it is the h-dependent one above, not separated.
+Round 10, which scoped the rule to the stored drafts, also brought two
+live findings (review 19 B3, review 20 B1).
 
 ## 3. D2: a note decides only the cases that exist
 
@@ -148,7 +179,8 @@ F2) and scoping notes to existing cases (O) are not separated from S (§§2,
 
 **R2 (measurement M19).** Every blocking finding in a theory review
 states whether it has a live instance and what was checked. M19 counts
-reach and the re-read yield as §2 says.
+reach and the re-read yield as §2 says. A finding whose reach is not
+determined is not labelled hypothetical.
 
 ## 5. Residual (W9)
 
