@@ -4,7 +4,7 @@
 
 **The question.** At A4 of the research-ask construction ([`research-asks.md`](../research-asks.md)), how are a decision's options compared, which exit does the comparison take, and which act does an ask's not-determined row take, so that no answer lands on an option another option beats (note 105 §1, class D4) and the exit is computed from the author's comparisons rather than declared?
 
-**Why it is its own note.** Note 105 proposed this as its R6. From round 3 to round 10 (reviews 5 to 20 of note 105), every round failed on findings inside R6, while R1 to R5, R7 and R8 held from round 2 on. Note 105 adopts the rules that held and leaves A4's exits and A6's not-determined row as `research-asks.md` writes them until this note passes. References below to §§1 to 4, to the classes D1 to D6 and to R1 to R8 are note 105's. Its sub-question, the act when the status quo is out and no single replacement is derived, is [note 109](109-held-status-quo-resolution.md).
+**Why it is its own note.** Note 105 proposed this as its R6. Before the move, every round from 2 to 10 (reviews 3 to 20 of note 105) failed on findings inside R6, while the last blocking finding outside it was in round 4. Note 105 adopts the rules that held and leaves A4's exits and A6's not-determined row as `research-asks.md` writes them until this note passes. References below to §§1 to 4, to the classes D1 to D6 and to R1 to R8 are note 105's. Its sub-question, the act when the status quo is out and no single replacement is derived, is [note 109](109-held-status-quo-resolution.md).
 
 ## 1. Findings carried from note 105 (reviews 19 and 20 on R6's round-10 text)
 
@@ -89,6 +89,6 @@ Whether each pair's kind is right (note 105 D5; 100 r14 F1; 104 r2 F1; 104 r4 F1
 ## 3. What this note changes, when adopted
 
 - `research-asks.md` A4: its three exits rewritten as §2's cases (the names stay), and note 105's banner on them and on A6's not-determined row replaced by the new text.
-- `procedure/ask.py`'s A4 parser takes §2's artefact and computes the case; note 105 R7's list of exits gains cases 1, 2, 3, 4, 5 and 7, so the tool saves the draft there; note 105 R8 brief 5 gains the checks of §2's residual, and A5's exit for a draft with several unknowns (note 105 R4) is reached only through case 7.
+- `procedure/ask.py`'s A4 parser takes §2's artefact and computes the case; note 105 R7's list of exits gains cases 1, 2, 3, 4, 5 and 7, so the tool saves the draft there; note 105 R8 brief 5, which already checks D4, D5 and each row's form, gains the rest of §2's residual (what the flipping readings differ in; a family's U and whether it is closed), and A5's exit for a draft with several unknowns (note 105 R4) is reached only through case 7.
 - Note 105 R4 already limits an ask to one unknown (a comparison that turns on several facts about one setting is one indicator whose proposition conjoins them) and strikes A5's and A6's several-unknown sentences; case 6 builds that one unknown. A pair that note 105 R5 (c) splits into components adds the mixed settings as options, which A4 compares here, so more than two undominated classes are case 7.
 - Note 105 §3 item 2's "never chosen" stands, read as §2's Why reads it.
