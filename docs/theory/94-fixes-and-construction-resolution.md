@@ -46,14 +46,17 @@ d ≈ 0.9, λ ≈ 0.5, ι ≈ 0.55, d·E[D₀] ≈ 4.5, t_f ≈ 0.3 t_r (note 92
   (0.65): the defects they make are in the chosen inputs the author
   edited (domain-range 49, choice-untraced 34, false-text 31 of 201),
   which recomputation does not guard. Not separated.
-- **F3 against F0.** Neither option accepts a defect that the other's
-  final clean full review would catch, and F3 checks each fix before
-  the full review, so F3 accepts no more defects than F0. The comparison
-  is time. In the I3 model at the operating point
-  (`python3 docs/theory/92-measurements/n94-c9.py`), F0 takes 14.6 t_r per
-  artefact and accepts 0.19 defects. F3 takes less time exactly when the
-  diff check's time t_d is below a cut that rises with its detection
-  d_f of fix-made defects:
+- **F3 against F0.** Both options end on a clean full review, but the
+  two differ on both terms of I1. F3's diff checks catch fix-made defects
+  before the full review. Their non-defect findings (λ_d per check) also
+  cause fixes, and the defects those fixes make escape the diff check
+  at rate 1 − d_f. So F3 can accept more defects than F0 when d_f is low
+  and λ_d high (review 1 F1: at d_f = 0.1, t_d = t_r, F3 accepts 0.227
+  against F0's 0.191). In the I3 model at the operating point
+  (`python3 docs/theory/92-measurements/n94-c9.py`, with λ_d = λ·t_d/t_r),
+  F0 takes 14.6 t_r per artefact and accepts 0.19 defects. F3 takes less
+  time exactly when the diff check's time t_d is below a cut that rises
+  with its detection d_f of fix-made defects:
 
   | d_f | cut on t_d / t_r | F3's accepted defects at the cut |
   |---|---|---|
@@ -61,12 +64,12 @@ d ≈ 0.9, λ ≈ 0.5, ι ≈ 0.55, d·E[D₀] ≈ 4.5, t_f ≈ 0.3 t_r (note 92
   | 0.7 | 0.44 | 0.07 |
   | 0.9 | 0.53 | 0.04 |
 
-  Because F3 also accepts fewer defects, the time cut is conservative:
-  F3 is better on I1 everywhere below it. The model's full-round count
-  (8.5) exceeds the record's mean rounds to a first theory pass (4.0,
-  note 92 §2.2), so the cut is recomputed with the measured inputs when
-  M7 reports, with the script above. Not separated: the unknowns are
-  t_d / t_r and d_f.
+  At these cuts F3 also accepts fewer defects, but that depends on λ_d,
+  so both terms are compared at the measured point. The model's
+  full-round count (8.5) exceeds the record's mean rounds to a first
+  theory pass (4.0, note 92 §2.2), so the comparison is recomputed with
+  the measured inputs when M7 reports, not read from this table. Not
+  separated: the unknowns are t_d / t_r, d_f and λ_d.
 
 **Why no ask.** Every unknown here (ι by who fixes, the time and
 detection of a diff check) is a property of how this project's threads
@@ -92,9 +95,10 @@ the running process untouched:
   open tool editing (note 92 C4) produces other-thread fixes, which M6's
   rerun will count.
 
-**Application.** When M7 reports, rerun `n94-c9.py` with the measured
-d_f and λ. F3 is adopted if the measured t_d / t_r is below the cut, by a
-decision entry amending W5. Otherwise F0 stands. F1 and F2 stay F0 until
+**Application.** When M7 reports, run `n94-c9.py <d_f> <t_d/t_r>
+<λ_d>` with the measured values. F3 is adopted, by a decision entry
+amending W5, if it is at least as good as F0 on both time and accepted
+defects there. Otherwise F0 stands. F1 and F2 stay F0 until
 their unknowns are measured.
 
 ## 2. C3: construction against inspection
@@ -114,25 +118,22 @@ determines. Judgment (a reason's truth, a reading of a rule) stays a
 review, so kinds such as derivation, false-text and misread-rule cannot
 be constructed away whatever their recurrence.
 
-**A4.** For a kind k, let c_k be the cost of one occurrence (its finding,
-its fix, and the defects that fix makes at rate ι). Let C_k be the cost
-of a construction that removes k, which exists only if a function can
+**A4.** For a kind k, let c_k be the cost of one occurrence: its share
+of the review that found it, its fix, and the defects that fix makes at
+rate ι, each of which costs the same again, so c_k = (r_k + f_k) / (1 − ι).
+Here r_k and f_k are the review and fix time per occurrence, and ι is the
+rate of the kind of fix window that fixes it (M5). Let C_k be the cost of
+a construction that removes k, which exists only if a function can
 decide k. Let F_k be the number of future occurrences under inspection.
 
-- Never building costs c_k F_k. Building at the first occurrence costs
-  c_k + C_k.
-- Neither dominates without C_k against c_k F_k. M5 makes F_k large for
-  the kinds that recur: 75 domain-range defects over 3 series. It does
-  not fix C_k.
-- The rule "build when the cost already spent on k reaches C_k" costs at
-  most twice the better of the two in hindsight, whatever F_k is (the
-  deterministic break-even rule of rent-or-buy problems). Never building
-  has no such bound.
-- That is a worst-case guarantee, not I1's expected value. So it gives
-  the rule's form, not a separation.
+- Never building costs c_k F_k in expectation. Building now costs C_k.
+- I1 is an expected rate, so building is better exactly when
+  C_k ≤ c_k E[F_k]. Neither option dominates without both sides.
+- M5 makes E[F_k] large for the kinds that recur (75 domain-range
+  defects over 3 series) but does not fix C_k.
 
-Not separated. The unknown per kind is C_k / c_k, plus whether a
-function can decide k.
+Not separated. The unknowns per kind are C_k, c_k and E[F_k], and
+whether a function can decide k.
 
 **Why no ask.** C_k and c_k are times this project spent. Whether a
 function can decide a kind is note 56's own test, applied per kind. Both
@@ -142,20 +143,30 @@ come from the record, not from a researcher.
 
 - For each kind with recurrence over 50%: classify it as decidable by a
   function or judgment-only (note 56 §§3, 6), with the reason.
-- For each decidable kind: measure c_k, the mean review and fix time per
-  occurrence (M2, from the review and fix commits of M1's rows).
+- For each decidable kind: measure r_k and f_k (M2, from the review
+  and fix commits of M1's rows). A round's review time is split equally
+  among that round's findings, and a fix window's time among the items
+  it fixed. Compute c_k = (r_k + f_k) / (1 − ι) with ι from M5's kind of
+  fix window.
+- For each decidable kind: give E[F_k] as the kind's occurrences per
+  artefact of its class times the artefacts of that class still to
+  produce (the remaining stages in `pipeline.py status`), with the
+  per-artefact rate's 95% interval.
 - Measure C_k from a past construction that removed a comparable kind,
   where one exists: the time from its first commit to its passing tool
   review, for example the certification of ranges for domain-range. For
   a kind with none, the estimate is the builder's own, recorded before
   building and graded against the actual time.
 
-**Application.** When M8 reports, build at once a construction for each
-decidable kind with C_k ≤ c_k F̂_k, where F̂_k is the occurrences expected
-in the remaining work: the per-artefact rate times the artefacts still
-to produce. For the others, build when the cost spent on the kind
-reaches C_k. Judgment-only kinds stay with review, and C9 governs how
-their fixes are made.
+**Application.** When M8 reports, build a construction for each
+decidable kind whose C_k ≤ c_k E[F_k] holds at both ends of E[F_k]'s
+interval. Never build one for a kind where C_k > c_k E[F_k] at both ends.
+Re-evaluate at each new occurrence, with E[F_k] updated. A kind whose
+interval straddles the cut is not decided by its expectation: what
+policy maximises I1 when F_k is uncertain is a well-defined question,
+and it goes to the researchers as an ask built from this section
+(rule 2). Judgment-only kinds stay with review, and C9 governs how their
+fixes are made.
 
 ## 3. Residual
 
