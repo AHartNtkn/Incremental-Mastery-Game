@@ -1,6 +1,6 @@
 # 101. Chart cells across an instance's methods
 
-**Status:** research (Claude, item compiler thread, 2026-11-30); round 11, awaiting review. Rounds 1–10 (reviews 1–15) failed it. Round 11 (§7): the locate term is settled by the adopted notes 80 and 81, which price responses and not drop destinations. On cells the objective ties (A4's first exit for that dimension), so the status quo's per-trace rule keeps running wherever it is valid, and where it is not, Rule C″'s least colouring decides, because it changes the family's drawn cells least. Keys follow Rule K per play, on copy commits: instance keys in 7 families. `mul_then_add` keeps trace keys, since only a method mix could rank its keyings. Governs: a product's cell and key in a chart family when an instance has more than one worked solution (note 79 §2.2); note 78 §2's L; interfaces/src/engine/compile.ts chart placement; interfaces/scripts/compile_items.ts; grade 4 procedure/tools/chart.py (`place_of`, `Tally`) and its callers in certify.py and prove.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, item compiler thread, 2026-11-30); round 12, awaiting review. Rounds 1–11 (reviews 1–18) failed it. Round 12 (§7): the locate term is settled by the adopted notes 80 and 81, which price responses and not drop destinations. On cells the objective ties (A4's first exit for that dimension), so the status quo's per-trace rule keeps running wherever it is valid, and where it is not, Rule C″'s least colouring decides, because it changes the family's drawn cells least. Keys follow Rule K per play, on copy commits: instance keys in 7 families. `mul_then_add` keeps trace keys, since only a method mix could rank its keyings. Governs: a product's cell and key in a chart family when an instance has more than one worked solution (note 79 §2.2); note 78 §2's L; interfaces/src/engine/compile.ts chart placement; interfaces/scripts/compile_items.ts; grade 4 procedure/tools/chart.py (`place_of`, `Tally`) and its callers in certify.py and prove.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 79 §2.2 keys each chart product by (column, production, its ordinal among
 that production's products in the column), and gives each (column, row) "the maximum over the
@@ -167,7 +167,9 @@ refused (0 on the bank).
 - **grade 4 `tools/chart.py`.** `Tally.add` takes an instance's traces and counts by Rule C″, under
   both kinds of keys so that Rule K can be applied. certify.py and prove.py call it once per instance.
   The record is rebuilt by the translate stage. On the bank, trace-keyed families keep their counts;
-  the 7 instance-keyed families change rows and counts. The grade 4 thread makes this change.
+  the 7 instance-keyed families change rows (2, 2, 2, 1, 8, 15 and 4 occurrences on the bank), and
+  4 of them change counts (`angle_missing`, `closest_left`, `estimate_total`, `rect_perimeter_units`;
+  review 18 Q1). The grade 4 thread makes this change.
 - **note 78 §2.** A banner on L ("the time to locate the destination"), pointing to §7 here: under the
   adopted model of notes 80 and 81, L counts responses, not drop destinations (review 12 M3).
 - **note 79 §2.2.** A banner on "Counts computed over Θ", pointing here for instances with more than
@@ -230,8 +232,16 @@ instance keys the rows change under either option, so no item's display is kept 
   adds 0 cells in `angle_missing`, `larger_perimeter`, `rect_perimeter_units` and `sum_times`, 10 in
   `equiv_test` and 18 in `estimate_total`, to what the valid problems draw. O2′ at MCAS-2024-40 alone
   would take `estimate_total`'s column 2 working row from 5 cells to 22 under trace keys. In
-  `closest_left` both bank problems are refused, so the bank has no running item there. The rule
-  ranges over Θ, whose other instances are the items it protects, and the bank is only a proxy for Θ.
+  `closest_left` both bank problems are refused, so the bank has no running item there. Its Θ does
+  (review 17 EE1). `closest_left` is certified by a proof, so its Θ is not enumerated. Of the
+  proof's 402 replays, all with both methods, the per-trace rule is valid at 129 under either keying
+  and invalid at 273 ([101-measurements/theta.py](101-measurements/theta.py), which solves the
+  replays as prove.py does). So the family has items the per-trace rule runs on.
+- **The condition.** The ground holds exactly where the family's Θ has an instance at which the
+  per-trace rule is valid. In a family with none, nothing runs to be protected, so O2′ and the least
+  colouring are both undominated. The status quo then refuses the family's multi-method instances
+  (A6), and the family would be recorded as open. No grade 4 family is in that case: `equiv_test` and
+  `estimate_total` have valid bank problems, and `closest_left` has valid replays.
 
 So Rule C″ decides where the per-trace rule cannot, on the same A1 ground (reviews 14 N1, 15 CC1). If
 a source ever prices the number of cells, through a destination term or otherwise, this dimension is
