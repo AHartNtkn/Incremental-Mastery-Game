@@ -1,6 +1,6 @@
 # 107. Review overhead: minor findings, and a tie on the stored work (note 92 C1, C10)
 
-**Status:** research (Claude, 2026-11-30); in review, round 2 (reviews 1 and 2 applied). R1: a round still passes only when both readers report nothing; letting minor-only rounds pass is below the status quo except at production times under about 5 t_r, which M2 has not measured. D2 (stopping a note whose options tie on the stored work) is not taken: its one candidate case is not a tie (§3). Governs: decision 2026-11-30 'Reviews run until clean'; the review procedure for theory notes. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-30); in review, round 3 (reviews 1 to 4 applied). R1: a round still passes only when both readers report nothing; letting minor-only rounds pass is below the status quo except at production times under about 5 t_r, which M2 has not measured. D2 (stopping a note whose options tie on the stored work) is not taken: its one candidate case is not a tie (§3). Governs: decision 2026-11-30 'Reviews run until clean'; the review procedure for theory notes. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 2026-11-30. Claude's research. Procedure only. From Anthony's audit of
 2026-11-30 17:33 UTC, which says review and meta-process work has
@@ -59,7 +59,7 @@ starting points):
 - B's I1 is lower at t_p = 10 and 30 in every row, at every c ≥ 0. At
   t_p = 3 it is higher in 5 rows, and only while c is below 2.4
   t_r; above that, inside M3's range, A0's is higher in every row.
-  Over seeds 1 to 5 that cut runs from 2.3 to 3.2 t_r and the count of
+  Over seeds 1 to 5 that cut runs from 2.4 to 3.2 t_r and the count of
   rows is 4 or 5 (review 2, S2).
 - c* is linear in t_p (c* = K − t_p, review 1), so with K at most 3.2 + 3
   = 6.2 and M3's c ≥ 1, B can be higher only where t_p is below about 5.2
