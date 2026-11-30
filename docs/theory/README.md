@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **94**.
+Next free number: **95**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -151,6 +151,7 @@ The research program on how content work is coordinated across Claude threads (n
 | [87](87-workflow-overregulation-audit-resolution.md) | Claude's research | Applied in part, awaiting review 2: R1 a review finding is a defect only when measured, reachable states included (W1); R2 a change that keeps every output value needs no tool review round (W8); R3 a blessing may cite the existing decision it implements and R4 a preview reports stray changes without refusing (landed); R5 the look's image checks warn and R6 the status block leaves CLAUDE.md (landed) | the workflow's own rules: kernel scope, blessing licences, tool re-reviews, and what a review finding must show (docs/workflow-correction.md W1, W5, W7, W8; CLAUDE.md rules 12-14) |
 | [92](92-coordination-research-program-resolution.md) | Claude's research | Program index, open | the program of questions on coordinating content work across Claude threads: its decisions, their order, the inputs the asks cite (objective, measured record, model class), and each ask status |
 | [93](93-long-stage-runs-resolution.md) | Claude's research | Rule, by derivation (no ask); implementation handed to the pipeline builder | note 92 C6: procedure/pipeline.py run (inputs recorded as read at the start; other files free to change) and every unit-by-unit stage tool (units kept with the stage input digest) |
+| [94](94-fixes-and-construction-resolution.md) | Claude's research | A4 done for C9 and C3, not separated; waiting on measurements M7 and M8 (no ask: the unknowns are this project's own process) | docs/workflow-correction.md W5, W6; review procedure |
 
 ## Other files
 
