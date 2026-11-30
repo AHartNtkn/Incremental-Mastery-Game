@@ -4,8 +4,8 @@
   2026-11-30 "Two independent reviewers read each review round of a theory note (note 96, note 92
   C2)"). Generalist reading (note 97, GG). Numbered 5: reviews are numbered per note, and reader A
   of a round takes the first number of the pair.
-- **Not read:** reader B's review of this round. None was on main when I started, and I did not
-  look for one while writing.
+- **Not read:** reader B's review of this round. None was on main when I started. Review 6 landed
+  in the merge just before this review was committed, and I did not read it.
 - **Reviewed:** [note 105](../../theory/105-usable-answers-resolution.md) round 3 at `45615ece`
   (the round's patch `07c2e77e` and its side commit `05b9831d`, with
   `105-measurements/keyword_sections.py`).
