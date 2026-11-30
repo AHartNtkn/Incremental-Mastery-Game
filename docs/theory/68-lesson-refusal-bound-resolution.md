@@ -83,6 +83,8 @@ opens the corrective walk); N = k ≥ 2 per item; k per commit site.
    meets a law in that class that encodes only after more than N
    refusals, so the node is never held. Maximin and minimax regret then tie
    every finite N, and the time cost that separates them is never reached.
+   ([Note 110](110-undo-and-test-tries-resolution.md) 4d, in review,
+   reads the maximin half of this sentence against note 75 §2.)
    So no ask is sent: the objective does not rank N under the declared
    class.
 
