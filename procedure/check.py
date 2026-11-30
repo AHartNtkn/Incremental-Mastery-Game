@@ -439,8 +439,16 @@ class Checker:
                 self.fail(f"Translate: step type {rule} has mode {mode!r}; it must be 'drag' or 'entry'")
             elif t.get("template") not in (drags if mode == "drag" else fields):
                 self.fail(f"Translate: step type {rule} uses template {t.get('template')!r}, which is not a published {mode} template (§7.18 rules 6, 7d)")
-            e = t.get("min_evidence")
-            if not isinstance(e, (int, float)) or e <= 0:
+            # note 91 rule 1: e is taken over the type's required commits; free commits (every legal response a
+            # correct act that continues a route) are listed beside it and never refuse the type. A null e
+            # means no required commit, which only a non-empty free list can stand for.
+            e, free = t.get("min_evidence"), t.get("free_commits")
+            if free is not None and (not isinstance(free, list) or not all(isinstance(x, str) and x.strip() for x in free)):
+                self.fail(f"Translate: step type {rule} free_commits must be a list of commit sites (note 91 rule 1)")
+            elif e is None and not free:
+                self.fail(f"Translate: step type {rule} has no evidence and no free commits; every required commit needs "
+                          "e = 1 - s - g > 0 (§7.18 rule 8), and a type without one lists its free commits (note 91 rule 1)")
+            elif e is not None and (isinstance(e, bool) or not isinstance(e, (int, float)) or e <= 0):
                 self.fail(f"Translate: step type {rule} has evidence {e!r}; every required commit needs e = 1 - s - g > 0 (§7.18 rule 8)")
         in_scope = set()
         with open(self.proc / "domain" / "items.csv", newline="") as fh:

@@ -490,10 +490,24 @@ def anchor_order(rws, aof, write, P, inputs=None, support=None):
 
 # ---------------------------------------------------------------- translation: joint selection (§7.18 rule 11)
 
+def _e(c, key="e"):
+    """A candidate's least evidence over its required commits (note 91 rule 1). `e` null means the type
+    has no required commit under this template, every commit being free: the least over an empty set,
+    +inf, so it never limits the build. A null e must list the free commits it stands for."""
+    e = c.get(key)
+    if e is None:
+        if not c.get("free_commits"):
+            raise ConstructionError(f"Translate: candidate {c.get('mode')}/{c.get('template')} records no {key} and no "
+                                    "free_commits; e is null only when every commit is free, each listed (note 91 rule 1)")
+        return float("inf")
+    return e
+
+
 def _feasible(c):
-    """Rule 8's feasibility, on the declared law (note 78: 'rule 8's feasibility is unchanged'). A
-    candidate that records `e_declared` is feasible by it; `e` is rule 4's ranking value."""
-    return c.get("e_declared", c.get("e", 0)) > 0
+    """Rule 8's feasibility, on the declared law (note 78: 'rule 8's feasibility is unchanged'), over the
+    required commits only (note 91 rule 1). A candidate that records `e_declared` is feasible by it; `e`
+    is rule 4's ranking value."""
+    return _e(c, "e_declared" if "e_declared" in c else "e") > 0
 
 
 def _carriers(tys):
@@ -520,7 +534,7 @@ def _score(tys, lays):
     drags = sum(1 for c in tys.values() if c["mode"] == "drag")
     fields = sum(1 for c in tys.values() if c["mode"] == "entry")
     return (sum(l.get("auxiliary_families", 0) for l in lays.values()), -drags, fields,
-            -min((c["e"] for c in tys.values()), default=0),
+            -min((_e(c) for c in tys.values()), default=0),
             max((l.get("medium_commits", 0) for l in lays.values()), default=0),
             max((l.get("sentences", 0) for l in lays.values()), default=0),
             sum(l.get("cert_cost", 0) for l in lays.values()),
@@ -593,8 +607,8 @@ def joint_best(ct, cl, rules, fams, limit=1_000_000):
             mode = "drag" if any(c["mode"] == "drag" for c in ok[r]) else "entry"
             ok[r] = [c for c in ok[r] if c["mode"] == mode]
         if rules:
-            e_star = min(max(c["e"] for c in ok[r]) for r in rules)
-            tied = {r: [c for c in ok[r] if c["e"] >= e_star] for r in rules}
+            e_star = min(max(_e(c) for c in ok[r]) for r in rules)
+            tied = {r: [c for c in ok[r] if _e(c) >= e_star] for r in rules}
             tys = _least_carriers(tied, rules, limit)
             if tys == "too many" or tys is None:
                 return tys
@@ -653,7 +667,8 @@ def select(candidates, rules, families):
     if best == "too many":
         raise ConstructionError("Translate: the joint menu is too large for brute force; give a finite representation proved equivalent (§7.18 rule 11)")
     _, bt, bl = best
-    return ({r: {"mode": c["mode"], "template": c["template"], "min_evidence": c["e"]} for r, c in bt.items()},
+    return ({r: {"mode": c["mode"], "template": c["template"], "min_evidence": c["e"],
+                 **({"free_commits": list(c["free_commits"])} if c.get("free_commits") else {})} for r, c in bt.items()},
             {f: l["id"] for f, l in bl.items()})
 
 
