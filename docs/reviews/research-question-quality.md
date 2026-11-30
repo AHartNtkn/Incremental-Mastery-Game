@@ -42,7 +42,7 @@ ask never stated.
 |---|---|---|
 | A | Well-posed, and the answer set a decision | 02, 04, 06, 33, 36, 43 |
 | B | Well-posed, but a deciding parameter or objective was left open | 23, 27, 30, 38, 41, 42, 44 |
-| C | Under-determined: compliant answers diverge, or the metric can be gamed | 11, 24, 29, 49 |
+| C | Under-determined: compliant answers diverge, or the metric can be gamed | 11, 24, 29, 49, 102 |
 | D | Mis-aimed: an unfounded premise, or constraints fixed after the ask made most of the answer unusable | 16, 19, 21 |
 
 ## How each pair was judged
@@ -105,6 +105,7 @@ For each ask and its answer:
 |---|---|---|
 | 23 → 25 | B | Well-defined objects (interfaces as labelled transition systems, holes, call trees). C2 and C6 say "fix a prior", "a cost in minutes per commit", "a cost of waiting", but supply none, so their rules are parametric; C2–C7 were adopted as build rules and not built (pattern 1). |
 | 38 → 38 res. | B | The best-structured ask: settled versus open items with sources, acceptance criteria C1–C5 for the rule, and "What the answer must be". Two gaps. T3(a) asks for a rule "optimal for an objective you state" and T5(a) for "the objective you can best defend", so the selection order in the answer (fewest auxiliary families, most drags, highest minimum evidence, fewest medium commits, fewest sentences, cheapest certificate) is the researchers' own, which they call "declared design conventions" (pattern 6). And C4 needs "a declared response model" that the ask does not declare. T1(a) and T4(b) asked for decidable criteria from inputs that cannot carry the information; the answer proves this and asks for declarations instead, which is a useful negative result. |
+| 102 → 102 res. | C | Built by the A1–A9 construction, with sourced inputs and one indicator. The answer returned not determined: production equality does not decide step identity, U1 is 0 under literal equality of port assignments and 1 under a declared symmetry quotient, and its phrase "another method" added a claim the indicator's two values do not exhaust. Three of the derivation's eliminations were not established: S's dominance (a set decoder at arity two can decode {a} to the repeated pair), evidence-first's exclusion by timing alone, and one local indicator choosing a whole law. The input table already held the text that fixes the reading (note 69 §4 rule 1 binds carriers to ports, rule 2 compares by equality and marks off-method production-correct acts wrong), but A4 said nothing settles it without quoting that text, so the researchers worked from an excerpt and could not take it as authoritative. The no-decision row applies: the set pick stays while note 100 derives the reading from rules 1 and 2. Amended at A4: quote the input rows' definitions of the terms a comparison turns on, and derive from them first. |
 
 ## Failure patterns
 

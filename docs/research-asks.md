@@ -136,6 +136,13 @@ a short argument give for each option. Record:
 - the **free guarantee**, meaning what every option attains by these
   derivations alone (for example "gain loss at most N nodes").
 
+The derivation reads the words of the input rows, not only their
+conclusions. Where a comparison turns on what a term is (an act, a
+binding, a step, a method), quote what each constraint row that uses the
+term says it is, and derive from that text first. A comparison the rows'
+own text decides takes the second exit below. Writing "nothing says
+whether" needs that quotation and the reason it does not decide.
+
 This section is the note's "what is settled here". There are three exits:
 - **The objective is infinite, or ties, for every option at the operating
   point.** Then the objective does not rank this decision where the game
@@ -280,6 +287,7 @@ earlier sections.
 | Below the minimum daily review time every policy has infinite deficit, and a real course runs there (49 §2) | A4 at the operating point (200 nodes, 15 minutes): exit one, so the objective for that regime comes first |
 | 49 Q3 took the worst case over every course, start and delay, and every policy lost 100% | A3: named instances, reachable starts, and the delay as an A2 input with a source |
 | 49 Q2(b) asked "exists, finite and attained" as one part, and its partial answer had no row | A5 makes three unknowns, and A6 gives each a "not determined" cell |
+| 102's derivation said nothing settles whether a same-result reordering is the same step, while its own input rows (note 69 §4 rules 1 and 2) define a binding as a binding of carriers to ports, compared by equality, and an off-method production-correct act as wrong; the answer found the question settled only by "an authoritative equality clause" and returned not determined | A4: quote each input row's definition of the terms a comparison turns on, and derive from it first |
 | 49 posed its model as note 41's (variable difficulty, rational curve) while the game runs fixed difficulty on its own curve, so much of the research went to a model the decision is not applied in and an addendum had to move the table | A2: the model row is the model of the code where the decision lands, sourced from that code |
 | 24 Q2 posed a width cap on the premise that "a game needs a sense of progression" | A2: a premise without a source |
 | 41's objective had no term for player choice, so the optimum offered one lesson | A2: the recorded search finds the player-choice decision |
