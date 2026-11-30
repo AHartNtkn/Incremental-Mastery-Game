@@ -380,8 +380,10 @@ class Menus(unittest.TestCase):
                 P.READING.clear(); P.READING.update(old)
             self.assertEqual(P.within_margin(d2), near, (held, d2))
         self.assertFalse(hasattr(P, "area_regions"))
-        for p in ({"AB": 0.221, "AD": 0.5204, "angle_A_deg": 1.56, "turn_deg": 270, "u": 1.9, "v": 0.0, "on": ["ABE"]},
-                  {"AB": 0.29263, "AD": 0.59098, "turn_deg": 173.05226, "angle_A_deg": 1.77357, "u": -0.91478, "v": 0.53699}):
+        # Angles at least 2 degrees: a named figure whose centre the methods construct is read at half
+        # the bend (decision 2026-11-27), so the earlier 1.56 and 1.77 degree pins now fall outside the box.
+        for p in ({"AB": 0.221, "AD": 0.5204, "angle_A_deg": 2.2, "turn_deg": 270, "u": 1.9, "v": 0.0, "on": ["ABE"]},
+                  {"AB": 0.29263, "AD": 0.59098, "turn_deg": 173.05226, "angle_A_deg": 2.2, "u": -0.91478, "v": 0.53699}):
             solve.SOLVERS["bisect_parallelogram_from_point"](dict(p))
 
     def test_a_placement_is_checked_by_position(self):

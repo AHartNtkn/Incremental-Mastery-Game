@@ -3493,3 +3493,15 @@ What it cannot enforce: that a puzzle's declared move set is the one the puzzle 
 **Governs:** interfaces/src/engine/compile.ts (answer-cell after edges)
 
 **Licenses:** `interfaces/src/engine/compile.ts`
+
+## 2026-11-30. Book I's step tests run in the push gate
+
+**Who:** book1-translate builder, answering book1-tools review 1 B1
+
+**What.** The python suite of the push gate also collects content/euclid-book1/procedure/tools (test_menus.py, 35 tests, about a second). The one failing test, test_a_reading_through_a_known_line, pinned bisect_parallelogram_from_point instances at 1.56 and 1.77 degrees. Under the 2026-11-27 decision "Book I: a named figure whose centre the methods construct is read at half the bend" those raise OutsideBox, as that decision intends. The productions stand, and the test's pins move to 2.2 degrees, where both instances pass.
+
+**Why.** The suite was run by no gate and no stage, so a licensed change to the productions broke it without anyone seeing. The productions follow a decision and the test predates it, so the test is the side that changes.
+
+**Governs:** procedure/hooks/git_gate.py SUITES; content/euclid-book1/procedure/tools/test_*.py
+
+**Licenses:** `procedure/hooks/git_gate.py`
