@@ -31,17 +31,20 @@ code, in the same commit.
 
 ## Open questions
 
-- **Q1. Mathematical questions** go to a theory note (`note.py new`) when
-  Claude can derive the answer. A question that a well-defined question
-  can settle goes to the outside researchers as an ask built by
-  `procedure/ask.py` ([`research-asks.md`](research-asks.md) A1 to A9).
-  Asks are about procedure only: no subject content, no learner data.
-  *Enforced:* `ask.py`, `check_ask.py`, the edit guard.
-- **Q2. Non-mathematical questions** (process, workflow, design, how the
-  work is organised) are decided by the organiser, the project's
-  coordinator, from evidence, and recorded with `decide.py add`. They are
-  not theory notes and not asks, and Anthony is not asked to rule on them.
-  *Enforced:* judgment.
+- **Q1. A question a well-defined maths problem can settle.** If an
+  ambiguity or a decision can be settled by a well-defined mathematical
+  problem whose solution isn't known, that problem is posted in
+  `docs/theory/` for the outside researchers, as an ask built by
+  `procedure/ask.py` ([`research-asks.md`](research-asks.md) A1 to A9),
+  and the posted answer is applied. Asks are about procedure only: no
+  subject content and no learner data (Anthony, 2026-11-30 22:39 UTC, on
+  the rule's original intent). *Enforced:* `ask.py`, `check_ask.py`, the
+  edit guard.
+- **Q2. Every other unsettled question** is decided by the organiser, the
+  project's coordinator, from evidence, and recorded with `decide.py add`.
+  That covers process, workflow, design and how the work is organised.
+  Such a question is not a theory note and not an ask, and Anthony is not
+  asked to rule on it. *Enforced:* judgment.
 - **Q3. Held decisions.** When a decision cannot be settled and the
   status quo blocks the build, the organiser places an undominated
   feasible interim and records it in `decisions.md`, with its cost.
