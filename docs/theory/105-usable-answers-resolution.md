@@ -1,6 +1,6 @@
 # 105. What makes every answer to a research ask usable
 
-**Status:** research (Claude, 2026-11-30); in progress. Round 3 (method (a), the named text patched for reviews 3 and 4). Proposes R1–R8. Governs: the research-ask construction (docs/research-asks.md A1–A8) and procedure/ask.py; decisions taken by the construction's exits. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-30); in progress. Round 3 (method (a), the named text patched for reviews 3 and 4). Proposes R1–R8. Governs: the research-ask construction (docs/research-asks.md A1, A2, A4, A5, A6, A8, A9), procedure/ask.py, procedure/check_ask.py, the commit gate's handling of ask drafts, and CLAUDE.md's table "Find what governs your task". Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Anthony, 2026-11-30 16:46 UTC: "There do need to be clearer standards for judging external research questions to ensure that the question is well constructed enough to guarantee that a resolution is actually useful." The decision of the same day ("A question a well-defined question can settle goes to the researchers") sends a decision to the researchers when "a well-defined question can clear it up", and leaves "well-defined" to [`research-asks.md`](../research-asks.md). The one ask that construction has sent, [note 102](102-open-problem-pick-law-objective.md), came back not determined. Notes 100 and 104 then ran the construction's first steps for the same decision and failed review on them repeatedly. This note measures what let those failures through, and derives which steps can be made to refuse them and which can only be caught by a reader.
 
@@ -28,7 +28,7 @@ D1 is the root. With the symmetry texts in the table, U1 is not a fact the input
 
 ### M2. The construction's steps where they did not go through `ask.py`, and where they did
 
-**Note 100, rounds 6 to 9, run by hand.** Failing findings on the construction's steps, with what `ask.py`'s parsers would have done had the steps gone through them:
+**Note 100, run by hand** (reviews 1 and 2 of round 1, and 10 to 16 of rounds 6 to 9). Failing findings on the construction's steps, with what `ask.py`'s parsers would have done had the steps gone through them:
 
 | Finding | Defect | `ask.py` |
 |---|---|---|
@@ -40,7 +40,7 @@ D1 is the root. With the symmetry texts in the table, U1 is not a fact the input
 | 12 F2 | a governing text read for more than it says | accepts |
 | 1 F1, 2 F1 | the stated status quo is not what runs | accepts |
 
-So the tool would have refused four defects, in five findings (one defect, the status quo outside the options, three times). It would have accepted five findings: a false evaluation, a family, a misread source, and a status quo that does not run.
+Counted by kind, the tool would have refused three defects (the status quo outside the options, named options left unevaluated, a declared tie), raised in five findings (10 F1, 13 F1, 14 F1, 14 F2, 15 F3). It would have accepted six findings of four kinds: a false evaluation (14 F1's other part), a family (15 F2, 16 F2), a misread source (12 F2), and a status quo that does not run (1 F1, 2 F1).
 
 **Note 104, run with `ask.py`** (its round 1 at `df70db8d`, reviews 1 and 2 on main at `4d05da2f`):
 
@@ -55,7 +55,7 @@ So the tool would have refused four defects, in five findings (one defect, the s
 
 **Note 101 review 1 F1**: "an unlisted option meets 7(a) with fewer cells", so the claimed A4 second exit was false. An option missing from A1.
 
-**The trail.** Of the 18 numbered notes from 68 on whose text contains "A4", 6 mention `ask.py` (68, 80, 81, 92, 99, 104). The three 2026-11-30 decisions whose text cites an A4 exit of `research-asks.md` (note 93's C6, note 92's C1, note 98's range exception) cite no draft; two more 2026-11-30 decisions taken by derivation (note 94 §2 with note 92 C3; note 96 with note 92 C2) cite neither A4 nor a draft. None of these five is shown defective for the lack of a trail. Three defects of the trail are on stored work:
+**The trail.** Of the 18 numbered notes from 68 on, other than this one, whose text contains "A4", 6 mention `ask.py` (68, 80, 81, 92, 99, 104). The three 2026-11-30 decisions whose text cites an A4 exit of `research-asks.md` (note 93's C6, note 92's C1, note 98's range exception) cite no draft; two more 2026-11-30 decisions taken by derivation (note 94 §2 with note 92 C3; note 96 with note 92 C2) cite neither A4 nor a draft. None of these five is shown defective for the lack of a trail. Three defects of the trail are on stored work:
 - `ask.py`'s A4 exits save the draft; its A2 exit does not (the parser calls `die` without `save`), so a draft stopped at A2 keeps only A1. `puzzle-set-standard.json` is one, which note 95 cites as "the A2 exit of the ask draft"; `pick-star-size-bound.json` (note 104 round 3) is another.
 - `coin-incentive-strength.json` was committed at its A2 exit (c7724f14, note 82) and deleted by note 85's commit (6a8d88f1), while decision 2026-11-26 on coin incentives and notes 82 and 85 still cite it.
 - Note 104's first draft, `pick-reading.json`, was cited by the note at `df70db8d` and not committed with it.
@@ -106,7 +106,7 @@ Two things follow.
 - The parser should take every form that can be constructed (W6), and compute every verdict it can from the author's judgments rather than accept the verdict as another judgment (R2, R4, R5, R6).
 - What was left out is found by readers, and on the record it was always found by readers; only for 102 the reader came after sending. A mechanism for completeness is then a list that tells the author and the reader what must be accounted for (R1), and a reading before the ask leaves (R8).
 
-A keyword search over the governing texts is not that list. Measured with the search terms 102 and 104 recorded, over `decisions.md`, `principles.md`, the numbered theory notes and `docs/vision/`, by section: 102's terms hit 592 sections in 96 files (353 in 84 without "order"); 104's hit 174 sections in 56 files, and miss decision 2026-11-24 "Rules for composed skill tests (theory/25)" and note 25 C3, which 104 review 1 F1 names. Hundreds of sections to dispose of, and still not the ones missed.
+A keyword search over the governing texts is not that list. Measured by [`105-measurements/keyword_sections.py`](105-measurements/keyword_sections.py) with the search terms 102 and 104 recorded, over `decisions.md`, `principles.md`, the numbered theory notes other than this one and `docs/vision/`, a section being the text from one heading of any level to the next (at the round-3 commit): 102's terms hit 586 sections in 95 files (348 in 83 without "order"); 104's hit 172 sections in 55 files, and miss decision 2026-11-24 "Rules for composed skill tests (theory/25)" and note 25 C3, which 104 review 1 F1 names. Hundreds of sections to dispose of, and still not the ones missed.
 
 CLAUDE.md's task table is a short list that does name them. The row "Turn sampled problems into game tasks" names note 15 §7.18 and the resolution of 38, "which holds the exact tests"; its §3 holds "Use the declared port symmetries only" (D1). The row "Build a teaching interface or skill module" names note 25 "(adopted in decisions 2026-11-24)" and brainstorm 08 §§2–5 (104 r1 F1). But the table is prose: of the first row's four references only note 38 is a link, note 25 is plain text in the second, and other rows use ranges ("Notes 11–14"), descriptions ("decisions on income, completion, failed lessons") and directories. R1 therefore migrates the table to links before the tool reads it (§7). Counted by R1's rule after that migration (a named section is one unit; an unnamed document contributes its `## ` sections, or one unit if it has none; a decision is one unit), the first row lists 11 units and the second 32.
 
