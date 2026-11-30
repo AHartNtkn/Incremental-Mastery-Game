@@ -1,6 +1,6 @@
 # 104. What ranks the readings of an ordered pick
 
-**Status:** research (Claude, 2026-11-30); round 8.
+**Status:** research (Claude, 2026-11-30); round 9.
 
 **Earlier rounds and their reviews.**
 
@@ -13,7 +13,8 @@
 | 5 | reviews [9](../reviews/theory/104-ordered-pick-objective-review-9.md) and [10](../reviews/theory/104-ordered-pick-objective-review-10.md) | Patched: the texts reviews 7 and 8 name. Round 4 was rederived |
 | 6 | reviews [11](../reviews/theory/104-ordered-pick-objective-review-11.md) and [12](../reviews/theory/104-ordered-pick-objective-review-12.md) | Rederived (note 103 R2): the step that settles the cross-reuse clause. Round 5 was patched |
 | 7 | reviews [13](../reviews/theory/104-ordered-pick-objective-review-13.md) and [14](../reviews/theory/104-ordered-pick-objective-review-14.md) (editorial only) | Patched: the texts reviews 11 and 12 name. Round 6 was rederived |
-| 8 (this round) | — | Rederived (note 103 R2): the step that says what a mixed signature does to a type's candidates, and the clause's A1 record. Round 7 was patched |
+| 8 | reviews [15](../reviews/theory/104-ordered-pick-objective-review-15.md) and [16](../reviews/theory/104-ordered-pick-objective-review-16.md) (editorial only) | Rederived (note 103 R2): the step that says what a mixed signature does to a type's candidates, and the clause's A1 record. Round 7 was patched |
+| 9 (this round) | — | Patched: the texts reviews 15 and 16 name. Round 8 was rederived |
 
 **Each part is built by [`research-asks.md`](../research-asks.md) A1–A4 with `procedure/ask.py`.** The drafts are committed in `docs/ask-drafts/`.
 
@@ -23,7 +24,7 @@
 | Single-input and bounded ports (§4) | `pick-fixed-ports` | A4's second exit | (H): every sort-respecting port function is legal on an unmixed signature (every grade 4 signature) |
 | `*` lists (§5) | `pick-star-ports` | A4's first exit: the objective has a supremum no option attains | none |
 | The size bound (§5) | `pick-star-size-bound` | A2's exit: its value has no source | research |
-| Mixed signatures (§1) | `pick-mixed-signatures` | A1's exit: no grade 4 build needs it | no law stated; a mixed signature is refused |
+| Mixed signatures (§1) | `pick-mixed-signatures` | A1's exit: no grade 4 build needs it | no law stated; a type whose production has a mixed signature has no eligible `ports` candidate |
 
 Round 1's single draft is `pick-reading`.
 
@@ -74,11 +75,11 @@ Against (H): (H₂¹) and (H₂) are below at 18 types and 221 contexts, (H₃) 
 
 **A clause grade 4 cannot use: no reading is stated on a mixed signature.** On a mixed signature a reading could let one carrier sit at two ports of one sort where one takes a list (the cross-reuse clause), or forbid it.
 
-**Record (A1)** (draft `pick-mixed-signatures`, A1 only). Decided: whether, on a mixed signature, one carrier may be bound at both such ports. Options: (S); include the clause; exclude it. Status quo: (S), which treats every signature alike. It lands in `TRANSLATE.md` §1, `translate.py`, `bindings.py`, `ItemView.tsx` and this note.
+**Record (A1)** (draft `pick-mixed-signatures`, A1 only). Decided: whether, on a mixed signature, one carrier may be bound at both such ports. Options: no law on a mixed signature, so a type whose production has one has no eligible `ports` candidate; include the clause; exclude it. Status quo: no law, which is what runs on a mixed signature once §§3–4 are entered (until then (S) runs on every signature, and §3 separates it). It lands in `TRANSLATE.md` §1, `translate.py`, `bindings.py`, `ItemView.tsx` and this note.
 
 **A1's exit.** A pending decision is "a rule that a build needs and nothing supplies". No grade 4 build needs this one: no grade 4 signature is mixed (`counter_check.json`: 0 of 233), and a binding is sort-respecting, so the clause adds and removes no legal binding at any display of any family (reviews 3 F1, 4 F2). With no pending decision there is no ask, and nothing here decides the clause.
 
-So neither the clause nor its exclusion is published. Every reading here, (H) included, is stated on unmixed signatures only. On a mixed signature the law is not stated: `bindings.count` refuses it under every reading (three made-up signatures in `counter_check.json`: a single-input port with a `*` port, with a bounded port, and a `*` port with a bounded port, each pair of one sort), and the record makes the type's `ports` candidates ineligible there (§6 step 5). If a production with a mixed signature is added, the decision becomes pending and is built from this record.
+So neither the clause nor its exclusion is published. Every reading here, (H) included, is stated on unmixed signatures only. On a mixed signature the law is not stated: `bindings.count` refuses it under every reading (three made-up signatures in `counter_check.json`: a single-input port with a `*` port, with a bounded port, and a `*` port with a bounded port, each pair of one sort), and the record makes every `ports` candidate of a type whose production has a mixed signature ineligible (§6 step 5). If a production with a mixed signature is added, the decision becomes pending and is built from this record.
 
 ## 2. Inputs (A2)
 
@@ -238,7 +239,7 @@ This is a known defect of the parked state. It is not yet a reported obstruction
 2. Publish (H) as the `ports` law in `TRANSLATE.md` §1 and `translate.py`, in §1's words (every sort-respecting port function, on an unmixed signature), with its `*` clause marked as §5's undecided interim, and with no law stated on a mixed signature (§1).
 3. Make `ItemView.tsx`'s pick an ordered group: a click appends, and a click on a carrier already picked adds it again at the next port where the law allows.
 4. Have the kept wiring pass the published reading to `bindings.count`: `LAWS["H"]`, which counts (H) in §1's words and refuses a mixed signature (`counter_check.py`).
-5. Have the record test rule 7(a) under the published law at every trace step, refusing a family that fails under rule 7(d), with its lost weight. On a mixed signature no `ports` law is published, so a type's `ports` candidates there are ineligible; its other candidates (a template whose pick binds one carrier, for example) are untouched. The type is refused only as rule 7(d) refuses any type, when no candidate is left feasible and eligible, with a reason starting "rule 7(d):", reported with its lost weight, as decision 2026-11-30 "A family refused under rule 7(d) is a reported obstruction" requires. Under (H) none fails, and no grade 4 signature is mixed.
+5. Have the record test rule 7(a) under the published law at every trace step, refusing a family that fails under rule 7(d), with its lost weight. No `ports` law is published on a mixed signature, and a candidate is eligible or not as a whole, so every `ports` candidate of a type whose production has a mixed signature (any one of its signatures) is ineligible, as `bindings.count` refuses the whole production; its other candidates (a template whose pick binds one carrier, for example) are untouched. The type is refused only as rule 7(d) refuses any type, when no candidate is left feasible and eligible, with a reason starting "rule 7(d):", reported with its lost weight, as decision 2026-11-30 "A family refused under rule 7(d) is a reported obstruction" requires. Under (H) none fails, and no grade 4 signature is mixed.
 
 `translate.py` is an input of the certify run in progress, so this waits until that run lands.
 
