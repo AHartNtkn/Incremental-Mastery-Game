@@ -1,24 +1,21 @@
 # 110. Bounding every act at a commit site: undo and the test's cap
 
-**Status:** research (Claude, 2026-11-30); round 7, in review. §3
-derives a finite budget, the submissions and the finished guide. It
-derives that the cap binds no lesson of a conforming item, so the cap's
-form is a test's alone, and that a test enforces it at commit by F1 or
-F2, jointly with its undo option (68 §1 item 3), either keeping kept ≤
-budget + 1. The pair is open (4a): every pair reveals a commit's
-correctness before the verdict through the test's offers (L8), and rule
-9 (α), derived from note 42 Q2 step 1, closes that once theory 69 §4
-compiles. 2.5 derives that lessons and tests take one undo option and
-the guide its own, and §4 that the guide takes no undo (U3). Undo in
-lessons and tests is open: it ties on note 42 Q2 step 1's class through
-the lesson. U0 and U4 are excluded. Governs:
-interfaces/src/engine/session.ts (offers at a bound, undo, test commits,
-submissions); interfaces/src/engine/compile.ts (a test's offers after a
-wrong commit, rule 9); game/src/content/stub.ts and fallback.ts (rules 4
-and 8); items.json cap.kept_at_commit, cap.done_after_act, cap.undo
-(cap.tries_per_site only if U1 is taken for lessons and tests). Update
-this line and the index row when it becomes a rule (CLAUDE.md, "How to
-settle an open question" step 4).
+**Status:** research (Claude, 2026-11-30); round 8, in review. §3
+derives a finite budget, the submissions and the finished guide, and,
+under theory 69 §4's offers, the cap's form: no commit at kept = budget
+in every mode (F1), with its reason shown on every state there, so kept
+≤ budget. 4a derives that with F1 the test's (form, undo) pairs reduce
+to the undo option, and that 69 §4 closes every channel through which
+today's offers show a commit's correctness (L8). 2.5 derives that
+lessons and tests take one undo option and the guide its own, and §4
+that the guide takes no undo (U3). Undo in lessons and tests is open: it
+ties on note 42 Q2 step 1's class through the lesson. U0 and U4 are
+excluded. Governs: interfaces/src/engine/session.ts (offers at a bound,
+undo, test commits, submissions); game/src/content/stub.ts and
+fallback.ts (rules 4 and 8); items.json cap.kept_at_commit,
+cap.done_after_act, cap.undo (cap.tries_per_site only if U1 is taken
+for lessons and tests). Update this line and the index row when it
+becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **Round 2 is re-derived whole** (note 103 R2, method (b)). Round 1's rule
 counted every commit as a try, read as 68 §5's unit. Both round-1 readers
@@ -205,8 +202,11 @@ standing commit in every mode. Its test clause cited texts that do not say
 it (round 2, reader B B2). It also removed a correction the session allows
 (a slip, then the right commit at the same step, passes within the
 budget), and finiteness does not need it, because 3c stops repeated
-commits at `budget`. Whether a test may re-commit at a site is part of
-the open test question in §4.
+commits at `budget`. (Round 8: under theory 69 §4, whether a place
+takes another act is its template's pick and drop law, set by the
+translate stage (69 §5), and it reads the display, where a right and a
+wrong product both sit (69 §4 item 3). So no rule here closes a site,
+and round 7's rule 9, which did, is withdrawn; 4a.)
 
 **3c. The cap's form, under the decided offer rule.** 68 §1 item 3: "A
 test keeps every commit; its length is bounded by its cap only if the
@@ -365,7 +365,9 @@ by the runner's Done, in a lesson and in a guide alike (session review 1;
 `ItemRunner.tsx`, 539ea78). In a guide that has not ended, Done is offered
 only once the walk is done, and its first submission ends the item
 (closes L7). A test keeps
-its one submission. Where a lesson's passing submission ends the item,
+its one submission: note 42 Q2 steps 2 and 3 score each whole item once
+("On each scored item draw a fresh, independent channel mode"; "Score two
+whole items"), so a scored item gives one verdict. Where a lesson's passing submission ends the item,
 the session ends it, as a test's does.
 
 **3f. What 3a to 3e bound, with undo set aside.** Write s for the

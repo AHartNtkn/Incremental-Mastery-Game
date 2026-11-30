@@ -103,7 +103,10 @@ For every compiled item, in every session mode:
    visible carriers to the type's input ports. A binding is legal when the
    template's pick and drop law and the ports' declared sorts allow it.
    Each binding comes with every response of the template's language. No
-   offer depends on the traces or on which method is alive.
+   offer depends on the traces or on which method is alive. (These are an item's
+   offers before its stopping rule ends them: at kept = budget the cap's
+   form F1 offers none, [note 110](110-undo-and-test-tries-resolution.md)
+   3c, in review.)
 2. **The verdict uses the traces.** An act is correct exactly when its
    binding and response equal an enabled step of a method still alive.
    Every other act is wrong. An act that is production-correct but on no
