@@ -9,6 +9,9 @@ core.hooksPath to procedure/githooks). Pipeline review 1, F1-F2; ask-builder rev
                          verifier of the remote's commit on it, with --commit against the remote's
                          commit. This covers what the commit gate cannot see: cherry-pick, revert,
                          am, rebase, and commits made where the hooks were not installed.
+    git_gate.py msg F    commit-msg: refuse a subject line longer than SUBJECT characters; the detail
+                         goes in the body after a blank line (decision 2026-11-30 "Packages are installed,
+                         not tracked, and CI is split by cost": subjects averaged 316 characters).
     git_gate.py sent     post-commit: on main, copy each research ask the commit added to
                          /mnt/project-files/theory/ (committing sends it, A8).
 
@@ -20,6 +23,7 @@ names the decisions.md entry that licenses it.
 import os, pathlib, shutil, subprocess, sys, tempfile
 
 ZERO = "0" * 40
+SUBJECT = 72
 
 
 def git(*a, **kw):
@@ -77,6 +81,16 @@ def push_gate(lines):
     return worst
 
 
+def msg(path):
+    lines = [l for l in pathlib.Path(path).read_text().splitlines() if not l.startswith("#")]
+    subject = next((l for l in lines if l.strip()), "")
+    if len(subject) <= SUBJECT or subject.startswith(("Merge ", "Revert ")):
+        return 0
+    sys.stderr.write(f"Commit refused: the subject line is {len(subject)} characters; keep it to {SUBJECT}. Put the "
+                     f"detail in the body after a blank line:\n  git commit -m '<short subject>' -m '<detail>'\n")
+    return 1
+
+
 def sent():
     if git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip() != "main":
         return 0
@@ -99,6 +113,8 @@ if __name__ == "__main__":
         sys.exit(commit_gate())
     if mode == "push":
         sys.exit(push_gate(sys.stdin.read().splitlines()))
+    if mode == "msg":
+        sys.exit(msg(sys.argv[2]))
     if mode == "sent":
         sys.exit(sent())
-    sys.exit(f"usage: {sys.argv[0]} commit|push|sent")
+    sys.exit(f"usage: {sys.argv[0]} commit|push|msg F|sent")

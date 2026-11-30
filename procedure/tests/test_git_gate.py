@@ -82,6 +82,14 @@ class GitGateTest(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("Push of", r.stderr)
 
+    def test_a_long_subject_is_refused_and_the_body_is_free(self):
+        t = self.t
+        (t / "a.txt").write_text("a\n"); sh(t, "git", "add", "a.txt")
+        r = sh(t, "git", *ID, "commit", "-q", "-m", "x" * 73, ok=False)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("subject line is 73 characters", r.stderr)
+        sh(t, "git", *ID, "commit", "-q", "-m", "x" * 72, "-m", "y" * 500)
+
     def test_a_sent_ask_is_snapshotted_after_the_commit(self):
         snaps = pathlib.Path(self.tmp.name) / "snaps" / "theory"
         snaps.parent.mkdir()
