@@ -1,6 +1,6 @@
 # 104. What ranks the readings of an ordered pick
 
-**Status:** research (Claude, 2026-11-30); round 9.
+**Status:** adopted rule (Claude, 2026-11-30; decision 2026-11-30 "Grade 4's ports pick is ordered, with (H) on unmixed signatures (note 104)"), after round 9 passed reviews [17](../reviews/theory/104-ordered-pick-objective-review-17.md) and [18](../reviews/theory/104-ordered-pick-objective-review-18.md).
 
 **Earlier rounds and their reviews.**
 
@@ -14,7 +14,7 @@
 | 6 | reviews [11](../reviews/theory/104-ordered-pick-objective-review-11.md) and [12](../reviews/theory/104-ordered-pick-objective-review-12.md) | Rederived (note 103 R2): the step that settles the cross-reuse clause. Round 5 was patched |
 | 7 | reviews [13](../reviews/theory/104-ordered-pick-objective-review-13.md) and [14](../reviews/theory/104-ordered-pick-objective-review-14.md) (editorial only) | Patched: the texts reviews 11 and 12 name. Round 6 was rederived |
 | 8 | reviews [15](../reviews/theory/104-ordered-pick-objective-review-15.md) and [16](../reviews/theory/104-ordered-pick-objective-review-16.md) (editorial only) | Rederived (note 103 R2): the step that says what a mixed signature does to a type's candidates, and the clause's A1 record. Round 7 was patched |
-| 9 (this round) | — | Patched: the texts reviews 15 and 16 name. Round 8 was rederived |
+| 9 | passed: reviews 17 and 18 | Patched: the texts reviews 15 and 16 name. Round 8 was rederived |
 
 **Each part is built by [`research-asks.md`](../research-asks.md) A1–A4 with `procedure/ask.py`.** The drafts are committed in `docs/ask-drafts/`.
 
@@ -28,7 +28,7 @@
 
 Round 1's single draft is `pick-reading`.
 
-**Proposed.** The decisions of §§3–4 take effect when this note passes review. The published law is then (H) of §1, and its `*` clause is an undecided interim with a stated cost (§5). Until then (S) runs, and §6 says what that costs. Note 100 is parked on this note.
+**Adopted** (decision 2026-11-30 "Grade 4's ports pick is ordered, with (H) on unmixed signatures (note 104)"). The decisions of §§3–4 are in force. The published law is (H) of §1, and its `*` clause is an undecided interim with a stated cost (§5). Until the translate stage carries out §6's fix, (S) still runs, and §6 says what that costs. Note 100 is parked on this note.
 
 Governs: grade 4's `ports` pick law (§7.18 rule 6, note 69 §4 rule 1): set or ordered, the legal port functions at single-input and bounded ports, and, pending §5, a `*` port's lists. It also parks note 100 §2 item 4.
 
@@ -137,7 +137,7 @@ The fidelity objective separates them. At the simplest instance (`add.fact` with
 
 **Free guarantee.** Neither option refuses less than the 1.917 every law refuses.
 
-**Decision (when this note passes review).** The pick is ordered. A pick needs a full reading to run, so this is entered together with §4's decision and §5's interim. Note 100 §2 item 4's "decided … ordered" is this decision.
+**Decision (adopted, decision 2026-11-30 "Grade 4's ports pick is ordered, with (H) on unmixed signatures (note 104)").** The pick is ordered. A pick needs a full reading to run, so this is entered together with §4's decision and §5's interim. Note 100 §2 item 4's "decided … ordered" is this decision.
 
 ## 4. Single-input and bounded ports: decided by the menus rule (A4's second exit)
 
@@ -161,7 +161,7 @@ The error model's "Use all eligible error slots" and the rubric's "Every plausib
 
 **Free guarantee.** Every ordered option decodes every step, refuses nothing beyond 1.917, and keeps rule 8's build least e at 0.5 and the feasible templates.
 
-**Decision (when this note passes review).** At single-input and bounded ports of an unmixed signature, (H): every sort-respecting port function is legal. On a mixed signature no law is stated (§1).
+**Decision (adopted, decision 2026-11-30 "Grade 4's ports pick is ordered, with (H) on unmixed signatures (note 104)").** At single-input and bounded ports of an unmixed signature, (H): every sort-respecting port function is legal. On a mixed signature no law is stated (§1).
 
 ## 5. `*` lists: a supremum no option attains, then a size bound with no source
 

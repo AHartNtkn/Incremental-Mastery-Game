@@ -3649,3 +3649,13 @@ Residual (W9): two entries with the same heading appended on both sides are both
 **Governs:** interfaces/src/engine/compile.ts (script order)
 
 **Licenses:** `interfaces/src/engine/compile.ts`
+
+## 2026-11-30. Grade 4's ports pick is ordered, with (H) on unmixed signatures (note 104)
+
+**Who:** Claude (grade 4 thread), from note 104, which passed its theory review in round 9 (reviews 17 and 18, two independent readers)
+
+**What.** Note 104 §§3-4 and §5's interim are in force for grade 4's `ports` pick law (note 15 §7.18 rule 6, note 69 §4 rule 1). (1) The pick is ordered (§3, by fidelity: rule 7(a) and note 38 §1). (2) At single-input and bounded multi-input ports of an unmixed signature (no two ports of one sort of which one takes a list), the legal bindings are (H): every sort-respecting port function, compared up to the declared port symmetries (§4, by the adopted menus rule priced by the durations box and note 80). (3) At a `*` port the interim runs: pairwise distinct carriers, length at most the display's carriers of the port's sort. It is undecided, its cost is stated in §5, and the size bound that would replace it is research (draft pick-star-size-bound). (4) On a mixed signature no law is stated: every `ports` candidate of a type whose production has one is ineligible, and the type is refused only as rule 7(d) refuses any type (§1, §6 step 5). No grade 4 signature is mixed. Note 100 §2 item 4's declaration of (H-) stays withdrawn. The fix in note 104 §6 (publish (H) in TRANSLATE.md §1 and translate.py, the renderer's ordered pick in ItemView.tsx, the record's rule 7(a) test and its bindings.count wiring, detecting mixed signatures before calling count, which exits) is handed to the translate stage after the recertify run lands.
+
+**Why.** The set pick fails rule 7(a) at 1,142 + 435 bank steps (679 credit another result) and refuses 119 families beyond what every law refuses; every ordered reading decodes every stored and sampled step. Among ordered readings the menus rule's information strictly increases with the legal set at the same modelled price, and (H) contains every other reading at single-input and bounded ports. At `*` lists no option attains the supremum (A4's first exit), so a bound is research. The cross-reuse clause on mixed signatures stops at A1's exit, since no grade 4 build needs it.
+
+**Governs:** grade 4's ports pick law (note 15 §7.18 rule 6; note 69 §4 rule 1); note 100 §2 item 4

@@ -2,7 +2,7 @@
 
 Not on the pipeline's path until note 100 passes review. A binding is a port function, counted as a
 class under the productions' declared port symmetries (note 100 §2 item 3; construct.port_symmetries).
-Which ordered reading is published is what note 104 proposes (in review; §§3-5: (H), every
+Which ordered reading is published is note 104's, adopted (decision 2026-11-30; §§3-5: (H), every
 sort-respecting port function at single-input and bounded ports of an unmixed signature (no two ports
 of one sort of which one takes a list), no law stated on a mixed one, and at `*` lists an undecided interim,
 distinct lists, while their size bound is researched), so count() names no default: its caller passes
