@@ -630,9 +630,9 @@ This list is the index of the work this note opens, in order.
 
 **Meanwhile** O0 runs. No kernel file changes on this note.
 
-**Carried editorial items (review 10 E4).** These stay open until round 7 resumes at A1:
+**Carried editorial items (review 10 E4; review 9 E5, E6).** Round 5 left these open:
 - review 8 E1: the disposal of grade 4's DOMAIN.md S4/S5 unit gave "enumerable, so not this decision's case", though 10 grade 4 supports are certified by cells;
 - review 8 E2: row `grade4_precedent` was sourced to `prove.py`, while its counts (172, 4, 10) are `translation.json`'s, written by `content/grade4/procedure/tools/record.py`;
 - review 7 E4: decision 2026-11-30 "Grade 4's rank stage" was neither a row nor disposed.
 
-Round 6 fixes all three in draft `-6` in a commit of their own (note 103 R3). Round 5's O13X is gone with component 2. Its wording (review 10 E3) is taken up in §9.1 as "another family-wide assignment, re-selected by `construct.select`".
+Round 6 fixes all three in draft `-6` in a commit of their own (note 103 R3): `grade4_precedent` is sourced to grade 4's `record.py`, the S4/S5 reason names the cell certificates, and the rank-stage decision is row `grade4_rank`. Round 5's O13X is gone with component 2. Its wording (review 10 E3) is taken up in §9.1 as "another family-wide assignment, re-selected by `construct.select`".
