@@ -29,9 +29,13 @@ Computed here from m1.py's record, m5-kinds.csv and git:
 review to the next review of the same artefact, with commits between) to
 which M1 attributes at least one fix-made defect, and 10 windows (theory and
 content) with none, drawn with a fixed seed and shuffled. Each row gives the
-window's fix commits, the artefact paths they changed, the review the fix
-answers, and the time of the round's full re-review (from the last fix
-commit to the next review's commit). It does not say which windows made
+window's bounds (the review's commit and the next review's commit, with
+their times), the fix commits between them, the artefact paths they changed,
+the review the fix answers, and the time of the round's full re-review (from
+the last fix commit to the next review's commit). M7 judges the window's
+whole diff, `git diff <window_diff> -- <artefact_paths>`, not one commit:
+window_diff runs from the review's commit (its parent where the review was
+committed together with its fix) to the parent of the next review's commit. It does not say which windows made
 defects; --m7-key prints that, for after M7's checks.
 
 Residual: grade 4 trace reviews 1 to 21 were committed together with their
@@ -41,6 +45,7 @@ Usage: python3 docs/theory/92-measurements/m8.py [--repo PATH] [--m7-sample] [--
 """
 import argparse
 import csv
+import json
 import random
 import statistics
 import sys
@@ -68,6 +73,39 @@ def windows(repo, R):
             cs = [c for c in hist[s] if a <= c[0] < b and any(not NOT_ARTEFACT(p) for p in c[3])]
             out.append(dict(series=s, kind=reviews[x]["kind"], review=x, next=y, start=a, end=b, commits=cs))
     return out
+
+
+def construction_cost(repo, R, j, head_t):
+    """C_k of the past construction m8-kinds.csv names for a kind: from the first
+    commit of its files to the first passing review of its series, or to HEAD
+    as a lower bound when none has passed."""
+    reviews, by_series = R["reviews"], R["by_series"]
+    if not j["comparable_tool"]:
+        return f"none recorded ({j['comparable_note']})"
+    files = [f for f in j["comparable_files"].split(";") if f]
+    if not files:
+        ow = json.loads(m1.git(repo, "show", "HEAD:procedure/owners.json"))
+        files = [f for t in ow["tools"] if t["id"] == j["comparable_tool"] for f in t["files"]]
+    hist = m1.changes(repo, [f":(glob){f}" for f in files])
+    if not hist:
+        return f"{j['comparable_tool']}: no commits found"
+    t0 = hist[0][0]
+    series = [s for s in j["comparable_series"].split(";") if s]
+    passes = sorted((reviews[x]["at"], x) for s in series for x in by_series.get(s, [])
+                    if reviews[x]["verdict"] == "pass" and reviews[x]["at"] > t0)
+    if passes:
+        t1, x = passes[0]
+        return (f"{j['comparable_tool']}: {(t1 - t0).total_seconds() / 3600:6.1f} h "
+                f"({t0:%m-%d %H:%M} to {x.split('/')[-1]} {t1:%m-%d %H:%M}); {j['comparable_note']}")
+    return (f"{j['comparable_tool']}: >= {(head_t - t0).total_seconds() / 3600:6.1f} h "
+            f"(since {t0:%m-%d %H:%M}, no passing review); {j['comparable_note']}")
+
+
+def review_costs(W, defects):
+    """Minutes of fix and full re-review per defect, for each review with a later review."""
+    per_review = Counter(r["review_file"] for r in defects)
+    return {w["review"]: (w["end"] - w["start"]).total_seconds() / 60 / per_review[w["review"]]
+            for w in W if per_review[w["review"]]}
 
 
 def main():
@@ -108,26 +146,28 @@ def main():
             return
         with open(HERE / "m7-sample.csv", "w", newline="") as fh:
             wr = csv.writer(fh, lineterminator="\n")
-            wr.writerow(["window", "artefact_kind", "answers_review", "fix_commits", "artefact_paths",
-                         "last_fix_time", "next_full_review_time", "full_review_minutes"])
+            wr.writerow(["window", "artefact_kind", "answers_review", "window_start_commit", "window_end_commit",
+                         "window_start_time", "window_end_time", "window_diff", "fix_commits", "artefact_paths",
+                         "last_fix_time", "full_review_minutes"])
             for i, w in enumerate(pick, 1):
                 last = w["commits"][-1]
                 paths = sorted({p for c in w["commits"] for p in c[3] if not NOT_ARTEFACT(p)})
-                wr.writerow([f"W{i:02d}", w["kind"], w["review"], ";".join(c[1][:8] for c in w["commits"]),
+                s0, s1 = reviews[w["review"]]["sha"], reviews[w["next"]]["sha"]
+                # A review committed together with its fix (grade 4 trace reviews 1 to 21):
+                # the window's diff starts at that commit's parent.
+                base = f"{s0[:8]}^" if any(c[1] == s0 for c in w["commits"]) else s0[:8]
+                wr.writerow([f"W{i:02d}", w["kind"], w["review"], reviews[w["review"]]["sha"][:8],
+                             reviews[w["next"]]["sha"][:8], w["start"].isoformat(timespec="minutes"),
+                             w["end"].isoformat(timespec="minutes"), f"{base}..{s1[:8]}^",
+                             ";".join(c[1][:8] for c in w["commits"]),
                              ";".join(paths), last[0].isoformat(timespec="minutes"),
-                             w["end"].isoformat(timespec="minutes"),
                              round((w["end"] - last[0]).total_seconds() / 60, 1)])
         print(f"wrote m7-sample.csv: {len(pick)} windows (theory with fix-made defects {min(20, len(pos_t))} of "
               f"{len(pos_t)}, content {min(10, len(pos_c))} of {len(pos_c)}, none {min(10, len(neg))} of {len(neg)}; seed {SEED})")
         return
 
     # Cost per occurrence: the window after the review that found it, over its defects.
-    per_review = Counter(r["review_file"] for r in defects)
-    cost = {}
-    for w in W:
-        n = per_review[w["review"]]
-        if n:
-            cost[w["review"]] = (w["end"] - w["start"]).total_seconds() / 60 / n
+    cost = review_costs(W, defects)
 
     print(f"M8 at {m1.git(repo, 'rev-parse', '--short', 'HEAD').strip()}: {len(defects)} defects in 20 kinds\n")
     print("Per kind: recurrence (later, same or other artefact), whether a function can decide it (note 56 §§3, 6),")
@@ -155,29 +195,7 @@ def main():
         j = judged[k]
         if j["decidable"] == "no" or rec[k] <= 0.5:
             continue
-        if not j["comparable_tool"]:
-            print(f"  {k:19} none recorded ({j['comparable_note']})")
-            continue
-        files = [f for f in j["comparable_files"].split(";") if f]
-        if not files:
-            import json
-            ow = json.loads(m1.git(repo, "show", "HEAD:procedure/owners.json"))
-            files = [f for t in ow["tools"] if t["id"] == j["comparable_tool"] for f in t["files"]]
-        hist = m1.changes(repo, [f":(glob){f}" for f in files])
-        if not hist:
-            print(f"  {k:19} {j['comparable_tool']}: no commits found")
-            continue
-        t0 = hist[0][0]
-        series = [s for s in j["comparable_series"].split(";") if s]
-        passes = sorted((reviews[x]["at"], x) for s in series for x in by_series.get(s, [])
-                        if reviews[x]["verdict"] == "pass" and reviews[x]["at"] > t0)
-        if passes:
-            t1, x = passes[0]
-            print(f"  {k:19} {j['comparable_tool']}: {(t1 - t0).total_seconds() / 3600:6.1f} h "
-                  f"({t0:%m-%d %H:%M} to {x.split('/')[-1]} {t1:%m-%d %H:%M}); {j['comparable_note']}")
-        else:
-            print(f"  {k:19} {j['comparable_tool']}: >= {(head_t - t0).total_seconds() / 3600:6.1f} h "
-                  f"(since {t0:%m-%d %H:%M}, no passing review); {j['comparable_note']}")
+        print(f"  {k:19} {construction_cost(repo, R, j, head_t)}")
 
     print("\nOccurrences per artefact (count / series of that artefact kind), the per-artefact rate of F̂_k:")
     nser = Counter(reviews[revs[0]]["kind"] for revs in by_series.values())
