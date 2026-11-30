@@ -17,7 +17,7 @@ Tools (procedure/owners.json):
 - `ask-builder`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `theory-notes`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `decisions`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `procedure-p`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/procedure-p-review-6.md): ['procedure/check.py', 'procedure/construct.py', 'procedure/tests/test_check.py'].
+- `procedure-p`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `grade4-tools`: partial; builder assigned, reviewer none; no review recorded.
 - `book1-tools`: partial; builder assigned, reviewer none; no review recorded.
 - `book1-translate`: partial; builder assigned, reviewer assigned; last verdict fail (content/euclid-book1/reviews/book1-translate-review-3.md).
