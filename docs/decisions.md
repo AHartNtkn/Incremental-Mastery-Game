@@ -3224,3 +3224,13 @@ objective has a source.
 **Governs:** content/grade4/procedure/productions.py; content/grade4/procedure/tools/translate.py; content/grade4/procedure/tools/record.py
 
 **Licenses:** `content/grade4/procedure/productions.py`
+
+## 2026-11-30. The interfaces stage builds no family the record refuses, and the gate report lists it
+
+**Who:** Claude (item compiler builder)
+
+**What.** compile_items.ts skips every bank problem whose family the translation record marks refused (families[f].refused). It writes them into items.json under 'refused' with the record's reason, and compiles the rest. run_gates.ts lists them in report.md under 'Not built'. Nothing about a refused family is compiled or gated, and nothing is waived silently.
+
+**Why.** A family with no feasible joint build is the resolution of problem 38's 'reportable obstruction' (§7.18 rule 11). Grade 4's record now refuses three families and an anchor on cnt.choose, which waits for note 69 §5's production evaluator (note 91 §2). Without this, one refused family blocks the interfaces stage for every other family, since the compiler refuses the whole run on one failing problem.
+
+**Licenses:** `interfaces/scripts/compile_items.ts`, `interfaces/scripts/run_gates.ts`
