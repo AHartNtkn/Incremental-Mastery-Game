@@ -1,6 +1,6 @@
 # 100. Counting binding alternatives in grade 4's evidence
 
-**Status:** research (Claude, grade 4 thread, 2026-11-30); round 6, after reviews 7 and 8 failed round 5 (reviews 5 and 6 round 4, reviews 1 to 4 rounds 1 and 2; note 102's answer, not determined, left round 3's decision open). §2: a binding is a port function up to the productions' declared port symmetries, which grade 4 owes; the pick law is narrowed to a family of finite laws that decode every trace step, and the choice within it is a pending decision (§2 item 4). Governs: note 69 §4 rule 4 at grade 4's translate, certify, rank and record stages; grade 4's `ports` pick law (§7.18 rule 6); note 99 §4 step 1. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, grade 4 thread, 2026-11-30); round 7, after reviews 9 and 10 failed round 6 (reviews 7 and 8 round 5, 5 and 6 round 4, 1 to 4 rounds 1 and 2; note 102's answer was not determined). §2: a binding is a port function up to the productions' declared port symmetries; grade 4's `ports` law is (H⁻), the pick note 38 §3's rule for growing the vocabulary gives on the measured steps (§2 item 4).
 
 **The question.** Note 69 §4 rule 4 says the m and a of G14, the guess rate and e (§7.18 rules
 8, 9, 11) count the binding alternatives as well as the responses. Grade 4's evidence counts
@@ -100,7 +100,7 @@ or an option set serves, and only for those.
    | (O′) ordered, distinct carriers | 147 (a carrier at two fixed ports; 4 types) | yes |
    | (M), (S), (S′) a set or multiset, decoded in display order | 1,142 at fixed ports of one sort (52 types; at 679 of them, in 35 types, the swap changes the result, so no symmetry helps) and 435 within a `*` port (20 types); (S), (S′) also those of the 147 where a set cannot say which carrier repeats (note 102 res. §9.1) | yes |
    | (H) ordered; a carrier at several ports, and several times within a bounded port, at most once within a `*` port | none | yes: a `*` list is no longer than the display's carriers of its sort (note 102 res. §8.2) |
-   | (H⁻) as (H), but not one carrier at a fixed port and in a `*` port | none (125 steps in 14 types bind both kinds of port; none uses one carrier in both) | yes |
+   | (H⁻) ordered; one carrier may fill several single-input ports; otherwise each carrier at most once | none (125 steps in 14 types bind both kinds of port; none uses one carrier in both) | yes |
    | (H*) as (H), but a `*` list may repeat a carrier, up to as many entries as the display has carriers of its sort | none (no trace step repeats a carrier within a `*` port) | yes |
    | (H_D) as (H*), with the length bounded by the whole display's carriers | none | yes |
 
@@ -109,38 +109,48 @@ or an option set serves, and only for those.
    whose trace steps take such carriers both ways, and no set is bound in two orders at one display,
    so only a decoder that reads the traces could decode every step, which rule 1 forbids. The mixed
    readings (an ordered fixed part with a set `*` part, or distinct fixed carriers with repetition
-   in a `*` part) fail at the 435 or the 147 steps, or are unbounded. So (O), (O′), (M), (S), (S′)
-   and the mixed readings are excluded by those two requirements (reviews 5 to 8 confirm the
-   figures and the exclusions).
+   in a `*` part) fail at the 435 or the 147 steps, or are unbounded. (O) is excluded by rule 4. The others leave
+   trace steps undecoded, so under rule 7(d) their types' `ports` templates fail and the types are
+   refused, a reported obstruction with its lost weight, which no text forbids (review 10 F1). What
+   the texts say to do at such a step is next.
 
-   What is left is a family, not one law: every restriction of (O) that is computed from the
-   display and the conventions, decodes every trace step, and is finite. (H), (H⁻), (H*) and (H_D)
-   are members, all without a parameter, and they differ in |B| (at n_s = 3 one `*` port of that
-   sort admits 15 lists under (H) and 39 under (H*), review 8 F1). No governing text ranks them:
-   searches of `docs/decisions.md`, `docs/principles.md` and notes 15, 38 and 69 (reviews 7 and 8,
-   and this round) find no rule that a law's restriction needs a ground or must be least, and
-   "finiteness alone does not choose the restriction" (note 102 res. §9.2). Round 5's criterion
-   ("restrict only where rule 4 requires") is withdrawn: no text states it, and it does not pick a
-   law, since no least finite restriction exists (reviews 7 F2, 8 F1).
+   **How the vocabulary grows (note 38 §3).** Note 38 §3 fixes the instrument vocabulary before
+   candidates and says how it grows: "The least expressive vocabulary can consist of individual
+   value tokens, neutral slots and fields. A domain requiring richer objects then returns a missing
+   realization. Extend a vocabulary by an explicit, reusable carrier or gesture law and re-certify
+   it." A trace step the pick cannot decode is a missing realization, and the remedy the text names
+   is an explicit extension of the gesture law, not a refusal; note 38 §5 puts feasibility first
+   ("Feasibility comes first. Enforce the source coverage and fidelity", ahead of evidence). The
+   extension is what the missing realizations require. So the law starts from the least expressive
+   pick, a set of carriers, one per port ((S′)), and takes each extension only where measured steps
+   require it:
 
-   **The decision record (research-asks.md A1).** What is decided: grade 4's `ports` pick law
-   within this family. Where it lands: the law's text in `tools/translate.py`'s conventions,
-   `tools/bindings.py`'s count, and the renderer's pick. Options: the family above, with (H), (H⁻),
-   (H*) and (H_D) as named members. Status quo: (S), what the renderer does today, with the record
-   counting no bindings (§4); it fails rule 7(a) at the steps measured above. The next step is A2
-   and A4: the objective that would rank the members is note 102's question, which its answer left
-   open, so before another ask is built the members are evaluated on grade 4's own outputs (the
-   selected templates, the certified families and the refusals under each law), once the
-   productions declare their port symmetries (item 3). If they give the same outputs, the choice
-   does not reach any decision the record takes.
+   | extension of the pick | required by | taken |
+   |---|---|---|
+   | order: the pick's sequence fills the ports in turn | 1,142 fixed-port and 435 `*`-port steps that no tried decoder of a set realizes (display order, value order; reverse display order, review 10 F2) | yes |
+   | one carrier at several single-input ports | the 147 steps (4 types) | yes |
+   | one carrier at a single-input port and in a `*` port | no step (0 of the 125 steps, 14 types, that bind both) | no |
+   | one carrier twice within a `*` port, up to a bound by the display | no step | no |
+   | one carrier twice within a bounded port | no step (`cnt.decide_keep`'s `word{1,2}`, the one bounded token) | no |
+
+   The law this gives is **(H⁻)**: ordered; one carrier may fill several single-input ports;
+   otherwise each carrier is used at most once in the group. It decodes every trace step, it is
+   finite with no parameter (outside the single-input ports a group holds each display carrier at
+   most once), and each of (H), (H*) and (H_D) adds an extension no step requires. Each row is
+   decided by the steps alone, so the order in which the extensions are considered does not
+   matter. Round 6's pending decision is settled here; it does not need note 102's objective, and
+   the status quo (S) is the unextended vocabulary whose missing realizations note 38 §3 says to
+   repair by extension. One limit: the order row rests on the decoders tried; a trace-independent
+   decoder of a set that realized all 1,577 steps would make order an extension no step requires,
+   and none is known (review 10 F2).
 
 Items 1 and 2 are the rules' text. Item 3 is the rules' text with one owed input, the productions'
-port symmetries. Item 4 excludes six readings by measurement and leaves a family whose members no
-text ranks; it is recorded as a pending decision.
+port symmetries. Item 4 is note 38 §3's rule for growing the vocabulary, applied to the measured steps:
+grade 4's `ports` law is (H⁻).
 
 ## 3. The count
 
-At one context, with B the legal bindings under the law §2 item 4 leaves to decide, taken as classes under the
+At one context, with B the legal bindings under §2 item 4's law (H⁻), taken as classes under the
 production's declared port symmetries (§2 item 3; note 102 res. §8.4), and L the template's language:
 
 - m = |B| · |L| (every binding comes with every response, rule 1; L does not depend on the
@@ -173,7 +183,7 @@ symmetry is declared; it counts classes once the declarations exist (§5).
 
 ## 5. Where it lands
 
-- `tools/translate.py`: the conventions publish the law item 4 decides in its text; the contexts
+- `tools/translate.py`: the conventions publish (H⁻) in the law's text; the contexts
   carry the display and the alive methods' enabled steps; `candidates` multiplies m by |B| and
   counts a over the accepted bindings for every `ports` template.
 - `tools/certify.py`, `tools/rank.py` (the copy proof is slot-fill's, a `one` law, so unchanged),
@@ -181,8 +191,8 @@ symmetry is declared; it counts classes once the declarations exist (§5).
 - `procedure/check.py` reproduces m and a; procedure-p changes it to count bindings the same way.
 - The port grammar gains a symmetry field (procedure-p), and grade 4's productions declare their
   verified port symmetries (§2 item 3); the counter is switched on only after that.
-- `tools/bindings.py` counts that law (it counts (H) today), as classes
+- `tools/bindings.py` counts (H⁻) (it counts (H) today), as classes
   under the declared symmetries.
-- The item compiler: the renderer's pick follows that law, an ordered group (today it is (S), §4).
+- The item compiler: the renderer's pick follows (H⁻), an ordered group (today it is (S), §4).
 
 Then note 99 §4 step 2: evaluate its options 1 to 3 on that record.
