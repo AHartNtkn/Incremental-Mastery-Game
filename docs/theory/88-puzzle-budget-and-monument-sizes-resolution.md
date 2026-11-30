@@ -640,6 +640,71 @@ becomes a content fact, when that puzzle's units are learned, and the
 feasibility refusal of §4a still applies to it. §2's φ and D_j are
 withdrawn as inputs.
 
+## 4e. Course length does not decide the refusal (2026-11-30)
+
+**The question.** Rule M″ refuses a course with monuments unless a level
+due at each opening costs less than C_j, about d·F_ref(o_j) < δ₋ (§4c).
+On the builder's 41-day test town d ≈ 1.316, and a reading of that town
+said a dozen levels per building fits only short courses. Anthony,
+2026-11-30: "This was discussed earlier. My understanding is that there
+was a way to set it up so the session length doesn't matter."
+(`docs/vision/anthony-in-his-own-words.md` §6.)
+
+**What was set up earlier.** Two settled rules make the number of
+levels grow with the course:
+
+- a building's coin production is its skill's, U × log(1 + S) ×
+  min(1, R/0.9) with the skill's interval and recall (decision
+  2026-11-26 on the second currency), and the game places one building
+  per DAG node (`game/README.md`, choice 1);
+- one new unit per lesson (CLAUDE.md rule 7, decision 2026-11-25).
+
+So buildings open at about the lesson rate b per day, each with ℓ_max
+levels, and a longer course has proportionally more levels to buy. The
+test town had 3 buildings in 41 days, b ≈ 0.07, which no course with a
+building per learned node has. Its refusal came from that, not from the
+course's length.
+
+**Proposition 8 (d scales with 1/(b·ℓ_max), not with length; an
+estimate).** Rule S takes the largest d at which the reference buys
+everything by t_c + δ₋, so over the course it spends about what it
+earns. Away from the ends it earns Y per day and must buy about b·ℓ_max
+levels per day, each at d·Y. So d ≈ c/(b·ℓ_max) per day, with c of
+order 1 set by the ends of the course (levels of buildings that open
+late must fit before t_c + δ₋). The course length enters only through
+c. ∎ This is a scale argument, not a bound; the calculation still
+computes d and refuses on the real path.
+
+**Measurement.** The builder's calculation (`game/src/core/coin-schedule.ts`
+at bca7f02) on flat paths (m̄ = 1), ℓ_max = 12, one building every
+1/b days, two monuments each holding one puzzle in the first half:
+
+| Course (days) | b (per day) | Buildings | d (days) | F_ref | d·F_ref | Result |
+|---|---|---|---|---|---|---|
+| 41 | 1 | 40 | 0.180 | 2.267 | 0.41 | passes |
+| 81 | 1 | 80 | 0.214 | 1.452 | 0.31 | passes |
+| 41 | 1/2 | 20 | 0.383 | 2.218 | 0.85 | passes |
+| 81 | 1/2 | 40 | 0.431 | 1.447 | 0.62 | passes |
+| 121 | 1/2 | 60 | 0.494 | 1.274 | 0.63 | passes |
+| 41 (test town) | 3/41 | 3 | 1.316 | 1.315 | 1.73 | refused |
+
+Halving b doubles d (0.180 → 0.383 at 41 days). Doubling or tripling
+the course moves d by 12–29% at a fixed b, and F_ref falls with length
+here, so d·F_ref does not grow. With a building per lesson-day, or one
+per two, twelve levels per building pass with room.
+
+**What this changes.** No rule. The refusal of §4c stays, computed on
+the real reference path. The flag that "a dozen levels fits only a
+short course" is withdrawn: what decides it is the number of levels per
+building times the rate buildings open, and that rate follows the
+lesson rate, whatever the course's length. The length of a play session
+does not matter either, as §4c already showed: a session spends the
+coins earned since the last one, and monuments open at most once a day.
+
+**What it does not show.** The paths are flat (m̄ = 1) and their
+puzzles few. A real reference path from the planner simulator's class
+run replaces them, and the calculation decides on that path.
+
 ## 4d. The calculation, amended (game review 17, 2026-11-27)
 
 Game review 17 (`docs/reviews/tools/game-review-17.md`) ran Prop. 4 on

@@ -1,7 +1,7 @@
 {
- "about": "Who may change each workflow tool, and who reviews it (docs/workflow-correction.md W8). One builder per tool at a time; the reviewer is another thread. A thread changes a tool's files only while it is that tool's builder. The coordinator assigns and reassigns; a reassignment is an edit of this file in its own commit. Threads are named by their title and thread id. 'status': built (on the path, W3), partial (on the path with known gaps), missing (no tool: the stage refuses hand-written outputs).",
+ "about": "Each workflow tool's files and stages, its last builder thread and its reviewer (docs/workflow-correction.md W8). Any thread may change any tool: it runs the tool's tests and tells the last builder in one message if that thread is active (decision 2026-11-30 'Any thread may change a tool (note 92 C4)'). The builder field records who last built the tool, not a permission; builder and reviewer of a change stay different threads. 'status': built (on the path, W3), partial (on the path with known gaps), missing (no tool: the stage refuses hand-written outputs).",
  "tools": [
-  {"id": "pipeline", "files": ["procedure/pipeline.py", "procedure/verify.py", "procedure/kernel.json", "procedure/hooks/protect.py", ".claude/settings.json", "procedure/tests/test_pipeline.py", "procedure/tests/test_protect.py",
+  {"id": "pipeline", "files": ["procedure/pipeline.py", "procedure/resume.py", "procedure/verify.py", "procedure/kernel.json", "procedure/hooks/protect.py", ".claude/settings.json", "procedure/tests/test_pipeline.py", "procedure/tests/test_protect.py",
              "procedure/coverage.json", "procedure/tool-reviews.json", "procedure/pipelines.json", "procedure/hooks/git_gate.py",
              "procedure/githooks/*", "procedure/tests/test_git_gate.py", ".github/workflows/verify.yml",
              "procedure/env-setup.sh"],

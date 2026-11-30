@@ -21,6 +21,17 @@ is a pointer to it.
    it as a research question and work toward an objective answer. Do not
    ask Anthony to rule on it; he has no special authority on what the
    right answer is. Never ask him for permission to do the right thing.
+   **A decision or ambiguity that a well-defined question can clear up
+   goes to the outside researchers** as an open-problem note built by
+   `procedure/ask.py` (decision 2026-11-30 "A question a well-defined
+   question can settle goes to the researchers"): not to Anthony, not to
+   improvisation. Claude orchestrates that research: decompose the
+   question into the decisions it rests on, measure the inputs, derive
+   what can be derived (A4), send the rest as asks, apply each answer by
+   its outcome table, and send follow-ups until the decision is taken. A
+   question that spans many decisions is run as a program with an index
+   note (as [note 92](docs/theory/92-coordination-research-program-resolution.md)
+   does for how content work is coordinated).
    See [How to settle an open question](#how-to-settle-an-open-question).
 3. **Done means the governing procedure produced the work** and the work
    was checked against the governing documents. Passing your own checks is
@@ -141,13 +152,14 @@ is a pointer to it.
     changing a stage, tool, constructor, check, gate, the guard, the
     verifier, a rule here or the research-ask construction, read
     workflow-correction.md and follow its eight steps: measure the defect
-    first, implement a governing rule, take the tool in
-    [`procedure/owners.json`](procedure/owners.json) (one builder thread
-    per tool at a time, a different thread reviews), make one object both
+    first, implement a governing rule, change the tool (any thread may:
+    run its tests and tell its last builder in
+    [`procedure/owners.json`](procedure/owners.json) if that thread is
+    active; a different thread reviews; decision 2026-11-30 "Any thread
+    may change a tool (note 92 C4)"), make one object both
     guide and refuse, put the tool on the path and migrate the work in
     flight, state what it cannot enforce, and grade the change later in
-    `docs/reviews/workflow-changes.md`. Never change a tool another thread
-    builds.
+    `docs/reviews/workflow-changes.md`.
 15. **No backwards compatibility** (2026-11-26, Anthony's standing rule,
     until the game is more or less final). A mechanic change assumes every
     town is deleted and play starts from scratch. Never write save
@@ -182,7 +194,7 @@ and "Superseded" banners mark what no longer applies; follow the pointer.
 | What the player sees, any player-facing text | [`docs/vision/gameplay-in-anthonys-words.md`](docs/vision/gameplay-in-anthonys-words.md), [`docs/vision/writing-style-references.md`](docs/vision/writing-style-references.md), [brainstorm 09](docs/brainstorm/09-the-screen.md), [`docs/principles.md`](docs/principles.md) | — |
 | Game prototype code | [`game/README.md`](game/README.md) (its "choices made here" are labelled stopgaps, not derivations) plus the rows above | — |
 | Write a research ask (an open problem for the researchers) | [`docs/research-asks.md`](docs/research-asks.md) (the construction A1–A9, the note's sections, what it guarantees), built with `procedure/ask.py` (note 66 §5); decisions "Research asks are about procedure only", "Research questions go straight into the docs" and "Research asks are constructed, not checked" | — |
-| Change the workflow (a stage, tool, constructor, check, gate, guard, rule, or the ask construction) | [`docs/workflow-correction.md`](docs/workflow-correction.md) (W1–W11 and the procedure); [`procedure/owners.json`](procedure/owners.json) (who builds and who reviews each tool); [note 66](docs/theory/66-tools-as-the-only-write-path-resolution.md); [note 56](docs/theory/56-correct-by-construction-resolution.md) §§3, 6 | — |
+| Change the workflow (a stage, tool, constructor, check, gate, guard, rule, or the ask construction) | [`docs/workflow-correction.md`](docs/workflow-correction.md) (W1–W11 and the procedure); [`procedure/owners.json`](procedure/owners.json) (each tool's files, last builder and reviewer; any thread may change a tool); [note 66](docs/theory/66-tools-as-the-only-write-path-resolution.md); [note 56](docs/theory/56-correct-by-construction-resolution.md) §§3, 6 | — |
 | Review someone else's work | The rows above for that work; brainstorm 08 §5 (reviewer brief) | — |
 
 The full map of theory notes, with each one's status and what it governs,
@@ -204,8 +216,12 @@ violating them.
    `python3 procedure/note.py new <slug> --title ... --section ... --governs ...`
    (it takes the next free number and writes the index row), stating the question, works it out from the existing
    results and literature, and gives a rule (notes 39 and 40 are examples).
-   If it needs the outside researchers, write it as an open problem that
-   meets [`docs/research-asks.md`](docs/research-asks.md) instead.
+   If a well-defined question can clear it up, it goes to the outside
+   researchers: build it as an open problem by
+   [`docs/research-asks.md`](docs/research-asks.md) with `procedure/ask.py`
+   (rule 2). Do not settle by your own design what a researcher can
+   settle by a well-defined question; if it rests on several decisions,
+   open a program index note (note 92 is the pattern).
 4. When the note becomes a rule, update its index row and carry it into
    note 15 §7, `procedure/`, or `docs/decisions.md` (`procedure/decide.py
    add`), and into

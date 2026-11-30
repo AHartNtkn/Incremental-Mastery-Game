@@ -233,6 +233,12 @@ monuments are only their puzzle's place or goals saved for:
 
 > It should be more expensive than a basic upgrade. Saving up for sounds right, but the player shouldn't have to save up excessively. Specifically, the player should be able to get one per gameplay session, if they desire. But it should be a meaningful cost.
 
+**Course length and the number of upgrades.** 2026-11-30 00:25,
+project chat, on the flag that a dozen levels per building fits only a
+short course (note 88 §4e):
+
+> This was discussed earlier. My understanding is that there was a way to set it up so the session length doesn't matter.
+
 **Harvest rate (decision card).** 2026-11-24 18:37, "Formalize economy pacing
 as a research problem": Anthony picked **"log(1 + interval)"**, described as
 "Longer intervals pay more, mildly; best at rewarding the right reviews, about
@@ -596,6 +602,20 @@ complete.
 - 2026-11-24 23:47, project chat: "What are \"riders\"?"
 - 2026-11-25 13:10, project chat: "Is anything stalled?"
 - Notices that researcher responses were posted (2026-11-23 21:57, 23:06; 2026-11-24 01:59, 18:13, 18:27, 21:43, 22:06, 22:55, 23:39; 2026-11-25 00:02, 00:20, 00:53, 02:00). These carry no design content.
+
+<a id="how-the-work-is-coordinated"></a>
+**How the work is coordinated (2026-11-30)**
+
+- 2026-11-30 00:25, project chat: "This was discussed earlier. My understanding is that there was a way to set it up so the session length doesn't matter."
+- Same message: "A good process should make doing the right thing easy and doing the wrong thing hard. Having a bunch of regulations, having a bunch of checks, having a bunch of permission sequences, assuming that's set up right, which it clearly isn't, but assuming that it's set up right, at most it can make doing the wrong thing hard. I'm not convinced that it's necessarily even good at that."
+- Same message: "What we really need, what would actually be like most helpful, and what you should be spending most of your time doing, is getting rid of things that just make doing the wrong thing hard, and adding things that actually make doing the right thing easy."
+- Same message: "Instead, it's all post hoc checks, which allows models to just waste an infinite amount of time doing random garbage. And then that garbage never gets published, and nothing productive is ever made."
+- Same message: "Having a lot of filters and checks just makes the process extraordinarily inefficient, and it often doesn't improve the quality."
+- Same message: "It may be helpful to take a step back and look at principles for designing good bureaucracy. So this might include works on general management, but also, since you're acting as the orchestrator for a group of AIs, surely people have investigated principles for organizing AIs and what sort of techniques are good or are bad. And in particular, whether these kinds of really complex check and balance systems are really worth their costs."
+- Same message: "This could be partially a research question. Perhaps there is a mechanism design solution that can provide insight into exactly what's being done wrong, and more importantly, what it takes to do this right."
+- 2026-11-30 00:33, project chat: "What I'm really asking for is research on content coordination. I simply do not trust that you actually know what to do, at least not totally. So asking you to keep correcting the process will, at best, respond to direct observed failures without ever settling on a design that we should actually believe in."
+- 2026-11-30 00:33, project chat: "Have you forgotten how research questions work in this repo?"
+- 2026-11-30 00:35, project chat: "This is a program. I expect many notes. … You are the orchestrator; orchestrate the research. Just know that if a decision or ambiguity can be cleared up by a well-defined question, it can be sent to external researchers for clarification and possibly full resolution."
 
 ---
 

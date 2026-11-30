@@ -1250,6 +1250,8 @@ For problem 49, Codex bounded unrestricted stopped excess on L1 and L2 by a cons
 
 ## 2026-11-26. Workflow changes follow docs/workflow-correction.md; one builder per tool
 
+> **Superseded** by [decisions.md, "2026-11-30. Any thread may change a tool (note 92 C4)"](decisions.md#2026-11-30-any-thread-may-change-a-tool-note-92-c4) (2026-11-30). Only its one-builder-per-tool part no longer applies; workflow-correction.md and the rest of the entry stand.
+
 **Who:** Claude, on Anthony's advice (offered as advice, not a ruling): the
 workflow will keep being edited, so permanent meta-principles for correcting
 it are needed, and each tool should have one responsible thread at a time,
@@ -3066,3 +3068,47 @@ objective has a source.
 **Why.** Every offered place lay on a drawn object and the trace's point on none, so rule 9's coverage failed while the production accepted every place (a = m). Rerun: the free point has e = 0.44 at its 10 commits; the method decision is the one type left with e ≤ 0.
 
 **Governs:** content/euclid-book1/procedure/tools/translate.py place_counts, grid, right_places
+
+## 2026-11-30. A question a well-defined question can settle goes to the researchers
+
+**Who:** Anthony (project chat, 2026-11-30 00:35 UTC)
+
+**What.** A decision or an ambiguity that a well-defined question can clear up is sent to the outside researchers as an open-problem note, built by [`research-asks.md`](research-asks.md) A1–A9 with `procedure/ask.py`. It is not put to Anthony, and it is not settled by improvisation or by a familiar convention. Claude's part is to orchestrate: decompose the question into the decisions it rests on, settle the inputs that are measurements, derive what can be derived (A4), send the rest as asks, apply each answer by its outcome table, and send follow-up questions until the decision is taken. A question that spans many decisions is run as a program with an index note, as [note 92](theory/92-coordination-research-program-resolution.md) does for how content work is coordinated. CLAUDE.md rule 2 and "How to settle an open question" carry this rule.
+
+**Why.** Anthony, 2026-11-30 00:35 UTC: "You are the orchestrator; orchestrate the research. Just know that if a decision or ambiguity can be cleared up by a well-defined question, it can be sent to external researchers for clarification and possibly full resolution. You need to take note of how this is supposed to work." ([his words](vision/anthony-in-his-own-words.md#how-the-work-is-coordinated)). Project memory is off, so the rule lives in the repository's standing guidance, where every coordinator and thread reads it.
+
+**Governs:** CLAUDE.md rule 2 and "How to settle an open question"; every coordinator and thread
+
+## 2026-11-30. Long stages keep finished units and do not lock the tree (note 93)
+
+**Who:** Claude, by derivation (note 93), for note 92 C6
+
+**What.** Note 92's decision C6 is taken by derivation ([note 93](theory/93-long-stage-runs-resolution.md), research-asks.md A4 second exit; no ask): `procedure/pipeline.py run` records a stage's inputs as hashed before its commands run, passes their digest as `PIPELINE_INPUTS_DIGEST`, lists without refusing changes to files the stage does not own, and leaves the stage stale when an input changed during the run (R1). A unit-by-unit stage tool keeps each unit's output stamped with that digest and skips units already stamped, through a shared helper `procedure/resume.py` (R2). The pipeline tool's builder implements R1 and the helper; grade 4's builder wraps `tools/certify.py`. Until then the old behaviour runs.
+
+**Why.** Measured (note 92 §2.2): grade 4's certify stage (about 2.5 hours, 108 families) was cut off twice, by a 2-hour job limit and a stopped container, losing all progress each time, and the thread could not change its own inputs during runs because `run` refuses any other change in the tree. Note 93 §3 shows kept units strictly shorten the expected time to finish whenever runs can be cut off (and make a stage longer than a job limit finishable at all), keep the ledger's meaning, and that the tree lock protects nothing the edit guard and verify.py do not. Anthony asked for a setup where session length does not matter (2026-11-30 00:25).
+
+**Governs:** procedure/pipeline.py run; procedure/verify.py stage_state; unit-by-unit stage tools
+
+**Licenses:** `procedure/pipeline.py`, `procedure/verify.py`, `procedure/resume.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-11-30. Reviews run until clean (note 92 C1, status quo kept)
+
+**Who:** Claude, by derivation at the measured operating point (note 92 §4.2)
+
+**What.** Note 92's decision C1 (when a review stops) is settled by derivation at the measured operating point (research-asks.md A4, second exit; no ask): the status quo stands, and a review re-reads the whole artefact until a round reports nothing. At the measured point (note 92 §4.2: about 0.5 non-defects per review, detection d ≈ 0.9, ι ≈ 0.5–0.58 defects introduced per defect fixed) re-review until clean has the highest rate of correct accepted work for every production time in range, and capping rounds accepts the defects that fixes make. The review tail's cost comes from how fixes are made, which note 92 opens as decision C9.
+
+**Why.** Measured: M1 (793 findings judged by W1; `docs/theory/92-measurements/m1.py`) and M3 (7 defects found after a pass). 88% of theory findings are defects, and from round 3 on nearly all were introduced by the previous fix, so later rounds catch real defects rather than reviewer noise.
+
+**Governs:** docs/workflow-correction.md W8; procedure/pipeline.py review, review-tool
+
+## 2026-11-30. Any thread may change a tool (note 92 C4)
+
+**Who:** proposed by Claude (note 92 §4.3); adopted by Anthony on the decision card, 2026-11-30 01:08 UTC
+
+**What.** Note 92's decision C4 (who may change a tool): any thread may change any tool. It runs the tool's tests, and if the tool's last builder in `procedure/owners.json` is an active thread, it tells that thread in one message. `owners.json` keeps each tool's files, stages, governing text and status. Its builder field now records who last built the tool, which is not a permission. Builder and reviewer of a change stay different threads (W8's independent review stands). CLAUDE.md rule 14 and workflow-correction.md W8 and step 3 are amended to match.
+
+**Why.** Anthony chose "Yes, open tool editing" on the decision card (2026-11-30 01:08 UTC); the choice relaxes a control, so it is his. The measured record (note 92 §4.3): waiting on builders cost 245 blocked minutes over 19 requests and a 70-hour stop when one builder hit a usage limit. The quality comparison first given here (0.15 against 0.02 defects per change) is withdrawn: M1 attributes each defect to the reviewed change, which is almost always the builder's, so it cannot see other threads' defects (note 92 review 1, F2); hand-resolved conflicts also touched tool files under the status quo (F1). Measurement M6 (defects attributed by blame of the fixed hunk, note 92 §4.3) then found other threads' changes no more defective on the record (0.014 against builders' 0.109 defects per change). Residual: those changes were made with the builder's leave, so they may have been easier. `m6.py` rerun on later history shows the rate under open editing, and C4 reopens as an ask if other threads' changes prove worse.
+
+**Governs:** procedure/owners.json; docs/workflow-correction.md W8 and step 3; CLAUDE.md rule 14
+
+**Supersedes:** `docs/decisions.md#2026-11-26. Workflow changes follow docs/workflow-correction.md; one builder per tool`

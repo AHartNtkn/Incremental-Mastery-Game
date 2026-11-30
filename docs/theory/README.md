@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **92**.
+Next free number: **95**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -82,7 +82,6 @@ Next free number: **92**.
 | [74](74-one-relation-one-reading-resolution.md) | Claude's research | Applied | A reading whose boundary is a declared relation of the same points takes that relation's measure (J4 governs the rest); a reading through a line the trace holds is the third point's gap, the line's two points read apart; a stop grid counts only kept draws and reports short strips. |
 | [77](77-two-way-decisions-are-one-unit-resolution.md) | Claude's research | Adopted rule (decision 2026-11-26, after reviews 1-6): a computed decision is keyed by goal, feature and option set; anchor_order takes a sampled anchor only if its restricted certified support shows every outcome, else writes step:<production> over the bank's inputs plus the production's declared input domain (refused if in_bounds or run fails on it); with no declared domain and one outcome on the bank, the decision is committed but is not a unit; item 13's option key stays for inference picks and method choices | the unit of a decision step whose options are the outcomes of one test (note 15 §7.15 item 13, §7.9 rule 3) |
 | [83](83-declared-relations-and-one-angle-stop-resolution.md) | Claude's research | Applied | Every declared relation, snapped incidences included, is read once by its own measure, also through points the statement constructs on its lines and through what the trace holds; a named figure's angle stop is its collapse, by the bend; no reading between figures the statement does not relate; a held line fixes a line only through two points apart; grids cover snapped relations and give short strips' reasons from their counts. Input to the translate stage's certification of the parameter ranges. |
-| [87](87-workflow-overregulation-audit-resolution.md) | Claude's research | Applied in part, awaiting review 2: R1 a review finding is a defect only when measured, reachable states included (W1); R2 a change that keeps every output value needs no tool review round (W8); R3 a blessing may cite the existing decision it implements and R4 a preview reports stray changes without refusing (landed); R5 the look's image checks warn and R6 the status block leaves CLAUDE.md (landed) | the workflow's own rules: kernel scope, blessing licences, tool re-reviews, and what a review finding must show (docs/workflow-correction.md W1, W5, W7, W8; CLAUDE.md rules 12-14) |
 | [89](89-dag-from-a-specified-theory-resolution.md) | Claude's research | Answered from existing results; no new rule; no research ask (A1 exit) | what a fully specified theory supplies to procedure P and to judging a DAG; why no research ask is sent (research-asks.md A1) |
 
 ## Interfaces
@@ -142,6 +141,17 @@ Next free number: **92**.
 | [85](85-coin-parameters-from-the-balance-objective-resolution.md) | Claude's research | Applied (review 5 passed; decision 2026-11-26) | Puzzle bonus form; per-building coin price schedule, knowledge thresholds of coin items, session gaps |
 | [88](88-puzzle-budget-and-monument-sizes-resolution.md) | Claude's research | Applied in part (reviews 4–5, 7, 8, 10 and 12 passed; §§4–4d adopted 2026-11-27) | Rule B's budget and split, the level factor k, monument sizes D_j (note 85) |
 | [90](90-reference-path-member-resolution.md) | Claude's research | Rule (decision 2026-11-29, review 2 passed) | the reference path of note 88 §4 (ReferencePath in game/src/core/coin-schedule.ts): which planner run it is and how it is read |
+
+## Workflow and coordination (governs `procedure/`, `docs/workflow-correction.md`, CLAUDE.md)
+
+The research program on how content work is coordinated across Claude threads (note 92) and the asks it sends.
+
+| Note | Kind | Status | Governs / carried into |
+|---|---|---|---|
+| [87](87-workflow-overregulation-audit-resolution.md) | Claude's research | Applied in part, awaiting review 2: R1 a review finding is a defect only when measured, reachable states included (W1); R2 a change that keeps every output value needs no tool review round (W8); R3 a blessing may cite the existing decision it implements and R4 a preview reports stray changes without refusing (landed); R5 the look's image checks warn and R6 the status block leaves CLAUDE.md (landed) | the workflow's own rules: kernel scope, blessing licences, tool re-reviews, and what a review finding must show (docs/workflow-correction.md W1, W5, W7, W8; CLAUDE.md rules 12-14) |
+| [92](92-coordination-research-program-resolution.md) | Claude's research | Program index, open | the program of questions on coordinating content work across Claude threads: its decisions, their order, the inputs the asks cite (objective, measured record, model class), and each ask status |
+| [93](93-long-stage-runs-resolution.md) | Claude's research | Rule, by derivation (no ask); implementation handed to the pipeline builder | note 92 C6: procedure/pipeline.py run (inputs recorded as read at the start; other files free to change) and every unit-by-unit stage tool (units kept with the stage input digest) |
+| [94](94-fixes-and-construction-resolution.md) | Claude's research | A4 done for C9 and C3, not separated; waiting on measurements M7 and M8 (no ask: the unknowns are this project's own process) | docs/workflow-correction.md W5, W6; review procedure |
 
 ## Other files
 
