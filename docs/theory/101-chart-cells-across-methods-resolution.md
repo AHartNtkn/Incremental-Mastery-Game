@@ -1,6 +1,6 @@
 # 101. Chart cells across an instance's methods
 
-**Status:** research (Claude, item compiler thread, 2026-11-30); round 8, awaiting review. Rounds 1–7 (reviews 1–10) failed it. Round 8 (§7): the reading of the locate term is settled by the adopted notes 80 and 81. Their accounting prices responses, not drop destinations, and pricing destinations would reverse their adopted carry case. Cells are assigned by Rule C″, which ties with O2′ under that model and wins rule 11's tie-break. Keys follow Rule K per play, on copy commits: instance keys in 7 families. `mul_then_add` stays open on its plays' mix. Governs: a product's cell and key in a chart family when an instance has more than one worked solution (note 79 §2.2); interfaces/src/engine/compile.ts chart placement; interfaces/scripts/compile_items.ts; grade 4 procedure/tools/chart.py (`place_of`, `Tally`) and its callers in certify.py and prove.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, item compiler thread, 2026-11-30); round 9, awaiting review. Rounds 1–8 (reviews 1–12) failed it. Round 9 (§7): the locate term is settled by the adopted notes 80 and 81, which price responses and not drop destinations. On cells the objective ties (A4's first exit for that dimension), so the status quo's per-trace assignment keeps running wherever it is valid, and Rule C″'s least colouring decides only where it is not. Keys follow Rule K per play, on copy commits: instance keys in 7 families. `mul_then_add` keeps trace keys, since only a method mix could rank its keyings. Governs: a product's cell and key in a chart family when an instance has more than one worked solution (note 79 §2.2); note 78 §2's L; interfaces/src/engine/compile.ts chart placement; interfaces/scripts/compile_items.ts; grade 4 procedure/tools/chart.py (`place_of`, `Tally`) and its callers in certify.py and prove.py. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 79 §2.2 keys each chart product by (column, production, its ordinal among
 that production's products in the column), and gives each (column, row) "the maximum over the
@@ -144,8 +144,11 @@ products there take indexes as follows:
   holds both, or when some methods A ∋ X and B ∋ Y hold the dependency closures (inputs and `after`)
   of both X and Y in A ∩ B, and neither depends on the other. That is when one state can offer both.
   A state's done set is a set of signatures, so a wrong response in a test does not change it.
-- **The fewest indexes are used**, and among assignments that use the fewest, the lexicographically
-  least one is taken, with products ordered by first occurrence and traces in stored order.
+- **The fewest indexes are used.** Among assignments that use the fewest, the per-trace assignment
+  (each product's rank in its (column, row) within its trace, today's) is taken when it is one of
+  them, which is when it gives each shared commit one cell and conflicting commits different cells.
+  Otherwise the lexicographically least one is taken, with products ordered by first occurrence and
+  traces in stored order.
 
 A later occurrence of a commit takes its cell. A (column, row)'s count is the maximum over the
 family's Θ of the indexes used there. A shared commit whose traces give it different rows is still
@@ -165,6 +168,8 @@ refused (0 on the bank).
   both kinds of keys so that Rule K can be applied. certify.py and prove.py call it once per instance.
   The record is rebuilt by the translate stage. On the bank, trace-keyed families keep their counts;
   the 4 instance-keyed families change rows and counts. The grade 4 thread makes this change.
+- **note 78 §2.** A banner on L ("the time to locate the destination"), pointing to §7 here: under the
+  adopted model of notes 80 and 81, L counts responses, not drop destinations (review 12 M3).
 - **note 79 §2.2.** A banner on "Counts computed over Θ", pointing here for instances with more than
   one method.
 
@@ -180,7 +185,6 @@ refused (0 on the bank).
   (a change to the model of notes 78, 80 and 81, made through their owners), §3's conditional result
   applies to cells, and Rule K gains a cells clause. `closest_left`, `estimate_total` and
   `rect_perimeter_units` would then be mixed and need their plays' draw (measure.py's "with locate").
-- **`mul_then_add`'s keys** wait on the draw of its plays (§7).
 - **The least colouring is exact search.** Its graphs on the bank are small (at most 22 commits in a
   (column, row)). The search is bounded below by one trace's commits there, which form a clique. A
   larger Θ could make it slow. That would be a finding for the tool, not a reason to change the rule.
@@ -201,12 +205,22 @@ counts it, over responses, and a drop destination among chart cells is not price
 of note 80 is withdrawn, and so is round 7's "open". A sourced destination term would be a change to
 the model, made through the owners of notes 80 and 81, and it would reopen this note (§6).
 
-**Cells under the adopted model.** O2′ and C″ draw the same responses and the same commits, so they
-tie in study minutes. Rule 11 settles a tie between builds by the "least canonical encoding of the
-whole tuple". The project orders canonical encodings by length, then lexicographically (note 35). C″'s
-count is at most O2′'s in every (column, row) (§3), so a chart under C″ is encoded in no more cells.
-Where the counts are equal the two assignments can coincide. Where they differ, C″'s encoding is
-shorter. So the tie-break selects C″.
+**Cells under the adopted model: tied, and what runs (review 12 M1).** O2′ and C″ draw the same
+responses and the same commits, so they tie in study minutes. Rule 11's tie-break does not separate
+them. Its canonical encoding (`construct.py` `_code`) holds each type's mode and template and each
+family's layout id, and no cells, so both give the same code. Round 8's appeal to note 35's order is
+withdrawn, since that order is for gate realizations. On cells, then, the objective ties: this is
+research-asks.md A4's first exit for the cell dimension. What runs is fixed by the research procedure's own rule for an
+undecided comparison. The status quo is "the option that runs now and keeps running if nothing is
+learned" (research-asks.md A1), and an undetermined outcome maps to it (A6: "'Not determined' maps to
+the status quo"). That is the governing text for "closest to the status quo" that review 13 BB1 asks
+for. It is read here per item, since the status quo is defined per item. O1 runs now. Wherever its
+per-trace assignment is a valid least colouring, which holds at every problem it builds, the
+assignment keeps running. Only where O1 cannot build, because a shared commit would get two cells or
+conflicting commits would share one, does Rule C″'s least colouring decide. O2′ would change the cells
+of items that build today without anything learned that favours it. So it does not run. Rule C″'s
+canonical choice (§4) is stated so that this holds over Θ, not only on the bank. If a source ever
+prices the number of cells, through a destination term or otherwise, this dimension is reopened (§6).
 
 **Keys, per family (review 6 X1, review 8 I1).** A product that `pv.compose` reads directly but that
 sits in the working row needs a `copy` commit (note 79 §2.2; decision 2026-11-26 "Column digits are
@@ -228,15 +242,15 @@ Under the adopted model only copies are priced, so:
   occurrence, instance keys need no more copies and somewhere fewer, so no play costs more.
 - **`mul_then_add` stays on trace keys.** Its two differences are both in MCAS-2025-29a, one in each
   method. A play of one method gains a copy and a play of the other loses one. Which is better depends
-  on how often each play is drawn, the instance's draw over Θ and the method mix. That input is not
-  fixed, which is research-asks.md A2's exit, so no ask is built on it. The status quo, trace keys,
-  runs.
+  on how often each method is played, which is player behaviour. CLAUDE.md rule 9 keeps learner data
+  out of research asks, and no source the project uses fixes a method mix (review 12 M2). So nothing
+  can rank the two keyings here. Trace keys, the status quo, stand. This is not a pending decision.
 - **The 12:** nothing changes.
 
 **What runs.** Cells by Rule C″ and keys by Rule K. O1 is infeasible for four problems and dominated
 by C″. O2′ ties with C″ and loses rule 11's tie-break. In 7 families trace keys are dominated. In
-`mul_then_add` the two keyings are not comparable, so the status quo runs there (research-asks.md A1),
-and the family is recorded as open. No family is refused for any of this.
+`mul_then_add` the two keyings are not comparable, and nothing can make them so, so trace keys stand
+there (research-asks.md A1). No family is refused for any of this.
 
 **What is settled here, and holds even if a destination term is later added.**
 - 7(a) is a per-state condition: two commits may share a cell exactly when they do not conflict (§3).
