@@ -3674,6 +3674,8 @@ Residual (W9): two entries with the same heading appended on both sides are both
 
 ## 2026-11-30. Durations price budget + 1 kept test commits and no failed Done after a refusal (theory 110 round 4)
 
+> **Superseded** by [decisions.md, "2026-11-30. Durations price a scored item at its budget (session rule S2)"](decisions.md#2026-11-30-durations-price-a-scored-item-at-its-budget-session-rule-s2) (2026-11-30). The text below no longer applies; follow the pointer.
+
 **Who:** Claude (builder of durations), on the session owner's report of theory 110 round 4
 
 **What.** procedure/durations.py prices a scored item at budget + 1 kept commits while theory 110 §4a leaves the cap's form open between F1 (no commit at kept = budget) and F2 (the first commit past budget is kept, logged and ends the item). A practice item's failed Done line is priced at the start and after each accepted commit or undo, never after a refused commit, per 110 rule 6 (cap.done_after_act). The entry 'Durations price a scored item's repeated wrong commits exactly' is amended: 110 3b, the rule it waited on, was dropped.
@@ -3857,3 +3859,15 @@ These notes are not reviewed or extended. A change to one of these rules is made
 **Governs:** docs/theory notes 39, 40, 50 to 52, 54, 55, 57 to 65, 67, 69 to 74, 83, 86 and 91
 
 **Supersedes:** `docs/theory/39-sampling-the-domain-resolution.md`, `docs/theory/40-worked-solution-rules-review.md`, `docs/theory/50-sampling-from-historical-papers-resolution.md`, `docs/theory/51-indirect-proofs-in-traces-resolution.md`, `docs/theory/52-supposing-a-position-resolution.md`, `docs/theory/54-choices-at-inference-sites-resolution.md`, `docs/theory/55-granted-results-and-obligations-resolution.md`, `docs/theory/57-rivals-at-inference-sites-resolution.md`, `docs/theory/58-goal-of-the-last-step-resolution.md`, `docs/theory/59-degenerate-figures-resolution.md`, `docs/theory/60-degenerate-figures-names-resolution.md`, `docs/theory/61-reading-and-proving-coincidences-resolution.md`, `docs/theory/62-which-relations-snap-resolution.md`, `docs/theory/63-measuring-three-points-on-a-line-resolution.md`, `docs/theory/64-one-measure-for-every-reading-resolution.md`, `docs/theory/65-the-items-readings-and-the-snaps-move-resolution.md`, `docs/theory/67-dag-and-durations-stages-resolution.md`, `docs/theory/69-compiled-offers-and-wrong-acts-resolution.md`, `docs/theory/70-items-figure-closed-snaps-and-stop-grids-resolution.md`, `docs/theory/71-a-figures-inside-resolution.md`, `docs/theory/72-stated-method-gates-resolution.md`, `docs/theory/73-readings-through-known-lines-resolution.md`, `docs/theory/74-one-relation-one-reading-resolution.md`, `docs/theory/83-declared-relations-and-one-angle-stop-resolution.md`, `docs/theory/86-menu-exclusions-judged-rendered-resolution.md`, `docs/theory/91-free-commits-carry-no-evidence-resolution.md`
+
+## 2026-11-30. Durations price a scored item at its budget (session rule S2)
+
+**Who:** Claude (durations builder)
+
+**What.** durations.py prices a test at budget kept commits plus its one Done, not budget + 1. Its docstring and tests cite session rules S2 and S3 (docs/tools/item-compiler-and-gates.md §4) in place of theory 110 §4a and rule 6.
+
+**Why.** S2 is final and in code (25679c02): accepted counts commits at commit time and offers() is empty once it reaches budget, so no commit is made past the budget. budget + 1 priced a commit the session never offers, which inflated tau and H.
+
+**Supersedes:** `docs/decisions.md#2026-11-30. Durations price budget + 1 kept test commits and no failed Done after a refusal (theory 110 round 4)`
+
+**Licenses:** `procedure/durations.py`, `procedure/tests/test_durations.py`, `procedure/tests/test_dag.py`
