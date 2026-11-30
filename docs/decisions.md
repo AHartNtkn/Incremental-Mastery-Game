@@ -3158,3 +3158,33 @@ objective has a source.
 **Governs:** content/grade4/procedure/pipeline.json; content/grade4/procedure/tools/rank.py; content/grade4/proofs/rank/copy.md
 
 **Licenses:** `content/grade4/procedure/pipeline.json`
+
+## 2026-11-30. Recurring defect kinds stay with review; no new automated guard on the remaining work (note 94 §2, note 92 C3)
+
+**Who:** Claude, by derivation (note 94 §2, review 3 passed); approved by Anthony, 2026-11-30 03:18 UTC
+
+**What.** Note 92's decision C3 (construction against inspection) is applied per kind of defect. A construction that removes a kind is built when its build cost plus its per-use cost over the remaining uses is at most the kind's expected defect cost on the remaining work, c_k × E[F_k], at both ends of the rate's 95% interval, and not built when the reverse holds at both ends. On the current record no new automated guard is built: the function-decidable parts of choice-untraced and step-omitted need 21 or more content artefacts to pay, against 10 remaining stages; domain-range's construction (grade 4 certification) is already in flight; the other decidable kinds lack a per-use cost or a sourced comparison. Judgment-only kinds stay with review. The comparison reopens when a kind recurs, when a cheaper construction is shown, or when subjects are added.
+
+**Why.** Note 94 §2 on measurements M5, M8 and M8b: I1 is an expected rate, so building is better exactly when C_k + u_k × uses ≤ c_k E[F_k]. Anthony, 2026-11-30 03:18 UTC: 'I'm fine with no automated gaurds; they've costed a lot. Those can be decisions.' Residual: C_k is taken from comparable past constructions, and the kinds are judgments.
+
+**Governs:** docs/workflow-correction.md W5, W6; note 56
+
+## 2026-11-30. A course's puzzles are a maximal feasible set (note 95)
+
+**Who:** Claude, by research (note 95, review 3 passed); approved by Anthony, 2026-11-30 03:18 UTC
+
+**What.** The set-level puzzle standard left open by the 2026-11-26 second-currency decision. P1: a course with puzzle content has at least one puzzle, and the set includes the earliest-opening candidate in the pool. P2: the set is a maximal feasible set from the candidate pool containing that candidate: no candidate can be added without breaking 'fewer than skills', note 76 Prop. 8 for each puzzle, or rule (b) and Rule M'' computed by game/src/core/coin-schedule.ts on the course's real reference path (note 90 Rule R); the calculation refuses a set outside it, and its maximality test is built with it. Which maximal set is chosen, when several exist, is a chosen content input (CLAUDE.md rule 12) whose recorded reason favours openings spread over the course. P3: applied once a DAG produced by procedure P exists; the only reference path now is the stub's. No research ask is sent.
+
+**Why.** Note 95: the purpose of puzzles (note 76: something to think about between lessons) ranks sets by coverage, which never falls as puzzles are added; no sourced term favours fewer (each a_p depends only on its own opening, so adding puzzles makes none less outsized); ordering maximal sets needs the time players take to exhaust a puzzle, which is player behaviour an ask may not take up. Anthony, 2026-11-30 03:18 UTC: 'The puzzle count makes sense to me.'
+
+**Governs:** docs/decisions.md#2026-11-26. A second currency for interactions besides learning, gated by knowledge held (its set-level standard); game/src/core/coin-schedule.ts; docs/ask-drafts/puzzle-set-standard.json
+
+## 2026-11-30. Two independent reviewers read each review round of a theory note (note 96, note 92 C2)
+
+**Who:** Claude, by derivation (note 96, review 4 passed); adopted by Anthony on the decision card, 2026-11-30 03:19 UTC
+
+**What.** Every artefact reviewed today stays reviewed in full (no sampling). Each round of review of a theory note is read by two independent reviewer threads; neither sees the other's findings before recording its own, and the round passes only if both report nothing. Review still continues until a round is clean (decision 2026-11-30 'Reviews run until clean (note 92 C1, status quo kept)'). Content reviews keep one reviewer until content's detection is narrowed. The paired reviews are measurement M10: capture-recapture on the two reviewers' findings re-measures theory's detection d, and the rule reopens if d falls below about 0.22 (two against three reviewers) or rises above the one-against-two cut (about 0.51).
+
+**Why.** Note 96 on M9: blind re-checks of 52 past fix windows found 36 theory defects no review had found, and capture-recapture puts a full review's detection at 0.199 to 0.507 for theory. In the I3 model one reviewer has a lower I1 than two at every point of that interval and every t_p; three beats two only below about 0.22, where every option scores near zero, so by A6 two is kept. Sampled review leaves E[D0] of 9 or more defects in unreviewed artefacts and is separated against. Anthony chose 'Yes, two reviewers per round' (2026-11-30 03:19 UTC). Residual: detection rests on 52 windows and capture-recapture's independence; heterogeneous catchability makes a second reviewer's real gain smaller than modelled. Not yet enforced by a tool: pipeline.py review records one reviewer.
+
+**Governs:** CLAUDE.md rule 3; the review procedure (pipeline.py review); docs/workflow-correction.md W8

@@ -99,7 +99,7 @@ second independent reader adds detection: the blind checks found 24
 defects that no review had found. The size of that gain under
 dependence is the residual (§5).
 
-## 4. Rule (review 4 passed; R2 put to Anthony on a decision card, since it adds review time to every theory note)
+## 4. Rule (review 4 passed; decision 2026-11-30 "Two independent reviewers read each review round of a theory note (note 96, note 92 C2)", adopted by Anthony)
 
 **R1.** Every artefact that is reviewed today stays reviewed in full.
 No sampling.

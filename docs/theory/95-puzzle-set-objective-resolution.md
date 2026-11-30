@@ -1,6 +1,6 @@
 # 95. What ranks a course's number of puzzles
 
-**Status:** rule (Claude, 2026-11-30; review 3 passed). This settles the A2 exit of the ask draft `docs/ask-drafts/puzzle-set-standard.json`. The sources rank N = 0 below N ≥ 1, and say the first puzzle should open early. Above one puzzle, coverage favours more puzzles and nothing sourced favours fewer (review 2), so the set is a maximal feasible one (P2). Which maximal set, when several exist, needs player behaviour (τ) that an ask may not take up, so it is a chosen content input. No ask is sent. Governs: the puzzle set-level standard (decision 2026-11-26 on the second currency); docs/ask-drafts/puzzle-set-standard.json.
+**Status:** rule (Claude, 2026-11-30; review 3 passed), decision 2026-11-30 "A course's puzzles are a maximal feasible set (note 95)", approved by Anthony. This settles the A2 exit of the ask draft `docs/ask-drafts/puzzle-set-standard.json`. The sources rank N = 0 below N ≥ 1, and say the first puzzle should open early. Above one puzzle, coverage favours more puzzles and nothing sourced favours fewer (review 2), so the set is a maximal feasible one (P2). Which maximal set, when several exist, needs player behaviour (τ) that an ask may not take up, so it is a chosen content input. No ask is sent. Governs: the puzzle set-level standard (decision 2026-11-26 on the second currency); docs/ask-drafts/puzzle-set-standard.json.
 
 2026-11-30. Claude's research. Asked by the coordinator to build the
 research ask for the set-level puzzle standard. The ask's A1 is stored.

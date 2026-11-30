@@ -22,7 +22,7 @@ text is struck where it was overridden. What the research established but
 the workflow does not yet enforce is in
 [`../audit-research-vs-workflow.md`](../audit-research-vs-workflow.md).
 
-Next free number: **97**.
+Next free number: **98**.
 
 ## Skill structure and the DAG (governs content builds)
 
@@ -141,7 +141,7 @@ Next free number: **97**.
 | [85](85-coin-parameters-from-the-balance-objective-resolution.md) | Claude's research | Applied (review 5 passed; decision 2026-11-26) | Puzzle bonus form; per-building coin price schedule, knowledge thresholds of coin items, session gaps |
 | [88](88-puzzle-budget-and-monument-sizes-resolution.md) | Claude's research | Applied in part (reviews 4–5, 7, 8, 10 and 12 passed; §§4–4d adopted 2026-11-27) | Rule B's budget and split, the level factor k, monument sizes D_j (note 85) |
 | [90](90-reference-path-member-resolution.md) | Claude's research | Rule (decision 2026-11-29, review 2 passed) | the reference path of note 88 §4 (ReferencePath in game/src/core/coin-schedule.ts): which planner run it is and how it is read |
-| [95](95-puzzle-set-objective-resolution.md) | Claude's research | Rule (review 3 passed) | What ranks a course's puzzle count: at least one, opening early (P1); above that a maximal set feasible under rule (b), Rule M″, Prop. 8 and "fewer than skills", which maximal set being a chosen content input (P2); applied once a DAG produced by P exists (P3). No ask. |
+| [95](95-puzzle-set-objective-resolution.md) | Claude's research | Decided 2026-11-30 (Anthony approved) | What ranks a course's puzzle count: at least one, opening early (P1); above that a maximal set feasible under rule (b), Rule M″, Prop. 8 and "fewer than skills", which maximal set being a chosen content input (P2); applied once a DAG produced by P exists (P3). No ask. |
 
 ## Workflow and coordination (governs `procedure/`, `docs/workflow-correction.md`, CLAUDE.md)
 
@@ -152,8 +152,9 @@ The research program on how content work is coordinated across Claude threads (n
 | [87](87-workflow-overregulation-audit-resolution.md) | Claude's research | Applied in part, awaiting review 2: R1 a review finding is a defect only when measured, reachable states included (W1); R2 a change that keeps every output value needs no tool review round (W8); R3 a blessing may cite the existing decision it implements and R4 a preview reports stray changes without refusing (landed); R5 the look's image checks warn and R6 the status block leaves CLAUDE.md (landed) | the workflow's own rules: kernel scope, blessing licences, tool re-reviews, and what a review finding must show (docs/workflow-correction.md W1, W5, W7, W8; CLAUDE.md rules 12-14) |
 | [92](92-coordination-research-program-resolution.md) | Claude's research | Program index, open | the program of questions on coordinating content work across Claude threads: its decisions, their order, the inputs the asks cite (objective, measured record, model class), and each ask status |
 | [93](93-long-stage-runs-resolution.md) | Claude's research | Rule, by derivation (no ask); implementation handed to the pipeline builder | note 92 C6: procedure/pipeline.py run (inputs recorded as read at the start; other files free to change) and every unit-by-unit stage tool (units kept with the stage input digest) |
-| [94](94-fixes-and-construction-resolution.md) | Claude's research | C3: review 3 passed, status quo (inspection) kept on the remaining work; C9: F0 stands (content separated; theory not separated, record exhausted) (no ask: the unknowns are this project's own process) | docs/workflow-correction.md W5, W6; review procedure |
-| [96](96-review-detection-resolution.md) | Claude's research | Review 4 passed; R2 put to Anthony | Note 92 C2 on M9: full review of every artefact stays; theory rounds read by two independent reviewers (one reviewer separated against; two vs three not separated); content not separated |
+| [94](94-fixes-and-construction-resolution.md) | Claude's research | C3 decided 2026-11-30: no new automated guard on the remaining work; C9: F0 stands (content separated; theory not separated, record exhausted) (no ask: the unknowns are this project's own process) | docs/workflow-correction.md W5, W6; review procedure |
+| [96](96-review-detection-resolution.md) | Claude's research | Decided 2026-11-30 (Anthony adopted R2) | Note 92 C2 on M9: full review of every artefact stays; theory rounds read by two independent reviewers (one reviewer separated against; two vs three not separated); content not separated |
+| [97](97-reviewer-focus-resolution.md) | Claude's research | Passed (reviews 9, 10); GG stands (the record cannot decide, a seeded test does not repay) | Whether paired theory reviewers get different focus: GG (status quo), GF (generalist + rotating focus, myopia-safe), FF; cuts derived; d_f, d_o and generalist dependence measured by M10′ |
 
 ## Other files
 
