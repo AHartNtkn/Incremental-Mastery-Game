@@ -1,6 +1,6 @@
 # 106. Certifying real parameter boxes: similarity reduction and interval cells
 
-**Status:** research (Claude, 2026-11-30); round 2, proposed rule (§7.5), for review. §§1–6 are round 1's record and are superseded by §7. Both round 1 reviews failed: A4 was not built by the construction, and a tie was adopted by declaration. §7 rebuilds A1–A4 with procedure/ask.py (draft docs/ask-drafts/real-box-certificates.json), which exits at A4 with the options separated, so there is no ask. Governs: note 15 §7.18 rule 12 for families with real ranges; content/euclid-book1/procedure/domain/families.json params; content/euclid-book1/procedure/tools/record.py supports. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-30); round 3, proposed rule (§8.5), for review. §§1–6 (round 1) and §7 (round 2) are superseded by §8; each failed both of its reviews. §8 rebuilds A1–A4 with procedure/ask.py as it stands after note 105 (draft docs/ask-drafts/real-box-certificates-3.json, with its exit record). The construction exits at A4 with the options separated, so there is no ask. The question is §8.1's A1. Governs: note 15 §7.18 rule 12 for families with real ranges; content/euclid-book1/procedure/domain/families.json params; content/euclid-book1/procedure/tools/record.py supports. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 15 §7.18 rule 12 certifies a family over its
 declared parameter set Θ. When a family's parameters are real ranges
@@ -163,7 +163,7 @@ reports the rest. So there is no ask. The rule follows.
 
 ## 5. Measured: the interval replay does not decide exact incidences (2026-11-30)
 
-> **Superseded by §7 (round 2), with two corrections (round 1 review 2, F5).** The incidence test's tolerance is EPS = 1e-7, not 1e-9. An identically held relation is decided once its enclosure is narrower than the tolerance, so "however small the cell" below is false: the replay decides every comparison at a cell width of about 1e-11. That is a cost, about 3.6e13 cells for a full turn of the simplest family, not an impossibility.
+> **Superseded by §7 (round 2), with two corrections (round 1 review 2, F5).** The incidence test's tolerance is EPS = 1e-7, not 1e-9. An identically held relation is decided once its enclosure is narrower than the tolerance, so "however small the cell" below is false: at a cell width of about 1e-11 the replay decides every comparison except one `min` tie (`productions.py` line 287) that a zero-width point also meets. That is a cost, about 3.6e13 cells for a full turn of the simplest family, not an impossibility.
 
 A prototype ran §3's replay: the family's real solver and every check,
 with each parameter an outward-rounded interval, `math` functions and
@@ -268,6 +268,8 @@ ask, and this note decides on what remains:
    already requires the file to exist.
 
 ## 7. Round 2: the construction, A1–A4
+
+> **Superseded by §8 (round 3).** Both round 2 reviews (3 and 4) failed it. Its O3 declares the stored instances as Θ, which rule 14 and resolution 38 §6 exclude. Its A1–A4 were set under an ask.py that note 105 had replaced, and its draft, `docs/ask-drafts/real-box-certificates.json`, carries no exit record. That draft is kept as round 2's record and is not live.
 
 Built with `procedure/ask.py` from A1, as both round 1 reviews asked (decision 2026-11-30 "A question a well-defined question can settle goes to the researchers"; note 105 adopted). A4 separates the options, so the construction stops there. There is no ask, and this note decides.
 
@@ -387,3 +389,131 @@ The quantity on which O1′ or O2 could beat O3 is the lost mass of the old box.
 - Whether a family's figures must range over a continuum. No input says so now. A decision that says so changes the objective and restarts this at A1.
 - How many instances per family the bank stores (rule 4).
 - Certificates for a subject that serves items at a θ the bank does not store. None does now (row `served`).
+
+## 8. Round 3: the construction, A1–A4
+
+Built step by step with `procedure/ask.py` after note 105 (ee35f1db or later). The draft is `docs/ask-drafts/real-box-certificates-3.json`. Its `exit` record is A4's second exit: the derivation decides. The draft holds every row's quote, the whole disposal of the units the A1 rows link, and the search terms. This section restates the draft; where the two differ, the draft governs.
+
+### 8.1 Decision record (A1)
+
+**Decided:** the certificate form by which note 15 §7.18 rule 12 certifies the parameter support of a sampled family whose declared parameters are real ranges.
+
+**Lands in:** note 15 §7.18, `content/euclid-book1/procedure/tools/record.py`, `content/euclid-book1/TRANSLATE.md`.
+
+**Rows of CLAUDE.md's table:** "Turn sampled problems into game tasks" and "Sample the domain".
+
+**Component: certificate form.** Its scope is both A3 instances. Its values are:
+- none (outstanding);
+- interval cells;
+- symbolic and interval cells;
+- a written proof over one cell;
+- symbolic and interval cells where they decide, and a written proof elsewhere;
+- the stored instances as Θ. This value is excluded by note 15 §7.18 (rule 14, and rule 12's restriction, which conditions the law). See §8.4.
+
+**Options**, each one setting of the component:
+
+| Option | Certificate form |
+|---|---|
+| O0 | none (outstanding) |
+| O1 | interval cells |
+| O1′ | symbolic and interval cells |
+| O2 | written proof, one cell |
+| O12 | symbolic and interval cells where they decide, written proof elsewhere |
+
+**Status quo:** O0.
+
+### 8.2 Inputs (A2)
+
+| Input | Kind | Quote or value | Source |
+|---|---|---|---|
+| `rule12` | objective | "Certify the whole declared parameter set." | note 15 §7.18 |
+| `obligations` | constraint | "Each obligation must be checked in a decidable language or discharged by a checked mathematical proof." | resolution 38 §6 |
+| `cells` | constraint | "Give finitely many inhabited cells and prove their disjoint union is Θ" | resolution 38 §6 |
+| `correspondence` | constraint | "Prove in both directions the initial layout and source-method correspondence" | resolution 38 §6 |
+| `masses` | constraint | "If masses vary, give the parameter formula and prove the required inequalities and ranking extrema." | resolution 38 §6 |
+| `global_checks` | constraint | "Check §§1–5 and §7 on these records." | resolution 38 §6 |
+| `restriction` | constraint | "If Θ is mandatory, any omitted parameter is a coverage failure." | resolution 38 §6 |
+| `conditioning` | constraint | "An empty or zero-mass retained support cannot be sampled by that rule." | resolution 38 §6 |
+| `no_new_law` | constraint | "In particular a successful translation of sampled instances cannot authorize a different target distribution" | resolution 38, What the builder records |
+| `domain_D` | constraint | "Source material is used only to estimate D: its exercises, worked examples and exam problems are samples, and a generator can extend them." | note 15 §7.2 |
+| `scope_first` | constraint | "A scope is a decision about which target to serve, made before P runs" | note 39, Result (S3) |
+| `stored_domain` | constraint | "a template in the builder's own words with its parameters, their declared ranges and the constraints a generator must respect" | note 39, Result (S4) |
+| `target` | constraint | "the Book I target is using the text's results and solving new problems; the text's own proofs are practice material, not things to reproduce." | decision 2026-11-26 "Book I target weights" |
+| `book1_weights` | constraint | "Anthony's target sets the weight of *reproducing* to zero" | Book I DOMAIN.md, Classes and weights |
+| `computed` | constraint | "Construct, don't check" | CLAUDE.md rule 12 |
+| `detection` | constraint | "capture-recapture puts a full review's detection at 0.199 to 0.507 for theory" | decision 2026-11-30 "Two independent reviewers …" |
+| `real_ranges` | constraint | "A real range has no enumeration (`enumerated_support` refuses it) and is certified by cells" | decision 2026-11-29 on real ranges |
+| `book1_box` | model | the declared boxes paragraph ("Parameters range over declared …") | Book I DOMAIN.md, What is stored (S4) |
+| `code` | model | The certified object is the productions as they run: incidences tested against EPS = 1e-7, reach tests against 1e-9, coordinates rounded to 9 places, the box applied inside the solver, and an axis-aligned frame, so the places and m depend on rotation. | `productions.py` |
+| `families` | operating point | 34 sampled families with real ranges, one bank problem each. 5 are refused under rule 7(d), and 29 are kept with outstanding supports. | `tools/record.py` |
+| `interval_cost` | parameter | The incidence tests are decided at cell width 1e-7. Every comparison a zero-width point decides is decided at about 1e-11. At 1e-3, 412 comparisons on the simplest family are undecided. A full turn at 1e-11 is about 3.6e13 cells. | round 1 review 2's check script |
+| `grade4_precedent` | parameter | Grade 4's sampled families are certified over their whole declared integer ranges by enumeration, not over their bank problems. | grade 4 `tools/certify.py` |
+
+The rendered note quotes each row's whole paragraph or list item (R2). The draft records the disposal of every unit the two rows link: 7 are cited by rows, and 20 are marked "does not bear", each with its reason.
+
+**Search terms** used in `docs/decisions.md` and `docs/principles.md`: real, range, cells, certif, Θ, parameter, support, proof, reviewer, interval, memoriz, reproduce, new problems, variet, instance. The hits that bear are rows `target`, `real_ranges` and `detection`.
+
+### 8.3 Domain (A3)
+
+**Start states:** the build as it stands. That is the record after the translate stage, with every kept sampled family's support outstanding.
+
+- **Simplest:** a kept sampled family of shape dimension 0. Its real parameters are a rotation and one length that sets the scale, so its declared box has two real axes. Source: `domain/families.json`.
+- **Operating point:** the 29 kept sampled families, as the record holds them. Source: `tools/record.py`.
+
+### 8.4 Evaluation of every option (A4)
+
+| Option | Simplest instance | Operating point |
+|---|---|---|
+| O0 | 0 of 1 | 0 of 29, at every point |
+| O1 | certified only by a run to width about 1e-11 (about 3.6e13 cells) | unknown, at most 29; never a family O1′ does not certify |
+| O1′ | 1 where s₁ holds | the families where s₁ holds; at least O1 at every point |
+| O2 | 1 where s₂ holds | the families where s₂ holds |
+| O12 | 1 where s₁ or s₂ holds | the families where s₁ or s₂ holds; at least every other option at every point and family |
+
+**Free guarantee:** no option certifies a family outside the 29 kept. Every option leaves the 5 refused families refused and the 124 anchors certified, and no option changes a declared box.
+
+**The objective and its terms.**
+- Row `rule12` is "Certify the whole declared parameter set." Its context is the family, and the declared parameter set is the one the domain stores. Row `stored_domain` says each family is stored "with its parameters, their declared ranges and the constraints a generator must respect". Row `scope_first` says a scope is "a decision about which target to serve, made before P runs".
+- So the objective is read per family, on the box `families.json` declares, and no option may change that box.
+- Row `no_new_law` closes the other way out: "a successful translation of sampled instances cannot authorize a different target distribution". That is why A1 excludes the stored instances as Θ. Rule 12's own restriction conditions the law, and row `conditioning` refuses a zero-mass support.
+- Row `real_ranges` says a real range "has no enumeration ... and is certified by cells". So every option is a cell certificate or none.
+- Rows `obligations`, `cells`, `correspondence`, `masses` and `global_checks` say what a cell certificate must show. They do not choose between a decidable check and "a checked mathematical proof": either one discharges an obligation.
+
+**A point** is a state A4 leaves open, per family f:
+- s₁(f): whether the symbolic-and-interval replay decides f's obligations within the build;
+- s₂(f): whether a written proof of f's obligations passes its two reviewers.
+
+Neither is evaluated here. O1′ has not been built and needs a change across the productions (row `code`), and no proof has been written.
+
+**Each option, family by family:**
+- **O0** certifies no family at any point.
+- **O1** certifies f when an interval replay on the productions as they are finishes. On the simplest instance that needs a width of about 1e-11, about 3.6e13 cells for a full turn (row `interval_cost`). No input row bounds the build's compute, so its value is "certified if run to that width".
+- **O1′** certifies f wherever O1 does, because it can use the same cells. It also certifies f wherever deciding the exact relations symbolically shrinks the cells enough (s₁(f)). So O1′ ≥ O1 at every point, for every f.
+- **O2** certifies f exactly where s₂(f) holds. Its proof must cover what row `code` names (tolerances, rounding, the box inside the solver), or it does not certify that code. Row `detection` gives how often such a proof is wrong: with two readers, a defect escapes both with probability 0.493² ≈ 0.24 to 0.801² ≈ 0.64 (with one reader, 0.49 to 0.80). That is a property of the certificates row `obligations` accepts, not a separate objective.
+- **O12** certifies f where s₁(f) or s₂(f) holds. So at every point and for every f: O12 ≥ O1′ ≥ O1, O12 ≥ O2, and O12 ≥ O0.
+
+**Comparison, by brief 5's test.** The test is taken at each point, context by context. No row sources an aggregate over families.
+- At every point and for every family, O12 is at least every other option.
+- It is strictly above O0 wherever any certificate succeeds, and strictly above O1′ or O2 wherever only the other one succeeds.
+- Every other option is weakly dominated by O12. The status quo O0 is among them, so it could not stand as a no-decision row either.
+
+The options are separated, and O12 is decided.
+
+**Row `computed`** orders the two parts inside O12. What the symbolic-and-interval replay decides is computed. A written proof covers only what the replay leaves undecided.
+
+### 8.5 Rule
+
+1. **O12.** A sampled family with real ranges is certified by cells of its declared box (`construct.cells_from_cuts`). Each cell's obligations (resolution 38 §6, items 1–4) are decided by a symbolic-and-interval replay wherever that replay decides them. Only what the replay leaves undecided is discharged by a written proof, read by two reviewers.
+2. **First build step.** The productions record how each point is made, so that an exact relation (a point on a line it was constructed on, an equality the construction makes) is decided symbolically, and strict relations are decided by intervals over the cell. Three things go with this:
+   - the cells bound m and a over rotation (row `masses`);
+   - check.py tests coverage of real-axis cells, which it does not do now;
+   - the record runs rule 8 and rule 11 on the certified bounds, not on the bank's one instance.
+   This is a change to kernel files. It is licensed by a decision citing this note once the note is adopted, and it is reviewed under the workflow correction.
+3. **Until a family's certificate passes,** its support stays outstanding and check.py reports it by name (rule 12), as now.
+4. **Declarations do not change.** `domain/families.json` keeps its boxes. No stage below Sample rewrites them (rows `scope_first`, `stored_domain`).
+
+### 8.6 What this does not settle
+
+- Whether s₁ holds for any family. That is the first build step's measurement, on the simplest instance first.
+- The proof format for what the replay leaves. It is written when the replay's undecided remainder is known.
+- Whether a declared box should be narrowed to {θ | P(θ)} for a family whose template fails somewhere in it. That is rule 12's restriction with the law conditioned, and it is a decision for that family when a certificate finds such a θ.
