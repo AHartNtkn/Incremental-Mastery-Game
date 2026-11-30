@@ -1,6 +1,6 @@
 # 106. Certifying real parameter boxes: similarity reduction and interval cells
 
-**Status:** research (Claude, 2026-11-30); proposed rule (§6), for review: §5 measured the interval replay of §3, which cannot decide exact incidences, so §3 is withdrawn and §6 replaces it. Governs: note 15 §7.18 rule 12 for families with real ranges; the resolution of problem 38 §6 cell format; a subject's certify stage. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-30); round 2, proposed rule (§7.5), for review. §§1–6 are round 1's record and are superseded by §7. Both round 1 reviews failed: A4 was not built by the construction, and a tie was adopted by declaration. §7 rebuilds A1–A4 with procedure/ask.py (draft docs/ask-drafts/real-box-certificates.json), which exits at A4 with the options separated, so there is no ask. Governs: note 15 §7.18 rule 12 for families with real ranges; content/euclid-book1/procedure/domain/families.json params; content/euclid-book1/procedure/tools/record.py supports. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 15 §7.18 rule 12 certifies a family over its
 declared parameter set Θ. When a family's parameters are real ranges
@@ -47,6 +47,8 @@ from existing text or needs the outside researchers (CLAUDE.md rule 2).
 
 ## 1. The options
 
+> **Superseded by §7 (round 2).** Kept as round 1's record; nothing in §§1–6 or in the question and inputs above is live.
+
 - **O0, status quo.** The supports stay outstanding. The 29 families
   are reported and never built.
 - **O1, interval cells.** Each cell is an axis box. Its proof is a
@@ -59,6 +61,8 @@ from existing text or needs the outside researchers (CLAUDE.md rule 2).
   enumerated.
 
 ## 2. What follows from the inputs
+
+> **Superseded by §7 (round 2).**
 
 **O3 fails rule 12's mass statement.** A grid has measure zero under the
 declared continuous law, so as a restriction of Θ it loses all its mass
@@ -105,6 +109,8 @@ reports the rest. So there is no ask. The rule follows.
 
 ## 3. Rule
 
+> **Superseded by §7 (round 2).** Withdrawn in round 1 already (§5).
+
 1. **Cells.** A family with real ranges is certified by explicit axis
    boxes in its declared parameters (check.py's hand-given partition,
    tested for disjointness and representatives). The boxes are made by
@@ -143,6 +149,8 @@ reports the rest. So there is no ask. The rule follows.
 
 ## 4. What this does not settle
 
+> **Superseded by §7 (round 2).**
+
 - Whether every production's numeric code can run on intervals
   unchanged. Any operation without an outward-rounded interval form
   makes the replay refuse; it never guesses. This is an engineering
@@ -154,6 +162,8 @@ reports the rest. So there is no ask. The rule follows.
   and the cells are in all 2n coordinates.
 
 ## 5. Measured: the interval replay does not decide exact incidences (2026-11-30)
+
+> **Superseded by §7 (round 2), with two corrections (round 1 review 2, F5).** The incidence test's tolerance is EPS = 1e-7, not 1e-9. An identically held relation is decided once its enclosure is narrower than the tolerance, so "however small the cell" below is false: the replay decides every comparison at a cell width of about 1e-11. That is a cost, about 3.6e13 cells for a full turn of the simplest family, not an impossibility.
 
 A prototype ran §3's replay: the family's real solver and every check,
 with each parameter an outward-rounded interval, `math` functions and
@@ -190,6 +200,8 @@ evaluated before any rule or ask:
 - **O0.** The status quo.
 
 ## 6. A4 again, and the rule
+
+> **Superseded by §7 (round 2).** Its A4 took a tie exit A4 does not have and chose O2 by tie-breakers no input supplies (round 1 reviews 1 and 2, F1).
 
 **What the stopped round 1 found, beyond §5** (readers A and B; nothing
 recorded):
@@ -254,3 +266,124 @@ ask, and this note decides on what remains:
 5. **The record** reads each passed proof's path into the family's
    support (`method` "cells", one cell, `proof` the file). check.py
    already requires the file to exist.
+
+## 7. Round 2: the construction, A1–A4
+
+Built with `procedure/ask.py` from A1, as both round 1 reviews asked (decision 2026-11-30 "A question a well-defined question can settle goes to the researchers"; note 105 adopted). A4 separates the options, so the construction stops there. There is no ask, and this note decides.
+
+### 7.1 Decision record (A1)
+
+**Decided:** the certificate form by which note 15 §7.18 rule 12 certifies the parameter support of a family whose declared parameters are real ranges. This also settles whether the first subject's 29 sampled families with outstanding supports can be certified.
+
+**Lands in:** `docs/theory/15-skill-structure-formulation.md`, `content/euclid-book1/procedure/tools/record.py`, `content/euclid-book1/procedure/domain/families.json`, `content/euclid-book1/TRANSLATE.md`.
+
+**Options:**
+- **O0.** No certificate. Each such family's support stays outstanding, and `check.py --stage translate` fails on it by name.
+- **O1.** Interval replay over cells of the real box, each cell decided by interval arithmetic on the productions as they are.
+- **O1′.** Exact relations decided symbolically and strict ones by intervals. This needs every incidence test to know how its point was made.
+- **O2.** One cell per family (the declared box), with a hand-written proof of resolution 38 §6 obligations 1–4, read by two reviewers.
+- **O12.** O1′ where it decides a family, and O2 for the rest.
+- **O3.** The family declares a finite parameter set, its stored instances, and rule 12 enumerates it. Every instance is replayed and checked by the stages that check a bank problem now.
+
+**Status quo:** O0.
+
+### 7.2 Inputs (A2)
+
+| Input | Kind | Value | Source |
+|---|---|---|---|
+| `rule12` | objective | Certify the whole declared parameter set Θ: enumerate a finite Θ; for an infinite Θ give finitely many cells covering Θ with a bidirectional replay correspondence per cell (resolution 38 §6 items 1–4). An incomplete search reports the uncovered cell as an outstanding obligation, and the family is not certified. A restricted Θ′ is a different declared scope, with its lost cases and mass recorded. | docs/theory/15-skill-structure-formulation.md §7.18 |
+| `obligations` | constraint | Each obligation is checked in a decidable language or discharged by a checked mathematical proof. For a finite Θ, enumerate it: exhaustive tables certify every compliant explicitly finite instance with total, inspectable primitives. | docs/theory/38-hands-on-task-resolution.md §6 |
+| `restriction` | constraint | A release on Θ′ is a different declared scope. Conditioning D on Θ′ needs D(Θ′) > 0, and an empty or zero-mass retained support cannot be sampled by that rule. | docs/theory/38-hands-on-task-resolution.md §6 |
+| `no_new_law_from_samples` | constraint | A translation of sampled instances never authorizes a different target distribution, an unproved family, or an edge inferred from two labels on one trace. | docs/theory/15-skill-structure-formulation.md §7.18 |
+| `computed` | constraint | A value the procedure determines is computed by its function. A check stays only as judgment and proof that no function can decide ("Construct, don't check"). | CLAUDE.md |
+| `detection` | constraint | A full theory review detects a defect with probability 0.199 to 0.507. Two independent reviewers read each round. | 2026-11-30. Two independent reviewers read each review round of a theory note (note 96, note 92 C2) |
+| `real_ranges` | constraint | A range marked real is the reals in [lo, hi]; it has no enumeration and is certified by cells. An unmarked range is the integers in it. A listed parameter is its values. | 2026-11-29. A declared range is integers unless marked real; real ranges are certified by half-open cells |
+| `scope` | model | Book I's parameters range over declared boxes, each narrower than the wording and recorded as restricted. The generator draws each range uniformly (`sweep.py`, `rnd.uniform`). | content/euclid-book1/DOMAIN.md |
+| `code` | model | The certified object is the productions and stages as they run: incidences tested with EPS = 1e-7, reach tests with 1e-9, coordinates rounded to 9 places. The frame is axis-aligned, so the places and m depend on rotation. | content/euclid-book1/procedure/productions.py |
+| `served` | operating point | Items are compiled from the bank's stored problems only, one per sampled family now (`bank_params.json`). No item is ever built at a θ the bank does not store. | interfaces/scripts/compile_items.ts |
+| `families` | operating point | 29 kept sampled families with real ranges, every support outstanding. 5 are refused under rule 7(d). 124 anchors are certified by enumeration over their one stored instance. | content/euclid-book1/procedure/translation.json |
+| `interval_cost` | parameter | An interval replay decides every comparison only at a cell width of about 1e-11: about 3.6e13 cells for a full turn of the simplest family. At width 1e-3, 412 comparisons are undecided. | docs/reviews/theory/106-real-box-certificates-review-2.md |
+| `anchor_precedent` | parameter | An anchor's Θ is its one stored, step-checked instance, certified by enumeration (`thetas` [{}]). | content/euclid-book1/procedure/tools/record.py |
+
+**Constraint search.** The components searched were note 15 §7.18 rule 12, `domain/families.json`, `tools/record.py`, `construct.param_domain` and check.py's translate supports. The terms searched in `docs/decisions.md` and `docs/principles.md` were: real, range, cells, certif, Θ, parameter, support, variet, generali, transfer, memoriz, fresh, instance, per family, uniform, proof, reviewer. No hit makes the continuous box mandatory, and none prices the variety of a family's figures. The hits on "variety" (principles §10) concern the world's visuals.
+
+### 7.3 Domain (A3)
+
+**Start states:** the build as it stands. That is the record after the translate stage, with every sampled family's support outstanding. The reachable states are those the pipeline's stages produce from the declarations and the bank.
+
+- **Simplest:** one kept sampled family of shape dimension 0 (rotation and scale only), with its one stored bank instance. Source: docs/reviews/theory/106-real-box-certificates-review-2.md.
+- **Operating point:** the 29 kept sampled families with real ranges, one stored bank instance each, as the record holds them. Source: content/euclid-book1/procedure/translation.json.
+
+### 7.4 Evaluation of every option (A4)
+
+| Option | Families certified (simplest instance; operating point) |
+|---|---|
+| O0 | 0 of 1; 0 of 29 |
+| O1 | 0 within any run the build can make: the simplest instance alone needs about 3.6e13 cells |
+| O1′ | between 0 and 29, never above; not evaluated (a kernel change comes first, and the bounds on m and a over rotation are not worked out) |
+| O2 | between 0 and 29, never above; each proof passes two reviewers whom a defect escapes with probability 0.24 to 0.64, and it covers exact geometry, not the code's tolerances |
+| O12 | between 0 and 29, never above; the better of O1′ and O2 family by family |
+| O3 | 1 of 1; 28 of 29 now and 29 of 29 once the item compiler compiles suppose steps (owed under every option), on the declared finite scope, with the old box's whole mass recorded as lost |
+
+**Free guarantee:** no option certifies more than the 29 kept families. Every option keeps the 5 refused families refused and the 124 anchors certified.
+
+**The objective's text.** Row `rule12` asks for a certificate of "the whole declared parameter set Θ". Its own words fix three things the comparison turns on.
+1. For a finite Θ the certificate is enumeration. Row `obligations` says "exhaustive tables certify every compliant explicitly finite instance with total, inspectable primitives".
+2. For an infinite Θ the certificate is cells, each with a proof checked "in a decidable language or ... a checked mathematical proof".
+3. Θ may be restricted: "a restricted Θ′ is a different declared scope", with its lost cases and mass recorded.
+
+The objective counts the families whose declared Θ is certified. It puts no price on a restriction beyond recording it. Row `restriction` refuses one use of a restriction: sampling the old law conditioned on a zero-mass Θ′. Row `no_new_law_from_samples` refuses one claim: that sampled instances certify a law other than the one declared.
+
+**O0** certifies 0. It is the status quo.
+
+**O1** is buildable but cannot be run. Row `interval_cost` measures it: every comparison is decided only at a cell width of about 1e-11, about 3.6e13 cells for a full turn of the simplest instance. Within any run the build can make, its value is 0 on the simplest instance and at the operating point.
+
+**O1′** lies between 0 and 29. Before any family is tried, every incidence test in the productions must carry how its point was made (row `code`). The evaluation also has to bound the evidence counts m and a over rotation, because the frame is axis-aligned. Neither part has been done, so its value at the operating point is not known.
+
+**O2** lies between 0 and 29. A proof is about exact geometry, but the certified object decides by tolerances (row `code`), so each proof also owes an error analysis of the code. A defect in a proof escapes both reviewers with probability between 0.493² ≈ 0.24 and 0.801² ≈ 0.64 (row `detection`). Row `computed` requires the checks that a function can decide to be computed. O2 proves them by hand.
+
+**O12** takes the better of O1′ and O2 family by family. It lies between 0 and 29.
+
+**O3.** Row `served` says no item is built at a θ the bank does not store: today that is one instance per family. O3 declares each family's Θ to be its stored instances. That is a finite Θ, so `rule12` certifies it by enumeration: each instance is replayed and checked by the stages that already check every bank problem.
+- All 29 instances pass the trace and translate stages now. All but one compile. That one waits on the item compiler's suppose step, which is outstanding for that family under every option, because each option's certificate includes the item's replay.
+- Its value is therefore 28 of 29 now, and 29 of 29 once the compiler compiles suppose steps. On the simplest instance it is 1 of 1. The same form certifies the 124 anchors (row `anchor_precedent`).
+- What it gives up is recorded. Under the old law (row `scope`, uniform on the box), the finite Θ has mass 0, so the old box's whole mass is the lost mass.
+- It meets row `restriction`, because nothing samples the old law conditioned on Θ′. The new law is uniform over the stored instances.
+- It meets row `no_new_law_from_samples`, because it claims nothing about the box. The record states that the scope is the stored instances, and the sweep stays evidence about the box only.
+
+**Comparison.** O3 attains the free guarantee's upper bound, less only what every option owes the compiler, with certainty and at once. O1′, O2 and O12 each attain at most that, and only in the states where every one of their family certificates succeeds. O0 and O1 attain 0.
+- So O3 weakly dominates every other option on the objective, in every state.
+- It strictly dominates in every state where one of those options fails a family.
+- Those states are not excluded: O2's proofs have a nonzero escape probability, and O1′'s bounds are not evaluated.
+
+The options are separated, and O3 is decided.
+
+The quantity on which O1′ or O2 could beat O3 is the lost mass of the old box. The objective records lost mass but does not rank by it. No input row prices it, and no constraint makes the box mandatory (see the search above). If a later decision makes the continuous box mandatory, that changes the objective, and this comparison restarts at A1.
+
+### 7.5 Rule
+
+1. **A sampled family's Θ is its stored instances.** Its parameter set is the finite set of the parameter values of its bank problems (`bank/<id>.json` `params`, after any snap).
+   - While the bank holds one problem per family, `domain/families.json` declares each parameter as `{"values": [v]}`, where v is the stored value. `construct.param_domain` then reads a finite Θ, and `construct.enumerated_support` lists it.
+   - The generator's box moves, unchanged, to the family's `box` key. The sweep and the stop grids read it, as evidence about the box only.
+2. **The record certifies by enumeration.** `tools/record.py` writes each such support with:
+   - `method` "enumerated";
+   - `thetas`, the enumerated support;
+   - `instances`, their number;
+   - `covers`, the stages that check each bank problem: the trace stage's step check, the types stage's languages and counts, and the item compiler's replay.
+
+   It refuses a family whose declared θ differs from a stored bank problem's params, and one with a declared θ that no bank problem stores. check.py's existing test of an enumerated support applies unchanged.
+3. **The loss is recorded.** Each such support records `restricted`: the old box, and its lost mass under the box's uniform law, which is 1.0 (a finite Θ is null under it).
+   - Nothing samples the box's law conditioned on Θ. The law is uniform over the stored instances.
+   - Rule 4's checks are already computed on the stored instances only (row `served`).
+4. **More than one instance per family** needs a declaration of a finite list of θ, which `construct.param_domain` does not read now (it reads products of listed axes). That declaration is owed when the bank first stores a second problem of one family. How many instances the bank stores per family is its own decision. The status quo is one.
+5. **What it supersedes.**
+   - `TRANSLATE.md` §4's "outstanding until each family's cell proofs exist".
+   - `record.py`'s outstanding support for sampled families.
+
+   A family whose per-instance checks have not all passed is not certified by this. Today that is the one whose problem waits on the compiler's suppose step: the item compiler's refusal stays that problem's outstanding obligation.
+
+### 7.6 What this does not settle
+
+- Whether a family's figures must range over a continuum. No input says so now. A decision that says so changes the objective and restarts this at A1.
+- How many instances per family the bank stores (rule 4).
+- Certificates for a subject that serves items at a θ the bank does not store. None does now (row `served`).
