@@ -1,5 +1,7 @@
 // A session runs one item in one mode. The mode changes only what happens
-// after a commit (brainstorm 07 §5): lessons refuse a wrong commit with the
+// after a commit (decision 2026-11-24 "Interfaces never perform a step that
+// is a skill", Consequences: "differing only in feedback after a move";
+// theory/110 2.5): lessons refuse a wrong commit with the
 // reason, tests keep it, guides accept only the directed move. What is
 // offered and what a move computes never depend on the mode (G2).
 
@@ -71,7 +73,7 @@ export class Session<S> {
   private frameStack: number[] = [0];
   private lastOnset: number;
   readonly guide?: Guide;
-  /** Set once a test is submitted: a test has exactly one submission (brainstorm 07 §5). */
+  /** Set once a test is submitted: a test has exactly one submission (theory/110 3e). */
   submitted?: Verdict;
   /** Commits refused so far (lesson and guide modes). */
   refused = 0;

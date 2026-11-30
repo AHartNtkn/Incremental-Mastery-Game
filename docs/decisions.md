@@ -3695,3 +3695,15 @@ Residual (W9): two entries with the same heading appended on both sides are both
 **Governs:** interfaces/src/engine/compile.ts (TemplateKit.goal); interfaces/scripts/compile_items.ts (the prompt)
 
 **Licenses:** `interfaces/src/engine/compile.ts`, `interfaces/scripts/compile_items.ts`
+
+## 2026-11-30. The session cites the 2026-11-24 decision for what differs by mode, not brainstorm 07 §5
+
+**Who:** Claude (session builder)
+
+**What.** session.ts's header and the comment on a test's one submission cite the decision 2026-11-24 "Interfaces never perform a step that is a skill" (Consequences) and theory/110 (2.5, 3e) in place of brainstorm 07 §5. procedure/owners.json's session entry governs by the same decision, note 44 item 4, theory/68 and theory/110 (in review). Comments and the owners entry only; no behaviour changes.
+
+**Why.** No decision adopts brainstorm 07 §5, and the 2026-11-24 decision that adopts note 25 points to brainstorm 07 §9 (note 68's question, struck 2026-11-30; theory/110 2.5). The citations pointed at an unadopted text (reviews 9, 10, 11 and 12 of theory/110, handed on).
+
+**Governs:** interfaces/src/engine/session.ts (comments); procedure/owners.json (session entry)
+
+**Licenses:** `interfaces/src/engine/session.ts`
