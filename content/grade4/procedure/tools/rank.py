@@ -156,8 +156,7 @@ def main():
         rec = {"family": fid, **how,
                "rank": {k: CE.floor6(least[k]) for k in sorted(least) if least[k] is not None and least[k] <= 1},
                "outside_R_T": {k: sorted(set(json.loads((CERTS / f"{fid}.json").read_text())["responses"][k]) - R[k.split("|")[0]])[:20]
-                               for k in keys},
-               "seconds": round(time.time() - t0, 1)}
+                               for k in keys}}
         fails = how.get("failures") or []
         bad += [f"{fid}: {w}" for w in fails]
         if fails:
@@ -166,7 +165,7 @@ def main():
             out.write_text(json.dumps({**rec, "failures": fails}, indent=1, default=str) + "\n")
         else:
             resume.write_json(out, rec)
-        print(f"{fid:28} {', '.join(f'{k} {v}' for k, v in rec['rank'].items())}  {rec['seconds']}s", flush=True)
+        print(f"{fid:28} {', '.join(f'{k} {v}' for k, v in rec['rank'].items())}  {time.time() - t0:.1f}s", flush=True)
     stale = sorted(p.stem for p in OUT.glob("*.json") if p.stem not in tg) if OUT.exists() else []
     for s in stale:
         (OUT / f"{s}.json").unlink()

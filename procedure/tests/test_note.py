@@ -22,7 +22,6 @@ Next free number: **3**
 
 | Note | Kind | Status | Governs |
 |---|---|---|---|
-| [1](1-a.md) | Reference | Done | a |
 """
 
 
@@ -78,6 +77,12 @@ class NoteTest(unittest.TestCase):
         self.assertIn("5-stray.md has no row", errs)
         self.assertIn("number 1 is used by", errs)
         self.assertIn("not above the highest note, 5", errs)
+
+    def test_verify_finds_a_note_with_two_rows(self):
+        idx = self.th / "README.md"
+        idx.write_text(idx.read_text().replace("| [1](1-a.md) | Reference | Done | a |\n",
+                                               "| [1](1-a.md) | Reference | Done | a |\n| [1](1-a.md) | Reference | Superseded | a |\n"))
+        self.assertIn("notes: 1-a.md has 2 rows in docs/theory/README.md", " ".join(verify.theory_findings(self.root)))
 
 
 if __name__ == "__main__":

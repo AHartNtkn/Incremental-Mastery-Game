@@ -262,30 +262,13 @@ before step 5 (the pipeline's `check` and `check-translate` stages).
 `python3 procedure/verify.py` shows whether what is stored is what the
 declared tools made; `--full` rebuilds in a clean export and compares.
 
-## Status of the work (keep this current)
+## Status of the work
 
 The state of every pipeline and tool is generated in
 [`docs/status.md`](docs/status.md) (`python3 procedure/pipeline.py status`
-prints it; note 87 R6); the prose below is kept by hand.
-
-- **Grade 4:** the earlier DAG was deleted on 2026-11-25 for skipping
-  procedure P. The restart has its domain plan (`content/grade4/DOMAIN.md`);
-  the bank is pending; its tasks are built by note 15 §7.18.
-- **Euclid Book I:** restarting under P. The old build is blocked (its
-  traces are unit-id lists), so its builders refuse to run and gates P and
-  G10 fail. The domain is stored and its editions examined
-  (`content/euclid-book1/DOMAIN.md`, note 50); 34 bank problems have
-  stored, step-checked worked solutions in `content/euclid-book1/procedure/`,
-  and complete menus of rival results at every inference step (notes 54,
-  57–65) (trace review 16 accepted every worked solution on its declared question; review 14's box findings are applied as input to the translate stage's certification, note 83), split and
-  anchor.
-- **Game:** runs its built-in stub until a DAG produced by P exists.
-- **Tools (note 66):** both subjects' traces have recorded provenance
-  (`pipeline.py status`); grade 4's translation stages have not yet run
-  through the pipeline, and the interface and DAG stages have no tool yet
-  (note 66 §6).
-- **Research:** resolutions for problems 38 and 41–44 are in the
-  [theory index](docs/theory/README.md).
+prints it; note 87 R6). No status is kept by hand here or in `README.md`,
+so the two cannot drift apart (decision 2026-11-30 "Packages are
+installed, not tracked, and CI is split by cost").
 
 ## Repo conventions
 
@@ -300,6 +283,14 @@ prints it; note 87 R6); the prose below is kept by hand.
 - Record decisions with `python3 procedure/decide.py add` (date, who
   decided, what, why; `--supersedes <file#heading>` writes the banner on
   the old text). Edit an entry's body by hand if needed; its heading stays.
+- Commit subjects are at most 72 characters; the detail (a review's
+  findings, the counts) goes in the body after a blank line. The
+  `commit-msg` hook refuses a longer subject.
+- `procedure/env-setup.sh` sets `pull.rebase` and installs the game's and
+  the interfaces' npm packages; `node_modules/` is never tracked. CI
+  (`.github/workflows/verify.yml`) runs the fast gate and the unit tests
+  on pushes that touch more than `*.md` and `*.png`; the full rebuild
+  runs weekly or on demand. A red CI run is reported, not pushed past.
 - The project folder (`/mnt/project-files/`) holds snapshots of documents
   as sent to researchers. The repo is canonical; brief from the repo.
 - Other threads work in this repo at the same time: pull before you

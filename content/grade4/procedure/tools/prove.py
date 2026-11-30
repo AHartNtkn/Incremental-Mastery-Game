@@ -418,7 +418,6 @@ def representatives(fid, kw, k=SAMPLE, seed=0):
 
 def prove(fid):
     spec = PROOFS[fid]
-    t0 = time.time()
     proof = PROC.parent / "proofs" / f"{fid}.md"
     if not proof.exists():
         raise SystemExit(f"{fid}: no proof at {proof}")
@@ -556,8 +555,7 @@ def prove(fid):
            "check_inputs": {k: [json.loads(x) for x in sorted(v)] for k, v in sorted(chk_in.items())},
            # the proof's stated chart (note 79 §2.2), checked by the replays above
            "chart": ({"keys": kind, "given_rows": sc["given_rows"], "columns": sc["columns"], "rows": dict(sorted(sc["rows"].items())),
-                      "cells": dict(sorted(sc["cells"].items()))} if sc["rows"] or sc["given_rows"] else None),
-           "seconds": round(time.time() - t0, 1)}
+                      "cells": dict(sorted(sc["cells"].items()))} if sc["rows"] or sc["given_rows"] else None)}
     OUT.mkdir(exist_ok=True)
     (OUT / f"{fid}.json").write_text(json.dumps(rec, indent=1, default=str) + "\n")
     return rec
@@ -571,8 +569,9 @@ def main(argv):
     if bad:
         raise SystemExit(1)
     for fid in argv or sorted(PROOFS):
+        t0 = time.time()         # printed, never stored (the certificate is a function of its inputs)
         rec = prove(fid)
-        print(f"{fid:20} {len(rec['cells'])} cells  {rec['instances']} replays  {rec['failures']} failed  {rec['seconds']}s")
+        print(f"{fid:20} {len(rec['cells'])} cells  {rec['instances']} replays  {rec['failures']} failed  {time.time() - t0:.1f}s")
         for f in rec["failed"]:
             print("   ", f)
 

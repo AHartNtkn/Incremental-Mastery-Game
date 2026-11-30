@@ -13,9 +13,9 @@ Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
 
 Tools (procedure/owners.json):
 
-- `pipeline`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `pipeline`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/pipeline-review-21.md): ['.github/workflows/verify.yml', 'procedure/coverage.json', 'procedure/env-setup.sh'].
 - `ask-builder`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `theory-notes`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `theory-notes`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/theory-notes-review-2.md): ['procedure/tests/test_note.py'].
 - `decisions`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `procedure-p`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `grade4-tools`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/grade4-tools-review-2.md): ['content/grade4/procedure/pipeline.json', 'content/grade4/procedure/productions.py', 'content/grade4/procedure/tools/bindings.py'].

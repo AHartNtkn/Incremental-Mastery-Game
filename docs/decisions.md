@@ -3324,3 +3324,26 @@ objective has a source.
 **Governs:** content/euclid-book1/procedure/pipeline.json stage translate; content/euclid-book1/procedure/tools/record.py
 
 **Licenses:** `content/euclid-book1/procedure/pipeline.json`
+
+## 2026-11-30. Packages are installed, not tracked, and CI is split by cost
+
+**Who:** Claude (thread Fix repo hygiene and CI), from Anthony's audit of 2026-11-30
+
+**What.** Repository hygiene, measured on main at ccaf1607 (2026-11-30) against an outside audit Anthony shared:
+
+1. **Packages are installed, not tracked.** `interfaces/node_modules/` (3,866 of 5,408 tracked files, committed in ba6c1512) leaves the index; `.gitignore` covers `node_modules/`, `dist/`, `coverage/`, `.venv/`, `.pytest_cache/`, `*.log`, `.env*`, `.DS_Store`. `procedure/env-setup.sh` runs `npm ci` for `interfaces/` and `game/` (a clean clone could not run the game's tests: `vitest: not found`) and sets `pull.rebase true`. With the packages untracked, `git_gate.py`'s `checkout-index` no longer copies them on every commit and push, and `verify.export_head` links `node_modules` instead of copying it (the tracked files sorted before `package.json`, so the link was never made).
+2. **CI is split by cost.** `.github/workflows/verify.yml`: job `check` on pushes to main that touch more than `*.md`/`*.png` runs the verifier from before the push with `--commit` (unchanged), `pytest procedure/tests game/tools`, and the typecheck and Vitest suites of `interfaces/` and `game/`, with npm caching and `concurrency` cancelling superseded runs. Job `full` (`verify.py --full`, Julia, both packages) runs weekly and on `workflow_dispatch`, timeout 300 minutes.
+3. **Certificates hold no run time.** `content/grade4/procedure/tools/certify.py`, `prove.py` and `rank.py` print the elapsed seconds and no longer store them; `grade4/certify` drops `"reproducible": false`.
+4. **One row per note.** `verify.theory_findings` reports a note linked as the first cell of two index rows; the duplicate rows of notes 71 and 72 (the ones contradicting the notes' own status lines) are removed.
+5. **The kernel's classes name existing files once.** `interfaces/scripts/gates.ts` (deleted with the legacy build) and four files already under `interfaces/src/engine/*.ts` leave the procedure class. `procedure/coverage.json` adds the root `interfaces/scripts/`; the six unreferenced `interfaces/scripts/e2e-*.cjs` scripts of the deleted Book I interface are removed.
+6. **Short commit subjects.** `procedure/githooks/commit-msg` (`git_gate.py msg`) refuses a subject over 72 characters except `Merge `/`Revert `; detail goes in the body.
+7. **No hand-kept status.** CLAUDE.md "Status of the work" and README.md "Status" point to the generated `docs/status.md`.
+8. **A licence may name a file without an extension.** `verify.names_files` accepted only names with an extension even for a plain path, against its own docstring ("a path, or a glob ..."), so no entry could license a git hook; a plain path now names its file, and globs still need an extension.
+
+**Why.** Measured (W1): 725 CI runs, every one since 2026-11-26 20:16 UTC failing in about 3 seconds with no steps ("recent account payments have failed or your spending limit needs to be increased"); the last green run, 45872128355, took 30 minutes for one push, with no concurrency limit, no path filter and no caching, at about 185 pushes a day. In the last 65 non-merge commits, 51 touch only `*.md`, `*.png` or reviews. Green CI ran none of the 217 Python tests or 148 Vitest tests. The certificates' stored `seconds` sum to 2.9 hours of run time, which is also why `--full` cannot run per push. README.md and CLAUDE.md status prose contradicted `docs/status.md` (grade 4 "bank pending", "translation stages not run"). Docs index rows for notes 71 and 72 appeared twice with conflicting statuses (introduced around 25c540b7) and `theory_findings` collected links into a set. Average commit subject 316 characters over the last 71 commits.
+
+Residuals (W9): a push changing only `*.md`/`*.png` is judged by the pre-push hook alone, so a clone without hooks can push a broken theory index or decisions.md that CI sees only at the next code push (whose `--commit` run reads the whole tree). `--no-verify` skips the subject check. The stored grade 4 certificates and rank records still carry `seconds` until the stale `grade4/certify` and `grade4/rank` stages are next run (owner: grade4-tools builder); `--full` reports them until then. CI cannot run until the account's Actions billing is fixed. History is not rewritten: the 94 MB of packages stay in past commits.
+
+**Governs:** repository hygiene; .github/workflows/verify.yml; procedure/env-setup.sh; commit messages
+
+**Licenses:** `.github/workflows/verify.yml`, `procedure/env-setup.sh`, `procedure/verify.py`, `procedure/coverage.json`, `procedure/hooks/git_gate.py`, `procedure/githooks/commit-msg`, `procedure/tests/test_note.py`, `procedure/tests/test_git_gate.py`, `content/grade4/procedure/pipeline.json`

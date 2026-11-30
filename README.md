@@ -32,9 +32,9 @@ rules, and which documents govern which task.
 
 | Path | What it holds |
 | --- | --- |
-| [`content/grade4/`](content/grade4/) | The 4th-grade restart: the domain plan (`DOMAIN.md`). The bank will use the [task construction from note 38](docs/theory/38-hands-on-task-resolution.md). |
-| [`content/euclid-book1/`](content/euclid-book1/) | Book I DAG work, **blocked**: not produced by procedure P; must be rebuilt under note 15 §7.16. Subject content: Anthony does not read it. |
-| [`interfaces/`](interfaces/) | The teaching-interface engine, subject kits, skill modules and the gate suite (gates P, G1–G10). |
+| [`content/grade4/`](content/grade4/) | The 4th-grade subject under procedure P: domain plan (`DOMAIN.md`), bank, traces and translation. Tasks follow the [task construction from note 38](docs/theory/38-hands-on-task-resolution.md). |
+| [`content/euclid-book1/`](content/euclid-book1/) | Book I under procedure P (note 15 §7.16). Subject content: Anthony does not read it. |
+| [`interfaces/`](interfaces/) | The teaching-interface engine, subject kits, item compiler and the gate suite (`npm run gates`). |
 | [`game/`](game/) | The playable dev prototype: town, harvest economy, day planner, lessons and reviews on the interfaces engine. Runs a built-in stub until a DAG produced by P exists. |
 | [`sim/`](sim/) | Simulators behind the scheduler and economy notes, with raw results. |
 | [`prototypes/dragging/`](prototypes/dragging/) | Five early drag-based skill-test sketches for brainstorm 06. Not the real interfaces. |
@@ -51,9 +51,7 @@ rules, and which documents govern which task.
 
 ## Status
 
-The scheduler and the economy's core rules are settled and built in
-`game/`. Skill content is being rebuilt under procedure P: the 4th-grade
-DAG was deleted on 2026-11-25 and restarts from its domain sample; Book I
-is blocked until rebuilt. The [theory index](docs/theory/README.md) links the
-resolutions on hands-on tasks, learned-unit value, pass rules, the base and
-standard durations (notes 38 and 41–44).
+Generated in [`docs/status.md`](docs/status.md) (`python3 procedure/pipeline.py
+status`): where every subject's pipeline and every tool stands. The game runs
+a built-in stub until a DAG produced by procedure P exists.
+

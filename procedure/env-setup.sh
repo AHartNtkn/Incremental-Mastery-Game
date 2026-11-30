@@ -4,11 +4,17 @@
 #   if [ -f Incremental-Mastery-Game/procedure/env-setup.sh ]; then bash Incremental-Mastery-Game/procedure/env-setup.sh; fi
 # 1. core.hooksPath -> procedure/githooks: the commit, merge and push gates run from the first commit,
 #    not only after some procedure tool has installed them.
+#    pull.rebase: a pull before a push replays this clone's commits on origin/main instead of adding an
+#    empty merge commit (decision 2026-11-30 "Packages are installed, not tracked, and CI is split by cost").
 # 2. The edit guard (procedure/hooks/protect.py) in the user's Claude settings: the repo's own
 #    .claude/settings.json loads only in sessions started inside the repo, and threads start above it.
+# 3. The game's and the interfaces' npm packages, from their lock files: node_modules is not tracked
+#    (decision 2026-11-30 "Packages are installed, not tracked, and CI is split by cost"), and the interfaces, gates and game
+#    stages and both test suites need them.
 set -e
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 git -C "$ROOT" config core.hooksPath procedure/githooks
+git -C "$ROOT" config pull.rebase true
 mkdir -p "$HOME/.claude"
 python3 - "$ROOT/procedure/hooks/protect.py" "$HOME/.claude/settings.json" <<'PY'
 import json, os, sys
@@ -21,3 +27,10 @@ if h not in pre:
     pre.append(h)
 json.dump(s, open(f, "w"), indent=2)
 PY
+if command -v npm >/dev/null; then
+  for d in interfaces game; do
+    npm ci --prefix "$ROOT/$d" --no-audit --no-fund --loglevel=error
+  done
+else
+  echo "env-setup: npm not found; the interfaces' and game's packages are not installed" >&2
+fi

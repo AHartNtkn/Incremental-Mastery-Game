@@ -6,11 +6,6 @@
    "procedure/hooks/*.py",
    "procedure/tests/*.py",
    ".claude/settings.json",
-   "interfaces/src/engine/compile.ts",
-   "interfaces/src/engine/gates.ts",
-   "interfaces/src/engine/conformance.ts",
-   "interfaces/src/engine/presentation.ts",
-   "interfaces/scripts/gates.ts",
    "procedure/pipelines.json",
    "procedure/coverage.json",
    "procedure/githooks/*",
@@ -27,7 +22,7 @@
    "game/tools/*.py"
   ]
  },
- "classes_because": "2026-11-26. A problem is a written anchor exactly when its family is outside the domain support; the session setup is kernel",
+ "classes_because": "2026-11-30. Packages are installed, not tracked, and CI is split by cost",
  "files": {
   ".claude/settings.json": {
    "because": "2026-11-26. Tools are the only write path (note 66)",
@@ -36,10 +31,10 @@
    "sha256": "533903b4081769b938429233bec05c1b6b39403137310a473383dee73729ba97"
   },
   ".github/workflows/verify.yml": {
-   "because": "2026-11-26. CI pins Julia 1.10.14, which runs on the runner and reproduces the transcripts",
-   "blessed": "2026-11-26T15:31:22Z",
+   "because": "2026-11-30. Packages are installed, not tracked, and CI is split by cost",
+   "blessed": "2026-11-30T17:40:52Z",
    "class": "procedure",
-   "sha256": "45e09c482301faf903b0356ad33bc0608b77a15473656e51ee2b03225423913e"
+   "sha256": "30efbdeaa40ccc1166bc0679809ddc8b61421afd9fad6ee511e2ddb9a09b9eb7"
   },
   "content/euclid-book1/procedure/pipeline.json": {
    "because": "2026-11-30. Book I record stage: tools/record.py writes translation.json, with supports outstanding until cell proofs exist",
@@ -54,10 +49,10 @@
    "sha256": "980b47d307f4cba454bbb5dde9852fb47ad22c2ccaebec8470ddd880f2c8a742"
   },
   "content/grade4/procedure/pipeline.json": {
-   "because": "2026-11-30. Grade 4's record is its own tool, writes rule 8's e as min_evidence, and refuses a record without a selection",
-   "blessed": "2026-11-30T07:34:01Z",
+   "because": "2026-11-30. Packages are installed, not tracked, and CI is split by cost",
+   "blessed": "2026-11-30T17:40:52Z",
    "class": "subject",
-   "sha256": "af9f8ba4a87bafd33162e5cac6ba7c9522e2dffd2a19f1001f9faffb17fd242b"
+   "sha256": "137dd86b857040a702f1e4e8cb227534062ba87eff4db5a06792d3f52c171680"
   },
   "content/grade4/procedure/productions.py": {
    "because": "2026-11-30. Grade 4 counts a check type's accepted field responses over the whole field, from stated accepted runs",
@@ -228,10 +223,10 @@
    "sha256": "5bacde97f43b6fc2742c96aa539b3b0e3cb216fd27dedfd09a97b98d5f6a857d"
   },
   "procedure/coverage.json": {
-   "because": "2026-11-26. Book I: the frozen legacy interface code is removed",
-   "blessed": "2026-11-26T16:10:10Z",
+   "because": "2026-11-30. Packages are installed, not tracked, and CI is split by cost",
+   "blessed": "2026-11-30T17:40:52Z",
    "class": "procedure",
-   "sha256": "60903b1e6491ff7b71f471273429220eccdcd6e69f1fedb72c681e6179a792d1"
+   "sha256": "96b361fe0e29e84c5f6a9f2a2625966d2b24f2bd813732e198244fe929fdf9b2"
   },
   "procedure/dag.py": {
    "because": "2026-11-26. dag.py refuses a graph that drops or renames an id a saved town uses, unless a fresh start is declared (rule 15; note 67 C12)",
@@ -252,10 +247,10 @@
    "sha256": "4018385df8cac36044aa71e47a6c1749628d3b9c76d9aa9535099b85c3cc1d52"
   },
   "procedure/env-setup.sh": {
-   "because": "2026-11-26. A problem is a written anchor exactly when its family is outside the domain support; the session setup is kernel",
-   "blessed": "2026-11-26T16:45:19Z",
+   "because": "2026-11-30. Packages are installed, not tracked, and CI is split by cost",
+   "blessed": "2026-11-30T17:40:52Z",
    "class": "procedure",
-   "sha256": "0e7585c6db22320f49059fce6a9327b87efc5742a16439bcb03f505bb14554a1"
+   "sha256": "7375827087aa12564b66f31553afb3063b6e9b2c08472cce976ebf3fc72b4804"
   },
   "procedure/githooks/post-commit": {
    "because": "2026-11-26. Tool reviews 1 answered: git hooks are the commit gate; blessings name their licence; asks can be built",
@@ -378,10 +373,10 @@
    "sha256": "a7d4d785f54552eaa43802d98a1fff71f04bc47881b0973326100262c08314b3"
   },
   "procedure/tests/test_note.py": {
-   "because": "2026-11-26. Notes, decisions, coverage, tool reviews, grades and status are written by tools (sweep T5, T6, T9-T12)",
-   "blessed": "2026-11-26T14:33:08Z",
+   "because": "2026-11-30. Packages are installed, not tracked, and CI is split by cost",
+   "blessed": "2026-11-30T17:40:52Z",
    "class": "procedure",
-   "sha256": "1e834542f7a2e71935d505f51c6fcde3979e65c70d36dfeeaf3c9e05fec2d96a"
+   "sha256": "7c78d73085dca88330ce5a6e46606b58cea4bf83de29de3ef874dfd80c9c5aa1"
   },
   "procedure/tests/test_pipeline.py": {
    "because": "2026-11-30. Long stages keep finished units and do not lock the tree (note 93)",
@@ -396,10 +391,10 @@
    "sha256": "da861ecdb2001c1bd3f8df8012b10aa0149b4a625e5650e371712d9ab1838fce"
   },
   "procedure/verify.py": {
-   "because": "2026-11-26. The look's image checks warn, and the status block leaves CLAUDE.md",
-   "blessed": "2026-11-26T23:02:50Z",
+   "because": "2026-11-30. Packages are installed, not tracked, and CI is split by cost",
+   "blessed": "2026-11-30T17:41:08Z",
    "class": "procedure",
-   "sha256": "36ac698ba1e17efc1fc74356b728f5410fb971050354e9299f36ba97fd10f4b3"
+   "sha256": "25107dc9930e3942caefb0f8ef615652a11ec73250130f7dbd3c1cee2ebd2c65"
   }
  }
 }

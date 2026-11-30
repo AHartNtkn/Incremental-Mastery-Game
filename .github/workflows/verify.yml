@@ -1,17 +1,34 @@
-# The gate that does not depend on a clone's hooks (tool review 2 of pipeline, R1; note 66 §4).
-# Every push to main is verified twice:
-#   1. with the verifier as it was before the push, --commit against the commit before the push
-#      (the same judgment as procedure/githooks/pre-push, for pushes made where no hook ran);
-#   2. with procedure/verify.py --full: every recorded stage rebuilt in a clean export and compared.
+# The gate that does not depend on a clone's hooks (tool review 2 of pipeline, R1; note 66 §4), split
+# by cost (decision 2026-11-30 "Packages are installed, not tracked, and CI is split by cost").
+#   check (every push to main that touches more than prose and screenshots; ~3 min):
+#     1. the verifier as it was before the push, --commit against the commit before the push
+#        (the same judgment as procedure/githooks/pre-push, for pushes made where no hook ran);
+#     2. the unit tests (procedure/tests, game/tools) and the game's and interfaces' typecheck and tests.
+#   full (weekly and on demand): procedure/verify.py --full, every recorded stage rebuilt in a clean
+#     export and compared. It runs grade 4's certify stage (about 3 h of recorded run time), which is
+#     why it is not run per push.
 # A failure marks the pushed commit red; it cannot unpush it (residual, stated in decisions.md).
+# Residual: a push that changes only *.md files or *.png screenshots is judged by the pre-push hook
+# alone; a clone without hooks can push a broken theory index or decisions.md and CI does not see it
+# until the next code push, whose --commit run reads the whole tree.
 name: verify
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "**/*.md"
+      - "**/*.png"
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+concurrency:
+  group: verify-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  verify:
+  check:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,11 +39,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - uses: julia-actions/setup-julia@v2
-        with:
-          version: "1.10.14"   # the patch CI run 17 rebuilt every research transcript with (decisions.md)
-      - name: Install the interfaces' packages (the interfaces and gates stages run npm)
-        run: npm ci --prefix interfaces
+          cache: npm
+          cache-dependency-path: |
+            interfaces/package-lock.json
+            game/package-lock.json
+      - name: Install packages
+        run: |
+          npm ci --prefix interfaces --no-audit --no-fund
+          npm ci --prefix game --no-audit --no-fund
+          python3 -m pip install --quiet pytest
+          git config --global user.name ci && git config --global user.email ci@localhost
       - name: Verify the push with the verifier from before it
         env:
           BEFORE: ${{ github.event.before }}
@@ -37,6 +59,38 @@ jobs:
           else
             VERIFY_BASE="HEAD^" python3 procedure/verify.py --commit
           fi
+      - name: Unit tests (procedure, game tools)
+        run: python3 -m pytest -q procedure/tests game/tools
+      - name: Interfaces typecheck and tests
+        run: npm --prefix interfaces run typecheck && npm --prefix interfaces test
+      - name: Game typecheck and tests
+        run: npm --prefix game run typecheck && npm --prefix game test
+  full:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: |
+            interfaces/package-lock.json
+            game/package-lock.json
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.10.14"   # the patch CI run 17 rebuilt every research transcript with (decisions.md)
+      - uses: julia-actions/cache@v2
+      - name: Install packages (the interfaces, gates and game stages run npm and npx tsx)
+        run: |
+          npm ci --prefix interfaces --no-audit --no-fund
+          npm ci --prefix game --no-audit --no-fund
       - name: Rebuild every recorded stage in a clean export and compare
         env:
           VERIFY_REQUIRE_ALL: "1"   # here a stage that cannot be rebuilt is an error, not a warning

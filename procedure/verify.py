@@ -216,6 +216,8 @@ def names_files(g):
     an extension (procedure/*.py, content/*/procedure/pipeline.json; not **, procedure/* or *).
     Tool review 2 of pipeline, R2."""
     d, _, name = g.rpartition("/")
+    if "*" not in g and "?" not in g and "[" not in g:
+        return bool(d) and bool(name)      # a path names its file, with or without an extension (git hooks have none)
     return "**" not in g and bool(d) and bool(re.search(r"\.[A-Za-z0-9]+$", name)) and name.replace("*", "") not in ("", ".")
 
 
@@ -337,6 +339,11 @@ def theory_findings(root=ROOT):
     m = re.search(r"Next free number: \*\*(\d+)\*\*", idx)
     errs = [] if m else ["notes: docs/theory/README.md has no 'Next free number: **N**'"]
     rows = set(re.findall(r"\]\(([0-9][^)/#]*\.md)\)", idx))
+    # a note's own row is the table row whose first cell links it; two such rows are two live versions
+    # (decision 2026-11-30 "Packages are installed, not tracked, and CI is split by cost": 71 and 72 had one each, unseen by the set above)
+    own = re.findall(r"^\| \[[0-9]+\]\(([0-9][^)/#]*\.md)\)", idx, re.M)
+    errs += [f"notes: {f} has {own.count(f)} rows in docs/theory/README.md; keep the one that agrees with the note"
+             for f in sorted(set(own)) if own.count(f) > 1]
     by = {}
     for f in th.glob("[0-9]*.md"):
         by.setdefault(int(f.name.split("-")[0]), []).append(f.name)

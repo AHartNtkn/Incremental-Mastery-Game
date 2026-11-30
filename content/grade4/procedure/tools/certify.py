@@ -310,7 +310,6 @@ def chunks(it, n):
 
 def certify(fid, procs=4, limit=LIMIT, dedupe=True):
     cls = C.FAMILIES[fid]
-    t0 = time.time()
     for kw in grid(cls):            # refuse before solving anything when the support is too large
         for _ in support(cls.draw, kw, limit):
             pass
@@ -365,7 +364,7 @@ def certify(fid, procs=4, limit=LIMIT, dedupe=True):
            # decision "Column digits are committed at their chart cell; ...")
            "chart": tally.derive(),
            "bank": {"problems": len(bank), "covered": len(seen_bank)},
-           "ranges": {"declared": cls.ranges, "found": found, "differ": off}, "seconds": round(time.time() - t0, 1)}
+           "ranges": {"declared": cls.ranges, "found": found, "differ": off}}
     resume.write_json(OUT / f"{fid}.json", rec)
     return rec
 
@@ -395,8 +394,9 @@ def main(argv):
             print(f"{fid:28} kept from an earlier run with the same inputs", flush=True)
             continue
         try:
+            t0 = time.time()     # the run time is printed, never stored: the certificate is a function of its inputs
             rec = certify(fid, limit=limit if given else LARGER.get(fid, limit), dedupe=dedupe)
-            print(f"{fid:28} {rec['instances']:>9} instances  {rec['failures']} failed  {rec['seconds']}s", flush=True)
+            print(f"{fid:28} {rec['instances']:>9} instances  {rec['failures']} failed  {time.time() - t0:.1f}s", flush=True)
         except TooBig as e:
             print(f"{fid:28} support beyond {limit:,} choice paths: symbolic proof", flush=True)
 
