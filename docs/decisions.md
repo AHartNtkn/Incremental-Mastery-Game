@@ -3078,3 +3078,13 @@ objective has a source.
 **Governs:** procedure/pipeline.py run; procedure/verify.py stage_state; unit-by-unit stage tools
 
 **Licenses:** `procedure/pipeline.py`, `procedure/verify.py`, `procedure/resume.py`, `procedure/tests/test_pipeline.py`
+
+## 2026-11-30. Reviews run until clean (note 92 C1, status quo kept)
+
+**Who:** Claude, by derivation at the measured operating point (note 92 §4.2)
+
+**What.** Note 92's decision C1 (when a review stops) is settled by derivation at the measured operating point (research-asks.md A4, second exit; no ask): the status quo stands, and a review re-reads the whole artefact until a round reports nothing. At the measured point (note 92 §4.2: about 0.5 non-defects per review, detection d ≈ 0.9, ι ≈ 0.5–0.58 defects introduced per defect fixed) re-review until clean has the highest rate of correct accepted work for every production time in range, and capping rounds accepts the defects that fixes make. The review tail's cost comes from how fixes are made, which note 92 opens as decision C9.
+
+**Why.** Measured: M1 (793 findings judged by W1; `docs/theory/92-measurements/m1.py`) and M3 (7 defects found after a pass). 88% of theory findings are defects, and from round 3 on nearly all were introduced by the previous fix, so later rounds catch real defects rather than reviewer noise.
+
+**Governs:** docs/workflow-correction.md W8; procedure/pipeline.py review, review-tool

@@ -159,9 +159,10 @@ measurement M1 that separates λ from ι comes first.
 
 | Id | Input | Why it is needed | How it is measured | Status |
 |---|---|---|---|---|
-| M1 | For each finding in the stored theory, trace and tool reviews: was it a defect (W1, note 87 R1), and was the defect present at the first review or introduced by a fix | Separates λ, d and ι (I3); without it no review ask has a finite answer at the operating point. Also attributes each defect to the commit that introduced it and whether that commit's author built the tool (C4) | Read each finding against the reviewed revision and the fix commit; one row per finding | To commission |
+| M1 | For each finding in the stored theory, trace and tool reviews: was it a defect (W1, note 87 R1), and was the defect present at the first review or introduced by a fix | Separates λ, d and ι (I3); without it no review ask has a finite answer at the operating point. Also attributes each defect to the commit that introduced it and whether that commit's author built the tool (C4) | Read each finding against the reviewed revision and the fix commit; one row per finding | Measured at 2c5d65e6: [`92-measurements/m1-findings.csv`](92-measurements/m1-findings.csv), summary printed by `python3 docs/theory/92-measurements/m1.py` (§4.2) |
 | M2 | t_p, t_r and t_f for each artefact kind (theory note, trace bank, tool change) | The time terms of I1 | Session event times of the producing and reviewing threads, and commit times | Theory-note t_r and t_f measured above; t_p and the other kinds open |
-| M3 | I4: the time an accepted defect costs later, and how often a later stage finds one | The value of a defect against review time in I1 | Defects found after a pass (79 review 10; 88 reviews 6, 9, 11; others in later reviews and logs), traced to the time spent redoing the artefact and the work built on it | To commission |
+| M3 | I4: the time an accepted defect costs later, and how often a later stage finds one | The value of a defect against review time in I1 | Defects found after a pass (79 review 10; 88 reviews 6, 9, 11; others in later reviews and logs), traced to the time spent redoing the artefact and the work built on it | Measured at 2c5d65e6: [`92-measurements/m3-links.csv`](92-measurements/m3-links.csv) and `m1.py` (§4.2) |
+| M5 | For each defect of M1: its kind (the governing rule it violates), whether the same kind recurred in later artefacts, and for each fix-introduced defect the kind of fix that made it (a patch to text, a rederivation, a recomputation by a tool; by the author or by another thread) | The inputs of C3 (recurrence by kind) and C9 (ι by kind of fix) | Read with each M1 row and its fix commit | To commission |
 | M4 | How often two threads changed the same file in the same hour, and how long work waited on another tool's builder | The inputs of C4 | `git log` per file; thread messages asking a builder for a change, and the time to the change | Measured at ce0885c7: [`92-measurements/m4-waits.json`](92-measurements/m4-waits.json), summary printed by `python3 docs/theory/92-measurements/m4.py` |
 
 ## 3. The decisions
@@ -233,6 +234,19 @@ tests pass; the former only for changes that alter a rule's text. Depends
 on C1 (the same trade of checking time against escaped defects) and M3.
 Route: ask, after C1.
 
+**C9. How a fix is made.** Opened by §4.2: about one defect is
+introduced for every two fixed, and from round 3 on nearly every defect
+a review finds was made by the previous fix. Lands in
+`docs/workflow-correction.md` W5 and the review procedure
+(`procedure/pipeline.py review`, decision 2026-11-26 "A review answers
+its declared question"). Options are not yet a finite list; they come
+from M5 (which kinds of fix introduce defects: a patch to text against a
+rederivation from the inputs, a fix by the author against one by the
+reviewer, a fix checked only by the next full review against one whose
+diff is checked by the reviewer). Status quo: the author patches the
+artefact and the next full review checks it. Route: settled after M5 by
+derivation or ask.
+
 **C8. Where an open question goes.** Decided by Anthony on 2026-11-30
 (decision 2026-11-30 "A question a well-defined question can settle goes
 to the researchers"): a decision or ambiguity that a well-defined
@@ -257,20 +271,99 @@ later cost yet, M3) is, for K = 1, 2, 3, 5 and ∞:
 | 3 | 0.6 | 0.2 | 0.011 | 0.018 | 0.021 | 0.021 | 0.007 |
 | 1 | 0.9 | 0.5 | 0.007 | 0.014 | 0.020 | 0.027 | 0.035 |
 
-The best K moves from 2 to ∞ across points the record allows, and the
-status quo is best at some and worst at others. So C1 is not separated by
-derivation on the record as it stands (A4's third exit), and the ask can
-be built once M1 to M3 give the operating point.
+The best K moves from 2 to ∞ across points the record allowed before M1,
+and the status quo is best at some and worst at others. So C1 was not
+separated by derivation on the record of §2.2 alone, and M1 to M3 were
+measured to fix the operating point (§4.2).
+
+### 4.2 At the measured operating point (M1, M3)
+
+`m1.py` at 5de33d53 prints, for the 793 labelled findings of 139 reviews:
+
+- **Most findings are defects.** Theory 160 of 182, content 422 of 490,
+  tools 68 of 121 (23 of the tools' are unmeasured or planted, note 87
+  R1). Non-defects per theory review are about 0.5 (7 in 12 first
+  rounds, 6 in 12 second rounds): λ is small.
+- **Detection is high.** Of the theory defects present at the first
+  review, 54 were found in round 1, 6 in round 2 and 1 later (round
+  4): d ≈ 0.9.
+- **Fixes make most of the later defects.** Theory defects: 64 present
+  at the first review, 76 introduced by a fix, 19 on text added later;
+  from round 3 on all but one were introduced by a fix. Defects
+  introduced per defect fixed the round before: theory 76/131 = 0.58,
+  content 153/307 = 0.50, tools 6/20 = 0.30. This is ι, and it is large.
+- **Defects that pass are found soon and cost little.** 7 defects were
+  present at a pass and found later, 0.0 to 3.1 hours after it, with 0 to
+  5 commits built on them, redone in 0.1 to 5.3 hours.
+
+So the tail of review rounds in §2.2 is driven by fixes that introduce
+defects (ι), not by reviewers reporting non-defects (λ). Evaluated at
+this point (λ = 0.5, d = 0.9, ι = 0.50 and 0.58, d·E[D₀] = 4.5, a fix
+of one item 0.3 t_r) for production times t_p = 3, 10 and 30 t_r (M2's
+range, not yet measured), the rate of I1 for K = 1, 2, 3, 4, 6, ∞ is:
+
+| t_p | ι | K = 1 | 2 | 3 | 4 | 6 | ∞ (status quo) |
+|---|---|---|---|---|---|---|---|
+| 3 | 0.50 | 0.0091 | 0.0201 | 0.0306 | 0.0381 | 0.0463 | 0.0546 |
+| 3 | 0.58 | 0.0061 | 0.0120 | 0.0183 | 0.0238 | 0.0312 | 0.0421 |
+| 10 | 0.50 | 0.0040 | 0.0104 | 0.0172 | 0.0228 | 0.0296 | 0.0376 |
+| 10 | 0.58 | 0.0027 | 0.0062 | 0.0105 | 0.0144 | 0.0204 | 0.0308 |
+| 30 | 0.50 | 0.0015 | 0.0043 | 0.0077 | 0.0106 | 0.0145 | 0.0199 |
+| 30 | 0.58 | 0.0010 | 0.0026 | 0.0047 | 0.0068 | 0.0103 | 0.0175 |
+
+**C1 is separated at the operating point (A4, second exit): the status
+quo, re-review until a round reports nothing, is best for every t_p in
+the range.** Capping rounds would accept the defects the fixes make.
+Accepted defects cost little later (M3), but adding that cost only lowers
+the capped options further. No ask is sent for C1, and its status quo
+stands.
+
+**What the derivation points at instead.** At the same point with ι = 0
+the rate roughly doubles (0.144 against 0.082 in §4's first table, row
+λ = 0, d = 0.9), and every round after the second exists only to catch
+defects that fixes made. The waste is in how fixes and first drafts are
+made, not in how long review goes on. That is decision C9 (how a fix is
+made, which sets ι) and decision C3 (construction, which sets D₀ and the
+recurrence of defect kinds), and their inputs are measurement M5.
+
+### 4.3 C4 at the measured operating point (M1, M4)
+
+- **Time.** Waiting on a tool's builder (M4): median 2.2 minutes from
+  request to change, 245 minutes blocked over 19 requests, one request
+  70 hours (the builder had hit a usage limit), and three open about 74
+  hours, waiting on the tree lock of C6 rather than on the builder.
+  Merge conflicts resolved by hand: 41, of which decisions.md 29,
+  CLAUDE.md 8, kernel.json 3, and no tool file.
+- **Quality.** Of the 61 tool defects M1 attributes, 59 were introduced
+  by the tool's own builder and 1 by another thread. After owners.json,
+  402 changes to tool files came from builders and 45 from other threads
+  (M4): about 0.15 defects per builder change against 0.02 per other
+  thread's change (one-sided 95% upper bound for the latter about 0.10).
+
+The exclusive builder costs measured waiting, including a single point
+of failure that held work for 70 hours, and the record shows no quality
+it buys: other threads' changes were no more defective, and no tool file
+needed a conflict resolved by hand. On the measured record the
+derivation favours letting any thread change a tool, running the tool's
+tests and telling the tool's last builder in one message if that thread
+is active. **This relaxes a control, so it is not adopted on this
+derivation alone: it is put to Anthony first, and until he answers the
+status quo (one builder per tool) runs.** Residual: the 45 other-thread changes were made with
+the builder's leave or within a narrow brief, so they may be easier
+than the changes open editing would bring; `m1.py` and `m4.py` rerun on
+later history show whether the rate rises, and C4 is reopened if other
+threads' defect rate exceeds builders'.
 
 ## 5. Status
 
 | Decision | Inputs | Ask | Status |
 |---|---|---|---|
-| C1 when a review stops | I1, I3, M1, M2, M3 | — | Unseparated on the record (§4); waiting on M1–M3 |
+| C1 when a review stops | I1, I3, M1, M3 | none (separated) | Status quo stands: re-review until clean is best at the measured point (§4.2) |
 | C2 what gets reviewed | C1, rule 3 reading | — | After C1 |
-| C3 construction against inspection | M1, M2 | — | Waiting on M1, M2 |
-| C4 who may change a tool | M4, M1 | — | M4 measured (waits on builders and same-file changes). A4 also needs the defect rate of changes by a tool's builder against changes by other threads, added to M1; then A4 |
+| C3 construction against inspection | M1, M2, M5 | — | Waiting on M5 (defect kinds and their recurrence) and M2 |
+| C4 who may change a tool | M4, M1 | — | Derivation favours open editing (§4.3); relaxes a control, so put to Anthony before adoption; status quo runs |
 | C5 what one thread holds | C4, M4 | — | After C4 |
 | C6 how a long stage runs | I1, I2 | none (separated) | Decided by [note 93](93-long-stage-runs-resolution.md); implementation with the pipeline builder |
 | C7 what a change must carry | C1, M3 | — | After C1 |
 | C8 where an open question goes | — | — | Decided 2026-11-30 |
+| C9 how a fix is made | M1, M5 | — | Opened by §4.2 (ι ≈ 0.5); waiting on M5 |
