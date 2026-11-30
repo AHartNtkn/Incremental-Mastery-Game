@@ -3571,3 +3571,15 @@ Residual (W9): an environment failure the signs above do not name is still recor
 **Governs:** procedure/hooks/git_gate.py; procedure/env-setup.sh
 
 **Licenses:** `procedure/hooks/git_gate.py`, `procedure/tests/test_git_gate.py`, `procedure/env-setup.sh`
+
+## 2026-11-30. Durations read the tries per site that theory 110 publishes
+
+**Who:** Claude (builder of durations), on the session owner's report of theory 110
+
+**What.** When a compiled item publishes cap.tries_per_site, procedure/durations.py also bounds each mode's maximum by that many tries at every site: lesson T·Σ(commit and feedback) plus undos, test the dearest budget + undos of T tries a site plus undos, and guide T tries at each script step plus undos. It takes the smaller of this bound and the one that already holds without it. A tries_per_site that is not a positive whole number is refused.
+
+**Why.** Theory 110 (under review) counts every commit, accepted or refused, as a try at its site, three a site in every mode, with undo giving none back and undos bounded (cap.undo = 2s per mode). Without the tries bound, the undo term prices each undo as a fresh commit, which on grade 4 sizes (undo up to 294) overstates U several-fold. Both bounds are upper bounds under 110's rules, so the minimum is one too. If 110 changes in review, this entry and the code follow it.
+
+**Governs:** procedure/durations.py; note 67 §4
+
+**Licenses:** `procedure/durations.py`, `procedure/tests/test_durations.py`

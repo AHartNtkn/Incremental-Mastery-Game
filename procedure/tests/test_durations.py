@@ -69,6 +69,16 @@ class Durations(unittest.TestCase):
         r = item_row("q", it(S, undo=(1, 0, 0)), BOX)
         self.assertAlmostEqual(r["lesson"][1], 1.0 + 1.4 + 0.7 + (0.03 + 0.5) + 0.2)
 
+    def test_tries_per_site(self):
+        # theory 110: every commit is a try, three a site, undo gives none back; with many undos the tries bind
+        q = it(S, per=2, undo=(10, 0, 10)); q["cap"]["tries_per_site"] = 3
+        r = item_row("q", q, BOX)
+        self.assertAlmostEqual(r["lesson"][1], 3 * (0.7 + 0.7) + 10 * 0.03 + 0.2)
+        self.assertAlmostEqual(r["test"][1], 6 * 0.5 + 10 * 0.03 + 0.2)          # 2 sites x 3 tries, all within 2 + 10
+        q["cap"]["tries_per_site"] = 0
+        with self.assertRaises(DurationsError):
+            item_row("q", q, BOX)
+
     def test_lesson_and_review(self):
         tab = table({"items": {"p": it(S, script=SCRIPT)}}, {"box": BOX, "speed": [1, 2]})
         m = node_minutes(["p"], tab)

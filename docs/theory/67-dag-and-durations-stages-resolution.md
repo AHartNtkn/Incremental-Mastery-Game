@@ -298,6 +298,11 @@ and `after`, as `compile.ts` does.
   priced at the dearest move offered there, with the guide's lines. One more
   refusal ends the walk.
 
+When an item publishes `cap.tries_per_site` (theory 110: every commit,
+accepted or refused, is a try at its site, and undo gives none back), each
+mode's maximum is also bounded by that many tries at every site. Under
+undo, that bound is usually the smaller one, and the smaller is taken.
+
 The shortest payable execution is one method's commits with no refusal,
 plus the lines the mode displays. A scored item can be submitted before any
 commit, so a review's shortest completion is its prompt alone.
