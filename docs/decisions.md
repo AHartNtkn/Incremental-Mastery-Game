@@ -3212,3 +3212,15 @@ objective has a source.
 **Governs:** content/grade4/procedure/pipeline.json; content/grade4/procedure/tools/record.py; content/grade4/procedure/tools/translate.py
 
 **Licenses:** `content/grade4/procedure/pipeline.json`
+
+## 2026-11-30. Grade 4 counts a check type's accepted field responses over the whole field, from stated accepted runs
+
+**Who:** Claude (grade 4 DAG thread)
+
+**What.** A grade 4 check production with whole-number responses states accepted_runs(inputs): the whole numbers its check accepts, as runs [lo, hi] with hi None for no end (cnt.choose [[1, None]], fac.pick_side [[2, 9]], rel.arrays the asked sizes). tools/translate.py counts a number-field's accepted responses over its whole language, 0 to 10^7 − 1, from the runs, where it had reused the count over the board's 435 cells. It reproduces the runs against the check on the whole board and at each run's ends, and refuses a disagreement or a check type that states none. The record's refusal names the types with no feasible template.
+
+**Why.** Handed on from theory review 1 of note 98: cnt.choose's field accepts 9,999,999 of 10^7 responses, so rule 8's e is 10^-7, floored to 0, but the record showed 0.999956 (1 − 434/10^7). Counting a predicate over 10^7 values per context is not practical in certify (4,855 distinct cnt.choose inputs), so the production states the accepted set, and the board's range checks it.
+
+**Governs:** content/grade4/procedure/productions.py; content/grade4/procedure/tools/translate.py; content/grade4/procedure/tools/record.py
+
+**Licenses:** `content/grade4/procedure/productions.py`

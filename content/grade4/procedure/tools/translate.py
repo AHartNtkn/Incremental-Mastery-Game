@@ -306,11 +306,12 @@ def candidates(rule, occ):
         tray = len({r for r in res})
         out.append(("drag", "tile-to-cell", [(max(tray, 2), sum(1 for v in set(res) if pr["check"](c["inputs"], v)) if "check" in pr else 1)
                                               for _, c in occ]))
-    if "check" in pr and all(_ints(r) for r in res):     # any of several responses is right: count them on the board
-        ms = [(BOARD, sum(1 for v in range(BOARD) if pr["check"](c["inputs"], v))) for _, c in occ]
+    if "check" in pr and all(_ints(r) for r in res):     # any of several responses is right: count them
+        ms = [(BOARD, accepted_in(rule, c["inputs"], 0, BOARD)) for _, c in occ]
         if max(res) < BOARD:
             out.append(("drag", "number-board", ms))
-        out.append(("entry", "number-field", [(10 ** DIGITS, max(1, a)) for _, a in ms]))
+        # the field's language is every numeral of up to DIGITS digits: its accepted count is taken over all of it
+        out.append(("entry", "number-field", [(10 ** DIGITS, max(1, accepted_in(rule, c["inputs"], 0, 10 ** DIGITS))) for _, c in occ]))
         return out
     if all(_ints(r) for r in res):
         hi = max(res)
@@ -338,6 +339,22 @@ def candidates(rule, occ):
         out.append(("drag", "gap-drop", None, "each item is ranked; one drop ranks one item"))
         return out
     raise SystemExit(f"translate: no template class for {rule} (results {res[:3]})")
+
+
+def accepted_in(rule, ins, lo, hi):
+    """How many whole numbers in [lo, hi) a check type accepts at the inputs ins, from the production's
+    accepted_runs, which are reproduced against its check on the board and at each run's ends; a check type
+    with whole-number responses and no accepted_runs is refused (a field's count must cover its language)."""
+    pr = P.PRODUCTIONS[rule]
+    if "accepted_runs" not in pr:
+        raise SystemExit(f"translate: {rule} is a check type with whole-number responses but states no accepted_runs (productions.py)")
+    runs = pr["accepted_runs"](ins)
+    inside = lambda v: any(a <= v and (b is None or v <= b) for a, b in runs)
+    probe = set(range(BOARD + 1)) | {x for a, b in runs for x in (a - 1, a, a + 1) + ((b - 1, b, b + 1) if b is not None else (10 ** DIGITS - 1,)) if x >= 0}
+    for v in sorted(probe):
+        if bool(pr["check"](ins, v)) != inside(v):
+            raise SystemExit(f"translate: {rule}'s accepted_runs {runs} disagree with its check at {v} (inputs {ins})")
+    return sum(max(0, min(hi, (b + 1) if b is not None else hi) - max(lo, a)) for a, b in runs)
 
 
 def response_values(rule, tpl, c):

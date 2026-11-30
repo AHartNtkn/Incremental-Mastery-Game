@@ -496,8 +496,10 @@ def record(only=None, out=None):
     best = chk.joint_best(ct, layouts, rules, list(fams) + sorted(f for f in families if f.startswith("step:")))
     if not best or best == "too many":
         # a construction refuses rather than writing a record without a selection (rule 11)
-        raise SystemExit(f"record: the joint selection gives {'no feasible build' if not best else 'too many candidates to compare'}; "
-                         "translation.json is not written")
+        none = sorted(r for r in rules if not any(chk.construct._feasible(c) for c in ct[r])) if not best else []
+        raise SystemExit(f"record: the joint selection gives {'no feasible build' if not best else 'too many candidates to compare'}"
+                         + (f": no feasible template for {', '.join(none)} ({'; '.join(f'{r}: ' + ', '.join(str(c.get('ineligible') or 'e ' + str(c.get('e_declared', c.get('e')))) for c in ct[r]) for r in none)})" if none else "")
+                         + "; translation.json is not written")
     types, bounds = {}, {}
     if best:
         _, bt, bl = best

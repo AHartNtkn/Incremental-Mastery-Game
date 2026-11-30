@@ -551,7 +551,8 @@ PRODUCTIONS = {
                              check=lambda v, r: r == "turn each into parts"),
     # a number to try where any number in a range will do (inputs: the bounds); whether it is in the
     # range is found by comparing it with them
-    "cnt.choose": dict(role="recognize", arity=None, in_bounds=lambda v: _int(*v), check=lambda v, r: _int(r) and r >= 1),
+    "cnt.choose": dict(role="recognize", arity=None, in_bounds=lambda v: _int(*v), check=lambda v, r: _int(r) and r >= 1,
+                       accepted_runs=lambda v: [[1, None]]),
     # where any number in a range is an answer (review 3 M3): one past the bound, by counting, or a number
     # chosen and checked against the bounds. Either always works.
     # keep a chosen number or try another (inputs: its comparison with the lower bound, if any, then with the upper)
@@ -659,7 +660,7 @@ PRODUCTIONS = {
                             check=lambda v, r: isinstance(r, list) and len(r) == 2 and _int(*r) and 1 <= r[0] <= r[1] <= 10 and r[0] * r[1] == v[0]),
     # a side chosen to try (input: the area): any whole number from 2 to 9
     "fac.pick_side": dict(role="recognize", arity=1, in_bounds=lambda v: _int(*v),
-                          check=lambda v, r: _int(r) and 2 <= r <= 9),
+                          check=lambda v, r: _int(r) and 2 <= r <= 9, accepted_runs=lambda v: [[2, 9]]),
     "fac.decide_pair": _decision(lambda v: "write the pair" if v[0] else "go on", "write the pair", 1, lambda v: isinstance(v[0], bool)),
     "fac.decide_go_on": _decision(lambda v: "write the pair" if v[0] else "go on", "go on", 1, lambda v: isinstance(v[0], bool)),
     # inputs: the number to try next and the partner of the last pair found; stop when it reaches that
@@ -761,7 +762,11 @@ PRODUCTIONS["geo.rect_sides"] = dict(role="recognize", arity=None, in_bounds=lam
 # equal rows of a number with none left over (input: the clause): the number of rows and the number in each
 # row are a factor pair of it, so the row sizes are its factors (4.OA.4; review 12 M-2)
 PRODUCTIONS["rel.arrays"] = dict(role="recognize", arity=1, in_bounds=lambda v: _part(v[0]),
-                                 check=lambda v, r: any(a["situation"] == "arrays" and r == a["q"][0] for a in v[0]["asks"]))
+                                 check=lambda v, r: any(a["situation"] == "arrays" and r == a["q"][0] for a in v[0]["asks"]),
+                                 accepted_runs=lambda v: [[a["q"][0], a["q"][0]] for a in v[0]["asks"] if a["situation"] == "arrays" and _int(a["q"][0])])
+# accepted_runs: a check type with whole-number responses states the whole numbers its check accepts, as runs
+# [lo, hi] (hi None: no end), so a field's accepted count over its whole language is exact (note 15 §7.18 rule 8;
+# tools/translate.py reproduces the runs against the check on the board and at every run's ends)
 
 # B is derived, never declared: exactly the productions a gesture performs (note 43 Q1; procedure/construct.py base_of)
 BASE = {k for k, p in PRODUCTIONS.items() if p.get("gesture")}
