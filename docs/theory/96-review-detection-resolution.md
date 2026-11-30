@@ -31,7 +31,7 @@ and `docs/workflow-correction.md` W8.
 |---|---|---|
 | Objective | I1: correct accepted work per unit of agent time; an accepted defect counts zero | note 92 §2.1 |
 | Model | I3, with r independent reviewers each detecting with d and reporting λ non-defects | note 92 §2.3 |
-| Detection d of a full review | theory, pooled over M7 and M7b, without prior exposure: 0.35 [0.22, 0.50] on the 32 windows with fix-made defects (R1, the next review), 0.32 [0.20, 0.46] on all 40 theory windows, 0.35 counting other-window matches (R*: any later review, top 0.507); with all findings 0.40–0.42 [0.28, 0.56]. Content (M7 only, without prior exposure): 0.40 [0.12, 0.74] | M9: `python3 docs/theory/92-measurements/m9.py --sets m7,m7b` at 2cd4ce91 |
+| Detection d of a full review | theory, pooled over M7 and M7b (52 windows), without prior exposure: other-window matches left out 0.321 [0.199, 0.463] (R1, the next full review, and R*, any later review, alike); counted 0.345 [0.222, 0.486] (R1) and 0.368 [0.244, 0.507] (R*). With all findings 0.403 to 0.456, intervals from 0.281 to 0.581. Content (M7 only, without prior exposure): 0.40 [0.12, 0.74] | M9: `python3 docs/theory/92-measurements/m9.py --sets m7,m7b` at 44af5fd5 |
 | λ, ι, t_f, d·E[D₀] | 0.5, 0.55, 0.3 t_r, 4.5 | note 92 §4.2 |
 | t_p | 3, 10, 30 t_r | note 92 §4.2 (M2's range) |
 
@@ -51,11 +51,11 @@ remains.
 checker had read later text, so they depend on the record by
 construction. The rows without them are the ones that meet
 capture–recapture's independence assumption, so the decision uses them.
-Across those rows, theory's d lies in [0.20, 0.51] (0.199 to 0.507: R1, the next full review, gives at most 0.50; R*, any later review, reaches 0.507): matches the record
-puts in another window left out (0.32 to 0.35) or counted (0.35).
-Leaving those matches out can only lower d (review 1, F2), so the
-counted row bounds it from above. The all-findings rows reach 0.56 and
-are reported, not used.
+Across those rows, theory's d lies in [0.199, 0.507]: 0.321 with the
+matches the record puts in another window left out, and 0.345 (R1) to
+0.368 (R*) with them counted. Leaving those matches out can only lower d
+(review 1, F2), so the counted R* row bounds it from above. The
+all-findings rows reach 0.581, and they are reported, not used.
 
 **Reviewers per round.** `python3
 docs/theory/92-measurements/c2-parallel.py <d>…` computes I1 for r = 1
