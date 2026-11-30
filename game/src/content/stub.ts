@@ -1,15 +1,18 @@
-// A small stand-in content package in the "mastery-dag/1" shape, used until
-// the real 4th-grade DAG (content/grade4/dag.json and interfaces/src/grade4/)
-// lands. Its items are real engine modules, so the game exercises the same
-// code path it will use with the real content. The breakdown here is a
-// placeholder, not a skill analysis.
+// The stub subject's item modules: a small stand-in course used until a real
+// DAG (content/<subject>/dag.json and interfaces/src/<subject>/) lands. Its
+// DAG, town and coin schedule are data in game/content/stub/, assembled like
+// any subject's (src/content/package.ts). Its items are real engine modules, so
+// the game exercises the same code path it will use with the real content. The
+// breakdown here is a placeholder, not a skill analysis.
 
 import { Catalog } from "../../../interfaces/src/engine/session";
 import type { Item, MoveSpec, SkillModule } from "../../../interfaces/src/engine/types";
 import { mulberry32 } from "../core/planner";
-import dag from "../../content/stub-dag.json";
-import schedule from "./coin-schedule.generated.json";
-import type { ContentPackage, DagFile } from "./schema";
+import dag from "../../content/stub/dag.json";
+import town from "../../content/stub/town.json";
+import schedule from "../../content/stub/coin-schedule.json";
+import type { ContentPackage, DagFile, TownFile } from "./schema";
+import { assemble, type ItemModule } from "./package";
 
 /** Typed-number state: the question and the value entered (if any). */
 export type NumState = { widget: "number"; q: string; expected: number; value: number | null };
@@ -147,9 +150,11 @@ function buildItems(): { catalog: Catalog<S>; items: Record<string, Item<S>> } {
 
 const built = buildItems();
 
-export const STUB: ContentPackage = {
-  dag: D, catalog: built.catalog, items: built.items, label: "stub (placeholder content)",
-  // The build's coin schedule for this content; never computed at load (game review 19 F2).
-  schedule: schedule.subject === D.subject ? schedule : undefined,
+export const STUB_LABEL = "stub (placeholder content)";
+export const STUB_MODULE: ItemModule = {
+  CATALOG: built.catalog, ITEMS: built.items,
   show: (_id, s: S) => (s.widget === "number" ? `${s.q} = ${s.value ?? "?"}` : `${s.w} by ${s.h}`),
 };
+
+/** The stub package, assembled synchronously (the core tests read it). */
+export const STUB: ContentPackage = assemble("stub", D, STUB_MODULE, town as TownFile, schedule as never, STUB_LABEL).pkg;
