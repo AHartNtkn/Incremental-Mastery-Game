@@ -1,98 +1,138 @@
 # 91. Commits where every response is right: route choices, not required contexts
 
-**Status:** research (Claude, 2026-11-29, thread "Build teaching interfaces for each skill"); proposed rule, for review. Governs: note 15 §7.18 rules 8-9 ("required commit context"); note 72 §5 second open item; the translate stage's selection over e. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-29, thread "Build teaching interfaces for each skill"); proposed rule, amended after theory review 1 (docs/reviews/theory/91-free-commits-review-1.md: F1 freeness by the item's verdict, F2 the conflict with the resolution of problem 38 settled from results, F3 rule 3 grounded), for review 2. Governs: note 15 §7.18 rules 8-9 ("required commit context"); note 72 §5 second open item; the translate stage's selection over e. Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
-**The question.** §7.18 rule 8 discards a template assignment with
-e_h ≤ 0 at some required commit context h. Rule 9 asks e > 0 "where
-required". Neither says which contexts are required. A translate stage
-meets commits where every response the player can give is right:
+**The question.** The resolution of problem 38 §3 says which commits are
+required, and what follows when one cannot discriminate:
 
-- a decision between methods where every option is a stored method of
-  the problem (note 69 §4 rule 2 makes any enabled step of an alive
-  method correct), with one legal binding of its inputs;
-- a base gesture that places a point anywhere (its production accepts
-  every place).
+- "Test the local correct/incorrect bit for every required commit,
+  including base and medium operations, whether or not it separately
+  affects the grade. Discard candidates with e ≤ 0 at any such site …"
+- "No rule can promise positive evidence for a step with just one allowed,
+  always accepted response under both laws."
+- Its opening: "A problem for which this construction fails has a
+  reportable obstruction."
 
-At such a commit a ≥ m under every template, so e ≤ 0 under every
-template, and rule 8 as read literally refuses every family that has
-one. Measured on the first subject's types record (tool review 3, R3-1):
-the method decision has e ≤ 0 at 18 of its 19 commits, in 8 problems of
-8 families; the free point at 1 commit. Note 72 §5 left the same
-question open: whether a plan decision whose options all apply is a unit
-a gate must certify, since "a pick recognises nothing that varies".
+So every commit on a route is required, and a commit where every response
+is accepted makes the family's feasible set empty: the family is reported
+and not built. §7.18 rules 8–9 carry that text. This note asks whether
+that should hold at a commit where every legal response is a correct act
+of the item, and argues from results that it should not. It therefore
+changes the resolution's text; it does not read a silent one.
 
-**Inputs.** Note 15 §7.15 item 5 (a correct pick grades recognising that
-the selected option applies within the menu; a unit no gate's route
-calls is not a DAG node); §7.18 rules 7(c), 8, 9, 10; note 69 §4 rules 1,
-2, 4 (offers are every legal binding; correctness is an enabled step of
-an alive method; counts include bindings) and §5 (trace-restricted
-items); note 72 §5; CLAUDE.md binding rule 8 (the interface never
-performs a step that is a skill).
+The case that arises: a decision between methods where every option
+enters a stored method of the problem (note 69 §4 rule 2), with one legal
+binding of its inputs. Measured on the first subject's types record (tool
+review 3, R3-1; theory review 1): the method decision has e ≤ 0 at 18 of
+its 19 commits, in 8 problems of 8 families, each with one legal binding.
+The 19th, with 3 options and 1 right, is the decision's written anchor.
+Note 72 §5 left the same question open: whether a plan decision whose
+options all apply is a unit a gate must certify, since "a pick recognises
+nothing that varies".
+
+**Inputs.** Resolution of problem 38: opening, §3, §5 ("Use value 1 for an
+empty set of required sites and require observed work for any mastery
+claim"); note 15 §7.15 item 5; §7.18 rules 7–10; note 39 (the sampled
+target); note 69 §4 rules 1, 2, 4 and §5; note 72 §5; note 77 and its
+decision (2026-11-26, a computed decision with a constant responder is
+not an anchor); CLAUDE.md binding rule 8.
 
 ## 1. What the evidence measure says at such a commit
 
-e_h = P_able(success | h) − P_blind(success | h). If every legal
-response at h is correct, then P_blind = 1 = P_able, so e_h = 0 for every
-template, every layout and every response law. No instrument can make
-the commit discriminate, because the set of correct responses is the
-whole response set: the defect is in the step, not in the template. Rule
-8's purpose is to choose between templates by how well each separates
-able from blind. At h every template ties at 0, so h cannot inform that
-choice, and refusing the family on h refuses it for a property no
-translation can change.
+e_h = P_able(success | h) − P_blind(success | h). If every legal response
+at h is a correct act, then P_blind = 1 = P_able, so e_h = 0 for every
+template, every layout and every response law. The defect is in the step,
+not in any template: rule 8 chooses between templates by how well each
+separates able from blind, and at h they all tie at 0.
 
-## 2. What the pick grades there
+## 2. Which commits this covers: the item's verdict (theory review 1, F1)
 
-By §7.15 item 5 a correct pick grades one thing: recognising that the
-selected option applies. When every option applies at every θ of the
-certified Θ, "the selected option applies" is true of every pick, so
-the pick grades nothing. That is note 72 §5's observation, and it
-answers the question there: such a pick is not a recognition a gate can
-certify. By §7.15 item 5's last sentence, a unit that no gate's route
-calls is not a DAG node, so the occurrence at h contributes no unit.
+Freeness is a property of the item as compiled, not of the production's
+check. A commit h is **free** when, at every θ in the certified Θ:
 
-## 3. The commit is still the player's
+- every legal response the step admits is a correct act by the item's own
+  verdict (note 69 §4 rule 2: it equals an enabled step of an alive
+  method), and
+- the route goes on from every such response (some stored method
+  continues from its product).
 
-Binding rule 8 forbids the interface performing a step that is a skill.
-The step at h is not a skill exercised there (§2), but it is still where
-the route is chosen: what the player commits next depends on it (note
-69 §4 rule 2: correctness follows the method the player has entered). So
-the interface still offers it, the player still commits it, and nothing
-is shown that §7.18 rule 7(c) forbids. It is a route choice: committed,
-never scored, never a cause of a lapse.
+A production that accepts every place does not make a commit free. Where
+later steps read a point's place, the stored route goes on only from the
+trace's point, so the other places are not correct acts of the item (note
+69 §5's trace restriction). Such a commit is required, and rule 9's
+coverage holds there: the template must offer a place that makes the step.
+The first subject's one such commit (a point taken anywhere) was a
+template defect, not a free commit; its template now offers free places
+over the frame (TRANSLATE.md §1).
 
-## 4. Rule
+## 3. Refusing or exempting: the results
 
-**A free commit** is a commit context h at which every legal response
-of the step is correct at every θ in the certified Θ: for a decision,
-every option is an alive method there and the inputs have one legal
-binding; for a gesture, every reachable place makes the step. This is a
-property of the step's response set, fixed before any template is
-chosen.
+Under the resolution's text the 8 families are refused. Measured:
 
-1. A free commit is not a required commit context of §7.18 rules 8 and
-   9. The selection computes e over the type's other commits only, and
-   records the free commits (every site, with their count) beside it.
-2. The free commit keeps its template's display and gesture, so the
-   player commits the route. It is unscored: no success or failure is
-   recorded for the unit at h, and it is never a gate's assessed act.
-3. A step occurrence at a free commit is not an occurrence of the
-   step's unit for the DAG and gates (§7.15 item 5). Where a step type's
-   every occurrence is free, it has no unit at all. A type with some
-   non-free commits keeps its unit, assessed at those.
-4. A commit with more than one legal binding of its inputs, or with an
-   option that is not alive somewhere in Θ, is not free: there the
-   binding or the option is graded, and rule 8 applies unchanged.
-5. The record stage certifies freeness over Θ, not only at the bank's
-   instance: an option that is alive at the sampled θ but not on all of
-   Θ makes the commit required, and e is then taken over Θ.
+- **What refusing loses.** The 8 families carry 7.5 of the 25.0 units of
+  sampled in-scope weight (30%), and 8 of 34 families (note 39 estimates
+  the target from that weight). Every other step of those families, each
+  assessed with its own e > 0, goes with them.
+- **What exempting loses.** Nothing assessed. By §1 no template could ever
+  grade h, so no evidence is given up: the families' other commits keep
+  rule 8's e > 0 test unchanged.
+- **What the resolution's sentence was for.** "No rule can promise
+  positive evidence for a step with just one allowed, always accepted
+  response" warns that such a step cannot be assessed. It does not show
+  that a step which grades nothing must be assessed. The resolution's own
+  §5 contemplates items with no required sites ("Use value 1 for an empty
+  set of required sites"), so an item whose required set omits a commit
+  is within its design, as long as mastery claims rest on observed work.
 
-## 5. What this does not settle
+Refusing removes 30% of the sampled target to protect an assessment that
+does not exist. Exempting removes nothing that was measured. The results
+decide for exempting.
 
+## 4. What the pick grades there (theory review 1, F3)
+
+§7.15 item 5: a correct pick grades recognising that the selected option
+applies within the menu. When every option applies at every θ of Θ, that
+recognition is constant, so the pick grades nothing. Note 77 removed, for
+the same reason, decision anchors that a constant responder passes
+(problem 38 C4). The resolution asks for "observed work for any mastery
+claim"; a commit that every response passes observes none. So the
+occurrence at h is not an observation of the step's unit.
+
+## 5. Rule
+
+1. A free commit (§2) is not a required commit of the resolution of
+   problem 38 §3 or of §7.18 rules 8 and 9. The selection takes e over the
+   type's other commits, and records every free commit (each site, and
+   their count) beside it.
+2. The free commit keeps its template's display and gesture, so the player
+   commits the route (binding rule 8). Nothing is shown that rule 7(c)
+   forbids. It is unscored: no success or failure is recorded for the
+   unit at h, and it is never a gate's assessed act.
+3. An occurrence at a free commit is not an observation of the step's
+   unit (§4). A type whose every commit is free has no assessed occurrence;
+   a type with some required commits is assessed at those.
+4. A commit with more than one legal binding of its inputs, an option that
+   is not alive somewhere in Θ, or a response from which no stored method
+   goes on, is required, and rules 8 and 9 apply unchanged.
+5. Freeness is certified over Θ by the record stage, not only at the
+   bank's instance.
+
+**Pointers, written when this becomes a rule:** a banner at the
+resolution of problem 38 §3 (its "every required commit" sentence and its
+"No rule can promise" sentence) and an applied-by line under note 15
+§7.18 rule 8, each pointing here; and the line in note 72 §5 marked
+answered.
+
+## 6. What this leaves open
+
+- **The method decision's unit.** On the first subject's bank its only
+  required commit is its written anchor. Under rule 3 the unit is
+  observed in no sampled problem, only in that anchor. Note 72 §5's first
+  item (whether a stated method is a problem the target distribution
+  contains) then decides whether the unit should exist at all.
 - Whether the split (`construct.split`, procedure-p's tool) should drop
-  the unit label at free commits. Rule 3 says the occurrence carries no
-  unit; carrying that into the split is that tool's builder's change,
-  reported to them, not made here.
-- Whether a free decision should be shown at all when its options lead
-  to the same next commits. That is a display question for the item
-  compiler under rule 7(c), not an evidence question.
+  the unit label at free commits. Carrying rule 3 into the split is that
+  tool's change, reported to its builder, not made here.
+- Whether a free decision whose options lead to the same next commits
+  should be shown at all: a display question for the item compiler under
+  rule 7(c).
