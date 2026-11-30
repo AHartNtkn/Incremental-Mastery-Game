@@ -15,8 +15,9 @@ the givens, the earlier steps' results on that trace, and the components of eith
 of the problem reads (§2 item 1). The binding's length is fixed at the trace step's own number of
 inputs, and the accepted bindings are those of the same trace's enabled steps of the type. At one
 length, (O′)'s groups are among (H)'s and (H)'s among (O)'s, and §3 counts (H) at every length the
-law allows and the enabled steps of every alive method, so the b of the "distinct carriers,
-ordered" row is a lower bound on §3's; the other rows count (O) or a quotient of it and bound
+law allows and the enabled steps of every alive method, so the per-context b measured
+for the "distinct carriers, ordered" row (not shown; the row counts the contexts where a < b) is
+a lower bound on §3's where no symmetry is declared; the other rows count (O) or a quotient of it and bound
 nothing about (H). The a is a lower bound too (one trace's enabled steps are a subset of the
 alive methods'), so the "a < b" rows bound nothing in either direction; they show the order of the
 change, not its size (review 3 F2).
@@ -29,7 +30,7 @@ change, not its size (review 3 F2).
 | a < b, distinct carriers, as sets | 4,736 |
 | too many assignments to enumerate (more than 400,000) | 98 to 105 |
 
-13 types have a = b at every bank context under these bounds. They include `ang.full_turn`,
+13 types have a = b at every bank context under these bounds, with bindings counted as multisets. They include `ang.full_turn`,
 `ang.straight`, `unit.area` and `unit.perimeter`.
 
 Bank trace steps that bind one carrier to two ports (an input list naming one carrier twice):
