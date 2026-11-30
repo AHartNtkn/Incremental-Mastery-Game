@@ -3,9 +3,9 @@
 Not on the pipeline's path until note 100 passes review. A binding is a port function, counted as a
 class under the productions' declared port symmetries (note 100 §2 item 3; construct.port_symmetries).
 Which ordered reading is published is what note 104 proposes (in review; §§3-5: (H), every
-sort-respecting port function at single-input and bounded ports with no carrier shared between a
-single-input and a multi-input port, and at `*` lists an undecided interim, distinct lists, while their
-size bound is researched), so count() names no default: its caller passes
+sort-respecting port function at single-input and bounded ports of a signature with no single-input and
+multi-input port of one sort, no law stated on one with both, and at `*` lists an undecided interim,
+distinct lists, while their size bound is researched), so count() names no default: its caller passes
 the reading. The wiring into translate.candidates is kept beside the project's patches
 (grade4/translate-bindings.patch). The display at a context is the givens, the route's earlier
 products, and each component of either that some step of the problem reads (compile.ts lays a read
@@ -14,8 +14,8 @@ every method whose steps so far agree with the route (rule 2).
 
 Grade 4's sorts are disjoint, so the legal groups are counted by sort, for each word of sorts a
 signature parses (count's docstring); a word two signatures parse differently is refused rather than
-guessed. Checked against enumeration, with and without symmetries, under every reading in LAWS
-(docs/theory/104-measurements/counter_check.py).
+guessed. Checked against an enumeration that writes each reading of note 104 §1 as a predicate and
+does not read LAWS, with and without symmetries (docs/theory/104-measurements/counter_check.py).
 """
 import json, math, pathlib, re, sys
 
@@ -161,9 +161,9 @@ def _partitions(items):
 # The ordered readings note 104 §1 names, as (cap on each carrier's uses at single-input ports, the
 # most carriers that may take two or more single-input ports, the run may repeat a carrier (a `*`
 # port; a bounded port), the most entries a `*` run may take: "sort" the display's carriers of its
-# sort, "all" of every sort). In every reading no carrier is shared between a single-input and a
-# multi-input port: the cross-reuse clause (note 104 §1) is in none of them, and count() refuses a
-# signature where it could arise (a single-input and a multi-input port of one sort).
+# sort, "all" of every sort). No reading is stated on a signature with a single-input and a
+# multi-input port of one sort, where the cross-reuse clause (note 104 §1) could arise: count() refuses
+# one, until a derivation decides the clause.
 LAWS = {
     "H2-1": (2, 1, (False, False), "sort"),
     "H2": (2, None, (False, False), "sort"),
@@ -177,17 +177,17 @@ LAWS = {
 
 def count(rule, sorts, syms=None, law=None):
     """How many legal groups of display carriers the production has under an ordered reading of note
-    100 §2 item 4 (LAWS; the published one is note 104's, passed by the caller), with sorts[s] carriers of each sort s on the
+    104 §1 (LAWS; the published one is passed by the caller), with sorts[s] carriers of each sort s on the
     display, counted as classes under the declared port symmetries (syms: one list of generators per
     signature, construct.port_symmetries; None counts ordered groups).
 
     A single-input-port permutation group is counted by Burnside's lemma: a group fixed by g has one
     carrier per cycle of g. A cycle's carrier fills all its ports, so the cycles of each sort are
     assigned carriers by the set partitions of the cycles (a block per carrier; under a cap a block
-    fills at most cap ports, and under "H2-1" at most one block fills two or more), and the blocks of
-    the run's sort would be the carriers the run may not use (count refuses such a signature, so on
-    every signature it counts there are none). A symmetric run counts its k-subsets, or k-multisets
-    where it repeats."""
+    fills at most cap ports, and under "H2-1" at most one block fills two or more). No reading is stated
+    on a signature with a single-input and a multi-input port of one sort (note 104 §1), so count refuses
+    one, and the run's carriers are independent of the single-input ports' on every signature it counts.
+    A symmetric run counts its k-subsets, or k-multisets where it repeats."""
     if law is None:
         raise SystemExit("bindings: count needs the reading (note 104 publishes it; no default)")
     if law not in LAWS:
@@ -208,35 +208,30 @@ def count(rule, sorts, syms=None, law=None):
         fixed_at = [i for i in range(len(toks)) if i not in var]
         if var and any(toks[i][0] == toks[var[0]][0] for i in fixed_at):
             raise SystemExit(f"bindings: {rule} has a single-input and a multi-input port of one sort; whether the run may "
-                             "take a single-input port's carrier (the cross-reuse clause) is undecided (note 104 §1)")
+                             "take a single-input port's carrier (the cross-reuse clause) is undecided, and no reading is "
+                             "stated there (note 104 §1)")
         if any(toks[i][2] != 1 or toks[i][3] != 1 for i in fixed_at):
             raise SystemExit(f"bindings: {rule} has an optional port; the count by sort is not written for it")
         rs = toks[var[0]][0] if var else None
         nr = sorts.get(rs, 0) if var else 0
-        # per g: {d: ways to fill the single-input ports fixed by g using d distinct carriers of the run's sort}
+        # per g: the ways to fill the single-input ports fixed by g
         per_g = []
         for g in G:
             by_sort = {}
             for c in _cycles(g):
                 if c[0] in fixed_at:
                     by_sort.setdefault(toks[c[0]][0], []).append(len(c))
-            ways = {0: 1}
+            ways = 1
             for srt, lens_ in by_sort.items():
                 n = sorts.get(srt, 0)
-                w_s = {}
+                w_s = 0
                 for part in _partitions(lens_):
                     if cap is not None and any(sum(b) > cap for b in part):
                         continue
                     if repeaters is not None and sum(1 for b in part if sum(b) > 1) > repeaters:
                         continue
-                    k = len(part)
-                    dd = k if srt == rs else 0
-                    w_s[dd] = w_s.get(dd, 0) + _falling(n, k)
-                new = {}
-                for x, a in ways.items():
-                    for y, b in w_s.items():
-                        new[x + y] = new.get(x + y, 0) + a * b
-                ways = new
+                    w_s += _falling(n, len(part))
+                ways *= w_s
             per_g.append(ways)
         lens = [0]
         repeat = False
@@ -266,7 +261,7 @@ def count(rule, sorts, syms=None, law=None):
                 if repeat:
                     return math.comb(avail + k - 1, k) if run_sym else avail ** k
                 return math.comb(avail, k) if run_sym else _falling(avail, k)
-            s = sum(cnt * run(nr - d) for ways in per_g for d, cnt in ways.items())
+            s = sum(ways * run(nr) for ways in per_g)
             if s % len(G):
                 raise SystemExit(f"bindings: {rule}'s Burnside sum {s} is not a multiple of |G| = {len(G)}")
             g_count = s // len(G)
