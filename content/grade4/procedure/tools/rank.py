@@ -10,9 +10,11 @@ declared law is rule 4's law, and the record takes the certificate's least evide
 
 At one context with responses V (tools/translate.py response_values), W = V ∩ R_T, and the type accepts
 a of W (one, its run, or for a check type those its check takes): e = 1 - a/|W|. A family certified by
-enumeration is enumerated again, over the same support as certify.py. A family certified by proof
-(tools/prove.py) states its least in the proof (PROOFS[fid]["rank"]); its replays here may only refute
-it: a replay below the stated least, or no replay reaching it, refuses the family.
+enumeration is enumerated again, over the same support as certify.py. For a family certified by proof
+(tools/prove.py) the least is stated here (STATED) and proved in content/grade4/proofs/rank/; the cells
+of its proof and the witnesses (WITNESSES) are replayed and may only refute it: a replay below the
+stated least, or no replay reaching it, refuses the family. A refused family is written with its
+failures and without the run's stamp, so the next run computes it again, and the record refuses it.
 
 Run from content/grade4/procedure, through the pipeline:
     python3 tools/rank.py            (writes ranks/<family>.json, one per family that needs one)
@@ -31,6 +33,17 @@ import resume                # noqa: E402  (note 93 R2)
 
 CERTS = PROC / "certificates"
 OUT = PROC / "ranks"
+
+# the least ranking e stated for families certified by proof, and the instances that attain it
+# (proofs/rank/copy.md)
+STATED = {fid: {"copy|slot-fill": 0.5} for fid in ("add_multi", "sub_multi", "estimate_total", "closest_left", "dec_closest")}
+WITNESSES = {
+    "add_multi": [{"a": 100, "b": 1000}],
+    "sub_multi": [{"a": 9999, "b": 999}],
+    "estimate_total": [{"nums": [100, 100], "unit": 100}],
+    "closest_left": [{"goal": 660, "done1": 60, "done2": 173, "cands": [350, 400, 450, 500]}],
+    "dec_closest": [{"x": "0.98", "cands": ["0.09", "0.57", "0.42"]}],
+}
 
 
 def r_t():
@@ -103,14 +116,14 @@ def by_enumeration(fid, keys, R, procs=4):
 def by_proof(fid, keys, R):
     import prove as PV
     spec = PV.PROOFS[fid]
-    stated = spec.get("rank") or {}
+    stated = STATED.get(fid, {})
     cls = C.FAMILIES[fid]
     reps = []
     for f in sorted((PROC / "bank").glob("*.json")):
         q = json.loads(f.read_text())
         if q.get("family") == fid:
             reps.append(CE.instance(q))
-    reps += [cls.finish(raw) for raw in spec.get("witnesses", [])]
+    reps += [cls.finish(raw) for raw in spec.get("witnesses", []) + WITNESSES.get(fid, [])]
     for kw in spec["cells"]():
         reps += PV.representatives(fid, kw)
     least, fails = {}, []
@@ -119,12 +132,12 @@ def by_proof(fid, keys, R):
             least[k] = min(least.get(k, 2), e)
     for k in keys:
         if k not in stated:
-            fails.append(f"{k}: the proof states no least ranking e (PROOFS['{fid}']['rank'])")
+            fails.append(f"{k}: no least ranking e is stated for it (rank.py STATED, proofs/rank/)")
         elif least.get(k, 2) < stated[k] - 1e-9:
             fails.append(f"{k}: a replay gives e = {least[k]}, below the proof's least {stated[k]}")
         elif least.get(k, 2) > stated[k] + 1e-9:
             fails.append(f"{k}: no replay attains the proof's least {stated[k]} (least seen {least.get(k)}); the proof needs a witness")
-    return {k: stated.get(k, least.get(k)) for k in keys}, {"method": "proof", "proof": f"proofs/{fid}.md",
+    return {k: stated.get(k, least.get(k)) for k in keys}, {"method": "proof", "proof": "proofs/rank/copy.md",
                                                             "replays": len(reps), "failures": fails}
 
 
@@ -145,8 +158,14 @@ def main():
                "outside_R_T": {k: sorted(set(json.loads((CERTS / f"{fid}.json").read_text())["responses"][k]) - R[k.split("|")[0]])[:20]
                                for k in keys},
                "seconds": round(time.time() - t0, 1)}
-        bad += [f"{fid}: {w}" for w in how.get("failures", [])]
-        resume.write_json(out, rec)
+        fails = how.get("failures") or []
+        bad += [f"{fid}: {w}" for w in fails]
+        if fails:
+            # refused: written for the record to see, but never stamped, so no later run keeps it
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps({**rec, "failures": fails}, indent=1, default=str) + "\n")
+        else:
+            resume.write_json(out, rec)
         print(f"{fid:28} {', '.join(f'{k} {v}' for k, v in rec['rank'].items())}  {rec['seconds']}s", flush=True)
     stale = sorted(p.stem for p in OUT.glob("*.json") if p.stem not in tg) if OUT.exists() else []
     for s in stale:

@@ -759,7 +759,12 @@ def record(only=None, out=None):
         for rule, v in (cert.get("results") or {}).items():
             R.setdefault(rule, set()).update(x for lo, hi in v for x in range(lo, hi + 1))   # stored as runs
     # the rank stage's least ranking e where a family's responses leave R_T (note 78 rule 4; tools/rank.py)
-    ranks = {p.stem: json.loads(p.read_text())["rank"] for p in sorted((HERE / "ranks").glob("*.json"))}
+    ranks = {}
+    for p in sorted((HERE / "ranks").glob("*.json")):
+        rk = json.loads(p.read_text())
+        if rk.get("failures"):
+            raise SystemExit(f"translate: the rank stage refused {p.stem}: {rk['failures'][:3]}")
+        ranks[p.stem] = rk["rank"]
     resp = {}
     for cert in certs.values():
         for k, v in (cert.get("responses") or {}).items():

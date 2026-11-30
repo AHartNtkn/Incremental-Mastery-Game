@@ -82,16 +82,3 @@ has no arguments).
 |---|---|
 | 0 | answer 2, regroup 3, working 3 |
 | 1 | answer 3, regroup 3, working 3 |
-
-## Ranking of the copy step
-
-Note 78 rule 4 ranks a drag template by e under the law uniform over its responses in R_T, the copy
-step's certified results over every family (0 to 9). Copy's slot-fill responses are the values shown at
-the step, so at one step e = 1 − 1/|W|, where W is the shown values that lie in R_T. The proof states the
-least over Θ as e = 2/3 (|W| = 3), in `PROOFS["dec_closest"]["rank"]`; `tools/rank.py` replays every cell and
-refuses the family if a replay goes lower or none reaches it. Witness: x = 0.06, candidates 0.36, 0.17, 0.82 (the tens digit brought down shows 0, 3 and 6 in R_T among five values).
-
-*Not yet argued.* That no instance shows fewer than 3 values in R_T at a copy step is the least the
-replays show; this proof does not derive it from the chart's shape. The translation review is asked to
-check it.
-

@@ -146,8 +146,11 @@ run after every certificate is written, computes the least under the
 ranking law context by context: at a context with responses V, W = V ∩
 R_T and e = 1 − a/|W|, a being the responses of W the type accepts. A
 family certified by enumeration is enumerated again over the same
-support; a family certified by proof states its least in the proof and
-the replays may only refute it. The record refuses a template whose
+support; for a family certified by proof the least is proved in
+[`proofs/rank/`](proofs/rank/copy.md) and stated in `tools/rank.py`, and
+the proof's cells and witnesses are replayed, which may only refute it. A
+refused family is written with its failures and never stamped as done,
+and the record refuses it. The record refuses a template whose
 responses leave R_T in a family the rank stage has no least for.
 
 **By enumeration.** `certify.py` runs the draw with a random source that

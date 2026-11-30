@@ -3146,3 +3146,15 @@ objective has a source.
 **Governs:** content/grade4/procedure/pipeline.json; content/grade4/procedure/tools/rank.py; content/grade4/procedure/tools/translate.py; content/grade4/TRANSLATE.md §4
 
 **Licenses:** `content/grade4/procedure/pipeline.json`
+
+## 2026-11-30. Grade 4's rank stage states proof families' least in proofs/rank, never stamps a refused family, and certify declares the tools it runs
+
+**Who:** Claude (grade 4 DAG thread)
+
+**What.** Applies grade4-tools review 1 (docs/reviews/tools/grade4-tools-review-1.md). (1) The least copy ranking of the five proof families is 1/2, proved for every instance in content/grade4/proofs/rank/copy.md (at least two values of 0 to 9 are shown at every copy step), stated in tools/rank.py STATED with witnesses that attain it; the earlier 2/3 for closest_left and dec_closest, which the review refuted, and the unargued sections in the family proofs are removed. (2) rank.py writes a refused family with its failures and without the run's stamp, so the next run recomputes it, and the record refuses a rank file with failures. (3) The certify stage declares the tool files it runs (catalog, certify, chart, prove, teacher, translate) instead of tools/*.py, so a change to rank.py alone does not make certify stale; rank declares those plus rank.py and proofs/rank/*.md.
+
+**Why.** Review 1 found the stated 2/3 refuted by instances of Θ, the stated values unargued (replays are a sample, rule 12), and a refused run that a rerun with the same inputs would pass as kept. Keeping the ranking's proof out of the certify inputs lets a correction to the ranking rerun only the rank stage.
+
+**Governs:** content/grade4/procedure/pipeline.json; content/grade4/procedure/tools/rank.py; content/grade4/proofs/rank/copy.md
+
+**Licenses:** `content/grade4/procedure/pipeline.json`

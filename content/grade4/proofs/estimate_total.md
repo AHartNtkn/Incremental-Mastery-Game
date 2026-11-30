@@ -93,16 +93,3 @@ are added (`add_many`).
 | 1 | answer 7 |
 | 2 | answer 7, working 5 |
 | 3 | answer 4, carry 3, working 1 |
-
-## Ranking of the copy step
-
-Note 78 rule 4 ranks a drag template by e under the law uniform over its responses in R_T, the copy
-step's certified results over every family (0 to 9). Copy's slot-fill responses are the values shown at
-the step, so at one step e = 1 − 1/|W|, where W is the shown values that lie in R_T. The proof states the
-least over Θ as e = 0.5 (|W| = 2), in `PROOFS["estimate_total"]["rank"]`; `tools/rank.py` replays every cell and
-refuses the family if a replay goes lower or none reaches it. Witness: nums = [100, 100], unit 100 (the hundreds digit kept shows 0, 1 and 100, of which 0 and 1 are in R_T).
-
-*Not yet argued.* That no instance shows fewer than 2 values in R_T at a copy step is the least the
-replays show; this proof does not derive it from the chart's shape. The translation review is asked to
-check it.
-
