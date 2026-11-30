@@ -1,6 +1,6 @@
 # 105. What makes every answer to a research ask usable
 
-**Status:** research (Claude, 2026-11-30); in progress. Round 4 (method (b): R5, R6, R7 and the parts of §§1, 3, 6 and 7 they touch rederived for reviews 5 and 6). Proposes R1–R8. Governs: the research-ask construction (docs/research-asks.md A1, A2, A4, A5, A6, A7, A8, A9), procedure/ask.py, procedure/check_ask.py, and CLAUDE.md's table "Find what governs your task". Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-30); in progress. Round 5 (method (a), the named text patched for reviews 7 and 8; R6's rule for a dominated status quo replaced by one that borrows no decision rule). Proposes R1–R8. Governs: the research-ask construction (docs/research-asks.md A1, A2, A4, A5, A6, A7, A8, A9), procedure/ask.py, procedure/check_ask.py, and CLAUDE.md's table "Find what governs your task". Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Anthony, 2026-11-30 16:46 UTC: "There do need to be clearer standards for judging external research questions to ensure that the question is well constructed enough to guarantee that a resolution is actually useful." The decision of the same day ("A question a well-defined question can settle goes to the researchers") sends a decision to the researchers when "a well-defined question can clear it up", and leaves "well-defined" to [`research-asks.md`](../research-asks.md). The one ask that construction has sent, [note 102](102-open-problem-pick-law-objective.md), came back not determined. Notes 100 and 104 then ran the construction's first steps for the same decision and failed review on them repeatedly. This note measures what let those failures through, and derives which steps can be made to refuse them and which can only be caught by a reader.
 
@@ -57,7 +57,7 @@ Counted by kind, the tool would have refused three defects (the status quo outsi
 **Note 101 review 1 F1**: "an unlisted option meets 7(a) with fewer cells", so the claimed A4 second exit was false. An option missing from A1.
 
 **The trail.** Of the 18 numbered notes from 68 on, other than this one, whose text contains "A4", 6 mention `ask.py` (68, 80, 81, 92, 99, 104). The three 2026-11-30 decisions whose text cites an A4 exit of `research-asks.md` (note 93's C6, note 92's C1, note 98's range exception) cite no draft; two more 2026-11-30 decisions taken by derivation (note 94 §2 with note 92 C3; note 96 with note 92 C2) cite neither A4 nor a draft. None of these five is shown defective for the lack of a trail. Two defects of the trail are on stored work:
-- `ask.py`'s A4 exits save the draft; its A2 exit does not (the parser calls `die` without `save`), so a draft stopped at A2 keeps only A1. `puzzle-set-standard.json` is one, which note 95 cites as "the A2 exit of the ask draft"; `pick-star-size-bound.json` (note 104 round 3) is another.
+- `ask.py`'s A4 exits save the draft; its A2 exit does not (the parser calls `die` without `save`), so a draft stopped at A2 keeps only A1. `puzzle-set-standard.json` is one, which note 95 cites as "the A2 exit of the ask draft"; `carry-learning-cost.json`, which note 81 §4 item 3 says "exits at A2" (its operating point not yet sourced, commit `e875d4da`), is another; `pick-star-size-bound.json` (note 104 round 3) is a third.
 - Note 104's first draft, `pick-reading.json`, was cited by the note at `df70db8d` and not committed with it.
 
 One deletion is on record and is not a defect: `coin-incentive-strength.json`, committed at its A2 exit with note 82 (c7724f14), was withdrawn by note 85's commit (6a8d88f1), which says so ("is withdrawn: Rule S answers its question"), and the decision that cited it carries a Superseded banner. It stays in history at c7724f14.
@@ -77,7 +77,7 @@ One deletion is on record and is not a defect: `coin-incentive-strength.json`, c
 | The not-determined row on a beaten option | 102 D4 | no |
 | A false evaluation or elimination | 102 D5; 100 r14 F1; 104 r2 F1, r4 F2 | no |
 | Sent without a reader | 102 D6 | no |
-| A cited draft missing from the tree, or holding less than the exit it records | `pick-reading` at `df70db8d`; `puzzle-set-standard` and `pick-star-size-bound` stopped at A2 holding only A1 | no |
+| A cited draft missing from the tree, or holding less than the exit it records | `pick-reading` at `df70db8d`; `puzzle-set-standard`, `carry-learning-cost` and `pick-star-size-bound` stopped at A2 holding only A1 | no |
 
 The two largest classes, a missing governing text and a status quo that does not run, are about what lies outside the artefact, which a parser of the artefact cannot see. Every defect in the classes marked "no" was found by a reader: the theory reviewers for notes 100, 101 and 104, the researchers for 102, after it was sent.
 
@@ -174,32 +174,40 @@ Each rule names the step it amends, what in `ask.py` guides and what refuses (W2
 
 ### R6. A4 classifies every pair, and the tool computes the exit (A4, A6)
 
-**Rule.** A4 compares every pair of options on the objective: one beats the other on every reading of the inputs, they tie, or they are unseparated. A reading is a value of each input within its sourced range (an interval an input row gives, as note 96's range of d); two readings of what a source says are not readings but A2's exit (R3). A finite family enters as its members. An infinite family is compared by a stated argument over its parameter. With "beats" closed under transitivity, the **undominated** options are those no option beats. Then:
+**Rule.** A4 compares every pair of options on the objective: one **beats** the other (is strictly better on every reading of the inputs), they **tie** (equal on every reading), or they are **unseparated**.
+- A reading is a value of each input within its sourced range (an interval an input row gives, as note 96's range of d); two readings of what a source says are not readings but A2's exit (R3).
+- Where the objective depends on a quantity describing learners, the quantity enters as note 46 R3 says ("a declared convention with a stated source, or a minimax over a declared range"): the option's value is computed that way, and that value is what the pair is compared on. So note 68 §5's comparison of tries per site, whose value is minimax regret in bias over its declared encoding range, separates as note 68 found (A4's second exit, three tries).
+- A finite family enters as its members; an infinite family is compared by a stated argument over its parameter.
 
-1. **Every option is infinite, all undominated options tie, or the undominated options are an infinite family with no best member** (no option attains the supremum of the objective, as at note 104 §5's `*` ports): the first exit. The objective ranks no attained option; restart at A1 with the objective as the decision.
-2. **One option is undominated**: the second exit, decide it.
-3. **Several are undominated and the status quo is among them**: the ask goes on, with one unknown per unseparated pair of undominated options. The not-determined row maps to the status quo (A6).
-4. **Several are undominated and the status quo is not among them**: the not-determined act must be chosen among the undominated options, by minimax regret over the readings (below). If A4's evaluations give each undominated option's largest regret and one option has the least, that option is the **interim act**: it is entered and landed as a decision (the third exit), and the construction restarts at A1 with it as the status quo, now what runs. If they do not, or two options share the least, the ask is not built: the missing bounds are a pending input (A2's exit).
+Then the tool, with "beats" closed under transitivity, drops every option some option beats (dominated options; §3 item 2: no criterion chooses one), and merges options that tie into one class. The remaining classes are the **undominated** ones. A4's three exits become:
 
-**Why this rule.** By §3 item 2, the status quo in case 4 is dominated, and every criterion rejects it, so the not-determined row may not keep it. Among undominated acts a convention is needed and must have a source. The project has two. A6 maps not-determined to the status quo; it is the construction's own convention for the no-answer branch, and it is admissible wherever the status quo is undominated (case 3), so it governs there. Where it is not admissible, the project's rule for a quantity nothing measures is note 46 R3, adopted with note 46: "a declared convention with a stated source, or a minimax over a declared range". The decisions that chose that way took minimax regret over the declared range (2026-11-26 "A lesson item allows three tries at each commit site", from note 68 §5; 2026-11-25 "Course guarantees at and below the hold budget", for quitting in regime H). So case 4 takes minimax regret over A4's readings, which are the declared ranges of the input rows. One beater or several makes no difference: what decides is whether the status quo is undominated, and whether the regrets are known.
+1. **First exit: no undominated class, or every option infinite, or one undominated class with several tied members.** The objective ranks no attained option, or does not rank the members. No undominated class covers an infinite family in which each member is beaten by a larger one (note 104 §5's `*` ports). Restart at A1 with the objective for that choice as the decision.
+2. **Second exit: one undominated class, with one member.** Decide it.
+3. **Third exit: several undominated classes.** Go on to A5, with one unknown per unseparated pair of classes; each cell selects a class, and a class with tied members is followed by the first exit for the choice within it. The not-determined row:
+   - if the status quo is in an undominated class, maps to it (A6);
+   - if the status quo is dominated, maps to an act chosen among the undominated classes by a rule an input row sources for that choice; if no row does, it maps to "no act chosen: the status quo keeps running, dominated by …", with the cost stated, and the missing rule is opened as Claude's research note (CLAUDE.md, "How to settle an open question" step 3) in the commit that sends the ask.
 
-A tie is never broken by declaration: a tie in case 1, or a shared least regret in case 4, stops the construction.
+**Why.** Dominance needs no convention: every criterion Milnor compares rejects a dominated act, so dropping dominated options is sourced by §3 item 2 alone, and so is merging ties. What to do on no answer, when several undominated acts remain and the status quo is not one of them, does need a convention (§3 item 2), and rounds 2 to 4 of this note show the project has none that covers it: note 46 R3 governs quantities describing learners, and the decisions applying it are about learner quantities. So the rule does not borrow one. It still sends the ask, since the determined rows are usable and the decision of 2026-11-30 sends exactly this position to the researchers; it states that the no-answer branch changes nothing, why, and at what cost; and it opens the missing rule as research, so it is not settled by habit. Landing one of the undominated acts in the meantime, with one beater or several, would be the unsourced choice; keeping the status quo is not chosen, it is what runs when nothing is landed (A1).
 
-**Mechanism.** The tool lists every pair; A4's artefact gives each pair's class and, for "beats", the winner with the derivation; in case 4, each undominated option's largest regret with its derivation. The tool computes the closure, the undominated set, the case, the interim act and the not-determined label. The author no longer writes a verdict. Constructs the exit; refuses a pair left unclassified and a case-4 regret left out.
+**Mechanism.** The tool lists every pair; A4's artefact gives each pair's class, and, for "beats", the winner with the derivation. The tool computes the closure, drops dominated options, merges ties, and computes the exit and the not-determined row. Where the status quo is dominated, A4's artefact names the input row that sources the choice, or the tool writes the "no act chosen" row and refuses `send` until the research note it names exists. The author no longer writes a verdict. Constructs the exit; refuses an unclassified pair.
 
-**On the cases.** 102: S is beaten by option 2; options 3 and 4 were excluded; options 1 and 2 are unseparated, so both are undominated and S is not: case 4. A4 gave no value of the objective per reading for options 1 and 2 (fidelity is a test, not a quantity), so no regret can be computed and the construction stops at A2's exit before any ask. D4 cannot occur. The three-option case of reviews 1 and 2 (S beaten by 2, S against 1 and 1 against 2 unseparated) is case 4 too. Note 100 round 9's declared (H⁻) is not reachable (15 F3).
+**On the cases.**
+- 102: S is beaten by option 2; options 3 and 4 were excluded; options 1 and 2 are unseparated. Third exit with the status quo dominated: no row sources a choice between 1 and 2, so the not-determined row reads "no act chosen: S keeps running, dominated by option 2", and a research note on the choice is opened. D4's row then says what it is.
+- Note 68 §5: the option values are minimax regret over the declared range (note 46 R3), three tries per site is the one undominated option, and the second exit gives the decision the project took, with no ask.
+- 104 r4 F2: (H⁻_b) and (H) tie, so they are one class; a cell that selects the class is followed by the first exit for the choice within it, not by a declaration.
+- Note 100 round 9's declared (H⁻) is not reachable (15 F3).
 
-**Residual.** Whether each pairwise class and each regret is right (D5; 100 r14 F1; 104 r2 F1; 104 r4 F1's premise). The third exit's decision is reviewed as a decision; the rest is R8's readers'.
+**Residual.** Whether each pairwise class is right (D5; 100 r14 F1; 104 r2 F1; 104 r4 F1's premise), and whether a quantity is one note 46 R3 governs. R8's readers check them.
 
 ### R7. A draft that reaches an exit stays in the tree (A2–A6)
 
 **Rule.** When the construction stops at an exit (A2's, A3's and A5's exits to A2, A4's, A6's), its draft, with every step it reached and the step that stopped it, is committed with the note that states the exit. A draft is removed only by `ask.py send`, or by a note that withdraws it and says why (as note 85 withdrew `coin-incentive-strength`). A decision taken on an A2 exit may be settled by a research note, as A2 allows; the draft is the record that the exit was reached, not the route by which it is settled.
 
-**Mechanism.** `ask.py` saves the draft at every exit, with the artefact of the step that stopped it, and stages it with `git add`, so that the commit of the note carries it. Constructs the save and the staging. No gate refuses a deletion: the one deletion on record is a withdrawal, not a lost record (W1).
+**Mechanism.** `ask.py` saves the draft at every exit, with the artefact of the step that stopped it, and stages it with `git add`, so that the commit of the note carries it. A form refusal (an artefact that does not parse, an undisposed unit, a missing quote) is not an exit and does not save: the author fixes the artefact and sets the step again. Constructs the save and the staging. No gate refuses a deletion: the one deletion on record is a withdrawal, not a lost record (W1).
 
-**On the cases.** `pick-reading` would have been staged with note 104's first round; `puzzle-set-standard` and `pick-star-size-bound` would have kept their A2 artefacts.
+**On the cases.** `pick-reading` would have been staged with note 104's first round; `puzzle-set-standard`, `carry-learning-cost` and `pick-star-size-bound` would have kept their A2 artefacts.
 
-**Residual.** A note that runs the steps by hand and never uses `ask.py` (note 100's rounds, 104 r1 F5); a staged draft unstaged by hand. The theory reviewers' brief names the first: a note that takes a construction exit without a committed draft fails.
+**Residual.** A note that runs the steps by hand and never uses `ask.py` (note 100's rounds, 104 r1 F5); a staged draft unstaged by hand; a draft removed by hand other than by `send` or a withdrawing note. The theory reviewers' brief names the first and the last: a note that takes a construction exit without a committed draft fails, and so does a commit that removes a draft without saying why.
 
 ### R8. An ask is read before it is sent (A8)
 
@@ -207,7 +215,7 @@ A tie is never broken by declaration: a tie in case 1, or a shared least regret 
 1. **Clarity.** Find two readings of the input sources under which an unknown has different values, or a correct answer that lands in "not determined". Either one is a failing finding.
 2. **Missing texts.** Find a governing text that bears on the decision and is not an input row or a disposed section (R1), or a row that misquotes or cuts short its source (R2).
 3. **What runs.** Check that the status quo is what the landing places run now, by reading them.
-4. **Outcomes.** For each cell, check that its action follows from the cell's value alone, over the whole scope of what it selects (R4, R5).
+4. **Outcomes.** Check that each unknown's definition ranges over all of its `on` (R5 (d)), and, for each cell, that its action follows from the cell's value alone, over the whole scope of what it selects (R4, R5).
 5. **Comparisons.** Check each pairwise class of A4 (R6), and that no option is missing (R5 (b)).
 
 **Why.** Every defect class of §1 that no parser refuses was found by a reader, and the one ask sent unread was graded C. An ask is a theory note, so the 2026-11-30 decision on two readers already applies; A8, by making the commit the send, gave it no point at which to apply. The researchers are the most expensive reader, and the only one who cannot be asked to re-read.
@@ -227,16 +235,17 @@ Rebuilt in the new form (the tests will carry it):
 | R3 | prompts | with R1's clause, "act" has two readings: A2's exit |
 | R4 | constructs | the cells lose "another method" and "keeps order everywhere" |
 | R5 | refuses by (d) only if the author writes `on` as the definition reads | with `on: [mul.fact]`, refused; with `on` as every instance, as sent, the rendered question shows the narrow definition over the bank, for readers |
-| R6 | constructs the exit | case 4: S is dominated and no regret is known, so the construction stops at A2's exit; no ask |
+| R6 | constructs the exit and the not-determined row | S is dominated by option 2: the not-determined row reads "no act chosen: S keeps running, dominated by option 2", and the missing rule is opened as research |
 | R8 | refuses send without two passes | readers 1 and 2 of the brief are the findings the answer made |
 
-Mechanically, given the author's own dominance claim, R6 stops 102 before any ask (case 4 with no regret), and R2 sends rule 1 whole. D3 is refused only if the author writes U1's `on` as narrowly as its definition reads; otherwise R8's readers see it. The root, D1, is reached through R1's list plus the author's or the readers' judgment, not by a parser.
+Mechanically, given the author's own dominance claim, R6 writes 102's not-determined row as what it is, and R2 sends rule 1 whole. D3 is refused only if the author writes U1's `on` as narrowly as its definition reads; otherwise R8's readers see it. The root, D1, is reached through R1's list plus the author's or the readers' judgment, not by a parser.
 
 ## 7. Migration (W10)
 
 - `docs/ask-drafts/`: the new parsers run only when a step is set, and a draft resumed is set again from its first changed step.
   - `pick-star-size-bound` (note 104, owner: the grade 4 thread) is rerun through A2 under the new save, so that it holds the A2 artefact that stopped it.
-  - `puzzle-set-standard` is not migrated: note 95 settled its A2 exit by research and states the inputs it lacked, so the note is the record; the draft stays as it is, and the theory index row of note 95 says so.
+  - `carry-learning-cost` (note 81, owner: the grade 4 thread) is rerun through A2 under the new save; its operating-point row stops it, now with the A2 artefact stored.
+  - `puzzle-set-standard` (note 95, owner: the coordinator assigns it with the adoption) is rerun through A2 under the new save. If its A1 no longer holds, because note 95 settled the input it lacked, the rerun records that the decision was taken by research, and the draft is withdrawn in the same commit with that reason (R7).
   - `coin-incentive-strength` stays withdrawn (note 85); nothing to migrate.
   - The drafts of note 104's later rounds (`pick-set-or-ordered`, `pick-fixed-ports`, `pick-star-ports`) are work in flight: their author is told which steps change (A1's components, A4's pairs).
 - Every ask already sent is answered or withdrawn, and frozen (A8).
