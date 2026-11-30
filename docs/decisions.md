@@ -3178,3 +3178,13 @@ objective has a source.
 **Why.** Note 95: the purpose of puzzles (note 76: something to think about between lessons) ranks sets by coverage, which never falls as puzzles are added; no sourced term favours fewer (each a_p depends only on its own opening, so adding puzzles makes none less outsized); ordering maximal sets needs the time players take to exhaust a puzzle, which is player behaviour an ask may not take up. Anthony, 2026-11-30 03:18 UTC: 'The puzzle count makes sense to me.'
 
 **Governs:** docs/decisions.md#2026-11-26. A second currency for interactions besides learning, gated by knowledge held (its set-level standard); game/src/core/coin-schedule.ts; docs/ask-drafts/puzzle-set-standard.json
+
+## 2026-11-30. Two independent reviewers read each review round of a theory note (note 96, note 92 C2)
+
+**Who:** Claude, by derivation (note 96, review 4 passed); adopted by Anthony on the decision card, 2026-11-30 03:19 UTC
+
+**What.** Every artefact reviewed today stays reviewed in full (no sampling). Each round of review of a theory note is read by two independent reviewer threads; neither sees the other's findings before recording its own, and the round passes only if both report nothing. Review still continues until a round is clean (decision 2026-11-30 'Reviews run until clean (note 92 C1, status quo kept)'). Content reviews keep one reviewer until content's detection is narrowed. The paired reviews are measurement M10: capture-recapture on the two reviewers' findings re-measures theory's detection d, and the rule reopens if d falls below about 0.22 (two against three reviewers) or rises above the one-against-two cut (about 0.51).
+
+**Why.** Note 96 on M9: blind re-checks of 52 past fix windows found 36 theory defects no review had found, and capture-recapture puts a full review's detection at 0.199 to 0.507 for theory. In the I3 model one reviewer has a lower I1 than two at every point of that interval and every t_p; three beats two only below about 0.22, where every option scores near zero, so by A6 two is kept. Sampled review leaves E[D0] of 9 or more defects in unreviewed artefacts and is separated against. Anthony chose 'Yes, two reviewers per round' (2026-11-30 03:19 UTC). Residual: detection rests on 52 windows and capture-recapture's independence; heterogeneous catchability makes a second reviewer's real gain smaller than modelled. Not yet enforced by a tool: pipeline.py review records one reviewer.
+
+**Governs:** CLAUDE.md rule 3; the review procedure (pipeline.py review); docs/workflow-correction.md W8

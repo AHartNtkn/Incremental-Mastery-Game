@@ -36,6 +36,10 @@ is a pointer to it.
 3. **Done means the governing procedure produced the work** and the work
    was checked against the governing documents. Passing your own checks is
    not done: certification against a hand-written list certifies the list.
+   Each review round of a theory note is read by two independent reviewer
+   threads, and passes only when both report nothing (decision 2026-11-30
+   "Two independent reviewers read each review round of a theory note
+   (note 96, note 92 C2)").
 4. **Skills come only from procedure P** (note 15 §7.3, in the order of
    work of §7.16) run on stored, step-checked worked solutions of sampled
    problems. Never from topic lists, standards, syllabus headings, chapter
