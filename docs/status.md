@@ -13,14 +13,14 @@ Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
 
 Tools (procedure/owners.json):
 
-- `pipeline`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/pipeline-review-25.md): ['procedure/hooks/git_gate.py'].
+- `pipeline`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `ask-builder`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `theory-notes`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/theory-notes-review-2.md): ['procedure/tests/test_note.py'].
 - `decisions`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `procedure-p`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `grade4-tools`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/grade4-tools-review-2.md): ['content/grade4/procedure/pipeline.json', 'content/grade4/procedure/productions.py', 'content/grade4/procedure/tools/bindings.py'].
-- `book1-tools`: partial; builder assigned, reviewer assigned; last verdict fail (content/euclid-book1/reviews/book1-tools-review-1.md).
-- `book1-translate`: partial; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `book1-tools`: partial; builder assigned, reviewer assigned; last verdict fail (content/euclid-book1/reviews/book1-tools-review-2.md).
+- `book1-translate`: partial; builder assigned, reviewer assigned; files changed since the pass (content/euclid-book1/reviews/book1-translate-review-5.md): ['content/euclid-book1/TRANSLATE.md', 'interfaces/src/kits/euclid-book1/index.ts'].
 - `item-compiler`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/item-compiler-and-gates-review-3.md).
 - `session`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/session-review-1.md).
 - `gates`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/item-compiler-and-gates-review-3.md).
@@ -29,7 +29,7 @@ Tools (procedure/owners.json):
 - `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `game-constants`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `reference-path`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `game-ui`: partial; builder assigned, reviewer assigned; reviewed; covers the current files.
+- `game-ui`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-ui-review-17.md): ['game/src/ui/ItemRunner.tsx'].
 - `game`: partial; builder assigned, reviewer assigned; reviewed; covers the current files.
 
 <!-- status:end -->
