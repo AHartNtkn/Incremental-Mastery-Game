@@ -350,6 +350,17 @@ class PlantedViolations(unittest.TestCase):
         self.assertTrue(any("family add2 refused" in o for o in c.outstanding), c.outstanding)
         self.assertTrue(any("lost in-scope weight 3.0000 of 4.0000" in o for o in c.outstanding), c.outstanding)
 
+    def test_a_refused_type_without_candidates_fails(self):
+        self._refuse()
+        self.edit("translation.json", lambda d: d["candidates"]["types"].pop("u.compose"))
+        self.assertFails("has no recorded candidates", "translate")
+
+    def test_types_left_with_refused_families_are_named(self):
+        self._refuse()
+        c = Checker(self.tmp / "s", "translate")
+        c.run()
+        self.assertTrue(any("type u.carry left out" in o for o in c.outstanding), c.outstanding)
+
     def test_a_refused_type_with_a_feasible_candidate_fails(self):
         self._refuse()
         self.edit("translation.json", lambda d: d["candidates"]["types"]["u.compose"][0].update(e=0.9))

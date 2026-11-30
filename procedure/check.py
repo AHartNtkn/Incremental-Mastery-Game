@@ -478,6 +478,8 @@ class Checker:
         uses = self.bank_rules()
         kept = set().union(*[v for k, v in uses.items() if k not in rfams]) if uses else set()
         only_refused = set().union(*[v for k, v in uses.items() if k in rfams]) - kept if rfams else set()
+        for r in sorted(only_refused - set(rtypes)):
+            self.outstanding.append(f"type {r} left out with the refused families (only they use it)")
         self.selection(tr, sorted(self.used_rules() - set(rtypes) - only_refused), in_scope & set(fams) - set(rfams))
         for fid in sorted(in_scope & set(fams) - set(rfams)):
             if fid in frec:
@@ -514,6 +516,9 @@ class Checker:
         for r, why in sorted(rtypes.items()):
             if not str(why).startswith("rule 7(d):") or len(str(why).strip()) <= len("rule 7(d):"):
                 self.fail(f"Translate: refused type {r} must name its obstruction ('rule 7(d): ...')")
+            if not ct.get(r):
+                self.fail(f"Translate: type {r} is refused but has no recorded candidates; a refusal is read off "
+                          "candidates that are all infeasible or ineligible (rule 7(d))")
             feasible = []
             for c in ct.get(r) or []:
                 try:
