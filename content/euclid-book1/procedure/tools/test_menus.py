@@ -455,6 +455,27 @@ class Menus(unittest.TestCase):
         self.assertFalse(construct.fits(P, "rec.meets", [pt(c) for c in "PKCD"] + [both]))
         self.assertTrue(construct.fits(P, "rec.meets", [pt(c) for c in "PKCD"] + [line]))
 
+    def test_a_declared_edge_passes_the_box(self):
+        # A θ on its declared range's edge meets the stated bound exactly; the
+        # stored figure, rounded to 9 places, must not be left out for it
+        # (note 106 §10.2, row edge_rounding). Off the bound by more than the
+        # rounding error, the figure is still left out.
+        import random
+        import sweep
+        for edge in (0.2, 0.8):
+            random.seed(1)
+            for _ in range(100):
+                p = {"side": random.uniform(0.2, 0.5), "turn_deg": random.uniform(0, 360),
+                     "BE_over_side": edge, "mirror": random.random() < 0.5}
+                self.assertEqual(sweep.run("square_secant_exceeds_diagonal", p), "pass", p)
+        fam = {"bounds": [{"ratio": ["BE", "AB"], "range": [0.2, 5]}]}
+        g = {"A": pt("A", 0, 0), "B": pt("B", 1, 0), "E": pt("E", 1, 0.19999)}
+        (ok, _, v), = P.stated_bounds(g, fam)
+        self.assertFalse(ok, v)
+        g["E"] = pt("E", 1, 0.199999998)   # 2e-9 under: past the old 1e-9 slack, within rounding
+        (ok, _, v), = P.stated_bounds(g, fam)
+        self.assertTrue(ok, v)
+
 
 if __name__ == "__main__":
     unittest.main()

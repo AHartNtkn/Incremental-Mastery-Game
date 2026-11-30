@@ -19,7 +19,7 @@ Tools (procedure/owners.json):
 - `decisions`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `procedure-p`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `grade4-tools`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/grade4-tools-review-2.md): ['content/grade4/procedure/pipeline.json', 'content/grade4/procedure/productions.py', 'content/grade4/procedure/tools/bindings.py'].
-- `book1-tools`: partial; builder assigned, reviewer assigned; files changed since the pass (content/euclid-book1/reviews/book1-tools-review-3.md): ['content/euclid-book1/procedure/tools/translate.py'].
+- `book1-tools`: partial; builder assigned, reviewer assigned; files changed since the pass (content/euclid-book1/reviews/book1-tools-review-3.md): ['content/euclid-book1/procedure/productions.py', 'content/euclid-book1/procedure/tools/test_menus.py', 'content/euclid-book1/procedure/tools/translate.py'].
 - `book1-translate`: partial; builder assigned, reviewer assigned; files changed since the pass (content/euclid-book1/reviews/book1-translate-review-5.md): ['content/euclid-book1/TRANSLATE.md', 'interfaces/src/kits/euclid-book1/index.ts'].
 - `item-compiler`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/item-compiler-and-gates-review-3.md).
 - `session`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/session-review-1.md).
