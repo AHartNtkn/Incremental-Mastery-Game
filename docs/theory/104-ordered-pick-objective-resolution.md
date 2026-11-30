@@ -179,7 +179,7 @@ The error model's "Use all eligible error slots" and the rubric's "Every plausib
 
 So no ordered option attains the objective's supremum.
 
-**Which exit.** A4's first exit names an objective that "is infinite, or ties, for every option". Here every option's information is finite and the options are strictly ordered. What fails is that the supremum is not attained. That is C3(a)'s case, and it has the first exit's consequence: the objective does not select an option, so the pending decision becomes what would make it select one, a bound. `research-asks.md` does not name this case. It is handed on to the research-asks construction (review 5 S5), which is being amended by note 105.
+**Which exit.** A4's first exit names an objective that "is infinite, or ties, for every option". Here every option's information is finite and the options are strictly ordered. What fails is that the supremum is not attained. That is C3(a)'s case, and it has the first exit's consequence: the objective does not select an option, so the pending decision becomes what would make it select one, a bound. `research-asks.md` does not name this case. It is handed on to the research-asks construction (review 5 S5), whose A4 exits [note 111](111-a4-comparison-exits-resolution.md) amends (moved there from note 105 R6); it is note 111's first exit with an unbounded part.
 
 **Free guarantee.** Every ordered option decodes every step (no step repeats a carrier in a list) and refuses nothing beyond 1.917. Every one keeps rule 8's build least e at 0.5 and the feasible templates:
 - measured for (H), (H*) and (H_D);
