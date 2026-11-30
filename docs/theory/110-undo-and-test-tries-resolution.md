@@ -1,19 +1,24 @@
 # 110. Bounding every act at a commit site: undo and the test's cap
 
-**Status:** research (Claude, 2026-11-30); round 6, in review. §3
+**Status:** research (Claude, 2026-11-30); round 7, in review. §3
 derives a finite budget, the submissions and the finished guide. It
 derives that the cap binds no lesson of a conforming item, so the cap's
 form is a test's alone, and that a test enforces it at commit by F1 or
-F2, either keeping kept ≤ budget + 1. Which of the two is open (4a).
-2.5 derives that lessons and tests take one undo option and the guide
-its own, and §4 that the guide takes no undo (U3). Undo in lessons and
-tests is open: it ties on note 42 Q2 step 1's class through the lesson.
-U0 and U4 are excluded. Governs: interfaces/src/engine/session.ts
-(offers at a bound, undo, test commits, submissions); items.json
-cap.kept_at_commit, cap.done_after_act, cap.undo (cap.tries_per_site
-only if U1 is taken for lessons and tests). Update this line and the
-index row when it becomes a rule (CLAUDE.md, "How to settle an open
-question" step 4).
+F2, jointly with its undo option (68 §1 item 3), either keeping kept ≤
+budget + 1. The pair is open (4a): every pair reveals a commit's
+correctness before the verdict through the test's offers (L8), and rule
+9 (α), derived from note 42 Q2 step 1, closes that once theory 69 §4
+compiles. 2.5 derives that lessons and tests take one undo option and
+the guide its own, and §4 that the guide takes no undo (U3). Undo in
+lessons and tests is open: it ties on note 42 Q2 step 1's class through
+the lesson. U0 and U4 are excluded. Governs:
+interfaces/src/engine/session.ts (offers at a bound, undo, test commits,
+submissions); interfaces/src/engine/compile.ts (a test's offers after a
+wrong commit, rule 9); game/src/content/stub.ts and fallback.ts (rules 4
+and 8); items.json cap.kept_at_commit, cap.done_after_act, cap.undo
+(cap.tries_per_site only if U1 is taken for lessons and tests). Update
+this line and the index row when it becomes a rule (CLAUDE.md, "How to
+settle an open question" step 4).
 
 **Round 2 is re-derived whole** (note 103 R2, method (b)). Round 1's rule
 counted every commit as a try, read as 68 §5's unit. Both round-1 readers
@@ -199,13 +204,22 @@ H_b), and a derived move is "forced exactly when d_m ≤ b < d₀". So a
 state with more than `budget` kept commits is not a success, and
 `session.ts` `submit` grades it a fail in every mode.
 
-*What a commit at kept = budget can do* (review 10 B1's list):
+*What a commit at kept = budget can do.* The cases are a partition: the
+commit is offered or not; if offered, kept or refused; if kept, play
+continues or the item ends (failed, or graded on its state); if refused,
+it is counted or not, or the item ends at once. That gives:
 - (i) not be offered (F1);
 - (ii) be kept, and play continues;
 - (iii) be kept, and the item ends failed (F2);
 - (iv) be kept, and the item ends graded on its state;
 - (v) be refused with its reason and counted at its site under 68 §5;
-- (vi) be refused and not counted (F3, excluded in 3a).
+- (vi) be refused and not counted (F3, excluded in 3a);
+- (vii) be refused, and the item ends at once.
+
+Two kept cases fall inside these (review 12 E1). The session withdrawing
+an earlier commit to keep the count is a move made for the player,
+excluded by 2.2. Kept with no further commit offered is (ii) followed by
+F1 at budget + 1, that is (ii) with the cap moved.
 
 *A lesson of a conforming item never reaches one.* A lesson keeps only
 right commits. Each narrows `alive` to the methods that contain it
@@ -242,8 +256,8 @@ lesson form with a test form, compare offers at states a lesson never
 reaches. They are withdrawn.
 
 *A test.* Of the six:
-- (v) and (vi) refuse a commit. A test "keeps every commit" (68 §1 item
-  3), so they are not test forms.
+- (v), (vi) and (vii) refuse a commit. A test "keeps every commit" (68
+  §1 item 3), so they are not test forms.
 - (ii) lets kept pass the cap with nothing done at commit, so the cap is
   not "enforced at commit time" (68 §1 item 3). It bounds the run only
   if some later count ends it, and then the same six apply at that
@@ -265,9 +279,11 @@ reaches. They are withdrawn.
 Round 5 excluded F2 by the 2026-11-23 decision "Assessment is honest,
 not gentle (and not harsh)", because on the hand-written items F2 ends
 an item failed after a right commit. On a conforming item that case
-does not arise in a test either. With up to one wrong commit anywhere,
-0 of 452 test states at kept = budget pass and offer a commit ([m1](110-measurements/m1-test-cap-forms.ts) item
-1b). So that exclusion is withdrawn with the items it rested on.
+does not arise in a test either. With any number of wrong commits, 0 of
+31,558 test states at kept = budget pass and offer a commit (review 12
+check 1, exhaustive; [m1](110-measurements/m1-test-cap-forms.ts) item 1b
+found 0 of 452 with at most one, and review 11 check 2 0 of 680 with at
+most two). So that exclusion is withdrawn with the items it rested on.
 
 **3d. A finite budget.** The session refuses to start an item whose
 `budget` is not finite. Without that, 3c bounds nothing (L4: the
