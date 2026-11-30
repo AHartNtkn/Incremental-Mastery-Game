@@ -401,4 +401,4 @@ as its unknown.
 | C7 what a change must carry | C1, M3 | — | After C1 |
 | C8 where an open question goes | — | — | Decided 2026-11-30 |
 | C9 how a fix is made | M5, M7 | none (the unknowns are this project's own process) | M7 measured ([note 94](94-fixes-and-construction-resolution.md) §1): content F0 stands; theory not separated after M7b and M9 exhausted the record, so F0 stands (no-decision) |
-| C10 why a theory note takes so many rounds (Anthony, 2026-11-30 13:30) | I3, M9, M13 | — | Model (`92-measurements/rounds.py`) predicts 19.7 rounds at the measured point with two reviewers, against note 98's 19; rounds driven by λ and ι, not d. Waiting on M13 (findings of notes 97–101's paired reviews) |
+| C10 why a theory note takes so many rounds (Anthony, 2026-11-30 13:30) | I3, M9, M13 | — | Model (`92-measurements/rounds.py`) predicts 19.7 rounds at the measured point with two reviewers, against note 98's 19; M13 measured: findings breed findings through fixes (g ≈ 0.8–0.9, total ≈ X₀/(1−g)); [note 103](103-rounds-per-note-resolution.md) rule R1–R3 (answer side claims by deletion), pending paired review |
