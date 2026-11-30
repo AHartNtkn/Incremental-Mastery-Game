@@ -192,11 +192,8 @@ export interface Item<S> {
    *  item 4; theory/68): the session ends the item at the N-th refusal. Undefined while N is not
    *  declared (theory/68 §4), in which case nothing bounds refusals. */
   refusedCap?: number;
-  /** Refusals allowed at one commit site in a lesson or guided session; the next one ends the item
-   *  (theory/68 §5: three tries per site, so 2). Absent: no per-site bound. */
-  refusedPerSite?: number;
-  /** The commit site a move tries (one trace step), for refusedPerSite; in a guided session the site
-   *  is the directed step. */
+  /** The commit site a move tries (one trace step), bounded by the session's REFUSED_PER_SITE; in a
+   *  guided session the site is the directed step. A lesson or guide refuses an item without it. */
   site?(s: S, m: Move): string;
   /** The act graded on its actual inputs (theory/79 §2.2, rule of review 8 DD1): `inputs` are the
    *  values the act's operands hold, `right` is whether the response is its production's `run` on

@@ -3415,3 +3415,15 @@ W2: the town file both guides and refuses: the stage's status points a new DAG a
 **Supersedes:** `docs/decisions.md#2026-11-29. The game pipeline declares the reference path (note 90)`, `docs/decisions.md#2026-11-29. The game pipeline computes the coin schedule at build time (notes 85, 88)`
 
 **Licenses:** `game/pipeline.json`, `procedure/coverage.json`
+
+## 2026-11-30. Every lesson and guide is bounded at each commit site, over all methods
+
+**Who:** Claude (item-compiler builder), on session review 1 S1
+
+**What.** The session holds REFUSED_PER_SITE = 2 (theory/68 §5) and applies it to every item it runs; Item.refusedPerSite is removed. A lesson or guided session refuses to start on an item that has no site function (a test needs none). The compiler publishes cap.refused_in_lesson as 2s + 1 with s the distinct commit sites over all the item's methods, not over the longest route; note 68 §5's text is amended to match. Hand-written items (the game's stub and fallback) declare one commit site per item, the move's kind.
+
+**Why.** Session review 1 (docs/reviews/tools/session-review-1.md) S1: the bound held only for items declaring site and refusedPerSite, and in the running game a fourth refusal at one site left a stub item open, against theory/68 §5 and note 44 item 4. Holding the number in the session and refusing siteless items makes the bound a construction of the session, not a check left to each item (note 56). The reviewer also measured 168 refusals with the item still open under a cap of 167 on a two-method item: a lesson can refuse at sites of one method while keeping commits of another, so only the count over all methods bounds it.
+
+**Governs:** interfaces/src/engine/session.ts; theory/68 §5
+
+**Licenses:** `interfaces/src/engine/session.ts`, `interfaces/src/engine/types.ts`, `interfaces/src/engine/compile.ts`, `interfaces/scripts/compile_items.ts`, `interfaces/src/engine/compile.test.ts`

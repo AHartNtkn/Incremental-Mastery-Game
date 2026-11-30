@@ -55,6 +55,11 @@ export class Catalog<S> {
 
 export type CommitResult = { accepted: boolean; verdict: Verdict; explanation?: string };
 
+/** Refusals allowed at one commit site of a lesson or guided session before the next ends the item:
+ *  three tries per site (theory/68 §5, decision "A lesson item allows three tries at each commit
+ *  site"). The session holds it, so it binds every item it runs. */
+export const REFUSED_PER_SITE = 2;
+
 export class Session<S> {
   state: S;
   readonly log: LogEntry[] = [];
@@ -81,6 +86,9 @@ export class Session<S> {
     seed = 0,
     guideDelayMs = 4000,
   ) {
+    // every lesson and guided session is bounded at each commit site (theory/68 §5; note 44 item 4):
+    // an item that cannot name the site a move tries cannot be run there
+    if (mode !== "test" && !item.site) throw new Error(`${item.id}: a ${mode} needs the item's commit site for each move (theory/68 §5)`);
     this.state = item.givens(seed);
     this.lastOnset = clock();
     if (mode === "guide") this.guide = new Guide(annotated(catalog, item, seed), guideDelayMs, this.lastOnset);
@@ -156,14 +164,14 @@ export class Session<S> {
     if (accepted) this.lastOnset = now;
     else {
       // a try at a commit site: the guided walk's directed step, else the item's site for the move
-      const site = guideRec ? `guide:${guideRec.step}` : this.item.site?.(this.state, m);
-      const atSite = site === undefined ? 0 : (this.refusedAt.get(site) ?? 0) + 1;
-      if (site !== undefined) this.refusedAt.set(site, atSite);
-      const overSite = atSite > (this.item.refusedPerSite ?? Infinity);
+      const site = guideRec ? `guide:${guideRec.step}` : this.item.site!(this.state, m);
+      const atSite = (this.refusedAt.get(site) ?? 0) + 1;
+      this.refusedAt.set(site, atSite);
+      const overSite = atSite > REFUSED_PER_SITE;
       const overItem = ++this.refused >= (this.item.refusedCap ?? Infinity);
       if (overSite || overItem) {
         // the declared bound on refusals is reached: the item ends, failed (note 44 item 4; theory/68 §§3, 5)
-        this.submitted = { ok: false, error: overSite ? `${atSite} refused tries at one commit site; ${this.item.refusedPerSite} are allowed` : `${this.refused} refused commits; the bound is ${this.item.refusedCap}` };
+        this.submitted = { ok: false, error: overSite ? `${atSite} refused tries at one commit site; ${REFUSED_PER_SITE} are allowed` : `${this.refused} refused commits; the bound is ${this.item.refusedCap}` };
         this.log.push({
           seq: this.log.length, move: { kind: "end", args: [] }, unit: "glue", step: "end", frame: this.frame, accepted: true,
           verdict: this.submitted, effects: [], onset: this.lastOnset, release: now, offered: 0,

@@ -151,6 +151,12 @@ describe("compiled items (note 56 §4)", () => {
     const t = new Session(catalog, item, "test", () => 0);
     for (let i = 0; i < 4; i++) t.commit(t.offers().find((m) => m.args[0] === site && !catalog.spec(m.kind).verdict(t.state, m).ok) ?? t.offers()[0]);
     expect(t.submitted).toBeUndefined();
+    // the bound holds for every item a lesson or guide runs: one that cannot name its commit sites is
+    // refused at the start (session review 1, S1); a test needs no site
+    const { site: _, ...siteless } = item;
+    expect(() => new Session(catalog, siteless, "lesson", () => 0)).toThrow(/commit site/);
+    expect(() => new Session(catalog, siteless, "guide", () => 0)).toThrow(/commit site/);
+    expect(() => new Session(catalog, siteless, "test", () => 0)).not.toThrow();
   });
 
   it("logs each act's inputs and mark; after a wrong commit in a test, acts are graded on their actual inputs (theory/79 §2.2)", () => {

@@ -26,7 +26,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { compileItem, type TemplateKit } from "../src/engine/compile";
+import { compileItem, REFUSED_PER_SITE, type TemplateKit } from "../src/engine/compile";
 import { sentences } from "../src/engine/gates";
 import { indexSource } from "./index_source";
 import type { BankProblem, Role, Translation } from "../src/engine/types";
@@ -125,7 +125,9 @@ for (const q of bank) {
     // what the session enforces (interfaces/src/engine/session.ts): the cap counts kept commits and is
     // checked at submit; in a lesson or guided walk the third refusal at one commit site ends the item
     // (theory/68 §5), so at most 2s + 1 commits are refused, s the commit sites of the longest route
-    cap: { kept: c.item.budget, refused_per_site: c.item.refusedPerSite!, refused_in_lesson: c.item.refusedPerSite! * c.item.budget + 1 },
+    // every commit site the item can offer, over all its methods: a lesson can refuse at a site of one
+    // method while it keeps commits of another (session review 1), so the bound counts them all
+    cap: { kept: c.item.budget, refused_per_site: REFUSED_PER_SITE, refused_in_lesson: REFUSED_PER_SITE * new Set(c.methods.flatMap((m) => m.steps.map((st) => st.key))).size + 1 },
     // the text a refused commit shows: in a lesson only (a test keeps the commit and shows nothing)
     feedback: { lesson: "not the step's result", test: null },
     methods: c.methods.map((m) => ({

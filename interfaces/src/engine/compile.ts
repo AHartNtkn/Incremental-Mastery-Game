@@ -167,9 +167,7 @@ export type CompileOptions = {
   refusedCap?: number;
 };
 
-/** Refusals allowed at one commit site before the next ends the item: three tries per site
- *  (theory/68 §5, decision "A lesson item allows three tries at each commit site"). */
-export const REFUSED_PER_SITE = 2;
+export { REFUSED_PER_SITE } from "./session";
 
 /** Compile one bank problem into an item and the catalog that runs it. */
 export function compileItem(problem: BankProblem, tr: Translation, kit: TemplateKit, opts: CompileOptions): { catalog: Catalog<CState>; item: Item<CState>; methods: CompiledMethod[] } {
@@ -496,7 +494,6 @@ export function compileItem(problem: BankProblem, tr: Translation, kit: Template
     ...(chart ? { layout: { chart, tray: fam?.tray?.map(canon) }, cellOf: (key: string) => { const c = cellOfSig.get(sigOfKey.get(key) ?? ""); return c?.startsWith("row:") ? undefined : c; } } : {}),
     // the future of a state depends only on the accepted commits: refused ones make no product
     refusedCap: opts.refusedCap,
-    refusedPerSite: REFUSED_PER_SITE,
     site: (_s, m) => String(m.args[0]), // the trace step the commit tries
     // the act on its actual inputs (theory/79 §2.2). While offers bind each step to its trace inputs
     // (theory/69 §4 not yet compiled), the actual inputs are the trace step's, which are in bounds,

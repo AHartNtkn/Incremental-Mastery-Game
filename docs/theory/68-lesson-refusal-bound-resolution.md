@@ -157,8 +157,13 @@ decide, and record the derivation here. No ask is sent.
 - A lesson or guided session ends the item at the third refusal at any
   one commit site (`Item.refusedPerSite = 2`, two refusals allowed per
   site). The corrective walk follows.
-- An item with s commit sites on its longest route refuses at most
-  2s + 1 commits. The compiler publishes this as `cap.refused_in_lesson`,
+- ~~An item with s commit sites on its longest route refuses at most
+  2s + 1 commits.~~ An item with s distinct commit sites over all its
+  methods refuses at most 2s + 1 commits. (Amended 2026-11-30: a lesson
+  can refuse at a site of one method while it keeps commits of another,
+  so the longest route undercounts; session review 1 measured 168
+  refusals open under a cap of 167. Decision 2026-11-30 "Every lesson
+  and guide is bounded at each commit site, over all methods".) The compiler publishes this as `cap.refused_in_lesson`,
   with `refused_per_site`.
 
 **What this rests on, and what would change it.**
