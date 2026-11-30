@@ -13,7 +13,7 @@ Pipelines (✓ current, ✱ stale, ✗ hand-edited, ○ not run, · no tool):
 
 Tools (procedure/owners.json):
 
-- `pipeline`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/pipeline-review-23.md): ['.github/workflows/verify.yml', 'procedure/hooks/git_gate.py', 'procedure/tests/test_git_gate.py'].
+- `pipeline`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/pipeline-review-23.md): ['procedure/coverage.json'].
 - `ask-builder`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `theory-notes`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/theory-notes-review-2.md): ['procedure/tests/test_note.py'].
 - `decisions`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
@@ -27,9 +27,9 @@ Tools (procedure/owners.json):
 - `dag-builder`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-review-3.md).
 - `durations`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-and-durations-review-1.md).
 - `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `game-constants`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `reference-path`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
-- `game-ui`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-ui-review-14.md): ['game/src/ui/App.tsx', 'game/src/ui/CoinShop.tsx'].
-- `game`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-review-20.md): ['game/src/content/load.test.ts', 'game/src/content/load.ts'].
+- `game-constants`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-constants-review-14.md): ['game/pipeline.json', 'game/tools/coin_schedule.ts'].
+- `reference-path`: built; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/reference-path-review-3.md): ['game/tools/reference_path.test.ts', 'game/tools/reference_path.ts', 'game/tools/subjects.ts'].
+- `game-ui`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-ui-review-14.md): ['game/src/ui/App.tsx', 'game/src/ui/CoinShop.tsx', 'game/src/ui/Town.tsx'].
+- `game`: partial; builder assigned, reviewer assigned; files changed since the pass (docs/reviews/tools/game-review-20.md): ['game/src/content/coin-schedule.generated.json', 'game/src/content/load.test.ts', 'game/src/content/load.ts'].
 
 <!-- status:end -->
