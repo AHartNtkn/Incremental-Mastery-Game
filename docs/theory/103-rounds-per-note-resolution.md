@@ -1,6 +1,6 @@
 # 103. Why a theory note takes so many review rounds (note 92 C10)
 
-**Status:** research (Claude, 2026-11-30). The cause is measured: fixes to defects breed most later findings. Answering side claims by deletion and labels in place (A1) is not separated from the status quo, which stands; the rate that decides it is measured from the record (M15). How to fix a defect is measured going forward (M14). No ask is sent. Round 1 findings (reviews 1 and 2) round 2 findings (reviews 3 and 4) and round 3 findings (reviews 5 and 6) and round 4 reader B's (review 7) are applied. Governs: how an author answers review findings on a theory note; docs/workflow-correction.md W5.
+**Status:** research (Claude, 2026-11-30). The cause is measured: fixes to defects breed most later findings. Answering side claims by deletion and labels in place (A1) is not separated from the status quo, which stands; the rate that decides it is measured from the record (M15). How to fix a defect is measured going forward (M14). No ask is sent. Round 1 findings (reviews 1 and 2) round 2 findings (reviews 3 and 4) and round 3 findings (reviews 5 and 6) and round 4 findings (reviews 7 and 8) are applied. Governs: how an author answers review findings on a theory note; docs/workflow-correction.md W5.
 
 2026-11-30. Claude's research. Procedure only. From Anthony's question
 of 2026-11-30 13:30 UTC: "Why so many rounds? I would not expect that
@@ -115,9 +115,14 @@ D2; review 7, E2.) **A1 is not separated.** By
 A6's no-decision row, **A0 stands**. s is a rate of this project's own
 process, so it is measured, not asked (A2):
 
-**M15 (from the record, commissioned).** As rounds accrue under A0,
-`m13.py`'s origins count each side or citation fix and the defects its
-next round finds in its text. Practice does not change. A1 is
+**M15 (prospective, commissioned).** `m13.py`'s origin() attributes a
+finding to the commit whose fix wrote its text, not to the item fixed. A
+round that fixes defects and side items in one commit therefore cannot
+give s, which is why M13 left it at ±0.17, and the record has only 11
+items from side-only rounds (review 8, J2). So from now on, a round's
+fixes to side or citation items go in their own commit, separate from its
+defect fixes (R3). origin() then counts the defects each side commit's
+text yields in the next round. The fix itself does not change. A1 is
 evaluated again if the 95% lower bound on s rises above 0.035, which
 takes about 600 side fixes if s is near 0.05; above that cut c* exceeds
 M3's 42 t_r at every t_p from 3 to 30 (c* falls as t_p rises, so t_p 30
@@ -153,9 +158,14 @@ label or a stale-text finding stays as now (A0). Deleting side claims and
 correcting labels in place (A1) is not separated from A0 (§3), and M15
 measures the rate that decides it.
 
-**R3 (measurement M14).** Defect fixes alternate by round between
+**R2 (measurement M14).** Defect fixes alternate by round between
 patching and rederiving the affected step, until M14 separates them.
 The better method is then adopted by C9's application.
+
+**R3 (measurements M14 and M15).** In each review round of a theory note,
+the author commits fixes to defects on the question and fixes to side or
+citation items as two separate commits. This also keeps M14's counts of
+children per defect fix free of side fixes' children.
 
 ## 5. Residual
 
