@@ -1,17 +1,20 @@
 """The binding alternatives at a context (note 69 §4 rules 1, 2 and 4; note 100).
 
-Not on the pipeline's path: what a binding is under grade 4's `ports` law waits on note 102 (note 100
-§2 items 3 and 4). The counter below implements reading (O), an ordered group of 1 to PICK_LIMIT
-display carriers, each filling the next input occurrence, a carrier allowed more than once; the wiring
-into translate.candidates is kept beside the project's patches (grade4/translate-bindings.patch). It is
-legal when construct.fits accepts its values under productions.PORTS. The display at a context is the
-givens, the route's earlier products, and each component of either that some step of the problem reads
-(compile.ts lays a read component on its own carrier). The accepted bindings are those of the enabled
-steps of the type on every method whose steps so far agree with the route (rule 2).
+Not on the pipeline's path until note 100 round 4 passes review. A binding is a port function (note 100
+§2 item 3), and the pick law is (H) (§2 item 4): an ordered group, one display carrier per input
+occurrence, a carrier allowed at several fixed ports but at most once within a variadic port; so a
+variadic port takes at most as many carriers as the display has of its sort, and no length limit is
+needed. The wiring into translate.candidates is kept beside the project's patches
+(grade4/translate-bindings.patch). A group is legal when it parses under one of the production's
+signatures (productions.PORTS) with distinct carriers in the variadic run. The display at a context is
+the givens, the route's earlier products, and each component of either that some step of the problem
+reads (compile.ts lays a read component on its own carrier). The accepted bindings are those of the
+enabled steps of the type on every method whose steps so far agree with the route (rule 2).
 
-Grade 4's sorts are disjoint, so the legal groups are counted by sort: each signature is an automaton on
-sorts, and the groups of each length are counted by dynamic programming over the union of the
-signatures, weighted by how many display carriers have each sort.
+Grade 4's sorts are disjoint, so the legal groups are counted by sort: for each word of sorts a
+signature parses, the groups are the fixed ports' carriers times the ordered selections of distinct
+carriers for the variadic run. A word that two signatures parse with different variadic runs would
+need inclusion-exclusion; the counter refuses it rather than guess.
 """
 import json, pathlib, re, sys
 
@@ -20,9 +23,6 @@ sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parents[3] / "procedure"))
 import productions as P      # noqa: E402
 import construct as K        # noqa: E402
-
-# reading (O) needs a limit; reviews 3 and 4 of note 100 found none with a source outside the traces
-PICK_LIMIT = 12
 
 _REF = re.compile(r"(given|step):([^#]+)(?:#(\d+))?")
 
@@ -98,60 +98,62 @@ def annotate(q, traces_steps):
     return out
 
 
-_NFA = {}
+_SIGS = {}
 
 
-def _nfa(rule):
-    """The signatures of a production as positions (signature, token, count) with their tokens."""
-    if rule not in _NFA:
-        _NFA[rule] = [[K.parse_token(x) for x in sig] for sig in P.PRODUCTIONS[rule].get("ports") or []]
-    return _NFA[rule]
+def _sigs(rule):
+    """The production's signatures as token lists (sort, refinements, lo, hi)."""
+    if rule not in _SIGS:
+        _SIGS[rule] = [[K.parse_token(x) for x in sig] for sig in P.PRODUCTIONS[rule].get("ports") or []]
+    return _SIGS[rule]
 
 
-def _close(states, sigs):
-    out, todo = set(states), list(states)
-    while todo:
-        si, ti, c = todo.pop()
-        if ti < len(sigs[si]) and c >= sigs[si][ti][2]:
-            n = (si, ti + 1, 0)
-            if n not in out:
-                out.add(n)
-                todo.append(n)
-    return frozenset(out)
-
-
-def _step(states, sort, sigs):
-    out = set()
-    for si, ti, c in states:
-        if ti < len(sigs[si]):
-            srt, _, lo, hi = sigs[si][ti]
-            if srt == sort and (hi is None or c < hi):
-                out.add((si, ti, min(c + 1, lo) if hi is None else c + 1))
-    return _close(out, sigs)
+def _falling(n, k):
+    out = 1
+    for i in range(k):
+        out *= n - i
+    return out
 
 
 _COUNT = {}
 
 
-def count(rule, sorts, limit=PICK_LIMIT):
-    """How many ordered groups of 1 to `limit` display carriers fit one of the production's signatures,
-    with sorts[s] carriers of each sort s on the display."""
-    key = (rule, tuple(sorted(sorts.items())), limit)
+def count(rule, sorts):
+    """How many ordered groups of display carriers are legal for the production under (H), with
+    sorts[s] carriers of each sort s on the display."""
+    key = (rule, tuple(sorted(sorts.items())))
     if key in _COUNT:
         return _COUNT[key]
-    sigs = _nfa(rule)
-    start = _close({(si, 0, 0) for si in range(len(sigs))}, sigs)
-    layer, total = {start: 1}, 0
-    for _ in range(limit):
-        nxt = {}
-        for st, w in layer.items():
-            for srt, n in sorts.items():
-                to = _step(st, srt, sigs)
-                if to:
-                    nxt[to] = nxt.get(to, 0) + w * n
-        total += sum(w for st, w in nxt.items() if any(ti == len(sigs[si]) for si, ti, _ in st))
-        layer = nxt
-        if not layer:
-            break
+    words = {}                                 # word of sorts -> (variadic positions, groups)
+    for toks in _sigs(rule):
+        var = [i for i, t in enumerate(toks) if t[3] is None or t[3] > 1]
+        if len(var) > 1:
+            raise SystemExit(f"bindings: {rule} has a signature with two variadic ports; (H)'s count by sort is not written for it")
+        fixed = [t for i, t in enumerate(toks) if i not in var]
+        if any(t[2] != 1 or t[3] != 1 for t in fixed):
+            raise SystemExit(f"bindings: {rule} has an optional port; (H)'s count by sort is not written for it")
+        base = 1
+        for t in fixed:
+            base *= sorts.get(t[0], 0)
+        lens = [None]
+        if var:
+            srt, _, lo, hi = toks[var[0]]
+            n = sorts.get(srt, 0)
+            lens = range(lo, min(n, hi if hi is not None else n) + 1)
+        for k in lens:
+            word, at = [], None
+            for i, t in enumerate(toks):
+                if i in var:
+                    at = (len(word), len(word) + k)
+                    word += [t[0]] * k
+                else:
+                    word.append(t[0])
+            w = tuple(word)
+            g = base * (_falling(sorts.get(toks[var[0]][0], 0), k) if var else 1)
+            if w in words and words[w][0] != at:
+                raise SystemExit(f"bindings: {rule} parses {w} with two different variadic runs; (H)'s count needs inclusion-exclusion there")
+            words[w] = (at, g)
+    total = sum(g for _, g in words.values())
     _COUNT[key] = total
     return total
+
