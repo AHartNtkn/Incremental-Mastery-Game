@@ -95,6 +95,9 @@ class GitGateTest(unittest.TestCase):
         r = sh(t, "git", "push", "-q", "origin", "main", ok=False)
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("python tests failed", r.stderr)
+        r = sh(t, "git", "push", "-q", "origin", "main", ok=False)              # the same code is not rerun
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("failed on this exact code", r.stderr)
         test.write_text(test.read_text().replace("self.fail('broken')", "pass"))
         (t / "notes.md").write_text("prose\n")
         sh(t, "git", "add", "-A")
@@ -141,6 +144,25 @@ class GitGateTest(unittest.TestCase):
         sh(t, "git", *ID, "rebase", "-q", "main")                               # the retry after the race
         r = sh(t, "git", "push", "origin", "mine:main")
         self.assertIn("already passed", r.stdout + r.stderr)
+
+    def test_prose_a_test_opens_runs_the_suites(self):
+        t, remote = self.t, pathlib.Path(self.tmp.name) / "remote.git"
+        sh(t, "git", "init", "-q", "--bare", str(remote))
+        sh(t, "git", "remote", "add", "origin", str(remote))
+        (t / "procedure" / "tests").mkdir()
+        guide = t / "docs" / "guide.md"
+        guide.write_text("### A5.\n")
+        (t / "procedure" / "tests" / "test_x.py").write_text(
+            "import pathlib, unittest\nclass T(unittest.TestCase):\n    def test(self):\n"
+            "        root = pathlib.Path(__file__).resolve().parents[2]\n"
+            "        self.assertIn('### A5.', (root / 'docs' / 'guide.md').read_text())\n")
+        sh(t, "git", "add", "-A")
+        sh(t, "git", *ID, "commit", "-q", "--no-verify", "-m", "code")
+        sh(t, "git", "push", "-q", "origin", "main")                            # traced: the test opened guide.md
+        guide.write_text("### A5:\n")
+        sh(t, "git", *ID, "commit", "-q", "--no-verify", "-am", "prose the test reads")
+        r = sh(t, "git", "push", "-q", "origin", "main", ok=False)
+        self.assertIn("python tests failed", r.stderr)
 
     def test_a_long_subject_is_refused_and_the_body_is_free(self):
         t = self.t

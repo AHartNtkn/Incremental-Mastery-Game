@@ -3505,3 +3505,36 @@ What it cannot enforce: that a puzzle's declared move set is the one the puzzle 
 **Governs:** procedure/hooks/git_gate.py SUITES; content/euclid-book1/procedure/tools/test_*.py
 
 **Licenses:** `procedure/hooks/git_gate.py`
+
+## 2026-11-30. A refused push is never retried: the gate does not rerun suites that failed
+
+**Who:** Claude (thread Fix repo hygiene and CI), from the coordinator's report of 67edc3e8
+
+**What.** 1. **`procedure/push.py` retries only git's own rejection of the ref** after the gate passed (` ! [rejected] … (fetch first|non-fast-forward)` or ` ! [remote rejected] … (cannot lock ref`), and never when the gate's refusal is in the output. A verifier or suite refusal stops it at once.
+2. **The gate never reruns suites on code they failed on.** A failing suite records the code key (`.git/push-gate-failed`); a later push of the same code is refused without running anything, until the code changes. A failure that mentions a timeout says to give the test a limit that holds or make it faster.
+3. Tests: `procedure/tests/test_push.py` (what is retried), `test_git_gate.py` (the same failing code is refused unrun).
+
+**Why.** Measured (W1): a game test sat at vitest's 5 s timeout under the gate's parallel suites; the gate refused, push.py retried, and a retried run passed by luck, so the red test reached main at 67edc3e8 (fixed in 1afbb74b). push.py matched rejection words anywhere in the output, and the gate reran suites on code that had just failed.
+
+Residual (W9): a flaky test that passes on its first run still gets through; a test close to its limit is not flagged before it fails, because vitest's report gives a test's duration but not its limit, and the limits are set per test (core.test.ts 30 s, forecast.test.ts 300 s). The failure record is per clone: another clone pushing the same code runs the suites afresh.
+
+**Governs:** procedure/push.py; procedure/hooks/git_gate.py push
+
+**Licenses:** `procedure/push.py`, `procedure/hooks/git_gate.py`, `procedure/tests/test_git_gate.py`, `procedure/tests/test_push.py`
+
+## 2026-11-30. The push gate reads what the tests open, and push.py regenerates a conflicting status
+
+**Who:** Claude (thread Fix repo hygiene and CI), from pipeline review 25
+
+**What.** Pipeline review 25 (16d3e9ed) passed 0bcc6a0e and named two gaps; both are closed:
+
+1. **The read set is traced, not listed.** The gate runs the Python suite with an audit hook (`sitecustomize` on `PYTHONPATH`, `git_gate.TRACE`) that records every `*.md`/`*.png` file under the export a test process opens, and keeps the last passing run's set in `.git/push-gate-reads`. A prose push skips the suites only when it edits files outside that set and outside the declared stage inputs, `docs/decisions.md` and the constants' sources. A clone with no traced run yet runs the suites on every prose change. Measured at 0bcc6a0e: the trace adds `docs/research-asks.md`, `docs/theory/README.md`, `docs/status.md`, `docs/reviews/research-question-quality.md`, `procedure/README.md` and `docs/theory/46-the-learning-objective.md` to the declared set.
+2. **`procedure/push.py` resolves a conflict in `docs/status.md` alone** by regenerating it (`pipeline.py status --write`) and continuing the rebase; any other conflict stops it for the thread.
+
+**Why.** Measured (W1): review 25 changed "### A5." to "### A5:" in docs/research-asks.md, which test_ask.py reads; the gate let it through as unread prose and test_grade failed for the next pusher. Most rebases of the day stopped on docs/status.md, which every thread regenerates.
+
+Residual (W9): the node suites are not traced (their tests read JSON, not prose, at 0bcc6a0e); a file a Python test opens only on a path the last passing run did not take is unseen; since docs/status.md is read by a test, a push that changes it runs the suites.
+
+**Governs:** procedure/hooks/git_gate.py push; procedure/push.py
+
+**Licenses:** `procedure/push.py`, `procedure/hooks/git_gate.py`, `procedure/tests/test_git_gate.py`, `procedure/tests/test_push.py`

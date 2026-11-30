@@ -6,14 +6,24 @@
 Pulls with rebase, pushes, and when the push is rejected because origin/main moved while the gate ran
 ("cannot lock ref", "fetch first", "non-fast-forward"), pulls again and retries, up to TRIES times.
 A retry whose code is unchanged (the other push was prose) does not rerun the suites: the gate
-remembers the code it passed (procedure/hooks/git_gate.py, code_key). Any other refusal is the gate's
-and is printed as is; fix it, never --no-verify (decision 2026-11-30 "The push gate retries itself
+remembers the code it passed (procedure/hooks/git_gate.py, code_key). Any other refusal is the gate's:
+it is printed and the loop stops at once, and the gate never reruns suites on code they failed on.
+Fix it, never --no-verify (decision 2026-11-30 "The push gate retries itself
 over a busy main and reads what the tests read").
 """
-import subprocess, sys
+import pathlib, re, subprocess, sys
 
 TRIES = 6
-RACE = ("cannot lock ref", "fetch first", "non-fast-forward", "rejected because the remote contains")
+# git's own rejection of the ref after the gate passed; nothing else is retried
+RACE = re.compile(r"^ ! \[(remote )?rejected\] .*\((cannot lock ref|fetch first|non-fast-forward)", re.M)
+GATE = ("refused by procedure/verify.py", "refused: a test suite", "pre-push hook")
+
+
+def race(stderr):
+    """Whether a failed push was only another thread's push landing first: git's rejection line, and no
+    word from the gate. A suite or verifier refusal stops the loop: rerunning a failed suite until it
+    passes would let a flaky test through (67edc3e8)."""
+    return bool(RACE.search(stderr)) and not any(g in stderr for g in GATE)
 
 
 def run(*cmd):
@@ -22,14 +32,33 @@ def run(*cmd):
     return r
 
 
+STATUS = "docs/status.md"
+
+
+def pull():
+    """Pull with rebase. A conflict in docs/status.md alone, which every thread regenerates, is resolved
+    by regenerating it (pipeline review 25, item 2); any other conflict is left for the thread."""
+    r = run("git", "pull", "--rebase", "-q", "origin", "main")
+    while r.returncode != 0:
+        conflicted = subprocess.run(["git", "diff", "--name-only", "--diff-filter=U"],
+                                    capture_output=True, text=True).stdout.split()
+        if conflicted != [STATUS]:
+            return False
+        if run(sys.executable, str(pathlib.Path(__file__).resolve().parent / "pipeline.py"), "status", "--write").returncode != 0:
+            return False
+        run("git", "add", STATUS)
+        r = run("git", "-c", "core.editor=true", "rebase", "--continue")
+    return True
+
+
 def main():
     for i in range(1, TRIES + 1):
-        if run("git", "pull", "--rebase", "-q", "origin", "main").returncode != 0:
+        if not pull():
             return "push: the pull did not rebase cleanly; resolve it and run again"
         r = run("git", "push", "origin", "HEAD:main")
         if r.returncode == 0:
             return 0
-        if not any(s in r.stderr for s in RACE):
+        if not race(r.stderr):
             return 1
         print(f"push: origin/main moved during the gate (try {i} of {TRIES}); pulling again", file=sys.stderr)
     return f"push: main kept moving for {TRIES} tries; run again"

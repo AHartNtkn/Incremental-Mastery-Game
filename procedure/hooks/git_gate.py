@@ -103,14 +103,20 @@ print("\n".join(sorted(out)))
 
 
 def read_by_tests(tree):
-    """The prose files the suites read: every declared stage input, docs/decisions.md and every file
-    game/constants.inputs.json cites as a source (pipeline review 24, gap 1). None when it cannot be
-    computed, which runs the suites."""
+    """The prose files the suites read: every declared stage input, docs/decisions.md, every file
+    game/constants.inputs.json cites as a source (pipeline review 24, gap 1), and every prose file the
+    Python tests opened in this clone's last passing run (TRACE; review 25). None when it cannot be
+    computed or no run was traced yet, which runs the suites."""
     if not (tree / "procedure" / "verify.py").is_file():
         return set()
     r = subprocess.run([sys.executable, "-c", READS], cwd=tree, capture_output=True, text=True,
                        env={k: v for k, v in os.environ.items() if not k.startswith("GIT_")})
-    return set(r.stdout.split()) if r.returncode == 0 else None
+    if r.returncode != 0:
+        return None
+    traced = cache_file("reads")
+    if (tree / "procedure" / "tests").is_dir() and not traced.is_file():
+        return None                 # no traced run yet in this clone: every prose change runs the suites
+    return set(r.stdout.split()) | (set(traced.read_text().split()) if traced.is_file() else set())
 
 
 def needs_suites(tree, base, local):
@@ -133,24 +139,51 @@ def code_key(tree, local):
     return hashlib.sha256("\n".join(rows).encode()).hexdigest()
 
 
-def cache_file():
-    return pathlib.Path(git("rev-parse", "--git-common-dir").stdout.strip()).resolve() / "push-gate-passed"
+def cache_file(kind="passed"):
+    return pathlib.Path(git("rev-parse", "--git-common-dir").stdout.strip()).resolve() / f"push-gate-{kind}"
 
 
-def passed():
-    f = cache_file()
+def passed(kind="passed"):
+    f = cache_file(kind)
     return set(f.read_text().split()) if f.is_file() else set()
 
 
-def remember(key):
-    keys = (list(passed()) + [key])[-200:]
-    cache_file().write_text("\n".join(keys) + "\n")
+def remember(key, kind="passed"):
+    keys = (list(passed(kind)) + [key])[-200:]
+    cache_file(kind).write_text("\n".join(keys) + "\n")
+
+
+# Installed into the Python suite's processes: records every prose file under the export they open, so
+# the read set is what the tests actually read (pipeline review 25, item 1), not a hand list.
+TRACE = '''
+import atexit, os, sys
+_root, _out, _seen, _busy = os.environ["GATE_TREE"], os.environ["GATE_READS"], set(), [False]
+def _hook(event, args):
+    if event == "open" and not _busy[0] and args and isinstance(args[0], (str, bytes)):
+        p = os.path.abspath(os.fsdecode(args[0]))
+        if p.startswith(_root + os.sep) and p.endswith((".md", ".png")):
+            _seen.add(os.path.relpath(p, _root))
+def _flush():
+    _busy[0] = True
+    if _seen:
+        with open(_out, "a") as f:
+            f.write("\\n".join(sorted(_seen)) + "\\n")
+sys.addaudithook(_hook)
+atexit.register(_flush)
+'''
 
 
 def suites(tree, top):
     """Run SUITES on the export tree, in parallel. Returns (code, message). A suite whose folder or
     paths are absent from the tree is skipped (a scratch repository in the tests has none)."""
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    trace = tree.parent / "trace"
+    trace.mkdir(exist_ok=True)
+    (trace / "sitecustomize.py").write_text(TRACE)
+    reads = tree.parent / "reads.txt"
+    reads.write_text("")
+    pyenv = dict(env, PYTHONPATH=os.pathsep.join(filter(None, [str(trace), env.get("PYTHONPATH")])),
+                 GATE_TREE=str(tree.resolve()), GATE_READS=str(reads))
     runs = []
     for name, folder, cmd, mods in SUITES:
         here = tree / folder
@@ -165,12 +198,15 @@ def suites(tree, top):
                 return 1, f"{m}/node_modules is missing: run bash procedure/env-setup.sh, then push again"
             if (tree / m / "package.json").is_file() and not (tree / m / "node_modules").exists():
                 (tree / m / "node_modules").symlink_to(src)
-        runs.append((name, subprocess.Popen(cmd, cwd=here, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)))
+        runs.append((name, subprocess.Popen(cmd, cwd=here, env=pyenv if folder == "." else env,
+                                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)))
     failed = []
     for name, p in runs:
         out, _ = p.communicate()
         if p.returncode != 0:
             failed.append(f"--- {name} failed:\n" + "\n".join(out.splitlines()[-40:]))
+    if not failed and any(n == "python tests" for n, _ in runs):
+        cache_file("reads").write_text(reads.read_text())     # the read set of the last passing run
     return (1, "\n".join(failed)) if failed else (0, "")
 
 
@@ -195,10 +231,19 @@ def push_gate(lines):
                 if key in passed():
                     print(f"push gate: the suites already passed on this code ({key[:12]}); not rerun")
                     continue
+                if key in passed("failed"):
+                    # a pass on code that has failed once is luck (a test at its timeout): never rerun it
+                    sys.stderr.write(f"Push of {parts[2]} ({local[:8]}) refused: a test suite failed on this exact code "
+                                     f"({key[:12]}) and is not rerun. Change the code (the test, or its time limit) and push again.\n")
+                    worst = max(worst, 1)
+                    continue
                 top = pathlib.Path(git("rev-parse", "--show-toplevel").stdout.strip())
                 code, out = suites(tree, top)
                 if code:
-                    sys.stderr.write(f"Push of {parts[2]} ({local[:8]}) refused: a test suite fails on the pushed tree.\n{out}\n")
+                    hint = ("\nA test timed out: its time is too close to its limit under the gate's parallel suites; "
+                            "give it a limit that holds, or make it faster.") if "timed out" in out else ""
+                    sys.stderr.write(f"Push of {parts[2]} ({local[:8]}) refused: a test suite fails on the pushed tree.\n{out}{hint}\n")
+                    remember(key, "failed")
                 else:
                     remember(key)
                 worst = max(worst, code)

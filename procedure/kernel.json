@@ -282,10 +282,10 @@
    "sha256": "d960a156f9b6c1d2a5f2da84a02edc8aa07c42c026e049f0c2b292458ee02a58"
   },
   "procedure/hooks/git_gate.py": {
-   "because": "2026-11-30. Book I's step tests run in the push gate",
-   "blessed": "2026-11-30T18:25:03Z",
+   "because": "2026-11-30. The push gate reads what the tests open, and push.py regenerates a conflicting status",
+   "blessed": "2026-11-30T18:27:18Z",
    "class": "procedure",
-   "sha256": "29c41820449a69041ebedbacf00df731862c3ee96777735926027d9eb21059aa"
+   "sha256": "b088dea669f6f8fba7abb4c939a35c935fcbcc278558981cf38df36d6dba1eeb"
   },
   "procedure/hooks/protect.py": {
    "because": "2026-11-26. The look's image checks warn, and the status block leaves CLAUDE.md",
@@ -312,10 +312,10 @@
    "sha256": "76a4ec31b1cf8faa5f662016520f26f999c48f7767ae4c92129982e5ea28f2e2"
   },
   "procedure/push.py": {
-   "because": "2026-11-30. The push gate retries itself over a busy main and reads what the tests read",
-   "blessed": "2026-11-30T18:12:01Z",
+   "because": "2026-11-30. The push gate reads what the tests open, and push.py regenerates a conflicting status",
+   "blessed": "2026-11-30T18:27:18Z",
    "class": "procedure",
-   "sha256": "6addbb6066e98331b9f633c32ec6c56931300a66bf9aae59f4bd8c282636b275"
+   "sha256": "6931d2e5f18e84d9b70ba7e876c10fd27353873c1cdea47e7ca2c2ed04add479"
   },
   "procedure/resume.py": {
    "because": "2026-11-30. Long stages keep finished units and do not lock the tree (note 93)",
@@ -366,10 +366,10 @@
    "sha256": "138de3b9d423375a605f3e78ac657ad69e6097972eef84d19cb01a2797c54027"
   },
   "procedure/tests/test_git_gate.py": {
-   "because": "2026-11-30. The push gate retries itself over a busy main and reads what the tests read",
-   "blessed": "2026-11-30T18:12:01Z",
+   "because": "2026-11-30. The push gate reads what the tests open, and push.py regenerates a conflicting status",
+   "blessed": "2026-11-30T18:27:18Z",
    "class": "procedure",
-   "sha256": "fd14ae967c95d43de0fd4b77ba0ee013cccca14cefd9af224242a0c8bcddd712"
+   "sha256": "c7872a7f97d7e21b25a51d21d93841b0b31d86cfd2d0606c2926969c7815e931"
   },
   "procedure/tests/test_guard.py": {
    "because": "2026-11-26. A stage's guard requires only the stages before it",
@@ -394,6 +394,12 @@
    "blessed": "2026-11-26T23:02:50Z",
    "class": "procedure",
    "sha256": "da861ecdb2001c1bd3f8df8012b10aa0149b4a625e5650e371712d9ab1838fce"
+  },
+  "procedure/tests/test_push.py": {
+   "because": "2026-11-30. The push gate reads what the tests open, and push.py regenerates a conflicting status",
+   "blessed": "2026-11-30T18:27:18Z",
+   "class": "procedure",
+   "sha256": "5202bcdc08e8ba361650e1d65be3b7cf68c9bc1d17fa8dafe0964bc5080b45b6"
   },
   "procedure/verify.py": {
    "because": "2026-11-30. Packages are installed, not tracked, and CI is split by cost",
