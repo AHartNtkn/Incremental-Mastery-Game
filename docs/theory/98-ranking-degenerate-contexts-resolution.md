@@ -1,6 +1,6 @@
 # 98. Ranking evidence where every in-range response is correct
 
-**Status:** research (Claude, 2026-11-30); proposed rule, round 4 of its theory review (this revision also answers round 3's second reader) (two independent reviewers, decision 2026-11-30 "Two independent reviewers read each review round of a theory note"). Round 1 failed ([review 1](../reviews/theory/98-ranking-degenerate-contexts-review-1.md) F1, F2; [review 2](../reviews/theory/98-ranking-degenerate-contexts-review-2.md) K1, K2); round 2 failed on [review 4](../reviews/theory/98-ranking-degenerate-contexts-review-4.md) L1, L2; round 3 failed on [review 5](../reviews/theory/98-ranking-degenerate-contexts-review-5.md) M1 (this status line) and [review 6](../reviews/theory/98-ranking-degenerate-contexts-review-6.md) M1, M2 ("accepted" is the item's verdict, note 91 §2); this revision answers them. Governs: note 78 rule 4; note 15 §7.18 rule 11 (largest least e). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
+**Status:** research (Claude, 2026-11-30); proposed rule, round 5 of its theory review (two independent reviewers, decision 2026-11-30 "Two independent reviewers read each review round of a theory note"). Round 1 failed ([review 1](../reviews/theory/98-ranking-degenerate-contexts-review-1.md) F1, F2; [review 2](../reviews/theory/98-ranking-degenerate-contexts-review-2.md) K1, K2); round 2 failed on [review 4](../reviews/theory/98-ranking-degenerate-contexts-review-4.md) L1, L2; round 3 failed on [review 5](../reviews/theory/98-ranking-degenerate-contexts-review-5.md) M1 (this status line) and [review 6](../reviews/theory/98-ranking-degenerate-contexts-review-6.md) M1, M2 ("accepted" is the item's verdict, note 91 §2); round 4 failed on [review 8](../reviews/theory/98-ranking-degenerate-contexts-review-8.md) N1 (under which template a context is required); this revision answers them. Governs: note 78 rule 4; note 15 §7.18 rule 11 (largest least e). Update this line and the index row when it becomes a rule (CLAUDE.md, "How to settle an open question" step 4).
 
 **The question.** Note 78 rule 4 ranks a template, for rule 11's "largest
 minimum of e over required contexts", under a blind responder uniform on
@@ -42,7 +42,10 @@ result, and the stored route takes one side per instance (grade 4's
 the item's verdict the correct response at a context is that one side:
 the field then ranks 1 − 1/3 > 0 and there is no zero, or item and
 production disagree, which note 91 §2 calls an obstruction (note 69 §5).
-Which of the two holds is the grade 4 thread's to measure. Either way no
+Which of the two holds is the grade 4 thread's to measure. The item's
+verdict accepts a subset of what the check accepts, so reading by it can
+remove a zero the record shows but never create one: the check-based
+record bounds the instances from above (review 8). Either way no
 context of `fac.pick_side` accepts every value of R_T, so **it is not an
 instance of the exception either**. On grade 4's record, then, the only
 types the exception of §5 covers are those with |R_T| = 1 (review 5
@@ -133,9 +136,9 @@ separates there.
 
 **Note 78 rule 4, amended.** For a type with |R_T| ≥ 2, rule 11's
 "largest least e" uses g under the blind law uniform over the template's
-responses in R_T, except for a type with a required context at which
-the item accepts every value of R_T (accepted by the item's verdict, note
-91 §2): that type, like a type with |R_T| = 1, is
+responses in R_T, except for a type with a context, required under at
+least one of its templates (note 91 §2), at which the item accepts every
+value of R_T (accepted by the item's verdict, note 91 §2): that type, like a type with |R_T| = 1, is
 ranked under rule 8's declared law at every context. Rule 8's feasibility is
 unchanged.
 
