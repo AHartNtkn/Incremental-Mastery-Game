@@ -25,7 +25,7 @@ Tools (procedure/owners.json):
 - `session`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/session-review-1.md).
 - `gates`: partial; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/item-compiler-and-gates-review-3.md).
 - `dag-builder`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/dag-builder-review-3.md).
-- `durations`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/durations-review-2.md).
+- `durations`: missing; builder assigned, reviewer assigned; last verdict fail (docs/reviews/tools/durations-review-3.md).
 - `research-certificates`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `game-constants`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
 - `reference-path`: built; builder assigned, reviewer assigned; reviewed; covers the current files.
