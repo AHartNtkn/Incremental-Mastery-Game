@@ -1,6 +1,6 @@
 # 97. Whether paired reviewers should have different focus (note 92 C2, Anthony's question)
 
-**Status:** research (Claude, 2026-11-30); A4 reached, not separated. The cuts are derived below. The unknowns are how this project's reviewers detect defects with and without a focus, which no outside researcher can supply, so it is an A2 exit. Measuring on the record's known defects (M10′) would have power of about 0.2, so it is not run, and GG (two generalists) stands. A seeded-defect measurement (M10″) could decide it; its size depends on within-note correlation, so a 60-read pilot comes first, and whether to spend it is put to Anthony. No ask is sent. Reviews 1 to 3 applied. Governs: the paired theory reviews of decision 2026-11-30 (note 96 R2); measurement M10′.
+**Status:** research (Claude, 2026-11-30); A4 reached, not separated. The cuts are derived below. The unknowns are how this project's reviewers detect defects with and without a focus, which no outside researcher can supply, so it is an A2 exit. Measuring on the record's known defects (M10′) would have power of 0.13 to 0.24, so it is not run, and GG (two generalists) stands. A seeded-defect measurement (M10″) could decide it, but at the natural defect load it needs about 2,800 blind reads, and it repays only past a horizon of future theory notes that no source gives. It is not commissioned, and GG stands. No ask is sent. Reviews 1 to 6 applied. Governs: the paired theory reviews of decision 2026-11-30 (note 96 R2).
 
 2026-11-30. Claude's research. Procedure only. From Anthony's question
 of 2026-11-30 03:19 UTC: "I wonder if it would be be better to give
@@ -15,7 +15,7 @@ theory review round attends to (decision 2026-11-30 "Two independent
 reviewers read each review round of a theory note").
 
 **Lands in.** The reviewer brief for theory reviews (brainstorm 08 §5,
-as used by `pipeline.py review`), and measurement M10′.
+as used by `pipeline.py review`).
 
 **Options.** The kinds of defect are M5's (`m5.py`). Theory's defects
 fall in two groups, 63% and 37%:
@@ -67,7 +67,9 @@ miss probabilities.
   FF. This is unmeasured and pulls in the direction of focus.
 
 **The literature.** Perspective-based and checklist-based reading in
-software inspection compare these options for human inspectors. The
+software inspection compare these options for human inspectors
+(perspective-based reading: Basili and others, 1996, and its
+replications; checklist-based reading as the usual comparison). The
 results are mixed across studies and replications, so they fix no d_f or
 d_o for this project's reviewers. They give no parameter to enter here.
 
@@ -140,61 +142,38 @@ So M10′ would almost surely land in the no-decision row, at the cost of
 about 600 blind reads. By the same reasoning as A6's exit, it is not
 run. **GG stands.**
 
-**What could decide it: M10″, seeded defects.** Defects planted in
-theory notes, with kinds drawn from M5's theory distribution (63/37),
-can be as many as needed. They are also chosen independently of
-generalists, which removes review 2's F1 bias. The note 87 R1 tool
-reviews already planted defects.
+**What could decide it: M10″, seeded defects, and why it is not
+commissioned (reviews 3 to 6).**
+- Planted defects, with kinds drawn from M5's theory distribution
+  (63/37), can be as many as needed. They are also chosen independently
+  of generalists, which removes review 2's bias.
+- Power 0.80 at α = 0.05 needs about 2,340 defects under independence
+  (b = 0.169, c = 0.137). That assumes no correlation within a note; at
+  ρ = 0.05 or 0.10 the same count gives power 0.49 or 0.36.
+- A note's natural load is about 2.5 known defects (2.0 found per round
+  by the record, plus the blind checks' share). Planting near that load,
+  so that split attention is tested as it occurs, means about 940 notes
+  and 2,800 blind reads, and more if ρ > 0. Planting denser changes the
+  effect under test.
+- A pilot of 60 reads cannot size this. Its estimate of ρ has a 90%
+  band of about −0.09 to 0.10 at true ρ = 0 (review 6), which spans the
+  range where power falls from 0.77 to 0.36.
+- **The spend is derivable, and it does not pay on any sourced horizon.**
+  At the assumed effect, about 60 t_r of review per theory note, and
+  about 1,160 reads, the test breaks even only after about 130 future
+  theory notes (review 6). That assumes the effect is real, and at
+  2,800 reads it needs several times more. No source gives the number
+  of future theory notes, and the effect itself is uncertain.
+- So, by the same reasoning as A6's exit, M10″ is not commissioned, and
+  GG stands.
 
-The numbers, under independence:
-- power 0.80 needs about 2,200 planted defects; 0.75 needs 2,000;
-- at about 20 per note, that is about 110 notes;
-- each note is read by three readers, so about 330 blind reads.
-
-The remaining doubt is whether planted defects are caught like natural
-ones. M10″ would score its readers on the natural defects of K as well,
-as a check.
-
-**Independence within a note (review 3).** McNemar treats the planted
-defects as independent, but they sit about 20 to a note, read by the
-same readers. With a within-note correlation ρ, the power at 2,200
-defects is 0.77 at ρ = 0, 0.49 at ρ = 0.05 and 0.36 at ρ = 0.10. Twenty
-planted defects is also about 3.5 times a note's natural load, which may
-change the split-attention effect under test. Planting nearer the
-natural load (about 6 per note) means about 370 notes and 1,100 reads
-for the same defect count, or more if ρ > 0.
-
-**A pilot first.** Twenty notes with 6 planted defects each, read by G1,
-G2 and F (60 reads). The pilot estimates only:
-- ρ;
-- the discordance rate;
-- how readers catch planted defects compared with the natural defects in
-  the same notes.
-
-It cannot estimate the focus effect. With 120 defects, the standard
-error of b − c is about 0.05 against an assumed effect of 0.032
-(review 4), so no decision is taken on the pilot's effect estimate.
-M10″ is then sized from ρ and the discordance rate to detect the
-smallest effect worth its reads. That effect is the assumed 0.55/0.25
-focus, the +18% step in I1 below, at power 0.8 and α = 0.05. M10″ is
-decided once, at its fixed end point.
-
-**The stakes.** Focus changes detection, not how many defects are made,
-so E[D₀] is held at 12.86 (= 4.5/0.35). With `c2-parallel.py`'s run() at
-r = 2, I1 ×10⁻⁴ at t_p = 3 / 30 (review 3):
-- d 0.35: 40.0 / 28.0;
-- d 0.375: 47.0 / 32.9, about +18%;
-- d 0.40: 54.4 / 38.0, about +36%.
-
-GF's union of 0.61 to 0.64 corresponds to GG at d 0.375 to 0.40. So the
-gain on every future theory review is about a sixth to a third. That
-holds only if focus works as assumed (0.55 on focus, 0.25 off it); the
-pilot measures that. Whether to spend the pilot, and then M10″, is a
-choice about agent time.
+**What would reopen it.** Either of these:
+- evidence that the generalists in the live pairs (note 96 R3) share
+  their misses strongly, since that is where focus gains most;
+- a sourced horizon of theory work long enough to repay the test.
 
 ## 5. Residual
 
-- The grouping into A and B is a choice. The pilot's and M10″'s per-kind
-  records let a different grouping be evaluated afterwards.
+- The grouping into A and B is a choice.
 - Defects outside M5's kinds have no group. In FF nobody focuses on
   them, which is one more reason GF is the myopia-safe form.
