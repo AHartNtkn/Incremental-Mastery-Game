@@ -1,6 +1,6 @@
 # 94. How a fix is made and when to construct (note 92 C9, C3)
 
-**Status:** §2 (C3): review 3 passed; its result keeps the status quo (inspection), so nothing changes in practice. §1 (C9) waits on M7. (Claude, 2026-11-30); A4 reached for both decisions, neither separated by derivation alone. C3 is applied to M8's measurements in §2: no construction is decided. The status quo of inspection stands until each kind's per-use cost and a sourced remaining artefact count are measured, and for the partly decidable kinds (M8b) a new construction for choice-untraced and step-omitted is decided against on the remaining work. Their unknowns are properties of this project's own process, which no outside researcher can supply, so each is an A2 exit: measurements M7 and M8 are commissioned, and each decision is applied by its cut below when they report. No ask is sent. Governs: docs/workflow-correction.md W5, W6; review procedure.
+**Status:** §2 (C3): review 3 passed; its result keeps the status quo (inspection), so nothing changes in practice. §1 (C9): M7 measured; F3 decided against at the measured point, F0 stands (pending review). (Claude, 2026-11-30); A4 reached for both decisions, neither separated by derivation alone. C3 is applied to M8's measurements in §2: no construction is decided. The status quo of inspection stands until each kind's per-use cost and a sourced remaining artefact count are measured, and for the partly decidable kinds (M8b) a new construction for choice-untraced and step-omitted is decided against on the remaining work. Their unknowns are properties of this project's own process, which no outside researcher can supply, so each is an A2 exit: measurements M7 and M8 are commissioned, and each decision is applied by its cut below when they report. No ask is sent. Governs: docs/workflow-correction.md W5, W6; review procedure.
 
 2026-11-30. Claude's research. Procedure only. Decisions C9 and C3 of
 [note 92](92-coordination-research-program-resolution.md), on the
@@ -94,6 +94,42 @@ the running process untouched:
   one window was fixed by another thread. It stays unmeasured until
   open tool editing (note 92 C4) produces other-thread fixes, which M6's
   rerun will count.
+
+**M7's result** (`python3 docs/theory/92-measurements/m7.py` at
+ecddc453; the checks in `m7-checks.csv`, matched in `m7-match.csv`).
+Forty windows were checked blind. The table gives exact 95% intervals
+for d_f, the interquartile range for t_d / t_r, and the range for λ_d
+(non-defect findings per check):
+
+| Class | d_f | t_d / t_r | λ_d |
+|---|---|---|---|
+| theory | 0.25 [0.13, 0.41]; 0.15 without prior exposure | 0.12 [0.09, 0.20] | 0.32 – 0.39 |
+| content | 0.11 [0.04, 0.22]; 0.07 without | 0.030 [0.017, 0.037] | 0.33 |
+
+The script was run at the point estimates and at the corner of each box
+that favours F3 most (highest d_f, lowest t_d and λ_d):
+
+| Run (d_f, t_d/t_r, λ_d) | F3 time (t_r) | F3 accepted | F0: 14.6 t_r, 0.190 accepted |
+|---|---|---|---|
+| theory point (0.25, 0.12, 0.35) | 19.8 | 0.177 | F0 faster |
+| theory best corner (0.41, 0.09, 0.32) | 15.7 | 0.138 | F0 faster |
+| content point (0.11, 0.03, 0.33) | 20.2 | 0.207 | F0 better on both |
+| content best corner (0.22, 0.017, 0.33) | 18.1 | 0.183 | F0 faster |
+
+**C9's F3 is decided against at the measured point: F0 stands.** A diff
+check is cheap, but it catches few fix-made defects. Its non-defect
+findings, about one per three checks, each prompt a fix, and those fixes
+make defects at rate ι. So the diff loop costs more time than the full
+rounds it saves, everywhere in the measured box. F1 and F2 stay
+unmeasured (§1), and F0 stands for them too.
+
+**What M7 found besides.** The blind checks found 24 defects that no
+review on the record ever found, 17 in theory notes and 7 in content.
+Two content defects are still present at HEAD (W01-F2 and W11-F1:
+generators exclude part of the declared box). Full reviews therefore
+miss more than the d ≈ 0.9 of note 92 §4.2 suggests. That estimate counts
+only defects some review eventually found. Note 92 §4.2 is rechecked at
+lower d in that note.
 
 **Application.** When M7 reports, run `n94-c9.py <d_f> <t_d/t_r>
 <λ_d>` with the measured values. F3 is adopted, by a decision entry
