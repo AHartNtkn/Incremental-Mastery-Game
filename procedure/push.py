@@ -33,20 +33,45 @@ def run(*cmd):
 
 
 STATUS = "docs/status.md"
+DECISIONS = "docs/decisions.md"
+
+
+def stage(n, path):
+    """The text of a conflicted file at merge stage n (1 base, 2 the upstream side, 3 the commit replayed)."""
+    r = subprocess.run(["git", "show", f":{n}:{path}"], capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def appended(base, upstream, mine):
+    """docs/decisions.md when both sides only appended entries to base: upstream's, then this commit's
+    additions after a blank line. None when either side changed anything above base's end, which stops
+    the push for the thread (decision 2026-11-30 "push.py keeps both sides' appended decisions")."""
+    if None in (base, upstream, mine) or not (upstream.startswith(base) and mine.startswith(base)):
+        return None
+    tail = mine[len(base):].lstrip("\n")
+    return upstream.rstrip("\n") + "\n\n" + tail if tail else upstream
 
 
 def pull():
-    """Pull with rebase. A conflict in docs/status.md alone, which every thread regenerates, is resolved
-    by regenerating it (pipeline review 25, item 2); any other conflict is left for the thread."""
+    """Pull with rebase. A conflict in docs/status.md, which every thread regenerates, is resolved by
+    regenerating it (pipeline review 25, item 2); one in docs/decisions.md where both sides only appended
+    keeps both. Any other conflict is left for the thread."""
     r = run("git", "pull", "--rebase", "-q", "origin", "main")
     while r.returncode != 0:
         conflicted = subprocess.run(["git", "diff", "--name-only", "--diff-filter=U"],
                                     capture_output=True, text=True).stdout.split()
-        if conflicted != [STATUS]:
+        if not conflicted or not set(conflicted) <= {STATUS, DECISIONS}:
             return False
-        if run(sys.executable, str(pathlib.Path(__file__).resolve().parent / "pipeline.py"), "status", "--write").returncode != 0:
-            return False
-        run("git", "add", STATUS)
+        if DECISIONS in conflicted:
+            merged = appended(*(stage(n, DECISIONS) for n in (1, 2, 3)))
+            if merged is None:
+                return False
+            pathlib.Path(DECISIONS).write_text(merged)
+            run("git", "add", DECISIONS)
+        if STATUS in conflicted:
+            if run(sys.executable, str(pathlib.Path(__file__).resolve().parent / "pipeline.py"), "status", "--write").returncode != 0:
+                return False
+            run("git", "add", STATUS)
         r = run("git", "-c", "core.editor=true", "rebase", "--continue")
     return True
 

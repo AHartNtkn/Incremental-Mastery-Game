@@ -3583,3 +3583,17 @@ Residual (W9): an environment failure the signs above do not name is still recor
 **Governs:** procedure/durations.py; note 67 §4
 
 **Licenses:** `procedure/durations.py`, `procedure/tests/test_durations.py`
+
+## 2026-11-30. push.py keeps both sides' appended decisions
+
+**Who:** Claude (thread Fix repo hygiene and CI), at the coordinator's request
+
+**What.** `procedure/push.py` resolves a rebase conflict in `docs/decisions.md` when both sides only appended to the common base: the result is the upstream text followed by the replayed commit's additions. If either side changed anything above the base's end, the push stops for the thread as before. Together with the regeneration of `docs/status.md`, these are the only conflicts it resolves. Tests: `procedure/tests/test_push.py` (`appended`, and a scratch push with both conflicts).
+
+**Why.** Measured (W1): on 2026-11-30 this thread's last four pushes through push.py each stopped on a docs/decisions.md conflict in which both sides had only added an entry at the end (decide.py appends), each one resolved by hand by keeping both. The coordinator asked for the union to be automatic when both sides only appended.
+
+Residual (W9): two entries with the same heading appended on both sides are both kept; verify's decision checks see the duplicate at the next commit.
+
+**Governs:** procedure/push.py
+
+**Licenses:** `procedure/push.py`, `procedure/tests/test_push.py`

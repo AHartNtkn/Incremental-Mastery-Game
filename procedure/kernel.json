@@ -312,10 +312,10 @@
    "sha256": "76a4ec31b1cf8faa5f662016520f26f999c48f7767ae4c92129982e5ea28f2e2"
   },
   "procedure/push.py": {
-   "because": "2026-11-30. The push gate reads what the tests open, and push.py regenerates a conflicting status",
-   "blessed": "2026-11-30T18:27:18Z",
+   "because": "2026-11-30. push.py keeps both sides' appended decisions",
+   "blessed": "2026-11-30T18:36:50Z",
    "class": "procedure",
-   "sha256": "6931d2e5f18e84d9b70ba7e876c10fd27353873c1cdea47e7ca2c2ed04add479"
+   "sha256": "06af93d67ed9d75132ba5ec7738f66446e80375c3937077536f6163baebee50a"
   },
   "procedure/resume.py": {
    "because": "2026-11-30. Long stages keep finished units and do not lock the tree (note 93)",
@@ -396,10 +396,10 @@
    "sha256": "da861ecdb2001c1bd3f8df8012b10aa0149b4a625e5650e371712d9ab1838fce"
   },
   "procedure/tests/test_push.py": {
-   "because": "2026-11-30. The push gate reads what the tests open, and push.py regenerates a conflicting status",
-   "blessed": "2026-11-30T18:27:18Z",
+   "because": "2026-11-30. push.py keeps both sides' appended decisions",
+   "blessed": "2026-11-30T18:36:50Z",
    "class": "procedure",
-   "sha256": "5202bcdc08e8ba361650e1d65be3b7cf68c9bc1d17fa8dafe0964bc5080b45b6"
+   "sha256": "a8e79b2c90270511769747180a4ed28d93ff372bf36a201bfd3d0db72e27acd1"
   },
   "procedure/verify.py": {
    "because": "2026-11-30. Packages are installed, not tracked, and CI is split by cost",
