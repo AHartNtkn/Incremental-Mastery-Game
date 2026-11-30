@@ -1,0 +1,336 @@
+diff --git a/content/grade4/procedure/productions.py b/content/grade4/procedure/productions.py
+index fefee8a0..1c69a5b9 100644
+--- a/content/grade4/procedure/productions.py
++++ b/content/grade4/procedure/productions.py
+@@ -1236,6 +1236,70 @@ for _k, _sigs in PORTS.items():
+     PRODUCTIONS[_to]['ports'] = PRODUCTIONS[_to].get('ports', []) + [s for s in _sigs if s not in PRODUCTIONS[_to].get('ports', [])]
+ 
+ 
++# ---- port symmetries (note 15 §7.10 rule 3; note 26: "fix the finite slot symmetries and distinguish
++# ordered from interchangeable ports"; procedure/construct.py 'port symmetries'). Declared: the
++# permutations of a signature's ports under which the production's legality (in_bounds) and its verdict
++# (run, or check at every response) are unchanged for every input, each verified by reading the
++# production's definition (note 102 res. §7); check.py refutes one with any stored step. Keyed by the
++# signature. Every other signature's ports are ordered: a stored step refutes a permutation, or none
++# was verified (rel.join, rel.square_perimeter and rel.add_to_make compare a non-clause first input as
++# an ordered list; meth.divide and meth.subtract read their two quantities in order; ord.place reads
++# the row in order; add.digit_on, pv.times_pow10 and line.tick_unit bound their ports differently).
++_SWAP = [[1, 0]]
++_S3 = [[1, 0, 2], [1, 2, 0]]
++_S4 = [[1, 0, 2, 3], [1, 2, 3, 0]]
++_FRACS = [2, 3, 0, 1]          # the two fractions (an, ad, cn, cd) exchanged
++_RUN = ["run"]
++_DECLARED = {
++    # a + b, a × b, 10^(z(a)+z(b)), a and b, a = b, the same decision on both orders, and choices
++    # whose check reads neither port; legality symmetric in both (min/max/sum, _digit, _int, ...)
++    **{r: {("number", "number"): _SWAP} for r in (
++        "add.fact", "mul.fact", "pv.unit_product", "test.equal", "frac.decide_same", "frac.decide_num_same",
++        "rnd.meth_digit", "rnd.meth_halfway",
++        # legal only on equal inputs, so the exchange maps each legal input to itself
++        "div.self", "sub.self", "frac.as_whole", "geo.is_square")},
++    "logic.and": {("truth", "truth"): _SWAP},
++    "test.relation": {("word", "word"): _SWAP},
++    # choices whose check reads no port, legality _int(*v) or _TWO: any order
++    **{r: {("number", "number", "number"): _S3} for r in ("frac.meth_find_scale", "rect.meth_divide", "rect.meth_one")},
++    "meth.each_then_add": {("clause", "clause", "clause"): _S3},
++    "frac.meth_common": {("number",) * 4: _S4},
++    # _same_count reads the first two clauses alike; the third is the join
++    "meth.combine_first": {("clause", "clause", "clause"): [[1, 0, 2]]},
++    # recall a times fact: the area first, the two sides shown alike
++    "rect.meth_recall": {("number", "number", "number"): [[0, 2, 1]]},
++    # _half_settles, _gap_applies: the two fractions alike
++    "frac.meth_half": {("number",) * 4: [_FRACS]},
++    "frac.meth_gap": {("number",) * 4: [_FRACS]},
++    # _one_settles: the fractions alike, and each fraction's terms exchanged together (both relations flip)
++    "frac.meth_one": {("number",) * 4: [_FRACS, [1, 0, 3, 2]]},
++    # _numerators_apply reads the numerators alike and the denominators alike
++    "frac.meth_numerators": {("number",) * 4: [[2, 1, 0, 3], [0, 3, 2, 1]]},
++    # legal only on equal denominators (cmp_like) or equal numerators (via_numerators)
++    "frac.cmp_like": {("number",) * 4: [[0, 3, 2, 1]]},
++    "frac.via_numerators": {("number",) * 4: [[2, 1, 0, 3]]},
++    # card.put: the cards not yet placed (_card_left) as a collection, and the decisions read only as members
++    "card.put": {("number",) * 5 + ("word*",): [[0, 2, 1, 3, 4, 5], [0, 2, 3, 4, 1, 5], "run"],
++                 ("number",) * 4 + ("word*",): [[0, 2, 1, 3, 4], [0, 2, 3, 1, 4], "run"],
++                 ("number",) * 3 + ("word*",): [[0, 2, 1, 3], "run"]},
++    # ord.next: the number, then the rankings, each read only against the number
++    "ord.next": {("number",) * 4 + ("numbers*",): [[0, 2, 1, 3, 4], [0, 2, 3, 1, 4], "run"],
++                 ("number",) * 3 + ("numbers*",): [[0, 2, 1, 3], "run"],
++                 ("number",) * 2 + ("numbers*",): ["run"]},
++    # a sum, a max, a min, and choices whose check reads no port: the list in any order
++    **{r: {("number*",): _RUN} for r in (
++        "pv.combine", "card.largest_left", "card.smallest_left", "meth.subtract_each", "meth.add_known_first",
++        "mix.meth_wholes", "mix.meth_convert", "cnt.meth_next", "cnt.meth_choose", "cnt.choose",
++        "ord.meth_line_up", "ord.meth_insert")},
++    **{r: {("clause", "number*"): _RUN} for r in ("meth.sum_first", "meth.times_each")},
++}
++SYMMETRIES = {k: [list(_DECLARED.get(k, {}).get(tuple(s), [])) for s in p["ports"]]
++              for k, p in PRODUCTIONS.items() if p.get("ports")}
++_unused = [(k, s) for k, d in _DECLARED.items() for s in d
++           if k not in PRODUCTIONS or list(s) not in PRODUCTIONS[k].get("ports", [])]
++assert not _unused, f"port symmetries declared for no signature: {_unused}"
++
++
+ # ---- registry equivalences (note 35 L1: aliases only under declared registry equivalences), read by
+ # tools/translate.py --record into translation.json (same_task, why) and by procedure/dag.py. Kept here,
+ # in a kernel file, so that a declaration needs a decision (review dag-builder-review-3 R3-1).
+diff --git a/procedure/check.py b/procedure/check.py
+index 7695de2e..e7a2eb94 100644
+--- a/procedure/check.py
++++ b/procedure/check.py
+@@ -133,6 +133,7 @@ class Checker:
+ 
+     # ---- step 2: traces (§7.16 rules 1, 2, 8–12)
+     ports_ok = False
++    syms_ok = False
+     support = frozenset()
+ 
+     @staticmethod
+@@ -268,6 +269,11 @@ class Checker:
+                         self.fail(f"Trace: {at} result does not follow from its inputs by '{st['rule']}' (§7.16 rule 2)")
+                 else:
+                     self.fail(f"Trace: production '{st['rule']}' can be neither run nor checked (§7.16 rule 2)")
++                if self.syms_ok and "ports" in prod:
++                    gen = construct.symmetry_counterexample(P, st["rule"], vals, st["result"])
++                    if gen is not None:
++                        self.fail(f"Trace: {at} refutes the declared port symmetry {gen!r} of '{st['rule']}': the permuted "
++                                  "inputs are not legal or do not give its result (note 15 §7.10 rule 3; note 102 res. §7)")
+             res[st["id"]] = st["result"]
+         return res
+ 
+@@ -720,6 +726,11 @@ class Checker:
+         except ConstructionError as e:
+             self.fail(str(e))
+             self.ports_ok = False
++        try:   # note 15 §7.10 rule 3: the declared port symmetries, where the subject supplies them
++            self.syms_ok = self.ports_ok and construct.port_symmetries(P) is not None
++        except ConstructionError as e:
++            self.fail(str(e))
++            self.syms_ok = False
+         fams = self.domain()
+         rows = self.bank(self.with_anchor_families(fams), P)
+         atom_of = self.split(rows, P)
+diff --git a/procedure/construct.py b/procedure/construct.py
+index b69f4df8..fc81f984 100644
+--- a/procedure/construct.py
++++ b/procedure/construct.py
+@@ -11,6 +11,8 @@ implementing the rule a second time (note 56 §2).
+                           gestures (B = G, note 43 Q1; note 15 §7.15 item 6)
+   port_table(P), fits(..) the sort of carrier each input port takes, as data
+                           the item compiler reads (note 69 §5)
++  port_symmetries(P)      the productions' declared port symmetries, and
++  symmetry_counterexample a stored step that refutes one (note 15 §7.10 rule 3)
+   rows(bank, P)           each (problem, method)'s step types (Σ_D's sources)
+   split(rows, P, merges)  the atoms: one per step type, plus only the merges
+                           supplied with a stopping certificate (§7.3 step 3,
+@@ -319,6 +321,157 @@ def fits(P, rule, vals):
+ 
+ # ---------------------------------------------------------------- Σ_D and the split (§7.3 step 3)
+ 
++# ---------------------------------------------------------------- port symmetries (note 15 §7.10 rule 3)
++#
++# Note 15 §7.10 rule 3 gives each production "a typed local template with ports, guard and
++# symmetries"; note 26 says "fix the finite slot symmetries and distinguish ordered from
++# interchangeable ports"; note 38 §3 enumerates carrier bindings with "the declared port symmetries
++# only". A subject that supplies them writes, beside its ports,
++#
++#   SYMMETRIES = {id: [generators of signature 0, generators of signature 1, ...]}
++#       a generator is a permutation of the signature's port positions (a list) that moves only
++#       single-input ports of one token among themselves, or "run": the entries of the signature's
++#       variadic port are interchangeable; [] for a signature whose ports are ordered
++#
++# A subject that defines SYMMETRIES declares every production with ports. A declared symmetry is
++# verified (note 102 res. §7): it maps legal inputs onto legal inputs with the same verdict, so a
++# stored step whose permuted inputs are illegal or give another verdict refutes it
++# (symmetry_counterexample; procedure/check.py runs it on every stored step). A subject without
++# SYMMETRIES has not supplied them: port_symmetries returns None, and nothing that needs them may
++# run.
++
++
++def port_symmetries(P):
++    """{id: [[generator, ...] per signature]} as declared, or None when the subject supplies none.
++    Refuses an undeclared production, a list that is not one entry per signature, a generator that is
++    not a permutation of the signature's positions, one that moves a variadic port or exchanges ports of
++    different tokens, and "run" on a signature with no variadic port."""
++    syms = getattr(P, "SYMMETRIES", None)
++    if syms is None:
++        return None
++    errs, out = [], {}
++    if not isinstance(syms, dict):
++        raise ConstructionError("Symmetries: SYMMETRIES must map each production id to its generators per signature")
++    for k in sorted(syms):
++        if k not in P.PRODUCTIONS or not P.PRODUCTIONS[k].get("ports"):
++            errs.append(f"'{k}' declares symmetries but is not a production with ports")
++    for k, p in sorted(P.PRODUCTIONS.items()):
++        sigs = p.get("ports")
++        if not sigs:
++            continue
++        g = syms.get(k)
++        if g is None:
++            errs.append(f"'{k}' declares no port symmetries (write [] for each signature whose ports are ordered)")
++            continue
++        if not isinstance(g, list) or len(g) != len(sigs) or not all(isinstance(x, list) for x in g):
++            errs.append(f"'{k}' symmetries must be one list of generators per signature ({len(sigs)})")
++            continue
++        for sig, gens in zip(sigs, g):
++            toks = [parse_token(x) for x in sig]
++            for gen in gens:
++                if gen == "run":
++                    if not any(tk[3] is None or tk[3] > 1 for tk in toks):
++                        errs.append(f"'{k}' declares 'run' on {sig}, which has no variadic port")
++                    continue
++                if not isinstance(gen, list) or sorted(gen) != list(range(len(toks))):
++                    errs.append(f"'{k}' generator {gen!r} is not a permutation of the positions of {sig}")
++                    continue
++                for i, j in enumerate(gen):
++                    if i != j and (toks[i] != toks[j] or toks[i][2:] != (1, 1)):
++                        errs.append(f"'{k}' generator {gen} exchanges port {i} ({sig[i]}) with port {j} ({sig[j]}): "
++                                    "only single-input ports of one token are interchangeable")
++            out[k] = g
++    if errs:
++        raise ConstructionError("Symmetries (note 15 §7.10 rule 3; procedure/construct.py 'port symmetries'): " + "; ".join(dict.fromkeys(errs)))
++    return out
++
++
++def port_parse(P, rule, vals):
++    """(signature index, token index per input) for the first signature vals fit, or None."""
++    p = P.PRODUCTIONS[rule]
++    sorts, refine, ex = getattr(P, "SORTS", {}), getattr(P, "REFINE", {}), p.get("extras")
++    n = len(vals) if ex is None else min(ex, len(vals))
++
++    def one(tok, x):
++        return sorts[tok[0]](x) and (tok[1] is None or refine[tok[0]](x) in tok[1])
++
++    def go(i, toks, j, acc):
++        if j == len(toks):
++            return acc if i == n else None
++        _, _, lo, hi = toks[j]
++        c = 0
++        while c < lo:
++            if i + c >= n or not one(toks[j], vals[i + c]):
++                return None
++            c += 1
++        while True:
++            r = go(i + c, toks, j + 1, acc + [j] * c)
++            if r is not None:
++                return r
++            if (hi is not None and c >= hi) or i + c >= n or not one(toks[j], vals[i + c]):
++                return None
++            c += 1
++
++    for si, sig in enumerate(p.get("ports") or []):
++        r = go(0, [parse_token(x) for x in sig], 0, [])
++        if r is not None:
++            return si, r
++    return None
++
++
++def symmetry_counterexample(P, rule, vals, result):
++    """The first declared generator that the stored step (vals, result) refutes, or None: under it the
++    inputs are legal exactly when the step's are, and give the step's result (run) or pass the check."""
++    syms = port_symmetries(P)
++    if not syms or rule not in syms:
++        return None
++    parsed = port_parse(P, rule, vals)
++    if parsed is None:
++        return None
++    si, at = parsed
++    p = P.PRODUCTIONS[rule]
++
++    def legal(xs):
++        try:
++            return bool(p["in_bounds"](xs)) if "in_bounds" in p else True
++        except Exception:
++            return False
++
++    def holds(xs):
++        try:
++            return p["run"](xs) == result if "run" in p else bool(p["check"](xs, result))
++        except Exception:
++            return False
++
++    head = list(vals[:len(at)])
++    tail = list(vals[len(at):])
++    for gen in syms[rule][si]:
++        if gen == "run":
++            run = [i for i, tk in enumerate(at) if tk == at[i] and at.count(tk) > 1]
++            moves = []
++            if len(run) > 1:
++                rv = [head[i] for i in run]
++                moves = [rv[::-1], rv[1:] + rv[:1]]          # the reversal and a rotation generate every order
++            images = []
++            for mv in moves:
++                ys = list(head)
++                for i, v in zip(run, mv):
++                    ys[i] = v
++                images.append(ys)
++        else:
++            pos = {tk: i for i, tk in enumerate(at)}       # a single-input port's input position
++            ys = list(head)
++            for a, b in enumerate(gen):
++                if a != b:
++                    ys[pos[a]] = head[pos[b]]
++            images = [ys]
++        for ys in images:
++            ys = ys + tail
++            if ys != list(vals) and (legal(ys) != legal(list(vals)) or not holds(ys)):
++                return gen
++    return None
++
++
+ def step_types(steps, P):
+     """The step types a trace uses: calls as their callee node, a supposition as the step of
+     supposing plus its argument's steps (note 51), base steps excluded."""
+diff --git a/procedure/tests/test_construct.py b/procedure/tests/test_construct.py
+index c8deb792..c87f9e61 100644
+--- a/procedure/tests/test_construct.py
++++ b/procedure/tests/test_construct.py
+@@ -354,6 +354,49 @@ class Ports(unittest.TestCase):
+         self.assertEqual(construct.port_table(S, require_all=False)["productions"], {})
+ 
+ 
++class Symmetries(unittest.TestCase):
++    """note 15 §7.10 rule 3: each production's port symmetries, declared and refuted by a stored step."""
++    def S(self, syms, prods=None):
++        prods = prods or {
++            "add": {"arity": 2, "ports": [["n", "n"]], "run": lambda v: v[0] + v[1]},
++            "sub": {"arity": 2, "ports": [["n", "n"]], "run": lambda v: v[0] - v[1]},
++            "sum": {"arity": None, "ports": [["pt", "n*"]], "run": lambda v: sum(v[1:])},
++        }
++        return type("S", (), {"SORTS": Ports.S.SORTS, "REFINE": {}, "PRODUCTIONS": prods, "SYMMETRIES": syms})
++
++    def test_undeclared_subject(self):
++        S = type("S", (), {"SORTS": Ports.S.SORTS, "PRODUCTIONS": {"a": {"ports": [["n"]]}}})
++        self.assertIsNone(construct.port_symmetries(S))
++        self.assertIsNone(construct.symmetry_counterexample(S, "a", [1], 1))
++
++    def test_declared(self):
++        S = self.S({"add": [[[1, 0]]], "sub": [[]], "sum": [["run"]]})
++        self.assertEqual(construct.port_symmetries(S)["add"], [[[1, 0]]])
++        self.assertIsNone(construct.symmetry_counterexample(S, "add", [2, 3], 5))
++        self.assertIsNone(construct.symmetry_counterexample(S, "sum", ["A", 1, 2, 3], 6))
++
++    def test_refuted_by_a_step(self):
++        S = self.S({"add": [[]], "sub": [[[1, 0]]], "sum": [[]]})
++        self.assertEqual(construct.symmetry_counterexample(S, "sub", [5, 3], 2), [1, 0])
++        self.assertIsNone(construct.symmetry_counterexample(S, "sub", [3, 3], 0))   # equal inputs refute nothing
++        prods = {"first": {"arity": None, "ports": [["pt", "n*"]], "run": lambda v: v[1]}}
++        S = self.S({"first": [["run"]]}, prods)
++        self.assertEqual(construct.symmetry_counterexample(S, "first", ["A", 1, 2], 1), "run")
++
++    def refuses(self, syms, needle):
++        with self.assertRaises(ConstructionError) as c:
++            construct.port_symmetries(self.S(syms))
++        self.assertIn(needle, str(c.exception))
++
++    def test_refusals(self):
++        self.refuses({"add": [[]], "sub": [[]]}, "'sum' declares no port symmetries")
++        self.refuses({"add": [[], []], "sub": [[]], "sum": [[]]}, "one list of generators per signature")
++        self.refuses({"add": [[[0, 0]]], "sub": [[]], "sum": [[]]}, "is not a permutation")
++        self.refuses({"add": [[]], "sub": [[]], "sum": [[[1, 0]]]}, "only single-input ports of one token")
++        self.refuses({"add": [["run"]], "sub": [[]], "sum": [[]]}, "has no variadic port")
++        self.refuses({"add": [[]], "sub": [[]], "sum": [[]], "zzz": [[]]}, "'zzz' declares symmetries")
++
++
+ class JointBestEmpty(unittest.TestCase):
+     def test_no_rules(self):
+         # procedure-p review 1 F4: no step types is a build with layouts only, not a ValueError

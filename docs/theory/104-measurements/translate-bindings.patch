@@ -1,0 +1,71 @@
+diff --git a/content/grade4/procedure/tools/translate.py b/content/grade4/procedure/tools/translate.py
+index 4dc5d42c..2fb9e4ae 100644
+--- a/content/grade4/procedure/tools/translate.py
++++ b/content/grade4/procedure/tools/translate.py
+@@ -17,6 +17,7 @@ sys.path.insert(0, str(HERE))
+ import productions as P  # noqa: E402
+ sys.path.insert(0, str(HERE / "tools"))
+ import chart as CH  # noqa: E402
++import bindings as BI  # noqa: E402
+ from teacher import PLACE as _PLACE  # noqa: E402
+ 
+ # ---------------------------------------------------------------- the instrument (rule 6)
+@@ -198,9 +199,14 @@ def contexts_of(problems):
+     occ = collections.defaultdict(list)
+     for q in problems:
+         g = q.get("givens", {})
+-        for ti, t in enumerate(q.get("traces") or []):
++        walked = []
++        for t in q.get("traces") or []:
+             steps = []
+             walk(t["steps"], steps, q)
++            walked.append(steps)
++        bind = BI.annotate(q, [[s for s, _ in steps] for steps in walked])
++        for ti, t in enumerate(q.get("traces") or []):
++            steps = walked[ti]
+             results, placed, row, taken, written = {}, [], 0, 0, []
+             # the chart (note 79 §2): a trace that writes numbers into it and reads its answer off it
+             chart = any(s["rule"] == "pv.split" for s, _ in steps) and any(s["rule"] == "pv.compose" for s, _ in steps)
+@@ -213,7 +219,7 @@ def contexts_of(problems):
+             for s, _ in steps:
+                 ins = [resolve(r, g, results) for r in s["inputs"]]
+                 ctx = {"problem": q["id"], "trace": ti, "id": s["id"], "givens": g, "inputs": ins, "placed": list(placed), "row": row, "taken": taken, "written": list(written), "shown": set(shown),
+-                       "family": q.get("family"), "chart": chart, "key": keys.get(s["id"])}
++                       "family": q.get("family"), "chart": chart, "key": keys.get(s["id"]), "bind": bind[(ti, s["id"])]}
+                 occ[s["rule"]].append((s, ctx))
+                 results[s["id"]] = s["result"]
+                 flat_ints(s["result"], shown)
+@@ -236,7 +242,32 @@ def _ints(x):
+ 
+ 
+ def candidates(rule, occ):
+-    """Each candidate: (mode, template, m-and-a per context, or a reason it is not eligible)."""
++    """Each candidate: (mode, template, m-and-a per context, or a reason it is not eligible). Under a `ports`
++    law the counts take in the binding alternatives (note 69 §4 rule 4, note 100 §3): m is the legal
++    groups times the responses, and a sums, over the bindings of the type's enabled steps on the alive
++    methods, the responses each accepts."""
++    out = []
++    for c in _candidates(rule, occ):
++        if len(c) != 3 or not c[2] or CONVENTIONS["laws"][c[1]]["pick"]["binds"] != "ports":
++            out.append(c)
++            continue
++        ms = []
++        for (m, a), (s, ctx) in zip(c[2], occ):
++            b = BI.count(rule, ctx["bind"]["sorts"])
++            acc = 0
++            for o, ins in ctx["bind"]["accept"]:
++                if o is s:
++                    acc += a
++                else:
++                    oc = dict(ctx, inputs=ins, id=o["id"])
++                    got = [x for x in _candidates(rule, [(o, oc)]) if x[1] == c[1] and len(x) == 3 and x[2]]
++                    acc += got[0][2][0][1] if got else 1
++            ms.append((m * max(b, 1), acc))
++        out.append((c[0], c[1], ms))
++    return out
++
++
++def _candidates(rule, occ):
+     pr = P.PRODUCTIONS[rule]
+     res = [s["result"] for s, _ in occ]
+     out = []
